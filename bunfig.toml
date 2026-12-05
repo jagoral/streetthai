@@ -1,0 +1,14 @@
+[test]
+retry = 0
+preload = ["./tools/bun/localhost-only-fetch.ts"]
+pathIgnorePatterns = [
+  ".agents/**",
+  ".claude/**",
+  "internal-docs/**",
+  ".product-docs/**",
+  "e2e/**",
+  "**/*.browser.test.ts",
+  "**/*.node.test.ts",
+  "**/*.verify.test.ts",
+  "**/*.test.tsx",
+]

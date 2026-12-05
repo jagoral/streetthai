@@ -9,10 +9,8 @@
     "./oxfmtrc.json": "./oxfmtrc.json"
   },
   "scripts": {
-    "fmt": "oxfmt",
-    "fmt:check": "oxfmt --check"
+    "fmt": "bun fmt",
+    "fmt:check": "bun fmt --check"
   },
-  "devDependencies": {
-    "oxfmt": "catalog:"
-  }
+  "devDependencies": {}
 }

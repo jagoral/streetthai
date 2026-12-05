@@ -6,11 +6,11 @@
     "dev": "vite dev",
     "build": "vite build",
     "preview": "vite preview",
-    "pwa:icons": "node scripts/generate-pwa-icons.ts",
-    "typecheck": "tsc --noEmit",
+    "pwa:icons": "bun scripts/generate-pwa-icons.ts",
+    "typecheck": "bun check",
     "lint": "oxlint --deny-warnings",
-    "fmt": "oxfmt",
-    "fmt:check": "oxfmt --check"
+    "fmt": "bun fmt",
+    "fmt:check": "bun fmt --check"
   },
   "dependencies": {
     "@streetthai/db": "workspace:*",
@@ -31,7 +31,6 @@
     "@vitejs/plugin-react": "catalog:",
     "magicast": "catalog:",
     "nitro": "catalog:",
-    "oxfmt": "catalog:",
     "oxlint": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",

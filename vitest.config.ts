@@ -18,8 +18,8 @@ export default defineConfig({
         test: {
           name: "node",
           environment: "node",
-          include: ["**/*.test.ts"],
-          exclude: [...exclude, "**/*.browser.test.ts", "**/*.verify.test.ts"],
+          include: ["**/*.node.test.ts"],
+          exclude,
           setupFiles: ["tools/vitest/localhost-only-fetch.ts"],
         },
       },

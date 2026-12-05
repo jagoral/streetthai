@@ -1,7 +1,12 @@
 import oxlintrc from "@streetthai/config/oxlintrc.json" with { type: "json" };
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { expect, test } from "vitest";
 import playwrightConfig from "../playwright.config.ts";
 import config from "../vitest.config.ts";
+
+const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 test("Vitest never retries a failing test", () => {
   expect(config.test?.retry).toBe(0);
@@ -20,16 +25,30 @@ test("OXLint bans focused, skipped and todo tests and fixed Playwright timeouts"
   });
 });
 
-test("the node project runs *.test.ts except browser and verify tests, offline in plain Node", () => {
+test("the node project runs only *.node.test.ts, offline in plain Node", () => {
   expect(config.test?.projects?.[0]).toMatchObject({
     test: {
       name: "node",
       environment: "node",
-      include: ["**/*.test.ts"],
-      exclude: expect.arrayContaining(["**/*.browser.test.ts", "**/*.verify.test.ts"]),
+      include: ["**/*.node.test.ts"],
       setupFiles: ["tools/vitest/localhost-only-fetch.ts"],
     },
   });
+});
+
+test("bun test runs every other *.test.ts offline, with no retries", () => {
+  const bunfig = readFileSync(join(repoRoot, "bunfig.toml"), "utf8");
+  expect(bunfig).toMatch(/^retry = 0$/m);
+  expect(bunfig).toMatch(/^preload = \["\.\/tools\/bun\/localhost-only-fetch\.ts"\]$/m);
+  for (const pattern of [
+    "e2e/**",
+    "**/*.browser.test.ts",
+    "**/*.node.test.ts",
+    "**/*.verify.test.ts",
+    "**/*.test.tsx",
+  ]) {
+    expect(bunfig).toContain(`  "${pattern}",`);
+  }
 });
 
 test("the browser project runs *.test.tsx and *.browser.test.ts offline in headless Playwright Chromium", () => {
