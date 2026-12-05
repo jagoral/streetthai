@@ -1,0 +1,47 @@
+# shadcn/ui on Base UI with Tailwind CSS is the UI stack for `apps/web`
+
+StreetThai builds its PWA screens with shadcn/ui components on Base UI primitives, styled with Tailwind CSS. shadcn/ui gives us component source we own and edit, Base UI handles accessibility, focus trapping and dismissal, and Tailwind is the only styling layer. This was the owner's call before the Design Prototype ([TOM-6](https://linear.app/tomasz-goral/issue/TOM-6)) starts, so the prototype's tokens and components land in a known stack. No spike was run.
+
+## Components are owned source, not a dependency
+
+shadcn/ui copies each component's source into the repo instead of shipping a versioned package. A component that the Design Prototype restyles is edited in place, and no upstream release can change how a screen looks. The cost is that upstream fixes have to be pulled in by hand with the shadcn CLI.
+
+Shared components live in `@streetthai/ui` (`packages/ui`), next to the design tokens, so `apps/web` and a later Capacitor shell import the same source. Screen-specific compositions stay in `apps/web/src/components/`.
+
+## Base UI is the primitive layer, not Radix
+
+shadcn/ui can generate components on Radix or on Base UI. We use Base UI because the repo's motion skills (`animate`, `improve-animations`, `pick-ui-library`) already assume it, for example its `--transform-origin` variable for popovers that scale out of their trigger. Do not add `@radix-ui/*` packages. When a shadcn/ui component exists only in a Radix variant, port it to Base UI before adding it.
+
+## Tailwind reads the design tokens
+
+`@streetthai/ui` keeps `designTokens` as the single source of values, and `designTokensCss` declares them as `--st-<group>-<name>` custom properties. The Tailwind theme and the shadcn/ui semantic variables (`--background`, `--primary` and the rest) point at those properties, never at raw literals. The Design Prototype hand-off then changes values in one file, and every component follows.
+
+Old way: inline `style={{ color: tokenVar("color", "accent") }}`.
+New way: `className="text-primary"`, where `primary` resolves to `var(--st-color-accent)`.
+
+Use `cva` for components with real variants (size, intent, state) and `clsx` with `tailwind-merge` (the shadcn/ui `cn` helper) for conditional classes.
+
+## Every other UI library comes from the `pick-ui-library` list
+
+For any frontend need beyond components and styling, use the library that [`pick-ui-library`](../../.agents/skills/pick-ui-library/SKILL.md) names for it, such as motion for animation, zustand for state, Virtuoso for long lists and dnd kit for drag and drop. That skill is the source of truth, so do not copy its table here. Libraries leave the list only through a new ADR.
+
+Where shadcn/ui already wraps a library on the list, add it through shadcn/ui so it inherits the token theme: Vaul (drawer), Sonner (toast), cmdk (command), input-otp (OTP input) and recharts (chart). ## Dark mode uses the shadcn/ui TanStack Start provider, not next-themes
+
+Theme switching follows the [shadcn/ui TanStack Start dark mode guide](https://ui.shadcn.com/docs/dark-mode/tanstack-start): a small `ThemeProvider` we own, which reads `localStorage` and sets the `dark` or `light` class on `<html>` through TanStack Router's `ScriptOnce` before hydration. `<html>` carries `suppressHydrationWarning` because that script changes its `class` and `style` before React hydrates. This replaces next-themes from the `pick-ui-library` list.
+
+A spike in `apps/web` (dev server and a production build serving the prerendered `/`) found that both work. With a stored `dark` on a light OS, nothing stored on a dark OS, and a stored `light` on a dark OS, both set the right class before hydration, kept it after, and logged no hydration or console warnings. Both inline scripts land first in `<body>`, so they run before any content paints, including from the prerendered offline shell. The shadcn/ui provider wins on fit rather than behaviour: it adds no dependency, `ScriptOnce` removes its script after running, and it is owned source like every other shadcn/ui component.
+
+## What this choice gives up
+
+Tailwind puts styling in long class strings, which are harder to scan than a stylesheet, and owned component source means more code in the repo to review. Base UI is younger than Radix, so fewer third-party shadcn/ui blocks target it.
+
+Revisit this decision if any of these happen:
+
+- Base UI lacks a primitive the core screens need, and porting it is more work than writing it.
+- Tailwind's runtime or build output breaks the offline PWA shell or its precache budget.
+- The Thai and Sound Spelling text rules in [chapter 06](../../internal-docs/product-vision/06-thai-phonetics-and-tone-system.md) (Noto Sans, stacked diacritics never clip) cannot be met through Tailwind utilities.
+
+## Consequences
+
+- **No second styling system:** no CSS Modules, CSS-in-JS or component-level stylesheets in `apps/web` or `@streetthai/ui`. Global CSS holds only the Tailwind entry, the token properties and font faces.
+- **Marketing routes follow the same stack:** `design-taste-frontend` work under `apps/web/src/routes/_marketing/**` still uses Tailwind and the same tokens.
