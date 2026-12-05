@@ -74,7 +74,8 @@ function themeScript(storageKey: string, defaultTheme: Theme): string {
   const key = JSON.stringify(storageKey);
   const fallback = JSON.stringify(defaultTheme);
   const query = JSON.stringify(darkQuery);
-  return `(function(){try{var t=localStorage.getItem(${key});if(t!=='light'&&t!=='dark'&&t!=='system'){t=${fallback}}var r=t==='system'?(matchMedia(${query}).matches?'dark':'light'):t;var e=document.documentElement;e.classList.remove('light','dark');e.classList.add(r);e.style.colorScheme=r}catch(e){}})();`;
+  const names = JSON.stringify(themes);
+  return `(function(){try{var t=localStorage.getItem(${key});if(${names}.indexOf(t)<0){t=${fallback}}var r=t==='system'?(matchMedia(${query}).matches?'dark':'light'):t;var e=document.documentElement;e.classList.remove('light','dark');e.classList.add(r);e.style.colorScheme=r}catch(e){}})();`;
 }
 
 function applyTheme(theme: Theme): void {
