@@ -41,8 +41,8 @@ export const pwaOptions = {
     start_url: "/",
     scope: "/",
     display: "standalone",
-    theme_color: designTokens.light.color.accent,
-    background_color: designTokens.light.color.surface,
+    theme_color: designTokens.light.color.destructive,
+    background_color: designTokens.light.color.background,
     icons: [
       { src: "/pwa-192x192.png", sizes: "192x192", type: "image/png", purpose: "any" },
       { src: "/pwa-512x512.png", sizes: "512x512", type: "image/png", purpose: "any" },

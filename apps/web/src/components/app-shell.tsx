@@ -29,25 +29,25 @@ export function BodyText({ role, children }: BodyTextProps) {
 }
 
 const shellStyle: CSSProperties = {
-  backgroundColor: tokenVar("color", "surface"),
-  color: tokenVar("color", "text"),
-  fontFamily: tokenVar("font", "body"),
-  fontSize: tokenVar("text", "body"),
-  lineHeight: tokenVar("leading", "body"),
-  paddingBlockStart: `calc(${tokenVar("space", "lg")} + env(safe-area-inset-top, 0px))`,
-  paddingBlockEnd: `calc(${tokenVar("space", "lg")} + env(safe-area-inset-bottom, 0px))`,
-  paddingInlineStart: `calc(${tokenVar("space", "lg")} + env(safe-area-inset-left, 0px))`,
-  paddingInlineEnd: `calc(${tokenVar("space", "lg")} + env(safe-area-inset-right, 0px))`,
+  backgroundColor: tokenVar("color", "background"),
+  color: tokenVar("color", "foreground"),
+  fontFamily: tokenVar("font", "interface"),
+  fontSize: "var(--st-text-ui-md-size)",
+  lineHeight: "var(--st-text-ui-md-line-height)",
+  paddingBlockStart: `calc(${tokenVar("space", "8")} + env(safe-area-inset-top, 0px))`,
+  paddingBlockEnd: `calc(${tokenVar("space", "8")} + env(safe-area-inset-bottom, 0px))`,
+  paddingInlineStart: `calc(${tokenVar("space", "8")} + env(safe-area-inset-left, 0px))`,
+  paddingInlineEnd: `calc(${tokenVar("space", "8")} + env(safe-area-inset-right, 0px))`,
 };
 
 const titleStyle: CSSProperties = {
-  color: tokenVar("color", "accent"),
-  fontSize: tokenVar("text", "title"),
-  lineHeight: tokenVar("leading", "tight"),
-  marginBlock: tokenVar("space", "md"),
+  color: tokenVar("color", "foreground"),
+  fontSize: "var(--st-text-ui-lg-size)",
+  lineHeight: "var(--st-text-ui-lg-line-height)",
+  marginBlock: tokenVar("space", "4"),
 };
 
 const bodyStyle: CSSProperties = {
-  color: tokenVar("color", "muted"),
-  marginBlock: tokenVar("space", "sm"),
+  color: tokenVar("color", "mutedForeground"),
+  marginBlock: tokenVar("space", "2"),
 };

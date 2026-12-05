@@ -20,7 +20,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { name: "theme-color", content: designTokens.light.color.accent },
+      { name: "theme-color", content: designTokens.light.color.destructive },
       { title: "StreetThai" },
     ],
     links: [
@@ -54,4 +54,4 @@ function RootComponent() {
   return <Outlet />;
 }
 
-const baseCss = `html,body{margin:0;background-color:${tokenVar("color", "surface")};overscroll-behavior:none;-webkit-tap-highlight-color:transparent}body{min-height:100dvh}`;
+const baseCss = `html,body{margin:0;background-color:${tokenVar("color", "background")};overscroll-behavior:none;-webkit-tap-highlight-color:transparent}body{min-height:100dvh}`;

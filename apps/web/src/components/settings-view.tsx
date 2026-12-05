@@ -73,19 +73,19 @@ function useSavedPoliteParticle(db: StreetThaiDb): PoliteParticle | undefined {
 }
 
 const fieldsetStyle: CSSProperties = {
-  borderColor: tokenVar("color", "muted"),
+  borderColor: tokenVar("color", "mutedForeground"),
   display: "flex",
   flexDirection: "column",
-  gap: tokenVar("space", "sm"),
-  padding: tokenVar("space", "md"),
+  gap: tokenVar("space", "2"),
+  padding: tokenVar("space", "4"),
 };
 
 const legendStyle: CSSProperties = {
-  paddingInline: tokenVar("space", "sm"),
+  paddingInline: tokenVar("space", "2"),
 };
 
 const optionStyle: CSSProperties = {
   alignItems: "center",
   display: "flex",
-  gap: tokenVar("space", "sm"),
+  gap: tokenVar("space", "2"),
 };
