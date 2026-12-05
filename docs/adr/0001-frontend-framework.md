@@ -62,7 +62,7 @@ The mobile app changes what the web app owes it:
 
 ## Consequences
 
-- **PWA plugin precache bug:** `@vite-pwa/tanstack@0.0.5` maps a nested `a/b/index.html` to precache URL `a`, so the service worker installs but never activates. `apps/web` ([TOM-8](https://linear.app/tomasz-goral/issue/TOM-8)) carries this `generateSW.manifestTransforms` entry under a `// PLATFORM: @vite-pwa/tanstack@0.0.5` comment, drops it after a fixed release, and has a test asserting `navigator.serviceWorker.controller` is set after install. Plain `vite-plugin-pwa` with Workbox is the fallback if the plugin stalls.
+- **PWA plugin precache bug:** `@vite-pwa/tanstack@0.0.5` maps a nested `a/b/index.html` to precache URL `a`, so the service worker installs but never activates. `apps/web` ([TOM-8](https://linear.app/tomasz-goral/issue/TOM-8)) carries this `generateSW.manifestTransforms` entry under a `// PLATFORM: @vite-pwa/tanstack@0.0.5` comment, and has a test asserting `navigator.serviceWorker.controller` is set after install. The plugin is being replaced instead of waiting for a fix: [ADR-0003](0003-bun-toolchain.md) moves `apps/web` to plain `vite-plugin-pwa`, because `@vite-pwa/tanstack` is what keeps Vite off Bun. The activation bug does not occur there ([TOM-30](https://linear.app/tomasz-goral/issue/TOM-30)), but plain Workbox keys `settings/index.html` only for `/settings/`, so the transform stays, rewritten to key each `index.html` by its route under a `vite-plugin-pwa` platform note.
 
   ```ts
   manifestTransforms: [
@@ -76,8 +76,8 @@ The mobile app changes what the web app owes it:
   ],
   ```
 
-- **Undocumented PWA setup:** `apps/web` also needs `ssr.noExternal: ["@vite-pwa/tanstack"]` (without it prerender renders 0 routes), `magicast` and `@unplugin-pwa/core` as direct devDependencies, and `includeManifestIcons: false`.
+- **Undocumented PWA setup:** until the `vite-plugin-pwa` migration lands, `apps/web` also needs `ssr.noExternal: ["@vite-pwa/tanstack"]` (without it prerender renders 0 routes), `magicast` and `@unplugin-pwa/core` as direct devDependencies, and `includeManifestIcons: false`.
 - **Double prerender declaration:** list each prerendered route in both Nitro `routeRules` (`prerender: true`) and `tanstackStart({ prerender, pages })`.
 - **Database stays client-only:** the spike's SSR bundle carried RxDB and Dexie (319 kB) into the `fra1` function and rendered the default `kráp` before the stored setting loaded. Database-backed routes use `ssr: false` and load `@streetthai/db` through a dynamic import in the client hook, so it leaves the server bundle; TOM-8 checks the server output no longer contains RxDB. Either framework would need this boundary, so it does not change C3.
 - **Pinned versions:** pin Nitro and `@vite-pwa/tanstack` exactly through the `workspaces.catalog` in `package.json` and upgrade deliberately.
-- **Untested paths:** the TanStack Start deploy was a local build pushed with `vercel deploy --prebuilt`; a Vercel git build was not tried. Calling the deployed `fra1` API by absolute URL from the NitroUI app was not tested.
+- **Untested paths:** the TanStack Start deploy was a local build pushed with `vercel deploy --prebuilt`; a Vercel git build was not tried. [TOM-33](https://linear.app/tomasz-goral/issue/TOM-33) later tested the NitroUI app calling the deployed `fra1` API by absolute URL on the iOS Simulator: typed calls work once a `Blob`/`File` shim is installed in Hermes, and streaming needs SSE ([ADR-0005](0005-elysia-api-layer.md)).
