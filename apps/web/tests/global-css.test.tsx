@@ -6,6 +6,8 @@ import globalCss from "../src/styles.css?inline";
 const stackedDiacritics = "ปั๊ม ญี่ปุ่น กิ๊ฟ ฟื้น";
 const soundSpellingVowels = ["a", "e", "i", "o", "u", "ʉ", "ɛ", "ɔ", "ə"];
 const toneMarks = ["̀", "́", "̂", "̌"];
+// Chromium on Linux rounds canvas ink bounds to whole pixels.
+const inkRoundingPx = 1;
 const soundSpellingSample = [
   "abcdefghijklmnopqrstuvwxyz -",
   ...soundSpellingVowels.map((vowel) =>
@@ -128,10 +130,10 @@ describe("font faces", () => {
       fontStack(designTokens.light.font.thai),
     );
     expect(ink.actualBoundingBoxAscent).toBeLessThanOrEqual(
-      ink.fontBoundingBoxAscent + halfLeading,
+      ink.fontBoundingBoxAscent + halfLeading + inkRoundingPx,
     );
     expect(ink.actualBoundingBoxDescent).toBeLessThanOrEqual(
-      ink.fontBoundingBoxDescent + halfLeading,
+      ink.fontBoundingBoxDescent + halfLeading + inkRoundingPx,
     );
   });
 });
