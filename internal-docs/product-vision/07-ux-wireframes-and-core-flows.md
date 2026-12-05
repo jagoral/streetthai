@@ -48,30 +48,38 @@ Cold pages lead with big Play buttons and plain English (Sound Spelling slightly
 └───────────────────────────────────────────────────────────┘
 ```
 
-### B. Clean Daily Home Screen (Day 14 vs. Day 70 — Strictly 3 Daily Actions)
+### B. Clean Daily Home Screen (Pack Mode vs. Capture Mode, Strictly 3 Daily Actions)
+Every Home label says what happens when you tap it, in words a first-time learner understands. Internal names (drill, loop, FSRS, Day N) never reach the screen. Home never claims to know where the learner is. Days left on the 90-day pass appear in Settings, not on Home. There is no Panic button.
 ```text
-┌────────────────── Home (Day 14 — Pack Mode) ──────────────┐
-│  StreetThai          [ Offline Ready ✓ ]    [ 🆘 Panic ]  │
+┌───────────── Home (Pack mode, first 45 days) ─────────────┐
+│  StreetThai                           [ ✓ Works offline ] │
+│  Good evening                                             │
 │  ┌──────────────────────────────────────────────────────┐ │
-│  │  🎯 TODAY'S 2-MIN DRILL   (11 due • Packs 1–3)       │ │
-│  │  [ ▶ Start Active Drill ]   [ 🎧 Gym Commute Loop ]  │ │
+│  │  Review · 11 phrases ready · About 2 minutes         │ │
+│  │  [ ▶ Start review ]                                  │ │
+│  │  [ Listen hands-free ]                               │ │
+│  │     Plays your phrases with pauses to repeat them.   │ │
 │  └──────────────────────────────────────────────────────┘ │
-│  [ 🍜 Street Food Builder ]   [ 💰 Baht Prices (Street) ] │
-│  [ 📋 Copy & Paste Phrase → Save to Memory ]              │
-│  Bottom Tabs:  Home  •  Packs (1–5)  •  Food  •  Settings │
+│  [ Order street food ]         [ Hear Thai prices ]       │
+│  [ Paste Thai you heard          (Save phrase) ]          │
+│  Bottom Tabs:  Home  •  Packs  •  Food  •  Settings       │
 └───────────────────────────────────────────────────────────┘
 
-┌────────────────── Home (Day 70 — Capture Mode) ───────────┐
-│  StreetThai          [ Offline Ready ✓ ]    [ 🆘 Panic ]  │
+┌──────────── Home (Capture mode, from Day 45) ─────────────┐
+│  StreetThai                           [ ✓ Works offline ] │
+│  Good evening                                             │
 │  ┌──────────────────────────────────────────────────────┐ │
-│  │  🎯 TODAY'S 2-MIN DRILL   (9 due • 42 Personal Cards)│ │
-│  │  [ ▶ Start Active Drill ]   [ 🎧 Gym Commute Loop ]  │ │
+│  │  Review · 9 phrases ready · About 2 minutes          │ │
+│  │  [ ▶ Start review ]                                  │ │
+│  │  [ Listen hands-free ]                               │ │
+│  │     Plays your phrases with pauses to repeat them.   │ │
 │  └──────────────────────────────────────────────────────┘ │
-│  💡 WEEKLY CAPTURE (3 / 5 done): "What did your Kru say   │
-│     today, or one thing you wished you could say?"        │
-│     [ + Type English or Paste Thai → Add Card ]           │
-│  [ 🍜 Street Food Builder ]   [ 🏠 Pack 4 / 5 Condo/Gym ] │
-│  Bottom Tabs:  Home  •  Packs (1–5)  •  Food  •  Settings │
+│  This week: 3 of 5 phrases saved                          │
+│    "What did your Kru say today, or one thing you wished  │
+│     you could say?"                                       │
+│    [ + Type English or paste Thai ]                       │
+│  [ Order street food ]         [ Pack 4: Condo & Gym ]    │
+│  Bottom Tabs:  Home  •  Packs  •  Food  •  Settings       │
 └───────────────────────────────────────────────────────────┘
 ```
 
@@ -211,7 +219,7 @@ Active 2-AFC / 3-AFC forced-choice quizzes across both M & F studio voices (high
 ### C. Local-First Offline Stack (TanStack DB + RxDB) & Commute Loop
 - **Structured Offline-First State (`$0` License Cost):** All structured data (append-only `ts-fsrs` review logs, saved custom cards, pack progress, user particle/settings) runs on **TanStack DB (`@tanstack/rxdb-db-collection`, MIT) + RxDB Core (Apache 2.0) + `getRxStorageDexie()` (Apache 2.0)** with **RxDB Supabase Postgres Replication (RLS-enforced)** — giving instant reactive queries and conflict-resilient offline sync in the Phase 1 PWA. The Phase 2 NitroUI app keeps the same collections and Supabase replication but needs a native RxDB storage in place of Dexie, because a native runtime has no IndexedDB.
 - **Binary Audio Storage Split:** Binary MP3 blobs (**all 5 Studio Packs** + kept-on-phone saved custom-card audio w/ 1-tap re-download/regenerate if iOS clears low-space storage) live in **Workbox Cache Storage / dedicated IndexedDB blob store** so MP3 binaries never bloat RxDB JSON docs or replication.
-- **Hands-Free Audio Commute Loop `[MVP v1.0]`:** Autoplays due FSRS/pack/saved-custom audio hands-free with **adjustable 2–4s recall pause + 2–3s shadowing repeat gap** (continuous-stream Blob fallback tested on iOS lock screen in Gate 2; screen-on fallback if iOS blocks background PWA audio). **FSRS Integrity Rule:** Passive commute listening logs cards as **`Heard (passive)`** — cards remain **due** until actively graded in a 2-minute tap review.
+- **Hands-Free Audio Commute Loop `[MVP v1.0]` (UI label: "Listen hands-free"):** Autoplays due FSRS/pack/saved-custom audio hands-free with **adjustable 2–4s recall pause + 2–3s shadowing repeat gap** (continuous-stream Blob fallback tested on iOS lock screen in Gate 2; screen-on fallback if iOS blocks background PWA audio). **FSRS Integrity Rule:** Passive commute listening logs cards as **`Heard (passive)`** — cards remain **due** until actively graded in a 2-minute tap review.
 - **Daily Nudges Without Spam:** Free Web Push (`$0/mo`, zero Thai text in payloads) + Resend Pro Email **capped strictly at 3/week** with user-chosen routine anchors (*"before Muay Thai"*, *"before dinner"*) + `"Leaving Thailand"` FSRS Pause & `"Returning in 2 Weeks"` 5-day refresher.
 
 ---
