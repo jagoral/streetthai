@@ -21,8 +21,8 @@ export const pwaIcons = [
  * color, kept inside the maskable safe zone so every platform mask shows all of it.
  */
 export function renderPwaIcon(size: number): Buffer {
-  const background = hexToRgb(designTokens.color.accent);
-  const foreground = hexToRgb(designTokens.color.surface);
+  const background = hexToRgb(designTokens.light.color.accent);
+  const foreground = hexToRgb(designTokens.light.color.surface);
   const center = (size - 1) / 2;
   const outer = size * 0.3;
   const inner = size * 0.18;
