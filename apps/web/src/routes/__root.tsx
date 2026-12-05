@@ -1,4 +1,4 @@
-import { designTokens, tokenVar } from "@streetthai/ui";
+import { designTokens } from "@streetthai/ui";
 import {
   HeadContent,
   Outlet,
@@ -7,7 +7,9 @@ import {
   useHydrated,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { ThemeProvider } from "../components/theme-provider.tsx";
 import type { DbConnection } from "../db/use-street-thai-db.ts";
+import stylesHref from "../styles.css?url";
 
 export type RouterContext = {
   designTokensCss: string;
@@ -20,14 +22,24 @@ export const Route = createRootRouteWithContext<RouterContext>()({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { name: "theme-color", content: designTokens.light.color.destructive },
+      {
+        name: "theme-color",
+        media: "(prefers-color-scheme: light)",
+        content: designTokens.light.color.background,
+      },
+      {
+        name: "theme-color",
+        media: "(prefers-color-scheme: dark)",
+        content: designTokens.dark.color.background,
+      },
       { title: "StreetThai" },
     ],
     links: [
+      { rel: "stylesheet", href: stylesHref },
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
-    styles: [{ children: match.context.designTokensCss }, { children: baseCss }],
+    styles: [{ children: match.context.designTokensCss }],
   }),
   shellComponent: RootDocument,
   component: RootComponent,
@@ -36,12 +48,12 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 function RootDocument({ children }: { children: ReactNode }) {
   const hydrated = useHydrated();
   return (
-    <html lang="en" data-hydrated={hydrated}>
+    <html lang="en" data-hydrated={hydrated} suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
       <body>
-        {children}
+        <ThemeProvider>{children}</ThemeProvider>
         <Scripts />
       </body>
     </html>
@@ -53,5 +65,3 @@ function RootComponent() {
   useEffect(registerServiceWorker, [registerServiceWorker]);
   return <Outlet />;
 }
-
-const baseCss = `html,body{margin:0;background-color:${tokenVar("color", "background")};overscroll-behavior:none;-webkit-tap-highlight-color:transparent}body{min-height:100dvh}`;

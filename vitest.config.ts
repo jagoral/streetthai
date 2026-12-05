@@ -1,3 +1,4 @@
+import tailwindcss from "@tailwindcss/vite";
 import { playwright } from "@vitest/browser-playwright";
 import { configDefaults, defineConfig } from "vitest/config";
 
@@ -38,6 +39,7 @@ export default defineConfig({
             instances: [{ browser: "chromium" }],
           },
         },
+        plugins: [tailwindcss()],
         optimizeDeps: {
           entries: ["**/*.test.tsx", "**/*.browser.test.ts"],
         },

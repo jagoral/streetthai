@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, globSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "vitest";
@@ -24,6 +24,22 @@ test("the built service worker precaches every prerendered route, its client chu
     [],
     "precached HTML is keyed by its route",
   );
+});
+
+test("the built service worker precaches the self-hosted Geist, Noto Sans and Noto Sans Thai Looped fonts", () => {
+  const fonts = precacheUrls().filter((url) => url.endsWith(".woff2"));
+
+  for (const family of ["geist", "noto-sans-latin", "noto-sans-thai-looped-thai"]) {
+    assert.ok(
+      fonts.some((url) => url.includes(family)),
+      `sw.js should precache a ${family} woff2 file`,
+    );
+  }
+  const css = globSync("assets/*.css", { cwd: publicDir })
+    .map((file) => readFileSync(join(publicDir, file), "utf8"))
+    .join("\n");
+  assert.match(css, /font-family:\s*"?Noto Sans Thai Looped/, "the global CSS declares the fonts");
+  assert.doesNotMatch(css, /fonts\.(googleapis|gstatic)\.com/, "fonts never load from a CDN");
 });
 
 function precacheUrls(): string[] {

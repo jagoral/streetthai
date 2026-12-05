@@ -12,7 +12,7 @@ shadcn/ui components live in `apps/web/src/components/ui/`, and screen-specific 
 
 `@streetthai/ui` (`packages/ui`) holds the design tokens and no components. The Phase 2 mobile app is a native [NitroUI](https://nitro-ui.com) app, not a Capacitor shell ([ADR-0001](0001-frontend-framework.md)). NitroUI renders native views, so it cannot use DOM components, Base UI or Tailwind. The token values are the one UI layer both apps can read, which keeps the PWA and the native app on the same colors, spacing and type scale.
 
-Today the tokens hold values only CSS understands, such as `1rem` sizes and CSS font stacks. Before the NitroUI app starts, they need a platform-neutral form (plain numbers and hex colors), with `designTokensCss` converting them to `rem` and custom properties for the web.
+Today the tokens hold CSS values, such as `px` sizes, `em` tracking and CSS font stacks. Before the NitroUI app starts, they need a platform-neutral form (plain numbers and hex colors), with `designTokensCss` converting them to custom properties for the web.
 
 ## Base UI is the primitive layer, not Radix
 
@@ -20,10 +20,12 @@ shadcn/ui can generate components on Radix or on Base UI. We use Base UI because
 
 ## Tailwind reads the design tokens
 
-`@streetthai/ui` keeps `designTokens` as the single source of values, and `designTokensCss` declares them as `--st-<group>-<name>` custom properties. The Tailwind theme and the shadcn/ui semantic variables (`--background`, `--primary` and the rest) point at those properties, never at raw literals. The Design Prototype hand-off then changes values in one file, and every component follows.
+`@streetthai/ui` keeps `designTokens` as the single source of values, and `designTokensCss` declares them as `--st-<group>-<name>` custom properties. It also declares the shadcn/ui semantic variables (`--background`, `--primary`, ..., `--radius`) in `:root` and `.dark`, each pointing at one `--st-*` property, never at a raw literal. `apps/web/src/styles.css` maps them into Tailwind with `@theme inline` (`--color-primary: var(--primary)`), resets Tailwind's default palette so only token colors exist, and maps the type scale (`text-ui-md`, `text-sound-lg`, `text-thai-xl`), fonts (`font-interface`, `font-sound`, `font-thai`) and the 4px `--spacing` to the same `--st-*` properties. A Paper change is then one edit in `design-tokens.ts`, and every component follows.
+
+Each tone has three variables: `--tone-<tone>` is the pill surface, `--tone-<tone>-foreground` its text and `--tone-<tone>-border` its 1px border. That follows the shadcn/ui surface/foreground naming, so a pill is `bg-tone-rising text-tone-rising-foreground border-tone-rising-border`.
 
 Old way: inline `style={{ color: tokenVar("color", "accent") }}`.
-New way: `className="text-primary"`, where `primary` resolves to `var(--st-color-accent)`.
+New way: `className="text-primary"`, where `primary` resolves to `var(--st-color-primary)`.
 
 Use `cva` for components with real variants (size, intent, state) and `clsx` with `tailwind-merge` (the shadcn/ui `cn` helper) for conditional classes.
 

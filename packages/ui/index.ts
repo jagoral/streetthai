@@ -1,7 +1,6 @@
 export {
   designTokens,
   designTokensCss,
-  tokenVar,
   tones,
   type DesignTokens,
   type ThemeName,

@@ -1,6 +1,6 @@
 # Chili & Charcoal is the brand palette
 
-StreetThai's brand colors come from the Color Hunt palette [Chili & Charcoal](https://colorhunt.co/palette/eeebddce12128100001b1717): cream `#eeebdd`, chili red `#ce1212`, deep red `#810000` and charcoal ink `#1b1717`. The values live in `designTokens.light.color` and `designTokens.dark.color` in [`packages/ui/lib/design-tokens.ts`](../../packages/ui/lib/design-tokens.ts), so the PWA, its manifest `theme_color`, and the NitroUI app ([ADR-0002](0002-ui-stack.md)) all read the same hex values. This was the owner's call. Three reviews (brand, accessibility, Thai market) screened the 240 most popular Color Hunt palettes before the owner decided.
+StreetThai's brand colors come from the Color Hunt palette [Chili & Charcoal](https://colorhunt.co/palette/eeebddce12128100001b1717): cream `#eeebdd`, chili red `#ce1212`, deep red `#810000` and charcoal ink `#1b1717`. The values live in `designTokens.light.color` and `designTokens.dark.color` in [`packages/ui/lib/design-tokens.ts`](../../packages/ui/lib/design-tokens.ts), so the PWA, its manifest, and the NitroUI app ([ADR-0002](0002-ui-stack.md)) all read the same hex values. This was the owner's call. Three reviews (brand, accessibility, Thai market) screened the 240 most popular Color Hunt palettes before the owner decided.
 
 ## Red is the only brand hue the tone pills leave free
 
@@ -10,21 +10,23 @@ The runner-up was a cyan-on-charcoal palette (`08d9d6252a34ff2e63eaeaea`). It sc
 
 ## Each token has a fixed role and a checked contrast
 
+The Paper Foundations hand-off (TOM-24) set the shadcn/ui semantic roles on this palette. Ink, not red, is `primary`: the Phrase Card draws Play and active fills in ink ([ADR-0006](0006-one-focus-per-screen.md)), so brand red is `destructive` and `chart-1`.
+
 | Token | Light | Dark | Role | Contrast on its surface |
 | :--- | :--- | :--- | :--- | :--- |
-| `surface` | `#eeebdd` | `#1b1717` | Page background, shadcn/ui `--background` | - |
-| `text` | `#1b1717` | `#eeebdd` | Body text, `--foreground` | 14.86:1 |
-| `muted` | `#6b5f57` | `#a69e94` | Secondary text and borders, `--muted-foreground` | 5.17:1 / 6.72:1 |
-| `accent` | `#ce1212` | `#f05252` | Brand primary, `--primary` | 4.72:1 / 5.11:1 |
-| `accentStrong` | `#810000` | `#f76767` | Pressed state and the Allergy Card header | 9.08:1 / 6.00:1 |
+| `background` | `#eeebdd` | `#1b1717` | Page background | - |
+| `foreground` | `#1b1717` | `#eeebdd` | Body text | 14.86:1 |
+| `primary` | `#1b1717` | `#eeebdd` | Play and active fills, with `primary-foreground` text | 14.86:1 |
+| `mutedForeground` | `#6b5f57` | `#a69e94` | Secondary text and the focus `ring` | 5.61:1 / 5.17:1 on `muted` |
+| `destructive` | `#ce1212` | `#f05252` | Brand red, with `destructive-foreground` text | 5.65:1 / 5.11:1 |
 
-Primary buttons use white text in light mode (5.65:1 on `#ce1212`) and `#1b1717` ink text in dark mode (5.11:1 on `#f05252`). White on any dark-mode red fails AA. The palette's own `#ce1212` reaches only 3.15:1 on the charcoal, so dark mode uses the lighter `#f05252` instead.
+Brand-red buttons use white text in light mode (5.65:1 on `#ce1212`) and `#1b1717` ink text in dark mode (5.11:1 on `#f05252`). White on any dark-mode red fails AA. The palette's own `#ce1212` reaches only 3.15:1 on the charcoal, so dark mode uses the lighter `#f05252` instead. Deep red `#810000` has no token yet; the Allergy Card adds one when it needs it.
 
-`designTokensCss` writes camelCase keys in kebab-case, so `color.accentStrong` becomes `--st-color-accent-strong`. It declares the light values on `:root` and overrides the same properties on `.dark`, so the shadcn/ui semantic variables map to one `--st-color-*` name per role in both themes.
+`designTokensCss` writes camelCase keys in kebab-case, so `color.mutedForeground` becomes `--st-color-muted-foreground`. It declares the light values on `:root` and overrides the same properties on `.dark`, and each shadcn/ui semantic variable (`--muted-foreground`) points at its `--st-color-*` property in both themes.
 
 ## Allergy warnings never rely on red alone
 
-With a red brand, red stops meaning danger. Allergy Card warnings therefore carry their own icon and layout, and `accentStrong` marks them only together with that icon.
+With a red brand, red stops meaning danger. Allergy Card warnings therefore carry their own icon and layout, and a red token marks them only together with that icon.
 
 ## Brand red and the falling tone collide for color-blind users
 

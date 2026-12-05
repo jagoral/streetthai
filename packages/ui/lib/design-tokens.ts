@@ -37,22 +37,6 @@ export type DesignTokens = typeof designTokens;
  */
 export const designTokensCss = themeCss();
 
-/**
- * Returns the `var(...)` reference to one token's custom property.
- */
-export function tokenVar<Group extends ScalarTokenGroup>(
-  group: Group,
-  name: keyof ThemeTokens[Group] & string,
-): string {
-  return `var(${customProperty([group, name])})`;
-}
-
-type ScalarTokenGroup = {
-  [Group in TokenGroup]: ThemeTokens[Group] extends Readonly<Record<string, string>>
-    ? Group
-    : never;
-}[TokenGroup];
-
 type ThemeShape<Tree> = {
   readonly [Key in keyof Tree]: Tree[Key] extends string ? string : ThemeShape<Tree[Key]>;
 };

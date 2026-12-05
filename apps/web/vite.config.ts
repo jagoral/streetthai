@@ -1,4 +1,5 @@
 import { designTokens } from "@streetthai/ui";
+import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import { TanStackNitroPWAPlugin } from "@vite-pwa/tanstack/vite/nitro";
 import viteReact from "@vitejs/plugin-react";
@@ -41,7 +42,7 @@ export const pwaOptions = {
     start_url: "/",
     scope: "/",
     display: "standalone",
-    theme_color: designTokens.light.color.destructive,
+    theme_color: designTokens.light.color.background,
     background_color: designTokens.light.color.background,
     icons: [
       { src: "/pwa-192x192.png", sizes: "192x192", type: "image/png", purpose: "any" },
@@ -50,7 +51,7 @@ export const pwaOptions = {
     ],
   },
   generateSW: {
-    globPatterns: ["**/*.{js,css,html,png}"],
+    globPatterns: ["**/*.{js,css,html,png,woff2}"],
     // PLATFORM: @vite-pwa/tanstack@0.0.5 maps a nested a/b/index.html to precache URL `a`, so the
     // service worker never activates; map every nested index.html to its directory first.
     manifestTransforms: [
@@ -66,8 +67,10 @@ export const pwaOptions = {
 } satisfies Parameters<typeof TanStackNitroPWAPlugin<"generateSW", "classic">>[0];
 
 export default defineConfig({
+  resolve: { tsconfigPaths: true },
   ssr: { noExternal: ["@vite-pwa/tanstack"] },
   plugins: [
+    tailwindcss(),
     tanstackStart(tanstackStartOptions),
     nitro(nitroOptions),
     viteReact(),

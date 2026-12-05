@@ -1,13 +1,5 @@
 import type { PoliteParticle, StreetThaiDb } from "@streetthai/db";
-import { tokenVar } from "@streetthai/ui";
-import {
-  Suspense,
-  useCallback,
-  useOptimistic,
-  useSyncExternalStore,
-  useTransition,
-  type CSSProperties,
-} from "react";
+import { Suspense, useCallback, useOptimistic, useSyncExternalStore, useTransition } from "react";
 import { useStreetThaiDb, type DbConnection } from "../db/use-street-thai-db.ts";
 import { AppShell, BodyText } from "./app-shell.tsx";
 
@@ -42,10 +34,14 @@ function PoliteParticlePicker({ connection }: SettingsViewProps) {
   }
 
   return (
-    <fieldset aria-busy={saving} disabled={saving} style={fieldsetStyle}>
-      <legend style={legendStyle}>Polite particle</legend>
+    <fieldset
+      aria-busy={saving}
+      disabled={saving}
+      className="flex flex-col gap-2 rounded-lg border p-4"
+    >
+      <legend className="px-2">Polite particle</legend>
       {politeParticles.map((particle) => (
-        <label key={particle} style={optionStyle}>
+        <label key={particle} className="flex items-center gap-2">
           <input
             type="radio"
             name="polite-particle"
@@ -71,21 +67,3 @@ function useSavedPoliteParticle(db: StreetThaiDb): PoliteParticle | undefined {
   const read = useCallback(() => db.politeParticle(), [db]);
   return useSyncExternalStore(subscribe, read, read);
 }
-
-const fieldsetStyle: CSSProperties = {
-  borderColor: tokenVar("color", "mutedForeground"),
-  display: "flex",
-  flexDirection: "column",
-  gap: tokenVar("space", "2"),
-  padding: tokenVar("space", "4"),
-};
-
-const legendStyle: CSSProperties = {
-  paddingInline: tokenVar("space", "2"),
-};
-
-const optionStyle: CSSProperties = {
-  alignItems: "center",
-  display: "flex",
-  gap: tokenVar("space", "2"),
-};
