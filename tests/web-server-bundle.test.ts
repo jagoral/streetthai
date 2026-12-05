@@ -24,7 +24,7 @@ test("the apps/web production server output carries no RxDB or Dexie code", () =
 function readBundle(pattern: string): string {
   assert.ok(
     existsSync(outputDir),
-    "apps/web/.output is missing; run this test through turbo (pnpm check), which builds apps/web first",
+    "apps/web/.output is missing; run this test through turbo (bun run check), which builds apps/web first",
   );
   const files = globSync(pattern, { cwd: outputDir });
   assert.ok(files.length > 0, `no ${pattern} files in apps/web/.output`);

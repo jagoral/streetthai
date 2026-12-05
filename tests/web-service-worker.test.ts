@@ -36,7 +36,7 @@ function readServiceWorker(): string {
   const path = join(publicDir, "sw.js");
   assert.ok(
     existsSync(path),
-    "apps/web/.output/public/sw.js is missing; run this test through turbo (pnpm check), which builds apps/web first",
+    "apps/web/.output/public/sw.js is missing; run this test through turbo (bun run check), which builds apps/web first",
   );
   return readFileSync(path, "utf8");
 }

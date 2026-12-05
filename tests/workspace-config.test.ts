@@ -56,9 +56,12 @@ test("every workspace extends the shared config without redefining the strict op
   }
 });
 
-test("every workspace exposes the typecheck, lint and fmt:check tasks that pnpm check runs", () => {
+test("every workspace exposes the typecheck, lint and fmt:check tasks that bun run check runs", () => {
   const rootScripts = asRecord(readJson(join(repoRoot, "package.json"))["scripts"]);
-  assert.equal(rootScripts["check"], "turbo run typecheck lint fmt:check test:node test:browser");
+  assert.equal(
+    rootScripts["check"],
+    "turbo run typecheck lint fmt:check test:bun test:node test:browser",
+  );
 
   for (const dir of [repoRoot, ...listWorkspaces()]) {
     const scripts = asRecord(readJson(join(dir, "package.json"))["scripts"]);
@@ -90,16 +93,15 @@ test("apps/web is a workspace that builds through turbo and CI", () => {
   );
   assert.match(
     readFileSync(join(repoRoot, ".github/workflows/ci.yml"), "utf8"),
-    /run: pnpm check\n\s+- run: pnpm test:e2e\n/,
+    /run: bun run check\n\s+- run: bun run test:e2e\n/,
   );
 });
 
-test("the pnpm catalog pins TanStack Start, Nitro and Vite to exact versions", () => {
-  const manifest = readFileSync(join(repoRoot, "pnpm-workspace.yaml"), "utf8");
+test("the Bun catalog pins TanStack Start, Nitro and Vite to exact versions", () => {
+  const catalog = readCatalog();
   for (const name of ["@tanstack/react-start", "@tanstack/react-router", "nitro", "vite"]) {
-    const pattern = new RegExp(`^ {2}"?${name.replace("/", "\\/")}"?: (\\S+)$`, "m");
-    const version = manifest.match(pattern)?.[1];
-    assert.ok(version !== undefined, `catalog lacks ${name}`);
+    const version = catalog[name];
+    assert.ok(typeof version === "string", `catalog lacks ${name}`);
     assert.match(version, /^\d+\.\d+\.\d+(-[\w.]+)?$/, `${name} is not pinned exactly`);
   }
 
@@ -113,23 +115,40 @@ test("the pnpm catalog pins TanStack Start, Nitro and Vite to exact versions", (
   }
 });
 
-test("pnpm test:e2e runs Playwright Test", () => {
+test("bun run test:e2e runs Playwright Test", () => {
   const scripts = asRecord(readJson(join(repoRoot, "package.json"))["scripts"]);
   assert.equal(scripts["test:e2e"], "playwright test");
+  assert.equal(readCatalog()["@playwright/test"], "1.65.1");
+});
+
+test("Bun 1.4.5 is the package manager, pinned in package.json and CI", () => {
+  const manifest = readJson(join(repoRoot, "package.json"));
+  assert.equal(manifest["packageManager"], "bun@1.4.5");
+  assert.ok(existsSync(join(repoRoot, "bun.lock")), "bun.lock is missing");
+  assert.ok(!existsSync(join(repoRoot, "pnpm-lock.yaml")), "pnpm-lock.yaml is left over");
   assert.match(
-    readFileSync(join(repoRoot, "pnpm-workspace.yaml"), "utf8"),
-    /^ {2}"@playwright\/test": 1\.65\.1$/m,
+    readFileSync(join(repoRoot, ".github/workflows/ci.yml"), "utf8"),
+    /uses: oven-sh\/setup-bun@v2\n\s+with:\n\s+bun-version-file: package\.json\n/,
   );
 });
 
 function listWorkspaces(): string[] {
-  const manifest = readFileSync(join(repoRoot, "pnpm-workspace.yaml"), "utf8");
-  const globs = [...manifest.matchAll(/^ {2}- (\S+)$/gm)].map((match) => match[1] ?? "");
-  return globs
+  const packages = readWorkspaces()["packages"];
+  assert.ok(Array.isArray(packages), "package.json workspaces.packages must be an array");
+  return packages
+    .map(String)
     .flatMap((glob) => globSync(glob, { cwd: repoRoot }))
     .map((path) => join(repoRoot, path))
     .filter((dir) => existsSync(join(dir, "package.json")))
     .toSorted();
+}
+
+function readCatalog(): Record<string, unknown> {
+  return asRecord(readWorkspaces()["catalog"]);
+}
+
+function readWorkspaces(): Record<string, unknown> {
+  return asRecord(readJson(join(repoRoot, "package.json"))["workspaces"]);
 }
 
 function readJson(path: string): Record<string, unknown> {

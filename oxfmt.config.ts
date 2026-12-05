@@ -9,7 +9,7 @@ export default {
     ".product-docs/**",
     "**/*.md",
     "skills-lock.json",
-    "pnpm-lock.yaml",
+    "bun.lock",
     "**/routeTree.gen.ts",
   ],
 };

@@ -11,12 +11,14 @@ import viteConfig, {
 const webDir = new URL("../", import.meta.url);
 
 test("@vite-pwa/tanstack is pinned exactly in the catalog with its undeclared peers as devDependencies", () => {
-  const catalog = readFileSync(new URL("../../pnpm-workspace.yaml", webDir), "utf8");
+  const rootManifest: { workspaces: { catalog: Record<string, string> } } = JSON.parse(
+    readFileSync(new URL("../../package.json", webDir), "utf8"),
+  );
+  const { catalog } = rootManifest.workspaces;
   for (const name of ["@vite-pwa/tanstack", "@unplugin-pwa/core", "magicast"]) {
-    const version = catalog.match(new RegExp(`^ {2}"?${name}"?: (\\S+)$`, "m"))?.[1];
-    expect(version, `catalog pins ${name}`).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(catalog[name], `catalog pins ${name}`).toMatch(/^\d+\.\d+\.\d+$/);
   }
-  expect(catalog).toMatch(/^ {2}"@vite-pwa\/tanstack": 0\.0\.5$/m);
+  expect(catalog["@vite-pwa/tanstack"]).toBe("0.0.5");
 
   const manifest: { devDependencies: Record<string, string> } = JSON.parse(
     readFileSync(new URL("package.json", webDir), "utf8"),

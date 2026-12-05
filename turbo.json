@@ -1,6 +1,6 @@
 {
   "$schema": "https://turborepo.com/schema.json",
-  "globalDependencies": ["oxfmt.config.ts", "packages/config/*.json"],
+  "globalDependencies": ["bunfig.toml", "packages/config/*.json"],
   "tasks": {
     "//#typecheck": {},
     "//#lint": {},
@@ -17,8 +17,11 @@
     "fmt": {
       "cache": false
     },
-    "//#test:node": {
+    "//#test:bun": {
       "dependsOn": ["@streetthai/web#build"],
+      "cache": false
+    },
+    "//#test:node": {
       "cache": false
     },
     "//#test:browser": {

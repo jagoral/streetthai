@@ -6,10 +6,10 @@
     ".": "./index.ts"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit",
+    "typecheck": "bun check",
     "lint": "oxlint --deny-warnings",
-    "fmt": "oxfmt",
-    "fmt:check": "oxfmt --check"
+    "fmt": "bun fmt",
+    "fmt:check": "bun fmt --check"
   },
   "dependencies": {
     "@tanstack/db": "catalog:",
@@ -21,7 +21,6 @@
   "devDependencies": {
     "@streetthai/config": "workspace:*",
     "dexie": "catalog:",
-    "oxfmt": "catalog:",
     "oxlint": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

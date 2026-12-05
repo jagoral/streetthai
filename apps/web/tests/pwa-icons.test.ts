@@ -29,7 +29,7 @@ test("every committed PWA icon matches the deterministic render of its size", ()
     const rendered = decodePixels(renderPwaIcon(icon.size));
     assert.ok(
       decodePixels(committed).equals(rendered),
-      `${icon.file} is stale; run pnpm pwa:icons`,
+      `${icon.file} is stale; run bun run pwa:icons`,
     );
   }
 });

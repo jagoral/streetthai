@@ -79,5 +79,5 @@ The mobile app changes what the web app owes it:
 - **Undocumented PWA setup:** `apps/web` also needs `ssr.noExternal: ["@vite-pwa/tanstack"]` (without it prerender renders 0 routes), `magicast` and `@unplugin-pwa/core` as direct devDependencies, and `includeManifestIcons: false`.
 - **Double prerender declaration:** list each prerendered route in both Nitro `routeRules` (`prerender: true`) and `tanstackStart({ prerender, pages })`.
 - **Database stays client-only:** the spike's SSR bundle carried RxDB and Dexie (319 kB) into the `fra1` function and rendered the default `kráp` before the stored setting loaded. Database-backed routes use `ssr: false` and load `@streetthai/db` through a dynamic import in the client hook, so it leaves the server bundle; TOM-8 checks the server output no longer contains RxDB. Either framework would need this boundary, so it does not change C3.
-- **Pinned versions:** pin Nitro and `@vite-pwa/tanstack` exactly through the pnpm catalog and upgrade deliberately.
+- **Pinned versions:** pin Nitro and `@vite-pwa/tanstack` exactly through the `workspaces.catalog` in `package.json` and upgrade deliberately.
 - **Untested paths:** the TanStack Start deploy was a local build pushed with `vercel deploy --prebuilt`; a Vercel git build was not tried. Calling the deployed `fra1` API by absolute URL from the NitroUI app was not tested.
