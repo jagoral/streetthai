@@ -1,8 +1,17 @@
 import { designTokens, designTokensCss } from "@streetthai/ui";
 import { afterEach, beforeAll, describe, expect, test } from "vitest";
+import { cdp } from "vitest/browser";
 import globalCss from "../src/styles.css?inline";
 
 const stackedDiacritics = "ปั๊ม ญี่ปุ่น กิ๊ฟ ฟื้น";
+const soundSpellingVowels = ["a", "e", "i", "o", "u", "ʉ", "ɛ", "ɔ", "ə"];
+const toneMarks = ["̀", "́", "̂", "̌"];
+const soundSpellingSample = [
+  "abcdefghijklmnopqrstuvwxyz -",
+  ...soundSpellingVowels.map((vowel) =>
+    toneMarks.map((mark) => `${vowel}${mark}`.normalize("NFC")).join(" "),
+  ),
+].join(" ");
 const mounted: HTMLElement[] = [];
 
 beforeAll(() => {
@@ -75,19 +84,34 @@ describe("font faces", () => {
     ]);
   });
 
-  test("stacked Thai diacritics fit inside the text-thai-lg line box", async () => {
-    const element = mount("font-thai text-thai-lg");
+  test("every Sound Spelling letter and tone mark renders from self-hosted Noto Sans 500", async () => {
+    const element = mount("font-sound text-sound-lg");
+    element.id = "sound-spelling-sample";
+    element.textContent = soundSpellingSample;
+    await document.fonts.load(`500 36px "Noto Sans"`, soundSpellingSample);
+
+    const fonts = await renderedFonts(element.id);
+
+    expect(fonts).toEqual([{ familyName: "Noto Sans Medium", isCustomFont: true }]);
+  });
+
+  test.each([
+    ["text-thai-lg", designTokens.light.text.thaiLg.size],
+    ["text-thai-xl", designTokens.light.text.thaiXl.size],
+  ])("stacked Thai diacritics fit inside the %s line box", async (textClass, size) => {
+    const element = mount(`font-thai ${textClass}`);
     element.textContent = stackedDiacritics;
-    await document.fonts.load(`400 32px "Noto Sans Thai Looped"`, stackedDiacritics);
+    await document.fonts.load(`400 ${size} "Noto Sans Thai Looped"`, stackedDiacritics);
 
     const context = document.createElement("canvas").getContext("2d");
     expect(context).not.toBeNull();
     if (context === null) return;
-    context.font = `400 ${designTokens.light.text.thaiLg.size} "Noto Sans Thai Looped"`;
+    context.font = `400 ${size} "Noto Sans Thai Looped"`;
     const ink = context.measureText(stackedDiacritics);
     const lineHeight = Number.parseFloat(getComputedStyle(element).lineHeight);
     const halfLeading = (lineHeight - (ink.fontBoundingBoxAscent + ink.fontBoundingBoxDescent)) / 2;
 
+    expect(getComputedStyle(element).fontSize).toBe(size);
     expect(fontStack(getComputedStyle(element).fontFamily)).toBe(
       fontStack(designTokens.light.font.thai),
     );
@@ -99,6 +123,46 @@ describe("font faces", () => {
     );
   });
 });
+
+async function renderedFonts(
+  elementId: string,
+): Promise<Array<{ familyName: string; isCustomFont: boolean }>> {
+  const session = cdp();
+  await session.send("DOM.enable");
+  await session.send("CSS.enable");
+  const { root } = await session.send("DOM.getDocument", { depth: -1, pierce: true });
+  const node = findNodeById(root, elementId);
+  expect(node).toBeDefined();
+  if (node === undefined) return [];
+  const { fonts } = await session.send("CSS.getPlatformFontsForNode", { nodeId: node.nodeId });
+  return fonts.map(({ familyName, isCustomFont }) => ({ familyName, isCustomFont }));
+}
+
+interface DomNode {
+  nodeId: number;
+  attributes?: string[];
+  children?: DomNode[];
+  contentDocument?: DomNode;
+}
+
+function findNodeById(node: DomNode, elementId: string): DomNode | undefined {
+  const attributes = node.attributes ?? [];
+  if (
+    attributes.some(
+      (value, index) => index % 2 === 0 && value === "id" && attributes[index + 1] === elementId,
+    )
+  ) {
+    return node;
+  }
+  for (const child of [
+    ...(node.children ?? []),
+    ...(node.contentDocument ? [node.contentDocument] : []),
+  ]) {
+    const found = findNodeById(child, elementId);
+    if (found !== undefined) return found;
+  }
+  return undefined;
+}
 
 function mount(className: string): HTMLElement {
   const element = document.createElement("div");
