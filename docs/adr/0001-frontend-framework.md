@@ -43,8 +43,22 @@ Revisit this decision if any of these happen:
 - TanStack Start or its PWA path hits a Hard Gate blocker in `apps/web`.
 - `@vite-pwa/tanstack` stays unfixed and plain `vite-plugin-pwa` cannot replace it.
 - A Nitro v3 release breaks the Vercel `fra1` preset or streaming.
-- The Capacitor shell cannot call the `fra1` API by absolute URL, or Capacitor leaves the roadmap (removing C6, TanStack Start's one rubric win).
 - Next.js gains working offline client navigation, for example by precaching RSC payloads.
+
+A fifth trigger, Capacitor leaving the roadmap, has fired. The next section records that review.
+
+## Capacitor left the roadmap, and TanStack Start stays
+
+The Phase 2 mobile app is now a native app built with [NitroUI](https://nitro-ui.com) (Margelo and Callstack), not a Capacitor shell around the `apps/web` static bundle. NitroUI renders React components to native views, so no web build ships inside the mobile app and criterion C6 no longer applies.
+
+Dropping C6 moves the rubric to Next.js 33 and TanStack Start 31 out of 42. That gap is one step on one weight-2 criterion, which is inside the near-tie range described above, so the rubric still does not decide. The two reasons that did decide still hold, because both concern the web app alone. Offline navigation without full reloads matters at the street stall whether or not a native app exists. The TanStack DB fit is unchanged. Moving `apps/web` to Next.js now would also mean rebuilding the shipped TOM-8 shell for a two-point rubric difference. TanStack Start therefore stays for `apps/web`.
+
+The mobile app changes what the web app owes it:
+
+- **No static bundle requirement.** `NITRO_PRESET=static` and the SPA shell are no longer needed for mobile. Keep them only where the PWA uses them.
+- **Shared code lives in framework-free packages.** The NitroUI app cannot import React DOM components or TanStack Router routes. Domain logic such as `ts-fsrs` scheduling, Sound Spelling and tone rules, and allergy card assembly belongs in workspace packages that import neither, so `apps/web` and a future `apps/mobile` both use them.
+- **Storage differs per platform.** `@streetthai/db` uses `getRxStorageDexie()`, which needs IndexedDB. The native app needs a different RxDB storage behind the same collections and Supabase replication.
+- **The API is called by absolute URL.** The native app calls the deployed `fra1` routes directly. Browser CORS rules do not apply to a native HTTP client, so the CORS question the Capacitor plan raised goes away.
 
 ## Consequences
 
@@ -66,4 +80,4 @@ Revisit this decision if any of these happen:
 - **Double prerender declaration:** list each prerendered route in both Nitro `routeRules` (`prerender: true`) and `tanstackStart({ prerender, pages })`.
 - **Database stays client-only:** the spike's SSR bundle carried RxDB and Dexie (319 kB) into the `fra1` function and rendered the default `kráp` before the stored setting loaded. Database-backed routes use `ssr: false` and load `@streetthai/db` through a dynamic import in the client hook, so it leaves the server bundle; TOM-8 checks the server output no longer contains RxDB. Either framework would need this boundary, so it does not change C3.
 - **Pinned versions:** pin Nitro and `@vite-pwa/tanstack` exactly through the pnpm catalog and upgrade deliberately.
-- **Untested paths:** the TanStack Start deploy was a local build pushed with `vercel deploy --prebuilt`; a Vercel git build was not tried. A Capacitor shell must call the deployed `fra1` API by absolute URL with CORS, which the spike did not test.
+- **Untested paths:** the TanStack Start deploy was a local build pushed with `vercel deploy --prebuilt`; a Vercel git build was not tried. Calling the deployed `fra1` API by absolute URL from the NitroUI app was not tested.
