@@ -2,6 +2,8 @@
 
 StreetThai's HTTP API is an Elysia 2 app built by `createApi(adapters)` in `packages/api` and served from one TanStack Start catch-all route in `apps/web` under `/api/v1`, in Vercel `fra1`. It runs on the Bun runtime once [TOM-35](https://linear.app/tomasz-goral/issue/TOM-35) moves `apps/web` to Bun ([ADR-0003](0003-bun-toolchain.md)), and on Node 24 until then. The PWA and the Phase 2 NitroUI app call the same routes, and Eden Treaty gives both a typed client from the exported `type App`. The [TOM-29](https://linear.app/tomasz-goral/issue/TOM-29) spike tested this in [TOM-30](https://linear.app/tomasz-goral/issue/TOM-30) to [TOM-33](https://linear.app/tomasz-goral/issue/TOM-33). The handoff comments on those issues hold the raw evidence; no spike code was merged.
 
+The stack follows the project's technology values: modern technology, an extremely fast repo and app, and an API built with mature, opinionated practices and excellent developer experience. Elysia (end-to-end types through Eden, validation and OpenAPI built in), Bun and NitroUI were picked for those values. Where the spike found a cost, such as the RC status or the N3 cold start, the decision accepts it and re-measures rather than dropping back to an older stack.
+
 ## Every Hard Gate passed, so the fallback did not run
 
 The spike had four Hard Gates, G1-G4: rule R2 says any failure rules out the Elysia-on-Bun plan. Rule R3 is the fallback: if G1 or G2 failed, rerun on Node; if G3 or G4 failed, compare against Hono with `@hono/zod-openapi`. No gate failed, so R3 was not applied. The five Non-Gates, N1-N5, are quality criteria scored 0 to 3 that cannot rule the plan out.

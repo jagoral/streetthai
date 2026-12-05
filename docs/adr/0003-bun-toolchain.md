@@ -1,7 +1,5 @@
 # Bun 1.4.5 runs the repo toolchain, and runs the app once the PWA plugin is replaced
 
-**Status:** accepted, amended 2026-12-05 by [ADR-0005](0005-elysia-api-layer.md) and the [TOM-29](https://linear.app/tomasz-goral/issue/TOM-29) spike. The original decision kept the app on Node; the amendment moves the app to Bun once [TOM-35](https://linear.app/tomasz-goral/issue/TOM-35) lands.
-
 Bun 1.4.5 is the package manager, type checker, formatter, script runner and default test runner. It replaces pnpm, `tsc --noEmit`, the oxfmt binary and most of the Vitest `node` project. Bun will also build and run `apps/web` once [TOM-35](https://linear.app/tomasz-goral/issue/TOM-35) replaces `@vite-pwa/tanstack` with `vite-plugin-pwa` and pins `bunVersion` in `vercel.json`: Vite and Nitro in dev and build, and the Vercel `fra1` function from [ADR-0001](0001-frontend-framework.md). Until then Vite, Nitro and the Vercel function run on Node 24, for the reason in [The PWA plugin, not Vite, kept the app on Node](#the-pwa-plugin-not-vite-kept-the-app-on-node). Node 24 also runs Vitest, Playwright and OXLint. Bun is pinned exactly through `packageManager` in `package.json`, which `oven-sh/setup-bun` reads in CI.
 
 ## Bun replaces a tool only where it measured equal or faster
