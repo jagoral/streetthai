@@ -183,7 +183,7 @@ function themeCss(): string {
 function semanticDeclarations(): readonly CssDeclaration[] {
   const colorNames = Object.keys(designTokens.light.color).filter(isColorName);
   return [
-    ...colorNames.map((name) => semantic(toKebabCase(name), ["color", name])),
+    ...colorNames.map((name) => semantic(toCssIdentifier(name), ["color", name])),
     semantic("radius", ["radius", "base"]),
     ...tones.flatMap((tone) => [
       semantic(`tone-${tone}`, ["tone", tone, "bg"]),
@@ -214,12 +214,12 @@ function cssBody(entries: readonly CssDeclaration[]): string {
 }
 
 function customProperty(path: readonly string[]): string {
-  return `--st-${path.map(toKebabCase).join("-")}`;
+  return `--st-${path.map(toCssIdentifier).join("-")}`;
 }
 
-function toKebabCase(key: string): string {
+function toCssIdentifier(key: string): string {
   return key
     .replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)
     .replace(/([a-z])(\d)/g, "$1-$2")
-    .replace(".", "_");
+    .replaceAll(".", "_");
 }
