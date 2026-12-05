@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@base-ui/react": "catalog:",
+    "@streetthai/api": "workspace:*",
     "@streetthai/db": "workspace:*",
     "@streetthai/ui": "workspace:*",
     "@tanstack/react-router": "catalog:",
@@ -21,10 +22,12 @@
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",
     "dexie": "catalog:",
+    "elysia": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "rxdb": "catalog:",
-    "tailwind-merge": "catalog:"
+    "tailwind-merge": "catalog:",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@fontsource/geist": "catalog:",
