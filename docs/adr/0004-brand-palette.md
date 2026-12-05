@@ -1,6 +1,6 @@
 # Chili & Charcoal is the brand palette
 
-StreetThai's brand colors come from the Color Hunt palette [Chili & Charcoal](https://colorhunt.co/palette/eeebddce12128100001b1717): cream `#eeebdd`, chili red `#ce1212`, deep red `#810000` and charcoal ink `#1b1717`. The values live in `designTokens.color` and `designTokens.colorDark` in [`packages/ui/lib/design-tokens.ts`](../../packages/ui/lib/design-tokens.ts), so the PWA, its manifest `theme_color`, and the NitroUI app ([ADR-0002](0002-ui-stack.md)) all read the same hex values. This was the owner's call. Three reviews (brand, accessibility, Thai market) screened the 240 most popular Color Hunt palettes before the owner decided.
+StreetThai's brand colors come from the Color Hunt palette [Chili & Charcoal](https://colorhunt.co/palette/eeebddce12128100001b1717): cream `#eeebdd`, chili red `#ce1212`, deep red `#810000` and charcoal ink `#1b1717`. The values live in `designTokens.light.color` and `designTokens.dark.color` in [`packages/ui/lib/design-tokens.ts`](../../packages/ui/lib/design-tokens.ts), so the PWA, its manifest `theme_color`, and the NitroUI app ([ADR-0002](0002-ui-stack.md)) all read the same hex values. This was the owner's call. Three reviews (brand, accessibility, Thai market) screened the 240 most popular Color Hunt palettes before the owner decided.
 
 ## Red is the only brand hue the tone pills leave free
 
@@ -20,7 +20,7 @@ The runner-up was a cyan-on-charcoal palette (`08d9d6252a34ff2e63eaeaea`). It sc
 
 Primary buttons use white text in light mode (5.65:1 on `#ce1212`) and `#1b1717` ink text in dark mode (5.11:1 on `#f05252`). White on any dark-mode red fails AA. The palette's own `#ce1212` reaches only 3.15:1 on the charcoal, so dark mode uses the lighter `#f05252` instead.
 
-`designTokensCss` writes camelCase keys in kebab-case, so `colorDark.accentStrong` becomes `--st-color-dark-accent-strong`. The shadcn/ui `.dark` class maps its semantic variables to the `--st-color-dark-*` properties.
+`designTokensCss` writes camelCase keys in kebab-case, so `color.accentStrong` becomes `--st-color-accent-strong`. It declares the light values on `:root` and overrides the same properties on `.dark`, so the shadcn/ui semantic variables map to one `--st-color-*` name per role in both themes.
 
 ## Allergy warnings never rely on red alone
 
