@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build",
+    "build": "bun --bun vite build",
     "preview": "vite preview",
     "pwa:icons": "bun scripts/generate-pwa-icons.ts",
     "typecheck": "bun check",
@@ -34,10 +34,7 @@
     "@tailwindcss/vite": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "@unplugin-pwa/core": "catalog:",
-    "@vite-pwa/tanstack": "catalog:",
     "@vitejs/plugin-react": "catalog:",
-    "magicast": "catalog:",
     "nitro": "catalog:",
     "oxlint": "catalog:",
     "shadcn": "catalog:",
@@ -45,6 +42,8 @@
     "tw-animate-css": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
-    "vitest": "catalog:"
+    "vite-plugin-pwa": "catalog:",
+    "vitest": "catalog:",
+    "workbox-window": "catalog:"
   }
 }

@@ -4,7 +4,7 @@
     "lib": ["es2024", "dom", "dom.iterable"],
     "jsx": "react-jsx",
     "paths": { "@/*": ["./src/*"] },
-    "types": ["vite/client", "@unplugin-pwa/core/vanillajs", "@vitest/browser-playwright"]
+    "types": ["vite/client", "vite-plugin-pwa/vanillajs", "@vitest/browser-playwright"]
   },
   "include": [
     "src/**/*.ts",

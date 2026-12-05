@@ -10,37 +10,38 @@ import viteConfig, {
 
 const webDir = new URL("../", import.meta.url);
 
-test("@vite-pwa/tanstack is pinned exactly in the catalog with its undeclared peers as devDependencies", () => {
+test("vite-plugin-pwa and workbox-window are pinned exactly in the catalog as web dependencies", () => {
   const rootManifest: { workspaces: { catalog: Record<string, string> } } = JSON.parse(
     readFileSync(new URL("../../package.json", webDir), "utf8"),
   );
   const { catalog } = rootManifest.workspaces;
-  for (const name of ["@vite-pwa/tanstack", "@unplugin-pwa/core", "magicast"]) {
-    expect(catalog[name], `catalog pins ${name}`).toMatch(/^\d+\.\d+\.\d+$/);
-  }
-  expect(catalog["@vite-pwa/tanstack"]).toBe("0.0.5");
+  expect(catalog).toMatchObject({ "vite-plugin-pwa": "2.0.0", "workbox-window": "7.4.1" });
+  expect(catalog).not.toHaveProperty("@vite-pwa/tanstack");
 
   const manifest: { devDependencies: Record<string, string> } = JSON.parse(
     readFileSync(new URL("package.json", webDir), "utf8"),
   );
   expect(manifest.devDependencies).toMatchObject({
-    "@vite-pwa/tanstack": "catalog:",
-    "@unplugin-pwa/core": "catalog:",
-    magicast: "catalog:",
+    "vite-plugin-pwa": "catalog:",
+    "workbox-window": "catalog:",
   });
 });
 
-test("the PWA plugin bundles into SSR and generates a Workbox service worker without manifest icons", () => {
-  expect(viteConfig.ssr?.noExternal).toEqual(["@vite-pwa/tanstack"]);
+test("the PWA plugin generates a claiming Workbox service worker without manifest icons", () => {
+  const names = (viteConfig.plugins ?? [])
+    .flat()
+    .map((plugin) => (plugin && "name" in plugin ? plugin.name : undefined));
+  expect(names).toContain("vite-plugin-pwa");
   expect(pwaOptions).toMatchObject({
     strategies: "generateSW",
     registerType: "autoUpdate",
     includeManifestIcons: false,
+    workbox: { clientsClaim: true, skipWaiting: true, navigateFallback: null },
   });
 });
 
-test("the nested index.html workaround maps a/b/index.html to a/b under a PLATFORM comment", async () => {
-  const [transform] = pwaOptions.generateSW.manifestTransforms;
+test("the nested index.html workaround keys index.html by route (/ and a/b) under a PLATFORM comment", async () => {
+  const [transform] = pwaOptions.workbox.manifestTransforms;
   assert.ok(transform, "a manifest transform is configured");
   const entries = ["index.html", "settings/index.html", "a/b/index.html", "assets/x.js"].map(
     (url) => ({ url, revision: null, size: 0 }),
@@ -48,14 +49,9 @@ test("the nested index.html workaround maps a/b/index.html to a/b under a PLATFO
 
   const result = await transform(entries);
 
-  expect(result.manifest.map(({ url }) => url)).toEqual([
-    "index.html",
-    "settings",
-    "a/b",
-    "assets/x.js",
-  ]);
+  expect(result.manifest.map(({ url }) => url)).toEqual(["/", "settings", "a/b", "assets/x.js"]);
   expect(readFileSync(new URL("vite.config.ts", webDir), "utf8")).toMatch(
-    /\/\/ PLATFORM: @vite-pwa\/tanstack@0\.0\.5 .*\n.*\n\s+manifestTransforms:/,
+    /\/\/ PLATFORM: workbox-build@7\.4\.1 .*\n.*\n\s+manifestTransforms:/,
   );
 });
 
