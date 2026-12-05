@@ -22,7 +22,7 @@ Cold pages lead with big Play buttons and plain English (Sound Spelling slightly
 │  [ 🍎 Continue with Apple ]    [ G Continue with Google ] │
 │  StreetThai • Free pocket tools • $19.99 90-day pass      │
 │  (one-time, no auto-renew • unlocks full Muay Thai pack   │
-│   + hands-free gym commute loop • runs in Safari)         │
+│   + hands-free gym commute loop • runs in your browser)   │
 └───────────────────────────────────────────────────────────┘
 
 ┌──────────────────── /prices (Cold Link) ──────────────────┐
@@ -60,9 +60,12 @@ Every Home label says what happens when you tap it, in words a first-time learne
 │  │  [ Listen hands-free ]                               │ │
 │  │     Plays your phrases with pauses to repeat them.   │ │
 │  └──────────────────────────────────────────────────────┘ │
-│  [ Order street food ]         [ Hear Thai prices ]       │
-│  [ Paste Thai you heard          (Save phrase) ]          │
-│  Bottom Tabs:  Home  •  Packs  •  Food  •  Settings       │
+│  [ Order street food ]         [ Practise prices ]        │
+│                                 Hear a vendor say a price,│
+│                                 pick the amount           │
+│  [ + Add a phrase ]                                       │
+│      Type it in English, or paste Thai from a chat        │
+│  Bottom Tabs:  Home  •  Phrases  •  Food  •  Settings     │
 └───────────────────────────────────────────────────────────┘
 
 ┌──────────── Home (Capture mode, from Day 45) ─────────────┐
@@ -78,8 +81,8 @@ Every Home label says what happens when you tap it, in words a first-time learne
 │    "What did your Kru say today, or one thing you wished  │
 │     you could say?"                                       │
 │    [ + Type English or paste Thai ]                       │
-│  [ Order street food ]         [ Pack 4: Condo & Gym ]    │
-│  Bottom Tabs:  Home  •  Packs  •  Food  •  Settings       │
+│  [ Order street food ]         [ Pack 4: Condo & Grab ]   │
+│  Bottom Tabs:  Home  •  Phrases  •  Food  •  Settings     │
 └───────────────────────────────────────────────────────────┘
 ```
 
@@ -170,7 +173,7 @@ Active 2-AFC / 3-AFC forced-choice quizzes across both M & F studio voices (high
 ## 3. Free-Forever Allergy & Dietary Street Food Builder, Prices & Quick-Copy `[MVP v1.0]`
 
 ### A. 3-Step Street Food Order Builder (Zero Credits)
-- **Instant First-Visit Offline Backup:** 1-tap **`Save Card PNG`** right on the first visit + 2-frame visual Safari `Share ↑ → Add to Home Screen` guide + `"Offline ready ✓ / Re-download"` badge.
+- **Instant First-Visit Offline Backup:** 1-tap **`Save Card PNG`** right on the first visit + browser-aware install guide (iPhone Safari, Chrome or Edge: `Share ↑ → Add to Home Screen`; Android: one `Install app` button; in-app browsers from LINE, WhatsApp, Instagram or Facebook: `Open in your browser` first; `Save to Photos` works everywhere) + `"Offline ready ✓ / Re-download"` badge.
 - **Step 1 — Top-100 Dishes (Fuzzy Search):** Indexed on 3+ romanization variants (`kaprao`/`krapow`/`gaprao`) + English keywords (`pàt gà-prao`, `kâao sɔɔi` [Mid `sɔɔi`], `sôm-dtam`, `dtôm-yam`, `pàt tai`, `kâao kài jiao`, iced tea/latte, boat noodles, etc.).
 - **Step 2 — 10 Proteins & Dietary Options:** `mǔu sàp` (minced pork), `mǔu grɔ̀ɔp` (crispy pork), `gài` (chicken), `nʉ́a` (beef), `gûng` (shrimp), `tá-lee` (seafood), **`bplaa` (`ปลา` — fish)**, `dtâo-hûu` (tofu), **`mang-sà-wí-rát` (`มังสวิรัติ` — vegetarian, with explicit warning that stalls routinely add fish sauce, oyster sauce, shrimp paste [`gà-bpì` กะปิ] & dried shrimp [`gûng hɛ̂ɛng` กุ้งแห้ง] + 1-tap exclusion toggles)**, and **`jee` (`เจ` — strict Thai vegan: no meat, dairy, eggs, garlic, or onion)**.
 - **Step 3 — 24 Modifiers & Dedicated Allergy Cards (Every One With Studio Audio; All 12 Safety Slots 100% Double-Rated):**
