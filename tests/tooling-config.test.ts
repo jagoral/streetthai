@@ -97,6 +97,15 @@ test("Playwright e2e builds and serves apps/web in production mode", () => {
   });
 });
 
+test("OXLint bans Radix imports because shadcn/ui runs on Base UI (ADR-0002)", () => {
+  expect(oxlintrc.rules).toMatchObject({
+    "eslint/no-restricted-imports": [
+      "error",
+      { patterns: [expect.objectContaining({ group: ["@radix-ui/*", "radix-ui"] })] },
+    ],
+  });
+});
+
 test("OXLint bans focused, skipped and deferred Playwright specs", () => {
   const restricted = oxlintrc.overrides
     .filter((override) => override.files.includes("e2e/**"))

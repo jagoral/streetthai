@@ -15,6 +15,17 @@
     "unicorn/custom-error-definition": "error",
     "unicorn/throw-new-error": "error",
     "streetthai/no-bare-error": "error",
+    "eslint/no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["@radix-ui/*", "radix-ui"],
+            "message": "shadcn/ui runs on Base UI (ADR-0002); use @base-ui/react."
+          }
+        ]
+      }
+    ],
     "vitest/no-focused-tests": "error",
     "vitest/no-disabled-tests": "error",
     "vitest/warn-todo": "error",
