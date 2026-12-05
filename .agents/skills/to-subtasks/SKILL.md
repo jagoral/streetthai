@@ -31,9 +31,11 @@ Design each sub-issue using [references/subtask-template.md](references/subtask-
   - Place `Gated by: Q<n>` sub-issues and their dependents in a later `[PR n]` group so earlier PRs are not stalled.
   - When adding sub-issues to a parent with existing sub-issues or `PR <k>: ` / `Branch PR <k>: ` comments, number new groups after the highest existing `k` (add to an unshipped group only after the user confirms). If the parent's final PR has already shipped, suggest `/to-linear-task` instead.
 
-## 3. Confirm with the user
+## 3. Lean PM gate and confirm with the user
 
-Present the proposed breakdown as a numbered list showing for each new sub-issue:
+Run the [lean PM gate](../to-linear-task/references/lean-pm-gate.md) on the proposed sub-issues and new `## Fog` items before showing them. Apply the verdicts: merge thin slices, shrink slices to the smallest end-to-end path, and park anything not needed for the parent's goal in `## Fog`.
+
+Present the PM table, then the gated breakdown as a numbered list showing for each new sub-issue:
 - **Title** (including `[PR n]` prefix if multi-PR or post-PR)
 - **Blocked by** (earlier sub-issues) and **Gated by** (`Q<n>`, if any)
 - **Delivers** (end-to-end behavior + parent rule IDs `R<n>`)

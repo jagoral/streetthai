@@ -23,9 +23,13 @@ Use [references/task-template.md](references/task-template.md). Follow these rul
 - **Kill-conditions check:** if the task touches any row of `AGENTS.md`'s Kill-conditions table, include its verification check (`pnpm verify:<area>` or `formal-verify` task) in `## Testing & Verification`.
 - **Single source:** state each fact once; cross-reference by `R<n>` or `Q<n>` instead of repeating it.
 
-## 3. Confirm and publish
+## 3. Lean PM gate
 
-1. Show the user the drafted title, metadata (label, priority, state: `Todo` if any part is actionable, `Backlog` only if every rule is blocked on open `Q<n>`), and Markdown body.
+Run the [lean PM gate](references/lean-pm-gate.md) on the draft. The candidates are the issue itself plus each rule `R1..Rn`. Apply the verdicts: shrink or drop rules, move parked rules to `## Out of Scope` or the parent's `## Fog`, and merge into an existing issue instead of filing a new one when the PM says MERGE.
+
+## 4. Confirm and publish
+
+1. Show the user the PM table next to the drafted title, metadata (label, priority, state: `Todo` if any part is actionable, `Backlog` only if every rule is blocked on open `Q<n>`), and Markdown body.
 2. Once the user confirms, create the issue with Linear MCP `save_issue`:
    - `title`: issue title
    - `description`: Markdown body
