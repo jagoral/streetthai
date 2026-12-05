@@ -17,12 +17,12 @@ export const pwaIcons = [
 ] as const satisfies readonly PwaIcon[];
 
 /**
- * Renders the placeholder app icon as an opaque RGB PNG: a surface-colored ring on the accent
- * color, kept inside the maskable safe zone so every platform mask shows all of it.
+ * Renders the placeholder app icon as an opaque RGB PNG: a background-colored ring on the brand red
+ * (destructive), kept inside the maskable safe zone so every platform mask shows all of it.
  */
 export function renderPwaIcon(size: number): Buffer {
-  const background = hexToRgb(designTokens.light.color.accent);
-  const foreground = hexToRgb(designTokens.light.color.surface);
+  const background = hexToRgb(designTokens.light.color.destructive);
+  const foreground = hexToRgb(designTokens.light.color.background);
   const center = (size - 1) / 2;
   const outer = size * 0.3;
   const inner = size * 0.18;

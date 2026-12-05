@@ -43,10 +43,13 @@ Load `formal-verify` whenever creating or modifying code behind any row below:
 ```text
 apps/
   web/                # TanStack Start PWA (`@streetthai/web`)
+    components.json   # shadcn/ui CLI config (Base UI style, aliases)
     src/
       router.tsx      # Router factory (composition root)
       routes/         # TanStack Start file routes
       components/     # Shared UI components
+        ui/           # [backlog: apps/web/src/components/ui/] shadcn/ui components, owned source (ADR-0002)
+      lib/utils.ts    # `cn` helper (clsx + tailwind-merge)
 packages/
   config/             # Shared tsconfig, OXLint, and OXfmt config (`@streetthai/config`)
   ui/                 # Design tokens shared by apps/web and the NitroUI mobile app; no components (`@streetthai/ui`)
@@ -80,7 +83,7 @@ tools/oxlint/         # Custom repo-local lint plugins
 - **Zero explanatory comments (`[enforced-by: tools/oxlint/rules/no-explanatory-comments.ts]`):** exempt generated files (`routeTree.gen.ts`); ban lint and TS suppressions (`oxlint-disable`, `@ts-ignore`, `@ts-expect-error`, `@ts-nocheck`); keep only legal headers, public-API doc comments, `// PLATFORM: <link or dep@version>`, `// SAFETY:`, and `// SHORTCUT: <ceiling>; <upgrade trigger>` (`PLATFORM`, `SAFETY`, and `SHORTCUT`: max 2 lines each; replace `TODO`/`FIXME` with `SHORTCUT:` or delete).
 - **Public API first (`[enforced-by: tools/oxlint/rules/member-order.ts]`):** exports before non-exported declarations (except non-exported `const`, `let`, or `class` declarations an exported initializer reads at module load); class members public, protected, private.
 - **E2E flow budget (`[enforced-by: tools/oxlint/rules/e2e-flow-budget.ts]`):** name each spec `e2e/<flow>.spec.ts` with `<flow>` from the rule's allowlist (`internal-docs/product-vision/07-*` sections 1-4 plus chapter 05 F3 Capture from `.product-docs/`) and max 1 `page.goto` per spec.
-- **`AGENTS.md` freshness (`[enforced-by: tests/agents-md.test.ts]`):** fail if any `[backlog: <target>]` or `[enforced-by: <target>]` target already exists while its tag remains, if any untagged path/glob, `bun run <script>`, or skill referenced here is missing, or if any `disable-model-invocation: true` skill in `.agents/skills/` is unlisted.
+- **`AGENTS.md` freshness (`[backlog: tests/agents-md.test.ts]`):** fail if any `[backlog: <target>]` or `[enforced-by: <target>]` target already exists while its tag remains, if any untagged path/glob, `bun run <script>`, or skill referenced here is missing, or if any `disable-model-invocation: true` skill in `.agents/skills/` is unlisted.
 
 ## Unautomatable rules
 

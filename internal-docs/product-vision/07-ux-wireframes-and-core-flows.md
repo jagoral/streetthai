@@ -22,7 +22,7 @@ Cold pages lead with big Play buttons and plain English (Sound Spelling slightly
 │  [ 🍎 Continue with Apple ]    [ G Continue with Google ] │
 │  StreetThai • Free pocket tools • $19.99 90-day pass      │
 │  (one-time, no auto-renew • unlocks full Muay Thai pack   │
-│   + hands-free gym commute loop • runs in Safari)         │
+│   + hands-free gym commute loop • runs in your browser)   │
 └───────────────────────────────────────────────────────────┘
 
 ┌──────────────────── /prices (Cold Link) ──────────────────┐
@@ -48,58 +48,96 @@ Cold pages lead with big Play buttons and plain English (Sound Spelling slightly
 └───────────────────────────────────────────────────────────┘
 ```
 
-### B. Clean Daily Home Screen (Day 14 vs. Day 70 — Strictly 3 Daily Actions)
+### B. Clean Daily Home Screen (Pack Mode vs. Capture Mode, Strictly 3 Daily Actions)
+Every Home label says what happens when you tap it, in words a first-time learner understands. Internal names (drill, loop, FSRS, Day N) never reach the screen. Home never claims to know where the learner is. Days left on the 90-day pass appear in Settings, not on Home. There is no Panic button.
 ```text
-┌────────────────── Home (Day 14 — Pack Mode) ──────────────┐
-│  StreetThai          [ Offline Ready ✓ ]    [ 🆘 Panic ]  │
+┌───────────── Home (Pack mode, first 45 days) ─────────────┐
+│  StreetThai                           [ ✓ Works offline ] │
+│  Good evening                                             │
 │  ┌──────────────────────────────────────────────────────┐ │
-│  │  🎯 TODAY'S 2-MIN DRILL   (11 due • Packs 1–3)       │ │
-│  │  [ ▶ Start Active Drill ]   [ 🎧 Gym Commute Loop ]  │ │
+│  │  Review · 11 phrases ready · About 2 minutes         │ │
+│  │  [ ▶ Start review ]                                  │ │
+│  │  [ Listen hands-free ]                               │ │
+│  │     Plays your phrases with pauses to repeat them.   │ │
 │  └──────────────────────────────────────────────────────┘ │
-│  [ 🍜 Street Food Builder ]   [ 💰 Baht Prices (Street) ] │
-│  [ 📋 Copy & Paste Phrase → Save to Memory ]              │
-│  Bottom Tabs:  Home  •  Packs (1–5)  •  Food  •  Settings │
+│  [ Order street food ]         [ Practise prices ]        │
+│                                 Hear a vendor say a price,│
+│                                 pick the amount           │
+│  [ + Add a phrase ]                                       │
+│      Type it in English, or paste Thai from a chat        │
+│  Bottom Tabs:  Home  •  Phrases  •  Food  •  Settings     │
 └───────────────────────────────────────────────────────────┘
 
-┌────────────────── Home (Day 70 — Capture Mode) ───────────┐
-│  StreetThai          [ Offline Ready ✓ ]    [ 🆘 Panic ]  │
+┌──────────── Home (Capture mode, from Day 45) ─────────────┐
+│  StreetThai                           [ ✓ Works offline ] │
+│  Good evening                                             │
 │  ┌──────────────────────────────────────────────────────┐ │
-│  │  🎯 TODAY'S 2-MIN DRILL   (9 due • 42 Personal Cards)│ │
-│  │  [ ▶ Start Active Drill ]   [ 🎧 Gym Commute Loop ]  │ │
+│  │  Review · 9 phrases ready · About 2 minutes          │ │
+│  │  [ ▶ Start review ]                                  │ │
+│  │  [ Listen hands-free ]                               │ │
+│  │     Plays your phrases with pauses to repeat them.   │ │
 │  └──────────────────────────────────────────────────────┘ │
-│  💡 WEEKLY CAPTURE (3 / 5 done): "What did your Kru say   │
-│     today, or one thing you wished you could say?"        │
-│     [ + Type English or Paste Thai → Add Card ]           │
-│  [ 🍜 Street Food Builder ]   [ 🏠 Pack 4 / 5 Condo/Gym ] │
-│  Bottom Tabs:  Home  •  Packs (1–5)  •  Food  •  Settings │
+│  This week: 3 of 5 phrases saved                          │
+│    "What did your Kru say today, or one thing you wished  │
+│     you could say?"                                       │
+│    [ + Type English or paste Thai ]                       │
+│  [ Order street food ]         [ Pack 4: Condo & Grab ]   │
+│  Bottom Tabs:  Home  •  Phrases  •  Food  •  Settings     │
 └───────────────────────────────────────────────────────────┘
 ```
 
-### C. Compact 550px Phrase Card (Per-Syllable Pills; Pitch Compare Inside Word-by-Word)
+### C. Phrase Card (One Phrase in Focus; Everything Else One Tap Away)
+The Phrase Card fills the screen (`100dvh`) and shows only what a learner needs at the stall: the meaning, the Sound Spelling tone pills, the Tip, a one-line preview of the likely **Reply Variant**, and one player dock. Every other control opens on request, so the eye lands on the tone pills and the thumb lands on Play. Content is vertically balanced between the top bar and the dock. The screen has a minimum height, never a fixed one, so it grows at 200% text size.
+
 ```text
 ┌──────────────────────────────────────────────────────────┐
-│  ← Restaurants     [Audited: Kru Name ✓]     [🔖 Saved]  │
-├──────────────────────────────────────────────────────────┤
-│  "Let's just pay it all together"                        │
-│  ( ▶ 1.0x )   ( 🐢 0.75x )   ( 🎙 Hold: A/B Compare )    │
+│  ← Restaurants                              [🔖]  [ ⋯ ]  │
+│                                                          │
+│  Let's just pay it all together                          │
+│  [ jàai ╲_ ]   [ ruam ━ ]   [ gan ━ ]                    │
+│    (blue)        (gray)       (gray)                     │
+│  [ ləəi ━ ]    [ ná ‾╱ ]    [ kráp ‾╱ ]                  │
+│    (gray)        (purple)     (purple)                   │
 │  Tip: Drop low on "jàai"; end "kráp" sharply (no puff)   │
+│  [ 👁 Say it first ]   [ Word-by-Word 6 ]                │
 │                                                          │
-│  [jàai]   [ruam]   [gan]   [ləəi]   [ná]    [kráp]       │
-│  (blue)   (gray)  (gray)   (gray)  (purple)(purple)      │
-│  จ่ายรวมกันเลยนะครับ              [ 📱 Show to Local ]    │
-│                                                          │
-│  🗣️ LIKELY REPLY (1 of 2 • Tap +1 more)  [Voice: Male ▾]  │
-│  "งั้นสแกนหรือเงินสดครับ?" ▶                              │
-│  [ngán] [sà]-[gɛɛn] [rʉ̌ʉ] [ngən]-[sòt] [kráp]            │
-│   → "QR scan or cash?"   [Your reply: sà-gɛɛn kráp]      │
-│                                                          │
-│  ▸ Word-by-Word (6 • Tap core words for Pitch Compare)   │
-│  ▸ Local Tip 💡  •  [ 💬 ChatGPT Voice Roleplay ] [🚩]   │
+│ ┌──────────────────────────────────────────────────────┐ │
+│ │ ( ▶ ) They'll likely ask: "QR scan or cash?"   [ ⌃ ] │ │
+│ │                  Your line · 1.0x                    │ │
+│ │     ( 🐢 0.75x )      ( ▶ )      ( 🎙 Hold: A/B )    │ │
+│ └──────────────────────────────────────────────────────┘ │
 └──────────────────────────────────────────────────────────┘
 ```
 
+Tapping the preview or `⌃` expands the exchange:
+
+```text
+┌──────────────────────────────────────────────────────────┐
+│  ⌄ Collapse                                 [🔖]  [ ⋯ ]  │
+│                  ( Tap a line to play it )               │
+│  🔈 Your line · Let's just pay it all together           │
+│     [jàai] [ruam] [gan] [ləəi] [ná] [kráp]               │
+│ ┌──────────────────────────────────────────────────────┐ │
+│ │ 🔊 Their question · likely, 1 of 2       [ +1 more ] │ │
+│ │ QR scan or cash?                                     │ │
+│ │ [ngán] [sà]-[gɛɛn] [rʉ̌ʉ] [ngən]-[sòt] [kráp]          │ │
+│ └──────────────────────────────────────────────────────┘ │
+│                     🔈 Your reply: [sà]-[gɛɛn] [kráp]    │
+│ ┌──────────────────────────────────────────────────────┐ │
+│ │                Their question · 0.75x                │ │
+│ │     ( 🐢 0.75x )      ( ▶ )      ( 🎙 Hold: A/B )    │ │
+│ └──────────────────────────────────────────────────────┘ │
+└──────────────────────────────────────────────────────────┘
+```
+
+- **Say it first:** the Sound Spelling inside each pill is hidden while the pitch icons stay as the hint. The learner says the phrase from the English, taps `Reveal`, and records with `Hold: A/B` (hold, or tap once to start and again to stop). This recall-then-compare loop is the learning core of the card, and it is what learner personas valued most.
+- **One player per screen:** the dock plays the selected line and names it (`Your line`, `Their question`, `Your reply`). Tapping a line or the preview's `▶` selects it. `Hold: A/B` is disabled while the Reply Variant is selected, because the learner never repeats the vendor's line.
+- **Reply Variant:** the expanded view shows its Sound Spelling pills and English meaning, never its Thai script. `+1 more` switches to the second variant, and the voice is set in the More sheet.
+- **Thai script is not on the default card.** A learner who doesn't read Thai never needs it at the stall, and the vendor sees it through `Show to Local` ([ch.08 Stage 1](./08-progressive-reading-path.md#stage-1--speak-first-mvp-default)).
+- **More (⋯) sheet:** `Show to Local` (the Thai script at 32px, which opens the full-screen view), `Voice: Male`, `Local Tip`, `ChatGPT Voice Roleplay`, then the `Audited: Kru Name ✓` badge and `Report`.
+- **Visual rules:** every syllable in every state is a ch.06 tone pill with its 1px border and its pitch icon inside. Active states fill instead of drawing outlines: 0.75x and recording turn ink, a selected line turns white. Type follows [ADR-0006](../../docs/adr/0006-one-focus-per-screen.md).
 - **Duration-Gated Pitch-Contour Overlay:** Whole-phrase cards use `Hold: A/B` audio comparison (`Native 1.0x → 0.4s → User`) with no F0 clutter. Tapping core 1–2 syllable words inside `Word-by-Word` opens Pitch Compare against **`102` isolated studio citation words** (`204` clips): **~77 live/long-vowel words AND the gender-critical `kâ`/`ká` pair display the F0 contour** (3-sec calibration, semitone norm against median F0, DTW alignment, 1-line slope cue), while ultra-short stopped syllables (`< 90ms` voiced vowel like `bàt`, `dtàp`, `kráp`) are suppressed via a **duration gate** to `Hold: A/B` + stop cue. Zero server upload, zero fake % score.
-- **Trust Badges:** `[Audited: Kru Name ✓]` appears **only** on studio cards; custom AI cards are transparently labeled **`Beta Tone Card (auto-generated)`** with yellow `Check tone` chips + `"Ask a Thai friend to verify"` share + **`Practise in ChatGPT Voice`** prompt copy button; synthetic TTS displays an `auto-voice` badge + ID3/C2PA metadata.
+- **Trust Badges:** `[Audited: Kru Name ✓]` appears **only** on studio cards, in the More sheet; custom AI cards are transparently labeled **`Beta Tone Card (auto-generated)`** with yellow `Check tone` chips + `"Ask a Thai friend to verify"` share + **`Practise in ChatGPT Voice`** prompt copy button; synthetic TTS displays an `auto-voice` badge + ID3/C2PA metadata.
 
 ---
 
@@ -135,7 +173,7 @@ Active 2-AFC / 3-AFC forced-choice quizzes across both M & F studio voices (high
 ## 3. Free-Forever Allergy & Dietary Street Food Builder, Prices & Quick-Copy `[MVP v1.0]`
 
 ### A. 3-Step Street Food Order Builder (Zero Credits)
-- **Instant First-Visit Offline Backup:** 1-tap **`Save Card PNG`** right on the first visit + 2-frame visual Safari `Share ↑ → Add to Home Screen` guide + `"Offline ready ✓ / Re-download"` badge.
+- **Instant First-Visit Offline Backup:** 1-tap **`Save Card PNG`** right on the first visit + browser-aware install guide (iPhone Safari, Chrome or Edge: `Share ↑ → Add to Home Screen`; Android: one `Install app` button; in-app browsers from LINE, WhatsApp, Instagram or Facebook: `Open in your browser` first; `Save to Photos` works everywhere) + `"Offline ready ✓ / Re-download"` badge.
 - **Step 1 — Top-100 Dishes (Fuzzy Search):** Indexed on 3+ romanization variants (`kaprao`/`krapow`/`gaprao`) + English keywords (`pàt gà-prao`, `kâao sɔɔi` [Mid `sɔɔi`], `sôm-dtam`, `dtôm-yam`, `pàt tai`, `kâao kài jiao`, iced tea/latte, boat noodles, etc.).
 - **Step 2 — 10 Proteins & Dietary Options:** `mǔu sàp` (minced pork), `mǔu grɔ̀ɔp` (crispy pork), `gài` (chicken), `nʉ́a` (beef), `gûng` (shrimp), `tá-lee` (seafood), **`bplaa` (`ปลา` — fish)**, `dtâo-hûu` (tofu), **`mang-sà-wí-rát` (`มังสวิรัติ` — vegetarian, with explicit warning that stalls routinely add fish sauce, oyster sauce, shrimp paste [`gà-bpì` กะปิ] & dried shrimp [`gûng hɛ̂ɛng` กุ้งแห้ง] + 1-tap exclusion toggles)**, and **`jee` (`เจ` — strict Thai vegan: no meat, dairy, eggs, garlic, or onion)**.
 - **Step 3 — 24 Modifiers & Dedicated Allergy Cards (Every One With Studio Audio; All 12 Safety Slots 100% Double-Rated):**
@@ -184,7 +222,7 @@ Active 2-AFC / 3-AFC forced-choice quizzes across both M & F studio voices (high
 ### C. Local-First Offline Stack (TanStack DB + RxDB) & Commute Loop
 - **Structured Offline-First State (`$0` License Cost):** All structured data (append-only `ts-fsrs` review logs, saved custom cards, pack progress, user particle/settings) runs on **TanStack DB (`@tanstack/rxdb-db-collection`, MIT) + RxDB Core (Apache 2.0) + `getRxStorageDexie()` (Apache 2.0)** with **RxDB Supabase Postgres Replication (RLS-enforced)** — giving instant reactive queries and conflict-resilient offline sync in the Phase 1 PWA. The Phase 2 NitroUI app keeps the same collections and Supabase replication but needs a native RxDB storage in place of Dexie, because a native runtime has no IndexedDB.
 - **Binary Audio Storage Split:** Binary MP3 blobs (**all 5 Studio Packs** + kept-on-phone saved custom-card audio w/ 1-tap re-download/regenerate if iOS clears low-space storage) live in **Workbox Cache Storage / dedicated IndexedDB blob store** so MP3 binaries never bloat RxDB JSON docs or replication.
-- **Hands-Free Audio Commute Loop `[MVP v1.0]`:** Autoplays due FSRS/pack/saved-custom audio hands-free with **adjustable 2–4s recall pause + 2–3s shadowing repeat gap** (continuous-stream Blob fallback tested on iOS lock screen in Gate 2; screen-on fallback if iOS blocks background PWA audio). **FSRS Integrity Rule:** Passive commute listening logs cards as **`Heard (passive)`** — cards remain **due** until actively graded in a 2-minute tap review.
+- **Hands-Free Audio Commute Loop `[MVP v1.0]` (UI label: "Listen hands-free"):** Autoplays due FSRS/pack/saved-custom audio hands-free with **adjustable 2–4s recall pause + 2–3s shadowing repeat gap** (continuous-stream Blob fallback tested on iOS lock screen in Gate 2; screen-on fallback if iOS blocks background PWA audio). **FSRS Integrity Rule:** Passive commute listening logs cards as **`Heard (passive)`** — cards remain **due** until actively graded in a 2-minute tap review.
 - **Daily Nudges Without Spam:** Free Web Push (`$0/mo`, zero Thai text in payloads) + Resend Pro Email **capped strictly at 3/week** with user-chosen routine anchors (*"before Muay Thai"*, *"before dinner"*) + `"Leaving Thailand"` FSRS Pause & `"Returning in 2 Weeks"` 5-day refresher.
 
 ---

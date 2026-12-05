@@ -1,0 +1,92 @@
+import { ScriptOnce } from "@tanstack/react-router";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+
+export const themes = ["light", "dark", "system"] as const;
+
+export type Theme = (typeof themes)[number];
+
+export type ThemeProviderProps = {
+  children: ReactNode;
+  defaultTheme?: Theme;
+  storageKey?: string;
+};
+
+export type ThemeState = {
+  theme: Theme;
+  setTheme: (theme: Theme) => void;
+};
+
+/**
+ * Owned copy of the shadcn/ui TanStack Start theme provider (ADR-0002): an inline `ScriptOnce` sets
+ * the `light` or `dark` class and `color-scheme` on `<html>` from `localStorage` before hydration, so
+ * the prerendered shell never flashes the wrong theme. `<html>` needs `suppressHydrationWarning`.
+ */
+export function ThemeProvider({
+  children,
+  defaultTheme = "system",
+  storageKey = "theme",
+}: ThemeProviderProps) {
+  const [theme, setThemeState] = useState<Theme>(defaultTheme);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setThemeState(parseTheme(localStorage.getItem(storageKey)) ?? defaultTheme);
+    setMounted(true);
+  }, [defaultTheme, storageKey]);
+
+  useEffect(() => {
+    if (mounted) applyTheme(theme);
+  }, [theme, mounted]);
+
+  useEffect(() => {
+    if (!mounted || theme !== "system") return;
+    const media = window.matchMedia(darkQuery);
+    const onChange = () => applyTheme("system");
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, [theme, mounted]);
+
+  const setTheme = (next: Theme) => {
+    localStorage.setItem(storageKey, next);
+    setThemeState(next);
+  };
+
+  return (
+    <ThemeContext value={{ theme, setTheme }}>
+      <ScriptOnce>{themeScript(storageKey, defaultTheme)}</ScriptOnce>
+      {children}
+    </ThemeContext>
+  );
+}
+
+/**
+ * The stored theme choice and its setter.
+ */
+export function useTheme(): ThemeState {
+  return useContext(ThemeContext);
+}
+
+const darkQuery = "(prefers-color-scheme: dark)";
+
+const ThemeContext = createContext<ThemeState>({ theme: "system", setTheme: () => {} });
+
+function themeScript(storageKey: string, defaultTheme: Theme): string {
+  const key = JSON.stringify(storageKey);
+  const fallback = JSON.stringify(defaultTheme);
+  const query = JSON.stringify(darkQuery);
+  const names = JSON.stringify(themes);
+  return `(function(){try{var t=localStorage.getItem(${key});if(${names}.indexOf(t)<0){t=${fallback}}var r=t==='system'?(matchMedia(${query}).matches?'dark':'light'):t;var e=document.documentElement;e.classList.remove('light','dark');e.classList.add(r);e.style.colorScheme=r}catch(e){}})();`;
+}
+
+function applyTheme(theme: Theme): void {
+  const resolved =
+    theme === "system" ? (window.matchMedia(darkQuery).matches ? "dark" : "light") : theme;
+  const root = document.documentElement;
+  root.classList.remove("light", "dark");
+  root.classList.add(resolved);
+  root.style.colorScheme = resolved;
+}
+
+function parseTheme(value: string | null): Theme | undefined {
+  return themes.find((theme) => theme === value);
+}

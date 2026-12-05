@@ -3,7 +3,8 @@
   "compilerOptions": {
     "lib": ["es2024", "dom", "dom.iterable"],
     "jsx": "react-jsx",
-    "types": ["vite/client", "@unplugin-pwa/core/vanillajs"]
+    "paths": { "@/*": ["./src/*"] },
+    "types": ["vite/client", "@unplugin-pwa/core/vanillajs", "@vitest/browser-playwright"]
   },
   "include": [
     "src/**/*.ts",

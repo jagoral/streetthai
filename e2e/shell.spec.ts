@@ -1,11 +1,41 @@
 import type { APIRequestContext } from "@playwright/test";
+import { designTokens } from "@streetthai/ui";
 import { z } from "zod";
 import { expect, test } from "./network-guard.ts";
 
-test("the index route renders the installable app shell after hydration", async ({ page }) => {
+test("the index route renders the installable app shell in the stored theme after hydration", async ({
+  page,
+}) => {
+  const consoleMessages: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error" || message.type() === "warning") {
+      consoleMessages.push(message.text());
+    }
+  });
+  page.on("pageerror", (error) => consoleMessages.push(error.message));
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.addInitScript(() => {
+    localStorage.setItem("theme", "dark");
+    const observer = new MutationObserver(() => {
+      const main = document.querySelector("main");
+      if (main === null) return;
+      main.dataset["themeAtParse"] = document.documentElement.className;
+      observer.disconnect();
+    });
+    observer.observe(document, { childList: true, subtree: true });
+  });
+
   await page.goto("/");
 
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+  await expect(page.locator("html")).toHaveClass("dark");
+  await expect(page.locator("main")).toHaveAttribute("data-theme-at-parse", "dark");
+  expect(
+    await page.evaluate(() => ({
+      colorScheme: getComputedStyle(document.documentElement).colorScheme,
+      background: getComputedStyle(document.body).backgroundColor,
+    })),
+  ).toEqual({ colorScheme: "dark", background: rgb(designTokens.dark.color.background) });
   await expect(page.getByRole("heading", { level: 1, name: "StreetThai" })).toBeVisible();
   await expect(page.getByText("Speak Thai at the street stall, even offline.")).toBeVisible();
 
@@ -41,6 +71,7 @@ test("the index route renders the installable app shell after hydration", async 
   for (const icon of manifest.icons) {
     await expectSquarePng(page.request, icon.src, Number(icon.sizes.split("x")[0]));
   }
+  expect(consoleMessages).toEqual([]);
 });
 
 const webManifest = z.object({
@@ -64,4 +95,11 @@ async function expectSquarePng(request: APIRequestContext, href: string | null, 
   expect(response.headers()["content-type"]).toBe("image/png");
   const png = await response.body();
   expect([png.readUInt32BE(16), png.readUInt32BE(20)], `${href} dimensions`).toEqual([size, size]);
+}
+
+function rgb(hex: string): string {
+  const [red, green, blue] = [1, 3, 5].map((start) =>
+    Number.parseInt(hex.slice(start, start + 2), 16),
+  );
+  return `rgb(${red}, ${green}, ${blue})`;
 }

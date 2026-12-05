@@ -13,17 +13,25 @@
     "fmt:check": "bun fmt --check"
   },
   "dependencies": {
+    "@base-ui/react": "catalog:",
     "@streetthai/db": "workspace:*",
     "@streetthai/ui": "workspace:*",
     "@tanstack/react-router": "catalog:",
     "@tanstack/react-start": "catalog:",
+    "class-variance-authority": "catalog:",
+    "clsx": "catalog:",
     "dexie": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "rxdb": "catalog:"
+    "rxdb": "catalog:",
+    "tailwind-merge": "catalog:"
   },
   "devDependencies": {
+    "@fontsource/geist": "catalog:",
+    "@fontsource/noto-sans": "catalog:",
+    "@fontsource/noto-sans-thai-looped": "catalog:",
     "@streetthai/config": "workspace:*",
+    "@tailwindcss/vite": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@unplugin-pwa/core": "catalog:",
@@ -32,6 +40,9 @@
     "magicast": "catalog:",
     "nitro": "catalog:",
     "oxlint": "catalog:",
+    "shadcn": "catalog:",
+    "tailwindcss": "catalog:",
+    "tw-animate-css": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
     "vitest": "catalog:"
