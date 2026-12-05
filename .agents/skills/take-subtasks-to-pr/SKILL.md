@@ -54,8 +54,8 @@ Once every active batch unit is `In Review` or `Done` (**final PR** = all other 
 2. Run all existing applicable checks (`pnpm check`, `pnpm test:e2e` if flows changed, affected `pnpm verify:<area>`). Stop on failure.
 3. Push the branch (`--force-with-lease` if rebased). Reuse an existing open PR for the branch (retargeting to `baseBranch` via harness PR tool or GitHub REST PATCH if needed), or open a new PR targeting `baseBranch` (`link_pull_request` if available). Include `Fixes TOM-<x>` for each active unit (and `Fixes TOM-<n>` once on the final PR).
 4. Post `PR <k>: <url>, branch <name>` on the parent; move the parent to `In Review` only on the final PR.
-5. Collect `Follow-up:` items from batch `Handoff` comments; if any exist, idempotently post `Follow-ups (PR <k>):` on the parent.
+5. Collect `Follow-up:` items from batch `Handoff` comments and run them through the [lean PM gate](../to-linear-task/references/lean-pm-gate.md). Code-review findings that were not accepted are candidates too. Post only the KEEP and SHRINK items in an idempotent `Follow-ups (PR <k>):` comment on the parent, and add FOG items to the parent's `## Fog`.
 
 ## 4. Report
 
-Return one concise inline summary: PR URL, `baseBranch`, checks run, completed units (`TOM-<x>`, commits, one-line summary), decisions logged, out-of-scope follow-ups (ask which should become `/to-linear-task` issues), any remaining preflight/partial stashes, and next PR batch or `## Fog`.
+Return one concise inline summary: PR URL, `baseBranch`, checks run, completed units (`TOM-<x>`, commits, one-line summary), decisions logged, gated follow-ups with the PM's verdict on each (ask which KEEP items should become `/to-linear-task` issues), any remaining preflight/partial stashes, and next PR batch or `## Fog`.
