@@ -15,7 +15,12 @@
 
 ## Technology values
 
-Speed is a feature. The app, the repo and CI must all be extremely fast, and so must delivery. Ship small, iterate and experiment. Build only what the current issue asks for, and file a follow-up instead of growing the scope. Good enough today beats perfect from day zero, but the checks below are never relaxed to ship sooner. Choose modern technology (Bun, Elysia, NitroUI, TanStack Start) over the familiar default. When a measured cost shows up, re-measure it and fix it; don't retreat to an older stack. The API is opinionated and follows mature practices: end-to-end types, schema-validated input and output, one error shape, injected adapters, and tests without mocks. Excellent DX keeps it cheap to change. CI time is a strictly budgeted resource: every suite has a time budget (see **Layout & test routing**), and agents cut CI time proactively instead of waiting for a budget to break. Test results must be fully trustworthy. A flaky test is never retried, skipped or tolerated, and when a test flakes or a check goes red, all other work stops until it is fixed (**Interrupt order**).
+**Fast, modern, trustworthy.** The values below are in priority order; when two conflict, the earlier one wins.
+
+1. **Trustworthy checks.** No flaky test, ever: a flaky test is never retried, skipped or tolerated. When a test flakes or a check goes red, everyone stops and fixes it first, even when it is outside their task (**Interrupt order**).
+2. **Modern, opinionated stack.** Prefer modern, fast-moving tools (today: Bun, Elysia, NitroUI, TanStack Start). RC and pre-1.0 versions are fine when they are pinned exactly, tested at our seams, and given a fallback in an ADR. Try new tools in gated spikes; spike code is never merged. The API follows mature practices with excellent DX: end-to-end types, validated input and output, one error shape, injected adapters, and no mocks.
+3. **Fast everywhere.** The app, the repo and CI are extremely fast. A PR's CI finishes in under 3 minutes, within the per-suite budgets in **Layout & test routing**. Cut CI time before a budget breaks. When something measures slow, re-measure it and fix it; never retreat to an older stack because of it.
+4. **Ship small, iterate.** Build what the issue asks for, no more. Good enough today beats perfect from day zero. Fix cheap problems you notice (about 15 minutes of work) in place. File a follow-up only when it is clearly needed now; otherwise wait until we know more.
 
 ## Kill-conditions & formal verification
 
