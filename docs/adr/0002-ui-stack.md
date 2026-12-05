@@ -6,7 +6,13 @@ StreetThai builds its PWA screens with shadcn/ui components on Base UI primitive
 
 shadcn/ui copies each component's source into the repo instead of shipping a versioned package. A component that the Design Prototype restyles is edited in place, and no upstream release can change how a screen looks. The cost is that upstream fixes have to be pulled in by hand with the shadcn CLI.
 
-Shared components live in `@streetthai/ui` (`packages/ui`), next to the design tokens, so `apps/web` and a later Capacitor shell import the same source. Screen-specific compositions stay in `apps/web/src/components/`.
+shadcn/ui components live in `apps/web/src/components/ui/`, and screen-specific compositions stay in `apps/web/src/components/`.
+
+## Only the design tokens are shared with the mobile app
+
+`@streetthai/ui` (`packages/ui`) holds the design tokens and no components. The Phase 2 mobile app is a native [NitroUI](https://nitro-ui.com) app, not a Capacitor shell ([ADR-0001](0001-frontend-framework.md)). NitroUI renders native views, so it cannot use DOM components, Base UI or Tailwind. The token values are the one UI layer both apps can read, which keeps the PWA and the native app on the same colors, spacing and type scale.
+
+Today the tokens hold values only CSS understands, such as `1rem` sizes and CSS font stacks. Before the NitroUI app starts, they need a platform-neutral form (plain numbers and hex colors), with `designTokensCss` converting them to `rem` and custom properties for the web.
 
 ## Base UI is the primitive layer, not Radix
 

@@ -40,7 +40,7 @@ apps/
       components/     # Shared UI components
 packages/
   config/             # Shared tsconfig, OXLint, and OXfmt config (`@streetthai/config`)
-  ui/                 # Design tokens and shared UI primitives (`@streetthai/ui`)
+  ui/                 # Design tokens shared by apps/web and the NitroUI mobile app; no components (`@streetthai/ui`)
   <name>/             # Deep domain modules
     index.ts          # Public entry point (any root file in a package is public)
     lib/              # Private implementation (data/, parse/)
