@@ -1,6 +1,6 @@
 # Chili & Charcoal is the brand palette
 
-StreetThai's brand colors come from the Color Hunt palette [Chili & Charcoal](https://colorhunt.co/palette/eeebddce12128100001b1717): cream `#eeebdd`, chili red `#ce1212`, deep red `#810000` and charcoal ink `#1b1717`. The values live in `designTokens.light.color` and `designTokens.dark.color` in [`packages/ui/lib/design-tokens.ts`](../../packages/ui/lib/design-tokens.ts), so the PWA, its manifest, and the NitroUI app ([ADR-0002](0002-ui-stack.md)) all read the same hex values. This was the owner's call. Three reviews (brand, accessibility, Thai market) screened the 240 most popular Color Hunt palettes before the owner decided.
+StreetThai's brand colors come from the Color Hunt palette [Chili & Charcoal](https://colorhunt.co/palette/eeebddce12128100001b1717): cream `#eeebdd`, chili red `#ce1212`, deep red `#810000` and charcoal ink `#1b1717`. Cream, chili red and charcoal live in `designTokens.light.color` and `designTokens.dark.color` in [`packages/ui/lib/design-tokens.ts`](../../packages/ui/lib/design-tokens.ts), so the PWA, its manifest, and the NitroUI app ([ADR-0002](0002-ui-stack.md)) all read the same hex values. Deep red belongs to the brand palette but gets no token until a screen needs it. This was the owner's call. Three reviews (brand, accessibility, Thai market) screened the 240 most popular Color Hunt palettes before the owner decided.
 
 ## Red is the only brand hue the tone pills leave free
 

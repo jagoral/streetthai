@@ -33,7 +33,9 @@ Use `cva` for components with real variants (size, intent, state) and `clsx` wit
 
 For any frontend need beyond components and styling, use the library that [`pick-ui-library`](../../.agents/skills/pick-ui-library/SKILL.md) names for it, such as motion for animation, zustand for state, Virtuoso for long lists and dnd kit for drag and drop. That skill is the source of truth, so do not copy its table here. Libraries leave the list only through a new ADR.
 
-Where shadcn/ui already wraps a library on the list, add it through shadcn/ui so it inherits the token theme: Vaul (drawer), Sonner (toast), cmdk (command), input-otp (OTP input) and recharts (chart). ## Dark mode uses the shadcn/ui TanStack Start provider, not next-themes
+Where shadcn/ui already wraps a library on the list, add it through shadcn/ui so it inherits the token theme: Vaul (drawer), Sonner (toast), cmdk (command), input-otp (OTP input) and recharts (chart).
+
+## Dark mode uses the shadcn/ui TanStack Start provider, not next-themes
 
 Theme switching follows the [shadcn/ui TanStack Start dark mode guide](https://ui.shadcn.com/docs/dark-mode/tanstack-start): a small `ThemeProvider` we own, which reads `localStorage` and sets the `dark` or `light` class on `<html>` through TanStack Router's `ScriptOnce` before hydration. `<html>` carries `suppressHydrationWarning` because that script changes its `class` and `style` before React hydrates. This replaces next-themes from the `pick-ui-library` list.
 
@@ -51,5 +53,5 @@ Revisit this decision if any of these happen:
 
 ## Consequences
 
-- **No second styling system:** no CSS Modules, CSS-in-JS or component-level stylesheets in `apps/web` or `@streetthai/ui`. Global CSS holds only the Tailwind entry, the token properties and font faces.
+- **No second styling system:** no CSS Modules, CSS-in-JS or component-level stylesheets in `apps/web` or `@streetthai/ui`. Global CSS holds only the Tailwind entry, the token properties, font faces, the safe-area utilities and a small `@layer base` of accessibility and mobile defaults (reset, `:focus-visible` ring, `touch-action`, `text-wrap` and reduced motion) taken from the Vercel design guidelines.
 - **Marketing routes follow the same stack:** `design-taste-frontend` work under `apps/web/src/routes/_marketing/**` still uses Tailwind and the same tokens.
