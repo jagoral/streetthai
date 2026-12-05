@@ -118,6 +118,13 @@
   --text-thai-xl--font-weight: var(--st-text-thai-xl-weight);
 }
 
+@utility p-safe-* {
+  padding-top: calc(--spacing(--value(integer)) + env(safe-area-inset-top, 0px));
+  padding-right: calc(--spacing(--value(integer)) + env(safe-area-inset-right, 0px));
+  padding-bottom: calc(--spacing(--value(integer)) + env(safe-area-inset-bottom, 0px));
+  padding-left: calc(--spacing(--value(integer)) + env(safe-area-inset-left, 0px));
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

@@ -62,6 +62,18 @@ describe("Tailwind theme", () => {
     expect(getComputedStyle(element).fontWeight).toBe(designTokens.light.text.uiLg.weight);
   });
 
+  test("p-safe-8 pads every edge by space 8 plus the safe-area inset", () => {
+    const style = getComputedStyle(mount("p-safe-8"));
+    const space = designTokens.light.space["8"];
+
+    expect([style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft]).toEqual([
+      space,
+      space,
+      space,
+      space,
+    ]);
+  });
+
   test("the body uses the interface font", () => {
     expect(fontStack(getComputedStyle(document.body).fontFamily)).toBe(
       fontStack(designTokens.light.font.interface),
