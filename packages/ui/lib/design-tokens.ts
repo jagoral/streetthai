@@ -6,21 +6,11 @@ export const tones = ["mid", "low", "falling", "high", "rising"] as const;
 
 export type Tone = (typeof tones)[number];
 
-export const toneParts = ["text", "bg", "border"] as const;
-
-export type TonePart = (typeof toneParts)[number];
-
 export type ThemeName = keyof DesignTokens;
 
 export type ThemeTokens = DesignTokens["light"];
 
 export type TokenGroup = keyof ThemeTokens;
-
-export type FlatTokenGroup = {
-  [Group in TokenGroup]: ThemeTokens[Group] extends Readonly<Record<string, string>>
-    ? Group
-    : never;
-}[TokenGroup];
 
 /**
  * Design tokens shared by `apps/web` and the NitroUI mobile app (ADR-0002), as a light and a dark theme
@@ -45,18 +35,11 @@ export const designTokensCss = themeCss();
 /**
  * Returns the `var(...)` reference to one token's custom property.
  */
-export function tokenVar<Group extends FlatTokenGroup>(
+export function tokenVar<Group extends ScalarTokenGroup>(
   group: Group,
   name: keyof ThemeTokens[Group] & string,
 ): string {
   return `var(${customProperty([group, name])})`;
-}
-
-/**
- * Returns the `var(...)` reference to one tone pill color's custom property.
- */
-export function toneVar(tone: Tone, part: TonePart): string {
-  return `var(${customProperty(["tone", tone, part])})`;
 }
 
 type ThemeShape<Tree> = {
@@ -64,6 +47,16 @@ type ThemeShape<Tree> = {
 };
 
 type TokenTree = { readonly [key: string]: string | TokenTree };
+
+type ScalarTokenGroup = {
+  [Group in TokenGroup]: ThemeTokens[Group] extends Readonly<Record<string, string>>
+    ? Group
+    : never;
+}[TokenGroup];
+
+type TonePart = "text" | "bg" | "border";
+
+type CssDeclaration = readonly [property: string, value: string];
 
 function lightTheme() {
   return {
@@ -128,18 +121,15 @@ function sharedTokens() {
 }
 
 function themeCss(): string {
-  const light = declarations(lightTheme());
+  const light = declarations(designTokens.light);
   const lightValues = new Map(light);
-  const darkOverrides = declarations(darkTheme()).filter(
+  const darkOverrides = declarations(designTokens.dark).filter(
     ([property, value]) => lightValues.get(property) !== value,
   );
   return `:root{${cssBody(light)}}.dark{${cssBody(darkOverrides)}}`;
 }
 
-function declarations(
-  tree: TokenTree,
-  path: readonly string[] = [],
-): ReadonlyArray<readonly [string, string]> {
+function declarations(tree: TokenTree, path: readonly string[] = []): readonly CssDeclaration[] {
   return Object.entries(tree).flatMap(([key, value]) =>
     typeof value === "string"
       ? [[customProperty([...path, key]), value] as const]
@@ -147,7 +137,7 @@ function declarations(
   );
 }
 
-function cssBody(entries: ReadonlyArray<readonly [string, string]>): string {
+function cssBody(entries: readonly CssDeclaration[]): string {
   return entries.map(([property, value]) => `${property}:${value};`).join("");
 }
 

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { designTokens, designTokensCss, tokenVar, tones, toneVar } from "../index.ts";
+import { designTokens, designTokensCss, tokenVar, tones } from "../index.ts";
 
 const lightPillSurround = "#FFFFFF";
 const darkPillSurround = "#0F172A";
@@ -126,14 +126,11 @@ describe("designTokensCss", () => {
     expect(designTokensCss).toContain("--st-color-accent-strong:");
     expect(designTokensCss).toContain("--st-space-md:");
   });
-
-  test("toneVar references a custom property that designTokensCss declares", () => {
-    expect(toneVar("falling", "border")).toBe("var(--st-tone-falling-border)");
-    expect(designTokensCss).toContain("--st-tone-falling-border:");
-  });
 });
 
-function tokenPaths(tree: object, prefix = ""): string[] {
+type TokenTree = { readonly [key: string]: string | TokenTree };
+
+function tokenPaths(tree: TokenTree, prefix = ""): string[] {
   return Object.entries(tree).flatMap(([key, value]) =>
     typeof value === "string" ? [`${prefix}${key}`] : tokenPaths(value, `${prefix}${key}.`),
   );
