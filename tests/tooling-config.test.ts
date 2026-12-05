@@ -83,18 +83,27 @@ test("Playwright e2e runs in Chromium with the browser project's context, no ret
     forbidOnly: true,
     globalTimeout: 60_000,
     use: { timezoneId: "UTC", locale: "en-US", reducedMotion: "reduce" },
-    projects: [{ use: { defaultBrowserType: "chromium" } }],
+    projects: [
+      { name: "chromium", use: { defaultBrowserType: "chromium" } },
+      { name: "chromium-dev", use: { defaultBrowserType: "chromium" } },
+    ],
   });
 });
 
-test("Playwright e2e builds and serves apps/web in production mode", () => {
-  expect(playwrightConfig.webServer).toMatchObject({
-    command: expect.stringMatching(
-      /turbo run build --filter=@streetthai\/web && node apps\/web\/\.output\/server\/index\.mjs$/,
-    ),
-    env: { NODE_ENV: "production" },
-    reuseExistingServer: false,
-  });
+test("Playwright e2e builds and serves apps/web in production mode, plus a dev server for hydration checks", () => {
+  expect(playwrightConfig.webServer).toMatchObject([
+    {
+      command: expect.stringMatching(
+        /turbo run build --filter=@streetthai\/web && node apps\/web\/\.output\/server\/index\.mjs$/,
+      ),
+      env: { NODE_ENV: "production" },
+      reuseExistingServer: false,
+    },
+    {
+      command: expect.stringMatching(/--cwd apps\/web dev /),
+      reuseExistingServer: false,
+    },
+  ]);
 });
 
 test("OXLint bans Radix imports because shadcn/ui runs on Base UI (ADR-0002)", () => {
