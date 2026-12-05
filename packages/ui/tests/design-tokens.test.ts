@@ -30,7 +30,7 @@ describe("designTokens", () => {
       destructive: "#ce1212",
       destructiveForeground: "#ffffff",
       border: "#e8e3d5",
-      input: "#d6d0c1",
+      input: "#8a8174",
       ring: "#6b5f57",
       overlay: "#1b17176b",
       chart1: "#ce1212",
@@ -60,7 +60,7 @@ describe("designTokens", () => {
       destructive: "#f05252",
       destructiveForeground: "#1b1717",
       border: "#3a3332",
-      input: "#5a514f",
+      input: "#807673",
       ring: "#a69e94",
       overlay: "#0000008c",
       chart1: "#f05252",
@@ -107,6 +107,15 @@ describe("designTokens", () => {
       publishedRatio(designTokens.dark.tone[tone].border, darkPillSurround),
     ).toBeGreaterThanOrEqual(darkBorderFloor);
   });
+
+  test.each(["light", "dark"] as const)(
+    "%s input border reaches 3:1 against card and background",
+    (theme) => {
+      const { input, card, background } = designTokens[theme].color;
+      expect(publishedRatio(input, card)).toBeGreaterThanOrEqual(3);
+      expect(publishedRatio(input, background)).toBeGreaterThanOrEqual(3);
+    },
+  );
 
   test("publishedRatio rounds WCAG contrast to the two decimals ch.06 publishes", () => {
     expect(publishedRatio("#3B82F6", lightPillSurround)).toBe(3.68);
