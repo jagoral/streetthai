@@ -13,6 +13,10 @@
 - **Domain language & ADRs:** use canonical terms from [`GLOSSARY.md`](GLOSSARY.md) and proactively correct the owner whenever they use an `_Avoid_` or conflicting term; record every design decision as a concise ADR in `docs/adr/` following `domain-modeling` and `internal-docs`.
 - **Issue tracker:** Linear project [StreetThai](https://linear.app/tomasz-goral/project/streetthai-fab86ba18a16) (`P-TOM-1`, team `TOM`). Read the relevant issue before starting work and keep its status updated. Access Linear issues through the `linear` MCP server (which may be lazy-loaded via `call_mcp_tool`), not T3 Code's `list_issues`/`read_issue` tools (which target GitHub Issues).
 
+## Technology values
+
+Speed is a feature. The app, the repo and CI must all be extremely fast. Choose modern technology (Bun, Elysia, NitroUI, TanStack Start) over the familiar default. When a measured cost shows up, re-measure it and fix it; don't retreat to an older stack. The API is opinionated and follows mature practices: end-to-end types, schema-validated input and output, one error shape, injected adapters, and tests without mocks. Excellent DX keeps it cheap to change. CI time is a strictly budgeted resource: every suite has a time budget (see **Layout & test routing**), and agents cut CI time proactively instead of waiting for a budget to break. Test results must be fully trustworthy. A flaky test is never retried, skipped or tolerated, and when a test flakes or a check goes red, all other work stops until it is fixed (**Interrupt order**).
+
 ## Kill-conditions & formal verification
 
 Load `formal-verify` whenever creating or modifying code behind any row below:
