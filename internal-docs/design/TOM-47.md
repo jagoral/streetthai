@@ -4,7 +4,7 @@ One mid-fi template serves Terms, Privacy and Refund. It is drawn as the Privacy
 
 ## The Legal & Email page holds these frames
 
-The page frames sit in one row from x 0. The annotations sit to the left at x -1600 and x -880.
+The page frames sit in one row in their own band, and the page header lists every band. The annotations sit in the band's annotation row, directly under the frames.
 
 | Frame | What it holds |
 | --- | --- |
