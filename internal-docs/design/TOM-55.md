@@ -63,6 +63,8 @@ sign out, trash, payment card, receipt and document are new and marked "added by
 
 The Settings root plan card keeps the TOM-44 rows and copy but changes the header hierarchy: the plan name is a small muted label and the status line is the large line ("Pro renews on 6 Jan", or "62 days left - until 6 Feb" with "Your pass does not renew."). The layers are named "Plan card (TOM-44, header restyled by TOM-55)", and TOM-44 records the change.
 
+[TOM-56](TOM-56.md) adds a "Pro ended" state to this card, shown when a delete cancelled the plan but did not finish: no Cancel or Keep Pro rows, and Settings · Account shows "Deleting didn't finish" with Finish deleting.
+
 ## Cancel is one neutral confirm, and the server decides the result
 
 Manage plan shows status, Billing (Paddle portal and Refunds) and Cancel Pro. Cancel Pro opens one TOM-40 dialog that states the end date, with two neutral `--secondary` buttons at equal width: Cancel Pro and Keep Pro. There is no red, no survey and no offer. The server calls Paddle and writes the entitlement from its answer, so the screen shows cancelled only after the server confirms.
