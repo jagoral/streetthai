@@ -11,7 +11,7 @@ import { APP_TAGLINE } from "./src/app-tagline.ts";
 /**
  * Routes prerendered to static HTML so the service worker can precache them as the offline shell.
  */
-export const prerenderedRoutes = ["/", "/settings"] as const;
+export const prerenderedRoutes = ["/", "/settings", "/privacy", "/terms", "/refund"] as const;
 
 /**
  * TanStack Start options: prerenders exactly the declared routes, without crawling links.

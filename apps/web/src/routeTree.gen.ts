@@ -11,6 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as MarketingPrivacyRouteImport } from './routes/_marketing/privacy'
+import { Route as MarketingRefundRouteImport } from './routes/_marketing/refund'
+import { Route as MarketingTermsRouteImport } from './routes/_marketing/terms'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +25,64 @@ const SettingsRoute = SettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MarketingPrivacyRoute = MarketingPrivacyRouteImport.update({
+  id: '/_marketing/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketingRefundRoute = MarketingRefundRouteImport.update({
+  id: '/_marketing/refund',
+  path: '/refund',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketingTermsRoute = MarketingTermsRouteImport.update({
+  id: '/_marketing/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/settings': typeof SettingsRoute
+  '/privacy': typeof MarketingPrivacyRoute
+  '/refund': typeof MarketingRefundRoute
+  '/terms': typeof MarketingTermsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/settings': typeof SettingsRoute
+  '/privacy': typeof MarketingPrivacyRoute
+  '/refund': typeof MarketingRefundRoute
+  '/terms': typeof MarketingTermsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/settings': typeof SettingsRoute
+  '/_marketing/privacy': typeof MarketingPrivacyRoute
+  '/_marketing/refund': typeof MarketingRefundRoute
+  '/_marketing/terms': typeof MarketingTermsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/settings'
+  fullPaths: '/' | '/settings' | '/privacy' | '/refund' | '/terms'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/settings'
-  id: '__root__' | '/' | '/settings'
+  to: '/' | '/settings' | '/privacy' | '/refund' | '/terms'
+  id:
+    | '__root__'
+    | '/'
+    | '/settings'
+    | '/_marketing/privacy'
+    | '/_marketing/refund'
+    | '/_marketing/terms'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SettingsRoute: typeof SettingsRoute
+  MarketingPrivacyRoute: typeof MarketingPrivacyRoute
+  MarketingRefundRoute: typeof MarketingRefundRoute
+  MarketingTermsRoute: typeof MarketingTermsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +101,36 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_marketing/privacy': {
+      id: '/_marketing/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof MarketingPrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_marketing/refund': {
+      id: '/_marketing/refund'
+      path: '/refund'
+      fullPath: '/refund'
+      preLoaderRoute: typeof MarketingRefundRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_marketing/terms': {
+      id: '/_marketing/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof MarketingTermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SettingsRoute: SettingsRoute,
+  MarketingPrivacyRoute: MarketingPrivacyRoute,
+  MarketingRefundRoute: MarketingRefundRoute,
+  MarketingTermsRoute: MarketingTermsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
