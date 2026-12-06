@@ -9,7 +9,7 @@ Verify high-stakes invariants where a bug harms users and example-based tests ra
 
 ## Choose the tool from the question
 
-- **Concurrency, retries, reconnects, or state-transition ordering** (offline sync/RxDB/Dexie/Supabase outbox, 90-Day Pass lifecycle): model the protocol in **TLA+** and run TLC over bounded state spaces.
+- **Concurrency, retries, reconnects, or state-transition ordering** (offline sync/RxDB/Dexie outbox and pull/push replication, 90-Day Pass lifecycle): model the protocol in **TLA+** and run TLC over bounded state spaces.
 - **Universal behavior over large input domains** (Thai G2P, Step-0 Unicode normalization, syllable classification, tone derivation, numeral modes): run **property-based testing (`fast-check`)** directly against the real TypeScript entry points.
 - **Finite, safety-critical catalogs** (allergy & dietary card assembly, serialization, offline rendering): run **exhaustive invariant tests** over every catalog item and combination.
 
