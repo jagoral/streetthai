@@ -2,7 +2,7 @@
 
 Quick-Copy gives a Pro learner six ready Thai messages for a chat with a driver, a condo office or a laundry: tap Copy, paste into the chat, done. Each card leads with the English meaning, opens to show the Thai that will be sent, and copies only the Thai in the learner's polite word. The frames live in the Paper file "Street Thai" on the page "Food & Messages". The panel reached an average of 9.02 in round 2, and a polish pass followed before approval.
 
-## The Food & Messages page holds one band with seven screens and five insets
+## The Food & Messages page holds one band with seven screens and four insets
 
 **Band · TOM-57 · Quick-Copy** runs its screens in one row in the order the learner meets them, with the states, notes and insets in a second row.
 
@@ -11,11 +11,10 @@ Quick-Copy gives a Pro learner six ready Thai messages for a chat with a driver,
   - `Quick-Copy · list · kráp (inset)`: message 3 open with ครับ
   - `Quick-Copy · all Thai`: all 12 lines, both endings side by side, exactly as they are copied
   - `Quick-Copy · 200% text`: message 3 open at 200%, with the lane rule written beside it
-  - `Quick-Copy · dark (inset)`: the open card, focus ring, selection tint and toast, for the TOM-63 dark pass
   - `Quick-Copy · offline Play (inset)`: a card whose clip was evicted
 - **Annotations:** `Quick-Copy · states` (the DoD-7 table) and `Quick-Copy · notes`
 
-Design-only "844 fold" labels sit beside the tall screens, and small tags above four screens carry the behaviour a still frame cannot show.
+The page header now names the band and lists its rows and insets, and says that dark Quick-Copy is handed to TOM-63. Design-only "844 fold" labels sit beside the tall screens, and small tags above four screens carry the behaviour a still frame cannot show. No frame has a filled primary button (DoD-6): Copy, Play and Share are secondary, and the only `--primary` surface is the toast, which is a status, not a button. All Thai and Sound Spelling carry the label "placeholder - not audited" until the Thai review in Copy gap 31.
 
 Every screen is a clone where a source exists:
 
@@ -47,20 +46,20 @@ The open card adds the Thai at `--text-thai-lg`, one Sound Spelling line, Share 
 
 - **Sound Spelling is one coloured text line, not pills.** It uses the [TOM-40](TOM-40.md) Topic style: tone colour plus the tone mark on every syllable, word syllables joined with "-". The bordered tone pills stay on the phrase card, where the learner studies; here the line only supports reading the Thai aloud. This deviation is logged in the TOM-37 Decisions Log.
 - **The Thai is one element.** It is one `lang="th"` element with inline spans and `<wbr>` at the stored segments, never separate blocks, so press-and-hold selection never inserts breaks.
-- **Particles bind to their head segment.** The build copies this segment table, and kráp uses the same breaks with ครับ:
+- **Particles bind to their head segment.** The build copies this segment table, and kráp uses the same breaks with ครับ. The copied string keeps the ch.07 §3C spaces: messages 2 and 3 have a real space between the clauses, marked [space] below, which ends the first segment in both endings.
 
 | Message | Segments (kâ) |
 | --- | --- |
 | 1 Drop-off | วางไว้ / ที่ล็อบบี้ / ได้เลยค่ะ |
-| 2 Arriving soon | กำลังลงไปค่ะ / อีก 5 นาที |
-| 3 Condo repair | แอร์ไม่เย็นค่ะ / รบกวนส่งช่าง / มาดูหน่อย / ได้ไหมคะ |
+| 2 Arriving soon | กำลังลงไปค่ะ[space] / อีก 5 นาที |
+| 3 Condo repair | แอร์ไม่เย็นค่ะ[space] / รบกวนส่งช่าง / มาดูหน่อย / ได้ไหมคะ |
 | 4 Rent paid | โอนค่าเช่า / เรียบร้อยแล้วค่ะ |
 | 5 Laundry check | ซักผ้าเสร็จ / หรือยังคะ |
 | 6 Scooter/pickup | พรุ่งนี้ / กี่โมง / สะดวกคะ |
 
 A segment too wide for its line at 200% wraps only at a word break inside it, with the particle joined to its head word by U+2060. No line ever starts with ค่ะ, คะ or ครับ.
 
-## Endings follow ch.07 §3C, with one clip per message and ending
+## Endings follow [ch.07 §3C](../product-vision/07-ux-wireframes-and-core-flows.md), with one clip per message and ending
 
 kráp uses ครับ everywhere. kâ uses ค่ะ on the statements (1, 2, 4), คะ on the questions (5, 6), and both on message 3. `Quick-Copy · all Thai` proves every line. There are 12 clips, 6 messages times 2 endings, in one voice. There is no minutes edit on message 2, so the clip and the copied text always match.
 
@@ -97,17 +96,35 @@ Nothing is copied or played with a guessed ending. A tap on Copy before the poli
 - **Picking completes it:** a pick by tap or by arrow keys on the radio is a fresh user activation, so it completes the held copy through `writeText`, with the check, "Copied" and the toast. The list keeps its scroll position.
 - **Gated controls:** Play and Copy use the TOM-48 shared disabled look (`--muted` fill, `--input` edge, `--muted-foreground` label and glyph at 4.5:1 or more), are `aria-disabled` and stay focusable.
 
-## Copy moves under the text at 200% by a 9em container query
+## Copy moves under the text at 200% by a container query on the card
 
-The lane beside Play and Copy is 154 at 100%: 326 inside the card, minus 44 Play, 104 Copy and two 12 gaps. Copy leaves the top row and becomes a full-width row under the text lane when that lane is narrower than 9em of the meaning text, a container query on the card. At 100% the threshold is 144, so Copy stays trailing with 10 to spare, and "Copied" cannot tip it because the width is fixed. At 200% the threshold is 288 and Copy is 208, so Copy moves down and the lane is 270. The earlier 10em rule would have pushed Copy down at 100% once Copy became 104. Message 3's English wraps to three lines and never truncates, and no height is fixed.
+The card is the size container (`container-type: inline-size`, with the font size of the meaning text). Copy leaves the top row and becomes a full-width row under the text lane when the card's content width is below `calc(9em + 6.5rem + 68px)`. That is the same test as asking whether the lane left beside Play (44), Copy (6.5rem) and two 12 gaps would be under 9em of the meaning text.
+
+| Text size | Threshold | Card content | Result | Text lane |
+| --- | --- | --- | --- | --- |
+| 100% | 144 + 104 + 68 = 316 | 326 | Copy stays trailing | 154 (10 above 9em) |
+| 200% | 288 + 208 + 68 = 564 | 326 | Copy drops under the lane | 326 - 44 - 12 = 270 |
+
+At 200% the lane is 270, still under the 288 of 9em. That is accepted: 9em only decides whether Copy shares the row, and once Copy has dropped there is no further step, so the English wraps. "Copied" cannot tip the 100% case because Copy has a fixed width. The earlier 10em rule (160) would have pushed Copy down at 100% once Copy became 104. Message 3's English wraps to three lines at 100% and never truncates, and no height is fixed.
 
 ## The clips are cached but the offline fallback stays
 
 The 12 clips are cached with the app, but iOS can evict them. When a clip is missing, Play swaps for the TOM-41 crossed-cloud mark with "Needs a connection". Copy and Share keep working offline because the text is local. "Works offline" shows only while all 12 clips are cached, following the TOM-41 badge rule.
 
+## The states table covers six states
+
+`Quick-Copy · states` is the DoD-7 table:
+
+- **Loading:** N/A, because the 6 messages in both endings and their 12 clips ship cached with the app, and the screen renders at once. Entitlement loading belongs to TOM-44: while it is unknown the entry row's trailing slot stays empty and a tap waits, so Pro never sees a false lock.
+- **Empty:** N/A, because the set is fixed at 6 messages and the learner cannot add, remove or hide one. A missing polite word is a separate state, not an empty list.
+- **Error:** `Quick-Copy · copy failed`, with the inline line described above. A failed clip uses the TOM-41 audio failed state, and Copy still works.
+- **Offline:** `Quick-Copy · offline Play (inset)`, described above.
+- **Locked:** `Quick-Copy · locked`, the TOM-44 whole-row lock, with the paywall and the landing in the list after buying.
+- **Polite word not picked:** `Quick-Copy · polite word not picked`, with the held copy.
+
 ## Copy gap 31 holds the strings and eight open questions
 
-Copy "Gaps for the owner" 31 lists all 12 Thai lines with their Sound Spelling, every English UI line and the accessible names. All Thai and Sound Spelling are placeholders until audited. It asks:
+Copy "Gaps for the owner" 31 lists all 12 Thai lines with their Sound Spelling, every English UI line and the accessible names. All Thai and Sound Spelling are labelled "placeholder - not audited". It asks:
 
 - (a) a Thai review of all 12 lines and their Sound Spelling, and whether the 12 clips are among the launch clips
 - (b) minute variants for message 2 (10, 15 minutes), each adding 2 clips; the fallback is 5 only, with no minutes edit
@@ -151,4 +168,11 @@ The three biggest changes the panel drove:
 - **Copy mechanics:** the copy path is now decided synchronously, a rejected `writeText` goes straight to a touch-friendly inline line with "or use Share", and the copied value is a clean source string.
 - **Thai accuracy:** the tones in two lines were corrected (ìik, gìi), `Quick-Copy · all Thai` now proves every ending, and the loud per-word pills became the one Topic-style Sound Spelling line.
 
-A polish pass followed round 2. Gated controls now clone the TOM-48 disabled look instead of 40% opacity, which had left the Copy label near 2.5:1. The 200% wrap binds every particle into its head segment. The wrench, the Hide Thai chevron and "Copy sends the Thai only" came back to the 200% and dark insets. Copy became a fixed 104, with the lane maths restated against the 9em rule.
+A polish pass followed round 2. Gated controls now clone the TOM-48 disabled look instead of 40% opacity, which had left the Copy label near 2.5:1. The 200% wrap binds every particle into its head segment. The wrench, the Hide Thai chevron and "Copy sends the Thai only" came back to the 200% inset. Copy became a fixed 104, with the lane maths restated against the 9em rule.
+
+## Follow-ups go to TOM-63, the Thai review and the build
+
+- **TOM-63 dark pass:** dark comes only from TOM-60 and TOM-63 (DoD-2), so this band draws no dark frame. TOM-63 takes the dark Quick-Copy card and the toast: the card on `--dark-card`, Play and Copy on `--dark-secondary`, the focus ring in `--dark-ring`, the press-and-hold selection tint as a `--dark-ring` mix, Sound Spelling in the `--dark-tone-*` tokens, and the toast on `--dark-primary`. The round 2 a11y readings to keep are muted text at about 5.8:1 and the Thai on the selection tint at about 7.4:1.
+- **rʉ̌ʉ check:** message 5's rʉ̌ʉ at `--text-sound-sm` needs a 1x check on a phone and the Thai reviewer (Copy gap 31 h).
+- **Clip eviction:** iOS can evict the 12 cached clips. The build keeps the TOM-41 "Needs a connection" fallback on Play and the "Works offline" badge rule, and checks eviction on an installed iPhone.
+- **Copy gap 31:** the owner and the Thai reviewer answer (a) to (h), and the 12 lines lose the "placeholder - not audited" label only after the review.

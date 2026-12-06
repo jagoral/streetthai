@@ -148,7 +148,7 @@ Copy "Gaps for the owner" 15 holds every English string on these frames and asks
 - (b) the Pack 3 sample names and the Pack 2 locked and paused items are invented placeholders whose Thai and Sound Spelling need the studio script;
 - (c) the Pro allowance during the 7-day trial, drawn as 150 with no reset line;
 - (d) decided by the coordinator: during a pause Home holds the review-due body and Resume now is the action;
-- (e) entry placement for Quick-Copy (TOM-57), Street Mode (TOM-46) and Weekly Capture (TOM-61), all provisional; the count 5 in "Capture 5 real phrases" is a placeholder. Quick-Copy is resolved by [TOM-57](TOM-57.md): the row sits under Phrases > Your own, and after buying from the locked row the learner lands in `Quick-Copy · list`.
+- (e) entry placement for Quick-Copy (TOM-57), Street Mode (TOM-46) and Weekly Capture (TOM-61), all provisional; the count 5 in "Capture 5 real phrases" is a placeholder. Quick-Copy: resolved by [TOM-57](TOM-57.md).
 
 ## Each group borrows from iOS references, and six design skills shaped them
 
