@@ -29,7 +29,7 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: `bun x turbo run build --filter=@streetthai/web && node apps/web/.output/server/index.mjs`,
+      command: `bun x turbo run build --filter=@streetthai/web && bun apps/web/.output/server/index.mjs`,
       env: { PORT: String(port), NODE_ENV: "production" },
       url: baseURL,
       reuseExistingServer: false,

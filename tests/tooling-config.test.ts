@@ -94,7 +94,7 @@ test("Playwright e2e builds and serves apps/web in production mode, plus a dev s
   expect(playwrightConfig.webServer).toMatchObject([
     {
       command: expect.stringMatching(
-        /turbo run build --filter=@streetthai\/web && node apps\/web\/\.output\/server\/index\.mjs$/,
+        /turbo run build --filter=@streetthai\/web && bun apps\/web\/\.output\/server\/index\.mjs$/,
       ),
       env: { NODE_ENV: "production" },
       reuseExistingServer: false,

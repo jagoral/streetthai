@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite dev",
-    "build": "vite build",
-    "preview": "vite preview",
+    "dev": "bun --bun vite dev",
+    "build": "bun --bun vite build",
+    "preview": "bun .output/server/index.mjs",
     "pwa:icons": "bun scripts/generate-pwa-icons.ts",
     "typecheck": "bun check",
     "lint": "oxlint --deny-warnings",
@@ -24,7 +24,8 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "rxdb": "catalog:",
-    "tailwind-merge": "catalog:"
+    "tailwind-merge": "catalog:",
+    "workbox-window": "catalog:"
   },
   "devDependencies": {
     "@fontsource/geist": "catalog:",
@@ -34,10 +35,7 @@
     "@tailwindcss/vite": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "@unplugin-pwa/core": "catalog:",
-    "@vite-pwa/tanstack": "catalog:",
     "@vitejs/plugin-react": "catalog:",
-    "magicast": "catalog:",
     "nitro": "catalog:",
     "oxlint": "catalog:",
     "shadcn": "catalog:",
@@ -45,6 +43,7 @@
     "tw-animate-css": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
+    "vite-plugin-pwa": "catalog:",
     "vitest": "catalog:"
   }
 }
