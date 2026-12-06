@@ -1,0 +1,45 @@
+# AI generates Studio Pack content, ElevenLabs pregenerates Preview Audio, and a native spot-check gates going live
+
+For the first packs an LLM generates every Studio Pack field: the Thai, the English gloss, Reply Variants, Sound Spelling and per-syllable tones. ElevenLabs `eleven_v3` pregenerates the audio as **Preview Audio**. During user testing, packs reach invited testers after automated checks alone, with no human review. Before StreetThai goes live, a native Thai spot-check of every pack becomes the gate. The owner chose this to fill the W4-5 thin slice (25 phrases, a 15-price drill, 30 dishes) for user testing without waiting for authored scripts, reviewers or studio money. Tone, Sound Spelling and polite-particle errors are a kill-condition, so automated checks run on every card in both phases, and no unreviewed pack reaches the public.
+
+```mermaid
+flowchart LR
+  B["Brief: situations, English intent, pack"] --> G["LLM generates Thai, gloss, Reply Variants, Sound Spelling (.content-drafts/)"]
+  G --> K["Automated checks on every card"]
+  K --> V["ElevenLabs eleven_v3 pregenerates clips"]
+  V --> Q["ASR round-trip on every clip"]
+  Q --> C["src/content/ typed data, status: generated"]
+  C --> T["User testing: invited testers only"]
+  C --> S{"Before going live: spot-check of the pack sample"}
+  S -->|any kill-condition error| F["Full card-by-card review"]
+  S -->|pass| L["Live, source: preview audio on R2"]
+  F --> L
+```
+
+## User-testing builds load generated packs, and live builds load only spot-checked packs
+
+Every Phrase Card carries a review status: `placeholder`, `generated` or `audited`, and every pack records whether its spot-check passed, with the reviewer and date. User-testing builds load `generated` and `audited` cards from any pack that passed the automated checks, and reach only invited testers. Live builds load only packs whose spot-check passed, so the first cold stranger never sees a pack nobody native has sampled. `placeholder` cards exist for internal UI work, hold only Thai the owner supplies or that chapter 06 already contains, and never reach learners or testers. Raw generations stage in the gitignored `.content-drafts/` folder, which the app never imports, and a pack moves into `src/content/` once its automated checks pass. Allergy Cards stay outside this pipeline: they are hand-authored and 100% double-rated under `verify:allergy`, in both phases.
+
+## Sound Spelling is model-generated at first and checked by machine on every card
+
+The model emits Sound Spelling and per-syllable tones in the same structured output as the Thai, so they cannot drift apart. Every card must parse against the Sound Spelling syllable schema, use only valid tone marks, and carry the particle that matches its voice: male `kráp`, female `kâ` or `ká` by sentence type. A card that fails is regenerated, not hand-patched. Once the build-time G2P Trie in `scripts/g2p/` lands, it re-derives Sound Spelling for every committed card, and any card where G2P and the model disagree joins its pack's spot-check sample.
+
+## ElevenLabs pregenerates whole sentences per particle
+
+Each learner line is rendered ahead of time as a full sentence once per particle variant, because splicing a particle onto a shared stem breaks the sentence intonation. Reply Variants use the vendor's voice and particle ([chapter 06](../../internal-docs/product-vision/06-thai-phonetics-and-tone-system.md)). Packs ship with their clips already on R2, so the app never calls ElevenLabs at runtime and no learner data reaches it. Every clip passes an ASR round-trip against its card's Thai, and a mismatch is re-rendered. Clips are MP3 mono, normalized to -16 LUFS with silence trimmed, and carry machine-readable AI-voice metadata for EU AI Act Art. 50(2) next to the visible Preview Audio badge. `eleven_v3` is the only ElevenLabs model with Thai; Multilingual v2 and Flash v2.5 have none.
+
+## Before going live, a native spot-check samples every pack and one error fails it
+
+The sample is 20% of a pack's Phrase Cards and Reply Variants, at least 5, plus every card an automated check or a tester flagged. The reviewer reads the Thai, Sound Spelling and tones and listens to both voices of each sampled card. A single tone, Sound Spelling or particle error in the sample sends the whole pack to card-by-card review, because one sampled error means the unsampled cards are likely to carry the same fault. Gloss wording fixes alone do not fail the pack. After launch, learner 🚩 flags go to the monthly TFL retainer queue described in [chapter 09](../../internal-docs/product-vision/09-nlp-pipeline-and-qa-eval.md), every fix becomes a regression case, and a card becomes `audited` once a native reviewer has checked it individually.
+
+## The Gate 2 blind test moves to before Gate 4
+
+Preview Audio ships without the 80-clip blind test against Azure; the ASR round-trip, and from going live the spot-check listening, stand in for it until then. The blind test in [chapter 09](../../internal-docs/product-vision/09-nlp-pipeline-and-qa-eval.md) (at least 38/40 forced-choice tone ID per rater, at least 95% syllable match, 0% gender or `kâ`/`ká` errors) runs before Gate 4. If ElevenLabs fails it, the pipeline keeps the same steps, swaps the voice vendor and re-renders every pack. Each clip records its source (`preview` or `studio`), so a re-render or a studio recording replaces a clip and its badge without a schema change.
+
+## Consequences
+
+- **Testers learn from unreviewed Thai.** User-testing findings about comprehension or tone accuracy can come from content errors, not the product; tester flags feed the first spot-check samples.
+- **Learners may meet unsampled errors after going live.** Up to 80% of a passing pack is unreviewed by a human; the per-card checks, the fail-the-pack rule and the flag queue bound that risk, and cards graduate to `audited` as reviewers reach them.
+- **Owner-side doc updates:** the chapter 04 vendor table gains ElevenLabs and the generating model, and the chapter 02 TFL budget moves the review cost from the thin slice to the pre-launch spot-checks plus any failed-pack reviews. Those chapters are Linear documents, outside this repo.
+- **Licence check before the first render:** confirm that the ElevenLabs plan grants commercial rights for `eleven_v3` Thai output, since some summaries say beta models are excluded.
+- **The generating model runs in the EU.** The pipeline calls Claude through AWS Bedrock EU, the vendor chapter 09 already names, and sends only briefs.
