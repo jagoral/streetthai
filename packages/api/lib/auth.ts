@@ -50,6 +50,25 @@ export function createSupabaseAccessTokenVerifier({
 }
 
 /**
+ * Looks up the session behind a bearer token, `null` when there is none (Better Auth's
+ * `auth.api.getSession` with the bearer plugin fits).
+ */
+export type SessionLookup = (headers: Headers) => Promise<{ user: { id: string } } | null>;
+
+/**
+ * Builds an `AccessTokenVerifier` from a server-side session lookup, such as Better Auth's.
+ */
+export function createSessionAccessTokenVerifier(
+  lookupSession: SessionLookup,
+): AccessTokenVerifier {
+  return async (accessToken) => {
+    const session = await lookupSession(new Headers({ authorization: `Bearer ${accessToken}` }));
+    if (session === null) throw new InvalidAccessTokenError();
+    return { learnerId: session.user.id, isAnonymous: false };
+  };
+}
+
+/**
  * Elysia plugin adding the `auth` route macro: `{ auth: true }` requires a valid
  * `Authorization: Bearer` access token, derives `learner`, and declares the 401 response.
  */
@@ -59,9 +78,10 @@ export function authMacro(verifyAccessToken: AccessTokenVerifier) {
       headers: z.object({ authorization: z.string().optional() }),
       response: { 401: apiErrorBodySchema },
       detail: { security: [{ bearerAuth: [] }] },
-      derive: async ({ headers }) => ({
-        learner: await verifyAccessToken(bearerToken(headers.authorization)),
-      }),
+      derive: async ({ headers }) => {
+        const accessToken = bearerToken(headers.authorization);
+        return { learner: await verifyAccessToken(accessToken), accessToken };
+      },
     },
   });
 }

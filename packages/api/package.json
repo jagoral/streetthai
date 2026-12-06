@@ -25,7 +25,10 @@
   "devDependencies": {
     "@elysia/eden": "catalog:",
     "@streetthai/config": "workspace:*",
+    "dexie": "catalog:",
     "oxlint": "catalog:",
+    "rxdb": "catalog:",
+    "rxjs": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   }

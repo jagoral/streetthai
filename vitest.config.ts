@@ -1,6 +1,7 @@
 import tailwindcss from "@tailwindcss/vite";
 import { playwright } from "@vitest/browser-playwright";
 import { configDefaults, defineConfig } from "vitest/config";
+import { apiHarness } from "./tools/vitest/api-harness.ts";
 
 const exclude = [
   ...configDefaults.exclude,
@@ -39,7 +40,7 @@ export default defineConfig({
             instances: [{ browser: "chromium" }],
           },
         },
-        plugins: [tailwindcss()],
+        plugins: [tailwindcss(), apiHarness()],
         optimizeDeps: {
           entries: ["**/*.test.tsx", "**/*.browser.test.ts"],
         },

@@ -1,0 +1,24 @@
+name: preview-db-cleanup
+
+on:
+  pull_request:
+    types: [closed]
+
+jobs:
+  delete-neon-branch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete the PR's Neon preview branch
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          NEON_PROJECT_ID: old-wildflower-18241359
+          BRANCH_SUFFIX: -pr-${{ github.event.pull_request.number }}
+        run: |
+          branches=$(curl -sf -H "Authorization: Bearer $NEON_API_KEY" \
+            "https://console.neon.tech/api/v2/projects/$NEON_PROJECT_ID/branches?search=preview/")
+          for id in $(echo "$branches" | jq -r --arg s "$BRANCH_SUFFIX" \
+            '.branches[] | select(.name | startswith("preview/") and endswith($s)) | .id'); do
+            curl -sf -X DELETE -H "Authorization: Bearer $NEON_API_KEY" \
+              "https://console.neon.tech/api/v2/projects/$NEON_PROJECT_ID/branches/$id" > /dev/null
+            echo "deleted $id"
+          done

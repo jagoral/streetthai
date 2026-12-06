@@ -1,13 +1,16 @@
 import { openapi } from "@elysia/openapi";
 import type { LanguageModel } from "ai";
-import { Elysia } from "elysia";
+import { Elysia, NotFound } from "elysia";
 import * as z from "zod";
 import { audioClipRoutes } from "./audio-clips.ts";
 import { authMacro, type AccessTokenVerifier } from "./auth.ts";
+import { authHandoffRoutes, type AuthHandoff } from "./auth-handoff.ts";
 import { captureRoutes } from "./capture.ts";
 import { errorTranslator } from "./errors.ts";
+import type { LearnerSettingsStore } from "./learner-settings-store.ts";
 import { learnerRoutes } from "./learner.ts";
 import { memoryBankRoutes } from "./memory-bank.ts";
+import { syncRoutes } from "./sync.ts";
 
 /**
  * Every side effect the API performs, injected by the composition root (or a test).
@@ -17,13 +20,25 @@ export type ApiAdapters = {
   generateId: () => string;
   languageModel: LanguageModel;
   verifyAccessToken: AccessTokenVerifier;
+  learnerSettingsStore: LearnerSettingsStore;
+  /** Better Auth (or any) handler served under `/api/v1/auth/*`, with the request untouched. */
+  authHandler?: (request: Request) => Promise<Response>;
+  authHandoff?: AuthHandoff;
 };
 
 /**
  * Builds the StreetThai HTTP API under `/api/v1`, with its OpenAPI document at
  * `/api/v1/openapi/json`. Serve it with `api.fetch(request)`.
  */
-export function createApi({ now, generateId, languageModel, verifyAccessToken }: ApiAdapters) {
+export function createApi({
+  now,
+  generateId,
+  languageModel,
+  verifyAccessToken,
+  learnerSettingsStore,
+  authHandler,
+  authHandoff,
+}: ApiAdapters) {
   const auth = authMacro(verifyAccessToken);
 
   return new Elysia({ prefix: "/api/v1" })
@@ -52,7 +67,13 @@ export function createApi({ now, generateId, languageModel, verifyAccessToken }:
     .use(learnerRoutes({ auth, now }))
     .use(memoryBankRoutes({ auth, now, generateId }))
     .use(captureRoutes({ languageModel }))
-    .use(audioClipRoutes());
+    .use(audioClipRoutes())
+    .use(syncRoutes({ auth, store: learnerSettingsStore }))
+    .use(authHandoffRoutes({ auth, authHandoff }))
+    .all("/auth/*", { parse: "none", detail: { hide: true } }, ({ request }) => {
+      if (authHandler === undefined) throw new NotFound();
+      return authHandler(request);
+    });
 }
 
 /**

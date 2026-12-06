@@ -44,6 +44,11 @@ describe("OpenAPI document generated from the Zod schemas", () => {
       "DELETE /api/v1/memory-bank/phrase-cards/{phraseCardId}": ["200", "401", "404", "422", "500"],
       "POST /api/v1/capture/decode/stream": ["422", "500"],
       "GET /api/v1/audio-clips/{audioClipId}": ["404", "422", "500"],
+      "POST /api/v1/sync/learner-settings/pull": ["200", "401", "422", "500"],
+      "POST /api/v1/sync/learner-settings/push": ["200", "401", "422", "500"],
+      "GET /api/v1/sync/learner-settings/stream": ["401", "422", "500"],
+      "POST /api/v1/auth-handoff/{handoffId}/complete": ["200", "401", "404", "422", "500"],
+      "POST /api/v1/auth-handoff/{handoffId}/claim": ["200", "404", "422", "500"],
     });
   });
 

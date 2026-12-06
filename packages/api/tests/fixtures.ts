@@ -1,6 +1,7 @@
 import { SignJWT } from "jose";
 import {
   createApi,
+  createMemoryLearnerSettingsStore,
   createScriptedLanguageModel,
   createSupabaseAccessTokenVerifier,
   type ApiAdapters,
@@ -25,6 +26,7 @@ export function createTestApi(overrides: Partial<ApiAdapters> = {}) {
       issuer: testIssuer,
       now: () => fixedNow,
     }),
+    learnerSettingsStore: createMemoryLearnerSettingsStore({ now: () => fixedNow }),
     ...overrides,
   });
 }
