@@ -144,7 +144,7 @@ The QR holds the public dish URL with the order choices in the fragment only, fo
 2. Bottom sheets become centred dialogs, max 480, at 1024 and up. Every dialog, including the inferred sign-in and paywall, gets the QR dialog's max height, a pinned header with Close and a body that scrolls. Confirm dialogs stay dialogs.
 3. The mic is a click toggle, and every desktop mic caption uses a click wording, never "Hold".
 4. Nothing autoplays on page load, and a rejected `play()` falls back to the visible Play.
-5. Hover never reveals information, and hover styles live under `(hover: hover)` only.
+5. Hover never reveals information, and hover styles live under `(hover: hover)` only. The one exception is a tooltip that repeats the accessible name of an icon-only control in the collapsed rail; it also shows on keyboard focus.
 6. Cards cap at 560. English prose caps at 68ch, Thai and Sound Spelling are sized in rem, and every Thai span carries `lang="th"`.
 7. Dish pages and Legal keep their public shell with no rail, and the dish page shows a text Back with in-app history.
 8. "This phone" strings need a device variant (Copy gap 25).
