@@ -1,6 +1,6 @@
 # TOM-42 hi-fi sign-in and account access at 390pt
 
-Sign-in is one bottom sheet with three methods (Apple, Google, email), and an account is only ever asked for when it does something for the learner: a pass, keeping progress, or another phone. Free never needs an account. The frames live in the Paper file "Street Thai" on the page "Account & Checkout", in six group artboards in its own band (the page header lists every band, including TOM-43 and TOM-44). The panel reached an average of 8.88 in round 2.
+Sign-in is one bottom sheet with two methods (Google and a 6-digit email code), and an account is only ever asked for when it does something for the learner: a pass, keeping progress, or another phone. Free never needs an account. The frames live in the Paper file "Street Thai" on the page "Account & Checkout", in six group artboards in its own band (the page header lists every band, including TOM-43 and TOM-44). The panel reached an average of 8.88 in round 2. Sign in with Apple is deferred to the NitroUI iOS app (ADR-0008), so no frame shows it.
 
 Since [TOM-64](TOM-64.md), `Home · progress restored` shows the download status tile, and both Home frames carry the pack mark and the settings cog tab.
 
@@ -28,9 +28,9 @@ The sheet opens from four places, and each states its own reason under the title
 
 ## Button order is fixed, with two logged exceptions
 
-The order is Apple (the one filled button), Google, then email. A fixed order means the learner finds the same method in the same place on every sheet. There are two exceptions, both logged in the TOM-37 Decisions Log:
+The order is Google (the one filled button), then email. A fixed order means the learner finds the same method in the same place on every sheet. There are two exceptions, both logged in the TOM-37 Decisions Log:
 
-- **Session expired** shows "You used Google last time" and puts the last-used method first and filled, so the learner does not create a second account by accident. When the last method is unknown, the default order applies. The round-2 visual reviewer asked to restore Apple as the filled button here; that request was rejected because the exception is deliberate.
+- **Session expired** shows "You used Google last time" and puts the last-used method first and filled, so the learner does not create a second account by accident. When the last method is unknown, the default order applies.
 - **No pass found** has no filled button at all. The method that was just checked turns outlined and moves last, so nothing pushes the learner back into the account that has no pass.
 
 ## One email carries both a link and a 6-digit code
@@ -43,7 +43,7 @@ An installed iPhone web app has its own cookies, separate from Safari, so a plai
 
 ```mermaid
 flowchart TD
-  Tap["Tap Apple or Google"] --> Wait["Installed app · finishing sign-in"]
+  Tap["Tap Google"] --> Wait["Installed app · finishing sign-in"]
   Wait -->|"BroadcastChannel success"| Toast["Sheet closes into the sign-in toast"]
   Wait -->|"Result lands in Safari"| Return["Safari: return to the app + 6-digit code"]
   Return -->|"App polls pending id, or learner types code"| Toast
@@ -54,9 +54,9 @@ flowchart TD
 
 `window.open` runs synchronously in the tap handler so the window stays inside the app. The app holds a secret pending id and polls it, so a failure in the Safari tab reaches the app by itself, and the tab only says "Go back to StreetThai to try again." The platform split uses `display-mode: standalone`, not the user agent.
 
-## In-app browsers hide Apple and Google
+## In-app browsers hide Google
 
-Apple and Google sign-in fail inside Instagram, Facebook, TikTok, WhatsApp and LINE browsers, so the sheet hides them instead of letting them fail. Email is the filled button, because the code works there. The second button is "Open in Safari" in LINE (it honours `?openExternalBrowser=1`) and "Copy link" elsewhere. "Copy link" changes to "Copied" for 4 s, announced by a polite live region in the sheet. The "Link copied" toast is a visual mirror, marked `aria-hidden`, so the change is announced once.
+Google sign-in fails inside Instagram, Facebook, TikTok, WhatsApp and LINE browsers, so the sheet hides it instead of letting it fail. Email is the filled button, because the code works there. The second button is "Open in Safari" in LINE (it honours `?openExternalBrowser=1`) and "Copy link" elsewhere. "Copy link" changes to "Copied" for 4 s, announced by a polite live region in the sheet. The "Link copied" toast is a visual mirror, marked `aria-hidden`, so the change is announced once.
 
 ## Progress merges without asking
 
@@ -77,13 +77,13 @@ Sessions last 7 days and extend on use. Review, listening and everything local k
 - No copy says "magic link", "OTP", "session" or "token", and none claims the email link opens the app or that sign-in through Safari signs in the app.
 - A learner who cancels a provider window sees the sheet unchanged, with no warning.
 
-## Copy gap 14 asks four questions, from the sign-in email to Hide my email
+## Copy gap 14 asks three questions and records one resolved
 
-Copy "Gaps for the owner" 14 holds every English string on these frames and asks four questions:
+Copy "Gaps for the owner" 14 holds every English string on these frames, three open questions and one resolved one:
 
 - (a) confirm "scores" in the cold-page reason (fallback "phrases and progress");
 - (b) the sign-in email itself (subject, body, the WICG code line) is unwritten (later: TOM-62);
-- (c) Apple "Hide my email" can create a second account: build a "Link email" flow later, or rely on the pass-sheet line and the session sheet's last-used method (fallback: the latter);
+- (c) resolved: Apple "Hide my email" no longer applies, because Sign in with Apple is deferred to the NitroUI iOS app (ADR-0008);
 - (d) legal line wording and links depend on TOM-47.
 
 ## Each group borrows from iOS references, and five design skills shaped them
@@ -91,7 +91,7 @@ Copy "Gaps for the owner" 14 holds every English string on these frames and asks
 All references are iOS screens from Mobbin, with links in each group's notes frame:
 
 - **Sign-in sheet and Settings:**
-  - Borrowed: Lifesum and Cal AI (Apple as the one filled row, the rest outlined at the same size), Photoroom (title plus one reason line), Coursera and NYT Cooking (account status as a plain row at the top of Settings).
+  - Borrowed: Lifesum and Cal AI (one filled row, the rest outlined at the same size), Photoroom (title plus one reason line), Coursera and NYT Cooking (account status as a plain row at the top of Settings).
   - Rejected: Wolt (two filled buttons and a guest button) and Duolingo ABC (a loud sign-out button).
 - **Email:**
   - Borrowed: Alma (email stays in the same sheet), Sora (one code field, quiet resend), Swarm (resend countdown), Substack (link or code in one sentence) and Yahoo News (error line under the field).
@@ -120,4 +120,4 @@ Skills applied:
 | 1 | r1 | 8.3 | 8.1 | 8.3 | 7.4 | 7.9 | 8 | 6/6 pass |
 | 2 | r2 | 9.1 | 8.8 | 9.1 | 8.6 | 8.8 | 8.88 | 8/8 pass |
 
-The round 2 blockers were fixed in Paper before approval. One request was rejected: restoring Apple as the filled button on session expired, because the last-used exception is logged in the TOM-37 Decisions Log.
+The round 2 blockers were fixed in Paper before approval. No frame carries an Apple button, and Google is the filled button, because the PWA MVP signs in with Google and a 6-digit email code only ([ADR-0008](../../docs/adr/0008-better-auth-and-rxdb-sync.md)).

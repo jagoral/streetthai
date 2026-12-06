@@ -134,7 +134,7 @@ Copy "Gaps for the owner" 16 holds every English string on these frames and thes
 - (b) The paywall title "Learn with Pro" is a placeholder (fallback: keep).
 - (c) Decided by the coordinator: Early Access shows only the Pass, as static text (the owner may override). Confirm the Pack 4 wording.
 - (d) Legal follow-ups, which need review before Paddle goes live: see the TOM-37 Decisions Log paywall entries in Linear and Copy gap 16 in Paper.
-- (e) The Annual Day-358 reminder line is not drawn (later: TOM-55, TOM-62).
+- (e) The Annual Day-358 reminder line is not drawn (TOM-55 draws the Annual line in Manage plan, see [TOM-55](TOM-55.md); the email is TOM-62).
 - (f) The "Contact us" destination is not decided (later: [TOM-47](TOM-47.md)).
 
 ## Each group borrows from iOS references, and five design skills shaped them

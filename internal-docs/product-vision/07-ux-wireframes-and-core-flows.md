@@ -19,7 +19,7 @@ Cold pages lead with big Play buttons and plain English (Sound Spelling slightly
 │  │  ▶  ONE MORE ROUND!  ìik yók nʉng (อีกยกนึง)         │ │
 │  └──────────────────────────────────────────────────────┘ │
 │  [ 🥊 Quiz Yourself on 6 Kru Calls (No Signup) → ]        │
-│  [ 🍎 Continue with Apple ]    [ G Continue with Google ] │
+│  [ G Continue with Google ]    [ Continue with email ]    │
 │  StreetThai • Free pocket tools • $19.99 90-day pass      │
 │  (one-time, no auto-renew • unlocks full Muay Thai pack   │
 │   + hands-free gym commute loop • runs in your browser)   │
@@ -43,7 +43,7 @@ Cold pages lead with big Play buttons and plain English (Sound Spelling slightly
 │  └──────────────────────────────────────────────────────┘ │
 │  Protein: [● mǔu sàp] [gài] [mǔu grɔ̀ɔp] [dtâo-hûu] [jee] │
 │  Spice:   [● no chili] [less] [med] [very] [+ ⚠️ Allergy] │
-│  [ 🖼️ Save Card PNG (Instant) ] [ 📲 Save Offline App ]   │
+│  [ 🖼️ Save card ] [ 📲 Save Offline App ]                 │
 │  StreetThai • Allergy & Dietary Cards FREE forever        │
 └───────────────────────────────────────────────────────────┘
 ```
@@ -133,8 +133,8 @@ Tapping the preview or `⌃` expands the exchange:
 - **Say it first:** the Sound Spelling inside each pill is hidden while the pitch icons stay as the hint. The learner says the phrase from the English, taps `Reveal`, and records with `Hold: A/B` (hold, or tap once to start and again to stop). This recall-then-compare loop is the learning core of the card, and it is what learner personas valued most.
 - **One player per screen:** the dock plays the selected line and names it (`Your line`, `Their question`, `Your reply`). Tapping a line or the preview's `▶` selects it. `Hold: A/B` is disabled while the Reply Variant is selected, because the learner never repeats the vendor's line.
 - **Reply Variant:** the expanded view shows its Sound Spelling pills and English meaning, never its Thai script. `+1 more` switches to the second variant, and the voice is set in the More sheet.
-- **Thai script is not on the default card.** A learner who doesn't read Thai never needs it at the stall, and the vendor sees it through `Show to Local` ([ch.08 Stage 1](./08-progressive-reading-path.md#stage-1--speak-first-mvp-default)).
-- **More (⋯) sheet:** `Show to Local` (the Thai script at 32px, which opens the full-screen view), `Voice: Male`, `Local Tip`, `ChatGPT Voice Roleplay`, then the `Audited: Kru Name ✓` badge and `Report`.
+- **Thai script is not on the default card.** A learner who doesn't read Thai never needs it at the stall, and the vendor sees it full screen through `Show the vendor` ([ch.08 Stage 1](./08-progressive-reading-path.md#stage-1--speak-first-mvp-default)).
+- **More (⋯) sheet:** `Show the vendor` (the Thai script at 32px, which opens the full-screen view), `Voice: Male`, `Local Tip`, `ChatGPT Voice Roleplay`, then the `Audited: Kru Name ✓` badge and `Report`.
 - **Visual rules:** every syllable in every state is a ch.06 tone pill with its 1px border and its pitch icon inside. Active states fill instead of drawing outlines: 0.75x and recording turn ink, a selected line turns white. Type follows [ADR-0006](../../docs/adr/0006-one-focus-per-screen.md).
 - **Duration-Gated Pitch-Contour Overlay:** Whole-phrase cards use `Hold: A/B` audio comparison (`Native 1.0x → 0.4s → User`) with no F0 clutter. Tapping core 1–2 syllable words inside `Word-by-Word` opens Pitch Compare against **`102` isolated studio citation words** (`204` clips): **~77 live/long-vowel words AND the gender-critical `kâ`/`ká` pair display the F0 contour** (3-sec calibration, semitone norm against median F0, DTW alignment, 1-line slope cue), while ultra-short stopped syllables (`< 90ms` voiced vowel like `bàt`, `dtàp`, `kráp`) are suppressed via a **duration gate** to `Hold: A/B` + stop cue. Zero server upload, zero fake % score.
 - **Trust Badges:** `[Audited: Kru Name ✓]` appears **only** on studio cards, in the More sheet; custom AI cards are transparently labeled **`Beta Tone Card (auto-generated)`** with yellow `Check tone` chips + `"Ask a Thai friend to verify"` share + **`Practise in ChatGPT Voice`** prompt copy button; synthetic TTS displays an `auto-voice` badge + ID3/C2PA metadata.
@@ -173,7 +173,7 @@ Active 2-AFC / 3-AFC forced-choice quizzes across both M & F studio voices (high
 ## 3. Free-Forever Allergy & Dietary Street Food Builder, Prices & Quick-Copy `[MVP v1.0]`
 
 ### A. 3-Step Street Food Order Builder (Zero Credits)
-- **Instant First-Visit Offline Backup:** 1-tap **`Save Card PNG`** right on the first visit + browser-aware install guide (iPhone Safari, Chrome or Edge: `Share ↑ → Add to Home Screen`; Android: one `Install app` button; in-app browsers from LINE, WhatsApp, Instagram or Facebook: `Open in your browser` first; `Save to Photos` works everywhere) + `"Offline ready ✓ / Re-download"` badge.
+- **Instant First-Visit Offline Backup:** 1-tap **`Save card`** right on the first visit + browser-aware install guide (iPhone Safari, Chrome or Edge: `Share ↑ → Add to Home Screen`; Android: one `Install app` button; in-app browsers from LINE, WhatsApp, Instagram or Facebook: `Open in your browser` first; `Save card` works everywhere) + `"Offline ready ✓ / Re-download"` badge.
 - **Step 1 — Top-100 Dishes (Fuzzy Search):** Indexed on 3+ romanization variants (`kaprao`/`krapow`/`gaprao`) + English keywords (`pàt gà-prao`, `kâao sɔɔi` [Mid `sɔɔi`], `sôm-dtam`, `dtôm-yam`, `pàt tai`, `kâao kài jiao`, iced tea/latte, boat noodles, etc.).
 - **Step 2 — 10 Proteins & Dietary Options:** `mǔu sàp` (minced pork), `mǔu grɔ̀ɔp` (crispy pork), `gài` (chicken), `nʉ́a` (beef), `gûng` (shrimp), `tá-lee` (seafood), **`bplaa` (`ปลา` — fish)**, `dtâo-hûu` (tofu), **`mang-sà-wí-rát` (`มังสวิรัติ` — vegetarian, with explicit warning that stalls routinely add fish sauce, oyster sauce, shrimp paste [`gà-bpì` กะปิ] & dried shrimp [`gûng hɛ̂ɛng` กุ้งแห้ง] + 1-tap exclusion toggles)**, and **`jee` (`เจ` — strict Thai vegan: no meat, dairy, eggs, garlic, or onion)**.
 - **Step 3 — 24 Modifiers & Dedicated Allergy Cards (Every One With Studio Audio; All 12 Safety Slots 100% Double-Rated):**

@@ -1,6 +1,6 @@
 # TOM-51 mid-fi Desktop base: breakpoints, navigation and main screens at 1280
 
-StreetThai is one PWA (ADR-0001), so the phone design stays the source and desktop only adds a 240 left rail, one centred 640 column and a few desktop rules. Owner answer Q4 in TOM-37 asked for "just the most important things", so each 1280 frame recomposes a cloned 390 screen and everything else is inferred from its 390 design. The frames live in the Paper file "Street Thai" on the new page "Desktop". The panel reached an average of 9.12 in round 2, and a polish pass followed before approval.
+StreetThai is one PWA (ADR-0001), so the phone design stays the source and desktop only adds a 240 left rail, one centred 640 column and a few desktop rules. Owner answer Q4 in TOM-37 asked for "just the most important things", so each 1280 frame recomposes a cloned 390 screen and everything else is inferred from its 390 design. The frames live in the Paper file "Street Thai" on the new page "Desktop". The panel reached an average of 9.12 in round 2, and a polish pass followed before approval. After an owner review found the first rail dated, the rail was reworked to follow the soft pill sidebars of ChatGPT, Claude and Linear, with a clear divider to the content and a collapsed state.
 
 ## The Desktop page holds one band with screens above their notes
 
@@ -15,9 +15,10 @@ StreetThai is one PWA (ADR-0001), so the phone design stays the source and deskt
   - `Review · 1280`
   - `Dish page · 1280`
   - `Show the vendor · 1280`
+  - `Shell · 1280 · rail collapsed`
 - **Annotation row:**
   - `Desktop · rule note`, under the breakpoint table
-  - `Shell · 1280 · notes`, `Home · 1280 · notes`, `Phrases · 1280 · notes`, `Phrase card · 1280 · notes`, `Review · 1280 · notes`, `Dish page · 1280 · notes` and `Show the vendor · 1280 · notes`, each under its screen
+  - `Shell · 1280 · notes`, `Home · 1280 · notes`, `Phrases · 1280 · notes`, `Phrase card · 1280 · notes`, `Review · 1280 · notes`, `Dish page · 1280 · notes`, `Show the vendor · 1280 · notes` and `Shell · 1280 · rail collapsed · notes`, each under its screen
   - `Desktop · states`, the DoD-7 table, and `Desktop · notes`, which holds sources, worst case, references, skills and follow-ups
 
 Each 1280 frame is a recomposition, not a redesign, and its notes frame names the source:
@@ -62,15 +63,27 @@ Tablets are touch, so a third navigation pattern (an icon rail at 768-1023) was 
 
 At 200% and 400% zoom, or with 200% browser text, a 1280 window falls below 48rem and gets the phone layout, which reflows at 320 like the 390 design. A window from 1152 to 1535 at 150% lands on the tablet rule, and 1024 to 1151 at 150% gets the phone layout. The rail exists only from 64rem of CSS width. It scrolls inside itself when the viewport is short, for example 1366x768 at 125%.
 
-## The rail mirrors the tab bar and never shows colour alone
+## The rail is a soft pill rail that mirrors the tab bar and never shows colour alone
 
-`Shell · 1280` draws the rail on `--background` with a `--border` hairline, sticky at the top with `100dvh` height.
+`Shell · 1280` draws the rail on `--background`, the same cream as the page, sticky at the top with `100dvh` height. The same rail is used in `Home · 1280`, `Phrases · 1280` and `Phrase card · 1280`, with the parent item active.
 
-- **Top:** the Logo D lockup, cloned from page Brand ("Logo · master sheet", section 7 top bar lockup), linking to Home. It is a 24 tall lockup with a 20 symbol, and the symbol sits on the 24 glyph lane of the nav items. Its colours follow [TOM-50](TOM-50.md): navy from `--brand-navy`, red from `--destructive`.
-- **Items:** Home, Phrases, Food and Settings in tab bar order, each with its TOM-64 tab glyph at 22 and a label. The active item shows an ink bar, the filled glyph, a medium label and `aria-current="page"`. Inactive items use `--muted-foreground`. There are no badges or counts.
-- **Account slot:** 76 tall in both states. Signed out it holds one outlined "Sign in" that opens the [TOM-42](TOM-42.md) sign-in as a centred dialog. Signed in it stays empty at the same height, because Settings holds the account.
-- **Markup:** `nav aria-label="Main"` with a list of links. Focus order is Skip to content, logo, the four items, the account slot, then `main`. On a route change focus moves to the page H1 (`tabindex=-1`). Rail items get a 2px `--ring` focus-visible ring and a `--muted` hover fill only under `(hover: hover)`.
+- **Divider:** a full-height 1px line on the rail's right edge in `--input` at 40% (`color-mix(in srgb, var(--input) 40%, transparent)`). `--border` was tried first and is too faint on `--background`; `--input` at 40% reads clearly and stays calm. The collapsed rail and the 1280 schematic in `Breakpoints · table` keep the same divider.
+- **Top:** the Logo D lockup, cloned from page Brand ("Logo · master sheet", section 7 top bar lockup), linking to Home. It is a 24 tall lockup with a 20 symbol on the glyph lane of the nav items. Its colours follow [TOM-50](TOM-50.md): navy from `--brand-navy`, red from `--destructive`. Beside it sits a 44 "Collapse sidebar" button with the sidebar glyph at 20 in `--muted-foreground`, `aria-expanded="true"` and a "Collapse sidebar" tooltip.
+- **Items:** Home, Phrases, Food and Settings in tab bar order. Rows are 44 tall with 12 inline padding, a 20 TOM-64 tab glyph and a label, with a gap of 4 between rows. The active item sits in a soft `--card` pill (`--radius-xl`) with the filled glyph, a medium label and `aria-current="page"`, so state is shown by shape, glyph and weight, never by colour alone. There is no ink bar. Inactive items use the rest glyph and `--muted-foreground`. There are no badges or counts.
+- **Hover and focus:** hover adds a `--muted` pill only under `(hover: hover)`. Focus shows a 2px `--ring` outline (5.17:1 on `--background`) around the pill shape.
+- **Account slot:** 76 tall in both states. Signed out it holds a quiet text row, the person glyph at 20 and "Sign in" in `--foreground`, with a pill on hover and focus; it opens the [TOM-42](TOM-42.md) sign-in as a centred dialog. Signed in it holds a quiet avatar row at the same height, an initials circle and "Account", with the same pill on hover and focus; it opens Settings > Account ([TOM-55](TOM-55.md)). `Desktop · states` draws the signed-out row with its hover and focus state and annotates the signed-in row.
+- **Markup:** `nav aria-label="Main"` with a list of links. Focus order is Skip to content, logo, Collapse sidebar, the four items, the account slot, then `main`. On a route change focus moves to the page H1 (`tabindex=-1`).
 - **When it shows:** on roots and on pushed screens (Pack, Topic, phrase card) with the parent item active. It hides on focus tasks (review, hands-free, drills, builder steps, paywall, sign-in), which show Close instead and keep a `main` landmark and an H1.
+
+## The learner can collapse the rail to 72, and expanded is the default
+
+`Shell · 1280 · rail collapsed` draws a 72 wide icon rail: the symbol-only logo link, an "Expand sidebar" button with the same sidebar glyph (`aria-expanded="false"`), and 44 icon buttons with a gap of 4. The active item keeps `aria-current="page"`, the `--card` pill and the filled glyph, and every link keeps its accessible name. The Sign in row becomes the person icon at the bottom.
+
+- **Rule:** only the learner collapses the rail, with the sidebar button. The choice is remembered per device as a local setting, not synced. The default is expanded, and nothing collapses the rail on its own.
+- **Tooltips:** annotated on Phrases. They sit right of the icon on `--primary` with `--primary-foreground` text, open on hover and on keyboard focus after 300 ms and then instantly while one is open, and close on Escape. They repeat the visible name only.
+- **Column:** the 640 column re-centres in the 1208 right of the rail. The divider stays.
+
+The sidebar glyph is new: TOM-51 added "Icon · sidebar" to the [TOM-64](TOM-64.md) library on Shell & Patterns (24 grid, stroke 2, a rounded rectangle with a line for the panel), and it is added to the TOM-64 library (see its glyph table).
 
 ## One 640 column, and the side space stays empty
 
@@ -112,10 +125,10 @@ Recording is a toggle with `aria-pressed`: click to start, click to stop, with a
 
 ## Show the vendor becomes an "Open on your phone" QR dialog with a mouse
 
-`Show the vendor · 1280` shows the dialog only at 1024 and up with `(hover: hover) and (pointer: fine)`, never by width alone, because a touch iPad is already the phone-like device. It covers Show the vendor, Show the cook and "Open on your phone", with the same copy. The TOM-50 polite word gate runs first. An iPad with a trackpad may report a fine pointer and get the dialog; "Show it here instead" covers it.
+`Show the vendor · 1280` shows the dialog only at 1024 and up with `(hover: hover) and (pointer: fine)`, never by width alone, because a touch iPad is already the phone-like device. It covers Show the vendor, from the dish page and the allergy card, and "Open on your phone", with the same copy. The TOM-50 polite word gate runs first. An iPad with a trackpad may report a fine pointer and get the dialog; "Show it here instead" covers it.
 
 - **Dialog:** `role="dialog"`, `aria-modal="true"`, labelled by the title and described by the body. It is max 480 wide and max `calc(100dvh - var(--space-6) * 2)` tall. The header with the 44 Close stays pinned and the body scrolls inside. Nothing is filled.
-- **Copy:** title "Open on your phone", body "Scan with your phone camera. Your order opens there, ready to show the vendor." The cook variant ends "ready to show the cook."
+- **Copy:** title "Open on your phone", body "Scan with your phone camera. Your order opens there, ready to show the vendor." The allergy card uses the same copy.
 - **QR:** at least 200, quiet zone 4 modules, `--foreground` modules on a `--card` tile in both themes, generated on the device into a fixed 264 box. Accessible name "QR code: open this order on your phone". The drawn pattern is a placeholder.
 - **Below the QR:** the link as selectable text, "Copy link" (toast "Link copied", `role="status"`, at the bottom centre of the dialog), "Share" only where `navigator.share` exists, and the text button "Show it here instead" with the expand glyph. Without Share, Copy link goes full width; Share is never shown disabled.
 - **Focus:** lands on the title, stays in the dialog, and returns to the button that opened it.
@@ -131,7 +144,7 @@ The QR holds the public dish URL with the order choices in the fragment only, fo
 2. Bottom sheets become centred dialogs, max 480, at 1024 and up. Every dialog, including the inferred sign-in and paywall, gets the QR dialog's max height, a pinned header with Close and a body that scrolls. Confirm dialogs stay dialogs.
 3. The mic is a click toggle, and every desktop mic caption uses a click wording, never "Hold".
 4. Nothing autoplays on page load, and a rejected `play()` falls back to the visible Play.
-5. Hover never reveals information, and hover styles live under `(hover: hover)` only.
+5. Hover never reveals information, and hover styles live under `(hover: hover)` only. The one exception is a tooltip that repeats the accessible name of an icon-only control in the collapsed rail; it also shows on keyboard focus.
 6. Cards cap at 560. English prose caps at 68ch, Thai and Sound Spelling are sized in rem, and every Thai span carries `lang="th"`.
 7. Dish pages and Legal keep their public shell with no rail, and the dish page shows a text Back with in-app history.
 8. "This phone" strings need a device variant (Copy gap 25).
@@ -155,15 +168,15 @@ Banned on desktop: "iPhone", "Get / Download / Install the app" and "not availab
 
 ## Every icon and mark comes from a shared source
 
-Every icon comes from the [TOM-64](TOM-64.md) library on Shell & Patterns, and the six Logo D lockups on the page use `--brand-navy` as TOM-50 describes, so the page carries no raw hex.
+Every icon comes from the [TOM-64](TOM-64.md) library on Shell & Patterns, including the sidebar glyph this unit added. The six Logo D lockups and the collapsed rail's symbol use `--brand-navy` and `--destructive` as TOM-50 describes, so the page carries no raw hex.
 
-## Each screen borrows from Mobbin references, and four design skills shaped it
+## Each screen borrows from Mobbin references, and the design skills shaped it
 
 All references are web screens on Mobbin, with links in `Desktop · notes`.
 
 - **Rail:**
-  - Borrowed: Duolingo Learn (a labelled rail mirroring the phone tabs one to one) and ChatGPT logged out (a quiet rail with sign-in pinned at the bottom).
-  - Rejected: Duolingo's upsell column and ChatGPT's history lists.
+  - Borrowed: Claude (a cream sidebar on the page colour, a soft active fill, a collapse toggle beside the wordmark, the account at the bottom), Pi (a cream rail, a soft rounded active fill, a divider line to the content), ElevenLabs (a rounded active pill, a sidebar toggle icon, airy rows), Duolingo Learn (a labelled rail mirroring the phone tabs one to one) and ChatGPT logged out (sign-in pinned at the bottom).
+  - Rejected: Claude's and ChatGPT's history lists, Pi's oversized rail type, ElevenLabs' section headers, and Duolingo's upsell column.
 - **Column:**
   - Borrowed: Notion AI home (about 600 wide, secondary items below, never beside).
 - **Review:**
@@ -177,9 +190,10 @@ All references are web screens on Mobbin, with links in `Desktop · notes`.
 
 Skills applied:
 
-- `apple-design`: wayfinding on every screen (one active rail item, Close on focus tasks), and the dialog is a modal task with a dimming scrim.
+- `apple-design`: wayfinding on every screen (one active rail item, Close on focus tasks), the active item shown by shape, glyph and weight together, and the dialog is a modal task with a dimming scrim.
 - `emil-design-eng`: keyboard-driven review actions never animate, the dialog stays centred, and hover lives under `(hover: hover) and (pointer: fine)`.
-- `design-taste-frontend`: equal left and right edges around the centred column, one button style, and no sideways scroll.
+- `design-taste-frontend`: equal left and right edges around the centred column in both rail states, one quiet rail with no ink bar, one button style, and no sideways scroll.
+- `mobbin:best-practices` and `mobbin:search`: one query for the soft pill rail, three new references.
 - `break-ui` thinking: zoom, 3-digit counts, long pack and dish names, short viewports and the narrowest 1024 window.
 
 ## Two panel rounds took the design from 8.46 to 9.12
@@ -191,15 +205,13 @@ Skills applied:
 
 A polish pass followed round 2. It added the 150% zoom range to the zoom rule and the focus ring on the review card group, and wrote the dialog rule (pinned header, scrolling body, the QR dialog's max height) into `Desktop · rule note`. It gave the dish page a text Back in the installed window, noted Thai word breaks, relabelled each 1280 frame with its cloned source, added the desktop strings to Copy gap 25 and moved the dock rule into the rule note.
 
-## Ten follow-ups go to the owner and other units
+## Eight follow-ups go to the owner and other units
 
 - **Review:** a keyboard shortcuts sheet and a Settings "Keyboard shortcuts" toggle.
-- **Hover:** hover specs for rows, links and rail items.
+- **Hover:** rows and text links still need their own hover specs.
 - **TOM-63:** dark theme at 1280.
 - **Owner:** what a cold "/" shows on desktop.
 - **Copy:** a desktop sign-in nudge, because free progress is kept per device and desktop Home starts at first run until sign-in.
-- **Naming:** align "Show to Local" (ch.07), "Show it in Thai" (Paper) and "Show the cook".
 - **Brand:** align the Legal and Home text wordmarks with the rail's Logo D lockup; the reference size is in `Shell · 1280 · notes`.
 - **Allergy cards:** a QR handoff for the allergy card that carries no health data in the URL.
-- **TOM-50:** match the dish title size at 390 to the desktop H1.
 - **TOM-39 and TOM-40:** the signed-out Home shows "Your Gym pack" while Phrases shows Street Food as "Your pack" with Gym locked; both sources treat the chosen pack as a variable.
