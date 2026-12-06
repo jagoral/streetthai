@@ -1,6 +1,6 @@
 # TOM-50 hi-fi Dish page additions and Sound Guide at 390pt
 
-The public dish page `/dishes/pad-kra-pao` gains a polite word control, a Play row with one audio badge, a one-tap "Save card", a 1080x1920 saved card image and a Sound Guide sheet. Every dish frame is a clone of J1.1 Dish page (v3) from Journeys, and the additions are recorded as additions, not a redesign (DoD-8). The frames live in the Paper file "Street Thai" on the page "Cold pages", which [TOM-49](TOM-49.md) also uses. The panel reached an average of 8.82 in round 2, and a polish pass followed before approval.
+The public dish page `/dishes/pad-kra-pao` gains a polite word control, a Play row with one audio badge, a one-tap "Save card", a 1080x1920 saved card image and a Sound Guide sheet. Every dish frame is a clone of J1.1 Dish page (v3) from Journeys, and the additions are recorded as additions, not a redesign (DoD-8). The dish title is the page H1 at 390 and at desktop, so every dish clone names its title layer `Dish title (h1)`; its size at 390 is unchanged. The frames live in the Paper file "Street Thai" on the page "Cold pages", which [TOM-49](TOM-49.md) also uses. The panel reached an average of 8.82 in round 2, and a polish pass followed before approval.
 
 ## The Cold pages band holds these frames
 
@@ -169,10 +169,9 @@ Skills applied:
 
 A polish pass followed round 2. It added the selected-thumb edge and weight, the track focus ring, foreground marks, scroll padding, the Android frame name and toast check, an honest audit label, fold tags outside the frames, the "Playing" label in the text lane, and the "Save card, tap again" label.
 
-## Five follow-ups go to the owner, product docs, other units and engineering
+## Four follow-ups go to the owner, other units and engineering
 
 - **Owner:** ch.07 §3A keeps composed dish lines on computer voice, so the Studio chip may never apply to a dish line. Decide whether the studio state ships.
-- **Product docs:** ch.07 says "Save to Photos works everywhere", which is false on Android, desktop and in-app browsers.
 - **TOM-49:** the /muay-thai and /prices pages have no audio badge.
 - **TOM-55:** add a polite word row to Settings.
 - **Engineering:** add a Satori Thai golden-image build gate, so stacked Thai marks never float or collide on the saved card.

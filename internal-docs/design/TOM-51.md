@@ -125,10 +125,10 @@ Recording is a toggle with `aria-pressed`: click to start, click to stop, with a
 
 ## Show the vendor becomes an "Open on your phone" QR dialog with a mouse
 
-`Show the vendor · 1280` shows the dialog only at 1024 and up with `(hover: hover) and (pointer: fine)`, never by width alone, because a touch iPad is already the phone-like device. It covers Show the vendor, Show the cook and "Open on your phone", with the same copy. The TOM-50 polite word gate runs first. An iPad with a trackpad may report a fine pointer and get the dialog; "Show it here instead" covers it.
+`Show the vendor · 1280` shows the dialog only at 1024 and up with `(hover: hover) and (pointer: fine)`, never by width alone, because a touch iPad is already the phone-like device. It covers Show the vendor, from the dish page and the allergy card, and "Open on your phone", with the same copy. The TOM-50 polite word gate runs first. An iPad with a trackpad may report a fine pointer and get the dialog; "Show it here instead" covers it.
 
 - **Dialog:** `role="dialog"`, `aria-modal="true"`, labelled by the title and described by the body. It is max 480 wide and max `calc(100dvh - var(--space-6) * 2)` tall. The header with the 44 Close stays pinned and the body scrolls inside. Nothing is filled.
-- **Copy:** title "Open on your phone", body "Scan with your phone camera. Your order opens there, ready to show the vendor." The cook variant ends "ready to show the cook."
+- **Copy:** title "Open on your phone", body "Scan with your phone camera. Your order opens there, ready to show the vendor." The allergy card uses the same copy.
 - **QR:** at least 200, quiet zone 4 modules, `--foreground` modules on a `--card` tile in both themes, generated on the device into a fixed 264 box. Accessible name "QR code: open this order on your phone". The drawn pattern is a placeholder.
 - **Below the QR:** the link as selectable text, "Copy link" (toast "Link copied", `role="status"`, at the bottom centre of the dialog), "Share" only where `navigator.share` exists, and the text button "Show it here instead" with the expand glyph. Without Share, Copy link goes full width; Share is never shown disabled.
 - **Focus:** lands on the title, stays in the dialog, and returns to the button that opened it.
@@ -205,15 +205,13 @@ Skills applied:
 
 A polish pass followed round 2. It added the 150% zoom range to the zoom rule and the focus ring on the review card group, and wrote the dialog rule (pinned header, scrolling body, the QR dialog's max height) into `Desktop · rule note`. It gave the dish page a text Back in the installed window, noted Thai word breaks, relabelled each 1280 frame with its cloned source, added the desktop strings to Copy gap 25 and moved the dock rule into the rule note.
 
-## Ten follow-ups go to the owner and other units
+## Eight follow-ups go to the owner and other units
 
 - **Review:** a keyboard shortcuts sheet and a Settings "Keyboard shortcuts" toggle.
 - **Hover:** hover specs for rows and links.
 - **TOM-63:** dark theme at 1280.
 - **Owner:** what a cold "/" shows on desktop.
 - **Copy:** a desktop sign-in nudge, because free progress is kept per device and desktop Home starts at first run until sign-in.
-- **Naming:** align "Show to Local" (ch.07), "Show it in Thai" (Paper) and "Show the cook".
 - **Brand:** align the Legal and Home text wordmarks with the rail's Logo D lockup; the reference size is in `Shell · 1280 · notes`.
 - **Allergy cards:** a QR handoff for the allergy card that carries no health data in the URL.
-- **TOM-50:** match the dish title size at 390 to the desktop H1.
 - **TOM-39 and TOM-40:** the signed-out Home shows "Your Gym pack" while Phrases shows Street Food as "Your pack" with Gym locked; both sources treat the chosen pack as a variable.
