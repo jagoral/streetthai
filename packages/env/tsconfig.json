@@ -1,0 +1,8 @@
+{
+  "extends": "@streetthai/config/tsconfig.json",
+  "compilerOptions": {
+    "lib": ["es2024"],
+    "types": ["node"]
+  },
+  "include": ["**/*.ts"]
+}
