@@ -1,10 +1,11 @@
 import { designTokens } from "@streetthai/ui";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
-import { TanStackNitroPWAPlugin } from "@vite-pwa/tanstack/vite/nitro";
 import viteReact from "@vitejs/plugin-react";
+import { join } from "node:path";
 import { nitro } from "nitro/vite";
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
+import { VitePWA, type VitePWAOptions, type VitePluginPWAAPI } from "vite-plugin-pwa";
 import { APP_TAGLINE } from "./src/app-tagline.ts";
 
 /**
@@ -21,18 +22,13 @@ export const tanstackStartOptions = {
 } satisfies Parameters<typeof tanstackStart>[0];
 
 /**
- * Nitro options: every prerendered route is also a Nitro prerender route rule.
- */
-export const nitroOptions = {
-  routeRules: Object.fromEntries(prerenderedRoutes.map((path) => [path, { prerender: true }])),
-} satisfies Parameters<typeof nitro>[0];
-
-/**
- * Options for `@vite-pwa/tanstack`: the web app manifest and the Workbox `generateSW` precache.
+ * Options for `vite-plugin-pwa`: the web app manifest and the Workbox `generateSW` precache,
+ * globbed from Nitro's public output folder once Nitro has prerendered the HTML.
  */
 export const pwaOptions = {
   strategies: "generateSW",
   registerType: "autoUpdate",
+  injectRegister: false,
   includeManifestIcons: false,
   manifest: {
     name: "StreetThai",
@@ -50,30 +46,93 @@ export const pwaOptions = {
       { src: "/maskable-512x512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
   },
-  generateSW: {
+  workbox: {
     globPatterns: ["**/*.{js,css,html,png,woff2}"],
-    // PLATFORM: @vite-pwa/tanstack@0.0.5 maps a nested a/b/index.html to precache URL `a`, so the
-    // service worker never activates; map every nested index.html to its directory first.
+    navigateFallback: null,
+    clientsClaim: true,
+    skipWaiting: true,
+    // PLATFORM: workbox-build@7.4.1 precaches a/b/index.html as `a/b/index.html` and only resolves
+    // it for `a/b/`, so an offline `/a/b` navigation misses; key each index.html by its route.
     manifestTransforms: [
       async (entries) => ({
         manifest: entries.map((entry) => ({
           ...entry,
-          url: entry.url.replace(/^(.+)\/index\.html$/, "$1"),
+          url: entry.url === "index.html" ? "/" : entry.url.replace(/^(.+)\/index\.html$/, "$1"),
         })),
         warnings: [],
       }),
     ],
   },
-} satisfies Parameters<typeof TanStackNitroPWAPlugin<"generateSW", "classic">>[0];
+  integration: {
+    beforeBuildServiceWorker(resolved) {
+      if (nitroPublicDir === undefined) throw new ServiceWorkerBuildError("NITRO_OUTPUT_UNKNOWN");
+      resolved.workbox.globDirectory = nitroPublicDir;
+      resolved.workbox.swDest = join(nitroPublicDir, resolved.filename);
+    },
+  },
+} satisfies Partial<VitePWAOptions>;
+
+/**
+ * Nitro options: the standalone `bun` server preset; every prerendered route is also a Nitro
+ * prerender route rule; the service worker is generated after the prerender, before the server
+ * bundle, so the server serves `sw.js` as a static file that browsers always revalidate.
+ */
+export const nitroOptions = {
+  preset: "bun",
+  routeRules: {
+    ...Object.fromEntries(prerenderedRoutes.map((path) => [path, { prerender: true }])),
+    "/sw.js": { headers: { "cache-control": "no-cache" } },
+  },
+  hooks: {
+    "vite:compile:before": async (app) => {
+      nitroPublicDir = app.options.output.publicDir;
+      await pwaApi.generateSW();
+    },
+  },
+} satisfies Parameters<typeof nitro>[0];
+
+let nitroPublicDir: string | undefined;
+
+const serviceWorkerBuildErrors = {
+  NITRO_OUTPUT_UNKNOWN: "The service worker build ran before Nitro set its public output folder",
+  PWA_API_MISSING: "vite-plugin-pwa exposes no API on its plugin named vite-plugin-pwa",
+} as const;
+
+class ServiceWorkerBuildError extends Error {
+  constructor(reason: keyof typeof serviceWorkerBuildErrors) {
+    super(serviceWorkerBuildErrors[reason]);
+    this.name = "ServiceWorkerBuildError";
+  }
+}
+
+const pwaPlugins = VitePWA(pwaOptions).map(withoutCloseBundleServiceWorker);
+
+const pwaApi = findPwaApi(pwaPlugins);
 
 export default defineConfig({
   resolve: { tsconfigPaths: true },
-  ssr: { noExternal: ["@vite-pwa/tanstack"] },
   plugins: [
     tailwindcss(),
     tanstackStart(tanstackStartOptions),
     nitro(nitroOptions),
     viteReact(),
-    TanStackNitroPWAPlugin(pwaOptions),
+    ...pwaPlugins,
   ],
 });
+
+function withoutCloseBundleServiceWorker(plugin: Plugin): Plugin {
+  // PLATFORM: vite-plugin-pwa@2.0.0 builds the worker in `vite-plugin-pwa:build` closeBundle,
+  // before Nitro prerenders; the Nitro `vite:compile:before` hook builds it instead.
+  if (plugin.name !== "vite-plugin-pwa:build") return plugin;
+  const { closeBundle: _closeBundle, ...rest } = plugin;
+  return rest;
+}
+
+function findPwaApi(plugins: Plugin[]): VitePluginPWAAPI {
+  // PLATFORM: vite-plugin-pwa@2.0.0 exposes its API on the plugin named `vite-plugin-pwa`.
+  const api: VitePluginPWAAPI | undefined = plugins.find(
+    (plugin) => plugin.name === "vite-plugin-pwa",
+  )?.api;
+  if (api === undefined) throw new ServiceWorkerBuildError("PWA_API_MISSING");
+  return api;
+}
