@@ -4,7 +4,7 @@ The review session and the Done screen now have every state the core loop needs,
 
 ## The Core loop page holds these frames
 
-The review row starts at y 240 and the Done row at y 2600. `Core loop · index` sits on the left at x -760 and maps every acceptance criterion to its frames.
+The review states and the Done states each sit in their own band, and the page header lists every band. `Core loop · index` sits in the band's annotation row and maps every acceptance criterion to its frames.
 
 | Frame | What it holds |
 | --- | --- |

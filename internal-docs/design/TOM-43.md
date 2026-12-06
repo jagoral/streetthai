@@ -1,18 +1,18 @@
 # TOM-43 hi-fi paywall, plan picker and checkout handoff at 390pt
 
-The paywall is one screen with one filled button. The 90-Day Pass comes first and is preselected, and the buy label follows the chosen plan. The trial is a text button that runs in the app with no Paddle involvement. Paddle draws its own checkout overlay. The app draws only the screens around that overlay, and it never calls a pass active until the server confirms it. The frames live in the Paper file "Street Thai" on the page "Account & Checkout", in four group artboards from y 40000, below TOM-42 (y 0 to 18000) and TOM-44 (y 20000 to about 34000). The panel reached an average of 9.0 in round 2.
+The paywall is one screen with one filled button. The 90-Day Pass comes first and is preselected, and the buy label follows the chosen plan. The trial is a text button that runs in the app with no Paddle involvement. Paddle draws its own checkout overlay. The app draws only the screens around that overlay, and it never calls a pass active until the server confirms it. The frames live in the Paper file "Street Thai" on the page "Account & Checkout", in four group artboards in its own band, separate from the TOM-42 and TOM-44 bands (the page header lists every band). The panel reached an average of 9.0 in round 2.
 
 ## The Account & Checkout page holds these TOM-43 frames
 
-**Group · Paywall (y 40000):** `Paywall · default` (the 390 x 844 first view), `Paywall · matrix open` (the full scroll), `Paywall · Monthly selected`, `Paywall · extend mode`, `Paywall · notes`.
+**Group · Paywall:** `Paywall · default` (the 390 x 844 first view), `Paywall · matrix open` (the full scroll), `Paywall · Monthly selected`, `Paywall · extend mode`, `Paywall · notes`.
 
-**Group · Consent and legal (y 43000):** `Paywall · consent unchecked (buy disabled)`, `Paywall · consent checked (buy enabled)`, `Paywall · outside EU (no consent box)`, `Consent and legal · notes`.
+**Group · Consent and legal:** `Paywall · consent unchecked (buy disabled)`, `Paywall · consent checked (buy enabled)`, `Paywall · outside EU (no consent box)`, `Consent and legal · notes`.
 
-**Group · Checkout (y 46000):** `Checkout · signed out, sign-in first`, `Checkout · Paddle overlay handoff`, `Paywall · in-app browser (Apple Pay note)`, `Checkout · overlay closed without paying`, `Checkout · activating your pass`, `Checkout · activation taking long`, `Checkout · payment success`, `Paywall · payment received, still unlocking`, `Checkout · payment failed`, `Checkout · offline at checkout`, `Paywall · starting trial`, `Paywall · trial started`, `Checkout · notes`.
+**Group · Checkout:** `Checkout · signed out, sign-in first`, `Checkout · Paddle overlay handoff`, `Paywall · in-app browser (Apple Pay note)`, `Checkout · overlay closed without paying`, `Checkout · activating your pass`, `Checkout · activation taking long`, `Checkout · payment success`, `Paywall · payment received, still unlocking`, `Checkout · payment failed`, `Checkout · offline at checkout`, `Paywall · starting trial`, `Paywall · trial started`, `Checkout · notes`.
 
-**Group · Early Access (y 49000):** `Paywall · Early Access`, `Paywall · Early Access bought, before opening day`, `Early Access · notes`.
+**Group · Early Access:** `Paywall · Early Access`, `Paywall · Early Access bought, before opening day`, `Early Access · notes`.
 
-**Annotations (x -1600):** `Paywall · index` maps every acceptance criterion to its frames and holds the path map. `Paywall · states` is the DoD-7 table for each screen, and every N/A in it carries its reason.
+**Annotations (in the band's annotation row):** `Paywall · index` maps every acceptance criterion to its frames and holds the path map. `Paywall · states` is the DoD-7 table for each screen, and every N/A in it carries its reason.
 
 Every group has a notes frame with Mobbin references, design skills and worst cases. TOM-44's `Paywall - later: TOM-43` placeholder now ends with "Now drawn: see TOM-43 Paywall · default (updated by TOM-43)". The TOM-42 frames are unchanged.
 

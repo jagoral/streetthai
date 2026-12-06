@@ -1,22 +1,22 @@
 # TOM-44 hi-fi access states: locks, limits, trial and pass at 390pt
 
-Access is drawn with one quiet lock, one limit sheet and one plan-status card, and every access state derives from a single stored entitlement: the pass end time, the trial end, or the subscription period. The frames live in the Paper file "Street Thai" on the page "Account & Checkout", in six group artboards stacked from y 20000 to about y 33000, below TOM-42 and above TOM-43 (y 40000). The panel reached an average of 8.92 in round 2.
+Access is drawn with one quiet lock, one limit sheet and one plan-status card, and every access state derives from a single stored entitlement: the pass end time, the trial end, or the subscription period. The frames live in the Paper file "Street Thai" on the page "Account & Checkout", in six group artboards in its own band, separate from the TOM-42 and TOM-43 bands (the page header lists every band). The panel reached an average of 8.92 in round 2.
 
 ## The Account & Checkout page holds these TOM-44 frames
 
-**Group · Lock and limits (y 20000):** `Pattern · lock`, `Pattern · locked row`, `Pattern · limit reached`, `Limit reached · Pro at 0`, `Paywall - later: TOM-43`, `Lock and limits · notes`.
+**Group · Lock and limits:** `Pattern · lock`, `Pattern · locked row`, `Pattern · limit reached`, `Limit reached · Pro at 0`, `Paywall - later: TOM-43`, `Lock and limits · notes`.
 
-**Group · Locked surfaces (y 23000):** `Phrases · unchosen Goal Packs locked`, `Pack · unchosen Goal Pack`, `Phrases · Pack 4 released, locked`, `Pack · items 16-30 locked`, `Prices · 16-30 locked`, `Street Mode · locked`, `Home · hands-free locked`, `Word-by-Word · Pitch Compare locked`, `Phrases · Quick-Copy locked`, `Capture · Weekly Capture locked`, `Settings · Leaving pause locked`, `Locked surfaces · notes`.
+**Group · Locked surfaces:** `Phrases · unchosen Goal Packs locked`, `Pack · unchosen Goal Pack`, `Phrases · Pack 4 released, locked`, `Pack · items 16-30 locked`, `Prices · 16-30 locked`, `Street Mode · locked`, `Home · hands-free locked`, `Word-by-Word · Pitch Compare locked`, `Phrases · Quick-Copy locked`, `Capture · Weekly Capture locked`, `Settings · Leaving pause locked`, `Locked surfaces · notes`.
 
-**Group · Decode counter (y 25500):** `Add a phrase · Free · 3 of 10 left`, `Add a phrase · Free · 0 of 10`, `Add a phrase · back from Not now`, `Settings · Plan · Pro 140 of 150`, `Decode counter · notes`.
+**Group · Decode counter:** `Add a phrase · Free · 3 of 10 left`, `Add a phrase · Free · 0 of 10`, `Add a phrase · back from Not now`, `Settings · Plan · Pro 140 of 150`, `Decode counter · notes`.
 
-**Group · Pass (y 27500):** `Settings · Plan · pass active`, `Home · Day-80 extend prompt`, `Pass · extension confirmed`, `Phrases · pass ended`, `Pack · paused (pass ended)`, `Settings · Plan · Offline Allowance`, `Home · Offline Allowance ended`, `Pass · notes`.
+**Group · Pass:** `Settings · Plan · pass active`, `Home · Day-80 extend prompt`, `Pass · extension confirmed`, `Phrases · pass ended`, `Pack · paused (pass ended)`, `Settings · Plan · Offline Allowance`, `Home · Offline Allowance ended`, `Pass · notes`.
 
-**Group · Trial and subscription (y 29800):** `Settings · Plan · trial active`, `Home · trial ending`, `Settings · Plan · trial ended`, `Settings · Plan · cancelled`, `Trial and subscription · notes`.
+**Group · Trial and subscription:** `Settings · Plan · trial active`, `Home · trial ending`, `Settings · Plan · trial ended`, `Settings · Plan · cancelled`, `Trial and subscription · notes`.
 
-**Group · Home cards (y 31800):** `Home · pass expiring`, `Home · pass expired`, `Home · Leaving pause active`, `Home cards · notes`.
+**Group · Home cards:** `Home · pass expiring`, `Home · pass expired`, `Home · Leaving pause active`, `Home cards · notes`.
 
-**Annotations (x -1600):** `Access · index` maps every acceptance criterion to its frames, and `Access · states` is the DoD-7 table for each screen.
+**Annotations (in the band's annotation row):** `Access · index` maps every acceptance criterion to its frames, and `Access · states` is the DoD-7 table for each screen.
 
 The paywall is a labelled placeholder. Every lock, every "See Pro", and every locked item inside a paused pack opens it and passes the row title as the reason, so TOM-43 can say what the learner tapped.
 

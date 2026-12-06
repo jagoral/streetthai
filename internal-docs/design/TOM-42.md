@@ -1,6 +1,6 @@
 # TOM-42 hi-fi sign-in and account access at 390pt
 
-Sign-in is one bottom sheet with three methods (Apple, Google, email), and an account is only ever asked for when it does something for the learner: a pass, keeping progress, or another phone. Free never needs an account. The frames live in the Paper file "Street Thai" on the page "Account & Checkout", in six group artboards stacked from y 0 to y 15000, which leaves room for TOM-43 below. The panel reached an average of 8.88 in round 2.
+Sign-in is one bottom sheet with three methods (Apple, Google, email), and an account is only ever asked for when it does something for the learner: a pass, keeping progress, or another phone. Free never needs an account. The frames live in the Paper file "Street Thai" on the page "Account & Checkout", in six group artboards in its own band (the page header lists every band, including TOM-43 and TOM-44). The panel reached an average of 8.88 in round 2.
 
 ## The Account & Checkout page holds these TOM-42 frames
 

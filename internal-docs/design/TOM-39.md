@@ -1,6 +1,6 @@
 # TOM-39 hi-fi Home: five states, one tab bar, three slots
 
-The hi-fi Home is direction A from TOM-38 ("Progress first") built out in every state Home owns, at 390pt. It lives in the Paper file "Street Thai" on the page "Home", in a row starting at y 4000. Other tasks may only fill its three card slots; they never add a section, move the meter or add a second filled button. The panel converged in round 2 at an average of 9.00.
+The hi-fi Home is direction A from TOM-38 ("Progress first") built out in every state Home owns, at 390pt. It lives in the Paper file "Street Thai" on the page "Home", in its own band (the page header lists every band). Other tasks may only fill its three card slots; they never add a section, move the meter or add a second filled button. The panel converged in round 2 at an average of 9.00.
 
 ## The Home page holds these TOM-39 frames
 

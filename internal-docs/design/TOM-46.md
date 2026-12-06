@@ -1,20 +1,20 @@
 # TOM-46 hi-fi Price drill and Street Mode at 390pt
 
-The Price drill is a recognition drill outside FSRS: the learner hears a vendor say a price, taps one of four "฿120" tiles, reads an inline strip and taps Next. It also owns the app's shared answer and feedback pattern, which TOM-49 (Prices quiz page) and TOM-53 (Lesson 0) clone. The frames live in the Paper file "Street Thai" on the page "Price drill", in five group artboards stacked from y 0 to about y 11000. The panel reached an average of 8.96 in round 2.
+The Price drill is a recognition drill outside FSRS: the learner hears a vendor say a price, taps one of four "฿120" tiles, reads an inline strip and taps Next. It also owns the app's shared answer and feedback pattern, which TOM-49 (Prices quiz page) and TOM-53 (Lesson 0) clone. The frames live in the Paper file "Street Thai" on the page "Price drill", in five group artboards in its own band (the page header lists every band). The panel reached an average of 8.96 in round 2.
 
 ## The Price drill page holds these frames
 
-**Group · Start and entry (y 0):** `Prices · start`, `Prices · start · Pro`, `Annotation · Home Practise prices opens Prices · start`, `Start and entry · notes`.
+**Group · Start and entry:** `Prices · start`, `Prices · start · Pro`, `Annotation · Home Practise prices opens Prices · start`, `Start and entry · notes`.
 
-**Group · Drill (y 2000):** `Prices · question`, `Prices · correct`, `Prices · wrong`, `Drill · notes`.
+**Group · Drill:** `Prices · question`, `Prices · correct`, `Prices · wrong`, `Drill · notes`.
 
-**Group · Results (y 5100):** `Prices · results`, `Prices · results · all right`, `Results · notes`.
+**Group · Results:** `Prices · results`, `Prices · results · all right`, `Results · notes`.
 
-**Group · Street Mode (y 7000):** `Prices · Street Mode on`, `Prices · Street Mode sheet` (with the variant "after a failed save"), `Street Mode · notes`.
+**Group · Street Mode:** `Prices · Street Mode on`, `Prices · Street Mode sheet` (with the variant "after a failed save"), `Street Mode · notes`.
 
-**Group · Pattern (y 9600):** `Pattern · answer and feedback`, with sections A · Choice buttons, B · Tile states, C · Feedback strips, D · Results anatomy, Spec and References.
+**Group · Pattern:** `Pattern · answer and feedback`, with sections A · Choice buttons, B · Tile states, C · Feedback strips, D · Results anatomy, Spec and References.
 
-**Annotations (x -1600):** `Prices · index` maps every acceptance criterion to its frames, and `Prices · states` is the DoD-7 table for each screen.
+**Annotations (in the band's annotation row):** `Prices · index` maps every acceptance criterion to its frames, and `Prices · states` is the DoD-7 table for each screen.
 
 `Prices · start` is a clone of TOM-44's `Street Mode · locked` surface and carries TOM-44's locked "Prices 16 to 30" row on Free, so there is no item-16 screen. On the page "Account & Checkout", TOM-44's `Prices · 16-30 locked` and `Street Mode · locked` now hold a link slot "See Price drill › Prices · start", marked "(updated by TOM-46)".
 
