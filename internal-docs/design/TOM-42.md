@@ -75,7 +75,7 @@ Sessions last 7 days and extend on use. Review, listening and everything local k
 - No copy says "magic link", "OTP", "session" or "token", and none claims the email link opens the app or that sign-in through Safari signs in the app.
 - A learner who cancels a provider window sees the sheet unchanged, with no warning.
 
-## Open copy and owner questions
+## Copy gap 14 asks four questions, from the sign-in email to Hide my email
 
 Copy "Gaps for the owner" 14 holds every English string on these frames and asks four questions:
 
@@ -84,7 +84,7 @@ Copy "Gaps for the owner" 14 holds every English string on these frames and asks
 - (c) Apple "Hide my email" can create a second account: build a "Link email" flow later, or rely on the pass-sheet line and the session sheet's last-used method (fallback: the latter);
 - (d) legal line wording and links depend on TOM-47.
 
-## Mobbin references and design skills
+## Each group borrows from iOS references, and five design skills shaped them
 
 All references are iOS screens from Mobbin, with links in each group's notes frame:
 
@@ -111,7 +111,7 @@ Skills applied:
 - `gestures`: the TOM-40 sheet dismisses on distance or velocity with the scrim linked to the drag.
 - `break-ui` thinking: the 66-character email wraps and is never truncated, and every group annotates 200% text.
 
-## Expert loop scores
+## Two panel rounds took the design from 8 to 8.88
 
 | Round | Version | owner | ux | a11y | adversary | visual | Avg | Gates |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

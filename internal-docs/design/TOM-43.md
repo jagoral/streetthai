@@ -27,7 +27,7 @@ TOM-43 draws no new component. It reuses these:
 
 ## One filled button, and the label names the plan
 
-Buy is the only filled button on every paywall frame. Its label is "Get 90-Day Pass - $19.99", "Start Monthly - $9.99/mo", "Start Annual - $59.99/yr" or "Extend by 90 days - $19.99", so the learner always sees what the tap costs.
+Buy is the only filled button on every paywall frame. Its label follows the selected plan and carries that plan's price ("Get 90-Day Pass", "Start Monthly", "Start Annual" or "Extend by 90 days"), so the learner always sees what the tap costs. Prices: see the paywall frames on Paper page "Account & Checkout" and Product Vision ch.02 in Linear.
 
 The trial is a text button with the exact ch.02 wording, using the house hyphen: "Start 7-Day Free Trial - No Card Required". It needs no consent box, so it stays enabled while buy is disabled. It is hidden in extend mode, in Early Access and once the account has used its trial.
 
@@ -45,9 +45,9 @@ Row 4 deviates from ch.02 on purpose. It reads "Pause cleanly on expiry; resume 
 
 When Monthly or Annual is selected, the row reads "After a 90-Day Pass ends". In Early Access, row 4 adds "Early Access: Pack 4 stays yours."
 
-## Art. 16(m) consent is a plain row above the footer
+## The consent box is a plain unchecked row above the footer
 
-The consent box is a native checkbox inside a label. It is unchecked by default and drawn as the last plain row above the footer: a `--border` hairline on top, no card, and `--text-ui-sm` in `--foreground`. The text is the European Commission model wording, which names both immediate performance and the loss of the right of withdrawal. "Lose" is legal text and the only exception to the copy bans.
+The consent box is a native checkbox inside a label. It is unchecked by default and drawn as the last plain row above the footer: a `--border` hairline on top, no card, and `--text-ui-sm` in `--foreground`. Its wording lives on the Paper frames and in Copy gap 16; the one word it uses that the copy bans ("lose") is the only exception to them.
 
 Buy stays disabled until the box is ticked:
 
@@ -58,7 +58,7 @@ Buy stays disabled until the box is ticked:
 
 The box shows for buyers whose billing country is in the EU or EEA. Paddle asks for the country inside its overlay, after our box, so the app uses the country from the account's last purchase and otherwise shows the box. The tick is sent in Paddle `customData` and repeated in the receipt email.
 
-The refund line "7-day refund, no questions asked. Your local consumer rights still apply." and the statement name `PADDLE.NET* STREETTHAI` appear on every paywall frame.
+The refund line and the statement name `PADDLE.NET* STREETTHAI` appear on every paywall frame. Refund wording: see the paywall frames on Paper page "Account & Checkout" and Copy gap 16.
 
 ## Checkout never charges twice
 
@@ -93,7 +93,7 @@ Success says what unlocked ("Street stalls and the other Pro packs are open now.
 
 ## The trial runs in the app and never says it converts
 
-Paddle's cardless trials work only through its API, send no emails and restart the EU withdrawal clock, so the trial runs in the app with a server-side end date. A signed-out tap raises the TOM-42 sheet with the reason "Sign in to start your free trial".
+Paddle's cardless trials work only through its API and send no emails, so the trial runs in the app with a server-side end date (the TOM-37 Decisions Log paywall entry holds the full reasoning). A signed-out tap raises the TOM-42 sheet with the reason "Sign in to start your free trial".
 
 `Paywall · starting trial` shows a text button with a spinner and `aria-busy`, and hides the consent hint. `Paywall · trial started` closes to the screen that raised the paywall, with a toast in the TOM-44 format: "Free trial of Pro is on" / "7 days left - until 13 Dec". If the request fails, the message is "Starting a trial needs a connection". No copy says the trial turns into a paid plan, because there is no card to charge.
 
@@ -107,7 +107,7 @@ Extend mode opens from TOM-44's "Extend" with one static plan. It uses the same 
 
 ## These decisions are logged in the TOM-37 Decisions Log
 
-- **Paywall:** one filled buy labelled by plan. The Pass is first and preselected. The trial is a text button run in the app. Paddle's interior is never drawn. Activating is "Unlocking your pass..." and then "we'll email you when it's ready". A closed overlay is silent, and only a decline shows the failure message. The Art. 16(m) box is unchecked, with buy disabled behind a visible reason.
+- **Paywall:** one filled buy labelled by plan. The Pass is first and preselected. The trial is a text button run in the app. Paddle's interior is never drawn. Activating is "Unlocking your pass..." and then "we'll email you when it's ready". A closed overlay is silent, and only a decline shows the failure message. The consent box is unchecked, with buy disabled behind a visible reason.
 - **Round 1:**
   - Never charge twice: the still-unlocking sheet, and the entitlement check after sign-in.
   - Matrix row 4 deviates from ch.02.
@@ -126,27 +126,18 @@ Extend mode opens from TOM-44's "Extend" with one static plan. It uses the same 
   - The landing after closing during activation.
   - The disabled opacity on the fill only.
 
-## Open copy and owner questions
+## Copy gap 16 holds six questions, two already decided by the coordinator
 
 Copy "Gaps for the owner" 16 holds every English string on these frames and these questions:
 
 - (a) Decided by the coordinator: matrix row 4 deviates from ch.02. ch.02 should be updated to match.
 - (b) The paywall title "Learn with Pro" is a placeholder (fallback: keep).
 - (c) Decided by the coordinator: Early Access shows only the Pass, as static text (the owner may override). Confirm the Pack 4 wording.
-- (d) Legal questions, listed in the next section.
+- (d) Legal follow-ups, which need review before Paddle goes live: see the TOM-37 Decisions Log paywall entries in Linear and Copy gap 16 in Paper.
 - (e) The Annual Day-358 reminder line is not drawn (later: TOM-55, TOM-62).
 - (f) The "Contact us" destination is not decided (later: TOM-47).
 
-## Legal follow-ups need review before Paddle goes live
-
-These are consultant-reported and need legal review. The acceptance criteria are unchanged.
-
-1. CJEU C-234/25 (9 July 2026) may treat an adaptive subscription as a digital service, where the Art. 16(m) waiver does not remove the 14-day right.
-2. Since 19 June 2026 a "withdraw from contract" function is required. Paddle's customer portal has one. Link it from Account (TOM-55) and mention it before purchase.
-3. Run a Paddle sandbox checkout with an EU address to see whether Paddle already collects this consent. If it does, drop ours so nobody is asked twice.
-4. With Early Access's deferred start, the immediate-performance waiver may not apply, so the withdrawal right may run until opening day. Check this before Early Access sales.
-
-## Mobbin references and design skills
+## Each group borrows from iOS references, and five design skills shaped them
 
 All references are iOS screens from Mobbin, with links in each group's notes frame:
 
@@ -170,7 +161,7 @@ Skills applied:
 - `mobile-native`: whole-row radio targets, a sticky footer above the 34 safe area, and no hover styles.
 - `break-ui` thinking: 200% text, long local-currency strings, a German consent label and a double tap on buy.
 
-## Expert loop scores
+## Two panel rounds took the design from 8.22 to 9.0
 
 | Round | Version | ux | owner | a11y | visual | adversary | Avg | Gates |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

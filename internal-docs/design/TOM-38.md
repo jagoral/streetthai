@@ -1,6 +1,6 @@
 # TOM-38 Home directions: progress first (A) is the provisional pick
 
-Direction A, "Progress first", is the panel's provisional pick for the returning-visit Home, with a round 2 average of 8.92 against a bar of avg 8.5 and floor 8.0. The owner may override it before TOM-39 (hi-fi Home) is final. The frames live in the Paper file "Street Thai" on the page "Home", and they replace J2.1 and J4.1 on the Journeys page as the Home baseline.
+Direction A, "Progress first", is the panel's provisional pick for the returning-visit Home, with a round 2 average of 8.92 against a bar of avg 8.5 and floor 8.0. The owner may override it before TOM-39 (hi-fi Home) is final. The frames live in the Paper file "Street Thai" on the page "Home". They answer the J2.1 baseline but do not replace it: DoD-8 gives that to TOM-39, which replaced J2.1 and J4.1 on the Journeys page with its hi-fi Home.
 
 ## The Home page holds the baseline, three directions and the tab decision
 
@@ -29,7 +29,7 @@ A answers all three complaints through hierarchy and scale contrast rather than 
 - **The other four entry points are plain-language rows.** Listen hands-free, Order street food, Practise prices and Add a phrase sit on one white card with icon, the TOM-6 label and a chevron, 56pt tall.
 - **Tabs stay Home · Phrases · Food · Settings,** cloned from J2.1 (ch.07 §1B, TOM-6 rename). No direction gave a Home-tied reason to change them; `Navigation · decision` records this.
 
-The `Home · direction A · notes` frame states the rules TOM-39 builds on: nothing due swaps the button for a plain line and promotes hands-free to an unfilled pill, resume shows "Continue review · 6 left", the numeral caps at 1.25x at 200% text, and on a 667pt iPhone SE the padding, numeral and meter shrink so Start review still ends near 380pt.
+The `Home · direction A · notes` frame states the rules TOM-39 builds on: nothing due swaps the button for a plain line and promotes hands-free to an unfilled pill (superseded by the Home slot priority decision: on Free, nothing due promotes Practise prices instead, and TOM-39 is the source of truth), resume shows "Continue review · 6 left", the numeral caps at 1.25x at 200% text, and on a 667pt iPhone SE the padding, numeral and meter shrink so Start review still ends near 380pt.
 
 ## B and C were not picked
 
@@ -37,7 +37,7 @@ B, "One focus card", showed today's first due phrase in Sound Spelling with a pl
 
 C, "Calm canvas with a composer", put progress in a status sentence and a ring, one centred Start review, and an "Add a phrase" composer near the tab bar. It ranked second in both rounds, mainly because its progress was less legible than A's meter.
 
-## Scores
+## Two panel rounds took A from 8.24 to 8.92
 
 | Candidate | Round | owner | ux | visual | a11y | adversary | Avg |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -67,4 +67,4 @@ The skills applied were `apple-design` (hierarchy through order, spacing and con
 
 - Copy "Gaps for the owner" 10 lists every new English line on A and C, such as "18 of 30 phrases solid", "12 to go to fill Gym" and "Continue review · 6 left".
 - Read me first question 08 ("solid" vs "phrases you now know") decides the progress word for both Home and the Done screen.
-- Read me first question 07 decides the display-size token. Until Foundations adds one, the 64px numeral is `calc(--text-sound-lg x 2 - --space-2)`, the same family as the Done screen's 80px numeral.
+- Read me first question 07 decides the display-size token. Until Foundations adds one, the 64px numeral is `calc(var(--text-sound-lg) * 2 - var(--space-2))`, the same family as the Done screen's 80px numeral.

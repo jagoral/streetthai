@@ -42,7 +42,7 @@ Tone tokens (`--tone-*`) are reserved for Thai tones and never mark right or wro
 
 The strip title is "Right" or "Not quite", never "Wrong". Thai lives behind "Show what was said", which expands to the vendor's whole line with Thai at `--text-thai-lg`, so Thai is never shown at 16px.
 
-## Shared-pattern rules for TOM-49 and TOM-53
+## TOM-49 and TOM-53 clone one answer and feedback pattern
 
 `Pattern · answer and feedback` is the source to clone. Its Spec block holds the rules; the points below are the ones a cloner most often breaks.
 
@@ -78,7 +78,7 @@ Street Mode adds an ambient bed at about -18 dB that ducks a further 6 dB under 
 - **On Free** the row is TOM-44's locked feature row, and the pill never appears.
 - **Offline follows TOM-37.** The switch is never disabled ahead of time. Turning it on starts saving the bed and the 1.15x set (about 2 MB). Only after the request fails or times out (about 8 s) does it turn back off, with TOM-41's inline "Needs a connection". "Works offline" on Prices · start appears only when the drill audio is cached.
 
-## Open copy: Copy gap 17
+## Copy gap 17 waits on every price, its Sound Spelling and its voices
 
 The Copy page has no price copy, so every price, Sound Spelling and Thai line is a placeholder labelled "placeholder - not audited". Copy "Gaps for the owner" 17 lists every English and screen-reader string drawn on the page, and asks:
 
@@ -88,7 +88,7 @@ The Copy page has no price copy, so every price, Sound Spelling and Thai line is
 - (d) whether the thin slice ships one preview voice (the voice label hides) or studio male and female;
 - (e) owner follow-ups: the ch.05 weekly challenge contradiction, and the /prices share card's "13/15" count.
 
-## Mobbin references and design skills
+## Each group borrows from iOS references, and five design skills shaped them
 
 All references are iOS screens from Mobbin, with links in each group's notes frame:
 
@@ -111,7 +111,7 @@ Skills applied:
 - `gestures`: no swipe-to-answer, and the sheet dismisses on distance or velocity, never drag-only.
 - `break-ui`: 5-digit prices, 15 misses, 200% text and single-voice audio are annotated in every group.
 
-## Expert loop scores
+## Two panel rounds took the design from 8.24 to 8.96
 
 | Round | Version | owner | ux | visual | a11y | adversary | Avg | Gates |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -120,7 +120,7 @@ Skills applied:
 
 The round-2 polish was verified by gates before approval: no tabular figures on the hero numbers, strips on the 16 gutter, a reserved Next slot, "Not quite", "Turn on", the chosen-wrong border and the Replay ring. The gates found no raw hex, no em dash, no `--tone-*` in feedback, and no XP, streak or percent score.
 
-## Follow-ups
+## Four follow-ups cover tokens, a TOM-44 layer, slow clips and ch.05
 
 - **Foundations tokens.** Foundations has no success, warning or display-size token. The results hero numeral uses `calc(var(--text-sound-lg) * 2 - var(--space-2))` until a display token exists.
 - **TOM-44 Capture placeholder layer.** TOM-44's Capture frame still has a layer named "Placeholder · drill (later: TOM-46)", which belongs to TOM-44 and should be renamed or removed there.

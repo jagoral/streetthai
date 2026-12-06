@@ -12,7 +12,7 @@ The hi-fi Home is direction A from TOM-38 ("Progress first") built out in every 
 | `Home · nothing due · notes` | Entry rule, Free and day-1 pill swap, a11y name, references |
 | `Home · first-run` | "30 Gym phrases to get solid", Start your Gym pack, Slot A pack download, Slot B Lesson 0, tab bar pinned at 844 |
 | `Home · first-run · notes` | Entry and exit rule, headline switch, offline readiness, references |
-| `Home · offline` | Same layout, crossed-cloud badge, Add a phrase note "Saves now, Thai when you're online" |
+| `Home · offline` | Same layout, "Works offline" badge (updated by TOM-41), Add a phrase note "Saves now, Thai when you're online" |
 | `Home · offline · notes` | What works offline, what TOM-41 owns, references |
 | `Home · review in progress` | "Continue review · 6 left" in the same ink button |
 | `Home · review in progress · notes` | Resume rules, references |
@@ -29,15 +29,15 @@ Home picks one of four states, and offline combines with any of them. The rules 
 
 | State | Enters when | Leaves when and what it shows |
 | --- | --- | --- |
-| First-run | 0 phrases introduced, or a first session quit with 0 graded | Leaves after 1 card is graded. Shows Start your pack, Slot A "Pack audio downloading" until audio is cached, Lesson 0 in Slot B, no hands-free row, no offline badge |
+| First-run | 0 phrases introduced, or a first session quit with 0 cards done | Leaves once 1 card is done (graded, or a new card started; the TOM-45 done rule). Shows Start your pack, Slot A "Pack audio downloading" until audio is cached, Lesson 0 in Slot B, no hands-free row, no offline badge |
 | Review due | Due > 0, counting today's new phrases (D1) | Leaves when a session starts or due reaches 0 with the allowance used. Second line "11 phrases ready · about 2 min", or "11 phrases ready · 2 new · about 2 min" |
-| Review in progress | A session was left with at least 1 graded and some left | Leaves when the set is finished or at the local 4 am rollover (fallback midnight); leftovers fold silently into the next Start review (D2). Slot B is hidden |
+| Review in progress | A session was left with at least 1 card done (graded, or a new card started) and some left | Leaves when the set is finished or at the local 4 am rollover (fallback midnight); leftovers fold silently into the next Start review (D2). Slot B is hidden |
 | Nothing due | Due = 0 and today's allowance used | Leaves at the rollover or when phrases come due. Pill is Listen hands-free for paid learners with 1+ solid phrase, Practise prices on Free or with 0 solid (D4) |
-| Offline | No connection | Same layout and badge swap; Add a phrase saves the English now and writes the Thai later (TOM-58 owns the queue) |
+| Offline | A request fails or times out (about 8 s), never `navigator.onLine` alone | Same layout; the "Works offline" badge follows its cache rule, not the network; Add a phrase saves the English now and writes the Thai later (TOM-58 owns the queue) |
 
 New pack phrases join Start review in pack order with a small daily allowance, so Home never has a separate "Learn new" action (D1). Home recomputes its state on `visibilitychange` and `focus`, so returning from a review or crossing the rollover updates the button without a reload.
 
-The first-run headline shows the goal ("30 Gym phrases to get solid") rather than "0 of 30". After the first graded card Home becomes review due and the headline switches to "0 of 30 phrases solid" on purpose: the goal welcomes, the count tracks. If the pack audio is still downloading, Start your Gym pack starts with the clips already cached and waits for the rest (TOM-41 state).
+The first-run headline shows the goal ("30 Gym phrases to get solid") rather than "0 of 30". After the first card is done (graded, or a new card started) Home becomes review due and the headline switches to "0 of 30 phrases solid" on purpose: the goal welcomes, the count tracks. If the pack audio is still downloading, Start your Gym pack starts with the clips already cached and waits for the rest (TOM-41 state).
 
 ## Three slots hold other tasks' cards, broken first
 
@@ -51,7 +51,7 @@ Slot cards use `min-height` and grow with their text, with no max-height; copy l
 
 When Slot A shows, the hero top padding drops from 32 to 8 and the gap above the button from 32 to 24, so Start review still ends at about 503 of 844, inside the top 60%. On a 667pt iPhone SE the shrink order is hero padding, button gap, numeral (64 to 54), then meter gap. A two-line notice may still push Start review to about 460 there. This is accepted because Slot A only shows broken audio or account state, which the learner must read before practising.
 
-## Layout rules every state shares
+## Every state shares lanes, a pinned tab bar and one filled button
 
 - **Lanes.** Surfaces sit on the 16pt lane, free text on 24, leading content inside surfaces on 40. Trailing icons sit in a 24pt slot ending 16pt inside the surface (`--space-4`). The button arrow is 22 and row and pill chevrons are 18, with their centres on one vertical line.
 - **Meter.** 30 equal segments, 28pt tall (`calc(var(--space-6) + var(--space-1))`), filled `--primary` against `--input` track (3.21:1). One `role="progressbar"` with `aria-valuetext`; the segments are `aria-hidden`.
@@ -62,9 +62,9 @@ When Slot A shows, the hero top padding drops from 32 to 8 and the gap above the
 
 ## Offline keeps the layout and says what waits
 
-Offline never replaces Home. The J2.1 "Works offline" badge swaps to a crossed cloud with "Offline - your phrases still work" (from `.scratch/expert-loop/TOM-38/consult-platform.md` section 3). This badge is a proposal for TOM-41 to adopt into its badge component. Due counts, progress, review, hands-free and Order street food all work from local data and cached audio. Add a phrase saves the English now and writes the Thai when back online. Sync runs the next time StreetThai is open with a connection, because iOS gives web apps no background sync. On first-run the badge stays hidden until the pack audio is cached. Before that, TOM-41's download state shows in Slot A.
+Offline never replaces Home. The badge keeps one wording, "Works offline", and shows only when the pack audio is cached, so it never changes with the network; TOM-41 owns the badge component and its rules (TOM-37 Decisions Log, badge entry). The offline state shows only after a request fails or times out (about 8 s), never from `navigator.onLine`, because Thai street wifi and captive portals report online. Due counts, progress, review, hands-free and Order street food all work from local data and cached audio. Add a phrase saves the English now and writes the Thai when back online. Sync runs the next time StreetThai is open with a connection, because iOS gives web apps no background sync. On first-run the badge stays hidden until the pack audio is cached. Before that, TOM-41's download state shows in Slot A.
 
-## Mobbin references and design skills
+## Each state borrows from iOS references, and five design skills shaped them
 
 All references are iOS screens from Mobbin, with links in each frame's References block:
 
@@ -78,7 +78,7 @@ All references are iOS screens from Mobbin, with links in each frame's Reference
 
 The skills applied were `apple-design` (one shared layout where only the changed part changes), `emil-design-eng` (no animation on surfaces seen many times a day), `mobile-native` (safe-area padding, `100dvh`, no tap highlight), `mobbin:search` (one screen type per query) and `break-ui` thinking (3-digit counts, 0 solid, 200% text, all slots filled).
 
-## Open copy and owner questions
+## Copy gap 11 holds the new strings and three daily-allowance questions
 
 Copy "Gaps for the owner" 11 lists every new English string on these frames, including "All caught up", "Hear your 18 solid phrases", "Gym phrases to get solid" and "Saves now, Thai when you're online". It also asks three D1 questions:
 
@@ -88,13 +88,13 @@ Copy "Gaps for the owner" 11 lists every new English string on these frames, inc
 
 Gap 10 and Read me first question 08 ("solid" versus "phrases you now know") still decide the progress word on both Home and the Done screen.
 
-## Follow-ups
+## Three follow-ups wait on Foundations, the Done screen and TOM-46
 
 - Foundations has no display-size token. The 64px numeral stays `calc(var(--text-sound-lg) * 2 - var(--space-2))` until Read me first question 07 is answered.
 - The Home meter (one row of 30 segments at 28pt) and the Done v3 grid (28pt cells) now differ in layout. The Done screen was not edited here.
 - Practise prices is assumed to work offline on recorded price clips; TOM-46 confirms.
 
-## Expert loop scores
+## Two panel rounds took the design from 8.18 to 9.00
 
 | Round | owner | ux | a11y | adversary | visual | Avg |
 | --- | --- | --- | --- | --- | --- | --- |

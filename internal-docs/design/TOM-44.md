@@ -134,7 +134,7 @@ The Leaving pause card reads "Reviews wait while you're away - back 3 Mar." with
 
 Resume now acts with no confirm, because the action is reversible. The card is replaced by a polite `role=status` "Pause ended" for 4 s, and focus moves to the pack link. A pause started on Pro stays on after the plan ends until the learner ends it. No copy anywhere promises that progress is "safe".
 
-## Open copy and owner questions
+## Copy gap 15 asks five questions, one already decided by the coordinator
 
 Copy "Gaps for the owner" 15 holds every English string on these frames and asks five questions:
 
@@ -144,7 +144,7 @@ Copy "Gaps for the owner" 15 holds every English string on these frames and asks
 - (d) decided by the coordinator: during a pause Home holds the review-due body and Resume now is the action;
 - (e) entry placement for Quick-Copy (TOM-57), Street Mode (TOM-46) and Weekly Capture (TOM-61), all provisional; the count 5 in "Capture 5 real phrases" is a placeholder.
 
-## Mobbin references and design skills
+## Each group borrows from iOS references, and six design skills shaped them
 
 All references are iOS screens from Mobbin, with links in each group's notes frame:
 
@@ -174,7 +174,7 @@ Skills applied:
 - `formal-verify`: the clock guard and the single stored end time.
 - `break-ui` thinking: long pack names wrap, and every group annotates 200% text.
 
-## Expert loop scores
+## Two panel rounds took the design from 8.3 to 8.92
 
 | Round | Version | owner | ux | a11y | adversary | visual | Avg | Gates |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

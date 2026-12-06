@@ -96,18 +96,18 @@ How the table is wired:
 
 **Refund Policy (6 sections, no table):**
 
-- **Summary:** the TOM-43 line, "7-day refund, no questions asked. Your local consumer rights still apply." It stays word for word in sync with the paywall. Only the legal fix in Copy gap 19(e) may change it, and then on both surfaces at once.
-- **Section 1:** the promise. It adds "This is on top of your legal rights, not instead of them." It also carries bracketed legal questions about when the 7 days start and how the promise fits with the Art. 16(m) waiver.
+- **Summary:** the TOM-43 refund line, word for word in sync with the paywall (wording on the Paper frames and in Copy gap 16). Only a fix from Copy gap 19(e) may change it, and then on both surfaces at once.
+- **Section 1:** the refund promise, with bracketed legal questions that wait on Copy gap 19(e).
 - **Section 2:** Paddle as merchant of record, with plain links to Paddle's refund policy and paddle.net.
 - **Section 3:** how to ask, and the statement name "PADDLE.NET* STREETTHAI".
-- **Section 4:** opens with "This is a separate legal right. The 7-day promise is extra." It then covers the EU/UK 14-day withdrawal right, the Art. 16(m) waiver and Paddle's withdraw function (TOM-55 hook).
+- **Section 4:** statutory rights, kept separate from the promise, with a link to Paddle's withdraw function (TOM-55 hook). Legal content: see the TOM-37 Decisions Log legal template entry and Copy gap 19 in Paper.
 - **Section 5:** the plan rules.
 - **Section 6:** contact.
 
 **Terms of Service (10 sections, no table):**
 
 - **Section 1:** names the seller in the body, because Paddle's domain review looks for it.
-- **4.1 Prices:** the TOM-43 prices, "90-Day Pass $19.99 one time, never renews. Monthly $9.99/mo. Annual $59.99/yr. [Tax included where it applies.]" The cold pages ship after Dec 21, so this is where the review sees prices.
+- **4.1 Prices:** the plan prices as visible text, because the cold pages ship after Dec 21 and this is where Paddle's review sees prices. Prices: see the paywall frames on Paper page "Account & Checkout" and Product Vision ch.02 in Linear.
 - **Refunds section:** one line and a link to the Refund page, so the two pages cannot disagree.
 - **Liability, governing law and changes:** left for legal.
 
@@ -133,28 +133,24 @@ The entry is "Legal template (TOM-47)". It records the one template for three pa
   - "Who processes your data".
 - **Polish pass:** `replaceState` keeps the query string, and the auth row became a hosting question.
 
-## Open copy and owner questions: Copy gap 19
+## Copy gap 19 waits on seller details, the support domain and legal review
 
 Copy "Gaps for the owner" 19 lists every English UI string on the page and these questions:
 
-- (a) The seller legal name and postal address (Polish JDG, ch.04 §2 virtual office). They appear in Privacy §1, the Privacy contact block, Terms §1 and every footer.
+- (a) The seller legal name and postal address, drawn as bracketed placeholders. They appear in Privacy §1, the Privacy contact block, Terms §1 and every footer. Seller setup: see Product Vision ch.04 in Linear.
 - (b) The support domain for `support@[domain]`. This also closes gap 16(f).
 - (c) Who hosts the auth and progress database. Better Auth is a library we run, not a processor, while ch.04 §4 and ADR-0005 name Supabase. The row is drawn as "[Auth provider]".
 - (d) Other unknown sub-processor facts:
   - the voice provider (Azure or Google) and its policy link;
   - the safeguards for AWS Bedrock, the voice provider, Cloudflare, Plausible, Resend and Apple/Google/Mozilla;
   - the UK Art. 27 representative.
-- (e) Legal questions:
-  - Does "7 days" read as additional to the EU/UK 14-day right and Paddle's own 14-day window?
-  - When do the 7 days start, for Early Access buyers and for renewals?
-  - Does "on top of your legal rights" fit with the Art. 16(m) waiver?
-  - The fix may reword the TOM-43 refund line on both the paywall and the Refund page.
+- (e) Legal questions about the refund promise. The answer may reword the TOM-43 refund line on both the paywall and the Refund page. Legal follow-ups: see the TOM-37 Decisions Log and Copy gap 19 in Paper.
 - (f) Confirm "English is the binding version", and whether a Thai summary is wanted later.
 - (g) Doc cleanup: ch.04 §4 still lists the PDPA age gate, which contradicts Q2. No age section is drawn.
 - (h) Terms §10 (liability, governing law and changes) is left for legal.
-- (i) Confirm the Terms 4.1 prices and "[Tax included where it applies.]".
+- (i) Confirm the Terms 4.1 price lines.
 
-## Mobbin references and design skills
+## Structure borrows from five Mobbin references, and five design skills shaped it
 
 All references are on Mobbin, with links in `Legal · notes`. They are used for structure only, because none of the calm brands searched had legal pages.
 
@@ -179,7 +175,7 @@ Skills applied:
   - reflow at 320 / 400%;
   - a missing mail app.
 
-## Follow-ups
+## Three Foundations tokens, two doc fixes and a legal review follow
 
 - **Reading line height (Foundations).** Long-form reading wants a body line height of 24-26 instead of `--text-ui-md-line-height` (22). The frames stay at 22 until the token exists.
 - **Desktop title token (Foundations).** There is no desktop display size in the UI scale. The proposal is `--text-ui-xl` at 36/44, replacing the borrowed `--text-sound-lg` value on the 1280 H1.
@@ -188,7 +184,7 @@ Skills applied:
 - **Auth sub-processor (docs).** Make ch.04 §4 and ADR-0005 name whoever hosts the auth and progress database, to match the TOM-42 Better Auth decision.
 - **Legal review before Paddle goes live.** Gap 19(e), plus the TOM-43 legal follow-ups.
 
-## Expert loop scores
+## Two panel rounds took the template from 8.36 to 9.08
 
 | Round | Version | owner | ux | visual | a11y | adversary | Avg | Gates |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

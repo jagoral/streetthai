@@ -43,7 +43,7 @@ The download card reads "Saving audio to this phone" on both Home and Pack, with
 
 ## Copy only promises what the web can do
 
-Each state is written against `.scratch/expert-loop/TOM-41/consult-platform.md`:
+Each state is written against the TOM-41 platform consult, whose rules are logged in the TOM-37 Decisions Log system-state entries:
 
 - **Removed audio.** The web can't know why a clip is gone, so the copy says "isn't saved on this phone anymore", never "iPhone removed it". Eviction can also clear the session and unsent progress, so no frame claims progress is safe.
 - **Not enough space.** The fix path is swapped per platform. `navigator.storage.estimate()` after the QuotaExceededError picks the per-browser line when usage is near quota while the device still has room.
@@ -63,7 +63,7 @@ Each state is written against `.scratch/expert-loop/TOM-41/consult-platform.md`:
 - **Static text.** Re-download cards, "Needs a connection" rows, the sync note and the badge are static text, not live regions.
 - **Reduced motion.** The badge appears without its 200ms fade, and the play-to-retry icon swaps without a cross-fade.
 
-## TOM-39's Home page got four authorised edits
+## TOM-39's Home page got three authorised edits
 
 On the page "Home", TOM-41 changed only these:
 
@@ -73,7 +73,7 @@ On the page "Home", TOM-41 changed only these:
 
 Copy gap 11 got the same "superseded" edit.
 
-## Open copy and owner questions
+## Copy gap 13 asks about the re-download label, mobile data and the mic pre-prompt
 
 Copy "Gaps for the owner" 13 holds every new English string on these frames, including the Android storage help line "Free up space in Settings, Storage, then try again." and the per-browser quota line. It asks three questions:
 
@@ -81,7 +81,7 @@ Copy "Gaps for the owner" 13 holds every new English string on these frames, inc
 - (b) whether a download over mobile data shows the pack size first (fallback: no);
 - (c) whether the mic pre-prompt returns once per session after "Not now" (fallback) or only after the learner taps the mic twice.
 
-## Mobbin references and design skills
+## Each group borrows from iOS references, and five design skills shaped them
 
 All references are iOS screens from Mobbin, with links in each group's notes frame:
 
@@ -103,7 +103,7 @@ Skills applied:
 - `gestures`: the mic sheets reuse the TOM-40 sheet (distance or velocity dismiss).
 - `break-ui` thinking: 3-digit counts, long lines and 200% text, annotated per group.
 
-## Expert loop scores
+## Two panel rounds took the design from 8.28 to 8.98
 
 | Round | Version | ux | owner | visual | a11y | adversary | Avg | Gates |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

@@ -25,7 +25,7 @@ The review row starts at y 240 and the Done row at y 2600. `Core loop · index` 
 
 On both new Done frames the one "placeholder - not audited" pill ends the spelling-tile row and wraps under the tiles when the row is full, so the hero card keeps its Done v3 height and "Try it tonight" clears the pinned buttons at 844. Builders ship the hero meaning as "One more round" without an exclamation mark until Copy gap 18 (b) is answered.
 
-## Decisions this task relies on
+## Six logged decisions fix how a session runs and ends
 
 All three entries are in the TOM-37 Decisions Log: "Review session and Done (TOM-45)", "Review follow-up (TOM-45 round 1)" and "(TOM-45 round 2)".
 
@@ -52,7 +52,7 @@ The quick-press lock is an accessibility addition to J4.2's hold model, because 
 - On iOS, stop every MediaStream track after a take, set `-webkit-touch-callout: none` on the mic, play takes back from the Blob type MediaRecorder reports (audio/mp4 on iOS), and decide the pre-prompt from `navigator.permissions`, because a Home Screen app can ask again. State is announced through `aria-pressed` so VoiceOver speech does not land in the take.
 - On the new-phrase card the mic is for saying the phrase along with the voice; the take records no grade.
 
-## Open copy: Copy gap 18
+## Copy gap 18 asks five questions, from the new-phrase example to the dock label
 
 Copy "Gaps for the owner" 18 lists every English and screen-reader string on the page and asks:
 
@@ -62,7 +62,7 @@ Copy "Gaps for the owner" 18 lists every English and screen-reader string on the
 - (d) What are the singular and plural forms of the Done caption ("phrase became solid today")?
 - (e) Should the visible dock label "Hold: A/B" be renamed (proposal "Record"), now that the mic also locks on a press and A/B compare opens on J4.3? The fallback is to keep it.
 
-## Mobbin references and design skills
+## Review and Done borrow from iOS references, and five design skills shaped them
 
 All references are iOS screens from Mobbin, with links in `Review · notes` and `Done · notes`:
 
@@ -81,14 +81,14 @@ Skills applied:
 - `gestures`: pointer capture during a hold, and a stop on `pointerup` or `pointercancel`.
 - `break-ui`: worst cases are annotated in both notes frames (3-digit counts, singular forms, 200% text, a 14-syllable phrase).
 
-## Follow-ups
+## Four follow-ups go to the owner, TOM-61, TOM-40 and Foundations
 
 - **Session size cap.** The owner decides whether a set has a maximum (Copy gap 18 c).
 - **Hands-free play rule (TOM-61).** Hands-free should play due cards when any are due, otherwise solid phrases.
 - **TOM-40 dialog spec.** `Pattern · confirm dialog` should gain a note for the non-destructive variant drawn here.
 - **Dock caption token.** The J4.2 dock caption uses a raw 13px/18px size inherited from Journeys; Foundations has no token for it yet.
 
-## Expert loop scores
+## Two panel rounds took the design from 8.44 to 9.0
 
 | Round | Version | owner | visual | ux | a11y | adversary | Avg | Gates |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

@@ -27,7 +27,7 @@ Only the frames the Q7 follow-through needed were edited, in place:
 - **J2.4 Meat, fish or tofu** now offers "Show 2 more: fish, tofu". Vegetarian and jee moved out of step 4 into the food profile only.
 - **The J2 storyboard End note** names all four exclusions and states the flag rule below.
 
-## Decisions this task relies on
+## Six logged decisions shape these screens
 
 All entries are in the TOM-37 Decisions Log, 2026-12-06.
 
@@ -42,20 +42,20 @@ All entries are in the TOM-37 Decisions Log, 2026-12-06.
 
 - **Lanes and slots.** Surfaces sit on the 16pt lane, free text on 24 and content inside surfaces on 40. Every row has a fixed 24pt trailing slot ending 16 inside, so chevrons and TOM-44's future lock share one vertical line at x 346.
 - **One row layout.** Pack rows read eyebrow (Pack N), title, then meta. Progress uses Home's word "solid". Up to 15 items the meter uses capped segments; above that it is one continuous bar, so a segment never gets thinner than 6pt. Meters are `aria-hidden` and the meta text carries the value.
-- **Locks are placeholders.** TOM-44 owns the lock, so every locked row carries a single dashed 24pt slot named "lock - TOM-44" and keeps its counts. Tapping a locked pack opens TOM-44's limit-reached sheet.
+- **Locks are placeholders.** TOM-44 owns the lock, so every locked row carries a single dashed 24pt slot named "lock - TOM-44" and keeps its counts. Tapping a locked row opens the paywall (TOM-43); TOM-44's limit-reached sheet opens only when the learner's decodes are used up.
 - **Tab bar on roots only.** Phrases and Food clone `Pattern · tab bar` from page Home. Pack and Topic are pushed screens with the top bar with back and no tab bar.
 - **Topic rows.** Play and the row link are siblings. Play is named "Play: <English line>" and carries `aria-pressed` while playing; the row is "<English line>, open phrase" and opens J5.1. A "They may say" row opens J5.1 already expanded on that exchange. The Sound Spelling line is `aria-hidden`, only one clip plays at a time, and audio stops when the learner leaves the screen. Thai and Sound Spelling come only from the Copy page and carry "placeholder - not audited".
 - **Food root.** "Order street food" is the one filled button and starts J2 (J2.2 the first time, then J2.3). Allergy and diet cards opens J3.1. Your food profile opens J2.2 in edit mode with a "Save" footer that returns to Food. Screens opened from Food read "< Food". Nothing on this tab ever locks, because the builder and all allergy cards are free forever (ch.02 §1).
 - **No fixed heights on text.** Every text box uses `min-height`; fixed heights remain only on icons, meter segments, the grabber and safe-area spacers.
 
-## The four patterns in short
+## Four shared patterns replace per-screen sheets, toasts, dialogs and top bars
 
 - **Bottom sheet.** Full width with one snap point at content height, capped at `calc(100dvh - 64px)`. It has a visible 44pt Close and is never drag-only. It enters on `cubic-bezier(0.32, 0.72, 0, 1)` over 500ms with the scrim linked to its position, and dismisses past 40% of its height or on a fast flick (Vaul). Opening pushes a history entry, so the VoiceOver scrub, the iOS edge swipe and Back close only the sheet. The title takes focus (`tabindex="-1"`), focus is trapped, and the sheet follows `visualViewport` above the keyboard. Reduced motion uses a 200ms cross-fade.
 - **Toast.** One `--primary` surface with at most one text action, `role="status"` and `aria-live="polite"`. A toast without an action lasts 4 s. One with an action stays until it is used, dismissed, or the learner leaves the screen. While it shows, the scroll area gets bottom padding of the toast height + 12, and it clears on the learner's next action, so no gesture is ever required. It sits 12 above the safe area or tab bar, and above a sheet when one is open. Errors are never toasts (TOM-41).
 - **Confirm dialog.** Only for destructive, irreversible actions. The title is a question, buttons are stacked, the destructive action uses `--destructive` (5.6:1), and the safe choice uses `--secondary` with the same width. Native `<dialog>` with `role="alertdialog"`. Initial focus goes to the safe button, and Escape or a scrim tap means keep. It scales from 0.96 over 200ms, with no swipe dismissal.
 - **Top bar with back.** Min-height 52. The back label comes from navigation history and falls back to the route parent on a cold load; packs use a short-name field for it. The trailing slot holds the badge, or one labelled text action plus a 44pt More. The back label truncates first. The first-build motion is a plain View Transition cross-fade, and no transition under reduced motion.
 
-## Mobbin references and design skills
+## Each screen borrows from iOS references, and five design skills shaped them
 
 All references are iOS screens from Mobbin, with links in each frame's References block:
 
@@ -77,7 +77,7 @@ Skills applied:
 - `mobile-native`: min-heights, safe-area insets, separate play and row targets.
 - `break-ui` thinking: Pack 5's 59-character name, M10 counts, the longest Copy line and 200% text.
 
-## Open copy and owner questions
+## Copy gap 12 waits on topic names and short pack names
 
 Copy "Gaps for the owner" 12 lists every new English string on these frames and two owner questions:
 
@@ -86,14 +86,14 @@ Copy "Gaps for the owner" 12 lists every new English string on these frames and 
 
 It also logs "Works offline once saved to your phone" as a proposal for TOM-41's download state. The toast example's "Phrase saved" waits on Read me first question 03, which asks what Save phrase does.
 
-## Follow-ups
+## Four follow-ups belong to TOM-44, TOM-41, TOM-58 and Journeys
 
-- TOM-44 replaces each "lock - TOM-44" slot with its lock component and draws the limit-reached sheet a locked row opens.
+- TOM-44 replaces each "lock - TOM-44" slot with its lock component. A locked row opens the TOM-43 paywall, not the limit-reached sheet.
 - TOM-41 adopts the badge visibility rule and the longer wording in its download state.
 - TOM-58 owns the My cards list behind the Phrases row. Free sees the row because Free has 10 lifetime custom decodes.
 - Journeys J2.3 and J3.1 still use fixed heights in their top bars. A later pass can move them to the `Pattern · top bar with back` spec.
 
-## Expert loop scores
+## Two panel rounds took the design from 8.12 to 8.72
 
 | Round | owner | a11y | adversary | ux | visual | Avg |
 | --- | --- | --- | --- | --- | --- | --- |
