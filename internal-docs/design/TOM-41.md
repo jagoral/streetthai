@@ -2,7 +2,7 @@
 
 Every system state is now designed once at 390pt, so other screens point at it by frame name instead of redrawing it (DoD-8). The frames live in the Paper file "Street Thai" on the page "Shell & Patterns", in its own band, separate from the TOM-40 band (the page header lists every band). The row has three labelled groups and ends with an index. The panel reached an average of 8.98 in round 2.
 
-Since TOM-64, the downloading, re-download and storage cards carry a 40 status tile that is never a tap target, "Allow microphone" is text only, and `Home · re-download audio` clips More ways under the tab bar, following the Home convention; see `internal-docs/design/TOM-64.md`.
+Since [TOM-64](TOM-64.md), the downloading, re-download and storage cards carry a 40 status tile that is never a tap target, "Allow microphone" is text only, and `Home · re-download audio` clips More ways under the tab bar, following the Home convention.
 
 ## The Shell & Patterns row holds these TOM-41 frames
 

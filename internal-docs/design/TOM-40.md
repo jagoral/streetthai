@@ -2,7 +2,7 @@
 
 The Phrases tab (Free and Pro), the pack and topic screens, the Food tab root and the bottom sheet, toast, confirm dialog and top bar with back are designed hi-fi at 390pt. They live in the Paper file "Street Thai" on the page "Shell & Patterns". Other tasks reuse the four patterns instead of drawing their own. The panel converged in round 2 at an average of 8.72.
 
-Since TOM-64, pack rows carry the 40 pack tile, Pack frames have a 40 pack header tile above the eyebrow, and locked pack rows show the counts and a separate nowrap "Included with Pro" in a wrapping meta line (row-gap 2, column-gap 8) whose " · " separator renders only when both share a line; see `internal-docs/design/TOM-64.md`.
+Since [TOM-64](TOM-64.md), pack rows carry the 40 pack tile, Pack frames have a 40 pack header tile above the eyebrow, and locked pack rows use the locked pack meta line that TOM-64 specifies.
 
 ## The Shell & Patterns page holds these frames
 
@@ -37,12 +37,12 @@ All entries are in the TOM-37 Decisions Log, 2026-12-06.
 - **Q7 follow-through (E2).** Ticking "Vegetarian, or jee" ticks all four exclusions and shows the stall warning. J2.4 drops vegetarian and jee.
 - **The chosen Goal Pack is a variable (E3).** These frames use Pack 2 because Journey 5 (Restaurants) lives there, while Home uses Pack 3 (Gym). When the picker is skipped the default is Pack 1 (Q11). Both Phrases · states and Home · states say this.
 - **Exclusions are one shared set of flags.** A learner sets one by hand only in J3.1 "What can't you eat?". The J2.2 chips are a read-out, not controls. Ticking Vegetarian or jee sets all four; unticking clears only the flags the row set and never removes one set in J3.1, so an exclusion is never removed silently. The ticked row has `aria-describedby` pointing at its chips and the warning. With a diet on, High protein keeps its dish order but never adds meat, fish or a fried egg.
-- **Badge wording.** The badge stays the single-line "Works offline" from TOM-39, and it is truthful because it only shows when the relevant audio is cached. Its accessible name adds "once saved to your phone". The longer wording is logged in Copy gap 12 as a proposal for TOM-41's download state. A Pro pack that is not yet downloaded shows the TOM-41 download state reference instead.
+- **Badge wording.** The badge stays the single-line "Works offline" from [TOM-39](TOM-39.md), and it is truthful because it only shows when the relevant audio is cached. Its accessible name adds "once saved to your phone". The longer wording is logged in Copy gap 12 as a proposal for [TOM-41](TOM-41.md)'s download state. A Pro pack that is not yet downloaded shows the TOM-41 download state reference instead.
 - **Structure is Phrases > pack > topic > phrase (Q5).** Free opens phrases 1 to 15 and the first 5 vendor replies in pack order, so the first topics open and later ones lock. A topic that straddles phrase 15 opens, and its locked rows show the lock inside Topic.
 
 ## Screens follow the TOM-39 layout rules
 
-- **Lanes and slots.** Surfaces sit on the 16pt lane, free text on 24 and content inside surfaces on 40. Every row has a fixed 24pt trailing slot ending 16 inside, so chevrons and TOM-44's future lock share one vertical line at x 346.
+- **Lanes and slots.** Surfaces sit on the 16pt lane, free text on 24 and content inside surfaces on 40. Every row has a fixed 24pt trailing slot ending 16 inside, so chevrons and [TOM-44](TOM-44.md)'s future lock share one vertical line at x 346.
 - **One row layout.** Pack rows read eyebrow (Pack N), title, then meta. Progress uses Home's word "solid". Up to 15 items the meter uses capped segments; above that it is one continuous bar, so a segment never gets thinner than 6pt. Meters are `aria-hidden` and the meta text carries the value.
 - **Locks are placeholders.** TOM-44 owns the lock, so every locked row carries a single dashed 24pt slot named "lock - TOM-44" and keeps its counts. Tapping a locked row opens the paywall (TOM-43); TOM-44's limit-reached sheet opens only when the learner's decodes are used up.
 - **Tab bar on roots only.** Phrases and Food clone `Pattern · tab bar` from page Home. Pack and Topic are pushed screens with the top bar with back and no tab bar.
@@ -90,7 +90,7 @@ It also logs "Works offline once saved to your phone" as a proposal for TOM-41's
 
 ## Four follow-ups belong to TOM-44, TOM-41, TOM-58 and Journeys
 
-- TOM-44 replaces each "lock - TOM-44" slot with its lock component. A locked row opens the TOM-43 paywall, not the limit-reached sheet.
+- TOM-44 replaces each "lock - TOM-44" slot with its lock component. A locked row opens the [TOM-43](TOM-43.md) paywall, not the limit-reached sheet.
 - TOM-41 adopts the badge visibility rule and the longer wording in its download state.
 - TOM-58 owns the My cards list behind the Phrases row. Free sees the row because Free has 10 lifetime custom decodes.
 - Journeys J2.3 and J3.1 still use fixed heights in their top bars. A later pass can move them to the `Pattern · top bar with back` spec.

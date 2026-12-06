@@ -1,8 +1,8 @@
 # TOM-44 hi-fi access states: locks, limits, trial and pass at 390pt
 
-Access is drawn with one quiet lock, one limit sheet and one plan-status card, and every access state derives from a single stored entitlement: the pass end time, the trial end, or the subscription period. The frames live in the Paper file "Street Thai" on the page "Account & Checkout", in six group artboards in its own band, separate from the TOM-42 and TOM-43 bands (the page header lists every band). The panel reached an average of 8.92 in round 2.
+Access is drawn with one quiet lock, one limit sheet and one plan-status card, and every access state derives from a single stored entitlement: the pass end time, the trial end, or the subscription period. The frames live in the Paper file "Street Thai" on the page "Account & Checkout", in six group artboards in its own band, separate from the [TOM-42](TOM-42.md) and [TOM-43](TOM-43.md) bands (the page header lists every band). The panel reached an average of 8.92 in round 2.
 
-Since TOM-64, locked pack rows carry the 40 pack tile and split their meta into the counts and a nowrap "Included with Pro" in a wrapping line (row-gap 2, column-gap 8) with the " · " separator rendered only when both share a line, and Home cards carry a status tile; see `internal-docs/design/TOM-64.md`.
+Since [TOM-64](TOM-64.md), locked pack rows carry the 40 pack tile and the locked pack meta line that TOM-64 specifies, and Home cards carry a status tile.
 
 ## The Account & Checkout page holds these TOM-44 frames
 
@@ -30,7 +30,7 @@ Four notes on "Shell & Patterns" were edited in place and marked "(updated by TO
 - Both `Pack · states` notes say topics past phrase 15 and reply 5 carry the TOM-44 locked row in the 24 trailing slot.
 - `Topic · states` says rows past phrase 15 or reply 5 in a straddling topic show the TOM-44 locked row, English title only, with no play button.
 
-TOM-40's note "a locked pack opens the limit-reached sheet" is superseded: a lock opens the paywall (TOM-37 Decisions Log, Access states).
+[TOM-40](TOM-40.md)'s note "a locked pack opens the limit-reached sheet" is superseded: a lock opens the paywall (TOM-37 Decisions Log, Access states).
 
 ## Learner names are Free, Pro and Free trial, and four doc contradictions are resolved
 
@@ -112,11 +112,11 @@ After 13 Feb, Pro pauses like an ended pass, and Home Slot A says "Connect once 
 - **Trial ended:** the learner goes back to Free with no screen in the way. Rows with progress read as paused, cards made during the trial stay in reviews, and the Free count is untouched ("7 of 10 left"). No copy says "no card", because that belongs to TOM-43 checkout.
 - **Cancelled:** "Pro until 6 Feb. It won't renew." with a bold date and no red. One text action, "Keep Pro", shows its result under the row before the tap ("Renews on 6 Feb at your current price").
   - On success the status updates in place to "Pro renews on 6 Feb" inside a polite `role=status`, and focus moves to it.
-  - On failure TOM-41's inline error shows and focus stays on Keep Pro.
+  - On failure [TOM-41](TOM-41.md)'s inline error shows and focus stays on Keep Pro.
 
 ## Home shows one-off cards and keeps the number the learner earned
 
-Account cards use the TOM-39 Slot A anatomy:
+Account cards use the [TOM-39](TOM-39.md) Slot A anatomy:
 
 - a neutral `--card` surface;
 - one sentence;

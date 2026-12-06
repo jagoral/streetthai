@@ -1,6 +1,6 @@
 # TOM-49 hi-fi /muay-thai and /prices quiz pages at 390pt
 
-The two cold quiz pages are public, prerendered pages that turn a visitor into an app learner. Each page plays one sample and has one filled "Start". It runs a short listening quiz on the TOM-46 answer pattern, then ends on a count and one filled "Practise in the app". The frames live in the Paper file "Street Thai" on the new page "Cold pages", which TOM-50 shares, in two bands under the page header. The panel reached an average of 8.9 in round 2, and a polish pass followed before approval.
+The two cold quiz pages are public, prerendered pages that turn a visitor into an app learner. Each page plays one sample and has one filled "Start". It runs a short listening quiz on the [TOM-46](TOM-46.md) answer pattern, then ends on a count and one filled "Practise in the app". The frames live in the Paper file "Street Thai" on the new page "Cold pages", which [TOM-50](TOM-50.md) shares, in two bands under the page header. The panel reached an average of 8.9 in round 2, and a polish pass followed before approval.
 
 ## The Cold pages page holds these frames
 
@@ -12,7 +12,7 @@ The two cold quiz pages are public, prerendered pages that turn a visitor into a
 - Screens: `Prices quiz · landing`, `Prices quiz · question`, `Prices quiz · correct`, `Prices quiz · incorrect`, `Prices quiz · result`, `Prices quiz · result · in-app browser`, `Prices quiz · result · waitlist`, `Waitlist · sign-up`, `Waitlist · joined`, `Waitlist · sign-up · invalid email`, `Waitlist · sign-up · couldn't send`, `Prices quiz · share card` (1080x1080).
 - Annotations: `Prices quiz · notes`, `Waitlist · notes`, `Prices quiz · states`, `Share card · notes`.
 
-The quiz frames on both pages are clones of TOM-46 `Prices · question`, `Prices · correct` and `Prices · wrong`. /prices keeps them unchanged apart from the TOM-41 hint. /muay-thai changes the count ("n of 6"), the question, the English meaning tiles and the Replay name ("Replay call"), and hides the voice label because there is one Kru voice. The result frames are clones of TOM-46 `Prices · results`.
+The quiz frames on both pages are clones of TOM-46 `Prices · question`, `Prices · correct` and `Prices · wrong`. /prices keeps them unchanged apart from the [TOM-41](TOM-41.md) hint. /muay-thai changes the count ("n of 6"), the question, the English meaning tiles and the Replay name ("Replay call"), and hides the voice label because there is one Kru voice. The result frames are clones of TOM-46 `Prices · results`.
 
 ## The app is the goal, so every frame has one filled button
 
@@ -20,8 +20,8 @@ The thin slice is live, and Gate 4 counts paying, returning learners, so the end
 
 - **Landing:** "Start" is the only filled button. It has the same label on both pages. A sample Play sits above it, and nothing autoplays.
 - **End and result:** "Practise in the app" is the only filled button. It opens First run (TOM-48) with nothing preselected, and its subline reads "Free to start. No account needed." on both pages.
-- **Sign-in:** "Keep your progress" sits in the top bar of the end, result and waitlist frames. It opens the TOM-42 `Sign-in sheet · from cold page`, which is not redrawn. It never shows before or during the quiz.
-- **No tab bar.** The pages use the TOM-47 public chrome: the wordmark, plus Privacy and Terms links.
+- **Sign-in:** "Keep your progress" sits in the top bar of the end, result and waitlist frames. It opens the [TOM-42](TOM-42.md) `Sign-in sheet · from cold page`, which is not redrawn. It never shows before or during the quiz.
+- **No tab bar.** The pages use the [TOM-47](TOM-47.md) public chrome: the wordmark, plus Privacy and Terms links.
 
 ## The waitlist lives on /prices only, under the result
 
@@ -29,7 +29,7 @@ The product manager decided where the waitlist lives and what it says. The copy 
 
 - **Where it shows:** /muay-thai has no waitlist. On /prices the waitlist is a section that appears with the result only, so it never shows before or during the quiz. Every Waitlist frame is the result page scrolled down, with the share row above and "Practise in the app" still pinned.
 - **The two buttons:** the result page has an outlined "Email me on opening day". It scrolls to the section and focuses the field, then hides while the section is in view, so the label never shows twice. The form's submit uses the same label, also outlined.
-- **Consent:** there is one email field and no checkbox; the button is the consent act. Under it sits "The app is open now. One email on opening day, when the full version launches. Nothing else." The Privacy link goes to TOM-47.
+- **Sign-up:** there is one email field, tapping the button is the sign-up, and there is no checkbox. Under it sits "The app is open now. One email on opening day, when the full version launches. Nothing else." The Privacy link goes to TOM-47.
 - **Joined:** "Check your inbox to confirm" replaces the form in place, repeats the email and takes focus on its title. There is no live region.
 - **No "already joined" state.** Any email gets the same joined message, so the form never reveals who is on the list.
 - **After confirming:** the section shows "You're on the list. One email on opening day."
@@ -44,7 +44,7 @@ The card is 1080x1080 on `--primary`.
 - **Layout:** the wordmark at 64 is the one brand line. The library baht glyph is scaled into the corner. "13/15" is set at the TOM-46 display formula times 6 (`calc((var(--text-sound-lg) * 2 - var(--space-2)) * 6)`), above "Thai prices, heard right". The footer reads "Can you hear a Thai price?" and the page URL.
 - **What it leaves out:** no name, date, place, misses, percent, rank or photo. The baht glyph is an icon under the owner's icons-everywhere rule, so "type-only" means no photos or art.
 - **Size:** the numerals' cap height is about 28% of the card, and about 36% with the line under them.
-- **Sharing:** the page prefetches the PNG and calls Web Share with the file where supported. Desktop falls back to "Copy link" and "Save image".
+- **Sharing:** the page prefetches the PNG and calls Web Share with the PNG file only, with no url, title or text, because iOS then offers Save Image. The link is printed on the card. Desktop falls back to "Copy link" and "Save image".
 - **Tags:** `Share card · notes` holds the templated alt text ("Prices quiz: N of 15 Thai prices heard right. StreetThai."), og:title, og:description and og:image:alt for both URLs, plus a 1200x630 Open Graph layout.
 
 ## Audio needs one tap, and in-app browsers get a way out
@@ -80,7 +80,7 @@ Questions for the reviewer, also in Copy gap 9:
 ## Copy gaps 9 and 22 hold every new string
 
 - **Gap 9** holds calls 5 and 6, the landing sample, the 24 tile strings, the rejected candidates and the reviewer questions.
-- **Gap 22** lists every English line on the page, including the PM-exact waitlist copy, the confirm email, the alt and Open Graph strings, and the needs-sound copy.
+- **Gap 22** lists every English line on the page, including the exact waitlist copy from the Decisions Log, the confirm email, the alt and Open Graph strings, and the needs-sound copy.
 - **Gap 22 owner questions:**
   - the two h1s and the eyebrows;
   - "about a minute" for 6 calls;
@@ -120,7 +120,7 @@ Skills applied:
 | 1 | r1 | 8.6 | 8.4 | 8.4 | 8.2 | 8.6 | 8.44 | 6/6 pass |
 | 2 | r2 | 8.8 | 9.1 | 8.7 | 9.1 | 8.8 | 8.9 | 6/6 pass |
 
-A polish pass followed round 2: PM-exact waitlist submit, needs-sound icon and Skip the quiz, play rest back to the TOM-64 pattern with a hero exception, text Sound Spelling placeholder, call 6 tiles, gap 9 cleanup, in-app landing variant.
+A polish pass followed round 2. The waitlist submit took the exact label from the Decisions Log, and `Cold quiz · needs sound` gained the sound-off glyph and the "Skip the quiz" text button. Row Plays went back to the [TOM-64](TOM-64.md) rest state, with the 80 hero Play as the one exception. The Sound Spelling placeholder became plain text, call 6 got its four tiles, Copy gap 9 was cleaned up, and `Muay Thai · landing · in-app browser` was added.
 
 ## Five follow-ups go to the owner, Foundations, TOM-62 and later units
 

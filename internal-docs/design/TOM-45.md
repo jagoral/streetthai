@@ -2,7 +2,7 @@
 
 The review session and the Done screen now have every state the core loop needs, drawn at 390pt on the Paper page "Core loop" in the file "Street Thai". New states sit next to unchanged clones of the Final frames (Journeys J4.1 to J4.4, Done v3), so builders compare a state against its source on one page. The panel converged in round 2 at an average of 9.0.
 
-Since TOM-64, the Done pack line is a card head glyph (dumbbell for Gym, bowl for Street food) on the clones and, as icon-only edits, on the Final page; see `internal-docs/design/TOM-64.md`.
+Since [TOM-64](TOM-64.md), the Done pack line is a card head glyph (dumbbell for Gym, bowl for Street food) on the clones and, as icon-only edits, on the Final page.
 
 ## The Core loop page holds these frames
 

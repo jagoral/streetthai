@@ -2,7 +2,7 @@
 
 The hi-fi Home is direction A from TOM-38 ("Progress first") built out in every state Home owns, at 390pt. It lives in the Paper file "Street Thai" on the page "Home", in its own band (the page header lists every band). Other tasks may only fill its three card slots; they never add a section, move the meter or add a second filled button. The panel converged in round 2 at an average of 9.00.
 
-Since TOM-64, the "Your Gym pack" link carries the 16 dumbbell mark, the slot cards take the 40 status tile, and the tab bars use the library bowl and settings cog; see `internal-docs/design/TOM-64.md`.
+Since [TOM-64](TOM-64.md), the "Your Gym pack" link carries the 16 dumbbell mark, the slot cards take the 40 status tile, and the tab bars use the library bowl and settings cog.
 
 ## The Home page holds these TOM-39 frames
 

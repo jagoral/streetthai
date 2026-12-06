@@ -1,6 +1,6 @@
 # TOM-51 mid-fi Desktop base: breakpoints, navigation and main screens at 1280
 
-StreetThai is one PWA (ADR-0001), so the phone design stays the source and desktop only adds a 240 left rail, one centred 640 column and a few desktop rules. Owner answer Q4 in TOM-37 asked for "just the most important things", so each 1280 frame recomposes a cloned 390 screen and everything else is inferred from its 390 design. The frames live in the Paper file "Street Thai" on the new page "Desktop". The panel reached an average of 9.12 in round 2, and a short polish pass followed before approval.
+StreetThai is one PWA (ADR-0001), so the phone design stays the source and desktop only adds a 240 left rail, one centred 640 column and a few desktop rules. Owner answer Q4 in TOM-37 asked for "just the most important things", so each 1280 frame recomposes a cloned 390 screen and everything else is inferred from its 390 design. The frames live in the Paper file "Street Thai" on the new page "Desktop". The panel reached an average of 9.12 in round 2, and a polish pass followed before approval.
 
 ## The Desktop page holds one band with screens above their notes
 
@@ -66,9 +66,9 @@ At 200% and 400% zoom, or with 200% browser text, a 1280 window falls below 48re
 
 `Shell · 1280` draws the rail on `--background` with a `--border` hairline, sticky at the top with `100dvh` height.
 
-- **Top:** the Logo D lockup, cloned from page Brand ("Logo · master sheet", section 7 top bar lockup), linking to Home. It is a 24 tall lockup with a 20 symbol, and the symbol sits on the 24 glyph lane of the nav items.
+- **Top:** the Logo D lockup, cloned from page Brand ("Logo · master sheet", section 7 top bar lockup), linking to Home. It is a 24 tall lockup with a 20 symbol, and the symbol sits on the 24 glyph lane of the nav items. Its colours follow [TOM-50](TOM-50.md): navy from `--brand-navy`, red from `--destructive`.
 - **Items:** Home, Phrases, Food and Settings in tab bar order, each with its TOM-64 tab glyph at 22 and a label. The active item shows an ink bar, the filled glyph, a medium label and `aria-current="page"`. Inactive items use `--muted-foreground`. There are no badges or counts.
-- **Account slot:** 76 tall in both states. Signed out it holds one outlined "Sign in" that opens the TOM-42 sign-in as a centred dialog. Signed in it stays empty at the same height, because Settings holds the account.
+- **Account slot:** 76 tall in both states. Signed out it holds one outlined "Sign in" that opens the [TOM-42](TOM-42.md) sign-in as a centred dialog. Signed in it stays empty at the same height, because Settings holds the account.
 - **Markup:** `nav aria-label="Main"` with a list of links. Focus order is Skip to content, logo, the four items, the account slot, then `main`. On a route change focus moves to the page H1 (`tabindex=-1`). Rail items get a 2px `--ring` focus-visible ring and a `--muted` hover fill only under `(hover: hover)`.
 - **When it shows:** on roots and on pushed screens (Pack, Topic, phrase card) with the parent item active. It hides on focus tasks (review, hands-free, drills, builder steps, paywall, sign-in), which show Close instead and keep a `main` landmark and an H1.
 
@@ -76,8 +76,8 @@ At 200% and 400% zoom, or with 200% browser text, a 1280 window falls below 48re
 
 Every app screen uses the 640 column, centred in the 1040 right of the rail. Nothing goes in the side space: no aside, widgets, stats or upsell. A 576 column was rejected because Home and lists need more room; 576 stays Legal's prose width.
 
-- **Home:** the TOM-39 order is unchanged at column width, and Start review is the one filled button. The wordmark moves to the rail, so the top bar keeps only the "Works offline" badge, which shows only when the pack audio is cached. Slots A, B and C take the 16 lane at column width when filled.
-- **Phrases:** the TOM-40 rows at 640, with the "Phrases" title as the H1. The 390 "later: TOM-58" pill moved into the notes so the My cards row reads as product UI.
+- **Home:** the [TOM-39](TOM-39.md) order is unchanged at column width, and Start review is the one filled button. The wordmark moves to the rail, so the top bar keeps only the "Works offline" badge, which shows only when the pack audio is cached. Slots A, B and C take the 16 lane at column width when filled.
+- **Phrases:** the [TOM-40](TOM-40.md) rows at 640, with the "Phrases" title as the H1. The 390 "later: TOM-58" pill moved into the notes so the My cards row reads as product UI.
 
 ## Card screens share one 560 lane, and the dock follows the content
 
@@ -98,15 +98,15 @@ The review card is a focusable group (`tabindex 0`, name "Review card 4 of 11") 
 
 ## The mic stays on desktop as a click toggle
 
-Recording is a toggle with `aria-pressed`: click to start, click to stop, with an auto-stop at about 5 s, because holding a mouse button is awkward. TOM-41 states apply with desktop wording: no microphone found (the learner keeps listening), denied (steps for the address-bar site settings and the system microphone setting), and busy. The docks draw "Record yourself and compare" and "A/B" as desktop placeholders instead of the "Hold" wording.
+Recording is a toggle with `aria-pressed`: click to start, click to stop, with an auto-stop at about 5 s, because holding a mouse button is awkward. [TOM-41](TOM-41.md) states apply with desktop wording: no microphone found (the learner keeps listening), denied (steps for the address-bar site settings and the system microphone setting), and busy. The docks draw "Record yourself and compare" and "A/B" as desktop placeholders instead of the "Hold" wording.
 
 ## The dish page keeps one public shell for everyone
 
 `Dish page · 1280` is the most likely desktop landing from search, so it uses a public shell with no rail, signed in or not. The prerendered page never swaps shell on hydrate.
 
 - **Top bar:** Logo D, "How to read this" and a fixed 144 wide account slot. Signed out the slot shows "Sign in". Signed in it shows "Open StreetThai", which goes to Home. Both states are drawn in `Desktop · states`.
-- **Back:** with in-app history the page shows a text "Back" that goes back in history, as the TOM-47 Legal rule does, so the installed window always has a way back.
-- **Card:** max 560 in the 640 column. The dish title is the H1 at `--text-ui-lg` medium, so a planner reads what the page is before the Thai. Play shows its rest state, named "Play: Holy basil stir-fry", because nothing autoplays on load. The TOM-50 order and polite word rule are otherwise unchanged.
+- **Back:** with in-app history the page shows a text "Back" that goes back in history, as the [TOM-47](TOM-47.md) Legal rule does, so the installed window always has a way back.
+- **Card:** max 560 in the 640 column. The dish title is the H1 at `--text-ui-lg` medium, so a planner reads what the page is before the Thai. Play shows its rest state, named "Play: Holy basil stir-fry, with kráp" as in TOM-50, because kráp is picked in this frame and nothing autoplays on load. The TOM-50 order and polite word rule are otherwise unchanged.
 - **Thai wrapping:** Thai lines use `lang="th"` word breaking with `text-wrap: balance`, so ครับ is never left alone on a line. The Sound Spelling pills keep the 390 measure so "kráp" never sits alone.
 - **Save area:** static at the end of the content, not pinned. "Save card" is the one filled button and downloads on desktop. The outlined "Open on your phone" replaces Add to Home Screen.
 
@@ -114,14 +114,14 @@ Recording is a toggle with `aria-pressed`: click to start, click to stop, with a
 
 `Show the vendor · 1280` shows the dialog only at 1024 and up with `(hover: hover) and (pointer: fine)`, never by width alone, because a touch iPad is already the phone-like device. It covers Show the vendor, Show the cook and "Open on your phone", with the same copy. The TOM-50 polite word gate runs first. An iPad with a trackpad may report a fine pointer and get the dialog; "Show it here instead" covers it.
 
-- **Dialog:** `role="dialog"`, `aria-modal="true"`, labelled by the title and described by the body. It is max 480 wide and max `calc(100dvh - 2 x space-6)` tall. The header with the 44 Close stays pinned and the body scrolls inside. Nothing is filled.
+- **Dialog:** `role="dialog"`, `aria-modal="true"`, labelled by the title and described by the body. It is max 480 wide and max `calc(100dvh - var(--space-6) * 2)` tall. The header with the 44 Close stays pinned and the body scrolls inside. Nothing is filled.
 - **Copy:** title "Open on your phone", body "Scan with your phone camera. Your order opens there, ready to show the vendor." The cook variant ends "ready to show the cook."
 - **QR:** at least 200, quiet zone 4 modules, `--foreground` modules on a `--card` tile in both themes, generated on the device into a fixed 264 box. Accessible name "QR code: open this order on your phone". The drawn pattern is a placeholder.
 - **Below the QR:** the link as selectable text, "Copy link" (toast "Link copied", `role="status"`, at the bottom centre of the dialog), "Share" only where `navigator.share` exists, and the text button "Show it here instead" with the expand glyph. Without Share, Copy link goes full width; Share is never shown disabled.
 - **Focus:** lands on the title, stays in the dialog, and returns to the button that opened it.
 - **Offline:** the QR and the link are made on the computer, so the dialog still opens; the phone needs a connection or a cached dish page to open the link.
 
-The QR holds the public dish URL with the order choices in the fragment only, for example `/dishes/pad-kra-pao#end=krap&meat=moo-sap&spice=none`. A fragment never reaches server logs. The QR carries no user id, no session and no allergy or diet exclusions, which are health data, and the cook card QR carries the dish only. There is no third-party short link. Query parameters and an email-me option were rejected.
+The QR holds the public dish URL with the order choices in the fragment only, for example `/dishes/pad-kra-pao#end=krap&meat=moo-sap&spice=none`. A fragment never reaches server logs. The QR carries no user id and no session, and as a product rule there are no allergy or diet exclusions in the link; the cook card QR carries the dish only. There is no third-party short link. Query parameters and an email-me option were rejected.
 
 ## The rule note covers every screen that is not drawn
 
@@ -140,7 +140,7 @@ The QR holds the public dish URL with the order choices in the fragment only, fo
 
 ## Desktop · states references every DoD-7 state
 
-Loading points to the TOM-41 skeletons at 640; the rail is static shell HTML and never shows a skeleton. Empty is N/A because the shell holds no data of its own. Error points to TOM-41 and is inferred at 640, and if the QR cannot be made the dialog keeps the link, Copy link and Show it here instead. Offline points to TOM-41 and the cached-audio badge rule. Locked points to TOM-44; rail items never lock. The frame also draws both rail account slot states, both dish top bar slot states, the active item per root, and where focus tasks and dialogs are shown.
+Loading points to the TOM-41 skeletons at 640; the rail is static shell HTML and never shows a skeleton. Empty is N/A because the shell holds no data of its own. Error points to TOM-41 and is inferred at 640, and if the QR cannot be made the dialog keeps the link, Copy link and Show it here instead. Offline points to TOM-41 and the cached-audio badge rule. Locked points to [TOM-44](TOM-44.md); rail items never lock. The frame also draws both rail account slot states, both dish top bar slot states, the active item per root, and where focus tasks and dialogs are shown.
 
 ## Copy gap 25 holds the desktop strings
 
@@ -153,9 +153,9 @@ Copy "Gaps for the owner" 25 asks the owner to confirm:
 
 Banned on desktop: "iPhone", "Get / Download / Install the app" and "not available on desktop".
 
-## One exception was accepted: the Logo D navy
+## Every icon and mark comes from a shared source
 
-The cloned Logo D mark keeps `#172B44` as raw hex, because the file has no navy token and the Brand rules ask for the mark to be cloned, not redrawn. Its red uses `var(--destructive)`, which has the same value. Every icon comes from the TOM-64 library on Shell & Patterns.
+Every icon comes from the [TOM-64](TOM-64.md) library on Shell & Patterns, and the six Logo D lockups on the page use `--brand-navy` as TOM-50 describes, so the page carries no raw hex.
 
 ## Each screen borrows from Mobbin references, and four design skills shaped it
 
@@ -189,9 +189,9 @@ Skills applied:
 | 1 | r1 | 8.6 | 8.6 | 8.3 | 8.4 | 8.4 | 8.46 | 5/5 pass |
 | 2 | r2 | 9.1 | 9.2 | 9.2 | 9.1 | 9.0 | 9.12 | 5/5 pass |
 
-A short polish pass followed round 2.
+A polish pass followed round 2. It added the 150% zoom range to the zoom rule and the focus ring on the review card group, and wrote the dialog rule (pinned header, scrolling body, the QR dialog's max height) into `Desktop · rule note`. It gave the dish page a text Back in the installed window, noted Thai word breaks, relabelled each 1280 frame with its cloned source, added the desktop strings to Copy gap 25 and moved the dock rule into the rule note.
 
-## Eleven follow-ups go to the owner, other units and Foundations
+## Ten follow-ups go to the owner and other units
 
 - **Review:** a keyboard shortcuts sheet and a Settings "Keyboard shortcuts" toggle.
 - **Hover:** hover specs for rows, links and rail items.
@@ -203,4 +203,3 @@ A short polish pass followed round 2.
 - **Allergy cards:** a QR handoff for the allergy card that carries no health data in the URL.
 - **TOM-50:** match the dish title size at 390 to the desktop H1.
 - **TOM-39 and TOM-40:** the signed-out Home shows "Your Gym pack" while Phrases shows Street Food as "Your pack" with Gym locked; both sources treat the chosen pack as a variable.
-- **Foundations:** a navy brand token, so the Logo D mark stops carrying raw hex.

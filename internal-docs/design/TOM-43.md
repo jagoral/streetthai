@@ -1,6 +1,6 @@
 # TOM-43 hi-fi paywall, plan picker and checkout handoff at 390pt
 
-The paywall is one screen with one filled button. The 90-Day Pass comes first and is preselected, and the buy label follows the chosen plan. The trial is a text button that runs in the app with no Paddle involvement. Paddle draws its own checkout overlay. The app draws only the screens around that overlay, and it never calls a pass active until the server confirms it. The frames live in the Paper file "Street Thai" on the page "Account & Checkout", in four group artboards in its own band, separate from the TOM-42 and TOM-44 bands (the page header lists every band). The panel reached an average of 9.0 in round 2.
+The paywall is one screen with one filled button. The 90-Day Pass comes first and is preselected, and the buy label follows the chosen plan. The trial is a text button that runs in the app with no Paddle involvement. Paddle draws its own checkout overlay. The app draws only the screens around that overlay, and it never calls a pass active until the server confirms it. The frames live in the Paper file "Street Thai" on the page "Account & Checkout", in four group artboards in its own band, separate from the [TOM-42](TOM-42.md) and [TOM-44](TOM-44.md) bands (the page header lists every band). The panel reached an average of 9.0 in round 2.
 
 ## The Account & Checkout page holds these TOM-43 frames
 
@@ -20,8 +20,8 @@ Every group has a notes frame with Mobbin references, design skills and worst ca
 
 TOM-43 draws no new component. It reuses these:
 
-- **TOM-40:** the status bar, `Pattern · bottom sheet` with TOM-42's `Sheet header · with reason line` (success, taking long, still unlocking and the Early Access sheet are clones of TOM-44's limit sheet), `Pattern · toast`, and `Pack · Free` as the backdrop for the screen that raised the paywall.
-- **TOM-41:** the inline "needs a connection" message.
+- **[TOM-40](TOM-40.md):** the status bar, `Pattern · bottom sheet` with TOM-42's `Sheet header · with reason line` (success, taking long, still unlocking and the Early Access sheet are clones of TOM-44's limit sheet), `Pattern · toast`, and `Pack · Free` as the backdrop for the screen that raised the paywall.
+- **[TOM-41](TOM-41.md):** the inline "needs a connection" message.
 - **TOM-42:** the sign-in sheet from the paywall, and the in-app browser Copy link pattern.
 - **TOM-44:** the reason lines its locks pass in, the pass date format ("90 days left - until 6 Mar"), "Your pass does not renew." and `Pass · extension confirmed`.
 
@@ -53,7 +53,7 @@ Buy stays disabled until the box is ticked:
 
 - It uses `aria-disabled`, so it stays focusable, and `aria-describedby` points to the visible line "Tick the box above to continue".
 - A tap on the disabled buy scrolls the box into view and moves focus to it.
-- It uses the shared disabled treatment from TOM-48: a `--muted` fill, an `--input` edge and a `--muted-foreground` label, so the focusable pill stays visible and its label reads at 4.5:1 or more.
+- It uses the shared disabled treatment from [TOM-48](TOM-48.md), so the focusable pill stays visible and its label stays readable.
 - The tick survives a plan change, because every plan uses the same wording.
 
 The box shows for buyers whose billing country is in the EU or EEA. Paddle asks for the country inside its overlay, after our box, so the app uses the country from the account's last purchase and otherwise shows the box. The tick is sent in Paddle `customData` and repeated in the receipt email.
@@ -135,7 +135,7 @@ Copy "Gaps for the owner" 16 holds every English string on these frames and thes
 - (c) Decided by the coordinator: Early Access shows only the Pass, as static text (the owner may override). Confirm the Pack 4 wording.
 - (d) Legal follow-ups, which need review before Paddle goes live: see the TOM-37 Decisions Log paywall entries in Linear and Copy gap 16 in Paper.
 - (e) The Annual Day-358 reminder line is not drawn (later: TOM-55, TOM-62).
-- (f) The "Contact us" destination is not decided (later: TOM-47).
+- (f) The "Contact us" destination is not decided (later: [TOM-47](TOM-47.md)).
 
 ## Each group borrows from iOS references, and five design skills shaped them
 

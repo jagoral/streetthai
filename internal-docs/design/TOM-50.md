@@ -1,6 +1,6 @@
 # TOM-50 hi-fi Dish page additions and Sound Guide at 390pt
 
-The public dish page `/dishes/pad-kra-pao` gains a polite word control, a Play row with one audio badge, a one-tap "Save card", a 1080x1920 saved card image and a Sound Guide sheet. Every dish frame is a clone of J1.1 Dish page (v3) from Journeys, and the additions are recorded as additions, not a redesign (DoD-8). The frames live in the Paper file "Street Thai" on the page "Cold pages", which TOM-49 also uses. The panel reached an average of 8.82 in round 2, and a polish pass followed before approval.
+The public dish page `/dishes/pad-kra-pao` gains a polite word control, a Play row with one audio badge, a one-tap "Save card", a 1080x1920 saved card image and a Sound Guide sheet. Every dish frame is a clone of J1.1 Dish page (v3) from Journeys, and the additions are recorded as additions, not a redesign (DoD-8). The frames live in the Paper file "Street Thai" on the page "Cold pages", which [TOM-49](TOM-49.md) also uses. The panel reached an average of 8.82 in round 2, and a polish pass followed before approval.
 
 ## The Cold pages band holds these frames
 
@@ -56,7 +56,7 @@ The control is a full-width two-part radiogroup on a 44 `--secondary` track, set
 
 `Dish page · polite word not picked` is the first paint (TOM-48 rule). The Thai line shows without its ending, and a dashed "Pick kráp or kâ" slot sits where the ending goes. There is no badge chip yet, because no clip is chosen.
 
-- **Gated controls:** Play, Save card and Show the vendor use the shared disabled look (`--muted` fill, `--input` edge, `--muted-foreground` label) but stay focusable.
+- **Gated controls:** Play, Save card and Show the vendor use the shared disabled look from [TOM-48](TOM-48.md) but stay focusable.
 - **After a tap:** a tap on any of them, or on the dashed slot, gives `Dish page · tapped before picking`.
   - Programmatic focus lands on the first radio, kráp.
   - The focus-visible ring is drawn on the whole track, so neither half looks chosen.
@@ -70,7 +70,7 @@ Each clone adds a 44 Play in the TOM-64 rest state under the pills, named "Play:
 - **Preview chip:** "Preview audio · computer voice" with the info glyph.
 - **Studio chip:** "Studio recording" with a decorative check. It shows only when every clip this Play plays is a studio recording.
 - **Styling:** the chip has a neutral fill (`--muted`, `--border` edge, `--muted-foreground` text, 5.61:1). It never uses a tone token or a blue seal.
-- **About this audio:** the chip is a button with a 44 hit area that opens `About this audio · sheet`, a TOM-40 sheet drawn once for the preview state. It has three text rows: "A computer voice", "Who checked it" ("Checked by a Thai teacher. Studio recordings replace it later.") and "What it is not". On Close, focus returns to the chip.
+- **About this audio:** the chip is a button with a 44 hit area that opens `About this audio · sheet`, a [TOM-40](TOM-40.md) sheet drawn once for the preview state. It has three text rows: "A computer voice", "Who checked it" ("Checked by a Thai teacher. Studio recordings replace it later.") and "What it is not". On Close, focus returns to the chip.
 - **Never claimed:** native, verified, a percentage, safe, a teacher's name, offline, or anything about the Thai text or allergies.
 
 ## Save card is one tap, with a path for each platform
@@ -93,7 +93,7 @@ The label is "Save card" with the download icon on every platform, because "Save
   - the chosen options in English
   - Logo D and `[domain]`, which is owner question 10 in Read me first
 - **Placement:** the block sits at the optical centre above the footer.
-- **Logo D:** cloned from page "Brand". The symbol box is 50 beside the 40 wordmark. The circle fills its box, so this gives the Brand rule of 1.7x the cap height, with a visible gap of one band.
+- **Logo D:** cloned from page "Brand". The symbol box is 50 beside the 40 wordmark. The circle fills its box, so this gives the Brand rule of 1.7x the cap height, with a visible gap of one band. The navy paths use the Foundations token `--brand-navy` and the red uses `--destructive`, so the lockup carries no raw hex.
 - **Left out:** no name, date, place, account, price, allergy content or "placeholder" text. The "placeholder - not audited" label sits beside the image, never on it.
 - **Missing syllables:** the pill row puts kráp straight after prík, because the syllables for เพิ่มไข่ดาว are missing (Copy gap 7). No card, kráp or kâ, is exported until they are filled.
 - **Build:** two cards per dish are prebuilt at deploy with Satori, resvg and oxipng, each under 200 KB.
@@ -114,16 +114,15 @@ The label is "Save card" with the download icon on every platform, because "Save
 The gendered helper "kráp if you're a man, kâ if you're a woman" is replaced by "The word you end with." on these frames. Nothing else in them changed.
 
 - J1.1 Dish page (v3), J1.2, J1.3, J2.5 and J2.B on Journeys.
-- The J1.1 backdrop clone in the TOM-42 "Sign-in sheet · from cold page" on Account & Checkout, fixed by the orchestrator.
+- The J1.1 backdrop clone in the [TOM-42](TOM-42.md) "Sign-in sheet · from cold page" on Account & Checkout, also fixed in this unit.
 
 ## Pattern · icons gained the info glyph
 
 The library on "Shell & Patterns" gains "info", a circle with a lower-case i, on the 24 grid at stroke 2. It is used on the preview chip (16, muted) and on the "What it is not" row of About this audio (20, bare). `Icon pass · index` lists it as a TOM-50 addition, and the library is now 47 glyphs.
 
-## Two exceptions were accepted
+## The saved toast carries the check glyph
 
-- **Logo D navy:** the cloned mark keeps `#172B44` as raw hex, because the file has no navy token and the Brand rules ask for the mark to be cloned, not redrawn. Its red uses `var(--destructive)`, which has the same value.
-- **Toast check glyph:** the "Card saved to Downloads" toast has a leading library check, an exception to the TOM-64 "no icon in a toast" rule that the panel asked for.
+The "Card saved to Downloads" toast has a leading library check, because it confirms a success. [TOM-64](TOM-64.md) allows the check glyph on a success confirmation toast and no other icon in a toast.
 
 ## Copy gap 24 holds every new string
 
@@ -170,12 +169,10 @@ Skills applied:
 
 A polish pass followed round 2. It added the selected-thumb edge and weight, the track focus ring, foreground marks, scroll padding, the Android frame name and toast check, an honest audit label, fold tags outside the frames, the "Playing" label in the text lane, and the "Save card, tap again" label.
 
-## Seven follow-ups go to the owner, product docs, other units and Foundations
+## Five follow-ups go to the owner, product docs, other units and engineering
 
 - **Owner:** ch.07 §3A keeps composed dish lines on computer voice, so the Studio chip may never apply to a dish line. Decide whether the studio state ships.
 - **Product docs:** ch.07 says "Save to Photos works everywhere", which is false on Android, desktop and in-app browsers.
 - **TOM-49:** the /muay-thai and /prices pages have no audio badge.
-- **First run (TOM-48):** carry a polite word already stored on a dish page into First run, so the learner is not asked twice.
 - **TOM-55:** add a polite word row to Settings.
 - **Engineering:** add a Satori Thai golden-image build gate, so stacked Thai marks never float or collide on the saved card.
-- **Foundations:** add a navy brand token, so the Logo D mark stops carrying raw hex.
