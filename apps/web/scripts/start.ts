@@ -62,7 +62,7 @@ async function previewBranchDatabaseUrl(name: string): Promise<string> {
             parent_id: parentId,
             expires_at: new Date(Date.now() + 14 * 86_400_000).toISOString(),
           },
-          endpoints: [{ type: "read_write", suspend_timeout_seconds: 300 }],
+          endpoints: [{ type: "read_write" }],
         }),
       },
     );
