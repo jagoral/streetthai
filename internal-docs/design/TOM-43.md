@@ -53,7 +53,7 @@ Buy stays disabled until the box is ticked:
 
 - It uses `aria-disabled`, so it stays focusable, and `aria-describedby` points to the visible line "Tick the box above to continue".
 - A tap on the disabled buy scrolls the box into view and moves focus to it.
-- The `--opacity-disabled` value applies to the fill only, so the label keeps `--primary-foreground`.
+- It uses the shared disabled treatment from TOM-48: a `--muted` fill, an `--input` edge and a `--muted-foreground` label, so the focusable pill stays visible and its label reads at 4.5:1 or more.
 - The tick survives a plan change, because every plan uses the same wording.
 
 The box shows for buyers whose billing country is in the EU or EEA. Paddle asks for the country inside its overlay, after our box, so the app uses the country from the account's last purchase and otherwise shows the box. The tick is sent in Paddle `customData` and repeated in the receipt email.
