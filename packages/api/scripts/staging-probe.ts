@@ -1,6 +1,12 @@
 import { treaty } from "@elysia/eden";
 import type { App } from "../index.ts";
 
+declare const process: {
+  argv: string[];
+  env: Record<string, string | undefined>;
+  exit(code: number): never;
+};
+
 const origin = process.argv[2] ?? "https://staging.streetthai.app";
 const email = process.argv[3] ?? "delivered@resend.dev";
 const resendKey = process.env["RESEND_API_KEY"] ?? "";
