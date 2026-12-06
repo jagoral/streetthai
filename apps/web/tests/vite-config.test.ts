@@ -54,7 +54,7 @@ test("the nested index.html workaround keys index.html by route (/ and a/b) unde
   );
 });
 
-test("Nitro builds the standalone bun server and generates the service worker before the server bundle", () => {
+test("Nitro builds the standalone bun server and hooks the service worker build into vite:compile:before", () => {
   expect(nitroOptions.preset).toBe("bun");
   expect(Object.keys(nitroOptions.hooks)).toEqual(["vite:compile:before"]);
 });

@@ -93,6 +93,18 @@ export const nitroOptions = {
 
 let nitroPublicDir: string | undefined;
 
+const serviceWorkerBuildErrors = {
+  NITRO_OUTPUT_UNKNOWN: "The service worker build ran before Nitro set its public output folder",
+  PWA_API_MISSING: "vite-plugin-pwa exposes no API on its plugin named vite-plugin-pwa",
+} as const;
+
+class ServiceWorkerBuildError extends Error {
+  constructor(reason: keyof typeof serviceWorkerBuildErrors) {
+    super(serviceWorkerBuildErrors[reason]);
+    this.name = "ServiceWorkerBuildError";
+  }
+}
+
 const pwaPlugins = VitePWA(pwaOptions).map(withoutCloseBundleServiceWorker);
 
 const pwaApi = findPwaApi(pwaPlugins);
@@ -109,26 +121,18 @@ export default defineConfig({
 });
 
 function withoutCloseBundleServiceWorker(plugin: Plugin): Plugin {
+  // PLATFORM: vite-plugin-pwa@2.0.0 builds the worker in `vite-plugin-pwa:build` closeBundle,
+  // before Nitro prerenders; the Nitro `vite:compile:before` hook builds it instead.
   if (plugin.name !== "vite-plugin-pwa:build") return plugin;
   const { closeBundle: _closeBundle, ...rest } = plugin;
   return rest;
 }
 
 function findPwaApi(plugins: Plugin[]): VitePluginPWAAPI {
+  // PLATFORM: vite-plugin-pwa@2.0.0 exposes its API on the plugin named `vite-plugin-pwa`.
   const api: VitePluginPWAAPI | undefined = plugins.find(
     (plugin) => plugin.name === "vite-plugin-pwa",
   )?.api;
   if (api === undefined) throw new ServiceWorkerBuildError("PWA_API_MISSING");
   return api;
-}
-
-class ServiceWorkerBuildError extends Error {
-  constructor(reason: "NITRO_OUTPUT_UNKNOWN" | "PWA_API_MISSING") {
-    super(
-      reason === "NITRO_OUTPUT_UNKNOWN"
-        ? "The service worker build ran before Nitro set its public output folder"
-        : "vite-plugin-pwa exposes no API on its plugin named vite-plugin-pwa",
-    );
-    this.name = "ServiceWorkerBuildError";
-  }
 }
