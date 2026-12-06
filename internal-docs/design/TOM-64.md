@@ -36,9 +36,9 @@ The tile marks an object and the bare glyph marks an action. On cards and pack r
 
 The pack icon follows the pack on the Phrases row, the pack header tile, the Home pack link, first run and the Done pack card head. Done v3's hand glyph for Gym is replaced by the dumbbell. The bowl is shared on purpose with the Food tab, and the cards glyph with the Phrases tab and My cards: each pair is related, not the same destination, and the tab label and the pack or row name tell them apart.
 
-## The library holds 50 glyphs, and a glyph not drawn there is a defect
+## The library holds 51 glyphs, and a glyph not drawn there is a defect
 
-TOM-64 started from the icon set already in the file, every glyph found in the PR 1 screens, and extends it only in the same style: a 24 grid, stroke 2, round caps and joins. Each glyph is drawn once in the library on `Pattern · icons` and copied, never redrawn per screen. The library holds 46 outline glyphs and the four tab active variants (home, cards, bowl, settings).
+TOM-64 started from the icon set already in the file, every glyph found in the PR 1 screens, and extends it only in the same style: a 24 grid, stroke 2, round caps and joins. Each glyph is drawn once in the library on `Pattern · icons` and copied, never redrawn per screen. The library holds 47 outline glyphs and the four tab active variants (home, cards, bowl, settings).
 
 Every glyph that was not in the file before TOM-64 is listed here and marked "added by" on its library cell. A later unit that adds a glyph adds a row to this table and to the library, and nothing else.
 
@@ -48,6 +48,7 @@ Every glyph that was not in the file before TOM-64 is listed here and marked "ad
 | share, sound off | [TOM-49](TOM-49.md) |
 | info | [TOM-50](TOM-50.md) |
 | mail, add to home, more | [TOM-54](TOM-54.md) |
+| sidebar | [TOM-51](TOM-51.md) |
 
 Tab bars are the one named exception. They use the rest glyphs at 22, stroke 1.9, in `--muted-foreground`, and the active tab swaps to its filled variant. Those four variants, play and stop are the only filled glyphs. The settings tab glyph is the cog in every tab bar outside Journeys and the Home direction explorations. Status bar marks, tone shapes and the progress grid are not icons. The 80 hero Play exception on the cold landings is in TOM-49.
 
