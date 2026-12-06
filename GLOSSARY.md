@@ -47,7 +47,7 @@ _Avoid_: buffer, cache window, offline grace
 ## Curated Content & Safety
 
 **Studio Pack**:
-A curated thematic collection of **Phrase Cards** and **Reply Variants** with dual-gender **Audio Clips**, AI-generated and TFL spot-checked per pack at first, voiced as **Preview Audio** until studio recordings replace them.
+A curated thematic collection of **Phrase Cards** and **Reply Variants** with dual-gender **Audio Clips**, AI-generated at first and native spot-checked per pack before going live, voiced as **Preview Audio** until studio recordings replace them.
 _Avoid_: course, module, deck
 
 **Phrase Card**:
