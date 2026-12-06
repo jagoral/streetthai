@@ -79,6 +79,19 @@
         "vitest": "catalog:",
       },
     },
+    "packages/env": {
+      "name": "@streetthai/env",
+      "dependencies": {
+        "zod": "catalog:",
+      },
+      "devDependencies": {
+        "@streetthai/config": "workspace:*",
+        "@types/node": "catalog:",
+        "oxlint": "catalog:",
+        "typescript": "catalog:",
+        "vitest": "catalog:",
+      },
+    },
     "packages/ui": {
       "name": "@streetthai/ui",
       "devDependencies": {
@@ -359,6 +372,8 @@
     "@streetthai/config": ["@streetthai/config@workspace:packages/config"],
 
     "@streetthai/db": ["@streetthai/db@workspace:packages/db"],
+
+    "@streetthai/env": ["@streetthai/env@workspace:packages/env"],
 
     "@streetthai/tests": ["@streetthai/tests@workspace:tests"],
 
