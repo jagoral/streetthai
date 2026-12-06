@@ -46,6 +46,10 @@ function buildApi() {
     learnerSettingsStore: createPgLearnerSettingsStore({ db, now }),
     authHandler: auth.handler,
     authHandoff: createPgAuthHandoff({ db, auth }),
+    paddleWebhook: {
+      webhookSecret: process.env["PADDLE_WEBHOOK_SECRET"],
+      onEvent: (event) => console.log(JSON.stringify({ event: "paddle.webhook", ...event })),
+    },
   });
 }
 

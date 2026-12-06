@@ -5,6 +5,7 @@ import * as z from "zod";
 import { audioClipRoutes } from "./audio-clips.ts";
 import { authMacro, type AccessTokenVerifier } from "./auth.ts";
 import { authHandoffRoutes, type AuthHandoff } from "./auth-handoff.ts";
+import { paddleWebhookRoutes, type PaddleWebhookRoutesOptions } from "./paddle-webhook.ts";
 import { captureRoutes } from "./capture.ts";
 import { errorTranslator } from "./errors.ts";
 import type { LearnerSettingsStore } from "./learner-settings-store.ts";
@@ -24,6 +25,7 @@ export type ApiAdapters = {
   /** Better Auth (or any) handler served under `/api/v1/auth/*`, with the request untouched. */
   authHandler?: (request: Request) => Promise<Response>;
   authHandoff?: AuthHandoff;
+  paddleWebhook?: Omit<PaddleWebhookRoutesOptions, "now">;
 };
 
 /**
@@ -38,6 +40,7 @@ export function createApi({
   learnerSettingsStore,
   authHandler,
   authHandoff,
+  paddleWebhook,
 }: ApiAdapters) {
   const auth = authMacro(verifyAccessToken);
 
@@ -70,6 +73,13 @@ export function createApi({
     .use(audioClipRoutes())
     .use(syncRoutes({ auth, store: learnerSettingsStore }))
     .use(authHandoffRoutes({ auth, authHandoff }))
+    .use(
+      paddleWebhookRoutes({
+        webhookSecret: paddleWebhook?.webhookSecret,
+        onEvent: paddleWebhook?.onEvent ?? (() => {}),
+        now,
+      }),
+    )
     .all("/auth/*", { parse: "none", detail: { hide: true } }, ({ request }) => {
       if (authHandler === undefined) throw new NotFound();
       return authHandler(request);
