@@ -44,6 +44,8 @@ Tab bars are the one named exception. They use the rest glyphs at 22, stroke 1.9
 
 TOM-49 added the share and sound-off icons and the 80 hero play exception to `Pattern · icons`; see [TOM-49](TOM-49.md).
 
+TOM-50 added the info icon (a circle with a lower-case i) to `Pattern · icons`; the library is now 47 glyphs. See [TOM-50](TOM-50.md).
+
 ## Code colours icons through currentColor because Paper cannot
 
 In code every path is `stroke="currentColor" fill="none"`, and only play, stop and the tab active variants use `fill="currentColor"`. Colour is set once on the tile, row or button, so a muted or disabled row changes only its parent colour. Paper resolves `currentColor` into the inherited token when a frame is written, so every canvas stroke shows a token such as `var(--foreground)` instead. The canvas is the visual source and the currentColor contract is the code source; implementation must not copy the baked tokens.
