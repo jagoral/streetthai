@@ -2,6 +2,8 @@
 
 Access is drawn with one quiet lock, one limit sheet and one plan-status card, and every access state derives from a single stored entitlement: the pass end time, the trial end, or the subscription period. The frames live in the Paper file "Street Thai" on the page "Account & Checkout", in six group artboards in its own band, separate from the TOM-42 and TOM-43 bands (the page header lists every band). The panel reached an average of 8.92 in round 2.
 
+Since TOM-64, locked pack rows carry the 40 pack tile and split their meta into the counts and a nowrap "Included with Pro" in a wrapping line (row-gap 2, column-gap 8) with the " · " separator rendered only when both share a line, and Home cards carry a status tile; see `internal-docs/design/TOM-64.md`.
+
 ## The Account & Checkout page holds these TOM-44 frames
 
 **Group · Lock and limits:** `Pattern · lock`, `Pattern · locked row`, `Pattern · limit reached`, `Limit reached · Pro at 0`, `Paywall - later: TOM-43`, `Lock and limits · notes`.

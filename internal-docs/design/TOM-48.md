@@ -2,6 +2,8 @@
 
 First run is three short screens: polite word, then Goal Pack, then a confirmation that leads to `Home · first-run` (TOM-39). There is no account wall and nothing is ever preselected. The frames live in the Paper file "Street Thai" on the page "First run". The panel reached an average of 8.8 in round 2, and a polish pass followed before approval.
 
+Since TOM-64, the pack icon mapping proposed here is the shared mapping in "Pattern · icons", extended with key and medical bag for Packs 4 and 5; see `internal-docs/design/TOM-64.md`.
+
 ## The First run page holds these frames
 
 | Frame | What it holds |

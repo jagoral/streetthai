@@ -2,6 +2,8 @@
 
 The Phrases tab (Free and Pro), the pack and topic screens, the Food tab root and the bottom sheet, toast, confirm dialog and top bar with back are designed hi-fi at 390pt. They live in the Paper file "Street Thai" on the page "Shell & Patterns". Other tasks reuse the four patterns instead of drawing their own. The panel converged in round 2 at an average of 8.72.
 
+Since TOM-64, pack rows carry the 40 pack tile, Pack frames have a 40 pack header tile above the eyebrow, and locked pack rows show the counts and a separate nowrap "Included with Pro" in a wrapping meta line (row-gap 2, column-gap 8) whose " · " separator renders only when both share a line; see `internal-docs/design/TOM-64.md`.
+
 ## The Shell & Patterns page holds these frames
 
 | Frame | What it holds |
