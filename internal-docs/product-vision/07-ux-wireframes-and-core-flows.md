@@ -19,7 +19,7 @@ Cold pages lead with big Play buttons and plain English (Sound Spelling slightly
 │  │  ▶  ONE MORE ROUND!  ìik yók nʉng (อีกยกนึง)         │ │
 │  └──────────────────────────────────────────────────────┘ │
 │  [ 🥊 Quiz Yourself on 6 Kru Calls (No Signup) → ]        │
-│  [ 🍎 Continue with Apple ]    [ G Continue with Google ] │
+│  [ G Continue with Google ]    [ Continue with email ]    │
 │  StreetThai • Free pocket tools • $19.99 90-day pass      │
 │  (one-time, no auto-renew • unlocks full Muay Thai pack   │
 │   + hands-free gym commute loop • runs in your browser)   │

@@ -87,7 +87,7 @@ tools/oxlint/         # Custom repo-local lint plugins
 
 ## Unautomatable rules
 
-- **Curated Thai provenance:** source hand-written learner-facing Thai, Sound Spelling, and allergy copy from `src/content/` (`[backlog: src/content/]`) only; flag missing curated phrases to the owner instead of authoring or machine-translating them.
+- **Curated Thai provenance:** source learner-facing Thai, Sound Spelling, and allergy copy from `src/content/` (`[backlog: src/content/]`) only. Agents may draft Studio Pack copy into the gitignored `.content-drafts/` through the content pipeline ([ADR-0009](docs/adr/0009-ai-drafted-audited-content-and-preview-audio.md)), but only TFL-audited Phrase Cards, plus owner-supplied cards marked `placeholder` for internal UI work, enter `src/content/`; never author, machine-translate, or commit unaudited Thai there yourself, and never draft Allergy Card copy.
 - **Flaky test resolution:** fix root causes or refactor onto deterministic parameters/adapters, and replace an unfixable test with a deterministic one covering the same behavior (delete coverage only with owner approval), instead of inflating timeouts.
 - **Property test regressions:** commit every failing `fast-check` seed and counterexample path as a fixed regression test in the Vitest `node` project.
 - **Literal unions:** derive literal unions from their typed source of truth instead of retyping them by hand.

@@ -11,3 +11,5 @@ dist/
 .tanstack/
 test-results/
 playwright-report/
+
+.content-drafts/
