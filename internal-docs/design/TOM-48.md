@@ -4,12 +4,22 @@ First run is three short screens: polite word, then Goal Pack, then a confirmati
 
 The pack and polite word icons follow the shared mapping in [TOM-64](TOM-64.md).
 
+## TOM-52 wove first run into a five-step onboarding and changed five things
+
+[TOM-52](TOM-52.md) puts an intro before the polite word and a routine anchor before the confirmation. These TOM-48 rules changed with it:
+
+- **Polite word Skip:** the polite word now has "Skip - pick later" (drawn on `Onboarding · polite word · with Skip`). Skipping leaves it unset, which is not a guess, so the never-guess rule holds. It hides once a card is picked, like Goal Pack's Skip.
+- **Goal Pack destination:** Continue and "Skip - start with Essentials" now lead to the routine anchor instead of the confirmation.
+- **Confirmation superseded:** `First run · confirmation` and `· Pro` are labelled superseded by `Onboarding · confirmation`, which adds a "Your days" row, reads "You can change any of them here." and uses soft pill row actions. Build from the TOM-52 frame.
+- **Back label:** every in-app Back reads "Back", so its name never disagrees with the heading it lands on.
+- **Soft selection:** the hollow radio circle is gone. A selected card is 12% `--foreground` over the cream page with a trailing 16 check before Play, and unselected cards are borderless `--card`. The rule is in TOM-52.
+
 ## The First run page holds these frames
 
 | Frame | What it holds |
 | --- | --- |
-| `First run · polite word` | "Which polite word do you use?", two cards ("I'll say kráp", "I'll say kâ"), each with a sample and a 44 Play; disabled Continue, no Skip |
-| `First run · polite word · selected` | kâ selected with the TOM-43 row treatment, Continue enabled |
+| `First run · polite word` | "Which polite word do you use?", two cards ("I'll say kráp", "I'll say kâ"), each with a sample and a 44 Play; disabled Continue (the TOM-52 clone adds "Skip - pick later") |
+| `First run · polite word · selected` | kâ selected with the soft selection (since TOM-52), Continue enabled |
 | `First run · Goal Pack` | "Where will you use Thai first?", the Free honesty line, three pack cards with icon, description, sample and Play; disabled Continue, "Skip - start with Essentials", "Already started? Sign in" |
 | `First run · Goal Pack · selected` | Street Food selected while its sample plays (quiet playing variant); primary "Start with Street Food"; Skip hidden |
 | `First run · Goal Pack · Pro` | "Which pack first?", 30 phrases each, no honesty line, no sign-in link |
@@ -26,12 +36,12 @@ The pack and polite word icons follow the shared mapping in [TOM-64](TOM-64.md).
 
 All of them are in the TOM-37 Decisions Log entry "First run (TOM-48)", or come from the round 1 and round 2 panel blockers.
 
-- **No Skip on the polite word.** It is one tap, it can be changed in Settings (later: TOM-55), and the app never guesses a learner's form of address. The copy never mentions gender.
+- **The polite word is never guessed.** It is one tap, it can be changed in Settings (later: TOM-55), and the app never guesses a learner's form of address. TOM-52 added "Skip - pick later", which leaves it unset rather than guessing. The copy never mentions gender.
 - **A stored polite word shows as picked.** When a polite word is already stored on the device (picked on a dish page, [TOM-50](TOM-50.md)), First run shows that choice as picked, because it is the learner's own choice, not a guess; the learner can change it.
 - **Skip names the default and hides after a pick.** "Skip - start with Essentials" (Q11) disappears once a pack card is selected. Focus stays on the chosen radio, and the footer shrinks below the list, away from the finger.
 - **The honesty line comes before the choice.** "This is your free pack. It stays yours. Pro opens all three." sits under the title, followed once by "15 free phrases in each pack." The count is a variable because the Gate 4 pivot may test another number. The copy never says "permanent", "can't change" or "most popular".
-- **Cards are a Row with two siblings.** Each card is a plain container holding a Radio (select slot, 40 icon tile and label, with a full-height hit area) and a Play button (44, `--secondary`, inset 12). A tap on the card hands off to the Radio. Play never selects, and choosing a card never auto-plays. The radio dot, tile and Play share one vertical centre.
-- **Selection reuses the TOM-43 plan row.** The selected card keeps the `--card` fill and gets a 1.5 `--foreground` border with a filled radio dot, so it never relies on colour alone.
+- **Cards are a Row with two siblings.** Each card is a plain container holding a Radio (40 icon tile, label and a trailing 16 check slot, with a full-height hit area) and a Play button (44, `--secondary`, inset 12). A tap on the card hands off to the Radio. Play never selects, and choosing a card never auto-plays. The tile, check slot and Play share one vertical centre.
+- **Selection is the shared soft pattern.** Since TOM-52 the selected card is 12% `--foreground` over the page with a trailing 16 check and no border, replacing the TOM-43 border and radio dot. The check and the medium label mean it never relies on colour alone.
 - **Playing uses a quiet variant beside an ink button.** Where the frame has a filled primary, Play shows a `--secondary` fill, a 1.5 `--foreground` ring and a `--foreground` stop glyph. While playing, its name becomes "Stop sample: <phrase English>", with no aria-pressed.
 - **The shared disabled primary stays readable.** A disabled Continue uses a `--muted` fill, an `--input` edge (about 3.5:1) and a `--muted-foreground` label (4.5:1 or more), and stays focusable with a reason line. The same treatment now applies to every disabled buy on the [TOM-43](TOM-43.md) paywall frames.
 - **The Free pack locks on "Go to Home".** Change is free until then. The lock line "Street Food becomes your free pack when you go to Home." sits above the button at body size and is its `aria-describedby`. Change opens the screen in edit mode with "Back to summary".
