@@ -53,7 +53,7 @@ Each state is written against the TOM-41 platform consult, whose rules are logge
 - **Silent switch.** The switch can't be detected, so "Can't hear it? Check volume or silent mode" is a static hint. It shows on the first play of each launch, and after an interruption only on the next play.
 - **Mic denied.** The page can't ask again and can't open Settings, so the sheet shows platform steps (iOS Safari drawn; iOS Home Screen app and Android Chrome or installed app in `Mic · notes`) and one dismiss, "Got it". There is no fake fix button.
 - **Mic unsupported.** In-app browsers fail silently, so they are detected by user agent first ("Open in your browser to record"). Other browsers without getUserMedia get "This browser can't record. You can keep practising."
-- **Sync.** Sync is silent because iOS has no background sync. The one quiet note, "Some progress is only on this phone", appears only after about 3 days unsynced or at sign-out, in Settings and the sign-out dialog (later: TOM-55, TOM-42).
+- **Sync.** Sync is silent because iOS has no background sync. The one quiet note, "Some progress is only on this phone", appears only after about 3 days unsynced or at sign-out, in Settings and the sign-out dialog ([TOM-55](TOM-55.md), [TOM-42](TOM-42.md)).
 - **Update.** "Update ready" + Reload never appears mid-review or while audio plays, and never auto-reloads.
 - **404.** Unknown routes render the in-app 404 from the precached shell, even offline.
 

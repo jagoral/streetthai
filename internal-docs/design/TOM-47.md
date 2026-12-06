@@ -48,7 +48,7 @@ flowchart TD
 ```
 
 - **Back never calls `history.back()`.** An installed PWA has no browser back, and anchor jumps would add history entries. The app opens legal pages with a same-origin return marker. Back goes to that URL when it exists and to "/" otherwise. Anchor jumps use `replaceState` with the query string kept, so the `?from=app` marker survives.
-- **Contact us is a plain support email.** The address `support@[domain]` is shown as visible, selectable text with a `mailto` link and a prefilled subject. There is no form, because there is no admin panel or CMS to receive it, and an iOS Home Screen app may have no mail app. The same address serves TOM-43's "Didn't get an email? Contact us" sheet, the TOM-42 sign-in legal line and the Settings footer (later: TOM-55), which closes TOM-43's Copy gap 16(f).
+- **Contact us is a plain support email.** The address `support@[domain]` is shown as visible, selectable text with a `mailto` link and a prefilled subject. There is no form, because there is no admin panel or CMS to receive it, and an iOS Home Screen app may have no mail app. The same address serves TOM-43's "Didn't get an email? Contact us" sheet, the TOM-42 sign-in legal line and the Settings "Contact us" row ([TOM-55](TOM-55.md)), which closes TOM-43's Copy gap 16(f).
 
 ## Type stays inside the tokens and steps up at 1280
 
