@@ -25,7 +25,7 @@ flowchart LR
 | ID | Criterion | Score (0-3) | Evidence |
 | -- | -- | -- | -- |
 | N1 | Latency | 2 | From Railway Singapore (Cloudflare `SIN`, the nearest point to Bangkok), time to first byte was 240 ms on a new connection and 212 ms warm through Cloudflare, and 195/178 ms on the bare Railway domain. An EU number was not measured from a neutral vantage point |
-| N2 | Cost | 3 | About $25-50 a month at launch and $100-175 at 10x (see below) |
+| N2 | Cost | 3 | About $50 a month at launch and $90-180 at 10x (see below) |
 | N3 | Paddle sandbox webhook reaches staging | 3 | A `transaction.completed` simulation reached `/api/v1/webhooks/paddle`, passed the HMAC check and got 200 |
 | N4 | Push to live | 3 | 58-65 s for both staging and PR previews; the first deploy of a new service took 1 min 41 s |
 
@@ -46,17 +46,17 @@ The project's PR base environment is `staging`, so a PR environment inherits sta
 
 `staging.streetthai.app` points to Railway `staging` and the Neon `staging` branch. It receives the Paddle sandbox webhooks, because PR previews come and go. Production gets its own Railway environment on the Neon `main` branch and `streetthai.app` when the app launches.
 
-## Cost stays under $50 a month at launch
+## Railway Hobby keeps launch cost near $50 a month
 
-The spike's server used 0.21-0.29 GB of RAM and almost no CPU, which is about $3 a month per always-on service at Railway's $10 per GB-month and $20 per vCPU-month.
+The spike's server used 0.21-0.29 GB of RAM and almost no CPU, which is about $3 a month per always-on service at Railway's $10 per GB-month and $20 per vCPU-month. The workspace stays on Hobby ($5 a month including $5 of usage), whose limits (6 replicas, 48 GB RAM) cover production, staging and previews; move to Pro only for team seats or more replicas. The launch column matches the monthly ops in the Product Vision 02 chapter.
 
 | Item | Launch (about 5k monthly learners) | 10x |
 | -- | -- | -- |
-| Railway Pro ($20 a month includes $20 of usage: production, staging, previews) | $20 | $30-60 |
-| Neon Launch ($0.106 per CU-hour, scale to zero, $0.35 per GB-month) | $5-10 | $40-80 |
-| Resend (sign-in codes and capped nudges) | $0-20 | $20-35 |
-| Cloudflare (DNS, proxy, R2 audio at `audio.streetthai.app`) | $0 | $0-5 |
-| **Total** | **about $25-50** | **about $100-175** |
+| Railway Hobby plus usage (production, staging, previews) | $15 | $25-55 |
+| Neon Launch ($0.106 per CU-hour, scale to zero, $0.35 per GB-month) | $12 | $40-80 |
+| Resend Pro (sign-in codes and capped nudges) | $20 | $20-35 |
+| Cloudflare (DNS and proxy free; R2 audio at `audio.streetthai.app`) | $5 | $5-10 |
+| **Total** | **about $52** | **about $90-180** |
 
 ## Consequences
 
