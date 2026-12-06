@@ -32,14 +32,20 @@ The dashed "later" placeholders on the First run and Account & Checkout pages no
 
 The root shows groups in AC order: Account, Plan, Learning, Reminders, Offline storage, About & legal, then Sign out alone in the last card and the version as plain text. Groups are `--card` cards on cream with 16 gutters and `--radius-2xl`, with no border or shadow, and the h2 label sits outside the card.
 
-- **Setting row:** a bare 20 glyph at inset 24, gap 12, title 16 medium, subline 14 muted, trailing chevron in a 24 slot, minimum height 56.
+- **Setting row:** the glyph, gap and inset come from the bare row glyph slot in [TOM-64](TOM-64.md). Settings adds a title at 16 medium, a subline at 14 muted, a trailing chevron in a 24 slot and a minimum height of 56.
 - **Hairline:** on the text lane only, `calc(100% - var(--space-13) - var(--space-1))`, never after the last row and never edge to edge.
 - **Exceptions:** choice rows (pause presets, voices) keep a 16 check lane instead of a glyph; plan headers and the Licences fact rows are text only and use the 24 hairline.
 - **Titles:** root and pushed screens share the 23 `--text-ui-lg` medium inline H1. A pushed screen is marked by the TOM-40 top bar "Settings" back link and by having no tab bar. Each push is one history entry; dialogs add none.
 
 ## Selected choices use the shared soft selection inside one card
 
-Pause presets and voices sit in one card. The selected row is the card surface with 12% `--foreground` over it, the 16 check and a medium label; unselected rows have no fill and no edge and keep the empty check slot. This is the [TOM-52](TOM-52.md) soft selection; Paper renders it as `backgroundColor` plus a `linear-gradient` of the `color-mix`, because a bare `color-mix` background is dropped. A change applies at once and shows the TOM-40 toast with Undo.
+Pause presets and voices sit in one card and use the [TOM-52](TOM-52.md) soft selection on the card surface. Unselected rows keep the empty check slot so labels share one lane. Paper renders it as `backgroundColor` plus a `linear-gradient` of the `color-mix`, because a bare `color-mix` background is dropped. A change applies at once and shows the TOM-40 toast with Undo.
+
+## The Learning group shows the free pack, polite word, voice and food profile
+
+- **Your free pack:** a read-only text row, "Your free pack · Gym" with the subline "Chosen at the start. It stays yours.", with no chevron and no action, because the free pack never changes (owner answer Q6 in TOM-37).
+- **Food profile:** a link row that opens the J2.2 food profile (page Journeys) in edit mode.
+- **Polite word and Voice:** pushed screens, `Settings · Polite word` and `Settings · Voice`, both using the soft selection above.
 
 ## One glyph means one thing
 
@@ -57,7 +63,7 @@ Each meaning has its own library glyph, so a returning learner can scan by shape
 | Delete Account & Data | trash |
 | Sign out | sign out |
 
-sign out, trash, payment card, receipt and document are new and marked "added by TOM-55" in the library, which now holds 57 ([TOM-64](TOM-64.md)). Icons never use destructive colours, so the trash glyph and the Delete label are `--foreground` (`--dark-foreground` in dark).
+sign out, trash, payment card, receipt and document are new and marked "added by TOM-55", so they are added to the [TOM-64](TOM-64.md) library (see its glyph table). Icons never use destructive colours, so the trash glyph and the Delete label are `--foreground` (`--dark-foreground` in dark).
 
 ## The plan card header is restyled on top of TOM-44
 
@@ -86,6 +92,11 @@ stateDiagram-v2
 - **Offline, one rule:** only when `navigator.onLine` is false before sending does the dialog say "Cancelling needs a connection. Nothing changed.", because nothing was sent. Try again and Close.
 - **Timeout:** anything that fails after sending refetches the plan first. If it still reads active: "We couldn't confirm that. Close this to see your plan as it is now." If the refetch fails too: "We couldn't check your plan. Try again in a moment." Try again reuses the same request key, so it can never cancel twice.
 - **Cancelled:** `Settings · Manage plan · Monthly · cancelled` uses the TOM-44 copy with this plan's date, "Pro until 6 Jan" and "It won't renew." Keep Pro becomes a one-tap row with the check glyph and no chevron; it turns renewal back on in place and announces "Pro renews on 6 Jan".
+
+## The pass can always be extended, and Annual is Monthly plus one line
+
+- **Pass:** `Settings · Manage plan · Pass` shows the TOM-44 days-left status ("62 days left - until 6 Feb", "Your pass does not renew.") and an "Extend by 90 days" row that is visible on every day of the pass, not only near the end. It opens the TOM-43 extend sheet, and the result is the [TOM-44](TOM-44.md) frame `Pass · extension confirmed` on page Account & Checkout, so this screen only ever shows one end date.
+- **Annual:** it has no frame of its own. It is `Settings · Manage plan · Monthly` with "Pro · Annual", the renewal date with its year, and the added subline "We'll email you 7 days before it renews.", drawn as an annotation in `Settings · Manage plan · annotations`.
 
 ## The Paddle portal opens inside the tap
 
@@ -168,9 +179,7 @@ Skills applied:
 
 A polish pass followed round 2. It gave each meaning its own glyph, moved the unsynced warning to its own frame, restored the TOM-44 copy on the plan card and the cancelled state, set one offline rule for Cancel, moved live regions outside the dialogs, fixed the refresher dates to 26 Feb to 2 Mar, and separated two overlapping insets.
 
-## Follow-ups go to the auth decision and the owner
+## Follow-ups go to the owner and device testing
 
-- **ADR-0005:** it names Supabase as the auth and progress host while the stack uses Better Auth; the account and sign-out behaviour here depends on which one holds sessions.
 - **Copy gap 29:** the owner questions (b) to (j) above.
-- **TOM-56:** the delete flow behind Delete Account & Data.
 - **Device:** the portal opening inside the tap in an installed iOS PWA, and the 4 am pause end across a time zone change.

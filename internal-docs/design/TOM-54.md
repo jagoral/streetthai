@@ -35,6 +35,8 @@ Every screen is a clone. The table names the source of each.
 | `Calendar · event opened` | Done v3 ordinary day (Done screen) |
 | Sample notification tile | Logo D cream app tile (page Brand) |
 
+The first-time "Add to calendar" button on Done v3 (page Done screen) is referenced, not redrawn: it opens `Calendar · days sheet`, and only the screens after it are drawn here.
+
 ## One schedule drives every channel, and push wins when it is allowed
 
 The learner picks up to 3 days and one time in "Your days". Calendar, push and email all read it.
@@ -56,7 +58,7 @@ The Save days helper names what happens next for each entry point:
 
 The push pre-prompt then repeats the same words: "Next, your phone asks. You can turn it off any time."
 
-## The install card shows at most three times, only in iOS Safari
+## The install card shows at most three times, only in a browser tab on a phone
 
 `Home · install reminder` fills [TOM-39](TOM-39.md) Slot A, last in its priority list after the TOM-41 audio and TOM-44 account cards. It clones the TOM-41 slot card: a 40 tile, "Add to your Home Screen", "One tap to open, and reminders work.", the text button "Show me how" and a 44 Close named "Dismiss Add to your Home Screen". After Close, focus moves to the pack link.
 
@@ -98,7 +100,7 @@ The email row is a native `role=switch` named "Email me on my days", off by defa
 
 The app never learns whether the event was saved, so the confirmation is the status line "Calendar event opened", never "added" or "saved".
 
-- **Days sheet:** a TOM-40 sheet with seven day chips (buttons with `aria-pressed` and full day names), a native `input type=time` and a polite summary. Since [TOM-52](TOM-52.md) the chips use the shared soft selection: a pressed chip is 12% `--foreground` over its surface with a medium label and the 16 check glyph, and no chip has an edge. On the white sheet unpressed chips are `--secondary`, so pressed is 12% `--foreground` over `--secondary`. Every chip reserves the 16 check slot, empty when unpressed, so all labels share one baseline. A 4th tap keeps 3 and says "Up to 3 days. Tap a day to remove it."
+- **Days sheet:** a TOM-40 sheet with seven day chips (buttons with `aria-pressed` and full day names), a native `input type=time` and a polite summary. The chips use the [TOM-52](TOM-52.md) soft selection on the white sheet (its `--secondary` row), so no chip has an edge. Every chip reserves the 16 check slot, empty when unpressed, so all labels share one baseline. A 4th tap keeps 3 and says "Up to 3 days. Tap a day to remove it."
 - **Primary:** from a calendar entry it is "Add to calendar"; from Your days, email or notifications it is "Save days" and downloads nothing.
 - **Event opened:** the Done v3 clone shows a check glyph plus "Calendar event opened" with "Save it in your calendar to get the alarm." The text link "Download again" downloads once more, then shows "Delete the old event in your calendar so it doesn't repeat." inline under it, as drawn in `Calendar · event opened · after Download again`. Back to Home is the only filled button.
 - **Event:** title "StreetThai, 2 min (Mon, Wed, Fri)", 5 minutes, weekly on the chosen days (`RRULE BYDAY`), an alarm at the start (`VALARM PT0M`), a stable UID, no Thai, in floating local time so it follows a traveller. The fallback is a fixed TZID with "Your calendar reminder is set for Warsaw time. Update it?".
@@ -107,7 +109,7 @@ The app never learns whether the event was saved, so the confirmation is the sta
 
 ## Settings rows follow the TOM-64 setting row rule
 
-TOM-54 owns the Reminders block and every row state; TOM-55 clones it into Settings and owns its position. Rows use a bare 20 glyph (clock, bell, mail, calendar) at inset 24, gap 12, a 56 text lane, dividers on the text lane at `calc(100% - var(--space-13) - var(--space-1))`, and a centred trailing switch or chevron. The glyph is centred on rows of one or two lines and sits on the title line from three lines.
+TOM-54 owns the Reminders block and every row state; [TOM-55](TOM-55.md) clones it into Settings and owns its position. Every row is the setting row from [TOM-64](TOM-64.md) with a clock, bell, mail or calendar glyph. Only the trailing control is specific to this block: a centred switch for a channel that can turn on in place, and a chevron for a row that opens a sheet. Dividers follow the Settings card hairline in TOM-55.
 
 `Settings · Reminders row states` draws blocked, off with permission default, email signed out, email on with push off and with push on, calendar with old days, and iOS before 16.4.
 
@@ -120,7 +122,7 @@ TOM-54 owns the Reminders block and every row state; TOM-55 clones it into Setti
 
 ## Three glyphs joined the TOM-64 library
 
-mail, add to home and more (•••) are drawn once on `Pattern · icons` in the library style and marked "added by TOM-54", which brings the library to 50 ([TOM-64](TOM-64.md)). Every other glyph is a library copy: bell, calendar, clock, share, check, close and chevron. The Logo D tile maps its fills to `--background`, `--brand-navy` and `--chart-1`, because the brand red has no token of its own.
+mail, add to home and more (•••) are drawn once on `Pattern · icons` in the library style and marked "added by TOM-54", so they are added to the [TOM-64](TOM-64.md) library (see its glyph table). Every other glyph is a library copy: bell, calendar, clock, share, check, close and chevron. The Logo D tile maps its fills to `--background`, `--brand-navy` and `--chart-1`, because the brand red has no token of its own.
 
 ## Copy gap 26 holds the reminder strings
 
@@ -170,11 +172,9 @@ Skills applied:
 | 1 | r1 | 8.3 | 8.0 | 8.2 | 8.3 | 7.8 | 8.12 | 6/6 pass |
 | 2 | r2 | 9.1 | 8.6 | 9.0 | 8.6 | 8.6 | 8.78 | 6/6 pass |
 
-A polish pass followed round 2. It made email the backup when push is on, gave Save days one helper per entry point, showed all three install steps at once in the J1.2 card with one "Got it", aligned the day chip labels on one baseline with an `--input` edge, centred the glyph on short Settings rows, and drew the delete line under Download again.
+A polish pass followed round 2. It made email the backup when push is on, gave Save days one helper per entry point, showed all three install steps at once in the J1.2 card with one "Got it", kept the day chips borderless and aligned their labels on one baseline with the reserved check slot, centred the glyph on short Settings rows, and drew the delete line under Download again.
 
 ## Follow-ups go to device testing and other units
 
 - **Device:** check the guide pointer position on a current iPhone, floating time in the .ics, and the .ics download inside the installed app.
-- **TOM-52:** it saves the anchor (preset label, up to 3 days, a time) and needs a time row; one shared day-chip component.
-- **TOM-55:** places the Reminders block in Settings.
 - **TOM-62:** the one-time "You're set" email.

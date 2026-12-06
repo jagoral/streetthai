@@ -45,7 +45,7 @@ A new learner reaches `Home · first-run` ([TOM-39](TOM-39.md)) in 5 steps: an i
 - **No global skip:** a "skip setup" would have to apply defaults, and defaults would guess the polite word and the pack.
 - **Skip intro:** it exists because the AC asks for Skip on every frame, and it lands on the same step as Continue. This is logged in the TOM-37 Decisions Log.
 - **No progress UI:** there is no step counter and no progress bar, as on the TOM-48 frames. Focus moves to each step's h1, and steps cross-fade in 200 ms (instant under reduced motion).
-- **Never again:** "Go to Home" writes the profile, marks onboarding done and replaces the history entry. Later changes live in Settings (later: TOM-55).
+- **Never again:** "Go to Home" writes the profile, marks onboarding done and replaces the history entry. Later changes live in Settings ([TOM-55](TOM-55.md)).
 
 ## The intro pill is the first sound in the app
 
@@ -81,7 +81,7 @@ A new learner reaches `Home · first-run` ([TOM-39](TOM-39.md)) in 5 steps: an i
 
 ## Selection is one soft pattern for every choice
 
-Selected items use 12% `--foreground` over the surface they sit on, plus the [TOM-64](TOM-64.md) 16 check and a medium label, with no edge. Unselected items are borderless. This replaces the outline-and-check selection and the hollow radio, which the owner rejected as dated.
+A selected item uses 12% `--foreground` over the surface it sits on, plus the [TOM-64](TOM-64.md) 16 check and a medium label, with no edge. Unselected items are borderless. This replaces the outline-and-check selection and the hollow radio, which the owner rejected as dated.
 
 | Surface | Unselected | Selected |
 | --- | --- | --- |
@@ -101,7 +101,7 @@ Each step keeps its index in `history.state`, and moving forward pushes an entry
 
 ## One glyph joined the TOM-64 library
 
-transit (a train front) is drawn once on `Pattern · icons` in the library style and marked "added by TOM-52", which brings the library to 52 ([TOM-64](TOM-64.md)). The other glyphs are library copies: dumbbell, utensils, clock, check, back, play, stop, refresh, speech bubble and the pack tiles.
+transit (a train front) is drawn once on `Pattern · icons` in the library style and marked "added by TOM-52", so it is added to the [TOM-64](TOM-64.md) library (see its glyph table). The other glyphs are library copies: dumbbell, utensils, clock, check, back, play, stop, refresh, speech bubble and the pack tiles.
 
 ## Copy gap 27 holds the onboarding strings
 

@@ -79,7 +79,7 @@ Sessions last 7 days and extend on use. Review, listening and everything local k
 
 ## Copy gap 14 asks three questions and records one resolved
 
-Copy "Gaps for the owner" 14 holds every English string on these frames and lists four questions:
+Copy "Gaps for the owner" 14 holds every English string on these frames, three open questions and one resolved one:
 
 - (a) confirm "scores" in the cold-page reason (fallback "phrases and progress");
 - (b) the sign-in email itself (subject, body, the WICG code line) is unwritten (later: TOM-62);
@@ -120,4 +120,4 @@ Skills applied:
 | 1 | r1 | 8.3 | 8.1 | 8.3 | 7.4 | 7.9 | 8 | 6/6 pass |
 | 2 | r2 | 9.1 | 8.8 | 9.1 | 8.6 | 8.8 | 8.88 | 8/8 pass |
 
-The round 2 blockers were fixed in Paper before approval. On 2026-12-06 the Apple button was removed from every frame and Google became the filled button, because the PWA MVP signs in with Google and a 6-digit email code only (ADR-0008).
+The round 2 blockers were fixed in Paper before approval. No frame carries an Apple button, and Google is the filled button, because the PWA MVP signs in with Google and a 6-digit email code only ([ADR-0008](../../docs/adr/0008-better-auth-and-rxdb-sync.md)).

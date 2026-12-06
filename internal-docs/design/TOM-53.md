@@ -12,8 +12,8 @@ Lesson 0 is an unscored ear check, free forever and outside daily review: 19 car
   - `Lesson 0 · 2-choice card` (card 4)
   - `Lesson 0 · correct` (card 4)
   - `Lesson 0 · incorrect` (card 1)
-  - `Lesson 0 · 3-choice card (card 7)`
-  - `Lesson 0 · 3-way stop triplet (card 8)`
+  - `Lesson 0 · 3-choice card` (card 7)
+  - `Lesson 0 · 3-way stop triplet` (card 8)
   - `Lesson 0 · 3-way stop triplet · answered`
   - `Lesson 0 · break`
   - `Lesson 0 · summary`
@@ -64,6 +64,8 @@ The Start tap unlocks the one shared AudioContext and sets the audio session to 
 ## One hero and one row rhythm on every card, so nothing moves
 
 Every card uses the TOM-46 80 disc centred, with "Replay" and the voice ("Female voice" on odd cards, "Male voice" on even) on one line under it. Every option row is min-height 80 with 6 padding and 8 apart, holding an 88x68 tone pill, the meaning, a reserved 24 mark slot and a reserved 44 play slot. Because the strip space between hero and options and the Next slot are reserved, three rows plus the strip fit the triplet at 844 and nothing moves when the answer appears.
+
+The male and female studio voices alternate across the cards, so one run covers both voices as ch.07 §2 asks ("across both M & F studio voices"), and "Hearing again" replays each missed pair in the voice it was not heard in.
 
 - **Commit:** press shows on pointer-down (scale 0.97, 100 ms) and the answer commits on click, so moving or scrolling cancels. The TOM-46 double-tap guard of about 400 ms covers the options and Next. There is no Check button.
 - **Reflow:** below 360 wide or above 150% text a row becomes two lines, pill with mark and play first and the meaning under it; words wrap only at spaces. Only there may the hero shrink to a 64 disc.
@@ -141,5 +143,5 @@ A polish pass followed round 2. It gave every card one hero layout and one row r
 ## Three follow-ups block a shipped Lesson 0
 
 - **Review:** no review screen draws a Receptive Listening card yet, so the pool has no consumer (owner follow-up).
-- **Audio:** the 84 studio clips, male and female, arrive in W9-13.
+- **Audio:** the 84 studio clips, male and female, arrive later than the thin slice.
 - **Copy:** the Thai audit for Copy gap 28.

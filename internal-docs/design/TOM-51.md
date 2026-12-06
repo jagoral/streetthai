@@ -1,6 +1,6 @@
 # TOM-51 mid-fi Desktop base: breakpoints, navigation and main screens at 1280
 
-StreetThai is one PWA (ADR-0001), so the phone design stays the source and desktop only adds a 240 left rail, one centred 640 column and a few desktop rules. Owner answer Q4 in TOM-37 asked for "just the most important things", so each 1280 frame recomposes a cloned 390 screen and everything else is inferred from its 390 design. The frames live in the Paper file "Street Thai" on the new page "Desktop". The panel reached an average of 9.12 in round 2, and a polish pass followed before approval. Rail reworked after owner review (soft pill): the owner found the first rail dated, so it now follows the soft pill sidebars of ChatGPT, Claude and Linear, with a clear divider to the content and a collapsed state.
+StreetThai is one PWA (ADR-0001), so the phone design stays the source and desktop only adds a 240 left rail, one centred 640 column and a few desktop rules. Owner answer Q4 in TOM-37 asked for "just the most important things", so each 1280 frame recomposes a cloned 390 screen and everything else is inferred from its 390 design. The frames live in the Paper file "Street Thai" on the new page "Desktop". The panel reached an average of 9.12 in round 2, and a polish pass followed before approval. After an owner review found the first rail dated, the rail was reworked to follow the soft pill sidebars of ChatGPT, Claude and Linear, with a clear divider to the content and a collapsed state.
 
 ## The Desktop page holds one band with screens above their notes
 
@@ -71,7 +71,7 @@ At 200% and 400% zoom, or with 200% browser text, a 1280 window falls below 48re
 - **Top:** the Logo D lockup, cloned from page Brand ("Logo · master sheet", section 7 top bar lockup), linking to Home. It is a 24 tall lockup with a 20 symbol on the glyph lane of the nav items. Its colours follow [TOM-50](TOM-50.md): navy from `--brand-navy`, red from `--destructive`. Beside it sits a 44 "Collapse sidebar" button with the sidebar glyph at 20 in `--muted-foreground`, `aria-expanded="true"` and a "Collapse sidebar" tooltip.
 - **Items:** Home, Phrases, Food and Settings in tab bar order. Rows are 44 tall with 12 inline padding, a 20 TOM-64 tab glyph and a label, with a gap of 4 between rows. The active item sits in a soft `--card` pill (`--radius-xl`) with the filled glyph, a medium label and `aria-current="page"`, so state is shown by shape, glyph and weight, never by colour alone. There is no ink bar. Inactive items use the rest glyph and `--muted-foreground`. There are no badges or counts.
 - **Hover and focus:** hover adds a `--muted` pill only under `(hover: hover)`. Focus shows a 2px `--ring` outline (5.17:1 on `--background`) around the pill shape.
-- **Account slot:** 76 tall in both states. Signed out it holds a quiet text row, the person glyph at 20 and "Sign in" in `--foreground`, with a pill on hover and focus; it opens the [TOM-42](TOM-42.md) sign-in as a centred dialog. Signed in it stays empty at the same height, because Settings holds the account. `Desktop · states` draws both, plus the hover and focus row.
+- **Account slot:** 76 tall in both states. Signed out it holds a quiet text row, the person glyph at 20 and "Sign in" in `--foreground`, with a pill on hover and focus; it opens the [TOM-42](TOM-42.md) sign-in as a centred dialog. Signed in it holds a quiet avatar row at the same height, an initials circle and "Account", with the same pill on hover and focus; it opens Settings > Account ([TOM-55](TOM-55.md)). `Desktop · states` draws the signed-out row with its hover and focus state and annotates the signed-in row.
 - **Markup:** `nav aria-label="Main"` with a list of links. Focus order is Skip to content, logo, Collapse sidebar, the four items, the account slot, then `main`. On a route change focus moves to the page H1 (`tabindex=-1`).
 - **When it shows:** on roots and on pushed screens (Pack, Topic, phrase card) with the parent item active. It hides on focus tasks (review, hands-free, drills, builder steps, paywall, sign-in), which show Close instead and keep a `main` landmark and an H1.
 
@@ -83,7 +83,7 @@ At 200% and 400% zoom, or with 200% browser text, a 1280 window falls below 48re
 - **Tooltips:** annotated on Phrases. They sit right of the icon on `--primary` with `--primary-foreground` text, open on hover and on keyboard focus after 300 ms and then instantly while one is open, and close on Escape. They repeat the visible name only.
 - **Column:** the 640 column re-centres in the 1208 right of the rail. The divider stays.
 
-The sidebar glyph is new: TOM-51 added "Icon · sidebar" to the [TOM-64](TOM-64.md) library on Shell & Patterns (24 grid, stroke 2, a rounded rectangle with a line for the panel), so the library now holds 51 icons.
+The sidebar glyph is new: TOM-51 added "Icon · sidebar" to the [TOM-64](TOM-64.md) library on Shell & Patterns (24 grid, stroke 2, a rounded rectangle with a line for the panel), and it is added to the TOM-64 library (see its glyph table).
 
 ## One 640 column, and the side space stays empty
 
@@ -208,7 +208,7 @@ A polish pass followed round 2. It added the 150% zoom range to the zoom rule an
 ## Eight follow-ups go to the owner and other units
 
 - **Review:** a keyboard shortcuts sheet and a Settings "Keyboard shortcuts" toggle.
-- **Hover:** hover specs for rows and links.
+- **Hover:** rows and text links still need their own hover specs.
 - **TOM-63:** dark theme at 1280.
 - **Owner:** what a cold "/" shows on desktop.
 - **Copy:** a desktop sign-in nudge, because free progress is kept per device and desktop Home starts at first run until sign-in.

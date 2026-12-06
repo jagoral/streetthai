@@ -118,7 +118,7 @@ The gendered helper "kráp if you're a man, kâ if you're a woman" is replaced b
 
 ## Pattern · icons gained the info glyph
 
-The library on "Shell & Patterns" gains "info", a circle with a lower-case i, on the 24 grid at stroke 2. It is used on the preview chip (16, muted) and on the "What it is not" row of About this audio (20, bare). `Icon pass · index` lists it as a TOM-50 addition, and the library is now 47 glyphs.
+The library on "Shell & Patterns" gains "info", a circle with a lower-case i, on the 24 grid at stroke 2. It is used on the preview chip (16, muted) and on the "What it is not" row of About this audio (20, bare). `Icon pass · index` lists it as a TOM-50 addition; it is added to the [TOM-64](TOM-64.md) library (see its glyph table).
 
 ## The saved toast carries the check glyph
 
@@ -169,9 +169,8 @@ Skills applied:
 
 A polish pass followed round 2. It added the selected-thumb edge and weight, the track focus ring, foreground marks, scroll padding, the Android frame name and toast check, an honest audit label, fold tags outside the frames, the "Playing" label in the text lane, and the "Save card, tap again" label.
 
-## Four follow-ups go to the owner, other units and engineering
+## Three follow-ups go to the owner, TOM-49 and engineering
 
 - **Owner:** ch.07 §3A keeps composed dish lines on computer voice, so the Studio chip may never apply to a dish line. Decide whether the studio state ships.
 - **TOM-49:** the /muay-thai and /prices pages have no audio badge.
-- **TOM-55:** add a polite word row to Settings.
 - **Engineering:** add a Satori Thai golden-image build gate, so stacked Thai marks never float or collide on the saved card.

@@ -199,6 +199,6 @@ A polish pass followed round 2:
 ## Follow-ups go to infra, the product chapters and TOM-62
 
 - **Retention:** server backups, database history and provider logs must keep personal data 7 days or less, or "Backups are gone within 7 days" can't be backed. This needs an ADR after ADR-0007, and a Linear issue so the line can't ship first.
-- **ADR-0008:** sign-in is Google plus an email code. The consults flagged Apple on the TOM-42 screens; the TOM-42 update that drops Apple now covers the cloned re-auth sheet.
+- **ADR-0008:** sign-in is Google plus an email code. The TOM-42 sign-in screens carry no Apple button, so the re-auth sheet cloned from them carries none either.
 - **ch.04 §4:** it omits the Paddle cancel for subscriptions, the 24 h server retry and the confirmation email.
 - **TOM-62:** the four outcome emails: the confirmation, "nothing was deleted, your plan is still active", "deleting didn't finish" with the support address, and the confirmation after a successful retry.
