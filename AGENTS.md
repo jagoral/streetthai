@@ -50,6 +50,7 @@ apps/
       components/     # Shared UI components
         ui/           # [backlog: apps/web/src/components/ui/] shadcn/ui components, owned source (ADR-0002)
       lib/utils.ts    # `cn` helper (clsx + tailwind-merge)
+      legal/          # Legal page copy as typed data (Terms, Privacy, Refund) and seller facts
 packages/
   config/             # Shared tsconfig, OXLint, and OXfmt config (`@streetthai/config`)
   ui/                 # Design tokens shared by apps/web and the NitroUI mobile app; no components (`@streetthai/ui`)
@@ -103,7 +104,7 @@ When a higher-priority failure surfaces outside your current task, stop, report 
 
 Skill overrides (`.agents/skills/`):
 
-- `design-taste-frontend` - marketing routes under `apps/web/src/routes/_marketing/**` (`[backlog: apps/web/src/routes/_marketing/]`) only, never in-app PWA screens.
+- `design-taste-frontend` - marketing routes under `apps/web/src/routes/_marketing/**` only, never in-app PWA screens.
 - `break-ui` - include long Thai strings (imported from `src/content/fixtures/` `[backlog: src/content/fixtures/]` into a `*.test.tsx` browser test, never a route or toggle), stacked tone marks/diacritics, empty states, and 360px viewports.
 - `code-review` - fixed point `main` (or the stacked base branch), spec = the Linear issue in `StreetThai`, then its governing chapter (00-05 from the generated `.product-docs/` mirror, 06-09 from `internal-docs/product-vision/`); run on the branch diff before handoff.
 
