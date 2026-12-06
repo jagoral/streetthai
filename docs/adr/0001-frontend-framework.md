@@ -1,6 +1,6 @@
 # TanStack Start is the frontend framework for `apps/web`
 
-StreetThai builds its one PWA in `apps/web/` on TanStack Start (`@tanstack/react-start` 1.169.7 at spike time, on Vite 8 + Nitro 3 RC, Vercel preset pinned to `fra1`), not Next.js 16.4.6. The [TOM-7](https://linear.app/tomasz-goral/issue/TOM-7) spike built the same throwaway app against `@streetthai/db` in both frameworks ([TOM-13](https://linear.app/tomasz-goral/issue/TOM-13) Next.js, [TOM-14](https://linear.app/tomasz-goral/issue/TOM-14) TanStack Start), checked both on a real iPhone ([TOM-15](https://linear.app/tomasz-goral/issue/TOM-15)), and scored them on the TOM-7 rubric. The handoff comments on those issues hold the raw evidence; no spike code was merged.
+StreetThai builds its one PWA in `apps/web/` on TanStack Start (`@tanstack/react-start` 1.169.7 at spike time, on Vite 8 + Nitro 3 RC, served by Nitro's `bun` preset on Railway EU West per [ADR-0007](0007-railway-neon-platform.md)), not Next.js 16.4.6. The [TOM-7](https://linear.app/tomasz-goral/issue/TOM-7) spike built the same throwaway app against `@streetthai/db` in both frameworks ([TOM-13](https://linear.app/tomasz-goral/issue/TOM-13) Next.js, [TOM-14](https://linear.app/tomasz-goral/issue/TOM-14) TanStack Start), checked both on a real iPhone ([TOM-15](https://linear.app/tomasz-goral/issue/TOM-15)), and scored them on the TOM-7 rubric. The handoff comments on those issues hold the raw evidence; no spike code was merged.
 
 ## The rubric ties, and fit with this app decides
 
@@ -11,7 +11,7 @@ TOM-7 scores seven criteria from 0 to 3 against written anchors (listed on the i
 | C1 | Static SEO prerendering (x2) | 3 | 2 |
 | C2 | Offline PWA shell + iOS A2HS (x3) | 2 | 2 |
 | C3 | `@streetthai/db` reactivity + client boundary (x3) | 3 | 3 |
-| C4 | Vercel `fra1` route + streaming (x2) | 2 | 2 |
+| C4 | Deployed EU route + streaming (x2) | 2 | 2 |
 | C5 | Monorepo toolchain, TS 7 + OXLint (x2) | 2 | 2 |
 | C6 | Capacitor static bundle (x2) | 2 | 3 |
 | C7 | Solo-builder DX + build speed (x2) | 2 | 2 |
@@ -24,7 +24,7 @@ Moving any weight-2 criterion by one step (two weighted points) moves this resul
 What decides it is the shape of this app, which the rubric does not weigh:
 
 - **Offline navigation.** Most screens are client-rendered over local RxDB data, and learners use them offline at a street stall. In the desktop offline runs, TanStack Start completed every link with 0 failed requests. Next.js App Router could not fetch its RSC payloads, so each offline link tap fell back to a full page reload from the precache, logging 9-17 failed `_rsc` requests per run. Both apps passed the iPhone check, so nothing breaks, but on Next.js every offline tap is a full reload, which means the screen blanks, in-memory state is lost, and RxDB reopens (the expected effect of a reload, not measured in the spike). The TanStack Start result holds only while offline routes avoid server-function loaders, which the "Database stays client-only" consequence below keeps true. React Server Components only help the few SEO dish pages, which is the one criterion (C1) where Next.js scored higher.
-- **TanStack ecosystem fit.** `@streetthai/db` is TanStack DB, and the app will add more TanStack packages such as TanStack Query. TanStack Router's type-safe loaders and search params share that model. Start server routes return a standard `ReadableStream`, which streamed three chunks about 300 ms apart from `fra1` (as did Next.js), so either the Vercel AI SDK named in `AGENTS.md` or TanStack AI can stream through them. This fit was not spiked. It is the same consideration R3 already encodes, not a second independent reason, so the qualitative case rests mainly on offline navigation.
+- **TanStack ecosystem fit.** `@streetthai/db` is TanStack DB, and the app will add more TanStack packages such as TanStack Query. TanStack Router's type-safe loaders and search params share that model. Start server routes return a standard `ReadableStream`, which streamed three chunks about 300 ms apart from an EU deploy (as did Next.js), so either the Vercel AI SDK named in `AGENTS.md` or TanStack AI can stream through them. This fit was not spiked. It is the same consideration R3 already encodes, not a second independent reason, so the qualitative case rests mainly on offline navigation.
 
 Both frameworks can render a route client-only (`next/dynamic({ ssr: false })` in Next.js, route `ssr: false` in Start). The difference is C6: Start's SPA shell (`spa: { enabled: true }`) and static preset build alongside its server routes without a second build mode.
 
@@ -36,13 +36,13 @@ Installed with Add to Home Screen in standalone mode and run in Airplane Mode, b
 
 ## What choosing TanStack Start gives up
 
-Next.js is the more mature, Vercel-native option with the larger ecosystem and documentation, and it had the cleaner prerender API (C1). TanStack Start itself is on a stable 1.x line, but two dependencies around it are not: Nitro v3 is a release candidate and `@vite-pwa/tanstack` is 0.0.5 with a bug that silently breaks the service worker. That immaturity is the main cost accepted here.
+Next.js is the more mature option with the larger ecosystem and documentation, and it had the cleaner prerender API (C1). TanStack Start itself is on a stable 1.x line, but two dependencies around it are not: Nitro v3 is a release candidate and `@vite-pwa/tanstack` is 0.0.5 with a bug that silently breaks the service worker. That immaturity is the main cost accepted here.
 
 Revisit this decision if any of these happen:
 
 - TanStack Start or its PWA path hits a Hard Gate blocker in `apps/web`.
 - `@vite-pwa/tanstack` stays unfixed and plain `vite-plugin-pwa` cannot replace it.
-- A Nitro v3 release breaks the Vercel `fra1` preset or streaming.
+- A Nitro v3 release breaks the `bun` preset or streaming.
 - Next.js gains working offline client navigation, for example by precaching RSC payloads.
 
 A fifth trigger, Capacitor leaving the roadmap, has fired. The next section records that review.
@@ -57,8 +57,8 @@ The mobile app changes what the web app owes it:
 
 - **No static bundle requirement.** `NITRO_PRESET=static` and the SPA shell are no longer needed for mobile. Keep them only where the PWA uses them.
 - **Shared code lives in framework-free packages.** The NitroUI app cannot import React DOM components or TanStack Router routes. Domain logic such as `ts-fsrs` scheduling, Sound Spelling and tone rules, and allergy card assembly belongs in workspace packages that import neither, so `apps/web` and a future `apps/mobile` both use them.
-- **Storage differs per platform.** `@streetthai/db` uses `getRxStorageDexie()`, which needs IndexedDB. The native app needs a different RxDB storage behind the same collections and Supabase replication.
-- **The API is called by absolute URL.** The native app calls the deployed `fra1` routes directly. Browser CORS rules do not apply to a native HTTP client, so the CORS question the Capacitor plan raised goes away.
+- **Storage differs per platform.** `@streetthai/db` uses `getRxStorageDexie()`, which needs IndexedDB. The native app needs a different RxDB storage behind the same collections and the same replication routes ([ADR-0008](0008-better-auth-and-rxdb-sync.md)).
+- **The API is called by absolute URL.** The native app calls the deployed API directly. Browser CORS rules do not apply to a native HTTP client, so the CORS question the Capacitor plan raised goes away.
 
 ## Consequences
 
@@ -78,6 +78,6 @@ The mobile app changes what the web app owes it:
 
 - **Undocumented PWA setup:** until the `vite-plugin-pwa` migration lands, `apps/web` also needs `ssr.noExternal: ["@vite-pwa/tanstack"]` (without it prerender renders 0 routes), `magicast` and `@unplugin-pwa/core` as direct devDependencies, and `includeManifestIcons: false`.
 - **Double prerender declaration:** list each prerendered route in both Nitro `routeRules` (`prerender: true`) and `tanstackStart({ prerender, pages })`.
-- **Database stays client-only:** the spike's SSR bundle carried RxDB and Dexie (319 kB) into the `fra1` function and rendered the default `kráp` before the stored setting loaded. Database-backed routes use `ssr: false` and load `@streetthai/db` through a dynamic import in the client hook, so it leaves the server bundle; TOM-8 checks the server output no longer contains RxDB. Either framework would need this boundary, so it does not change C3.
+- **Database stays client-only:** the spike's SSR bundle carried RxDB and Dexie (319 kB) into the server bundle and rendered the default `kráp` before the stored setting loaded. Database-backed routes use `ssr: false` and load `@streetthai/db` through a dynamic import in the client hook, so it leaves the server bundle; TOM-8 checks the server output no longer contains RxDB. Either framework would need this boundary, so it does not change C3.
 - **Pinned versions:** pin Nitro and the PWA plugin exactly through the `workspaces.catalog` in `package.json` and upgrade deliberately. The pinned `@vite-pwa/tanstack` is being replaced ([TOM-35](https://linear.app/tomasz-goral/issue/TOM-35)), and plain `vite-plugin-pwa` takes its exact pin.
-- **Untested paths:** the TanStack Start deploy was a local build pushed with `vercel deploy --prebuilt`; a Vercel git build was not tried. [TOM-33](https://linear.app/tomasz-goral/issue/TOM-33) later tested the NitroUI app calling the deployed `fra1` API by absolute URL on the iOS Simulator: typed calls work once a `Blob`/`File` shim is installed in Hermes, and streaming needs SSE ([ADR-0005](0005-elysia-api-layer.md)).
+- **NitroUI calls:** [TOM-33](https://linear.app/tomasz-goral/issue/TOM-33) tested the NitroUI app calling the deployed API by absolute URL on the iOS Simulator: typed calls work once a `Blob`/`File` shim is installed in Hermes, and streaming needs SSE ([ADR-0005](0005-elysia-api-layer.md)).
