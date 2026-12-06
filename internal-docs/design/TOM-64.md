@@ -38,7 +38,7 @@ The pack icon follows the pack on the Phrases row, the pack header tile, the Hom
 
 ## The library holds 52 glyphs, and a glyph not drawn there is a defect
 
-TOM-64 started from the icon set already in the file, every glyph found in the PR 1 screens, and extends it only in the same style: a 24 grid, stroke 2, round caps and joins. Each glyph is drawn once in the library on `Pattern · icons` and copied, never redrawn per screen. The library holds 48 outline glyphs and the four tab active variants (home, cards, bowl, settings).
+TOM-64 started from the icon set already in the file, every glyph found in the PR 1 screens, and extends it only in the same style: a 24 grid, stroke 2, round caps and joins. Each glyph is drawn once in the library on `Pattern · icons` and copied, never redrawn per screen. The library holds 53 outline glyphs and the four tab active variants (home, cards, bowl, settings), 57 in all.
 
 Every glyph that was not in the file before TOM-64 is listed here and marked "added by" on its library cell. A later unit that adds a glyph adds a row to this table and to the library, and nothing else.
 
@@ -50,6 +50,7 @@ Every glyph that was not in the file before TOM-64 is listed here and marked "ad
 | mail, add to home, more | [TOM-54](TOM-54.md) |
 | sidebar | [TOM-51](TOM-51.md) |
 | transit | [TOM-52](TOM-52.md) |
+| sign out, trash, payment card, receipt, document | [TOM-55](TOM-55.md) |
 
 Tab bars are the one named exception. They use the rest glyphs at 22, stroke 1.9, in `--muted-foreground`, and the active tab swaps to its filled variant. Those four variants, play and stop are the only filled glyphs. The settings tab glyph is the cog in every tab bar outside Journeys and the Home direction explorations. Status bar marks, tone shapes and the progress grid are not icons. The 80 hero Play exception on the cold landings is in TOM-49.
 

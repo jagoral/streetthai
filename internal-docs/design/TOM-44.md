@@ -100,6 +100,8 @@ The pass end is one stored instant: activation plus 90 x 24 h. Every surface der
 - **The date is never computed by hand.** It is derived from the new end time in the phone's timezone, because 90 x 24 h can shift the clock time across a DST change.
 - **"Your pass does not renew."** repeats on the plan card and the extension sheet.
 
+The Settings root plan card header was restyled by [TOM-55](TOM-55.md): the plan name is now a small muted label above the status line, which is the large line. The copy is unchanged.
+
 ## Offline Allowance starts from a missing entitlement check
 
 The Offline Allowance trigger is "no successful entitlement check since the end time", because the app cannot know whether the phone was offline. Pro keeps working for up to 7 days past the end. Settings says "Your pass ended on 6 Feb. Pro stays on offline until 13 Feb.", and the counter row is hidden there.
