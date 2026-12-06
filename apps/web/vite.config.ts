@@ -77,7 +77,10 @@ export const pwaOptions = {
  * (and lands in Nitro's public asset manifest) before the service worker globs the public output.
  */
 export const nitroOptions = {
-  routeRules: Object.fromEntries(prerenderedRoutes.map((path) => [path, { prerender: true }])),
+  routeRules: {
+    ...Object.fromEntries(prerenderedRoutes.map((path) => [path, { prerender: true }])),
+    "/sw.js": { headers: { "cache-control": "no-cache" } },
+  },
   hooks: {
     "vite:compile:before": async (app) => {
       nitroPublicDir = app.options.output.publicDir;

@@ -29,7 +29,7 @@ export async function guardNetwork(context: BrowserContext): Promise<NetworkGuar
   const blocked: string[] = [];
   await context.route("**/*", async (route) => {
     const url = new URL(route.request().url());
-    if (isLocalOrigin(url)) {
+    if (isLocalOrigin(url) || url.origin === process.env["E2E_REMOTE_ORIGIN"]) {
       await route.fallback();
       return;
     }

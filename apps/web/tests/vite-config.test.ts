@@ -64,5 +64,6 @@ test("/ and /settings are prerendered through both Nitro routeRules and tanstack
   expect(nitroOptions.routeRules).toEqual({
     "/": { prerender: true },
     "/settings": { prerender: true },
+    "/sw.js": { headers: { "cache-control": "no-cache" } },
   });
 });
