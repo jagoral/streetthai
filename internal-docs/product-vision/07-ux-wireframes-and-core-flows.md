@@ -7,7 +7,7 @@
 ## 1. Key Screen Wireframes `[MVP v1.0]`
 
 ### A. Cold-Visitor First 10 Seconds (Zero Signup Wall)
-Cold pages lead with big Play buttons and plain English (Sound Spelling slightly smaller right beside `? Sound Guide` so symbols never intimidate first-time visitors). **Badge Discipline:** W6–7 preview pages display **`[TFL-Audited Preview Audio]`** until W9–13 studio recordings replace them with **`[Studio ✓]`**.
+Cold pages lead with big Play buttons and plain English (Sound Spelling slightly smaller right beside `? Sound Guide` so symbols never intimidate first-time visitors). **Badge Discipline:** W6–7 preview pages display **`[Preview Audio]`** until W9–13 studio recordings replace them with **`[Studio ✓]`**.
 
 ```text
 ┌─────────────────── /muay-thai (Cold QR) ──────────────────┐
