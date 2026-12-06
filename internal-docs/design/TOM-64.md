@@ -36,9 +36,9 @@ The tile marks an object and the bare glyph marks an action. On cards and pack r
 
 The pack icon follows the pack on the Phrases row, the pack header tile, the Home pack link, first run and the Done pack card head. Done v3's hand glyph for Gym is replaced by the dumbbell. The bowl is shared on purpose with the Food tab, and the cards glyph with the Phrases tab and My cards: each pair is related, not the same destination, and the tab label and the pack or row name tell them apart.
 
-## The library holds 59 glyphs, and a glyph not drawn there is a defect
+## The library holds 62 glyphs, and a glyph not drawn there is a defect
 
-TOM-64 started from the icon set already in the file, every glyph found in the PR 1 screens, and extends it only in the same style: a 24 grid, stroke 2, round caps and joins. Each glyph is drawn once in the library on `Pattern · icons` and copied, never redrawn per screen. They are 55 outline glyphs plus the four tab active variants (home, cards, bowl, settings).
+TOM-64 started from the icon set already in the file, every glyph found in the PR 1 screens, and extends it only in the same style: a 24 grid, stroke 2, round caps and joins. Each glyph is drawn once in the library on `Pattern · icons` and copied, never redrawn per screen. They are 58 outline glyphs plus the four tab active variants (home, cards, bowl, settings).
 
 Every glyph that was not in the file before TOM-64 is listed here and marked "added by" on its library cell. A later unit that adds a glyph adds a row to this table and to the library, and nothing else.
 
@@ -52,6 +52,7 @@ Every glyph that was not in the file before TOM-64 is listed here and marked "ad
 | transit | [TOM-52](TOM-52.md) |
 | sign out, trash, payment card, receipt, document | [TOM-55](TOM-55.md) |
 | wrench, laundry (a dial line and one dot, so it does not read as an umlaut at 16) | [TOM-57](TOM-57.md) |
+| sparkle (Beta label row and Beta pill), flag (Report a mistake row in More, drawn in J5.4 but never added to the library), type (Wrong sound spelling) | [TOM-58](TOM-58.md) |
 
 Tab bars are the one named exception. They use the rest glyphs at 22, stroke 1.9, in `--muted-foreground`, and the active tab swaps to its filled variant. Those four variants, play and stop are the only filled glyphs. The settings tab glyph is the cog in every tab bar outside Journeys and the Home direction explorations. Status bar marks, tone shapes and the progress grid are not icons. The 80 hero Play exception on the cold landings is in TOM-49.
 
@@ -66,7 +67,7 @@ In code every path is `stroke="currentColor" fill="none"`, and only play, stop a
 - The polite word answer options (kráp and kâ) and their Thai lines stay text-only. The TOM-48 First run polite word cards carry the speech bubble as their card head glyph in the tile, from the pack mapping above. A prompt line next to the polite word control may carry the 16 info glyph ([TOM-50](TOM-50.md) "Pick your polite word first").
 - No icon in a toast, so "Update ready" stays text. The one exception is a success confirmation toast, which may carry the check glyph (TOM-50 "Card saved to Downloads").
 - Never on the one filled primary, except glyphs already on the Final screens: arrow, play, mic and calendar. "Allow microphone" is text only.
-- Never on headings, section labels ("Price sets"), eyebrows, empty space, error or 404 bodies.
+- Never on headings, section labels ("Price sets"), eyebrows, empty space, error or 404 bodies. Under this rule [TOM-58](TOM-58.md) removed the flag from the "What's wrong?" sheet heading, where it stays on the Report row only, and the sparkle from the `/try` eyebrow.
 - One icon per row at most, and a row with Play has no leading icon. `Pack · unchosen Goal Pack` keeps its topic rows bare because its list opens with the Play sample row, and a glyph under a 44 Play circle would sit on a different lane.
 
 An icon next to a visible label is `aria-hidden="true"` and `focusable="false"`. Locked rows also say "Included with Pro", and Coming soon rows say "Coming soon", are not focusable and have no button role. Icons are sized in em, so at 200% the tile grows to 48. Text nodes set `overflow-wrap: anywhere`, and when the text lane beside a tile would fall below about 200 the tile moves above the title.
