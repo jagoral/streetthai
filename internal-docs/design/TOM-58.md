@@ -54,7 +54,7 @@ The default Beta Tone Card is ear-first under [ADR-0006](../../docs/adr/0006-one
 - **auto-voice:** a static badge on the now-playing line, named "auto-voice, computer voice". It has no info glyph, because it is not a button.
 - **Hidden on Beta:** Checked by a teacher, Voice and Local Tip.
 - **Saving:** the card auto-saves once written (owner question 4). The TOM-40 toast "Saved to My cards" with View confirms it, and there is no Save button competing with Play.
-- **More:** Show the vendor, "Ask a Thai friend to check" (Web Share with the Thai, the English and "Does this sound natural?", no link; without `navigator.share` it copies and shows "Copied"), "Practise talking in ChatGPT" (J5.4 wording, owner question 3: `writeText` of a prompt with the card's Thai and English inside the tap, never the raw paste, then "Prompt copied" with an "Open ChatGPT" link), Report a mistake, and Delete card last.
+- **More:** Show the vendor, "Ask a Thai friend to verify" (the ch.07 wording; Web Share with the Thai, the English and "Does this sound natural?", no link; without `navigator.share` it copies and shows "Copied"), "Practise talking in ChatGPT" (J5.4 wording, owner question 3: `writeText` of a prompt with the card's Thai and English inside the tap, never the raw paste, then "Prompt copied" with an "Open ChatGPT" link), Report a mistake, and Delete card last.
 
 ## Toasts never cover a control
 
@@ -62,7 +62,7 @@ A toast with an action follows the TOM-40 rule: it stays until it is used, the l
 
 ## One error rule: the footer button recovers, the inline area only explains
 
-On every error frame the recovery action is the filled footer button, and the inline area holds the message only. Its icon tile is not interactive and uses info or cloud off, never refresh, so nothing in the message reads as tappable.
+On every error frame the recovery action is the filled footer button, and the inline area holds the message only. Its icon tile is not interactive and uses info or cloud off, never refresh, so nothing in the message reads as tappable. The tile follows the [TOM-41](TOM-41.md) inline state pattern, where the `Pack · storage full` card carries a 40 status tile that is never a tap target. The TOM-64 rule against icons on error and 404 bodies covers page-level bodies such as `Error · generic` and `404 · 390`, which stay bare.
 
 | Frame | Inline message | Footer |
 | --- | --- | --- |
@@ -93,6 +93,7 @@ The list uses soft cards with no dividers, newest first, a Play sibling on each 
 
 `/try` is the TOM-49 cold page with no tab bar. It shows Sound Spelling and audio only, with no Thai script and no More, so the purpose line says "Hear how to say it, with its tones." The eyebrow "Try it free, no sign-up" has no icon.
 
+- **AI disclosure:** the result card keeps the "Beta Tone Card (auto-generated)" label row, the Check tone chip and the auto-voice badge, as on the in-app card. ADR-0009 (`0009-ai-generated-content-and-preview-audio.md`, on main) requires a visible Preview Audio badge, and EU AI Act Art. 50 requires generated content to be disclosed, so `/try` drops no part of it.
 - **Result:** the J5.1 three-lane transport with Play centred and filled as the one primary; the Hold lane stays empty at the same width because `/try` has no mic. Below the card a quiet text banner on the background reads "Get the app to make and keep your own cards.", with Get the app and Make another as 44 text buttons. Nothing says the `/try` card is kept or carried over.
 - **Browser check:** managed mode with `appearance: interaction-only`, run on the Make card tap, with the script loaded on first focus and the token verified on the server. A challenge shows only when needed, inline as "Quick check", never as a modal. The words never name the vendor or say captcha.
 - **Failure:** focus moves to the message and the footer reads Try again. After 2 failures the footer offers Open StreetThai, so the flow never dead-ends. Open StreetThai leads to the app's own sign-in, which does not run the `/try` browser check, so a browser that failed is not blocked again. Copy link, with the toast "Link copied", shows only inside an in-app browser.
@@ -100,7 +101,7 @@ The list uses soft cards with no dividers, newest first, a Play sibling on each 
 
 ## Report works on Beta and studio cards with reasons only
 
-Report a mistake opens from the More row, where the flag glyph sits; the sheet title "What's wrong?" has no icon, under the TOM-64 no-icons-on-headings rule. Five soft-selection option cards with glyphs replace radios: Wrong tone, Wrong sound spelling, Wrong meaning, Audio sounds wrong and Something else. There is no free text, for privacy (owner question 7). "Sends this card and your reason." sits above Send, the one filled primary, which is enabled after a choice. `Report · reason sheet (studio card)` sits over an exact J5.1 clone, and "Checked by a teacher" lives only in the More sheet. After an offline send the sheet closes back to the card, and More shows Reported the next time it opens. J5.4 keeps the Report row hidden until this ships.
+Report a mistake opens from the More row, where the flag glyph sits; the sheet title "What's wrong?" has no icon, under the TOM-64 no-icons-on-headings rule. Five soft-selection option cards with glyphs replace radios: Wrong tone (pitch line), Wrong sound spelling (type), Wrong meaning (speech), Audio sounds wrong (headphones) and Something else (more). There is no free text, for privacy (owner question 7). "Sends this card and your reason." sits above Send, the one filled primary, which is enabled after a choice. `Report · reason sheet (studio card)` sits over an exact J5.1 clone, and "Checked by a teacher" lives only in the More sheet. After an offline send the sheet closes back to the card, and More shows Reported the next time it opens. J5.4 keeps the Report row hidden until this ships.
 
 ## Deviations from the brief are logged with their reasons
 
@@ -170,10 +171,12 @@ Skills applied:
 
 ## Two panel rounds took the design from 8.04 to 8.94
 
-| Round | owner | ux | a11y | adversary | visual | Avg |
+| Round | owner | ux | a11y | visual | adversary | Avg |
 | --- | --- | --- | --- | --- | --- | --- |
-| r1 | 8.4 | 7.8 | 8.0 | 7.6 | 8.4 | 8.04 |
-| r2 | 8.9 | 8.9 | 9.1 | 8.7 | 9.1 | 8.94 |
+| r1 | 8.4 | 7.8 | 8.0 | 8.4 | 7.6 | 8.04 |
+| r2 | 8.9 | 8.9 | 9.1 | 9.1 | 8.7 | 8.94 |
+
+Gates: 6/6 pass.
 
 The three biggest changes the panel drove:
 

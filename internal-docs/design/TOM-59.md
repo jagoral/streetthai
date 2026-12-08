@@ -27,11 +27,11 @@ Every screen is a clone where a source exists:
 | Disabled dock while analysing | [TOM-48](TOM-48.md) shared disabled look |
 | Every glyph | [TOM-64](TOM-64.md) library |
 
-## A pitch line is drawn only for a studio clip or an audited card
+## A pitch line is drawn only when the word's studio citation clip exists
 
-[ADR-0009](../../docs/adr/0009-ai-generated-content-and-preview-audio.md) decides which words get a chart: the clip source is `studio`, or the card is `audited`. An unreviewed generated clip is not a trustworthy native pitch shape; an audited card's tones and both voices were checked by a native reviewer. jàai in the overlay frames stands for a studio or audited card.
+[ch.07](../product-vision/07-ux-wireframes-and-core-flows.md) §1C runs Pitch Compare against "102 isolated studio citation words (204 clips)", so the pitch line needs the word's own studio citation clip. jàai in the overlay frames stands for a word with that clip. Audited phrase audio does not unlock the line, because it is still generated and is not a citation clip. ADR-0009 (`0009-ai-generated-content-and-preview-audio.md`, on main) only says Preview Audio is AI-generated and records each clip's source as preview or studio, which the pack JSON carries per clip.
 
-Every other clip opens the A/B view (`Pitch Compare · preview clip (A/B only)`) with the cue "Pitch line comes once a Thai reviewer checks this word." Before the take it uses the stopped syllable, ready layout. Every list row keeps its Pitch Compare button, so the list never changes shape as cards get reviewed. Few cards will be audited at launch, which is owner question 11.
+Every other word opens the A/B view (`Pitch Compare · preview clip (A/B only)`) with the cue "Pitch line comes with the studio recording of this word." Before the take it uses the stopped syllable, ready layout. Every list row keeps its Pitch Compare button, so the list never changes shape as studio clips arrive. At launch, before studio recording, no word has a pitch line, which is owner question 11.
 
 ## The overlay compares shapes in semitones and says what to do next
 
@@ -63,13 +63,13 @@ The phrase ends with the learner's polite particle (TOM-37). kráp is a stopped 
 `Pitch Compare · calibrate intro` is a TOM-40 sheet on the first Pitch Compare, and again after "Calibrate again" in the top bar. A relaxed 3-second "aaa" gives the median F0 and doubles as the noise check, and the one number stays on the phone.
 
 - **Meter:** a level mark moves on an edged track inside a shaded target zone labelled "Keep the mark in the shaded zone". The zone has a `--foreground` edge, at least 3:1 against the track, and the track edge reads against the sheet. The countdown is text only ("3 s", "2 s"), and there is no slider.
-- **Start:** the filled primary with the mic glyph and the description "Takes about 3 seconds". It is the gesture that raises the browser mic prompt on first use.
+- **Start:** the filled primary with the mic glyph and the description "Takes about 3 seconds". TOM-59 proposes it as the gesture that raises the browser mic prompt on first use (next section).
 - **Done:** the sheet closes, focus goes to Record, and the dock shows the soft "Mic ready" chip above Record on the first run only.
 - **Retry:** "Couldn't hear a steady sound. Try again a little louder." with Try again; Cancel carries the close glyph.
 
-## First use skips the TOM-41 pre-prompt
+## TOM-41 decides the pre-prompt, and TOM-59 proposes Start as the prompt gesture
 
-Calibration Start is the learner's tap and the intro already explains the mic, so the browser prompt follows straight from Start with no TOM-41 pre-prompt before it. After calibration the pre-prompt shows at most once per device, and only when `navigator.permissions` says "prompt" again. This settles TOM-41 gap 13(c) for Pitch Compare. Denied, unsupported, busy and interrupted are the TOM-41 frames in the J4.2 slots; an interrupted take is dropped, never half-analysed.
+Proposal for the TOM-41 owner: on first use, calibration Start is the gesture that raises the browser mic prompt, because Start is the learner's own tap and the intro already explains the mic. [TOM-41](TOM-41.md) gap 13(c) decides whether the pre-prompt shows before Start and on later visits; TOM-59 does not settle it. Denied, unsupported, busy and interrupted are the TOM-41 frames in the J4.2 slots; an interrupted take is dropped, never half-analysed.
 
 ## Free keeps the list and Play, and the whole of Pitch Compare is Pro
 
@@ -77,9 +77,9 @@ Calibration Start is the learner's tap and the intro already explains the mic, s
 
 When the plan is unknown offline, the last known plan applies; with no plan ever known the Pro row's trailing slot is empty and a tap waits for the server. After a pass ends the row reads "Locked", never "Paused", because Pitch Compare has no earned progress to keep.
 
-## Word-by-Word drops Hold: A/B and Slower, overriding brief §7
+## Word-by-Word drops Hold: A/B and Slower, overriding the merged consultant brief
 
-Override of brief §7: Hold: A/B stays free in the J5.1 card dock, and Word-by-Word does not carry it. The TOM-44 Hold: A/B row and its divider are dropped, which TOM-44 left to TOM-59. Slower is not offered either, because 0.4x needs its own clip; the J5.1 dock keeps it. The locked full screen keeps Play only, with both side lanes empty.
+Override of the merged consultant brief: Hold: A/B stays free in the J5.1 card dock, and Word-by-Word does not carry it. The TOM-44 Hold: A/B row and its divider are dropped, which TOM-44 left to TOM-59. Slower is not offered either, because 0.4x needs its own clip; the J5.1 dock keeps it. The locked full screen keeps Play only, with both side lanes empty.
 
 ## The list is a fixed pill slot, the gloss and two 44 buttons
 
@@ -87,7 +87,7 @@ Each `Word-by-Word · list` row is a fixed 96 pill slot, the gloss, Play (44) an
 
 ## Icons follow TOM-64, and Done stays bare
 
-Cancel has the close glyph and See Pro the arrow. Next word keeps its arrow. Done has no icon: a check is not allowed on a filled primary, and Done goes back to the list rather than forward. No glyph was added to the library, so [TOM-64](TOM-64.md) is unchanged: its 58 outline glyphs plus four tab variants match the "Library · 62 icons" caption on `Pattern · icons`.
+Cancel has the close glyph and See Pro the arrow. Next word keeps its arrow. Done has no icon: a check is not allowed on a filled primary, and Done goes back to the list rather than forward. No glyph was added to the library, so [TOM-64](TOM-64.md) is unchanged.
 
 ## The states table covers five states per screen
 
@@ -95,7 +95,7 @@ Cancel has the close glyph and See Pro the arrow. Next word keeps its arrow. Don
 
 - **Word-by-Word list:** Loading is N/A because the split, glosses and contours ship as JSON with the pack; Empty is N/A because the list opens only from a card whose split exists; Error is TOM-41 `Topic · audio failed` on the row; Offline is the "Works offline" badge with "Needs a connection" on an uncached word; Locked is the Free list.
 - **Calibration sheet:** Loading is `· calibrating`; Empty is N/A because the intro is its rest state; Error is `· calibration retry`, with mic failures in TOM-41; Offline is N/A because calibration runs on the phone; Locked is N/A because Free never reaches the sheet.
-- **Pitch Compare:** Loading is `· analysing`; Empty is `· ready (jàai)`, or `· stopped syllable, ready (kráp)` for a stopped or Preview Audio word; Error is `· no clear pitch`; Offline works because contours are precomputed and the worklet is precached; Locked is `· locked (Free)`.
+- **Pitch Compare:** Loading is `· analysing`; Empty is `· ready (jàai)`, or `· stopped syllable, ready (kráp)` for a stopped syllable or a word without its studio citation clip; Error is `· no clear pitch`; Offline works because contours are precomputed and the worklet is precached; Locked is `· locked (Free)`.
 
 ## Accessibility is drawn, not only labelled
 
@@ -111,8 +111,8 @@ Cancel has the close glyph and See Pro the arrow. Next word keeps its arrow. Don
 
 ## Capture runs in an AudioWorklet and analysis runs after the take
 
-- **Capture:** an AudioWorklet collects PCM, downsampled to 16 kHz. After the take, on the phone and offline, YIN or pYIN (or McLeod) finds F0. CREPE is not used, because its ML runtime and weights do not fit the F4 budget. The worklet is precached.
-- **After, not live (owner question 5):** calmer, cheaper and within the F4 budget; Bluetooth output latency only delays A/B playback.
+- **Capture:** an AudioWorklet collects PCM, downsampled to 16 kHz. After the take, on the phone and offline, YIN or pYIN (or McLeod) finds F0. CREPE is not used, because its ML runtime and weights are too heavy to precache for offline use. The worklet is precached.
+- **After, not live (owner question 5):** calmer and cheaper on the phone; Bluetooth output latency only delays A/B playback.
 - **Native contours:** precomputed at build time and shipped as JSON with the pack, with the gated flag and the clip source per clip.
 - **getUserMedia:** echoCancellation, noiseSuppression and autoGainControl off (iOS may ignore some), and the sample rate is never forced, so 48 kHz built-in and 16 or 8 kHz Bluetooth HFP both work for 60 to 500 Hz.
 - **Audio session:** play-and-record, so Native playback is not ducked or rerouted when the mic opens.
@@ -130,11 +130,11 @@ Copy "Gaps for the owner" 33 lists every new English string, the accessible name
 4. Calibration frequency. Fallback: once per device, plus Calibrate again.
 5. Overlay timing. Fallback: after the take, not a live trace.
 6. The reference voice. Fallback: it follows the More sheet voice.
-7. Preview Audio clips. Fallback: the A/B view until the clip is studio or the card is audited.
+7. Words without a studio citation clip, including Preview Audio and audited phrase audio. Fallback: the A/B view, per ch.07 §1C.
 8. The word count, where ch.07 says 102, its inventory 120 and ch.09 60. Fallback: 102.
 9. Gated words on Free. Fallback: the whole of Pitch Compare is Pro, trial included.
 10. The learner label. Fallback: "Pitch Compare", as on the TOM-44 row.
-11. How many studio or audited words must exist before Pitch Compare ships, given about 77 words are promised. Fallback: the ADR-0009 rule, the A/B view with the reviewer line for every other word, and every row keeps its button.
+11. How many studio citation words must exist before Pitch Compare ships, given about 77 words are promised and none has a pitch line at launch, before studio recording. Fallback: the ch.07 §1C gate, the A/B view with the studio recording line for every other word, and every row keeps its button.
 
 ## TOM-59 edited TOM-44 and TOM-41 frames on other pages
 
@@ -170,7 +170,7 @@ Skills applied:
 
 Gates: 6/6 pass in both rounds.
 
-A polish pass followed round 2. Preview clip got "Next word" with the arrow and a Play button that stays inside the card. The 200% frame got scaled icons, visible stacked pills and content padding under the fixed dock. The calibration zone reached 3:1 against its track. Every playing control shows a single stop glyph, every Pitch Compare cue shares one style, the dock stays disabled in place while analysing, and the ADR-0009 wording now separates unreviewed generated clips from audited cards. The kâ swap was rejected per ch.06 line 76.
+A polish pass followed round 2. Preview clip got "Next word" with the arrow and a Play button that stays inside the card. The 200% frame got scaled icons, visible stacked pills and content padding under the fixed dock. The calibration zone reached 3:1 against its track. Every playing control shows a single stop glyph, every Pitch Compare cue shares one style, and the dock stays disabled in place while analysing. The kâ swap was rejected per ch.06 line 76.
 
 ## Follow-ups go to the build, the Thai review and the owner
 

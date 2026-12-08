@@ -22,7 +22,7 @@ Every 390 screen is 844 tall and has at most one filled primary. Copy is the lig
 
 ## Clone and rebind, never redraw
 
-Each frame was duplicated straight onto the Dark theme page and every fill, stroke and text colour was rebound to the matching `--dark-*` token (DoD-8). Layout, copy, type tokens and [TOM-64](TOM-64.md) glyphs are the light ones, so a later change to a light J5 frame maps one to one onto its dark twin. The light frames' status bar used raw black marks; the clones use `--dark-foreground`. The page has no raw hex or rgb value and no light colour token.
+Each frame was duplicated straight onto the Dark theme page and every fill, stroke and text colour was rebound to the matching `--dark-*` token (DoD-8). The card size follows the TOM-6 G Phrase Card: each frame is cloned at 390 with no 550px cap. Layout, copy, type tokens and [TOM-64](TOM-64.md) glyphs are the light ones, so a later change to a light J5 frame maps one to one onto its dark twin. The light frames' status bar used raw black marks; the clones use `--dark-foreground`. The page has no raw hex or rgb value and no light colour token.
 
 ## Tone pills keep the ch.06 structure
 
@@ -30,28 +30,21 @@ Each pill is a `--dark-tone-*-bg` fill, a `--dark-tone-*-text` label and a 1px `
 
 ## The mid border moved to #75849A because the old floor used the wrong surface
 
-The ch.06 dark floor (3.75:1) was measured on #0F172A, which is not an app surface. On the real surfaces #64748B gave 3.73 on `--dark-background` and 3.24 on `--dark-card`, below the floor. #75849A gives:
-
-| `--dark-tone-mid-border` | on `--dark-background` | on `--dark-card` | on `--dark-accent` | on #0F172A | against its fill |
-| --- | --- | --- | --- | --- | --- |
-| #64748B (before) | 3.73 | 3.24 | not measured | 3.75 | not measured |
-| #75849A (after) | 4.67 | 4.06 | 4.32 | 4.70 | 3.85 |
-
-The Paper token is updated. Code and ch.06 still carry #64748B (see the follow-ups).
+The ch.06 dark floor (3.75:1) was measured on #0F172A, which is not an app surface. On the real surfaces #64748B gave 3.73 on `--dark-background` and 3.24 on `--dark-card`, below the floor. #75849A clears the floor on every surface; its ratios are the mid row of the contrast table below. The Paper token is updated. Code and ch.06 still carry #64748B (see the follow-ups).
 
 ## Every tone clears its floors on all three dark surfaces
 
 Floors: the label at least 4.5:1 on its fill (WCAG 1.4.3), the border at least 3.75:1 on the surface (ch.06, above the 3:1 of WCAG 1.4.11), and the chart line at least 3:1 on `--dark-card`. `--dark-accent` is the J5.2 "Your line" and "Your reply" bubble. All values are on `Tone pills · dark · contrast`.
 
-| Tone | Label on fill | Label on bg | Label on card | Label on accent | Border on bg | Border on card | Border on accent | Border on fill |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| mid | 9.85 | 11.97 | 10.39 | 11.06 | 4.67 | 4.06 | 4.32 | 3.85 |
-| low | 6.38 | 9.86 | 8.55 | 9.11 | 6.99 | 6.06 | 6.46 | 4.52 |
-| falling | 9.28 | 10.54 | 9.14 | 9.74 | 7.85 | 6.81 | 7.26 | 6.92 |
-| high | 8.48 | 10.05 | 8.72 | 9.29 | 6.73 | 5.84 | 6.22 | 5.68 |
-| rising | 6.38 | 11.66 | 10.12 | 10.78 | 9.25 | 8.02 | 8.54 | 5.06 |
+| Tone | Label on fill | Label on bg | Label on card | Label on accent | Border on bg | Border on card | Border on accent | Border on fill | Border on #0F172A |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| mid | 9.85 | 11.97 | 10.39 | 11.06 | 4.67 | 4.06 | 4.32 | 3.85 | 4.70 |
+| low | 6.38 | 9.86 | 8.55 | 9.11 | 6.99 | 6.06 | 6.46 | 4.52 | 7.02 |
+| falling | 9.28 | 10.54 | 9.14 | 9.74 | 7.85 | 6.81 | 7.26 | 6.92 | 7.89 |
+| high | 8.48 | 10.05 | 8.72 | 9.29 | 6.73 | 5.84 | 6.22 | 5.68 | 6.76 |
+| rising | 6.38 | 11.66 | 10.12 | 10.78 | 9.25 | 8.02 | 8.54 | 5.06 | 9.29 |
 
-The Pitch Compare native line is the tone border at 3px, so it reads at the "Border on card" values: mid 4.06, low 6.06, falling 6.81, high 5.84, rising 8.02.
+The Pitch Compare native line is the tone border at 3px, so it reads at the "Border on card" values in the table above.
 
 ## Elevation is a lighter warm step, never a shadow
 
@@ -61,13 +54,13 @@ Shadows vanish on dark, so depth comes from surface steps: `--dark-background`, 
 
 The light J5.2 draws the active Slower toggle as a filled circle. In dark that would make two cream circles next to Play, so it becomes the shared soft selection: 12% `--dark-foreground` over the dock with a small check badge (a `--dark-foreground` disc with a `--dark-card` check, 12.90). The active fill is only 1.25 off the idle `--dark-secondary` fill, so the check and `aria-pressed=true` carry the state, and the dock line still reads "Their question · slower". The small filled speaker mark on the selected question stays `--dark-primary` because it marks the playing line and is not a button.
 
-## Disabled controls lose the ring, overriding brief §5
+## Disabled controls lose the ring, overriding the merged consultant brief
 
-Disabled controls (J5.2 Hold: A/B, J5.3 Play) replace the light 40% opacity with a `--dark-muted` fill and a `--dark-muted-foreground` glyph and label (5.17). Override of brief §5: the 1px `--dark-input` edge was drawn in round 1 and dropped, because four reviewers read it as a hollow outlined button against the owner's "no heavy outlines" rule. `aria-disabled` carries the state, and disabled controls are exempt from WCAG 1.4.11.
+Disabled controls (J5.2 Hold: A/B, J5.3 Play) replace the light 40% opacity with a `--dark-muted` fill and a `--dark-muted-foreground` glyph and label (5.17). Override of the merged consultant brief: the 1px `--dark-input` edge was drawn in round 1 and dropped, because four reviewers read it as a hollow outlined button against the owner's "no heavy outlines" rule. `aria-disabled` carries the state, and disabled controls are exempt from WCAG 1.4.11.
 
-## The native band is solid, overriding brief §8
+## The native band is solid, overriding the merged consultant brief
 
-The Pitch Compare native band is solid `--dark-tone-low-bg`, so it covers the faint 4% mid band as the TOM-59 light rule requires. Override of brief §8: the brief's 12% tint of the line colour mixed with the mid band underneath. The band sits 1.34 off `--dark-card` and is decorative; the 3px `--dark-tone-low-border` line reads 4.52 on it and 6.06 on the card. The learner line is dashed 2px `--dark-foreground` (12.90) with an end dot, "Native" is `--dark-tone-low-text` (8.55) and "You" is `--dark-foreground`. The listen controls sit on `--dark-card`.
+The Pitch Compare native band is solid `--dark-tone-low-bg`, so it covers the faint 4% mid band as the TOM-59 light rule requires. Override of the merged consultant brief: its 12% tint of the line colour mixed with the mid band underneath. The band sits 1.34 off `--dark-card` and is decorative; the 3px `--dark-tone-low-border` line reads 4.52 on it and 6.06 on the card. The learner line is dashed 2px `--dark-foreground` (12.90) with an end dot, "Native" is `--dark-tone-low-text` (8.55) and "You" is `--dark-foreground`. The listen controls sit on `--dark-card`.
 
 ## The sheet is marked by its grabber, Close and radius, and the status bar stays above the scrim
 
@@ -117,7 +110,7 @@ TOM-60 draws the default state of each frame only. TOM-63 references `J5.4 · da
 On the Foundations page, frame `Foundations · Tone`, the tone-mid row is updated:
 
 - **Dark border value:** now reads #75849A oklch(0.609 0.038 257.9).
-- **Dark ratios:** now read floor 4.70, vs background 4.67 and vs card 4.06.
+- **Dark ratios:** now read the mid row values from the contrast table above (on #0F172A, on `--dark-background` and on `--dark-card`).
 - **Notes:** both note paragraphs record the change and say that dark floors are also measured on `--dark-background` and `--dark-card`.
 
 The other four tones' dark ratios already matched the measurements above.
