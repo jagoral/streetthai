@@ -54,7 +54,8 @@ Every glyph that was not in the file before TOM-64 is listed here and marked "ad
 | wrench, laundry (a dial line and one dot, so it does not read as an umlaut at 16) | [TOM-57](TOM-57.md) |
 | sparkle (Beta label row and Beta pill), flag (Report a mistake row in More), type (Wrong sound spelling) | [TOM-58](TOM-58.md) |
 | sun (hands-free screen-on note row) | [TOM-61](TOM-61.md) |
-| check badge (a `--foreground` disc plus the library check; round toggles only, e.g. Slower; rows, chips and plan cards use the bare `check`. A composition, not a new glyph, so the count stays 63) | [TOM-60](TOM-60.md) |
+
+One composition is not a glyph and adds nothing to the count: the check badge, a `--foreground` disc with the library `check` inside, used only on round toggles such as the [TOM-60](TOM-60.md) Slower toggle. Rows, chips and plan cards use the bare `check` ([TOM-63](TOM-63.md)).
 
 Tab bars are the one named exception. They use the rest glyphs at 22, stroke 1.9, in `--muted-foreground`, and the active tab swaps to its filled variant. Those four variants, play and stop are the only filled glyphs. The settings tab glyph is the cog in every tab bar outside Journeys and the Home direction explorations. Status bar marks, tone shapes and the progress grid are not icons. The 80 hero Play exception on the cold landings is in TOM-49.
 

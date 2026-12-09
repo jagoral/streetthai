@@ -24,7 +24,7 @@ A cloned `Email · draft copy marker` sits above the frames and says every strin
 
 ## Every email uses one calm layout with one filled button
 
-The layout follows the first TOM-62 entry in the TOM-37 Decisions Log: logo tile, eyebrow, headline, body, optional fact block, one ink button and footer, with no hero image, header bar or divider. The fact block is always stacked, a label over its value on a filled `--secondary` block with no border, so it survives a forced inversion. The button is bulletproof: the padding sits on the table cell, because desktop Outlook ignores padding on a link, and a 1px border in its own fill keeps its edge when Gmail inverts colours. The deletion warning uses the same ink button and no red, because the email preserves the account and deleting happens by doing nothing.
+The layout follows the first TOM-62 entry in the [TOM-37](https://linear.app/tomasz-goral/issue/TOM-37) Decisions Log. Letters such as "TOM-37 k" cite the lettered items of its TOM-62 entries: logo tile, eyebrow, headline, body, optional fact block, one ink button and footer, with no hero image, header bar or divider. The fact block is always stacked, a label over its value on a filled `--secondary` block with no border, so it survives a forced inversion. The button is bulletproof: the padding sits on the table cell, because desktop Outlook ignores padding on a link, and a 1px border in its own fill keeps its edge when Gmail inverts colours. The deletion warning uses the same ink button and no red, because the email preserves the account and deleting happens by doing nothing.
 
 The footer always reads in the same order: why you got this, the way out, "Reply to this email if you need help.", the seller name and address, then Privacy and Terms. At 390 the way-out links stack one per row, each at least 32 tall and 8 apart, and Privacy and Terms share one row with spacing and no dot, as in the TOM-47 footer. Weights come only from tokens: the H1, wordmark and button label use `--font-weight-medium`.
 
@@ -32,7 +32,7 @@ The footer always reads in the same order: why you got this, the way out, "Reply
 
 The nudge subject and headline are "[Before dinner]: 2 minutes of listening" and the body is "A few phrases are ready to hear and say back." The [anchor] comes from a preset list in Settings with no free text (TOM-37 n), so a subject never carries Thai script or personal details. A learner with no anchor gets "2 minutes of listening, whenever suits you". The button stays "Start review" to match the Home primary (TOM-37 o).
 
-The old "Open StreetThai from your Home Screen" line is gone (TOM-37 k). On iOS a mail link always opens Safari, which does not share the installed app's storage, so the platform-neutral hint lives on the web landing page the button opens. No email says "opens the app".
+The nudge body has no "Open StreetThai from your Home Screen" line (TOM-37 k). On iOS a mail link always opens Safari, which does not share the installed app's storage, so the platform-neutral hint lives on the web landing page the button opens. No email says "opens the app".
 
 ## One email a day, in a fixed order, with transactional mail always sent
 
@@ -41,7 +41,7 @@ These rules come from TOM-37 (b), (c), (d), (l) and (m) and are drawn as the pre
 - **Transactional mail** (sign-in code, You're set, delete outcomes, pass ready, waitlist confirm) always sends, is uncapped and has no unsubscribe.
 - **Everything else shares 1 email a day** in the order service notice (Day-358, deletion), then Day-80, then the refresher, then the nudge. A bumped email moves to the next day at its usual time and is never dropped; a bumped nudge is skipped.
 - **Nudges** send at most 3 a week, and the refresher counts as one of the 3. Email nudges stop after 4 weeks with no review and resume on the next app open. Days inside a Leaving pause don't count toward the 4 weeks, and the refresher restarts nudges. The 4-week stop is email only.
-- **Send times:** reminders go at the learner's chosen time and anchor. Service notices and Day-80 go at 9:00 in the learner's last-known time zone, never between 22:00 and 08:00.
+- **Send times:** reminders go at the learner's chosen time and anchor. Service notices and the Day-80 pass reminder go at 9:00 in the learner's last-known time zone, never between 22:00 and 08:00.
 
 Day-80 is 10 days before the current pass end ([TOM-44](TOM-44.md)), so it moves with every extension. Day-358 is the renewal date minus 7 days. The refresher is one email on day 1 of the 5-day pre-return refresher.
 

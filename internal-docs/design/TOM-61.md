@@ -48,13 +48,13 @@ There is no missed state, streak or praise anywhere.
 
 ## The weekly challenge is free and self-reported
 
-`Weekly challenge · W1` shows the eyebrow "Challenge 1 of 12", the h1 "Order a dish your way" (ch.07 §4B says "2 modifiers", which is banned learner-facing), one line, and three [TOM-57](TOM-57.md) soft example cards. Each card has a 44 Play sibling button named "Play: No chili" and so on, Sound Spelling pills, then the English. The content is plain text with no expand toggle. Thai stays behind Show the vendor on the phrase card ([ADR-0006](../../docs/adr/0006-phonetic-and-tone-representation.md)). I did it is the one filled primary. One tap marks the week done with no confirm, because Undo reverses it.
+`Weekly challenge · W1` shows the eyebrow "Challenge 1 of 12", the h1 "Order a dish your way" (ch.07 §4B says "2 modifiers", which is banned learner-facing), one line, and three [TOM-57](TOM-57.md) soft example cards. Each card has a 44 Play sibling button named "Play: No chili" and so on, Sound Spelling pills, then the English. The content is plain text with no expand toggle. Thai stays behind Show the vendor on the phrase card ([ADR-0006](../../docs/adr/0006-one-focus-per-screen.md)). I did it is the one filled primary. One tap marks the week done with no confirm, because Undo reverses it.
 
 The done screen keeps the order eyebrow, title, line, then a white status card: a check, "Done this week" and "Next challenge on Monday". The `role=status` region exists from page load and its text is inserted once after I did it, so it is announced once and never on a re-render or revisit. Focus moves to the status card, and Undo returns focus to I did it. An unfinished week rolls into the next challenge silently on Monday.
 
 ## Both timing settings live in one Timing sheet
 
-The TOM-37 Decisions Log entry for hands-free timing moves the existing pause control and the new repeat gap off the player. In round 1 all five reviewers flagged the controls below the 844 fold. The player now shows one row: a sliders glyph, "Timing", "3 s pause · 2 s repeat" and a chevron. The row is one button named "Timing, 3 seconds to say it back, 2 seconds to repeat".
+The TOM-37 Decisions Log entry for hands-free timing moves the existing pause control and the new repeat gap off the player. It keeps the Previous/Pause/Next dock above the 844 fold. The player now shows one row: a sliders glyph, "Timing", "3 s pause · 2 s repeat" and a chevron. The row is one button named "Timing, 3 seconds to say it back, 2 seconds to repeat".
 
 The row opens `Hands-free · timing sheet`, a clone of the TOM-58 reason sheet and scrim. The helper states the sequence: "Each phrase: Thai, your turn, Thai again, your turn, next." There are two radiogroups on white `--card` groups:
 
@@ -124,8 +124,8 @@ A polish pass after r2 fixed the visual blocker (one card under Start review) an
 
 ## Follow-ups go to the owner, the build and the icon library
 
-- **Owner:** answer the ten questions in Copy gap 34, especially question 6, which the r2 layout change turned into a fallback.
+- **Owner:** answer the ten questions in Copy gap 34, especially question 6, whose answer is a fallback to confirm.
 - **Copy:** audit the Sound Spelling on the three W1 examples and the J4.B1 player, and confirm the new glosses "Less spicy" and "Add a fried egg".
 - **Build, Gate 2:** test background playback of the continuous stream on an installed iPhone. That result decides whether the screen-on note row ships. Verify Wake Lock on iOS 18.4 or later in the installed app.
 - **Build, Media Session:** store each phrase's start position when the stream is built, so Previous and Next can seek without a rebuild.
-- **Pack 4:** its name and key icon are still Copy gaps 12 and 21.
+- **Pack 4:** the row shows the placeholder "Pack 4: Condo & Grab" from the AC; its final name and key icon are still Copy gaps 12 and 21.

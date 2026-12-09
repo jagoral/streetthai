@@ -28,11 +28,11 @@ Each row has a label frame above it. Every dark frame keeps its light source's h
 
 ## Decisions come from three TOM-37 entries
 
-The TOM-37 Decisions Log holds three TOM-63 entries: "dark pass rules", "dark pass, after the round 1 panel" items (a) to (h), and "dark pass, round 2 additions" items (i) to (l). Where a later entry changes an earlier rule, the later one wins.
+The [TOM-37](https://linear.app/tomasz-goral/issue/TOM-37) Decisions Log holds three TOM-63 entries: "dark pass rules", "dark pass, after the round 1 panel" items (a) to (h), and "dark pass, round 2 additions" items (i) to (l). Where a later entry changes an earlier rule, the later one wins.
 
 - **Clone and rebind, never redraw (dark pass rules).** Copy, layout, type and TOM-64 glyphs stay as in light. Surfaces step up for elevation: page `--dark-background`, card, sheet and dialog `--dark-card`, groups and tiles `--dark-secondary`. No shadows, no card borders, cream text that is never pure white.
 - **`--dark-destructive` is #F26B6B in Paper (dark pass rules).** It clears 4.5 on every surface, while `--dark-chart-1` stays #F05252, so the two tokens split.
-- **Allergy warning is the filled red banner (a).** J3.1, J3.2 and the J2.6 variant use a `--dark-destructive` banner with dark body text and glyph, matching light and the ch.07 §3 red banner. The round 1 soft tint sat only 1.20 off the page and was dropped, which supersedes the tint bullet in "dark pass rules".
+- **Allergy warning is the filled red banner (a).** J3.1, J3.2 and the J2.6 variant use a `--dark-destructive` banner with dark body text and glyph, matching light and the ch.07 §3 red banner. A soft tint would sit only 1.20 off the page, so this rule supersedes the tint bullet in "dark pass rules".
 - **Chips follow light parity (b).** Unselected chips have no fill and a 1px `--dark-input` edge. The selected chip is a 12% `--dark-foreground` fill with a check and a medium label, and no edge.
 - **Every dark tab bar puts a 12% pill behind the active icon (c).** Home, Phrases and Settings match `Tab bar · dark`. The cog cutout is `--dark-background` at 0.88 fill opacity, because Paper SVG fills reject a nested color-mix.
 - **The polite toggle's selected segment is a 12% fill with a medium label (d, l).** The unselected label is muted at normal weight, and both segments keep `role=radio` with `aria-checked`.
@@ -70,13 +70,13 @@ The floors are WCAG 4.5:1 for text and 3:1 for non-text and control edges, with 
 - **J2.5 allergy branch:** in light it is the "Have an allergy? Open allergy cards" link row to J3.1, with no screen of its own.
 - **Second screens of multi-screen units** (TOM-48 Goal Pack picker, TOM-49 /prices landing, TOM-50 Sound Guide sheet, TOM-53 2-choice card, other sign-in entries): they rebind 1:1 and are listed on `Dark theme · states`.
 
-## Five owner questions, each with a default already applied
+## Five owner questions, each with a fallback already applied
 
-1. Are token-rebind lines enough for Quick-Copy and the TOM-41 system states, or should they get dark frames? Default: no frames.
-2. Should the full-screen vendor frames (J2.6, J3.2 and the allergy variant) be forced light for bright street light? Default: follow the theme, as J5.5 does.
-3. Should the disabled buy button keep the TOM-60 no-ring rule as a dark-only override of TOM-37? Default: yes.
-4. Are first-screen-only frames enough for TOM-48, TOM-49, TOM-50, TOM-53 and TOM-42? Default: yes.
-5. Should the installed app's iOS status bar style follow the OS or the in-app toggle (TOM-60 owner question 3)? Default: follow the OS.
+1. Are token-rebind lines enough for Quick-Copy and the TOM-41 system states, or should they get dark frames? Fallback: no frames.
+2. Should the full-screen vendor frames (J2.6, J3.2 and the allergy variant) be forced light for bright street light? Fallback: follow the theme, as J5.5 does.
+3. Should the disabled buy button keep the TOM-60 no-ring rule as a dark-only override of TOM-37? Fallback: yes.
+4. Are first-screen-only frames enough for TOM-48, TOM-49, TOM-50, TOM-53 and TOM-42? Fallback: yes.
+5. Should the installed app's iOS status bar style follow the OS or the in-app toggle (TOM-60 owner question 3)? Fallback: follow the OS.
 
 ## Two panel rounds reached 8.90, and a polish pass closed the last blockers
 
@@ -96,7 +96,7 @@ A polish pass after r2 closed the a11y toggle and open-sheet blockers and the ad
   - [TOM-43](TOM-43.md): paywall plans without radios, with soft selection and the bare check, keeping `role=radio`.
   - J2 owner: the J2.4 bare check, the J2.2 allergy row fill, and the selected chip and polite segment fill.
   - J4 owner: the J4.3 rate buttons as fills.
-- **Destructive code ripple:** move `--dark-destructive` to #F26B6B in [ch.06](../product-vision/06-thai-phonetics-and-tone-system.md) and `packages/ui` `design-tokens.ts`, with a `.dark` token test, alongside the TOM-60 `--dark-tone-mid-border` #75849A ripple.
+- **Destructive code ripple:** move `--dark-destructive` to #F26B6B in `packages/ui/lib/design-tokens.ts` and update the existing `.dark` assertion in `design-tokens.test.ts`, alongside the TOM-60 `--dark-tone-mid-border` #75849A ripple.
 - **Quick-Copy and TOM-41 system states:** dark by token rebind, no frames, pending owner question 1.
 - **Light J5.1 "How to read this":** its hit area is 28pt in light; give it the 44pt hit area TOM-60 used in dark (J5 owner).
 - **"Save to Photos" vs "Save card":** J2.5 and J2.B say "Save to Photos" where TOM-50 says "Save card". J1.1 and the TOM-50 dish page also differ in structure; the J1 and J2 owners should re-clone from TOM-50.
