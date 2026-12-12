@@ -200,7 +200,7 @@
     "id": "SS-13",
     "category": "street-survival",
     "rawThai": "ครูคะ วันนี้เหนื่อยมาก ขอพักแป๊บหนึ่งได้ไหมคะ",
-    "soundSpelling": "kruu ká wan níi nʉ̀ai mâak kɔ̌ɔ pák bpɛ́p nʉ̀ng dâai mái ká",
+    "soundSpelling": "kruu ká wan níi nʉ̀ai mâak kɔ̌ɔ pák bpɛ́p nʉng dâai mái ká",
     "tones": [
       "mid",
       "high",
@@ -211,13 +211,13 @@
       "rising",
       "high",
       "high",
-      "low",
+      "mid",
       "falling",
       "high",
       "high"
     ],
     "gloss": "Kru, I'm exhausted today—can I take a quick breather?",
-    "notes": "kruu ká attention rule (Ch 06), nʉ̀ai (ʉai triphthong), bpɛ́p; colloquial แป๊บหนึ่ง -> bpɛ́p nʉng (mid); spoken Bangkok mái (citation mǎi)."
+    "notes": "kruu ká attention rule (Ch 06), nʉ̀ai (ʉai triphthong), bpɛ́p; unstressed spoken Bangkok แป๊บหนึ่ง -> bpɛ́p nʉng (mid, citation nʉ̀ng); spoken Bangkok mái (citation mǎi)."
   },
   {
     "id": "SS-14",
@@ -553,7 +553,7 @@
     "id": "LC-14",
     "category": "line-chat",
     "rawThai": "ขอโทษคับ ติดประชุมอยุ่ แปปนึงเดี๋ยวโทรกลับ",
-    "soundSpelling": "kɔ̌ɔ-tôot kráp dtìt bprà-chum yùu bpɛ́p nʉ̀ng dǐao too glàp",
+    "soundSpelling": "kɔ̌ɔ-tôot kráp dtìt bprà-chum yùu bpɛ́p nʉng dǐao too glàp",
     "tones": [
       "rising",
       "falling",
@@ -563,13 +563,13 @@
       "mid",
       "low",
       "high",
-      "low",
+      "mid",
       "rising",
       "mid",
       "low"
     ],
     "gloss": "Sorry, I'm in a meeting—give me a sec, I'll call you back.",
-    "notes": "Multi-typo chat (คับ, อยุ่, แปป -> แป๊บ, นึง -> หนึ่ง); colloquial นึง spoken mid nʉng."
+    "notes": "Multi-typo chat (คับ, อยุ่, แปป -> แป๊บ, นึง -> หนึ่ง); unstressed spoken Bangkok นึง -> nʉng (mid, citation nʉ̀ng)."
   },
   {
     "id": "LC-15",
@@ -717,7 +717,7 @@
     "id": "NS-09",
     "category": "numbers-stress",
     "rawThai": "วันเสาร์นี้ซ้อมมวย 08.00 น. หรือ 14.00 น. คะ",
-    "soundSpelling": "wan sǎo níi sɔ́ɔm muai bpɛ̀ɛt moong cháao rʉ̌ʉ bàai sɔ̌ɔng ká",
+    "soundSpelling": "wan sǎo níi sɔ́ɔm muai bpɛ̀ɛt moong cháao rʉ̌ʉ bàai sɔ̌ɔng moong ká",
     "tones": [
       "mid",
       "rising",
@@ -730,10 +730,11 @@
       "rising",
       "low",
       "rising",
+      "mid",
       "high"
     ],
     "gloss": "Is Muay Thai training this Saturday at 8:00 AM or 2:00 PM?",
-    "notes": "Day of week (wan sǎo); Step-3 daytime/morning clock (08.00 น. -> bpɛ̀ɛt moong cháao, 14.00 น. -> bàai sɔ̌ɔng); read-long cháao; muai."
+    "notes": "Day of week (wan sǎo); Step-3 daytime/morning clock (08.00 น. -> bpɛ̀ɛt moong cháao, 14.00 น. -> bàai sɔ̌ɔng moong; colloquial also drops moong -> bàai sɔ̌ɔng); read-long cháao; muai."
   },
   {
     "id": "NS-10",
@@ -818,7 +819,7 @@
     "id": "NS-14",
     "category": "numbers-stress",
     "rawThai": "ค่อยๆ เดินลงเรือน้า ระวังนํา้กระเด็น",
-    "soundSpelling": "kɔ̂i kɔ̂i dəən long rʉa náa rá-wang náam grà-den",
+    "soundSpelling": "kɔ̂i kɔ̂i dəən long rʉa ná rá-wang náam grà-den",
     "tones": [
       "falling",
       "falling",
@@ -833,7 +834,7 @@
       "mid"
     ],
     "gloss": "Step onto the boat carefully, watch out for splashing water!",
-    "notes": "Step-0 decomposed ํ+า (U+0E4D U+0E32 -> ำ) in นํา้; ๆ (ค่อยๆ); Ch 06 rʉa (ʉa); standalone náam."
+    "notes": "Step-0 decomposed ํ+า (U+0E4D U+0E32 -> ำ) in นํา้; ๆ (ค่อยๆ); warm particle น้า -> ná (matching LC-07/LC-08 Step-1 normalization); Ch 06 rʉa (ʉa); standalone náam."
   },
   {
     "id": "NS-15",
