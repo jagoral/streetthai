@@ -107,4 +107,4 @@ Skill overrides (`.agents/skills/`):
 - `break-ui` - include long Thai strings (imported from `src/content/fixtures/` `[backlog: src/content/fixtures/]` into a `*.test.tsx` browser test, never a route or toggle), stacked tone marks/diacritics, empty states, and 360px viewports.
 - `code-review` - fixed point `main` (or the stacked base branch), spec = the Linear issue in `StreetThai`, then its governing chapter (00-05 from the generated `.product-docs/` mirror, 06-09 from `internal-docs/product-vision/`); run on the branch diff before handoff.
 
-User-run commands (`disable-model-invocation: true`; suggest to the owner when relevant): `/add-rule`, `/no-comments`, `/grill-with-docs`, `/retro`, `/improve-codebase-architecture`, `/pick-ui-library`, `/to-linear-task`, `/to-subtasks`, `/take-subtasks-to-pr`.
+User-run commands (`disable-model-invocation: true`; suggest to the owner when relevant): `/add-rule`, `/no-comments`, `/grill-with-docs`, `/retro`, `/improve-codebase-architecture`, `/pick-ui-library`, `/refine-streamlines`, `/to-linear-task`, `/to-subtasks`, `/take-subtasks-to-pr`.
