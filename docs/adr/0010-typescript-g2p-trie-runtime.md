@@ -1,0 +1,62 @@
+# Ship the 100% TypeScript G2P Trie runtime instead of a Python Fly.io service
+
+StreetThai adopts the primary 100% TypeScript runtime for **Capture Input** phonetic decoding: an offline Python script compiles a 20,000-word static Trie JSON (~170 KB gzipped, ~135 KB brotli) from `tltk` 1.11 and commercial-safe Thai headwords, and the Bun server runs Step-0 Unicode normalization, Step-3 numeral verbalization, `Intl.Segmenter('th')`, and longest-match Trie lookup in under 1 ms per phrase. A non-merged spike against the 50-phrase golden-corpus seed ([g2p-golden-corpus.json](../../src/content/fixtures/g2p-golden-corpus.json), 532 syllables) reached 99.25% syllable tone accuracy, 97.93% exact **Sound Spelling** accuracy, and 0.43% OOV with 37 curated expat/loanword overrides layered over the compiled Trie, clearing the pragmatic Go bar and eliminating the Python/Fly.io EU fallback service (`-$15/mo`, one fewer sub-processor, single TypeScript monorepo on Railway per [ADR-0007](./0007-railway-neon-platform.md)).
+
+```mermaid
+flowchart LR
+  subgraph Build["Offline Build (scripts/g2p/, Python)"]
+    W["CC0 words_th.txt + freq rank (top 20k)"] --> T["TLTK 1.11 g2p (BSD-3-Clause)"]
+    T --> M["Slot-classified phoneme-to-Sound-Spelling compiler"]
+    O["Curated expat core & loanwords"] --> J["Static Trie JSON (~170 KB gz)"]
+    M --> J
+  end
+  subgraph Runtime["Production Runtime (apps/web + Elysia, 100% TS)"]
+    I["Capture Input"] --> S0["Step 0: Unicode norm + repeat clamp"]
+    S0 --> S1["Step 1: LLM chat norm (or Intl.Segmenter fallback)"]
+    S1 --> S3["Step 3: 3-mode numeral verbalizer"]
+    S3 --> L["Longest-match Trie lookup (< 1 ms)"]
+    L --> B["Inferred Thai on Beta Tone Card (OOV -> Check tone chip)"]
+  end
+  J -.->|"bundled static asset"| L
+```
+
+## The 50-phrase spike clears the pragmatic Go bar across both hybrid and offline modes
+
+Benchmarking the disposable TypeScript prototype on Bun 1.4.5 against all 50 golden-corpus phrases (20 everyday street-survival, 15 messy LINE chat, 15 numbers/clock/Unicode stress cases) confirmed that a 20,000-word TLTK-compiled Trie handles everyday Thai with sub-millisecond latency and minimal OOV. Unlisted tokens render a `Check tone` chip on **Beta Tone Cards** ([chapter 09](../../internal-docs/product-vision/09-nlp-pipeline-and-qa-eval.md)), so pragmatic evaluation prioritizes spoken **Sound Spelling** and tone accuracy over zero-OOV perfectionism.
+
+| Spike configuration (20,000-word Trie, 532 syllables) | Token OOV | Syllable tone exact | Syllable Sound Spelling exact | Phrase tone exact | Latency p50 / p99 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Raw TLTK 20k, offline `Intl.Segmenter` fallback (no overrides) | 3.38% (16/474) | 94.55% (503/532) | 88.91% (473/532) | 62.0% (31/50) | 0.060 ms / 3.223 ms |
+| Raw TLTK 20k, hybrid Step-1 chat norm (no overrides) | 1.49% (7/470) | 96.43% (513/532) | 93.05% (495/532) | 72.0% (36/50) | 0.045 ms / 1.547 ms |
+| TLTK 20k + 37 expat/loanword overrides, offline fallback | 2.13% (10/469) | 97.56% (519/532) | 93.80% (499/532) | 84.0% (42/50) | 0.021 ms / 0.111 ms |
+| TLTK 20k + 37 expat/loanword overrides, hybrid Step-1 chat norm | 0.43% (2/465) | 99.25% (528/532) | 97.93% (521/532) | 96.0% (48/50) | 0.041 ms / 0.998 ms |
+
+Cold-loading `trie-20k.json` took 10.8 ms once at process startup. Compiling 15k, 20k, and 25k headwords across 8 forked Python workers took 106.1 s, 143.3 s, and 186.5 s respectively, producing Trie artifacts of 124.4 KB, 169.7 KB, and 214.2 KB gzipped (well below chapter 09's 1–2 MB estimate). Single-threaded `tltk.nlp.g2p` averaged 27–43 ms per word, which would add 150–400 ms of Python CPU latency per phrase on a live Fly.io service.
+
+## Four concrete failure modes shape the production `packages/nlp` and `scripts/g2p` implementation
+
+Every mismatch in the 50-phrase benchmark fell into one of four mechanical categories rather than architectural limits of a static Trie:
+
+1. **`Intl.Segmenter('th')` glues `ๆ` onto the preceding word.** Splitting a trailing `ๆ` before Trie lookup eliminated 5 OOVs (`ช้าๆ`, `เบาๆ`, `สุดๆ`, `เร็วๆ`, `ค่อยๆ`) immediately.
+2. **`Intl.Segmenter('th')` mis-splits unfamiliar slang and loanwords across syllable boundaries.** Both remaining OOVs in the hybrid run (`จริงไหมอ่ะ` -> `ไห` + `มอ่ะ` in `LC-09`; `แบตจะหมด` -> `แบ` + `ตจะ` in `LC-12`) came from ICU's Thai dictionary lacking `อ่ะ` and `แบต`. Production Step-1 LLM tokenization avoids ICU splits on normal requests, and the offline fallback should run longest-match Trie segmentation over Thai runs before falling back to `Intl.Segmenter`.
+3. **TLTK and StreetThai's Paiboon-derived Sound Spelling differ on four predictable vowel-length and spoken-tone conventions.** Two build-time rules (`-่อย` -> short `ɔi`; compound-initial `น้ำ-` -> `nám-` while standalone `น้ำ` stays `náam`) resolved most spelling gaps, leaving only three systematic length conventions (`ต้อง` `dtɔ̂ɔng` vs. `dtɔ̂ng`, `ห้อง` `hɔ̂ɔng` vs. `hɔ̂ng`, `เปล่า` `bplào` vs. `bplàao`, all 100% tone-accurate) plus spoken Bangkok tones (`เขา` `káo`, `ไหม` `mái` per [chapter 06](../../internal-docs/product-vision/06-thai-phonetics-and-tone-system.md)) for the curated 500-lemma expat override table.
+4. **Loanword codas and one empty TLTK entry need compiler fallbacks.** Out of 20,000 headwords, 43 failed strict Thai syllable parsing: 42 were English loanwords ending in `-l` or `-s` codas (which map cleanly to `-n` and `-t` in Thai phonology) and 1 was `อ่ะ` (returned empty by `tltk`, covered by the expat override table).
+
+## Build-time corpora and `tltk` 1.11 pass the commercial license audit
+
+All build-time inputs are safe for commercial use, and no third-party Python package or raw corpus ships at runtime:
+
+- **`tltk` 1.11 (Chulalongkorn University, Dept. of Linguistics):** Licensed under **BSD-3-Clause** since v1.2.2 (verified in package `METADATA` and `LICENSE.txt`; retain the copyright notice in `scripts/g2p/`). Its `g2p` path loads Chulalongkorn's own `sylrule.lts`, `thaisyl.dict`, `sylseg.3g`, `thdict`, and `PhSTrigram.sts` and does not read the bundled `BEST.dict`.
+- **PyThaiNLP 5.4.1 `words_th.txt` (62,106 Thai headwords):** Released under **CC0-1.0** (verified in `pythainlp/corpus/corpus_license.md`), permitting unrestricted commercial use without attribution.
+- **PyThaiNLP 5.4.1 `tnc_freq.txt` (106,122 word-frequency pairs):** Released under **CC0-1.0** in `pythainlp/corpus/corpus_license.md` and used only as a build-time frequency rank filter over `words_th.txt`; raw Thai National Corpus texts are never read or redistributed. If an even stricter provenance posture is desired later, `ttc_freq.txt` (CC0-1.0) or `icubrk_th.txt` (Unicode License Agreement 2016) can replace it without changing the compiler architecture.
+- **Curated expat core and loanword overrides:** Authored first-party by StreetThai.
+
+## Considered options
+
+- **Python FastAPI (`TLTK` + `PyThaiNLP 5.4.x`) on Fly.io EU:** Rejected. Beyond adding `$15/mo`, an extra GDPR sub-processor, and cross-service latency, the spike exposed severe Python packaging fragility in `tltk` 1.11: it pins `scikit-learn~=1.2.0` (which fails to build on Python 3.13), omits `pandas` from `Requires-Dist`, eagerly imports `gensim` on `import tltk`, and takes 27–43 ms per word single-threaded. Isolating `tltk` to an offline build script avoids shipping that dependency graph to production.
+
+## Consequences
+
+- **20,000-word Trie + curated override layer is the v1.0 baseline:** `scripts/g2p/` compiles the 20,000-word Trie from CC0 headwords, applies the slot-classified phoneme-to-Sound-Spelling rules, and merges the curated 500-lemma expat core and 400-word loanword table so `packages/nlp` loads one static JSON artifact at startup on the Bun server ([ADR-0001](./0001-frontend-framework.md), [ADR-0005](./0005-elysia-api-layer.md)).
+- **Golden corpus anchors `verify:g2p`:** [g2p-golden-corpus.json](../../src/content/fixtures/g2p-golden-corpus.json) is committed now as the regression fixture; `verify:g2p` CI wiring lands alongside `packages/nlp` in the F3 implementation phase.
+- **Zero spike code merged:** All prototype scripts and compiled JSON files from this evaluation stayed in disposable scratch storage outside the repository.
