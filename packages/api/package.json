@@ -1,0 +1,28 @@
+{
+  "name": "@streetthai/api",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "scripts": {
+    "typecheck": "bun check",
+    "lint": "oxlint --deny-warnings",
+    "fmt": "bun fmt",
+    "fmt:check": "bun fmt --check"
+  },
+  "dependencies": {
+    "@streetthai/logging": "workspace:*",
+    "elysia": "catalog:",
+    "exact-mirror": "catalog:",
+    "openapi-types": "catalog:",
+    "typebox": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@streetthai/config": "workspace:*",
+    "oxlint": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
