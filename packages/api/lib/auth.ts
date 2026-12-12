@@ -3,6 +3,7 @@ import { betterAuth, type BetterAuthOptions } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { memoryAdapter } from "better-auth/adapters/memory";
 import { bearer, emailOTP } from "better-auth/plugins";
+import { status } from "elysia";
 import * as authSchema from "../auth-schema.ts";
 import { ApiError, type ApiErrorCode } from "./errors.ts";
 import { parseAuthRefusal } from "./parse/auth-refusal.ts";
@@ -67,7 +68,8 @@ export function memoryAuthDatabase(): AuthDatabase {
 
 /**
  * Better Auth with bearer sessions and 6-digit email codes, served under `/api/v1/auth`.
- * `handle` answers an auth request, throwing every Better Auth refusal as an `ApiError`;
+ * `handle` answers an auth request, answering every Better Auth refusal in the error shape while
+ * its wide event keeps only the status and codes, never Better Auth's message, which can echo input;
  * `learnerFor` reads the learner behind an `Authorization: Bearer` header, or `null`.
  */
 export function createAuth(adapters: AuthAdapters & { generateId: () => string }) {
@@ -103,10 +105,12 @@ export function createAuth(adapters: AuthAdapters & { generateId: () => string }
       if (response.status >= 500) {
         throw new ApiError("internal", "Something went wrong on our side. Try again later.");
       }
-      throw new ApiError(
+      const refused = new ApiError(
         refusalCodes.get(response.status) ?? "bad-request",
         refusal.message ?? "The sign-in request was refused.",
       );
+      wideEvent.set({ error: true, errorCode: refused.code });
+      return status(refused.status, refused.toBody());
     },
 
     async learnerFor(headers: Headers): Promise<Learner | null> {

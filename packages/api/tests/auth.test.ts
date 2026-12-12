@@ -101,21 +101,41 @@ describe("email code sign-in", () => {
     expect(body.error.issues).toEqual([]);
   });
 
-  test("a wrong code emits one wide event with Better Auth's error code and no email", async () => {
+  test("a wrong code emits one wide event with Better Auth's error code and no message or email", async () => {
     const { logger, events } = recordingLogger();
     const { app } = signInApi({ logger });
 
-    await app.handle(
+    const response = await app.handle(
       postJson("/auth/sign-in/email-otp", { email: "ann@example.com", otp: "000000" }),
     );
 
     expect(events()).toHaveLength(1);
-    expect(events()[0]).toMatchObject({
+    expect(events()[0]).toEqual({
+      op: "api.request",
+      startedAt: "2026-12-12T09:30:00.000Z",
+      method: "POST",
       path: "/api/v1/auth/sign-in/email-otp",
+      route: "/api/v1/auth/*",
+      status: response.status,
       error: true,
-      authErrorCode: expect.any(String),
+      errorCode: "bad-request",
+      authStatus: response.status,
+      authErrorCode: "INVALID_OTP",
+      durationMs: 0,
     });
     expect(JSON.stringify(events())).not.toContain("ann@example.com");
+  });
+
+  test("a refused email keeps Better Auth's message on the wire and off the wide event", async () => {
+    const { logger, events } = recordingLogger();
+    const { app } = signInApi({ logger });
+
+    const response = await requestCode(app, "ann@@example.com");
+
+    expect(apiErrorBodySchema.parse(await response.json()).error.message).toBe("Invalid email");
+    expect(events()[0]).toMatchObject({ error: true, authErrorCode: "INVALID_EMAIL" });
+    expect(events()[0]).not.toHaveProperty("errorMessage");
+    expect(JSON.stringify(events())).not.toContain("ann@@example.com");
   });
 });
 

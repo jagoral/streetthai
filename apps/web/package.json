@@ -31,7 +31,8 @@
     "react-dom": "catalog:",
     "rxdb": "catalog:",
     "tailwind-merge": "catalog:",
-    "workbox-window": "catalog:"
+    "workbox-window": "catalog:",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@fontsource/geist": "catalog:",
