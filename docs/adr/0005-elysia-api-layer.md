@@ -36,7 +36,7 @@ flowchart LR
 
 `packages/api` exports `createApi(adapters)` and `type App = ReturnType<typeof createApi>`. `ApiAdapters` holds every side effect as `{ now, generateId, logger, auth: { database, emailSender, emailFrom, secret, baseURL } }`: the clock, the ID generator, the wide event logger, and what Better Auth needs to store sessions and send sign-in codes ([ADR-0008](0008-better-auth-and-rxdb-sync.md)). The AI SDK `LanguageModel` and the sync stores join it when their routes land. The composition root in `apps/web/src/server/api.ts` passes production adapters, and tests pass fakes through a `createTestApi(overrides)` helper, which keeps handler tests inside the zero-mocking and no-ambient-nondeterminism rules in `AGENTS.md`.
 
-Pin `elysia`, `@elysia/eden` and `@elysia/openapi` exactly through `workspaces.catalog` in `package.json` (spike: `2.0.0-rc.7`, `2.0.0-rc.1`, `2.0.0-rc.1`), along with the peer dependencies Elysia 2 needs even with Zod only: `typebox`, `exact-mirror` and `openapi-types`.
+Pin `elysia`, `@elysia/eden` and `@elysia/openapi` exactly through `workspaces.catalog` in `package.json` (`2.0.0-rc.9`, `2.0.0-rc.1`, `2.0.0-rc.1`; the spike ran Elysia `2.0.0-rc.7`), along with the peer dependencies Elysia 2 needs even with Zod only: `typebox`, `exact-mirror` and `openapi-types`.
 
 ## Auth is a bearer session that Better Auth checks directly
 
@@ -74,7 +74,7 @@ Because the app lives in `packages/api` and takes its adapters as parameters, th
 
 ## Consequences
 
-- **Release candidate:** Elysia 2 is `2.0.0-rc.7` and Eden and OpenAPI are `2.0.0-rc.1`. The RC already changed APIs without notice (the hook order and `.error`), so upgrade one pinned version at a time and rerun the handler and Eden type tests.
+- **Release candidate:** Elysia 2 is `2.0.0-rc.9` and Eden and OpenAPI are `2.0.0-rc.1`. The RC already changed APIs without notice (the hook order and `.error`), so upgrade one pinned version at a time and rerun the handler and Eden type tests.
 - **Eden rc.1 `transfer-encoding` check:** Eden reads a `text/*` body as a stream only on `transfer-encoding: chunked`, which breaks plain streams on NitroUI. SSE avoids it; report it upstream.
 - **Bundle weight:** the spike server output was 2.9 MB, including elysia 743 kB, typebox 297 kB and zod 205 kB.
 - **Follow-ups:**
