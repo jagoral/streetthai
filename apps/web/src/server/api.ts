@@ -1,0 +1,91 @@
+import { createApi, drizzleAuthDatabase, type EmailSender } from "@streetthai/api";
+import { parseEnv, type EnvSource } from "@streetthai/env";
+import { createWideEventLogger } from "@streetthai/logging";
+import { drizzle } from "drizzle-orm/bun-sql";
+
+/**
+ * Side effects the production API reaches outside the process: `fetch` for Resend, `write` for
+ * one wide event JSON line.
+ */
+export type ServerIo = {
+  fetch: (input: string, init: RequestInit) => Promise<Response>;
+  write: (line: string) => void;
+};
+
+/**
+ * Serves one `/api/v1/*` request through the production API, built on the first request so a
+ * build or prerender never needs the runtime secrets. Served by `routes/api/$.ts`.
+ */
+export function handleApiRequest(request: Request): Promise<Response> | Response {
+  api ??= createProductionApi(process.env, {
+    fetch: (input, init) => fetch(input, init),
+    write: (line) => process.stdout.write(`${line}\n`),
+  });
+  return api.fetch(request);
+}
+
+/**
+ * The composition root: validates the environment with `@streetthai/env`, then wires Neon
+ * Postgres (Bun `SQL` + Drizzle), Better Auth, the Resend EU email sender, the wall clock and
+ * random UUIDs into `createApi`. Throws an `EnvError` naming every missing key.
+ */
+export function createProductionApi(source: EnvSource, io: ServerIo) {
+  const env = parseEnv(source);
+  return createApi({
+    now,
+    generateId: () => crypto.randomUUID(),
+    logger: createWideEventLogger({ now, write: io.write }),
+    auth: {
+      database: drizzleAuthDatabase(
+        drizzle({ connection: { url: env.DATABASE_URL, max: databasePoolSize } }),
+      ),
+      emailSender: createResendEmailSender({ apiKey: env.RESEND_API_KEY, fetch: io.fetch }),
+      emailFrom: env.EMAIL_FROM,
+      secret: env.BETTER_AUTH_SECRET,
+      baseURL: env.BETTER_AUTH_URL,
+    },
+  });
+}
+
+/**
+ * Sends email through the Resend HTTP API. The sending domain is registered in Resend's EU
+ * region, so mail is processed and sent from the EU. A refusal throws an `EmailNotSentError`
+ * carrying only the HTTP status, never the recipient or Resend's response body.
+ */
+export function createResendEmailSender({
+  apiKey,
+  fetch: send,
+}: {
+  apiKey: string;
+  fetch: ServerIo["fetch"];
+}): EmailSender {
+  return {
+    async send({ from, to, subject, text }) {
+      const response = await send(resendEmailsUrl, {
+        method: "POST",
+        headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
+        body: JSON.stringify({ from, to: [to], subject, text }),
+      });
+      if (!response.ok) throw new EmailNotSentError(response.status);
+    },
+  };
+}
+
+/**
+ * Resend refused an email.
+ */
+export class EmailNotSentError extends Error {
+  readonly status: number;
+
+  constructor(status: number) {
+    super(`Resend refused the email with HTTP ${status}`);
+    this.name = "EmailNotSentError";
+    this.status = status;
+  }
+}
+
+const now = () => new Date();
+const resendEmailsUrl = "https://api.resend.com/emails";
+const databasePoolSize = 5;
+
+let api: ReturnType<typeof createProductionApi> | undefined;

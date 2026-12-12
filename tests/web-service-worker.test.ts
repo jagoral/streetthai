@@ -42,6 +42,14 @@ test("the built service worker precaches the self-hosted Geist, Noto Sans and No
   assert.doesNotMatch(css, /fonts\.(googleapis|gstatic)\.com/, "fonts never load from a CDN");
 });
 
+test("the built service worker precaches no /api URL", () => {
+  assert.deepEqual(
+    precacheUrls().filter((url) => /^\/?api(\/|$)/.test(url)),
+    [],
+    "API responses are never precached",
+  );
+});
+
 function precacheUrls(): string[] {
   return [...readServiceWorker().matchAll(/url:\s*[`"']([^`"']+)[`"']/g)].map(
     (match) => match[1] ?? "",

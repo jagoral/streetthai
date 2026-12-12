@@ -27,6 +27,7 @@
       "class-variance-authority": "0.7.1",
       "clsx": "2.1.1",
       "dexie": "4.4.7",
+      "drizzle-kit": "0.31.11",
       "drizzle-orm": "0.45.4",
       "elysia": "2.0.0-rc.7",
       "exact-mirror": "1.2.8",
@@ -57,6 +58,7 @@
   "scripts": {
     "check": "turbo run typecheck lint fmt:check test:bun test:node test:browser",
     "build": "turbo run build",
+    "start": "bun apps/web/scripts/start.ts",
     "fmt": "turbo run fmt && bun fmt --no-script . '!apps/**' '!packages/**' '!tests/**'",
     "typecheck": "bun check --no-script",
     "lint": "oxlint --deny-warnings --disable-nested-config",

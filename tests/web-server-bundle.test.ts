@@ -10,6 +10,7 @@ const databaseMarkers = {
   rxdb: /rxdb\.info|createRxDatabase/,
   dexie: /DatabaseClosedError/,
 };
+const apiMarker = /ELYSIA_[A-Z_]+/;
 
 test("the apps/web production server output carries no RxDB or Dexie code", () => {
   const server = readBundle("server/**/*.mjs");
@@ -19,6 +20,15 @@ test("the apps/web production server output carries no RxDB or Dexie code", () =
     assert.match(client, marker, `the client bundle should load ${library}`);
     assert.doesNotMatch(server, marker, `the server bundle must not contain ${library}`);
   }
+});
+
+test("Elysia lands only in the apps/web server output, never in the public client files", () => {
+  assert.match(readBundle("server/**/*.mjs"), apiMarker, "the server bundle should serve the API");
+  assert.doesNotMatch(
+    readBundle("public/**/*.js"),
+    apiMarker,
+    "the client bundle must not carry the API",
+  );
 });
 
 function readBundle(pattern: string): string {
