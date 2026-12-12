@@ -1,4 +1,4 @@
-import { createApi, drizzleAuthDatabase, type EmailSender } from "@streetthai/api";
+import { createApi, drizzleAuthDatabase, toApiError, type EmailSender } from "@streetthai/api";
 import { parseEnv, type EnvSource } from "@streetthai/env";
 import { createWideEventLogger } from "@streetthai/logging";
 import { drizzle } from "drizzle-orm/bun-sql";
@@ -13,15 +13,34 @@ export type ServerIo = {
 };
 
 /**
- * Serves one `/api/v1/*` request through the production API, built on the first request so a
- * build or prerender never needs the runtime secrets. Served by `routes/api/$.ts`.
+ * Serves one `/api/v1/*` request through the production API, built from `process.env` on the
+ * first request so a build or prerender never needs the runtime secrets. Served by
+ * `routes/api/$.ts`.
  */
-export function handleApiRequest(request: Request): Promise<Response> | Response {
-  api ??= createProductionApi(process.env, {
-    fetch: (input, init) => fetch(input, init),
-    write: (line) => process.stdout.write(`${line}\n`),
-  });
-  return api.fetch(request);
+export const handleApiRequest = createApiRequestHandler(process.env, {
+  fetch: (input, init) => fetch(input, init),
+  write: (line) => process.stdout.write(`${line}\n`),
+});
+
+/**
+ * Returns a request handler that builds the production API from `source` on its first request.
+ * When the build throws (an `EnvError` for a bad environment), that request answers the masked
+ * 500 `internal` error body and writes one `api.request` wide event with `exitReason:
+ * "api_build_failed"` and the error as its cause; the failed build is not kept, so the next
+ * request builds again.
+ */
+export function createApiRequestHandler(source: EnvSource, io: ServerIo) {
+  let api: ReturnType<typeof createProductionApi> | undefined;
+  return (request: Request): Promise<Response> | Response => {
+    if (api === undefined) {
+      try {
+        api = createProductionApi(source, io);
+      } catch (error) {
+        return answerBuildFailure(request, error, io.write);
+      }
+    }
+    return api.fetch(request);
+  };
 }
 
 /**
@@ -84,8 +103,23 @@ export class EmailNotSentError extends Error {
   }
 }
 
+function answerBuildFailure(request: Request, error: unknown, write: ServerIo["write"]): Response {
+  const evt = createWideEventLogger({ now, write }).startEvent("api.request");
+  try {
+    const apiError = toApiError(error);
+    evt.set({
+      method: request.method,
+      path: new URL(request.url).pathname,
+      exitReason: "api_build_failed",
+      status: apiError.status,
+    });
+    evt.setError(apiError);
+    return Response.json(apiError.toBody(), { status: apiError.status });
+  } finally {
+    evt.emit();
+  }
+}
+
 const now = () => new Date();
 const resendEmailsUrl = "https://api.resend.com/emails";
 const databasePoolSize = 5;
-
-let api: ReturnType<typeof createProductionApi> | undefined;

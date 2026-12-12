@@ -15,6 +15,7 @@ export {
   apiErrorCodes,
   apiErrorStatus,
   apiIssueSchema,
+  toApiError,
   type ApiErrorBody,
   type ApiErrorCode,
   type ApiIssue,

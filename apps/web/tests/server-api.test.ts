@@ -1,6 +1,7 @@
 import { EnvError, type EnvSource } from "@streetthai/env";
 import { expect, test } from "vitest";
 import {
+  createApiRequestHandler,
   createProductionApi,
   createResendEmailSender,
   EmailNotSentError,
@@ -22,6 +23,8 @@ const validEnv: EnvSource = {
   PADDLE_PRICE_ANNUAL: "pri_3",
   AUDIO_PUBLIC_BASE_URL: "https://audio.streetthai.test",
 };
+
+const envValues = Object.values(validEnv).filter((value) => value !== undefined);
 
 const recordingFetch = (status: number) => {
   const calls: { input: string; init: RequestInit }[] = [];
@@ -81,6 +84,47 @@ test("the production API serves /api/v1/health and writes one api.request wide e
     expect.objectContaining({ op: "api.request", path: "/api/v1/health", status: 200 }),
   ]);
   expect(calls).toEqual([]);
+});
+
+test("a bad environment answers the first request with the masked internal error and retries the build", async () => {
+  const lines: string[] = [];
+  const { RESEND_API_KEY: _resendApiKey, ...withoutResend } = validEnv;
+  const source: Record<string, string | undefined> = { ...withoutResend };
+  const handle = createApiRequestHandler(source, {
+    fetch: recordingFetch(200).fetch,
+    write: (line) => lines.push(line),
+  });
+
+  const refused = await handle(new Request("http://localhost:3000/api/v1/health"));
+
+  expect(refused.status).toBe(500);
+  const refusedText = await refused.text();
+  expect(JSON.parse(refusedText)).toEqual({
+    error: { code: "internal", message: expect.any(String), issues: [] },
+  });
+  for (const leak of ["RESEND_API_KEY", "EnvError", "environment", ".ts:", ...envValues]) {
+    expect(refusedText).not.toContain(leak);
+  }
+  expect(lines.map((line) => JSON.parse(line))).toEqual([
+    expect.objectContaining({
+      op: "api.request",
+      method: "GET",
+      path: "/api/v1/health",
+      status: 500,
+      exitReason: "api_build_failed",
+      error: true,
+      errorCode: "internal",
+      causeName: "EnvError",
+      causeMessage: expect.stringContaining("RESEND_API_KEY"),
+    }),
+  ]);
+  for (const value of envValues) expect(lines.join("\n")).not.toContain(value);
+
+  source["RESEND_API_KEY"] = "re_test_key";
+  const served = await handle(new Request("http://localhost:3000/api/v1/health"));
+
+  expect(served.status).toBe(200);
+  expect(lines).toHaveLength(2);
 });
 
 test("the production API refuses to build without a valid environment", () => {
