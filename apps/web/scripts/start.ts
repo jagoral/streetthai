@@ -25,13 +25,17 @@ try {
       JSON.parse(readFileSync(join(migrationsFolder, "meta", "_journal.json"), "utf8")),
     ),
   });
-  const db = drizzle({ connection: { url: env.DATABASE_URL, max: 1, idleTimeout: 1 } });
-  await migrate(db, { migrationsFolder });
-  const [applied] = await db.execute<{ count: number }>(
-    sql`select count(*)::int as count from drizzle.__drizzle_migrations`,
-  );
-  evt.set({ appliedMigrationCount: applied?.count ?? 0 });
-  databaseReady = true;
+  const db = drizzle({ connection: { url: env.DATABASE_URL, max: 1 } });
+  try {
+    await migrate(db, { migrationsFolder });
+    const [applied] = await db.execute<{ count: number }>(
+      sql`select count(*)::int as count from drizzle.__drizzle_migrations`,
+    );
+    evt.set({ appliedMigrationCount: applied?.count ?? 0 });
+    databaseReady = true;
+  } finally {
+    await db.$client.close().catch(() => evt.set({ migrationConnectionCloseError: true }));
+  }
 } catch (error) {
   evt.setError(error);
 } finally {
