@@ -31,16 +31,16 @@ flowchart LR
   PWA["apps/web PWA"] -->|"same-origin /api/v1"| R["apps/web src/routes/api/$.ts (ANY)"]
   N["NitroUI app"] -->|"Eden treaty, absolute API URL"| R
   R --> A["createApi(adapters).fetch(request)"]
-  C["apps/web/src/server/api.ts (composition root)"] -->|"now, generateId, languageModel, verifyAccessToken, stores"| A
+  C["apps/web/src/server/api.ts (composition root)"] -->|"now, generateId, logger, auth"| A
 ```
 
-`packages/api` exports `createApi(adapters)` and `type App = ReturnType<typeof createApi>`. `ApiAdapters` holds every side effect: the clock, the ID generator, the AI SDK `LanguageModel`, the access-token verifier, and the stores and handlers behind sign-in and sync ([ADR-0008](0008-better-auth-and-rxdb-sync.md)). The composition root in `apps/web/src/server/api.ts` passes production adapters, and tests pass fakes through a `createTestApi(overrides)` helper, which keeps handler tests inside the zero-mocking and no-ambient-nondeterminism rules in `AGENTS.md`.
+`packages/api` exports `createApi(adapters)` and `type App = ReturnType<typeof createApi>`. `ApiAdapters` holds every side effect as `{ now, generateId, logger, auth: { database, emailSender, emailFrom, secret, baseURL } }`: the clock, the ID generator, the wide event logger, and what Better Auth needs to store sessions and send sign-in codes ([ADR-0008](0008-better-auth-and-rxdb-sync.md)). The AI SDK `LanguageModel` and the sync stores join it when their routes land. The composition root in `apps/web/src/server/api.ts` passes production adapters, and tests pass fakes through a `createTestApi(overrides)` helper, which keeps handler tests inside the zero-mocking and no-ambient-nondeterminism rules in `AGENTS.md`.
 
-Pin `elysia`, `@elysia/eden` and `@elysia/openapi` exactly through `workspaces.catalog` in `package.json` (spike: `2.0.0-rc.7`, `2.0.0-rc.1`, `2.0.0-rc.1`), along with the peer dependencies Elysia 2 needs even with Zod only: `typebox`, `exact-mirror` and `openapi-types`.
+Pin `elysia`, `@elysia/eden` and `@elysia/openapi` exactly through `workspaces.catalog` in `package.json` (`2.0.0-rc.9`, `2.0.0-rc.1`, `2.0.0-rc.1`; the spike ran Elysia `2.0.0-rc.7`), along with the peer dependencies Elysia 2 needs even with Zod only: `typebox`, `exact-mirror` and `openapi-types`.
 
-## Auth is a bearer session checked by an injected verifier
+## Auth is a bearer session that Better Auth checks directly
 
-A route opts in with `{ auth: true }`. The `auth` macro reads `Authorization: Bearer <token>`, calls the injected `AccessTokenVerifier`, derives `learner` (`{ learnerId, isAnonymous }`) and the raw `accessToken`, declares the 401 response and adds `bearerAuth` security to the OpenAPI. Production passes `createSessionAccessTokenVerifier`, which asks Better Auth for the session behind the token ([ADR-0008](0008-better-auth-and-rxdb-sync.md)). Tests pass real Better Auth on its memory adapter, or a fake verifier, without touching the macro.
+A route opts in with `{ auth: true }`. The `auth` macro passes the request headers to Better Auth's `auth.api.getSession`, derives `learner` (`{ learnerId, email }`), sets `learnerId` on the request's wide event and declares the 401 response. There is no verifier port: Better Auth already takes its storage through the injected `auth.database`, so tests run real Better Auth on `memoryAuthDatabase()` through `app.handle` and still need no mocks ([ADR-0008](0008-better-auth-and-rxdb-sync.md)). A missing, expired or unknown token answers 401 `unauthorized` in the error shape.
 
 ## Every error has the shape `{ error: { code, message, issues } }`
 
@@ -74,7 +74,7 @@ Because the app lives in `packages/api` and takes its adapters as parameters, th
 
 ## Consequences
 
-- **Release candidate:** Elysia 2 is `2.0.0-rc.7` and Eden and OpenAPI are `2.0.0-rc.1`. The RC already changed APIs without notice (the hook order and `.error`), so upgrade one pinned version at a time and rerun the handler and Eden type tests.
+- **Release candidate:** Elysia 2 is `2.0.0-rc.9` and Eden and OpenAPI are `2.0.0-rc.1`. The RC already changed APIs without notice (the hook order and `.error`), so upgrade one pinned version at a time and rerun the handler and Eden type tests.
 - **Eden rc.1 `transfer-encoding` check:** Eden reads a `text/*` body as a stream only on `transfer-encoding: chunked`, which breaks plain streams on NitroUI. SSE avoids it; report it upstream.
 - **Bundle weight:** the spike server output was 2.9 MB, including elysia 743 kB, typebox 297 kB and zod 205 kB.
 - **Follow-ups:**
