@@ -59,7 +59,7 @@ packages/
     lib/              # Private implementation (data/, parse/)
     tests/            # Package tests & fixtures (private)
 tests/                # Repo-level tests workspace (`@streetthai/tests`)
-src/content/          # [backlog: src/content/] Audited Thai, Sound Spelling, allergy data, and fixtures/
+src/content/          # Audited Thai, Sound Spelling, allergy data, and fixtures/
 e2e/                  # Playwright Test flow specs and the `network-guard.ts` fixture
 specs/tla/            # [backlog: specs/tla/] TLA+ models
 scripts/g2p/          # [backlog: scripts/g2p/] Build-time Python/TLTK G2P Trie compiler
@@ -88,7 +88,7 @@ tools/oxlint/         # Custom repo-local lint plugins
 
 ## Unautomatable rules
 
-- **Curated Thai provenance:** source learner-facing Thai, Sound Spelling, and allergy copy from `src/content/` (`[backlog: src/content/]`) only. Agents may generate Studio Pack content, Sound Spelling included, into the gitignored `.content-drafts/` through the content pipeline ([ADR-0009](docs/adr/0009-ai-generated-content-and-preview-audio.md)), but only packs that passed the automated checks, plus owner-supplied cards marked `placeholder` for internal UI work, enter `src/content/`, and live builds load only packs that also passed the pre-launch native spot-check; never hand-author, machine-translate outside the pipeline, or hand-patch Thai there yourself, and never generate Allergy Card copy.
+- **Curated Thai provenance:** source learner-facing Thai, Sound Spelling, and allergy copy from `src/content/` only. Agents may generate Studio Pack content, Sound Spelling included, into the gitignored `.content-drafts/` through the content pipeline ([ADR-0009](docs/adr/0009-ai-generated-content-and-preview-audio.md)), but only packs that passed the automated checks, plus owner-supplied cards marked `placeholder` for internal UI work, enter `src/content/`, and live builds load only packs that also passed the pre-launch native spot-check; never hand-author, machine-translate outside the pipeline, or hand-patch Thai there yourself, and never generate Allergy Card copy.
 - **Flaky test resolution:** fix root causes or refactor onto deterministic parameters/adapters, and replace an unfixable test with a deterministic one covering the same behavior (delete coverage only with owner approval), instead of inflating timeouts.
 - **Property test regressions:** commit every failing `fast-check` seed and counterexample path as a fixed regression test in the Vitest `node` project.
 - **Literal unions:** derive literal unions from their typed source of truth instead of retyping them by hand.
@@ -105,7 +105,7 @@ When a higher-priority failure surfaces outside your current task, stop, report 
 Skill overrides (`.agents/skills/`):
 
 - `design-taste-frontend` - marketing routes under `apps/web/src/routes/_marketing/**` only, never in-app PWA screens.
-- `break-ui` - include long Thai strings (imported from `src/content/fixtures/` `[backlog: src/content/fixtures/]` into a `*.test.tsx` browser test, never a route or toggle), stacked tone marks/diacritics, empty states, and 360px viewports.
+- `break-ui` - include long Thai strings (imported from `src/content/fixtures/` into a `*.test.tsx` browser test, never a route or toggle), stacked tone marks/diacritics, empty states, and 360px viewports.
 - `code-review` - fixed point `main` (or the stacked base branch), spec = the Linear issue in `StreetThai`, then its governing chapter (00-05 from the generated `.product-docs/` mirror, 06-09 from `internal-docs/product-vision/`); run on the branch diff before handoff.
 
 User-run commands (`disable-model-invocation: true`; suggest to the owner when relevant): `/add-rule`, `/no-comments`, `/grill-with-docs`, `/retro`, `/improve-codebase-architecture`, `/pick-ui-library`, `/refine-streamlines`, `/to-linear-task`, `/to-subtasks`, `/take-subtasks-to-pr`.
