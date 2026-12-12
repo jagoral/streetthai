@@ -1,0 +1,130 @@
+import type { WideEventFields } from "@streetthai/logging";
+import { betterAuth, type BetterAuthOptions } from "better-auth";
+import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { memoryAdapter } from "better-auth/adapters/memory";
+import { bearer, emailOTP } from "better-auth/plugins";
+import * as authSchema from "../auth-schema.ts";
+import { ApiError, type ApiErrorCode } from "./errors.ts";
+import { parseAuthRefusal } from "./parse/auth-refusal.ts";
+
+/**
+ * One email the API sends, handed to the injected `EmailSender`.
+ */
+export type OutgoingEmail = {
+  from: string;
+  to: string;
+  subject: string;
+  text: string;
+};
+
+/**
+ * Delivers outgoing email: Resend in production, an in-memory fake in tests. A rejection fails
+ * the request that sent the email.
+ */
+export type EmailSender = {
+  send(email: OutgoingEmail): Promise<void>;
+};
+
+/**
+ * Where Better Auth keeps users, sessions, accounts and verifications: `drizzleAuthDatabase(db)`
+ * in production, `memoryAuthDatabase()` in tests.
+ */
+export type AuthDatabase = NonNullable<BetterAuthOptions["database"]>;
+
+/**
+ * Everything sign-in needs from the composition root. `secret` signs sessions (at least 32
+ * characters); `baseURL` is the public origin the API is served from.
+ */
+export type AuthAdapters = {
+  database: AuthDatabase;
+  emailSender: EmailSender;
+  emailFrom: string;
+  secret: string;
+  baseURL: string;
+};
+
+/**
+ * The signed-in learner behind a bearer session.
+ */
+export type Learner = {
+  learnerId: string;
+  email: string;
+};
+
+/**
+ * Stores Better Auth's tables through a Drizzle Postgres database built over `authSchema`.
+ */
+export function drizzleAuthDatabase(db: Parameters<typeof drizzleAdapter>[0]): AuthDatabase {
+  return drizzleAdapter(db, { provider: "pg", schema: authSchema });
+}
+
+/**
+ * Stores Better Auth's tables in process memory, empty on every call.
+ */
+export function memoryAuthDatabase(): AuthDatabase {
+  return memoryAdapter({ user: [], session: [], account: [], verification: [] });
+}
+
+/**
+ * Better Auth with bearer sessions and 6-digit email codes, served under `/api/v1/auth`.
+ * `handle` answers an auth request, throwing every Better Auth refusal as an `ApiError`;
+ * `learnerFor` reads the learner behind an `Authorization: Bearer` header, or `null`.
+ */
+export function createAuth(adapters: AuthAdapters & { generateId: () => string }) {
+  const auth = betterAuth({
+    basePath: "/api/v1/auth",
+    baseURL: adapters.baseURL,
+    secret: adapters.secret,
+    database: adapters.database,
+    advanced: { database: { generateId: () => adapters.generateId() } },
+    plugins: [
+      bearer(),
+      emailOTP({
+        otpLength: emailCodeLength,
+        expiresIn: emailCodeTtlMinutes * 60,
+        storeOTP: "hashed",
+        sendVerificationOTP: ({ email, otp }) =>
+          adapters.emailSender.send({
+            from: adapters.emailFrom,
+            to: email,
+            subject: "Your StreetThai sign-in code",
+            text: `Your StreetThai sign-in code is ${otp}. It expires in ${emailCodeTtlMinutes} minutes.`,
+          }),
+      }),
+    ],
+  });
+
+  return {
+    async handle(request: Request, wideEvent: { set: (fields: WideEventFields) => void }) {
+      const response = await auth.handler(request);
+      if (response.status < 400) return response;
+      const refusal = parseAuthRefusal(await response.json().catch(() => ({})));
+      wideEvent.set({ authStatus: response.status, authErrorCode: refusal.code ?? null });
+      if (response.status >= 500) {
+        throw new ApiError("internal", "Something went wrong on our side. Try again later.");
+      }
+      throw new ApiError(
+        refusalCodes.get(response.status) ?? "bad-request",
+        refusal.message ?? "The sign-in request was refused.",
+      );
+    },
+
+    async learnerFor(headers: Headers): Promise<Learner | null> {
+      const session = await auth.api.getSession({ headers });
+      if (session === null) return null;
+      return { learnerId: session.user.id, email: session.user.email };
+    },
+  };
+}
+
+const emailCodeLength = 6;
+const emailCodeTtlMinutes = 10;
+
+const refusalCodes = new Map<number, ApiErrorCode>([
+  [400, "bad-request"],
+  [401, "unauthorized"],
+  [403, "unauthorized"],
+  [404, "not-found"],
+  [409, "conflict"],
+  [422, "validation"],
+]);

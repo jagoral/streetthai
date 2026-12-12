@@ -1,11 +1,11 @@
-import type { WideEvent, WideEventLogger } from "@streetthai/logging";
+import type { WideEvent, WideEventFields, WideEventLogger } from "@streetthai/logging";
 import { Elysia, NotFound, status } from "elysia";
 import { apiErrorBodySchema, toApiError } from "./errors.ts";
 
 /**
- * The API's one boundary: starts a wide event per request, translates every error to the wire
- * contract, declares the 422 and 500 responses on every route, and emits the event once the
- * response is sent.
+ * The API's one boundary: starts a wide event per request, lets handlers add fields to it through
+ * `wideEvent.set`, translates every error to the wire contract, declares the 422 and 500 responses
+ * on every route, and emits the event once the response is sent.
  */
 export function apiBoundary(logger: WideEventLogger) {
   const events = new WeakMap<Request, WideEvent>();
@@ -17,6 +17,11 @@ export function apiBoundary(logger: WideEventLogger) {
       evt.set({ method: request.method, path: new URL(request.url).pathname });
       events.set(request, evt);
     })
+    .derive(({ request }) => ({
+      wideEvent: {
+        set: (fields: WideEventFields) => events.get(request)?.set(fields),
+      },
+    }))
     .onError(({ error, request }) => {
       if (error instanceof NotFound) unmatched.add(request);
       const apiError = toApiError(error);

@@ -13,6 +13,8 @@
   },
   "dependencies": {
     "@streetthai/logging": "workspace:*",
+    "better-auth": "catalog:",
+    "drizzle-orm": "catalog:",
     "elysia": "catalog:",
     "exact-mirror": "catalog:",
     "openapi-types": "catalog:",
