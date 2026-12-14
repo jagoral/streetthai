@@ -8,7 +8,7 @@ test("cn drops falsy classes and lets a later Tailwind class override an earlier
 });
 
 test("cn merges conflicting semantic color utilities", () => {
-  expect(cn("bg-tone-low text-tone-low-foreground", "bg-tone-rising")).toBe(
-    "text-tone-low-foreground bg-tone-rising",
+  expect(cn("bg-tone-playing text-tone-low", "text-tone-rising")).toBe(
+    "bg-tone-playing text-tone-rising",
   );
 });

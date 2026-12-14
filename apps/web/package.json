@@ -35,9 +35,9 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@fontsource/geist": "catalog:",
     "@fontsource/noto-sans": "catalog:",
     "@fontsource/noto-sans-thai-looped": "catalog:",
+    "@fontsource/schibsted-grotesk": "catalog:",
     "@streetthai/config": "workspace:*",
     "@tailwindcss/vite": "catalog:",
     "@types/bun": "catalog:",

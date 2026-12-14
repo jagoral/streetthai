@@ -30,25 +30,29 @@ afterEach(() => {
 });
 
 describe("Tailwind theme", () => {
-  test("semantic and tone utilities resolve to the light design tokens", () => {
-    const element = mount("bg-primary text-primary-foreground border border-tone-rising-border");
-    const tone = mount("bg-tone-rising text-tone-rising-foreground");
+  test("semantic, tab bar and tone utilities resolve to the light design tokens", () => {
+    const element = mount("bg-primary text-primary-foreground border border-tone-rising");
+    const tone = mount("bg-tone-playing text-tone-rising font-semibold");
+    const tab = mount("bg-tab-pill text-tab-inactive");
 
     expect(getComputedStyle(element).backgroundColor).toBe(rgb(designTokens.light.color.primary));
     expect(getComputedStyle(element).color).toBe(rgb(designTokens.light.color.primaryForeground));
-    expect(getComputedStyle(element).borderTopColor).toBe(
-      rgb(designTokens.light.tone.rising.border),
-    );
-    expect(getComputedStyle(tone).backgroundColor).toBe(rgb(designTokens.light.tone.rising.bg));
-    expect(getComputedStyle(tone).color).toBe(rgb(designTokens.light.tone.rising.text));
+    expect(getComputedStyle(element).borderTopColor).toBe(rgb(designTokens.light.tone.rising));
+    expect(getComputedStyle(tone).backgroundColor).toBe(rgb(designTokens.light.color.tonePlaying));
+    expect(getComputedStyle(tone).color).toBe(rgb(designTokens.light.tone.rising));
+    expect(getComputedStyle(tone).fontWeight).toBe(designTokens.light.fontWeight.semibold);
+    expect(getComputedStyle(tab).backgroundColor).toBe(rgb(designTokens.light.color.tabPill));
+    expect(getComputedStyle(tab).color).toBe(rgb(designTokens.light.color.tabInactive));
   });
 
   test("a dark class on <html> switches utilities to the dark design tokens", () => {
     document.documentElement.classList.add("dark");
-    const element = mount("bg-background text-tone-low-foreground");
+    const element = mount("bg-background text-tone-low");
+    const glass = mount("bg-tab-glass");
 
     expect(getComputedStyle(element).backgroundColor).toBe(rgb(designTokens.dark.color.background));
-    expect(getComputedStyle(element).color).toBe(rgb(designTokens.dark.tone.low.text));
+    expect(getComputedStyle(element).color).toBe(rgb(designTokens.dark.tone.low));
+    expect(getComputedStyle(glass).backgroundColor).toBe(rgb(designTokens.dark.color.tabGlass));
     expect(getComputedStyle(document.documentElement).colorScheme).toBe("dark");
   });
 
@@ -85,9 +89,10 @@ describe("Tailwind theme", () => {
 
 describe("font faces", () => {
   test.each([
-    ["Geist", "400", "Speak"],
-    ["Geist", "500", "Speak"],
-    ["Noto Sans", "500", "sà-wàt-dee kráp"],
+    ["Schibsted Grotesk", "400", "Speak"],
+    ["Schibsted Grotesk", "500", "Speak"],
+    ["Schibsted Grotesk", "600", "Speak"],
+    ["Noto Sans", "600", "sà-wàt-dee kráp"],
     ["Noto Sans Thai Looped", "400", stackedDiacritics],
   ])("%s %s is a self-hosted font face", async (family, weight, sample) => {
     const faces = await document.fonts.load(`${weight} 16px "${family}"`, sample);
@@ -98,15 +103,15 @@ describe("font faces", () => {
     ]);
   });
 
-  test("every Sound Spelling letter and tone mark renders from self-hosted Noto Sans 500", async () => {
+  test("every Sound Spelling letter and tone mark renders from self-hosted Noto Sans 600", async () => {
     const element = mount("font-sound text-sound-lg");
     element.id = "sound-spelling-sample";
     element.textContent = soundSpellingSample;
-    await document.fonts.load(`500 36px "Noto Sans"`, soundSpellingSample);
+    await document.fonts.load(`600 36px "Noto Sans"`, soundSpellingSample);
 
     const fonts = await renderedFonts(element.id);
 
-    expect(fonts).toEqual([{ familyName: "Noto Sans Medium", isCustomFont: true }]);
+    expect(fonts).toEqual([{ familyName: "Noto Sans SemiBold", isCustomFont: true }]);
   });
 
   test.each([
@@ -192,8 +197,17 @@ function fontStack(fontFamily: string): string {
 }
 
 function rgb(hex: string): string {
-  const [red, green, blue] = [1, 3, 5].map((start) =>
+  const [red, green, blue, alpha] = [1, 3, 5, 7].map((start) =>
     Number.parseInt(hex.slice(start, start + 2), 16),
   );
-  return `rgb(${red}, ${green}, ${blue})`;
+  return alpha === undefined || Number.isNaN(alpha)
+    ? `rgb(${red}, ${green}, ${blue})`
+    : `rgba(${red}, ${green}, ${blue}, ${cssAlpha(alpha)})`;
+}
+
+function cssAlpha(byte: number): number {
+  const twoDecimals = Math.round((byte / 255) * 100) / 100;
+  return Math.round(twoDecimals * 255) === byte
+    ? twoDecimals
+    : Math.round((byte / 255) * 1000) / 1000;
 }

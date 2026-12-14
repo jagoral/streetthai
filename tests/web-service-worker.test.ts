@@ -26,10 +26,10 @@ test("the built service worker precaches every prerendered route, its client chu
   );
 });
 
-test("the built service worker precaches the self-hosted Geist, Noto Sans and Noto Sans Thai Looped fonts", () => {
+test("the built service worker precaches the self-hosted Schibsted Grotesk, Noto Sans and Noto Sans Thai Looped fonts", () => {
   const fonts = precacheUrls().filter((url) => url.endsWith(".woff2"));
 
-  for (const family of ["geist", "noto-sans-latin", "noto-sans-thai-looped-thai"]) {
+  for (const family of ["schibsted-grotesk", "noto-sans-latin", "noto-sans-thai-looped-thai"]) {
     assert.ok(
       fonts.some((url) => url.includes(family)),
       `sw.js should precache a ${family} woff2 file`,

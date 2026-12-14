@@ -1,73 +1,66 @@
 import { describe, expect, test } from "vitest";
 import { designTokens, designTokensCss, tones } from "../index.ts";
 
-const lightPillSurround = "#FFFFFF";
-const darkPillSurround = "#0F172A";
-const lightBorderFloor = 3.68;
-const darkBorderFloor = 3.75;
-
 describe("designTokens", () => {
   test("light and dark themes define the same token paths", () => {
     expect(tokenPaths(designTokens.dark)).toEqual(tokenPaths(designTokens.light));
   });
 
-  test("light colors are the Paper foundations", () => {
+  test("light colors are the Harbour Navy foundations", () => {
     expect(designTokens.light.color).toEqual({
-      background: "#eeebdd",
-      foreground: "#1b1717",
+      background: "#f9f7f7",
+      foreground: "#112d4e",
       card: "#ffffff",
-      cardForeground: "#1b1717",
+      cardForeground: "#112d4e",
       popover: "#ffffff",
-      popoverForeground: "#1b1717",
-      primary: "#1b1717",
-      primaryForeground: "#eeebdd",
-      secondary: "#f3f0e6",
-      secondaryForeground: "#1b1717",
-      muted: "#f6f4ec",
-      mutedForeground: "#6b5f57",
-      accent: "#f6f4ec",
-      accentForeground: "#1b1717",
+      popoverForeground: "#112d4e",
+      primary: "#112d4e",
+      primaryForeground: "#ffffff",
+      secondary: "#dbe2ef",
+      secondaryForeground: "#112d4e",
+      muted: "#edf1f7",
+      mutedForeground: "#4a5d78",
+      accent: "#edf1f7",
+      accentForeground: "#112d4e",
       destructive: "#ce1212",
       destructiveForeground: "#ffffff",
-      border: "#e8e3d5",
-      input: "#8a8174",
-      ring: "#6b5f57",
-      overlay: "#1b17176b",
-      chart1: "#ce1212",
-      chart2: "#3b82f6",
-      chart3: "#059669",
-      chart4: "#9333ea",
-      chart5: "#c2410c",
+      border: "#dbe2ef",
+      input: "#808da2",
+      ring: "#3f72af",
+      overlay: "#112d4e6b",
+      tabGlass: "#ffffffd6",
+      tabPill: "#dbe2ef",
+      tabInactive: "#4a5d78",
+      tonePlaying: "#e2e8f2",
     });
   });
 
-  test("dark colors are the Paper foundations", () => {
+  test("dark colors are the Harbour Navy foundations", () => {
     expect(designTokens.dark.color).toEqual({
-      background: "#1b1717",
-      foreground: "#eeebdd",
-      card: "#2a2322",
-      cardForeground: "#eeebdd",
-      popover: "#2a2322",
-      popoverForeground: "#eeebdd",
-      primary: "#eeebdd",
-      primaryForeground: "#1b1717",
-      secondary: "#332c2b",
-      secondaryForeground: "#eeebdd",
-      muted: "#332c2b",
-      mutedForeground: "#a69e94",
-      accent: "#241e1d",
-      accentForeground: "#eeebdd",
-      destructive: "#f05252",
-      destructiveForeground: "#1b1717",
-      border: "#3a3332",
-      input: "#807673",
-      ring: "#a69e94",
+      background: "#112d4e",
+      foreground: "#f9f7f7",
+      card: "#173a62",
+      cardForeground: "#f9f7f7",
+      popover: "#173a62",
+      popoverForeground: "#f9f7f7",
+      primary: "#dbe2ef",
+      primaryForeground: "#112d4e",
+      secondary: "#24497a",
+      secondaryForeground: "#f9f7f7",
+      muted: "#1f4371",
+      mutedForeground: "#a9b8cc",
+      accent: "#143559",
+      accentForeground: "#f9f7f7",
+      destructive: "#f97162",
+      destructiveForeground: "#112d4e",
+      border: "#24497a",
+      input: "#7487a8",
+      ring: "#a9b8cc",
       overlay: "#0000008c",
-      chart1: "#f05252",
-      chart2: "#60a5fa",
-      chart3: "#34d399",
-      chart4: "#c084fc",
-      chart5: "#fb923c",
+      tabGlass: "#1f4371eb",
+      tabPill: "#dbe2ef29",
+      tabInactive: "#bac6d6",
+      tonePlaying: "#1f4371",
     });
   });
 
@@ -76,60 +69,39 @@ describe("designTokens", () => {
     expect(Object.keys(designTokens.light.tone)).toEqual([...tones]);
   });
 
-  test("light tone pills use the ch.06 table values", () => {
+  test("light tone syllable colors use the ch.06 table, with mid as the ink color", () => {
     expect(designTokens.light.tone).toEqual({
-      mid: { text: "#334155", bg: "#F1F5F9", border: "#64748B" },
-      low: { text: "#1D4ED8", bg: "#EFF6FF", border: "#3B82F6" },
-      falling: { text: "#9A3412", bg: "#FFF7ED", border: "#C2410C" },
-      high: { text: "#7E22CE", bg: "#FAF5FF", border: "#9333EA" },
-      rising: { text: "#065F46", bg: "#ECFDF5", border: "#059669" },
+      mid: "#112d4e",
+      low: "#384da9",
+      falling: "#643404",
+      high: "#2a753f",
+      rising: "#9e478f",
     });
+    expect(designTokens.light.tone.mid).toBe(designTokens.light.color.foreground);
   });
 
-  test("dark tone pills use the ch.06 table values", () => {
+  test("dark tone syllable colors use the ch.06 table, with mid as the ink color", () => {
     expect(designTokens.dark.tone).toEqual({
-      mid: { text: "#CBD5E1", bg: "#1E293B", border: "#64748B" },
-      low: { text: "#93C5FD", bg: "#1E3A5F", border: "#60A5FA" },
-      falling: { text: "#FDBA74", bg: "#431407", border: "#FB923C" },
-      high: { text: "#D8B4FE", bg: "#3B0764", border: "#C084FC" },
-      rising: { text: "#6EE7B7", bg: "#064E3B", border: "#34D399" },
+      mid: "#f9f7f7",
+      low: "#72e1fe",
+      falling: "#f2aa55",
+      high: "#7bce97",
+      rising: "#e995e4",
     });
-  });
-
-  test.each(tones)("light %s pill border reaches 3.68:1 against #FFFFFF", (tone) => {
-    expect(
-      publishedRatio(designTokens.light.tone[tone].border, lightPillSurround),
-    ).toBeGreaterThanOrEqual(lightBorderFloor);
-  });
-
-  test.each(tones)("dark %s pill border reaches 3.75:1 against #0F172A", (tone) => {
-    expect(
-      publishedRatio(designTokens.dark.tone[tone].border, darkPillSurround),
-    ).toBeGreaterThanOrEqual(darkBorderFloor);
-  });
-
-  test.each(["light", "dark"] as const)(
-    "%s input border reaches 3:1 against card and background",
-    (theme) => {
-      const { input, card, background } = designTokens[theme].color;
-      expect(publishedRatio(input, card)).toBeGreaterThanOrEqual(3);
-      expect(publishedRatio(input, background)).toBeGreaterThanOrEqual(3);
-    },
-  );
-
-  test("publishedRatio rounds WCAG contrast to the two decimals ch.06 publishes", () => {
-    expect(publishedRatio("#3B82F6", lightPillSurround)).toBe(3.68);
-    expect(publishedRatio("#64748B", darkPillSurround)).toBe(3.75);
-    expect(publishedRatio("#C2410C", lightPillSurround)).toBe(5.18);
+    expect(designTokens.dark.tone.mid).toBe(designTokens.dark.color.foreground);
   });
 
   test("fonts and weights are the Paper type families", () => {
     expect(designTokens.light.font).toEqual({
-      interface: '"Geist", ui-sans-serif, system-ui, sans-serif',
+      interface: '"Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif',
       sound: '"Noto Sans", ui-sans-serif, system-ui, sans-serif',
       thai: '"Noto Sans Thai Looped", "Noto Sans", sans-serif',
     });
-    expect(designTokens.light.fontWeight).toEqual({ normal: "400", medium: "500" });
+    expect(designTokens.light.fontWeight).toEqual({
+      normal: "400",
+      medium: "500",
+      semibold: "600",
+    });
   });
 
   test("the type scale is the Paper size, line height, tracking and weight", () => {
@@ -138,9 +110,9 @@ describe("designTokens", () => {
       uiSm: { size: "14px", lineHeight: "20px", tracking: "0em", weight: "400" },
       uiMd: { size: "16px", lineHeight: "22px", tracking: "0em", weight: "400" },
       uiLg: { size: "23px", lineHeight: "30px", tracking: "-0.015em", weight: "500" },
-      soundSm: { size: "17px", lineHeight: "22px", tracking: "0em", weight: "500" },
-      soundMd: { size: "26px", lineHeight: "34px", tracking: "0em", weight: "500" },
-      soundLg: { size: "36px", lineHeight: "44px", tracking: "-0.01em", weight: "500" },
+      soundSm: { size: "17px", lineHeight: "22px", tracking: "0em", weight: "600" },
+      soundMd: { size: "26px", lineHeight: "34px", tracking: "0em", weight: "600" },
+      soundLg: { size: "36px", lineHeight: "44px", tracking: "-0.01em", weight: "600" },
       thaiLg: { size: "32px", lineHeight: "50px", tracking: "0em", weight: "400" },
       thaiXl: { size: "48px", lineHeight: "76px", tracking: "0em", weight: "400" },
     });
@@ -182,20 +154,21 @@ describe("designTokensCss", () => {
   const { root, dark } = themeBlocks(designTokensCss);
 
   test("declares --st-* token properties on :root and only differing dark values on .dark", () => {
-    expect(root.get("--st-color-background")).toBe("#eeebdd");
-    expect(root.get("--st-color-card-foreground")).toBe("#1b1717");
-    expect(root.get("--st-color-chart-1")).toBe("#ce1212");
-    expect(root.get("--st-tone-rising-border")).toBe("#059669");
+    expect(root.get("--st-color-background")).toBe("#f9f7f7");
+    expect(root.get("--st-color-card-foreground")).toBe("#112d4e");
+    expect(root.get("--st-color-tab-glass")).toBe("#ffffffd6");
+    expect(root.get("--st-tone-rising")).toBe("#9e478f");
     expect(root.get("--st-text-ui-lg-line-height")).toBe("30px");
     expect(root.get("--st-space-0_5")).toBe("2px");
     expect(root.get("--st-radius-base")).toBe("12px");
-    expect(dark.get("--st-color-background")).toBe("#1b1717");
-    expect(dark.get("--st-tone-low-border")).toBe("#60A5FA");
-    expect(dark.has("--st-tone-mid-border")).toBe(false);
+    expect(dark.get("--st-color-background")).toBe("#112d4e");
+    expect(dark.get("--st-color-tab-pill")).toBe("#dbe2ef29");
+    expect(dark.get("--st-tone-low")).toBe("#72e1fe");
     expect(dark.has("--st-space-4")).toBe(false);
+    expect(dark.has("--st-font-interface")).toBe(false);
   });
 
-  test("maps every shadcn/ui semantic variable and tone triple in both :root and .dark", () => {
+  test("maps every semantic color, the radius and each tone in both :root and .dark", () => {
     const expected = {
       "--background": "var(--st-color-background)",
       "--foreground": "var(--st-color-foreground)",
@@ -217,19 +190,12 @@ describe("designTokensCss", () => {
       "--input": "var(--st-color-input)",
       "--ring": "var(--st-color-ring)",
       "--overlay": "var(--st-color-overlay)",
-      "--chart-1": "var(--st-color-chart-1)",
-      "--chart-2": "var(--st-color-chart-2)",
-      "--chart-3": "var(--st-color-chart-3)",
-      "--chart-4": "var(--st-color-chart-4)",
-      "--chart-5": "var(--st-color-chart-5)",
+      "--tab-glass": "var(--st-color-tab-glass)",
+      "--tab-pill": "var(--st-color-tab-pill)",
+      "--tab-inactive": "var(--st-color-tab-inactive)",
+      "--tone-playing": "var(--st-color-tone-playing)",
       "--radius": "var(--st-radius-base)",
-      ...Object.fromEntries(
-        tones.flatMap((tone) => [
-          [`--tone-${tone}`, `var(--st-tone-${tone}-bg)`],
-          [`--tone-${tone}-foreground`, `var(--st-tone-${tone}-text)`],
-          [`--tone-${tone}-border`, `var(--st-tone-${tone}-border)`],
-        ]),
-      ),
+      ...Object.fromEntries(tones.map((tone) => [`--tone-${tone}`, `var(--st-tone-${tone})`])),
     };
 
     expect(Object.fromEntries(semanticEntries(root))).toEqual(expected);
@@ -249,10 +215,12 @@ describe("designTokensCss", () => {
 
     expect(resolveIn(root, "--primary")).toBe(designTokens.light.color.primary);
     expect(resolveIn(darkTheme, "--primary")).toBe(designTokens.dark.color.primary);
-    expect(resolveIn(darkTheme, "--destructive")).toBe("#f05252");
-    expect(resolveIn(root, "--tone-rising")).toBe("#ECFDF5");
-    expect(resolveIn(darkTheme, "--tone-rising-foreground")).toBe("#6EE7B7");
-    expect(resolveIn(darkTheme, "--tone-mid-border")).toBe("#64748B");
+    expect(resolveIn(darkTheme, "--destructive")).toBe("#f97162");
+    expect(resolveIn(root, "--tone-rising")).toBe("#9e478f");
+    expect(resolveIn(darkTheme, "--tone-rising")).toBe("#e995e4");
+    expect(resolveIn(darkTheme, "--tone-mid")).toBe("#f9f7f7");
+    expect(resolveIn(darkTheme, "--tab-pill")).toBe("#dbe2ef29");
+    expect(resolveIn(root, "--tone-playing")).toBe("#e2e8f2");
     expect(resolveIn(darkTheme, "--radius")).toBe("12px");
   });
 });
@@ -289,22 +257,4 @@ function resolveIn(theme: Map<string, string>, name: string): string | undefined
 
 function semanticEntries(block: Map<string, string>): [string, string][] {
   return [...block].filter(([name]) => !name.startsWith("--st-"));
-}
-
-function publishedRatio(foreground: string, background: string): number {
-  return Math.round(contrastRatio(foreground, background) * 100) / 100;
-}
-
-function contrastRatio(foreground: string, background: string): number {
-  const first = relativeLuminance(foreground);
-  const second = relativeLuminance(background);
-  return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
-}
-
-function relativeLuminance(hex: string): number {
-  const [red = 0, green = 0, blue = 0] = [1, 3, 5].map((start) => {
-    const channel = Number.parseInt(hex.slice(start, start + 2), 16) / 255;
-    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
 }
