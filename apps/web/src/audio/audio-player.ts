@@ -36,7 +36,8 @@ export function createHtmlAudioPlayer(
         await audio.play();
         await finished;
       } catch (error) {
-        if (!isStoppedBeforeStart(error)) throw error;
+        const stoppedBeforeStart = error instanceof DOMException && error.name === "AbortError";
+        if (!stoppedBeforeStart) throw error;
       } finally {
         listening.abort();
       }
@@ -45,8 +46,4 @@ export function createHtmlAudioPlayer(
       element?.pause();
     },
   };
-}
-
-function isStoppedBeforeStart(error: unknown): boolean {
-  return error instanceof DOMException && error.name === "AbortError";
 }

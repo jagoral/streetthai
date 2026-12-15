@@ -138,7 +138,7 @@ test("Play is hidden without a clip for the chosen voice, and a studio clip has 
   await expect.element(page.getByText("Preview Audio")).not.toBeInTheDocument();
 });
 
-test("the More sheet shows the Thai at 32px in Show to Local, which expands to a full-screen view", async () => {
+test("the More sheet shows the Thai at 32px in Show to Local, and tapping that Thai expands it to a full-screen view", async () => {
   const card = cardWithClip("male");
   mountCard(card, new FakeAudioPlayer());
 
@@ -149,8 +149,11 @@ test("the More sheet shows the Thai at 32px in Show to Local, which expands to a
   const thai = sheet.getByText(card.lines.male.thai);
   await expect.element(thai).toHaveAttribute("lang", "th");
   expect(getComputedStyle(thai.element()).fontSize).toBe("32px");
+  await expect
+    .element(sheet.getByRole("button", { name: `Show to Local ${card.lines.male.thai}` }))
+    .toBeVisible();
 
-  await sheet.getByRole("button", { name: "Show to Local" }).click();
+  await thai.click();
 
   const full = page.getByRole("dialog", { name: card.meaning });
   await expect.element(full).toBeVisible();
@@ -186,7 +189,7 @@ test("at 360px long Thai strings with stacked tone marks render without overflow
   await settle(sheet.element());
   expectNoHorizontalOverflow(sheet.element());
 
-  await sheet.getByRole("button", { name: "Show to Local" }).click();
+  await sheet.getByText(card.lines.female.thai).click();
   const full = page.getByRole("dialog", { name: card.meaning });
   await expect.element(full.getByText(card.lines.female.thai)).toBeVisible();
   await settle(full.element());

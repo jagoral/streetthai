@@ -114,29 +114,27 @@ function MoreSheet({ meaning, line }: { meaning: string; line: PhraseLine }) {
                 setMoreOpen(false);
                 setLocalOpen(true);
               }}
-              className="flex min-h-11 items-center justify-between gap-3 rounded-2xl px-2 text-ui-md font-medium text-foreground"
+              className="flex flex-col gap-2 rounded-2xl px-2 pt-2.5 text-left text-foreground"
             >
-              Show to Local
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                className="size-4.5 shrink-0"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M9 6l6 6-6 6" />
-              </svg>
+              <span className="flex min-h-6 items-center justify-between gap-3 text-ui-md font-medium">
+                Show to Local
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  className="size-4.5 shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M9 6l6 6-6 6" />
+                </svg>
+              </span>
+              <span lang="th" data-slot="local-thai" className="block font-thai text-thai-lg">
+                {line.thai}
+              </span>
             </button>
-            <p
-              lang="th"
-              data-slot="local-thai"
-              className="px-2 pt-2 font-thai text-thai-lg text-foreground"
-            >
-              {line.thai}
-            </p>
           </div>
         </SheetContent>
       </Sheet>
