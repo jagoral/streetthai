@@ -12,18 +12,26 @@ import viteConfig, {
 
 const webDir = new URL("../", import.meta.url);
 
+interface RootManifest {
+  workspaces: { catalog: Record<string, string> };
+}
+
+interface WorkspaceManifest {
+  dependencies: Record<string, string>;
+  devDependencies: Record<string, string>;
+}
+
 test("vite-plugin-pwa builds and workbox-window ships, both pinned exactly in the catalog", () => {
-  const rootManifest: { workspaces: { catalog: Record<string, string> } } = JSON.parse(
+  const rootManifest: RootManifest = JSON.parse(
     readFileSync(new URL("../../package.json", webDir), "utf8"),
   );
   const { catalog } = rootManifest.workspaces;
   expect(catalog).toMatchObject({ "vite-plugin-pwa": "2.0.0", "workbox-window": "7.4.1" });
   expect(catalog).not.toHaveProperty("@vite-pwa/tanstack");
 
-  const manifest: {
-    dependencies: Record<string, string>;
-    devDependencies: Record<string, string>;
-  } = JSON.parse(readFileSync(new URL("package.json", webDir), "utf8"));
+  const manifest: WorkspaceManifest = JSON.parse(
+    readFileSync(new URL("package.json", webDir), "utf8"),
+  );
   expect(manifest.devDependencies).toMatchObject({ "vite-plugin-pwa": "catalog:" });
   expect(manifest.dependencies).toMatchObject({ "workbox-window": "catalog:" });
 });

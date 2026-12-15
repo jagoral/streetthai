@@ -17,11 +17,11 @@ import {
 } from "./ui/sheet.tsx";
 import { VoiceChoice } from "./voice-choice.tsx";
 
-export type PhraseCardScreenProps = {
+export interface PhraseCardScreenProps {
   card: PhraseCard;
   audio: AudioPlayer;
   initialVoice?: Voice;
-};
+}
 
 /**
  * The core ch.07 §1C Phrase Card, a pushed screen at least one screen tall: the meaning, the
@@ -73,7 +73,12 @@ export function PhraseCardScreen({ card, audio, initialVoice = "male" }: PhraseC
   );
 }
 
-function MoreSheet({ meaning, line }: { meaning: string; line: PhraseLine }) {
+interface MoreSheetProps {
+  meaning: string;
+  line: PhraseLine;
+}
+
+function MoreSheet({ meaning, line }: MoreSheetProps) {
   const [moreOpen, setMoreOpen] = useState(false);
   const [localOpen, setLocalOpen] = useState(false);
 

@@ -12,9 +12,9 @@ import {
 import { merchantOfRecord, sellerLine, supportEmail } from "../legal/seller.ts";
 import { Chevron } from "./chevron.tsx";
 
-export type LegalPageProps = {
+export interface LegalPageProps {
   document: LegalDocument;
-};
+}
 
 /**
  * The public legal page template (TOM-47): skip link, Back, title, meta line, a plain contents
@@ -148,7 +148,11 @@ function readStoredReturnUrl(): string | null {
   }
 }
 
-function Block({ block }: { block: LegalBlock }) {
+interface BlockProps {
+  block: LegalBlock;
+}
+
+function Block({ block }: BlockProps) {
   switch (block.kind) {
     case "paragraph":
       return <p>{renderInline(block.text)}</p>;
@@ -168,7 +172,11 @@ function Block({ block }: { block: LegalBlock }) {
   }
 }
 
-function ProcessorTable({ table }: { table: LegalTable }) {
+interface ProcessorTableProps {
+  table: LegalTable;
+}
+
+function ProcessorTable({ table }: ProcessorTableProps) {
   const captionId = `${table.id}-caption`;
   return (
     <div className="flex flex-col gap-2 pt-2 lg:relative lg:left-1/2 lg:w-200 lg:max-w-[calc(100vw-2rem)] lg:-translate-x-1/2">

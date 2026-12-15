@@ -3,9 +3,9 @@ import { Link } from "@tanstack/react-router";
 import { AppShell, BodyText } from "./app-shell.tsx";
 import { ListRowContent, listRowClassName } from "./list-row.tsx";
 
-export type PhraseListProps = {
+export interface PhraseListProps {
   phrases: readonly PhraseCard[];
-};
+}
 
 /**
  * The Phrases tab: one soft row per loaded Phrase Card with its meaning and a quiet Sound

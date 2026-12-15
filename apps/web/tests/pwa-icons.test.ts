@@ -96,11 +96,11 @@ test("the maskable icon keeps every mark pixel inside the 80% safe circle", () =
   expect(farthest).toBeLessThanOrEqual(icon.size * maskableSafeRadiusShare);
 });
 
-type DecodedPng = {
+interface DecodedPng {
   channels: number;
   pixels: Buffer;
   pixel: (x: number, y: number) => number[];
-};
+}
 
 function decode(png: Buffer): DecodedPng {
   const width = png.readUInt32BE(16);

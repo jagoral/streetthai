@@ -5,16 +5,16 @@ export const themes = ["light", "dark", "system"] as const;
 
 export type Theme = (typeof themes)[number];
 
-export type ThemeProviderProps = {
+export interface ThemeProviderProps {
   children: ReactNode;
   defaultTheme?: Theme;
   storageKey?: string;
-};
+}
 
-export type ThemeState = {
+export interface ThemeState {
   theme: Theme;
   setTheme: (theme: Theme) => void;
-};
+}
 
 /**
  * Owned copy of the shadcn/ui TanStack Start theme provider (ADR-0002): an inline `ScriptOnce` sets

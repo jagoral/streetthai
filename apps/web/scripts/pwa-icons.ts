@@ -1,11 +1,11 @@
 import { designTokens } from "@streetthai/ui";
 import { deflateSync } from "node:zlib";
 
-export type PwaIcon = {
+export interface PwaIcon {
   file: string;
   size: number;
   tile: "rounded" | "full-bleed";
-};
+}
 
 export type Point = readonly [x: number, y: number];
 
@@ -78,7 +78,11 @@ export function markToPixel(size: number, [x, y]: Point): Point {
 
 type Span = readonly [start: number, end: number];
 
-type Capsule = { from: Point; to: Point; radius: number };
+interface Capsule {
+  from: Point;
+  to: Point;
+  radius: number;
+}
 
 type PixelCapsule = Capsule & {
   directionX: number;
@@ -88,7 +92,13 @@ type PixelCapsule = Capsule & {
   bottom: number;
 };
 
-type Arc = { center: Point; radius: number; turn: number; rx: number; ry: number };
+interface Arc {
+  center: Point;
+  radius: number;
+  turn: number;
+  rx: number;
+  ry: number;
+}
 
 const markShare = 0.78;
 const tileRadiusShare = 0.12;
@@ -167,7 +177,13 @@ const crcTable = Array.from({ length: 256 }, (_, index) => {
   return crc >>> 0;
 });
 
-function placement(size: number): { scale: number; left: number; top: number } {
+interface Placement {
+  scale: number;
+  left: number;
+  top: number;
+}
+
+function placement(size: number): Placement {
   const scale = (size * markShare) / (inkBox.right - inkBox.left);
   return {
     scale,

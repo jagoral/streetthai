@@ -11,20 +11,20 @@ import { parseAuthRefusal } from "./parse/auth-refusal.ts";
 /**
  * One email the API sends, handed to the injected `EmailSender`.
  */
-export type OutgoingEmail = {
+export interface OutgoingEmail {
   from: string;
   to: string;
   subject: string;
   text: string;
-};
+}
 
 /**
  * Delivers outgoing email: Resend in production, an in-memory fake in tests. A rejection fails
  * the request that sent the email.
  */
-export type EmailSender = {
+export interface EmailSender {
   send(email: OutgoingEmail): Promise<void>;
-};
+}
 
 /**
  * Where Better Auth keeps users, sessions, accounts and verifications: `drizzleAuthDatabase(db)`
@@ -36,21 +36,35 @@ export type AuthDatabase = NonNullable<BetterAuthOptions["database"]>;
  * Everything sign-in needs from the composition root. `secret` signs sessions (at least 32
  * characters); `baseURL` is the public origin the API is served from.
  */
-export type AuthAdapters = {
+export interface AuthAdapters {
   database: AuthDatabase;
   emailSender: EmailSender;
   emailFrom: string;
   secret: string;
   baseURL: string;
-};
+}
+
+/**
+ * `AuthAdapters` plus the ID generator `createApi` injects for Better Auth rows.
+ */
+export interface AuthDependencies extends AuthAdapters {
+  generateId: () => string;
+}
+
+/**
+ * The request's wide event, where `handle` records a refused auth call's status and code.
+ */
+export interface AuthWideEvent {
+  set: (fields: WideEventFields) => void;
+}
 
 /**
  * The signed-in learner behind a bearer session.
  */
-export type Learner = {
+export interface Learner {
   learnerId: string;
   email: string;
-};
+}
 
 /**
  * Stores Better Auth's tables through a Drizzle Postgres database built over `authSchema`.
@@ -72,7 +86,7 @@ export function memoryAuthDatabase(): AuthDatabase {
  * its wide event keeps only the status and codes, never Better Auth's message, which can echo input;
  * `learnerFor` reads the learner behind an `Authorization: Bearer` header, or `null`.
  */
-export function createAuth(adapters: AuthAdapters & { generateId: () => string }) {
+export function createAuth(adapters: AuthDependencies) {
   const auth = betterAuth({
     basePath: "/api/v1/auth",
     baseURL: adapters.baseURL,
@@ -97,7 +111,7 @@ export function createAuth(adapters: AuthAdapters & { generateId: () => string }
   });
 
   return {
-    async handle(request: Request, wideEvent: { set: (fields: WideEventFields) => void }) {
+    async handle(request: Request, wideEvent: AuthWideEvent) {
       const response = await auth.handler(request);
       if (response.status < 400) return response;
       const refusal = parseAuthRefusal(await response.json().catch(() => ({})));

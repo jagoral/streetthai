@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import type { AudioPlayer } from "../audio/audio-player.ts";
 
-export type PlayButtonProps = {
+export interface PlayButtonProps {
   url: string;
   audio: AudioPlayer;
   label: string;
   autoPlay?: boolean;
-};
+}
 
 /**
  * The filled round Play button for one Audio Clip. While the clip plays it shows a stop glyph and

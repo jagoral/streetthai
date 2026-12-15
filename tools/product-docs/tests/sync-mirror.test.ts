@@ -98,10 +98,19 @@ function fakeLinear(docs: ReturnType<typeof doc>[]) {
   return { requestedFields, options: { fetch, apiKey: "lin_api_test", projectId: "project-uuid" } };
 }
 
+interface MirrorWrite {
+  files: string[] | null;
+  state: MirrorState;
+}
+
+interface MemoryStore extends MirrorStore {
+  writes: MirrorWrite[];
+}
+
 function memoryStore(initial: MirrorState | null) {
-  const writes: { files: string[] | null; state: MirrorState }[] = [];
+  const writes: MirrorWrite[] = [];
   let state = initial;
-  const store: MirrorStore & { writes: typeof writes } = {
+  const store: MemoryStore = {
     writes,
     readState: async () => state,
     writeState: async (next) => {

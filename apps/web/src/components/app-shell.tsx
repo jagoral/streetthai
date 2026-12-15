@@ -2,15 +2,15 @@ import { Outlet } from "@tanstack/react-router";
 import type { AriaRole, ReactNode } from "react";
 import { TabBar } from "./tab-bar.tsx";
 
-export type AppShellProps = {
+export interface AppShellProps {
   title: string;
   children?: ReactNode;
-};
+}
 
-export type BodyTextProps = {
+export interface BodyTextProps {
   role?: AriaRole;
   children: ReactNode;
-};
+}
 
 /**
  * The learner shell around the four root tabs: renders the current tab screen through its

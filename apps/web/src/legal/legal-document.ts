@@ -10,35 +10,38 @@ export type LegalPageSlug = (typeof legalPageSlugs)[number];
  */
 export type Inline = string | { text: string; href: string };
 
-export type LegalTable = {
+export interface LegalTable {
   kind: "table";
   id: string;
   caption: string;
   columns: readonly string[];
   rows: readonly (readonly Inline[][])[];
-};
+}
 
-export type LegalParagraph = { kind: "paragraph"; text: readonly Inline[] };
+export interface LegalParagraph {
+  kind: "paragraph";
+  text: readonly Inline[];
+}
 
-export type LegalSubsection = {
+export interface LegalSubsection {
   kind: "subsection";
   id: string;
   title: string;
   blocks: readonly LegalParagraph[];
-};
+}
 
 export type LegalBlock = LegalParagraph | LegalSubsection | LegalTable;
 
-export type LegalSection = {
+export interface LegalSection {
   id: string;
   title: string;
   blocks: readonly LegalBlock[];
-};
+}
 
 /**
  * One legal page as typed data, rendered by the shared `LegalPage` template.
  */
-export type LegalDocument = {
+export interface LegalDocument {
   slug: LegalPageSlug;
   title: string;
   lastUpdated: string;
@@ -46,7 +49,7 @@ export type LegalDocument = {
   summary: string;
   sections: readonly LegalSection[];
   contact: { title: string; note?: string };
-};
+}
 
 /**
  * A paragraph built from text runs and links.

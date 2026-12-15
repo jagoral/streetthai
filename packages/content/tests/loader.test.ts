@@ -39,7 +39,11 @@ const unchecked = pack({
 });
 const packs = [spotChecked, checksOnly, failedSpotCheck, unchecked].map(parseStudioPack);
 
-const ids = (items: readonly { readonly id: string }[]) => items.map((item) => item.id);
+interface Identified {
+  readonly id: string;
+}
+
+const ids = (items: readonly Identified[]) => items.map((item) => item.id);
 
 describe("loadContent", () => {
   test("exposes the three build modes from ADR-0009", () => {

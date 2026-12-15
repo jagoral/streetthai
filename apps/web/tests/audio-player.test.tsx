@@ -34,7 +34,12 @@ test("stop resolves the clip it interrupts, and the next clip reuses the same au
   expect(audio?.ended).toBe(true);
 });
 
-function recordingPlayer(): { player: AudioPlayer; elements: HTMLAudioElement[] } {
+interface RecordingPlayer {
+  player: AudioPlayer;
+  elements: HTMLAudioElement[];
+}
+
+function recordingPlayer(): RecordingPlayer {
   const elements: HTMLAudioElement[] = [];
   const player = createHtmlAudioPlayer(() => {
     const element = new Audio();

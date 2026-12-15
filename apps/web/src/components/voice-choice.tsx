@@ -2,13 +2,13 @@ import { voices, type Voice } from "@streetthai/content";
 import { cn } from "../lib/utils.ts";
 import { ToggleGroup, ToggleGroupItem } from "./ui/toggle-group.tsx";
 
-export type VoiceChoiceProps = {
+export interface VoiceChoiceProps {
   voice: Voice;
   onVoiceChange: (voice: Voice) => void;
   label?: string;
   optionLabels?: Readonly<Record<Voice, string>>;
   fullWidth?: boolean;
-};
+}
 
 /**
  * The male or female voice choice: a two-option segmented control whose selected option fills

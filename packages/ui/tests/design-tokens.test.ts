@@ -225,7 +225,9 @@ describe("designTokensCss", () => {
   });
 });
 
-type TokenTree = { readonly [key: string]: string | TokenTree };
+interface TokenTree {
+  readonly [key: string]: string | TokenTree;
+}
 
 function tokenPaths(tree: TokenTree, prefix = ""): string[] {
   return Object.entries(tree).flatMap(([key, value]) =>
@@ -233,7 +235,12 @@ function tokenPaths(tree: TokenTree, prefix = ""): string[] {
   );
 }
 
-function themeBlocks(css: string): { root: Map<string, string>; dark: Map<string, string> } {
+interface ThemeBlocks {
+  root: Map<string, string>;
+  dark: Map<string, string>;
+}
+
+function themeBlocks(css: string): ThemeBlocks {
   const match = /^:root\{(.*)\}\.dark\{(.*)\}$/.exec(css);
   expect(match, "designTokensCss is a :root block followed by a .dark block").not.toBeNull();
   return { root: declarationMap(match?.[1] ?? ""), dark: declarationMap(match?.[2] ?? "") };

@@ -11,7 +11,12 @@ const recordingLogger = () => {
   return { logger, events: () => lines.map((line) => JSON.parse(line)) };
 };
 
-const apiRequest = (path: string, init: { method?: string; body?: string } = {}) =>
+interface ApiRequestInit {
+  method?: string;
+  body?: string;
+}
+
+const apiRequest = (path: string, init: ApiRequestInit = {}) =>
   new Request(`http://localhost/api/v1${path}`, {
     method: init.method ?? "GET",
     ...(init.body === undefined

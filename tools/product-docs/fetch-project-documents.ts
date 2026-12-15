@@ -8,11 +8,11 @@ import {
 
 export type Fetch = (url: string, init: RequestInit) => Promise<Response>;
 
-export type FetchProjectDocumentsOptions = {
+export interface FetchProjectDocumentsOptions {
   fetch: Fetch;
   apiKey: string;
   projectId: string;
-};
+}
 
 export const linearGraphqlUrl = "https://api.linear.app/graphql";
 

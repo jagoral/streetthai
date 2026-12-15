@@ -5,11 +5,11 @@ export const buildModes = ["internal", "user-testing", "live"] as const;
 
 export type BuildMode = (typeof buildModes)[number];
 
-export type ThinSliceContent = {
+export interface ThinSliceContent {
   readonly phrases: readonly PhraseCard[];
   readonly prices: readonly PriceItem[];
   readonly dishes: readonly Dish[];
-};
+}
 
 /**
  * Loads the thin-slice content a build may show (ADR-0009). `internal` loads
@@ -23,13 +23,16 @@ export function loadContent(
   packs: readonly StudioPack[] = committedPacks,
 ): ThinSliceContent {
   const admitted = packs.filter((pack) => admitsPack(mode, pack));
-  const visible = <T extends { readonly status: ReviewStatus }>(item: T): boolean =>
-    admitsStatus(mode, item.status);
+  const visible = <T extends Reviewed>(item: T): boolean => admitsStatus(mode, item.status);
   return {
     phrases: admitted.flatMap((pack) => pack.phrases).filter(visible),
     prices: admitted.flatMap((pack) => pack.prices).filter(visible),
     dishes: admitted.flatMap((pack) => pack.dishes).filter(visible),
   };
+}
+
+interface Reviewed {
+  readonly status: ReviewStatus;
 }
 
 function admitsPack(mode: BuildMode, pack: StudioPack): boolean {

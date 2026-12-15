@@ -5,8 +5,12 @@ import { expect, test } from "vitest";
 
 const drizzleDir = new URL("../drizzle/", import.meta.url);
 
+interface MigrationJournal {
+  entries: { tag: string }[];
+}
+
 const migrationSql = (): string => {
-  const journal: { entries: { tag: string }[] } = JSON.parse(
+  const journal: MigrationJournal = JSON.parse(
     readFileSync(new URL("meta/_journal.json", drizzleDir), "utf8"),
   );
   return journal.entries
