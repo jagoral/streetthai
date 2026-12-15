@@ -1,12 +1,12 @@
 import type { PhraseLine, PriceItem, Voice } from "@streetthai/content";
 
-export type PriceQuestion = {
+export interface PriceQuestion {
   id: string;
   amount: number;
   line: PhraseLine;
   clipUrl: string;
   options: readonly number[];
-};
+}
 
 /** The free ch.07 §3B drill plays at most this many prices in one run. */
 export const drillLength = 15;

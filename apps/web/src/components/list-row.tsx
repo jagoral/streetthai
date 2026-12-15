@@ -1,9 +1,9 @@
 import { Chevron } from "./chevron.tsx";
 
-export type ListRowContentProps = {
+export interface ListRowContentProps {
   title: string;
   detail?: string;
-};
+}
 
 /** The classes of a soft list row link that opens a screen. */
 export const listRowClassName =

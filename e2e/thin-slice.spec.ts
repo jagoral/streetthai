@@ -10,7 +10,7 @@ test("a learner goes from Home to Phrases, opens a card and Play starts its clip
   const clipUrl = "/e2e/thin-slice-clip.mp3";
   const patchedChunks = await serveCardClip(page, clipUrl);
   await page.addInitScript(() => {
-    const started: { src: string; outcome: string }[] = [];
+    const started: StartedClip[] = [];
     Object.assign(window, { startedClips: started });
     const play = HTMLMediaElement.prototype.play;
     HTMLMediaElement.prototype.play = function playAndRecord(this: HTMLMediaElement) {
@@ -41,6 +41,11 @@ test("a learner goes from Home to Phrases, opens a card and Play starts its clip
 });
 
 const card = { id: "drop-off", meaning: "Please leave it at the lobby." } as const;
+
+interface StartedClip {
+  src: string;
+  outcome: string;
+}
 
 async function serveCardClip(page: Page, clipUrl: string): Promise<() => number> {
   const clip = await readFile(new URL("../src/content/fixtures/fixture-clip.mp3", import.meta.url));

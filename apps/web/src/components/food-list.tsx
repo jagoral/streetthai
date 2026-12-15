@@ -3,9 +3,9 @@ import { Link } from "@tanstack/react-router";
 import { AppShell, BodyText } from "./app-shell.tsx";
 import { ListRowContent, listRowClassName } from "./list-row.tsx";
 
-export type FoodListProps = {
+export interface FoodListProps {
   dishes: readonly Dish[];
-};
+}
 
 /**
  * The Food tab: one soft row per loaded dish, each opening its dish page with the order to show

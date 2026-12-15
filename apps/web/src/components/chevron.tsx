@@ -1,7 +1,7 @@
-export type ChevronProps = {
+export interface ChevronProps {
   direction: keyof typeof chevronPaths;
   className: string;
-};
+}
 
 /**
  * A decorative line chevron: `forward` ends a row that opens a screen, `back` leads a link back.

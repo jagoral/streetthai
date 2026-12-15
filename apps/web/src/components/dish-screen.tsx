@@ -5,10 +5,10 @@ import { Chevron } from "./chevron.tsx";
 import { ToneSyllables } from "./tone-syllables.tsx";
 import { VoiceChoice } from "./voice-choice.tsx";
 
-export type DishScreenProps = {
+export interface DishScreenProps {
   dish: Dish;
   initialVoice?: Voice;
-};
+}
 
 /**
  * The core dish page, a pushed screen: the dish name, the polite word choice (kráp or kâ), and the

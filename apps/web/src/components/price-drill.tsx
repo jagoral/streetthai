@@ -11,11 +11,11 @@ import { ToneSyllables } from "./tone-syllables.tsx";
 import { Button } from "./ui/button.tsx";
 import { VoiceChoice } from "./voice-choice.tsx";
 
-export type PriceDrillScreenProps = {
+export interface PriceDrillScreenProps {
   prices: readonly PriceItem[];
   audio: AudioPlayer;
   initialVoice?: Voice;
-};
+}
 
 /**
  * The free ch.07 §3B price ear drill, a pushed screen: pick a voice and Start, then for each
@@ -63,19 +63,19 @@ export function PriceDrillScreen({ prices, audio, initialVoice = "male" }: Price
   );
 }
 
-type Run = { index: number; picks: readonly number[] };
+interface Run {
+  index: number;
+  picks: readonly number[];
+}
 
-function DrillStart({
-  questionCount,
-  voice,
-  onVoiceChange,
-  onStart,
-}: {
+interface DrillStartProps {
   questionCount: number;
   voice: Voice;
   onVoiceChange: (voice: Voice) => void;
   onStart: () => void;
-}) {
+}
+
+function DrillStart({ questionCount, voice, onVoiceChange, onStart }: DrillStartProps) {
   return (
     <DrillFrame
       header={
@@ -111,6 +111,17 @@ function DrillStart({
   );
 }
 
+interface DrillQuestionProps {
+  question: PriceQuestion;
+  position: number;
+  total: number;
+  voice: Voice;
+  audio: AudioPlayer;
+  pick: number | undefined;
+  onPick: (amount: number) => void;
+  onNext: () => void;
+}
+
 function DrillQuestion({
   question,
   position,
@@ -120,16 +131,7 @@ function DrillQuestion({
   pick,
   onPick,
   onNext,
-}: {
-  question: PriceQuestion;
-  position: number;
-  total: number;
-  voice: Voice;
-  audio: AudioPlayer;
-  pick: number | undefined;
-  onPick: (amount: number) => void;
-  onNext: () => void;
-}) {
+}: DrillQuestionProps) {
   const feedback = useRef<HTMLDivElement>(null);
   const answered = pick !== undefined;
   const right = pick === question.amount;
@@ -207,15 +209,13 @@ function DrillQuestion({
   );
 }
 
-function DrillScore({
-  questions,
-  picks,
-  onAgain,
-}: {
+interface DrillScoreProps {
   questions: readonly PriceQuestion[];
   picks: readonly number[];
   onAgain: () => void;
-}) {
+}
+
+function DrillScore({ questions, picks, onAgain }: DrillScoreProps) {
   const missed = questions.flatMap((question, index) => {
     const picked = picks[index];
     return picked === undefined || picked === question.amount ? [] : [{ question, picked }];
@@ -269,15 +269,13 @@ function DrillScore({
 
 type Result = "right" | "wrong" | "idle";
 
-function AmountOption({
-  amount,
-  result,
-  onPick,
-}: {
+interface AmountOptionProps {
   amount: number;
   result: Result;
   onPick: (() => void) | undefined;
-}) {
+}
+
+function AmountOption({ amount, result, onPick }: AmountOptionProps) {
   return (
     <button
       type="button"
@@ -303,15 +301,13 @@ function AmountOption({
   );
 }
 
-function DrillFrame({
-  header,
-  footer,
-  children,
-}: {
+interface DrillFrameProps {
   header?: ReactNode;
   footer?: ReactNode;
   children: ReactNode;
-}) {
+}
+
+function DrillFrame({ header, footer, children }: DrillFrameProps) {
   return (
     <main
       data-slot="price-drill"
