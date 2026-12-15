@@ -48,7 +48,7 @@ apps/
       router.tsx      # Router factory (composition root)
       routes/         # TanStack Start file routes
       components/     # Shared UI components
-        ui/           # [backlog: apps/web/src/components/ui/] shadcn/ui components, owned source (ADR-0002)
+        ui/           # shadcn/ui components, owned source (ADR-0002)
       lib/utils.ts    # `cn` helper (clsx + tailwind-merge)
       legal/          # Legal page copy as typed data (Terms, Privacy, Refund) and seller facts
 packages/

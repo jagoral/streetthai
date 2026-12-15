@@ -68,8 +68,8 @@ test("the service worker build fails loudly when Nitro has not set its public ou
   ).toThrow(expect.objectContaining({ name: "ServiceWorkerBuildError" }));
 });
 
-test("/, /settings and the legal pages are prerendered through both Nitro routeRules and tanstackStart pages", () => {
-  const routes = ["/", "/settings", "/privacy", "/terms", "/refund"];
+test("the four root tabs and the legal pages are prerendered through both Nitro routeRules and tanstackStart pages", () => {
+  const routes = ["/", "/phrases", "/food", "/settings", "/privacy", "/terms", "/refund"];
   expect(prerenderedRoutes).toEqual(routes);
   expect(tanstackStartOptions).toEqual({
     prerender: { enabled: true, crawlLinks: false },

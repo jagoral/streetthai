@@ -9,21 +9,18 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as TabsRouteImport } from './routes/_tabs'
 import { Route as MarketingPrivacyRouteImport } from './routes/_marketing/privacy'
 import { Route as MarketingRefundRouteImport } from './routes/_marketing/refund'
 import { Route as MarketingTermsRouteImport } from './routes/_marketing/terms'
+import { Route as TabsIndexRouteImport } from './routes/_tabs/index'
+import { Route as TabsFoodRouteImport } from './routes/_tabs/food'
+import { Route as TabsPhrasesRouteImport } from './routes/_tabs/phrases'
+import { Route as TabsSettingsRouteImport } from './routes/_tabs/settings'
 import { Route as ApiSplatRouteImport } from './routes/api/$'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SettingsRoute = SettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
+const TabsRoute = TabsRouteImport.update({
+  id: '/_tabs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MarketingPrivacyRoute = MarketingPrivacyRouteImport.update({
@@ -41,6 +38,26 @@ const MarketingTermsRoute = MarketingTermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TabsIndexRoute = TabsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => TabsRoute,
+} as any)
+const TabsFoodRoute = TabsFoodRouteImport.update({
+  id: '/food',
+  path: '/food',
+  getParentRoute: () => TabsRoute,
+} as any)
+const TabsPhrasesRoute = TabsPhrasesRouteImport.update({
+  id: '/phrases',
+  path: '/phrases',
+  getParentRoute: () => TabsRoute,
+} as any)
+const TabsSettingsRoute = TabsSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => TabsRoute,
+} as any)
 const ApiSplatRoute = ApiSplatRouteImport.update({
   id: '/api/$',
   path: '/api/$',
@@ -48,48 +65,73 @@ const ApiSplatRoute = ApiSplatRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/settings': typeof SettingsRoute
+  '/': typeof TabsIndexRoute
   '/privacy': typeof MarketingPrivacyRoute
   '/refund': typeof MarketingRefundRoute
   '/terms': typeof MarketingTermsRoute
+  '/food': typeof TabsFoodRoute
+  '/phrases': typeof TabsPhrasesRoute
+  '/settings': typeof TabsSettingsRoute
   '/api/$': typeof ApiSplatRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/settings': typeof SettingsRoute
   '/privacy': typeof MarketingPrivacyRoute
   '/refund': typeof MarketingRefundRoute
   '/terms': typeof MarketingTermsRoute
+  '/food': typeof TabsFoodRoute
+  '/phrases': typeof TabsPhrasesRoute
+  '/settings': typeof TabsSettingsRoute
   '/api/$': typeof ApiSplatRoute
+  '/': typeof TabsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/settings': typeof SettingsRoute
+  '/_tabs': typeof TabsRouteWithChildren
   '/_marketing/privacy': typeof MarketingPrivacyRoute
   '/_marketing/refund': typeof MarketingRefundRoute
   '/_marketing/terms': typeof MarketingTermsRoute
+  '/_tabs/food': typeof TabsFoodRoute
+  '/_tabs/phrases': typeof TabsPhrasesRoute
+  '/_tabs/settings': typeof TabsSettingsRoute
   '/api/$': typeof ApiSplatRoute
+  '/_tabs/': typeof TabsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/settings' | '/privacy' | '/refund' | '/terms' | '/api/$'
+  fullPaths:
+    | '/'
+    | '/privacy'
+    | '/refund'
+    | '/terms'
+    | '/food'
+    | '/phrases'
+    | '/settings'
+    | '/api/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/settings' | '/privacy' | '/refund' | '/terms' | '/api/$'
+  to:
+    | '/privacy'
+    | '/refund'
+    | '/terms'
+    | '/food'
+    | '/phrases'
+    | '/settings'
+    | '/api/$'
+    | '/'
   id:
     | '__root__'
-    | '/'
-    | '/settings'
+    | '/_tabs'
     | '/_marketing/privacy'
     | '/_marketing/refund'
     | '/_marketing/terms'
+    | '/_tabs/food'
+    | '/_tabs/phrases'
+    | '/_tabs/settings'
     | '/api/$'
+    | '/_tabs/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  SettingsRoute: typeof SettingsRoute
+  TabsRoute: typeof TabsRouteWithChildren
   MarketingPrivacyRoute: typeof MarketingPrivacyRoute
   MarketingRefundRoute: typeof MarketingRefundRoute
   MarketingTermsRoute: typeof MarketingTermsRoute
@@ -98,18 +140,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
+    '/_tabs': {
+      id: '/_tabs'
+      path: ''
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/settings': {
-      id: '/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof SettingsRouteImport
+      preLoaderRoute: typeof TabsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_marketing/privacy': {
@@ -133,6 +168,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarketingTermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_tabs/': {
+      id: '/_tabs/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof TabsIndexRouteImport
+      parentRoute: typeof TabsRoute
+    }
+    '/_tabs/food': {
+      id: '/_tabs/food'
+      path: '/food'
+      fullPath: '/food'
+      preLoaderRoute: typeof TabsFoodRouteImport
+      parentRoute: typeof TabsRoute
+    }
+    '/_tabs/phrases': {
+      id: '/_tabs/phrases'
+      path: '/phrases'
+      fullPath: '/phrases'
+      preLoaderRoute: typeof TabsPhrasesRouteImport
+      parentRoute: typeof TabsRoute
+    }
+    '/_tabs/settings': {
+      id: '/_tabs/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof TabsSettingsRouteImport
+      parentRoute: typeof TabsRoute
+    }
     '/api/$': {
       id: '/api/$'
       path: '/api/$'
@@ -143,9 +206,24 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface TabsRouteChildren {
+  TabsFoodRoute: typeof TabsFoodRoute
+  TabsPhrasesRoute: typeof TabsPhrasesRoute
+  TabsSettingsRoute: typeof TabsSettingsRoute
+  TabsIndexRoute: typeof TabsIndexRoute
+}
+
+const TabsRouteChildren: TabsRouteChildren = {
+  TabsFoodRoute: TabsFoodRoute,
+  TabsPhrasesRoute: TabsPhrasesRoute,
+  TabsSettingsRoute: TabsSettingsRoute,
+  TabsIndexRoute: TabsIndexRoute,
+}
+
+const TabsRouteWithChildren = TabsRoute._addFileChildren(TabsRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  SettingsRoute: SettingsRoute,
+  TabsRoute: TabsRouteWithChildren,
   MarketingPrivacyRoute: MarketingPrivacyRoute,
   MarketingRefundRoute: MarketingRefundRoute,
   MarketingTermsRoute: MarketingTermsRoute,
