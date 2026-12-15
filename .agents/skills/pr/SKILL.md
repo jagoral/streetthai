@@ -74,16 +74,18 @@ Every PR that creates or changes a view (a route, screen or component under `app
 - A whole page or screen: capture the full page. One element or a few: capture only those (`locator.screenshot()`, a little context around them), so the change fills the image.
 - Before and after whenever the view existed on the base; a new view gets one "after".
 - Same viewport, light theme and data for both: phone 390x844, plus desktop 1440x900 when the change touches the desktop layout.
+- Compact in the body: a Markdown image renders at full column width, so a few phone shots fill several screens on GitHub mobile. Lay images out with HTML `<img width>`: phone 220, desktop 360, element crops at most 360. Put all before/after pairs in one table (`View | Before | After`, one row per view) and new views' "after" images three per row.
 
 **How:**
 
 1. **After:** run the branch (`bun run --cwd apps/web dev`), reach the state with Playwright, save to `.pr-media/<view>-after.png` (gitignored).
 2. **Before:** `git worktree add ../<repo>-base-shot origin/<base>`, `bun install` there, run it on another port, capture `.pr-media/<view>-before.png` the same way, then `git worktree remove` it.
-3. **Upload** with `gh` 2.99+ `--attach`, which hosts each file on GitHub (`user-attachments/assets/...`) and rewrites matching local paths in the body. In `.pr-media/body.md` (the current body), replace the placeholder with one `### <view>` per view holding a `| Before | After |` table of `![<view> before](./.pr-media/<view>-before.png)` images, then:
+3. **Upload** with `gh` 2.99+ `--attach`, which hosts each file on GitHub (`user-attachments/assets/...`) and rewrites matching Markdown image paths in the body. In `.pr-media/body.md` (the current body), replace the placeholder with one `![<view> before](./.pr-media/<view>-before.png)` line per image, then:
 
    ```bash
    gh pr edit <n> --body-file .pr-media/body.md \
      --attach ./.pr-media/<view>-before.png --attach ./.pr-media/<view>-after.png
    ```
 
-4. **Verify:** `gh pr view <n> --json body -q .body | grep -c user-attachments/assets/` equals the image count. On 0 the edit failed silently: post the same section with `gh pr comment <n> --body-file .pr-media/body.md --attach ...`, copy the uploaded URLs into the body, and PATCH it through the REST API. Then delete `.pr-media/`.
+4. **Verify:** `gh pr view <n> --json body -q .body | grep -c user-attachments/assets/` equals the image count. On 0 the edit failed silently: post the same section with `gh pr comment <n> --body-file .pr-media/body.md --attach ...`, copy the uploaded URLs into the body, and PATCH it through the REST API.
+5. **Lay out:** read the body back, replace the uploaded image lines with the compact HTML tables from **What** (`<img src="<uploaded URL>" alt="<view> before" width="220">`), PATCH it through the REST API, and repeat the count from step 4. Then delete `.pr-media/`.
