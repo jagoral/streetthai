@@ -13,13 +13,13 @@ import { ThemeProvider } from "../components/theme-provider.tsx";
 import type { DbConnection } from "../db/use-street-thai-db.ts";
 import stylesHref from "../styles.css?url";
 
-export type RouterContext = {
+export interface RouterContext {
   designTokensCss: string;
   db: DbConnection;
   registerServiceWorker: () => void;
   content: ThinSliceContent;
   audio: AudioPlayer;
-};
+}
 
 export const Route = createRootRouteWithContext<RouterContext>()({
   head: ({ match }) => ({
@@ -49,7 +49,11 @@ export const Route = createRootRouteWithContext<RouterContext>()({
   component: RootComponent,
 });
 
-function RootDocument({ children }: { children: ReactNode }) {
+interface RootDocumentProps {
+  children: ReactNode;
+}
+
+function RootDocument({ children }: RootDocumentProps) {
   const hydrated = useHydrated();
   return (
     <html lang="en" data-hydrated={hydrated} suppressHydrationWarning>

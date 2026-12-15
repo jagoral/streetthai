@@ -4,10 +4,10 @@ export type ProductDoc = z.infer<typeof productDocSchema>;
 
 export type DocumentMeta = z.infer<typeof documentMetaSchema>;
 
-export type DocumentsPage<Node> = {
+export interface DocumentsPage<Node> {
   nodes: Node[];
   pageInfo: { hasNextPage: boolean; endCursor: string | null };
-};
+}
 
 export type DocumentsPageResult<Node> =
   | { ok: true; page: DocumentsPage<Node> }

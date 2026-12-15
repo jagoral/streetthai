@@ -10,8 +10,14 @@ const doc = (title: string) => ({
   content: `${title} body`,
 });
 
+interface RecordedRequest {
+  url: string;
+  authorization: string | null;
+  body: string;
+}
+
 test("follows the documents cursor until the last page, sending the API key and project id", async () => {
-  const requests: { url: string; authorization: string | null; body: string }[] = [];
+  const requests: RecordedRequest[] = [];
   const pages = [
     { nodes: [doc("One")], pageInfo: { hasNextPage: true, endCursor: "c1" } },
     { nodes: [doc("Two")], pageInfo: { hasNextPage: false, endCursor: "c2" } },

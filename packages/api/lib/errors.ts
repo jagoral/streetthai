@@ -48,6 +48,14 @@ export const apiErrorBodySchema = z.object({
 export type ApiErrorBody = z.infer<typeof apiErrorBodySchema>;
 
 /**
+ * Optional `issues` for the response body and a `cause` kept server-side only.
+ */
+export interface ApiErrorOptions {
+  issues?: readonly ApiIssue[];
+  cause?: unknown;
+}
+
+/**
  * An error already in the wire contract. Route code throws it to answer with `code`; the boundary
  * sends its `code`, `message` and `issues`, and never its `cause`.
  */
@@ -56,11 +64,7 @@ export class ApiError extends Error {
   readonly code: ApiErrorCode;
   readonly issues: readonly ApiIssue[];
 
-  constructor(
-    code: ApiErrorCode,
-    message: string,
-    options: { issues?: readonly ApiIssue[]; cause?: unknown } = {},
-  ) {
+  constructor(code: ApiErrorCode, message: string, options: ApiErrorOptions = {}) {
     super(message, options.cause === undefined ? {} : { cause: options.cause });
     this.code = code;
     this.issues = options.issues ?? [];
