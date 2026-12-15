@@ -7,10 +7,18 @@ import { drizzle } from "drizzle-orm/bun-sql";
  * Side effects the production API reaches outside the process: `fetch` for Resend, `write` for
  * one wide event JSON line.
  */
-export type ServerIo = {
+export interface ServerIo {
   fetch: (input: string, init: RequestInit) => Promise<Response>;
   write: (line: string) => void;
-};
+}
+
+/**
+ * The Resend API key and the `fetch` that sends each email.
+ */
+export interface ResendEmailSenderOptions {
+  apiKey: string;
+  fetch: ServerIo["fetch"];
+}
 
 /**
  * Serves one `/api/v1/*` request through the production API, built from `process.env` on the
@@ -74,10 +82,7 @@ export function createProductionApi(source: EnvSource, io: ServerIo) {
 export function createResendEmailSender({
   apiKey,
   fetch: send,
-}: {
-  apiKey: string;
-  fetch: ServerIo["fetch"];
-}): EmailSender {
+}: ResendEmailSenderOptions): EmailSender {
   return {
     async send({ from, to, subject, text }) {
       const response = await send(resendEmailsUrl, {

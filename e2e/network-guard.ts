@@ -2,10 +2,10 @@ import { test as base, expect, type BrowserContext } from "@playwright/test";
 
 export { expect };
 
-export type NetworkGuard = {
+export interface NetworkGuard {
   blockedOrigins: () => readonly string[];
   assertNoBlockedRequests: () => void;
-};
+}
 
 /**
  * Playwright `test` whose every browser context aborts requests to non-localhost origins and

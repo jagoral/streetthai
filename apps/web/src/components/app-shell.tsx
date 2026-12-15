@@ -1,14 +1,14 @@
 import type { AriaRole, ReactNode } from "react";
 
-export type AppShellProps = {
+export interface AppShellProps {
   title: string;
   children: ReactNode;
-};
+}
 
-export type BodyTextProps = {
+export interface BodyTextProps {
   role?: AriaRole;
   children: ReactNode;
-};
+}
 
 export function AppShell({ title, children }: AppShellProps) {
   return (

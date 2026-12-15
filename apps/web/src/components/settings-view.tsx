@@ -3,9 +3,9 @@ import { Suspense, useCallback, useOptimistic, useSyncExternalStore, useTransiti
 import { useStreetThaiDb, type DbConnection } from "../db/use-street-thai-db.ts";
 import { AppShell, BodyText } from "./app-shell.tsx";
 
-export type SettingsViewProps = {
+export interface SettingsViewProps {
   connection: DbConnection;
-};
+}
 
 /**
  * Learner settings screen; it suspends while the database opens, and a failure to open or save

@@ -143,9 +143,12 @@ describe("font faces", () => {
   });
 });
 
-async function renderedFonts(
-  elementId: string,
-): Promise<Array<{ familyName: string; isCustomFont: boolean }>> {
+interface RenderedFont {
+  familyName: string;
+  isCustomFont: boolean;
+}
+
+async function renderedFonts(elementId: string): Promise<RenderedFont[]> {
   const session = cdp();
   await session.send("DOM.enable");
   await session.send("CSS.enable");

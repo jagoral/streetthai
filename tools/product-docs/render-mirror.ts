@@ -18,7 +18,10 @@ export function renderMirror(docs: readonly ProductDoc[]): Map<string, string> {
   return files;
 }
 
-type Entry = { doc: ProductDoc; fileName: string };
+interface Entry {
+  doc: ProductDoc;
+  fileName: string;
+}
 
 function renderIndex(entries: readonly Entry[]): string {
   const rows = entries.map(
