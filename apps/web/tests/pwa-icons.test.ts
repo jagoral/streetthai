@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { inflateSync } from "node:zlib";
 import { designTokens } from "@streetthai/ui";
 import { expect, test } from "vitest";
-import { logoColors, pwaIcons, renderPwaIcon } from "../scripts/pwa-icons.ts";
+import { markToPixel, pwaIcons, renderPwaIcon } from "../scripts/pwa-icons.ts";
 
 const publicDir = new URL("../public/", import.meta.url);
 const maskableSafeRadiusShare = 0.4;
@@ -37,7 +37,7 @@ test("every committed PWA icon matches the deterministic render of its size", ()
 });
 
 test.each(pwaIcons.filter((icon) => icon.tile === "rounded"))(
-  "$file is a rounded page-background tile with transparent corners",
+  "$file is a rounded navy tile with transparent corners",
   (icon) => {
     const image = decode(renderPwaIcon(icon));
     const edge = Math.round(icon.size * 0.06);
@@ -46,33 +46,33 @@ test.each(pwaIcons.filter((icon) => icon.tile === "rounded"))(
     expect(image.pixel(0, 0)[3]).toBe(0);
     expect(image.pixel(icon.size - 1, icon.size - 1)[3]).toBe(0);
     expect(image.pixel(icon.size / 2, edge)).toEqual([
-      ...hexToRgb(designTokens.light.color.background),
+      ...hexToRgb(designTokens.dark.color.background),
       255,
     ]);
   },
 );
 
 test.each(pwaIcons.filter((icon) => icon.tile === "full-bleed"))(
-  "$file is an opaque full-bleed page-background square",
+  "$file is an opaque full-bleed navy square",
   (icon) => {
     const image = decode(renderPwaIcon(icon));
 
     expect(image.channels).toBe(3);
-    expect(image.pixel(0, 0)).toEqual(hexToRgb(designTokens.light.color.background));
+    expect(image.pixel(0, 0)).toEqual(hexToRgb(designTokens.dark.color.background));
   },
 );
 
-test("the icon draws Logo D: a navy band between the red cap and tail, with page-colored gaps", () => {
+test("the icon draws the loop mark: one low-tone line, open at the bottom and where the vowel rises out", () => {
   const size = 512;
   const image = decode(renderPwaIcon({ file: "test.png", size, tile: "full-bleed" }));
-  const markUnit = (size * 0.7) / 96;
-  const atMark = (y: number) => image.pixel(size / 2, size * 0.15 + y * markUnit);
+  const at = (point: readonly [number, number]) => image.pixel(...markToPixel(size, point));
+  const mark = hexToRgb(designTokens.dark.tone.low);
+  const tile = hexToRgb(designTokens.dark.color.background);
 
-  expect(atMark(17)).toEqual(hexToRgb(logoColors.red));
-  expect(atMark(29)).toEqual(hexToRgb(designTokens.light.color.background));
-  expect(atMark(47)).toEqual(hexToRgb(logoColors.navy));
-  expect(atMark(65)).toEqual(hexToRgb(designTokens.light.color.background));
-  expect(atMark(77)).toEqual(hexToRgb(logoColors.red));
+  expect(at([151, 293])).toEqual(mark);
+  expect(at([139.75, -180])).toEqual(mark);
+  expect(at([340, 293])).toEqual(tile);
+  expect(at([199, -86])).toEqual(tile);
 });
 
 test("the maskable icon keeps every mark pixel inside the 80% safe circle", () => {
@@ -82,7 +82,7 @@ test("the maskable icon keeps every mark pixel inside the 80% safe circle", () =
   expect(icon).toBeDefined();
   if (icon === undefined) return;
   const image = decode(renderPwaIcon(icon));
-  const background = hexToRgb(designTokens.light.color.background).join();
+  const background = hexToRgb(designTokens.dark.color.background).join();
   const center = icon.size / 2;
   let farthest = 0;
   for (let y = 0; y < icon.size; y += 1) {

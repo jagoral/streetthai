@@ -36,13 +36,13 @@ The floating tab bar ([chapter 07 §1B](../../internal-docs/product-vision/07-ux
 
 The glass is opaque enough that labels keep AA over any content that scrolls under it: the inactive label reaches 6.66 (light) and 5.96 (dark) on the glass over the page, and the active `foreground` label reaches 10.69 and 6.52 on its capsule.
 
-## Logo D carries brand red and a navy kept off the flag blue
+## The logo is the low-tone word อีก drawn in one line
 
-The logo (Logo D, a speech bubble sliced by the Thai flag's stripe rhythm) uses two colors that are not interface tokens. Brand red `#CE1212` is also the light `destructive`, which is why error states never rely on red alone: Allergy Card warnings carry their own icon and layout. Brand navy `#172B44` sits CIEDE2000 9.3 away from the official Thai flag blue `#2D2A4A` on purpose. Thai trademark law bars registering a mark that resembles the national flag, so the logo uses a flag cue, never the flag. Never use the flag blue anywhere. `apps/web/scripts/pwa-icons.ts` holds both logo colors and renders the PWA icons from them on the `background` tile.
+The logo writes อีก (`ìik`, "again") as one round-capped stroke: the leg of ก turns at the baseline into an open line pill around the word, broken at the bottom and at the top, where ี rises out of it. It is drawn in the `low` tone because `ìik` is spoken low, so the color still means spoken tone and the mark looks like the app's own tone syllables. It sits straight on the `background` token, `#384da9` on page white and `#72e1fe` on navy, never on a plate and never filled. At 32 px and below, the favicon keeps only ก and the right half of the pill, because ี closes up at that size. [`apps/web/scripts/pwa-icons.ts`](../../apps/web/scripts/pwa-icons.ts) holds the stroke master as SVG paths and renders every PWA icon as the dark `low` mark on a dark `background` tile, 76% of the tile wide, which keeps the maskable icon inside its safe circle.
 
 ## Tone colors mean spoken tone only, and mid is ink
 
-Each tone colors its Sound Spelling syllable and the contour sign under it, with no box ([chapter 06 §2](../../internal-docs/product-vision/06-thai-phonetics-and-tone-system.md#2-tone-syllables-colour-diacritic-and-contour-sign-wcag-2x-verified)). Mid uses the ink `foreground`, mirroring the romanization, where mid has no diacritic. A tone color never marks consonant class, a brand element or a state. The semantic variable is `--tone-<tone>` (Paper calls it `--tone-<tone>-text`), and Tailwind exposes it as `text-tone-<tone>`.
+Each tone colors its Sound Spelling syllable and the contour sign under it, with no box ([chapter 06 §2](../../internal-docs/product-vision/06-thai-phonetics-and-tone-system.md#2-tone-syllables-colour-diacritic-and-contour-sign-wcag-2x-verified)). Mid uses the ink `foreground`, mirroring the romanization, where mid has no diacritic. A tone color never marks consonant class or a state, and the only brand element drawn in a tone color is the logo, which is itself a low-tone word. The semantic variable is `--tone-<tone>` (Paper calls it `--tone-<tone>-text`), and Tailwind exposes it as `text-tone-<tone>`.
 
 | Tone | Light | Dark |
 | :--- | :--- | :--- |
@@ -59,7 +59,7 @@ Each tone colors its Sound Spelling syllable and the contour sign under it, with
 - **WCAG AA in both themes:** `foreground` must reach 4.5:1 on the page and card. `mutedForeground` must reach 4.5:1 on the page, card and `muted`. Every tone must reach 4.5:1 on the page, card, `muted` and `tonePlaying`. The tab labels must reach 4.5:1 on the glass over the page, and the active label also on its capsule. `input` must reach 3:1 on the page and card.
 - **No beige:** no color or tone may fall in the OKLCH beige band (lightness at least 0.8, chroma 0.012 to 0.09, hue 45 to 110).
 - **Tones stay apart for colour-blind learners:** under a Machado 2009 full-severity simulation, measured as OKLab ΔE x100, every tone pair stays at least 11 apart in normal vision. Under protanopia and deuteranopia the floor is 6.5, and under tritanopia it is 4. Pairs whose contour signs point the same way (low and falling, high and rising) stay at least 10 apart under every vision type.
-- **Tones stay clear of brand and error colors:** each marked tone stays at least 16 from ink and at least 10 from `primary`, `secondary` and `ring` (navy, ice and the focus ring). It also stays at least 12 from the error red in normal vision, and 7 under each simulation.
+- **Tones stay clear of interface and error colors:** each marked tone stays at least 16 from ink and at least 10 from `primary`, `secondary` and `ring` (navy, ice and the focus ring). It also stays at least 12 from the error red in normal vision, and 7 under each simulation.
 
 ## Consequences
 

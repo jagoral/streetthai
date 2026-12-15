@@ -67,7 +67,7 @@ Doubled letters always signal a long vowel (~2× duration):
 
 - **Contrast floor:** every tone colour reaches 4.5:1 on the page, card, `muted` and `tone-playing` surfaces in both themes; `packages/ui/tests/palette-contrast.test.ts` fails the build otherwise.
 - **Colour-blind separation (Machado 2009 full-severity simulation, OKLab ΔE x100):** every tone pair stays at least 11 apart in normal vision, 6.5 under protanopia and deuteranopia and 4 under tritanopia, and pairs whose contour signs point the same way (low/falling, high/rising) stay at least 10 apart under every vision type. The weakest pairs are dark tritan falling/rising (4.4) and dark deutan low/rising (6.9); both have opposite contour signs and different diacritics, so the other two cues separate them.
-- **Tones never read as brand or error:** each marked tone stays at least 16 from ink, at least 10 from brand navy, ice and the focus ring, and at least 12 from the error red in normal vision (7 under each colour-blind simulation).
+- **Tones never read as interface or error colours:** each marked tone stays at least 16 from ink, at least 10 from the navy `primary`, ice and the focus ring, and at least 12 from the error red in normal vision (7 under each colour-blind simulation).
 
 > **Never mix tone colour and consonant class colour:** a tone colour always means **Spoken Syllable Tone**. In v1.5 Reading Path, Consonant Class uses neutral geometric badges (`▲ High`, `■ Mid`, `▼ Low`).
 
