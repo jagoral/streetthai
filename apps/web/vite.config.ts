@@ -12,7 +12,7 @@ import { BUILD_MODE } from "./src/build-mode.ts";
 
 /**
  * Routes prerendered to static HTML so the service worker can precache them as the offline shell:
- * the root tabs, one Phrase Card per phrase this build loads, and the legal pages.
+ * the root tabs, one Phrase Card per phrase this build loads, the price drill, and the legal pages.
  */
 export const prerenderedRoutes: readonly string[] = [
   "/",
@@ -20,6 +20,7 @@ export const prerenderedRoutes: readonly string[] = [
   ...loadContent(BUILD_MODE).phrases.map(({ id }) => `/phrases/${id}`),
   "/food",
   "/settings",
+  "/prices",
   "/privacy",
   "/terms",
   "/refund",

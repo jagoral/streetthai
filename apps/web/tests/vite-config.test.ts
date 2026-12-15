@@ -70,7 +70,7 @@ test("the service worker build fails loudly when Nitro has not set its public ou
   ).toThrow(expect.objectContaining({ name: "ServiceWorkerBuildError" }));
 });
 
-test("the four root tabs, every loaded Phrase Card and the legal pages are prerendered through both Nitro routeRules and tanstackStart pages", () => {
+test("the four root tabs, every loaded Phrase Card, the price drill and the legal pages are prerendered through both Nitro routeRules and tanstackStart pages", () => {
   const phraseCards = loadContent(BUILD_MODE).phrases.map(({ id }) => `/phrases/${id}`);
   expect(phraseCards).toContain("/phrases/drop-off");
   const routes = [
@@ -79,6 +79,7 @@ test("the four root tabs, every loaded Phrase Card and the legal pages are prere
     ...phraseCards,
     "/food",
     "/settings",
+    "/prices",
     "/privacy",
     "/terms",
     "/refund",
