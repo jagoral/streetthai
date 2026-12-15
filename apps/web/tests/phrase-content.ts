@@ -45,14 +45,14 @@ export function worstCaseCard(): PhraseCard {
   };
 }
 
-type CorpusEntry = {
+interface CorpusEntry {
   id: string;
   rawThai: string;
   soundSpelling: string;
   tones: string[];
   gloss: string;
   notes: string;
-};
+}
 
 function corpusEntry(id: string): CorpusEntry {
   const entries: CorpusEntry[] = goldenCorpus;

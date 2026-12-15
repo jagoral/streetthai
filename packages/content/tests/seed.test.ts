@@ -71,7 +71,15 @@ describe("placeholder seed", () => {
   });
 });
 
-type SeedLine = { readonly where: string; readonly voice: Voice; readonly thai: string };
+interface SeedLine {
+  readonly where: string;
+  readonly voice: Voice;
+  readonly thai: string;
+}
+
+interface SeedThaiLine {
+  readonly thai: string;
+}
 
 function seedThai(): SeedLine[] {
   return [
@@ -84,7 +92,7 @@ function seedThai(): SeedLine[] {
 function linesOf(
   kind: string,
   id: string,
-  lines: Partial<Readonly<Record<Voice, { readonly thai: string }>>>,
+  lines: Partial<Readonly<Record<Voice, SeedThaiLine>>>,
 ): SeedLine[] {
   return voices.flatMap((voice) => {
     const line = lines[voice];

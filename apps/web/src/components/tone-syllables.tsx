@@ -4,10 +4,10 @@ import { cn } from "../lib/utils.ts";
 
 export type ToneSyllablesSize = keyof typeof textBySize;
 
-export type ToneSyllablesProps = {
+export interface ToneSyllablesProps {
   syllables: readonly Syllable[];
   size?: ToneSyllablesSize;
-};
+}
 
 /**
  * A line of boxless ch.06 tone syllables: each Sound Spelling syllable in its tone colour (mid is
@@ -92,7 +92,12 @@ const contourPaths = {
   rising: "M1.25 4 C1.25 6.6 2.6 8 4.6 8 L8.4 8 C11 8 13 6 22.75 1.5",
 } as const satisfies Record<Tone, string>;
 
-function ContourSign({ tone, size }: { tone: Tone; size: ToneSyllablesSize }) {
+interface ContourSignProps {
+  tone: Tone;
+  size: ToneSyllablesSize;
+}
+
+function ContourSign({ tone, size }: ContourSignProps) {
   return (
     <svg
       aria-hidden="true"

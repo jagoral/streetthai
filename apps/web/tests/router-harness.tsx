@@ -10,21 +10,21 @@ import {
 } from "@tanstack/react-router";
 import { createRoot } from "react-dom/client";
 
-export type HarnessRoute = {
+export interface HarnessRoute {
   path: string;
   component: RouteComponent;
-};
+}
 
-export type MountRoutesOptions = {
+export interface MountRoutesOptions {
   initialPath: string;
   routes: HarnessRoute[];
   layout?: RouteComponent;
-};
+}
 
-export type MountedRoutes = {
+export interface MountedRoutes {
   router: AnyRouter;
   unmount: () => void;
-};
+}
 
 /**
  * Mounts screens in a memory-history router, wrapped in an optional layout that renders an
