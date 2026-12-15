@@ -1,0 +1,893 @@
+{
+  "id": "placeholder-thin-slice",
+  "automatedChecksPassed": false,
+  "spotCheck": null,
+  "phrases": [
+    {
+      "id": "drop-off",
+      "status": "placeholder",
+      "meaning": "Please leave it at the lobby.",
+      "tip": "Women end statements and polite requests with kâ; men always use kráp.",
+      "lines": {
+        "male": {
+          "thai": "วางไว้ที่ล็อบบี้ได้เลยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "waang",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "wái",
+              "tone": "high"
+            },
+            {
+              "soundSpelling": "tîi",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "lɔ́p",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bîi",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "ləəi",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high"
+            }
+          ]
+        },
+        "female": {
+          "thai": "วางไว้ที่ล็อบบี้ได้เลยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "waang",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "wái",
+              "tone": "high"
+            },
+            {
+              "soundSpelling": "tîi",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "lɔ́p",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bîi",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "ləəi",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "arriving-soon",
+      "status": "placeholder",
+      "meaning": "Coming down now, 5 minutes.",
+      "tip": "Women end statements and polite requests with kâ; men always use kráp.",
+      "lines": {
+        "male": {
+          "thai": "กำลังลงไปครับ อีก 5 นาที",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "gam",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lang",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "long",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high"
+            },
+            {
+              "soundSpelling": "ìik",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "hâa",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "naa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tii",
+              "tone": "mid"
+            }
+          ]
+        },
+        "female": {
+          "thai": "กำลังลงไปค่ะ อีก 5 นาที",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "gam",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lang",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "long",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "ìik",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "hâa",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "naa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tii",
+              "tone": "mid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "condo-repair",
+      "status": "placeholder",
+      "meaning": "AC isn't cold; could you send a technician?",
+      "tip": "Women use kâ after the statement and ká after the question.",
+      "lines": {
+        "male": {
+          "thai": "แอร์ไม่เย็นครับ รบกวนส่งช่างมาดูหน่อยได้ไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "ɛɛ",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "yen",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high"
+            },
+            {
+              "soundSpelling": "róp",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "guan",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "sòng",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "châang",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "maa",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high"
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high"
+            }
+          ]
+        },
+        "female": {
+          "thai": "แอร์ไม่เย็นค่ะ รบกวนส่งช่างมาดูหน่อยได้ไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "ɛɛ",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "yen",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "róp",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "guan",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "sòng",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "châang",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "maa",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high"
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rent-paid",
+      "status": "placeholder",
+      "meaning": "Transferred the rent already.",
+      "tip": "Women end statements and polite requests with kâ; men always use kráp.",
+      "lines": {
+        "male": {
+          "thai": "โอนค่าเช่าเรียบร้อยแล้วครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "oon",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "kâa",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "châo",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "rîap",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rɔ́ɔi",
+              "tone": "high"
+            },
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high"
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high"
+            }
+          ]
+        },
+        "female": {
+          "thai": "โอนค่าเช่าเรียบร้อยแล้วค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "oon",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "kâa",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "châo",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "rîap",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rɔ́ɔi",
+              "tone": "high"
+            },
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high"
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "laundry-check",
+      "status": "placeholder",
+      "meaning": "Is the laundry ready yet?",
+      "tip": "Women end direct questions with ká; men always use kráp.",
+      "lines": {
+        "male": {
+          "thai": "ซักผ้าเสร็จหรือยังครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "sák",
+              "tone": "high"
+            },
+            {
+              "soundSpelling": "pâa",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "sèt",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "rʉ̌ʉ",
+              "tone": "rising"
+            },
+            {
+              "soundSpelling": "yang",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high"
+            }
+          ]
+        },
+        "female": {
+          "thai": "ซักผ้าเสร็จหรือยังคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "sák",
+              "tone": "high"
+            },
+            {
+              "soundSpelling": "pâa",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "sèt",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "rʉ̌ʉ",
+              "tone": "rising"
+            },
+            {
+              "soundSpelling": "yang",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "pickup-time",
+      "status": "placeholder",
+      "meaning": "What time works tomorrow?",
+      "tip": "Women end direct questions with ká; men always use kráp.",
+      "lines": {
+        "male": {
+          "thai": "พรุ่งนี้กี่โมงสะดวกครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "prûng",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high"
+            },
+            {
+              "soundSpelling": "gìi",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "moong",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dùak",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high"
+            }
+          ]
+        },
+        "female": {
+          "thai": "พรุ่งนี้กี่โมงสะดวกคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "prûng",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high"
+            },
+            {
+              "soundSpelling": "gìi",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "moong",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dùak",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "prices": [
+    {
+      "id": "baht-95",
+      "status": "placeholder",
+      "amount": 95,
+      "thai": "ค่าเข้าชม ๙๕ บาทครับ",
+      "syllables": [
+        {
+          "soundSpelling": "kâa",
+          "tone": "falling"
+        },
+        {
+          "soundSpelling": "kâo",
+          "tone": "falling"
+        },
+        {
+          "soundSpelling": "chom",
+          "tone": "mid"
+        },
+        {
+          "soundSpelling": "gâao",
+          "tone": "falling"
+        },
+        {
+          "soundSpelling": "sìp",
+          "tone": "low"
+        },
+        {
+          "soundSpelling": "hâa",
+          "tone": "falling"
+        },
+        {
+          "soundSpelling": "bàat",
+          "tone": "low"
+        },
+        {
+          "soundSpelling": "kráp",
+          "tone": "high"
+        }
+      ],
+      "clips": {}
+    },
+    {
+      "id": "baht-1000",
+      "status": "placeholder",
+      "amount": 1000,
+      "thai": "ทั้งหมด 1000 บาทใช่ไหมครับ งั้นโอนเลยนะครับ",
+      "syllables": [
+        {
+          "soundSpelling": "táng",
+          "tone": "high",
+          "joinsNext": true
+        },
+        {
+          "soundSpelling": "mòt",
+          "tone": "low"
+        },
+        {
+          "soundSpelling": "nʉ̀ng",
+          "tone": "low"
+        },
+        {
+          "soundSpelling": "pan",
+          "tone": "mid"
+        },
+        {
+          "soundSpelling": "bàat",
+          "tone": "low"
+        },
+        {
+          "soundSpelling": "châi",
+          "tone": "falling"
+        },
+        {
+          "soundSpelling": "mái",
+          "tone": "high"
+        },
+        {
+          "soundSpelling": "kráp",
+          "tone": "high"
+        },
+        {
+          "soundSpelling": "ngán",
+          "tone": "high"
+        },
+        {
+          "soundSpelling": "oon",
+          "tone": "mid"
+        },
+        {
+          "soundSpelling": "ləəi",
+          "tone": "mid"
+        },
+        {
+          "soundSpelling": "ná",
+          "tone": "high"
+        },
+        {
+          "soundSpelling": "kráp",
+          "tone": "high"
+        }
+      ],
+      "clips": {}
+    },
+    {
+      "id": "baht-15000",
+      "status": "placeholder",
+      "amount": 15000,
+      "thai": "ค่าเช่าห้องเดือนละ 15,000.- ค่ะ",
+      "syllables": [
+        {
+          "soundSpelling": "kâa",
+          "tone": "falling"
+        },
+        {
+          "soundSpelling": "châo",
+          "tone": "falling"
+        },
+        {
+          "soundSpelling": "hɔ̂ng",
+          "tone": "falling"
+        },
+        {
+          "soundSpelling": "dʉan",
+          "tone": "mid"
+        },
+        {
+          "soundSpelling": "lá",
+          "tone": "high"
+        },
+        {
+          "soundSpelling": "nʉ̀ng",
+          "tone": "low"
+        },
+        {
+          "soundSpelling": "mʉ̀ʉn",
+          "tone": "low"
+        },
+        {
+          "soundSpelling": "hâa",
+          "tone": "falling"
+        },
+        {
+          "soundSpelling": "pan",
+          "tone": "mid"
+        },
+        {
+          "soundSpelling": "bàat",
+          "tone": "low"
+        },
+        {
+          "soundSpelling": "kâ",
+          "tone": "falling"
+        }
+      ],
+      "clips": {}
+    },
+    {
+      "id": "baht-22000",
+      "status": "placeholder",
+      "amount": 22000,
+      "thai": "ห้องสองห้องนอนราคา 22,000฿ ต่อเดือนค่ะ",
+      "syllables": [
+        {
+          "soundSpelling": "hɔ̂ng",
+          "tone": "falling"
+        },
+        {
+          "soundSpelling": "sɔ̌ɔng",
+          "tone": "rising"
+        },
+        {
+          "soundSpelling": "hɔ̂ng",
+          "tone": "falling",
+          "joinsNext": true
+        },
+        {
+          "soundSpelling": "nɔɔn",
+          "tone": "mid"
+        },
+        {
+          "soundSpelling": "raa",
+          "tone": "mid",
+          "joinsNext": true
+        },
+        {
+          "soundSpelling": "kaa",
+          "tone": "mid"
+        },
+        {
+          "soundSpelling": "sɔ̌ɔng",
+          "tone": "rising"
+        },
+        {
+          "soundSpelling": "mʉ̀ʉn",
+          "tone": "low"
+        },
+        {
+          "soundSpelling": "sɔ̌ɔng",
+          "tone": "rising"
+        },
+        {
+          "soundSpelling": "pan",
+          "tone": "mid"
+        },
+        {
+          "soundSpelling": "bàat",
+          "tone": "low"
+        },
+        {
+          "soundSpelling": "dtɔ̀ɔ",
+          "tone": "low"
+        },
+        {
+          "soundSpelling": "dʉan",
+          "tone": "mid"
+        },
+        {
+          "soundSpelling": "kâ",
+          "tone": "falling"
+        }
+      ],
+      "clips": {}
+    }
+  ],
+  "dishes": [
+    {
+      "slug": "pad-kra-pao",
+      "status": "placeholder",
+      "name": "Pad kra pao",
+      "sentences": {
+        "male": {
+          "thai": "ผัดกะเพราหมูสับ ไม่ใส่พริก เพิ่มไข่ดาว ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "pàt",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "gà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "prao",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising"
+            },
+            {
+              "soundSpelling": "sàp",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "sài",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "prík",
+              "tone": "high"
+            },
+            {
+              "soundSpelling": "pə̂əm",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "kài",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "daao",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high"
+            }
+          ]
+        },
+        "female": {
+          "thai": "ผัดกะเพราหมูสับ ไม่ใส่พริก เพิ่มไข่ดาว ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "pàt",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "gà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "prao",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising"
+            },
+            {
+              "soundSpelling": "sàp",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "sài",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "prík",
+              "tone": "high"
+            },
+            {
+              "soundSpelling": "pə̂əm",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "kài",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "daao",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
