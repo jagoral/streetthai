@@ -2,6 +2,7 @@ import type { PhraseCard, PhraseLine, Voice } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import type { AudioPlayer } from "../audio/audio-player.ts";
+import { Chevron } from "./chevron.tsx";
 import { PlayButton } from "./play-button.tsx";
 import { PreviewAudioBadge } from "./preview-audio-badge.tsx";
 import { ToneSyllables } from "./tone-syllables.tsx";
@@ -41,18 +42,7 @@ export function PhraseCardScreen({ card, audio, initialVoice = "male" }: PhraseC
           to="/phrases"
           className="flex min-h-11 items-center gap-0.5 rounded-full pr-2.5 pl-1 text-ui-md font-medium"
         >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            className="size-5.5 shrink-0"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M15 18l-6-6 6-6" />
-          </svg>
+          <Chevron direction="back" className="size-5.5 shrink-0" />
           Phrases
         </Link>
         <MoreSheet meaning={card.meaning} line={line} />
@@ -123,18 +113,7 @@ function MoreSheet({ meaning, line }: MoreSheetProps) {
             >
               <span className="flex min-h-6 items-center justify-between gap-3 text-ui-md font-medium">
                 Show to Local
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  className="size-4.5 shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M9 6l6 6-6 6" />
-                </svg>
+                <Chevron direction="forward" className="size-4.5 shrink-0" />
               </span>
               <span lang="th" data-slot="local-thai" className="block font-thai text-thai-lg">
                 {line.thai}
