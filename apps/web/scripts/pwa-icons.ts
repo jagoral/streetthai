@@ -23,7 +23,7 @@ export const pwaIcons = [
 
 /**
  * Renders the loop mark (ADR-0004) as a PNG: the dark `low` tone stroke on a dark `background` tile, its ink
- * box 76% of the canvas wide and centred, which keeps every mark pixel inside the 80% maskable safe circle.
+ * box 78% of the canvas wide and centred, which keeps every mark pixel inside the 80% maskable safe circle.
  * Rounded tiles have a 12% corner radius and are RGBA; full-bleed tiles are opaque RGB. Coverage is computed
  * analytically per sub-row with arithmetic and square roots only, so the output is anti-aliased and
  * byte-for-byte deterministic on every platform.
@@ -90,7 +90,7 @@ type PixelCapsule = Capsule & {
 
 type Arc = { center: Point; radius: number; turn: number; rx: number; ry: number };
 
-const markShare = 0.76;
+const markShare = 0.78;
 const tileRadiusShare = 0.12;
 const subRows = 16;
 const maxSegment = 2;
