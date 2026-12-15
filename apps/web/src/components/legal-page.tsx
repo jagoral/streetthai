@@ -10,6 +10,7 @@ import {
   type LegalTable,
 } from "../legal/legal-document.ts";
 import { merchantOfRecord, sellerLine, supportEmail } from "../legal/seller.ts";
+import { Chevron } from "./chevron.tsx";
 
 export type LegalPageProps = {
   document: LegalDocument;
@@ -32,7 +33,7 @@ export function LegalPage({ document }: LegalPageProps) {
       </a>
       <header className="mx-auto flex w-full max-w-144 items-center justify-between px-2 pt-[env(safe-area-inset-top)]">
         <a href={backHref} className="flex min-h-11 items-center gap-1 pr-3 pl-2 select-none">
-          <ChevronLeft />
+          <Chevron direction="back" className="size-5 shrink-0" />
           Back
         </a>
         <Link to="/" className="flex min-h-11 items-center px-2 font-medium">
@@ -252,19 +253,4 @@ function paragraphKey(text: readonly Inline[]): string {
 
 function cellText(text: readonly Inline[]): string {
   return text.map((run) => (typeof run === "string" ? run : run.text)).join("");
-}
-
-function ChevronLeft() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M15 6l-6 6 6 6"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
 }
