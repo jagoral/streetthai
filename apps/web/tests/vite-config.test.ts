@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { loadContent } from "@streetthai/content";
 import { expect, test } from "vitest";
+import { BUILD_MODE } from "../src/build-mode.ts";
 import viteConfig, {
   nitroOptions,
   prerenderedRoutes,
@@ -76,8 +78,19 @@ test("the service worker build fails loudly when Nitro has not set its public ou
   ).toThrow(expect.objectContaining({ name: "ServiceWorkerBuildError" }));
 });
 
-test("/, /settings and the legal pages are prerendered through both Nitro routeRules and tanstackStart pages", () => {
-  const routes = ["/", "/settings", "/privacy", "/terms", "/refund"];
+test("the four root tabs, every loaded Phrase Card and the legal pages are prerendered through both Nitro routeRules and tanstackStart pages", () => {
+  const phraseCards = loadContent(BUILD_MODE).phrases.map(({ id }) => `/phrases/${id}`);
+  expect(phraseCards).toContain("/phrases/drop-off");
+  const routes = [
+    "/",
+    "/phrases",
+    ...phraseCards,
+    "/food",
+    "/settings",
+    "/privacy",
+    "/terms",
+    "/refund",
+  ];
   expect(prerenderedRoutes).toEqual(routes);
   expect(tanstackStartOptions).toEqual({
     prerender: { enabled: true, crawlLinks: false },

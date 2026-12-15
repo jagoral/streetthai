@@ -1,3 +1,4 @@
+import { loadContent } from "@streetthai/content";
 import { designTokens } from "@streetthai/ui";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
@@ -7,11 +8,22 @@ import { nitro } from "nitro/vite";
 import { defineConfig, type Plugin } from "vite";
 import { VitePWA, type VitePWAOptions, type VitePluginPWAAPI } from "vite-plugin-pwa";
 import { APP_TAGLINE } from "./src/app-tagline.ts";
+import { BUILD_MODE } from "./src/build-mode.ts";
 
 /**
- * Routes prerendered to static HTML so the service worker can precache them as the offline shell.
+ * Routes prerendered to static HTML so the service worker can precache them as the offline shell:
+ * the root tabs, one Phrase Card per phrase this build loads, and the legal pages.
  */
-export const prerenderedRoutes = ["/", "/settings", "/privacy", "/terms", "/refund"] as const;
+export const prerenderedRoutes: readonly string[] = [
+  "/",
+  "/phrases",
+  ...loadContent(BUILD_MODE).phrases.map(({ id }) => `/phrases/${id}`),
+  "/food",
+  "/settings",
+  "/privacy",
+  "/terms",
+  "/refund",
+];
 
 /**
  * TanStack Start options: prerenders exactly the declared routes, without crawling links.

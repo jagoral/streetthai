@@ -17,6 +17,7 @@
   "dependencies": {
     "@base-ui/react": "catalog:",
     "@streetthai/api": "workspace:*",
+    "@streetthai/content": "workspace:*",
     "@streetthai/db": "workspace:*",
     "@streetthai/env": "workspace:*",
     "@streetthai/logging": "workspace:*",

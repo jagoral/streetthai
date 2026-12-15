@@ -26,6 +26,7 @@
       "dependencies": {
         "@base-ui/react": "catalog:",
         "@streetthai/api": "workspace:*",
+        "@streetthai/content": "workspace:*",
         "@streetthai/db": "workspace:*",
         "@streetthai/env": "workspace:*",
         "@streetthai/logging": "workspace:*",
@@ -86,6 +87,20 @@
     },
     "packages/config": {
       "name": "@streetthai/config",
+    },
+    "packages/content": {
+      "name": "@streetthai/content",
+      "dependencies": {
+        "@streetthai/ui": "workspace:*",
+        "zod": "catalog:",
+      },
+      "devDependencies": {
+        "@streetthai/config": "workspace:*",
+        "@types/node": "catalog:",
+        "oxlint": "catalog:",
+        "typescript": "catalog:",
+        "vitest": "catalog:",
+      },
     },
     "packages/db": {
       "name": "@streetthai/db",
@@ -689,6 +704,8 @@
     "@streetthai/api": ["@streetthai/api@workspace:packages/api"],
 
     "@streetthai/config": ["@streetthai/config@workspace:packages/config"],
+
+    "@streetthai/content": ["@streetthai/content@workspace:packages/content"],
 
     "@streetthai/db": ["@streetthai/db@workspace:packages/db"],
 

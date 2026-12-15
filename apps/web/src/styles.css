@@ -118,6 +118,14 @@
 }
 
 @layer base {
+  :root {
+    --tab-bar-h: max(60px, 3.75rem);
+    --tab-bottom: max(12px, calc(env(safe-area-inset-bottom, 0px) - 6px));
+    --tab-inset-left: max(16px, env(safe-area-inset-left, 0px));
+    --tab-inset-right: max(16px, env(safe-area-inset-right, 0px));
+    --tab-clear: calc(var(--tab-bottom) + var(--tab-bar-h) + 16px);
+  }
+
   * {
     @apply border-border outline-ring/50;
   }
