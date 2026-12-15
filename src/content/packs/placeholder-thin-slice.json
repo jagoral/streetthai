@@ -551,224 +551,240 @@
       "id": "baht-95",
       "status": "placeholder",
       "amount": 95,
-      "thai": "ค่าเข้าชม ๙๕ บาทครับ",
-      "syllables": [
-        {
-          "soundSpelling": "kâa",
-          "tone": "falling"
-        },
-        {
-          "soundSpelling": "kâo",
-          "tone": "falling"
-        },
-        {
-          "soundSpelling": "chom",
-          "tone": "mid"
-        },
-        {
-          "soundSpelling": "gâao",
-          "tone": "falling"
-        },
-        {
-          "soundSpelling": "sìp",
-          "tone": "low"
-        },
-        {
-          "soundSpelling": "hâa",
-          "tone": "falling"
-        },
-        {
-          "soundSpelling": "bàat",
-          "tone": "low"
-        },
-        {
-          "soundSpelling": "kráp",
-          "tone": "high"
+      "lines": {
+        "male": {
+          "thai": "ค่าเข้าชม ๙๕ บาทครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kâa",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "kâo",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "chom",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "gâao",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "sìp",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "hâa",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "bàat",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high"
+            }
+          ]
         }
-      ],
-      "clips": {}
+      }
     },
     {
       "id": "baht-1000",
       "status": "placeholder",
       "amount": 1000,
-      "thai": "ทั้งหมด 1000 บาทใช่ไหมครับ งั้นโอนเลยนะครับ",
-      "syllables": [
-        {
-          "soundSpelling": "táng",
-          "tone": "high",
-          "joinsNext": true
-        },
-        {
-          "soundSpelling": "mòt",
-          "tone": "low"
-        },
-        {
-          "soundSpelling": "nʉ̀ng",
-          "tone": "low"
-        },
-        {
-          "soundSpelling": "pan",
-          "tone": "mid"
-        },
-        {
-          "soundSpelling": "bàat",
-          "tone": "low"
-        },
-        {
-          "soundSpelling": "châi",
-          "tone": "falling"
-        },
-        {
-          "soundSpelling": "mái",
-          "tone": "high"
-        },
-        {
-          "soundSpelling": "kráp",
-          "tone": "high"
-        },
-        {
-          "soundSpelling": "ngán",
-          "tone": "high"
-        },
-        {
-          "soundSpelling": "oon",
-          "tone": "mid"
-        },
-        {
-          "soundSpelling": "ləəi",
-          "tone": "mid"
-        },
-        {
-          "soundSpelling": "ná",
-          "tone": "high"
-        },
-        {
-          "soundSpelling": "kráp",
-          "tone": "high"
+      "lines": {
+        "male": {
+          "thai": "ทั้งหมด 1000 บาทใช่ไหมครับ งั้นโอนเลยนะครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "táng",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mòt",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "pan",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "bàat",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "châi",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high"
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high"
+            },
+            {
+              "soundSpelling": "ngán",
+              "tone": "high"
+            },
+            {
+              "soundSpelling": "oon",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "ləəi",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high"
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high"
+            }
+          ]
         }
-      ],
-      "clips": {}
+      }
     },
     {
       "id": "baht-15000",
       "status": "placeholder",
       "amount": 15000,
-      "thai": "ค่าเช่าห้องเดือนละ 15,000.- ค่ะ",
-      "syllables": [
-        {
-          "soundSpelling": "kâa",
-          "tone": "falling"
-        },
-        {
-          "soundSpelling": "châo",
-          "tone": "falling"
-        },
-        {
-          "soundSpelling": "hɔ̂ng",
-          "tone": "falling"
-        },
-        {
-          "soundSpelling": "dʉan",
-          "tone": "mid"
-        },
-        {
-          "soundSpelling": "lá",
-          "tone": "high"
-        },
-        {
-          "soundSpelling": "nʉ̀ng",
-          "tone": "low"
-        },
-        {
-          "soundSpelling": "mʉ̀ʉn",
-          "tone": "low"
-        },
-        {
-          "soundSpelling": "hâa",
-          "tone": "falling"
-        },
-        {
-          "soundSpelling": "pan",
-          "tone": "mid"
-        },
-        {
-          "soundSpelling": "bàat",
-          "tone": "low"
-        },
-        {
-          "soundSpelling": "kâ",
-          "tone": "falling"
+      "lines": {
+        "female": {
+          "thai": "ค่าเช่าห้องเดือนละ 15,000.- ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kâa",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "châo",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "hɔ̂ng",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "dʉan",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "lá",
+              "tone": "high"
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "mʉ̀ʉn",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "hâa",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "pan",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "bàat",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling"
+            }
+          ]
         }
-      ],
-      "clips": {}
+      }
     },
     {
       "id": "baht-22000",
       "status": "placeholder",
       "amount": 22000,
-      "thai": "ห้องสองห้องนอนราคา 22,000฿ ต่อเดือนค่ะ",
-      "syllables": [
-        {
-          "soundSpelling": "hɔ̂ng",
-          "tone": "falling"
-        },
-        {
-          "soundSpelling": "sɔ̌ɔng",
-          "tone": "rising"
-        },
-        {
-          "soundSpelling": "hɔ̂ng",
-          "tone": "falling",
-          "joinsNext": true
-        },
-        {
-          "soundSpelling": "nɔɔn",
-          "tone": "mid"
-        },
-        {
-          "soundSpelling": "raa",
-          "tone": "mid",
-          "joinsNext": true
-        },
-        {
-          "soundSpelling": "kaa",
-          "tone": "mid"
-        },
-        {
-          "soundSpelling": "sɔ̌ɔng",
-          "tone": "rising"
-        },
-        {
-          "soundSpelling": "mʉ̀ʉn",
-          "tone": "low"
-        },
-        {
-          "soundSpelling": "sɔ̌ɔng",
-          "tone": "rising"
-        },
-        {
-          "soundSpelling": "pan",
-          "tone": "mid"
-        },
-        {
-          "soundSpelling": "bàat",
-          "tone": "low"
-        },
-        {
-          "soundSpelling": "dtɔ̀ɔ",
-          "tone": "low"
-        },
-        {
-          "soundSpelling": "dʉan",
-          "tone": "mid"
-        },
-        {
-          "soundSpelling": "kâ",
-          "tone": "falling"
+      "lines": {
+        "female": {
+          "thai": "ห้องสองห้องนอนราคา 22,000฿ ต่อเดือนค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "hɔ̂ng",
+              "tone": "falling"
+            },
+            {
+              "soundSpelling": "sɔ̌ɔng",
+              "tone": "rising"
+            },
+            {
+              "soundSpelling": "hɔ̂ng",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nɔɔn",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "raa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kaa",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "sɔ̌ɔng",
+              "tone": "rising"
+            },
+            {
+              "soundSpelling": "mʉ̀ʉn",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "sɔ̌ɔng",
+              "tone": "rising"
+            },
+            {
+              "soundSpelling": "pan",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "bàat",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "dtɔ̀ɔ",
+              "tone": "low"
+            },
+            {
+              "soundSpelling": "dʉan",
+              "tone": "mid"
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling"
+            }
+          ]
         }
-      ],
-      "clips": {}
+      }
     }
   ],
   "dishes": [

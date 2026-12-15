@@ -1,15 +1,8 @@
-export {
-  buildModes,
-  ContentPackError,
-  loadContent,
-  parseContentPack,
-  type BuildMode,
-  type ThinSliceContent,
-} from "./lib/loader.ts";
+export { buildModes, loadContent, type BuildMode, type ThinSliceContent } from "./lib/loader.ts";
+export { parseStudioPack, StudioPackError } from "./lib/parse/studio-pack.ts";
 export {
   clipSchema,
   clipSources,
-  contentPackSchema,
   dishSchema,
   dishSentenceSchema,
   particles,
@@ -19,12 +12,11 @@ export {
   priceItemSchema,
   reviewStatuses,
   spotCheckSchema,
+  studioPackSchema,
   syllableSchema,
-  voiceClipsSchema,
   voices,
   type Clip,
   type ClipSource,
-  type ContentPack,
   type Dish,
   type DishSentence,
   type Particle,
@@ -33,7 +25,7 @@ export {
   type PriceItem,
   type ReviewStatus,
   type SpotCheck,
+  type StudioPack,
   type Syllable,
   type Voice,
-  type VoiceClips,
 } from "./lib/schema.ts";

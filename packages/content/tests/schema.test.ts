@@ -12,6 +12,7 @@ import {
   femaleLine,
   femaleStatementLine,
   maleLine,
+  malePriceLine,
   phraseCard,
   priceItem,
 } from "./builders.ts";
@@ -71,6 +72,11 @@ describe("phraseCardSchema", () => {
     }
   });
 
+  test("rejects a card without a line in each voice", () => {
+    const result = phraseCardSchema.safeParse(phraseCard({ lines: { male: maleLine } }));
+    expect(result.error?.issues.map((issue) => issue.path.join("."))).toEqual(["lines.female"]);
+  });
+
   test("rejects a female line that ends with kráp", () => {
     const result = phraseCardSchema.safeParse(
       phraseCard({ lines: { male: maleLine, female: maleLine } }),
@@ -120,13 +126,44 @@ describe("syllableSchema", () => {
 });
 
 describe("priceItemSchema", () => {
-  test("parses an amount in baht with Thai, Sound Spelling and optional voice clips", () => {
+  test("parses an amount in baht with a line in one voice and its optional clip", () => {
     const item = priceItemSchema.parse(
-      priceItem({ clips: { female: { url: "/audio/95-f.mp3", source: "preview" } } }),
+      priceItem({
+        lines: { male: { ...malePriceLine, clip: { url: "/audio/95-m.mp3", source: "preview" } } },
+      }),
     );
     expect(item.amount).toBe(95);
-    expect(item.clips.male).toBeUndefined();
-    expect(item.clips.female?.url).toBe("/audio/95-f.mp3");
+    expect(item.lines.female).toBeUndefined();
+    expect(item.lines.male?.particle).toBe("kráp");
+    expect(item.lines.male?.clip?.url).toBe("/audio/95-m.mp3");
+  });
+
+  test("accepts a line in each voice", () => {
+    const female = { ...femaleStatementLine, clip: { url: "/f.mp3", source: "preview" } };
+    const item = priceItemSchema.parse(priceItem({ lines: { male: malePriceLine, female } }));
+    expect(item.lines.female?.clip?.url).toBe("/f.mp3");
+  });
+
+  test("rejects a price with no line", () => {
+    const result = priceItemSchema.safeParse(priceItem({ lines: {} }));
+    expect(result.error?.issues.map((issue) => issue.path.join("."))).toEqual(["lines"]);
+  });
+
+  test("rejects a male clip on a line that carries a female particle", () => {
+    const result = priceItemSchema.safeParse(
+      priceItem({
+        lines: { male: { ...femaleStatementLine, clip: { url: "/m.mp3", source: "preview" } } },
+      }),
+    );
+    expect(result.error?.issues.map((issue) => issue.path.join("."))).toEqual([
+      "lines.male.particle",
+    ]);
+  });
+
+  test("rejects a voice outside male and female", () => {
+    expect(priceItemSchema.safeParse(priceItem({ lines: { child: malePriceLine } })).success).toBe(
+      false,
+    );
   });
 
   test("rejects a non-positive or fractional amount", () => {

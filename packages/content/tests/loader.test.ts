@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { buildModes, ContentPackError, loadContent, parseContentPack } from "../index.ts";
+import { buildModes, loadContent, parseStudioPack, StudioPackError } from "../index.ts";
 import { dish, pack, phraseCard, priceItem } from "./builders.ts";
 
 const mixedPhrases = [
@@ -37,7 +37,7 @@ const unchecked = pack({
   phrases: [phraseCard({ id: "unchecked-placeholder", status: "placeholder" })],
   dishes: [dish({ slug: "unchecked-dish", status: "placeholder" })],
 });
-const packs = [spotChecked, checksOnly, failedSpotCheck, unchecked];
+const packs = [spotChecked, checksOnly, failedSpotCheck, unchecked].map(parseStudioPack);
 
 const ids = (items: readonly { readonly id: string }[]) => items.map((item) => item.id);
 
@@ -90,33 +90,36 @@ describe("loadContent", () => {
 
   test("a spot-check pass does not admit a pack that failed the automated checks", () => {
     const content = loadContent("live", [
-      pack({
-        automatedChecksPassed: false,
-        spotCheck: { passed: true, reviewer: "TFL reviewer", date: "2026-12-01" },
-      }),
+      parseStudioPack(
+        pack({
+          automatedChecksPassed: false,
+          spotCheck: { passed: true, reviewer: "TFL reviewer", date: "2026-12-01" },
+        }),
+      ),
     ]);
     expect(content.phrases).toEqual([]);
   });
 
-  test("throws a ContentPackError naming each broken field", () => {
+  test("parseStudioPack throws a StudioPackError naming each broken field", () => {
     const broken = pack({
       phrases: [
         phraseCard({ lines: { male: dish().sentences.female, female: dish().sentences.female } }),
       ],
     });
-    expect(() => loadContent("internal", [broken])).toThrow(ContentPackError);
+    expect(() => parseStudioPack(broken)).toThrow(StudioPackError);
+    expect(() => parseStudioPack(broken)).toThrow(/^A Studio Pack is invalid:/);
     expect(problemsOf(broken)).toEqual([
       "phrases.0.lines.male.particle: A male line ends with kráp, not kâ.",
     ]);
   });
 });
 
-function problemsOf(input: unknown): readonly string[] {
+function problemsOf(input: object): readonly string[] {
   try {
-    parseContentPack(input);
+    parseStudioPack(input);
   } catch (error) {
-    if (error instanceof ContentPackError) return error.problems;
+    if (error instanceof StudioPackError) return error.problems;
     throw error;
   }
-  throw new Error("expected parseContentPack to throw");
+  throw new Error("expected parseStudioPack to throw");
 }

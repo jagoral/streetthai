@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
-import { loadContent, type Syllable } from "../index.ts";
+import { loadContent, voices, type Syllable, type Voice } from "../index.ts";
 
 const repoRoot = join(import.meta.dirname, "../../..");
 const committedThaiSources = [
@@ -9,6 +9,10 @@ const committedThaiSources = [
   "internal-docs/product-vision/06-thai-phonetics-and-tone-system.md",
   "internal-docs/product-vision/07-ux-wireframes-and-core-flows.md",
 ].map((path) => readFileSync(join(repoRoot, path), "utf8"));
+
+const politePair = /ครับ\/(ค่ะ|คะ)/g;
+
+const decisionsLogExceptions = ["dish pad-kra-pao female"];
 
 const seed = loadContent("internal");
 
@@ -33,12 +37,22 @@ describe("placeholder seed", () => {
     expect(new Set(seed.dishes.map((item) => item.slug)).size).toBe(seed.dishes.length);
   });
 
-  test("copies every Thai string from Thai already committed, up to the polite particle", () => {
-    const sources = committedThaiSources.map(canonicalThai);
-    const uncommitted = seedThai().filter(
-      (thai) => !sources.some((source) => source.includes(canonicalThai(thai))),
-    );
-    expect(uncommitted).toEqual([]);
+  test("copies every Thai line verbatim from committed Thai, or from its voice's side of a ครับ/ค่ะ or ครับ/คะ pair", () => {
+    const uncommitted = seedThai()
+      .filter(
+        ({ voice, thai }) => !committedThaiSources.some((source) => carries(source, voice, thai)),
+      )
+      .map(({ where }) => where);
+    expect(uncommitted).toEqual(decisionsLogExceptions);
+  });
+
+  test("reads a polite pair as one particle per voice, never a free particle swap", () => {
+    const source = "ซักผ้าเสร็จหรือยังครับ/คะ";
+    expect(carries(source, "male", "ซักผ้าเสร็จหรือยังครับ")).toBe(true);
+    expect(carries(source, "female", "ซักผ้าเสร็จหรือยังคะ")).toBe(true);
+    expect(carries(source, "female", "ซักผ้าเสร็จหรือยังค่ะ")).toBe(false);
+    expect(carries(source, "female", "ซักผ้าเสร็จหรือยังครับ")).toBe(false);
+    expect(carries("ค่าเข้าชม ๙๕ บาทครับ", "female", "ค่าเข้าชม ๙๕ บาทค่ะ")).toBe(false);
   });
 
   test("copies every Sound Spelling syllable from committed Sound Spelling", () => {
@@ -57,12 +71,25 @@ describe("placeholder seed", () => {
   });
 });
 
-function seedThai(): string[] {
+type SeedLine = { readonly where: string; readonly voice: Voice; readonly thai: string };
+
+function seedThai(): SeedLine[] {
   return [
-    ...seed.phrases.flatMap((card) => [card.lines.male.thai, card.lines.female.thai]),
-    ...seed.prices.map((item) => item.thai),
-    ...seed.dishes.flatMap((item) => [item.sentences.male.thai, item.sentences.female.thai]),
+    ...seed.phrases.flatMap((card) => linesOf("phrase", card.id, card.lines)),
+    ...seed.prices.flatMap((item) => linesOf("price", item.id, item.lines)),
+    ...seed.dishes.flatMap((item) => linesOf("dish", item.slug, item.sentences)),
   ];
+}
+
+function linesOf(
+  kind: string,
+  id: string,
+  lines: Partial<Readonly<Record<Voice, { readonly thai: string }>>>,
+): SeedLine[] {
+  return voices.flatMap((voice) => {
+    const line = lines[voice];
+    return line === undefined ? [] : [{ where: `${kind} ${id} ${voice}`, voice, thai: line.thai }];
+  });
 }
 
 function seedSyllables(): Syllable[] {
@@ -71,7 +98,7 @@ function seedSyllables(): Syllable[] {
       ...card.lines.male.syllables,
       ...card.lines.female.syllables,
     ]),
-    ...seed.prices.flatMap((item) => item.syllables),
+    ...seed.prices.flatMap((item) => voices.flatMap((voice) => item.lines[voice]?.syllables ?? [])),
     ...seed.dishes.flatMap((item) => [
       ...item.sentences.male.syllables,
       ...item.sentences.female.syllables,
@@ -79,8 +106,8 @@ function seedSyllables(): Syllable[] {
   ];
 }
 
-function canonicalThai(text: string): string {
-  return text.replaceAll(/ครับ\/(?:ค่ะ|คะ)|ครับ|ค่ะ|คะ/g, "<particle>");
+function carries(source: string, voice: Voice, thai: string): boolean {
+  return source.replaceAll(politePair, voice === "male" ? "ครับ" : "$1").includes(thai);
 }
 
 function soundSpellingTokens(text: string): string[] {

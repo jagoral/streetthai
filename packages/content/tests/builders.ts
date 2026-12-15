@@ -41,18 +41,23 @@ export function phraseCard(overrides: Record<string, unknown> = {}) {
   };
 }
 
+export const malePriceLine = {
+  thai: "ค่าเข้าชม ๙๕ บาทครับ",
+  particle: "kráp",
+  syllables: [
+    { soundSpelling: "gâao", tone: "falling" },
+    { soundSpelling: "sìp", tone: "low" },
+    { soundSpelling: "hâa", tone: "falling" },
+    { soundSpelling: "kráp", tone: "high" },
+  ],
+} as const;
+
 export function priceItem(overrides: Record<string, unknown> = {}) {
   return {
     id: "baht-95",
     status: "generated",
     amount: 95,
-    thai: "ค่าเข้าชม ๙๕ บาทครับ",
-    syllables: [
-      { soundSpelling: "gâao", tone: "falling" },
-      { soundSpelling: "sìp", tone: "low" },
-      { soundSpelling: "hâa", tone: "falling" },
-    ],
-    clips: {},
+    lines: { male: malePriceLine },
     ...overrides,
   };
 }
