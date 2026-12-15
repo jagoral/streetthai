@@ -6,6 +6,7 @@ import { priceQuestions, type PriceQuestion } from "../lib/price-drill.ts";
 import { cn } from "../lib/utils.ts";
 import { Chevron } from "./chevron.tsx";
 import { PlayButton } from "./play-button.tsx";
+import { PreviewAudioBadge } from "./preview-audio-badge.tsx";
 import { ToneSyllables } from "./tone-syllables.tsx";
 import { Button } from "./ui/button.tsx";
 import { VoiceChoice } from "./voice-choice.tsx";
@@ -172,6 +173,7 @@ function DrillQuestion({
         </p>
         <PlayButton url={question.clipUrl} audio={audio} label="Replay" autoPlay />
         <p className="text-ui-xs text-muted-foreground">{voiceLabels[voice]}</p>
+        {question.line.clip?.source === "preview" && <PreviewAudioBadge />}
       </div>
       <div className="flex flex-1 flex-col justify-end gap-3 px-4 pt-6">
         {answered && (
@@ -238,12 +240,8 @@ function DrillScore({
     >
       <div className="flex flex-col gap-6 px-6 pt-16">
         <h1 data-slot="price-score" className="flex flex-wrap items-baseline gap-x-2">
-          <span className="font-sound text-sound-lg font-semibold tabular-nums">
-            {missed.length === 0 ? `All ${correct}` : correct}
-          </span>
-          <span className="text-ui-lg">
-            {missed.length === 0 ? "heard right" : `of ${questions.length} heard right`}
-          </span>
+          <span className="font-sound text-sound-lg font-semibold tabular-nums">{correct}</span>
+          <span className="text-ui-lg">of {questions.length} heard right</span>
         </h1>
         {missed.length > 0 && (
           <section aria-labelledby="price-missed" className="flex flex-col gap-2">

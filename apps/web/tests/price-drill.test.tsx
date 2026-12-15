@@ -39,6 +39,7 @@ test("Start plays each price's vendor clip in the chosen voice and shows four am
 
   await expect.element(page.getByRole("heading", { level: 1, name: "1 of 2" })).toBeVisible();
   await expect.element(page.getByText("Female voice")).toBeVisible();
+  await expect.element(page.getByText("Preview Audio")).toBeVisible();
   const amount = page.getByText(baht(15000)).element();
   expect(getComputedStyle(amount).fontSize).toBe(designTokens.light.text.soundMd.size);
   expect(audio.started).toEqual([fixtureClipUrl]);
@@ -135,7 +136,7 @@ test("after the last price the score card shows correct over total and the misse
   await expect.element(page.getByRole("heading", { level: 1, name: "1 of 2" })).toBeVisible();
 });
 
-test("a clean run reads All n heard right", async () => {
+test("a clean run reads n of n heard right", async () => {
   mountDrill(pricesWithClips(), new FakeAudioPlayer());
   await page.getByRole("button", { name: "Start" }).click();
   for (const amount of [95, 1000]) {
@@ -144,7 +145,7 @@ test("a clean run reads All n heard right", async () => {
   }
 
   await expect
-    .element(page.getByRole("heading", { level: 1, name: "All 2 heard right" }))
+    .element(page.getByRole("heading", { level: 1, name: "2 of 2 heard right" }))
     .toBeVisible();
   await expect.element(page.getByRole("region")).not.toBeInTheDocument();
 });
@@ -164,7 +165,7 @@ test("a price without a clip in the chosen voice is skipped, not asked silently"
   await page.getByRole("button", { name: "Next" }).click();
 
   await expect
-    .element(page.getByRole("heading", { level: 1, name: "All 1 heard right" }))
+    .element(page.getByRole("heading", { level: 1, name: "1 of 1 heard right" }))
     .toBeVisible();
   expect(audio.started).toEqual([fixtureClipUrl]);
 });
