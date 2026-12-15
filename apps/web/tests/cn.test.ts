@@ -7,6 +7,13 @@ test("cn drops falsy classes and lets a later Tailwind class override an earlier
   );
 });
 
+test("cn keeps a design-token font size next to a text colour and merges two sizes", () => {
+  expect(cn("text-ui-sm text-secondary-foreground")).toBe("text-ui-sm text-secondary-foreground");
+  expect(cn("text-sound-lg", "text-tone-low")).toBe("text-sound-lg text-tone-low");
+  expect(cn("text-thai-xl text-card-foreground")).toBe("text-thai-xl text-card-foreground");
+  expect(cn("text-ui-sm", "text-ui-md")).toBe("text-ui-md");
+});
+
 test("cn merges conflicting semantic color utilities", () => {
   expect(cn("bg-tone-playing text-tone-low", "text-tone-rising")).toBe(
     "bg-tone-playing text-tone-rising",

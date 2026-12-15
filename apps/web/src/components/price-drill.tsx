@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../audio/audio-player.ts";
 import { priceQuestions, type PriceQuestion } from "../lib/price-drill.ts";
 import { cn } from "../lib/utils.ts";
+import { Chevron } from "./chevron.tsx";
 import { PlayButton } from "./play-button.tsx";
 import { ToneSyllables } from "./tone-syllables.tsx";
 import { Button } from "./ui/button.tsx";
@@ -81,16 +82,14 @@ function DrillStart({
           to="/"
           className="flex min-h-11 items-center gap-0.5 rounded-full pr-2.5 pl-1 text-ui-md font-medium"
         >
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5.5 shrink-0" {...strokeIcon}>
-            <path d="M15 18l-6-6 6-6" />
-          </svg>
+          <Chevron direction="back" className="size-5.5 shrink-0" />
           Home
         </Link>
       }
       footer={
         questionCount > 0 && (
-          <Button onClick={onStart} className="h-16 w-full rounded-full">
-            <span className="text-ui-md">Start</span>
+          <Button onClick={onStart} className="h-16 w-full rounded-full text-ui-md">
+            Start
           </Button>
         )
       }
@@ -153,8 +152,8 @@ function DrillQuestion({
       }
       footer={
         answered && (
-          <Button onClick={onNext} className="h-16 w-full rounded-full">
-            <span className="text-ui-md">Next</span>
+          <Button onClick={onNext} className="h-16 w-full rounded-full text-ui-md">
+            Next
           </Button>
         )
       }
@@ -231,8 +230,8 @@ function DrillScore({
           >
             Done
           </Link>
-          <Button variant="ghost" onClick={onAgain} className="h-11 rounded-full px-4">
-            <span className="text-ui-md">Go again</span>
+          <Button variant="ghost" onClick={onAgain} className="h-11 rounded-full px-4 text-ui-md">
+            Go again
           </Button>
         </div>
       }
