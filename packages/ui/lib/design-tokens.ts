@@ -43,7 +43,9 @@ type ThemeShape<Tree> = {
   readonly [Key in keyof Tree]: Tree[Key] extends string ? string : ThemeShape<Tree[Key]>;
 };
 
-type TokenTree = { readonly [key: string]: string | TokenTree };
+interface TokenTree {
+  readonly [key: string]: string | TokenTree;
+}
 
 type CssDeclaration = readonly [property: string, value: string];
 

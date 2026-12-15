@@ -26,8 +26,13 @@ const validEnv: EnvSource = {
 
 const envValues = Object.values(validEnv).filter((value) => value !== undefined);
 
+interface RecordedCall {
+  input: string;
+  init: RequestInit;
+}
+
 const recordingFetch = (status: number) => {
-  const calls: { input: string; init: RequestInit }[] = [];
+  const calls: RecordedCall[] = [];
   const fetch: ServerIo["fetch"] = async (input, init) => {
     calls.push({ input, init });
     return new Response(JSON.stringify({ message: "learner@example.com is not allowed" }), {

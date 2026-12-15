@@ -8,12 +8,12 @@ import { ApiError, apiErrorBodySchema } from "./errors.ts";
 /**
  * Every side effect the API performs, injected by the composition root (or a test).
  */
-export type ApiAdapters = {
+export interface ApiAdapters {
   now: () => Date;
   generateId: () => string;
   logger: WideEventLogger;
   auth: AuthAdapters;
-};
+}
 
 /**
  * Builds the StreetThai HTTP API under `/api/v1`. Serve it with `api.fetch(request)`; every error

@@ -7,11 +7,11 @@ import type { MirrorState } from "./mirror-state.parse.ts";
 import { hasChanged, isFresh } from "./mirror-state.ts";
 import { renderMirror } from "./render-mirror.ts";
 
-export type MirrorStore = {
+export interface MirrorStore {
   readState: () => Promise<MirrorState | null>;
   writeState: (state: MirrorState) => Promise<void>;
   replaceMirror: (files: ReadonlyMap<string, string>, state: MirrorState) => Promise<void>;
-};
+}
 
 export type SyncMirrorOptions = FetchProjectDocumentsOptions & {
   store: MirrorStore;

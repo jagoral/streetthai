@@ -6,27 +6,29 @@ export type WideEventValue =
   | readonly WideEventValue[]
   | { readonly [key: string]: WideEventValue };
 
-export type WideEventFields = { readonly [key: string]: WideEventValue };
+export interface WideEventFields {
+  readonly [key: string]: WideEventValue;
+}
 
 /**
  * One structured event for one run of one operation. Helpers `set` fields as soon as they are
  * known; the operation's owner calls `emit` exactly once, in a `finally` block.
  */
-export type WideEvent = {
+export interface WideEvent {
   set(key: string, value: WideEventValue): void;
   set(fields: WideEventFields): void;
   setError(error: unknown): void;
   emit(): void;
-};
+}
 
-export type WideEventLogger = {
+export interface WideEventLogger {
   startEvent(op: string): WideEvent;
-};
+}
 
-export type WideEventLoggerOptions = {
+export interface WideEventLoggerOptions {
   now: () => Date;
   write: (line: string) => void;
-};
+}
 
 /**
  * Builds the wide event logger. Each emitted event is one JSON line handed to `write`, carrying

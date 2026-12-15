@@ -9,6 +9,8 @@
   "rules": {
     "typescript/no-explicit-any": "error",
     "typescript/no-non-null-assertion": "error",
+    "typescript/consistent-type-definitions": ["error", "interface"],
+    "streetthai/no-inline-object-type": "error",
     "eslint/no-throw-literal": "error",
     "eslint/prefer-promise-reject-errors": "error",
     "eslint/preserve-caught-error": "error",

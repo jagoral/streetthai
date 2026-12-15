@@ -42,6 +42,6 @@ Present the finished work: a short summary, any new or changed public API, the c
 Then offer two replies and stop; anything else is feedback to act on first:
 
 - **`commit`:** commit to the current branch as presented.
-- **`pr`:** commit, push, and open a PR against the branch's base (link it with `link_pull_request` if available). The body states the spec (`Fixes TOM-<n>`, or the restated session rules with no ticket). With a ticket, post `PR 1: <url>, branch <name>` on it and move it to `In Review`.
+- **`pr`:** commit, push, and open a PR against the branch's base (link it with `link_pull_request` if available), writing the body with `.agents/skills/pr/SKILL.md` (screenshots for changed views go in last, once the PR is ready). The body states the spec (`Fixes TOM-<n>`, or the restated session rules with no ticket). With a ticket, post `PR 1: <url>, branch <name>` on it and move it to `In Review`.
 
 With a ticket, append cross-cutting `Decided:` lines to its `## Decisions Log` with the task-template's canonical procedure. Run follow-ups and unaccepted review findings through the [lean PM gate](../to-linear-task/references/lean-pm-gate.md), report the KEEP and SHRINK items with the PM's verdict, and ask which should become `/to-linear-task` issues.
