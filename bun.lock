@@ -44,9 +44,9 @@
         "zod": "catalog:",
       },
       "devDependencies": {
-        "@fontsource/geist": "catalog:",
         "@fontsource/noto-sans": "catalog:",
         "@fontsource/noto-sans-thai-looped": "catalog:",
+        "@fontsource/schibsted-grotesk": "catalog:",
         "@streetthai/config": "workspace:*",
         "@tailwindcss/vite": "catalog:",
         "@types/bun": "catalog:",
@@ -148,9 +148,9 @@
   },
   "catalog": {
     "@base-ui/react": "1.9.0",
-    "@fontsource/geist": "5.3.0",
     "@fontsource/noto-sans": "5.3.0",
     "@fontsource/noto-sans-thai-looped": "5.3.0",
+    "@fontsource/schibsted-grotesk": "5.3.0",
     "@playwright/test": "1.65.1",
     "@tailwindcss/vite": "4.3.5",
     "@tanstack/db": "1.0.0-rc.1.5",
@@ -486,11 +486,11 @@
 
     "@floating-ui/utils": ["@floating-ui/utils@0.2.12", "", {}, "sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww=="],
 
-    "@fontsource/geist": ["@fontsource/geist@5.3.0", "", {}, "sha512-u03ftlfVwb05uijq2jGDJ03/HKGqMKaNFk7KOhkpBUex8+BhrAOfMs/XciJ2UUNUX9fEsZbZQld/RWMA2oFU7g=="],
-
     "@fontsource/noto-sans": ["@fontsource/noto-sans@5.3.0", "", {}, "sha512-fBCog2PY7DiVVTEEqtI/Qdinx/knobHYfoGpjFXdfBX5RoJaBp1Prw2G75p0OIsdlMZg3cLo0c+YbIUYOxnQJw=="],
 
     "@fontsource/noto-sans-thai-looped": ["@fontsource/noto-sans-thai-looped@5.3.0", "", {}, "sha512-10a1WIfSNARWUlkiHC709gUF92WyduKdspctM352s3WLt7EXVlf7HwQycjpQ3j17AfCZG/upu4mUtGADF+ppaw=="],
+
+    "@fontsource/schibsted-grotesk": ["@fontsource/schibsted-grotesk@5.3.0", "", {}, "sha512-9k+Fd2eg7umKxI2JV2HtDcOkXEM0iJx0u4Iu1b+QHikVU8Sl/MtozJ/mtZfsltR6xnVGSQjpcxXQeJPW0KGpIA=="],
 
     "@isaacs/cliui": ["@isaacs/cliui@9.0.0", "", {}, "sha512-AokJm4tuBHillT+FpMtxQ60n8ObyXBatq7jD2/JA9dxbDDokKQm8KMht5ibGzLVU9IJDIKK4TPKgMHEYMn3lMg=="],
 

@@ -1,6 +1,6 @@
 /**
  * The five spoken syllable tones, the single-source-of-truth enum from ch.06.
- * Tone pill colors always mean spoken syllable tone, never consonant class.
+ * Tone colors always mean spoken syllable tone, never consonant class.
  */
 export const tones = ["mid", "low", "falling", "high", "rising"] as const;
 
@@ -14,9 +14,11 @@ export type TokenGroup = keyof ThemeTokens;
 
 /**
  * Design tokens shared by `apps/web` and the NitroUI mobile app (ADR-0002), as a light and a dark theme
- * with the same keys. Values are the Paper Foundations hand-off (TOM-24): colors are the shadcn/ui
- * semantic surface/foreground pairs on the Chili & Charcoal palette (ADR-0004), tone pills follow the
- * ch.06 table, and type, spacing, radius and opacity are shared by both themes.
+ * with the same keys. Colors are the shadcn/ui semantic surface/foreground pairs on the Harbour Navy
+ * palette (ADR-0004), plus the floating tab bar glass, its active capsule and inactive label, and the
+ * tone-playing highlight behind the syllable being spoken. `tone` holds the color of each tone's Sound
+ * Spelling syllable text and contour sign (Paper names it `--tone-<tone>-text`); mid is the ink color.
+ * Type, spacing, radius and opacity are shared by both themes.
  * Apps style only through these tokens, never through raw color or size literals.
  */
 export const designTokens = {
@@ -30,10 +32,10 @@ export type DesignTokens = typeof designTokens;
  * A stylesheet with a `:root` block (light) and a `.dark` block (dark). Each block declares the token
  * values as `--st-<group>-<name>` custom properties in kebab-case (`color.cardForeground` becomes
  * `--st-color-card-foreground`, `space["0.5"]` becomes `--st-space-0_5`; `.dark` repeats only values
- * that differ), then points every shadcn/ui semantic variable at one of them: `--background`,
- * `--primary`, ..., `--chart-5`, `--overlay`, `--radius`, and per tone `--tone-<tone>` (pill surface),
- * `--tone-<tone>-foreground` (pill text) and `--tone-<tone>-border`. Semantic variables never hold a
- * raw value, so a Paper change is one edit in `designTokens`.
+ * that differ), then points every semantic variable at one of them: the shadcn/ui `--background`,
+ * `--primary`, ..., `--overlay`, the `--tab-glass`, `--tab-pill`, `--tab-inactive` and `--tone-playing`
+ * colors, `--radius`, and per tone `--tone-<tone>` (syllable text and contour sign). Semantic variables
+ * never hold a raw value, so a Paper change is one edit in `designTokens`.
  */
 export const designTokensCss = themeCss();
 
@@ -43,8 +45,6 @@ type ThemeShape<Tree> = {
 
 type TokenTree = { readonly [key: string]: string | TokenTree };
 
-type TonePart = "text" | "bg" | "border";
-
 type CssDeclaration = readonly [property: string, value: string];
 
 type ColorName = keyof ThemeTokens["color"];
@@ -52,39 +52,38 @@ type ColorName = keyof ThemeTokens["color"];
 function lightTheme() {
   return {
     color: {
-      background: "#eeebdd",
-      foreground: "#1b1717",
+      background: "#f9f7f7",
+      foreground: "#112d4e",
       card: "#ffffff",
-      cardForeground: "#1b1717",
+      cardForeground: "#112d4e",
       popover: "#ffffff",
-      popoverForeground: "#1b1717",
-      primary: "#1b1717",
-      primaryForeground: "#eeebdd",
-      secondary: "#f3f0e6",
-      secondaryForeground: "#1b1717",
-      muted: "#f6f4ec",
-      mutedForeground: "#6b5f57",
-      accent: "#f6f4ec",
-      accentForeground: "#1b1717",
+      popoverForeground: "#112d4e",
+      primary: "#112d4e",
+      primaryForeground: "#ffffff",
+      secondary: "#dbe2ef",
+      secondaryForeground: "#112d4e",
+      muted: "#edf1f7",
+      mutedForeground: "#4a5d78",
+      accent: "#edf1f7",
+      accentForeground: "#112d4e",
       destructive: "#ce1212",
       destructiveForeground: "#ffffff",
-      border: "#e8e3d5",
-      input: "#8a8174",
-      ring: "#6b5f57",
-      overlay: "#1b17176b",
-      chart1: "#ce1212",
-      chart2: "#3b82f6",
-      chart3: "#059669",
-      chart4: "#9333ea",
-      chart5: "#c2410c",
+      border: "#dbe2ef",
+      input: "#808da2",
+      ring: "#3f72af",
+      overlay: "#112d4e6b",
+      tabGlass: "#ffffffd6",
+      tabPill: "#dbe2ef",
+      tabInactive: "#4a5d78",
+      tonePlaying: "#e2e8f2",
     },
     tone: {
-      mid: { text: "#334155", bg: "#F1F5F9", border: "#64748B" },
-      low: { text: "#1D4ED8", bg: "#EFF6FF", border: "#3B82F6" },
-      falling: { text: "#9A3412", bg: "#FFF7ED", border: "#C2410C" },
-      high: { text: "#7E22CE", bg: "#FAF5FF", border: "#9333EA" },
-      rising: { text: "#065F46", bg: "#ECFDF5", border: "#059669" },
-    } satisfies Record<Tone, Record<TonePart, string>>,
+      mid: "#112d4e",
+      low: "#384da9",
+      falling: "#643404",
+      high: "#2a753f",
+      rising: "#9e478f",
+    } satisfies Record<Tone, string>,
     ...sharedTokens(),
   } as const;
 }
@@ -92,38 +91,37 @@ function lightTheme() {
 function darkTheme() {
   return {
     color: {
-      background: "#1b1717",
-      foreground: "#eeebdd",
-      card: "#2a2322",
-      cardForeground: "#eeebdd",
-      popover: "#2a2322",
-      popoverForeground: "#eeebdd",
-      primary: "#eeebdd",
-      primaryForeground: "#1b1717",
-      secondary: "#332c2b",
-      secondaryForeground: "#eeebdd",
-      muted: "#332c2b",
-      mutedForeground: "#a69e94",
-      accent: "#241e1d",
-      accentForeground: "#eeebdd",
-      destructive: "#f05252",
-      destructiveForeground: "#1b1717",
-      border: "#3a3332",
-      input: "#807673",
-      ring: "#a69e94",
+      background: "#112d4e",
+      foreground: "#f9f7f7",
+      card: "#173a62",
+      cardForeground: "#f9f7f7",
+      popover: "#173a62",
+      popoverForeground: "#f9f7f7",
+      primary: "#dbe2ef",
+      primaryForeground: "#112d4e",
+      secondary: "#24497a",
+      secondaryForeground: "#f9f7f7",
+      muted: "#1f4371",
+      mutedForeground: "#a9b8cc",
+      accent: "#143559",
+      accentForeground: "#f9f7f7",
+      destructive: "#f97162",
+      destructiveForeground: "#112d4e",
+      border: "#24497a",
+      input: "#7487a8",
+      ring: "#a9b8cc",
       overlay: "#0000008c",
-      chart1: "#f05252",
-      chart2: "#60a5fa",
-      chart3: "#34d399",
-      chart4: "#c084fc",
-      chart5: "#fb923c",
+      tabGlass: "#1f4371eb",
+      tabPill: "#dbe2ef29",
+      tabInactive: "#bac6d6",
+      tonePlaying: "#1f4371",
     },
     tone: {
-      mid: { text: "#CBD5E1", bg: "#1E293B", border: "#64748B" },
-      low: { text: "#93C5FD", bg: "#1E3A5F", border: "#60A5FA" },
-      falling: { text: "#FDBA74", bg: "#431407", border: "#FB923C" },
-      high: { text: "#D8B4FE", bg: "#3B0764", border: "#C084FC" },
-      rising: { text: "#6EE7B7", bg: "#064E3B", border: "#34D399" },
+      mid: "#f9f7f7",
+      low: "#72e1fe",
+      falling: "#f2aa55",
+      high: "#7bce97",
+      rising: "#e995e4",
     },
     ...sharedTokens(),
   } as const satisfies ThemeShape<ReturnType<typeof lightTheme>>;
@@ -132,19 +130,19 @@ function darkTheme() {
 function sharedTokens() {
   return {
     font: {
-      interface: '"Geist", ui-sans-serif, system-ui, sans-serif',
+      interface: '"Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif',
       sound: '"Noto Sans", ui-sans-serif, system-ui, sans-serif',
       thai: '"Noto Sans Thai Looped", "Noto Sans", sans-serif',
     },
-    fontWeight: { normal: "400", medium: "500" },
+    fontWeight: { normal: "400", medium: "500", semibold: "600" },
     text: {
       uiXs: { size: "13px", lineHeight: "16px", tracking: "0em", weight: "400" },
       uiSm: { size: "14px", lineHeight: "20px", tracking: "0em", weight: "400" },
       uiMd: { size: "16px", lineHeight: "22px", tracking: "0em", weight: "400" },
       uiLg: { size: "23px", lineHeight: "30px", tracking: "-0.015em", weight: "500" },
-      soundSm: { size: "17px", lineHeight: "22px", tracking: "0em", weight: "500" },
-      soundMd: { size: "26px", lineHeight: "34px", tracking: "0em", weight: "500" },
-      soundLg: { size: "36px", lineHeight: "44px", tracking: "-0.01em", weight: "500" },
+      soundSm: { size: "17px", lineHeight: "22px", tracking: "0em", weight: "600" },
+      soundMd: { size: "26px", lineHeight: "34px", tracking: "0em", weight: "600" },
+      soundLg: { size: "36px", lineHeight: "44px", tracking: "-0.01em", weight: "600" },
       thaiLg: { size: "32px", lineHeight: "50px", tracking: "0em", weight: "400" },
       thaiXl: { size: "48px", lineHeight: "76px", tracking: "0em", weight: "400" },
     },
@@ -185,11 +183,7 @@ function semanticDeclarations(): readonly CssDeclaration[] {
   return [
     ...colorNames.map((name) => semantic(toCssIdentifier(name), ["color", name])),
     semantic("radius", ["radius", "base"]),
-    ...tones.flatMap((tone) => [
-      semantic(`tone-${tone}`, ["tone", tone, "bg"]),
-      semantic(`tone-${tone}-foreground`, ["tone", tone, "text"]),
-      semantic(`tone-${tone}-border`, ["tone", tone, "border"]),
-    ]),
+    ...tones.map((tone) => semantic(`tone-${tone}`, ["tone", tone])),
   ];
 }
 

@@ -5,5 +5,5 @@ const publicDir = new URL("../public/", import.meta.url);
 
 mkdirSync(publicDir, { recursive: true });
 for (const icon of pwaIcons) {
-  writeFileSync(new URL(icon.file, publicDir), renderPwaIcon(icon.size));
+  writeFileSync(new URL(icon.file, publicDir), renderPwaIcon(icon));
 }
