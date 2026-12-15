@@ -19,6 +19,7 @@ import { Route as TabsFoodRouteImport } from './routes/_tabs/food'
 import { Route as TabsPhrasesRouteImport } from './routes/_tabs/phrases'
 import { Route as TabsSettingsRouteImport } from './routes/_tabs/settings'
 import { Route as ApiSplatRouteImport } from './routes/api/$'
+import { Route as FoodSlugRouteImport } from './routes/food.$slug'
 import { Route as PhrasesIdRouteImport } from './routes/phrases.$id'
 
 const TabsRoute = TabsRouteImport.update({
@@ -70,6 +71,11 @@ const ApiSplatRoute = ApiSplatRouteImport.update({
   path: '/api/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FoodSlugRoute = FoodSlugRouteImport.update({
+  id: '/food/$slug',
+  path: '/food/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PhrasesIdRoute = PhrasesIdRouteImport.update({
   id: '/phrases/$id',
   path: '/phrases/$id',
@@ -86,6 +92,7 @@ export interface FileRoutesByFullPath {
   '/phrases': typeof TabsPhrasesRoute
   '/settings': typeof TabsSettingsRoute
   '/api/$': typeof ApiSplatRoute
+  '/food/$slug': typeof FoodSlugRoute
   '/phrases/$id': typeof PhrasesIdRoute
 }
 export interface FileRoutesByTo {
@@ -97,6 +104,7 @@ export interface FileRoutesByTo {
   '/phrases': typeof TabsPhrasesRoute
   '/settings': typeof TabsSettingsRoute
   '/api/$': typeof ApiSplatRoute
+  '/food/$slug': typeof FoodSlugRoute
   '/phrases/$id': typeof PhrasesIdRoute
   '/': typeof TabsIndexRoute
 }
@@ -111,6 +119,7 @@ export interface FileRoutesById {
   '/_tabs/phrases': typeof TabsPhrasesRoute
   '/_tabs/settings': typeof TabsSettingsRoute
   '/api/$': typeof ApiSplatRoute
+  '/food/$slug': typeof FoodSlugRoute
   '/phrases/$id': typeof PhrasesIdRoute
   '/_tabs/': typeof TabsIndexRoute
 }
@@ -126,6 +135,7 @@ export interface FileRouteTypes {
     | '/phrases'
     | '/settings'
     | '/api/$'
+    | '/food/$slug'
     | '/phrases/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -137,6 +147,7 @@ export interface FileRouteTypes {
     | '/phrases'
     | '/settings'
     | '/api/$'
+    | '/food/$slug'
     | '/phrases/$id'
     | '/'
   id:
@@ -150,6 +161,7 @@ export interface FileRouteTypes {
     | '/_tabs/phrases'
     | '/_tabs/settings'
     | '/api/$'
+    | '/food/$slug'
     | '/phrases/$id'
     | '/_tabs/'
   fileRoutesById: FileRoutesById
@@ -161,6 +173,7 @@ export interface RootRouteChildren {
   MarketingRefundRoute: typeof MarketingRefundRoute
   MarketingTermsRoute: typeof MarketingTermsRoute
   ApiSplatRoute: typeof ApiSplatRoute
+  FoodSlugRoute: typeof FoodSlugRoute
   PhrasesIdRoute: typeof PhrasesIdRoute
 }
 
@@ -236,6 +249,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/food/$slug': {
+      id: '/food/$slug'
+      path: '/food/$slug'
+      fullPath: '/food/$slug'
+      preLoaderRoute: typeof FoodSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/phrases/$id': {
       id: '/phrases/$id'
       path: '/phrases/$id'
@@ -269,6 +289,7 @@ const rootRouteChildren: RootRouteChildren = {
   MarketingRefundRoute: MarketingRefundRoute,
   MarketingTermsRoute: MarketingTermsRoute,
   ApiSplatRoute: ApiSplatRoute,
+  FoodSlugRoute: FoodSlugRoute,
   PhrasesIdRoute: PhrasesIdRoute,
 }
 export const routeTree = rootRouteImport
