@@ -1,0 +1,82 @@
+import {
+  loadContent,
+  type Clip,
+  type Particle,
+  type PhraseCard,
+  type PhraseLine,
+  type Syllable,
+  type Voice,
+} from "@streetthai/content";
+import { tones, type Tone } from "@streetthai/ui";
+import clipUrl from "../../../src/content/fixtures/fixture-clip.mp3?url";
+import goldenCorpus from "../../../src/content/fixtures/g2p-golden-corpus.json";
+
+export const fixtureClipUrl = clipUrl;
+
+/** The committed placeholder Phrase Cards, as the composition root loads them. */
+export function seedPhrases(): readonly PhraseCard[] {
+  return loadContent("internal").phrases;
+}
+
+/** A seeded card with the fixture clip on one voice's line. */
+export function cardWithClip(voice: Voice, source: Clip["source"] = "preview"): PhraseCard {
+  const [card] = seedPhrases();
+  if (card === undefined) throw new Error("the seed has no phrase cards");
+  return {
+    ...card,
+    lines: { ...card.lines, [voice]: { ...card.lines[voice], clip: { url: clipUrl, source } } },
+  };
+}
+
+/**
+ * A worst-case card built only from the G2P golden corpus: its two longest street-survival
+ * sentences, long Thai with stacked tone marks, and their long glosses and notes as the meaning
+ * and Tip.
+ */
+export function worstCaseCard(): PhraseCard {
+  const male = corpusEntry("SS-10");
+  const female = corpusEntry("SS-13");
+  return {
+    id: "worst-case",
+    status: "placeholder",
+    meaning: `${male.gloss} ${female.gloss}`,
+    tip: `${male.notes} ${female.notes}`,
+    lines: { male: corpusLine(male, "kráp"), female: corpusLine(female, "ká") },
+  };
+}
+
+type CorpusEntry = {
+  id: string;
+  rawThai: string;
+  soundSpelling: string;
+  tones: string[];
+  gloss: string;
+  notes: string;
+};
+
+function corpusEntry(id: string): CorpusEntry {
+  const entries: CorpusEntry[] = goldenCorpus;
+  const entry = entries.find((candidate) => candidate.id === id);
+  if (entry === undefined) throw new Error(`golden corpus entry ${id} is missing`);
+  return entry;
+}
+
+function corpusLine(entry: CorpusEntry, particle: Particle): PhraseLine {
+  const parts = entry.soundSpelling
+    .split(" ")
+    .flatMap((word) =>
+      word.split("-").map((part, index, all) => ({ part, joinsNext: index < all.length - 1 })),
+    );
+  const syllables: Syllable[] = parts.map(({ part, joinsNext }, index) => ({
+    soundSpelling: part,
+    tone: toTone(entry.tones[index]),
+    joinsNext,
+  }));
+  return { thai: entry.rawThai, particle, syllables };
+}
+
+function toTone(value: string | undefined): Tone {
+  const tone = tones.find((candidate) => candidate === value);
+  if (tone === undefined) throw new Error(`"${value}" is not a tone`);
+  return tone;
+}

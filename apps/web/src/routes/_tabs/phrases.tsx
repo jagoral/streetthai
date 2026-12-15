@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AppShell } from "../../components/app-shell.tsx";
+import { PhraseList } from "../../components/phrase-list.tsx";
 
 export const Route = createFileRoute("/_tabs/phrases")({
   component: PhrasesPage,
 });
 
 function PhrasesPage() {
-  return <AppShell title="Phrases" />;
+  const { content } = Route.useRouteContext();
+  return <PhraseList phrases={content.phrases} />;
 }

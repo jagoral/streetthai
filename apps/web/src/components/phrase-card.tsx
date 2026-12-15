@@ -1,0 +1,166 @@
+import type { PhraseCard, PhraseLine, Voice } from "@streetthai/content";
+import { Link } from "@tanstack/react-router";
+import { useState } from "react";
+import type { AudioPlayer } from "../audio/audio-player.ts";
+import { PlayButton } from "./play-button.tsx";
+import { PreviewAudioBadge } from "./preview-audio-badge.tsx";
+import { ToneSyllables } from "./tone-syllables.tsx";
+import { Button } from "./ui/button.tsx";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "./ui/sheet.tsx";
+import { VoiceChoice } from "./voice-choice.tsx";
+
+export type PhraseCardScreenProps = {
+  card: PhraseCard;
+  audio: AudioPlayer;
+  initialVoice?: Voice;
+};
+
+/**
+ * The core ch.07 §1C Phrase Card, a pushed screen at least one screen tall: the meaning, the
+ * learner's line as tone syllables, and the Tip, with no Thai script (ADR-0006). The player dock
+ * plays the line in the chosen voice; the More sheet holds Show to Local.
+ */
+export function PhraseCardScreen({ card, audio, initialVoice = "male" }: PhraseCardScreenProps) {
+  const [voice, setVoice] = useState<Voice>(initialVoice);
+  const line = card.lines[voice];
+
+  return (
+    <main
+      data-slot="phrase-card"
+      className="flex min-h-dvh flex-col bg-background pt-[env(safe-area-inset-top,0px)] pr-[env(safe-area-inset-right,0px)] pl-[env(safe-area-inset-left,0px)] text-foreground wrap-anywhere"
+    >
+      <header className="flex min-h-13 shrink-0 items-center justify-between pr-2 pl-1.5">
+        <Link
+          to="/phrases"
+          className="flex min-h-11 items-center gap-0.5 rounded-full pr-2.5 pl-1 text-ui-md font-medium"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="size-5.5 shrink-0"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+          Phrases
+        </Link>
+        <MoreSheet meaning={card.meaning} line={line} />
+      </header>
+      <div className="flex flex-1 flex-col justify-center px-6 py-6">
+        <h1 className="pb-6 text-ui-lg font-medium">{card.meaning}</h1>
+        <ToneSyllables syllables={line.syllables} />
+        <p className="pt-6 text-ui-sm">
+          <span className="font-medium">Tip:</span> {card.tip}
+        </p>
+      </div>
+      <div className="sticky bottom-0 shrink-0 px-3 pb-[max(8px,env(safe-area-inset-bottom,0px))]">
+        <section
+          aria-label="Player"
+          className="flex flex-col items-center gap-3 rounded-4xl bg-card px-4 pt-3 pb-4"
+        >
+          <p className="text-ui-xs font-medium text-muted-foreground">Your line</p>
+          {line.clip !== undefined && (
+            <PlayButton url={line.clip.url} audio={audio} label="Play your line" />
+          )}
+          <div className="flex max-w-full flex-wrap items-center justify-center gap-2">
+            <VoiceChoice voice={voice} onVoiceChange={setVoice} />
+            {line.clip?.source === "preview" && <PreviewAudioBadge />}
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+}
+
+function MoreSheet({ meaning, line }: { meaning: string; line: PhraseLine }) {
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [localOpen, setLocalOpen] = useState(false);
+
+  return (
+    <>
+      <Sheet open={moreOpen} onOpenChange={setMoreOpen}>
+        <SheetTrigger
+          render={<Button variant="ghost" size="icon" className="size-11 rounded-full" />}
+          aria-label="More"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="currentColor">
+            <circle cx="5" cy="12" r="1.8" />
+            <circle cx="12" cy="12" r="1.8" />
+            <circle cx="19" cy="12" r="1.8" />
+          </svg>
+        </SheetTrigger>
+        <SheetContent
+          side="bottom"
+          className="max-h-dvh overflow-y-auto rounded-t-4xl data-[side=bottom]:border-t-0 pb-[max(16px,env(safe-area-inset-bottom,0px))] wrap-anywhere"
+        >
+          <SheetHeader className="pt-5 pr-16">
+            <SheetTitle>More</SheetTitle>
+          </SheetHeader>
+          <div className="mx-4 flex flex-col rounded-3xl bg-muted px-2 pt-1 pb-4">
+            <button
+              type="button"
+              onClick={() => {
+                setMoreOpen(false);
+                setLocalOpen(true);
+              }}
+              className="flex min-h-11 items-center justify-between gap-3 rounded-2xl px-2 text-ui-md font-medium text-foreground"
+            >
+              Show to Local
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                className="size-4.5 shrink-0"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </button>
+            <p
+              lang="th"
+              data-slot="local-thai"
+              className="px-2 pt-2 font-thai text-thai-lg text-foreground"
+            >
+              {line.thai}
+            </p>
+          </div>
+        </SheetContent>
+      </Sheet>
+      <Sheet open={localOpen} onOpenChange={setLocalOpen}>
+        <SheetContent
+          side="bottom"
+          className="top-0 overflow-y-auto bg-background pt-[env(safe-area-inset-top,0px)] pr-[env(safe-area-inset-right,0px)] pb-[env(safe-area-inset-bottom,0px)] pl-[env(safe-area-inset-left,0px)] wrap-anywhere data-[side=bottom]:h-dvh data-[side=bottom]:border-t-0"
+        >
+          <SheetHeader className="px-6 pt-16">
+            <SheetDescription>What it says</SheetDescription>
+            <SheetTitle className="text-ui-lg font-medium">{meaning}</SheetTitle>
+          </SheetHeader>
+          <div className="mx-0 flex flex-1 flex-col gap-4 rounded-t-4xl bg-card px-6 pt-5 pb-8">
+            <p className="text-ui-sm text-muted-foreground">In Thai</p>
+            <p
+              lang="th"
+              data-slot="local-thai-full"
+              className="my-auto text-center font-thai text-thai-xl text-card-foreground"
+            >
+              {line.thai}
+            </p>
+          </div>
+        </SheetContent>
+      </Sheet>
+    </>
+  );
+}

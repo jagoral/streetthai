@@ -1,6 +1,9 @@
+import { loadContent } from "@streetthai/content";
 import { designTokensCss } from "@streetthai/ui";
 import { createRouter } from "@tanstack/react-router";
 import { createClientOnlyFn } from "@tanstack/react-start";
+import { createHtmlAudioPlayer } from "./audio/audio-player.ts";
+import { BUILD_MODE } from "./build-mode.ts";
 import { AppErrorView } from "./components/app-error-view.tsx";
 import { createDbConnection } from "./db/use-street-thai-db.ts";
 import { routeTree } from "./routeTree.gen.ts";
@@ -14,6 +17,8 @@ export function getRouter() {
     designTokensCss,
     db: createDbConnection({ loadStorage: loadDexieStorage }),
     registerServiceWorker,
+    content: loadContent(BUILD_MODE),
+    audio: createHtmlAudioPlayer(),
   };
   return createRouter({
     routeTree,
