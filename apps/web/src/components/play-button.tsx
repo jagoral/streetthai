@@ -1,42 +1,37 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import type { AudioPlayer } from "../audio/audio-player.ts";
 
 export interface PlayButtonProps {
   url: string;
   audio: AudioPlayer;
   label: string;
+  autoPlay?: boolean;
 }
 
 /**
  * The filled round Play button for one Audio Clip. While the clip plays it shows a stop glyph and
  * `aria-pressed="true"` (its name stays the same), and a second tap stops it. Changing the clip or
- * leaving the screen stops it too.
+ * leaving the screen stops it too. With `autoPlay` the clip starts as soon as the button shows.
  */
-export function PlayButton({ url, audio, label }: PlayButtonProps) {
+export function PlayButton({ url, audio, label, autoPlay = false }: PlayButtonProps) {
   const [playing, setPlaying] = useState(false);
   const run = useRef(0);
 
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    if (autoPlay) startClip(audio, url, run, setPlaying);
+    return () => {
       run.current += 1;
       audio.stop();
       setPlaying(false);
-    },
-    [audio, url],
-  );
+    };
+  }, [audio, url, autoPlay]);
 
   function toggle() {
     if (playing) {
       audio.stop();
       return;
     }
-    run.current += 1;
-    const thisRun = run.current;
-    const settle = () => {
-      if (run.current === thisRun) setPlaying(false);
-    };
-    setPlaying(true);
-    audio.play(url).then(settle, settle);
+    startClip(audio, url, run, setPlaying);
   }
 
   return (
@@ -56,4 +51,19 @@ export function PlayButton({ url, audio, label }: PlayButtonProps) {
       </svg>
     </button>
   );
+}
+
+function startClip(
+  audio: AudioPlayer,
+  url: string,
+  run: RefObject<number>,
+  setPlaying: (playing: boolean) => void,
+): void {
+  run.current += 1;
+  const thisRun = run.current;
+  const settle = () => {
+    if (run.current === thisRun) setPlaying(false);
+  };
+  setPlaying(true);
+  audio.play(url).then(settle, settle);
 }
