@@ -107,6 +107,7 @@
     "packages/db": {
       "name": "@streetthai/db",
       "dependencies": {
+        "@streetthai/entitlements": "workspace:*",
         "@tanstack/db": "catalog:",
         "@tanstack/rxdb-db-collection": "catalog:",
         "rxdb": "catalog:",

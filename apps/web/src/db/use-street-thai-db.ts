@@ -57,7 +57,7 @@ async function openStreetThaiDb<TInternals, TInstanceCreationOptions>(
     storage,
     ...(options.name === undefined ? {} : { name: options.name }),
   });
-  await db.learnerSettings.preload();
+  await Promise.all([db.learnerSettings.preload(), db.entitlement.preload()]);
   return { db, politeParticles: module.politeParticles };
 }
 

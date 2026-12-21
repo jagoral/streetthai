@@ -2,6 +2,8 @@ import { getRxStorageMemory } from "rxdb/plugins/storage-memory";
 import { describe, expect, test } from "vitest";
 import {
   createDb,
+  ENTITLEMENT_CACHE_ID,
+  entitlementCacheSchema,
   LEARNER_SETTINGS_ID,
   learnerSettingsSchema,
   politeParticles,
@@ -110,6 +112,46 @@ describe("createDb contract", () => {
 
       expect(db.politeParticle()).toBe("ka");
       expect(db.learnerSettings.size).toBe(1);
+    } finally {
+      await db.close();
+    }
+  });
+
+  test("entitlement collection stores monotonic highWaterAt and reconciles immediately to server truth", async () => {
+    const db = await createDb({
+      storage: getRxStorageMemory(),
+      name: "streetthai-entitlement-contract-test",
+    });
+
+    try {
+      await db.entitlement.preload();
+      const day0 = new Date("2026-01-01T00:00:00.000Z");
+      const day90 = new Date("2026-04-01T00:00:00.000Z");
+      const day100 = new Date("2026-04-11T00:00:00.000Z");
+
+      await db.reconcileEntitlement(
+        { status: "thailand_pass", expiresAt: day90, checkedAt: day0 },
+        day0,
+      );
+      expect(entitlementCacheSchema.parse(db.entitlement.get(ENTITLEMENT_CACHE_ID))).toEqual({
+        id: ENTITLEMENT_CACHE_ID,
+        status: "thailand_pass",
+        expiresAt: day90.toISOString(),
+        checkedAt: day0.toISOString(),
+        highWaterAt: day0.toISOString(),
+      });
+
+      const afterExpiry = await db.evaluateEntitlement(day100);
+      expect(afterExpiry.hasPaidAccess).toBe(false);
+      expect(afterExpiry.highWaterAt).toEqual(day100);
+
+      const clockRolledBack = await db.evaluateEntitlement(day0);
+      expect(clockRolledBack.hasPaidAccess).toBe(false);
+      expect(clockRolledBack.highWaterAt).toEqual(day100);
+
+      const cleared = await db.clearEntitlement(day0);
+      expect(cleared.status).toBe("free");
+      expect(cleared.highWaterAt).toEqual(day100);
     } finally {
       await db.close();
     }
