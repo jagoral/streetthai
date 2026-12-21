@@ -1,7 +1,7 @@
 import type { PoliteParticle, StreetThaiDb } from "@streetthai/db";
 import { Suspense, useCallback, useOptimistic, useSyncExternalStore, useTransition } from "react";
-import { useStreetThaiDb, type DbConnection } from "../db/use-street-thai-db.ts";
-import { AppShell, BodyText } from "./app-shell.tsx";
+import { AppShell, BodyText } from "../../components/app-shell.tsx";
+import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.ts";
 
 export interface SettingsViewProps {
   connection: DbConnection;

@@ -1,0 +1,28 @@
+import type { z } from "zod";
+import { studioPackSchema, type StudioPack } from "../schema.ts";
+
+export class StudioPackError extends Error {
+  readonly problems: readonly string[];
+
+  constructor(problems: readonly string[]) {
+    super(`A Studio Pack is invalid:\n${problems.map((p) => `  - ${p}`).join("\n")}`);
+    this.name = "StudioPackError";
+    this.problems = problems;
+  }
+}
+
+/**
+ * Validates one raw Studio Pack and throws a StudioPackError that names every broken field.
+ */
+export function parseStudioPack(input: unknown): StudioPack {
+  const result = studioPackSchema.safeParse(input);
+  if (!result.success) {
+    throw new StudioPackError(result.error.issues.map(describeIssue));
+  }
+  return result.data;
+}
+
+function describeIssue(issue: z.core.$ZodIssue): string {
+  const path = issue.path.map(String).join(".");
+  return path === "" ? issue.message : `${path}: ${issue.message}`;
+}
