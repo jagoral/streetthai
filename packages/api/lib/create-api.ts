@@ -1,9 +1,22 @@
+import {
+  checkoutConfigSchema,
+  entitlementSnapshotSchema,
+  INITIAL_ENTITLEMENT_STATE,
+  OFFLINE_ALLOWANCE_DAYS,
+  resolveEffectiveEntitlement,
+  type EntitlementStore,
+} from "@streetthai/entitlements";
 import type { WideEventLogger } from "@streetthai/logging";
 import { Elysia } from "elysia";
 import { z } from "zod";
 import { createAuth, type AuthAdapters } from "./auth.ts";
 import { apiBoundary } from "./boundary.ts";
 import { ApiError, apiErrorBodySchema } from "./errors.ts";
+import {
+  handlePaddleWebhook,
+  paddleWebhookAckSchema,
+  type PaddleAdapters,
+} from "./paddle-webhook.ts";
 
 /**
  * Every side effect the API performs, injected by the composition root (or a test).
@@ -13,6 +26,8 @@ export interface ApiAdapters {
   generateId: () => string;
   logger: WideEventLogger;
   auth: AuthAdapters;
+  entitlements: EntitlementStore;
+  paddle: PaddleAdapters;
 }
 
 /**
@@ -21,7 +36,14 @@ export interface ApiAdapters {
  * event through `logger`. Better Auth answers `/api/v1/auth/*`; a route opts into a bearer
  * session with `{ auth: true }` and reads the signed-in `learner`.
  */
-export function createApi({ now, generateId, logger, auth: authAdapters }: ApiAdapters) {
+export function createApi({
+  now,
+  generateId,
+  logger,
+  auth: authAdapters,
+  entitlements,
+  paddle,
+}: ApiAdapters) {
   const auth = createAuth({ ...authAdapters, generateId });
 
   return new Elysia({ prefix: "/api/v1" })
@@ -46,9 +68,56 @@ export function createApi({ now, generateId, logger, auth: authAdapters }: ApiAd
       () => ({ status: "ok" as const, checkedAt: now().toISOString() }),
     )
     .get(
+      "/checkout/config",
+      { response: { 200: checkoutConfigSchema } },
+      () => paddle.checkoutConfig,
+    )
+    .post(
+      "/webhooks/paddle",
+      {
+        parse: "none",
+        response: {
+          200: paddleWebhookAckSchema,
+          400: apiErrorBodySchema,
+          401: apiErrorBodySchema,
+        },
+      },
+      ({ request, wideEvent }) =>
+        handlePaddleWebhook({ request, now, paddle, entitlements, wideEvent }),
+    )
+    .get(
       "/learner/me",
       { auth: true, response: { 200: z.object({ learnerId: z.string(), email: z.string() }) } },
       ({ learner }) => learner,
+    )
+    .get(
+      "/learner/entitlement",
+      { auth: true, response: { 200: entitlementSnapshotSchema } },
+      async ({ learner, wideEvent }) => {
+        const checkedAt = now();
+        const stored = await entitlements.getByLearnerId(learner.learnerId);
+        const effective = resolveEffectiveEntitlement(
+          stored === null
+            ? INITIAL_ENTITLEMENT_STATE
+            : {
+                status: stored.status,
+                expiresAt: stored.expiresAt,
+                subscriptionActive: stored.subscriptionActive,
+              },
+          checkedAt,
+        );
+        wideEvent.set({
+          entitlementStatus: effective.status,
+          hasPaidAccess: effective.hasPaidAccess,
+        });
+        return {
+          status: effective.status,
+          expiresAt: effective.expiresAt?.toISOString() ?? null,
+          checkedAt: checkedAt.toISOString(),
+          subscriptionActive: stored?.subscriptionActive ?? false,
+          offlineAllowanceDays: OFFLINE_ALLOWANCE_DAYS,
+        };
+      },
     );
 }
 

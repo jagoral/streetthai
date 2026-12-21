@@ -138,3 +138,34 @@ test("the production API refuses to build without a valid environment", () => {
 
   expect(() => createProductionApi(withoutResend, { fetch, write: () => {} })).toThrow(EnvError);
 });
+
+test("the production API serves /api/v1/checkout/config from env and guards webhooks and entitlement routes", async () => {
+  const { fetch } = recordingFetch(200);
+  const api = createProductionApi(validEnv, { fetch, write: () => {} });
+
+  const configResponse = await api.handle(
+    new Request("http://localhost:3000/api/v1/checkout/config"),
+  );
+  const configText = await configResponse.text();
+  expect(configResponse.status).toBe(200);
+  expect(JSON.parse(configText)).toEqual({
+    environment: "sandbox",
+    clientToken: "test_123",
+    prices: { pass90d: "pri_1", monthly: "pri_2", annual: "pri_3" },
+  });
+  expect(configText).not.toContain("pdl_sdbx_apikey_123");
+  expect(configText).not.toContain("pdl_ntfset_123");
+
+  const unsignedWebhook = await api.handle(
+    new Request("http://localhost:3000/api/v1/webhooks/paddle", {
+      method: "POST",
+      body: "{}",
+    }),
+  );
+  expect(unsignedWebhook.status).toBe(401);
+
+  const unauthEntitlement = await api.handle(
+    new Request("http://localhost:3000/api/v1/learner/entitlement"),
+  );
+  expect(unauthEntitlement.status).toBe(401);
+});

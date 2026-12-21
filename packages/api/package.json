@@ -12,6 +12,7 @@
     "fmt:check": "bun fmt --check"
   },
   "dependencies": {
+    "@streetthai/entitlements": "workspace:*",
     "@streetthai/logging": "workspace:*",
     "better-auth": "catalog:",
     "drizzle-orm": "catalog:",

@@ -19,6 +19,7 @@
     "@streetthai/api": "workspace:*",
     "@streetthai/content": "workspace:*",
     "@streetthai/db": "workspace:*",
+    "@streetthai/entitlements": "workspace:*",
     "@streetthai/env": "workspace:*",
     "@streetthai/logging": "workspace:*",
     "@streetthai/ui": "workspace:*",

@@ -74,10 +74,32 @@ export function drizzleAuthDatabase(db: Parameters<typeof drizzleAdapter>[0]): A
 }
 
 /**
- * Stores Better Auth's tables in process memory, empty on every call.
+ * Minimal user row shape stored inside `memoryAuthDatabase`.
  */
-export function memoryAuthDatabase(): AuthDatabase {
-  return memoryAdapter({ user: [], session: [], account: [], verification: [] });
+export interface MemoryAuthUser {
+  id: string;
+}
+
+/**
+ * Backing tables for `memoryAuthDatabase`; Better Auth may replace table arrays on update, so
+ * callers inspect `store.user` rather than caching the initial array reference.
+ */
+export interface MemoryAuthStore {
+  [table: string]: MemoryAuthUser[];
+  user: MemoryAuthUser[];
+  session: MemoryAuthUser[];
+  account: MemoryAuthUser[];
+  verification: MemoryAuthUser[];
+}
+
+/**
+ * Stores Better Auth's tables in process memory, empty on every call (or backed by `store` so
+ * sibling in-memory stores can check whether a signed-in learner exists).
+ */
+export function memoryAuthDatabase(
+  store: MemoryAuthStore = { user: [], session: [], account: [], verification: [] },
+): AuthDatabase {
+  return memoryAdapter(store);
 }
 
 /**
