@@ -6,7 +6,7 @@ StreetThai builds its PWA screens with shadcn/ui components on Base UI primitive
 
 shadcn/ui copies each component's source into the repo instead of shipping a versioned package. A component that the Design Prototype restyles is edited in place, and no upstream release can change how a screen looks. The cost is that upstream fixes have to be pulled in by hand with the shadcn CLI.
 
-shadcn/ui components live in `apps/web/src/components/ui/`, and screen-specific compositions stay in `apps/web/src/components/`.
+shadcn/ui primitives live in `apps/web/src/components/ui/`, shared cross-feature UI widgets and layout frames live in `apps/web/src/components/`, and feature screens plus feature-local logic live in `apps/web/src/features/<feature>/`.
 
 ## Only the design tokens are shared with the mobile app
 

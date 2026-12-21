@@ -1,5 +1,5 @@
 import {
-  loadContent,
+  createContentCatalog,
   type Clip,
   type Particle,
   type PhraseCard,
@@ -13,9 +13,11 @@ import goldenCorpus from "../../../src/content/fixtures/g2p-golden-corpus.json";
 
 export const fixtureClipUrl = clipUrl;
 
+const seededPhrases = await createContentCatalog("internal").listPhrases();
+
 /** The committed placeholder Phrase Cards, as the composition root loads them. */
 export function seedPhrases(): readonly PhraseCard[] {
-  return loadContent("internal").phrases;
+  return seededPhrases;
 }
 
 /** A seeded card with the fixture clip on one voice's line. */

@@ -1,0 +1,140 @@
+import { createRoot } from "react-dom/client";
+import { getRxStorageDexie } from "rxdb/plugins/storage-dexie";
+import { afterEach, beforeEach, expect, test } from "vitest";
+import { page } from "vitest/browser";
+import { createDbConnection, type DbConnection } from "../src/db/use-street-thai-db.ts";
+import {
+  politeParticleForVoice,
+  useLearnerVoice,
+  voiceForPoliteParticle,
+} from "../src/features/learner/use-learner-voice.ts";
+import { PhraseCardScreen } from "../src/features/phrases/phrase-card-screen.tsx";
+import { PhraseList } from "../src/features/phrases/phrase-list.tsx";
+import { FakeAudioPlayer } from "./fake-audio-player.ts";
+import { seedPhrases } from "./phrase-content.ts";
+import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
+
+const TEST_DB_NAME = "streetthai-learner-voice-test";
+
+const cleanups: Array<() => Promise<void>> = [];
+
+beforeEach(async () => {
+  await clearTestDatabases(TEST_DB_NAME);
+});
+
+afterEach(async () => {
+  for (const cleanup of cleanups.splice(0)) {
+    await cleanup();
+  }
+  await clearTestDatabases(TEST_DB_NAME);
+});
+
+test("maps polite particle settings and content voices losslessly in both directions", () => {
+  expect(voiceForPoliteParticle("krap")).toBe("male");
+  expect(voiceForPoliteParticle("ka")).toBe("female");
+  expect(politeParticleForVoice("male")).toBe("krap");
+  expect(politeParticleForVoice("female")).toBe("ka");
+});
+
+test("saving ka in learner settings switches PhraseList and PhraseCardScreen to female voice", async () => {
+  const connection = createDbConnection({
+    loadStorage: async () => getRxStorageDexie(),
+    name: TEST_DB_NAME,
+  });
+  const phrases = seedPhrases();
+  const [first] = phrases;
+  if (first === undefined) throw new Error("the seed has no phrase cards");
+  const card = first;
+  const audio = new FakeAudioPlayer();
+
+  function ConnectedPhrases() {
+    const voice = useLearnerVoice(connection);
+    return <PhraseList phrases={phrases} voice={voice} />;
+  }
+
+  function ConnectedCard() {
+    const voice = useLearnerVoice(connection);
+    return <PhraseCardScreen card={card} audio={audio} initialVoice={voice} />;
+  }
+
+  const routes: MountedRoutes = mountRoutes({
+    initialPath: "/phrases",
+    routes: [
+      { path: "/phrases", component: ConnectedPhrases },
+      { path: `/phrases/${first.id}`, component: ConnectedCard },
+    ],
+  });
+  cleanups.push(async () => {
+    routes.unmount();
+    const { db } = await connection.open();
+    await db.close();
+  });
+
+  await expect.element(page.getByText(/kráp/).first()).toBeVisible();
+
+  const { db } = await connection.open();
+  await db.savePoliteParticle("ka");
+
+  await expect.element(page.getByText(/kâ/).first()).toBeVisible();
+
+  await page.getByRole("link", { name: first.meaning }).click();
+  await expect.element(page.getByRole("button", { name: "Female", pressed: true })).toBeVisible();
+
+  await page.getByRole("button", { name: "Male" }).click();
+  await expect.element(page.getByRole("button", { name: "Male", pressed: true })).toBeVisible();
+});
+
+test("useLearnerVoice falls back to male without throwing when storage fails to open", async () => {
+  const connection: DbConnection = createDbConnection({
+    loadStorage: () => Promise.reject(new Error("storage unavailable")),
+    name: TEST_DB_NAME,
+  });
+
+  function VoiceProbe() {
+    const voice = useLearnerVoice(connection);
+    return <p data-testid="voice">{voice}</p>;
+  }
+
+  const container = document.createElement("div");
+  document.body.append(container);
+  const root = createRoot(container);
+  root.render(<VoiceProbe />);
+  cleanups.push(async () => {
+    root.unmount();
+    container.remove();
+  });
+
+  await expect.element(page.getByTestId("voice")).toHaveTextContent("male");
+});
+
+async function clearTestDatabases(nameFragment: string): Promise<void> {
+  const databases = await indexedDB.databases();
+  const matching = databases
+    .map((entry) => entry.name)
+    .filter((name): name is string => typeof name === "string" && name.includes(nameFragment));
+
+  await Promise.all(
+    matching.map(
+      (name) =>
+        new Promise<void>((resolve, reject) => {
+          const request = indexedDB.deleteDatabase(name);
+          request.addEventListener("success", () => resolve(), { once: true });
+          request.addEventListener(
+            "error",
+            () => reject(request.error ?? new Error(`Failed to delete ${name}`)),
+            { once: true },
+          );
+          request.addEventListener(
+            "blocked",
+            () =>
+              reject(
+                new Error(
+                  `Deletion of IndexedDB database "${name}" was blocked by an open connection`,
+                ),
+              ),
+            { once: true },
+          );
+        }),
+    ),
+  );
+}

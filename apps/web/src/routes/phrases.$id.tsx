@@ -1,10 +1,11 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { AppShell, BodyText } from "../components/app-shell.tsx";
-import { PhraseCardScreen } from "../components/phrase-card.tsx";
+import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
+import { PhraseCardScreen } from "../features/phrases/phrase-card-screen.tsx";
 
 export const Route = createFileRoute("/phrases/$id")({
-  loader: ({ params, context }) => {
-    const card = context.content.phrases.find((phrase) => phrase.id === params.id);
+  loader: async ({ params, context }) => {
+    const card = await context.content.getPhrase(params.id);
     if (card === undefined) throw notFound();
     return card;
   },
@@ -14,8 +15,9 @@ export const Route = createFileRoute("/phrases/$id")({
 
 function PhraseCardPage() {
   const card = Route.useLoaderData();
-  const { audio } = Route.useRouteContext();
-  return <PhraseCardScreen key={card.id} card={card} audio={audio} />;
+  const { audio, db } = Route.useRouteContext();
+  const voice = useLearnerVoice(db);
+  return <PhraseCardScreen key={card.id} card={card} audio={audio} initialVoice={voice} />;
 }
 
 function PhraseNotFound() {

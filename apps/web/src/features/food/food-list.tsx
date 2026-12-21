@@ -1,7 +1,7 @@
 import type { Dish } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
-import { AppShell, BodyText } from "./app-shell.tsx";
-import { ListRowContent, listRowClassName } from "./list-row.tsx";
+import { AppShell, BodyText } from "../../components/app-shell.tsx";
+import { ListRowContent, listRowClassName } from "../../components/list-row.tsx";
 
 export interface FoodListProps {
   dishes: readonly Dish[];

@@ -2,7 +2,7 @@ import { designTokensCss } from "@streetthai/ui";
 import { afterEach, beforeAll, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { AppShell } from "../src/components/app-shell.tsx";
-import { HomeScreen } from "../src/components/home-screen.tsx";
+import { HomeScreen } from "../src/features/home/home-screen.tsx";
 import globalCss from "../src/styles.css?inline";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
 

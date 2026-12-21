@@ -111,6 +111,16 @@ describe("phraseCardSchema", () => {
     ]);
   });
 
+  test("rejects Thai that only carries the particle as a substring inside another Thai word", () => {
+    const substringThai = { ...femaleLine, thai: "คะแนนเต็ม" };
+    const result = phraseCardSchema.safeParse(
+      phraseCard({ lines: { male: maleLine, female: substringThai } }),
+    );
+    expect(result.error?.issues.map((issue) => issue.path.join("."))).toEqual([
+      "lines.female.thai",
+    ]);
+  });
+
   test("allows each voice exactly the particles chapter 06 pairs with it", () => {
     expect(particlesByVoice).toEqual({ male: ["kráp"], female: ["kâ", "ká"] });
   });
@@ -142,6 +152,21 @@ describe("priceItemSchema", () => {
     const female = { ...femaleStatementLine, clip: { url: "/f.mp3", source: "preview" } };
     const item = priceItemSchema.parse(priceItem({ lines: { male: malePriceLine, female } }));
     expect(item.lines.female?.clip?.url).toBe("/f.mp3");
+  });
+
+  test("accepts a vendor price line without a polite particle", () => {
+    const bareVendorLine = {
+      thai: "สี่สิบบาท",
+      syllables: [
+        { soundSpelling: "sìi", tone: "low" },
+        { soundSpelling: "sìp", tone: "low" },
+        { soundSpelling: "bàat", tone: "low" },
+      ],
+      clip: { url: "/audio/40-m.mp3", source: "preview" },
+    };
+    const item = priceItemSchema.parse(priceItem({ amount: 40, lines: { male: bareVendorLine } }));
+    expect(item.lines.male?.particle).toBeUndefined();
+    expect(item.lines.male?.clip?.url).toBe("/audio/40-m.mp3");
   });
 
   test("rejects a price with no line", () => {

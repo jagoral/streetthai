@@ -1,9 +1,11 @@
 import type { Dish, Voice } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Chevron } from "./chevron.tsx";
-import { ToneSyllables } from "./tone-syllables.tsx";
-import { VoiceChoice } from "./voice-choice.tsx";
+import { Chevron } from "../../components/chevron.tsx";
+import { ScreenFrame } from "../../components/screen-frame.tsx";
+import { ToneSyllables } from "../../components/tone-syllables.tsx";
+import { VoiceChoice } from "../../components/voice-choice.tsx";
+import { DEFAULT_LEARNER_VOICE } from "../learner/use-learner-voice.ts";
 
 export interface DishScreenProps {
   dish: Dish;
@@ -15,8 +17,9 @@ export interface DishScreenProps {
  * order to show the vendor as large Thai with its Sound Spelling. Each polite word shows its own
  * stored sentence; the page never splices a particle onto a shared stem.
  */
-export function DishScreen({ dish, initialVoice = "male" }: DishScreenProps) {
-  const [voice, setVoice] = useState<Voice>(initialVoice);
+export function DishScreen({ dish, initialVoice = DEFAULT_LEARNER_VOICE }: DishScreenProps) {
+  const [overrideVoice, setOverrideVoice] = useState<Voice | undefined>(undefined);
+  const voice = overrideVoice ?? initialVoice;
   const sentence = dish.sentences[voice];
   const particleLabels = {
     male: dish.sentences.male.particle,
@@ -24,11 +27,9 @@ export function DishScreen({ dish, initialVoice = "male" }: DishScreenProps) {
   } satisfies Record<Voice, string>;
 
   return (
-    <main
-      data-slot="dish-page"
-      className="flex min-h-dvh flex-col bg-background pt-[env(safe-area-inset-top,0px)] pr-[env(safe-area-inset-right,0px)] pb-[max(24px,env(safe-area-inset-bottom,0px))] pl-[env(safe-area-inset-left,0px)] text-foreground wrap-anywhere"
-    >
-      <header className="flex min-h-13 shrink-0 items-center pr-2 pl-1.5">
+    <ScreenFrame
+      slot="dish-page"
+      header={
         <Link
           to="/food"
           className="flex min-h-11 items-center gap-0.5 rounded-full pr-2.5 pl-1 text-ui-md font-medium"
@@ -36,7 +37,8 @@ export function DishScreen({ dish, initialVoice = "male" }: DishScreenProps) {
           <Chevron direction="back" className="size-5.5 shrink-0" />
           Food
         </Link>
-      </header>
+      }
+    >
       <div className="flex flex-col gap-6 px-4 pt-2">
         <h1 className="px-2 text-ui-lg font-medium">{dish.name}</h1>
         <div className="flex flex-col gap-3 px-2">
@@ -46,7 +48,7 @@ export function DishScreen({ dish, initialVoice = "male" }: DishScreenProps) {
           </div>
           <VoiceChoice
             voice={voice}
-            onVoiceChange={setVoice}
+            onVoiceChange={setOverrideVoice}
             label="Your polite word"
             optionLabels={particleLabels}
             fullWidth
@@ -65,6 +67,6 @@ export function DishScreen({ dish, initialVoice = "male" }: DishScreenProps) {
           <ToneSyllables syllables={sentence.syllables} size="md" />
         </section>
       </div>
-    </main>
+    </ScreenFrame>
   );
 }

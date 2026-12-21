@@ -1,10 +1,11 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { AppShell, BodyText } from "../components/app-shell.tsx";
-import { DishScreen } from "../components/dish-screen.tsx";
+import { DishScreen } from "../features/food/dish-screen.tsx";
+import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
 
 export const Route = createFileRoute("/food/$slug")({
-  loader: ({ params, context }) => {
-    const dish = context.content.dishes.find((candidate) => candidate.slug === params.slug);
+  loader: async ({ params, context }) => {
+    const dish = await context.content.getDish(params.slug);
     if (dish === undefined) throw notFound();
     return dish;
   },
@@ -14,7 +15,9 @@ export const Route = createFileRoute("/food/$slug")({
 
 function DishPage() {
   const dish = Route.useLoaderData();
-  return <DishScreen key={dish.slug} dish={dish} />;
+  const { db } = Route.useRouteContext();
+  const voice = useLearnerVoice(db);
+  return <DishScreen key={dish.slug} dish={dish} initialVoice={voice} />;
 }
 
 function DishNotFound() {

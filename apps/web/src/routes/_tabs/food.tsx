@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { FoodList } from "../../components/food-list.tsx";
+import { FoodList } from "../../features/food/food-list.tsx";
 
 export const Route = createFileRoute("/_tabs/food")({
+  loader: ({ context }) => context.content.listDishes(),
   component: FoodPage,
 });
 
 function FoodPage() {
-  const { content } = Route.useRouteContext();
-  return <FoodList dishes={content.dishes} />;
+  const dishes = Route.useLoaderData();
+  return <FoodList dishes={dishes} />;
 }

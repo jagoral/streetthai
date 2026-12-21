@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SettingsView } from "../../components/settings-view.tsx";
+import { SettingsView } from "../../features/settings/settings-view.tsx";
 
 export const Route = createFileRoute("/_tabs/settings")({
   ssr: false,

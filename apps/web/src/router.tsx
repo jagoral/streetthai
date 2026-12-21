@@ -1,4 +1,4 @@
-import { loadContent } from "@streetthai/content";
+import { createContentCatalog } from "@streetthai/content";
 import { designTokensCss } from "@streetthai/ui";
 import { createRouter } from "@tanstack/react-router";
 import { createClientOnlyFn } from "@tanstack/react-start";
@@ -17,7 +17,7 @@ export function getRouter() {
     designTokensCss,
     db: createDbConnection({ loadStorage: loadDexieStorage }),
     registerServiceWorker,
-    content: loadContent(BUILD_MODE),
+    content: createContentCatalog(BUILD_MODE),
     audio: createHtmlAudioPlayer(),
   };
   return createRouter({

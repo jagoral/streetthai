@@ -1,9 +1,11 @@
-import { loadContent, type Dish, type PhraseLine } from "@streetthai/content";
+import { createContentCatalog, type Dish, type PhraseLine } from "@streetthai/content";
 import { worstCaseCard } from "./phrase-content.ts";
+
+const seededDishes = await createContentCatalog("internal").listDishes();
 
 /** The committed placeholder dishes, as the composition root loads them. */
 export function seedDishes(): readonly Dish[] {
-  return loadContent("internal").dishes;
+  return seededDishes;
 }
 
 /**

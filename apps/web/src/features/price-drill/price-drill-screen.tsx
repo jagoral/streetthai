@@ -1,15 +1,16 @@
 import type { PriceItem, Voice } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import type { AudioPlayer } from "../audio/audio-player.ts";
-import { priceQuestions, type PriceQuestion } from "../lib/price-drill.ts";
-import { cn } from "../lib/utils.ts";
-import { Chevron } from "./chevron.tsx";
-import { PlayButton } from "./play-button.tsx";
-import { PreviewAudioBadge } from "./preview-audio-badge.tsx";
-import { ToneSyllables } from "./tone-syllables.tsx";
-import { Button } from "./ui/button.tsx";
-import { VoiceChoice } from "./voice-choice.tsx";
+import type { AudioPlayer } from "../../audio/audio-player.ts";
+import { Chevron } from "../../components/chevron.tsx";
+import { PlayButton } from "../../components/play-button.tsx";
+import { PreviewAudioBadge } from "../../components/preview-audio-badge.tsx";
+import { ScreenFrame } from "../../components/screen-frame.tsx";
+import { ToneSyllables } from "../../components/tone-syllables.tsx";
+import { Button } from "../../components/ui/button.tsx";
+import { VoiceChoice } from "../../components/voice-choice.tsx";
+import { cn } from "../../lib/utils.ts";
+import { priceQuestions, type PriceQuestion } from "./price-questions.ts";
 
 export interface PriceDrillScreenProps {
   prices: readonly PriceItem[];
@@ -18,22 +19,22 @@ export interface PriceDrillScreenProps {
 }
 
 /**
- * The free ch.07 §3B price ear drill, a pushed screen: pick a voice and Start, then for each
- * price hear the vendor clip and tap one of up to four amounts; the tapped amount fills right or
- * wrong, the right one is always revealed, and Next moves on. A score card counts the prices
- * heard right. Prices without a clip in the chosen voice are skipped.
+ * The free ch.07 §3B price ear drill, a pushed screen: pick a vendor voice and Start, then for
+ * each price hear the vendor clip and tap one of up to four amounts; the tapped amount fills right
+ * or wrong, the right one is always revealed, and Next moves on. A score card counts the prices
+ * heard right. Prices without a clip in the chosen vendor voice are skipped.
  */
 export function PriceDrillScreen({ prices, audio, initialVoice = "male" }: PriceDrillScreenProps) {
-  const [voice, setVoice] = useState<Voice>(initialVoice);
+  const [vendorVoice, setVendorVoice] = useState<Voice>(initialVoice);
   const [run, setRun] = useState<Run | undefined>(undefined);
-  const questions = useMemo(() => priceQuestions(prices, voice), [prices, voice]);
+  const questions = useMemo(() => priceQuestions(prices, vendorVoice), [prices, vendorVoice]);
 
   if (run === undefined) {
     return (
       <DrillStart
         questionCount={questions.length}
-        voice={voice}
-        onVoiceChange={setVoice}
+        vendorVoice={vendorVoice}
+        onVendorVoiceChange={setVendorVoice}
         onStart={() => setRun({ index: 0, picks: [] })}
       />
     );
@@ -54,7 +55,7 @@ export function PriceDrillScreen({ prices, audio, initialVoice = "male" }: Price
       question={question}
       position={run.index + 1}
       total={questions.length}
-      voice={voice}
+      vendorVoice={vendorVoice}
       audio={audio}
       pick={run.picks[run.index]}
       onPick={(amount) => setRun({ ...run, picks: [...run.picks, amount] })}
@@ -70,12 +71,12 @@ interface Run {
 
 interface DrillStartProps {
   questionCount: number;
-  voice: Voice;
-  onVoiceChange: (voice: Voice) => void;
+  vendorVoice: Voice;
+  onVendorVoiceChange: (voice: Voice) => void;
   onStart: () => void;
 }
 
-function DrillStart({ questionCount, voice, onVoiceChange, onStart }: DrillStartProps) {
+function DrillStart({ questionCount, vendorVoice, onVendorVoiceChange, onStart }: DrillStartProps) {
   return (
     <DrillFrame
       header={
@@ -100,7 +101,7 @@ function DrillStart({ questionCount, voice, onVoiceChange, onStart }: DrillStart
         <p className="text-ui-sm text-muted-foreground">
           Hear a vendor say a price. Pick what you heard.
         </p>
-        <VoiceChoice voice={voice} onVoiceChange={onVoiceChange} />
+        <VoiceChoice voice={vendorVoice} onVoiceChange={onVendorVoiceChange} />
         <p className="text-ui-sm text-muted-foreground">
           {questionCount > 0
             ? `${questionCount} ${questionCount === 1 ? "price" : "prices"}`
@@ -115,7 +116,7 @@ interface DrillQuestionProps {
   question: PriceQuestion;
   position: number;
   total: number;
-  voice: Voice;
+  vendorVoice: Voice;
   audio: AudioPlayer;
   pick: number | undefined;
   onPick: (amount: number) => void;
@@ -126,7 +127,7 @@ function DrillQuestion({
   question,
   position,
   total,
-  voice,
+  vendorVoice,
   audio,
   pick,
   onPick,
@@ -174,7 +175,7 @@ function DrillQuestion({
           Which price did you hear?
         </p>
         <PlayButton url={question.clipUrl} audio={audio} label="Replay" autoPlay />
-        <p className="text-ui-xs text-muted-foreground">{voiceLabels[voice]}</p>
+        <p className="text-ui-xs text-muted-foreground">{voiceLabels[vendorVoice]}</p>
         {question.line.clip?.source === "preview" && <PreviewAudioBadge />}
       </div>
       <div className="flex flex-1 flex-col justify-end gap-3 px-4 pt-6">
@@ -309,16 +310,14 @@ interface DrillFrameProps {
 
 function DrillFrame({ header, footer, children }: DrillFrameProps) {
   return (
-    <main
-      data-slot="price-drill"
-      className="flex min-h-dvh flex-col bg-background pt-[env(safe-area-inset-top,0px)] pr-[env(safe-area-inset-right,0px)] pl-[env(safe-area-inset-left,0px)] text-foreground wrap-anywhere"
+    <ScreenFrame
+      slot="price-drill"
+      header={header}
+      footer={footer ?? null}
+      footerClassName="min-h-[calc(64px+12px)] bg-background px-4 pt-3 pb-[max(16px,env(safe-area-inset-bottom,0px))]"
     >
-      <header className="flex min-h-13 shrink-0 items-center pr-2 pl-1.5">{header}</header>
       <div className="flex flex-1 flex-col">{children}</div>
-      <div className="sticky bottom-0 min-h-[calc(64px+12px)] shrink-0 bg-background px-4 pt-3 pb-[max(16px,env(safe-area-inset-bottom,0px))]">
-        {footer}
-      </div>
-    </main>
+    </ScreenFrame>
   );
 }
 

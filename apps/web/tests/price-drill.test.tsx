@@ -2,7 +2,7 @@ import type { PriceItem } from "@streetthai/content";
 import { designTokens, designTokensCss } from "@streetthai/ui";
 import { afterEach, beforeAll, expect, test } from "vitest";
 import { page } from "vitest/browser";
-import { PriceDrillScreen } from "../src/components/price-drill.tsx";
+import { PriceDrillScreen } from "../src/features/price-drill/price-drill-screen.tsx";
 import globalCss from "../src/styles.css?inline";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { fixtureClipUrl } from "./phrase-content.ts";

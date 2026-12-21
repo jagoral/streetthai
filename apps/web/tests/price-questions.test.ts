@@ -1,6 +1,6 @@
-import type { PhraseLine, PriceItem, Voice } from "@streetthai/content";
+import type { PriceItem, VendorLine, Voice } from "@streetthai/content";
 import { expect, test } from "vitest";
-import { drillLength, priceQuestions } from "../src/lib/price-drill.ts";
+import { drillLength, priceQuestions } from "../src/features/price-drill/price-questions.ts";
 
 test("each question plays the chosen voice's clip, and items without one are skipped", () => {
   const prices = [price(95, "male"), price(1000), price(15000, "female"), price(22000, "male")];
@@ -56,8 +56,8 @@ test("a run stops at fifteen questions", () => {
 });
 
 function price(amount: number, clipVoice?: Voice): PriceItem {
-  const line: PhraseLine = { thai: "", particle: "kráp", syllables: [] };
-  const voiced: PhraseLine =
+  const line: VendorLine = { thai: "", syllables: [] };
+  const voiced: VendorLine =
     clipVoice === undefined
       ? line
       : { ...line, clip: { url: `/clips/${amount}-${clipVoice}.mp3`, source: "preview" } };

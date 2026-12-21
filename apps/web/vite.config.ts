@@ -1,4 +1,4 @@
-import { loadContent } from "@streetthai/content";
+import { createContentCatalog } from "@streetthai/content";
 import { designTokens } from "@streetthai/ui";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
@@ -10,7 +10,8 @@ import { VitePWA, type VitePWAOptions, type VitePluginPWAAPI } from "vite-plugin
 import { APP_TAGLINE } from "./src/app-tagline.ts";
 import { BUILD_MODE } from "./src/build-mode.ts";
 
-const content = loadContent(BUILD_MODE);
+const catalog = createContentCatalog(BUILD_MODE);
+const [phrases, dishes] = await Promise.all([catalog.listPhrases(), catalog.listDishes()]);
 
 /**
  * Routes prerendered to static HTML so the service worker can precache them as the offline shell:
@@ -20,9 +21,9 @@ const content = loadContent(BUILD_MODE);
 export const prerenderedRoutes: readonly string[] = [
   "/",
   "/phrases",
-  ...content.phrases.map(({ id }) => `/phrases/${id}`),
+  ...phrases.map(({ id }) => `/phrases/${id}`),
   "/food",
-  ...content.dishes.map(({ slug }) => `/food/${slug}`),
+  ...dishes.map(({ slug }) => `/food/${slug}`),
   "/settings",
   "/prices",
   "/privacy",

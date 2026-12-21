@@ -44,6 +44,13 @@ export const phraseLineSchema = dishSentenceSchema.extend({
   clip: clipSchema.optional(),
 });
 
+export const vendorLineSchema = z.strictObject({
+  thai: z.string().trim().min(1),
+  particle: z.enum(particles).optional(),
+  syllables: z.array(syllableSchema).min(1),
+  clip: clipSchema.optional(),
+});
+
 export const phraseCardSchema = z.strictObject({
   id: z.string().trim().min(1),
   status: z.enum(reviewStatuses),
@@ -57,7 +64,7 @@ export const priceItemSchema = z.strictObject({
   status: z.enum(reviewStatuses),
   amount: z.number().int().positive(),
   lines: z
-    .partialRecord(z.enum(voices), phraseLineSchema)
+    .partialRecord(z.enum(voices), vendorLineSchema)
     .refine((lines) => Object.keys(lines).length > 0, "A price needs a line in at least one voice.")
     .superRefine(eachMatchesItsVoice),
 });
@@ -92,6 +99,8 @@ export type PhraseCard = z.infer<typeof phraseCardSchema>;
 
 export type PhraseLine = z.infer<typeof phraseLineSchema>;
 
+export type VendorLine = z.infer<typeof vendorLineSchema>;
+
 export type PriceItem = z.infer<typeof priceItemSchema>;
 
 export type Dish = z.infer<typeof dishSchema>;
@@ -102,8 +111,14 @@ export type SpotCheck = z.infer<typeof spotCheckSchema>;
 
 export type StudioPack = z.infer<typeof studioPackSchema>;
 
+interface VoiceCheckedLine {
+  readonly thai: string;
+  readonly particle?: Particle | undefined;
+  readonly syllables: readonly Syllable[];
+}
+
 function eachMatchesItsVoice(
-  lines: Partial<Readonly<Record<Voice, DishSentence>>>,
+  lines: Partial<Readonly<Record<Voice, VoiceCheckedLine>>>,
   ctx: z.RefinementCtx,
 ): void {
   for (const voice of voices) {
@@ -112,7 +127,8 @@ function eachMatchesItsVoice(
   }
 }
 
-function matchVoice(voice: Voice, line: DishSentence, ctx: z.RefinementCtx): void {
+function matchVoice(voice: Voice, line: VoiceCheckedLine, ctx: z.RefinementCtx): void {
+  if (line.particle === undefined) return;
   const allowed: readonly Particle[] = particlesByVoice[voice];
   if (!allowed.includes(line.particle)) {
     ctx.addIssue({
@@ -122,7 +138,7 @@ function matchVoice(voice: Voice, line: DishSentence, ctx: z.RefinementCtx): voi
     });
     return;
   }
-  if (!line.thai.includes(particleScript[line.particle])) {
+  if (!hasThaiParticle(line.thai, particleScript[line.particle])) {
     ctx.addIssue({
       code: "custom",
       path: [voice, "thai"],
@@ -137,3 +153,16 @@ function matchVoice(voice: Voice, line: DishSentence, ctx: z.RefinementCtx): voi
     });
   }
 }
+
+function hasThaiParticle(thai: string, script: string): boolean {
+  let index = thai.indexOf(script);
+  while (index !== -1) {
+    const next = thai.codePointAt(index + script.length);
+    if (next === undefined || next < THAI_START || next > THAI_END) return true;
+    index = thai.indexOf(script, index + 1);
+  }
+  return false;
+}
+
+const THAI_START = 0x0e00;
+const THAI_END = 0x0e7f;

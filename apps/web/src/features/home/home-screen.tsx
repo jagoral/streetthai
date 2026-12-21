@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { Chevron } from "./chevron.tsx";
+import { Chevron } from "../../components/chevron.tsx";
 
 /**
  * The Home tab: the app name with a Works offline label, a static greeting, and one soft card of
@@ -60,6 +60,12 @@ export function HomeScreen() {
   );
 }
 
+interface HomeAction {
+  readonly label: string;
+  readonly to: string;
+  readonly icon: ReactNode;
+}
+
 const actions = [
   {
     label: "Phrases",
@@ -91,4 +97,4 @@ const actions = [
       </>
     ),
   },
-] as const satisfies readonly { label: string; to: string; icon: ReactNode }[];
+] as const satisfies readonly HomeAction[];
