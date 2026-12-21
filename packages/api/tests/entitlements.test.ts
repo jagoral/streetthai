@@ -178,9 +178,9 @@ describe("POST /api/v1/webhooks/paddle", () => {
     expect(apiErrorBodySchema.parse(await response.json()).error.code).toBe("unauthorized");
     expect(events()).toEqual([
       expect.objectContaining({
+        op: "webhook.paddle",
         route: "/api/v1/webhooks/paddle",
         status: 401,
-        webhookOp: "webhook.paddle",
         rejectionReason: "bad_signature",
         error: true,
         errorCode: "unauthorized",
@@ -265,8 +265,9 @@ describe("POST /api/v1/webhooks/paddle", () => {
     );
     expect((await afterRetries.json()).expiresAt).toBe(day(90).toISOString());
 
-    const webhookEvents = events().filter((e) => e.webhookOp === "webhook.paddle");
+    const webhookEvents = events().filter((e) => e.op === "webhook.paddle");
     expect(webhookEvents[0]).toMatchObject({
+      op: "webhook.paddle",
       webhookEventId: "evt_pass_1",
       eventType: "transaction.completed",
       learnerId,
@@ -275,6 +276,7 @@ describe("POST /api/v1/webhooks/paddle", () => {
       previousEntitlement: "free",
       newEntitlement: "thailand_pass",
       concurrentAnomaly: false,
+      webhookAnomaly: false,
       hasArt16mConsent: true,
     });
     expect(webhookEvents[1]).toMatchObject({
@@ -410,12 +412,78 @@ describe("POST /api/v1/webhooks/paddle", () => {
     expect(stored?.status).toBe("subscription");
     expect(stored?.expiresAt).toEqual(day(90));
     expect(events().at(-1)).toMatchObject({
+      op: "webhook.paddle",
       webhookEventId: "evt_sub_renew",
       result: "applied",
       previousEntitlement: "thailand_pass",
       newEntitlement: "subscription",
       newExpiresAt: day(90).toISOString(),
       concurrentAnomaly: true,
+      webhookAnomaly: true,
+    });
+  });
+
+  test("emits concurrentAnomaly and webhookAnomaly when an anomaly-only pass grant leaves longer subscription expiry unchanged", async () => {
+    const { logger, events } = recordingLogger();
+    const store = memoryEntitlementStore({ knownLearnerIds: new Set(["learner-1"]) });
+    const app = createTestApi({
+      now: () => fixedNow,
+      logger,
+      entitlements: store,
+      paddle: {
+        webhookSecret,
+        checkoutConfig: {
+          environment: "sandbox",
+          clientToken: "test_token",
+          prices: { pass90d: "pri_pass", monthly: "pri_mo", annual: "pri_yr" },
+        },
+      },
+    });
+
+    await app.handle(
+      signedWebhookRequest({
+        event_id: "evt_annual_1",
+        event_type: "subscription.activated",
+        occurred_at: fixedNow.toISOString(),
+        data: {
+          id: "sub_annual",
+          status: "active",
+          current_billing_period: { ends_at: day(365).toISOString() },
+          custom_data: { learnerId: "learner-1" },
+        },
+      }),
+    );
+
+    const passGrant = await app.handle(
+      signedWebhookRequest({
+        event_id: "evt_pass_over_annual",
+        event_type: "transaction.completed",
+        occurred_at: new Date(fixedNow.getTime() + 1000).toISOString(),
+        data: {
+          id: "txn_pass_over_annual",
+          subscription_id: null,
+          custom_data: { learnerId: "learner-1" },
+          items: [{ price: { id: "pri_pass" } }],
+        },
+      }),
+    );
+
+    expect(passGrant.status).toBe(200);
+    expect(await passGrant.json()).toEqual({ received: true, result: "applied" });
+    const stored = await store.getByLearnerId("learner-1");
+    expect(stored?.status).toBe("subscription");
+    expect(stored?.expiresAt).toEqual(day(365));
+    expect(events().at(-1)).toMatchObject({
+      op: "webhook.paddle",
+      webhookEventId: "evt_pass_over_annual",
+      result: "applied",
+      entitlementChanged: false,
+      previousEntitlement: "subscription",
+      newEntitlement: "subscription",
+      previousExpiresAt: day(365).toISOString(),
+      newExpiresAt: day(365).toISOString(),
+      concurrentAnomaly: true,
+      webhookAnomaly: true,
     });
   });
 
@@ -466,24 +534,70 @@ describe("POST /api/v1/webhooks/paddle", () => {
     ]);
   });
 
-  test("returns 400 on invalid JSON and 422 on malformed envelope when HMAC is valid", async () => {
+  test("returns 200 and logs a wide-event anomaly on validly signed invalid JSON or malformed payloads", async () => {
+    const { logger, events } = recordingLogger();
     const app = createTestApi({
       now: () => fixedNow,
+      logger,
       paddle: { webhookSecret },
     });
 
     const badJson = await app.handle(signedWebhookRequest("{not-json"));
-    expect(badJson.status).toBe(400);
-    expect(apiErrorBodySchema.parse(await badJson.json()).error.code).toBe("bad-request");
+    expect(badJson.status).toBe(200);
+    expect(await badJson.json()).toEqual({ received: true, result: "ignored" });
 
     const badEnvelope = await app.handle(signedWebhookRequest({ event_id: "evt_only" }));
-    expect(badEnvelope.status).toBe(422);
-    expect(apiErrorBodySchema.parse(await badEnvelope.json()).error.code).toBe("validation");
+    expect(badEnvelope.status).toBe(200);
+    expect(await badEnvelope.json()).toEqual({ received: true, result: "ignored" });
+
+    const badPayload = await app.handle(
+      signedWebhookRequest({
+        event_id: "evt_bad_tx",
+        event_type: "transaction.completed",
+        occurred_at: fixedNow.toISOString(),
+        data: { id: "txn_missing_items" },
+      }),
+    );
+    expect(badPayload.status).toBe(200);
+    expect(await badPayload.json()).toEqual({ received: true, result: "ignored" });
+
+    expect(events()).toEqual([
+      expect.objectContaining({
+        op: "webhook.paddle",
+        status: 200,
+        result: "ignored",
+        ignoreReason: "malformed_payload",
+        parseReason: "invalid_json",
+        entitlementChanged: false,
+        webhookAnomaly: true,
+      }),
+      expect.objectContaining({
+        op: "webhook.paddle",
+        status: 200,
+        webhookEventId: "evt_only",
+        result: "ignored",
+        ignoreReason: "malformed_payload",
+        parseReason: "invalid_envelope",
+        entitlementChanged: false,
+        webhookAnomaly: true,
+      }),
+      expect.objectContaining({
+        op: "webhook.paddle",
+        status: 200,
+        webhookEventId: "evt_bad_tx",
+        eventType: "transaction.completed",
+        result: "ignored",
+        ignoreReason: "malformed_payload",
+        parseReason: "invalid_payload",
+        entitlementChanged: false,
+        webhookAnomaly: true,
+      }),
+    ]);
   });
 
-  test("ignores out-of-order webhooks older than the occurred_at watermark without regressing state", async () => {
+  test("applies out-of-order Thailand Pass grants and refunds while still ignoring stale subscription webhooks", async () => {
     const { logger, events } = recordingLogger();
-    const store = memoryEntitlementStore({ knownLearnerIds: new Set(["learner-1"]) });
+    const store = memoryEntitlementStore({ knownLearnerIds: new Set(["learner-1", "learner-2"]) });
     const app = createTestApi({
       now: () => fixedNow,
       logger,
@@ -498,39 +612,120 @@ describe("POST /api/v1/webhooks/paddle", () => {
       },
     });
 
+    const passB = await app.handle(
+      signedWebhookRequest({
+        event_id: "evt_pass_b",
+        event_type: "transaction.completed",
+        occurred_at: day(11).toISOString(),
+        data: {
+          id: "txn_pass_b",
+          subscription_id: null,
+          custom_data: { learnerId: "learner-1" },
+          items: [{ price: { id: "pri_pass" } }],
+        },
+      }),
+    );
+    expect(passB.status).toBe(200);
+    expect(await passB.json()).toEqual({ received: true, result: "applied" });
+
+    const passA = await app.handle(
+      signedWebhookRequest({
+        event_id: "evt_pass_a",
+        event_type: "transaction.completed",
+        occurred_at: day(10).toISOString(),
+        data: {
+          id: "txn_pass_a",
+          subscription_id: null,
+          custom_data: { learnerId: "learner-1" },
+          items: [{ price: { id: "pri_pass" } }],
+        },
+      }),
+    );
+    expect(passA.status).toBe(200);
+    expect(await passA.json()).toEqual({ received: true, result: "applied" });
+    expect((await store.getByLearnerId("learner-1"))?.expiresAt).toEqual(day(180));
+
+    const replayPassA = await app.handle(
+      signedWebhookRequest({
+        event_id: "evt_pass_a_dup",
+        event_type: "transaction.completed",
+        occurred_at: day(10).toISOString(),
+        data: {
+          id: "txn_pass_a",
+          subscription_id: null,
+          custom_data: { learnerId: "learner-1" },
+          items: [{ price: { id: "pri_pass" } }],
+        },
+      }),
+    );
+    expect(replayPassA.status).toBe(200);
+    expect(await replayPassA.json()).toEqual({ received: true, result: "duplicate" });
+    expect((await store.getByLearnerId("learner-1"))?.expiresAt).toEqual(day(180));
+
+    const olderRefund = await app.handle(
+      signedWebhookRequest({
+        event_id: "evt_pass_a_refund",
+        event_type: "adjustment.updated",
+        occurred_at: day(10).toISOString(),
+        data: {
+          id: "adj_pass_a",
+          transaction_id: "txn_pass_a",
+          action: "refund",
+          status: "approved",
+        },
+      }),
+    );
+    expect(olderRefund.status).toBe(200);
+    expect(await olderRefund.json()).toEqual({ received: true, result: "applied" });
+    expect((await store.getByLearnerId("learner-1"))?.expiresAt).toEqual(day(90));
+    expect((await store.getByLearnerId("learner-1"))?.lastEventOccurredAt).toEqual(day(11));
+
     await app.handle(
       signedWebhookRequest({
-        event_id: "evt_newer",
-        event_type: "transaction.completed",
-        occurred_at: day(2).toISOString(),
-        data: {
-          id: "txn_newer",
-          subscription_id: null,
-          custom_data: { learnerId: "learner-1" },
-          items: [{ price: { id: "pri_pass" } }],
-        },
-      }),
-    );
-
-    const stale = await app.handle(
-      signedWebhookRequest({
-        event_id: "evt_older",
-        event_type: "transaction.completed",
+        event_id: "evt_sub_active",
+        event_type: "subscription.activated",
         occurred_at: day(1).toISOString(),
         data: {
-          id: "txn_older",
-          subscription_id: null,
-          custom_data: { learnerId: "learner-1" },
-          items: [{ price: { id: "pri_pass" } }],
+          id: "sub_2",
+          status: "active",
+          current_billing_period: { ends_at: day(30).toISOString() },
+          custom_data: { learnerId: "learner-2" },
+        },
+      }),
+    );
+    await app.handle(
+      signedWebhookRequest({
+        event_id: "evt_sub_canceled",
+        event_type: "subscription.canceled",
+        occurred_at: day(5).toISOString(),
+        data: {
+          id: "sub_2",
+          status: "canceled",
+          custom_data: { learnerId: "learner-2" },
+        },
+      }),
+    );
+    const staleSub = await app.handle(
+      signedWebhookRequest({
+        event_id: "evt_sub_stale",
+        event_type: "subscription.activated",
+        occurred_at: day(3).toISOString(),
+        data: {
+          id: "sub_2",
+          status: "active",
+          current_billing_period: { ends_at: day(60).toISOString() },
+          custom_data: { learnerId: "learner-2" },
         },
       }),
     );
 
-    expect(stale.status).toBe(200);
-    expect(await stale.json()).toEqual({ received: true, result: "ignored" });
-    expect((await store.getByLearnerId("learner-1"))?.expiresAt).toEqual(day(90));
+    expect(staleSub.status).toBe(200);
+    expect(await staleSub.json()).toEqual({ received: true, result: "ignored" });
+    expect((await store.getByLearnerId("learner-2"))?.subscriptionActive).toBe(false);
+    expect((await store.getByLearnerId("learner-2"))?.expiresAt).toEqual(day(30));
     expect(events().at(-1)).toMatchObject({
-      webhookEventId: "evt_older",
+      op: "webhook.paddle",
+      webhookEventId: "evt_sub_stale",
       result: "ignored",
       ignoreReason: "stale_webhook",
       webhookAnomaly: false,

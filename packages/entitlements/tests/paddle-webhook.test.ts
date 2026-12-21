@@ -2,11 +2,11 @@ import { describe, expect, test } from "vitest";
 import {
   memoryEntitlementStore,
   MS_PER_DAY,
-  PaddleWebhookParseError,
   parsePaddleWebhook,
   signPaddleWebhook,
   verifyPaddleSignature,
   type PaddlePriceIds,
+  type ParsedPaddleWebhook,
 } from "../index.ts";
 
 const prices: PaddlePriceIds = {
@@ -132,13 +132,59 @@ describe("Paddle webhook parser", () => {
     expect(parsed).toMatchObject({ kind: "ignored", ignoreReason: "irrelevant_event" });
   });
 
-  test("throws PaddleWebhookParseError on invalid JSON or malformed envelope", () => {
-    expect(() => parsePaddleWebhook("{not-json", prices)).toThrow(PaddleWebhookParseError);
-    expect(() => parsePaddleWebhook(JSON.stringify({ hello: "world" }), prices)).toThrow(
-      PaddleWebhookParseError,
-    );
+  test("returns malformed result on invalid JSON, invalid envelope, or invalid event payload", () => {
+    expect(parsePaddleWebhook("{not-json", prices)).toEqual({
+      kind: "malformed",
+      parseReason: "invalid_json",
+      eventId: null,
+      eventType: null,
+    });
+
+    expect(parsePaddleWebhook(JSON.stringify({ hello: "world" }), prices)).toEqual({
+      kind: "malformed",
+      parseReason: "invalid_envelope",
+      eventId: null,
+      eventType: null,
+    });
+
+    expect(
+      parsePaddleWebhook(
+        JSON.stringify({ event_id: "evt_partial", event_type: "transaction.completed" }),
+        prices,
+      ),
+    ).toEqual({
+      kind: "malformed",
+      parseReason: "invalid_envelope",
+      eventId: "evt_partial",
+      eventType: "transaction.completed",
+    });
+
+    expect(
+      parsePaddleWebhook(
+        JSON.stringify({
+          event_id: "evt_bad_tx",
+          event_type: "transaction.completed",
+          occurred_at: "2026-06-01T10:00:00.000Z",
+          data: { id: "txn_missing_items" },
+        }),
+        prices,
+      ),
+    ).toEqual({
+      kind: "malformed",
+      parseReason: "invalid_payload",
+      eventId: "evt_bad_tx",
+      eventType: "transaction.completed",
+    });
   });
 });
+
+function mustParse(payload: unknown): ParsedPaddleWebhook {
+  const parsed = parsePaddleWebhook(JSON.stringify(payload), prices);
+  if (parsed.kind === "malformed") {
+    throw new Error(`Expected valid webhook fixture, got malformed (${parsed.parseReason})`);
+  }
+  return parsed;
+}
 
 const passEvent = (
   eventId: string,
@@ -146,106 +192,154 @@ const passEvent = (
   occurredAt: Date,
   learnerId = "learner-1",
 ) =>
-  parsePaddleWebhook(
-    JSON.stringify({
-      event_id: eventId,
-      event_type: "transaction.completed",
-      occurred_at: occurredAt.toISOString(),
-      data: {
-        id: transactionId,
-        customer_id: "ctm_1",
-        subscription_id: null,
-        custom_data: {
-          learnerId,
-          art16mConsentedAt: occurredAt.toISOString(),
-          legalTextDate: "6 Dec 2026",
-        },
-        items: [{ price: { id: prices.pass90d } }],
+  mustParse({
+    event_id: eventId,
+    event_type: "transaction.completed",
+    occurred_at: occurredAt.toISOString(),
+    data: {
+      id: transactionId,
+      customer_id: "ctm_1",
+      subscription_id: null,
+      custom_data: {
+        learnerId,
+        art16mConsentedAt: occurredAt.toISOString(),
+        legalTextDate: "6 Dec 2026",
       },
-    }),
-    prices,
-  );
+      items: [{ price: { id: prices.pass90d } }],
+    },
+  });
+
+const subActivatedEvent = (
+  eventId: string,
+  subscriptionId: string,
+  occurredAt: Date,
+  periodEndsAt: Date,
+  learnerId = "learner-1",
+) =>
+  mustParse({
+    event_id: eventId,
+    event_type: "subscription.activated",
+    occurred_at: occurredAt.toISOString(),
+    data: {
+      id: subscriptionId,
+      customer_id: "ctm_1",
+      status: "active",
+      current_billing_period: { ends_at: periodEndsAt.toISOString() },
+      custom_data: { learnerId },
+    },
+  });
+
+const subCanceledEvent = (
+  eventId: string,
+  subscriptionId: string,
+  occurredAt: Date,
+  learnerId = "learner-1",
+) =>
+  mustParse({
+    event_id: eventId,
+    event_type: "subscription.canceled",
+    occurred_at: occurredAt.toISOString(),
+    data: {
+      id: subscriptionId,
+      customer_id: "ctm_1",
+      status: "canceled",
+      custom_data: { learnerId },
+    },
+  });
 
 describe("memoryEntitlementStore webhook ingestion", () => {
-  test("deduplicates by event_id and by transaction_id, and ignores stale occurred_at events", async () => {
+  test("deduplicates by event_id and by transaction_id, and applies out-of-order Thailand Pass grants without dropping paid days", async () => {
     const store = memoryEntitlementStore({ knownLearnerIds: new Set(["learner-1"]) });
 
-    const first = await store.ingestPaddleWebhook(passEvent("evt_1", "txn_1", day(10)), day(10));
-    expect(first).toMatchObject({
+    const passB = await store.ingestPaddleWebhook(passEvent("evt_b", "txn_b", day(11)), day(11));
+    expect(passB).toMatchObject({
       result: "applied",
       learnerId: "learner-1",
       previousEntitlement: "free",
       newEntitlement: "thailand_pass",
-      newExpiresAt: day(100),
+      newExpiresAt: day(101),
       entitlementChanged: true,
       concurrentAnomaly: false,
       hasArt16mConsent: true,
     });
 
-    const dupEvent = await store.ingestPaddleWebhook(passEvent("evt_1", "txn_1", day(10)), day(10));
-    expect(dupEvent).toEqual({
+    const passA = await store.ingestPaddleWebhook(passEvent("evt_a", "txn_a", day(10)), day(11));
+    expect(passA).toMatchObject({
+      result: "applied",
+      learnerId: "learner-1",
+      previousEntitlement: "thailand_pass",
+      newEntitlement: "thailand_pass",
+      previousExpiresAt: day(101),
+      newExpiresAt: day(191),
+      entitlementChanged: true,
+      concurrentAnomaly: false,
+    });
+
+    const dupEventA = await store.ingestPaddleWebhook(
+      passEvent("evt_a", "txn_a", day(10)),
+      day(11),
+    );
+    expect(dupEventA).toEqual({
       result: "duplicate",
       duplicateReason: "duplicate_event_id",
       entitlementChanged: false,
     });
 
-    const dupTxn = await store.ingestPaddleWebhook(passEvent("evt_2", "txn_1", day(10)), day(10));
-    expect(dupTxn).toEqual({
+    const dupTxnB = await store.ingestPaddleWebhook(
+      passEvent("evt_b_retry", "txn_b", day(11)),
+      day(11),
+    );
+    expect(dupTxnB).toEqual({
       result: "duplicate",
       duplicateReason: "duplicate_transaction_id",
       entitlementChanged: false,
     });
 
-    const stale = await store.ingestPaddleWebhook(passEvent("evt_3", "txn_2", day(5)), day(10));
-    expect(stale).toEqual({
-      result: "ignored",
-      ignoreReason: "stale_webhook",
-      rejectionReason: null,
-      webhookAnomaly: false,
+    const dupTxnA = await store.ingestPaddleWebhook(
+      passEvent("evt_a_retry", "txn_a", day(10)),
+      day(11),
+    );
+    expect(dupTxnA).toEqual({
+      result: "duplicate",
+      duplicateReason: "duplicate_transaction_id",
       entitlementChanged: false,
     });
 
     const stored = await store.getByLearnerId("learner-1");
-    expect(stored?.expiresAt).toEqual(day(100));
-    expect(stored?.art16mConsentedAt).toEqual(day(10));
+    expect(stored?.expiresAt).toEqual(day(191));
+    expect(stored?.lastEventOccurredAt).toEqual(day(11));
     expect(stored?.legalTextDate).toBe("6 Dec 2026");
   });
 
-  test("resolves Thailand Pass refund learner via original transaction_id and deduplicates repeated refunds", async () => {
+  test("resolves out-of-order Thailand Pass refund after a newer event and deduplicates repeated refunds", async () => {
     const store = memoryEntitlementStore({ knownLearnerIds: new Set(["learner-1"]) });
     await store.ingestPaddleWebhook(passEvent("evt_1", "txn_1", day(0)), day(0));
-    await store.ingestPaddleWebhook(passEvent("evt_2", "txn_2", day(1)), day(1));
+    await store.ingestPaddleWebhook(passEvent("evt_2", "txn_2", day(5)), day(5));
 
-    const refund1 = parsePaddleWebhook(
-      JSON.stringify({
-        event_id: "evt_ref_1",
-        event_type: "adjustment.updated",
-        occurred_at: day(2).toISOString(),
-        data: {
-          id: "adj_1",
-          transaction_id: "txn_2",
-          action: "refund",
-          status: "approved",
-        },
-      }),
-      prices,
-    );
-    const refund2 = parsePaddleWebhook(
-      JSON.stringify({
-        event_id: "evt_ref_2",
-        event_type: "adjustment.updated",
-        occurred_at: day(2).toISOString(),
-        data: {
-          id: "adj_1",
-          transaction_id: "txn_2",
-          action: "refund",
-          status: "approved",
-        },
-      }),
-      prices,
-    );
+    const refund1 = mustParse({
+      event_id: "evt_ref_1",
+      event_type: "adjustment.updated",
+      occurred_at: day(2).toISOString(),
+      data: {
+        id: "adj_1",
+        transaction_id: "txn_2",
+        action: "refund",
+        status: "approved",
+      },
+    });
+    const refund2 = mustParse({
+      event_id: "evt_ref_2",
+      event_type: "adjustment.updated",
+      occurred_at: day(2).toISOString(),
+      data: {
+        id: "adj_1",
+        transaction_id: "txn_2",
+        action: "refund",
+        status: "approved",
+      },
+    });
 
-    const applied = await store.ingestPaddleWebhook(refund1, day(2));
+    const applied = await store.ingestPaddleWebhook(refund1, day(5));
     expect(applied).toMatchObject({
       result: "applied",
       learnerId: "learner-1",
@@ -253,7 +347,7 @@ describe("memoryEntitlementStore webhook ingestion", () => {
       newExpiresAt: day(90),
     });
 
-    const duplicateRefund = await store.ingestPaddleWebhook(refund2, day(2));
+    const duplicateRefund = await store.ingestPaddleWebhook(refund2, day(5));
     expect(duplicateRefund).toEqual({
       result: "duplicate",
       duplicateReason: "duplicate_refund_transaction_id",
@@ -262,6 +356,34 @@ describe("memoryEntitlementStore webhook ingestion", () => {
 
     const stored = await store.getByLearnerId("learner-1");
     expect(stored?.expiresAt).toEqual(day(90));
+    expect(stored?.lastEventOccurredAt).toEqual(day(5));
+  });
+
+  test("ignores stale out-of-order subscription.activated arriving after a newer subscription.canceled", async () => {
+    const store = memoryEntitlementStore({ knownLearnerIds: new Set(["learner-1"]) });
+
+    await store.ingestPaddleWebhook(
+      subActivatedEvent("evt_sub_1", "sub_1", day(5), day(35)),
+      day(5),
+    );
+    await store.ingestPaddleWebhook(subCanceledEvent("evt_sub_cancel", "sub_1", day(10)), day(10));
+
+    const staleSub = await store.ingestPaddleWebhook(
+      subActivatedEvent("evt_sub_old", "sub_1", day(6), day(36)),
+      day(10),
+    );
+    expect(staleSub).toEqual({
+      result: "ignored",
+      ignoreReason: "stale_webhook",
+      rejectionReason: null,
+      webhookAnomaly: false,
+      entitlementChanged: false,
+    });
+
+    const stored = await store.getByLearnerId("learner-1");
+    expect(stored?.subscriptionActive).toBe(false);
+    expect(stored?.expiresAt).toEqual(day(35));
+    expect(stored?.lastEventOccurredAt).toEqual(day(10));
   });
 
   test("records unknown learner event_id as an anomaly without mutating entitlements", async () => {

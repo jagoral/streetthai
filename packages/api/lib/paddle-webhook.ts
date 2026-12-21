@@ -1,5 +1,4 @@
 import {
-  PaddleWebhookParseError,
   parsePaddleWebhook,
   verifyPaddleSignature,
   type CheckoutConfig,
@@ -40,9 +39,10 @@ export interface PaddleWebhookHandlerContext {
 
 /**
  * Handles `POST /api/v1/webhooks/paddle` over the exact raw request body (`parse: "none"`):
- * verifies HMAC-SHA256 signature (`401` on failure), parses the Paddle envelope, runs 1-transaction
- * idempotent ingestion (`500` on DB errors so Paddle retries, `200` on applied/duplicate/ignored),
- * and populates the request's wide event with every branch decision and anomaly signal.
+ * verifies HMAC-SHA256 signature (`401` on failure), parses the Paddle envelope (`200` + anomaly
+ * on malformed payloads to prevent retry storms), runs 1-transaction idempotent ingestion (`500`
+ * on DB errors so Paddle retries, `200` on applied/duplicate/ignored), and populates the
+ * `webhook.paddle` wide event with every branch decision and anomaly signal.
  */
 export async function handlePaddleWebhook({
   request,
@@ -51,7 +51,7 @@ export async function handlePaddleWebhook({
   entitlements,
   wideEvent,
 }: PaddleWebhookHandlerContext): Promise<PaddleWebhookAck> {
-  wideEvent.set({ webhookOp: "webhook.paddle" });
+  wideEvent.set({ op: "webhook.paddle" });
 
   const rawBody = await request.text();
   const receivedAt = now();
@@ -67,18 +67,18 @@ export async function handlePaddleWebhook({
     throw new ApiError("unauthorized", "Invalid Paddle webhook signature.");
   }
 
-  let parsed;
-  try {
-    parsed = parsePaddleWebhook(rawBody, paddle.checkoutConfig.prices);
-  } catch (error) {
-    if (error instanceof PaddleWebhookParseError) {
-      throw new ApiError(
-        error.reason === "invalid_json" ? "bad-request" : "validation",
-        error.message,
-        { cause: error },
-      );
-    }
-    throw error;
+  const parsed = parsePaddleWebhook(rawBody, paddle.checkoutConfig.prices);
+  if (parsed.kind === "malformed") {
+    wideEvent.set({
+      result: "ignored",
+      ignoreReason: "malformed_payload",
+      parseReason: parsed.parseReason,
+      entitlementChanged: false,
+      webhookAnomaly: true,
+      ...(parsed.eventId !== null ? { webhookEventId: parsed.eventId } : {}),
+      ...(parsed.eventType !== null ? { eventType: parsed.eventType } : {}),
+    });
+    return { received: true, result: "ignored" };
   }
 
   wideEvent.set({
@@ -98,6 +98,7 @@ export async function handlePaddleWebhook({
       previousExpiresAt: outcome.previousExpiresAt?.toISOString() ?? null,
       newExpiresAt: outcome.newExpiresAt?.toISOString() ?? null,
       concurrentAnomaly: outcome.concurrentAnomaly,
+      webhookAnomaly: outcome.concurrentAnomaly,
       hasArt16mConsent: outcome.hasArt16mConsent,
     });
   } else if (outcome.result === "duplicate") {

@@ -249,9 +249,9 @@ CancelSubscription ==
        subPending, hasEverSubscribed, concurrentAnomaly, clientVars
      >>
 
-(* Out-of-order webhook with occurred_at < watermark is ignored without regressing state. *)
+(* Out-of-order subscription webhook with occurred_at < watermark is ignored without regressing state. *)
 DeliverStaleWebhook ==
-  /\ (processedPasses > 0 \/ hasEverSubscribed)
+  /\ hasEverSubscribed
   /\ UNCHANGED vars
 
 (* Authoritative server wall-clock ticks forward by one unit; expires access when serverNow' >= expiresAt. *)

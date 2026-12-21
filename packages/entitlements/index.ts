@@ -1,12 +1,13 @@
 export * as entitlementsSchema from "./schema.ts";
 export { learnerEntitlements, paddleWebhookEvents } from "./schema.ts";
 export {
-  PaddleWebhookParseError,
   parsePaddleWebhook,
+  type MalformedPaddleWebhook,
   type PaddleWebhookBase,
   type PaddleWebhookCustomData,
   type PaddleWebhookIgnoreReason,
   type PaddleWebhookParseFailure,
+  type PaddleWebhookParseResult,
   type ParsedPaddleWebhook,
 } from "./lib/parse/paddle-webhook.ts";
 export {

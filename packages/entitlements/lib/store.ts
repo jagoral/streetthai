@@ -1,4 +1,4 @@
-import { and, eq, inArray, sql } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import { learnerEntitlements, paddleWebhookEvents } from "../schema.ts";
 import type { PaddleWebhookIgnoreReason, ParsedPaddleWebhook } from "./parse/paddle-webhook.ts";
@@ -98,8 +98,8 @@ export interface MemoryEntitlementStoreOptions {
 
 /**
  * Stores Entitlements and Paddle webhook idempotency records in Postgres, running each webhook
- * delivery inside one transaction with `event_id`, `transaction_id`, and `occurred_at` watermark
- * enforcement.
+ * delivery inside one transaction with constraint-enforced `event_id` and `transaction_id`
+ * deduplication and a monotonic `occurred_at` watermark for Subscription events.
  */
 export function drizzleEntitlementStore(
   db: EntitlementDrizzleDb,
@@ -132,15 +132,6 @@ export function drizzleEntitlementStore(
       now: Date,
     ): Promise<WebhookIngestionResult> {
       return db.transaction(async (tx) => {
-        const [existingEvent] = await tx
-          .select({ eventId: paddleWebhookEvents.eventId })
-          .from(paddleWebhookEvents)
-          .where(eq(paddleWebhookEvents.eventId, event.eventId))
-          .limit(1);
-        if (existingEvent !== undefined) {
-          return duplicateResult("duplicate_event_id");
-        }
-
         if (event.kind === "ignored") {
           const inserted = await insertWebhookEvent(tx, event, null, "ignored", now);
           if (!inserted) return duplicateResult("duplicate_event_id");
@@ -154,58 +145,22 @@ export function drizzleEntitlementStore(
           return ignoredResult(null, "unknown_learner", true);
         }
 
-        if (event.kind === "thailand_pass.activated") {
-          const [existingGrant] = await tx
-            .select({ eventId: paddleWebhookEvents.eventId })
-            .from(paddleWebhookEvents)
-            .where(
-              and(
-                eq(paddleWebhookEvents.transactionId, event.transactionId),
-                eq(paddleWebhookEvents.eventType, "transaction.completed"),
-                eq(paddleWebhookEvents.outcome, "applied"),
-              ),
-            )
-            .limit(1);
-          if (existingGrant !== undefined) {
-            const inserted = await insertWebhookEvent(
-              tx,
-              event,
-              learnerId,
-              "duplicate_transaction",
-              now,
-            );
-            return duplicateResult(inserted ? "duplicate_transaction_id" : "duplicate_event_id");
-          }
-        }
-
-        if (event.kind === "thailand_pass.refunded") {
-          const [existingRefund] = await tx
-            .select({ eventId: paddleWebhookEvents.eventId })
-            .from(paddleWebhookEvents)
-            .where(
-              and(
-                eq(paddleWebhookEvents.transactionId, event.transactionId),
-                inArray(paddleWebhookEvents.eventType, [
-                  "adjustment.created",
-                  "adjustment.updated",
-                ]),
-                eq(paddleWebhookEvents.outcome, "applied"),
-              ),
-            )
-            .limit(1);
-          if (existingRefund !== undefined) {
-            const inserted = await insertWebhookEvent(
-              tx,
-              event,
-              learnerId,
-              "duplicate_transaction",
-              now,
-            );
-            return duplicateResult(
-              inserted ? "duplicate_refund_transaction_id" : "duplicate_event_id",
-            );
-          }
-        }
+        await tx
+          .insert(learnerEntitlements)
+          .values({
+            learnerId,
+            status: INITIAL_ENTITLEMENT_STATE.status,
+            expiresAt: INITIAL_ENTITLEMENT_STATE.expiresAt,
+            subscriptionActive: INITIAL_ENTITLEMENT_STATE.subscriptionActive,
+            paddleCustomerId: null,
+            paddleSubscriptionId: null,
+            lastEventOccurredAt: null,
+            art16mConsentedAt: null,
+            legalTextDate: null,
+            createdAt: now,
+            updatedAt: now,
+          })
+          .onConflictDoNothing({ target: learnerEntitlements.learnerId });
 
         const [currentRow] = await tx
           .select()
@@ -215,6 +170,7 @@ export function drizzleEntitlementStore(
           .limit(1);
 
         if (
+          isSubscriptionWebhook(event) &&
           currentRow?.lastEventOccurredAt !== null &&
           currentRow?.lastEventOccurredAt !== undefined &&
           event.occurredAt.getTime() < currentRow.lastEventOccurredAt.getTime()
@@ -222,6 +178,35 @@ export function drizzleEntitlementStore(
           const inserted = await insertWebhookEvent(tx, event, learnerId, "stale", now);
           if (!inserted) return duplicateResult("duplicate_event_id");
           return ignoredResult("stale_webhook", null, false);
+        }
+
+        const inserted = await insertWebhookEvent(tx, event, learnerId, "applied", now);
+        if (!inserted) {
+          if (event.kind === "thailand_pass.activated") {
+            const recordedDuplicateTxn = await insertWebhookEvent(
+              tx,
+              event,
+              learnerId,
+              "duplicate_transaction",
+              now,
+            );
+            return duplicateResult(
+              recordedDuplicateTxn ? "duplicate_transaction_id" : "duplicate_event_id",
+            );
+          }
+          if (event.kind === "thailand_pass.refunded") {
+            const recordedDuplicateTxn = await insertWebhookEvent(
+              tx,
+              event,
+              learnerId,
+              "duplicate_transaction",
+              now,
+            );
+            return duplicateResult(
+              recordedDuplicateTxn ? "duplicate_refund_transaction_id" : "duplicate_event_id",
+            );
+          }
+          return duplicateResult("duplicate_event_id");
         }
 
         const currentState: EntitlementState =
@@ -237,45 +222,28 @@ export function drizzleEntitlementStore(
         const transition = reduceEntitlement(currentState, toTransitionEvent(event), now);
         const nextEffective = resolveEffectiveEntitlement(transition.state, now);
 
-        const inserted = await insertWebhookEvent(tx, event, learnerId, "applied", now);
-        if (!inserted) return duplicateResult("duplicate_event_id");
-
         const nextCustomerId = event.customerId ?? currentRow?.paddleCustomerId ?? null;
         const nextSubscriptionId = event.subscriptionId ?? currentRow?.paddleSubscriptionId ?? null;
+        const nextLastEventOccurredAt = maxDate(currentRow?.lastEventOccurredAt, event.occurredAt);
         const nextArt16mConsentedAt =
           event.customData.art16mConsentedAt ?? currentRow?.art16mConsentedAt ?? null;
         const nextLegalTextDate =
           event.customData.legalTextDate ?? currentRow?.legalTextDate ?? null;
 
         await tx
-          .insert(learnerEntitlements)
-          .values({
-            learnerId,
+          .update(learnerEntitlements)
+          .set({
             status: transition.state.status,
             expiresAt: transition.state.expiresAt,
             subscriptionActive: transition.state.subscriptionActive,
             paddleCustomerId: nextCustomerId,
             paddleSubscriptionId: nextSubscriptionId,
-            lastEventOccurredAt: event.occurredAt,
+            lastEventOccurredAt: nextLastEventOccurredAt,
             art16mConsentedAt: nextArt16mConsentedAt,
             legalTextDate: nextLegalTextDate,
-            createdAt: now,
             updatedAt: now,
           })
-          .onConflictDoUpdate({
-            target: learnerEntitlements.learnerId,
-            set: {
-              status: transition.state.status,
-              expiresAt: transition.state.expiresAt,
-              subscriptionActive: transition.state.subscriptionActive,
-              paddleCustomerId: nextCustomerId,
-              paddleSubscriptionId: nextSubscriptionId,
-              lastEventOccurredAt: event.occurredAt,
-              art16mConsentedAt: nextArt16mConsentedAt,
-              legalTextDate: nextLegalTextDate,
-              updatedAt: now,
-            },
-          });
+          .where(eq(learnerEntitlements.learnerId, learnerId));
 
         return {
           result: "applied",
@@ -362,6 +330,7 @@ export function memoryEntitlementStore(
 
       const existing = entitlements.get(learnerId);
       if (
+        isSubscriptionWebhook(event) &&
         existing?.lastEventOccurredAt !== null &&
         existing?.lastEventOccurredAt !== undefined &&
         event.occurredAt.getTime() < existing.lastEventOccurredAt.getTime()
@@ -396,7 +365,7 @@ export function memoryEntitlementStore(
         subscriptionActive: transition.state.subscriptionActive,
         paddleCustomerId: event.customerId ?? existing?.paddleCustomerId ?? null,
         paddleSubscriptionId: event.subscriptionId ?? existing?.paddleSubscriptionId ?? null,
-        lastEventOccurredAt: event.occurredAt,
+        lastEventOccurredAt: maxDate(existing?.lastEventOccurredAt, event.occurredAt),
         art16mConsentedAt:
           event.customData.art16mConsentedAt ?? existing?.art16mConsentedAt ?? null,
         legalTextDate: event.customData.legalTextDate ?? existing?.legalTextDate ?? null,
@@ -453,6 +422,19 @@ function ignoredResult(
     webhookAnomaly,
     entitlementChanged: false,
   };
+}
+
+function isSubscriptionWebhook(event: ActionablePaddleWebhook): boolean {
+  return (
+    event.kind === "subscription.activated" ||
+    event.kind === "subscription.renewed" ||
+    event.kind === "subscription.canceled"
+  );
+}
+
+function maxDate(a: Date | null | undefined, b: Date): Date {
+  if (a === null || a === undefined) return b;
+  return a.getTime() >= b.getTime() ? a : b;
 }
 
 function isIgnoredAnomaly(reason: PaddleWebhookIgnoreReason): boolean {
@@ -575,7 +557,7 @@ async function insertWebhookEvent(
       outcome,
       processedAt: now,
     })
-    .onConflictDoNothing({ target: paddleWebhookEvents.eventId })
+    .onConflictDoNothing()
     .returning({ eventId: paddleWebhookEvents.eventId });
   return inserted.length > 0;
 }

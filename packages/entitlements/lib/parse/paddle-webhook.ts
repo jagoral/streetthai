@@ -1,20 +1,17 @@
 import { z } from "zod";
 import type { PaddlePriceIds } from "../state-machine.ts";
 
-export type PaddleWebhookParseFailure = "invalid_json" | "invalid_envelope";
+export type PaddleWebhookParseFailure = "invalid_json" | "invalid_envelope" | "invalid_payload";
 
 /**
- * Thrown when a verified Paddle webhook body cannot be decoded as JSON or lacks the standard
- * Paddle envelope fields (`event_id`, `event_type`, `occurred_at`, `data`).
+ * Validly signed Paddle webhook payload that failed JSON decoding or schema validation; logged as
+ * a wide-event anomaly and acknowledged with `200` to prevent Paddle retry storms.
  */
-export class PaddleWebhookParseError extends Error {
-  override readonly name = "PaddleWebhookParseError";
-  readonly reason: PaddleWebhookParseFailure;
-
-  constructor(reason: PaddleWebhookParseFailure, message: string, options?: ErrorOptions) {
-    super(message, options);
-    this.reason = reason;
-  }
+export interface MalformedPaddleWebhook {
+  readonly kind: "malformed";
+  readonly parseReason: PaddleWebhookParseFailure;
+  readonly eventId: string | null;
+  readonly eventType: string | null;
 }
 
 export type PaddleWebhookIgnoreReason =
@@ -75,25 +72,42 @@ export type ParsedPaddleWebhook =
     });
 
 /**
+ * Discriminated result returned by `parsePaddleWebhook`: either a valid `ParsedPaddleWebhook`
+ * ready for persistence or a `MalformedPaddleWebhook` to log as an anomaly and acknowledge.
+ */
+export type PaddleWebhookParseResult = ParsedPaddleWebhook | MalformedPaddleWebhook;
+
+/**
  * Parses a verified raw Paddle webhook JSON body into a strongly typed domain event using `prices`
  * to separate one-time Thailand Pass transactions from recurring Subscription billing cycles.
+ * Returns `{ kind: "malformed", ... }` rather than throwing so callers can emit a wide-event
+ * anomaly and return `200` to prevent retry storms.
  */
-export function parsePaddleWebhook(rawBody: string, prices: PaddlePriceIds): ParsedPaddleWebhook {
+export function parsePaddleWebhook(
+  rawBody: string,
+  prices: PaddlePriceIds,
+): PaddleWebhookParseResult {
   let decoded: unknown;
   try {
     decoded = JSON.parse(rawBody);
-  } catch (error) {
-    throw new PaddleWebhookParseError("invalid_json", "Paddle webhook body is not valid JSON.", {
-      cause: error,
-    });
+  } catch {
+    return {
+      kind: "malformed",
+      parseReason: "invalid_json",
+      eventId: null,
+      eventType: null,
+    };
   }
 
   const envelopeResult = paddleEnvelopeSchema.safeParse(decoded);
   if (!envelopeResult.success) {
-    throw new PaddleWebhookParseError(
-      "invalid_envelope",
-      "Paddle webhook envelope does not match the expected schema.",
-    );
+    const partial = partialEnvelopeIdentitySchema.parse(decoded);
+    return {
+      kind: "malformed",
+      parseReason: "invalid_envelope",
+      eventId: partial.event_id ?? null,
+      eventType: partial.event_type ?? null,
+    };
   }
 
   const {
@@ -117,10 +131,12 @@ export function parsePaddleWebhook(rawBody: string, prices: PaddlePriceIds): Par
   if (eventType === "transaction.completed") {
     const parsed = transactionCompletedSchema.safeParse(data);
     if (!parsed.success) {
-      throw new PaddleWebhookParseError(
-        "invalid_envelope",
-        "Paddle transaction.completed payload is missing required fields.",
-      );
+      return {
+        kind: "malformed",
+        parseReason: "invalid_payload",
+        eventId,
+        eventType,
+      };
     }
     const tx = parsed.data;
     const isThailandPass =
@@ -146,10 +162,12 @@ export function parsePaddleWebhook(rawBody: string, prices: PaddlePriceIds): Par
   if (eventType === "adjustment.created" || eventType === "adjustment.updated") {
     const parsed = adjustmentSchema.safeParse(data);
     if (!parsed.success) {
-      throw new PaddleWebhookParseError(
-        "invalid_envelope",
-        "Paddle adjustment payload is missing required fields.",
-      );
+      return {
+        kind: "malformed",
+        parseReason: "invalid_payload",
+        eventId,
+        eventType,
+      };
     }
     const adj = parsed.data;
     const isApprovedPassRefund =
@@ -176,10 +194,12 @@ export function parsePaddleWebhook(rawBody: string, prices: PaddlePriceIds): Par
   if (eventType === "subscription.activated") {
     const parsed = subscriptionSchema.safeParse(data);
     if (!parsed.success) {
-      throw new PaddleWebhookParseError(
-        "invalid_envelope",
-        "Paddle subscription.activated payload is missing required fields.",
-      );
+      return {
+        kind: "malformed",
+        parseReason: "invalid_payload",
+        eventId,
+        eventType,
+      };
     }
     const sub = parsed.data;
     const endsAt = sub.current_billing_period?.ends_at;
@@ -202,10 +222,12 @@ export function parsePaddleWebhook(rawBody: string, prices: PaddlePriceIds): Par
   if (eventType === "subscription.updated") {
     const parsed = subscriptionSchema.safeParse(data);
     if (!parsed.success) {
-      throw new PaddleWebhookParseError(
-        "invalid_envelope",
-        "Paddle subscription.updated payload is missing required fields.",
-      );
+      return {
+        kind: "malformed",
+        parseReason: "invalid_payload",
+        eventId,
+        eventType,
+      };
     }
     const sub = parsed.data;
     if (sub.status === "canceled") {
@@ -234,10 +256,12 @@ export function parsePaddleWebhook(rawBody: string, prices: PaddlePriceIds): Par
   if (eventType === "subscription.canceled") {
     const parsed = subscriptionSchema.safeParse(data);
     if (!parsed.success) {
-      throw new PaddleWebhookParseError(
-        "invalid_envelope",
-        "Paddle subscription.canceled payload is missing required fields.",
-      );
+      return {
+        kind: "malformed",
+        parseReason: "invalid_payload",
+        eventId,
+        eventType,
+      };
     }
     return {
       ...base,
@@ -259,6 +283,13 @@ const paddleEnvelopeSchema = z.object({
   occurred_at: z.iso.datetime(),
   data: z.record(z.string(), z.unknown()),
 });
+
+const partialEnvelopeIdentitySchema = z
+  .object({
+    event_id: z.string().min(1).optional().catch(undefined),
+    event_type: z.string().min(1).optional().catch(undefined),
+  })
+  .catch({});
 
 const customDataSchema = z
   .object({

@@ -78,7 +78,6 @@ export function createApi({
         parse: "none",
         response: {
           200: paddleWebhookAckSchema,
-          400: apiErrorBodySchema,
           401: apiErrorBodySchema,
         },
       },

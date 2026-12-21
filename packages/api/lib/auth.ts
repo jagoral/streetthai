@@ -74,9 +74,9 @@ export function drizzleAuthDatabase(db: Parameters<typeof drizzleAdapter>[0]): A
 }
 
 /**
- * Minimal user row shape stored inside `memoryAuthDatabase`.
+ * Minimal row shape stored inside `memoryAuthDatabase`.
  */
-export interface MemoryAuthUser {
+export interface MemoryAuthRow {
   id: string;
 }
 
@@ -85,11 +85,11 @@ export interface MemoryAuthUser {
  * callers inspect `store.user` rather than caching the initial array reference.
  */
 export interface MemoryAuthStore {
-  [table: string]: MemoryAuthUser[];
-  user: MemoryAuthUser[];
-  session: MemoryAuthUser[];
-  account: MemoryAuthUser[];
-  verification: MemoryAuthUser[];
+  [table: string]: MemoryAuthRow[];
+  user: MemoryAuthRow[];
+  session: MemoryAuthRow[];
+  account: MemoryAuthRow[];
+  verification: MemoryAuthRow[];
 }
 
 /**

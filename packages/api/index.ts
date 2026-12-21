@@ -6,8 +6,8 @@ export {
   type AuthDatabase,
   type EmailSender,
   type Learner,
+  type MemoryAuthRow,
   type MemoryAuthStore,
-  type MemoryAuthUser,
   type OutgoingEmail,
 } from "./lib/auth.ts";
 export { createApi, type ApiAdapters, type App } from "./lib/create-api.ts";
