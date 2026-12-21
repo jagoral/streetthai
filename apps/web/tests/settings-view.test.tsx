@@ -1,14 +1,28 @@
+import { MS_PER_DAY } from "@streetthai/entitlements/client";
+import { designTokensCss } from "@streetthai/ui";
 import { Component, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { getRxStorageDexie } from "rxdb/plugins/storage-dexie";
-import { afterEach, beforeEach, expect, test } from "vitest";
+import { afterEach, beforeAll, beforeEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
-import { SettingsView } from "../src/features/settings/settings-view.tsx";
+import type { BillingApiClient } from "../src/billing/api-client.ts";
+import type { Clock } from "../src/billing/clock.ts";
+import { createSessionStore, type LearnerSession } from "../src/billing/session-store.ts";
 import { createDbConnection, type DbConnection } from "../src/db/use-street-thai-db.ts";
+import { SettingsView } from "../src/features/settings/settings-view.tsx";
+import { paddleBuyerPortalUrl, supportEmail } from "../src/legal/refund.ts";
+import globalCss from "../src/styles.css?inline";
 
 const TEST_DB_NAME = "streetthai-settings-view-test";
+const DAY_0 = new Date("2026-01-01T00:00:00.000Z");
 
 const unmounts: Array<() => Promise<void>> = [];
+
+beforeAll(() => {
+  const style = document.createElement("style");
+  style.textContent = `${designTokensCss}${globalCss}`;
+  document.head.append(style);
+});
 
 beforeEach(async () => {
   await clearTestDatabases(TEST_DB_NAME);
@@ -65,6 +79,112 @@ test("a database that fails to open reaches the nearest error boundary", async (
   );
 
   await expect.element(page.getByRole("alert")).toHaveTextContent("storage unavailable");
+});
+
+test("displays Free, Thailand Pass, Subscription, and Offline Allowance states plus refund links and fits 360px", async () => {
+  await page.viewport(360, 780);
+  let now = DAY_0;
+  const clock: Clock = {
+    now: () => now,
+    sleep: async () => {},
+  };
+  const sessionStore = createSessionStore();
+  const billingApi: BillingApiClient = {
+    session: sessionStore,
+    async sendEmailOtp() {},
+    async verifyEmailOtp(email) {
+      const verified: LearnerSession = { learnerId: "learner-s1", email, token: "tok-s1" };
+      sessionStore.write(verified);
+      return verified;
+    },
+    async signOut() {
+      sessionStore.write(null);
+    },
+    async getCheckoutConfig() {
+      throw new Error("unused");
+    },
+    async getLearnerEntitlement() {
+      return {
+        status: "free",
+        expiresAt: null,
+        checkedAt: now.toISOString(),
+        subscriptionActive: false,
+        offlineAllowanceDays: 7,
+      };
+    },
+  };
+
+  const connection = createDbConnection({
+    loadStorage: async () => getRxStorageDexie(),
+    name: TEST_DB_NAME,
+  });
+  mount(
+    <SettingsView connection={connection} billingApi={billingApi} clock={clock} />,
+    async () => {
+      const { db } = await connection.open();
+      await db.close();
+    },
+  );
+
+  await expect.element(page.getByText("Free", { exact: true })).toBeVisible();
+  await expect
+    .element(page.getByRole("link", { name: "See plans" }))
+    .toHaveAttribute("href", "/plans");
+  await expect
+    .element(page.getByRole("link", { name: /Receipts & refunds/i }))
+    .toHaveAttribute("href", paddleBuyerPortalUrl);
+  await expect
+    .element(page.getByRole("link", { name: /Refund & withdrawal support/i }))
+    .toHaveAttribute("href", `mailto:${supportEmail}`);
+  expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(360);
+
+  await page.getByRole("button", { name: /Sign in/i }).click();
+  await page.getByLabelText("Email").fill("learner@example.com");
+  await page.getByRole("button", { name: "Send 6-digit code" }).click();
+  await page.getByLabelText("6-digit code").fill("123456");
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect.element(page.getByText("learner@example.com")).toBeVisible();
+
+  const { db } = await connection.open();
+  await db.reconcileEntitlement(
+    {
+      status: "thailand_pass",
+      expiresAt: new Date(DAY_0.getTime() + 62 * MS_PER_DAY),
+      checkedAt: DAY_0,
+    },
+    DAY_0,
+  );
+  await expect.element(page.getByText(/62 days left - until/)).toBeVisible();
+  await expect
+    .element(page.getByRole("link", { name: "Extend by 90 days" }))
+    .toHaveAttribute("href", "/plans");
+
+  await db.reconcileEntitlement(
+    {
+      status: "subscription",
+      expiresAt: new Date(DAY_0.getTime() + 30 * MS_PER_DAY),
+      checkedAt: DAY_0,
+    },
+    DAY_0,
+  );
+  await expect.element(page.getByText("Pro · Subscription")).toBeVisible();
+  await expect.element(page.getByText(/Active until/)).toBeVisible();
+
+  now = new Date(DAY_0.getTime() + 92 * MS_PER_DAY);
+  await db.reconcileEntitlement(
+    {
+      status: "thailand_pass",
+      expiresAt: new Date(DAY_0.getTime() + 90 * MS_PER_DAY),
+      checkedAt: DAY_0,
+    },
+    DAY_0,
+  );
+  await expect.element(page.getByText("Offline Allowance")).toBeVisible();
+  await expect.element(page.getByText(/Pro stays on offline until/)).toBeVisible();
+  await expect
+    .element(page.getByRole("link", { name: "Extend pass" }))
+    .toHaveAttribute("href", "/plans");
+  expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(360);
 });
 
 class TestErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
