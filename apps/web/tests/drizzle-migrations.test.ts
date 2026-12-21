@@ -1,4 +1,5 @@
 import { authSchema } from "@streetthai/api";
+import { entitlementsSchema } from "@streetthai/entitlements";
 import { getTableConfig } from "drizzle-orm/pg-core";
 import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
@@ -18,12 +19,16 @@ const migrationSql = (): string => {
     .join("\n");
 };
 
-test("the journaled migrations create every auth table and column, snake_case", () => {
+test("the journaled migrations create every auth and entitlement table and column, snake_case", () => {
   const sql = migrationSql();
-  const tables = Object.values(authSchema).map((table) => getTableConfig(table));
+  const tables = [...Object.values(authSchema), ...Object.values(entitlementsSchema)].map((table) =>
+    getTableConfig(table),
+  );
 
   expect(tables.map(({ name }) => name).toSorted()).toEqual([
     "account",
+    "learner_entitlements",
+    "paddle_webhook_events",
     "session",
     "user",
     "verification",
@@ -32,8 +37,10 @@ test("the journaled migrations create every auth table and column, snake_case", 
     const created = new RegExp(`CREATE TABLE "${name}" \\(([^;]+)\\);`).exec(sql)?.[1] ?? "";
     expect(created, `CREATE TABLE "${name}"`).not.toBe("");
     for (const column of columns) {
-      expect(column.name).toMatch(/^[a-z]+(_[a-z]+)*$/);
+      expect(column.name).toMatch(/^[a-z][a-z0-9]*(_[a-z0-9]+)*$/);
       expect(created).toContain(`"${column.name}"`);
     }
   }
+  expect(sql).toContain('CREATE UNIQUE INDEX "paddle_webhook_events_pass_grant_txn_unique"');
+  expect(sql).toContain('CREATE UNIQUE INDEX "paddle_webhook_events_pass_refund_txn_unique"');
 });
