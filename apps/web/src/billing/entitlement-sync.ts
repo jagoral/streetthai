@@ -1,0 +1,136 @@
+import type { StreetThaiDb } from "@streetthai/db";
+import type {
+  EntitlementSnapshot,
+  EntitlementSnapshotInput,
+  OfflineEntitlementCache,
+} from "@streetthai/entitlements/client";
+import type { BillingApiClient } from "./api-client.ts";
+import type { Clock } from "./clock.ts";
+
+/** Default client polling window (~15s) after `checkout.completed` (ADR-0012). */
+export const DEFAULT_ACTIVATION_TIMEOUT_MS = 15_000;
+
+/** Default interval between `GET /api/v1/learner/entitlement` polls after checkout. */
+export const DEFAULT_ACTIVATION_POLL_INTERVAL_MS = 1_500;
+
+/** Expected post-checkout Entitlement transition to wait for. */
+export interface EntitlementActivationTarget {
+  readonly expectedStatus: "thailand_pass" | "subscription";
+  readonly previousExpiresAt: Date | null;
+}
+
+/** Dependencies for polling `GET /api/v1/learner/entitlement` until webhook activation lands. */
+export interface PollEntitlementActivationOptions {
+  readonly fetchEntitlement: () => Promise<EntitlementSnapshot>;
+  readonly reconcile: (
+    snapshot: EntitlementSnapshotInput,
+    deviceNow: Date,
+  ) => Promise<OfflineEntitlementCache>;
+  readonly clock: Clock;
+  readonly target: EntitlementActivationTarget;
+  readonly timeoutMs?: number;
+  readonly pollIntervalMs?: number;
+  readonly signal?: AbortSignal;
+}
+
+/** Result of waiting for server webhook activation after `checkout.completed`. */
+export type PollEntitlementActivationResult =
+  | {
+      readonly kind: "activated";
+      readonly snapshot: EntitlementSnapshot;
+      readonly cache: OfflineEntitlementCache;
+    }
+  | { readonly kind: "timed_out" }
+  | { readonly kind: "aborted" };
+
+/** Result of a best-effort online entitlement refresh into RxDB. */
+export type EntitlementRefreshResult =
+  | {
+      readonly refreshed: true;
+      readonly snapshot: EntitlementSnapshot;
+      readonly cache: OfflineEntitlementCache;
+    }
+  | { readonly refreshed: false };
+
+/**
+ * Polls `GET /api/v1/learner/entitlement` for up to ~15s after `checkout.completed`, reconciling
+ * into RxDB as soon as server truth confirms the new or extended Entitlement.
+ */
+export async function pollEntitlementActivation({
+  fetchEntitlement,
+  reconcile,
+  clock,
+  target,
+  timeoutMs = DEFAULT_ACTIVATION_TIMEOUT_MS,
+  pollIntervalMs = DEFAULT_ACTIVATION_POLL_INTERVAL_MS,
+  signal,
+}: PollEntitlementActivationOptions): Promise<PollEntitlementActivationResult> {
+  const startedAtMs = clock.now().getTime();
+
+  for (;;) {
+    if (signal?.aborted) {
+      return { kind: "aborted" };
+    }
+    try {
+      const snapshot = await fetchEntitlement();
+      const input = toSnapshotInput(snapshot);
+      if (isActivated(snapshot, target)) {
+        const cache = await reconcile(input, clock.now());
+        return { kind: "activated", snapshot, cache };
+      }
+      await reconcile(input, clock.now());
+    } catch {
+      if (signal?.aborted) {
+        return { kind: "aborted" };
+      }
+    }
+
+    const elapsedMs = clock.now().getTime() - startedAtMs;
+    if (elapsedMs >= timeoutMs) {
+      return { kind: "timed_out" };
+    }
+    const remainingMs = timeoutMs - elapsedMs;
+    await clock.sleep(Math.min(pollIntervalMs, remainingMs));
+  }
+}
+
+/**
+ * Refreshes the signed-in Learner's Entitlement from the server and immediately reconciles RxDB
+ * to server truth. Returns `{ refreshed: false }` when signed out or offline.
+ */
+export async function refreshEntitlementFromServer(
+  billingApi: BillingApiClient,
+  db: StreetThaiDb,
+  clock: Clock,
+): Promise<EntitlementRefreshResult> {
+  if (billingApi.session.read() === null) {
+    return { refreshed: false };
+  }
+  try {
+    const snapshot = await billingApi.getLearnerEntitlement();
+    const cache = await db.reconcileEntitlement(toSnapshotInput(snapshot), clock.now());
+    return { refreshed: true, snapshot, cache };
+  } catch {
+    return { refreshed: false };
+  }
+}
+
+/** Converts a wire `EntitlementSnapshot` into `EntitlementSnapshotInput`. */
+export function toSnapshotInput(snapshot: EntitlementSnapshot): EntitlementSnapshotInput {
+  return {
+    status: snapshot.status,
+    expiresAt: snapshot.expiresAt === null ? null : new Date(snapshot.expiresAt),
+    checkedAt: new Date(snapshot.checkedAt),
+  };
+}
+
+function isActivated(snapshot: EntitlementSnapshot, target: EntitlementActivationTarget): boolean {
+  if (snapshot.status !== target.expectedStatus || snapshot.expiresAt === null) {
+    return false;
+  }
+  const nextExpiryMs = new Date(snapshot.expiresAt).getTime();
+  if (target.previousExpiresAt === null) {
+    return true;
+  }
+  return nextExpiryMs > target.previousExpiresAt.getTime();
+}

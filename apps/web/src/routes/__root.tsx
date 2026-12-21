@@ -9,6 +9,9 @@ import {
 import { useEffect, type ReactNode } from "react";
 import type { ContentCatalog } from "@streetthai/content";
 import type { AudioPlayer } from "../audio/audio-player.ts";
+import type { BillingApiClient } from "../billing/api-client.ts";
+import type { Clock } from "../billing/clock.ts";
+import type { PaddleCheckoutAdapter } from "../billing/paddle-adapter.ts";
 import { ThemeProvider } from "../components/theme-provider.tsx";
 import type { DbConnection } from "../db/use-street-thai-db.ts";
 import stylesHref from "../styles.css?url";
@@ -19,6 +22,9 @@ export interface RouterContext {
   registerServiceWorker: () => void;
   content: ContentCatalog;
   audio: AudioPlayer;
+  clock: Clock;
+  billingApi: BillingApiClient;
+  paddle: PaddleCheckoutAdapter;
 }
 
 export const Route = createRootRouteWithContext<RouterContext>()({

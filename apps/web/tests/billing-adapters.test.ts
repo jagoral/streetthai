@@ -1,0 +1,259 @@
+import { createTestApi, type OutgoingEmail } from "@streetthai/api";
+import { createDb } from "@streetthai/db";
+import {
+  MS_PER_DAY,
+  signPaddleWebhook,
+  type CheckoutConfig,
+  type EntitlementSnapshot,
+} from "@streetthai/entitlements";
+import { getRxStorageMemory } from "rxdb/plugins/storage-memory";
+import { describe, expect, test } from "vitest";
+import { createHttpBillingApiClient } from "../src/billing/api-client.ts";
+import type { Clock } from "../src/billing/clock.ts";
+import { pollEntitlementActivation } from "../src/billing/entitlement-sync.ts";
+import {
+  createBrowserPaddleAdapter,
+  type PaddleCheckoutEvent,
+  type PaddleGlobal,
+  type PaddleRawEvent,
+} from "../src/billing/paddle-adapter.ts";
+import { createSessionStore } from "../src/billing/session-store.ts";
+
+interface FakeClock extends Clock {
+  advance(ms: number): void;
+}
+
+function createFakeClock(initialIso: string): FakeClock {
+  let currentMs = new Date(initialIso).getTime();
+  return {
+    now: () => new Date(currentMs),
+    sleep: async (ms) => {
+      currentMs += ms;
+    },
+    advance(ms) {
+      currentMs += ms;
+    },
+  };
+}
+
+describe("createHttpBillingApiClient", () => {
+  test("signs in with email OTP, reads checkout config, and loads entitlement from the real API", async () => {
+    const sent: OutgoingEmail[] = [];
+    const now = new Date("2026-01-01T00:00:00.000Z");
+    const webhookSecret = "pdl_ntfset_test_secret";
+    const api = createTestApi({
+      now: () => now,
+      auth: {
+        emailSender: {
+          send: async (email) => {
+            sent.push(email);
+          },
+        },
+      },
+      paddle: { webhookSecret },
+    });
+
+    const session = createSessionStore();
+    const client = createHttpBillingApiClient({
+      fetch: (input, init) => api.handle(new Request(`http://localhost${input}`, init)),
+      session,
+    });
+
+    const config = await client.getCheckoutConfig();
+    expect(config).toEqual({
+      environment: "sandbox",
+      clientToken: "test_client_token",
+      prices: { pass90d: "pri_pass_90d", monthly: "pri_monthly", annual: "pri_annual" },
+    });
+
+    await client.sendEmailOtp("maya@example.com");
+    const otp = sent[0]?.text.match(/\b(\d{6})\b/)?.[1] ?? "";
+    expect(otp).toMatch(/^\d{6}$/);
+
+    const verified = await client.verifyEmailOtp("maya@example.com", otp);
+    expect(verified.email).toBe("maya@example.com");
+    expect(verified.learnerId).not.toBe("");
+    expect(session.read()).toEqual(verified);
+
+    const beforePurchase = await client.getLearnerEntitlement();
+    expect(beforePurchase.status).toBe("free");
+
+    const rawBody = JSON.stringify({
+      event_id: "evt_pass_1",
+      event_type: "transaction.completed",
+      occurred_at: now.toISOString(),
+      data: {
+        id: "txn_pass_1",
+        customer_id: "ctm_1",
+        custom_data: {
+          learnerId: verified.learnerId,
+          art16mConsentedAt: now.toISOString(),
+          legalTextDate: "6 Dec 2026",
+        },
+        items: [{ price: { id: config.prices.pass90d } }],
+      },
+    });
+    const signature = signPaddleWebhook({
+      rawBody,
+      secret: webhookSecret,
+      timestampSeconds: Math.floor(now.getTime() / 1000),
+    });
+    const webhookRes = await api.handle(
+      new Request("http://localhost/api/v1/webhooks/paddle", {
+        method: "POST",
+        headers: { "paddle-signature": signature },
+        body: rawBody,
+      }),
+    );
+    expect(webhookRes.status).toBe(200);
+
+    const afterPurchase = await client.getLearnerEntitlement();
+    expect(afterPurchase.status).toBe("thailand_pass");
+    expect(afterPurchase.expiresAt).toBe(new Date(now.getTime() + 90 * MS_PER_DAY).toISOString());
+  });
+});
+
+describe("createBrowserPaddleAdapter", () => {
+  test("initializes sandbox environment, forwards customData, and maps checkout events", async () => {
+    let envSet: string | null = null;
+    let initToken: string | null = null;
+    let openedPayload: unknown = null;
+    let triggerEvent: ((event: PaddleRawEvent) => void) | undefined;
+
+    const fakeGlobal: PaddleGlobal = {
+      Environment: {
+        set: (env) => {
+          envSet = env;
+        },
+      },
+      Initialize: ({ token, eventCallback }) => {
+        initToken = token;
+        triggerEvent = eventCallback;
+      },
+      Checkout: {
+        open: (options) => {
+          openedPayload = options;
+        },
+      },
+    };
+
+    const adapter = createBrowserPaddleAdapter({ loadGlobal: async () => fakeGlobal });
+    const config: CheckoutConfig = {
+      environment: "sandbox",
+      clientToken: "test_client_token",
+      prices: { pass90d: "pri_pass_90d", monthly: "pri_monthly", annual: "pri_annual" },
+    };
+    const events: PaddleCheckoutEvent[] = [];
+
+    await adapter.openCheckout({
+      config,
+      priceId: "pri_pass_90d",
+      customerEmail: "maya@example.com",
+      customData: {
+        learnerId: "learner-1",
+        art16mConsentedAt: "2026-01-01T00:00:00.000Z",
+        legalTextDate: "6 Dec 2026",
+      },
+      onEvent: (event) => events.push(event),
+    });
+
+    expect(envSet).toBe("sandbox");
+    expect(initToken).toBe("test_client_token");
+    expect(openedPayload).toEqual({
+      items: [{ priceId: "pri_pass_90d", quantity: 1 }],
+      customer: { email: "maya@example.com" },
+      customData: {
+        learnerId: "learner-1",
+        art16mConsentedAt: "2026-01-01T00:00:00.000Z",
+        legalTextDate: "6 Dec 2026",
+      },
+    });
+
+    triggerEvent?.({ name: "checkout.loaded" });
+    triggerEvent?.({ name: "checkout.completed", data: { transaction_id: "txn_123" } });
+    triggerEvent?.({ name: "checkout.closed" });
+
+    expect(events).toEqual([
+      { type: "checkout.loaded" },
+      { type: "checkout.completed", transactionId: "txn_123" },
+      { type: "checkout.closed" },
+    ]);
+  });
+});
+
+describe("pollEntitlementActivation", () => {
+  test("reconciles into RxDB as soon as server truth activates the pass", async () => {
+    const db = await createDb({
+      storage: getRxStorageMemory(),
+      name: "streetthai-poll-activate-test",
+    });
+    try {
+      await db.entitlement.preload();
+      const clock = createFakeClock("2026-01-01T00:00:00.000Z");
+      let attempt = 0;
+
+      const result = await pollEntitlementActivation({
+        clock,
+        target: { expectedStatus: "thailand_pass", previousExpiresAt: null },
+        reconcile: (snapshot, deviceNow) => db.reconcileEntitlement(snapshot, deviceNow),
+        fetchEntitlement: async (): Promise<EntitlementSnapshot> => {
+          attempt += 1;
+          if (attempt < 3) {
+            return {
+              status: "free",
+              expiresAt: null,
+              checkedAt: clock.now().toISOString(),
+              subscriptionActive: false,
+              offlineAllowanceDays: 7,
+            };
+          }
+          return {
+            status: "thailand_pass",
+            expiresAt: "2026-04-01T00:00:00.000Z",
+            checkedAt: clock.now().toISOString(),
+            subscriptionActive: false,
+            offlineAllowanceDays: 7,
+          };
+        },
+      });
+
+      expect(result.kind).toBe("activated");
+      expect(attempt).toBe(3);
+      expect(db.readOfflineEntitlement(clock.now())).toMatchObject({
+        status: "thailand_pass",
+        hasPaidAccess: true,
+      });
+    } finally {
+      await db.close();
+    }
+  });
+
+  test("times out cleanly after ~15s when webhook has not arrived yet", async () => {
+    const db = await createDb({
+      storage: getRxStorageMemory(),
+      name: "streetthai-poll-timeout-test",
+    });
+    try {
+      await db.entitlement.preload();
+      const clock = createFakeClock("2026-01-01T00:00:00.000Z");
+
+      const result = await pollEntitlementActivation({
+        clock,
+        target: { expectedStatus: "thailand_pass", previousExpiresAt: null },
+        reconcile: (snapshot, deviceNow) => db.reconcileEntitlement(snapshot, deviceNow),
+        fetchEntitlement: async (): Promise<EntitlementSnapshot> => ({
+          status: "free",
+          expiresAt: null,
+          checkedAt: clock.now().toISOString(),
+          subscriptionActive: false,
+          offlineAllowanceDays: 7,
+        }),
+      });
+
+      expect(result).toEqual({ kind: "timed_out" });
+      expect(clock.now().getTime() - new Date("2026-01-01T00:00:00.000Z").getTime()).toBe(15_000);
+    } finally {
+      await db.close();
+    }
+  });
+});

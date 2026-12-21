@@ -1,6 +1,13 @@
 import { link, p, type LegalDocument } from "./legal-document.ts";
 import { legalTextDate, merchantOfRecord, supportEmail } from "./seller.ts";
 
+export { supportEmail };
+
+/**
+ * Paddle's buyer portal for receipts, invoices, and refund/withdrawal requests.
+ */
+export const paddleBuyerPortalUrl = "https://paddle.net";
+
 /**
  * The paywall refund line (TOM-43), shown word for word as the Refund Policy summary.
  */
