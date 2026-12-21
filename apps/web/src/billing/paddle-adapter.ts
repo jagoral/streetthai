@@ -16,7 +16,7 @@ export type PaddleCheckoutEvent =
   | { readonly type: "checkout.loaded" }
   | { readonly type: "checkout.completed"; readonly transactionId?: string }
   | { readonly type: "checkout.closed" }
-  | { readonly type: "checkout.error"; readonly message: string };
+  | { readonly type: "checkout.error" };
 
 /**
  * Parameters required to open a Paddle Billing v2 overlay checkout.
@@ -43,7 +43,6 @@ export interface PaddleRawEvent {
   readonly name?: string;
   readonly data?: {
     readonly transaction_id?: string;
-    readonly error?: { readonly detail?: string };
   };
 }
 
@@ -138,10 +137,7 @@ function mapPaddleEvent(raw: PaddleRawEvent): PaddleCheckoutEvent | null {
       return { type: "checkout.closed" };
     case "checkout.payment.failed":
     case "checkout.error":
-      return {
-        type: "checkout.error",
-        message: raw.data?.error?.detail ?? "Payment could not be completed. Please try again.",
-      };
+      return { type: "checkout.error" };
     default:
       return null;
   }

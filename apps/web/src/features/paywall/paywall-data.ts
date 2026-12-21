@@ -1,4 +1,4 @@
-import type { PaddlePriceIds } from "@streetthai/entitlements/client";
+import type { PaddlePriceIds, PaidEntitlementStatus } from "@streetthai/entitlements/client";
 
 /**
  * The three Gate 3 offerings shown on the Paywall (`TOM-43`), with 90-Day Thailand Pass first.
@@ -17,7 +17,7 @@ export interface PaywallPlanOption {
   readonly subline: string;
   readonly ctaLabel: string;
   readonly statementPrefix: string;
-  readonly expectedStatus: "thailand_pass" | "subscription";
+  readonly expectedStatus: PaidEntitlementStatus;
   readonly priceKey: keyof PaddlePriceIds;
 }
 
@@ -92,21 +92,21 @@ export const POST_EXPIRY_MATRIX_ROWS: readonly PostExpiryMatrixRow[] = [
     title: "Your Chosen Goal Pack",
     titleNote: "(Pack 1, Pack 2, or Pack 3 Muay Thai)",
     description:
-      "Your first 15 phrases and 5 replies stay in your reviews and work offline. Phrases 16-30 pause until you extend.",
+      "First 15 phrases + 5 replies stay 100% reviewable in FSRS & offline; items 16-30 pause until extension.",
   },
   {
     title: "Your Personal Captured Cards & FSRS History",
     description:
-      "Stay in your reviews, with audio kept on this phone and one-tap re-download, as long as your account is active.",
+      "100% reviewable in FSRS (with kept-on-phone audio + 1-tap re-download) for as long as your account is active.",
   },
   {
     title: "Allergy & Dietary Food Builder + 15-Price Drill + Lesson 0",
-    description: "Free and offline for good, as long as your account is active.",
+    description: "100% usable & offline forever (active account).",
   },
   {
     title: "Remaining 4 Pro Packs, Full 30-Price/Street Mode, Commute Loop & New Monthly Decodes",
     description:
-      "Pause cleanly on expiry; resume when you extend (early extensions stack on remaining days).",
+      "Pause cleanly on expiry; resume with zero data loss the instant you extend (early extensions stack on remaining days).",
   },
 ];
 

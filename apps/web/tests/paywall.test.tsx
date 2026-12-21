@@ -8,8 +8,9 @@ import { createRoot } from "react-dom/client";
 import { getRxStorageDexie } from "rxdb/plugins/storage-dexie";
 import { afterEach, beforeAll, beforeEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
-import type { BillingApiClient } from "../src/billing/api-client.ts";
+import { BillingApiError, type BillingApiClient } from "../src/billing/api-client.ts";
 import type { Clock } from "../src/billing/clock.ts";
+import { PADDLE_CHECKOUT_ERROR_COPY } from "../src/billing/error-copy.ts";
 import type {
   PaddleCheckoutAdapter,
   PaddleCheckoutOpenOptions,
@@ -149,6 +150,17 @@ test("preselects 90-Day Thailand Pass, reveals verbatim 4-row matrix, requires A
     await expect.element(page.getByText(row.title, { exact: false })).toBeVisible();
     await expect.element(page.getByText(row.description, { exact: true })).toBeVisible();
   }
+  await expect
+    .element(
+      page.getByText(
+        "First 15 phrases + 5 replies stay 100% reviewable in FSRS & offline; items 16-30 pause until extension.",
+        { exact: true },
+      ),
+    )
+    .toBeVisible();
+  await expect
+    .element(page.getByText("100% usable & offline forever (active account).", { exact: true }))
+    .toBeVisible();
 
   expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(360);
 
@@ -377,6 +389,171 @@ test("blocks Thailand Pass purchase when Subscription is active", async () => {
     .element(page.getByText(/You can't buy a 90-Day Thailand Pass while a Subscription is active/))
     .toBeVisible();
   expect(page.getByRole("button", { name: /Get 90-Day Pass/i }).elements()).toHaveLength(0);
+});
+
+test("does not treat an expired Thailand Pass in Offline Allowance as an active pass blocking Subscriptions", async () => {
+  const day92 = new Date(DAY_0.getTime() + 92 * MS_PER_DAY);
+  const clock = createFakeClock(day92);
+  const sessionStore = createSessionStore();
+  sessionStore.write({ learnerId: "learner-grace", email: "grace@example.com", token: "tok-g" });
+
+  const connection = createTestConnection();
+  const { db } = await connection.open();
+  await db.reconcileEntitlement(
+    {
+      status: "thailand_pass",
+      expiresAt: new Date(DAY_0.getTime() + 90 * MS_PER_DAY),
+      checkedAt: DAY_0,
+    },
+    DAY_0,
+  );
+  expect(db.readOfflineEntitlement(day92)).toMatchObject({
+    status: "thailand_pass",
+    hasPaidAccess: true,
+    inOfflineAllowance: true,
+  });
+
+  const openedCheckouts: PaddleCheckoutOpenOptions[] = [];
+  const billingApi: BillingApiClient = {
+    session: sessionStore,
+    async sendEmailOtp() {},
+    async verifyEmailOtp() {
+      throw new Error("unused");
+    },
+    async signOut() {},
+    async getCheckoutConfig() {
+      return checkoutConfig;
+    },
+    async getLearnerEntitlement() {
+      throw new BillingApiError("offline", 0, "offline");
+    },
+  };
+
+  mount(
+    <PaywallScreen
+      connection={connection}
+      billingApi={billingApi}
+      paddle={{
+        async openCheckout(options) {
+          openedCheckouts.push(options);
+          options.onEvent({ type: "checkout.closed" });
+        },
+      }}
+      clock={clock}
+    />,
+    connection,
+  );
+
+  await expect
+    .element(page.getByRole("heading", { level: 1, name: "Learn with Pro" }))
+    .toBeVisible();
+  const monthlyRadio = page.getByRole("radio", { name: /Monthly/i });
+  const annualRadio = page.getByRole("radio", { name: /Annual/i });
+  await expect.element(monthlyRadio).toBeVisible();
+  await expect.element(annualRadio).toBeVisible();
+
+  await monthlyRadio.click();
+  await page.getByRole("checkbox", { name: EU_ART_16M_CONSENT_LABEL }).click();
+  await page.getByRole("button", { name: "Start Monthly - $9.99/mo" }).click();
+
+  expect(openedCheckouts).toHaveLength(1);
+  expect(openedCheckouts[0]?.priceId).toBe("pri_monthly");
+});
+
+test("uses subscription-specific activating copy and static error copy on Paddle checkout errors", async () => {
+  const clock = createFakeClock(DAY_0);
+  const sessionStore = createSessionStore();
+  sessionStore.write({ learnerId: "learner-sub2", email: "sub2@example.com", token: "tok-s2" });
+
+  const firstSleepReached = Promise.withResolvers<void>();
+  const resumeFirstSleep = Promise.withResolvers<void>();
+  let sleepCalls = 0;
+  let entitlementCalls = 0;
+  const controlledClock: Clock = {
+    now: () => clock.now(),
+    sleep: async (ms) => {
+      sleepCalls += 1;
+      if (sleepCalls === 1) {
+        firstSleepReached.resolve();
+        await resumeFirstSleep.promise;
+      }
+      clock.advance(ms);
+    },
+  };
+
+  const billingApi: BillingApiClient = {
+    session: sessionStore,
+    async sendEmailOtp() {},
+    async verifyEmailOtp() {
+      throw new Error("unused");
+    },
+    async signOut() {},
+    async getCheckoutConfig() {
+      return checkoutConfig;
+    },
+    async getLearnerEntitlement() {
+      entitlementCalls += 1;
+      if (entitlementCalls >= 3) {
+        return {
+          status: "subscription",
+          expiresAt: new Date(DAY_0.getTime() + 30 * MS_PER_DAY).toISOString(),
+          checkedAt: clock.now().toISOString(),
+          subscriptionActive: true,
+          offlineAllowanceDays: 7,
+        };
+      }
+      return {
+        status: "free",
+        expiresAt: null,
+        checkedAt: clock.now().toISOString(),
+        subscriptionActive: false,
+        offlineAllowanceDays: 7,
+      };
+    },
+  };
+
+  let checkoutAttempts = 0;
+  const paddle: PaddleCheckoutAdapter = {
+    async openCheckout(options) {
+      checkoutAttempts += 1;
+      if (checkoutAttempts === 1) {
+        options.onEvent({ type: "checkout.error" });
+        return;
+      }
+      options.onEvent({ type: "checkout.completed" });
+    },
+  };
+
+  const connection = createTestConnection();
+  mount(
+    <PaywallScreen
+      connection={connection}
+      billingApi={billingApi}
+      paddle={paddle}
+      clock={controlledClock}
+    />,
+    connection,
+  );
+
+  await page.getByRole("radio", { name: /Monthly/i }).click();
+  await page.getByRole("checkbox", { name: EU_ART_16M_CONSENT_LABEL }).click();
+  const buyButton = page.getByRole("button", { name: "Start Monthly - $9.99/mo" });
+
+  await buyButton.click();
+  await expect.element(page.getByRole("alert")).toHaveTextContent(PADDLE_CHECKOUT_ERROR_COPY);
+
+  await buyButton.click();
+  await expect
+    .element(page.getByRole("status").getByText("Activating your subscription"))
+    .toBeVisible();
+  await expect
+    .element(page.getByRole("button", { name: "Activating your subscription..." }))
+    .toBeVisible();
+
+  await firstSleepReached.promise;
+  resumeFirstSleep.resolve();
+
+  await expect.element(page.getByText("Pro is on")).toBeVisible();
 });
 
 function createFakeClock(initial: Date): FakeClock {

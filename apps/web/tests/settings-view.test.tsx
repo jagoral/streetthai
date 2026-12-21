@@ -187,6 +187,67 @@ test("displays Free, Thailand Pass, Subscription, and Offline Allowance states p
   expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(360);
 });
 
+test("clears local session and entitlement best-effort when signOut rejects", async () => {
+  const clock: Clock = {
+    now: () => DAY_0,
+    sleep: async () => {},
+  };
+  const sessionStore = createSessionStore();
+  sessionStore.write({ learnerId: "learner-s2", email: "signedin@example.com", token: "tok-s2" });
+
+  const connection = createDbConnection({
+    loadStorage: async () => getRxStorageDexie(),
+    name: TEST_DB_NAME,
+  });
+  const { db } = await connection.open();
+  await db.reconcileEntitlement(
+    {
+      status: "thailand_pass",
+      expiresAt: new Date(DAY_0.getTime() + 45 * MS_PER_DAY),
+      checkedAt: DAY_0,
+    },
+    DAY_0,
+  );
+
+  const billingApi: BillingApiClient = {
+    session: sessionStore,
+    async sendEmailOtp() {},
+    async verifyEmailOtp() {
+      throw new Error("unused");
+    },
+    async signOut() {
+      throw new Error("network down");
+    },
+    async getCheckoutConfig() {
+      throw new Error("unused");
+    },
+    async getLearnerEntitlement() {
+      return {
+        status: "thailand_pass",
+        expiresAt: new Date(DAY_0.getTime() + 45 * MS_PER_DAY).toISOString(),
+        checkedAt: DAY_0.toISOString(),
+        subscriptionActive: false,
+        offlineAllowanceDays: 7,
+      };
+    },
+  };
+
+  mount(
+    <SettingsView connection={connection} billingApi={billingApi} clock={clock} />,
+    async () => {
+      const opened = await connection.open();
+      await opened.db.close();
+    },
+  );
+
+  await expect.element(page.getByText("signedin@example.com")).toBeVisible();
+  await page.getByRole("button", { name: "Sign out" }).click();
+
+  await expect.element(page.getByRole("button", { name: /Sign in/i })).toBeVisible();
+  await expect.element(page.getByText("Free", { exact: true })).toBeVisible();
+  expect(sessionStore.read()).toBeNull();
+});
+
 class TestErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
   override state: { error: Error | null } = { error: null };
 

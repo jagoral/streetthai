@@ -24,11 +24,18 @@ import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.
 import { paddleBuyerPortalUrl, paywallRefundLine, supportEmail } from "../../legal/refund.ts";
 import { SignInSheet } from "../account/sign-in-sheet.tsx";
 
+/**
+ * In-app routes navigable from `SettingsView`.
+ */
+export const settingsRoutePaths = ["/plans", "/refund", "/terms", "/privacy"] as const;
+
+export type SettingsRoutePath = (typeof settingsRoutePaths)[number];
+
 export interface SettingsViewProps {
   readonly connection: DbConnection;
   readonly billingApi?: BillingApiClient;
   readonly clock?: Clock;
-  readonly onNavigate?: (to: "/plans" | "/refund" | "/terms" | "/privacy") => void;
+  readonly onNavigate?: (to: SettingsRoutePath) => void;
 }
 
 /**
@@ -61,7 +68,7 @@ function SettingsContent({ connection, billingApi, clock, onNavigate }: Settings
     void refreshEntitlementFromServer(billingApi, db, activeClock);
   }, [billingApi, db, activeClock]);
 
-  function navigateTo(to: "/plans" | "/refund" | "/terms" | "/privacy") {
+  function navigateTo(to: SettingsRoutePath) {
     return (event: React.MouseEvent<HTMLAnchorElement>) => {
       if (onNavigate !== undefined) {
         event.preventDefault();
@@ -193,8 +200,9 @@ function AccountSection({ billingApi, db, clock, onOpenSignIn }: AccountSectionP
   async function handleSignOut() {
     setSigningOut(true);
     try {
-      await billingApi.signOut();
-      await db.clearEntitlement(clock.now());
+      await runBestEffort(() => billingApi.signOut());
+      await runBestEffort(() => billingApi.session.write(null));
+      await runBestEffort(() => db.clearEntitlement(clock.now()));
     } finally {
       setSigningOut(false);
     }
@@ -256,7 +264,7 @@ function AccountSection({ billingApi, db, clock, onOpenSignIn }: AccountSectionP
           <button
             type="button"
             disabled={signingOut}
-            onClick={handleSignOut}
+            onClick={() => void handleSignOut()}
             className="flex min-h-12 w-full items-center px-4 py-2 text-left text-ui-md font-medium text-foreground disabled:opacity-40"
           >
             {signingOut ? "Signing out..." : "Sign out"}
@@ -417,4 +425,12 @@ function useSavedPoliteParticle(db: StreetThaiDb): PoliteParticle | undefined {
   );
   const read = useCallback(() => db.politeParticle(), [db]);
   return useSyncExternalStore(subscribe, read, read);
+}
+
+async function runBestEffort<T>(operation: () => Promise<T> | T): Promise<void> {
+  try {
+    await operation();
+  } catch {
+    return;
+  }
 }

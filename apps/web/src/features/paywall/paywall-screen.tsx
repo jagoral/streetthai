@@ -1,17 +1,18 @@
 import {
-  MAX_BANKED_PASS_DAYS,
-  MS_PER_DAY,
+  reduceEntitlement,
   THAILAND_PASS_DAYS,
   type OfflineEntitlementEvaluation,
+  type PaidEntitlementStatus,
 } from "@streetthai/entitlements/client";
 import { Suspense, useEffect, useId, useRef, useState } from "react";
-import { BillingApiError, type BillingApiClient } from "../../billing/api-client.ts";
+import type { BillingApiClient } from "../../billing/api-client.ts";
 import type { Clock } from "../../billing/clock.ts";
 import {
   pollEntitlementActivation,
   refreshEntitlementFromServer,
 } from "../../billing/entitlement-sync.ts";
-import { PaddleLoadError, type PaddleCheckoutAdapter } from "../../billing/paddle-adapter.ts";
+import { PADDLE_CHECKOUT_ERROR_COPY, toBillingErrorCopy } from "../../billing/error-copy.ts";
+import type { PaddleCheckoutAdapter } from "../../billing/paddle-adapter.ts";
 import type { LearnerSession } from "../../billing/session-store.ts";
 import {
   formatCalendarDate,
@@ -73,14 +74,18 @@ export function PaywallScreen(props: PaywallScreenProps) {
 type CheckoutPhase =
   | { readonly kind: "idle" }
   | { readonly kind: "opening" }
-  | { readonly kind: "activating"; readonly isExtension: boolean }
+  | {
+      readonly kind: "activating";
+      readonly expectedStatus: PaidEntitlementStatus;
+      readonly isExtension: boolean;
+    }
   | {
       readonly kind: "activated";
-      readonly status: "thailand_pass" | "subscription";
+      readonly status: PaidEntitlementStatus;
       readonly expiresAt: Date;
       readonly isExtension: boolean;
     }
-  | { readonly kind: "timed_out" };
+  | { readonly kind: "timed_out"; readonly expectedStatus: PaidEntitlementStatus };
 
 function PaywallContent({
   connection,
@@ -123,14 +128,17 @@ function PaywallContent({
     };
   }, []);
 
-  const isPassActive = entitlement.hasPaidAccess && entitlement.status === "thailand_pass";
-  const isSubscriptionActive = entitlement.hasPaidAccess && entitlement.status === "subscription";
+  const isPassActive = isActivePass(entitlement);
+  const isSubscriptionActive = isActiveSubscription(entitlement);
   const now = clock.now();
   const currentDaysLeft =
     entitlement.expiresAt === null ? 0 : remainingCalendarDays(entitlement.expiresAt, now);
-  const projectedPassExpiry = computeExtendedPassExpiry(entitlement, now);
+  const projectedPassExpiry = projectExtendedPassExpiry(entitlement, isPassActive, now);
   const projectedDaysLeft = remainingCalendarDays(projectedPassExpiry, now);
-  const isAtPassCap = isPassActive && currentDaysLeft >= MAX_BANKED_PASS_DAYS;
+  const isAtPassCap =
+    isPassActive &&
+    entitlement.expiresAt !== null &&
+    projectedPassExpiry.getTime() <= entitlement.expiresAt.getTime();
 
   const activePlanId: PaywallPlanId = isPassActive ? "pass90d" : selectedPlan;
   const activePlan = getPaywallPlan(activePlanId);
@@ -145,12 +153,15 @@ function PaywallContent({
   }
 
   async function beginCheckout(verifiedSession: LearnerSession, planId: PaywallPlanId) {
-    const consentTimestamp = consentedAt ?? clock.now().toISOString();
+    if (consentedAt === null) {
+      setConsentHighlight(true);
+      consentCheckboxRef.current?.focus();
+      return;
+    }
+    const consentTimestamp = consentedAt;
     const latestEntitlement = db.readOfflineEntitlement(clock.now());
-    const latestPassActive =
-      latestEntitlement.hasPaidAccess && latestEntitlement.status === "thailand_pass";
-    const latestSubActive =
-      latestEntitlement.hasPaidAccess && latestEntitlement.status === "subscription";
+    const latestPassActive = isActivePass(latestEntitlement);
+    const latestSubActive = isActiveSubscription(latestEntitlement);
 
     if (latestSubActive) {
       setErrorMessage(
@@ -189,7 +200,11 @@ function PaywallContent({
         onEvent: (event) => {
           if (event.type === "checkout.completed") {
             completedHandled = true;
-            setCheckoutPhase({ kind: "activating", isExtension });
+            setCheckoutPhase({
+              kind: "activating",
+              expectedStatus: plan.expectedStatus,
+              isExtension,
+            });
             pollAbortRef.current?.abort();
             const controller = new AbortController();
             pollAbortRef.current = controller;
@@ -220,7 +235,7 @@ function PaywallContent({
                   isExtension,
                 });
               } else if (result.kind === "timed_out") {
-                setCheckoutPhase({ kind: "timed_out" });
+                setCheckoutPhase({ kind: "timed_out", expectedStatus: plan.expectedStatus });
               }
             });
             return;
@@ -231,13 +246,13 @@ function PaywallContent({
           }
           if (event.type === "checkout.error") {
             setCheckoutPhase({ kind: "idle" });
-            setErrorMessage(event.message);
+            setErrorMessage(PADDLE_CHECKOUT_ERROR_COPY);
           }
         },
       });
     } catch (caught) {
       setCheckoutPhase({ kind: "idle" });
-      setErrorMessage(toCheckoutError(caught));
+      setErrorMessage(toBillingErrorCopy(caught, "checkout"));
     }
   }
 
@@ -322,9 +337,15 @@ function PaywallContent({
           aria-live="polite"
           className="flex flex-col gap-0.5 px-2 pb-2 text-center"
         >
-          <p className="text-ui-md font-medium text-foreground">Activating your pass</p>
+          <p className="text-ui-md font-medium text-foreground">
+            {checkoutPhase.expectedStatus === "subscription"
+              ? "Activating your subscription"
+              : "Activating your pass"}
+          </p>
           <p className="text-ui-sm text-muted-foreground">
-            Payment received. We're turning on your pass. This usually takes a few seconds.
+            {checkoutPhase.expectedStatus === "subscription"
+              ? "Payment received. We're turning on your subscription. This usually takes a few seconds."
+              : "Payment received. We're turning on your pass. This usually takes a few seconds."}
           </p>
         </div>
       )}
@@ -351,7 +372,9 @@ function PaywallContent({
         }
       >
         {checkoutPhase.kind === "activating"
-          ? "Activating your pass..."
+          ? checkoutPhase.expectedStatus === "subscription"
+            ? "Activating your subscription..."
+            : "Activating your pass..."
           : checkoutPhase.kind === "opening"
             ? "Opening checkout..."
             : isAtPassCap
@@ -412,7 +435,7 @@ function PaywallContent({
                 </h1>
                 <p className="text-ui-md text-muted-foreground">
                   {isPassActive && entitlement.expiresAt !== null
-                    ? `Your pass ends in ${currentDaysLeft} days, on ${formatCalendarDate(entitlement.expiresAt)}. Subscriptions aren't available while a Thailand Pass is active — extend your pass instead.`
+                    ? `Your pass ends in ${currentDaysLeft} days, on ${formatCalendarDate(entitlement.expiresAt)}. Subscriptions aren't available while a Thailand Pass is active - extend your pass instead.`
                     : reasonLine}
                 </p>
               </div>
@@ -640,8 +663,9 @@ function PaywallContent({
               Ready in a few minutes. We'll email you when it's ready.
             </SheetDescription>
             <p className="text-ui-sm text-muted-foreground">
-              You can keep using Free in the meantime. Paddle emails your receipt. The pass turns on
-              by itself; you don't need to buy again.
+              {checkoutPhase.kind === "timed_out" && checkoutPhase.expectedStatus === "subscription"
+                ? "You can keep using Free in the meantime. Paddle emails your receipt. Your subscription turns on by itself; you don't need to buy again."
+                : "You can keep using Free in the meantime. Paddle emails your receipt. The pass turns on by itself; you don't need to buy again."}
             </p>
             <button
               type="button"
@@ -657,19 +681,35 @@ function PaywallContent({
   );
 }
 
-function computeExtendedPassExpiry(entitlement: OfflineEntitlementEvaluation, now: Date): Date {
-  const nowMs = now.getTime();
-  const baseMs = Math.max(nowMs, entitlement.expiresAt?.getTime() ?? 0);
-  const cappedMs = Math.min(
-    nowMs + MAX_BANKED_PASS_DAYS * MS_PER_DAY,
-    baseMs + THAILAND_PASS_DAYS * MS_PER_DAY,
+function isActivePass(entitlement: OfflineEntitlementEvaluation): boolean {
+  return (
+    entitlement.hasPaidAccess &&
+    !entitlement.inOfflineAllowance &&
+    entitlement.status === "thailand_pass"
   );
-  return new Date(cappedMs);
 }
 
-function toCheckoutError(caught: unknown): string {
-  if (caught instanceof BillingApiError || caught instanceof PaddleLoadError) {
-    return caught.message;
-  }
-  return "Could not open checkout. Check your connection and try again.";
+function isActiveSubscription(entitlement: OfflineEntitlementEvaluation): boolean {
+  return (
+    entitlement.hasPaidAccess &&
+    !entitlement.inOfflineAllowance &&
+    entitlement.status === "subscription"
+  );
+}
+
+function projectExtendedPassExpiry(
+  entitlement: OfflineEntitlementEvaluation,
+  passActive: boolean,
+  now: Date,
+): Date {
+  const reduced = reduceEntitlement(
+    {
+      status: passActive ? "thailand_pass" : "free",
+      expiresAt: passActive ? entitlement.expiresAt : null,
+      subscriptionActive: false,
+    },
+    { type: "thailand_pass.activated" },
+    now,
+  );
+  return reduced.state.expiresAt ?? now;
 }

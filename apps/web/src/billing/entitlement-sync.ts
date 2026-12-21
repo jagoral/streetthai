@@ -3,6 +3,7 @@ import type {
   EntitlementSnapshot,
   EntitlementSnapshotInput,
   OfflineEntitlementCache,
+  PaidEntitlementStatus,
 } from "@streetthai/entitlements/client";
 import type { BillingApiClient } from "./api-client.ts";
 import type { Clock } from "./clock.ts";
@@ -15,7 +16,7 @@ export const DEFAULT_ACTIVATION_POLL_INTERVAL_MS = 1_500;
 
 /** Expected post-checkout Entitlement transition to wait for. */
 export interface EntitlementActivationTarget {
-  readonly expectedStatus: "thailand_pass" | "subscription";
+  readonly expectedStatus: PaidEntitlementStatus;
   readonly previousExpiresAt: Date | null;
 }
 

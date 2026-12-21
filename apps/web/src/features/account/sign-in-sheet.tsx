@@ -1,8 +1,9 @@
 import type { StreetThaiDb } from "@streetthai/db";
 import { useId, useState, type FormEvent } from "react";
-import { BillingApiError, type BillingApiClient } from "../../billing/api-client.ts";
+import type { BillingApiClient } from "../../billing/api-client.ts";
 import type { Clock } from "../../billing/clock.ts";
 import { refreshEntitlementFromServer } from "../../billing/entitlement-sync.ts";
+import { toBillingErrorCopy } from "../../billing/error-copy.ts";
 import type { LearnerSession } from "../../billing/session-store.ts";
 import {
   Sheet,
@@ -78,7 +79,7 @@ export function SignInSheet({
       setCode("");
       setStep("code");
     } catch (caught) {
-      setErrorMessage(toDisplayError(caught, "Could not send a sign-in code. Try again."));
+      setErrorMessage(toBillingErrorCopy(caught, "send-code"));
     } finally {
       setBusy(false);
     }
@@ -92,7 +93,7 @@ export function SignInSheet({
       await billingApi.sendEmailOtp(email);
       setStatusMessage("Sent a new 6-digit code.");
     } catch (caught) {
-      setErrorMessage(toDisplayError(caught, "Could not resend the code. Try again."));
+      setErrorMessage(toBillingErrorCopy(caught, "resend-code"));
     } finally {
       setBusy(false);
     }
@@ -116,7 +117,7 @@ export function SignInSheet({
       onSignedIn(verified);
       handleOpenChange(false);
     } catch (caught) {
-      setErrorMessage(toDisplayError(caught, "That code isn't right. Check the newest email."));
+      setErrorMessage(toBillingErrorCopy(caught, "verify-code"));
     } finally {
       setBusy(false);
     }
@@ -353,10 +354,3 @@ const signInCopy: Record<SignInReason, SignInCopy> = {
     description: "Keep your progress and use it on another phone.",
   },
 };
-
-function toDisplayError(caught: unknown, fallback: string): string {
-  if (caught instanceof BillingApiError) {
-    return caught.message;
-  }
-  return fallback;
-}

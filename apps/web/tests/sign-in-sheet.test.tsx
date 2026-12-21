@@ -77,7 +77,9 @@ test("email-code Sign-In sheet validates input, rejects a wrong code, and verifi
 
   await page.getByLabelText("6-digit code").fill("000000");
   await page.getByRole("button", { name: "Continue" }).click();
-  await expect.element(page.getByRole("alert")).toHaveTextContent("Invalid OTP");
+  await expect
+    .element(page.getByRole("alert"))
+    .toHaveTextContent("That code isn't right. Check the newest email.");
 
   await page.getByLabelText("6-digit code").fill("482913");
   await page.getByRole("button", { name: "Continue" }).click();

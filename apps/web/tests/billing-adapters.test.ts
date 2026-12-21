@@ -8,11 +8,13 @@ import {
 } from "@streetthai/entitlements";
 import { getRxStorageMemory } from "rxdb/plugins/storage-memory";
 import { describe, expect, test } from "vitest";
-import { createHttpBillingApiClient } from "../src/billing/api-client.ts";
+import { BillingApiError, createHttpBillingApiClient } from "../src/billing/api-client.ts";
 import type { Clock } from "../src/billing/clock.ts";
 import { pollEntitlementActivation } from "../src/billing/entitlement-sync.ts";
+import { toBillingErrorCopy } from "../src/billing/error-copy.ts";
 import {
   createBrowserPaddleAdapter,
+  PaddleLoadError,
   type PaddleCheckoutEvent,
   type PaddleGlobal,
   type PaddleRawEvent,
@@ -172,12 +174,56 @@ describe("createBrowserPaddleAdapter", () => {
     triggerEvent?.({ name: "checkout.loaded" });
     triggerEvent?.({ name: "checkout.completed", data: { transaction_id: "txn_123" } });
     triggerEvent?.({ name: "checkout.closed" });
+    triggerEvent?.({ name: "checkout.payment.failed" });
+    triggerEvent?.({ name: "checkout.error" });
 
     expect(events).toEqual([
       { type: "checkout.loaded" },
       { type: "checkout.completed", transactionId: "txn_123" },
       { type: "checkout.closed" },
+      { type: "checkout.error" },
+      { type: "checkout.error" },
     ]);
+  });
+});
+
+describe("toBillingErrorCopy", () => {
+  test("maps API error codes and load failures to static copy without echoing raw error messages", () => {
+    const rawSecret = "raw internal stack detail";
+
+    expect(toBillingErrorCopy(new BillingApiError("offline", 0, rawSecret), "checkout")).toBe(
+      "You appear to be offline. Check your connection and try again.",
+    );
+    expect(toBillingErrorCopy(new BillingApiError("network", 0, rawSecret), "send-code")).toBe(
+      "You appear to be offline. Check your connection and try again.",
+    );
+    expect(
+      toBillingErrorCopy(new BillingApiError("rate-limited", 429, rawSecret), "send-code"),
+    ).toBe("Too many attempts. Wait a minute and try again.");
+    expect(
+      toBillingErrorCopy(new BillingApiError("service-unavailable", 503, rawSecret), "checkout"),
+    ).toBe("StreetThai is temporarily unavailable. Try again in a moment.");
+    expect(
+      toBillingErrorCopy(new BillingApiError("unauthorized", 401, rawSecret), "verify-code"),
+    ).toBe("That code isn't right or expired. Check the newest email.");
+    expect(
+      toBillingErrorCopy(new BillingApiError("unauthorized", 401, rawSecret), "checkout"),
+    ).toBe("Your session expired. Sign in again to continue.");
+    expect(
+      toBillingErrorCopy(new BillingApiError("bad-request", 400, rawSecret), "verify-code"),
+    ).toBe("That code isn't right. Check the newest email.");
+    expect(toBillingErrorCopy(new BillingApiError("validation", 422, rawSecret), "send-code")).toBe(
+      "Enter a valid email address.",
+    );
+    expect(toBillingErrorCopy(new BillingApiError("internal", 500, rawSecret), "checkout")).toBe(
+      "Something went wrong on our side. Try again in a moment.",
+    );
+    expect(toBillingErrorCopy(new PaddleLoadError(rawSecret), "checkout")).toBe(
+      "Could not open checkout. Check your connection and try again.",
+    );
+    expect(toBillingErrorCopy(new Error(rawSecret), "resend-code")).toBe(
+      "Could not resend the code. Try again.",
+    );
   });
 });
 
