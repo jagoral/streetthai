@@ -1,6 +1,7 @@
 import { createTestApi, type OutgoingEmail } from "@streetthai/api";
 import { createDb } from "@streetthai/db";
 import {
+  entitlementSnapshotSchema,
   MS_PER_DAY,
   signPaddleWebhook,
   type CheckoutConfig,
@@ -8,9 +9,13 @@ import {
 } from "@streetthai/entitlements";
 import { getRxStorageMemory } from "rxdb/plugins/storage-memory";
 import { describe, expect, test } from "vitest";
+import { z } from "zod";
 import { BillingApiError, createHttpBillingApiClient } from "../src/billing/api-client.ts";
 import type { Clock } from "../src/billing/clock.ts";
-import { pollEntitlementActivation } from "../src/billing/entitlement-sync.ts";
+import {
+  pollEntitlementActivation,
+  refreshEntitlementFromServer,
+} from "../src/billing/entitlement-sync.ts";
 import { toBillingErrorCopy } from "../src/billing/error-copy.ts";
 import {
   createBrowserPaddleAdapter,
@@ -298,6 +303,105 @@ describe("pollEntitlementActivation", () => {
 
       expect(result).toEqual({ kind: "timed_out" });
       expect(clock.now().getTime() - new Date("2026-01-01T00:00:00.000Z").getTime()).toBe(15_000);
+    } finally {
+      await db.close();
+    }
+  });
+
+  test("reports ZodError schema drift while keeping offline errors silent", async () => {
+    const db = await createDb({
+      storage: getRxStorageMemory(),
+      name: "streetthai-poll-schema-drift-test",
+    });
+    try {
+      await db.entitlement.preload();
+      const clock = createFakeClock("2026-01-01T00:00:00.000Z");
+      const reported: z.ZodError[] = [];
+      let attempt = 0;
+
+      const result = await pollEntitlementActivation({
+        clock,
+        target: { expectedStatus: "thailand_pass", previousExpiresAt: null },
+        reconcile: (snapshot, deviceNow) => db.reconcileEntitlement(snapshot, deviceNow),
+        onSchemaError: (error) => reported.push(error),
+        fetchEntitlement: async (): Promise<EntitlementSnapshot> => {
+          attempt += 1;
+          if (attempt === 1) {
+            throw new BillingApiError("offline", 0, "offline");
+          }
+          if (attempt === 2) {
+            return entitlementSnapshotSchema.parse({ status: "unexpected_tier" });
+          }
+          return {
+            status: "thailand_pass",
+            expiresAt: "2026-04-01T00:00:00.000Z",
+            checkedAt: clock.now().toISOString(),
+            subscriptionActive: false,
+            offlineAllowanceDays: 7,
+          };
+        },
+      });
+
+      expect(result.kind).toBe("activated");
+      expect(attempt).toBe(3);
+      expect(reported).toHaveLength(1);
+      expect(reported[0]).toBeInstanceOf(z.ZodError);
+    } finally {
+      await db.close();
+    }
+  });
+});
+
+describe("refreshEntitlementFromServer", () => {
+  test("reports ZodError on malformed responses while preserving cached entitlement and keeping offline errors silent", async () => {
+    const db = await createDb({
+      storage: getRxStorageMemory(),
+      name: "streetthai-refresh-schema-drift-test",
+    });
+    try {
+      await db.entitlement.preload();
+      const clock = createFakeClock("2026-01-10T00:00:00.000Z");
+      await db.reconcileEntitlement(
+        {
+          status: "thailand_pass",
+          expiresAt: new Date("2026-04-01T00:00:00.000Z"),
+          checkedAt: clock.now(),
+        },
+        clock.now(),
+      );
+
+      const session = createSessionStore();
+      session.write({ learnerId: "learner-1", email: "maya@example.com", token: "tok_1" });
+
+      const reported: z.ZodError[] = [];
+      let mode: "malformed" | "offline" = "malformed";
+      const billingApi = createHttpBillingApiClient({
+        session,
+        fetch: async () => {
+          if (mode === "offline") {
+            throw new TypeError("Failed to fetch");
+          }
+          return new Response(JSON.stringify({ status: "unknown_status" }), {
+            status: 200,
+            headers: { "content-type": "application/json" },
+          });
+        },
+      });
+
+      const driftResult = await refreshEntitlementFromServer(billingApi, db, clock, {
+        onSchemaError: (error) => reported.push(error),
+      });
+      expect(driftResult).toEqual({ refreshed: false });
+      expect(reported).toHaveLength(1);
+      expect(reported[0]).toBeInstanceOf(z.ZodError);
+      expect(db.readOfflineEntitlement(clock.now()).status).toBe("thailand_pass");
+
+      mode = "offline";
+      const offlineResult = await refreshEntitlementFromServer(billingApi, db, clock, {
+        onSchemaError: (error) => reported.push(error),
+      });
+      expect(offlineResult).toEqual({ refreshed: false });
+      expect(reported).toHaveLength(1);
     } finally {
       await db.close();
     }

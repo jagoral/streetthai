@@ -5,6 +5,7 @@ import type {
   OfflineEntitlementCache,
   PaidEntitlementStatus,
 } from "@streetthai/entitlements/client";
+import { z } from "zod";
 import type { BillingApiClient } from "./api-client.ts";
 import type { Clock } from "./clock.ts";
 
@@ -20,6 +21,14 @@ export interface EntitlementActivationTarget {
   readonly previousExpiresAt: Date | null;
 }
 
+/** Callback invoked when `/api/v1/learner/entitlement` fails Zod schema validation. */
+export type EntitlementSchemaErrorHandler = (error: z.ZodError) => void;
+
+/** Optional settings for `refreshEntitlementFromServer`. */
+export interface RefreshEntitlementOptions {
+  readonly onSchemaError?: EntitlementSchemaErrorHandler;
+}
+
 /** Dependencies for polling `GET /api/v1/learner/entitlement` until webhook activation lands. */
 export interface PollEntitlementActivationOptions {
   readonly fetchEntitlement: () => Promise<EntitlementSnapshot>;
@@ -32,6 +41,7 @@ export interface PollEntitlementActivationOptions {
   readonly timeoutMs?: number;
   readonly pollIntervalMs?: number;
   readonly signal?: AbortSignal;
+  readonly onSchemaError?: EntitlementSchemaErrorHandler;
 }
 
 /** Result of waiting for server webhook activation after `checkout.completed`. */
@@ -65,6 +75,7 @@ export async function pollEntitlementActivation({
   timeoutMs = DEFAULT_ACTIVATION_TIMEOUT_MS,
   pollIntervalMs = DEFAULT_ACTIVATION_POLL_INTERVAL_MS,
   signal,
+  onSchemaError = defaultReportSchemaError,
 }: PollEntitlementActivationOptions): Promise<PollEntitlementActivationResult> {
   const startedAtMs = clock.now().getTime();
 
@@ -80,9 +91,12 @@ export async function pollEntitlementActivation({
         return { kind: "activated", snapshot, cache };
       }
       await reconcile(input, clock.now());
-    } catch {
+    } catch (error) {
       if (signal?.aborted) {
         return { kind: "aborted" };
+      }
+      if (error instanceof z.ZodError) {
+        onSchemaError(error);
       }
     }
 
@@ -103,15 +117,20 @@ export async function refreshEntitlementFromServer(
   billingApi: BillingApiClient,
   db: StreetThaiDb,
   clock: Clock,
+  options: RefreshEntitlementOptions = {},
 ): Promise<EntitlementRefreshResult> {
   if (billingApi.session.read() === null) {
     return { refreshed: false };
   }
+  const onSchemaError = options.onSchemaError ?? defaultReportSchemaError;
   try {
     const snapshot = await billingApi.getLearnerEntitlement();
     const cache = await db.reconcileEntitlement(toSnapshotInput(snapshot), clock.now());
     return { refreshed: true, snapshot, cache };
-  } catch {
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      onSchemaError(error);
+    }
     return { refreshed: false };
   }
 }
@@ -123,6 +142,10 @@ export function toSnapshotInput(snapshot: EntitlementSnapshot): EntitlementSnaps
     expiresAt: snapshot.expiresAt === null ? null : new Date(snapshot.expiresAt),
     checkedAt: new Date(snapshot.checkedAt),
   };
+}
+
+function defaultReportSchemaError(error: z.ZodError): void {
+  console.error("Entitlement response schema mismatch", error.issues);
 }
 
 function isActivated(snapshot: EntitlementSnapshot, target: EntitlementActivationTarget): boolean {
