@@ -7,7 +7,7 @@ import {
   useHydrated,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
-import type { ThinSliceContent } from "@streetthai/content";
+import type { ContentCatalog } from "@streetthai/content";
 import type { AudioPlayer } from "../audio/audio-player.ts";
 import { ThemeProvider } from "../components/theme-provider.tsx";
 import type { DbConnection } from "../db/use-street-thai-db.ts";
@@ -17,7 +17,7 @@ export interface RouterContext {
   designTokensCss: string;
   db: DbConnection;
   registerServiceWorker: () => void;
-  content: ThinSliceContent;
+  content: ContentCatalog;
   audio: AudioPlayer;
 }
 

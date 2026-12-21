@@ -1,16 +1,19 @@
-import type { PhraseCard, Syllable } from "@streetthai/content";
+import type { PhraseCard, Syllable, Voice } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
-import { AppShell, BodyText } from "./app-shell.tsx";
+import { AppShell, BodyText } from "../../components/app-shell.tsx";
+import { DEFAULT_LEARNER_VOICE } from "../learner/use-learner-voice.ts";
 
 export interface PhraseListProps {
   phrases: readonly PhraseCard[];
+  voice?: Voice;
 }
 
 /**
  * The Phrases tab: one soft row per loaded Phrase Card with its meaning and a quiet Sound
- * Spelling line, each opening the card. No Thai script on the list (ch.07 §1C).
+ * Spelling line in the learner's voice, each opening the card. No Thai script on the list
+ * (ch.07 §1C).
  */
-export function PhraseList({ phrases }: PhraseListProps) {
+export function PhraseList({ phrases, voice = DEFAULT_LEARNER_VOICE }: PhraseListProps) {
   return (
     <AppShell title="Phrases">
       {phrases.length === 0 ? (
@@ -27,7 +30,7 @@ export function PhraseList({ phrases }: PhraseListProps) {
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <span className="text-ui-md font-medium">{card.meaning}</span>
                   <span aria-hidden="true" className="font-sound text-ui-sm text-muted-foreground">
-                    {soundSpelling(card.lines.male.syllables)}
+                    {soundSpelling(card.lines[voice].syllables)}
                   </span>
                 </span>
                 <svg

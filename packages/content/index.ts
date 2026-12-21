@@ -1,4 +1,15 @@
-export { buildModes, loadContent, type BuildMode, type ThinSliceContent } from "./lib/loader.ts";
+export {
+  buildModes,
+  createContentCatalog,
+  InvalidBuildModeError,
+  packEntriesFrom,
+  parseBuildMode,
+  type BuildMode,
+  type ContentCatalog,
+  type PackCounts,
+  type PackSummary,
+} from "./lib/loader.ts";
+export type { PackEntry } from "./lib/packs.ts";
 export { parseStudioPack, StudioPackError } from "./lib/parse/studio-pack.ts";
 export {
   clipSchema,
@@ -14,6 +25,7 @@ export {
   spotCheckSchema,
   studioPackSchema,
   syllableSchema,
+  vendorLineSchema,
   voices,
   type Clip,
   type ClipSource,
@@ -27,5 +39,6 @@ export {
   type SpotCheck,
   type StudioPack,
   type Syllable,
+  type VendorLine,
   type Voice,
 } from "./lib/schema.ts";

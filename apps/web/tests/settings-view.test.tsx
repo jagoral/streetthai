@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { getRxStorageDexie } from "rxdb/plugins/storage-dexie";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
-import { SettingsView } from "../src/components/settings-view.tsx";
+import { SettingsView } from "../src/features/settings/settings-view.tsx";
 import { createDbConnection, type DbConnection } from "../src/db/use-street-thai-db.ts";
 
 const TEST_DB_NAME = "streetthai-settings-view-test";

@@ -1,4 +1,4 @@
-import { loadContent } from "@streetthai/content";
+import { createContentCatalog } from "@streetthai/content";
 import { designTokens } from "@streetthai/ui";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
@@ -10,6 +10,8 @@ import { VitePWA, type VitePWAOptions, type VitePluginPWAAPI } from "vite-plugin
 import { APP_TAGLINE } from "./src/app-tagline.ts";
 import { BUILD_MODE } from "./src/build-mode.ts";
 
+const phrases = await createContentCatalog(BUILD_MODE).listPhrases();
+
 /**
  * Routes prerendered to static HTML so the service worker can precache them as the offline shell:
  * the root tabs, one Phrase Card per phrase this build loads, and the legal pages.
@@ -17,7 +19,7 @@ import { BUILD_MODE } from "./src/build-mode.ts";
 export const prerenderedRoutes: readonly string[] = [
   "/",
   "/phrases",
-  ...loadContent(BUILD_MODE).phrases.map(({ id }) => `/phrases/${id}`),
+  ...phrases.map(({ id }) => `/phrases/${id}`),
   "/food",
   "/settings",
   "/privacy",

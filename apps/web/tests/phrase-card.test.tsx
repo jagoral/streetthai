@@ -3,8 +3,8 @@ import { designTokens, designTokensCss, tones, type Tone } from "@streetthai/ui"
 import { useParams } from "@tanstack/react-router";
 import { afterEach, beforeAll, expect, test } from "vitest";
 import { page } from "vitest/browser";
-import { PhraseCardScreen } from "../src/components/phrase-card.tsx";
-import { PhraseList } from "../src/components/phrase-list.tsx";
+import { PhraseCardScreen } from "../src/features/phrases/phrase-card-screen.tsx";
+import { PhraseList } from "../src/features/phrases/phrase-list.tsx";
 import globalCss from "../src/styles.css?inline";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { cardWithClip, fixtureClipUrl, seedPhrases, worstCaseCard } from "./phrase-content.ts";

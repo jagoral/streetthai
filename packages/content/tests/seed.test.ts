@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
-import { loadContent, voices, type Syllable, type Voice } from "../index.ts";
+import { createContentCatalog, voices, type Syllable, type Voice } from "../index.ts";
 
 const repoRoot = join(import.meta.dirname, "../../..");
 const committedThaiSources = [
@@ -14,7 +14,12 @@ const politePair = /ครับ\/(ค่ะ|คะ)/g;
 
 const decisionsLogExceptions = ["dish pad-kra-pao female"];
 
-const seed = loadContent("internal");
+const internalCatalog = createContentCatalog("internal");
+const seed = {
+  phrases: await internalCatalog.listPhrases(),
+  prices: await internalCatalog.listPrices(),
+  dishes: await internalCatalog.listDishes(),
+};
 
 describe("placeholder seed", () => {
   test("holds enough phrases, prices and dishes to exercise each thin-slice route", () => {
@@ -23,11 +28,14 @@ describe("placeholder seed", () => {
     expect(seed.dishes.length).toBeGreaterThanOrEqual(1);
   });
 
-  test("marks every item placeholder, so user-testing and live builds load none of it", () => {
+  test("marks every item placeholder, so user-testing and live builds load none of it", async () => {
     const statuses = [...seed.phrases, ...seed.prices, ...seed.dishes].map((item) => item.status);
     expect(new Set(statuses)).toEqual(new Set(["placeholder"]));
     for (const mode of ["user-testing", "live"] as const) {
-      expect(loadContent(mode)).toEqual({ phrases: [], prices: [], dishes: [] });
+      const catalog = createContentCatalog(mode);
+      expect(await catalog.listPhrases()).toEqual([]);
+      expect(await catalog.listPrices()).toEqual([]);
+      expect(await catalog.listDishes()).toEqual([]);
     }
   });
 

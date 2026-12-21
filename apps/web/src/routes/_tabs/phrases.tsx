@@ -1,11 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PhraseList } from "../../components/phrase-list.tsx";
+import { useLearnerVoice } from "../../features/learner/use-learner-voice.ts";
+import { PhraseList } from "../../features/phrases/phrase-list.tsx";
 
 export const Route = createFileRoute("/_tabs/phrases")({
+  loader: ({ context }) => context.content.listPhrases(),
   component: PhrasesPage,
 });
 
 function PhrasesPage() {
-  const { content } = Route.useRouteContext();
-  return <PhraseList phrases={content.phrases} />;
+  const phrases = Route.useLoaderData();
+  const { db } = Route.useRouteContext();
+  const voice = useLearnerVoice(db);
+  return <PhraseList phrases={phrases} voice={voice} />;
 }
