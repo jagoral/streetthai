@@ -1,0 +1,62 @@
+name: Verify
+
+on:
+  pull_request:
+    paths:
+      - specs/tla/**
+      - tools/tla/**
+      - packages/entitlements/**
+      - packages/db/**
+      - packages/api/**
+      - vitest.config.ts
+      - package.json
+      - bun.lock
+      - .github/workflows/verify.yml
+  push:
+    branches: [main]
+    paths:
+      - specs/tla/**
+      - tools/tla/**
+      - packages/entitlements/**
+      - packages/db/**
+      - packages/api/**
+      - vitest.config.ts
+      - package.json
+      - bun.lock
+      - .github/workflows/verify.yml
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify-entitlements:
+    name: bun run verify:entitlements
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/streetthai/tla
+          key: tla-${{ runner.os }}-${{ hashFiles('tools/tla/ensure-tla-jar.ts') }}
+      - run: bun install --frozen-lockfile
+      - run: bun run verify:entitlements

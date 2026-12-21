@@ -50,6 +50,16 @@ export default defineConfig({
           },
         },
       },
+      {
+        extends: true,
+        test: {
+          name: "verify",
+          environment: "node",
+          include: ["**/*.verify.test.ts"],
+          exclude,
+          setupFiles: ["tools/vitest/localhost-only-fetch.ts"],
+        },
+      },
     ],
   },
 });

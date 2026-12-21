@@ -128,7 +128,18 @@ test("OXLint bans focused, skipped and deferred Playwright specs", () => {
   );
 });
 
+test("the verify project runs only *.verify.test.ts, offline in plain Node", () => {
+  expect(config.test?.projects?.[2]).toMatchObject({
+    test: {
+      name: "verify",
+      environment: "node",
+      include: ["**/*.verify.test.ts"],
+      setupFiles: ["tools/vitest/localhost-only-fetch.ts"],
+    },
+  });
+});
+
 test("no project emulates the DOM with jsdom or happy-dom", () => {
-  expect(config.test?.projects).toHaveLength(2);
+  expect(config.test?.projects).toHaveLength(3);
   expect(JSON.stringify(config)).not.toMatch(/jsdom|happy-dom/);
 });
