@@ -46,7 +46,7 @@ test.each(pwaIcons.filter((icon) => icon.tile === "rounded"))(
     expect(image.pixel(0, 0)[3]).toBe(0);
     expect(image.pixel(icon.size - 1, icon.size - 1)[3]).toBe(0);
     expect(image.pixel(icon.size / 2, edge)).toEqual([
-      ...hexToRgb(designTokens.dark.color.background),
+      ...hexToRgb(designTokens.light.color.foreground),
       255,
     ]);
   },
@@ -58,7 +58,7 @@ test.each(pwaIcons.filter((icon) => icon.tile === "full-bleed"))(
     const image = decode(renderPwaIcon(icon));
 
     expect(image.channels).toBe(3);
-    expect(image.pixel(0, 0)).toEqual(hexToRgb(designTokens.dark.color.background));
+    expect(image.pixel(0, 0)).toEqual(hexToRgb(designTokens.light.color.foreground));
   },
 );
 
@@ -67,7 +67,7 @@ test("the icon draws the loop mark: one low-tone line, open at the bottom and wh
   const image = decode(renderPwaIcon({ file: "test.png", size, tile: "full-bleed" }));
   const at = (point: readonly [number, number]) => image.pixel(...markToPixel(size, point));
   const mark = hexToRgb(designTokens.dark.tone.low);
-  const tile = hexToRgb(designTokens.dark.color.background);
+  const tile = hexToRgb(designTokens.light.color.foreground);
 
   expect(at([151, 293])).toEqual(mark);
   expect(at([139.75, -180])).toEqual(mark);
@@ -82,7 +82,7 @@ test("the maskable icon keeps every mark pixel inside the 80% safe circle", () =
   expect(icon).toBeDefined();
   if (icon === undefined) return;
   const image = decode(renderPwaIcon(icon));
-  const background = hexToRgb(designTokens.dark.color.background).join();
+  const background = hexToRgb(designTokens.light.color.foreground).join();
   const center = icon.size / 2;
   let farthest = 0;
   for (let y = 0; y < icon.size; y += 1) {

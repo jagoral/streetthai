@@ -21,6 +21,7 @@
 }
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant rail-collapsed (&:is([data-rail="collapsed"] *));
 
 @theme inline {
   --color-*: initial;
@@ -108,6 +109,114 @@
   --text-thai-xl--line-height: var(--st-text-thai-xl-line-height);
   --text-thai-xl--letter-spacing: var(--st-text-thai-xl-tracking);
   --text-thai-xl--font-weight: var(--st-text-thai-xl-weight);
+}
+
+@theme {
+  --ease-settle: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --animate-tab-hop: tab-hop 620ms var(--ease-settle);
+  --animate-tab-door: tab-door 700ms cubic-bezier(0.77, 0, 0.175, 1);
+  --animate-tab-lid: tab-lid 620ms var(--ease-settle);
+  --animate-tab-card: tab-card 620ms cubic-bezier(0.645, 0.045, 0.355, 1);
+  --animate-tab-write: tab-write 700ms cubic-bezier(0.645, 0.045, 0.355, 1);
+  --animate-tab-bowl: tab-bowl 640ms cubic-bezier(0.645, 0.045, 0.355, 1);
+  --animate-tab-steam: tab-steam 680ms cubic-bezier(0.645, 0.045, 0.355, 1);
+  --animate-tab-gear: tab-gear 760ms cubic-bezier(0.645, 0.045, 0.355, 1);
+  --animate-rail-bloom: rail-bloom 480ms var(--ease-settle);
+
+  @keyframes rail-bloom {
+    from {
+      opacity: 0.4;
+      scale: 0.15;
+    }
+    25% {
+      opacity: 1;
+    }
+    70% {
+      scale: 1;
+    }
+    to {
+      opacity: 0;
+      scale: 1;
+    }
+  }
+
+  @keyframes tab-hop {
+    30% {
+      translate: 0 -3px;
+    }
+    60% {
+      translate: 0 0.8px;
+      scale: 1.06 0.94;
+    }
+  }
+
+  @keyframes tab-door {
+    12%,
+    22% {
+      scale: 1 1;
+      animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+  }
+
+  @keyframes tab-lid {
+    30% {
+      translate: 0 -2.2px;
+    }
+    65% {
+      translate: 0 0.5px;
+    }
+  }
+
+  @keyframes tab-card {
+    30% {
+      rotate: -7deg;
+    }
+    65% {
+      rotate: 4deg;
+    }
+  }
+
+  @keyframes tab-write {
+    0%,
+    10% {
+      opacity: 1;
+      stroke-dashoffset: 1.1;
+    }
+    60%,
+    88% {
+      opacity: 1;
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes tab-bowl {
+    25% {
+      rotate: -8deg;
+    }
+    55% {
+      rotate: 5deg;
+    }
+    80% {
+      rotate: -2deg;
+    }
+  }
+
+  @keyframes tab-steam {
+    to {
+      stroke-dashoffset: 3.8;
+    }
+  }
+
+  @keyframes tab-gear {
+    from {
+      rotate: -120deg;
+    }
+    75% {
+      rotate: 12deg;
+      animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+  }
 }
 
 @utility p-safe-* {
