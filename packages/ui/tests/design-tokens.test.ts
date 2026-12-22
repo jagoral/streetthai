@@ -35,32 +35,32 @@ describe("designTokens", () => {
     });
   });
 
-  test("dark colors are the Harbour Navy foundations", () => {
+  test("dark colors are the charcoal foundations", () => {
     expect(designTokens.dark.color).toEqual({
-      background: "#112d4e",
-      foreground: "#f9f7f7",
-      card: "#173a62",
-      cardForeground: "#f9f7f7",
-      popover: "#173a62",
-      popoverForeground: "#f9f7f7",
-      primary: "#dbe2ef",
-      primaryForeground: "#112d4e",
-      secondary: "#24497a",
-      secondaryForeground: "#f9f7f7",
-      muted: "#1f4371",
-      mutedForeground: "#a9b8cc",
-      accent: "#143559",
-      accentForeground: "#f9f7f7",
+      background: "#121213",
+      foreground: "#fafafa",
+      card: "#1c1c1d",
+      cardForeground: "#fafafa",
+      popover: "#242425",
+      popoverForeground: "#fafafa",
+      primary: "#ededee",
+      primaryForeground: "#181819",
+      secondary: "#303031",
+      secondaryForeground: "#fafafa",
+      muted: "#262627",
+      mutedForeground: "#a8a8ab",
+      accent: "#212122",
+      accentForeground: "#fafafa",
       destructive: "#f97162",
-      destructiveForeground: "#112d4e",
-      border: "#24497a",
-      input: "#7487a8",
-      ring: "#a9b8cc",
-      overlay: "#0000008c",
-      tabGlass: "#1f4371eb",
-      tabPill: "#dbe2ef29",
-      tabInactive: "#bac6d6",
-      tonePlaying: "#1f4371",
+      destructiveForeground: "#181819",
+      border: "#303031",
+      input: "#808083",
+      ring: "#b6b6b9",
+      overlay: "#000000a3",
+      tabGlass: "#242425eb",
+      tabPill: "#ffffff1f",
+      tabInactive: "#b5b5b8",
+      tonePlaying: "#2c2c2d",
     });
   });
 
@@ -82,7 +82,7 @@ describe("designTokens", () => {
 
   test("dark tone syllable colors use the ch.06 table, with mid as the ink color", () => {
     expect(designTokens.dark.tone).toEqual({
-      mid: "#f9f7f7",
+      mid: "#fafafa",
       low: "#72e1fe",
       falling: "#f2aa55",
       high: "#7bce97",
@@ -161,8 +161,8 @@ describe("designTokensCss", () => {
     expect(root.get("--st-text-ui-lg-line-height")).toBe("30px");
     expect(root.get("--st-space-0_5")).toBe("2px");
     expect(root.get("--st-radius-base")).toBe("12px");
-    expect(dark.get("--st-color-background")).toBe("#112d4e");
-    expect(dark.get("--st-color-tab-pill")).toBe("#dbe2ef29");
+    expect(dark.get("--st-color-background")).toBe("#121213");
+    expect(dark.get("--st-color-tab-pill")).toBe("#ffffff1f");
     expect(dark.get("--st-tone-low")).toBe("#72e1fe");
     expect(dark.has("--st-space-4")).toBe(false);
     expect(dark.has("--st-font-interface")).toBe(false);
@@ -218,8 +218,8 @@ describe("designTokensCss", () => {
     expect(resolveIn(darkTheme, "--destructive")).toBe("#f97162");
     expect(resolveIn(root, "--tone-rising")).toBe("#9e478f");
     expect(resolveIn(darkTheme, "--tone-rising")).toBe("#e995e4");
-    expect(resolveIn(darkTheme, "--tone-mid")).toBe("#f9f7f7");
-    expect(resolveIn(darkTheme, "--tab-pill")).toBe("#dbe2ef29");
+    expect(resolveIn(darkTheme, "--tone-mid")).toBe("#fafafa");
+    expect(resolveIn(darkTheme, "--tab-pill")).toBe("#ffffff1f");
     expect(resolveIn(root, "--tone-playing")).toBe("#e2e8f2");
     expect(resolveIn(darkTheme, "--radius")).toBe("12px");
   });

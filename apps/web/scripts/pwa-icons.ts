@@ -22,7 +22,7 @@ export const pwaIcons = [
 ] as const satisfies readonly PwaIcon[];
 
 /**
- * Renders the loop mark (ADR-0004) as a PNG: the dark `low` tone stroke on a dark `background` tile, its ink
+ * Renders the loop mark (ADR-0004) as a PNG: the dark `low` tone stroke on a navy ink tile, its ink
  * box 78% of the canvas wide and centred, which keeps every mark pixel inside the 80% maskable safe circle.
  * Rounded tiles have a 12% corner radius and are RGBA; full-bleed tiles are opaque RGB. Coverage is computed
  * analytically per sub-row with arithmetic and square roots only, so the output is anti-aliased and
@@ -31,7 +31,7 @@ export const pwaIcons = [
 export function renderPwaIcon(icon: PwaIcon): Buffer {
   const { size } = icon;
   const rounded = icon.tile === "rounded";
-  const tile = hexToRgb(designTokens.dark.color.background);
+  const tile = hexToRgb(designTokens.light.color.foreground);
   const mark = hexToRgb(designTokens.dark.tone.low);
   const rows = capsuleRows(size);
   const channels = rounded ? 4 : 3;
