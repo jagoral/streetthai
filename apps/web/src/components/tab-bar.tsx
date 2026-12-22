@@ -1,99 +1,207 @@
 import { Link } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useSpring, useTransform, useVelocity } from "motion/react";
+import { useCallback, useEffect, useRef, useState, type ReactNode, type Ref } from "react";
+import { isRendered } from "../lib/is-rendered.ts";
+import { useOneShotEnd } from "../lib/one-shot.ts";
+import { prefersReducedMotion } from "../lib/reduced-motion.ts";
+import { useLiveStyle } from "../lib/use-live-style.ts";
+import { NavGlyph, navItems, useCurrentNavIndex } from "./nav-items.tsx";
 
 /**
- * The floating liquid-glass capsule that links the four root tabs; the current tab is filled
- * (pill, filled icon, semibold label) and every inactive tab stays an outline icon.
+ * The floating liquid-glass capsule that links the four root tabs. One lens marks the current tab
+ * (pill, filled icon, semibold label): on a tab change it lifts into clear glass that magnifies the
+ * tabs it passes over, springs to the new tab, settles back into the pill and plays that tab's icon.
  */
 export function TabBar() {
+  const current = useCurrentNavIndex();
+
   return (
     <nav
       aria-label="Main"
-      className="@container fixed right-(--tab-inset-right) bottom-(--tab-bottom) left-(--tab-inset-left) z-40 mx-auto flex min-h-(--tab-bar-h) max-w-105 gap-0.5 rounded-full bg-tab-glass p-1.5 shadow-[inset_0_1px_0_#ffffff,0_0_0_1px_#112d4e0f,0_8px_24px_#112d4e1a,0_1px_3px_#112d4e0f] backdrop-blur-[24px] backdrop-saturate-150 dark:shadow-[inset_0_1px_0_#f9f7f729,inset_0_0_0_1px_#dbe2ef14,0_12px_32px_#040e1b73,0_2px_6px_#040e1b4d]"
+      className="@container fixed right-(--tab-inset-right) bottom-(--tab-bottom) left-(--tab-inset-left) z-40 mx-auto flex min-h-(--tab-bar-h) max-w-105 rounded-full bg-tab-glass p-1.5 shadow-[inset_0_1px_0_#ffffff,0_0_0_1px_#112d4e0f,0_8px_24px_#112d4e1a,0_1px_3px_#112d4e0f] backdrop-blur-[24px] backdrop-saturate-150 lg:hidden dark:shadow-[inset_0_1px_0_#ffffff1a,inset_0_0_0_1px_#ffffff0f,0_12px_32px_#00000080,0_2px_6px_#00000059]"
     >
-      {tabs.map(({ label, to, icon }) => (
-        <Link
-          key={to}
-          to={to}
-          activeOptions={{ exact: to === "/" }}
-          className="flex min-h-12 min-w-0 flex-1 basis-0 flex-col items-center justify-center gap-0.5 rounded-full text-[0.75rem]/[1.1667] font-medium tracking-[0.01em] text-tab-inactive aria-[current=page]:bg-tab-pill aria-[current=page]:font-semibold aria-[current=page]:text-foreground"
-        >
-          {({ isActive }) => (
-            <>
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                className="size-6 shrink-0"
-                fill="none"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1.8}
-              >
-                {icon(isActive)}
-              </svg>
-              <span className="max-w-full truncate px-1 @max-[16.25rem]:sr-only">{label}</span>
-            </>
-          )}
-        </Link>
-      ))}
+      <div className="relative flex min-w-0 flex-1">
+        {navItems.map(({ label, to, outline }) => (
+          <Link
+            key={to}
+            to={to}
+            activeOptions={{ exact: to === "/" }}
+            className="flex min-h-12 min-w-0 flex-1 basis-0 rounded-full font-medium text-tab-inactive"
+          >
+            <TabFace label={label}>{outline}</TabFace>
+          </Link>
+        ))}
+        {current >= 0 && <TabLens current={current} />}
+      </div>
     </nav>
   );
 }
 
-const filled = { fill: "currentColor", strokeWidth: 1.5 } as const;
+interface TabLensProps {
+  current: number;
+}
 
-const tabs = [
-  {
-    label: "Home",
-    to: "/",
-    icon: (active: boolean): ReactNode => (
-      <path
-        {...(active ? filled : {})}
-        d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"
-      />
-    ),
-  },
-  {
-    label: "Phrases",
-    to: "/phrases",
-    icon: (active: boolean): ReactNode => (
-      <>
-        <rect {...(active ? filled : {})} x="4" y="7" width="16" height="13" rx="2" />
-        <path d="M7 4h10" />
-      </>
-    ),
-  },
-  {
-    label: "Food",
-    to: "/food",
-    icon: (active: boolean): ReactNode => (
-      <>
-        <path {...(active ? filled : {})} d="M3 11h18a9 9 0 0 1-18 0z" />
-        <path d="M9 3v4M13 2v5M17 4l-3 4" />
-      </>
-    ),
-  },
-  {
-    label: "Settings",
-    to: "/settings",
-    icon: (active: boolean): ReactNode =>
-      active ? (
-        <path
-          {...filled}
-          strokeWidth={1.2}
-          fillRule="evenodd"
-          clipRule="evenodd"
-          d={`${settingsGear}M15.8 12a3.8 3.8 0 1 0-7.6 0a3.8 3.8 0 1 0 7.6 0z`}
-        />
-      ) : (
-        <>
-          <path d={settingsGear} />
-          <circle cx="12" cy="12" r="3" />
-        </>
-      ),
-  },
-] as const;
+function TabLens({ current }: TabLensProps) {
+  const [start] = useState(current);
+  const [travel, setTravel] = useState<LensTravel>("resting");
+  const slider = useRef<HTMLSpanElement>(null);
+  const glass = useRef<HTMLSpanElement>(null);
+  const stretched = useRef<HTMLSpanElement>(null);
+  const pill = useRef<HTMLSpanElement>(null);
+  const row = useRef<HTMLSpanElement>(null);
+  const edgeRow = useRef<HTMLSpanElement>(null);
+  const centre = useRef<HTMLSpanElement>(null);
+  const edge = useRef<HTMLSpanElement>(null);
+  const rim = useRef<HTMLSpanElement>(null);
+  const position = useSpring(start, travelSpring);
+  const lift = useSpring(0, liftSpring);
+  const speed = useVelocity(position);
+  const stretch = useTransform(speed, (slots) => 0.12 * (1 - Math.exp(-Math.abs(slots) / 12)));
+  const refraction = useTransform(() => lift.get() * Math.min(Math.abs(speed.get()) / 4, 1));
 
-const settingsGear =
-  "M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z";
+  useOneShotEnd(
+    slider,
+    useCallback(() => setTravel((phase) => (phase === "landed" ? "resting" : phase)), []),
+  );
+  useLiveStyle(slider, position, slide);
+  useLiveStyle(row, position, counterSlide);
+  useLiveStyle(edgeRow, position, counterSlide);
+  useLiveStyle(edge, refraction, fadeIn);
+  useLiveStyle(centre, refraction, softenEdges);
+  useLiveStyle(glass, lift, magnify);
+  useLiveStyle(stretched, stretch, squash);
+  useLiveStyle(pill, lift, fadeOut);
+  useLiveStyle(rim, lift, fadeIn);
+
+  useEffect(() => {
+    if (position.get() === current || prefersReducedMotion() || !isRendered(slider.current)) {
+      position.jump(current);
+      lift.jump(0);
+      setTravel("resting");
+      return;
+    }
+    setTravel("lifted");
+    lift.set(1);
+    position.set(current);
+    const stopWatching = position.on("change", (slot) => {
+      if (Math.abs(slot - current) > landingZone) return;
+      stopWatching();
+      setTravel(isRendered(slider.current) ? "landed" : "resting");
+      lift.set(0);
+    });
+    return stopWatching;
+  }, [current, lift, position]);
+
+  return (
+    <span
+      ref={slider}
+      aria-hidden="true"
+      data-tab-lens={travel}
+      style={{ transform: `translateX(${start * 100}%)` }}
+      className="pointer-events-none absolute inset-y-0 left-0 w-1/4"
+    >
+      <span ref={glass} className="absolute inset-0">
+        <span ref={stretched} className="absolute inset-0">
+          <span className="absolute inset-0 overflow-hidden rounded-full bg-[rgb(from_var(--tab-glass)_r_g_b_/_1)]">
+            <span className="absolute inset-0 bg-linear-to-b from-card to-muted" />
+            <span ref={pill} data-tab-pill="" className="absolute inset-0 bg-tab-pill" />
+            <span ref={centre} className="absolute inset-0">
+              <LensRow
+                ref={row}
+                start={start}
+                playing={travel === "landed" ? current : undefined}
+              />
+            </span>
+            <span
+              ref={edge}
+              className="absolute inset-0 scale-110 opacity-0 [filter:drop-shadow(1.5px_0_#5fa8ff66)_drop-shadow(-1.5px_0_#ff9a5c66)] [mask-image:linear-gradient(to_right,#000_10%,transparent_16%,transparent_84%,#000_90%)]"
+            >
+              <LensRow ref={edgeRow} start={start} />
+            </span>
+          </span>
+          <span
+            ref={rim}
+            className="absolute inset-0 rounded-full opacity-0 shadow-[inset_0_1.5px_1px_#ffffff,inset_0_0_7px_1px_#112d4e1f,inset_0_-3px_5px_#112d4e1a,0_0_0_0.5px_#112d4e40,0_6px_16px_#112d4e2b] dark:shadow-[inset_0_1.5px_1px_#ffffff5c,inset_0_0_8px_1px_#ffffff1a,inset_0_-2px_4px_#ffffff1f,0_0_0_0.5px_#ffffff42,0_6px_16px_#00000099]"
+          />
+          <span className="absolute inset-0 hidden rounded-full border-2 border-[Highlight] forced-colors:block" />
+        </span>
+      </span>
+    </span>
+  );
+}
+
+interface LensRowProps {
+  ref: Ref<HTMLSpanElement>;
+  start: number;
+  playing?: number | undefined;
+}
+
+function LensRow({ ref, start, playing }: LensRowProps) {
+  return (
+    <span
+      ref={ref}
+      style={{ transform: `translateX(${start * -100}%)` }}
+      className="absolute inset-0 flex font-semibold text-foreground"
+    >
+      {navItems.map(({ label, to, filled }, index) => (
+        <span key={to} className="flex w-full shrink-0">
+          <TabFace label={label}>{filled(index === playing)}</TabFace>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+interface TabFaceProps {
+  label: string;
+  children: ReactNode;
+}
+
+function TabFace({ label, children }: TabFaceProps) {
+  return (
+    <span className="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 transition-[scale] duration-100 ease-settle in-active:scale-96 text-[0.75rem]/[1.1667] tracking-[0.01em]">
+      <NavGlyph className="size-6 shrink-0">{children}</NavGlyph>
+      <span className="max-w-full truncate px-1 @max-[16.25rem]:sr-only">{label}</span>
+    </span>
+  );
+}
+
+type LensTravel = "resting" | "lifted" | "landed";
+
+const lensLift = 0.18;
+
+const landingZone = 0.06;
+
+const travelSpring = { visualDuration: 0.24, bounce: 0.2 };
+
+const liftSpring = { visualDuration: 0.14, bounce: 0 };
+
+function slide(element: HTMLElement, slot: number): void {
+  element.style.transform = `translateX(${slot * 100}%)`;
+}
+
+function counterSlide(element: HTMLElement, slot: number): void {
+  element.style.transform = `translateX(${slot * -100}%)`;
+}
+
+function magnify(element: HTMLElement, lift: number): void {
+  element.style.transform = `scale(${1 + lift * lensLift})`;
+}
+
+function squash(element: HTMLElement, amount: number): void {
+  element.style.transform = `scale(${1 + amount}, ${1 - amount / 2})`;
+}
+
+function fadeIn(element: HTMLElement, amount: number): void {
+  element.style.opacity = `${amount}`;
+}
+
+function fadeOut(element: HTMLElement, amount: number): void {
+  element.style.opacity = `${1 - amount}`;
+}
+
+function softenEdges(element: HTMLElement, refraction: number): void {
+  const edgeAlpha = 1 - Math.min(Math.max(refraction, 0), 1);
+  const rim = `rgb(0 0 0 / ${edgeAlpha})`;
+  element.style.maskImage = `linear-gradient(to right, ${rim} 10%, #000 16%, #000 84%, ${rim} 90%)`;
+}

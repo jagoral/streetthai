@@ -24,7 +24,13 @@ afterEach(async () => {
   for (const routes of mounted.splice(0)) {
     routes.unmount();
   }
+  localStorage.removeItem("rail");
+  delete document.documentElement.dataset["rail"];
+  await page.viewport(414, 896);
   await cdp().send("Emulation.setSafeAreaInsetsOverride", { insets: {} });
+  await cdp().send("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+  });
 });
 
 test("the tab bar links Home, Phrases, Food and Settings and fills the current tab", async () => {
@@ -39,11 +45,11 @@ test("the tab bar links Home, Phrases, Food and Settings and fills the current t
 
   const food = nav.getByRole("link", { name: "Food" });
   await expect.element(food).toHaveAttribute("aria-current", "page");
-  await expectFilledTab(food.element());
+  await expectLensOver(food.element());
   for (const name of ["Home", "Phrases", "Settings"]) {
     const link = nav.getByRole("link", { name });
     await expect.element(link).not.toHaveAttribute("aria-current");
-    await expectUnfilledTab(link.element());
+    expectUnfilledTab(link.element());
   }
 });
 
@@ -62,8 +68,154 @@ test("tapping a tab navigates to its screen and moves the fill to that tab", asy
     .element(nav.getByRole("link", { name: "Phrases" }))
     .toHaveAttribute("aria-current", "page");
   await expect.element(nav.getByRole("link", { name: "Home" })).not.toHaveAttribute("aria-current");
-  await expectFilledTab(nav.getByRole("link", { name: "Phrases" }).element());
-  await expectUnfilledTab(nav.getByRole("link", { name: "Home" }).element());
+  await expectLensOver(nav.getByRole("link", { name: "Phrases" }).element());
+  expectUnfilledTab(nav.getByRole("link", { name: "Home" }).element());
+});
+
+test("the lens lifts while it travels, then settles and plays the icon it lands on", async () => {
+  await allowMotion();
+  mountShell("/");
+  const nav = page.getByRole("navigation", { name: "Main" });
+  await expect.element(nav).toBeVisible();
+  const lens = lensElement();
+  expect(lens.getAttribute("data-tab-lens")).toBe("resting");
+  expect(playingIcons(lens)).toEqual([]);
+  const phases: (string | null)[] = [];
+  const played: string[] = [];
+  const settled = new Promise<void>((resolve) => {
+    new MutationObserver(() => {
+      phases.push(lens.getAttribute("data-tab-lens"));
+      if (phases.at(-1) === "resting") resolve();
+    }).observe(lens, { attributeFilter: ["data-tab-lens"] });
+  });
+  lens.addEventListener("animationstart", (event) => {
+    if (event instanceof AnimationEvent) played.push(event.animationName);
+  });
+
+  await nav.getByRole("link", { name: "Settings" }).click();
+
+  await settled;
+  expect(phases).toEqual(["lifted", "landed", "resting"]);
+  expect(played).toEqual(["tab-gear"]);
+  await expectLensOver(nav.getByRole("link", { name: "Settings" }).element());
+
+  await page.viewport(1280, 800);
+  await expect.element(nav).toBeVisible();
+  expect(playingIcons(nav.element())).toEqual([]);
+});
+
+test("hiding a nav mid-animation never replays its icon when it shows again", async () => {
+  await allowMotion();
+  mountShell("/");
+  const nav = page.getByRole("navigation", { name: "Main" });
+  await expect.element(nav).toBeVisible();
+  const lens = lensElement();
+  const started = new Promise((resolve) => {
+    lens.addEventListener("animationstart", resolve, { once: true });
+  });
+  await nav.getByRole("link", { name: "Settings" }).click();
+  await started;
+
+  await page.viewport(1280, 800);
+  await expect.poll(() => lens.getAttribute("data-tab-lens")).toBe("resting");
+  await page.viewport(414, 896);
+
+  await expect.element(nav).toBeVisible();
+  expect(playingIcons(lens)).toEqual([]);
+});
+
+test("tapping away and back before the first frame keeps the lens on the current tab", async () => {
+  await allowMotion();
+  const { router } = mountShell("/");
+  const nav = page.getByRole("navigation", { name: "Main" });
+  await expect.element(nav).toBeVisible();
+
+  for (const name of ["Settings", "Home"]) {
+    const link = nav.getByRole("link", { name }).element();
+    if (link instanceof HTMLElement) link.click();
+  }
+
+  await expect.poll(() => router.state.location.pathname).toBe("/");
+  await expectLensOver(nav.getByRole("link", { name: "Home" }).element());
+  await expect.poll(() => lensElement().getAnimations({ subtree: true }).length).toBe(0);
+  await expectLensOver(nav.getByRole("link", { name: "Home" }).element());
+});
+
+test("rapid taps back and forth land the lens on the last tab", async () => {
+  await allowMotion();
+  mountShell("/");
+  const nav = page.getByRole("navigation", { name: "Main" });
+
+  for (const name of ["Settings", "Phrases", "Settings", "Phrases"]) {
+    await nav.getByRole("link", { name }).click();
+  }
+
+  await expect
+    .element(nav.getByRole("link", { name: "Phrases" }))
+    .toHaveAttribute("aria-current", "page");
+  await expectLensOver(nav.getByRole("link", { name: "Phrases" }).element());
+});
+
+test("reduced motion moves the lens without playing any icon", async () => {
+  mountShell("/");
+  const nav = page.getByRole("navigation", { name: "Main" });
+
+  await nav.getByRole("link", { name: "Food" }).click();
+
+  await expectLensOver(nav.getByRole("link", { name: "Food" }).element());
+  expect(lensElement().getAttribute("data-tab-lens")).toBe("resting");
+  expect(playingIcons(lensElement())).toEqual([]);
+});
+
+test("from 64rem the rail replaces the tab bar and fills the current tab", async () => {
+  await page.viewport(1280, 800);
+  await allowMotion();
+  mountShell("/");
+  const nav = page.getByRole("navigation", { name: "Main" });
+  await expect.element(nav).toBeVisible();
+  expect(nav.elements()).toHaveLength(1);
+
+  await nav.getByRole("link", { name: "Food" }).click();
+
+  const food = nav.getByRole("link", { name: "Food" });
+  await expect.element(food).toHaveAttribute("aria-current", "page");
+  await expect.poll(() => pillOpacity(food.element())).toBe("1");
+  await expect.poll(() => pillOpacity(nav.getByRole("link", { name: "Home" }).element())).toBe("0");
+  expect(nav.element().getBoundingClientRect().width).toBe(240);
+  const main = page.getByRole("main").element().getBoundingClientRect();
+  expect(main.width).toBe(640);
+  expect(main.left + main.width / 2).toBe(240 + (1280 - 240) / 2);
+});
+
+test("the rail collapses to icons, names them in tooltips and is remembered", async () => {
+  await page.viewport(1280, 800);
+  const first = mountShell("/");
+  const nav = page.getByRole("navigation", { name: "Main" });
+  await nav.getByRole("button", { name: "Sidebar" }).click();
+
+  const expand = nav.getByRole("button", { name: "Sidebar" });
+  await expect.element(expand).toHaveAttribute("aria-expanded", "false");
+  await expect.element(nav.getByRole("link", { name: "StreetThai" })).not.toBeInTheDocument();
+  const phrases = nav.getByRole("link", { name: "Phrases" });
+  expect(phrases.element().getBoundingClientRect().width).toBe(44);
+  await expect
+    .poll(() => {
+      const main = page.getByRole("main").element().getBoundingClientRect();
+      return main.left + main.width / 2;
+    })
+    .toBe(72 + (1280 - 72) / 2);
+  await phrases.hover();
+  await expect.element(page.getByText("Phrases").last()).toBeVisible();
+  await expect
+    .poll(() => document.querySelector("[data-slot=tooltip-content]")?.textContent)
+    .toBe("Phrases");
+
+  first.unmount();
+  mounted.splice(0);
+  mountShell("/");
+  await expect
+    .element(nav.getByRole("button", { name: "Sidebar" }))
+    .toHaveAttribute("aria-expanded", "false");
 });
 
 test("at 360px the tab bar floats inside the safe areas without overflow", async () => {
@@ -106,25 +258,60 @@ function mountShell(initialPath: string): MountedRoutes {
   return routes;
 }
 
-async function expectFilledTab(link: Element): Promise<void> {
-  const style = await settledStyle(link);
-  expect(style.backgroundColor).toBe(rgb(designTokens.light.color.tabPill));
-  expect(style.color).toBe(rgb(designTokens.light.color.foreground));
-  expect(style.fontWeight).toBe(designTokens.light.fontWeight.semibold);
-  expect(style.borderTopWidth).toBe("0px");
-  expect(style.outlineStyle).toBe("none");
+async function expectLensOver(link: Element): Promise<void> {
+  const lens = lensElement();
+  await expect.poll(() => lens.getAttribute("data-tab-lens")).not.toBe("lifted");
+  const { left, width } = link.getBoundingClientRect();
+  await expect.poll(() => Math.abs(lens.getBoundingClientRect().left - left)).toBeLessThan(0.5);
+  expect(lens.getBoundingClientRect().width).toBeCloseTo(width, 0);
+
+  const pill = lens.querySelector("[data-tab-pill]");
+  const label = [...lens.querySelectorAll("span")].find(
+    (span) => span.childElementCount === 0 && span.textContent === link.textContent,
+  );
+  if (!pill || !label) {
+    throw new Error(`The lens shows no pill or label for ${link.textContent}`);
+  }
+  expect(getComputedStyle(pill).backgroundColor).toBe(rgb(designTokens.light.color.tabPill));
+  await expect.poll(() => getComputedStyle(pill).opacity).toBe("1");
+  expect(getComputedStyle(label).color).toBe(rgb(designTokens.light.color.foreground));
+  expect(getComputedStyle(label).fontWeight).toBe(designTokens.light.fontWeight.semibold);
+  const labelBox = label.getBoundingClientRect();
+  expect(labelBox.left).toBeGreaterThanOrEqual(left);
+  expect(labelBox.right).toBeLessThanOrEqual(left + width);
 }
 
-async function expectUnfilledTab(link: Element): Promise<void> {
-  const style = await settledStyle(link);
+function expectUnfilledTab(link: Element): void {
+  const style = getComputedStyle(link);
   expect(style.backgroundColor).toBe("rgba(0, 0, 0, 0)");
   expect(style.color).toBe(rgb(designTokens.light.color.tabInactive));
   expect(style.fontWeight).toBe(designTokens.light.fontWeight.medium);
 }
 
-async function settledStyle(element: Element): Promise<CSSStyleDeclaration> {
-  await Promise.all(element.getAnimations().map((animation) => animation.finished));
-  return getComputedStyle(element);
+function pillOpacity(link: Element): string | undefined {
+  const pill = link.querySelector("[data-rail-pill]");
+  return pill === null ? undefined : getComputedStyle(pill).opacity;
+}
+
+async function allowMotion(): Promise<void> {
+  await cdp().send("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-reduced-motion", value: "no-preference" }],
+  });
+}
+
+function lensElement(): Element {
+  const lens = document.querySelector("[data-tab-lens]");
+  if (!lens) {
+    throw new Error("The tab bar shows no lens");
+  }
+  return lens;
+}
+
+function playingIcons(lens: Element): string[] {
+  return lens
+    .getAnimations({ subtree: true })
+    .filter((animation) => animation instanceof CSSAnimation)
+    .map((animation) => animation.animationName);
 }
 
 function rgb(hex: string): string {
