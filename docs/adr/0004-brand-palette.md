@@ -9,36 +9,37 @@ Navy, not a hue, is `primary`. The Phrase Card draws Play and active fills in in
 | Token | Light | Dark | Role | Contrast |
 | :--- | :--- | :--- | :--- | :--- |
 | `background` | `#f9f7f7` | `#121213` | Page | - |
-| `foreground` | `#112d4e` | `#fafafa` | Body text and the mid tone | 13.04 on page / 17.96, 16.32 on card |
+| `foreground` | `#112d4e` | `#fafafa` | Body text and the mid tone | 13.04 on page / 17.94, 16.31 on card |
 | `card`, `popover` | `#ffffff` | `#1c1c1d` (card), `#242425` (popover) | Raised surfaces | - |
-| `primary` | `#112d4e` | `#ededee` | Play and active fills, with `primaryForeground` (`#ffffff` / `#181819`) | 13.91 / 15.06 |
-| `secondary` | `#dbe2ef` | `#303031` | Quiet fills and meter tracks, with `foreground` text | 10.69 / 12.65 |
+| `primary` | `#112d4e` | `#ededee` | Play and active fills, with `primaryForeground` (`#ffffff` / `#181819`) | 13.91 / 15.17 |
+| `secondary` | `#dbe2ef` | `#303031` | Quiet fills and meter tracks, with `foreground` text | 10.69 / 12.63 |
 | `muted`, `accent` | `#edf1f7` | `#262627` (muted), `#212122` (accent) | Subtle fills | - |
-| `mutedForeground` | `#4a5d78` | `#a8a8ab` | Secondary text | 5.92 / 6.29 on `muted` |
-| `destructive` | `#ce1212` | `#f97162` | Errors, with `destructiveForeground` (`#ffffff` / `#181819`) | 5.65 / 6.40 |
+| `mutedForeground` | `#4a5d78` | `#a8a8ab` | Secondary text | 5.92 / 6.37 on `muted` |
+| `destructive` | `#ce1212` | `#f97162` | Errors, with `destructiveForeground` (`#ffffff` / `#181819`) | 5.65 / 6.39 |
 | `border` | `#dbe2ef` | `#303031` | Hairlines | - |
-| `input` | `#808da2` | `#808083` | Form field borders | 3.15, 3.36 / 4.68, 4.25 on page, card |
-| `ring` | `#3f72af` | `#b6b6b9` | Focus ring | 4.64 / 9.33 on page |
+| `input` | `#808da2` | `#808083` | Form field borders | 3.15, 3.36 / 4.75, 4.32 on page, card |
+| `ring` | `#3f72af` | `#b6b6b9` | Focus ring | 4.64 / 9.25 on page |
 | `overlay` | `#112d4e6b` | `#000000a3` | Sheet and dialog scrim | - |
 
 `designTokensCss` writes camelCase keys in kebab-case, so `color.mutedForeground` becomes `--st-color-muted-foreground`. It declares the light values on `:root` and overrides the ones that differ on `.dark`, and each semantic variable (`--muted-foreground`) points at its `--st-color-*` property in both themes.
 
 ## The tab bar glass and the playing highlight have their own tokens
 
-The floating tab bar ([chapter 07 §1B](../../internal-docs/product-vision/07-ux-wireframes-and-core-flows.md#b-clean-daily-home-screen-pack-mode-vs-capture-mode-strictly-3-daily-actions)) and the tone-playing highlight read four tokens, so their contrast is checked with the rest of the palette:
+The floating tab bar ([chapter 07 §1B](../../internal-docs/product-vision/07-ux-wireframes-and-core-flows.md#b-clean-daily-home-screen-pack-mode-vs-capture-mode-strictly-3-daily-actions)) and the tone-playing highlight read six tokens, so their contrast is checked with the rest of the palette:
 
 | Token | Light | Dark | Role |
 | :--- | :--- | :--- | :--- |
 | `tabGlass` | `#ffffffd6` (white at 84%) | `#242425eb` (`popover` at 92%) | Capsule glass, under `backdrop-filter` |
 | `tabPill` | `#dbe2ef` | `#ffffff1f` (white at 12%) | Active tab capsule |
 | `tabInactive` | `#4a5d78` | `#b5b5b8` | Inactive tab label and icon |
+| `tabLensCool`, `tabLensWarm` | `#5fa8ff66`, `#ff9a5c66` | same | Colour fringe at the edges of the moving tab lens; gone at rest |
 | `tonePlaying` | `#e2e8f2` | `#2c2c2d` | Highlight behind the syllable being spoken |
 
-The glass is opaque enough that labels keep AA over any content that scrolls under it: the inactive label reaches 6.66 (light) and 7.78 (dark) on the glass over the page, and the active `foreground` label reaches 10.69 and 10.33 on its capsule.
+The glass is opaque enough that labels keep AA over any content that scrolls under it: the inactive label reaches 6.66 (light) and 7.68 (dark) on the glass over the page, and the active `foreground` label reaches 10.69 and 10.24 on its capsule.
 
 ## The logo is the low-tone word อีก drawn in one line
 
-The logo writes อีก (`ìik`, "again") as one round-capped stroke: the leg of ก turns at the baseline into an open line pill around the word, broken at the bottom and at the top, where ี rises out of it. It is drawn in the `low` tone because `ìik` is spoken low, so the color still means spoken tone and the mark looks like the app's own tone syllables. It sits straight on the `background` token, `#384da9` on page white and `#72e1fe` on charcoal, never on a plate and never filled. At 32 px and below, the favicon keeps only ก and the right half of the pill, because ี closes up at that size. [`apps/web/scripts/pwa-icons.ts`](../../apps/web/scripts/pwa-icons.ts) holds the stroke master as SVG paths and renders every PWA icon as the dark `low` mark on a navy ink tile (the light `foreground`), 78% of the tile wide, which keeps the maskable icon inside its safe circle.
+The logo writes อีก (`ìik`, "again") as one round-capped stroke: the leg of ก turns at the baseline into an open line pill around the word, broken at the bottom and at the top, where ี rises out of it. It is drawn in the `low` tone because `ìik` is spoken low, so the color still means spoken tone and the mark looks like the app's own tone syllables. It sits straight on the `background` token, `#384da9` on page white and `#72e1fe` on charcoal, never on a plate and never filled. At 32 px and below, the favicon keeps only ก and the right half of the pill, because ี closes up at that size. [`apps/web/src/lib/loop-mark-strokes.ts`](../../apps/web/src/lib/loop-mark-strokes.ts) holds the stroke master as SVG paths, which the rail logo draws directly. [`apps/web/scripts/pwa-icons.ts`](../../apps/web/scripts/pwa-icons.ts) renders every PWA icon as the dark `low` mark on a navy ink tile (the light `foreground`), 78% of the tile wide, which keeps the maskable icon inside its safe circle.
 
 ## Tone colors mean spoken tone only, and mid is ink
 

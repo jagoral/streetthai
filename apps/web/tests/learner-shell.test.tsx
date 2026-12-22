@@ -141,6 +141,43 @@ test("tapping away and back before the first frame keeps the lens on the current
   await expectLensOver(nav.getByRole("link", { name: "Home" }).element());
 });
 
+test("pressing a tab shrinks that tab only", async () => {
+  mountShell("/");
+  const nav = page.getByRole("navigation", { name: "Main" });
+  const food = nav.getByRole("link", { name: "Food" });
+  await expect.element(food).toBeVisible();
+  const scales = () =>
+    nav
+      .getByRole("link")
+      .elements()
+      .map((link) => getComputedStyle(link.firstElementChild ?? link).scale);
+
+  const frame = window.frameElement?.getBoundingClientRect();
+  const zoom = (frame?.width ?? innerWidth) / innerWidth;
+  const box = food.element().getBoundingClientRect();
+  const point = {
+    x: (frame?.left ?? 0) + (box.left + box.width / 2) * zoom,
+    y: (frame?.top ?? 0) + (box.top + box.height / 2) * zoom,
+  };
+  await cdp().send("Input.dispatchMouseEvent", {
+    type: "mousePressed",
+    button: "left",
+    clickCount: 1,
+    ...point,
+  });
+  try {
+    await expect.poll(scales).toEqual(["none", "none", "0.96", "none"]);
+  } finally {
+    await cdp().send("Input.dispatchMouseEvent", {
+      type: "mouseReleased",
+      button: "left",
+      clickCount: 1,
+      x: 0,
+      y: 0,
+    });
+  }
+});
+
 test("rapid taps back and forth land the lens on the last tab", async () => {
   await allowMotion();
   mountShell("/");

@@ -59,11 +59,11 @@ Doubled letters always signal a long vowel (~2× duration):
 
 | Tone | Diacritic | Light text | Contrast on page / card / `tone-playing` | Dark text | Contrast on page / card / `tone-playing` | Contour sign | Example |
 | :--- | :---: | :--- | :--- | :--- | :--- | :---: | :--- |
-| **`mid`** | *(none)* | `#112D4E` (ink) | 13.04 / 13.91 / 11.30 | `#F9F7F7` (ink) | 13.04 / 10.82 / 9.37 | `━` flat | `maa` (มา), `ao` (เอา) |
-| **`low`** | `à` | `#384DA9` | 7.02 / 7.49 / 6.09 | `#72E1FE` | 9.22 / 7.65 / 6.63 | `╲_` down | `jàai` (จ่าย), `pèt` (เผ็ด) |
-| **`falling`** | `â` | `#643404` | 9.67 / 10.32 / 8.38 | `#F2AA55` | 7.06 / 5.86 / 5.08 | `╭╲` down | `mâi` (ไม่), `kâ` (ค่ะ) |
-| **`high`** | `á` | `#2A753F` | 5.30 / 5.65 / 4.59 | `#7BCE97` | 7.37 / 6.12 / 5.30 | `‾╱` up *(Bangkok `35/45`)* | `ná` (นะ), `kráp` (ครับ), `ká` (คะ) |
-| **`rising`** | `ǎ` | `#9E478F` | 5.24 / 5.60 / 4.55 | `#E995E4` | 6.55 / 5.44 / 4.71 | `╰╱` up | `mǔu` (หมู), `sǎam` (สาม) |
+| **`mid`** | *(none)* | `#112D4E` (ink) | 13.04 / 13.91 / 11.30 | `#FAFAFA` (ink) | 17.94 / 16.31 / 13.37 | `━` flat | `maa` (มา), `ao` (เอา) |
+| **`low`** | `à` | `#384DA9` | 7.02 / 7.49 / 6.09 | `#72E1FE` | 12.41 / 11.28 / 9.25 | `╲_` down | `jàai` (จ่าย), `pèt` (เผ็ด) |
+| **`falling`** | `â` | `#643404` | 9.67 / 10.32 / 8.38 | `#F2AA55` | 9.50 / 8.64 / 7.08 | `╭╲` down | `mâi` (ไม่), `kâ` (ค่ะ) |
+| **`high`** | `á` | `#2A753F` | 5.30 / 5.65 / 4.59 | `#7BCE97` | 9.91 / 9.02 / 7.39 | `‾╱` up *(Bangkok `35/45`)* | `ná` (นะ), `kráp` (ครับ), `ká` (คะ) |
+| **`rising`** | `ǎ` | `#9E478F` | 5.24 / 5.60 / 4.55 | `#E995E4` | 8.81 / 8.01 / 6.57 | `╰╱` up | `mǔu` (หมู), `sǎam` (สาม) |
 
 - **Contrast floor:** every tone colour reaches 4.5:1 on the page, card, `muted` and `tone-playing` surfaces in both themes; `packages/ui/tests/palette-contrast.test.ts` fails the build otherwise.
 - **Colour-blind separation (Machado 2009 full-severity simulation, OKLab ΔE x100):** every tone pair stays at least 11 apart in normal vision, 6.5 under protanopia and deuteranopia and 4 under tritanopia, and pairs whose contour signs point the same way (low/falling, high/rising) stay at least 10 apart under every vision type. The weakest pairs are dark tritan falling/rising (4.4) and dark deutan low/rising (6.9); both have opposite contour signs and different diacritics, so the other two cues separate them.

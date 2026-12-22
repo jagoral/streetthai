@@ -26,7 +26,7 @@ export function TabBar() {
             key={to}
             to={to}
             activeOptions={{ exact: to === "/" }}
-            className="flex min-h-12 min-w-0 flex-1 basis-0 rounded-full font-medium text-tab-inactive"
+            className="group/tab flex min-h-12 min-w-0 flex-1 basis-0 rounded-full font-medium text-tab-inactive"
           >
             <TabFace label={label}>{outline}</TabFace>
           </Link>
@@ -114,7 +114,7 @@ function TabLens({ current }: TabLensProps) {
             </span>
             <span
               ref={edge}
-              className="absolute inset-0 scale-110 opacity-0 [filter:drop-shadow(1.5px_0_#5fa8ff66)_drop-shadow(-1.5px_0_#ff9a5c66)] [mask-image:linear-gradient(to_right,#000_10%,transparent_16%,transparent_84%,#000_90%)]"
+              className="absolute inset-0 scale-110 opacity-0 [filter:drop-shadow(1.5px_0_var(--tab-lens-cool))_drop-shadow(-1.5px_0_var(--tab-lens-warm))] [mask-image:linear-gradient(to_right,#000_10%,transparent_16%,transparent_84%,#000_90%)]"
             >
               <LensRow ref={edgeRow} start={start} />
             </span>
@@ -159,7 +159,7 @@ interface TabFaceProps {
 
 function TabFace({ label, children }: TabFaceProps) {
   return (
-    <span className="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 transition-[scale] duration-100 ease-settle in-active:scale-96 text-[0.75rem]/[1.1667] tracking-[0.01em]">
+    <span className="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 transition-[scale] duration-100 ease-settle group-active/tab:scale-96 text-[0.75rem]/[1.1667] tracking-[0.01em]">
       <NavGlyph className="size-6 shrink-0">{children}</NavGlyph>
       <span className="max-w-full truncate px-1 @max-[16.25rem]:sr-only">{label}</span>
     </span>

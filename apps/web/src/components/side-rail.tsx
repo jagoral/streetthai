@@ -60,7 +60,7 @@ export function SideRail() {
           <Link
             to="/"
             aria-label="StreetThai"
-            className="flex min-h-11 items-center gap-1.5 rounded-xl px-1 text-ui-md font-semibold text-foreground transition-[opacity,visibility] duration-150 ease-settle rail-collapsed:invisible rail-collapsed:opacity-0"
+            className="flex min-h-11 items-center gap-1.5 rounded-xl px-1 text-ui-md font-medium text-foreground transition-[opacity,visibility] duration-150 ease-settle rail-collapsed:invisible rail-collapsed:opacity-0"
           >
             <LoopMark className="h-[1.859rem] w-[2.168rem]" />
             StreetThai
@@ -112,23 +112,23 @@ function RailItem({ item: { label, to, outline, filled }, active, collapsed }: R
   }, [active]);
 
   function followPointer(event: PointerEvent<HTMLAnchorElement>) {
-    const box = event.currentTarget.getBoundingClientRect();
-    lightX.set(event.clientX - box.left);
-    lightY.set(event.clientY - box.top);
+    const { x, y } = pointWithin(event);
+    lightX.set(x);
+    lightY.set(y);
   }
 
   function placeLight(event: PointerEvent<HTMLAnchorElement>) {
-    const box = event.currentTarget.getBoundingClientRect();
-    lightX.jump(event.clientX - box.left);
-    lightY.jump(event.clientY - box.top);
+    const { x, y } = pointWithin(event);
+    lightX.jump(x);
+    lightY.jump(y);
   }
 
   function bloomFrom(event: MouseEvent<HTMLAnchorElement>) {
     if (bloom.current === null) return;
-    const box = event.currentTarget.getBoundingClientRect();
     const fromKeyboard = event.detail === 0;
-    moveAcross(bloom.current, fromKeyboard ? iconCentre : event.clientX - box.left);
-    moveDown(bloom.current, fromKeyboard ? iconCentre : event.clientY - box.top);
+    const { x, y } = fromKeyboard ? { x: iconCentre, y: iconCentre } : pointWithin(event);
+    moveAcross(bloom.current, x);
+    moveDown(bloom.current, y);
   }
 
   return (
@@ -189,6 +189,16 @@ function RailItem({ item: { label, to, outline, filled }, active, collapsed }: R
 const iconCentre = 22;
 
 const lightSpring = { visualDuration: 0.12, bounce: 0 };
+
+interface RowPoint {
+  x: number;
+  y: number;
+}
+
+function pointWithin(event: MouseEvent<HTMLAnchorElement>): RowPoint {
+  const box = event.currentTarget.getBoundingClientRect();
+  return { x: event.clientX - box.left, y: event.clientY - box.top };
+}
 
 function moveAcross(element: HTMLElement, x: number): void {
   element.style.left = `${x}px`;

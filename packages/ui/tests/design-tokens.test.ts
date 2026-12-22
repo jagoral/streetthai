@@ -31,6 +31,8 @@ describe("designTokens", () => {
       tabGlass: "#ffffffd6",
       tabPill: "#dbe2ef",
       tabInactive: "#4a5d78",
+      tabLensCool: "#5fa8ff66",
+      tabLensWarm: "#ff9a5c66",
       tonePlaying: "#e2e8f2",
     });
   });
@@ -60,6 +62,8 @@ describe("designTokens", () => {
       tabGlass: "#242425eb",
       tabPill: "#ffffff1f",
       tabInactive: "#b5b5b8",
+      tabLensCool: "#5fa8ff66",
+      tabLensWarm: "#ff9a5c66",
       tonePlaying: "#2c2c2d",
     });
   });
@@ -193,6 +197,8 @@ describe("designTokensCss", () => {
       "--tab-glass": "var(--st-color-tab-glass)",
       "--tab-pill": "var(--st-color-tab-pill)",
       "--tab-inactive": "var(--st-color-tab-inactive)",
+      "--tab-lens-cool": "var(--st-color-tab-lens-cool)",
+      "--tab-lens-warm": "var(--st-color-tab-lens-warm)",
       "--tone-playing": "var(--st-color-tone-playing)",
       "--radius": "var(--st-radius-base)",
       ...Object.fromEntries(tones.map((tone) => [`--tone-${tone}`, `var(--st-tone-${tone})`])),
