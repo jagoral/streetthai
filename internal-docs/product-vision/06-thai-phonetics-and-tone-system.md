@@ -49,24 +49,34 @@ Doubled letters always signal a long vowel (~2× duration):
 
 ---
 
-## 2. Tone Syllables: Colour, Diacritic and Contour Sign (WCAG 2.x Verified)
+## 2. Tone Syllables: Colour, Diacritic and Tone Stroke (WCAG 2.x Verified)
 
-- **Every syllable carries three cues `[MVP v1.0]`:** **(1) Sound Spelling diacritics**, **(2) the tone colour** of the syllable text and **(3) a contour sign** centred under the syllable, rendered **per syllable** inside multi-syllable words (`sà-gɛɛn`, `ngən-sòt`). Tone is **never encoded by colour alone** (WCAG 1.4.1): the diacritic and the contour sign carry it for colour-blind learners, and the contour sign stays as the hint when Sound Spelling is hidden (`Say it first`, Stage 3 `Peek`).
-- **Boxless rendering:** the syllable is Noto Sans at weight 600 (`text-sound-*`) in its tone colour (`text-tone-<tone>`), with no surface, border or box. The contour sign (24 x 10 at `text-sound-lg`, 2.5px stroke, round caps) sits 8px below the syllable in the same colour and is `aria-hidden`; the tone name is `sr-only` text inside the syllable span. Within a word, syllables join with a hyphen in `muted-foreground`; words are separated by a 20px gap, and the row wraps between syllables but never splits one.
+- **Every syllable carries three cues `[MVP v1.0]`:** **(1) Sound Spelling diacritics**, **(2) the tone colour** of the syllable text and **(3) a tone stroke** under the syllable, rendered **per syllable** inside multi-syllable words (`sà-gɛɛn`, `ngən-sòt`). Tone is **never encoded by colour alone** (WCAG 1.4.1): the diacritic and the tone stroke carry it for colour-blind learners, and the stroke stays as the hint when Sound Spelling is hidden (`Say it first`, Stage 3 `Peek`).
+- **Boxless rendering:** the syllable is Noto Sans at weight 600 in its tone colour (`text-tone-<tone>`), with no surface, border or box. The stroke is a thick line with round caps in the same colour, as wide as its syllable. It is `aria-hidden`; the tone name is `sr-only` text inside the syllable span.
+- **The stroke shows how the voice moves, at its true height:** each tone has one curve in [`packages/ui/lib/tone-strokes.ts`](../../packages/ui/lib/tone-strokes.ts), and the syllable stands above its stroke, so high tones sit higher on the screen than low ones. Strokes inside a phrase never touch or join.
+- **Phrase sizes:** syllable and stroke scale together. A phrase steps down to the next size when a word is wider than the row, and from Phrase to Long phrase when it needs more than two rows.
+
+  | Size | Syllable | Lowest to highest tone | Stroke | Used for |
+  | :--- | :--- | :--- | :--- | :--- |
+  | `phrase` | 48px | 88px | 14px | The Phrase Card |
+  | `long` | 30px | 46px | 10px | Long phrases, the dish page |
+  | `list` | 23px | 27px | 8px | Price answers, words too wide for `long` |
+
+- **Rows break between words:** syllables of one word join with a hyphen in `foreground`. A row breaks after a hyphen only when the word is wider than a row at every size, which happens at 150% and 200% text. A syllable is never split.
 - **Mid is ink:** the mid tone uses the body `foreground` colour, mirroring the romanisation, where mid has no diacritic. Only the four marked tones get a hue.
-- **Playing highlight:** while audio plays, the syllable being spoken sits on a `tone-playing` fill (`#E2E8F2` light, `#2C2C2D` dark; radius full, padding `2px 6px`, covering accents and descenders, contour sign outside). It follows `audio.currentTime` on `requestAnimationFrame`, holds the last syllable that started through silences, fades in over 60ms and out over 120ms, and never moves, scales or recolours the text, so the row never reflows.
-- **Single-Source-of-Truth Enum:** every syllable renders from one strict enum (`tone: "mid" | "low" | "falling" | "high" | "rising"`), unit-tested so diacritic, colour and contour sign cannot diverge. Colours live in `designTokens.<theme>.tone` in [`packages/ui/lib/design-tokens.ts`](../../packages/ui/lib/design-tokens.ts) ([ADR-0004](../../docs/adr/0004-brand-palette.md)).
+- **Playing highlight:** while audio plays, the syllable being spoken sits on a `tone-playing` fill (`#E2E8F2` light, `#2C2C2D` dark; radius full, padding `2px 6px`, covering accents and descenders, tone stroke outside). It follows `audio.currentTime` on `requestAnimationFrame`, holds the last syllable that started through silences, fades in over 60ms and out over 120ms, and never moves, scales or recolours the text, so the row never reflows.
+- **Single-Source-of-Truth Enum:** every syllable renders from one strict enum (`tone: "mid" | "low" | "falling" | "high" | "rising"`), unit-tested so diacritic, colour and tone stroke cannot diverge. Colours live in `designTokens.<theme>.tone` in [`packages/ui/lib/design-tokens.ts`](../../packages/ui/lib/design-tokens.ts) ([ADR-0004](../../docs/adr/0004-brand-palette.md)).
 
-| Tone | Diacritic | Light text | Contrast on page / card / `tone-playing` | Dark text | Contrast on page / card / `tone-playing` | Contour sign | Example |
-| :--- | :---: | :--- | :--- | :--- | :--- | :---: | :--- |
-| **`mid`** | *(none)* | `#112D4E` (ink) | 13.04 / 13.91 / 11.30 | `#FAFAFA` (ink) | 17.94 / 16.31 / 13.37 | `━` flat | `maa` (มา), `ao` (เอา) |
-| **`low`** | `à` | `#384DA9` | 7.02 / 7.49 / 6.09 | `#72E1FE` | 12.41 / 11.28 / 9.25 | `╲_` down | `jàai` (จ่าย), `pèt` (เผ็ด) |
-| **`falling`** | `â` | `#643404` | 9.67 / 10.32 / 8.38 | `#F2AA55` | 9.50 / 8.64 / 7.08 | `╭╲` down | `mâi` (ไม่), `kâ` (ค่ะ) |
-| **`high`** | `á` | `#2A753F` | 5.30 / 5.65 / 4.59 | `#7BCE97` | 9.91 / 9.02 / 7.39 | `‾╱` up *(Bangkok `35/45`)* | `ná` (นะ), `kráp` (ครับ), `ká` (คะ) |
-| **`rising`** | `ǎ` | `#9E478F` | 5.24 / 5.60 / 4.55 | `#E995E4` | 8.81 / 8.01 / 6.57 | `╰╱` up | `mǔu` (หมู), `sǎam` (สาม) |
+| Tone | Diacritic | Light text | Contrast on page / card / `tone-playing` | Dark text | Contrast on page / card / `tone-playing` | Tone stroke | Example |
+| :--- | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
+| **`mid`** | *(none)* | `#112D4E` (ink) | 13.04 / 13.91 / 11.30 | `#F1F1F3` (ink) | 17.95 / 15.08 / 12.37 | flat, in the middle | `maa` (มา), `ao` (เอา) |
+| **`low`** | `à` | `#384DA9` | 7.02 / 7.49 / 6.09 | `#87A9FF` | 8.82 / 7.41 / 6.08 | starts low, sinks | `jàai` (จ่าย), `pèt` (เผ็ด) |
+| **`falling`** | `â` | `#643404` | 9.67 / 10.32 / 8.38 | `#FBB53F` | 11.36 / 9.55 / 7.83 | starts high, drops | `mâi` (ไม่), `kâ` (ค่ะ) |
+| **`high`** | `á` | `#2A753F` | 5.30 / 5.65 / 4.59 | `#7AE399` | 12.80 / 10.76 / 8.82 | high, lifts at the end *(Bangkok `35/45`)* | `ná` (นะ), `kráp` (ครับ), `ká` (คะ) |
+| **`rising`** | `ǎ` | `#9E478F` | 5.24 / 5.60 / 4.55 | `#DA85C9` | 7.89 / 6.63 / 5.43 | dips, then rises | `mǔu` (หมู), `sǎam` (สาม) |
 
 - **Contrast floor:** every tone colour reaches 4.5:1 on the page, card, `muted` and `tone-playing` surfaces in both themes; `packages/ui/tests/palette-contrast.test.ts` fails the build otherwise.
-- **Colour-blind separation (Machado 2009 full-severity simulation, OKLab ΔE x100):** every tone pair stays at least 11 apart in normal vision, 6.5 under protanopia and deuteranopia and 4 under tritanopia, and pairs whose contour signs point the same way (low/falling, high/rising) stay at least 10 apart under every vision type. The weakest pairs are dark tritan falling/rising (4.4) and dark deutan low/rising (6.9); both have opposite contour signs and different diacritics, so the other two cues separate them.
+- **Colour-blind separation (Machado 2009 full-severity simulation, OKLab ΔE x100):** every tone pair stays at least 11 apart in normal vision, 6.5 under protanopia and deuteranopia and 4 under tritanopia, and pairs whose tone strokes point the same way (low/falling, high/rising) stay at least 10 apart under every vision type. The weakest pairs are light tritan low/high (6.1) and light protan low/rising (6.8); both have strokes that move in opposite directions and different diacritics, so the other two cues separate them.
 - **Tones never read as interface or error colours:** each marked tone stays at least 16 from ink, at least 10 from the navy `primary`, ice and the focus ring, and at least 12 from the error red in normal vision (7 under each colour-blind simulation).
 
 > **Never mix tone colour and consonant class colour:** a tone colour always means **Spoken Syllable Tone**. In v1.5 Reading Path, Consonant Class uses neutral geometric badges (`▲ High`, `■ Mid`, `▼ Low`).
