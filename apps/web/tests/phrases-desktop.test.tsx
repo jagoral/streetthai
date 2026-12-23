@@ -9,7 +9,7 @@ import type { ListAccess } from "../src/features/phrases/phrase-list.tsx";
 import { phraseListItems } from "../src/features/phrases/phrase-rows.ts";
 import { PhraseVoicesProvider, usePhraseVoices } from "../src/features/phrases/phrase-voices.tsx";
 import { PhrasesDesktop } from "../src/features/phrases/phrases-desktop.tsx";
-import { createStageMemory } from "../src/stage/stage-memory.ts";
+import { createStageMemory, type StageMemory } from "../src/stage/stage-memory.ts";
 import { mountPaths, phraseCard, phrases, useRidePage } from "./ball-ride-harness.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
@@ -87,6 +87,51 @@ test("1 puts what they may say in the large place and plays it, and 1 again trad
   await userEvent.keyboard("1");
   await expect.element(heading(howMuch.meaning)).toBeVisible();
   expect(audio.started.at(-1)).toBe(howMuch.lines.male.clip?.url);
+});
+
+test("the first click and Down from the bare address keep the focus on the open row", async () => {
+  mount(undefined);
+  await row("I'll pay in cash").click();
+  await expect.element(row("I'll pay in cash, open")).toHaveFocus();
+  await userEvent.keyboard("{ArrowDown}");
+  await expect.element(row("Please pull over right here, open")).toHaveFocus();
+});
+
+test("the voice picked for a reply stays for the next phrase", async () => {
+  mount(undefined);
+  await userEvent.keyboard("1");
+  await page.getByRole("button", { name: "Female" }).click();
+  await row("How much is this?").click();
+  await userEvent.keyboard("1");
+  await expect.element(page.getByRole("button", { name: "Female", pressed: true })).toBeVisible();
+});
+
+test("a click with Cmd is left to the browser and plays nothing here", async () => {
+  const { audio } = mount("how-much");
+  const stop = (event: MouseEvent) => {
+    prevented.push(event.defaultPrevented);
+    event.preventDefault();
+  };
+  const prevented: boolean[] = [];
+  window.addEventListener("click", stop);
+  await row("How much is this?, open").click({ modifiers: ["Meta"] });
+  await row("I'll pay in cash").click({ modifiers: ["Meta"] });
+  window.removeEventListener("click", stop);
+  await userEvent.keyboard("{ArrowDown}");
+  await expect.element(row("I'll take it to go, please, open")).toBeVisible();
+  expect(prevented).toEqual([false, false]);
+  expect(audio.started).toEqual([]);
+});
+
+test("Back returns from the offer that Down opened to the phrase before it", async () => {
+  const last = items.findLast(({ access }) => access === "free");
+  if (last === undefined) throw new Error("no free phrase");
+  const { router } = mount(last.id);
+  await expect.element(heading(phraseCard(last.id).meaning)).toBeVisible();
+  await userEvent.keyboard("{ArrowDown}");
+  await expect.element(page.getByText("the offer")).toBeVisible();
+  router.history.back();
+  await expect.element(heading(phraseCard(last.id).meaning)).toBeVisible();
 });
 
 test("keys do nothing with Cmd held or while Show to Local is open", async () => {
@@ -184,7 +229,7 @@ interface MountedPhrases extends MountedRoutes {
 }
 
 function mount(
-  id: string,
+  id: string | undefined,
   access: ListAccess | undefined = arguments.length > 1 ? undefined : free,
 ): MountedPhrases {
   const audio = new FakeAudioPlayer();
@@ -193,7 +238,7 @@ function mount(
   const memory = createStageMemory();
 
   function Screen() {
-    const { id: open } = useParams({ strict: false });
+    const { id: open = items[0]?.id } = useParams({ strict: false });
     return (
       <PhrasesDesktop
         items={items}
@@ -209,13 +254,21 @@ function mount(
   }
 
   const routes = mountPaths({
-    initialPath: `/phrases/${id}`,
+    initialPath: id === undefined ? "/phrases" : `/phrases/${id}`,
     routes: [
       { path: "/plans", component: () => <p>the offer</p> },
       {
         path: "/phrases/$id",
         component: () => (
-          <WithVoices>
+          <WithVoices memory={memory}>
+            <Screen />
+          </WithVoices>
+        ),
+      },
+      {
+        path: "/phrases",
+        component: () => (
+          <WithVoices memory={memory}>
             <Screen />
           </WithVoices>
         ),
@@ -225,9 +278,17 @@ function mount(
   return { ...routes, audio };
 }
 
-function WithVoices({ children }: PropsWithChildren) {
+interface WithVoicesProps extends PropsWithChildren {
+  memory: StageMemory;
+}
+
+function WithVoices({ memory, children }: WithVoicesProps) {
   const [voice, choose] = useState<Voice>("male");
-  return <PhraseVoicesProvider learner={{ voice, choose }}>{children}</PhraseVoicesProvider>;
+  return (
+    <PhraseVoicesProvider learner={{ voice, choose }} memory={memory}>
+      {children}
+    </PhraseVoicesProvider>
+  );
 }
 
 function row(name: string) {

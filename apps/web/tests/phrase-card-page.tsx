@@ -5,6 +5,7 @@ import {
   type PhraseCardScreenProps,
 } from "../src/features/phrases/phrase-card-screen.tsx";
 import { PhraseVoicesProvider, usePhraseVoices } from "../src/features/phrases/phrase-voices.tsx";
+import { createStageMemory } from "../src/stage/stage-memory.ts";
 
 export type PhraseCardPageProps = Omit<PhraseCardScreenProps, "voices"> &
   Partial<LearnerVoiceProps>;
@@ -21,11 +22,12 @@ export function PhraseCardPage({
   ...card
 }: PhraseCardPageProps) {
   const [voice, setVoice] = useState(learnerVoice);
+  const [memory] = useState(createStageMemory);
   const learner = onLearnerVoiceChange
     ? { voice: learnerVoice, choose: onLearnerVoiceChange }
     : { voice, choose: setVoice };
   return (
-    <PhraseVoicesProvider learner={learner}>
+    <PhraseVoicesProvider learner={learner} memory={memory}>
       <CardWithVoices {...card} />
     </PhraseVoicesProvider>
   );

@@ -16,12 +16,12 @@ export const Route = createFileRoute("/_tabs/phrases")({
 });
 
 function PhrasesPage() {
-  const { db } = Route.useRouteContext();
+  const { db, stage } = Route.useRouteContext();
   return (
     <ByWidth
       phone={<PhrasesOnPhone />}
       desktop={
-        <PhraseVoicesProvider learner={useLearnerVoiceChoice(db)}>
+        <PhraseVoicesProvider learner={useLearnerVoiceChoice(db)} memory={stage}>
           <PhrasesOnDesktop />
         </PhraseVoicesProvider>
       }

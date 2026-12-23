@@ -37,7 +37,7 @@ export interface ListPaneProps {
   foot?: ReactNode;
   /** Whether rows go on under the bottom edge and fade out there. */
   fades?: boolean;
-  /** The id of the open row. It scrolls into view, and keeps the focus when a row had it. */
+  /** The id of the open row. It scrolls into view and takes the focus from a row, the rail or nowhere. */
   openId: string | undefined;
   memory: StageMemory;
   scroller?: RefObject<HTMLDivElement | null>;
@@ -75,10 +75,8 @@ export function ListPane({
     const row = list.current?.querySelector<HTMLElement>("[data-open]");
     if (row === undefined || row === null) return;
     row.scrollIntoView({ block: "nearest" });
-    const { activeElement } = document;
-    const isArriving = activeElement === document.body && memory.scrolled.has(title);
-    if (isArriving || list.current?.contains(activeElement)) row.focus({ preventScroll: true });
-  }, [list, memory, openId, title]);
+    if (takesFocus(document.activeElement, list.current)) row.focus({ preventScroll: true });
+  }, [list, openId]);
 
   return (
     <div className="relative flex w-70 shrink-0 flex-col pl-5 snug:w-80.5 roomy:w-84 grand:w-96">
@@ -189,4 +187,10 @@ export function useRowSteps<Row>(
     },
     [open, openIndex, rows],
   );
+}
+
+/** A page that has just loaded keeps its focus where it is, so no focus ring shows on arrival. */
+function takesFocus(active: Element | null, list: HTMLElement | null): boolean {
+  if (active === null || active === document.body) return navigator.userActivation.hasBeenActive;
+  return list?.contains(active) === true || active.closest("nav") !== null;
 }

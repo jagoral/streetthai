@@ -27,9 +27,9 @@ export const Route = createFileRoute("/phrases/$id")({
 });
 
 function PhrasePages() {
-  const { db } = Route.useRouteContext();
+  const { db, stage } = Route.useRouteContext();
   return (
-    <PhraseVoicesProvider learner={useLearnerVoiceChoice(db)}>
+    <PhraseVoicesProvider learner={useLearnerVoiceChoice(db)} memory={stage}>
       <ByWidth phone={<PhraseOnPhone />} desktop={<PhraseOnDesktop />} />
     </PhraseVoicesProvider>
   );

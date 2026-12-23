@@ -48,7 +48,7 @@ export function PhrasesPane({
   const step = useRowSteps(
     items,
     items.findIndex(({ id }) => id === openId),
-    (item) => void navigate({ ...linkTo(item, isLocked(item)), replace: true }),
+    (item) => void navigate({ ...linkTo(item, isLocked(item)), replace: !isLocked(item) }),
   );
   useStageKeys(waiting ? {} : { ArrowDown: () => step(1), ArrowUp: () => step(-1) });
 
@@ -64,6 +64,7 @@ export function PhrasesPane({
         locked={locked}
         playing={open && playing}
         onOpen={(event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
           if (waiting || (open && onReplay !== undefined)) {
             event.preventDefault();
             if (!waiting) onReplay?.();

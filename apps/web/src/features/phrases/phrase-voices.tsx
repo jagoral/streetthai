@@ -1,6 +1,7 @@
 import type { Voice } from "@streetthai/content";
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import type { LearnerVoiceChoice } from "../learner/use-learner-voice.ts";
+import type { StageMemory } from "../../stage/stage-memory.ts";
 
 /** The two voices of one Phrase Card, shared by the card and its exchange. */
 export interface PhraseVoices {
@@ -18,23 +19,29 @@ export const DEFAULT_REPLY_VOICE: Voice = "male";
 export interface PhraseVoicesProviderProps {
   /** The learner's saved voice, and how a choice on any screen saves it for the whole app. */
   learner: LearnerVoiceChoice;
+  /** Where the voice of the Reply Variants stays while the learner moves between pages. */
+  memory: StageMemory;
   children: ReactNode;
 }
 
 /** Owns the voice of the Reply Variants, and keeps it from phrase to phrase. */
 export function PhraseVoicesProvider({
   learner: { voice, choose },
+  memory,
   children,
 }: PhraseVoicesProviderProps) {
-  const [replyVoice, setReplyVoice] = useState(DEFAULT_REPLY_VOICE);
+  const [replyVoice, setReplyVoice] = useState(memory.replyVoice ?? DEFAULT_REPLY_VOICE);
   const voices = useMemo(
     () => ({
       voice,
       onVoiceChange: choose,
       replyVoice,
-      onReplyVoiceChange: setReplyVoice,
+      onReplyVoiceChange: (next: Voice) => {
+        memory.replyVoice = next;
+        setReplyVoice(next);
+      },
     }),
-    [voice, choose, replyVoice],
+    [voice, choose, replyVoice, memory],
   );
   return <VoicesContext value={voices}>{children}</VoicesContext>;
 }

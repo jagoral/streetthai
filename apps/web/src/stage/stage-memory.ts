@@ -1,3 +1,5 @@
+import type { Voice } from "@streetthai/content";
+
 /** What a desktop screen leaves for the next one. In memory only, so a reload starts clean. */
 export interface StageMemory {
   /** Asks the stage that opens `id` to play at once, as after a click on its row. */
@@ -6,6 +8,8 @@ export interface StageMemory {
   takePlay(id: string): boolean;
   /** How far each list was scrolled, by its name. */
   readonly scrolled: Map<string, number>;
+  /** The voice picked for what they may say. */
+  replyVoice: Voice | undefined;
 }
 
 export function createStageMemory(): StageMemory {
@@ -20,5 +24,6 @@ export function createStageMemory(): StageMemory {
       return plays;
     },
     scrolled: new Map(),
+    replyVoice: undefined,
   };
 }
