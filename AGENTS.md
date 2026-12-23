@@ -31,7 +31,7 @@ Load `formal-verify` whenever creating or modifying code behind any row below:
 | Allergy & dietary Thai text is exact and intact | Mistranslated or truncated **Allergy Cards** can cause physical harm | Exhaustive catalog + serialization invariant test | `bun run verify:allergy` `[backlog: script verify:allergy]` |
 | Offline writes persist and replicate deterministically | Silent data loss or corruption at zero-signal street stalls | TLA+ model (RxDB/Dexie outbox, checkpointed pull/push replication & reconnect); browser IndexedDB sync tests run in the Vitest `browser` project | `bun run verify:sync` `[backlog: script verify:sync]` |
 | 90-Day Thailand Pass never auto-renews or miscomputes expiry | Double-charging or wrong offline access cutoff | TLA+ state-machine check (purchase, activation, extension stacking, expiry, Offline Allowance) | `bun run verify:entitlements` |
-| Thai tones, Sound Spelling, Step-0 normalization, numeral verbalizer, and polite particles (`kráp`/`kâ`/`ká`) stay exact | Silent pedagogical or price-reading regressions | `fast-check` property tests + golden corpus against real G2P entry points | `bun run verify:g2p` (Step-0 joins it with `packages/nlp`) |
+| Thai tones, Sound Spelling, Step-0 normalization, numeral verbalizer, and polite particles (`kráp`/`kâ`/`ká`) stay exact | Silent pedagogical or price-reading regressions | `fast-check` property tests + golden corpus against real G2P entry points | `bun run verify:g2p` (Step-0 normalization joins it with `[backlog: packages/nlp/index.ts]`) |
 
 ## Thai content provenance
 

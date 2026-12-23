@@ -50,13 +50,13 @@ Every mismatch in the 50-phrase benchmark fell into one of four mechanical categ
 
 | Area | Bounds |
 | :--- | :--- |
-| Tones and Sound Spelling | Exhaustive: all 50 corpus entries, and 5,412 syllables (33 onsets by 164 rhymes from [chapter 06](../../internal-docs/product-vision/06-thai-phonetics-and-tone-system.md)) under every mark and every tone |
-| Number readings | Exhaustive: full and short readings of 1 to 9,999 baht, read back by a reader written from [chapter 07](../../internal-docs/product-vision/07-ux-wireframes-and-core-flows.md) that shares no code or table with the pipeline |
+| Tones and Sound Spelling | Exhaustive: all 50 corpus entries, and 5,248 syllables (32 onsets by 164 rhymes from [chapter 06](../../internal-docs/product-vision/06-thai-phonetics-and-tone-system.md)) under every mark and every tone |
+| Number readings | Exhaustive: full and short readings of 1 to 9,999 baht, each accepted only in the form asked for, read back by a reader written from [chapter 07](../../internal-docs/product-vision/07-ux-wireframes-and-core-flows.md) that shares no code or table with the pipeline |
 | Polite particles | Sampled: 5,000 `fast-check` runs with a fixed seed for each of `checkPhrase`, `checkPrice` and `checkDish`, with lines of up to 6 words from a fixed list, plus a pronoun |
 
 - **Covered paths:** `packages/content-pipeline/`, `packages/content/`, the tone names in `packages/ui/lib/design-tokens.ts`, and `src/content/`.
-- **Last confirmed sync commit:** `859c03a023fa60f7921537b3237e6b59fe9ef418`.
-- **Not covered:** whether a Thai word has the right tone outside the corpus and the known spellings, loanword clusters such as `fr` and `bl`, and the attention call `pîi ká`, which gets `ká` only when its brief says `question`. A statement that ends in an embedded `ไหม` or `เหรอ` question is also left out: the pipeline gives it `ká`, although chapter 06 asks for `kâ`.
+- **Last confirmed sync commit:** `1429d74337f09d36722662d2cdc95a7964394e14`.
+- **Not covered:** whether a Thai word has the right tone outside the corpus and the known spellings, loanword clusters such as `fr` and `bl`, and the attention call `pîi ká`, which gets `ká` only when its brief says `question`. A statement that ends in `ไหม` or `เหรอ` gets `kâ` only when `ว่า` stands as its own word before it. Without `ว่า` it gets `ká`, because the model sometimes labels a direct question a statement, so a direct question that holds `ว่า` and carries the wrong label gets `kâ`.
 
 ## Build-time corpora and `tltk` 1.11 pass the commercial license audit
 
