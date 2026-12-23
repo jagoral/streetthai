@@ -8,7 +8,7 @@ Schibsted Grotesk sets interface text and English meanings: an upright grotesk w
 
 ## Active states fill instead of drawing outlines
 
-A selected or active control changes its fill. The 0.75x and recording buttons turn ink, and a selected line turns white. No state draws a 2px ink outline: the owner found those aggressive. Tone syllables have no box at all: the syllable being played gets the `tone-playing` fill, and the active tab gets the `tab-pill` capsule. One ink Play button per screen stays the heaviest object on it.
+A selected or active control changes its fill. The 0.75x and recording buttons turn ink, and a selected line turns white. No state draws a 2px ink outline: the owner found those aggressive. Tone syllables have no box at all, also while they play: the ball rides their strokes instead. The active tab gets the `tab-pill` capsule. One ink Play button per screen stays the heaviest object on it, and it is that ball: while it rides, an empty ring keeps its place.
 
 ## The default Phrase Card shows no Thai script
 

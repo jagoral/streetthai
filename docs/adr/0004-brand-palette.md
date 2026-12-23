@@ -23,9 +23,9 @@ Navy, not a hue, is `primary`. The Phrase Card draws Play and active fills in in
 
 `designTokensCss` writes camelCase keys in kebab-case, so `color.mutedForeground` becomes `--st-color-muted-foreground`. It declares the light values on `:root` and overrides the ones that differ on `.dark`, and each semantic variable (`--muted-foreground`) points at its `--st-color-*` property in both themes.
 
-## The tab bar glass and the playing highlight have their own tokens
+## The tab bar glass and the tone-playing fill have their own tokens
 
-The floating tab bar ([chapter 07 §1B](../../internal-docs/product-vision/07-ux-wireframes-and-core-flows.md#b-clean-daily-home-screen-pack-mode-vs-capture-mode-strictly-3-daily-actions)) and the tone-playing highlight read six tokens, so their contrast is checked with the rest of the palette:
+The floating tab bar ([chapter 07 §1B](../../internal-docs/product-vision/07-ux-wireframes-and-core-flows.md#b-clean-daily-home-screen-pack-mode-vs-capture-mode-strictly-3-daily-actions)) and the tone-playing fill read six tokens, so their contrast is checked with the rest of the palette:
 
 | Token | Light | Dark | Role |
 | :--- | :--- | :--- | :--- |
@@ -33,7 +33,7 @@ The floating tab bar ([chapter 07 §1B](../../internal-docs/product-vision/07-ux
 | `tabPill` | `#dbe2ef` | `#ffffff24` (white at 14%) | Active tab capsule |
 | `tabInactive` | `#4a5d78` | `#d2d2d5` | Inactive tab label and icon |
 | `tabLensCool`, `tabLensWarm` | `#5fa8ff66`, `#ff9a5c66` | same | Colour fringe at the edges of the moving tab lens; gone at rest |
-| `tonePlaying` | `#e2e8f2` | `#2c2c2d` | Highlight behind the syllable being spoken |
+| `tonePlaying` | `#e2e8f2` | `#2c2c2d` | Fill behind a tone syllable; no screen uses it |
 
 Labels keep AA on the glass over the page: the inactive label reaches 6.66 (light) and 9.89 (dark), and the active `foreground` label reaches 10.69 and 8.49 on its capsule. The backdrop blur softens whatever scrolls under the glass.
 
