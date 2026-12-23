@@ -20,6 +20,7 @@ import globalCss from "../src/styles.css?inline";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { packDishes } from "./dish-content.ts";
+import { pageChanged } from "./page-changed.ts";
 import { PhraseCardPage } from "./phrase-card-page.tsx";
 import { mountRoutes, type MountedRoutes, type MountRoutesOptions } from "./router-harness.tsx";
 
@@ -94,6 +95,7 @@ export async function mountCard(
     ],
   });
   mounted.push(routes);
+  await pageChanged();
   await expect
     .poll(() => document.querySelector('[data-slot="tone-syllables"]'), { interval: 4 })
     .not.toBeNull();
@@ -202,6 +204,7 @@ function filledWidth(index: number): number {
 }
 
 export async function expectPhase(phase: string): Promise<void> {
+  if (onlyPhraseWithBall()?.dataset["ride"] !== phase) await pageChanged();
   await expect.poll(() => onlyPhraseWithBall()?.dataset["ride"], { interval: 4 }).toBe(phase);
 }
 

@@ -1,6 +1,7 @@
 import tailwindcss from "@tailwindcss/vite";
 import { playwright } from "@vitest/browser-playwright";
 import { configDefaults, defineConfig } from "vitest/config";
+import { SuiteBudgetReporter } from "./tools/vitest/suite-budget-reporter.ts";
 
 const exclude = [
   ...configDefaults.exclude,
@@ -13,6 +14,7 @@ const exclude = [
 export default defineConfig({
   test: {
     retry: 0,
+    reporters: [...configDefaults.reporters, new SuiteBudgetReporter({ budgetMs: 40_000 })],
     projects: [
       {
         extends: true,
@@ -30,6 +32,8 @@ export default defineConfig({
           name: "browser",
           include: ["**/*.test.tsx", "**/*.browser.test.ts"],
           exclude,
+          maxWorkers: "100%",
+          sequence: { groupOrder: 1 },
           browser: {
             enabled: true,
             headless: true,

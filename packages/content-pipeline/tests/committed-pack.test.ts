@@ -34,11 +34,12 @@ test("kept phrases are free or locked as their brief says, so a new take keeps t
   expect(new Set(kept)).toEqual(new Set(briefed));
 });
 
-test("kept lines end with the particle of their voice, high after a question word or softener", () => {
+test("kept lines end with the particle of their voice, high after a softener or a question word that ว่า does not embed", () => {
   const wrong = spoken.filter(({ thai, voice, particle }) => {
     if (particle === undefined) return /(?:ครับ|ค่ะ|คะ)$/u.test(thai);
     if (voice === "male") return particle !== "kráp" || !thai.endsWith("ครับ");
-    const high = /(?:ไหม|เหรอ|นะ|สิ|ล่ะ)(?:ค่ะ|คะ)$/u.test(thai);
+    const embedded = /(?<!ก)ว่า(?!ง).*(?:ไหม|เหรอ)(?:ค่ะ|คะ)$/u.test(thai);
+    const high = !embedded && /(?:ไหม|เหรอ|นะ|สิ|ล่ะ)(?:ค่ะ|คะ)$/u.test(thai);
     return !thai.endsWith(particle === "ká" ? "คะ" : "ค่ะ") || (high && particle !== "ká");
   });
   expect(wrong.map(({ thai }) => thai)).toEqual([]);
