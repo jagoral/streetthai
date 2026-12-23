@@ -2,7 +2,22 @@ import type { Tone } from "./design-tokens.ts";
 
 export type PhraseSizeName = keyof typeof phraseSizes;
 
-export type PhraseSize = (typeof phraseSizes)[PhraseSizeName];
+/** One size a phrase is drawn at, in px. `phraseSizes` says what each length means. */
+export interface PhraseSize {
+  readonly word: number;
+  readonly wordLineHeight: number;
+  readonly high: number;
+  readonly stroke: number;
+  readonly rowHeight: number;
+  readonly strokesTop: number;
+  readonly wordToStroke: number;
+  readonly ring: number;
+  readonly ringLine: number;
+  readonly ball: number;
+  readonly ballEdge: number;
+  /** Where every word's line box starts when the words stand on one line instead of on their strokes. */
+  readonly wordsTop?: number;
+}
 
 /**
  * A point on a tone stroke. `x` runs from 0 at the start of the syllable to 1 at its end. `y` runs
@@ -61,7 +76,7 @@ export const phraseSizes = {
     ball: 18,
     ballEdge: 1,
   },
-} as const;
+} as const satisfies Readonly<Record<string, PhraseSize>>;
 
 /**
  * The SVG path of a tone's stroke, in `ToneStrokePoint` units. With `progress` it stops at

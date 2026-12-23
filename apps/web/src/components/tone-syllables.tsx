@@ -8,7 +8,7 @@ import {
   type PhraseSizeName,
   type Tone,
 } from "@streetthai/ui";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { cn } from "../lib/utils.ts";
 import type { BallRide } from "../ride/use-ball-ride.ts";
 
@@ -75,64 +75,54 @@ export function ToneSyllables({ syllables, size: largest = "phrase", ride }: Ton
               syllable={syllable}
               joinsPrevious={syllableIndex > 0}
               size={size}
+              gaps={steppingGaps}
               ride={ride}
               isFirst={wordIndex === 0 && syllableIndex === 0}
             />
           ))}
         </span>
       ))}
-      {ride !== undefined && (
-        <span
-          ref={ride.ball}
-          aria-hidden="true"
-          data-slot="ball"
-          className={cn(
-            "pointer-events-none absolute top-0 left-0 rounded-full bg-foreground",
-            !ride.ballIsOut && "hidden",
-            ride.phase !== "riding" && "z-10",
-          )}
-          style={{
-            width: size.ball,
-            height: size.ball,
-            boxShadow:
-              ride.phase === "riding" ? `0 0 0 ${size.ballEdge}px var(--background)` : undefined,
-          }}
-        />
-      )}
+      {ride !== undefined && <RidingBall ride={ride} size={size} />}
     </div>
   );
 }
 
-const wordGap = 0.36;
-const joinGap = 0.215;
-const strokeClearance = 2;
-const syllableText = '[data-slot="tone-syllable-text"]';
-const measuringSlack = 1;
-const typicalRowWidth = 312;
-const typicalLetterWidth = 0.6;
-const maxPhraseRows = 2;
+export interface ToneGaps {
+  /** The space after a word, and after a syllable that joins the next one, in em. */
+  readonly word: number;
+  readonly join: number;
+}
 
-const toneText = {
-  mid: "text-tone-mid",
-  low: "text-tone-low",
-  falling: "text-tone-falling",
-  high: "text-tone-high",
-  rising: "text-tone-rising",
-} as const satisfies Record<Tone, string>;
-
-interface ToneSyllableProps {
+export interface ToneSyllableProps {
   syllable: Syllable;
   joinsPrevious: boolean;
   size: PhraseSize;
+  gaps: ToneGaps;
   ride: BallRide | undefined;
   isFirst: boolean;
+  /** Which part of the line this syllable is, when its stroke draws itself as the line opens. */
+  opening?: OpeningPart | undefined;
 }
 
-function ToneSyllable({ syllable, joinsPrevious, size, ride, isFirst }: ToneSyllableProps) {
+export interface OpeningPart {
+  readonly index: number;
+  readonly of: number;
+}
+
+/** One Sound Spelling syllable above its tone stroke. */
+export function ToneSyllable({
+  syllable,
+  joinsPrevious,
+  size,
+  gaps,
+  ride,
+  isFirst,
+  opening,
+}: ToneSyllableProps) {
   const { tone, soundSpelling, joinsNext } = syllable;
-  const startInset = strokeInset(joinsPrevious ? joinGap : wordGap, size);
-  const endInset = strokeInset(joinsNext ? joinGap : wordGap, size);
-  const hyphenWidth = joinsNext ? joinGap * size.word : 0;
+  const startInset = strokeInset(joinsPrevious ? gaps.join : gaps.word, size);
+  const endInset = strokeInset(joinsNext ? gaps.join : gaps.word, size);
+  const hyphenWidth = joinsNext ? gaps.join * size.word : 0;
   const filling = ride?.phase === "leaving" || ride?.phase === "riding";
 
   return (
@@ -143,11 +133,16 @@ function ToneSyllable({ syllable, joinsPrevious, size, ride, isFirst }: ToneSyll
     >
       <span
         data-slot="tone-syllable-text"
-        className="relative block"
-        style={{ top: size.strokesTop + toneStrokeTop(tone) * size.high - size.wordToStroke }}
+        className={cn("relative block", opening !== undefined && "motion-safe:animate-words-rise")}
+        style={{ top: size.wordsTop ?? wordOnStroke(tone, size) }}
       >
         {soundSpelling}
-        {joinsNext && (
+        {joinsNext && size.wordsTop !== undefined && (
+          <span aria-hidden="true" className="relative inline-block" style={{ width: hyphenWidth }}>
+            <span className="absolute bottom-[0.23em] left-[0.03em] h-[0.085em] w-[0.194em] rounded-full bg-muted-foreground" />
+          </span>
+        )}
+        {joinsNext && size.wordsTop === undefined && (
           <span
             aria-hidden="true"
             className="relative -top-[0.1em] inline-block text-center text-tone-mid"
@@ -162,8 +157,12 @@ function ToneSyllable({ syllable, joinsPrevious, size, ride, isFirst }: ToneSyll
         data-slot="tone-stroke"
         viewBox="0 0 1 1"
         preserveAspectRatio="none"
-        className="absolute overflow-visible"
+        className={cn(
+          "absolute overflow-visible",
+          opening !== undefined && "motion-safe:animate-line-draw",
+        )}
         style={{
+          ...(opening && drawingTime(opening)),
           top: size.strokesTop,
           left: startInset,
           width: `calc(100% - ${startInset + endInset + hyphenWidth}px)`,
@@ -200,6 +199,52 @@ function ToneSyllable({ syllable, joinsPrevious, size, ride, isFirst }: ToneSyll
   );
 }
 
+export interface RidingBallProps {
+  ride: BallRide;
+  size: PhraseSize;
+}
+
+/** The ball that rides the strokes. It belongs in the element that `ride.phrase` points at. */
+export function RidingBall({ ride, size }: RidingBallProps) {
+  return (
+    <span
+      ref={ride.ball}
+      aria-hidden="true"
+      data-slot="ball"
+      className={cn(
+        "pointer-events-none absolute top-0 left-0 rounded-full bg-foreground",
+        !ride.ballIsOut && "hidden",
+        ride.phase !== "riding" && "z-10",
+      )}
+      style={{
+        width: size.ball,
+        height: size.ball,
+        boxShadow:
+          ride.phase === "riding" ? `0 0 0 ${size.ballEdge}px var(--background)` : undefined,
+      }}
+    />
+  );
+}
+
+const wordGap = 0.36;
+const joinGap = 0.215;
+const steppingGaps: ToneGaps = { word: wordGap, join: joinGap };
+const strokeClearance = 2;
+const lineDrawTime = 300;
+const syllableText = '[data-slot="tone-syllable-text"]';
+const measuringSlack = 1;
+const typicalRowWidth = 312;
+const typicalLetterWidth = 0.6;
+const maxPhraseRows = 2;
+
+const toneText = {
+  mid: "text-tone-mid",
+  low: "text-tone-low",
+  falling: "text-tone-falling",
+  high: "text-tone-high",
+  rising: "text-tone-rising",
+} as const satisfies Record<Tone, string>;
+
 interface WaitingRingProps {
   ride: BallRide;
   size: PhraseSize;
@@ -229,6 +274,15 @@ function WaitingRing({ ride, size, left, top }: WaitingRingProps) {
       />
     </>
   );
+}
+
+function wordOnStroke(tone: Tone, size: PhraseSize): number {
+  return size.strokesTop + toneStrokeTop(tone) * size.high - size.wordToStroke;
+}
+
+function drawingTime({ index, of }: OpeningPart): CSSProperties {
+  const share = lineDrawTime / of;
+  return { animationDelay: `${index * share}ms`, animationDuration: `${share}ms` };
 }
 
 function strokeInset(gap: number, size: PhraseSize): number {

@@ -17,3 +17,17 @@ export {
   type PhraseSizeName,
   type ToneStrokePoint,
 } from "./lib/tone-strokes.ts";
+export { soundWidth, soundWidths } from "./lib/sound-widths.ts";
+export {
+  fitLine,
+  largestFitting,
+  lineJoinGap,
+  lineSize,
+  lineWidth,
+  lineWordGap,
+  type FitLineOptions,
+  type FittedLine,
+  type FittedRow,
+  type LineLook,
+  type LineSyllable,
+} from "./lib/word-line.ts";

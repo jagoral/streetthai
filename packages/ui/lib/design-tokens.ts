@@ -29,6 +29,8 @@ export const designTokens = {
 
 export type DesignTokens = typeof designTokens;
 
+const defaultFontSize = 16;
+
 /**
  * A stylesheet with a `:root` block (light) and a `.dark` block (dark). Each block declares the token
  * values as `--st-<group>-<name>` custom properties in kebab-case (`color.cardForeground` becomes
@@ -38,6 +40,9 @@ export type DesignTokens = typeof designTokens;
  * `--tab-lens-warm`, `--brand-red` and `--stroke-locked` colors, `--radius`, and per tone `--tone-<tone>` (syllable text
  * and tone stroke). Semantic variables never hold a raw value, so a Paper change is one edit in
  * `designTokens`.
+ *
+ * From 64rem, where desktop starts, a last block repeats type and spacing in rem, so a larger browser
+ * font makes the whole desktop layout larger.
  */
 export const designTokensCss = themeCss();
 
@@ -151,6 +156,14 @@ function sharedTokens() {
       uiMd: { size: "16px", lineHeight: "22px", tracking: "0em", weight: "400" },
       uiLg: { size: "23px", lineHeight: "30px", tracking: "-0.015em", weight: "500" },
       uiXl: { size: "28px", lineHeight: "34px", tracking: "-0.02em", weight: "500" },
+      uiNote: { size: "15px", lineHeight: "20px", tracking: "0em", weight: "400" },
+      uiLead: { size: "17px", lineHeight: "24px", tracking: "0em", weight: "400" },
+      uiLeadLg: { size: "18px", lineHeight: "24px", tracking: "0em", weight: "400" },
+      uiHeading: { size: "24px", lineHeight: "30px", tracking: "-0.02em", weight: "500" },
+      uiSample: { size: "30px", lineHeight: "40px", tracking: "-0.02em", weight: "500" },
+      uiXlWide: { size: "34px", lineHeight: "40px", tracking: "-0.02em", weight: "500" },
+      uiTitle: { size: "40px", lineHeight: "44px", tracking: "-0.03em", weight: "500" },
+      uiTitleWide: { size: "48px", lineHeight: "56px", tracking: "-0.03em", weight: "500" },
       uiNumber: { size: "72px", lineHeight: "76px", tracking: "-0.05em", weight: "400" },
       soundSm: { size: "17px", lineHeight: "22px", tracking: "0em", weight: "600" },
       soundMd: { size: "26px", lineHeight: "34px", tracking: "0em", weight: "600" },
@@ -187,7 +200,13 @@ function themeCss(): string {
     ([property, value]) => lightValues.get(property) !== value,
   );
   const semanticVariables = semanticDeclarations();
-  return `:root{${cssBody([...light, ...semanticVariables])}}.dark{${cssBody([...darkOverrides, ...semanticVariables])}}`;
+  const { text, space } = designTokens.light;
+  const desktop = declarations({ text, space }).flatMap(([property, value]) =>
+    value.endsWith("px")
+      ? [[property, `${Number.parseFloat(value) / defaultFontSize}rem`] as const]
+      : [],
+  );
+  return `:root{${cssBody([...light, ...semanticVariables])}}.dark{${cssBody([...darkOverrides, ...semanticVariables])}}@media (width >= 64rem){:root{${cssBody(desktop)}}}`;
 }
 
 function semanticDeclarations(): readonly CssDeclaration[] {

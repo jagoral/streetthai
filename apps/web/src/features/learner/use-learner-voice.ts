@@ -1,6 +1,6 @@
 import type { Voice } from "@streetthai/content";
 import type { PoliteParticle } from "@streetthai/db";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { DbConnection } from "../../db/use-street-thai-db.ts";
 
 /** Default speaker voice before the learner saves a polite particle in Settings. */
@@ -18,10 +18,26 @@ export function politeParticleForVoice(voice: Voice): PoliteParticle {
 
 /**
  * Non-blocking, SSR-safe subscription to the learner's saved speaker voice from RxDB. Returns
- * `DEFAULT_LEARNER_VOICE` during SSR and until the learner saves a polite particle in Settings.
+ * `DEFAULT_LEARNER_VOICE` during SSR and until the learner saves a polite particle.
  */
 export function useLearnerVoice(connection: DbConnection | undefined): Voice {
-  const [voice, setVoice] = useState<Voice>(DEFAULT_LEARNER_VOICE);
+  return useLearnerVoiceChoice(connection).voice;
+}
+
+/** The learner's voice, and how a switch on any screen changes it for the whole app. */
+export interface LearnerVoiceChoice {
+  readonly voice: Voice;
+  readonly choose: (voice: Voice) => void;
+}
+
+/**
+ * `useLearnerVoice` with a way to change it. A choice shows at once and is saved as the polite
+ * particle; when the device cannot save it, it lasts as long as the screen.
+ */
+export function useLearnerVoiceChoice(connection: DbConnection | undefined): LearnerVoiceChoice {
+  const [voice, setVoice] = useState<Voice>(
+    () => (connection && lastKnown.get(connection)) ?? DEFAULT_LEARNER_VOICE,
+  );
 
   useEffect(() => {
     if (connection === undefined) return;
@@ -33,7 +49,9 @@ export function useLearnerVoice(connection: DbConnection | undefined): Voice {
         if (!active) return;
         const sync = () => {
           const saved = db.politeParticle();
-          setVoice(saved === undefined ? DEFAULT_LEARNER_VOICE : voiceForPoliteParticle(saved));
+          const next = saved === undefined ? DEFAULT_LEARNER_VOICE : voiceForPoliteParticle(saved);
+          lastKnown.set(connection, next);
+          setVoice(next);
         };
         sync();
         const subscription = db.learnerSettings.subscribeChanges(sync);
@@ -48,8 +66,21 @@ export function useLearnerVoice(connection: DbConnection | undefined): Voice {
     };
   }, [connection]);
 
-  return voice;
+  const choose = useCallback(
+    (next: Voice) => {
+      setVoice(next);
+      void connection
+        ?.open()
+        .then(({ db }) => db.savePoliteParticle(politeParticleForVoice(next)))
+        .catch(() => undefined);
+    },
+    [connection],
+  );
+
+  return { voice, choose };
 }
+
+const lastKnown = new WeakMap<DbConnection, Voice>();
 
 const voiceByPoliteParticle = {
   krap: "male",

@@ -1,7 +1,7 @@
 import { designTokens, designTokensCss } from "@streetthai/ui";
 import { afterEach, beforeAll, expect, test } from "vitest";
 import { cdp, page } from "vitest/browser";
-import { AppShell, LearnerShell } from "../src/components/app-shell.tsx";
+import { AppFrame, AppShell, LearnerShell } from "../src/components/app-shell.tsx";
 import globalCss from "../src/styles.css?inline";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
 import { rgb } from "./screen-checks.ts";
@@ -25,8 +25,6 @@ afterEach(async () => {
   for (const routes of mounted.splice(0)) {
     routes.unmount();
   }
-  localStorage.removeItem("rail");
-  delete document.documentElement.dataset["rail"];
   await page.viewport(414, 896);
   await cdp().send("Emulation.setSafeAreaInsetsOverride", { insets: {} });
   await cdp().send("Emulation.setEmulatedMedia", {
@@ -205,55 +203,53 @@ test("reduced motion moves the lens without playing any icon", async () => {
   expect(playingIcons(lensElement())).toEqual([]);
 });
 
-test("from 64rem the rail replaces the tab bar and fills the current tab", async () => {
+test("from 64rem the rail replaces the tab bar, fills the current tab and plays its icon", async () => {
   await page.viewport(1280, 800);
   await allowMotion();
   mountShell("/");
   const nav = page.getByRole("navigation", { name: "Main" });
   await expect.element(nav).toBeVisible();
   expect(nav.elements()).toHaveLength(1);
+  const played: string[] = [];
+  nav.element().addEventListener("animationstart", (event) => {
+    if (event instanceof AnimationEvent) played.push(event.animationName);
+  });
 
   await nav.getByRole("link", { name: "Food" }).click();
 
   const food = nav.getByRole("link", { name: "Food" });
   await expect.element(food).toHaveAttribute("aria-current", "page");
-  await expect.poll(() => pillOpacity(food.element())).toBe("1");
-  await expect.poll(() => pillOpacity(nav.getByRole("link", { name: "Home" }).element())).toBe("0");
-  expect(nav.element().getBoundingClientRect().width).toBe(240);
-  const main = page.getByRole("main").element().getBoundingClientRect();
-  expect(main.width).toBe(640);
-  expect(main.left + main.width / 2).toBe(240 + (1280 - 240) / 2);
+  const pill = rgb(designTokens.light.color.tabPill);
+  await expect.poll(() => pillColor(food.element())).toBe(pill);
+  await expect
+    .poll(() => pillColor(nav.getByRole("link", { name: "Home" }).element()))
+    .toBe("rgba(0, 0, 0, 0)");
+  await expect.poll(() => new Set(played)).toEqual(new Set(["tab-bowl", "tab-steam"]));
+  expect(nav.element().getBoundingClientRect().width).toBe(96);
+  expect(page.getByRole("main").element().getBoundingClientRect().left).toBeGreaterThanOrEqual(96);
 });
 
-test("the rail collapses to icons, names them in tooltips and is remembered", async () => {
+test("the rail stays on pushed screens and marks the tab that owns them", async () => {
   await page.viewport(1280, 800);
-  const first = mountShell("/");
+  const { router } = mountShell("/prices");
   const nav = page.getByRole("navigation", { name: "Main" });
-  await nav.getByRole("button", { name: "Sidebar" }).click();
-
-  const expand = nav.getByRole("button", { name: "Sidebar" });
-  await expect.element(expand).toHaveAttribute("aria-expanded", "false");
-  await expect.element(nav.getByRole("link", { name: "StreetThai" })).not.toBeInTheDocument();
-  const phrases = nav.getByRole("link", { name: "Phrases" });
-  expect(phrases.element().getBoundingClientRect().width).toBe(44);
-  await expect
-    .poll(() => {
-      const main = page.getByRole("main").element().getBoundingClientRect();
-      return main.left + main.width / 2;
-    })
-    .toBe(72 + (1280 - 72) / 2);
-  await phrases.hover();
-  await expect.element(page.getByText("Phrases").last()).toBeVisible();
-  await expect
-    .poll(() => document.querySelector("[data-slot=tooltip-content]")?.textContent)
-    .toBe("Phrases");
-
-  first.unmount();
-  mounted.splice(0);
-  mountShell("/");
-  await expect
-    .element(nav.getByRole("button", { name: "Sidebar" }))
-    .toHaveAttribute("aria-expanded", "false");
+  const current = () =>
+    nav
+      .getByRole("link")
+      .elements()
+      .filter((link) => link.getAttribute("aria-current") === "page")
+      .map((link) => link.textContent);
+  await expect.element(nav).toBeVisible();
+  for (const [path, owner] of [
+    ["/prices", "Home"],
+    ["/phrases/how-much", "Phrases"],
+    ["/plans?phrase=how-much", "Phrases"],
+    ["/plans", "Settings"],
+    ["/terms", "Settings"],
+  ] as const) {
+    router.history.push(path);
+    await expect.poll(current).toEqual([owner]);
+  }
 });
 
 test("at 360px the tab bar floats inside the safe areas without overflow", async () => {
@@ -286,11 +282,18 @@ test("at 360px the tab bar floats inside the safe areas without overflow", async
 function mountShell(initialPath: string): MountedRoutes {
   const routes = mountRoutes({
     initialPath,
-    layout: LearnerShell,
-    routes: tabs.map(({ name, path }) => ({
-      path,
-      component: () => <AppShell title={name} />,
-    })),
+    layout: () => (
+      <AppFrame>
+        <LearnerShell />
+      </AppFrame>
+    ),
+    routes: [
+      ...tabs.map(({ name, path }) => ({ path, component: () => <AppShell title={name} /> })),
+      ...["/prices", "/phrases/$id", "/plans", "/terms"].map((path) => ({
+        path,
+        component: () => <AppShell title={path} />,
+      })),
+    ],
   });
   mounted.push(routes);
   return routes;
@@ -326,9 +329,9 @@ function expectUnfilledTab(link: Element): void {
   expect(style.fontWeight).toBe(designTokens.light.fontWeight.medium);
 }
 
-function pillOpacity(link: Element): string | undefined {
+function pillColor(link: Element): string | undefined {
   const pill = link.querySelector("[data-rail-pill]");
-  return pill === null ? undefined : getComputedStyle(pill).opacity;
+  return pill === null ? undefined : getComputedStyle(pill).backgroundColor;
 }
 
 async function allowMotion(): Promise<void> {

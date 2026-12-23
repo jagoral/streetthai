@@ -1,7 +1,6 @@
 import { Outlet } from "@tanstack/react-router";
 import type { AriaRole, ReactNode } from "react";
 import { cn } from "../lib/utils.ts";
-import { RailCollapseScript } from "./rail-collapse.tsx";
 import { SideRail } from "./side-rail.tsx";
 import { TabBar } from "./tab-bar.tsx";
 
@@ -19,22 +18,32 @@ export interface BodyTextProps {
   children: ReactNode;
 }
 
+export interface AppFrameProps {
+  /** The foot of the desktop rail. */
+  foot?: ReactNode;
+  children: ReactNode;
+}
+
+/** The frame of the whole app: from 64rem every screen stands right of the rail. */
+export function AppFrame({ foot, children }: AppFrameProps) {
+  return (
+    <>
+      <SideRail foot={foot} />
+      <div className="lg:pl-24">{children}</div>
+    </>
+  );
+}
+
 /**
  * The learner shell around the four root tabs: the current tab screen renders through its
- * `<Outlet />`, above the floating tab bar on phones and tablets and right of the rail from 64rem.
+ * `<Outlet />`, above the floating tab bar on phones and tablets.
  */
 export function LearnerShell() {
   return (
-    <>
-      <RailCollapseScript />
-      <div data-learner-shell="" className="group/shell lg:pl-60 lg:[--tab-clear:--spacing(8)]">
-        <SideRail />
-        <div className="transition-[translate] duration-260 ease-settle lg:rail-collapsed:-translate-x-21">
-          <Outlet />
-        </div>
-        <TabBar />
-      </div>
-    </>
+    <div data-learner-shell="" className="group/shell lg:[--tab-clear:--spacing(8)]">
+      <Outlet />
+      <TabBar />
+    </div>
   );
 }
 

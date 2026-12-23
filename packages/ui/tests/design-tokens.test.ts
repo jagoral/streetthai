@@ -117,6 +117,14 @@ describe("designTokens", () => {
       uiMd: { size: "16px", lineHeight: "22px", tracking: "0em", weight: "400" },
       uiLg: { size: "23px", lineHeight: "30px", tracking: "-0.015em", weight: "500" },
       uiXl: { size: "28px", lineHeight: "34px", tracking: "-0.02em", weight: "500" },
+      uiNote: { size: "15px", lineHeight: "20px", tracking: "0em", weight: "400" },
+      uiLead: { size: "17px", lineHeight: "24px", tracking: "0em", weight: "400" },
+      uiLeadLg: { size: "18px", lineHeight: "24px", tracking: "0em", weight: "400" },
+      uiHeading: { size: "24px", lineHeight: "30px", tracking: "-0.02em", weight: "500" },
+      uiSample: { size: "30px", lineHeight: "40px", tracking: "-0.02em", weight: "500" },
+      uiXlWide: { size: "34px", lineHeight: "40px", tracking: "-0.02em", weight: "500" },
+      uiTitle: { size: "40px", lineHeight: "44px", tracking: "-0.03em", weight: "500" },
+      uiTitleWide: { size: "48px", lineHeight: "56px", tracking: "-0.03em", weight: "500" },
       uiNumber: { size: "72px", lineHeight: "76px", tracking: "-0.05em", weight: "400" },
       soundSm: { size: "17px", lineHeight: "22px", tracking: "0em", weight: "600" },
       soundMd: { size: "26px", lineHeight: "34px", tracking: "0em", weight: "600" },
@@ -159,7 +167,7 @@ describe("designTokens", () => {
 });
 
 describe("designTokensCss", () => {
-  const { root, dark } = themeBlocks(designTokensCss);
+  const { root, dark, desktop } = themeBlocks(designTokensCss);
 
   test("declares --st-* token properties on :root and only differing dark values on .dark", () => {
     expect(root.get("--st-color-background")).toBe("#f9f7f7");
@@ -174,6 +182,15 @@ describe("designTokensCss", () => {
     expect(dark.get("--st-tone-low")).toBe("#87a9ff");
     expect(dark.has("--st-space-4")).toBe(false);
     expect(dark.has("--st-font-interface")).toBe(false);
+  });
+
+  test("from 64rem type and spacing follow the browser's font size", () => {
+    expect(desktop.get("--st-space-1")).toBe("0.25rem");
+    expect(desktop.get("--st-text-ui-md-size")).toBe("1rem");
+    expect(desktop.get("--st-text-ui-title-line-height")).toBe("2.75rem");
+    for (const [property, value] of desktop) {
+      expect(root.get(property)).toBe(`${Number.parseFloat(value) * 16}px`);
+    }
   });
 
   test("maps every semantic color, the radius and each tone in both :root and .dark", () => {
@@ -246,14 +263,22 @@ function tokenPaths(tree: TokenTree, prefix = ""): string[] {
 }
 
 interface ThemeBlocks {
+  desktop: Map<string, string>;
   root: Map<string, string>;
   dark: Map<string, string>;
 }
 
 function themeBlocks(css: string): ThemeBlocks {
-  const match = /^:root\{(.*)\}\.dark\{(.*)\}$/.exec(css);
-  expect(match, "designTokensCss is a :root block followed by a .dark block").not.toBeNull();
-  return { root: declarationMap(match?.[1] ?? ""), dark: declarationMap(match?.[2] ?? "") };
+  const match = /^:root\{(.*)\}\.dark\{(.*)\}@media \(width >= 64rem\)\{:root\{(.*)\}\}$/.exec(css);
+  expect(
+    match,
+    "designTokensCss is a :root block, a .dark block and a desktop block",
+  ).not.toBeNull();
+  return {
+    root: declarationMap(match?.[1] ?? ""),
+    dark: declarationMap(match?.[2] ?? ""),
+    desktop: declarationMap(match?.[3] ?? ""),
+  };
 }
 
 function declarationMap(body: string): Map<string, string> {
