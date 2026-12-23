@@ -86,31 +86,33 @@ Every Home label says what happens when you tap it, in words a first-time learne
 └───────────────────────────────────────────────────────────┘
 ```
 
-**The four root tabs float in a liquid-glass capsule on phones.** The capsule is a `<nav aria-label="Main">` with Home, Phrases, Food and Settings as links. It sits 16px in from each side and at least 12px up from the bottom (28px on iPhones with a home indicator), and it is 60px tall with 6px padding and a full radius. It has no border or hairline: the glass and a soft shadow set it apart from the content, which scrolls underneath it and fades out under a 120px scroll fade. The glass is `tab-glass` (white at 84% in light, `#242425` at 92% in dark) under `blur(24px) saturate(150%)`, and it turns opaque where `backdrop-filter` is unsupported or the user asks for reduced transparency. The active tab sits in a soft `tab-pill` capsule, with a filled icon and a weight-600 `foreground` label, and carries `aria-current="page"`. Inactive tabs use outline icons and `tab-inactive` labels at 500. On a tab change the capsule lifts into a clear lens that magnifies the tabs it passes, springs to the new tab, settles back into the pill, and that tab's icon plays one short motion. Under reduced motion the capsule moves instantly and no icon plays. The capsule shows only on root tabs: it hides on pushed screens such as the Phrase Card and while the keyboard is open. On desktop the same four destinations sit in a soft pill rail on the left, where the active item is a filled `tab-pill` capsule, with no ink bar and one hairline on the rail's right edge. A soft light follows the cursor inside the hovered row, and a click blooms from the cursor into the active fill. The rail collapses to 72px of icons with tooltips, and the choice is remembered on the device.
+**The four root tabs float in a liquid-glass capsule on phones.** The capsule is a `<nav aria-label="Main">` with Home, Phrases, Food and Settings as links. It sits 16px in from each side and at least 12px up from the bottom (28px on iPhones with a home indicator), and it is 60px tall with 6px padding and a full radius. It has no border or hairline: the glass and a soft shadow set it apart from the content, which scrolls underneath it and fades out under a 120px scroll fade. The glass is `tab-glass` (white at 84% in light, `#3a3a3b` at 64% in dark) under `blur(24px) saturate(150%)`, and it turns opaque where `backdrop-filter` is unsupported or the user asks for reduced transparency. The active tab sits in a soft `tab-pill` capsule, with a filled icon and a weight-600 `foreground` label, and carries `aria-current="page"`. Inactive tabs use outline icons and `tab-inactive` labels at 500. On a tab change the capsule lifts into a clear lens that magnifies the tabs it passes, springs to the new tab, settles back into the pill, and that tab's icon plays one short motion. Under reduced motion the capsule moves instantly and no icon plays. The capsule shows only on root tabs: it hides on pushed screens such as the Phrase Card and while the keyboard is open. On desktop the same four destinations sit in a soft pill rail on the left, where the active item is a filled `tab-pill` capsule, with no ink bar and one hairline on the rail's right edge. A soft light follows the cursor inside the hovered row, and a click blooms from the cursor into the active fill. The rail collapses to 72px of icons with tooltips, and the choice is remembered on the device.
 
 ### C. Phrase Card (One Phrase in Focus; Everything Else One Tap Away)
-The Phrase Card fills the screen (`100dvh`) and shows only what a learner needs at the stall: the meaning, the Sound Spelling tone syllables, the Tip, a one-line preview of the likely **Reply Variant**, and one player dock. Every other control opens on request, so the eye lands on the tone syllables and the thumb lands on Play. Content is vertically balanced between the top bar and the dock. The screen has a minimum height, never a fixed one, so it grows at 200% text size.
+The Phrase Card fills the screen (`100dvh`) and has one focus: the meaning, the Sound Spelling tone syllables with their strokes, and Play. Slower sits beside Play, and every other control opens from More, so the eye lands on the strokes and the thumb lands on Play. The meaning stands at the top and the phrase is centred in the space under it. The screen has a minimum height, never a fixed one: on a short phone or at 200% text size the player stays whole at the bottom and the rest scrolls.
 
 ```text
 ┌──────────────────────────────────────────────────────────┐
-│  ← Restaurants                              [🔖]  [ ⋯ ]  │
-│                                                          │
+│  ‹                                                 [ ⋯ ] │
 │  Let's just pay it all together                          │
+│  Preview Audio                                           │
+│                                                          │
 │   jàai    ruam    gan    ləəi    ná     kráp             │
 │    ╲_      ━       ━      ━      ‾╱      ‾╱              │
 │   (low)   (mid)   (mid)  (mid)  (high)  (high)           │
-│  Tip: Drop low on "jàai"; end "kráp" sharply (no puff)   │
-│  [ 👁 Say it first ]   [ Word-by-Word 6 ]                │
 │                                                          │
-│ ┌──────────────────────────────────────────────────────┐ │
-│ │ ( ▶ ) They'll likely ask: "QR scan or cash?"   [ ⌃ ] │ │
-│ │                  Your line · 1.0x                    │ │
-│ │     ( 🐢 0.75x )      ( ▶ )      ( 🎙 Hold: A/B )    │ │
-│ └──────────────────────────────────────────────────────┘ │
+│                                                          │
+│   ( ◷ ) 0.75x             ( ▶ )                          │
 └──────────────────────────────────────────────────────────┘
 ```
 
-Tapping the preview or `⌃` expands the exchange:
+- **Play** is the ball that rides the strokes with the voice ([ch.06 §2](./06-thai-phonetics-and-tone-system.md#2-tone-syllables-colour-diacritic-and-tone-stroke-wcag-2x-verified)). A second tap stops the clip. When a clip fails, one line above the player says so until the next try. A line without an **Audio Clip** shows its strokes and no player.
+- **Slower** plays at 0.75x and stays on until it is tapped again. While it is on, the button turns ink and `0.75x` stands beside it, or under it when the row is too narrow. A tap while the phrase plays slows the voice and the ball from where they are.
+- **`Preview Audio`** stands under the meaning while the clip is a **Preview Audio** clip.
+- **More (⋯) sheet:** `Show to Local` (the Thai script at 32px, which opens the full-screen view), `Voice` (Male or Female, for the learner's line) and the `Tip`. A clip that plays goes on while the sheet is open.
+- **Only what works is shown.** A feature without its own screen or content has no button and no row. When they ship, Save joins More in the top bar, the microphone takes the place to the right of Play, and `Word by word`, `ChatGPT Voice Roleplay`, the `Audited: Kru Name ✓` badge and `Report` join the More sheet.
+
+A card with a **Reply Variant** gets a `They may say` row above the player, which opens the exchange:
 
 ```text
 ┌──────────────────────────────────────────────────────────┐
@@ -126,17 +128,16 @@ Tapping the preview or `⌃` expands the exchange:
 │                     🔈 Your reply: sà-gɛɛn kráp          │
 │ ┌──────────────────────────────────────────────────────┐ │
 │ │                Their question · 0.75x                │ │
-│ │     ( 🐢 0.75x )      ( ▶ )      ( 🎙 Hold: A/B )    │ │
+│ │     ( ◷ ) 0.75x        ( ▶ )      ( 🎙 Hold: A/B )    │ │
 │ └──────────────────────────────────────────────────────┘ │
 └──────────────────────────────────────────────────────────┘
 ```
 
-- **Say it first:** the Sound Spelling of each syllable is hidden while its tone stroke stays as the hint. The learner says the phrase from the English, taps `Reveal`, and records with `Hold: A/B` (hold, or tap once to start and again to stop). This recall-then-compare loop is the learning core of the card, and it is what learner personas valued most.
-- **One player per screen:** the dock plays the selected line and names it (`Your line`, `Their question`, `Your reply`). Tapping a line or the preview's `▶` selects it. `Hold: A/B` is disabled while the Reply Variant is selected, because the learner never repeats the vendor's line.
-- **Reply Variant:** the expanded view shows its Sound Spelling tone syllables and English meaning, never its Thai script. `+1 more` switches to the second variant, and the voice is set in the More sheet.
+- **Say it first** opens from the microphone: the Sound Spelling of each syllable is hidden while its tone stroke stays as the hint. The learner says the phrase from the English, can bring the words back, and records with `Hold: A/B` (hold, or tap once to start and again to stop). This recall-then-compare loop is the learning core of the card, and it is what learner personas valued most.
+- **One player per screen:** in the exchange the dock plays the selected line and names it (`Your line`, `Their question`, `Your reply`). Tapping a line selects it. `Hold: A/B` is disabled while the Reply Variant is selected, because the learner never repeats the vendor's line.
+- **Reply Variant:** the expanded view shows its Sound Spelling tone syllables and English meaning, never its Thai script. `+1 more` switches to the second variant.
 - **Thai script is not on the default card.** A learner who doesn't read Thai never needs it at the stall, and the vendor sees it through `Show to Local` ([ch.08 Stage 1](./08-progressive-reading-path.md#stage-1--speak-first-mvp-default)).
-- **More (⋯) sheet:** `Show to Local` (the Thai script at 32px, which opens the full-screen view), `Voice: Male`, `Local Tip`, `ChatGPT Voice Roleplay`, then the `Audited: Kru Name ✓` badge and `Report`.
-- **Visual rules:** every syllable in every state is a ch.06 tone syllable: coloured Sound Spelling at weight 600 with its tone stroke underneath, and no box. While a line plays, the Play ball rides the strokes ([ch.06 §2](./06-thai-phonetics-and-tone-system.md#2-tone-syllables-colour-diacritic-and-tone-stroke-wcag-2x-verified)). Active states fill instead of drawing outlines: 0.75x and recording turn ink, a selected line turns white. Type follows [ADR-0006](../../docs/adr/0006-one-focus-per-screen.md).
+- **Visual rules:** every syllable in every state is a ch.06 tone syllable: coloured Sound Spelling at weight 600 with its tone stroke underneath, and no box. Active states fill instead of drawing outlines: Slower and recording turn ink, a selected line turns white. Type follows [ADR-0006](../../docs/adr/0006-one-focus-per-screen.md).
 - **Duration-Gated Pitch-Contour Overlay:** Whole-phrase cards use `Hold: A/B` audio comparison (`Native 1.0x → 0.4s → User`) with no F0 clutter. Tapping core 1–2 syllable words inside `Word-by-Word` opens Pitch Compare against **`102` isolated studio citation words** (`204` clips): **~77 live/long-vowel words AND the gender-critical `kâ`/`ká` pair display the F0 contour** (3-sec calibration, semitone norm against median F0, DTW alignment, 1-line slope cue), while ultra-short stopped syllables (`< 90ms` voiced vowel like `bàt`, `dtàp`, `kráp`) are suppressed via a **duration gate** to `Hold: A/B` + stop cue. Zero server upload, zero fake % score.
 - **Trust Badges:** `[Audited: Kru Name ✓]` appears **only** on studio cards, in the More sheet; custom AI cards are transparently labeled **`Beta Tone Card (auto-generated)`** with yellow `Check tone` chips + `"Ask a Thai friend to verify"` share + **`Practise in ChatGPT Voice`** prompt copy button; synthetic TTS displays an `auto-voice` badge + ID3/C2PA metadata.
 
