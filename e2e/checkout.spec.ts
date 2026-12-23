@@ -196,9 +196,7 @@ test("Paywall -> Art. 16(m) -> Sign-In -> checkout -> active Entitlement in Sett
 
   await expect(page.getByRole("radio", { name: /90-Day Thailand Pass/i })).toBeChecked();
   await expect(page.getByText("PADDLE.NET* STREETTHAI")).toBeVisible();
-  await expect(
-    page.getByText("7-day refund, no questions asked. Your local consumer rights still apply."),
-  ).toBeVisible();
+  await expect(page.getByText("Your local consumer rights still apply.")).toBeVisible();
 
   await page.getByRole("button", { name: "What happens after it ends" }).click();
   await expect(page.getByText("Your Chosen Goal Pack")).toBeVisible();
@@ -239,7 +237,7 @@ test("Paywall -> Art. 16(m) -> Sign-In -> checkout -> active Entitlement in Sett
     customData: {
       learnerId,
       art16mConsentedAt: expect.any(String),
-      legalTextDate: "6 Dec 2026",
+      legalTextDate: "23 Dec 2026",
     },
   });
 
