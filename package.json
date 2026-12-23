@@ -68,7 +68,7 @@
     "typecheck": "bun check --no-script",
     "lint": "oxlint --deny-warnings --disable-nested-config",
     "fmt:check": "bun fmt --no-script --check . '!apps/**' '!packages/**' '!tests/**'",
-    "test:bun": "bun test",
+    "test:bun": "bun tools/bun/suite-budget.ts",
     "test:node": "vitest run --project node",
     "test:browser": "vitest run --project browser",
     "test:e2e": "playwright test",

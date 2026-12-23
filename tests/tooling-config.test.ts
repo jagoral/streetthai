@@ -3,13 +3,28 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { expect, test } from "vitest";
+import packageJson from "../package.json" with { type: "json" };
 import playwrightConfig from "../playwright.config.ts";
+import { SuiteBudgetReporter } from "../tools/vitest/suite-budget-reporter.ts";
+import turbo from "../turbo.json" with { type: "json" };
 import config from "../vitest.config.ts";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 test("Vitest never retries a failing test", () => {
   expect(config.test?.retry).toBe(0);
+});
+
+test("the suite budgets of AGENTS.md are wired into the commands that bun run check runs", () => {
+  expect(packageJson.scripts["test:bun"]).toBe("bun tools/bun/suite-budget.ts");
+  const reporters = [config.test?.reporters].flat();
+  const budgets = reporters.filter((reporter) => reporter instanceof SuiteBudgetReporter);
+  expect(budgets.map(({ budgetMs }) => budgetMs)).toEqual([30_000]);
+});
+
+test("the build, bun test and the browser suite run one after another, so none slows another down", () => {
+  expect(turbo.tasks["//#test:bun"].dependsOn).toEqual(["@streetthai/web#build"]);
+  expect(turbo.tasks["//#test:browser"].dependsOn).toEqual(["//#test:bun"]);
 });
 
 test("OXLint bans focused, skipped and todo tests and fixed Playwright timeouts", () => {
