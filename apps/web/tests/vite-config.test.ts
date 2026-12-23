@@ -78,7 +78,7 @@ test("the service worker build fails loudly when Nitro has not set its public ou
   ).toThrow(expect.objectContaining({ name: "ServiceWorkerBuildError" }));
 });
 
-test("the four root tabs, every loaded Phrase Card, exchange and dish page, the price drill and the legal pages are prerendered through both Nitro routeRules and tanstackStart pages", async () => {
+test("the four root tabs, the Settings screens, every loaded Phrase Card, exchange and dish page, the price drill and the legal pages are prerendered through both Nitro routeRules and tanstackStart pages", async () => {
   const catalog = createContentCatalog(BUILD_MODE);
   const phraseCards = (await catalog.listPhrases()).map(({ id }) => `/phrases/${id}`);
   const exchanges = (await catalog.listPhrases())
@@ -96,6 +96,9 @@ test("the four root tabs, every loaded Phrase Card, exchange and dish page, the 
     "/food",
     ...dishPages,
     "/settings",
+    "/settings/account",
+    "/settings/pass",
+    "/settings/help",
     "/prices",
     "/privacy",
     "/terms",

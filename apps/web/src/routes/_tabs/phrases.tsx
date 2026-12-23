@@ -10,7 +10,7 @@ export const Route = createFileRoute("/_tabs/phrases")({
 
 function PhrasesPage() {
   const phrases = Route.useLoaderData();
-  const { access, audio, db, paywallOpener } = Route.useRouteContext();
+  const { access, audio, db, focusReturn } = Route.useRouteContext();
   const voice = useLearnerVoice(db);
   return (
     <PhraseList
@@ -18,7 +18,7 @@ function PhrasesPage() {
       audio={audio}
       voice={voice}
       access={useAccess(access)}
-      opener={paywallOpener}
+      focusReturn={focusReturn}
     />
   );
 }

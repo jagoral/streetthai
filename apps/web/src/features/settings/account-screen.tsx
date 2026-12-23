@@ -1,0 +1,86 @@
+import type { StreetThaiDb } from "@streetthai/db";
+import { Navigate } from "@tanstack/react-router";
+import { Suspense } from "react";
+import type { BillingApiClient } from "../../billing/api-client.ts";
+import type { Clock } from "../../billing/clock.ts";
+import { useLearnerSession } from "../../billing/use-entitlement.ts";
+import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.ts";
+import { supportEmail } from "../../legal/refund.ts";
+import { cn } from "../../lib/utils.ts";
+import { SettingsExternalRow, SettingsLegalRow } from "./settings-row.tsx";
+import { SettingsScreen, settingsActionClassName } from "./settings-screen.tsx";
+
+export interface AccountScreenProps {
+  connection: DbConnection;
+  billingApi: BillingApiClient;
+  clock: Clock;
+}
+
+/**
+ * The Learner's account: the email, the rights that go with it, and Sign out. It
+ * goes back to Settings when nobody is signed in.
+ */
+export function AccountScreen(props: AccountScreenProps) {
+  return (
+    <Suspense fallback={<SettingsScreen slot="settings-account">{null}</SettingsScreen>}>
+      <Account {...props} />
+    </Suspense>
+  );
+}
+
+function Account({ connection, billingApi, clock }: AccountScreenProps) {
+  const { db } = useStreetThaiDb(connection);
+  const session = useLearnerSession(billingApi.session);
+  if (session === null) return <Navigate to="/settings" replace />;
+
+  return (
+    <SettingsScreen
+      slot="settings-account"
+      action={
+        <button
+          type="button"
+          onClick={() => void signOut(billingApi, db, clock)}
+          className={cn(settingsActionClassName, "bg-secondary text-secondary-foreground")}
+        >
+          Sign out
+        </button>
+      }
+    >
+      <h1 className="pt-4 text-ui-xl">{session.email}</h1>
+      <p className="pt-1.5 text-muted-foreground">Signed in with email</p>
+      <p className="pt-6">Your pass is saved to your account, so it works on any phone.</p>
+      <h2 className="pt-13 pb-1 text-ui-sm font-medium text-muted-foreground">Your rights</h2>
+      <div className="-mx-3">
+        <SettingsLegalRow
+          page="refund"
+          title="Withdraw from contract"
+          detail="Opens Refunds, where the steps are"
+        />
+        <SettingsExternalRow
+          href={`mailto:${supportEmail}`}
+          title="Delete Account & Data"
+          detail={`Email ${supportEmail}`}
+        />
+      </div>
+    </SettingsScreen>
+  );
+}
+
+async function signOut(
+  billingApi: BillingApiClient,
+  db: StreetThaiDb,
+  clock: Clock,
+): Promise<void> {
+  const request = runBestEffort(() => billingApi.signOut());
+  billingApi.session.write(null);
+  await runBestEffort(() => db.clearEntitlement(clock.now()));
+  await request;
+}
+
+async function runBestEffort<T>(operation: () => Promise<T> | T): Promise<void> {
+  try {
+    await operation();
+  } catch {
+    return;
+  }
+}

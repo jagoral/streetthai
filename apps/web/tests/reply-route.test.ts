@@ -15,7 +15,7 @@ import { createSystemClock } from "../src/billing/clock.ts";
 import { createBrowserPaddleAdapter } from "../src/billing/paddle-adapter.ts";
 import { createSessionStore } from "../src/billing/session-store.ts";
 import { createDbConnection } from "../src/db/use-street-thai-db.ts";
-import { createPaywallOpener } from "../src/features/paywall/paywall-opener.ts";
+import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { routeTree } from "../src/routeTree.gen.ts";
 import type { RouterContext } from "../src/routes/__root.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
@@ -58,7 +58,7 @@ function contextWith(phrase: PhraseCard): RouterContext {
     billingApi,
     paddle: createBrowserPaddleAdapter(),
     access: createAccessStore({ connection: db, billingApi, clock }),
-    paywallOpener: createPaywallOpener(),
+    focusReturn: createFocusReturn(),
   };
 }
 

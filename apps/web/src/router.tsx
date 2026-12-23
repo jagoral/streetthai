@@ -12,7 +12,7 @@ import { createBrowserSessionStore } from "./billing/session-store.ts";
 import { BUILD_MODE } from "./build-mode.ts";
 import { AppErrorView } from "./components/app-error-view.tsx";
 import { createDbConnection } from "./db/use-street-thai-db.ts";
-import { createPaywallOpener } from "./features/paywall/paywall-opener.ts";
+import { createFocusReturn } from "./lib/focus-return.ts";
 import { routeTree } from "./routeTree.gen.ts";
 import type { RouterContext } from "./routes/__root.tsx";
 
@@ -38,7 +38,7 @@ export function getRouter() {
     billingApi,
     paddle: createBrowserPaddleAdapter(),
     access: createAccessStore({ connection: db, billingApi, clock }),
-    paywallOpener: createPaywallOpener(),
+    focusReturn: createFocusReturn(),
   };
   return createRouter({
     routeTree,
