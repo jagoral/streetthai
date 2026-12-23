@@ -3,12 +3,15 @@ import { readdirSync, readFileSync } from "node:fs";
 import { inflateSync } from "node:zlib";
 import { designTokens } from "@streetthai/ui";
 import { expect, test } from "vitest";
-import { markToPixel, pwaIcons, renderPwaIcon } from "../scripts/pwa-icons.ts";
+import { pwaIcons, renderPwaIcon } from "../scripts/pwa-icons.ts";
 
 const publicDir = new URL("../public/", import.meta.url);
 const maskableSafeRadiusShare = 0.4;
+const navy = hexToRgb(designTokens.light.color.foreground);
+const white = hexToRgb(designTokens.light.color.primaryForeground);
+const red = hexToRgb(designTokens.light.color.brandRed);
 
-test("public ships Android, maskable and the 180px apple-touch-icon PNGs at their sizes", () => {
+test("public ships favicon, Android, maskable and the 180px apple-touch-icon PNGs at their sizes", () => {
   const shipped = readdirSync(publicDir)
     .filter((file) => file.endsWith(".png"))
     .toSorted()
@@ -19,6 +22,8 @@ test("public ships Android, maskable and the 180px apple-touch-icon PNGs at thei
 
   expect(shipped).toEqual([
     ["apple-touch-icon.png", 180, 180],
+    ["favicon-16x16.png", 16, 16],
+    ["favicon-32x32.png", 32, 32],
     ["maskable-512x512.png", 512, 512],
     ["pwa-192x192.png", 192, 192],
     ["pwa-512x512.png", 512, 512],
@@ -36,7 +41,7 @@ test("every committed PWA icon matches the deterministic render of its size", ()
   }
 });
 
-test.each(pwaIcons.filter((icon) => icon.tile === "rounded"))(
+test.each(pwaIcons.filter((icon) => icon.tile === "rounded" && icon.drawing !== "pixel"))(
   "$file is a rounded navy tile with transparent corners",
   (icon) => {
     const image = decode(renderPwaIcon(icon));
@@ -45,10 +50,7 @@ test.each(pwaIcons.filter((icon) => icon.tile === "rounded"))(
     expect(image.channels).toBe(4);
     expect(image.pixel(0, 0)[3]).toBe(0);
     expect(image.pixel(icon.size - 1, icon.size - 1)[3]).toBe(0);
-    expect(image.pixel(icon.size / 2, edge)).toEqual([
-      ...hexToRgb(designTokens.light.color.foreground),
-      255,
-    ]);
+    expect(image.pixel(icon.size / 2, edge)).toEqual([...navy, 255]);
   },
 );
 
@@ -58,41 +60,74 @@ test.each(pwaIcons.filter((icon) => icon.tile === "full-bleed"))(
     const image = decode(renderPwaIcon(icon));
 
     expect(image.channels).toBe(3);
-    expect(image.pixel(0, 0)).toEqual(hexToRgb(designTokens.light.color.foreground));
+    expect(image.pixel(0, 0)).toEqual(navy);
   },
 );
 
-test("the icon draws the loop mark: one low-tone line, open at the bottom and where the vowel rises out", () => {
-  const size = 512;
-  const image = decode(renderPwaIcon({ file: "test.png", size, tile: "full-bleed" }));
-  const at = (point: readonly [number, number]) => image.pixel(...markToPixel(size, point));
-  const mark = hexToRgb(designTokens.dark.tone.low);
-  const tile = hexToRgb(designTokens.light.color.foreground);
+test.each(pwaIcons.filter((icon) => icon.drawing === "full"))(
+  "$file draws the red ball in the white letter's ring, both feet in the red wave",
+  (icon) => {
+    const image = decode(renderPwaIcon(icon));
+    const at = (x: number, y: number) =>
+      image.pixel((x * icon.size) / 120, (y * icon.size) / 120).slice(0, 3);
 
-  expect(at([151, 293])).toEqual(mark);
-  expect(at([139.75, -180])).toEqual(mark);
-  expect(at([340, 293])).toEqual(tile);
-  expect(at([199, -86])).toEqual(tile);
+    expect(at(35, 42)).toEqual(red);
+    expect(at(19, 42)).toEqual(white);
+    expect(at(46, 70)).toEqual(white);
+    expect(at(95, 70)).toEqual(white);
+    expect(at(71, 62)).toEqual(navy);
+    expect(at(46, 88)).toEqual(white);
+    expect(at(95, 88)).toEqual(white);
+    expect(at(28, 90)).toEqual(red);
+    expect(at(71, 95)).toEqual(red);
+    expect(at(110, 90)).toEqual(red);
+  },
+);
+
+test("the 16px favicon keeps a whole-pixel ring, ball and stems", () => {
+  const icon = pwaIcons.find((candidate) => candidate.drawing === "pixel");
+  assert.ok(icon);
+  const image = decode(renderPwaIcon(icon));
+  const rows = Array.from({ length: icon.size }, (_, y) =>
+    Array.from({ length: icon.size }, (__, x) => inkName(image.pixel(x, y).slice(0, 3))).join(""),
+  );
+
+  expect(image.pixel(0, 0)[3]).toBeLessThan(255);
+  expect(rows).toEqual([
+    "................",
+    "................",
+    "...www...www....",
+    "..wrrrw.wwww....",
+    "..wrrrwww..ww...",
+    "..wrrrwww..ww...",
+    "...wwwww...ww...",
+    "....www....ww...",
+    "....ww.....ww...",
+    "....ww.....ww...",
+    "rrrrwwrrrrrwwrrr",
+    "rrrrwwrrrrrwwrrr",
+    "rrrrwwrrrrrwwrrr",
+    "rrrrrrrrrrrrrrrr",
+    "rrrrrrrrrrrrrrrr",
+    "rrrrrrrrrrrrrrrr",
+  ]);
 });
 
-test("the maskable icon keeps every mark pixel inside the 80% safe circle", () => {
-  const icon = pwaIcons.find(
-    (candidate) => candidate.tile === "full-bleed" && candidate.size === 512,
-  );
-  expect(icon).toBeDefined();
-  if (icon === undefined) return;
+test("the maskable icon keeps the letter and ball inside the 80% safe circle", () => {
+  const icon = pwaIcons.find((candidate) => candidate.drawing === "safe-circle");
+  assert.ok(icon);
   const image = decode(renderPwaIcon(icon));
-  const background = hexToRgb(designTokens.light.color.foreground).join();
   const center = icon.size / 2;
   let farthest = 0;
   for (let y = 0; y < icon.size; y += 1) {
     for (let x = 0; x < icon.size; x += 1) {
-      if (image.pixel(x, y).join() !== background) {
+      if (image.pixel(x, y).join() === white.join()) {
         farthest = Math.max(farthest, Math.hypot(x + 0.5 - center, y + 0.5 - center));
       }
     }
   }
 
+  expect(farthest).toBeGreaterThan(0);
   expect(farthest).toBeLessThanOrEqual(icon.size * maskableSafeRadiusShare);
 });
 
@@ -122,6 +157,11 @@ function decode(png: Buffer): DecodedPng {
       return [...pixels.subarray(offset, offset + channels)];
     },
   };
+}
+
+function inkName(pixel: number[]): string {
+  if (pixel.join() === white.join()) return "w";
+  return pixel.join() === red.join() ? "r" : ".";
 }
 
 function hexToRgb(hex: string): number[] {
