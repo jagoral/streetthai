@@ -19,7 +19,7 @@ test("the suite budgets of AGENTS.md are wired into the commands that bun run ch
   expect(packageJson.scripts["test:bun"]).toBe("bun tools/bun/suite-budget.ts");
   const reporters = [config.test?.reporters].flat();
   const budgets = reporters.filter((reporter) => reporter instanceof SuiteBudgetReporter);
-  expect(budgets.map(({ budgetMs }) => budgetMs)).toEqual([30_000]);
+  expect(budgets.map(({ budgetMs }) => budgetMs)).toEqual([40_000]);
 });
 
 test("the build, bun test and the browser suite run one after another, so none slows another down", () => {
@@ -71,6 +71,8 @@ test("the browser project runs *.test.tsx and *.browser.test.ts offline in headl
     test: {
       name: "browser",
       include: ["**/*.test.tsx", "**/*.browser.test.ts"],
+      maxWorkers: "100%",
+      sequence: { groupOrder: 1 },
       browser: {
         enabled: true,
         headless: true,

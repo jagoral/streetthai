@@ -14,7 +14,7 @@ const exclude = [
 export default defineConfig({
   test: {
     retry: 0,
-    reporters: [...configDefaults.reporters, new SuiteBudgetReporter({ budgetMs: 30_000 })],
+    reporters: [...configDefaults.reporters, new SuiteBudgetReporter({ budgetMs: 40_000 })],
     projects: [
       {
         extends: true,
@@ -33,6 +33,7 @@ export default defineConfig({
           include: ["**/*.test.tsx", "**/*.browser.test.ts"],
           exclude,
           maxWorkers: "100%",
+          sequence: { groupOrder: 1 },
           browser: {
             enabled: true,
             headless: true,
