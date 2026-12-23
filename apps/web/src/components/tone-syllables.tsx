@@ -100,6 +100,8 @@ export interface ToneSyllableProps {
   gaps: ToneGaps;
   ride: BallRide | undefined;
   isFirst: boolean;
+  /** Whether the ball rests at the end of this stroke, as after a price that was heard right. */
+  isRest?: boolean;
   /** Which part of the line this syllable is, when its stroke draws itself as the line opens. */
   opening?: OpeningPart | undefined;
 }
@@ -117,6 +119,7 @@ export function ToneSyllable({
   gaps,
   ride,
   isFirst,
+  isRest = false,
   opening,
 }: ToneSyllableProps) {
   const { tone, soundSpelling, joinsNext } = syllable;
@@ -192,6 +195,22 @@ export function ToneSyllable({
           size={size}
           left={startInset}
           top={size.strokesTop + toneStrokePoint(tone, 0).y * size.high}
+        />
+      )}
+      {isRest && (
+        <span
+          aria-hidden="true"
+          data-slot="resting-ball"
+          className="pointer-events-none absolute z-10 rounded-full bg-foreground"
+          style={{
+            marginLeft: -size.ball / 2,
+            marginTop: -size.ball / 2,
+            left: `calc(100% - ${endInset + hyphenWidth}px)`,
+            top: size.strokesTop + toneStrokePoint(tone, 1).y * size.high,
+            width: size.ball,
+            height: size.ball,
+            boxShadow: `0 0 0 ${size.ballEdge}px var(--background)`,
+          }}
         />
       )}
       <span className="sr-only">{` ${tone} tone`}</span>

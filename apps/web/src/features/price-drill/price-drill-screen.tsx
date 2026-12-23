@@ -12,6 +12,7 @@ import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import { Button } from "../../components/ui/button.tsx";
 import { VoiceChoice } from "../../components/voice-choice.tsx";
 import { cn } from "../../lib/utils.ts";
+import { formatBaht } from "./price-format.ts";
 import { priceQuestions, type PriceQuestion } from "./price-questions.ts";
 
 export interface PriceDrillScreenProps {
@@ -338,17 +339,6 @@ function resultOf(amount: number, answer: number, pick: number | undefined): Res
   if (amount === answer) return "right";
   return amount === pick ? "wrong" : "idle";
 }
-
-function formatBaht(amount: number): string {
-  return bahtFormat.format(amount);
-}
-
-const bahtFormat = new Intl.NumberFormat("en", {
-  style: "currency",
-  currency: "THB",
-  currencyDisplay: "narrowSymbol",
-  maximumFractionDigits: 0,
-});
 
 const resultLabels = {
   right: ", correct answer",

@@ -1,4 +1,5 @@
-import { voices, type PriceItem } from "@streetthai/content";
+import { parseStudioPack, voices, type PriceItem } from "@streetthai/content";
+import thinSlicePack from "../../../src/content/packs/thin-slice.json";
 import { fixtureClipUrl } from "./phrase-content.ts";
 import { placeholderCatalog } from "./placeholder-catalog.ts";
 
@@ -24,4 +25,9 @@ export function pricesWithClips(ids?: readonly string[]): PriceItem[] {
     }
     return { ...item, lines };
   });
+}
+
+/** The price items of the committed pack, each with a clip in both voices. */
+export function packPrices(): readonly PriceItem[] {
+  return parseStudioPack(thinSlicePack).prices;
 }
