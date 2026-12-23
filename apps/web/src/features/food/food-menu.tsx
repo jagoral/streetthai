@@ -1,16 +1,27 @@
-import type { Dish } from "@streetthai/content";
+import type { Dish, Voice } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
-import { useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import {
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 import { NavGlyph, navItems } from "../../components/nav-items.tsx";
+import type { DbConnection } from "../../db/use-street-thai-db.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useStageWindow, type StageWindow } from "../../stage/stage-window.ts";
+import { useLearnerVoice } from "../learner/use-learner-voice.ts";
 import { dishListName } from "./dish-desktop.tsx";
 import { DishTune, type TuneSize } from "./dish-tune.tsx";
 import { orderParts } from "./order-parts.ts";
 
 export interface FoodMenuProps {
   dishes: readonly Dish[];
+  /** Tells the menu the polite word, so that a dish it opens plays in the right voice at once. */
+  connection: DbConnection | undefined;
   memory: StageMemory;
 }
 
@@ -19,7 +30,8 @@ export interface FoodMenuProps {
  * menu is one stop for Tab, which the arrow keys move. A dish opens beside the list and plays. Coming
  * back, the focus is on the dish that was open.
  */
-export function FoodMenu({ dishes, memory }: FoodMenuProps) {
+export function FoodMenu({ dishes, connection, memory }: FoodMenuProps) {
+  const voice = useLearnerVoice(connection);
   const window = useStageWindow();
   const list = useRef<HTMLUListElement>(null);
   const [stop, setStop] = useState(() => {
@@ -73,6 +85,7 @@ export function FoodMenu({ dishes, memory }: FoodMenuProps) {
           <MenuItem
             key={dish.slug}
             dish={dish}
+            voice={voice}
             window={window}
             isStop={index === stop}
             onFocus={() => setStop(index)}
@@ -117,16 +130,20 @@ function MenuFrame({ note, children }: MenuFrameProps) {
 
 interface MenuItemProps {
   dish: Dish;
+  voice: Voice;
   window: StageWindow;
   isStop: boolean;
   onFocus: () => void;
   onOpen: () => void;
 }
 
-function MenuItem({ dish, window, isStop, onFocus, onOpen }: MenuItemProps) {
+function MenuItem({ dish, voice, window, isStop, onFocus, onOpen }: MenuItemProps) {
   const [isPointed, setIsPointed] = useState(false);
-  const { syllables } = dish.sentences.male;
-  const tune = syllables.slice(0, orderParts(dish.sentences.male).firstRow);
+  const sentence = dish.sentences[voice];
+  const tune = useMemo(
+    () => sentence.syllables.slice(0, orderParts(sentence).firstRow),
+    [sentence],
+  );
   const { word, gap, size } = menuSize(window);
   const free = columnWidth(window) - 32 - gap - dish.name.length * word * letterWidth;
   const growth = Math.max(1, Math.min(largestGrowth, free / (tune.length * size.step)));

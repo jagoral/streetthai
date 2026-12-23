@@ -10,6 +10,10 @@ import {
   useLearnerVoiceChoice,
   voiceForPoliteParticle,
 } from "../src/features/learner/use-learner-voice.ts";
+import { DishDesktop } from "../src/features/food/dish-desktop.tsx";
+import { FoodMenu } from "../src/features/food/food-menu.tsx";
+import { createStageMemory } from "../src/stage/stage-memory.ts";
+import { packDishes } from "./dish-content.ts";
 import { PhraseList } from "../src/features/phrases/phrase-list.tsx";
 import globalCss from "../src/styles.css?inline";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
@@ -127,6 +131,51 @@ test("useLearnerVoice falls back to male without throwing when storage fails to 
   });
 
   await expect.element(page.getByTestId("voice")).toHaveTextContent("male");
+});
+
+test("a dish opened from a menu that was loaded directly plays in the saved voice", async () => {
+  await page.viewport(1280, 800);
+  const options = { loadStorage: async () => getRxStorageDexie(), name: TEST_DB_NAME };
+  const { db } = await createDbConnection(options).open();
+  await db.savePoliteParticle("ka");
+  await db.close();
+
+  const connection = createDbConnection(options);
+  cleanups.push(async () => (await connection.open()).db.close());
+  const [dish] = packDishes();
+  if (dish === undefined) throw new Error("the pack has no dishes");
+  const audio = new FakeAudioPlayer();
+  const memory = createStageMemory();
+  const slower = createSlowerStore();
+  const { unmount } = mountRoutes({
+    initialPath: "/food",
+    routes: [
+      {
+        path: "/food",
+        component: () => <FoodMenu dishes={[dish]} connection={connection} memory={memory} />,
+      },
+      {
+        path: "/food/$slug",
+        component: function OpenDish() {
+          const { voice, choose } = useLearnerVoiceChoice(connection);
+          return (
+            <DishDesktop
+              {...{ dish, audio, slower, voice, memory }}
+              dishes={[dish]}
+              onVoiceChange={choose}
+            />
+          );
+        },
+      },
+    ],
+  });
+  await connection.open();
+  await page.getByRole("link", { name: dish.name }).click();
+  await expect
+    .element(page.getByRole("button", { name: "kâ", exact: true, pressed: true }))
+    .toBeVisible();
+  await expect.poll(() => audio.started).toEqual([dish.sentences.female.clip?.url]);
+  unmount();
 });
 
 async function clearTestDatabases(nameFragment: string): Promise<void> {

@@ -2,7 +2,7 @@ import { particles, voices, type Dish, type Voice } from "@streetthai/content";
 import { useParams } from "@tanstack/react-router";
 import { useState } from "react";
 import { beforeEach, expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { cdp, page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { DishDesktop } from "../src/features/food/dish-desktop.tsx";
@@ -76,6 +76,29 @@ test("the pointer on a dish makes its tune grow, and with reduced motion the bal
   await expect.poll(() => getComputedStyle(tune).scale).toBe("1.6");
   await menuLink("Som tam").hover();
   await expect.poll(ball).toBeNull();
+});
+
+test("the ball rides a dish once while the pointer rests on it, also when the focus moves", async () => {
+  await cdp().send("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-reduced-motion", value: "no-preference" }],
+  });
+  try {
+    mount("/food");
+    const link = menuLink("Pad Thai");
+    await menuLink("Som tam").hover();
+    await link.hover();
+    const ride = () =>
+      link.element().querySelector('[data-slot="dish-ball"]')?.getAnimations().at(0);
+    await expect.poll(ride).toBeDefined();
+    const started = ride();
+    await userEvent.tab();
+    await userEvent.keyboard("{ArrowDown}{ArrowDown}");
+    expect(ride()).toBe(started);
+  } finally {
+    await cdp().send("Emulation.setEmulatedMedia", {
+      features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+    });
+  }
 });
 
 test("the menu is one stop for Tab, the arrows move inside it and Enter opens the dish and plays it", async () => {
@@ -270,7 +293,10 @@ function mount(initialPath: string, shown: readonly Dish[] = dishes): MountedFoo
   const routes = mountPaths({
     initialPath,
     routes: [
-      { path: "/food", component: () => <FoodMenu dishes={shown} memory={memory} /> },
+      {
+        path: "/food",
+        component: () => <FoodMenu dishes={shown} connection={undefined} memory={memory} />,
+      },
       { path: "/food/$slug", component: OpenDish },
     ],
   });

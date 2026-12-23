@@ -10,11 +10,11 @@ export const Route = createFileRoute("/_tabs/food")({
 
 function FoodPage() {
   const dishes = Route.useLoaderData();
-  const { stage } = Route.useRouteContext();
+  const { db, stage } = Route.useRouteContext();
   return (
     <ByWidth
       phone={<FoodList dishes={dishes} />}
-      desktop={<FoodMenu dishes={dishes} memory={stage} />}
+      desktop={<FoodMenu dishes={dishes} connection={db} memory={stage} />}
     />
   );
 }
