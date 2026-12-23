@@ -110,12 +110,13 @@ function recordingPlayer(): RecordingPlayer {
 async function tap(action: () => Promise<void>): Promise<void> {
   const button = document.createElement("button");
   button.textContent = "Play";
-  let result: Promise<void> | undefined;
+  let outcome: Promise<PromiseSettledResult<void>[]> | undefined;
   button.addEventListener("click", () => {
-    result = action();
+    outcome = Promise.allSettled([action()]);
   });
   document.body.replaceChildren(button);
   await userEvent.click(button);
-  if (result === undefined) throw new Error("the tap did not run its action");
-  await result;
+  if (outcome === undefined) throw new Error("the tap did not run its action");
+  const [result] = await outcome;
+  if (result?.status === "rejected") throw result.reason;
 }
