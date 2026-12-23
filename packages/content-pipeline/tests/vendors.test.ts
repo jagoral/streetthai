@@ -8,7 +8,7 @@ import {
   ElevenLabsError,
   LoudnessReportError,
 } from "../index.ts";
-import { generated, statementBrief } from "./builders.ts";
+import { generated } from "./builders.ts";
 
 function answering(respond: () => Response) {
   const requests: Request[] = [];
@@ -64,7 +64,7 @@ test("surfaces a refused ElevenLabs request with its status", async () => {
   expect(error).toMatchObject({ status: 402 });
 });
 
-test("asks Gemini Helium for a phrase and returns the raw text with its token use", async () => {
+test("asks Gemini Helium for an item with the instructions of its kind and returns the raw text with its token use", async () => {
   const { fetch, requests } = answering(() =>
     Response.json({
       candidates: [
@@ -74,11 +74,12 @@ test("asks Gemini Helium for a phrase and returns the raw text with its token us
     }),
   );
   const write = createGeminiWriter({ apiKey: "key", fetch });
-  const generation = await write(statementBrief, ["male: too long."]);
+  const generation = await write("price", "Amount: 40 baht", ["male: too long."]);
   expect(generation).toEqual({ text: generated(), inputTokens: 5, outputTokens: 7 });
   expect(requests[0]?.url).toContain("/models/gemini-helium:generateContent");
   const body = await requests[0]?.text();
-  expect(body).toContain(statementBrief.intent);
+  expect(body).toContain("Amount: 40 baht");
+  expect(body).toContain("for a listening drill");
   expect(body).toContain("male: too long.");
 });
 
@@ -89,7 +90,7 @@ test("returns Gemini output that breaks the schema instead of throwing", async (
     }),
   );
   const write = createGeminiWriter({ apiKey: "key", fetch });
-  expect((await write(statementBrief, [])).text).toBe("{}");
+  expect((await write("dish", "Dish: Joke", [])).text).toBe("{}");
 });
 
 test("raises the gain until the limited clip measures -16 LUFS, and tags it as AI voice", async () => {

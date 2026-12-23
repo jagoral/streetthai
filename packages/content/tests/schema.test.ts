@@ -126,6 +126,32 @@ describe("phraseCardSchema", () => {
   });
 });
 
+describe("Reply Variants", () => {
+  const reply = { meaning: "Scan or cash?", lines: { male: malePriceLine, female: femaleLine } };
+
+  test("defaults to none, so cards without replies still parse", () => {
+    expect(phraseCardSchema.parse(phraseCard()).replyVariants).toEqual([]);
+  });
+
+  test("holds a line per vendor voice, with an optional particle and clip", () => {
+    const { particle: _particle, ...bare } = malePriceLine;
+    const male = { ...bare, clip: { url: "/r.mp3", source: "preview" } };
+    const card = phraseCardSchema.parse(
+      phraseCard({ replyVariants: [{ ...reply, lines: { ...reply.lines, male } }] }),
+    );
+    expect(card.replyVariants[0]?.lines.male.particle).toBeUndefined();
+    expect(card.replyVariants[0]?.lines.male.clip?.url).toBe("/r.mp3");
+  });
+
+  test("rejects a reply whose particle does not match its voice", () => {
+    const swapped = { ...reply, lines: { male: femaleLine, female: femaleLine } };
+    const result = phraseCardSchema.safeParse(phraseCard({ replyVariants: [swapped] }));
+    expect(result.error?.issues.map((issue) => issue.path.join("."))).toEqual([
+      "replyVariants.0.lines.male.particle",
+    ]);
+  });
+});
+
 describe("syllableSchema", () => {
   test("accepts exactly the five tones from @streetthai/ui", () => {
     for (const tone of tones) {
@@ -203,6 +229,13 @@ describe("dishSchema", () => {
     expect(parsed.sentences.male.particle).toBe("kráp");
     expect(parsed.sentences.female.particle).toBe("kâ");
     expect(parsed.sentences.male.thai).not.toBe(parsed.sentences.female.thai);
+  });
+
+  test("accepts a clip on each sentence", () => {
+    const { male, female } = dish().sentences;
+    const clip = { url: "/d.mp3", source: "preview" };
+    const parsed = dishSchema.parse(dish({ sentences: { male: { ...male, clip }, female } }));
+    expect(parsed.sentences.male.clip).toEqual(clip);
   });
 
   test("rejects a dish whose sentence particle does not match its voice", () => {

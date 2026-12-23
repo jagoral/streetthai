@@ -22,7 +22,7 @@ Every Phrase Card carries a review status: `placeholder`, `generated` or `audite
 
 ## Sound Spelling is model-generated at first and checked by machine on every card
 
-The model emits Sound Spelling and per-syllable tones in the same structured output as the Thai, so they cannot drift apart. Every card must parse against the Sound Spelling syllable schema, use only valid tone marks, and carry the particle that matches its voice: male `kráp`, female `kâ` or `ká` by sentence type. A card that fails is regenerated, not hand-patched. Once the build-time G2P Trie in `scripts/g2p/` lands, it re-derives Sound Spelling for every committed card, and any card where G2P and the model disagree joins its pack's spot-check sample.
+The model emits Sound Spelling and per-syllable tones in the same structured output as the Thai, so they cannot drift apart. Every card must parse against the Sound Spelling syllable schema, use only valid tone marks, and carry the particle that matches its voice: male `kráp`, female `kâ` or `ká` by sentence type. A word whose Sound Spelling chapters 06-07 or the golden corpus already fix must match it, and a price line must say its amount. A card that fails is regenerated, not hand-patched. The pipeline is a local command, `bun run content:generate` in `packages/content-pipeline`, because it runs only when content changes and the owner listens before anything is committed. Once the build-time G2P Trie in `scripts/g2p/` lands, it re-derives Sound Spelling for every committed card, and any card where G2P and the model disagree joins its pack's spot-check sample.
 
 ## ElevenLabs pregenerates whole sentences per particle
 

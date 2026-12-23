@@ -44,6 +44,7 @@ export function worstCaseCard(): PhraseCard {
     meaning: `${male.gloss} ${female.gloss}`,
     tip: `${male.notes} ${female.notes}`,
     lines: { male: corpusLine(male, "kráp"), female: corpusLine(female, "ká") },
+    replyVariants: [],
   };
 }
 

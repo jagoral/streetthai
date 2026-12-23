@@ -38,11 +38,10 @@ export const dishSentenceSchema = z.strictObject({
   thai: z.string().trim().min(1),
   particle: z.enum(particles),
   syllables: z.array(syllableSchema).min(1),
-});
-
-export const phraseLineSchema = dishSentenceSchema.extend({
   clip: clipSchema.optional(),
 });
+
+export const phraseLineSchema = dishSentenceSchema;
 
 export const vendorLineSchema = z.strictObject({
   thai: z.string().trim().min(1),
@@ -51,12 +50,18 @@ export const vendorLineSchema = z.strictObject({
   clip: clipSchema.optional(),
 });
 
+export const replyVariantSchema = z.strictObject({
+  meaning: z.string().trim().min(1),
+  lines: z.record(z.enum(voices), vendorLineSchema).superRefine(eachMatchesItsVoice),
+});
+
 export const phraseCardSchema = z.strictObject({
   id: z.string().trim().min(1),
   status: z.enum(reviewStatuses),
   meaning: z.string().trim().min(1),
   tip: z.string().trim().min(1),
   lines: z.record(z.enum(voices), phraseLineSchema).superRefine(eachMatchesItsVoice),
+  replyVariants: z.array(replyVariantSchema).default([]),
 });
 
 export const priceItemSchema = z.strictObject({
@@ -96,6 +101,8 @@ export type Syllable = z.infer<typeof syllableSchema>;
 export type Clip = z.infer<typeof clipSchema>;
 
 export type PhraseCard = z.infer<typeof phraseCardSchema>;
+
+export type ReplyVariant = z.infer<typeof replyVariantSchema>;
 
 export type PhraseLine = z.infer<typeof phraseLineSchema>;
 

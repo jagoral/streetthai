@@ -1,24 +1,24 @@
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { generateText, NoObjectGeneratedError, Output } from "ai";
-import { phraseInstructions } from "./data/phrase-instructions.ts";
-import { generatedPhraseSchema } from "./parse/generated-phrase.ts";
-import type { WritePhrase } from "./pipeline.ts";
+import { dishInstructions, phraseInstructions, priceInstructions } from "./data/instructions.ts";
+import { generatedSchemas, type ItemKind } from "./parse/generated.ts";
+import type { WriteItem } from "./pipeline.ts";
 
 export interface GeminiOptions {
   readonly apiKey: string;
   readonly fetch: typeof globalThis.fetch;
 }
 
-/** Writes phrases with Gemini Helium (ADR-0009). Sends the brief and the writing rules, nothing else. */
-export function createGeminiWriter(options: GeminiOptions): WritePhrase {
+/** Writes items with Gemini Helium (ADR-0009). Sends the brief and the writing rules, nothing else. */
+export function createGeminiWriter(options: GeminiOptions): WriteItem {
   const model = createGoogleGenerativeAI(options)("gemini-helium");
-  return async (brief, problems) => {
+  return async (kind, prompt, problems) => {
     try {
       const { text, usage } = await generateText({
         model,
-        output: Output.object({ schema: generatedPhraseSchema }),
-        instructions: phraseInstructions,
-        prompt: promptFor(brief, problems),
+        output: Output.object({ schema: generatedSchemas[kind] }),
+        instructions: instructions[kind],
+        prompt: withProblems(prompt, problems),
       });
       return { text, ...tokens(usage) };
     } catch (error) {
@@ -37,18 +37,18 @@ function tokens(usage: Usage | undefined) {
   return { inputTokens: usage?.inputTokens ?? 0, outputTokens: usage?.outputTokens ?? 0 };
 }
 
-function promptFor(brief: Parameters<WritePhrase>[0], problems: readonly string[]): string {
-  const lines = [
-    `Situation: ${brief.situation}`,
-    `The learner wants to: ${brief.intent}`,
-    `Sentence type: ${brief.sentence === "question" ? "direct question" : "statement or polite request"}`,
-  ];
-  if (problems.length > 0) {
-    lines.push(
-      "",
-      "An earlier version was thrown away for these reasons. Write a new one without them:",
-      ...problems.map((problem) => `- ${problem}`),
-    );
-  }
-  return lines.join("\n");
+function withProblems(prompt: string, problems: readonly string[]): string {
+  if (problems.length === 0) return prompt;
+  return [
+    prompt,
+    "",
+    "An earlier version was thrown away for these reasons. Write a new one without them:",
+    ...problems.map((problem) => `- ${problem}`),
+  ].join("\n");
 }
+
+const instructions = {
+  phrase: phraseInstructions,
+  price: priceInstructions,
+  dish: dishInstructions,
+} as const satisfies Readonly<Record<ItemKind, string>>;

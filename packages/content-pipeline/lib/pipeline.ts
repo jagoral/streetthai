@@ -1,14 +1,9 @@
-import { voices, type PhraseCard, type StudioPack, type Voice } from "@streetthai/content";
-import { checkPhrase } from "./check-phrase.ts";
-import type { ReplyVariantDraft } from "./parse/generated-phrase.ts";
-import type { PhraseBrief } from "./phrase-brief.ts";
-import { saysTheSame } from "./transcript.ts";
-
-/** Clips are mastered to this integrated loudness, in LUFS. */
-export const targetLufs = -16;
-
-/** Largest accepted distance from `targetLufs`, in LU. */
-export const lufsTolerance = 0.5;
+import type { Dish, PhraseCard, PriceItem, StudioPack, Voice } from "@streetthai/content";
+import type { PackBriefs, PhraseBrief } from "./briefs.ts";
+import { checkDish, checkPhrase, checkPrice, priceId, type Check } from "./check-item.ts";
+import type { ItemKind } from "./parse/generated.ts";
+import { dishPrompt, phrasePrompt, pricePrompt, repliesPrompt } from "./prompts.ts";
+import { voiceLines, type Voicing } from "./voicing.ts";
 
 export interface Generation {
   readonly text: string;
@@ -16,8 +11,12 @@ export interface Generation {
   readonly outputTokens: number;
 }
 
-/** Writes one phrase. `problems` holds what failed in the previous attempt, if any. */
-export type WritePhrase = (brief: PhraseBrief, problems: readonly string[]) => Promise<Generation>;
+/** Writes one item. `problems` holds what failed in the previous attempt, if any. */
+export type WriteItem = (
+  kind: ItemKind,
+  prompt: string,
+  problems: readonly string[],
+) => Promise<Generation>;
 
 export interface Speech {
   readonly mp3: Uint8Array;
@@ -38,11 +37,11 @@ export type Master = (mp3: Uint8Array) => Promise<MasteredClip>;
 
 export type Transcribe = (mp3: Uint8Array) => Promise<string>;
 
-/** Saves one draft file and returns nothing; paths are relative to the pack's draft folder. */
+/** Saves one draft file; paths are relative to the pack's draft folder. */
 export type SaveDraft = (path: string, content: string | Uint8Array) => Promise<void>;
 
 export interface PipelineAdapters {
-  readonly write: WritePhrase;
+  readonly write: WriteItem;
   readonly speak: Speak;
   readonly master: Master;
   readonly transcribe: Transcribe;
@@ -51,16 +50,19 @@ export interface PipelineAdapters {
 
 export interface PipelineRequest {
   readonly packId: string;
-  readonly briefs: readonly PhraseBrief[];
+  readonly briefs: PackBriefs;
   readonly maxAttempts: number;
+  /** An earlier draft whose items are kept as they are, so only missing items are made. */
+  readonly keep?: StudioPack | undefined;
 }
 
-export interface PhraseAttempt extends Generation {
+export interface TextAttempt extends Generation {
   readonly problems: readonly string[];
 }
 
 export interface ClipAttempt {
   readonly seed: number;
+  readonly thai: string;
   readonly transcript: string;
   readonly lufs: number;
   readonly durationMs: number;
@@ -68,153 +70,165 @@ export interface ClipAttempt {
   readonly problems: readonly string[];
 }
 
-export interface PhraseReport {
+/** What it took to make one item. `failure` is null when the item passed. */
+export interface ItemReport {
   readonly id: string;
-  readonly passed: boolean;
-  readonly attempts: readonly PhraseAttempt[];
-  readonly replyVariants: readonly ReplyVariantDraft[];
-  readonly clips: Partial<Record<Voice, readonly ClipAttempt[]>>;
+  readonly kind: ItemKind;
+  readonly failure: string | null;
+  readonly texts: readonly TextAttempt[];
+  readonly takes: Readonly<Record<string, readonly ClipAttempt[]>>;
 }
 
 export interface PipelineResult {
   readonly pack: StudioPack;
-  readonly reports: readonly PhraseReport[];
+  /** One report per item made in this run; kept items have none. */
+  readonly reports: readonly ItemReport[];
 }
 
 /**
  * Takes briefs through generation, the automated checks and Preview Audio, and stages everything as
- * drafts. A card or clip that fails is made again, up to `maxAttempts` times, and never patched. The
- * pack holds only cards that passed with both clips.
+ * drafts. An item or clip that fails is made again, up to `maxAttempts` times, and never patched.
+ * The pack holds only items that passed with every clip, in brief order, and one failing item never
+ * loses the others.
  */
 export async function runPipeline(
   request: PipelineRequest,
   adapters: PipelineAdapters,
 ): Promise<PipelineResult> {
-  const made: MadePhrase[] = [];
-  for (let start = 0; start < request.briefs.length; start += phrasesAtOnce) {
-    const batch = request.briefs.slice(start, start + phrasesAtOnce);
-    made.push(
-      ...(await Promise.all(
-        batch.map((brief) => makePhrase(brief, request.maxAttempts, adapters)),
-      )),
-    );
-  }
-  const phrases = made.flatMap(({ card }) => (card === undefined ? [] : [card]));
-  const reports = made.map(({ report }) => report);
+  const { briefs, keep } = request;
+  const maker = createMaker(adapters, request.maxAttempts);
+  const [phrases, prices, dishes] = await Promise.all([
+    Promise.all(
+      briefs.phrases.map((brief) => {
+        const kept = keep?.phrases.find((card) => card.id === brief.id);
+        if (kept !== undefined && kept.replyVariants.length > 0) return kept;
+        return maker.make(
+          brief.id,
+          "phrase",
+          kept === undefined ? phrasePrompt(brief) : repliesPrompt(brief, kept.lines.male.thai),
+          (text) => checkCard(brief, text, kept),
+          voicePhrase,
+        );
+      }),
+    ),
+    Promise.all(
+      briefs.prices.map(
+        (brief) =>
+          keep?.prices.find((item) => item.id === priceId(brief)) ??
+          maker.make(
+            priceId(brief),
+            "price",
+            pricePrompt(brief),
+            (text) => checkPrice(brief, text),
+            voicePrice,
+          ),
+      ),
+    ),
+    Promise.all(
+      briefs.dishes.map(
+        (brief) =>
+          keep?.dishes.find((dish) => dish.slug === brief.slug) ??
+          maker.make(
+            brief.slug,
+            "dish",
+            dishPrompt(brief),
+            (text) => checkDish(brief, text),
+            voiceDish,
+          ),
+      ),
+    ),
+  ]);
   const pack: StudioPack = {
     id: request.packId,
-    automatedChecksPassed: phrases.length === request.briefs.length,
+    automatedChecksPassed: ![...phrases, ...prices, ...dishes].includes(undefined),
     spotCheck: null,
-    phrases,
-    prices: [],
-    dishes: [],
+    phrases: phrases.filter((item) => item !== undefined),
+    prices: prices.filter((item) => item !== undefined),
+    dishes: dishes.filter((item) => item !== undefined),
   };
-  await adapters.save("pack.json", toJson(pack));
-  await adapters.save("report.json", toJson(reports));
-  return { pack, reports };
+  await adapters.save("pack.json", `${JSON.stringify(pack, null, 2)}\n`);
+  return { pack, reports: maker.reports };
 }
 
-const phrasesAtOnce = 3;
-
-/** Keeps already accepted raw texts, by brief id, and sends every other brief to `write`. */
-export function reuseTexts(texts: ReadonlyMap<string, string>, write: WritePhrase): WritePhrase {
-  return async (brief, problems) => {
-    const text = problems.length === 0 ? texts.get(brief.id) : undefined;
-    return text === undefined ? write(brief, problems) : { text, inputTokens: 0, outputTokens: 0 };
-  };
+function checkCard(brief: PhraseBrief, text: string, kept?: PhraseCard): Check<PhraseCard> {
+  const check = checkPhrase(brief, text);
+  if (!check.ok || kept === undefined) return check;
+  return { ok: true, item: { ...kept, replyVariants: check.item.replyVariants } };
 }
 
-interface MadePhrase {
-  readonly card: PhraseCard | undefined;
-  readonly report: PhraseReport;
-}
+function createMaker(adapters: PipelineAdapters, maxAttempts: number) {
+  const reports: ItemReport[] = [];
 
-async function makePhrase(
-  brief: PhraseBrief,
-  maxAttempts: number,
-  adapters: PipelineAdapters,
-): Promise<MadePhrase> {
-  const attempts: PhraseAttempt[] = [];
-  let problems: readonly string[] = [];
-  while (attempts.length < maxAttempts) {
-    const generation = await adapters.write(brief, problems);
-    const check = checkPhrase(brief, generation.text);
-    await adapters.save(`raw/${brief.id}-${attempts.length + 1}.json`, generation.text);
-    problems = check.ok ? [] : check.problems;
-    attempts.push({ ...generation, problems });
-    if (check.ok) {
-      const { lines, clips } = await addClips(check.card, maxAttempts, adapters);
-      return {
-        card: lines === undefined ? undefined : { ...check.card, lines },
-        report: {
-          id: brief.id,
-          passed: lines !== undefined,
-          attempts,
-          replyVariants: check.replyVariants,
-          clips,
-        },
-      };
+  async function make<Item>(
+    id: string,
+    kind: ItemKind,
+    prompt: string,
+    check: (text: string) => Check<Item>,
+    voice: (item: Item, voicing: Voicing) => Promise<Item>,
+  ): Promise<Item | undefined> {
+    const texts: TextAttempt[] = [];
+    const takes: Record<string, readonly ClipAttempt[]> = {};
+    let made: Item | undefined;
+    let failure: string | null = null;
+    try {
+      const item = await writeChecked(id, kind, prompt, check, texts);
+      made = await voice(item, { adapters, maxAttempts, takes });
+    } catch (error) {
+      failure = error instanceof Error ? error.message : String(error);
     }
+    const report = { id, kind, failure, texts, takes };
+    reports.push(report);
+    await adapters.save(`reports/${id}.json`, `${JSON.stringify(report, null, 2)}\n`);
+    return made;
   }
-  return {
-    card: undefined,
-    report: { id: brief.id, passed: false, attempts, replyVariants: [], clips: {} },
-  };
-}
 
-interface VoicedCard {
-  readonly lines: PhraseCard["lines"] | undefined;
-  readonly clips: PhraseReport["clips"];
-}
-
-async function addClips(
-  card: PhraseCard,
-  maxAttempts: number,
-  adapters: PipelineAdapters,
-): Promise<VoicedCard> {
-  const clips: Partial<Record<Voice, readonly ClipAttempt[]>> = {};
-  const lines = { ...card.lines };
-  let allPassed = true;
-  for (const voice of voices) {
-    const url = `clips/${card.id}-${voice}.mp3`;
-    const attempts = await makeClip(card.lines[voice].thai, voice, url, maxAttempts, adapters);
-    clips[voice] = attempts;
-    if (attempts.at(-1)?.problems.length === 0) {
-      lines[voice] = { ...card.lines[voice], clip: { url, source: "preview" } };
-    } else {
-      allPassed = false;
+  async function writeChecked<Item>(
+    id: string,
+    kind: ItemKind,
+    prompt: string,
+    check: (text: string) => Check<Item>,
+    texts: TextAttempt[],
+  ): Promise<Item> {
+    let problems: readonly string[] = [];
+    while (texts.length < maxAttempts) {
+      const generation = await adapters.write(kind, prompt, problems);
+      await adapters.save(`raw/${id}-${texts.length + 1}.json`, generation.text);
+      const result = check(generation.text);
+      problems = result.ok ? [] : result.problems;
+      texts.push({ ...generation, problems });
+      if (result.ok) return result.item;
     }
+    throw new TextRejectedError(id);
   }
-  return { lines: allPassed ? lines : undefined, clips };
+
+  return { make, reports };
 }
 
-async function makeClip(
-  thai: string,
-  voice: Voice,
-  path: string,
-  maxAttempts: number,
-  adapters: PipelineAdapters,
-): Promise<readonly ClipAttempt[]> {
-  const attempts: ClipAttempt[] = [];
-  while (attempts.length < maxAttempts) {
-    const seed = attempts.length + 1;
-    const speech = await adapters.speak(thai, voice, seed);
-    const { mp3, lufs, durationMs } = await adapters.master(speech.mp3);
-    const transcript = await adapters.transcribe(mp3);
-    const problems = [
-      ...(saysTheSame(thai, transcript) ? [] : ["The transcript differs from the card's Thai."]),
-      ...(Math.abs(lufs - targetLufs) <= lufsTolerance ? [] : [`The clip is at ${lufs} LUFS.`]),
-    ];
-    attempts.push({ seed, transcript, lufs, durationMs, credits: speech.credits, problems });
-    if (problems.length === 0) {
-      await adapters.save(path, mp3);
-      return attempts;
-    }
-    await adapters.save(path.replace("clips/", `rejected/${seed}-`), mp3);
+/** Thrown when no generation of an item passed the checks after the allowed attempts. */
+class TextRejectedError extends Error {
+  constructor(id: string) {
+    super(`No text for ${id} passed its checks.`);
+    this.name = "TextRejectedError";
   }
-  return attempts;
 }
 
-function toJson(value: StudioPack | readonly PhraseReport[]): string {
-  return `${JSON.stringify(value, null, 2)}\n`;
+async function voicePhrase(card: PhraseCard, voicing: Voicing): Promise<PhraseCard> {
+  const [lines, replyVariants] = await Promise.all([
+    voiceLines(card.id, card.lines, voicing),
+    Promise.all(
+      card.replyVariants.map(async (reply, index) => ({
+        ...reply,
+        lines: await voiceLines(`${card.id}-reply-${index + 1}`, reply.lines, voicing),
+      })),
+    ),
+  ]);
+  return { ...card, lines, replyVariants };
+}
+
+async function voicePrice(item: PriceItem, voicing: Voicing): Promise<PriceItem> {
+  return { ...item, lines: await voiceLines(item.id, item.lines, voicing) };
+}
+
+async function voiceDish(dish: Dish, voicing: Voicing): Promise<Dish> {
+  return { ...dish, sentences: await voiceLines(dish.slug, dish.sentences, voicing) };
 }

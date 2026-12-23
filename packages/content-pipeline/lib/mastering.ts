@@ -1,5 +1,6 @@
 import { parseLoudness, type Loudness } from "./parse/loudness.ts";
-import { targetLufs, type Master, type MasteredClip } from "./pipeline.ts";
+import type { Master, MasteredClip } from "./pipeline.ts";
+import { targetLufs } from "./voicing.ts";
 
 export interface FfmpegOutput {
   readonly stdout: Uint8Array;

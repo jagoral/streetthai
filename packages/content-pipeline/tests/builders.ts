@@ -1,4 +1,4 @@
-import type { PhraseBrief } from "../index.ts";
+import type { DishBrief, PhraseBrief, PriceBrief } from "../index.ts";
 
 export const statementBrief: PhraseBrief = {
   id: "stop-here",
@@ -38,13 +38,45 @@ export const femaleSoftenedWrong = {
   words: [...market, ná, kâ],
 };
 
+const bareLine = { thai: "จอด ตลาด", particle: null, words: market };
+
 export const vendorReply = {
-  voice: "male",
   meaning: "By the market.",
-  thai: "จอด ตลาด",
-  particle: null,
-  words: market,
+  sentence: "statement",
+  male: bareLine,
+  female: bareLine,
 };
+
+export const questionReply = {
+  meaning: "Stop by the market?",
+  sentence: "question",
+  male: maleLine,
+  female: femaleQuestion,
+};
+
+const forty = {
+  thai: "สี่สิบ",
+  syllables: [
+    { soundSpelling: "sìi", tone: "low" },
+    { soundSpelling: "sìp", tone: "low" },
+  ],
+};
+const baht = { thai: "บาท", syllables: [{ soundSpelling: "bàat", tone: "low" }] };
+
+export const fortyBaht: PriceBrief = { amount: 40, reading: "full", situation: "At a stall" };
+
+export function generatedPrice(number = forty): string {
+  return JSON.stringify({
+    male: { thai: `${number.thai}บาทครับ`, particle: "kráp", words: [number, baht, kráp] },
+    female: { thai: `${number.thai}บาทค่ะ`, particle: "kâ", words: [number, baht, kâ] },
+  });
+}
+
+export const marketDish: DishBrief = { slug: "joke", name: "Joke", description: "rice porridge" };
+
+export function generatedDish(overrides: Record<string, unknown> = {}): string {
+  return JSON.stringify({ male: maleLine, female: femaleStatement, ...overrides });
+}
 
 export function generated(overrides: Record<string, unknown> = {}): string {
   return JSON.stringify({
@@ -52,7 +84,7 @@ export function generated(overrides: Record<string, unknown> = {}): string {
     tip: "Say jɔ̀ɔt with a clean stop at the end.",
     male: maleLine,
     female: femaleStatement,
-    replyVariants: [vendorReply, vendorReply],
+    replyVariants: [vendorReply, questionReply],
     ...overrides,
   });
 }
