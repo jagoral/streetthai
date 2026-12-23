@@ -33,6 +33,18 @@ export type Master = (mp3: Uint8Array) => Promise<MasteredClip>;
 
 export type Transcribe = (mp3: Uint8Array) => Promise<string>;
 
+/** One character of a line and the seconds of the clip in which it is said. */
+export interface AlignedCharacter {
+  readonly text: string;
+  readonly start: number;
+  readonly end: number;
+}
+
+export type Alignment = readonly AlignedCharacter[];
+
+/** Finds when a finished clip says each character of its Thai. */
+export type Align = (thai: string, mp3: Uint8Array) => Promise<Alignment>;
+
 /** Saves one draft file; paths are relative to the pack's draft folder. */
 export type SaveDraft = (path: string, content: string | Uint8Array) => Promise<void>;
 

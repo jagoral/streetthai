@@ -7,11 +7,17 @@ const inputFloor = 3;
 const cssBeige = "#f5f5dc";
 const visions = ["normal", "protan", "deutan", "tritan"] as const;
 const toneSeparationFloor = { normal: 11, protan: 6.5, deutan: 6.5, tritan: 4 } as const;
-const sameContourFloor = 10;
+const sameDirectionFloor = 10;
 const inkFloor = 16;
 const brandFloor = 10;
 const errorFloor = { normal: 12, protan: 7, deutan: 7, tritan: 7 } as const;
-const contours = { mid: "flat", low: "down", falling: "down", high: "up", rising: "up" } as const;
+const strokeDirections = {
+  mid: "flat",
+  low: "down",
+  falling: "down",
+  high: "up",
+  rising: "up",
+} as const;
 const machado = {
   protan: [
     [0.152286, 1.052583, -0.204868],
@@ -52,9 +58,7 @@ describe.each(themes)("%s theme WCAG contrast", (theme) => {
 
   test.each(
     tones.flatMap((name) =>
-      (["background", "card", "muted", "tonePlaying"] as const).map(
-        (surface) => [name, surface] as const,
-      ),
+      (["background", "card", "muted"] as const).map((surface) => [name, surface] as const),
     ),
   )("%s tone syllable reaches 4.5:1 on %s", (name, surface) => {
     expect(contrastRatio(tone[name], color[surface])).toBeGreaterThanOrEqual(textFloor);
@@ -99,8 +103,8 @@ describe.each(themes)("%s tone colors for colour-blind learners", (theme) => {
     const tooClose = pairs.flatMap(([first, second]) => {
       const distance = deltaE(tone[first], tone[second], vision);
       const floor =
-        contours[first] === contours[second]
-          ? Math.max(toneSeparationFloor[vision], sameContourFloor)
+        strokeDirections[first] === strokeDirections[second]
+          ? Math.max(toneSeparationFloor[vision], sameDirectionFloor)
           : toneSeparationFloor[vision];
       return distance < floor ? [`${first}/${second} ${distance.toFixed(1)} < ${floor}`] : [];
     });

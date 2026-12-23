@@ -15,9 +15,17 @@ export const Route = createFileRoute("/phrases/$id")({
 
 function PhraseCardPage() {
   const card = Route.useLoaderData();
-  const { audio, db } = Route.useRouteContext();
+  const { audio, slower, db } = Route.useRouteContext();
   const voice = useLearnerVoice(db);
-  return <PhraseCardScreen key={card.id} card={card} audio={audio} initialVoice={voice} />;
+  return (
+    <PhraseCardScreen
+      key={card.id}
+      card={card}
+      audio={audio}
+      slower={slower}
+      initialVoice={voice}
+    />
+  );
 }
 
 function PhraseNotFound() {

@@ -1,5 +1,6 @@
 import type { PriceItem } from "@streetthai/content";
 import { designTokens, designTokensCss } from "@streetthai/ui";
+import { StrictMode } from "react";
 import { afterEach, beforeAll, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { PriceDrillScreen } from "../src/features/price-drill/price-drill-screen.tsx";
@@ -68,6 +69,8 @@ test("a pick fills right or wrong, reveals the right amount, and Next plays the 
   const audio = new FakeAudioPlayer();
   mountDrill(pricesWithClips(), audio);
   await page.getByRole("button", { name: "Start" }).click();
+  await expect.element(page.getByRole("heading", { level: 1, name: "1 of 2" })).toBeVisible();
+  expect(strokeCount()).toBe(0);
 
   await page.getByRole("button", { name: "1000 baht" }).click();
 
@@ -75,6 +78,7 @@ test("a pick fills right or wrong, reveals the right amount, and Next plays the 
   const right = page.getByRole("button", { name: "95 baht, correct answer" });
   await expect.element(wrong).toBeVisible();
   await expect.element(page.getByText("Not quite")).toBeVisible();
+  expect(strokeCount()).toBeGreaterThan(0);
   await expect
     .element(page.getByText(`You picked ${baht(1000)}. It was ${baht(95)}.`))
     .toBeVisible();
@@ -106,6 +110,7 @@ test("a pick fills right or wrong, reveals the right amount, and Next plays the 
   await page.getByRole("button", { name: "Next" }).click();
 
   await expect.element(page.getByRole("heading", { level: 1, name: "2 of 2" })).toBeVisible();
+  expect(strokeCount()).toBe(0);
   expect(audio.started).toEqual([fixtureClipUrl, fixtureClipUrl]);
   await expect.element(page.getByRole("button", { name: "Next" })).not.toBeInTheDocument();
   await page.getByRole("button", { name: "1000 baht" }).click();
@@ -202,6 +207,33 @@ test("at 360px five-digit amounts, the feedback and the score card fit without o
   expectNoHorizontalOverflow();
 });
 
+test("in StrictMode, which runs effects twice, the clip still plays by itself and Replay stops it", async () => {
+  const audio = new FakeAudioPlayer();
+  mounted.push(
+    mountRoutes({
+      initialPath: "/prices",
+      routes: [
+        {
+          path: "/prices",
+          component: () => (
+            <StrictMode>
+              <PriceDrillScreen prices={pricesWithClips()} audio={audio} />
+            </StrictMode>
+          ),
+        },
+      ],
+    }),
+  );
+  await page.getByRole("button", { name: "Start" }).click();
+  const replay = page.getByRole("button", { name: "Replay" });
+
+  await expect.element(replay).toHaveAttribute("aria-pressed", "true");
+  expect([audio.started.length, audio.stops]).toEqual([2, 1]);
+  await replay.click();
+  await expect.element(replay).toHaveAttribute("aria-pressed", "false");
+  expect([audio.started.length, audio.stops]).toEqual([2, 2]);
+});
+
 function mountDrill(prices: readonly PriceItem[], audio: FakeAudioPlayer): void {
   mounted.push(
     mountRoutes({
@@ -212,6 +244,10 @@ function mountDrill(prices: readonly PriceItem[], audio: FakeAudioPlayer): void 
       ],
     }),
   );
+}
+
+function strokeCount(): number {
+  return document.querySelectorAll('[data-slot="tone-stroke"]').length;
 }
 
 function baht(amount: number): string {

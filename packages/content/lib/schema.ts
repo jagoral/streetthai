@@ -15,6 +15,11 @@ export const reviewStatuses = ["placeholder", "generated", "audited"] as const;
 
 export const clipSources = ["preview", "studio"] as const;
 
+const timesEverySyllableRule = {
+  path: ["clip", "timing"],
+  message: "A clip's timing needs one start and one end per syllable.",
+};
+
 export type Voice = (typeof voices)[number];
 
 export type Particle = keyof typeof particleScript;
@@ -29,28 +34,47 @@ export const syllableSchema = z.strictObject({
   joinsNext: z.boolean().default(false),
 });
 
+const seconds = z.number().nonnegative();
+
+/**
+ * When a clip says each syllable of its line, in seconds from its start, measured from the audio.
+ * Between one syllable's end and the next one's start the voice pauses.
+ */
+export const clipTimingSchema = z
+  .strictObject({
+    starts: z.array(seconds).readonly(),
+    ends: z.array(seconds).readonly(),
+    length: seconds,
+  })
+  .refine(runsForward, "Syllables must follow one another inside the clip.");
+
 export const clipSchema = z.strictObject({
   url: z.string().trim().min(1),
   source: z.enum(clipSources),
+  timing: clipTimingSchema.optional(),
 });
 
-const learnerLineSchema = z.strictObject({
-  thai: z.string().trim().min(1),
-  particle: z.enum(particles),
-  syllables: z.array(syllableSchema).min(1),
-  clip: clipSchema.optional(),
-});
+const learnerLineSchema = z
+  .strictObject({
+    thai: z.string().trim().min(1),
+    particle: z.enum(particles),
+    syllables: z.array(syllableSchema).min(1),
+    clip: clipSchema.optional(),
+  })
+  .refine(timesEverySyllable, timesEverySyllableRule);
 
 export const phraseLineSchema = learnerLineSchema;
 
 export const dishSentenceSchema = learnerLineSchema;
 
-export const vendorLineSchema = z.strictObject({
-  thai: z.string().trim().min(1),
-  particle: z.enum(particles).optional(),
-  syllables: z.array(syllableSchema).min(1),
-  clip: clipSchema.optional(),
-});
+export const vendorLineSchema = z
+  .strictObject({
+    thai: z.string().trim().min(1),
+    particle: z.enum(particles).optional(),
+    syllables: z.array(syllableSchema).min(1),
+    clip: clipSchema.optional(),
+  })
+  .refine(timesEverySyllable, timesEverySyllableRule);
 
 export const replyVariantSchema = z.strictObject({
   meaning: z.string().trim().min(1),
@@ -102,6 +126,8 @@ export type Syllable = z.infer<typeof syllableSchema>;
 
 export type Clip = z.infer<typeof clipSchema>;
 
+export type ClipTiming = z.infer<typeof clipTimingSchema>;
+
 export type PhraseCard = z.infer<typeof phraseCardSchema>;
 
 export type ReplyVariant = z.infer<typeof replyVariantSchema>;
@@ -119,6 +145,34 @@ export type DishSentence = z.infer<typeof dishSentenceSchema>;
 export type SpotCheck = z.infer<typeof spotCheckSchema>;
 
 export type StudioPack = z.infer<typeof studioPackSchema>;
+
+interface SyllableTimes {
+  readonly starts: readonly number[];
+  readonly ends: readonly number[];
+  readonly length: number;
+}
+
+interface TimedClip {
+  readonly timing?: SyllableTimes | undefined;
+}
+
+interface TimedLine {
+  readonly syllables: readonly Syllable[];
+  readonly clip?: TimedClip | undefined;
+}
+
+function timesEverySyllable({ syllables, clip }: TimedLine): boolean {
+  if (clip?.timing === undefined) return true;
+  const { starts, ends } = clip.timing;
+  return starts.length === syllables.length && ends.length === syllables.length;
+}
+
+function runsForward({ starts, ends, length }: SyllableTimes): boolean {
+  return starts.every((start, index) => {
+    const end = ends[index] ?? Number.NaN;
+    return start < end && end <= (starts[index + 1] ?? length);
+  });
+}
 
 interface VoiceCheckedLine {
   readonly thai: string;

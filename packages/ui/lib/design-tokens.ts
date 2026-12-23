@@ -15,9 +15,9 @@ export type TokenGroup = keyof ThemeTokens;
 /**
  * Design tokens shared by `apps/web` and the NitroUI mobile app (ADR-0002), as a light and a dark theme
  * with the same keys. Colors are the shadcn/ui semantic surface/foreground pairs on the Harbour Navy
- * palette in light and near-neutral charcoal in dark (ADR-0004), plus the floating tab bar glass, its
- * active capsule, inactive label and moving-lens colour fringe, the tone-playing highlight behind the syllable being spoken, and the logo red. `tone` holds the color of each tone's Sound
- * Spelling syllable text and contour sign (Paper names it `--tone-<tone>-text`); mid is the ink color.
+ * palette in light and near-black neutrals in dark (ADR-0004), plus the floating tab bar glass, its
+ * active capsule, inactive label and moving-lens colour fringe, and the logo red. `tone` holds the
+ * color of each tone's Sound Spelling syllable text and tone stroke; mid is the ink color.
  * Type, spacing, radius and opacity are shared by both themes.
  * Apps style only through these tokens, never through raw color or size literals.
  */
@@ -34,8 +34,9 @@ export type DesignTokens = typeof designTokens;
  * `--st-color-card-foreground`, `space["0.5"]` becomes `--st-space-0_5`; `.dark` repeats only values
  * that differ), then points every semantic variable at one of them: the shadcn/ui `--background`,
  * `--primary`, ..., `--overlay`, the `--tab-glass`, `--tab-pill`, `--tab-inactive`, `--tab-lens-cool`,
- * `--tab-lens-warm`, `--tone-playing` and `--brand-red` colors, `--radius`, and per tone `--tone-<tone>` (syllable text and contour sign). Semantic variables
- * never hold a raw value, so a Paper change is one edit in `designTokens`.
+ * `--tab-lens-warm` and `--brand-red` colors, `--radius`, and per tone `--tone-<tone>` (syllable text
+ * and tone stroke). Semantic variables never hold a raw value, so a Paper change is one edit in
+ * `designTokens`.
  */
 export const designTokensCss = themeCss();
 
@@ -79,7 +80,6 @@ function lightTheme() {
       tabInactive: "#4a5d78",
       tabLensCool: "#5fa8ff66",
       tabLensWarm: "#ff9a5c66",
-      tonePlaying: "#e2e8f2",
       brandRed: "#e8273c",
     },
     tone: {
@@ -96,40 +96,39 @@ function lightTheme() {
 function darkTheme() {
   return {
     color: {
-      background: "#121213",
-      foreground: "#fafafa",
-      card: "#1c1c1d",
-      cardForeground: "#fafafa",
-      popover: "#242425",
-      popoverForeground: "#fafafa",
-      primary: "#ededee",
-      primaryForeground: "#181819",
-      secondary: "#303031",
-      secondaryForeground: "#fafafa",
-      muted: "#262627",
-      mutedForeground: "#a8a8ab",
-      accent: "#212122",
-      accentForeground: "#fafafa",
+      background: "#060607",
+      foreground: "#f1f1f3",
+      card: "#1c1c1e",
+      cardForeground: "#f1f1f3",
+      popover: "#252526",
+      popoverForeground: "#f1f1f3",
+      primary: "#f4f4f6",
+      primaryForeground: "#060607",
+      secondary: "#3d3d3f",
+      secondaryForeground: "#f1f1f3",
+      muted: "#38383a",
+      mutedForeground: "#a9a9af",
+      accent: "#38383a",
+      accentForeground: "#f1f1f3",
       destructive: "#f97162",
-      destructiveForeground: "#181819",
-      border: "#303031",
-      input: "#808083",
+      destructiveForeground: "#060607",
+      border: "#38383a",
+      input: "#808086",
       ring: "#b6b6b9",
-      overlay: "#000000a3",
-      tabGlass: "#242425eb",
-      tabPill: "#ffffff1f",
-      tabInactive: "#b5b5b8",
+      overlay: "#000000a6",
+      tabGlass: "#3a3a3ba3",
+      tabPill: "#ffffff24",
+      tabInactive: "#d2d2d5",
       tabLensCool: "#5fa8ff66",
       tabLensWarm: "#ff9a5c66",
-      tonePlaying: "#2c2c2d",
       brandRed: "#e8273c",
     },
     tone: {
-      mid: "#fafafa",
-      low: "#72e1fe",
-      falling: "#f2aa55",
-      high: "#7bce97",
-      rising: "#e995e4",
+      mid: "#f1f1f3",
+      low: "#87a9ff",
+      falling: "#fbb53f",
+      high: "#7ae399",
+      rising: "#da85c9",
     },
     ...sharedTokens(),
   } as const satisfies ThemeShape<ReturnType<typeof lightTheme>>;
@@ -148,6 +147,7 @@ function sharedTokens() {
       uiSm: { size: "14px", lineHeight: "20px", tracking: "0em", weight: "400" },
       uiMd: { size: "16px", lineHeight: "22px", tracking: "0em", weight: "400" },
       uiLg: { size: "23px", lineHeight: "30px", tracking: "-0.015em", weight: "500" },
+      uiXl: { size: "28px", lineHeight: "34px", tracking: "-0.02em", weight: "500" },
       soundSm: { size: "17px", lineHeight: "22px", tracking: "0em", weight: "600" },
       soundMd: { size: "26px", lineHeight: "34px", tracking: "0em", weight: "600" },
       soundLg: { size: "36px", lineHeight: "44px", tracking: "-0.01em", weight: "600" },

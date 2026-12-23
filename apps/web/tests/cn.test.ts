@@ -15,7 +15,5 @@ test("cn keeps a design-token font size next to a text colour and merges two siz
 });
 
 test("cn merges conflicting semantic color utilities", () => {
-  expect(cn("bg-tone-playing text-tone-low", "text-tone-rising")).toBe(
-    "bg-tone-playing text-tone-rising",
-  );
+  expect(cn("bg-muted text-tone-low", "text-tone-rising")).toBe("bg-muted text-tone-rising");
 });

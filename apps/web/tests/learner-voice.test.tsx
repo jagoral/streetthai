@@ -1,6 +1,7 @@
+import { designTokensCss } from "@streetthai/ui";
 import { createRoot } from "react-dom/client";
 import { getRxStorageDexie } from "rxdb/plugins/storage-dexie";
-import { afterEach, beforeEach, expect, test } from "vitest";
+import { afterEach, beforeAll, beforeEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { createDbConnection, type DbConnection } from "../src/db/use-street-thai-db.ts";
 import {
@@ -10,6 +11,8 @@ import {
 } from "../src/features/learner/use-learner-voice.ts";
 import { PhraseCardScreen } from "../src/features/phrases/phrase-card-screen.tsx";
 import { PhraseList } from "../src/features/phrases/phrase-list.tsx";
+import globalCss from "../src/styles.css?inline";
+import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { seedPhrases } from "./phrase-content.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
@@ -17,6 +20,12 @@ import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
 const TEST_DB_NAME = "streetthai-learner-voice-test";
 
 const cleanups: Array<() => Promise<void>> = [];
+
+beforeAll(() => {
+  const style = document.createElement("style");
+  style.textContent = `${designTokensCss}${globalCss}`;
+  document.head.append(style);
+});
 
 beforeEach(async () => {
   await clearTestDatabases(TEST_DB_NAME);
@@ -46,6 +55,7 @@ test("saving ka in learner settings switches PhraseList and PhraseCardScreen to 
   if (first === undefined) throw new Error("the seed has no phrase cards");
   const card = first;
   const audio = new FakeAudioPlayer();
+  const slower = createSlowerStore();
 
   function ConnectedPhrases() {
     const voice = useLearnerVoice(connection);
@@ -54,7 +64,7 @@ test("saving ka in learner settings switches PhraseList and PhraseCardScreen to 
 
   function ConnectedCard() {
     const voice = useLearnerVoice(connection);
-    return <PhraseCardScreen card={card} audio={audio} initialVoice={voice} />;
+    return <PhraseCardScreen card={card} audio={audio} slower={slower} initialVoice={voice} />;
   }
 
   const routes: MountedRoutes = mountRoutes({
@@ -78,6 +88,7 @@ test("saving ka in learner settings switches PhraseList and PhraseCardScreen to 
   await expect.element(page.getByText(/kâ/).first()).toBeVisible();
 
   await page.getByRole("link", { name: first.meaning }).click();
+  await page.getByRole("button", { name: "More" }).click();
   await expect.element(page.getByRole("button", { name: "Female", pressed: true })).toBeVisible();
 
   await page.getByRole("button", { name: "Male" }).click();

@@ -1,0 +1,276 @@
+import {
+  createContentCatalog,
+  packEntriesFrom,
+  parseStudioPack,
+  type Syllable,
+} from "@streetthai/content";
+import {
+  designTokens,
+  designTokensCss,
+  phraseSizes,
+  tones,
+  toneStrokePath,
+  toneStrokePoint,
+  type Tone,
+} from "@streetthai/ui";
+import { afterEach, beforeAll, beforeEach, describe, expect, test } from "vitest";
+import { page } from "vitest/browser";
+import thinSlicePack from "../../../src/content/packs/thin-slice.json";
+import { ToneSyllables } from "../src/components/tone-syllables.tsx";
+import { DishScreen } from "../src/features/food/dish-screen.tsx";
+import { PhraseCardScreen } from "../src/features/phrases/phrase-card-screen.tsx";
+import globalCss from "../src/styles.css?inline";
+import { createSlowerStore } from "../src/audio/slower-store.ts";
+import { FakeAudioPlayer } from "./fake-audio-player.ts";
+import { worstCaseCard } from "./phrase-content.ts";
+import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
+import { zoomText } from "./zoom-text.ts";
+
+const catalog = createContentCatalog("internal", packEntriesFrom([parseStudioPack(thinSlicePack)]));
+const dishes = await catalog.listDishes();
+const phrases = await catalog.listPhrases();
+const prices = await catalog.listPrices();
+const steps = Array.from({ length: 21 }, (_, index) => index / 20);
+const mounted: MountedRoutes[] = [];
+
+beforeAll(async () => {
+  const style = document.createElement("style");
+  style.textContent = `${designTokensCss}${globalCss}`;
+  document.head.append(style);
+  const spellings = [
+    ...dishes.flatMap(({ sentences }) => Object.values(sentences)),
+    ...[...phrases, worstCaseCard()].flatMap(({ lines }) => Object.values(lines)),
+    ...prices.flatMap(({ lines }) => Object.values(lines)),
+  ].flatMap(({ syllables }) => syllables.map(({ soundSpelling }) => soundSpelling));
+  await document.fonts.load('600 48px "Noto Sans"', `${spellings.join(" ")} -`);
+});
+
+beforeEach(async () => {
+  await page.viewport(360, 740);
+});
+
+afterEach(async () => {
+  unmountAll();
+  document.documentElement.style.removeProperty("zoom");
+  document.documentElement.classList.remove("dark");
+  await page.viewport(414, 896);
+});
+
+test.each(["light", "dark"] as const)(
+  "in %s each of the five tones draws its own stroke in its colour under its word",
+  async (theme) => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    const syllables = tones.map(syllableOf);
+    await mountPhrase(syllables);
+
+    const drawn = toneElements();
+    expect(drawn.map((element) => element.dataset["tone"])).toEqual([...tones]);
+    drawn.forEach((element, index) => {
+      const tone = tones[index];
+      if (tone === undefined) throw new Error("more syllables than tones");
+      const stroke = strokeOf(element);
+      const colour = rgb(designTokens[theme].tone[tone]);
+      expect(getComputedStyle(textOf(element)).color).toBe(colour);
+      expect(getComputedStyle(stroke).stroke).toBe(colour);
+      expect(stroke.querySelector("path")?.getAttribute("d")).toBe(toneStrokePath(tone));
+    });
+    expect(designTokens[theme].tone.mid).toBe(designTokens[theme].color.foreground);
+  },
+);
+
+test("a screen reader hears each syllable and its tone name, and not the stroke or the hyphen", async () => {
+  await mountPhrase(tones.map(syllableOf));
+
+  for (const element of toneElements()) {
+    const spoken = element.cloneNode(true);
+    if (!(spoken instanceof HTMLElement)) throw new Error("a syllable is not an element");
+    for (const hidden of spoken.querySelectorAll("[aria-hidden=true]")) hidden.remove();
+    expect(spoken.textContent).toMatch(new RegExp(`^\\S+ ${element.dataset["tone"]} tone$`));
+    expect(spoken.querySelector("svg")).toBeNull();
+  }
+});
+
+test("a short phrase stands at Phrase size and a long one at Long phrase size", async () => {
+  await mountPhrase(tones.slice(0, 2).map(syllableOf));
+  expect(sizeOf(phraseElement())).toBe("phrase");
+
+  unmountAll();
+  await mountPhrase(worstCaseCard().lines.male.syllables);
+  expect(sizeOf(phraseElement())).toBe("long");
+});
+
+test("the mango sticky rice word steps down a size at 360px instead of breaking", async () => {
+  const dish = dishes.find(({ slug }) => slug === "mango-sticky-rice");
+  if (dish === undefined) throw new Error("the pack has no mango sticky rice");
+
+  await page.viewport(414, 896);
+  await mountScreen(<DishScreen dish={dish} />);
+  expect(sizeOf(phraseElement())).toBe("long");
+  expect(brokenWords()).toEqual([]);
+
+  await page.viewport(360, 740);
+  await expect.poll(() => sizeOf(phraseElement())).toBe("list");
+  expect(brokenWords()).toEqual([]);
+  expectNothingCut();
+});
+
+describe("every line of the pack at 360px", () => {
+  const screens = [
+    ...dishes.map((dish) => ({ name: dish.slug, screen: <DishScreen dish={dish} /> })),
+    ...phrases.map((card) => ({
+      name: card.id,
+      screen: (
+        <PhraseCardScreen card={card} audio={new FakeAudioPlayer()} slower={createSlowerStore()} />
+      ),
+    })),
+    ...prices.flatMap(({ id, lines }) =>
+      Object.entries(lines).map(([voice, line]) => ({
+        name: `${id} ${voice}`,
+        screen: (
+          <main className="p-8">
+            <ToneSyllables syllables={line.syllables} size="long" />
+          </main>
+        ),
+      })),
+    ),
+  ];
+
+  test("at 100% text no row breaks inside a word, and no strokes touch", async () => {
+    for (const { name, screen } of screens) {
+      await mountScreen(screen);
+      expect(brokenWords(), `${name}: broken words`).toEqual([]);
+      expectNothingCut(name);
+      expectStrokesApart(name);
+      unmountAll();
+    }
+  });
+
+  test.each([1.5, 2])("at zoom %s only a word wider than a row breaks", async (zoom) => {
+    await zoomText(zoom);
+    for (const { name, screen } of screens) {
+      await mountScreen(screen);
+      const rowWidth = cssWidth(phraseElement());
+      for (const word of brokenWords()) {
+        const widths = [...word.children].map(cssWidth);
+        expect(
+          widths.reduce((total, width) => total + width, 0),
+          `${name} ${word.textContent}`,
+        ).toBeGreaterThan(rowWidth);
+      }
+      expectNothingCut(name);
+      expectStrokesApart(name);
+      unmountAll();
+    }
+  });
+});
+
+async function mountPhrase(syllables: readonly Syllable[]): Promise<void> {
+  await mountScreen(
+    <main className="px-6">
+      <ToneSyllables syllables={syllables} />
+    </main>,
+  );
+}
+
+async function mountScreen(screen: React.ReactNode): Promise<void> {
+  mounted.push(mountRoutes({ initialPath: "/", routes: [{ path: "/", component: () => screen }] }));
+  await expect
+    .poll(() => document.querySelector('[data-slot="tone-syllables"]'), { interval: 4 })
+    .not.toBeNull();
+}
+
+function unmountAll(): void {
+  for (const routes of mounted.splice(0)) routes.unmount();
+}
+
+function syllableOf(tone: Tone): Syllable {
+  const syllable = phrases
+    .flatMap(({ lines }) => lines.male.syllables)
+    .find((candidate) => candidate.tone === tone && !candidate.joinsNext);
+  if (syllable === undefined) throw new Error(`the pack has no ${tone} word`);
+  return syllable;
+}
+
+function phraseElement(): HTMLElement {
+  const element = document.querySelector<HTMLElement>('[data-slot="tone-syllables"]');
+  if (element === null) throw new Error("no phrase is mounted");
+  return element;
+}
+
+function sizeOf(phrase: HTMLElement): string | undefined {
+  return phrase.dataset["size"];
+}
+
+function toneElements(): HTMLElement[] {
+  return [...phraseElement().querySelectorAll<HTMLElement>("[data-tone]")];
+}
+
+function textOf(element: HTMLElement): Element {
+  const text = element.firstElementChild;
+  if (text === null) throw new Error("a syllable has no text");
+  return text;
+}
+
+function strokeOf(element: HTMLElement): SVGSVGElement {
+  const stroke = element.querySelector("svg");
+  if (stroke === null) throw new Error("a syllable has no stroke");
+  return stroke;
+}
+
+function brokenWords(): Element[] {
+  return [...phraseElement().children].filter(
+    (word) =>
+      new Set([...word.children].map((child) => child.getBoundingClientRect().top)).size > 1,
+  );
+}
+
+function cssWidth(element: Element): number {
+  return Number.parseFloat(getComputedStyle(element).width);
+}
+
+function expectNothingCut(name = ""): void {
+  expect(document.documentElement.scrollWidth, `${name}: page width`).toBeLessThanOrEqual(
+    window.innerWidth,
+  );
+  const phrase = phraseElement();
+  const row = phrase.getBoundingClientRect();
+  for (const element of toneElements()) {
+    const { left, right } = textOf(element).getBoundingClientRect();
+    expect(left, `${name}: left edge`).toBeGreaterThanOrEqual(row.left - 0.5);
+    expect(right, `${name}: right edge`).toBeLessThanOrEqual(row.right + 0.5);
+    expect(textOf(element).getClientRects(), `${name}: split syllable`).toHaveLength(1);
+  }
+  expect(getComputedStyle(phrase).overflow).toBe("visible");
+}
+
+function expectStrokesApart(name: string): void {
+  const strokeWidth = Object.entries(phraseSizes).find(
+    ([key]) => key === sizeOf(phraseElement()),
+  )?.[1].stroke;
+  if (strokeWidth === undefined) throw new Error("the phrase has no known size");
+  const zoom = Number(document.documentElement.style.getPropertyValue("zoom") || "1");
+  const lines = toneElements().map((element) => {
+    const tone = tones.find((candidate) => candidate === element.dataset["tone"]);
+    if (tone === undefined) throw new Error("a syllable has no tone");
+    const box = strokeOf(element).getBoundingClientRect();
+    return steps.map((step) => {
+      const { x, y } = toneStrokePoint(tone, step);
+      return { x: box.left + x * box.width, y: box.top + y * box.height };
+    });
+  });
+  lines.forEach((line, index) => {
+    for (const other of lines.slice(index + 1)) {
+      const gap = Math.min(
+        ...line.flatMap((from) => other.map((to) => Math.hypot(from.x - to.x, from.y - to.y))),
+      );
+      expect(gap, `${name}: gap between strokes`).toBeGreaterThan((strokeWidth + 1) * zoom);
+    }
+  });
+}
+
+function rgb(hex: string): string {
+  const [red, green, blue] = [1, 3, 5].map((start) =>
+    Number.parseInt(hex.slice(start, start + 2), 16),
+  );
+  return `rgb(${red}, ${green}, ${blue})`;
+}

@@ -12,7 +12,7 @@
 ---
 
 ## Stage 1 — Speak First `[MVP Default]`
-- **Card Display:** Large Sound Spelling tone syllables, each in its tone colour with its contour sign underneath. The Thai script is one tap away in **Show to Local** (the More sheet and its full-screen view), not on the default Phrase Card ([ch.07 §1C](./07-ux-wireframes-and-core-flows.md#c-phrase-card-one-phrase-in-focus-everything-else-one-tap-away)).
+- **Card Display:** Large Sound Spelling tone syllables, each in its tone colour with its tone stroke underneath. The Thai script is one tap away in **Show to Local** (the More sheet and its full-screen view), not on the default Phrase Card ([ch.07 §1C](./07-ux-wireframes-and-core-flows.md#c-phrase-card-one-phrase-in-focus-everything-else-one-tap-away)).
 - **Goal:** Speaking and listening come first, so nothing on the default card competes with the tone syllables. Learners still meet high-frequency shapes (`ครับ`, `ไม่`, `เอา`, `บาท`) at full size every time they show a phrase to a vendor.
 
 ---
@@ -66,7 +66,7 @@
 ---
 
 ## Stage 3 — Tone-Colored Thai Script `[v1.5]`
-- **Card Display:** Large Thai script colored by **Spoken Syllable Tone** + the **contour sign (`━ ╲_ ╭╲ ‾╱ ╰╱`)** under each syllable, as on Sound Spelling tone syllables ([ch.06 §2](./06-thai-phonetics-and-tone-system.md#2-tone-syllables-colour-diacritic-and-contour-sign-wcag-2x-verified)), for WCAG 1.4.1 non-colour redundancy; Sound Spelling moves behind 1-tap `Peek`.
+- **Card Display:** Large Thai script colored by **Spoken Syllable Tone** + the **tone stroke** under each syllable, as on Sound Spelling tone syllables ([ch.06 §2](./06-thai-phonetics-and-tone-system.md#2-tone-syllables-colour-diacritic-and-tone-stroke-wcag-2x-verified)), for WCAG 1.4.1 non-colour redundancy; Sound Spelling moves behind 1-tap `Peek`.
 - **Advanced Orthographic Visuals:**
   - **Non-Contiguous Grapheme-to-Syllable Coloring** (`แสดง`, `แมลง`, `เจริญ`)
   - **Split-Color Underline on Double-Duty Linking Consonants** (`ผลไม้` Rising→High, `ตุ๊กตา` High→Low, `ราชการ` Falling→High)

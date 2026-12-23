@@ -64,7 +64,7 @@ export function DishScreen({ dish, initialVoice = DEFAULT_LEARNER_VOICE }: DishS
           <p lang="th" className="font-thai text-thai-xl">
             {sentence.thai}
           </p>
-          <ToneSyllables syllables={sentence.syllables} size="md" />
+          <ToneSyllables syllables={sentence.syllables} size="long" />
         </section>
       </div>
     </ScreenFrame>

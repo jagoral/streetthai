@@ -33,39 +33,37 @@ describe("designTokens", () => {
       tabInactive: "#4a5d78",
       tabLensCool: "#5fa8ff66",
       tabLensWarm: "#ff9a5c66",
-      tonePlaying: "#e2e8f2",
       brandRed: "#e8273c",
     });
   });
 
-  test("dark colors are the charcoal foundations", () => {
+  test("dark colors are the near-black Paper foundations", () => {
     expect(designTokens.dark.color).toEqual({
-      background: "#121213",
-      foreground: "#fafafa",
-      card: "#1c1c1d",
-      cardForeground: "#fafafa",
-      popover: "#242425",
-      popoverForeground: "#fafafa",
-      primary: "#ededee",
-      primaryForeground: "#181819",
-      secondary: "#303031",
-      secondaryForeground: "#fafafa",
-      muted: "#262627",
-      mutedForeground: "#a8a8ab",
-      accent: "#212122",
-      accentForeground: "#fafafa",
+      background: "#060607",
+      foreground: "#f1f1f3",
+      card: "#1c1c1e",
+      cardForeground: "#f1f1f3",
+      popover: "#252526",
+      popoverForeground: "#f1f1f3",
+      primary: "#f4f4f6",
+      primaryForeground: "#060607",
+      secondary: "#3d3d3f",
+      secondaryForeground: "#f1f1f3",
+      muted: "#38383a",
+      mutedForeground: "#a9a9af",
+      accent: "#38383a",
+      accentForeground: "#f1f1f3",
       destructive: "#f97162",
-      destructiveForeground: "#181819",
-      border: "#303031",
-      input: "#808083",
+      destructiveForeground: "#060607",
+      border: "#38383a",
+      input: "#808086",
       ring: "#b6b6b9",
-      overlay: "#000000a3",
-      tabGlass: "#242425eb",
-      tabPill: "#ffffff1f",
-      tabInactive: "#b5b5b8",
+      overlay: "#000000a6",
+      tabGlass: "#3a3a3ba3",
+      tabPill: "#ffffff24",
+      tabInactive: "#d2d2d5",
       tabLensCool: "#5fa8ff66",
       tabLensWarm: "#ff9a5c66",
-      tonePlaying: "#2c2c2d",
       brandRed: "#e8273c",
     });
   });
@@ -88,11 +86,11 @@ describe("designTokens", () => {
 
   test("dark tone syllable colors use the ch.06 table, with mid as the ink color", () => {
     expect(designTokens.dark.tone).toEqual({
-      mid: "#fafafa",
-      low: "#72e1fe",
-      falling: "#f2aa55",
-      high: "#7bce97",
-      rising: "#e995e4",
+      mid: "#f1f1f3",
+      low: "#87a9ff",
+      falling: "#fbb53f",
+      high: "#7ae399",
+      rising: "#da85c9",
     });
     expect(designTokens.dark.tone.mid).toBe(designTokens.dark.color.foreground);
   });
@@ -116,6 +114,7 @@ describe("designTokens", () => {
       uiSm: { size: "14px", lineHeight: "20px", tracking: "0em", weight: "400" },
       uiMd: { size: "16px", lineHeight: "22px", tracking: "0em", weight: "400" },
       uiLg: { size: "23px", lineHeight: "30px", tracking: "-0.015em", weight: "500" },
+      uiXl: { size: "28px", lineHeight: "34px", tracking: "-0.02em", weight: "500" },
       soundSm: { size: "17px", lineHeight: "22px", tracking: "0em", weight: "600" },
       soundMd: { size: "26px", lineHeight: "34px", tracking: "0em", weight: "600" },
       soundLg: { size: "36px", lineHeight: "44px", tracking: "-0.01em", weight: "600" },
@@ -167,9 +166,9 @@ describe("designTokensCss", () => {
     expect(root.get("--st-text-ui-lg-line-height")).toBe("30px");
     expect(root.get("--st-space-0_5")).toBe("2px");
     expect(root.get("--st-radius-base")).toBe("12px");
-    expect(dark.get("--st-color-background")).toBe("#121213");
-    expect(dark.get("--st-color-tab-pill")).toBe("#ffffff1f");
-    expect(dark.get("--st-tone-low")).toBe("#72e1fe");
+    expect(dark.get("--st-color-background")).toBe("#060607");
+    expect(dark.get("--st-color-tab-pill")).toBe("#ffffff24");
+    expect(dark.get("--st-tone-low")).toBe("#87a9ff");
     expect(dark.has("--st-space-4")).toBe(false);
     expect(dark.has("--st-font-interface")).toBe(false);
   });
@@ -201,7 +200,6 @@ describe("designTokensCss", () => {
       "--tab-inactive": "var(--st-color-tab-inactive)",
       "--tab-lens-cool": "var(--st-color-tab-lens-cool)",
       "--tab-lens-warm": "var(--st-color-tab-lens-warm)",
-      "--tone-playing": "var(--st-color-tone-playing)",
       "--brand-red": "var(--st-color-brand-red)",
       "--radius": "var(--st-radius-base)",
       ...Object.fromEntries(tones.map((tone) => [`--tone-${tone}`, `var(--st-tone-${tone})`])),
@@ -226,10 +224,9 @@ describe("designTokensCss", () => {
     expect(resolveIn(darkTheme, "--primary")).toBe(designTokens.dark.color.primary);
     expect(resolveIn(darkTheme, "--destructive")).toBe("#f97162");
     expect(resolveIn(root, "--tone-rising")).toBe("#9e478f");
-    expect(resolveIn(darkTheme, "--tone-rising")).toBe("#e995e4");
-    expect(resolveIn(darkTheme, "--tone-mid")).toBe("#fafafa");
-    expect(resolveIn(darkTheme, "--tab-pill")).toBe("#ffffff1f");
-    expect(resolveIn(root, "--tone-playing")).toBe("#e2e8f2");
+    expect(resolveIn(darkTheme, "--tone-rising")).toBe("#da85c9");
+    expect(resolveIn(darkTheme, "--tone-mid")).toBe("#f1f1f3");
+    expect(resolveIn(darkTheme, "--tab-pill")).toBe("#ffffff24");
     expect(resolveIn(darkTheme, "--radius")).toBe("12px");
   });
 });

@@ -1,83 +1,79 @@
-import { useEffect, useRef, useState, type RefObject } from "react";
-import { ClipPlaybackError, type AudioPlayer } from "../audio/audio-player.ts";
+import type { ClipPlayback } from "../audio/use-clip-playback.ts";
+import { cn } from "../lib/utils.ts";
+import type { BallRide } from "../ride/use-ball-ride.ts";
+
+export type PlayButtonSize = keyof typeof sizes;
 
 export interface PlayButtonProps {
-  url: string;
-  audio: AudioPlayer;
+  playback: ClipPlayback;
   label: string;
-  autoPlay?: boolean;
+  /** The ride whose ball this button is. Without one the ball never leaves the button. */
+  ride?: BallRide;
+  /**
+   * `compact` is for a screen where hearing the clip again is no longer the main action. `fitted` is
+   * `full` that turns compact in an `@container` too narrow for it, as at 200% text.
+   */
+  size?: PlayButtonSize;
 }
 
 /**
- * The filled round Play button for one Audio Clip. While the clip plays it shows a stop glyph and
- * `aria-pressed="true"` (its name stays the same), and a second tap stops it. Changing the clip or
- * leaving the screen stops it too. A clip that cannot load says so under the button until the next
- * try. With `autoPlay` the clip starts as soon as the button shows.
+ * The round Play button for one Audio Clip. While the clip plays it shows a stop glyph and
+ * `aria-pressed="true"` (its name stays the same), and a second tap stops it. With a `ride` the button
+ * is the ball: an empty ring keeps its place until the ball is home. Put a
+ * `ClipError` near it.
  */
-export function PlayButton({ url, audio, label, autoPlay = false }: PlayButtonProps) {
-  const [playback, setPlayback] = useState<Playback>("idle");
-  const playing = playback === "playing";
-  const run = useRef(0);
-
-  useEffect(() => {
-    if (autoPlay) startClip(audio, url, run, setPlayback);
-    return () => {
-      run.current += 1;
-      audio.stop();
-      setPlayback("idle");
-    };
-  }, [audio, url, autoPlay]);
-
-  function toggle() {
-    if (playing) {
-      audio.stop();
-      return;
-    }
-    startClip(audio, url, run, setPlayback);
-  }
+export function PlayButton({ playback, label, ride, size = "full" }: PlayButtonProps) {
+  const playing = playback.status === "playing";
+  const away = ride?.ballIsOut ?? false;
 
   return (
-    <>
-      <button
-        type="button"
-        aria-label={label}
-        aria-pressed={playing}
-        onClick={toggle}
-        className="flex size-16 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform active:scale-95"
-      >
-        <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6.5" fill="currentColor">
-          {playing ? (
-            <rect x="6.5" y="6.5" width="11" height="11" rx="2" />
-          ) : (
-            <path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z" />
-          )}
-        </svg>
-      </button>
-      {playback === "failed" && (
-        <p role="alert" className="text-center text-ui-sm text-destructive">
-          This clip didn't play. Check your connection and try again.
-        </p>
+    <button
+      ref={ride?.home}
+      type="button"
+      aria-label={label}
+      aria-pressed={playing}
+      data-ball={away ? "away" : "home"}
+      onClick={playback.toggle}
+      className={cn(
+        "flex shrink-0 items-center justify-center rounded-full transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100",
+        sizes[size].button,
+        away
+          ? "text-foreground inset-ring-[2.5px] inset-ring-secondary"
+          : "bg-primary text-primary-foreground",
       )}
-    </>
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24" className={sizes[size].icon} fill="currentColor">
+        {playing ? (
+          <rect x="7" y="7" width="10" height="10" rx="2" />
+        ) : (
+          <path
+            d="M8 5.5v13l10.5-6.5z"
+            stroke="currentColor"
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+        )}
+      </svg>
+    </button>
   );
 }
 
-type Playback = "idle" | "playing" | "failed";
+export interface ClipErrorProps {
+  playback: ClipPlayback;
+}
 
-function startClip(
-  audio: AudioPlayer,
-  url: string,
-  run: RefObject<number>,
-  setPlayback: (playback: Playback) => void,
-): void {
-  run.current += 1;
-  const thisRun = run.current;
-  const settle = (playback: Playback) => {
-    if (run.current === thisRun) setPlayback(playback);
-  };
-  setPlayback("playing");
-  audio.play(url).then(
-    () => settle("idle"),
-    (error) => settle(error instanceof ClipPlaybackError ? "failed" : "idle"),
+/** Says that the clip could not load, until the next try. */
+export function ClipError({ playback }: ClipErrorProps) {
+  if (playback.status !== "failed") return null;
+  return (
+    <p role="alert" className="text-center text-ui-sm text-balance text-destructive">
+      This clip didn't play. Check your connection and try again.
+    </p>
   );
 }
+
+const sizes = {
+  full: { button: "size-23", icon: "size-11" },
+  compact: { button: "size-15", icon: "size-7" },
+  fitted: { button: "size-15 @min-[320px]:size-23", icon: "size-7 @min-[320px]:size-11" },
+} as const;

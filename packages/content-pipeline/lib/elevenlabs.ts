@@ -1,6 +1,6 @@
 import type { Voice } from "@streetthai/content";
-import { parseTranscript } from "./parse/elevenlabs-responses.ts";
-import type { Speak, Transcribe } from "./adapters.ts";
+import { parseAlignment, parseTranscript } from "./parse/elevenlabs-responses.ts";
+import type { Align, Speak, Transcribe } from "./adapters.ts";
 
 /** Bua (female) and Kirin (male), native Thai voices the owner chose (ADR-0009). */
 export const voiceIds = {
@@ -54,10 +54,24 @@ export function createElevenLabsTranscriber(options: ElevenLabsOptions): Transcr
     body.set("language_code", "tha");
     body.set("tag_audio_events", "false");
     body.set("numbers_format", "words");
-    body.set("file", new Blob([new Uint8Array(mp3)], { type: "audio/mpeg" }), "clip.mp3");
+    body.set("file", audioFile(mp3), "clip.mp3");
     const response = await send(options, "/v1/speech-to-text", { body });
     return parseTranscript(await response.json());
   };
+}
+
+export function createElevenLabsAligner(options: ElevenLabsOptions): Align {
+  return async (thai, mp3) => {
+    const body = new FormData();
+    body.set("text", thai);
+    body.set("file", audioFile(mp3), "clip.mp3");
+    const response = await send(options, "/v1/forced-alignment", { body });
+    return parseAlignment(await response.json());
+  };
+}
+
+function audioFile(mp3: Uint8Array): Blob {
+  return new Blob([new Uint8Array(mp3)], { type: "audio/mpeg" });
 }
 
 async function send(

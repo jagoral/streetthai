@@ -1,15 +1,20 @@
-import type { AudioPlayer } from "../src/audio/audio-player.ts";
+import type { ClipTime } from "@streetthai/content";
+import type { AudioPlayer, ClipReading, PlayOptions } from "../src/audio/audio-player.ts";
 
 /**
  * An in-memory AudioPlayer: records every clip URL it was asked to play and every stop, and keeps
- * the current clip playing until `finish()` or `stop()` ends it.
+ * the current clip playing until `finish()`, `stop()` or `fail()` ends it. No time passes: the clip
+ * time is `undefined` until the test sets it with `setClipTime()`, and again once the clip is over.
+ * `speed` is the speed the current or last clip was asked to play at.
  */
 export class FakeAudioPlayer implements AudioPlayer {
   readonly started: string[] = [];
   stops = 0;
+  speed = 1;
 
-  play(url: string): Promise<void> {
+  play(url: string, { playbackRate = 1 }: PlayOptions = {}): Promise<void> {
     this.#end();
+    this.speed = playbackRate;
     this.started.push(url);
     return new Promise((resolve, reject) => {
       this.#resolveCurrent = resolve;
@@ -22,22 +27,40 @@ export class FakeAudioPlayer implements AudioPlayer {
     this.#end();
   }
 
+  setPlaybackRate(playbackRate: number): void {
+    if (this.#resolveCurrent !== undefined) this.speed = playbackRate;
+  }
+
+  clipTime(): ClipReading | undefined {
+    return this.#clipTime && { ...this.#clipTime, speed: this.speed };
+  }
+
+  setClipTime(time: ClipTime): void {
+    if (this.#resolveCurrent === undefined) throw new Error("no clip is playing");
+    this.#clipTime = time;
+  }
+
   finish(): void {
     this.#end();
   }
 
   fail(error: Error): void {
     this.#rejectCurrent?.(error);
-    this.#resolveCurrent = undefined;
-    this.#rejectCurrent = undefined;
+    this.#clear();
   }
 
+  #clipTime: ClipTime | undefined;
   #resolveCurrent: (() => void) | undefined;
   #rejectCurrent: ((error: Error) => void) | undefined;
 
   #end(): void {
     this.#resolveCurrent?.();
+    this.#clear();
+  }
+
+  #clear(): void {
     this.#resolveCurrent = undefined;
     this.#rejectCurrent = undefined;
+    this.#clipTime = undefined;
   }
 }

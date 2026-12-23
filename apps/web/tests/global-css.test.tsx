@@ -32,13 +32,13 @@ afterEach(() => {
 describe("Tailwind theme", () => {
   test("semantic, tab bar and tone utilities resolve to the light design tokens", () => {
     const element = mount("bg-primary text-primary-foreground border border-tone-rising");
-    const tone = mount("bg-tone-playing text-tone-rising font-semibold");
+    const tone = mount("bg-muted text-tone-rising font-semibold");
     const tab = mount("bg-tab-pill text-tab-inactive");
 
     expect(getComputedStyle(element).backgroundColor).toBe(rgb(designTokens.light.color.primary));
     expect(getComputedStyle(element).color).toBe(rgb(designTokens.light.color.primaryForeground));
     expect(getComputedStyle(element).borderTopColor).toBe(rgb(designTokens.light.tone.rising));
-    expect(getComputedStyle(tone).backgroundColor).toBe(rgb(designTokens.light.color.tonePlaying));
+    expect(getComputedStyle(tone).backgroundColor).toBe(rgb(designTokens.light.color.muted));
     expect(getComputedStyle(tone).color).toBe(rgb(designTokens.light.tone.rising));
     expect(getComputedStyle(tone).fontWeight).toBe(designTokens.light.fontWeight.semibold);
     expect(getComputedStyle(tab).backgroundColor).toBe(rgb(designTokens.light.color.tabPill));

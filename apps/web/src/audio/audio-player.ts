@@ -1,3 +1,5 @@
+import type { ClipTime } from "@streetthai/content";
+
 /**
  * Plays one Audio Clip at a time. Injected from the composition root (`router.tsx`) through the
  * router context key `audio`, so tests pass a fake instead of touching real media.
@@ -12,6 +14,24 @@ export interface AudioPlayer {
   play(url: string, options?: PlayOptions): Promise<void>;
   /** Stops the clip that is playing, if any. */
   stop(): void;
+  /**
+   * Changes the speed of the clip that is playing, with the pitch kept and no gap in the sound. Does
+   * nothing when no clip is playing: the next `play` sets its own speed.
+   */
+  setPlaybackRate(playbackRate: number): void;
+  /**
+   * Where the current clip is right now. `undefined` until its length is known, then a time until
+   * `play` settles, `stop` is called or another clip replaces it. It fires no events: read it on
+   * each animation frame while `play` is pending. The position is the browser's own: it can stick
+   * just above 0 while the sound starts, and repeat a value for some frames.
+   */
+  clipTime(): ClipReading | undefined;
+}
+
+/** One reading of the clip that plays. */
+export interface ClipReading extends ClipTime {
+  /** Media seconds per second, as `playbackRate` or `setPlaybackRate` set it. */
+  readonly speed: number;
 }
 
 export interface PlayOptions {
@@ -39,6 +59,7 @@ export function createHtmlAudioPlayer(
 ): AudioPlayer {
   let element: HTMLAudioElement | undefined;
   let finishCurrent: (() => void) | undefined;
+  let currentClip: AbortSignal | undefined;
   return {
     async play(url, { playbackRate = 1 } = {}) {
       element ??= createElement();
@@ -48,6 +69,7 @@ export function createHtmlAudioPlayer(
       audio.defaultPlaybackRate = playbackRate;
       audio.src = url;
       const listening = new AbortController();
+      currentClip = listening.signal;
       const finished = new Promise<void>((resolve, reject) => {
         const { signal } = listening;
         finishCurrent = resolve;
@@ -66,7 +88,17 @@ export function createHtmlAudioPlayer(
       }
     },
     stop() {
+      currentClip = undefined;
       element?.pause();
+    },
+    setPlaybackRate(playbackRate) {
+      if (element === undefined || currentClip?.aborted !== false) return;
+      element.playbackRate = playbackRate;
+    },
+    clipTime() {
+      if (element === undefined || currentClip?.aborted !== false) return undefined;
+      const { currentTime: position, duration: length, playbackRate: speed } = element;
+      return Number.isFinite(length) && length > 0 ? { position, length, speed } : undefined;
     },
   };
 }

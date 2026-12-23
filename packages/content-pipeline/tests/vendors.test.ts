@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import {
   aiVoiceTags,
   batched,
+  createElevenLabsAligner,
   createElevenLabsSpeaker,
   createElevenLabsTranscriber,
   createGeminiWriter,
@@ -55,6 +56,18 @@ test("transcribes a clip as Thai", async () => {
   const transcribe = createElevenLabsTranscriber({ apiKey: "key", fetch });
   expect(await transcribe(new Uint8Array([1]))).toBe("จอดครับ");
   expect((await requests[0]?.formData())?.get("language_code")).toBe("tha");
+});
+
+test("aligns a clip with its Thai and reads when each character is said", async () => {
+  const characters = [
+    { text: "น", start: 0.1, end: 0.2 },
+    { text: "ะ", start: 0.2, end: 0.4 },
+  ];
+  const { fetch, requests } = answering(() => Response.json({ characters, words: [], loss: 0.5 }));
+  const align = createElevenLabsAligner({ apiKey: "key", fetch });
+  expect(await align("นะ", new Uint8Array([1]))).toEqual(characters);
+  expect(requests[0]?.url).toBe("https://api.elevenlabs.io/v1/forced-alignment");
+  expect((await requests[0]?.formData())?.get("text")).toBe("นะ");
 });
 
 test("surfaces a refused ElevenLabs request with its status", async () => {

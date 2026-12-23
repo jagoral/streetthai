@@ -15,6 +15,7 @@ export { parseStudioPack, StudioPackError } from "./lib/parse/studio-pack.ts";
 export {
   clipSchema,
   clipSources,
+  clipTimingSchema,
   dishSchema,
   dishSentenceSchema,
   particles,
@@ -31,6 +32,7 @@ export {
   voices,
   type Clip,
   type ClipSource,
+  type ClipTiming,
   type Dish,
   type DishSentence,
   type Particle,
@@ -45,3 +47,9 @@ export {
   type VendorLine,
   type Voice,
 } from "./lib/schema.ts";
+export {
+  syllableAt,
+  type ClipTime,
+  type SpokenLine,
+  type SyllableMoment,
+} from "./lib/syllable-timing.ts";

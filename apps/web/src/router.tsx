@@ -3,6 +3,7 @@ import { designTokensCss } from "@streetthai/ui";
 import { createRouter } from "@tanstack/react-router";
 import { createClientOnlyFn } from "@tanstack/react-start";
 import { createHtmlAudioPlayer } from "./audio/audio-player.ts";
+import { createSlowerStore } from "./audio/slower-store.ts";
 import { createHttpBillingApiClient } from "./billing/api-client.ts";
 import { createSystemClock } from "./billing/clock.ts";
 import { createBrowserPaddleAdapter } from "./billing/paddle-adapter.ts";
@@ -24,6 +25,7 @@ export function getRouter() {
     registerServiceWorker,
     content: createContentCatalog(BUILD_MODE),
     audio: createHtmlAudioPlayer(),
+    slower: createSlowerStore(),
     clock: createSystemClock(),
     billingApi: createHttpBillingApiClient({
       fetch: (input, init) => fetch(input, init),

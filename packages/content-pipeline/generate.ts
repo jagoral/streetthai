@@ -7,6 +7,7 @@ import { parseStudioPack, type StudioPack } from "@streetthai/content";
 import {
   batched,
   committedPack,
+  createClipTimer,
   createElevenLabsSpeaker,
   createElevenLabsTranscriber,
   createGeminiWriter,
@@ -61,6 +62,8 @@ console.log(
   `Made ${reports.length} items. The draft holds ${pack.phrases.length} phrases, ${pack.prices.length} prices and ${pack.dishes.length} dishes: ${draftDir}`,
 );
 if (!pack.automatedChecksPassed) process.exitCode = 1;
+const timed = await createClipTimer(elevenLabs)(pack);
+await writeFile(join(draftDir, "pack.json"), `${JSON.stringify(timed, null, 2)}\n`);
 
 async function readPack(file: string): Promise<StudioPack[]> {
   return existsSync(file) ? [parseStudioPack(JSON.parse(await readFile(file, "utf8")))] : [];
