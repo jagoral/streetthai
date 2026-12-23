@@ -18,6 +18,9 @@ export {
   type PipelineRequest,
   type PipelineResult,
 } from "./lib/pipeline.ts";
+export { publishPack, PublishError, type PublishAdapters, type UploadClip } from "./lib/publish.ts";
+export { createR2Uploader, type R2Options } from "./lib/r2.ts";
+export { PipelineSetupError, requiredEnv } from "./lib/required-env.ts";
 export { soundSpellingProblems } from "./lib/sound-spelling.ts";
 export { numberReadings } from "./lib/thai-number.ts";
 export { saysTheSame } from "./lib/transcript.ts";

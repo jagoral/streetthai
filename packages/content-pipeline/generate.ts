@@ -10,25 +10,20 @@ import {
   createGeminiWriter,
   createMaster,
   limited,
+  PipelineSetupError,
+  requiredEnv,
   runPipeline,
   thinSliceBriefs,
   type RunFfmpeg,
 } from "./index.ts";
-
-class PipelineSetupError extends Error {
-  constructor(message: string) {
-    super(message);
-    this.name = "PipelineSetupError";
-  }
-}
 
 const { values: options } = parseArgs({
   options: { rewrite: { type: "string", multiple: true, default: [] } },
 });
 const packId = "thin-slice";
 const draftDir = join(import.meta.dirname, "../../.content-drafts", packId);
-const gemini = { apiKey: requiredKey("GEMINI_API_KEY"), fetch };
-const elevenLabs = { apiKey: requiredKey("ELEVENLABS_API_KEY"), fetch };
+const gemini = { apiKey: requiredEnv("GEMINI_API_KEY"), fetch };
+const elevenLabs = { apiKey: requiredEnv("ELEVENLABS_API_KEY"), fetch };
 
 const { pack, reports } = await runPipeline(
   { packId, briefs: thinSliceBriefs, maxAttempts: 3, keep: await earlierDraft() },
@@ -66,12 +61,6 @@ async function earlierDraft(): Promise<StudioPack | undefined> {
     prices: draft.prices.filter(({ id }) => stays(id)),
     dishes: draft.dishes.filter(({ slug }) => stays(slug)),
   };
-}
-
-function requiredKey(name: "GEMINI_API_KEY" | "ELEVENLABS_API_KEY"): string {
-  const value = process.env[name]?.trim() ?? "";
-  if (value === "") throw new PipelineSetupError(`${name} is not set. Add it to .env.local.`);
-  return value;
 }
 
 function runFfmpeg(): RunFfmpeg {

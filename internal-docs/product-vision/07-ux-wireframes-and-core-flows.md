@@ -193,7 +193,7 @@ Active 2-AFC / 3-AFC forced-choice quizzes across both M & F studio voices (high
 
 ### B. 30-Price Dual-Voice Ear Drill + Street Mode (60 Studio Clips)
 - Free `/prices` mini-drill uses **15 prices in both M & F voices**; Pro unlocks all **30 prices** plus **Street Mode** (client WebAudio light Bangkok street/wok ambient bed + 1.15× natural fast playback on prices & vendor replies).
-- Drills 15–20 carrier phrases (`ทั้งหมด...บาทครับ/ค่ะ`), `14/40`, `15/50`, `16/60`, `เอ็ด`, `ร้อยนึง`, `ร้อยยี่` (120฿), `สองร้อยห้า` (250฿), `พันสอง` (1,200฿), `พันห้า` (1,500฿), `ยี่สิบ→ยิบ` *(TFL-verified)*, and natural **`nʉ̀ng rɔ́ɔi hâa bàat`** (105฿) vs. `rɔ́ɔi hâa-sìp rə̌ə kráp/ká?` (150฿).
+- Drills 15–20 carrier phrases (`ทั้งหมด...บาทครับ/ค่ะ`), `14/40`, `15/50`, `16/60`, `เอ็ด`, `ร้อยนึง`, `ร้อยยี่` (120฿), `สองร้อยห้าสิบ` (250฿, always in full, because `สองร้อยห้า` is also 205฿), `พันสอง` (1,200฿), `พันห้า` (1,500฿), `ยี่สิบ→ยิบ` *(TFL-verified)*, and natural **`nʉ̀ng rɔ́ɔi hâa bàat`** (105฿) vs. `rɔ́ɔi hâa-sìp rə̌ə kráp/ká?` (150฿).
 
 ### C. 6 Exact Quick-Copy Messages (WhatsApp / LINE / Condo Drawer)
 1. *Drop-off:* `วางไว้ที่ล็อบบี้ได้เลยครับ/ค่ะ` (`waang wái tîi lɔ́p-bîi dâai ləəi kráp/kâ` — "Please leave it at the lobby.")

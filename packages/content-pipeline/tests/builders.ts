@@ -88,3 +88,57 @@ export function generated(overrides: Record<string, unknown> = {}): string {
     ...overrides,
   });
 }
+
+/** A draft pack as the pipeline stages it: one item of each kind, every line with a local clip. */
+export function generatedPack(overrides: Record<string, unknown> = {}) {
+  return {
+    id: "draft",
+    automatedChecksPassed: true,
+    spotCheck: null,
+    phrases: [
+      {
+        id: "stop-here",
+        status: "generated",
+        meaning: "Please stop at the market.",
+        tip: "Say it early.",
+        lines: voiced("stop-here", maleLine, femaleStatement),
+        replyVariants: [1, 2].map((index) => ({
+          meaning: "By the market?",
+          lines: voiced(`stop-here-reply-${index}`, maleLine, femaleQuestion),
+        })),
+      },
+    ],
+    prices: [
+      {
+        id: "baht-40",
+        status: "generated",
+        amount: 40,
+        lines: voiced("baht-40", maleLine, femaleStatement),
+      },
+    ],
+    dishes: [
+      {
+        slug: "joke",
+        status: "generated",
+        name: "Joke",
+        sentences: voiced("joke", maleLine, femaleStatement),
+      },
+    ],
+    ...overrides,
+  };
+}
+
+type BuiltLine = typeof maleLine;
+
+function voiced(name: string, male: BuiltLine, female: BuiltLine) {
+  return { male: withClip(`${name}-male`, male), female: withClip(`${name}-female`, female) };
+}
+
+function withClip(name: string, { thai, particle, words }: BuiltLine) {
+  return {
+    thai,
+    particle,
+    syllables: words.flatMap((word) => word.syllables),
+    clip: { url: `clips/${name}.mp3`, source: "preview" },
+  };
+}

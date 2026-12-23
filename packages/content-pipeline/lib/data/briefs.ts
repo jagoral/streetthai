@@ -243,7 +243,7 @@ export const thinSliceBriefs: PackBriefs = {
     },
     {
       amount: 250,
-      reading: "short",
+      reading: "full",
       situation: "A massage shop worker tells a customer the price of an hour of foot massage",
     },
     {
