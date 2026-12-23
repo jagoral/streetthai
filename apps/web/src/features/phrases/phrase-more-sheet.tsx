@@ -23,7 +23,7 @@ export interface PhraseMoreSheetProps {
 /**
  * The More button of a Phrase Card and its sheet: Show to Local, which opens the Thai full screen, the
  * voice of the learner's line, and the Tip. A clip that plays goes on while the sheet is open. Closing
- * either sheet gives the focus back to the button.
+ * either sheet gives the focus back to the button, and Show to Local keeps it while it is open.
  */
 export function PhraseMoreSheet({ card, voice, onVoiceChange }: PhraseMoreSheetProps) {
   const [open, setOpen] = useState<"more" | "local" | undefined>(undefined);
@@ -47,7 +47,7 @@ export function PhraseMoreSheet({ card, voice, onVoiceChange }: PhraseMoreSheetP
         <SheetContent
           side="bottom"
           showCloseButton={false}
-          finalFocus={button}
+          finalFocus={() => (open === "local" ? false : button.current)}
           className="@container mx-auto max-h-full w-full max-w-[560px] gap-0 overflow-y-auto overscroll-contain rounded-t-4xl pb-[max(40px,env(safe-area-inset-bottom,0px))] wrap-anywhere data-[side=bottom]:border-t-0"
         >
           <div className="flex items-center justify-between gap-3 pt-4 pr-3 pb-2 pl-4 @min-[320px]:pl-6">

@@ -299,7 +299,10 @@ test("focus moves into More, Escape and Close give it back, and so does Show to 
   await sheet.getByRole("button", { name: /Show to Local/ }).click();
   await expect.element(sheet).not.toBeInTheDocument();
   await expect.element(page.getByRole("dialog")).toBeVisible();
+  await settle(page.getByRole("dialog").element());
   await expect.poll(focusIsInside).toBe(true);
+  await nextFrames(3);
+  expect(focusIsInside()).toBe(true);
   await userEvent.keyboard("{Escape}");
   await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
   await expect.element(more).toHaveFocus();
@@ -466,6 +469,11 @@ function focusIsInside(): boolean {
   return document.activeElement?.closest('[role="dialog"]') instanceof Element;
 }
 
+/** Lets the page draw `count` frames, in which a closed sheet could still take the focus back. */
+async function nextFrames(count: number): Promise<void> {
+  for (let frame = 0; frame < count; frame += 1) await new Promise(requestAnimationFrame);
+}
+
 function boxOf(element: Element): DOMRect {
   return element.getBoundingClientRect();
 }
@@ -545,14 +553,13 @@ function luminance(channels: readonly number[]): number {
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
 }
 
-/** Waits for an opening sheet to leave its starting style, which creates its transition, then for the end. */
+/** Waits until an element and everything in it has finished moving into place. */
 async function settle(element: Element): Promise<void> {
-  await expect
-    .poll(() => element.closest(starting) ?? element.querySelector(starting), { interval: 4 })
-    .toBeNull();
-  await Promise.all(
-    element.getAnimations({ subtree: true }).map((animation) => animation.finished),
-  );
+  const isMoving = () =>
+    (element.closest(starting) ?? element.querySelector(starting)) !== null ||
+    element.getAnimations({ subtree: true }).length > 0 ||
+    !["none", "0px"].includes(getComputedStyle(element).translate);
+  await expect.poll(isMoving, { interval: 4 }).toBe(false);
 }
 
 function toneOf(element: HTMLElement): Tone {
