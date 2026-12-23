@@ -15,7 +15,7 @@ export const Route = createFileRoute("/phrases/$id/replies")({
 const phrase = getRouteApi("/phrases/$id");
 
 function ExchangePage() {
-  const card = phrase.useLoaderData();
+  const { card } = phrase.useLoaderData();
   const { audio, slower } = Route.useRouteContext();
   const voices = usePhraseVoices();
   return <ExchangeScreen key={card.id} card={card} audio={audio} slower={slower} voices={voices} />;

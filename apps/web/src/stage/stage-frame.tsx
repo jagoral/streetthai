@@ -1,0 +1,86 @@
+import type { ReactNode } from "react";
+import { cn } from "../lib/utils.ts";
+import type { StageWindow } from "./stage-window.ts";
+
+export interface StageFrameProps {
+  /** Top right. */
+  controls?: ReactNode;
+  /** Bottom left, and what stands beside it. It stays in sight while the rest scrolls. */
+  foot?: ReactNode;
+  className?: string;
+  children: ReactNode;
+}
+
+/** The three slots of a stage. They never move when another row opens. */
+export function StageFrame({ controls, foot, className, children }: StageFrameProps) {
+  return (
+    <div
+      data-ride-scroller=""
+      className="flex min-w-0 flex-1 scroll-pb-36 flex-col overflow-y-auto px-10 pt-5 snug:px-14 grand:px-22"
+    >
+      <div className="flex min-h-11 w-full max-w-[78.375rem] shrink-0 justify-end gap-1 self-start">
+        <div className="-mr-3.5 flex gap-1">{controls}</div>
+      </div>
+      <div className={cn("flex w-full max-w-310 flex-1 flex-col", className)}>{children}</div>
+      {foot !== undefined && (
+        <div
+          data-slot="screen-footer"
+          className="sticky bottom-0 w-full max-w-310 shrink-0 bg-background pt-5.5 pb-9 snug:pt-7"
+        >
+          {foot}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export interface StageHeadingProps {
+  /** Who says it, or what it is. */
+  label: ReactNode;
+  note?: string | undefined;
+  title: string;
+}
+
+/** The label and the title over the large words. Its place depends on the window alone. */
+export function StageHeading({ label, note, title }: StageHeadingProps) {
+  return (
+    <div className="mb-4.5 flex shrink-0 flex-col gap-1">
+      <p className="flex items-center gap-3.5 text-ui-sm text-muted-foreground grand:text-ui-md">
+        <span className="flex items-center gap-2.5">{label}</span>
+        {note !== undefined && <span>{note}</span>}
+      </p>
+      <h2 className="text-ui-xl font-medium grand:text-ui-xl-wide">{title}</h2>
+    </div>
+  );
+}
+
+/** The space over `StageHeading`, in frame px. */
+export function headingTop({ height }: StageWindow): number {
+  if (height < 700) return 10;
+  if (height < 780) return 14;
+  if (height <= 800) return 28;
+  return height < 1000 ? 60 : 110;
+}
+
+/** The width that a stage beside a list has for its words, in frame px. */
+export function stageWidth({ width }: StageWindow): number {
+  const list = width < 1200 ? 280 : width < 1400 ? 322 : width < 1800 ? 336 : 384;
+  const side = width < 1200 ? 40 : width < 1800 ? 56 : 88;
+  return Math.min(widestStage, width - railWidth - list - 2 * side);
+}
+
+/** The largest words of a stage beside a list, in frame px, for `StageWords`. */
+export function largestWords({ width, height }: StageWindow): LargestWords {
+  return {
+    largest: width < 1200 ? 60 : width < 1400 ? 72 : width < 1800 ? 84 : 112,
+    largestInTwoRows: height <= 800 ? 46 : width < 1800 ? 60 : 88,
+  };
+}
+
+export interface LargestWords {
+  readonly largest: number;
+  readonly largestInTwoRows: number;
+}
+
+const railWidth = 96;
+const widestStage = 1240;

@@ -1,7 +1,7 @@
 import type { Syllable } from "@streetthai/content";
-import { fitLine, lineJoinGap, lineWordGap, type LineLook } from "@streetthai/ui";
+import { fitLine, lineJoinGap, lineWordGap, type LineLook, type PhraseSize } from "@streetthai/ui";
 import { useLayoutEffect, useRef, useState } from "react";
-import { RidingBall, ToneSyllable } from "../components/tone-syllables.tsx";
+import { RidingBall, ToneSyllable, type OpeningPart } from "../components/tone-syllables.tsx";
 import type { BallRide } from "../ride/use-ball-ride.ts";
 import { useStageWindow } from "./stage-window.ts";
 
@@ -87,39 +87,62 @@ export function StageWords({
           style={{ rowGap: line.gap }}
         >
           {line.rows.map(({ from, to, size }) => (
-            <div
+            <WordRow
               key={from}
-              data-slot="stage-row"
-              className="flex items-start whitespace-nowrap"
-              style={{ fontSize: size.word, lineHeight: `${size.wordLineHeight}px` }}
-            >
-              {syllables.slice(from, to).map((syllable, index) => (
-                <span
-                  key={from + index}
-                  className="block shrink-0"
-                  style={{
-                    marginRight:
-                      syllable.joinsNext || from + index === to - 1 ? undefined : `${gaps.word}em`,
-                  }}
-                >
-                  <ToneSyllable
-                    syllable={syllable}
-                    joinsPrevious={index > 0 && syllables[from + index - 1]?.joinsNext === true}
-                    size={size}
-                    gaps={gaps}
-                    ride={ride}
-                    isFirst={from + index === 0}
-                    opening={{ index: from + index, of: syllables.length }}
-                  />
-                </span>
-              ))}
-            </div>
+              syllables={syllables.slice(from, to)}
+              size={size}
+              ride={ride}
+              isFirst={from === 0}
+              opening={{ index: from, of: syllables.length }}
+            />
           ))}
           {ride !== undefined && line.rows[0] !== undefined && (
             <RidingBall ride={ride} size={line.rows[0].size} />
           )}
         </div>
       )}
+    </div>
+  );
+}
+
+export interface WordRowProps {
+  syllables: readonly Syllable[];
+  size: PhraseSize;
+  ride?: BallRide | undefined;
+  /** Whether the line starts here, which is where the ring waits. */
+  isFirst?: boolean;
+  /** Where this row starts in the line, when the line draws itself as it opens. */
+  opening?: OpeningPart;
+}
+
+/** One row of words on one baseline over their strokes. It never wraps. */
+export function WordRow({ syllables, size, ride, isFirst = true, opening }: WordRowProps) {
+  return (
+    <div
+      data-slot="stage-row"
+      className="flex items-start font-sound font-semibold whitespace-nowrap"
+      style={{ fontSize: size.word, lineHeight: `${size.wordLineHeight}px` }}
+    >
+      {syllables.map((syllable, index) => (
+        <span
+          key={index}
+          className="block shrink-0"
+          style={{
+            marginRight:
+              syllable.joinsNext || index === syllables.length - 1 ? undefined : `${gaps.word}em`,
+          }}
+        >
+          <ToneSyllable
+            syllable={syllable}
+            joinsPrevious={syllables[index - 1]?.joinsNext === true}
+            size={size}
+            gaps={gaps}
+            ride={ride}
+            isFirst={isFirst && index === 0}
+            opening={opening && { index: opening.index + index, of: opening.of }}
+          />
+        </span>
+      ))}
     </div>
   );
 }

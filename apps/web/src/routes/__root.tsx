@@ -19,6 +19,7 @@ import { ThemeProvider } from "../components/theme-provider.tsx";
 import type { DbConnection } from "../db/use-street-thai-db.ts";
 import { RailAccount } from "../features/account/rail-account.tsx";
 import type { FocusReturn } from "../lib/focus-return.ts";
+import type { StageMemory } from "../stage/stage-memory.ts";
 import stylesHref from "../styles.css?url";
 
 export interface RouterContext {
@@ -33,6 +34,7 @@ export interface RouterContext {
   paddle: PaddleCheckoutAdapter;
   access: AccessStore;
   focusReturn: FocusReturn;
+  stage: StageMemory;
 }
 
 export const Route = createRootRouteWithContext<RouterContext>()({

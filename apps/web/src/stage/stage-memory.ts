@@ -1,0 +1,24 @@
+/** What a desktop screen leaves for the next one. In memory only, so a reload starts clean. */
+export interface StageMemory {
+  /** Asks the stage that opens `id` to play at once, as after a click on its row. */
+  playNext(id: string): void;
+  /** Whether the stage that opens `id` should play. It answers `true` once. */
+  takePlay(id: string): boolean;
+  /** How far each list was scrolled, by its name. */
+  readonly scrolled: Map<string, number>;
+}
+
+export function createStageMemory(): StageMemory {
+  let next: string | undefined;
+  return {
+    playNext(id) {
+      next = id;
+    },
+    takePlay(id) {
+      const plays = next === id;
+      next = undefined;
+      return plays;
+    },
+    scrolled: new Map(),
+  };
+}

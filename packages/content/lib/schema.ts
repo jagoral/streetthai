@@ -92,6 +92,8 @@ export const phraseCardSchema = z.strictObject({
   access: z.enum(phraseAccesses),
   meaning: z.string().trim().min(1),
   tip: z.string().trim().min(1),
+  /** How many syllables the first of two rows holds, where the sense breaks, for a long phrase. */
+  firstRow: z.number().int().min(1).optional(),
   lines: z.record(z.enum(voices), phraseLineSchema).superRefine(eachMatchesItsVoice),
   replyVariants: z.array(replyVariantSchema).default([]),
 });

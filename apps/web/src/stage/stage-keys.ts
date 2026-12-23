@@ -6,7 +6,8 @@ export type StageKeys = Readonly<Record<string, (() => void) | undefined>>;
 /**
  * The keys of a list and its stage. They are off in the rail, in fields and in dialogs, with Ctrl, Alt
  * or Cmd held, and while a key is held down. Space and Enter belong to the button or link that has the
- * focus, unless it is inside `[data-stage-keys]`, as a list row is.
+ * focus, unless it is inside `[data-stage-keys]`, as a list row is. A dialog with that mark leaves the
+ * keys on.
  */
 export function useStageKeys(keys: StageKeys): void {
   const current = useRef(keys);
@@ -34,7 +35,7 @@ const pressesControls = new Set([" ", "Enter"]);
 
 function isForStage(event: KeyboardEvent): boolean {
   if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey) return false;
-  if (document.querySelector('[role="dialog"]') !== null) return false;
+  if (document.querySelector('[role="dialog"]:not([data-stage-keys])') !== null) return false;
   const { target } = event;
   if (!(target instanceof Element)) return true;
   if (target.closest("nav, input, textarea, select, [contenteditable]") !== null) return false;
