@@ -33,6 +33,7 @@ import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { cardWithClip } from "./phrase-content.ts";
 import { pricesWithClips } from "./price-content.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
+import { zoomText } from "./zoom-text.ts";
 
 const catalog = createContentCatalog("internal", packEntriesFrom([parseStudioPack(thinSlicePack)]));
 const phrases = await catalog.listPhrases();
@@ -632,15 +633,6 @@ async function mountCard(
 
 function mountScreen(component: () => React.ReactNode): void {
   mounted.push(mountRoutes({ initialPath: "/", routes: [{ path: "/", component }] }));
-}
-
-async function zoomText(zoom: number): Promise<void> {
-  document.documentElement.style.setProperty("zoom", String(zoom));
-  const { body } = document;
-  await expect
-    .poll(() => widthOf(body) / Number.parseFloat(getComputedStyle(body).width), { interval: 4 })
-    .toBeCloseTo(zoom, 2);
-  await expect.poll(() => Math.round(widthOf(body)), { interval: 4 }).toBe(window.innerWidth);
 }
 
 function phraseCard(id: string): PhraseCard {

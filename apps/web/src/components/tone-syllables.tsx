@@ -150,10 +150,10 @@ function ToneSyllable({ syllable, joinsPrevious, size, ride, isFirst }: ToneSyll
         {joinsNext && (
           <span
             aria-hidden="true"
-            className="relative -top-[0.1em] inline-block text-tone-mid"
+            className="relative -top-[0.1em] inline-block text-center text-tone-mid"
             style={{ width: hyphenWidth }}
           >
-            <span className="text-[0.67em]">-</span>
+            <span className="text-[0.6em]">-</span>
           </span>
         )}
       </span>

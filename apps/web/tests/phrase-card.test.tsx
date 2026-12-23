@@ -17,6 +17,7 @@ import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { cardWithClip, fixtureClipUrl, seedPhrases, worstCaseCard } from "./phrase-content.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
+import { zoomText } from "./zoom-text.ts";
 
 const catalog = createContentCatalog("internal", packEntriesFrom([parseStudioPack(thinSlicePack)]));
 const thaiScript = /[฀-๿]/;
@@ -99,7 +100,7 @@ test("at 200% text the card grows past the screen instead of clipping", async ()
   const main = page.getByRole("main").element();
   const normalHeight = main.scrollHeight;
 
-  document.documentElement.style.setProperty("zoom", "2");
+  await zoomText(2);
 
   await expect.poll(() => main.scrollHeight).toBeGreaterThan(normalHeight);
   expect(getComputedStyle(main).overflowY).toBe("visible");
@@ -308,7 +309,7 @@ describe.each(["light", "dark"] as const)("in %s, the longest phrase at 360px", 
   test.each([1, 2])("at zoom %s nothing is cut and Play stays on screen", async (zoom) => {
     await page.viewport(360, 740);
     document.documentElement.classList.toggle("dark", theme === "dark");
-    document.documentElement.style.setProperty("zoom", String(zoom));
+    await zoomText(zoom);
     const audio = new FakeAudioPlayer();
     mountCard(await longestCard(), audio);
     const play = page.getByRole("button", { name: "Play your line" });

@@ -24,6 +24,7 @@ import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { worstCaseCard } from "./phrase-content.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
+import { zoomText } from "./zoom-text.ts";
 
 const catalog = createContentCatalog("internal", packEntriesFrom([parseStudioPack(thinSlicePack)]));
 const dishes = await catalog.listDishes();
@@ -145,7 +146,7 @@ describe("every line of the pack at 360px", () => {
   });
 
   test.each([1.5, 2])("at zoom %s only a word wider than a row breaks", async (zoom) => {
-    document.documentElement.style.setProperty("zoom", String(zoom));
+    await zoomText(zoom);
     for (const { name, screen } of screens) {
       await mountScreen(screen);
       const rowWidth = cssWidth(phraseElement());
@@ -173,7 +174,9 @@ async function mountPhrase(syllables: readonly Syllable[]): Promise<void> {
 
 async function mountScreen(screen: React.ReactNode): Promise<void> {
   mounted.push(mountRoutes({ initialPath: "/", routes: [{ path: "/", component: () => screen }] }));
-  await expect.poll(() => document.querySelector('[data-slot="tone-syllables"]')).not.toBeNull();
+  await expect
+    .poll(() => document.querySelector('[data-slot="tone-syllables"]'), { interval: 4 })
+    .not.toBeNull();
 }
 
 function unmountAll(): void {
