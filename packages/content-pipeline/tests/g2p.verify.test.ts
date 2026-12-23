@@ -72,6 +72,11 @@ const corpus = z
   );
 
 describe("tones and Sound Spelling", () => {
+  test("the generated syllables are the 32 onsets by 164 rhymes that ADR-0010 records", () => {
+    expect(onsets).toHaveLength(32);
+    expect(generatedSyllables).toHaveLength(32 * 164);
+  });
+
   test("every golden-corpus syllable passes with its recorded tone and with no other", () => {
     expect(corpus).toHaveLength(50);
     const wrong = corpus.flatMap((entry) => {
@@ -126,10 +131,14 @@ describe("tones and Sound Spelling", () => {
 });
 
 describe("number readings", () => {
-  test("every reading of every price from 1 to 9,999 baht says that price", () => {
+  test("every reading of every price from 1 to 9,999 baht says that price, in the form asked for", () => {
     const wrong = everyPrice().flatMap((amount) =>
       (["full", "short"] as const).flatMap((reading) => {
         const said = numberReadings(amount, reading);
+        const amountSaid =
+          reading === "short" && amountsWithShortForm.includes(amount)
+            ? amountSaidShort
+            : amountSaidInFull;
         return said.length > 0 && said.every((text) => amountSaid(text) === amount)
           ? []
           : [`${amount} ${reading}: ${said.join(" or ")}`];
@@ -139,13 +148,13 @@ describe("number readings", () => {
   });
 
   test.each([
-    [100, "ร้อยนึง"],
-    [120, "ร้อยยี่"],
-    [1200, "พันสอง"],
-    [1500, "พันห้า"],
-    [250, "สองร้อยห้าสิบ"],
-  ])("the short reading of %i holds chapter 07's %s", (amount, said) => {
-    expect(numberReadings(amount, "short")).toContain(said);
+    [100, ["ร้อยหนึ่ง", "ร้อยนึง"]],
+    [120, ["ร้อยยี่"]],
+    [1200, ["พันสอง"]],
+    [1500, ["พันห้า"]],
+    [250, ["สองร้อยห้าสิบ"]],
+  ])("the short reading of %i is exactly chapter 07's %j", (amount, said) => {
+    expect(numberReadings(amount, "short")).toEqual(said);
   });
 });
 
@@ -304,15 +313,21 @@ const fullPattern = new RegExp(
   "u",
 );
 
-/** Reads a price back the way a Thai listener does, or gives nothing when the words are not one. */
-function amountSaid(text: string): number | undefined {
+const amountsWithShortForm = [100, 1000].flatMap((unit) => [
+  unit,
+  ...[2, 3, 4, 5, 6, 7, 8, 9].map((next) => unit + (next * unit) / 10),
+]);
+
+function amountSaidShort(text: string): number | undefined {
   const [, unit, rest = ""] = /^(ร้อย|พัน)(.+)$/u.exec(text) ?? [];
-  if (unit !== undefined) {
-    const size = unit === "พัน" ? 1000 : 100;
-    if (rest === "นึง" || rest === "หนึ่ง") return size;
-    const next = (size === 100 ? tensLead : { สอง: 2, ...threeToNine })[rest];
-    if (next !== undefined) return size + (next * size) / 10;
-  }
+  if (unit === undefined) return undefined;
+  const size = unit === "พัน" ? 1000 : 100;
+  if (rest === "นึง" || rest === "หนึ่ง") return size;
+  const next = (size === 100 ? tensLead : { สอง: 2, ...threeToNine })[rest];
+  return next === undefined ? undefined : size + (next * size) / 10;
+}
+
+function amountSaidInFull(text: string): number | undefined {
   const said = fullPattern.exec(text)?.groups;
   if (said === undefined || text === "") return undefined;
   const { thousands, hundred, hundreds, ten, tens, ones } = said;
@@ -329,21 +344,21 @@ function amountSaid(text: string): number | undefined {
 }
 
 const numerals = [
-  word("หนึ่ง", "nʉ̀ng", "low"),
-  word("นึง", "nʉng", "mid"),
-  word("สอง", "sɔ̌ɔng", "rising"),
-  word("สาม", "sǎam", "rising"),
-  word("สี่", "sìi", "low"),
-  word("ห้า", "hâa", "falling"),
-  word("หก", "hòk", "low"),
-  word("เจ็ด", "jèt", "low"),
-  word("แปด", "bpɛ̀ɛt", "low"),
-  word("เก้า", "gâao", "falling"),
-  word("เอ็ด", "èt", "low"),
-  word("ยี่", "yîi", "falling"),
-  word("สิบ", "sìp", "low"),
-  word("ร้อย", "rɔ́ɔi", "high"),
-  word("พัน", "pan", "mid"),
+  word("หนึ่ง", ["nʉ̀ng", "low"]),
+  word("นึง", ["nʉng", "mid"]),
+  word("สอง", ["sɔ̌ɔng", "rising"]),
+  word("สาม", ["sǎam", "rising"]),
+  word("สี่", ["sìi", "low"]),
+  word("ห้า", ["hâa", "falling"]),
+  word("หก", ["hòk", "low"]),
+  word("เจ็ด", ["jèt", "low"]),
+  word("แปด", ["bpɛ̀ɛt", "low"]),
+  word("เก้า", ["gâao", "falling"]),
+  word("เอ็ด", ["èt", "low"]),
+  word("ยี่", ["yîi", "falling"]),
+  word("สิบ", ["sìp", "low"]),
+  word("ร้อย", ["rɔ́ɔi", "high"]),
+  word("พัน", ["pan", "mid"]),
 ];
 
 function numeralsIn(reading: string): readonly Word[] {
@@ -353,34 +368,35 @@ function numeralsIn(reading: string): readonly Word[] {
   );
 }
 
-const baht = word("บาท", "bàat", "low");
-const allTogether = word("ทั้งหมด", "táng", "high", "mòt", "low");
-const malePronoun = word("ผม", "pǒm", "rising");
-const femalePronoun = word("ฉัน", "chán", "high");
+const baht = word("บาท", ["bàat", "low"]);
+const allTogether = word("ทั้งหมด", ["táng", "high"], ["mòt", "low"]);
+const malePronoun = word("ผม", ["pǒm", "rising"]);
+const femalePronoun = word("ฉัน", ["chán", "high"]);
 
-const softeners = [word("นะ", "ná", "high"), word("สิ", "sì", "low"), word("ล่ะ", "lâ", "falling")];
-const highEndings = [...softeners, word("ไหม", "mái", "high"), word("เหรอ", "rə̌ə", "rising")];
+const softeners = [
+  word("นะ", ["ná", "high"]),
+  word("สิ", ["sì", "low"]),
+  word("ล่ะ", ["lâ", "falling"]),
+];
+const questionEndings = [word("ไหม", ["mái", "high"]), word("เหรอ", ["rə̌ə", "rising"])];
+const highEndings = [...softeners, ...questionEndings];
 const plainWords = [
-  word("ไม่", "mâi", "falling"),
-  word("รู้", "rúu", "high"),
-  word("ว่า", "wâa", "falling"),
-  word("เท่าไหร่", "tâo", "falling", "rài", "low"),
-  word("เผ็ด", "pèt", "low"),
-  word("หน่อย", "nɔ̀i", "low"),
-  word("ได้", "dâai", "falling"),
-  word("เลย", "ləəi", "mid"),
-  word("อร่อย", "à", "low", "rɔ̀i", "low"),
-  word("แล้ว", "lɛ́ɛo", "high"),
-  word("ชนะ", "chá", "high", "ná", "high"),
-  word("ผ้าไหม", "pâa", "falling", "mǎi", "rising"),
+  word("ไม่", ["mâi", "falling"]),
+  word("รู้", ["rúu", "high"]),
+  word("ว่า", ["wâa", "falling"]),
+  word("เท่าไหร่", ["tâo", "falling"], ["rài", "low"]),
+  word("เผ็ด", ["pèt", "low"]),
+  word("หน่อย", ["nɔ̀i", "low"]),
+  word("ได้", ["dâai", "falling"]),
+  word("เลย", ["ləəi", "mid"]),
+  word("อร่อย", ["à", "low"], ["rɔ̀i", "low"]),
+  word("แล้ว", ["lɛ́ɛo", "high"]),
+  word("ชนะ", ["chá", "high"], ["ná", "high"]),
+  word("ผ้าไหม", ["pâa", "falling"], ["mǎi", "rising"]),
 ];
 
-function word(thai: string, ...sounds: readonly string[]): Word {
-  const syllables = sounds.flatMap((soundSpelling, index) => {
-    const tone = tones.find((candidate) => candidate === sounds[index + 1]);
-    return tone === undefined ? [] : [{ soundSpelling, tone }];
-  });
-  return { thai, syllables };
+function word(thai: string, ...syllables: readonly (readonly [string, Tone])[]): Word {
+  return { thai, syllables: syllables.map(([soundSpelling, tone]) => ({ soundSpelling, tone })) };
 }
 
 function lines(polite: fc.Arbitrary<boolean>): fc.Arbitrary<Line> {
@@ -417,7 +433,9 @@ function spokenByMan(line: Line) {
 function spokenByWoman(line: Line, question: boolean) {
   if (!line.polite) return spoken(line);
   const last = line.words.at(-1)?.thai;
-  return question || highEndings.some(({ thai }) => thai === last)
+  const endsWith = (endings: readonly Word[]) => endings.some(({ thai }) => thai === last);
+  const embedsQuestion = line.words.some(({ thai }) => thai === "ว่า");
+  return question || endsWith(softeners) || (endsWith(questionEndings) && !embedsQuestion)
     ? spoken(line, "คะ", "ká", "high")
     : spoken(line, "ค่ะ", "kâ", "falling");
 }
