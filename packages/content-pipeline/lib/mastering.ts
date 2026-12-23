@@ -56,11 +56,20 @@ export function createMaster(run: RunFfmpeg): Master {
   };
 }
 
+/** The length of a mastered clip in seconds. Its bitrate is constant, so the bytes give it. */
+export function clipSeconds(mp3: Uint8Array): number {
+  const [first = 0, second = 0, third = 0, fourth = 0] = mp3.subarray(6, 10);
+  const tag = id3HeaderBytes + first * 2 ** 21 + second * 2 ** 14 + third * 2 ** 7 + fourth;
+  return (mp3.byteLength - tag) / mp3BytesPerSecond;
+}
+
 type EncodedClip = Pick<MasteredClip, "mp3" | "lufs">;
 
 const maxPasses = 4;
 const sampleRate = 44_100;
 const bytesPerSecond = sampleRate * 2;
+const mp3BytesPerSecond = 128_000 / 8;
+const id3HeaderBytes = 10;
 const peakLimit = 0.84;
 const pcm = ["-f", "s16le", "-ar", String(sampleRate), "-ac", "1"];
 const mp3Output =

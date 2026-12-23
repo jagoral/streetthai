@@ -1,6 +1,8 @@
 import { expect, test } from "vitest";
 import { createContentCatalog, voices } from "../index.ts";
 
+const rideableClips = 354;
+
 const catalog = createContentCatalog("user-testing");
 const [phrases, prices, dishes] = await Promise.all([
   catalog.listPhrases(),
@@ -34,6 +36,28 @@ test("every line, replies included, has its own Preview Audio clip on R2 in both
   for (const clip of clips) {
     expect(clip?.url).toMatch(/^https:\/\/audio\.streetthai\.app\/preview\/thin-slice\/.+\.mp3$/);
   }
+});
+
+test("every clip a ball can ride starts each syllable once, in order and inside the clip", () => {
+  const lines = voices.flatMap((voice) => [
+    ...phrases.flatMap((card) => [
+      card.lines[voice],
+      ...card.replyVariants.map((reply) => reply.lines[voice]),
+    ]),
+    ...dishes.map((dish) => dish.sentences[voice]),
+  ]);
+  expect(lines).toHaveLength(rideableClips);
+  const wrong = lines.filter(({ syllables, clip }) => {
+    const { starts = [], ends = [], length = 0 } = clip?.timing ?? {};
+    const inOrder = starts.every((start, index) => {
+      const end = ends[index] ?? Number.NaN;
+      return (
+        start > (starts[index - 1] ?? -1) && start < end && end <= (starts[index + 1] ?? length)
+      );
+    });
+    return starts.length !== syllables.length || ends.length !== syllables.length || !inOrder;
+  });
+  expect(wrong.map(({ clip }) => clip?.url)).toEqual([]);
 });
 
 test("each voice says at least four different prices, so every drill question has four choices", () => {

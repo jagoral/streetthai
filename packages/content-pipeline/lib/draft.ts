@@ -1,6 +1,6 @@
 import { join } from "node:path";
 
-/** The pack both pipeline commands work on, and its gitignored draft folder. */
+/** The pack every pipeline command works on, and its gitignored draft folder. */
 export const packId = "thin-slice";
 export const repoRoot = join(import.meta.dirname, "../../..");
 /** Where the approved pack is committed. */

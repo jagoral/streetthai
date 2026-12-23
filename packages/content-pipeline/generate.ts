@@ -6,7 +6,10 @@ import { parseArgs } from "node:util";
 import { parseStudioPack, type StudioPack } from "@streetthai/content";
 import {
   batched,
+  clipReader,
   committedPack,
+  createDraftAligner,
+  createElevenLabsAligner,
   createElevenLabsSpeaker,
   createElevenLabsTranscriber,
   createGeminiWriter,
@@ -20,6 +23,7 @@ import {
   requiredEnv,
   runPipeline,
   thinSliceBriefs,
+  timeClips,
   type EarlierReport,
   type RunFfmpeg,
 } from "./index.ts";
@@ -61,6 +65,14 @@ console.log(
   `Made ${reports.length} items. The draft holds ${pack.phrases.length} phrases, ${pack.prices.length} prices and ${pack.dishes.length} dishes: ${draftDir}`,
 );
 if (!pack.automatedChecksPassed) process.exitCode = 1;
+const timed = await timeClips(pack, {
+  readClip: limited(6, clipReader(draftDir, fetch)),
+  align: createDraftAligner(
+    join(draftDir, "alignments"),
+    limited(6, createElevenLabsAligner(elevenLabs)),
+  ),
+});
+await writeFile(join(draftDir, "pack.json"), `${JSON.stringify(timed, null, 2)}\n`);
 
 async function readPack(file: string): Promise<StudioPack[]> {
   return existsSync(file) ? [parseStudioPack(JSON.parse(await readFile(file, "utf8")))] : [];

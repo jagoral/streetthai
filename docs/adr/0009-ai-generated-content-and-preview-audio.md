@@ -8,7 +8,8 @@ flowchart LR
   G --> K["Automated checks on every card"]
   K --> V["ElevenLabs eleven_v4 pregenerates clips"]
   V --> Q["ASR round-trip on every clip"]
-  Q --> C["src/content/ typed data, status: generated"]
+  Q --> A["Forced alignment times each syllable"]
+  A --> C["src/content/ typed data, status: generated"]
   C --> T["User testing: invited testers only"]
   C --> S{"Before going live: spot-check of the pack sample"}
   S -->|any kill-condition error| F["Full card-by-card review"]
@@ -27,6 +28,14 @@ The model emits Sound Spelling and per-syllable tones in the same structured out
 ## ElevenLabs pregenerates whole sentences per particle
 
 Each learner line is rendered ahead of time as a full sentence once per particle variant, because splicing a particle onto a shared stem breaks the sentence intonation. Reply Variants use the vendor's voice and particle ([chapter 06](../../internal-docs/product-vision/06-thai-phonetics-and-tone-system.md)). Packs ship with their clips already on R2, so the app never calls ElevenLabs at runtime and no learner data reaches it. Every clip passes an ASR round-trip against its card's Thai, and a mismatch is re-rendered. Clips are MP3 mono, normalized to -16 LUFS with silence trimmed, and carry machine-readable AI-voice metadata for EU AI Act Art. 50(2) next to the visible Preview Audio badge. The model is `eleven_v4`: it speaks Thai and is generally available with no alpha or beta label, so the [Beta Services Addendum](https://elevenlabs.io/bsa), which bans commercial use of beta output, does not cover it. Every line in both voices is sent with the `[slowly]` delivery tag, the pace the owner chose for beginners, because `eleven_v4` ignores the `speed` setting.
+
+## Forced alignment gives each clip the time of every syllable
+
+Each clip of a phrase line, Reply Variant or dish sentence carries `timing`: one start and one end per syllable and the clip's length, in seconds. The ball rides by these times, so it keeps to the voice through pauses. Starts alone are not enough: speakers pause up to 0.7 s between words, and the end tells the ball to wait there. Price clips have no timing, because the ball never rides in price practice.
+
+ElevenLabs forced alignment returns a time for each Thai character, and Thai marks no syllable breaks. [`thaiSyllables`](../../packages/content-pipeline/lib/thai-syllables.ts) therefore divides a line by its Sound Spelling: every syllable may only be written in the ways [`thai-spelling.ts`](../../packages/content-pipeline/lib/data/thai-spelling.ts) lists, and exactly one division must fit the whole line. A line with none or several stops the command, so a wrong time is never guessed. The fix is a new entry in that table, never an edit to the pack. Mai yamok (`ๆ`) is written out before alignment, because the mark itself gets almost no time.
+
+`bun run content:generate` times new clips. `bun run content:time` adds the times to clips that are already published, and changes no audio and no clip address. Both keep each alignment in `.content-drafts/`, so no clip is paid for twice.
 
 ## Every clip is rendered on a paid ElevenLabs plan with a native Thai voice
 

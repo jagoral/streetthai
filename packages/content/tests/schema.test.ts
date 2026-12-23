@@ -4,6 +4,7 @@ import {
   dishSchema,
   particlesByVoice,
   phraseCardSchema,
+  phraseLineSchema,
   priceItemSchema,
   syllableSchema,
 } from "../index.ts";
@@ -248,4 +249,20 @@ describe("dishSchema", () => {
   test("rejects a slug that is not lowercase kebab case", () => {
     expect(dishSchema.safeParse(dish({ slug: "Pad Kra Pao" })).success).toBe(false);
   });
+});
+
+test.each([
+  ["a start missing", { starts: [0, 0.5], ends: [0.4, 0.8, 0.9, 1], length: 2 }],
+  ["two starts at one moment", { starts: [0, 0, 1, 1.5], ends: [0, 1, 1.5, 2], length: 2 }],
+  ["a syllable that overlaps the next", { starts: [0, 1, 2, 3], ends: [1.1, 2, 3, 4], length: 4 }],
+  ["a syllable past the end", { starts: [0, 1, 2, 3], ends: [1, 2, 3, 4], length: 3.5 }],
+])("rejects a clip timing with %s", (_problem, timing) => {
+  const clip = { url: "clip.mp3", source: "preview", timing };
+  expect(phraseLineSchema.safeParse({ ...maleLine, clip }).success).toBe(false);
+});
+
+test("accepts a clip timing with pauses", () => {
+  const timing = { starts: [0.1, 0.5, 1, 1.5], ends: [0.4, 1, 1.4, 1.9], length: 2 };
+  const clip = { url: "clip.mp3", source: "preview", timing };
+  expect(phraseLineSchema.parse({ ...maleLine, clip }).clip?.timing).toEqual(timing);
 });
