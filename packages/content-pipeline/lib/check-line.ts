@@ -4,6 +4,7 @@ import { knownSpellings } from "./data/known-spellings.ts";
 import {
   allergyWord,
   bannedWords,
+  embeddingWord,
   femalePronoun,
   malePronoun,
   questionWords,
@@ -69,9 +70,7 @@ export function spokenBy(
     })),
   );
   if (!line.polite) return { thai: line.thai, syllables };
-  const lastWord = line.words.at(-1)?.thai ?? "";
-  const high = [...questionWords, ...wordsBeforeHighParticle].includes(lastWord);
-  const female = sentence === "question" || high ? "ká" : "kâ";
+  const female = sentence === "question" || endsHigh(line) ? "ká" : "kâ";
   const particle = voice === "male" ? "kráp" : female;
   return {
     thai: `${line.thai}${particleScript[particle]}`,
@@ -81,6 +80,15 @@ export function spokenBy(
       { soundSpelling: particle, tone: particle === "kâ" ? "falling" : "high", joinsNext: false },
     ],
   };
+}
+
+function endsHigh({ words }: GeneratedLine): boolean {
+  const lastWord = words.at(-1)?.thai ?? "";
+  const embedsQuestion = words.some(({ thai }) => thai === embeddingWord);
+  return (
+    wordsBeforeHighParticle.includes(lastWord) ||
+    (questionWords.includes(lastWord) && !embedsQuestion)
+  );
 }
 
 function wordProblems(word: GeneratedWord): string[] {

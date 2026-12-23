@@ -83,6 +83,38 @@ describe("checkPhrase", () => {
     expect(female).toMatchObject({ thai, particle: "ká" });
   });
 
+  test.each([
+    ["ไหม=mái:h", "ไม่รู้ว่าเผ็ดไหมค่ะ"],
+    ["เหรอ=rə̌ə:r", "ไม่รู้ว่าเผ็ดเหรอค่ะ"],
+  ])("ends a statement that only reports a question with %s falling", (word, thai) => {
+    const line = `ไม่=mâi:f รู้=rúu:h ว่า=wâa:f เผ็ด=pèt:l ${word} *`;
+    const reply = { ...vendorReply, line };
+    const text = generated({ line, replies: [reply, { ...reply, question: true }] });
+    const spoken = { thai, particle: "kâ" };
+    const asked = { thai: thai.replace("ค่ะ", "คะ"), particle: "ká" };
+    expect(checkPhrase(statementBrief, text)).toMatchObject({
+      ok: true,
+      item: {
+        lines: { male: { particle: "kráp" }, female: spoken },
+        replyVariants: [{ lines: { female: spoken } }, { lines: { female: asked } }],
+      },
+    });
+    expect(checkPhrase(questionBrief, text)).toMatchObject({
+      ok: true,
+      item: { lines: { female: asked } },
+    });
+  });
+
+  test.each([
+    ["a softener after ว่า", "ว่า=wâa:f เผ็ด=pèt:l นะ=ná:h *"],
+    ["ว่า only inside another word", "ถูก=tùuk:l กว่า=gwàa:l ไหม=mái:h *"],
+  ])("still ends a statement high with %s", (_name, line) => {
+    expect(checkPhrase(statementBrief, generated({ line }))).toMatchObject({
+      ok: true,
+      item: { lines: { female: { particle: "ká" } } },
+    });
+  });
+
   test("allows words that only look like a glued ending or a known word", () => {
     const line = withWord("ชนะ=chá:h-ná:h ผ้าไหม=pâa:f-mǎi:r ไหม้=mâi:f");
     expect(checkPhrase(statementBrief, generated({ line }))).toMatchObject({ ok: true });
@@ -192,6 +224,10 @@ describe("numberReadings", () => {
     [120, "short", ["ร้อยยี่"]],
     [1200, "short", ["พันสอง"]],
     [1500, "short", ["พันห้า"]],
+    [50, "short", ["ห้าสิบ"]],
+    [105, "short", ["หนึ่งร้อยห้า"]],
+    [250, "short", ["สองร้อยห้าสิบ"]],
+    [3000, "short", ["สามพัน"]],
   ] as const)("reads %i (%s) as chapter 07 does", (amount, reading, expected) => {
     expect(numberReadings(amount, reading)).toEqual(expected);
   });

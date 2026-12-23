@@ -44,6 +44,20 @@ Every mismatch in the 50-phrase benchmark fell into one of four mechanical categ
 3. **TLTK and StreetThai's Paiboon-derived Sound Spelling differ on four predictable vowel-length and spoken-tone conventions.** Two build-time rules (shortening `-่อย` to `ɔi`, and shortening compound-initial `น้ำ-` to `nám-` while standalone `น้ำ` stays `náam`) resolved most spelling gaps, leaving only three systematic length conventions (`ต้อง` `dtɔ̂ɔng` vs. `dtɔ̂ng`, `ห้อง` `hɔ̂ɔng` vs. `hɔ̂ng`, `เปล่า` `bplào` vs. `bplàao`, all 100% tone-accurate) plus spoken Bangkok tones (`เขา` `káo` and `ไหม` `mái`, per the `TOM-79` owner rubric sign-off) for the curated 500-lemma expat override table.
 4. **Loanword codas and one empty TLTK entry need compiler fallbacks.** Out of 20,000 headwords, 43 failed strict Thai syllable parsing: 42 were English loanwords ending in `-l` or `-s` codas (which map cleanly to `-n` and `-t` in Thai phonology) and 1 was `อ่ะ` (returned empty by `tltk`, covered by the expat override table).
 
+## `verify:g2p` guards the shipped tone, price and particle rules before the Trie exists
+
+`bun run verify:g2p` runs [`g2p.verify.test.ts`](../../packages/content-pipeline/tests/g2p.verify.test.ts) against the public entry points of `@streetthai/content-pipeline`, so a wrong rule fails there instead of reaching a Studio Pack. [`verify-g2p.yml`](../../.github/workflows/verify-g2p.yml) runs it on every PR that touches a covered path. The workflow is separate from `verify.yml` because path filters apply to a whole workflow, and a content change should not start the entitlements model check.
+
+| Area | Bounds |
+| :--- | :--- |
+| Tones and Sound Spelling | Exhaustive: all 50 corpus entries, and 5,248 syllables (32 onsets by 164 rhymes from [chapter 06](../../internal-docs/product-vision/06-thai-phonetics-and-tone-system.md)) under every mark and every tone |
+| Number readings | Exhaustive: full and short readings of 1 to 9,999 baht, each accepted only in the form asked for, read back by a reader written from [chapter 07](../../internal-docs/product-vision/07-ux-wireframes-and-core-flows.md) that shares no code or table with the pipeline |
+| Polite particles | Sampled: 5,000 `fast-check` runs with a fixed seed for each of `checkPhrase`, `checkPrice` and `checkDish`, with lines of up to 6 words from a fixed list, plus a pronoun |
+
+- **Covered paths:** `packages/content-pipeline/`, `packages/content/`, the tone names in `packages/ui/lib/design-tokens.ts`, and `src/content/`.
+- **Last confirmed sync commit:** `1429d74337f09d36722662d2cdc95a7964394e14`.
+- **Not covered:** whether a Thai word has the right tone outside the corpus and the known spellings, loanword clusters such as `fr` and `bl`, and the attention call `pîi ká`, which gets `ká` only when its brief says `question`. A statement that ends in `ไหม` or `เหรอ` gets `kâ` only when `ว่า` stands as its own word before it. Without `ว่า` it gets `ká`, because the model sometimes labels a direct question a statement, so a direct question that holds `ว่า` and carries the wrong label gets `kâ`.
+
 ## Build-time corpora and `tltk` 1.11 pass the commercial license audit
 
 All build-time inputs are safe for commercial use, and no third-party Python package or raw corpus ships at runtime:
@@ -60,5 +74,5 @@ All build-time inputs are safe for commercial use, and no third-party Python pac
 ## Consequences
 
 - **20,000-word Trie + curated override layer is the v1.0 baseline:** `scripts/g2p/` compiles the 20,000-word Trie from CC0 headwords, applies the slot-classified phoneme-to-Sound-Spelling rules, and merges the curated 500-lemma expat core and 400-word loanword table so `packages/nlp` loads one static JSON artifact at startup on the Bun server ([ADR-0001](./0001-frontend-framework.md), [ADR-0005](./0005-elysia-api-layer.md)).
-- **Golden corpus anchors `verify:g2p`:** [g2p-golden-corpus.json](../../src/content/fixtures/g2p-golden-corpus.json) is committed now as the regression fixture; `verify:g2p` CI wiring lands alongside `packages/nlp` in the F3 implementation phase.
+- **Golden corpus anchors `verify:g2p`:** [g2p-golden-corpus.json](../../src/content/fixtures/g2p-golden-corpus.json) is the regression fixture of the check described above, which runs before `packages/nlp` exists because the Studio Pack rules it guards are already live. Step-0 normalization, clock times, phone numbers and rent above 9,999 baht join it in the PR that ships each.
 - **Zero spike code merged:** All prototype scripts and compiled JSON files from this evaluation stayed in disposable scratch storage outside the repository.

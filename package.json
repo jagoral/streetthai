@@ -73,6 +73,7 @@
     "test:browser": "vitest run --project browser",
     "test:e2e": "playwright test",
     "verify:entitlements": "bun tools/tla/run-tlc.ts specs/tla/Entitlements.tla && vitest run --project verify entitlements.verify.test.ts",
+    "verify:g2p": "vitest run --project verify g2p.verify.test.ts",
     "content:generate": "bun packages/content-pipeline/generate.ts",
     "content:time": "bun packages/content-pipeline/time.ts",
     "content:publish": "bun packages/content-pipeline/publish.ts",
