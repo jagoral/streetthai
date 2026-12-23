@@ -112,6 +112,14 @@ export function openTestConnection(name: string): DbConnection {
   return createDbConnection({ loadStorage: async () => getRxStorageDexie(), name });
 }
 
+/**
+ * Opens the database before a screen mounts, as the rail does in the app. A screen that has to wait for
+ * it keeps its fallback for 300 ms, in every test. A database that cannot open is left to the screen.
+ */
+export async function openFirst(connection: DbConnection): Promise<void> {
+  await connection.open().catch(() => undefined);
+}
+
 export async function clearTestDatabases(nameFragment: string): Promise<void> {
   const databases = await indexedDB.databases();
   await Promise.all(

@@ -20,6 +20,7 @@ import {
   clearTestDatabases,
   daysAfter,
   learner,
+  openFirst,
   openTestConnection,
   signInCode,
 } from "./billing-harness.ts";
@@ -48,7 +49,7 @@ afterEach(async () => {
 });
 
 test("Settings opens on the account, and signed out that is where the email goes", async () => {
-  const { server } = mount("/settings");
+  const { server } = await mount("/settings");
   await expect.element(row("Sign in, Your progress is only on this device, open")).toBeVisible();
   await expect.element(title("Sign in")).toBeVisible();
 
@@ -73,7 +74,7 @@ test("Settings opens on the account, and signed out that is where the email goes
 });
 
 test("Change goes back to the email on the stage, which is still filled in", async () => {
-  mount("/settings");
+  await mount("/settings");
   await page.getByLabelText("Email").fill("alex@example.com");
   await userEvent.keyboard("{Enter}");
   await page.getByRole("button", { name: "Change" }).click();
@@ -87,7 +88,7 @@ test.each([
   { from: "a phone", start: 390, next: 1280 },
 ])("a code asked for on $from is still asked for past 1024px", async ({ start, next }) => {
   await page.viewport(start, 800);
-  const { server } = mount("/settings");
+  const { server } = await mount("/settings");
   if (start < 1024) await page.getByRole("button", { name: /^Sign in Your progress/ }).click();
   await page.getByLabelText("Email").fill("alex@example.com");
   await userEvent.keyboard("{Enter}");
@@ -108,7 +109,7 @@ test.each([
 });
 
 test("an email typed on a desktop is still there in the phone's sheet", async () => {
-  mount("/settings");
+  await mount("/settings");
   await page.getByLabelText("Email").fill("alex@example.com");
   await page.viewport(390, 800);
   await page.getByRole("button", { name: /^Sign in Your progress/ }).click();
@@ -118,7 +119,7 @@ test("an email typed on a desktop is still there in the phone's sheet", async ()
 test.each(["Change", "Back to email"])(
   "%s in the dialog puts the focus in the email",
   async (name) => {
-    mount("/rail");
+    await mount("/rail");
     await page.getByRole("button", { name: "Sign in" }).click();
     await page.getByLabelText("Email").fill("alex@example.com");
     await userEvent.keyboard("{Enter}");
@@ -129,7 +130,7 @@ test.each(["Change", "Back to email"])(
 );
 
 test("after signing in from the rail the focus is on Account", async () => {
-  mount("/rail");
+  await mount("/rail");
   await page.getByRole("button", { name: "Sign in" }).click();
   await page.getByLabelText("Email").fill("alex@example.com");
   await userEvent.keyboard("{Enter}");
@@ -140,7 +141,7 @@ test("after signing in from the rail the focus is on Account", async () => {
 });
 
 test("signed out, the account's own address goes to Settings, where the email goes", async () => {
-  const { router } = mount("/settings/account");
+  const { router } = await mount("/settings/account");
   await expect.element(title("Sign in")).toBeVisible();
   await expect.poll(() => router.state.location.pathname).toBe("/settings");
   await expect
@@ -161,7 +162,7 @@ test("Help can be read before the app runs", async () => {
 });
 
 test("signing out stays on the page, which then asks for the email", async () => {
-  const { server } = mount("/settings", learner);
+  const { server } = await mount("/settings", learner);
   await expect.element(title(learner.email)).toBeVisible();
   await expect
     .element(page.getByRole("link", { name: /^Withdraw from contract/ }))
@@ -173,7 +174,7 @@ test("signing out stays on the page, which then asks for the email", async () =>
 });
 
 test("after a wrong code the digits stay, selected, so typing starts the code again", async () => {
-  const { server } = mount("/rail");
+  const { server } = await mount("/rail");
   server.api.verifyEmailOtp = async () => {
     throw new BillingApiError("unauthorized", 401, "expired");
   };
@@ -199,7 +200,7 @@ test("when the browser blocks storage, the rail says so in the dialog and the ap
     loadStorage: () => Promise.reject(new Error("blocked")),
     name: `${dbName}-blocked`,
   });
-  mount("/rail", null, blocked);
+  await mount("/rail", null, blocked);
   await page.getByRole("button", { name: "Sign in" }).click();
   const dialog = page.getByRole("dialog", { name: "Something went wrong" });
   await expect
@@ -216,7 +217,7 @@ test("Help stays readable when the browser blocks storage", async () => {
     loadStorage: () => Promise.reject(new Error("blocked")),
     name: `${dbName}-blocked`,
   });
-  mount("/settings/help", null, blocked);
+  await mount("/settings/help", null, blocked);
   await expect
     .element(page.getByRole("link", { name: /^Contact us/ }))
     .toHaveAttribute("href", `mailto:${supportEmail}`);
@@ -224,7 +225,7 @@ test("Help stays readable when the browser blocks storage", async () => {
 });
 
 test("Down and Up go from page to page and replace the address", async () => {
-  const { router } = mount("/settings/polite");
+  const { router } = await mount("/settings/polite");
   await expect.element(title("Polite word")).toBeVisible();
   await expect.element(row("Polite word, kráp, open")).toBeVisible();
   await userEvent.keyboard("{ArrowDown}");
@@ -237,7 +238,7 @@ test("Down and Up go from page to page and replace the address", async () => {
 });
 
 test("a click on a polite word plays it and saves it for the whole app", async () => {
-  const { audio, connection } = mount("/settings/polite");
+  const { audio, connection } = await mount("/settings/polite");
   await expect.element(choice("male")).toBeChecked();
   await expect.element(row("Polite word, kráp, open")).toBeVisible();
   await userEvent.keyboard(" ");
@@ -263,7 +264,7 @@ test("a click on a polite word plays it and saves it for the whole app", async (
 
 test("the Pass shows its days as a number and as marks of ten, and Extend", async () => {
   const connection = await withPass(62);
-  mount("/settings/pass", learner, connection);
+  await mount("/settings/pass", learner, connection);
   await expect.element(title("Thailand Pass")).toBeVisible();
   await expect.element(page.getByText("62", { exact: true })).toBeVisible();
   expect(document.querySelectorAll('[data-slot="day-line"] [data-mark="left"]')).toHaveLength(7);
@@ -273,7 +274,7 @@ test("the Pass shows its days as a number and as marks of ten, and Extend", asyn
 });
 
 test("the Pass page is not there without a Pass", async () => {
-  mount("/settings/pass");
+  await mount("/settings/pass");
   await expect.element(title("Sign in")).toBeVisible();
 });
 
@@ -293,7 +294,7 @@ test.each([
     ["/settings/polite", "Polite word"],
     ["/settings/help", "Help and legal"],
   ] as const) {
-    const { unmount } = mount(path, { ...learner, email: long }, connection);
+    const { unmount } = await mount(path, { ...learner, email: long }, connection);
     await expect.element(title(name)).toBeVisible();
     await expect.element(row(/^Thailand Pass, 62 days left/)).toBeVisible();
     const stage = document.querySelector("[data-ride-scroller]");
@@ -311,7 +312,7 @@ test.each([
 });
 
 test("the dialog holds a long address", async () => {
-  mount("/rail");
+  await mount("/rail");
   await page.getByRole("button", { name: "Sign in" }).click();
   await page
     .getByLabelText("Email")
@@ -324,11 +325,12 @@ test("the dialog holds a long address", async () => {
   expectReadable(dialog.element());
 });
 
-function mount(
+async function mount(
   path: string,
   signedInAs: LearnerSession | null = null,
   connection = testConnection(),
 ) {
+  await openFirst(connection);
   const server = new FakeBillingServer(signedInAs);
   if (signedInAs !== null) server.passUntil(daysAfter(62));
   const audio = new FakeAudioPlayer();
