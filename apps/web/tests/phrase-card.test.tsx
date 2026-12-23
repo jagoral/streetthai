@@ -20,6 +20,7 @@ import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
 const catalog = createContentCatalog("internal", packEntriesFrom([parseStudioPack(thinSlicePack)]));
 const thaiScript = /[฀-๿]/;
 
+const starting = "[data-starting-style]";
 const mounted: MountedRoutes[] = [];
 
 beforeAll(() => {
@@ -506,7 +507,11 @@ function luminance(channels: readonly number[]): number {
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
 }
 
+/** Waits for an opening sheet to leave its starting style, which creates its transition, then for the end. */
 async function settle(element: Element): Promise<void> {
+  await expect
+    .poll(() => element.closest(starting) ?? element.querySelector(starting), { interval: 4 })
+    .toBeNull();
   await Promise.all(
     element.getAnimations({ subtree: true }).map((animation) => animation.finished),
   );
