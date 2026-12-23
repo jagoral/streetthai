@@ -3,6 +3,7 @@ import {
   useCallback,
   useLayoutEffect,
   useRef,
+  useState,
   type MouseEvent,
   type ReactNode,
   type RefObject,
@@ -31,6 +32,8 @@ export interface ListPaneProps {
   title: string;
   /** What stands left of the title, such as a way back. */
   back?: ReactNode;
+  /** What stands right of the title, such as the key that goes back. */
+  hint?: ReactNode;
   /** One quiet line under the title. */
   notice?: ReactNode;
   /** What stands over the bottom edge of the list. */
@@ -45,12 +48,13 @@ export interface ListPaneProps {
 }
 
 /**
- * The list left of a stage. It is one stop for Tab: the open row, which the arrow keys move. What does
- * not fit fades out at the bottom edge.
+ * The list left of a stage. It is one stop for Tab: the open row, which the arrow keys move. An open row
+ * far out of sight comes to the middle. What does not fit fades out at the bottom edge.
  */
 export function ListPane({
   title,
   back,
+  hint,
   notice,
   foot,
   fades = true,
@@ -61,12 +65,16 @@ export function ListPane({
 }: ListPaneProps) {
   const own = useRef<HTMLDivElement>(null);
   const list = scroller ?? own;
+  const [isAtEnd, setIsAtEnd] = useState(false);
 
   useLayoutEffect(() => {
     const element = list.current;
     if (element === null) return;
     element.scrollTop = memory.scrolled.get(title) ?? 0;
-    const remember = () => memory.scrolled.set(title, element.scrollTop);
+    const remember = () => {
+      memory.scrolled.set(title, element.scrollTop);
+      setIsAtEnd(element.scrollTop + element.clientHeight >= element.scrollHeight - 1);
+    };
     element.addEventListener("scroll", remember);
     return () => element.removeEventListener("scroll", remember);
   }, [list, memory, title]);
@@ -74,7 +82,7 @@ export function ListPane({
   useLayoutEffect(() => {
     const row = list.current?.querySelector<HTMLElement>("[data-open]");
     if (row === undefined || row === null) return;
-    row.scrollIntoView({ block: "nearest" });
+    row.scrollIntoView({ block: isFarOff(row, list.current) ? "center" : "nearest" });
     if (takesFocus(document.activeElement, list.current)) row.focus({ preventScroll: true });
   }, [list, openId]);
 
@@ -84,16 +92,17 @@ export function ListPane({
         <div className={cn("flex min-h-11 items-center gap-1", back !== undefined && "-ml-3.5")}>
           {back}
           <h1 className="text-ui-xl font-medium">{title}</h1>
+          {hint !== undefined && <span className="ml-2.5">{hint}</span>}
         </div>
       </div>
       {notice !== undefined && <div className="shrink-0 px-3.5 pb-3.5">{notice}</div>}
       <div
         ref={list}
-        className="-mx-1 flex min-h-0 flex-1 scroll-pt-1 scroll-pb-16 flex-col overflow-y-auto overscroll-contain px-1 pb-9"
+        className="-mx-1 -mt-1 flex min-h-0 flex-1 scroll-pt-1 scroll-pb-16 flex-col overflow-y-auto overscroll-contain px-1 pt-1 pb-9"
       >
         {children}
       </div>
-      {fades && (
+      {fades && !(isAtEnd && foot === undefined) && (
         <div
           aria-hidden="true"
           className={cn(
@@ -107,6 +116,13 @@ export function ListPane({
   );
 }
 
+function isFarOff(row: Element, list: Element | null): boolean {
+  if (list === null) return false;
+  const { top, bottom, height } = row.getBoundingClientRect();
+  const edges = list.getBoundingClientRect();
+  return top > edges.bottom + height || bottom < edges.top - height;
+}
+
 export interface ListRowProps {
   /** Where the row goes. */
   link: LinkProps;
@@ -117,6 +133,7 @@ export interface ListRowProps {
   locked?: boolean;
   /** The open row's ball hops while its line plays. */
   playing?: boolean;
+  /** Hears a plain click. One with Cmd, Ctrl, Shift or Alt belongs to the browser. */
   onOpen?: (event: MouseEvent<HTMLAnchorElement>) => void;
 }
 
@@ -141,7 +158,9 @@ export function ListRow({
       tabIndex={open ? 0 : -1}
       data-stage-keys=""
       data-open={open ? "" : undefined}
-      onClick={onOpen}
+      onClick={(event) => {
+        if (isPlainClick(event)) onOpen?.(event);
+      }}
       className={cn(
         "flex min-h-11 shrink-0 items-center gap-1 rounded-[1.125rem] py-2.5 pr-3 pl-3.5 text-ui-md transition-colors duration-120 ease-settle select-none hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-foreground grand:min-h-12.5 grand:text-ui-lead-lg dark:hover:bg-card",
         open &&
@@ -172,6 +191,11 @@ export function ListRow({
       </span>
     </Link>
   );
+}
+
+/** Whether a click opens a link here, and not in a new tab or window. */
+export function isPlainClick(event: MouseEvent): boolean {
+  return !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey);
 }
 
 /** Calls `open` with the row `step` away from the open one, and stops at both ends. */

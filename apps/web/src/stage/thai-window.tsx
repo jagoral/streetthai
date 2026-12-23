@@ -13,6 +13,8 @@ export interface ThaiWindowProps {
   /** Over the Thai, such as "In Thai". */
   label: string;
   thai: string;
+  /** The same Thai in the rows it breaks into, where the sense breaks. Without them it wraps. */
+  rows?: readonly string[] | undefined;
   /** What the Thai is, at the bottom left. */
   nameLabel: string;
   name: string;
@@ -30,6 +32,7 @@ export function ThaiWindow({
   onOpen,
   label,
   thai,
+  rows,
   nameLabel,
   name,
   playback,
@@ -64,9 +67,17 @@ export function ThaiWindow({
               lang="th"
               data-slot="thai-window"
               className="font-thai leading-[1.5]"
-              style={{ fontSize: `${thaiSize(thai, window) / 16}rem` }}
+              style={{
+                fontSize: `${(rows === undefined ? thaiSize(thai, window) : rowsSize(rows, window)) / 16}rem`,
+              }}
             >
-              {thai}
+              {rows === undefined
+                ? thai
+                : rows.map((row, index) => (
+                    <span key={index} className="block whitespace-nowrap">
+                      {row}
+                    </span>
+                  ))}
             </p>
           </div>
           <div className="flex shrink-0 items-end justify-between gap-6">
@@ -112,12 +123,27 @@ export function ThaiWindow({
   );
 }
 
+/** The largest whole size, in frame px, at which `thai` surely fits on one row of `width`. */
+export function thaiRowSize(thai: string, width: number): number {
+  const letters = thai.replace(/\p{Mn}/gu, "").length;
+  return Math.floor(width / Math.max(1, letters * thaiLetterWidth));
+}
+
 const thaiLetterWidth = 0.62;
 
-function thaiSize(thai: string, { width }: StageWindow): number {
+function thaiSize(thai: string, window: StageWindow): number {
+  const { width } = window;
   const base = width >= 1800 ? 112 : width >= 1400 ? 92 : width >= 1200 ? 84 : 72;
-  const side = (width < 1200 ? 40 : width < 1800 ? 56 : 88) + 40;
-  const letters = thai.replace(/\p{Mn}/gu, "").length;
-  const fitting = Math.floor((width - 2 * side) / Math.max(1, letters * thaiLetterWidth));
+  const fitting = thaiRowSize(thai, thaiWidth(window));
   return Math.max(base, Math.min(fitting, Math.floor(base * 1.5)));
+}
+
+function rowsSize(rows: readonly string[], window: StageWindow): number {
+  const largest = window.width >= 1400 ? 132 : 116;
+  return Math.min(largest, ...rows.map((row) => thaiRowSize(row, thaiWidth(window))));
+}
+
+function thaiWidth({ width }: StageWindow): number {
+  const side = (width < 1200 ? 40 : width < 1800 ? 56 : 88) + 40;
+  return width - 2 * side;
 }
