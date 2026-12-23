@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import {
+  canExtendThailandPass,
   DEFAULT_ENTITLEMENT_CONFIG,
   evaluateOfflineEntitlement,
   INITIAL_ENTITLEMENT_STATE,
@@ -80,6 +81,7 @@ function toOfflineCache(s: ModelState): OfflineEntitlementCache {
   return {
     status: s.cachedStatus,
     expiresAt: toNullableDate(s.cachedExpiresAt),
+    passEndedAt: null,
     checkedAt: toDate(0),
     highWaterAt: toDate(s.highWaterAt),
   };
@@ -139,6 +141,19 @@ function assertServerInvariants(s: ServerOnlyState, context: string) {
   );
 }
 
+function assertEndedPass(ended: ServerOnlyState, expiresAt: number, context: string) {
+  for (const now of [expiresAt, expiresAt + 1, expiresAt + 100]) {
+    const effective = resolveEffectiveEntitlement(
+      { ...toReducerState(ended), status: "thailand_pass", expiresAt: toDate(expiresAt) },
+      toDate(now),
+    );
+    check(
+      !effective.hasPaidAccess && toTick(effective.passEndedAt) === expiresAt,
+      `EndedPassKeepsItsDate violated (${context}): ended=${toTick(effective.passEndedAt)}, expiresAt=${expiresAt}, now=${now}`,
+    );
+  }
+}
+
 function assertServerActionProperties(
   prev: ServerOnlyState,
   step: TransitionStep<ServerOnlyState>,
@@ -150,6 +165,10 @@ function assertServerActionProperties(
       next.expiresAt <= prev.expiresAt,
       `PassNeverAutoRenews violated on ${action}: ${prev.expiresAt} -> ${next.expiresAt}`,
     );
+  }
+
+  if (action === "AdvanceServerTime" && prev.status === "thailand_pass" && next.status === "free") {
+    assertEndedPass(next, prev.expiresAt, action);
   }
 
   const passThenSub =
@@ -192,6 +211,10 @@ function assertCoupledInvariants(s: ModelState, context: string) {
     toOfflineCache(s),
     toDate(s.deviceNow),
     scaledConfig,
+  );
+  check(
+    evaluation.passEndedAt === null || !evaluation.hasPaidAccess,
+    `EndedPassNeverGrantsAccess violated (${context}): status=${evaluation.status}`,
   );
   if (evaluation.hasPaidAccess) {
     check(
@@ -391,6 +414,7 @@ function coupledSteps(s: ModelState, maxTime: number): TransitionStep<ModelState
     {
       status: effectiveServer.status,
       expiresAt: effectiveServer.expiresAt,
+      passEndedAt: null,
       checkedAt: toDate(s.serverNow),
     },
     toDate(s.deviceNow),
@@ -572,6 +596,40 @@ describe("Entitlements TLA+ formal correspondence", () => {
     expect(rollbackAfterCutoffSeen).toBe(true);
   });
 
+  test("a Thailand Pass is sold exactly when it adds all of its 90 days, however late its webhook lands", () => {
+    const now = Date.UTC(2026, 5, 1, 12, 0, 0);
+    const hour = MS_PER_DAY / 24;
+    const pass = THAILAND_PASS_DAYS * MS_PER_DAY;
+    const boundary = (MAX_BANKED_PASS_DAYS - THAILAND_PASS_DAYS) * MS_PER_DAY;
+    const hourly = Array.from({ length: MAX_BANKED_PASS_DAYS * 24 }, (_, i) => (i + 1) * hour);
+    let sold = 0;
+
+    for (const left of [...hourly, boundary - 1, boundary, boundary + 1]) {
+      const expiresAt = new Date(now + left);
+      const active = { status: "thailand_pass", expiresAt, subscriptionActive: false } as const;
+      const addedAfter = (delay: number) => {
+        const landsAt = now + delay;
+        const { state } = reduceEntitlement(
+          active,
+          { type: "thailand_pass.activated" },
+          new Date(landsAt),
+        );
+        return toTick(state.expiresAt) - Math.max(landsAt, expiresAt.getTime());
+      };
+
+      const isSold = canExtendThailandPass(expiresAt, new Date(now));
+      check(isSold === (addedAfter(0) === pass), `sold=${isSold} with ${left} ms left`);
+      if (isSold) {
+        sold += 1;
+        for (const delay of [1, hour, 3 * MS_PER_DAY, 400 * MS_PER_DAY]) {
+          check(addedAfter(delay) === pass, `a webhook ${delay} ms late lost paid days`);
+        }
+      }
+    }
+
+    expect(sold).toBe(275 * 24 + 2);
+  });
+
   test("production-scale constants (90d pass, 365d cap, 7d Offline Allowance) preserve exact boundaries", () => {
     expect(DEFAULT_ENTITLEMENT_CONFIG).toEqual({
       passDurationMs: THAILAND_PASS_DAYS * MS_PER_DAY,
@@ -592,7 +650,7 @@ describe("Entitlements TLA+ formal correspondence", () => {
 
     const cache = reconcileOfflineEntitlement(
       null,
-      { status: state.status, expiresAt: state.expiresAt, checkedAt: at(0) },
+      { status: state.status, expiresAt: state.expiresAt, passEndedAt: null, checkedAt: at(0) },
       at(0),
     );
     const justBeforeCutoff = evaluateOfflineEntitlement(cache, at(372 * MS_PER_DAY - 1));

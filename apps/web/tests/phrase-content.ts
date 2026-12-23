@@ -41,6 +41,7 @@ export function worstCaseCard(): PhraseCard {
   return {
     id: "worst-case",
     status: "placeholder",
+    access: "free",
     meaning: `${male.gloss} ${female.gloss}`,
     tip: `${male.notes} ${female.notes}`,
     lines: { male: corpusLine(male, "kráp"), female: corpusLine(female, "ká") },

@@ -146,6 +146,7 @@ describe("GET /api/v1/learner/entitlement", () => {
     expect(entitlementSnapshotSchema.parse(await response.json())).toEqual({
       status: "free",
       expiresAt: null,
+      passEndedAt: null,
       checkedAt: fixedNow.toISOString(),
       subscriptionActive: false,
       offlineAllowanceDays: 7,
@@ -243,6 +244,7 @@ describe("POST /api/v1/webhooks/paddle", () => {
     expect(await entitlement.json()).toEqual({
       status: "thailand_pass",
       expiresAt: day(90).toISOString(),
+      passEndedAt: null,
       checkedAt: fixedNow.toISOString(),
       subscriptionActive: false,
       offlineAllowanceDays: 7,
@@ -298,7 +300,11 @@ describe("POST /api/v1/webhooks/paddle", () => {
         headers: { authorization: `Bearer ${token}` },
       }),
     );
-    expect(await expired.json()).toMatchObject({ status: "free", expiresAt: null });
+    expect(await expired.json()).toMatchObject({
+      status: "free",
+      expiresAt: null,
+      passEndedAt: day(90).toISOString(),
+    });
   });
 
   test("returns 200 and emits wide-event anomaly on unknown learnerId or irrelevant event", async () => {

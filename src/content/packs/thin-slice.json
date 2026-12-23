@@ -6,6 +6,7 @@
     {
       "id": "less-spicy",
       "status": "generated",
+      "access": "pass",
       "meaning": "A bit less spicy, please.",
       "tip": "Keep nɔ́ɔi long on a high tone and nɔ̀i short on a low tone, since nɔ̀i softens the line so you can skip any opening word.",
       "lines": {
@@ -236,6 +237,7 @@
     {
       "id": "pay-by-scan",
       "status": "generated",
+      "access": "free",
       "meaning": "Can I pay by scanning a QR code?",
       "tip": "Just say sà-gɛɛn jàai without mentioning QR code — market vendors in Bangkok will point straight to their code.",
       "lines": {
@@ -526,6 +528,7 @@
     {
       "id": "pay-by-card",
       "status": "generated",
+      "access": "pass",
       "meaning": "Do you take cards?",
       "tip": "Use bàt on its own for either a credit or debit card, and expect staff to reply with ráp for yes or mâi ráp for no.",
       "lines": {
@@ -736,6 +739,7 @@
     {
       "id": "card-minimum",
       "status": "generated",
+      "access": "pass",
       "meaning": "What's the minimum amount to pay by card?",
       "tip": "Keep kân falling and dtàm low for 'minimum', and you can use jàai bàt for both tapping and swiping.",
       "lines": {
@@ -1006,6 +1010,7 @@
     {
       "id": "pay-cash",
       "status": "generated",
+      "access": "free",
       "meaning": "I'll pay in cash.",
       "tip": "Keep the first syllable of ngən-sòt short, and you can also drop jàai if the staff just asked how you want to pay.",
       "lines": {
@@ -1226,6 +1231,7 @@
     {
       "id": "change-for-thousand",
       "status": "generated",
+      "access": "pass",
       "meaning": "Do you have change for a thousand baht?",
       "tip": "Hold up the bill as you ask; bɛ́ng pan puts the thousand-baht note up front, followed by mii tɔɔn mái (do you have change?).",
       "lines": {
@@ -1476,6 +1482,7 @@
     {
       "id": "where-atm",
       "status": "generated",
+      "access": "pass",
       "meaning": "Where is the ATM?",
       "tip": "Use dtûu for the machine itself, and keep all three syllables of ee tii em on a flat mid tone.",
       "lines": {
@@ -1746,6 +1753,7 @@
     {
       "id": "split-bill",
       "status": "generated",
+      "access": "pass",
       "meaning": "Can we pay separately?",
       "tip": "Put yɛ̂ɛk jàai before dâai mái to ask about splitting the payment, and hit the high tone on mái to make it a clear question.",
       "lines": {
@@ -1966,6 +1974,7 @@
     {
       "id": "stop-here",
       "status": "generated",
+      "access": "free",
       "meaning": "Please pull over right here.",
       "tip": "Add pîi before jɔ̀ɔt to get the driver's attention warmly, and keep nɔ̀i light to soften the request.",
       "lines": {
@@ -2206,6 +2215,7 @@
     {
       "id": "how-much",
       "status": "generated",
+      "access": "free",
       "meaning": "How much is this?",
       "tip": "Point at the item as you say an níi; it works for almost any single thing at a stall.",
       "lines": {
@@ -2426,6 +2436,7 @@
     {
       "id": "takeaway",
       "status": "generated",
+      "access": "free",
       "meaning": "I'll take it to go, please.",
       "tip": "Say glàp bâan, literally 'go home,' to ask for takeaway at any stall.",
       "lines": {
@@ -2676,6 +2687,7 @@
     {
       "id": "bottle-of-water",
       "status": "generated",
+      "access": "free",
       "meaning": "One bottle of plain water, please.",
       "tip": "Say nám-bplào for plain water, and use kùat for bottles with nʉng (the casual spoken form of nʉ̀ng) after it.",
       "lines": {
@@ -2956,6 +2968,7 @@
     {
       "id": "less-sweet",
       "status": "generated",
+      "access": "free",
       "meaning": "Less sweet, please.",
       "tip": "Say this right after naming your drink, since standard Thai iced coffee and tea are usually very sweet.",
       "lines": {
@@ -3186,6 +3199,7 @@
     {
       "id": "check-bill",
       "status": "generated",
+      "access": "free",
       "meaning": "Could I get the bill, please?",
       "tip": "Raise one hand lightly to catch the staff's eye, and say this casually when you are ready to pay.",
       "lines": {
@@ -3436,6 +3450,7 @@
     {
       "id": "delicious",
       "status": "generated",
+      "access": "free",
       "meaning": "It was really delicious.",
       "tip": "Stretch the vowel in mâak slightly and smile to sound genuinely appreciative as you finish up.",
       "lines": {
@@ -3696,6 +3711,7 @@
     {
       "id": "no-bag",
       "status": "generated",
+      "access": "pass",
       "meaning": "I don't need a bag.",
       "tip": "Say this as your items are scanned, or shorten it to mâi ráp once the cashier asks.",
       "lines": {
@@ -3916,6 +3932,7 @@
     {
       "id": "use-meter",
       "status": "generated",
+      "access": "pass",
       "meaning": "Will you use the meter?",
       "tip": "Ask gòt mí-dtə̂ə mái before you close the door, since some drivers expect a flat fare.",
       "lines": {
@@ -4136,6 +4153,7 @@
     {
       "id": "turn-left-here",
       "status": "generated",
+      "access": "pass",
       "meaning": "Turn left up ahead, please.",
       "tip": "Say this a little before the corner so the driver has time to change lanes, and note that kâang nâa comes before líao sáai.",
       "lines": {
@@ -4376,6 +4394,7 @@
     {
       "id": "wait-a-moment",
       "status": "generated",
+      "access": "pass",
       "meaning": "Please wait a moment.",
       "tip": "Use bpɛ́p nʉng for a quick wait of a minute or two, and keep ná soft so the request sounds friendly rather than rushed.",
       "lines": {
@@ -4606,6 +4625,7 @@
     {
       "id": "aircon-not-cold",
       "status": "generated",
+      "access": "pass",
       "meaning": "The air conditioner isn't cold.",
       "tip": "Short and natural for the office desk—staff will usually follow up by asking your room number, hɔ̂ng.",
       "lines": {
@@ -4836,6 +4856,7 @@
     {
       "id": "laundry-ready",
       "status": "generated",
+      "access": "pass",
       "meaning": "Is my laundry ready yet?",
       "tip": "In casual Bangkok speech, rʉ̌ʉ yang is often clipped to rʉ́ yang, and leaving out \"my\" keeps the question natural at the counter.",
       "lines": {
@@ -5066,6 +5087,7 @@
     {
       "id": "leave-at-lobby",
       "status": "generated",
+      "access": "pass",
       "meaning": "You can leave it at the lobby.",
       "tip": "Say dâai ləəi smoothly at the end to sound relaxed and give them the go-ahead.",
       "lines": {
@@ -5386,6 +5408,7 @@
     {
       "id": "wifi-password",
       "status": "generated",
+      "access": "pass",
       "meaning": "What is the Wi-Fi password?",
       "tip": "Keep both syllables of wai-fai on a flat mid tone so staff catch it right away.",
       "lines": {
@@ -5666,6 +5689,7 @@
     {
       "id": "speak-slowly",
       "status": "generated",
+      "access": "free",
       "meaning": "Please speak a bit slower.",
       "tip": "The softener nɔ̀i makes this request sound warm and polite without needing a word for please.",
       "lines": {
@@ -5926,6 +5950,7 @@
     {
       "id": "dont-understand",
       "status": "generated",
+      "access": "free",
       "meaning": "I don't understand.",
       "tip": "Say this with a light smile so it sounds warm, and keep the vowel in jai short and flat.",
       "lines": {
@@ -6196,6 +6221,7 @@
     {
       "id": "where-toilet",
       "status": "generated",
+      "access": "free",
       "meaning": "Where is the restroom?",
       "tip": "Use yùu nǎi right after any place name to ask where it is, and hold the aa in náam slightly longer.",
       "lines": {
@@ -6456,6 +6482,7 @@
     {
       "id": "take-photo",
       "status": "generated",
+      "access": "pass",
       "meaning": "Can I take a photo here?",
       "tip": "Gesture to the spot as you say dtrong níi so they know exactly where you mean.",
       "lines": {
@@ -6726,6 +6753,7 @@
     {
       "id": "learning-thai",
       "status": "generated",
+      "access": "free",
       "meaning": "I'm learning Thai.",
       "tip": "Putting yùu at the end shows it's something you are doing right now.",
       "lines": {
@@ -6976,6 +7004,7 @@
     {
       "id": "short-rest",
       "status": "generated",
+      "access": "pass",
       "meaning": "Can I rest for a moment?",
       "tip": "Say bpɛ́p nʉng smoothly as one chunk for a moment, and keep the final mái high so it sounds like a polite question.",
       "lines": {
@@ -7236,6 +7265,7 @@
     {
       "id": "go-lighter",
       "status": "generated",
+      "access": "pass",
       "meaning": "Go a bit lighter, please.",
       "tip": "Works for both pad work and sparring, and saying bao bao gently keeps the vibe friendly.",
       "lines": {
@@ -7466,6 +7496,7 @@
     {
       "id": "see-you-tomorrow",
       "status": "generated",
+      "access": "pass",
       "meaning": "See you tomorrow.",
       "tip": "Say this with a wave as you head out; women use ká (high tone) right after ná.",
       "lines": {
@@ -7726,6 +7757,7 @@
     {
       "id": "pay-together",
       "status": "generated",
+      "access": "pass",
       "meaning": "Let's just pay it all together.",
       "tip": "Say this when one person pays the whole bill and you sort out the shares later.",
       "lines": {
@@ -8006,6 +8038,7 @@
     {
       "id": "pay-with-qr",
       "status": "generated",
+      "access": "pass",
       "meaning": "QR scan.",
       "tip": "Have your banking app open before you say it, because the vendor will point to the code right away.",
       "lines": {
@@ -8276,6 +8309,7 @@
     {
       "id": "not-spicy",
       "status": "generated",
+      "access": "free",
       "meaning": "Not spicy, please.",
       "tip": "Say it as you order, before the cook starts on your dish.",
       "lines": {
@@ -8536,6 +8570,7 @@
     {
       "id": "no-chili",
       "status": "generated",
+      "access": "free",
       "meaning": "No chili, please.",
       "tip": "Say it right after you name your dish, because the chilies often go into the pan first.",
       "lines": {
@@ -8806,6 +8841,7 @@
     {
       "id": "order-holy-basil",
       "status": "generated",
+      "access": "pass",
       "meaning": "Holy basil stir-fry with minced pork, no chili, and a fried egg, please.",
       "tip": "Say the dish first, then pause briefly before each change so the cook catches both.",
       "lines": {
@@ -9166,6 +9202,7 @@
     {
       "id": "fried-egg",
       "status": "generated",
+      "access": "pass",
       "meaning": "Add a fried egg, please.",
       "tip": "Say it right after you name your rice dish.",
       "lines": {
@@ -9406,6 +9443,7 @@
     {
       "id": "medium-spicy",
       "status": "generated",
+      "access": "pass",
       "meaning": "Medium spicy, please.",
       "tip": "Medium at a street stall can still be hot, so start lower if you are not sure.",
       "lines": {
@@ -9636,6 +9674,7 @@
     {
       "id": "no-sugar",
       "status": "generated",
+      "access": "pass",
       "meaning": "No sugar, please.",
       "tip": "Say it before they start making the drink, because many are sweet by default.",
       "lines": {
@@ -9896,6 +9935,7 @@
     {
       "id": "less-ice",
       "status": "generated",
+      "access": "pass",
       "meaning": "Less ice, please.",
       "tip": "The word for ice comes first, then nɔ́ɔi, which means little.",
       "lines": {
@@ -10156,6 +10196,7 @@
     {
       "id": "no-ice",
       "status": "generated",
+      "access": "pass",
       "meaning": "No ice, please.",
       "tip": "Mâi sài means don't put in, so you can swap the last word for anything you want left out.",
       "lines": {
@@ -10426,6 +10467,7 @@
     {
       "id": "no-coriander",
       "status": "generated",
+      "access": "pass",
       "meaning": "No coriander, please.",
       "tip": "Say it when you order, because coriander usually goes on top at the very end.",
       "lines": {
@@ -10686,6 +10728,7 @@
     {
       "id": "go-harder",
       "status": "generated",
+      "access": "pass",
       "meaning": "Harder, please.",
       "tip": "Say it between combinations, when your trainer can hear you.",
       "lines": {
@@ -10892,6 +10935,7 @@
     {
       "id": "one-more-round",
       "status": "generated",
+      "access": "pass",
       "meaning": "One more round!",
       "tip": "Yók is the word for a round in the ring or on the pads.",
       "lines": {
@@ -11068,6 +11112,7 @@
     {
       "id": "admission-fee",
       "status": "generated",
+      "access": "pass",
       "meaning": "How much is the admission fee?",
       "tip": "Kâa-kâo is the fee to go in, and both parts have a falling tone.",
       "lines": {
@@ -11338,6 +11383,7 @@
     {
       "id": "coming-down",
       "status": "generated",
+      "access": "pass",
       "meaning": "Coming down now, 5 minutes.",
       "tip": "Swap hâa for another number if you need more or less time.",
       "lines": {
@@ -11658,6 +11704,7 @@
     {
       "id": "aircon-technician",
       "status": "generated",
+      "access": "pass",
       "meaning": "The AC isn't cold; could you send a technician?",
       "tip": "Add your room number to the message so the office knows where to go.",
       "lines": {
@@ -11988,6 +12035,7 @@
     {
       "id": "rent-transferred",
       "status": "generated",
+      "access": "pass",
       "meaning": "I've transferred the rent already.",
       "tip": "Send a picture of the transfer slip along with this message.",
       "lines": {
@@ -12278,6 +12326,7 @@
     {
       "id": "time-tomorrow",
       "status": "generated",
+      "access": "pass",
       "meaning": "What time works tomorrow?",
       "tip": "Sà-dùak means convenient, so you are politely asking what time suits them.",
       "lines": {

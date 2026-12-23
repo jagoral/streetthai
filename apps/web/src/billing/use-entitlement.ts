@@ -82,6 +82,7 @@ function sameEvaluation(a: EntitlementView, b: EntitlementView): boolean {
     a.hasPaidAccess === b.hasPaidAccess &&
     a.inOfflineAllowance === b.inOfflineAllowance &&
     a.expiresAt?.getTime() === b.expiresAt?.getTime() &&
+    a.passEndedAt?.getTime() === b.passEndedAt?.getTime() &&
     a.offlineAllowanceEndsAt?.getTime() === b.offlineAllowanceEndsAt?.getTime()
   );
 }

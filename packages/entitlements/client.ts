@@ -1,4 +1,5 @@
 export {
+  canExtendThailandPass,
   checkoutConfigSchema,
   DEFAULT_ENTITLEMENT_CONFIG,
   entitlementSnapshotSchema,

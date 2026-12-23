@@ -1,4 +1,5 @@
 import { MS_PER_DAY } from "@streetthai/entitlements/client";
+import { createRxDatabase } from "rxdb";
 import { getRxStorageDexie } from "rxdb/plugins/storage-dexie";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { createDb, ENTITLEMENT_CACHE_ID, entitlementCacheSchema } from "../index.ts";
@@ -22,7 +23,10 @@ test("persists entitlement cache across DB close and reopen and retains paid acc
 
   try {
     await db.entitlement.preload();
-    await db.reconcileEntitlement({ status: "thailand_pass", expiresAt, checkedAt: DAY_0 }, DAY_0);
+    await db.reconcileEntitlement(
+      { status: "thailand_pass", expiresAt, passEndedAt: null, checkedAt: DAY_0 },
+      DAY_0,
+    );
   } finally {
     await db.close();
   }
@@ -34,6 +38,7 @@ test("persists entitlement cache across DB close and reopen and retains paid acc
       id: ENTITLEMENT_CACHE_ID,
       status: "thailand_pass",
       expiresAt: expiresAt.toISOString(),
+      passEndedAt: null,
       checkedAt: DAY_0.toISOString(),
       highWaterAt: DAY_0.toISOString(),
     });
@@ -59,9 +64,56 @@ test("persists entitlement cache across DB close and reopen and retains paid acc
       hasPaidAccess: false,
       inOfflineAllowance: false,
       expiresAt: null,
+      passEndedAt: expiresAt,
     });
   } finally {
     await reopened.close();
+  }
+});
+
+test("a phone that saved its access before the end date existed keeps the access", async () => {
+  const expiresAt = addDays(DAY_0, 90);
+  const earlier = await createRxDatabase({ storage: getRxStorageDexie(), name: TEST_DB_NAME });
+  const text = { type: "string" };
+  const { entitlement } = await earlier.addCollections({
+    entitlement: {
+      schema: {
+        version: 0,
+        primaryKey: "id",
+        type: "object",
+        properties: {
+          id: { type: "string", maxLength: 64 },
+          status: { type: "string", enum: ["free", "thailand_pass", "subscription"] },
+          expiresAt: { type: ["string", "null"] },
+          checkedAt: text,
+          highWaterAt: text,
+        },
+        required: ["id", "status", "expiresAt", "checkedAt", "highWaterAt"],
+        additionalProperties: false,
+      },
+    },
+  });
+  await entitlement.insert({
+    id: ENTITLEMENT_CACHE_ID,
+    status: "thailand_pass",
+    expiresAt: expiresAt.toISOString(),
+    checkedAt: DAY_0.toISOString(),
+    highWaterAt: DAY_0.toISOString(),
+  });
+  await earlier.close();
+
+  const db = await createDb({ storage: getRxStorageDexie(), name: TEST_DB_NAME });
+  try {
+    await db.entitlement.preload();
+    expect(db.readOfflineEntitlement(addDays(DAY_0, 1))).toMatchObject({
+      status: "thailand_pass",
+      hasPaidAccess: true,
+      expiresAt,
+      passEndedAt: null,
+    });
+    expect(db.readOfflineEntitlement(addDays(DAY_0, 97)).passEndedAt).toEqual(expiresAt);
+  } finally {
+    await db.close();
   }
 });
 
@@ -71,7 +123,10 @@ test("monotonic highWaterAt resists backward device-clock shifts across reopen",
 
   try {
     await db.entitlement.preload();
-    await db.reconcileEntitlement({ status: "subscription", expiresAt, checkedAt: DAY_0 }, DAY_0);
+    await db.reconcileEntitlement(
+      { status: "subscription", expiresAt, passEndedAt: null, checkedAt: DAY_0 },
+      DAY_0,
+    );
     const expired = await db.evaluateEntitlement(addDays(DAY_0, 98));
     expect(expired.hasPaidAccess).toBe(false);
     expect(expired.highWaterAt).toEqual(addDays(DAY_0, 98));
@@ -101,18 +156,19 @@ test("online refresh immediately reconciles local cache to server truth while ke
   try {
     await db.entitlement.preload();
     await db.reconcileEntitlement(
-      { status: "thailand_pass", expiresAt, checkedAt: DAY_0 },
+      { status: "thailand_pass", expiresAt, passEndedAt: null, checkedAt: DAY_0 },
       addDays(DAY_0, 20),
     );
     expect(db.readOfflineEntitlement(addDays(DAY_0, 20)).hasPaidAccess).toBe(true);
 
     const refunded = await db.reconcileEntitlement(
-      { status: "free", expiresAt: null, checkedAt: addDays(DAY_0, 5) },
+      { status: "free", expiresAt: null, passEndedAt: null, checkedAt: addDays(DAY_0, 5) },
       addDays(DAY_0, 5),
     );
     expect(refunded).toEqual({
       status: "free",
       expiresAt: null,
+      passEndedAt: null,
       checkedAt: addDays(DAY_0, 5),
       highWaterAt: addDays(DAY_0, 20),
     });

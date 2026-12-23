@@ -12,6 +12,7 @@ export {
 export { particleScript } from "./lib/data/particles.ts";
 export type { PackEntry } from "./lib/packs.ts";
 export { parseStudioPack, StudioPackError } from "./lib/parse/studio-pack.ts";
+export { phraseGate, type PaidAccess, type PhraseGate } from "./lib/phrase-gate.ts";
 export {
   clipSchema,
   clipSources,
@@ -20,6 +21,7 @@ export {
   dishSentenceSchema,
   particles,
   particlesByVoice,
+  phraseAccesses,
   phraseCardSchema,
   phraseLineSchema,
   priceItemSchema,
@@ -36,6 +38,7 @@ export {
   type Dish,
   type DishSentence,
   type Particle,
+  type PhraseAccess,
   type PhraseCard,
   type PhraseLine,
   type PriceItem,

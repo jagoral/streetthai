@@ -34,7 +34,7 @@ _Avoid_: plan, license, tier
 
 **Thailand Pass**:
 A one-time, tax-inclusive, non-renewing 90-day purchase that grants paid **Entitlement** and stacks on remaining days when extended early.
-_Avoid_: 90-day subscription, pass renewal
+_Avoid_: Pro, plan, 90-Day Pass, 90-day subscription, pass renewal
 
 **Subscription**:
 A recurring monthly or yearly plan that grants paid **Entitlement**, with an optional 7-day no-card trial.

@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import {
+  canExtendThailandPass,
   evaluateOfflineEntitlement,
   INITIAL_ENTITLEMENT_STATE,
   MS_PER_DAY,
@@ -183,12 +184,81 @@ describe("Subscription lifecycle and concurrent anomalies", () => {
       status: "thailand_pass",
       expiresAt: day(90),
       hasPaidAccess: true,
+      passEndedAt: null,
     });
     expect(resolveEffectiveEntitlement(pass.state, day(90))).toEqual({
       status: "free",
       expiresAt: null,
       hasPaidAccess: false,
+      passEndedAt: day(90),
     });
+  });
+});
+
+describe("When the last Thailand Pass ended", () => {
+  const pass = reduceEntitlement(
+    INITIAL_ENTITLEMENT_STATE,
+    { type: "thailand_pass.activated" },
+    day(0),
+  ).state;
+
+  test("the end date stays known until a new Thailand Pass starts", () => {
+    expect(resolveEffectiveEntitlement(pass, day(400)).passEndedAt).toEqual(day(90));
+
+    const next = reduceEntitlement(pass, { type: "thailand_pass.activated" }, day(400)).state;
+    expect(resolveEffectiveEntitlement(next, day(400)).passEndedAt).toBeNull();
+    expect(resolveEffectiveEntitlement(next, day(490)).passEndedAt).toEqual(day(490));
+  });
+
+  test("a Learner who never had a Thailand Pass, or got a full refund, has no end date", () => {
+    const refund = { type: "thailand_pass.refunded" } as const;
+    const whileActive = reduceEntitlement(pass, refund, day(10)).state;
+    const afterTheEnd = reduceEntitlement(pass, refund, day(95)).state;
+
+    for (const state of [INITIAL_ENTITLEMENT_STATE, whileActive, afterTheEnd]) {
+      expect(resolveEffectiveEntitlement(state, day(100)).passEndedAt).toBeNull();
+    }
+  });
+
+  test("an ended Subscription is not an ended Thailand Pass", () => {
+    const subscription = {
+      status: "subscription",
+      expiresAt: day(30),
+      subscriptionActive: false,
+    } as const;
+
+    expect(resolveEffectiveEntitlement(subscription, day(31)).passEndedAt).toBeNull();
+  });
+
+  test("a phone keeps the date from the server, and works it out itself while offline", () => {
+    const told = reconcileOfflineEntitlement(
+      null,
+      { status: "free", expiresAt: null, passEndedAt: day(90), checkedAt: day(91) },
+      day(91),
+    );
+    expect(evaluateOfflineEntitlement(told, day(120)).passEndedAt).toEqual(day(90));
+
+    const offline = reconcileOfflineEntitlement(
+      null,
+      { status: "thailand_pass", expiresAt: day(90), passEndedAt: null, checkedAt: day(0) },
+      day(0),
+    );
+    expect(evaluateOfflineEntitlement(offline, day(89)).passEndedAt).toBeNull();
+    expect(evaluateOfflineEntitlement(offline, day(96)).passEndedAt).toBeNull();
+    expect(evaluateOfflineEntitlement(offline, day(97)).passEndedAt).toEqual(day(90));
+  });
+});
+
+describe("Extending a Thailand Pass", () => {
+  test.each([
+    { daysLeft: 1, sold: true },
+    { daysLeft: 274, sold: true },
+    { daysLeft: 275, sold: true },
+    { daysLeft: 275.001, sold: false },
+    { daysLeft: 276, sold: false },
+    { daysLeft: 365, sold: false },
+  ])("with $daysLeft days left it is sold: $sold", ({ daysLeft, sold }) => {
+    expect(canExtendThailandPass(day(daysLeft), day(0))).toBe(sold);
   });
 });
 
@@ -196,7 +266,7 @@ describe("Offline Allowance and monotonic highWaterAt", () => {
   test("retains paid access up to expiresAt + 7 days offline and cuts off at +7d", () => {
     const cache = reconcileOfflineEntitlement(
       null,
-      { status: "thailand_pass", expiresAt: day(90), checkedAt: day(0) },
+      { status: "thailand_pass", expiresAt: day(90), passEndedAt: null, checkedAt: day(0) },
       day(0),
     );
 
@@ -220,7 +290,7 @@ describe("Offline Allowance and monotonic highWaterAt", () => {
   test("rolling the device clock backward cannot revive expired offline access or decrease highWaterAt", () => {
     const initial = reconcileOfflineEntitlement(
       null,
-      { status: "subscription", expiresAt: day(30), checkedAt: day(0) },
+      { status: "subscription", expiresAt: day(30), passEndedAt: null, checkedAt: day(0) },
       day(0),
     );
     const pastCutoff = evaluateOfflineEntitlement(initial, day(37));
@@ -239,13 +309,14 @@ describe("Offline Allowance and monotonic highWaterAt", () => {
   test("reconnecting replaces cached status with server truth while preserving monotonic highWaterAt", () => {
     const reconciled = reconcileOfflineEntitlement(
       day(95),
-      { status: "free", expiresAt: null, checkedAt: day(91) },
+      { status: "free", expiresAt: null, passEndedAt: null, checkedAt: day(91) },
       day(50),
     );
 
     expect(reconciled).toEqual({
       status: "free",
       expiresAt: null,
+      passEndedAt: null,
       checkedAt: day(91),
       highWaterAt: day(95),
     });

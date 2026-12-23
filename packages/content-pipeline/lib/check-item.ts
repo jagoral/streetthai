@@ -43,6 +43,7 @@ export function checkPhrase(brief: PhraseBrief, text: string): Check<PhraseCard>
   return judge(problems, phraseCardSchema, {
     id: brief.id,
     status: "generated",
+    access: brief.access,
     meaning,
     tip,
     lines: {

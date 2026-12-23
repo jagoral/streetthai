@@ -16,6 +16,32 @@ test("invited testers get the whole generated thin slice", async () => {
   expect(new Set(statuses)).toEqual(new Set(["generated"]));
 });
 
+test("15 everyday phrases are free, and the Thailand Pass opens the other 34 with 68 replies", () => {
+  const free = phrases.filter((card) => card.access === "free");
+  const pass = phrases.filter((card) => card.access === "pass");
+  expect(new Set(free.map((card) => card.id))).toEqual(
+    new Set([
+      "not-spicy",
+      "no-chili",
+      "takeaway",
+      "bottle-of-water",
+      "less-sweet",
+      "delicious",
+      "how-much",
+      "check-bill",
+      "pay-by-scan",
+      "pay-cash",
+      "stop-here",
+      "where-toilet",
+      "dont-understand",
+      "speak-slowly",
+      "learning-thai",
+    ]),
+  );
+  expect(pass).toHaveLength(34);
+  expect(pass.flatMap((card) => card.replyVariants)).toHaveLength(68);
+});
+
 test("a live build loads nothing until a native spot-check passes", async () => {
   expect(await createContentCatalog("live").listPacks()).toEqual([]);
 });

@@ -176,6 +176,7 @@ describe("polite particles", () => {
               situation: "At a stall",
               intent: "Ask.",
               sentence: question ? "question" : "statement",
+              access: "free",
             },
             JSON.stringify({
               meaning: "A phrase.",

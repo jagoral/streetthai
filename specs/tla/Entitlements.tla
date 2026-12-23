@@ -12,7 +12,7 @@
     - packages/db/ (RxDB Entitlement cache & monotonic highWaterAt evaluator; TOM-95)
 
   Last confirmed sync commit:
-    d374d4e6b01df0e414e6d7becad9cfa3d03bba47
+    f1f665cde785196ba28de8621bc9d1a27102051c
 
   Scaled model bounds (Entitlements.cfg):
     - PASS_DURATION = 2        (production: 90 days)
@@ -39,6 +39,11 @@
       its own monotonic highWaterAt and reconciles to server truth on reconnect).
     - Opt-in 7-day no-card trial (TOM-75) and Early Access deferred-start pass
       are out of scope for Gate 3 (ADR-0012).
+    - Two rules hold on the TypeScript code only, in
+      packages/entitlements/tests/entitlements.verify.test.ts: the app sells an
+      extension only while all 90 days fit under the cap (the server grants any
+      paid pass, so PurchaseThailandPass stays unguarded), and passEndedAt keeps
+      the end of the last Thailand Pass without ever granting access.
 *)
 
 EXTENDS Integers
