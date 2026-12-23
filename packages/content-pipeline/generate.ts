@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import { parseStudioPack, type StudioPack } from "@streetthai/content";
 import {
+  batched,
   createElevenLabsSpeaker,
   createElevenLabsTranscriber,
   createGeminiWriter,
@@ -28,7 +29,7 @@ const elevenLabs = { apiKey: requiredEnv("ELEVENLABS_API_KEY"), fetch };
 const { pack, reports } = await runPipeline(
   { packId, briefs: thinSliceBriefs, maxAttempts: 3, keep: await earlierDraft() },
   {
-    write: limited(10, createGeminiWriter(gemini)),
+    write: batched(8, createGeminiWriter(gemini)),
     speak: limited(3, createElevenLabsSpeaker(elevenLabs)),
     transcribe: limited(8, createElevenLabsTranscriber(elevenLabs)),
     master: limited(4, createMaster(runFfmpeg())),

@@ -1,31 +1,61 @@
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { generateText, NoObjectGeneratedError, Output } from "ai";
+import { z } from "zod";
 import { dishInstructions, phraseInstructions, priceInstructions } from "./data/instructions.ts";
-import { generatedSchemas, type ItemKind } from "./parse/generated.ts";
-import type { WriteItem } from "./pipeline.ts";
+import type { WriteBatch, WriteRequest } from "./batch.ts";
+import { generatedSchemas, splitBatch, type ItemKind } from "./parse/generated.ts";
+import type { Generation } from "./pipeline.ts";
 
 export interface GeminiOptions {
   readonly apiKey: string;
   readonly fetch: typeof globalThis.fetch;
 }
 
-/** Writes items with Gemini Helium (ADR-0009). Sends the brief and the writing rules, nothing else. */
-export function createGeminiWriter(options: GeminiOptions): WriteItem {
+/**
+ * Writes batches of items with Gemini Helium (ADR-0009). Sends the briefs and the writing rules,
+ * nothing else. Token use is split evenly over the batch.
+ */
+export function createGeminiWriter(options: GeminiOptions): WriteBatch {
   const model = createGoogleGenerativeAI(options)("gemini-helium");
-  return async (kind, prompt, problems) => {
+  return async (kind, requests) => {
+    const { text, inputTokens, outputTokens } = await generate(kind, batchPrompt(requests));
+    return splitBatch(text, requests.length).map((item) => ({
+      text: item,
+      inputTokens: Math.ceil(inputTokens / requests.length),
+      outputTokens: Math.ceil(outputTokens / requests.length),
+    }));
+  };
+
+  async function generate(kind: ItemKind, prompt: string): Promise<Generation> {
     try {
       const { text, usage } = await generateText({
         model,
-        output: Output.object({ schema: generatedSchemas[kind] }),
+        output: Output.object({ schema: z.object({ items: z.array(generatedSchemas[kind]) }) }),
+        providerOptions: { google: { thinkingConfig: { thinkingLevel: "low" } } },
         instructions: instructions[kind],
-        prompt: withProblems(prompt, problems),
+        prompt,
       });
       return { text, ...tokens(usage) };
     } catch (error) {
       if (!NoObjectGeneratedError.isInstance(error)) throw error;
       return { text: error.text ?? "", ...tokens(error.usage) };
     }
-  };
+  }
+}
+
+/** The user message for a batch: every brief, numbered, with what was wrong with its last version. */
+export function batchPrompt(requests: readonly WriteRequest[]): string {
+  const briefs = requests.map(({ prompt, problems }, index) =>
+    [
+      `ITEM ${index + 1}`,
+      prompt,
+      ...(problems.length === 0
+        ? []
+        : ["An earlier version was thrown away. Write a new one without these problems:"]),
+      ...problems.map((problem) => `- ${problem}`),
+    ].join("\n"),
+  );
+  return [`Write ${requests.length} items, one per brief, in this order.`, ...briefs].join("\n\n");
 }
 
 interface Usage {
@@ -35,16 +65,6 @@ interface Usage {
 
 function tokens(usage: Usage | undefined) {
   return { inputTokens: usage?.inputTokens ?? 0, outputTokens: usage?.outputTokens ?? 0 };
-}
-
-function withProblems(prompt: string, problems: readonly string[]): string {
-  if (problems.length === 0) return prompt;
-  return [
-    prompt,
-    "",
-    "An earlier version was thrown away for these reasons. Write a new one without them:",
-    ...problems.map((problem) => `- ${problem}`),
-  ].join("\n");
 }
 
 const instructions = {

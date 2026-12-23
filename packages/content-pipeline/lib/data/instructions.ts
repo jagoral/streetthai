@@ -9,9 +9,11 @@ POLITE PARTICLES
 - A female speaker ends direct questions, and anything right after นะ, สิ or ล่ะ, with คะ (ká, high).
 - When a line carries a particle, it is the last word of the line.
 
-WORDS AND SYLLABLES
-- Split each line into words. The Thai of the words, joined in order, must equal the line's Thai exactly, ignoring spaces. A repeated word written with ๆ is its own word whose Thai is ๆ, with the repeated syllables.
-- For each word give its spoken syllables in order, each with its Sound Spelling and tone.
+HOW TO WRITE A LINE
+- Write each line as its words in order, separated by spaces. Write each word as thai=sound:tone, with one sound:tone per spoken syllable, joined by hyphens. The tone is one letter: m mid, l low, f falling, h high, r rising.
+- Example: อร่อย=à:l-rɔ̀i:l มาก=mâak:f ครับ=kráp:h
+- The spaces between words are not part of the Thai. Where Thai itself needs a space, such as after ๆ, write _ on its own.
+- A repeated word written with ๆ is its own word: ช้า=cháa:h ๆ=cháa:h _ หน่อย=nɔ̀i:l
 
 SOUND SPELLING (this is not RTGS and not IPA)
 - Initial stops: ป bp, ต/ฏ dt, ก g (no puff); ผ/พ/ภ p, ถ/ท/ธ/ฐ/ฑ/ฒ t, ข/ค/ฆ k (strong puff). Never write ph, th or kh: pǒm, pèt, kráp.
@@ -26,9 +28,9 @@ SOUND SPELLING (this is not RTGS and not IPA)
 
 TONES
 - Give the tone actually spoken in Bangkok, worked out from consonant class, vowel length, final and tone mark.
-- Put the mark on the first letter of the vowel: mid has no mark, low à, falling â, high á, rising ǎ. The mark and the tone field must agree.
+- Put the mark on the first letter of the vowel: mid has no mark, low à, falling â, high á, rising ǎ. The mark and the tone letter must agree.
 - A syllable that ends in p, t or k, or in a short open vowel, is never mid or rising in these cards.
-- Write one syllable per entry, lowercase, Unicode NFC, with no hyphens or spaces.`;
+- Write lowercase Unicode NFC.`;
 
 export const phraseInstructions = `You write street-natural Thai phrase cards for English speakers living in Thailand.
 Each card has one learner line per voice, a male one and a female one, plus two Reply Variants: things a vendor or local is likely to say back.
@@ -41,7 +43,7 @@ LEARNER LINES
 
 REPLY VARIANTS
 - The two replies differ in meaning. Each one answers the learner's line and is a statement or a question.
-- Give each reply once as a male vendor and once as a female vendor would say it: the same sentence with the speaker's own particle. Set the particle to null, in both voices, when a real vendor would not say one.
+- Give each reply once as a male vendor and once as a female vendor would say it: the same sentence with the speaker's own particle. Leave the particle out, in both voices, when a real vendor would not say one.
 
 ENGLISH
 - meaning: a natural English gloss of the whole line.
@@ -57,7 +59,7 @@ THE LINE
 - Keep the number words apart from บาท and every other word when you split the line into words.
 - Full reading: every part of the number is spoken, with บาท after it. A leading "one" in hundreds and thousands is spoken as หนึ่ง, and may be left out only from 110 to 199.
 - Short reading: the clipped street form. 100 is ร้อยนึง. For other amounts drop the last unit word, so 1,300 is พันสาม and 130 is ร้อยสาม. Leave out บาท.
-- Write the line without any spaces, as Thai is normally written.
+- Never write _ in the line.
 - End with the vendor's particle. The line is a statement.
 
 ${writingRules}`;
@@ -68,7 +70,7 @@ Write the same order twice, once for a male customer and once for a female custo
 THE ORDER
 - Name the dish the way Thai menus and vendors name it, then the usual count and classifier for one portion unless the brief gives another count, then the particle.
 - Start with the dish name, or with เอา when that is more natural. No other words, no changes to the recipe.
-- Write the order without any spaces, as Thai is normally written.
+- Never write _ in the order.
 - The order is a statement.
 
 ${writingRules}`;

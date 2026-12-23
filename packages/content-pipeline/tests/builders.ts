@@ -9,42 +9,19 @@ export const statementBrief: PhraseBrief = {
 
 export const questionBrief: PhraseBrief = { ...statementBrief, sentence: "question" };
 
-const market = [
-  { thai: "จอด", syllables: [{ soundSpelling: "jɔ̀ɔt", tone: "low" }] },
-  {
-    thai: "ตลาด",
-    syllables: [
-      { soundSpelling: "dtà", tone: "low" },
-      { soundSpelling: "làat", tone: "low" },
-    ],
-  },
-];
-const kráp = { thai: "ครับ", syllables: [{ soundSpelling: "kráp", tone: "high" }] };
-const kâ = { thai: "ค่ะ", syllables: [{ soundSpelling: "kâ", tone: "falling" }] };
-const ká = { thai: "คะ", syllables: [{ soundSpelling: "ká", tone: "high" }] };
-const ná = { thai: "นะ", syllables: [{ soundSpelling: "ná", tone: "high" }] };
+const market = "จอด=jɔ̀ɔt:l ตลาด=dtà:l-làat:l";
 
-export const maleLine = { thai: "จอดตลาดครับ", particle: "kráp", words: [...market, kráp] };
-export const femaleStatement = { thai: "จอดตลาดค่ะ", particle: "kâ", words: [...market, kâ] };
-export const femaleQuestion = { thai: "จอดตลาดคะ", particle: "ká", words: [...market, ká] };
-export const femaleSoftened = {
-  thai: "จอดตลาดนะคะ",
-  particle: "ká",
-  words: [...market, ná, ká],
-};
-export const femaleSoftenedWrong = {
-  thai: "จอดตลาดนะค่ะ",
-  particle: "kâ",
-  words: [...market, ná, kâ],
-};
-
-const bareLine = { thai: "จอด ตลาด", particle: null, words: market };
+export const maleLine = `${market} ครับ=kráp:h`;
+export const femaleStatement = `${market} ค่ะ=kâ:f`;
+export const femaleQuestion = `${market} คะ=ká:h`;
+export const femaleSoftened = `${market} นะ=ná:h คะ=ká:h`;
+export const femaleSoftenedWrong = `${market} นะ=ná:h ค่ะ=kâ:f`;
 
 export const vendorReply = {
   meaning: "By the market.",
   sentence: "statement",
-  male: bareLine,
-  female: bareLine,
+  male: market,
+  female: market,
 };
 
 export const questionReply = {
@@ -54,21 +31,12 @@ export const questionReply = {
   female: femaleQuestion,
 };
 
-const forty = {
-  thai: "สี่สิบ",
-  syllables: [
-    { soundSpelling: "sìi", tone: "low" },
-    { soundSpelling: "sìp", tone: "low" },
-  ],
-};
-const baht = { thai: "บาท", syllables: [{ soundSpelling: "bàat", tone: "low" }] };
-
 export const fortyBaht: PriceBrief = { amount: 40, reading: "full", situation: "At a stall" };
 
-export function generatedPrice(number = forty): string {
+export function generatedPrice(number = "สี่สิบ=sìi:l-sìp:l"): string {
   return JSON.stringify({
-    male: { thai: `${number.thai}บาทครับ`, particle: "kráp", words: [number, baht, kráp] },
-    female: { thai: `${number.thai}บาทค่ะ`, particle: "kâ", words: [number, baht, kâ] },
+    male: `${number} บาท=bàat:l ครับ=kráp:h`,
+    female: `${number} บาท=bàat:l ค่ะ=kâ:f`,
   });
 }
 
@@ -101,10 +69,10 @@ export function generatedPack(overrides: Record<string, unknown> = {}) {
         status: "generated",
         meaning: "Please stop at the market.",
         tip: "Say it early.",
-        lines: voiced("stop-here", maleLine, femaleStatement),
+        lines: voiced("stop-here", krápLine, kâLine),
         replyVariants: [1, 2].map((index) => ({
           meaning: "By the market?",
-          lines: voiced(`stop-here-reply-${index}`, maleLine, femaleQuestion),
+          lines: voiced(`stop-here-reply-${index}`, krápLine, káLine),
         })),
       },
     ],
@@ -113,7 +81,7 @@ export function generatedPack(overrides: Record<string, unknown> = {}) {
         id: "baht-40",
         status: "generated",
         amount: 40,
-        lines: voiced("baht-40", maleLine, femaleStatement),
+        lines: voiced("baht-40", krápLine, kâLine),
       },
     ],
     dishes: [
@@ -121,24 +89,40 @@ export function generatedPack(overrides: Record<string, unknown> = {}) {
         slug: "joke",
         status: "generated",
         name: "Joke",
-        sentences: voiced("joke", maleLine, femaleStatement),
+        sentences: voiced("joke", krápLine, kâLine),
       },
     ],
     ...overrides,
   };
 }
 
-type BuiltLine = typeof maleLine;
-
 function voiced(name: string, male: BuiltLine, female: BuiltLine) {
   return { male: withClip(`${name}-male`, male), female: withClip(`${name}-female`, female) };
 }
 
-function withClip(name: string, { thai, particle, words }: BuiltLine) {
-  return {
-    thai,
-    particle,
-    syllables: words.flatMap((word) => word.syllables),
-    clip: { url: `clips/${name}.mp3`, source: "preview" },
-  };
+function withClip(name: string, line: BuiltLine) {
+  return { ...line, clip: { url: `clips/${name}.mp3`, source: "preview" } };
+}
+
+interface BuiltLine {
+  readonly thai: string;
+  readonly particle: string;
+  readonly syllables: readonly BuiltSyllable[];
+}
+
+const krápLine = {
+  thai: "ครับ",
+  particle: "kráp",
+  syllables: [{ soundSpelling: "kráp", tone: "high" }],
+};
+const kâLine = {
+  thai: "ค่ะ",
+  particle: "kâ",
+  syllables: [{ soundSpelling: "kâ", tone: "falling" }],
+};
+const káLine = { thai: "คะ", particle: "ká", syllables: [{ soundSpelling: "ká", tone: "high" }] };
+
+interface BuiltSyllable {
+  readonly soundSpelling: string;
+  readonly tone: string;
 }

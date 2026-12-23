@@ -1,3 +1,4 @@
+export { batched, type WriteBatch, type WriteRequest } from "./lib/batch.ts";
 export type { DishBrief, PackBriefs, PhraseBrief, PriceBrief } from "./lib/briefs.ts";
 export { checkDish, checkPhrase, checkPrice, type Check } from "./lib/check-item.ts";
 export { thinSliceBriefs } from "./lib/data/briefs.ts";
@@ -7,7 +8,7 @@ export {
   ElevenLabsError,
   voiceIds,
 } from "./lib/elevenlabs.ts";
-export { createGeminiWriter } from "./lib/gemini.ts";
+export { batchPrompt, createGeminiWriter } from "./lib/gemini.ts";
 export { limited } from "./lib/limit.ts";
 export { aiVoiceTags, createMaster, type RunFfmpeg } from "./lib/mastering.ts";
 export { LoudnessReportError } from "./lib/parse/loudness.ts";

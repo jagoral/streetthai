@@ -10,17 +10,21 @@ import { knownSpellings } from "./data/known-spellings.ts";
 import type { GeneratedLine } from "./parse/generated.ts";
 import { soundSpellingProblems } from "./sound-spelling.ts";
 
+/** Whether a line must end with its particle, as learner lines do, or may go without, as replies do. */
+export type ParticleRule = "required" | "optional";
+
 /** Everything wrong with one generated line in one voice, each problem prefixed with `where`. */
 export function lineProblems(
   where: string,
   voice: Voice,
   sentence: PhraseBrief["sentence"],
   line: GeneratedLine,
+  particleRule: ParticleRule = "required",
 ): readonly string[] {
   return [
     ...scriptProblems(line),
     ...line.words.flatMap((word) => wordProblems(voice, word)),
-    ...endingProblems(voice, sentence, line),
+    ...endingProblems(voice, sentence, line, particleRule),
   ].map((problem) => `${where}: ${problem}`);
 }
 
@@ -34,14 +38,9 @@ export function syllablesOf(line: GeneratedLine): Syllable[] {
 }
 
 function scriptProblems(line: GeneratedLine): string[] {
-  const problems: string[] = [];
-  if (!onlyThaiAndSpaces.test(line.thai)) {
-    problems.push("the Thai holds something other than Thai script and spaces.");
-  }
-  if (withoutSpaces(line.words.map((word) => word.thai).join("")) !== withoutSpaces(line.thai)) {
-    problems.push("the words do not add up to the Thai line.");
-  }
-  return problems;
+  return onlyThaiAndSpaces.test(line.thai)
+    ? []
+    : ["the Thai holds something other than Thai script and spaces."];
 }
 
 function wordProblems(voice: Voice, word: GeneratedLine["words"][number]): string[] {
@@ -69,24 +68,26 @@ function wordProblems(voice: Voice, word: GeneratedLine["words"][number]): strin
 }
 
 export function spacingProblems(where: string, line: GeneratedLine): readonly string[] {
-  return line.thai.includes(" ") ? [`${where}: write the line without spaces between words.`] : [];
+  return line.thai.includes(" ") ? [`${where}: write the line without _.`] : [];
 }
 
 function endingProblems(
   voice: Voice,
   sentence: PhraseBrief["sentence"],
   line: GeneratedLine,
+  rule: ParticleRule,
 ): string[] {
-  const lastWord = particleOf(line.words.at(-1)?.thai ?? "");
-  if (line.particle === null) {
-    return lastWord === undefined ? [] : ["the line ends with a particle it does not declare."];
-  }
+  const particle = particleEnding(line);
+  if (particle === undefined && rule === "optional") return [];
   const softened = wordsBeforeHighParticle.includes(line.words.at(-2)?.thai ?? "");
   const female = sentence === "question" || softened ? "ká" : "kâ";
   const expected: Particle = voice === "male" ? "kráp" : female;
-  return line.particle === expected && lastWord === expected
-    ? []
-    : [`the line must end with ${expected}.`];
+  return particle === expected ? [] : [`the line must end with ${expected}.`];
+}
+
+/** The polite particle a line ends with, if any. */
+export function particleEnding(line: GeneratedLine): Particle | undefined {
+  return particleOf(line.words.at(-1)?.thai ?? "");
 }
 
 function particleOf(thai: string): Particle | undefined {
@@ -94,10 +95,6 @@ function particleOf(thai: string): Particle | undefined {
   if (thai === particleWords.kâ) return "kâ";
   if (thai === particleWords.ká) return "ká";
   return undefined;
-}
-
-function withoutSpaces(text: string): string {
-  return text.replace(/\s/gu, "");
 }
 
 const onlyThaiAndSpaces = /^[\p{Script=Thai} ]+$/u;

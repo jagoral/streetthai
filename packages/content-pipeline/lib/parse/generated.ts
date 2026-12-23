@@ -1,49 +1,89 @@
+import type { Syllable } from "@streetthai/content";
 import { tones } from "@streetthai/ui";
-import { particles } from "@streetthai/content";
 import { z } from "zod";
 
-const wordSchema = z.object({
-  thai: z.string().min(1),
-  syllables: z.array(z.object({ soundSpelling: z.string().min(1), tone: z.enum(tones) })).min(1),
-});
+export interface GeneratedWord {
+  readonly thai: string;
+  readonly syllables: readonly Pick<Syllable, "soundSpelling" | "tone">[];
+}
 
-const learnerLineSchema = z.object({
-  thai: z.string().min(1),
-  particle: z.enum(particles),
-  words: z.array(wordSchema).min(1),
-});
+/** One spoken line. Its Thai is the words themselves, so script and Sound Spelling cannot drift. */
+export interface GeneratedLine {
+  readonly thai: string;
+  readonly words: readonly GeneratedWord[];
+}
 
-const vendorLineSchema = learnerLineSchema.extend({ particle: z.enum(particles).nullable() });
+/**
+ * A line as the model writes it: each word as `thai=sound:tone-sound:tone`, with the tone's first
+ * letter, words separated by spaces, and `_` where the Thai itself has a space.
+ */
+const lineSchema = z.string().transform((text, ctx): GeneratedLine => {
+  const words: GeneratedWord[] = [];
+  let thai = "";
+  for (const token of text.trim().split(/\s+/)) {
+    if (token === "_") {
+      thai += " ";
+      continue;
+    }
+    const word = parseWord(token);
+    if (word === undefined) {
+      ctx.addIssue({ code: "custom", message: `"${token}" is not thai=sound:tone.` });
+      return z.NEVER;
+    }
+    words.push(word);
+    thai += word.thai;
+  }
+  return { thai, words };
+});
 
 const replyVariantSchema = z.object({
   meaning: z.string().min(1),
   sentence: z.enum(["statement", "question"]),
-  male: vendorLineSchema,
-  female: vendorLineSchema,
+  male: lineSchema,
+  female: lineSchema,
 });
 
-/** The structured output Gemini returns for each kind of item (ADR-0009). */
+const bothVoicesSchema = z.object({ male: lineSchema, female: lineSchema });
+
+/** What the model returns for one item of each kind (ADR-0009). */
 export const generatedSchemas = {
-  phrase: z.object({
+  phrase: bothVoicesSchema.extend({
     meaning: z.string().min(1),
     tip: z.string().min(1),
-    male: learnerLineSchema,
-    female: learnerLineSchema,
     replyVariants: z.array(replyVariantSchema).length(2),
   }),
-  price: z.object({ male: learnerLineSchema, female: learnerLineSchema }),
-  dish: z.object({ male: learnerLineSchema, female: learnerLineSchema }),
+  price: bothVoicesSchema,
+  dish: bothVoicesSchema,
 } as const;
 
 export type ItemKind = keyof typeof generatedSchemas;
 
-export type Generated<Kind extends ItemKind> = z.infer<(typeof generatedSchemas)[Kind]>;
-
-export type GeneratedLine = z.infer<typeof vendorLineSchema>;
+function parseWord(token: string): GeneratedWord | undefined {
+  const [thai, spoken, ...rest] = token.split("=");
+  if (thai === undefined || thai === "" || spoken === undefined || rest.length > 0)
+    return undefined;
+  const syllables: GeneratedWord["syllables"][number][] = [];
+  for (const part of spoken.split("-")) {
+    const [soundSpelling, letter, ...extra] = part.split(":");
+    const tone = tones.find((candidate) => candidate[0] === letter);
+    if (soundSpelling === undefined || tone === undefined || extra.length > 0) return undefined;
+    syllables.push({ soundSpelling, tone });
+  }
+  return { thai, syllables };
+}
 
 export type ParseResult<Value> =
   | { readonly ok: true; readonly value: Value }
   | { readonly ok: false; readonly problems: readonly string[] };
+
+/** Splits the answer to a batch into one raw text per item; an item the model skipped is empty. */
+export function splitBatch(text: string, size: number): readonly string[] {
+  const result = parseGenerated(z.object({ items: z.array(z.unknown()) }), text);
+  const items = result.ok ? result.value.items : [];
+  return Array.from({ length: size }, (_, index) =>
+    items[index] === undefined || items.length !== size ? "" : JSON.stringify(items[index]),
+  );
+}
 
 export function parseGenerated<Value>(schema: z.ZodType<Value>, text: string): ParseResult<Value> {
   let body: unknown;

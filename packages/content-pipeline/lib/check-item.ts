@@ -9,7 +9,7 @@ import {
   type Syllable,
 } from "@streetthai/content";
 import type { DishBrief, PhraseBrief, PriceBrief } from "./briefs.ts";
-import { lineProblems, spacingProblems, syllablesOf } from "./check-line.ts";
+import { lineProblems, particleEnding, spacingProblems, syllablesOf } from "./check-line.ts";
 import {
   generatedSchemas,
   parseGenerated,
@@ -31,8 +31,20 @@ export function checkPhrase(brief: PhraseBrief, text: string): Check<PhraseCard>
     ...lineProblems("male", "male", brief.sentence, male),
     ...lineProblems("female", "female", brief.sentence, female),
     ...replyVariants.flatMap((reply, index) => [
-      ...lineProblems(`replyVariants.${index}.male`, "male", reply.sentence, reply.male),
-      ...lineProblems(`replyVariants.${index}.female`, "female", reply.sentence, reply.female),
+      ...lineProblems(
+        `replyVariants.${index}.male`,
+        "male",
+        reply.sentence,
+        reply.male,
+        "optional",
+      ),
+      ...lineProblems(
+        `replyVariants.${index}.female`,
+        "female",
+        reply.sentence,
+        reply.female,
+        "optional",
+      ),
     ]),
     ...(thaiScript.test(tip) ? ["tip: Thai script is not allowed here."] : []),
   ];
@@ -123,9 +135,10 @@ interface ContentLine {
 }
 
 function toLine(line: GeneratedLine): ContentLine {
+  const particle = particleEnding(line);
   return {
     thai: line.thai,
-    ...(line.particle === null ? {} : { particle: line.particle }),
+    ...(particle === undefined ? {} : { particle }),
     syllables: syllablesOf(line),
   };
 }

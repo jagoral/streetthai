@@ -39,7 +39,7 @@ describe("checkPhrase", () => {
           female: { thai: "จอดตลาดค่ะ", particle: "kâ" },
         },
         replyVariants: [
-          { meaning: "By the market.", lines: { male: { thai: "จอด ตลาด" } } },
+          { meaning: "By the market.", lines: { male: { thai: "จอดตลาด" } } },
           { lines: { male: { particle: "kráp" }, female: { particle: "ká" } } },
         ],
       },
@@ -58,7 +58,7 @@ describe("checkPhrase", () => {
     ["ká after ná on a statement", statementBrief, femaleSoftened, true],
     ["kâ after ná on a statement", statementBrief, femaleSoftenedWrong, false],
     ["kráp", statementBrief, maleLine, false],
-  ] satisfies [string, PhraseBrief, object, boolean][])(
+  ] satisfies [string, PhraseBrief, string, boolean][])(
     "judges a female line that ends with %s",
     (_name, brief, female, ok) => {
       expect(checkPhrase(brief, generated({ female })).ok).toBe(ok);
@@ -69,28 +69,17 @@ describe("checkPhrase", () => {
     ["not JSON", "Here is your phrase"],
     ["a missing voice", generated({ female: undefined })],
     ["a male line that ends with kâ", generated({ male: femaleStatement })],
-    ["a line without its particle", generated({ male: { ...vendorReply.male, particle: "kráp" } })],
-    ["words that drift from the Thai", generated({ male: { ...maleLine, thai: "จอดหน้าตลาดครับ" } })],
+    ["a line without its particle", generated({ male: vendorReply.male })],
+    ["a word without its sound", generated({ male: `หน้า ${maleLine}` })],
+    ["an unknown tone letter", generated({ male: `หน้า=nâa:x ${maleLine}` })],
+    ["Sound Spelling where the Thai belongs", generated({ male: `nâa=nâa:f ${maleLine}` })],
     ["Latin letters in the Thai", generated({ male: withWord("QR", "kiu", "mid") })],
     ["Thai digits in the Thai", generated({ male: withWord("5", "hâa", "falling") })],
     ["a bare คุณ", generated({ male: withWord("คุณ", "kun", "mid") })],
     ["an RTGS spelling", generated({ male: withWord("เผ็ด", "phèt", "low") })],
     ["a tone that contradicts its mark", generated({ male: withWord("เผ็ด", "pèt", "high") })],
     ["a male-only particle inside the female line", generated({ female: withKrápInside() })],
-    [
-      "a particle spelled as another syllable",
-      generated({
-        male: {
-          ...maleLine,
-          thai: "จอดตลาดครับครับ",
-          words: [
-            ...maleLine.words.slice(0, -1),
-            word("ครับ", "káp", "high"),
-            ...maleLine.words.slice(-1),
-          ],
-        },
-      }),
-    ],
+    ["a particle spelled as another syllable", generated({ male: `ครับ=káp:h ${maleLine}` })],
     [
       "a word spelled differently from the golden corpus",
       generated({ male: withWord("ห้อง", "hɔ̂ɔng", "falling") }),
@@ -104,7 +93,7 @@ describe("checkPhrase", () => {
           vendorReply,
           {
             ...vendorReply,
-            male: { thai: "มา", particle: null, words: [word("มา", "maa", "rising")] },
+            male: "มา=maa:r",
           },
         ],
       }),
@@ -112,12 +101,6 @@ describe("checkPhrase", () => {
     [
       "a Reply Variant question that ends with kâ",
       generated({ replyVariants: [vendorReply, { ...questionReply, female: femaleStatement }] }),
-    ],
-    [
-      "a Reply Variant with an undeclared particle",
-      generated({
-        replyVariants: [vendorReply, { ...questionReply, male: { ...maleLine, particle: null } }],
-      }),
     ],
     ["allergy copy", generated({ male: withWord("แพ้กุ้ง", "pɛ́ɛ", "high") })],
   ])("rejects %s", (_name, text) => {
@@ -146,16 +129,14 @@ describe("checkPrice", () => {
   });
 
   test("rejects a second number after the right one", () => {
-    const text = generatedPrice(word("สี่สิบห้า", "sìi", "low"));
+    const text = generatedPrice("สี่สิบห้า=sìi:l-sìp:l-hâa:f");
     expect(checkPrice(fortyBaht, text).ok).toBe(false);
   });
 });
 
 test("rejects a price line with another number after baht", () => {
   const { male, female } = JSON.parse(generatedPrice());
-  const [forty, baht, kráp] = male.words;
-  const words = [forty, baht, word("ห้า", "hâa", "falling"), kráp];
-  const text = JSON.stringify({ male: { ...male, thai: "สี่สิบบาทห้าครับ", words }, female });
+  const text = JSON.stringify({ male: male.replace("ครับ", "ห้า=hâa:f ครับ"), female });
   expect(checkPrice(fortyBaht, text)).toMatchObject({
     ok: false,
     problems: [stringMatching(/^male/)],
@@ -181,6 +162,14 @@ describe("numberReadings", () => {
   });
 });
 
+test("keeps the space Thai itself needs and hides the ones between words", () => {
+  const male = "ช้า=cháa:h ๆ=cháa:h _ หน่อย=nɔ̀i:l ครับ=kráp:h";
+  expect(checkPhrase(statementBrief, generated({ male }))).toMatchObject({
+    ok: true,
+    item: { lines: { male: { thai: "ช้าๆ หน่อยครับ" } } },
+  });
+});
+
 describe("checkDish", () => {
   test("names the dish after its brief and keeps one sentence per voice", () => {
     expect(checkDish(marketDish, generatedDish())).toMatchObject({
@@ -192,11 +181,11 @@ describe("checkDish", () => {
   test("rejects spaces between the words of an order", () => {
     const check = checkDish(
       marketDish,
-      generatedDish({ male: { ...maleLine, thai: "จอดตลาด ครับ" } }),
+      generatedDish({ male: maleLine.replace(" ครับ", " _ ครับ") }),
     );
     expect(check).toEqual({
       ok: false,
-      problems: ["male: write the line without spaces between words."],
+      problems: ["male: write the line without _."],
     });
   });
 
@@ -209,22 +198,10 @@ function stringMatching(pattern: RegExp) {
   return expect.stringMatching(pattern);
 }
 
-function word(thai: string, soundSpelling: string, tone: string) {
-  return { thai, syllables: [{ soundSpelling, tone }] };
+function withWord(thai: string, soundSpelling: string, tone: string): string {
+  return `${thai}=${soundSpelling}:${tone[0]} ${maleLine}`;
 }
 
-function withWord(thai: string, soundSpelling: string, tone: string) {
-  return {
-    ...maleLine,
-    thai: `${thai}${maleLine.thai}`,
-    words: [word(thai, soundSpelling, tone), ...maleLine.words],
-  };
-}
-
-function withKrápInside() {
-  return {
-    ...femaleStatement,
-    thai: `ครับ${femaleStatement.thai}`,
-    words: [word("ครับ", "kráp", "high"), ...femaleStatement.words],
-  };
+function withKrápInside(): string {
+  return `ครับ=kráp:h ${femaleStatement}`;
 }
