@@ -264,8 +264,7 @@ function recordingPlayer(): RecordingPlayer {
   return { player, elements };
 }
 
-/** Real clicks take turns, so that tests that wait on real sound can overlap. */
-let lastClick: Promise<void> = Promise.resolve();
+let previousClickSettled: Promise<void> = Promise.resolve();
 
 async function tap(action: () => Promise<void>): Promise<void> {
   const button = document.createElement("button");
@@ -275,8 +274,8 @@ async function tap(action: () => Promise<void>): Promise<void> {
     outcome = Promise.allSettled([action()]);
   });
   document.body.append(button);
-  const click = lastClick.then(() => userEvent.click(button));
-  lastClick = click.catch(() => undefined);
+  const click = previousClickSettled.then(() => userEvent.click(button));
+  previousClickSettled = click.catch(() => undefined);
   await click;
   if (outcome === undefined) throw new Error("the tap did not run its action");
   const [result] = await outcome;
