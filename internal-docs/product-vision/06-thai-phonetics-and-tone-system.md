@@ -54,28 +54,28 @@ Doubled letters always signal a long vowel (~2× duration):
 - **Every syllable carries three cues `[MVP v1.0]`:** **(1) Sound Spelling diacritics**, **(2) the tone colour** of the syllable text and **(3) a tone stroke** under the syllable, rendered **per syllable** inside multi-syllable words (`sà-gɛɛn`, `ngən-sòt`). Tone is **never encoded by colour alone** (WCAG 1.4.1): the diacritic and the tone stroke carry it for colour-blind learners, and the stroke stays as the hint when Sound Spelling is hidden (`Say it first`, Stage 3 `Peek`).
 - **Boxless rendering:** the syllable is Noto Sans at weight 600 in its tone colour (`text-tone-<tone>`), with no surface, border or box. The stroke is a thick line with round caps in the same colour, as wide as its syllable. It is `aria-hidden`; the tone name is `sr-only` text inside the syllable span.
 - **The stroke shows how the voice moves, at its true height:** each tone has one curve in [`packages/ui/lib/tone-strokes.ts`](../../packages/ui/lib/tone-strokes.ts), and the syllable stands above its stroke, so high tones sit higher on the screen than low ones. Strokes inside a phrase never touch or join.
-- **Phrase sizes:** syllable and stroke scale together. A phrase steps down to the next size when a word is wider than the row, and from Phrase to Long phrase when it needs more than two rows.
+- **Phrase sizes:** syllable and stroke scale together, in the three sizes that `phraseSizes` in [`packages/ui/lib/tone-strokes.ts`](../../packages/ui/lib/tone-strokes.ts) defines in px. A phrase steps down to the next size when a word is wider than the row, and from Phrase to Long phrase when it needs more than two rows.
 
-  | Size | Syllable | Lowest to highest tone | Stroke | Used for |
-  | :--- | :--- | :--- | :--- | :--- |
-  | `phrase` | 48px | 88px | 14px | The Phrase Card |
-  | `long` | 30px | 46px | 10px | Long phrases, the dish page |
-  | `list` | 23px | 27px | 8px | Price answers, words too wide for `long` |
+  | Size | Used for |
+  | :--- | :--- |
+  | `phrase` | The Phrase Card |
+  | `long` | Long phrases, the dish page |
+  | `list` | Price answers, words too wide for `long` |
 
 - **Rows break between words:** syllables of one word join with a hyphen in `foreground`. A row breaks after a hyphen only when the word is wider than a row at every size, which happens at 150% and 200% text. A syllable is never split.
 - **Mid is ink:** the mid tone uses the body `foreground` colour, mirroring the romanisation, where mid has no diacritic. Only the four marked tones get a hue.
 - **Play is the ball that rides the strokes:** a ring waits on the first stroke until the clip sounds and its clock runs. Then the ball appears on that stroke, without flying there from Play, rides each stroke and goes home when the clip ends or a second tap stops it. Strokes ahead dim to 75% (56% in dark) and fill as the voice passes; the words never move or change colour. On every animation frame [`createVoiceClock`](../../apps/web/src/ride/voice-clock.ts) smooths the player's position, because browsers repeat a value for some frames, and [`syllableAt`](../../packages/content/lib/syllable-timing.ts) turns it into a syllable with the times measured in that clip ([ADR-0009](../../docs/adr/0009-ai-generated-content-and-preview-audio.md)). In a pause the ball waits at the end of its stroke. A clip without measured times is shared out by vowel length, an estimate that ignores pauses. For a new row it shrinks away and grows at the start of that row, so it never crosses a word. With reduced motion it stands in the middle of each syllable in turn. The ride lives in [`apps/web/src/ride`](../../apps/web/src/ride/use-ball-ride.ts).
 - **Single-Source-of-Truth Enum:** every syllable renders from one strict enum (`tone: "mid" | "low" | "falling" | "high" | "rising"`), unit-tested so diacritic, colour and tone stroke cannot diverge. Colours live in `designTokens.<theme>.tone` in [`packages/ui/lib/design-tokens.ts`](../../packages/ui/lib/design-tokens.ts) ([ADR-0004](../../docs/adr/0004-brand-palette.md)).
 
-| Tone | Diacritic | Light text | Contrast on page / card / `tone-playing` | Dark text | Contrast on page / card / `tone-playing` | Tone stroke | Example |
+| Tone | Diacritic | Light text | Contrast on page / card | Dark text | Contrast on page / card | Tone stroke | Example |
 | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`mid`** | *(none)* | `#112D4E` (ink) | 13.04 / 13.91 / 11.30 | `#F1F1F3` (ink) | 17.95 / 15.08 / 12.37 | flat, in the middle | `maa` (มา), `ao` (เอา) |
-| **`low`** | `à` | `#384DA9` | 7.02 / 7.49 / 6.09 | `#87A9FF` | 8.82 / 7.41 / 6.08 | starts low, sinks | `jàai` (จ่าย), `pèt` (เผ็ด) |
-| **`falling`** | `â` | `#643404` | 9.67 / 10.32 / 8.38 | `#FBB53F` | 11.36 / 9.55 / 7.83 | starts high, drops | `mâi` (ไม่), `kâ` (ค่ะ) |
-| **`high`** | `á` | `#2A753F` | 5.30 / 5.65 / 4.59 | `#7AE399` | 12.80 / 10.76 / 8.82 | high, lifts at the end *(Bangkok `35/45`)* | `ná` (นะ), `kráp` (ครับ), `ká` (คะ) |
-| **`rising`** | `ǎ` | `#9E478F` | 5.24 / 5.60 / 4.55 | `#DA85C9` | 7.89 / 6.63 / 5.43 | dips, then rises | `mǔu` (หมู), `sǎam` (สาม) |
+| **`mid`** | *(none)* | `#112D4E` (ink) | 13.04 / 13.91 | `#F1F1F3` (ink) | 17.95 / 15.08 | flat, in the middle | `maa` (มา), `ao` (เอา) |
+| **`low`** | `à` | `#384DA9` | 7.02 / 7.49 | `#87A9FF` | 8.82 / 7.41 | starts low, sinks | `jàai` (จ่าย), `pèt` (เผ็ด) |
+| **`falling`** | `â` | `#643404` | 9.67 / 10.32 | `#FBB53F` | 11.36 / 9.55 | starts high, drops | `mâi` (ไม่), `kâ` (ค่ะ) |
+| **`high`** | `á` | `#2A753F` | 5.30 / 5.65 | `#7AE399` | 12.80 / 10.76 | high, lifts at the end *(Bangkok `35/45`)* | `ná` (นะ), `kráp` (ครับ), `ká` (คะ) |
+| **`rising`** | `ǎ` | `#9E478F` | 5.24 / 5.60 | `#DA85C9` | 7.89 / 6.63 | dips, then rises | `mǔu` (หมู), `sǎam` (สาม) |
 
-- **Contrast floor:** every tone colour reaches 4.5:1 on the page, card, `muted` and `tone-playing` surfaces in both themes; `packages/ui/tests/palette-contrast.test.ts` fails the build otherwise.
+- **Contrast floor:** every tone colour reaches 4.5:1 on the page, card and `muted` surfaces in both themes; `packages/ui/tests/palette-contrast.test.ts` fails the build otherwise.
 - **Colour-blind separation (Machado 2009 full-severity simulation, OKLab ΔE x100):** every tone pair stays at least 11 apart in normal vision, 6.5 under protanopia and deuteranopia and 4 under tritanopia, and pairs whose tone strokes point the same way (low/falling, high/rising) stay at least 10 apart under every vision type. The weakest pairs are light tritan low/high (6.1) and light protan low/rising (6.8); both have strokes that move in opposite directions and different diacritics, so the other two cues separate them.
 - **Tones never read as interface or error colours:** each marked tone stays at least 16 from ink, at least 10 from the navy `primary`, ice and the focus ring, and at least 12 from the error red in normal vision (7 under each colour-blind simulation).
 
