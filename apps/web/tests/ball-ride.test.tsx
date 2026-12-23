@@ -534,9 +534,18 @@ test("in price practice Play is the new button and the ball never leaves it", as
 });
 
 describe("the ball never crosses a word and the words never move", () => {
-  test.each([1, 1.5, 2])("at zoom %s, in every phrase of the pack", async (zoom) => {
+  const groupSize = 10;
+  const groups = [1, 1.5, 2].flatMap((zoom) =>
+    phrases.flatMap((_, index) =>
+      index % groupSize === 0
+        ? [{ zoom, from: index + 1, cards: phrases.slice(index, index + groupSize) }]
+        : [],
+    ),
+  );
+
+  test.each(groups)("at zoom $zoom, in the phrases from number $from", async ({ zoom, cards }) => {
     await zoomText(zoom);
-    for (const card of phrases) {
+    for (const card of cards) {
       const { audio, motion, line, unmount } = await mountCard(card);
       window.scrollTo(0, document.documentElement.scrollHeight);
       playButton().click();
