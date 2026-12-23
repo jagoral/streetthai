@@ -1,17 +1,27 @@
 import type { Dish, DishSentence } from "@streetthai/content";
-import { designTokensCss } from "@streetthai/ui";
+import { designTokens } from "@streetthai/ui";
 import { useParams } from "@tanstack/react-router";
-import { afterEach, beforeAll, describe, expect, test } from "vitest";
+import { beforeAll, describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { DishScreen } from "../src/features/food/dish-screen.tsx";
 import { FoodList } from "../src/features/food/food-list.tsx";
 import { VendorThai } from "../src/features/food/vendor-thai.tsx";
-import globalCss from "../src/styles.css?inline";
+import {
+  expectAtRest,
+  expectPhase,
+  expectStandingOnEachSyllable,
+  flight,
+  mountPaths,
+  mountScreen,
+  sound,
+  startLeaving,
+  useRidePage,
+} from "./ball-ride-harness.tsx";
 import { longestDish, packDish, packDishes, worstCaseDish } from "./dish-content.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
-import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
+import type { MountedRoutes } from "./router-harness.tsx";
 import {
   boxOf,
   expectNoHorizontalOverflow,
@@ -19,6 +29,7 @@ import {
   expectReadable,
   expectTargets,
   focusIsInside,
+  rgb,
   settle,
 } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
@@ -26,25 +37,14 @@ import { zoomText } from "./zoom-text.ts";
 const thaiScript = /[฀-๿]/;
 const outOfScope = /allerg|safe|save|vegetarian|jee/i;
 const sentences = packDishes().flatMap((dish) => Object.values(dish.sentences));
-const mounted: MountedRoutes[] = [];
+
+useRidePage();
 
 beforeAll(async () => {
-  const style = document.createElement("style");
-  style.textContent = `${designTokensCss}${globalCss}`;
-  document.head.append(style);
   await document.fonts.load(
     '400 54px "Noto Sans Thai Looped"',
     sentences.map(({ thai }) => thai).join(""),
   );
-});
-
-afterEach(async () => {
-  for (const routes of mounted.splice(0)) {
-    routes.unmount();
-  }
-  document.documentElement.style.removeProperty("zoom");
-  document.documentElement.classList.remove("dark");
-  await page.viewport(414, 896);
 });
 
 test("/food lists every loaded dish and each row opens /food/$slug", async () => {
@@ -140,23 +140,35 @@ test("two stored sentences that share no words are each shown whole, and without
 
 test("Play is the ball that rides the strokes of the order and comes home", async () => {
   const motion = new FakeRideMotion();
-  const { audio } = mountDish(longestDish(), motion);
+  const dish = longestDish();
+  const { audio } = mountDish(dish, motion);
   const play = page.getByRole("button", { name: "Play your order" });
-  await play.click();
-  await expect.poll(ridePhase, { interval: 4 }).toBe("waiting");
-
-  for (const position of [0.01, 0.05, 0.1]) {
-    audio.setClipTime({ position, length: 3 });
-    motion.advance(40);
-  }
-  await expect.poll(ridePhase, { interval: 4 }).toBe("leaving");
+  await startLeaving({ audio, motion, line: dish.sentences.male, tap: () => play.click() });
   await expect.element(play).toHaveAttribute("data-ball", "away");
 
   audio.finish();
-  await expect.poll(ridePhase, { interval: 4 }).toBe("returning");
+  await expectPhase("returning");
   motion.advance();
-  motion.advance(1000);
+  motion.advance(flight);
   await expect.element(play).toHaveAttribute("data-ball", "home");
+});
+
+test("with reduced motion the ball stands on each syllable of the order and is home at once", async () => {
+  const motion = new FakeRideMotion(true);
+  const dish = packDish("khao-soi");
+  const { audio } = mountDish(dish, motion);
+  const play = page.getByRole("button", { name: "Play your order" });
+  const playing = { audio, motion, line: dish.sentences.male };
+  await play.click();
+  await expectPhase("waiting");
+  sound(playing);
+  await expectStandingOnEachSyllable(playing);
+
+  await play.click();
+  await expectPhase("home");
+  motion.advance();
+  expectAtRest(motion);
+  expect(audio.stops).toBe(1);
 });
 
 test("Show the vendor fills the screen with the stored Thai, plays it, keeps the focus and returns to the dish", async () => {
@@ -192,7 +204,6 @@ test("Show the vendor fills the screen with the stored Thai, plays it, keeps the
 
 describe.each(["light", "dark"] as const)("in %s, the longest sentence at 360px", (theme) => {
   test.each([1, 2])("at zoom %s both screens hold, also when the clip fails", async (zoom) => {
-    await page.viewport(360, 740);
     document.documentElement.classList.toggle("dark", theme === "dark");
     await zoomText(zoom);
     const dish = longestDish();
@@ -284,6 +295,27 @@ test.each([
   },
 );
 
+test.each(["light", "dark"] as const)(
+  "in %s, the ball is the only ink button of the dish page, and Play of the vendor screen",
+  async (theme) => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    mountDish(longestDish());
+    await expect.element(page.getByRole("button", { name: "Play your order" })).toBeVisible();
+    const { primary, secondary, background } = designTokens[theme].color;
+    expect(inkButtons(page.getByRole("main").element(), primary)).toEqual(["Play your order"]);
+    const showTheVendor = getComputedStyle(
+      page.getByRole("button", { name: "Show the vendor" }).element(),
+    );
+    expect(showTheVendor.backgroundColor).toBe(rgb(secondary));
+    expect(showTheVendor.backgroundColor).not.toBe(rgb(background));
+
+    await openVendor();
+    expect(inkButtons(page.getByRole("dialog").element(), primary)).toEqual([
+      "Play it out loudPreview Audio",
+    ]);
+  },
+);
+
 interface MountedDish extends MountedRoutes {
   audio: FakeAudioPlayer;
 }
@@ -294,7 +326,7 @@ function mountFood(
   motion?: FakeRideMotion,
 ): MountedDish {
   const audio = new FakeAudioPlayer();
-  const routes = mountRoutes({
+  const routes = mountPaths({
     initialPath,
     routes: [
       { path: "/food", component: () => <FoodList dishes={dishes} /> },
@@ -310,16 +342,11 @@ function mountFood(
       },
     ],
   });
-  mounted.push(routes);
   return { ...routes, audio };
 }
 
 function mountDish(dish: Dish, motion?: FakeRideMotion): MountedDish {
   return mountFood([dish], `/food/${dish.slug}`, motion);
-}
-
-function mountScreen(component: () => React.ReactNode): void {
-  mounted.push(mountRoutes({ initialPath: "/", routes: [{ path: "/", component }] }));
 }
 
 async function openVendor(): Promise<void> {
@@ -335,6 +362,12 @@ function vendorThai(): HTMLElement {
   return thai;
 }
 
+function inkButtons(container: Element, ink: string): (string | null)[] {
+  return [...container.querySelectorAll("a, button")]
+    .filter((control) => getComputedStyle(control).backgroundColor === rgb(ink))
+    .map((control) => control.getAttribute("aria-label") ?? control.textContent);
+}
+
 function rowsOf(element: Element): number {
   const text = document.createRange();
   text.selectNodeContents(element);
@@ -343,10 +376,6 @@ function rowsOf(element: Element): number {
 
 function paintedSize(element: Element, zoom: number): number {
   return Number.parseFloat(getComputedStyle(element).fontSize) * zoom;
-}
-
-function ridePhase(): string | undefined {
-  return document.querySelector<HTMLElement>('[data-slot="tone-syllables"]')?.dataset["ride"];
 }
 
 function controlNames(container: Element): (string | null)[] {

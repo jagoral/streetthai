@@ -159,6 +159,7 @@ The dish page in the app lets a learner hear one order and show it. It has the P
 
 - **Your polite word** switches the whole order: `kráp` and `kâ` each have their own stored sentence and **Audio Clip**. Nothing is spliced.
 - **Show the vendor** opens the stored Thai full screen, letter for letter. The type is 54px, or smaller when the widest word needs it, and never below 48px. Rows break only between Sound Spelling words ([`thaiWords`](../../packages/content/lib/thai-words.ts)), so every browser breaks them the same way. On a phone narrower than 360px, a word still too wide for its row at 48px breaks between its syllables. Only the words scroll, and `More below` stands above Play while some Thai is hidden.
+- **One ink button per screen:** on the dish page it is Play, the ball. Show the vendor has the soft `secondary` fill. On the vendor screen it is `Play it out loud`, the only button there besides Close.
 - **One clip, two Play buttons:** a clip goes on when Show the vendor opens or closes. There, Play reads `Stop` while it sounds. When a clip fails, one line above the buttons says so on both screens, and the Thai stays.
 
 ---

@@ -1,6 +1,7 @@
 import type { DishSentence } from "@streetthai/content";
 import { useEffect, useRef, useState } from "react";
 import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
+import { CloseIcon } from "../../components/close-icon.tsx";
 import { ClipError } from "../../components/play-button.tsx";
 import {
   Sheet,
@@ -20,14 +21,18 @@ export interface ShowTheVendorProps {
 }
 
 /**
- * The Show the vendor button and the full screen it opens: the stored Thai sentence as large as the
- * phone allows, the dish name for the learner, and Play. Only the words scroll. Closing gives the
- * focus back to the button.
+ * The quiet Show the vendor button and the full screen it opens: the stored Thai sentence as large
+ * as the phone allows, the dish name for the learner, and Play. Only the words scroll. Closing gives
+ * the focus back to the button.
  */
 export function ShowTheVendor({ name, sentence, playback }: ShowTheVendorProps) {
   return (
     <Sheet>
-      <SheetTrigger className={cn(pillClassName, "min-w-0 flex-1")}>Show the vendor</SheetTrigger>
+      <SheetTrigger
+        className={cn(pillClassName, "min-w-0 flex-1 bg-secondary text-secondary-foreground")}
+      >
+        Show the vendor
+      </SheetTrigger>
       <SheetContent
         side="bottom"
         showCloseButton={false}
@@ -40,17 +45,7 @@ export function ShowTheVendor({ name, sentence, playback }: ShowTheVendorProps) 
               aria-label="Close"
               className="flex size-11 items-center justify-center rounded-full"
             >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                className="size-5.5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-              >
-                <path d="M6 6l12 12M18 6L6 18" />
-              </svg>
+              <CloseIcon className="size-5.5" />
             </SheetClose>
           </div>
           <VendorWords name={name} sentence={sentence} />
@@ -62,7 +57,11 @@ export function ShowTheVendor({ name, sentence, playback }: ShowTheVendorProps) 
           >
             <ClipError playback={playback} />
             {sentence.clip && (
-              <button type="button" onClick={playback.toggle} className={pillClassName}>
+              <button
+                type="button"
+                onClick={playback.toggle}
+                className={cn(pillClassName, "bg-primary text-primary-foreground")}
+              >
                 <span className="flex items-center gap-2.5">
                   <svg
                     aria-hidden="true"
@@ -155,6 +154,6 @@ function VendorWords({ name, sentence }: VendorWordsProps) {
 }
 
 const pillClassName =
-  "flex min-h-15 flex-wrap items-center justify-center gap-x-2.5 rounded-full bg-primary px-2 py-2 @min-[320px]:px-5 text-center text-ui-md font-medium text-primary-foreground transition-[scale] duration-120 ease-settle select-none active:scale-98 motion-reduce:active:scale-100";
+  "flex min-h-15 flex-wrap items-center justify-center gap-x-2.5 rounded-full px-2 py-2 @min-[320px]:px-5 text-center text-ui-md font-medium transition-[scale] duration-120 ease-settle select-none active:scale-98 motion-reduce:active:scale-100";
 
 const gutterClassName = "px-1.5 @min-[320px]:px-3 @min-[384px]:px-6";
