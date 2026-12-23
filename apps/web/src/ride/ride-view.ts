@@ -1,0 +1,107 @@
+import { tones, toneStrokePoint, type Tone } from "@streetthai/ui";
+import type { Point, Surroundings } from "./ball-route.ts";
+
+/** The elements a ride draws on. They are read on every frame, so any of them may move or resize. */
+export interface RideStage {
+  readonly phrase: () => HTMLElement | null;
+  readonly ball: () => HTMLElement | null;
+  /** The Play button. Without one the ball grows on the first stroke and shrinks away at the end. */
+  readonly home: () => HTMLElement | null;
+}
+
+/** A place for the ball: its centre and its width. */
+export interface Spot extends Point {
+  readonly width: number;
+}
+
+/** The stage as it stands on one frame, in px of the phrase before any zoom. */
+export interface RideView extends Surroundings {
+  readonly home: Spot | undefined;
+  /** The ball's place on a syllable's stroke. */
+  on(index: number, progress: number): Spot;
+  sameRow(index: number, other: number): boolean;
+  place(spot: Spot, stretchX: number, stretchY: number): void;
+  /** Draws each stroke's filled part. `undefined` leaves the stroke empty. */
+  fill(pathOf: (index: number) => string | undefined): void;
+  /** Scrolls the page when a syllable's row is off the screen or under the dock. */
+  showRow(index: number, glide: boolean): void;
+}
+
+/** Measures the stage. `undefined` while the phrase is not on the screen. */
+export function viewOf(stage: RideStage): RideView | undefined {
+  const phrase = stage.phrase();
+  const ball = stage.ball();
+  if (phrase === null || ball === null) return undefined;
+  const box = phrase.getBoundingClientRect();
+  const zoom = box.width / Number.parseFloat(getComputedStyle(phrase).width);
+  if (!(zoom > 0)) return undefined;
+  const syllables = [...phrase.querySelectorAll<HTMLElement>("[data-tone]")];
+  const ballWidth = Number.parseFloat(getComputedStyle(ball).width);
+  const play = stage.home();
+  const local = (x: number, y: number): Point => ({
+    x: (x - box.left) / zoom,
+    y: (y - box.top) / zoom,
+  });
+
+  return {
+    home: play === null ? undefined : centreOf(play, local, zoom),
+    margin: marginBesideWords,
+    below: box.height / zoom,
+    on(index, progress) {
+      const syllable = syllables[index];
+      const stroke = syllable?.querySelector(strokeSelector);
+      const tone = toneOf(syllable);
+      if (stroke === undefined || stroke === null || tone === undefined) {
+        return { x: 0, y: 0, width: 0 };
+      }
+      const { left, top, width, height } = stroke.getBoundingClientRect();
+      const { x, y } = toneStrokePoint(tone, progress);
+      return { ...local(left + x * width, top + y * height), width: ballWidth };
+    },
+    sameRow(index, other) {
+      const top = syllables[index]?.getBoundingClientRect().top;
+      const otherTop = syllables[other]?.getBoundingClientRect().top;
+      return top !== undefined && otherTop !== undefined && Math.abs(top - otherTop) < 1;
+    },
+    place({ x, y, width }, stretchX, stretchY) {
+      const scale = width / ballWidth;
+      const corner = `${x - ballWidth / 2}px, ${y - ballWidth / 2}px`;
+      ball.style.transform = `translate(${corner}) scale(${scale * stretchX}, ${scale * stretchY})`;
+    },
+    fill(pathOf) {
+      for (const [index, syllable] of syllables.entries()) {
+        const path = syllable.querySelector(fillSelector);
+        const drawn = pathOf(index);
+        if (drawn === undefined) path?.removeAttribute("d");
+        else path?.setAttribute("d", drawn);
+      }
+    },
+    showRow(index, glide) {
+      const row = syllables[index]?.getBoundingClientRect();
+      if (row === undefined) return;
+      const dock = play?.closest(dockSelector)?.getBoundingClientRect().top;
+      const bottom = Math.min(dock ?? window.innerHeight, window.innerHeight);
+      const under = Math.min(row.bottom - bottom, row.top);
+      const by = row.top < 0 ? row.top : Math.max(0, under);
+      if (by !== 0) window.scrollBy({ top: by, behavior: glide ? "smooth" : "auto" });
+    },
+  };
+}
+
+const marginBesideWords = -13;
+const strokeSelector = '[data-slot="tone-stroke"]';
+const fillSelector = '[data-slot="tone-fill"]';
+const dockSelector = '[data-slot="screen-footer"]';
+
+function centreOf(
+  element: HTMLElement,
+  local: (x: number, y: number) => Point,
+  zoom: number,
+): Spot {
+  const { left, top, width, height } = element.getBoundingClientRect();
+  return { ...local(left + width / 2, top + height / 2), width: width / zoom };
+}
+
+function toneOf(syllable: HTMLElement | undefined): Tone | undefined {
+  return tones.find((tone) => tone === syllable?.dataset["tone"]);
+}

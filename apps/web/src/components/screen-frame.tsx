@@ -38,6 +38,7 @@ export function ScreenFrame({
       {children}
       {footer !== undefined && (
         <div
+          data-slot="screen-footer"
           className={cn(
             "sticky bottom-0 shrink-0 pb-[max(8px,env(safe-area-inset-bottom,0px))]",
             footerClassName,

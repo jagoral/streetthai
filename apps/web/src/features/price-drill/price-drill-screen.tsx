@@ -2,6 +2,7 @@ import type { PriceItem, Voice } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
+import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { PlayButton } from "../../components/play-button.tsx";
 import { PreviewAudioBadge } from "../../components/preview-audio-badge.tsx";
@@ -136,6 +137,7 @@ function DrillQuestion({
   const feedback = useRef<HTMLDivElement>(null);
   const answered = pick !== undefined;
   const right = pick === question.amount;
+  const playback = useClipPlayback({ audio, url: question.clipUrl, autoPlay: true });
 
   useEffect(() => {
     if (answered) feedback.current?.focus();
@@ -182,7 +184,7 @@ function DrillQuestion({
         >
           Which price did you hear?
         </p>
-        <PlayButton url={question.clipUrl} audio={audio} label="Replay" autoPlay />
+        <PlayButton playback={playback} label="Replay" compact={answered} />
         <div className={cn("flex flex-col", answered ? "items-start gap-1" : "items-center gap-2")}>
           <p className="text-ui-xs text-muted-foreground">{voiceLabels[vendorVoice]}</p>
           {question.line.clip?.source === "preview" && <PreviewAudioBadge />}

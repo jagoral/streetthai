@@ -2,6 +2,7 @@ import type { Syllable } from "@streetthai/content";
 import {
   phraseSizes,
   toneStrokePath,
+  toneStrokePoint,
   toneStrokeTop,
   type PhraseSize,
   type PhraseSizeName,
@@ -9,21 +10,26 @@ import {
 } from "@streetthai/ui";
 import { useLayoutEffect, useRef, useState } from "react";
 import { cn } from "../lib/utils.ts";
+import type { BallRide } from "../ride/use-ball-ride.ts";
 
 export interface ToneSyllablesProps {
   syllables: readonly Syllable[];
   /** The largest size the phrase may take. It steps down until every word fits a row. */
   size?: PhraseSizeName;
+  /** The ball that rides these strokes. Leave it out for a phrase that has no clip. */
+  ride?: BallRide | undefined;
 }
 
 /**
  * A phrase as ch.06 tone syllables: each Sound Spelling syllable in its tone colour (mid is ink)
  * stands above its tone stroke, as high as the voice. Syllables that join the next one form one
  * hyphenated word. Rows break between words; a word breaks after a hyphen only when it is wider than
- * a row at every size.
+ * a row at every size. With a `ride`, a ring waits on the first stroke until the clip sounds, then the
+ * ball rides: strokes ahead dim and fill as it passes, and the words never move.
  */
-export function ToneSyllables({ syllables, size: largest = "phrase" }: ToneSyllablesProps) {
-  const container = useRef<HTMLDivElement>(null);
+export function ToneSyllables({ syllables, size: largest = "phrase", ride }: ToneSyllablesProps) {
+  const ownContainer = useRef<HTMLDivElement>(null);
+  const container = ride?.phrase ?? ownContainer;
   const phrase = words(syllables);
   const [measured, setMeasured] = useState<PhraseSizeName | undefined>(undefined);
   const sizeName = measured ?? fittingSize(estimatedWidths(phrase), typicalRowWidth, largest);
@@ -46,14 +52,15 @@ export function ToneSyllables({ syllables, size: largest = "phrase" }: ToneSylla
     observer.observe(element);
     for (const text of element.querySelectorAll(syllableText)) observer.observe(text);
     return () => observer.disconnect();
-  }, [largest, syllables]);
+  }, [container, largest, syllables]);
 
   return (
     <div
       ref={container}
       data-slot="tone-syllables"
       data-size={sizeName}
-      className="flex min-w-0 flex-wrap items-start font-sound font-semibold transition-none **:transition-none"
+      data-ride={ride?.phase}
+      className="relative flex min-w-0 flex-wrap items-start font-sound font-semibold transition-none **:transition-none"
       style={{
         columnGap: `${wordGap}em`,
         fontSize: size.word,
@@ -68,10 +75,30 @@ export function ToneSyllables({ syllables, size: largest = "phrase" }: ToneSylla
               syllable={syllable}
               joinsPrevious={syllableIndex > 0}
               size={size}
+              ride={ride}
+              isFirst={wordIndex === 0 && syllableIndex === 0}
             />
           ))}
         </span>
       ))}
+      {ride !== undefined && (
+        <span
+          ref={ride.ball}
+          aria-hidden="true"
+          data-slot="ball"
+          className={cn(
+            "pointer-events-none absolute top-0 left-0 rounded-full bg-foreground",
+            !ride.ballIsOut && "hidden",
+            ride.phase !== "riding" && "z-10",
+          )}
+          style={{
+            width: size.ball,
+            height: size.ball,
+            boxShadow:
+              ride.phase === "riding" ? `0 0 0 ${size.ballEdge}px var(--background)` : undefined,
+          }}
+        />
+      )}
     </div>
   );
 }
@@ -97,13 +124,16 @@ interface ToneSyllableProps {
   syllable: Syllable;
   joinsPrevious: boolean;
   size: PhraseSize;
+  ride: BallRide | undefined;
+  isFirst: boolean;
 }
 
-function ToneSyllable({ syllable, joinsPrevious, size }: ToneSyllableProps) {
+function ToneSyllable({ syllable, joinsPrevious, size, ride, isFirst }: ToneSyllableProps) {
   const { tone, soundSpelling, joinsNext } = syllable;
   const startInset = strokeInset(joinsPrevious ? joinGap : wordGap, size);
   const endInset = strokeInset(joinsNext ? joinGap : wordGap, size);
   const hyphenWidth = joinsNext ? joinGap * size.word : 0;
+  const filling = ride?.phase === "leaving" || ride?.phase === "riding";
 
   return (
     <span
@@ -144,10 +174,60 @@ function ToneSyllable({ syllable, joinsPrevious, size }: ToneSyllableProps) {
         strokeWidth={size.stroke}
         strokeLinecap="round"
       >
-        <path d={toneStrokePath(tone)} vectorEffect="non-scaling-stroke" />
+        <path
+          d={toneStrokePath(tone)}
+          vectorEffect="non-scaling-stroke"
+          className={cn(filling && "opacity-75 dark:opacity-56")}
+        />
+        {ride !== undefined && (
+          <path
+            data-slot="tone-fill"
+            vectorEffect="non-scaling-stroke"
+            className={cn(!filling && "hidden")}
+          />
+        )}
       </svg>
+      {ride !== undefined && isFirst && (
+        <WaitingRing
+          ride={ride}
+          size={size}
+          left={startInset}
+          top={size.strokesTop + toneStrokePoint(tone, 0).y * size.high}
+        />
+      )}
       <span className="sr-only">{` ${tone} tone`}</span>
     </span>
+  );
+}
+
+interface WaitingRingProps {
+  ride: BallRide;
+  size: PhraseSize;
+  left: number;
+  top: number;
+}
+
+function WaitingRing({ ride, size, left, top }: WaitingRingProps) {
+  const place = { left, top, width: size.ring, height: size.ring };
+  return (
+    <>
+      {ride.phase === "waiting" && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -translate-1/2 rounded-full border-2 border-muted-foreground opacity-0 motion-safe:animate-ring-pulse"
+          style={place}
+        />
+      )}
+      <span
+        aria-hidden="true"
+        data-slot="ring"
+        className={cn(
+          "pointer-events-none absolute -translate-1/2 rounded-full border-foreground bg-background",
+          ride.ballIsOut && "hidden",
+        )}
+        style={{ ...place, borderWidth: size.ringLine }}
+      />
+    </>
   );
 }
 
@@ -191,7 +271,7 @@ function rowCount(wordWidths: readonly number[], rowWidth: number): number {
 }
 
 function measuredWidths(container: HTMLElement): readonly (readonly number[])[] {
-  return [...container.children].map((word) =>
+  return [...container.querySelectorAll('[data-slot="tone-word"]')].map((word) =>
     [...word.querySelectorAll(syllableText)].map((text) => {
       const { width, fontSize } = getComputedStyle(text);
       return Number.parseFloat(width) / Number.parseFloat(fontSize);

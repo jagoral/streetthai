@@ -123,6 +123,17 @@
   --animate-tab-steam: tab-steam 680ms cubic-bezier(0.645, 0.045, 0.355, 1);
   --animate-tab-gear: tab-gear 760ms cubic-bezier(0.645, 0.045, 0.355, 1);
   --animate-rail-bloom: rail-bloom 480ms var(--ease-settle);
+  --animate-ring-pulse: ring-pulse 1s var(--ease-settle) infinite;
+
+  @keyframes ring-pulse {
+    15% {
+      opacity: 0.6;
+    }
+    to {
+      opacity: 0;
+      scale: 1.7;
+    }
+  }
 
   @keyframes rail-bloom {
     from {

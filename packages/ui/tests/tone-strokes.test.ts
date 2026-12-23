@@ -95,3 +95,22 @@ function end(tone: Tone): number {
 function paperLargeY(y: number): number {
   return paperLarge.strokesTop + y * paperLarge.high;
 }
+
+test.each(tones)("a %s stroke cut short follows the same line up to the ball", (tone) => {
+  for (const progress of [0.25, 0.6, 1]) {
+    const [startY, controlX, controlY, endX, endY] = pathNumbers(toneStrokePath(tone, progress));
+    const ball = toneStrokePoint(tone, progress);
+    const halfway = toneStrokePoint(tone, progress / 2);
+
+    expect([endX, endY]).toEqual([ball.x, ball.y]);
+    expect(controlX / 2 + endX / 4).toBeCloseTo(halfway.x, 10);
+    expect(startY / 4 + controlY / 2 + endY / 4).toBeCloseTo(halfway.y, 10);
+  }
+});
+
+function pathNumbers(path: string): [number, number, number, number, number] {
+  const match = /^M0 (\S+)Q(\S+) (\S+) (\S+) (\S+)$/.exec(path);
+  if (match === null) throw new Error(`${path} is not one curve`);
+  const [, startY, controlX, controlY, endX, endY] = match;
+  return [Number(startY), Number(controlX), Number(controlY), Number(endX), Number(endY)];
+}

@@ -17,7 +17,9 @@ export interface ToneStrokePoint {
  * The sizes a phrase is drawn at, largest first, in px. `word` and `wordLineHeight` set the Sound
  * Spelling, `high` is the height between the highest and the lowest tone, and `stroke` is the stroke
  * width. A row is `rowHeight` tall and `y` 0 of its strokes lies `strokesTop` below the row's top. A
- * word's line box starts `wordToStroke` above the highest point of its stroke.
+ * word's line box starts `wordToStroke` above the highest point of its stroke. The waiting ring is
+ * `ring` wide with a line of `ringLine`; the riding ball is `ball` wide with an edge of `ballEdge` in
+ * the page colour around it.
  */
 export const phraseSizes = {
   phrase: {
@@ -28,6 +30,10 @@ export const phraseSizes = {
     rowHeight: 179.5,
     strokesTop: 73.8,
     wordToStroke: 81.8,
+    ring: 34,
+    ringLine: 6,
+    ball: 34,
+    ballEdge: 4,
   },
   long: {
     word: 30,
@@ -37,6 +43,10 @@ export const phraseSizes = {
     rowHeight: 108,
     strokesTop: 50.3,
     wordToStroke: 52.7,
+    ring: 19.4,
+    ringLine: 3.4,
+    ball: 21,
+    ballEdge: 2.5,
   },
   list: {
     word: 23,
@@ -46,13 +56,21 @@ export const phraseSizes = {
     rowHeight: 75,
     strokesTop: 41,
     wordToStroke: 41.1,
+    ring: 15.7,
+    ringLine: 2.7,
+    ball: 18,
+    ballEdge: 1,
   },
 } as const;
 
-/** The SVG path of a tone's stroke, in `ToneStrokePoint` units. */
-export function toneStrokePath(tone: Tone): string {
-  const { start, control, end } = strokes[tone];
-  return `M0 ${start}Q0.5 ${control} 1 ${end}`;
+/**
+ * The SVG path of a tone's stroke, in `ToneStrokePoint` units. With `progress` it stops at
+ * `toneStrokePoint(tone, progress)`.
+ */
+export function toneStrokePath(tone: Tone, progress = 1): string {
+  const { start, control } = strokes[tone];
+  const { x, y } = toneStrokePoint(tone, progress);
+  return `M0 ${start}Q${x / 2} ${start + (control - start) * progress} ${x} ${y}`;
 }
 
 /**

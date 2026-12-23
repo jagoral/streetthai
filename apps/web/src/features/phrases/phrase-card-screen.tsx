@@ -2,6 +2,7 @@ import type { PhraseCard, PhraseLine, Voice } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
+import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { PlayButton } from "../../components/play-button.tsx";
 import { PreviewAudioBadge } from "../../components/preview-audio-badge.tsx";
@@ -17,27 +18,34 @@ import {
   SheetTrigger,
 } from "../../components/ui/sheet.tsx";
 import { VoiceChoice } from "../../components/voice-choice.tsx";
+import type { RideMotion } from "../../ride/ride-motion.ts";
+import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { DEFAULT_LEARNER_VOICE } from "../learner/use-learner-voice.ts";
 
 export interface PhraseCardScreenProps {
   card: PhraseCard;
   audio: AudioPlayer;
   initialVoice?: Voice;
+  motion?: RideMotion | undefined;
 }
 
 /**
  * The core ch.07 §1C Phrase Card, a pushed screen at least one screen tall: the meaning, the
  * learner's line as tone syllables, and the Tip, with no Thai script (ADR-0006). The player dock
- * plays the line in the chosen voice; the More sheet holds Show to Local.
+ * plays the line in the chosen voice, and its Play button is the ball that rides the strokes with the
+ * voice; the More sheet holds Show to Local.
  */
 export function PhraseCardScreen({
   card,
   audio,
   initialVoice = DEFAULT_LEARNER_VOICE,
+  motion,
 }: PhraseCardScreenProps) {
   const [overrideVoice, setOverrideVoice] = useState<Voice | undefined>(undefined);
   const voice = overrideVoice ?? initialVoice;
   const line = card.lines[voice];
+  const playback = useClipPlayback({ audio, url: line.clip?.url });
+  const ride = useBallRide({ playback, syllables: line.syllables, motion });
 
   return (
     <ScreenFrame
@@ -62,7 +70,7 @@ export function PhraseCardScreen({
         >
           <p className="text-ui-xs font-medium text-muted-foreground">Your line</p>
           {line.clip !== undefined && (
-            <PlayButton url={line.clip.url} audio={audio} label="Play your line" />
+            <PlayButton playback={playback} label="Play your line" ride={ride} />
           )}
           <div className="flex max-w-full flex-wrap items-center justify-center gap-2">
             <VoiceChoice voice={voice} onVoiceChange={setOverrideVoice} />
@@ -73,7 +81,10 @@ export function PhraseCardScreen({
     >
       <div className="flex flex-1 flex-col justify-center px-6 py-6">
         <h1 className="pb-6 text-ui-lg font-medium">{card.meaning}</h1>
-        <ToneSyllables syllables={line.syllables} />
+        <ToneSyllables
+          syllables={line.syllables}
+          ride={line.clip === undefined ? undefined : ride}
+        />
         <p className="pt-6 text-ui-sm">
           <span className="font-medium">Tip:</span> {card.tip}
         </p>
