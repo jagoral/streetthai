@@ -1,4 +1,5 @@
 export type { Align, Alignment, PipelineAdapters } from "./lib/adapters.ts";
+export { createClipTimer, type ClipTimerOptions } from "./lib/clip-timer.ts";
 export { createDraftAligner } from "./lib/draft-aligner.ts";
 export { batched, type WriteBatch, type WriteRequest } from "./lib/batch.ts";
 export type { DishBrief, PackBriefs, PhraseBrief, PriceBrief } from "./lib/briefs.ts";

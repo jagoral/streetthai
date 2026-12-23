@@ -1,4 +1,4 @@
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseStudioPack, type StudioPack, type Syllable } from "@streetthai/content";
@@ -7,6 +7,7 @@ import {
   clipReader,
   ClipDownloadError,
   ClipTimingError,
+  createClipTimer,
   createDraftAligner,
   SyllableSplitError,
   thaiSyllables,
@@ -112,6 +113,31 @@ test("a clip and text are aligned once, however often the command runs", async (
   await align("คะ", mp3);
   await align("นะ", new Uint8Array([2]));
   expect(asked).toEqual(["นะ", "คะ", "นะ"]);
+});
+
+test("commands that time clips share one folder of paid alignments", async () => {
+  const folder = await mkdtemp(join(tmpdir(), "draft-"));
+  folders.push(folder);
+  await mkdir(join(folder, "clips"));
+  const pack = parseStudioPack(generatedPack());
+  const clips = JSON.stringify(pack).match(/clips\/[^"]+/g) ?? [];
+  await Promise.all(clips.map((clip) => writeFile(join(folder, clip), twoSecondClip)));
+  const paid: string[] = [];
+  const fetch = Object.assign(
+    async (input: string | URL | Request, init?: RequestInit) => {
+      const text = String((await new Request(input, init).formData()).get("text"));
+      paid.push(text);
+      return Response.json({ characters: evenly(text) });
+    },
+    { preconnect: () => {} },
+  );
+
+  const generated = await createClipTimer({ apiKey: "key", fetch, folder })(pack);
+  expect(generated.phrases[0]?.lines.male.clip?.timing).toBeDefined();
+  const bought = paid.length;
+  expect(bought).toBeGreaterThan(0);
+  expect(await createClipTimer({ apiKey: "key", fetch, folder })(pack)).toEqual(generated);
+  expect(paid).toHaveLength(bought);
 });
 
 test("a published clip is downloaded, and a refused download names its address", async () => {
