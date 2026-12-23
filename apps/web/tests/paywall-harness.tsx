@@ -15,6 +15,7 @@ import {
   clearTestDatabases,
   openTestConnection,
 } from "./billing-harness.ts";
+import { contentShown } from "./content-shown.ts";
 
 export const buyWords = "Get the Pass - $19.99";
 export const consent = page.getByRole("checkbox", { name: EU_ART_16M_CONSENT_LABEL });
@@ -105,6 +106,7 @@ export async function mountPaywall({
     const { db } = await connection.open();
     await db.close();
   });
+  await contentShown(container);
   await expect.poll(() => document.querySelector("main h1")).not.toBeNull();
   return { server, paddle, clock, calls, leave };
 }

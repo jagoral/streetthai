@@ -23,6 +23,7 @@ import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { PhraseCardPage } from "./phrase-card-page.tsx";
 import { worstCaseCard } from "./phrase-content.ts";
+import { pageChanged } from "./page-changed.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
 import { rgb } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
@@ -178,6 +179,7 @@ async function mountPhrase(syllables: readonly Syllable[]): Promise<void> {
 
 async function mountScreen(screen: React.ReactNode): Promise<void> {
   mounted.push(mountRoutes({ initialPath: "/", routes: [{ path: "/", component: () => screen }] }));
+  await pageChanged();
   await expect
     .poll(() => document.querySelector('[data-slot="tone-syllables"]'), { interval: 4 })
     .not.toBeNull();

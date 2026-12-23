@@ -1,7 +1,13 @@
 export const wordsBeforeHighParticle: readonly string[] = ["นะ", "สิ", "ล่ะ"];
 
-/** Words that make any line a question, whatever the brief or the model says. */
+/**
+ * Words that make a line a question even when the brief or the model calls it a statement, unless
+ * `embeddingWord` comes before them.
+ */
 export const questionWords: readonly string[] = ["ไหม", "เหรอ"];
+
+/** Turns the question after it into part of a statement, as in "I don't know whether it is spicy". */
+export const embeddingWord = "ว่า";
 
 /** Endings that decide the particle, so they are never glued to the word before them. */
 export const wordsThatStandAlone: readonly string[] = [

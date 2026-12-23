@@ -5,6 +5,7 @@ const writingRules = `THAI
 
 POLITE PARTICLES
 - Never write ครับ, ค่ะ or คะ. Write * as the last thing in the line where a polite speaker would say one; it becomes ครับ for a man, and ค่ะ or คะ for a woman.
+- A statement that only reports a question, such as ไม่รู้ว่าเผ็ดไหม, is a statement, so its * becomes ค่ะ. Always write its ว่า as a word of its own: รู้=rúu:h ว่า=wâa:f
 
 HOW TO WRITE A LINE
 - Write each line as its words in order, separated by spaces. Write each word as thai=sound:tone, with one sound:tone per spoken syllable, joined by hyphens. The tone is one letter: m mid, l low, f falling, h high, r rising.
@@ -38,7 +39,7 @@ LEARNER LINE
 - Use พี่ to address someone when unsure of age.
 
 REPLIES
-- The two replies differ in meaning, and each one answers the learner's line. question is true when the reply asks something.
+- The two replies differ in meaning, and each one answers the learner's line. question is true when the reply asks something, and false when it only reports a question, as in ไม่รู้ว่าเผ็ดไหม.
 - End a reply with * unless a real vendor would leave the particle out.
 
 ENGLISH
@@ -53,7 +54,7 @@ THE LINE
 - Say the amount exactly once, as given, with at most a few natural words around it such as ทั้งหมด. Use no other number words.
 - Keep the number words apart from บาท and every other word when you split the line into words.
 - Full reading: every part of the number is spoken, with บาท after it. A leading "one" in hundreds and thousands is spoken as หนึ่ง, and may be left out only from 110 to 199.
-- Short reading: the clipped street form. 100 is ร้อยนึง. For other amounts drop the last unit word, so 1,300 is พันสาม and 130 is ร้อยสาม. Leave out บาท.
+- Short reading: the clipped street form. 100 is ร้อยนึง. 1,000 is พันนึง. For 120 to 190 and 1,200 to 1,900 drop the leading "one" and the last unit word, so 130 is ร้อยสาม and 1,300 is พันสาม. No other amount has a short form: say it in full, so 250 is สองร้อยห้าสิบ. Leave out บาท.
 - Never write _ in the line.
 - End with *. The line is a statement.
 
