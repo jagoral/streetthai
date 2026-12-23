@@ -12,7 +12,7 @@ Schibsted Grotesk sets interface text and English meanings: an upright grotesk w
 
 ## Active states fill instead of drawing outlines
 
-A selected or active control changes its fill. The Slower and recording buttons turn ink, and in the exchange the chosen line grows to the larger size. No state draws a 2px ink outline: the owner found those aggressive. Tone syllables have no box at all, also while they play: the ball rides their strokes instead. The active tab gets the `tab-pill` capsule. Where a screen has Play, one ink button stays the heaviest object on it, and it is that ball: while it rides, an empty ring keeps its place.
+A selected or active control changes its fill. The Slower and recording buttons turn ink, and in the exchange the chosen line grows to the larger size. No state draws a 2px ink outline, because the owner found those aggressive, except the Paywall's consent box after a tap without the tick: the approved screen rings it, so the **Learner** sees what is missing. Tone syllables have no box at all, also while they play: the ball rides their strokes instead. The active tab gets the `tab-pill` capsule. Where a screen has Play, one ink button stays the heaviest object on it, and it is that ball: while it rides, an empty ring keeps its place.
 
 ## The default Phrase Card and the dish page show no Thai script
 

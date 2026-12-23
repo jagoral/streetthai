@@ -7,8 +7,8 @@ test.use({ serviceWorkers: "block" });
 test("a learner goes from Home to Phrases, hears a row, opens its card and Play starts the clip again", async ({
   page,
 }) => {
-  const [card] = thinSlice.phrases;
-  if (card === undefined) throw new Error("the committed pack has no phrases");
+  const card = thinSlice.phrases.find(({ access }) => access === "free");
+  if (card === undefined) throw new Error("the committed pack has no free phrase");
   const clipUrl = card.lines.male.clip.url;
   const clip = await readFile(new URL("../src/content/fixtures/fixture-clip.mp3", import.meta.url));
   await page.route(clipUrl, (route) =>

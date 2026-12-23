@@ -10,6 +10,34 @@ import type { LearnerSession, SessionStore } from "./session-store.ts";
  */
 export type EntitlementView = Omit<OfflineEntitlementEvaluation, "highWaterAt">;
 
+/** Whether two reads of the Entitlement cache show the same access. */
+export function sameEvaluation(a: EntitlementView, b: EntitlementView): boolean {
+  return (
+    a.status === b.status &&
+    a.hasPaidAccess === b.hasPaidAccess &&
+    a.inOfflineAllowance === b.inOfflineAllowance &&
+    a.expiresAt?.getTime() === b.expiresAt?.getTime() &&
+    a.passEndedAt?.getTime() === b.passEndedAt?.getTime() &&
+    a.offlineAllowanceEndsAt?.getTime() === b.offlineAllowanceEndsAt?.getTime()
+  );
+}
+
+/** The dates of the paid access that a screen shows. */
+export interface AccessDates {
+  /** When the active paid access ends, or `null` when none is active. */
+  readonly activeUntil: Date | null;
+  /** When the last Thailand Pass ended, also while the Offline Allowance still keeps it open. */
+  readonly endedAt: Date | null;
+}
+
+export function accessDates(access: EntitlementView): AccessDates {
+  const { status, inOfflineAllowance, expiresAt, passEndedAt } = access;
+  return {
+    activeUntil: inOfflineAllowance ? null : expiresAt,
+    endedAt: inOfflineAllowance && status === "thailand_pass" ? expiresAt : passEndedAt,
+  };
+}
+
 /**
  * Formats an instant in UTC as a concise day + short month label matching Paper (for example `"6 Feb"`).
  */
@@ -75,14 +103,3 @@ const calendarDateFormatter = new Intl.DateTimeFormat("en-GB", {
   month: "short",
   timeZone: "UTC",
 });
-
-function sameEvaluation(a: EntitlementView, b: EntitlementView): boolean {
-  return (
-    a.status === b.status &&
-    a.hasPaidAccess === b.hasPaidAccess &&
-    a.inOfflineAllowance === b.inOfflineAllowance &&
-    a.expiresAt?.getTime() === b.expiresAt?.getTime() &&
-    a.passEndedAt?.getTime() === b.passEndedAt?.getTime() &&
-    a.offlineAllowanceEndsAt?.getTime() === b.offlineAllowanceEndsAt?.getTime()
-  );
-}

@@ -1,8 +1,11 @@
 import type { StreetThaiDb } from "@streetthai/db";
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import type { BillingApiClient } from "../../billing/api-client.ts";
 import type { Clock } from "../../billing/clock.ts";
-import { refreshEntitlementFromServer } from "../../billing/entitlement-sync.ts";
+import {
+  refreshEntitlementFromServer,
+  type EntitlementRefreshResult,
+} from "../../billing/entitlement-sync.ts";
 import { toBillingErrorCopy } from "../../billing/error-copy.ts";
 import type { LearnerSession } from "../../billing/session-store.ts";
 import { CloseIcon } from "../../components/close-icon.tsx";
@@ -21,15 +24,15 @@ export interface SignInSheetProps {
   readonly onOpenChange: (open: boolean) => void;
   readonly reason: SignInReason;
   readonly billingApi: BillingApiClient;
-  readonly db?: StreetThaiDb;
-  readonly clock?: Clock;
-  readonly onSignedIn: (session: LearnerSession) => void;
+  readonly db: StreetThaiDb;
+  readonly clock: Clock;
+  readonly onSignedIn: (session: LearnerSession, access: EntitlementRefreshResult) => void;
 }
 
 /**
  * Minimal email-code Sign-In bottom sheet wired to Better Auth `/api/v1/auth/*` routes.
  * Collects an email address, sends a 6-digit code, verifies the code, reconciles server
- * Entitlement into RxDB when available, and hands the verified `LearnerSession` to `onSignedIn`.
+ * Entitlement into RxDB, and hands the verified `LearnerSession` and that answer to `onSignedIn`.
  */
 export function SignInSheet({
   open,
@@ -50,6 +53,14 @@ export function SignInSheet({
   const emailInputId = useId();
   const codeInputId = useId();
   const errorId = useId();
+
+  const hasLeft = useRef(false);
+  useEffect(() => {
+    hasLeft.current = false;
+    return () => {
+      hasLeft.current = true;
+    };
+  }, []);
 
   const copy = signInCopy[reason];
 
@@ -112,10 +123,9 @@ export function SignInSheet({
     setStatusMessage(null);
     try {
       const verified = await billingApi.verifyEmailOtp(email, normalized);
-      if (db !== undefined && clock !== undefined) {
-        await refreshEntitlementFromServer(billingApi, db, clock);
-      }
-      onSignedIn(verified);
+      const access = await refreshEntitlementFromServer(billingApi, db, clock);
+      if (hasLeft.current) return;
+      onSignedIn(verified, access);
       handleOpenChange(false);
     } catch (caught) {
       setErrorMessage(toBillingErrorCopy(caught, "verify-code"));

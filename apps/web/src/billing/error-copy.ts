@@ -14,11 +14,6 @@ export const billingErrorContexts = [
 export type BillingErrorContext = (typeof billingErrorContexts)[number];
 
 /**
- * Static learner-facing copy shown when Paddle reports a checkout or payment error event.
- */
-export const PADDLE_CHECKOUT_ERROR_COPY = "Payment could not be completed. Please try again.";
-
-/**
  * Maps `BillingApiError` codes and checkout load errors to static learner-facing copy
  * without echoing raw server or SDK `error.message` strings.
  */

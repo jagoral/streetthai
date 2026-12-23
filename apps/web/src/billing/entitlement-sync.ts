@@ -6,7 +6,7 @@ import type {
   PaidEntitlementStatus,
 } from "@streetthai/entitlements/client";
 import { z } from "zod";
-import type { BillingApiClient } from "./api-client.ts";
+import { BillingApiError, toError, type BillingApiClient } from "./api-client.ts";
 import type { Clock } from "./clock.ts";
 
 /** Default client polling window (~15s) after `checkout.completed` (ADR-0012). */
@@ -29,13 +29,10 @@ export interface RefreshEntitlementOptions {
   readonly onSchemaError?: EntitlementSchemaErrorHandler;
 }
 
-/** Dependencies for polling `GET /api/v1/learner/entitlement` until webhook activation lands. */
+/** What `pollEntitlementActivation` needs to wait for a payment to reach the server. */
 export interface PollEntitlementActivationOptions {
-  readonly fetchEntitlement: () => Promise<EntitlementSnapshot>;
-  readonly reconcile: (
-    snapshot: EntitlementSnapshotInput,
-    deviceNow: Date,
-  ) => Promise<OfflineEntitlementCache>;
+  readonly billingApi: BillingApiClient;
+  readonly db: StreetThaiDb;
   readonly clock: Clock;
   readonly target: EntitlementActivationTarget;
   readonly timeoutMs?: number;
@@ -61,15 +58,15 @@ export type EntitlementRefreshResult =
       readonly snapshot: EntitlementSnapshot;
       readonly cache: OfflineEntitlementCache;
     }
-  | { readonly refreshed: false };
+  | { readonly refreshed: false; readonly error: Error };
 
 /**
  * Polls `GET /api/v1/learner/entitlement` for up to ~15s after `checkout.completed`, reconciling
  * into RxDB as soon as server truth confirms the new or extended Entitlement.
  */
 export async function pollEntitlementActivation({
-  fetchEntitlement,
-  reconcile,
+  billingApi,
+  db,
   clock,
   target,
   timeoutMs = DEFAULT_ACTIVATION_TIMEOUT_MS,
@@ -80,24 +77,11 @@ export async function pollEntitlementActivation({
   const startedAtMs = clock.now().getTime();
 
   for (;;) {
-    if (signal?.aborted) {
-      return { kind: "aborted" };
-    }
-    try {
-      const snapshot = await fetchEntitlement();
-      const input = toSnapshotInput(snapshot);
-      if (isActivated(snapshot, target)) {
-        const cache = await reconcile(input, clock.now());
-        return { kind: "activated", snapshot, cache };
-      }
-      await reconcile(input, clock.now());
-    } catch (error) {
-      if (signal?.aborted) {
-        return { kind: "aborted" };
-      }
-      if (error instanceof z.ZodError) {
-        onSchemaError(error);
-      }
+    if (signal?.aborted) return { kind: "aborted" };
+    const answer = await refreshEntitlementFromServer(billingApi, db, clock, { onSchemaError });
+    if (signal?.aborted) return { kind: "aborted" };
+    if (answer.refreshed && isActivated(answer.snapshot, target)) {
+      return { kind: "activated", snapshot: answer.snapshot, cache: answer.cache };
     }
 
     const elapsedMs = clock.now().getTime() - startedAtMs;
@@ -110,8 +94,10 @@ export async function pollEntitlementActivation({
 }
 
 /**
- * Refreshes the signed-in Learner's Entitlement from the server and immediately reconciles RxDB
- * to server truth. Returns `{ refreshed: false }` when signed out or offline.
+ * Asks the server for the signed-in Learner's Entitlement and stores the answer on the phone. Returns
+ * `refreshed: false` with the reason when signed out or offline. An answer that arrives after the
+ * Learner signed out or changed accounts is dropped, and one that a newer answer has overtaken is
+ * asked for again, so a slow request never undoes a purchase or a sign-out.
  */
 export async function refreshEntitlementFromServer(
   billingApi: BillingApiClient,
@@ -119,19 +105,25 @@ export async function refreshEntitlementFromServer(
   clock: Clock,
   options: RefreshEntitlementOptions = {},
 ): Promise<EntitlementRefreshResult> {
-  if (billingApi.session.read() === null) {
-    return { refreshed: false };
-  }
+  const token = billingApi.session.read()?.token;
+  if (token === undefined) return signedOut();
   const onSchemaError = options.onSchemaError ?? defaultReportSchemaError;
+  const order = (lastAsked.get(db) ?? 0) + 1;
+  lastAsked.set(db, order);
   try {
     const snapshot = await billingApi.getLearnerEntitlement();
+    if (billingApi.session.read()?.token !== token) return signedOut();
+    if (order < (lastStored.get(db) ?? 0)) {
+      return await refreshEntitlementFromServer(billingApi, db, clock, options);
+    }
+    lastStored.set(db, order);
     const cache = await db.reconcileEntitlement(toSnapshotInput(snapshot), clock.now());
     return { refreshed: true, snapshot, cache };
   } catch (error) {
     if (error instanceof z.ZodError) {
       onSchemaError(error);
     }
-    return { refreshed: false };
+    return { refreshed: false, error: toError(error) };
   }
 }
 
@@ -143,6 +135,13 @@ export function toSnapshotInput(snapshot: EntitlementSnapshot): EntitlementSnaps
     passEndedAt: snapshot.passEndedAt === null ? null : new Date(snapshot.passEndedAt),
     checkedAt: new Date(snapshot.checkedAt),
   };
+}
+
+const lastAsked = new WeakMap<StreetThaiDb, number>();
+const lastStored = new WeakMap<StreetThaiDb, number>();
+
+function signedOut(): EntitlementRefreshResult {
+  return { refreshed: false, error: new BillingApiError("unauthorized", 401, "Signed out.") };
 }
 
 function defaultReportSchemaError(error: z.ZodError): void {

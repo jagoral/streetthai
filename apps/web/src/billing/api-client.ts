@@ -22,6 +22,13 @@ export class BillingApiError extends Error {
   }
 }
 
+/** Whatever a call threw, as an `Error` that `toBillingErrorCopy` can map. */
+export function toError(caught: unknown): Error {
+  return caught instanceof Error
+    ? caught
+    : new BillingApiError("internal", 500, "Threw a value that is not an Error.");
+}
+
 /**
  * Client-side seam for email-code sign-in, runtime Paddle checkout config, and Entitlement reads.
  */
@@ -139,7 +146,7 @@ export function createHttpBillingApiClient({
       if (response.status === 401) {
         session.write(null);
       }
-      await assertOk(response, "Could not refresh your plan status.");
+      await assertOk(response, "Could not refresh your access.");
       return entitlementSnapshotSchema.parse(await response.json());
     },
   };

@@ -4,6 +4,7 @@ import { createRouter } from "@tanstack/react-router";
 import { createClientOnlyFn } from "@tanstack/react-start";
 import { createHtmlAudioPlayer } from "./audio/audio-player.ts";
 import { createSlowerStore } from "./audio/slower-store.ts";
+import { createAccessStore } from "./billing/access-store.ts";
 import { createHttpBillingApiClient } from "./billing/api-client.ts";
 import { createSystemClock } from "./billing/clock.ts";
 import { createBrowserPaddleAdapter } from "./billing/paddle-adapter.ts";
@@ -11,6 +12,7 @@ import { createBrowserSessionStore } from "./billing/session-store.ts";
 import { BUILD_MODE } from "./build-mode.ts";
 import { AppErrorView } from "./components/app-error-view.tsx";
 import { createDbConnection } from "./db/use-street-thai-db.ts";
+import { createPaywallOpener } from "./features/paywall/paywall-opener.ts";
 import { routeTree } from "./routeTree.gen.ts";
 import type { RouterContext } from "./routes/__root.tsx";
 
@@ -19,19 +21,24 @@ import type { RouterContext } from "./routes/__root.tsx";
  */
 export function getRouter() {
   const session = createBrowserSessionStore();
+  const db = createDbConnection({ loadStorage: loadDexieStorage });
+  const clock = createSystemClock();
+  const billingApi = createHttpBillingApiClient({
+    fetch: (input, init) => fetch(input, init),
+    session,
+  });
   const context: RouterContext = {
     designTokensCss,
-    db: createDbConnection({ loadStorage: loadDexieStorage }),
+    db,
     registerServiceWorker,
     content: createContentCatalog(BUILD_MODE),
     audio: createHtmlAudioPlayer(),
     slower: createSlowerStore(),
-    clock: createSystemClock(),
-    billingApi: createHttpBillingApiClient({
-      fetch: (input, init) => fetch(input, init),
-      session,
-    }),
+    clock,
+    billingApi,
     paddle: createBrowserPaddleAdapter(),
+    access: createAccessStore({ connection: db, billingApi, clock }),
+    paywallOpener: createPaywallOpener(),
   };
   return createRouter({
     routeTree,

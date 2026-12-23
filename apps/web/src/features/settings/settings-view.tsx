@@ -7,11 +7,13 @@ import {
   useState,
   useSyncExternalStore,
   useTransition,
+  type ReactNode,
 } from "react";
 import type { BillingApiClient } from "../../billing/api-client.ts";
 import { createSystemClock, type Clock } from "../../billing/clock.ts";
 import { refreshEntitlementFromServer } from "../../billing/entitlement-sync.ts";
 import {
+  accessDates,
   formatCalendarDate,
   remainingCalendarDays,
   useLearnerSession,
@@ -23,6 +25,7 @@ import { Chevron } from "../../components/chevron.tsx";
 import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.ts";
 import { paddleBuyerPortalUrl, paywallRefundLine, supportEmail } from "../../legal/refund.ts";
 import { SignInSheet } from "../account/sign-in-sheet.tsx";
+import type { PaywallOpener } from "../paywall/paywall-opener.ts";
 
 /**
  * In-app routes navigable from `SettingsView`.
@@ -35,12 +38,13 @@ export interface SettingsViewProps {
   readonly connection: DbConnection;
   readonly billingApi?: BillingApiClient;
   readonly clock?: Clock;
+  readonly opener?: PaywallOpener;
   readonly onNavigate?: (to: SettingsRoutePath) => void;
 }
 
 /**
  * Learner settings screen (`TOM-55`): shows account sign-in state, current Entitlement state
- * (Free, Thailand Pass days left + Extend, Subscription, or Offline Allowance), polite particle
+ * (Free, Thailand Pass days left or end date + Extend, or Subscription), polite particle
  * preference, and refund/withdrawal links (`paddle.net` + support email from `legal/refund.ts`).
  */
 export function SettingsView(props: SettingsViewProps) {
@@ -55,7 +59,7 @@ export function SettingsView(props: SettingsViewProps) {
 
 const fallbackClock: Clock = createSystemClock();
 
-function SettingsContent({ connection, billingApi, clock, onNavigate }: SettingsViewProps) {
+function SettingsContent({ connection, billingApi, clock, opener, onNavigate }: SettingsViewProps) {
   const { db, politeParticles } = useStreetThaiDb(connection);
   const activeClock = clock ?? fallbackClock;
   const entitlement = useOfflineEntitlement(db, activeClock);
@@ -88,10 +92,11 @@ function SettingsContent({ connection, billingApi, clock, onNavigate }: Settings
         />
       )}
 
-      <PlanSection
+      <AccessSection
         entitlement={entitlement}
         now={activeClock.now()}
-        onPlansClick={navigateTo("/plans")}
+        opener={opener}
+        onPaywallClick={navigateTo("/plans")}
       />
 
       <section aria-labelledby="settings-learning-heading" className="flex flex-col gap-2">
@@ -275,102 +280,81 @@ function AccountSection({ billingApi, db, clock, onOpenSignIn }: AccountSectionP
   );
 }
 
-interface PlanSectionProps {
+interface AccessSectionProps {
   readonly entitlement: EntitlementView;
   readonly now: Date;
-  readonly onPlansClick: (event: React.MouseEvent<HTMLAnchorElement>) => void;
+  readonly opener: PaywallOpener | undefined;
+  readonly onPaywallClick: (event: React.MouseEvent<HTMLAnchorElement>) => void;
 }
 
-function PlanSection({ entitlement, now, onPlansClick }: PlanSectionProps) {
-  const daysLeft =
-    entitlement.expiresAt === null ? 0 : remainingCalendarDays(entitlement.expiresAt, now);
+function AccessSection({ entitlement, now, opener, onPaywallClick }: AccessSectionProps) {
+  const { activeUntil, endedAt } = accessDates(entitlement);
+  const daysLeft = activeUntil === null ? 0 : remainingCalendarDays(activeUntil, now);
 
+  if (activeUntil !== null && entitlement.status === "subscription") {
+    return (
+      <AccessCard name="Subscription" state={`Active until ${formatCalendarDate(activeUntil)}`}>
+        Manage billing and receipts via paddle.net.
+      </AccessCard>
+    );
+  }
+  const paywallLink = (label: string) => (
+    <a
+      href="/plans"
+      ref={(element) => opener?.returnFocus("settings", element)}
+      onClick={(event) => {
+        opener?.opened("settings");
+        onPaywallClick(event);
+      }}
+      className="flex min-h-14 items-center gap-3 px-5 py-3"
+    >
+      <span className="min-w-0 flex-1 text-ui-md font-medium">{label}</span>
+      <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
+    </a>
+  );
+  if (activeUntil !== null) {
+    return (
+      <AccessCard
+        name="Thailand Pass"
+        state={`${daysLeft} ${daysLeft === 1 ? "day" : "days"} left - until ${formatCalendarDate(activeUntil)}`}
+        action={paywallLink("Extend by 90 days")}
+      >
+        Your pass does not renew.
+      </AccessCard>
+    );
+  }
+  return endedAt === null ? (
+    <AccessCard name="Your access" state="Free" action={paywallLink("See the Thailand Pass")} />
+  ) : (
+    <AccessCard
+      name="Thailand Pass"
+      state={`Ended on ${formatCalendarDate(endedAt)}`}
+      action={paywallLink("Extend")}
+    />
+  );
+}
+
+interface AccessCardProps {
+  readonly name: string;
+  readonly state: string;
+  readonly action?: ReactNode;
+  readonly children?: ReactNode;
+}
+
+function AccessCard({ name, state, action, children }: AccessCardProps) {
   return (
-    <section aria-labelledby="settings-plan-heading" className="flex flex-col gap-2">
-      <h2 id="settings-plan-heading" className="px-2 text-ui-sm font-medium text-muted-foreground">
-        Plan
-      </h2>
-      <div className="flex flex-col rounded-2xl bg-card text-card-foreground">
-        {!entitlement.hasPaidAccess || entitlement.expiresAt === null ? (
-          <>
-            <div className="flex flex-col gap-0.5 px-5 pt-5 pb-4">
-              <span className="text-ui-sm text-muted-foreground">Current plan</span>
-              <span className="text-ui-lg font-medium">Free</span>
-            </div>
-            <div aria-hidden="true" className="ml-5 h-px bg-border" />
-            <a
-              href="/plans"
-              onClick={onPlansClick}
-              className="flex min-h-14 items-center gap-3 px-5 py-3"
-            >
-              <span className="min-w-0 flex-1 text-ui-md font-medium">See plans</span>
-              <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
-            </a>
-          </>
-        ) : entitlement.inOfflineAllowance && entitlement.offlineAllowanceEndsAt !== null ? (
-          <>
-            <div className="flex flex-col gap-1 px-5 pt-5 pb-4">
-              <span className="text-ui-sm text-muted-foreground">
-                {entitlement.status === "thailand_pass"
-                  ? "90-Day Thailand Pass"
-                  : "Pro · Subscription"}
-              </span>
-              <span className="text-ui-lg font-medium">Offline Allowance</span>
-              <p className="text-ui-sm tabular-nums text-muted-foreground">
-                {entitlement.status === "thailand_pass"
-                  ? `Your pass ended on ${formatCalendarDate(entitlement.expiresAt)}. Pro stays on offline until ${formatCalendarDate(entitlement.offlineAllowanceEndsAt)}.`
-                  : `Your subscription ended on ${formatCalendarDate(entitlement.expiresAt)}. Pro stays on offline until ${formatCalendarDate(entitlement.offlineAllowanceEndsAt)}.`}
-              </p>
-            </div>
-            {entitlement.status === "thailand_pass" && (
-              <>
-                <div aria-hidden="true" className="ml-5 h-px bg-border" />
-                <a
-                  href="/plans"
-                  onClick={onPlansClick}
-                  className="flex min-h-14 items-center gap-3 px-5 py-3"
-                >
-                  <span className="min-w-0 flex-1 text-ui-md font-medium">Extend pass</span>
-                  <Chevron
-                    direction="forward"
-                    className="size-4.5 shrink-0 text-muted-foreground"
-                  />
-                </a>
-              </>
-            )}
-          </>
-        ) : entitlement.status === "thailand_pass" ? (
-          <>
-            <div className="flex flex-col gap-0.5 px-5 pt-5 pb-4">
-              <span className="text-ui-sm text-muted-foreground">90-Day Thailand Pass</span>
-              <span className="text-ui-lg font-medium tabular-nums">
-                {daysLeft} {daysLeft === 1 ? "day" : "days"} left - until{" "}
-                {formatCalendarDate(entitlement.expiresAt)}
-              </span>
-              <span className="text-ui-sm text-muted-foreground">Your pass does not renew.</span>
-            </div>
-            <div aria-hidden="true" className="ml-5 h-px bg-border" />
-            <a
-              href="/plans"
-              onClick={onPlansClick}
-              className="flex min-h-14 items-center gap-3 px-5 py-3"
-            >
-              <span className="min-w-0 flex-1 text-ui-md font-medium">Extend by 90 days</span>
-              <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
-            </a>
-          </>
-        ) : (
-          <div className="flex flex-col gap-0.5 px-5 pt-5 pb-4">
-            <span className="text-ui-sm text-muted-foreground">Pro · Subscription</span>
-            <span className="text-ui-lg font-medium tabular-nums">
-              Active until {formatCalendarDate(entitlement.expiresAt)}
-            </span>
-            <span className="text-ui-sm text-muted-foreground">
-              Manage billing and receipts via paddle.net.
-            </span>
-          </div>
-        )}
+    <section aria-label={name} className="flex flex-col rounded-2xl bg-card text-card-foreground">
+      <div className="flex flex-col gap-0.5 px-5 pt-5 pb-4">
+        <h2 className="text-ui-sm font-normal text-muted-foreground">{name}</h2>
+        <p className="text-ui-lg font-medium tabular-nums">{state}</p>
+        {children !== undefined && <p className="text-ui-sm text-muted-foreground">{children}</p>}
       </div>
+      {action !== undefined && (
+        <>
+          <div aria-hidden="true" className="ml-5 h-px bg-border" />
+          {action}
+        </>
+      )}
     </section>
   );
 }

@@ -10,7 +10,11 @@ import {
 import { getRxStorageMemory } from "rxdb/plugins/storage-memory";
 import { describe, expect, test } from "vitest";
 import { z } from "zod";
-import { BillingApiError, createHttpBillingApiClient } from "../src/billing/api-client.ts";
+import {
+  BillingApiError,
+  createHttpBillingApiClient,
+  type BillingApiClient,
+} from "../src/billing/api-client.ts";
 import type { Clock } from "../src/billing/clock.ts";
 import {
   pollEntitlementActivation,
@@ -25,6 +29,7 @@ import {
   type PaddleRawEvent,
 } from "../src/billing/paddle-adapter.ts";
 import { createSessionStore } from "../src/billing/session-store.ts";
+import { FakeBillingServer, learner } from "./billing-harness.ts";
 
 interface FakeClock extends Clock {
   advance(ms: number): void;
@@ -125,6 +130,8 @@ describe("createBrowserPaddleAdapter", () => {
     let envSet: string | null = null;
     let initToken: string | null = null;
     let openedPayload: unknown = null;
+    let closed = 0;
+    const learnerLeaves = new AbortController();
     let triggerEvent: ((event: PaddleRawEvent) => void) | undefined;
 
     const fakeGlobal: PaddleGlobal = {
@@ -140,6 +147,9 @@ describe("createBrowserPaddleAdapter", () => {
       Checkout: {
         open: (options) => {
           openedPayload = options;
+        },
+        close: () => {
+          closed += 1;
         },
       },
     };
@@ -162,6 +172,7 @@ describe("createBrowserPaddleAdapter", () => {
         legalTextDate: "6 Dec 2026",
       },
       onEvent: (event) => events.push(event),
+      signal: learnerLeaves.signal,
     });
 
     expect(envSet).toBe("sandbox");
@@ -186,9 +197,45 @@ describe("createBrowserPaddleAdapter", () => {
       { type: "checkout.loaded" },
       { type: "checkout.completed", transactionId: "txn_123" },
       { type: "checkout.closed" },
-      { type: "checkout.error" },
+      { type: "checkout.payment_failed" },
       { type: "checkout.error" },
     ]);
+
+    expect(closed).toBe(0);
+    learnerLeaves.abort();
+    expect(closed).toBe(1);
+  });
+
+  test("stays closed when the Learner leaves while Paddle.js loads", async () => {
+    const loading = Promise.withResolvers<PaddleGlobal>();
+    const calls: string[] = [];
+    const learnerLeaves = new AbortController();
+    const adapter = createBrowserPaddleAdapter({ loadGlobal: () => loading.promise });
+    const opening = adapter.openCheckout({
+      config: {
+        environment: "sandbox",
+        clientToken: "test_client_token",
+        prices: { pass90d: "pri_pass_90d", monthly: "pri_monthly", annual: "pri_annual" },
+      },
+      priceId: "pri_pass_90d",
+      customerEmail: "maya@example.com",
+      customData: {
+        learnerId: "learner-1",
+        art16mConsentedAt: "2026-01-01T00:00:00.000Z",
+        legalTextDate: "6 Dec 2026",
+      },
+      onEvent: ({ type }) => calls.push(type),
+      signal: learnerLeaves.signal,
+    });
+
+    learnerLeaves.abort();
+    loading.resolve({
+      Initialize: () => calls.push("initialize"),
+      Checkout: { open: () => calls.push("open"), close: () => calls.push("close") },
+    });
+    await opening;
+
+    expect(calls).toEqual([]);
   });
 });
 
@@ -246,8 +293,8 @@ describe("pollEntitlementActivation", () => {
       const result = await pollEntitlementActivation({
         clock,
         target: { expectedStatus: "thailand_pass", previousExpiresAt: null },
-        reconcile: (snapshot, deviceNow) => db.reconcileEntitlement(snapshot, deviceNow),
-        fetchEntitlement: async (): Promise<EntitlementSnapshot> => {
+        db,
+        billingApi: signedInApi(async () => {
           attempt += 1;
           if (attempt < 3) {
             return {
@@ -267,7 +314,7 @@ describe("pollEntitlementActivation", () => {
             subscriptionActive: false,
             offlineAllowanceDays: 7,
           };
-        },
+        }),
       });
 
       expect(result.kind).toBe("activated");
@@ -293,15 +340,15 @@ describe("pollEntitlementActivation", () => {
       const result = await pollEntitlementActivation({
         clock,
         target: { expectedStatus: "thailand_pass", previousExpiresAt: null },
-        reconcile: (snapshot, deviceNow) => db.reconcileEntitlement(snapshot, deviceNow),
-        fetchEntitlement: async (): Promise<EntitlementSnapshot> => ({
+        db,
+        billingApi: signedInApi(async () => ({
           status: "free",
           expiresAt: null,
           passEndedAt: null,
           checkedAt: clock.now().toISOString(),
           subscriptionActive: false,
           offlineAllowanceDays: 7,
-        }),
+        })),
       });
 
       expect(result).toEqual({ kind: "timed_out" });
@@ -325,9 +372,9 @@ describe("pollEntitlementActivation", () => {
       const result = await pollEntitlementActivation({
         clock,
         target: { expectedStatus: "thailand_pass", previousExpiresAt: null },
-        reconcile: (snapshot, deviceNow) => db.reconcileEntitlement(snapshot, deviceNow),
+        db,
         onSchemaError: (error) => reported.push(error),
-        fetchEntitlement: async (): Promise<EntitlementSnapshot> => {
+        billingApi: signedInApi(async () => {
           attempt += 1;
           if (attempt === 1) {
             throw new BillingApiError("offline", 0, "offline");
@@ -343,7 +390,7 @@ describe("pollEntitlementActivation", () => {
             subscriptionActive: false,
             offlineAllowanceDays: 7,
           };
-        },
+        }),
       });
 
       expect(result.kind).toBe("activated");
@@ -357,6 +404,49 @@ describe("pollEntitlementActivation", () => {
 });
 
 describe("refreshEntitlementFromServer", () => {
+  test("drops an answer that arrives after the Learner signed out", async () => {
+    const db = await createDb({ storage: getRxStorageMemory(), name: "streetthai-late-sign-out" });
+    try {
+      await db.entitlement.preload();
+      const clock = createFakeClock("2026-01-01T00:00:00.000Z");
+      const late = Promise.withResolvers<EntitlementSnapshot>();
+      const api = signedInApi(() => late.promise);
+
+      const refreshing = refreshEntitlementFromServer(api, db, clock);
+      api.session.write(null);
+      await db.clearEntitlement(clock.now());
+      late.resolve(passAnswer);
+
+      expect(await refreshing).toMatchObject({ refreshed: false });
+      expect(db.readOfflineEntitlement(clock.now()).hasPaidAccess).toBe(false);
+    } finally {
+      await db.close();
+    }
+  });
+
+  test("a slow answer from before a purchase does not undo it", async () => {
+    const db = await createDb({ storage: getRxStorageMemory(), name: "streetthai-late-purchase" });
+    try {
+      await db.entitlement.preload();
+      const clock = createFakeClock("2026-01-01T00:00:00.000Z");
+      const slow = Promise.withResolvers<EntitlementSnapshot>();
+      let asked = 0;
+      const api = signedInApi(() => {
+        asked += 1;
+        return asked === 1 ? slow.promise : Promise.resolve(passAnswer);
+      });
+
+      const slowRefresh = refreshEntitlementFromServer(api, db, clock);
+      await refreshEntitlementFromServer(api, db, clock);
+      slow.resolve({ ...passAnswer, status: "free", expiresAt: null });
+
+      expect(await slowRefresh).toMatchObject({ refreshed: true, snapshot: passAnswer });
+      expect(db.readOfflineEntitlement(clock.now()).hasPaidAccess).toBe(true);
+    } finally {
+      await db.close();
+    }
+  });
+
   test("reports ZodError on malformed responses while preserving cached entitlement and keeping offline errors silent", async () => {
     const db = await createDb({
       storage: getRxStorageMemory(),
@@ -396,7 +486,7 @@ describe("refreshEntitlementFromServer", () => {
       const driftResult = await refreshEntitlementFromServer(billingApi, db, clock, {
         onSchemaError: (error) => reported.push(error),
       });
-      expect(driftResult).toEqual({ refreshed: false });
+      expect(driftResult).toEqual({ refreshed: false, error: expect.any(z.ZodError) });
       expect(reported).toHaveLength(1);
       expect(reported[0]).toBeInstanceOf(z.ZodError);
       expect(db.readOfflineEntitlement(clock.now()).status).toBe("thailand_pass");
@@ -405,10 +495,25 @@ describe("refreshEntitlementFromServer", () => {
       const offlineResult = await refreshEntitlementFromServer(billingApi, db, clock, {
         onSchemaError: (error) => reported.push(error),
       });
-      expect(offlineResult).toEqual({ refreshed: false });
+      expect(offlineResult).toEqual({ refreshed: false, error: expect.any(BillingApiError) });
       expect(reported).toHaveLength(1);
     } finally {
       await db.close();
     }
   });
 });
+
+const passAnswer: EntitlementSnapshot = {
+  status: "thailand_pass",
+  expiresAt: "2026-04-01T00:00:00.000Z",
+  passEndedAt: null,
+  checkedAt: "2026-01-01T00:00:00.000Z",
+  subscriptionActive: false,
+  offlineAllowanceDays: 7,
+};
+
+function signedInApi(answer: () => Promise<EntitlementSnapshot>): BillingApiClient {
+  const server = new FakeBillingServer(learner);
+  server.answer = answer;
+  return server.api;
+}

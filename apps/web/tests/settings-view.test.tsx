@@ -49,7 +49,7 @@ test("a polite particle saved elsewhere updates the settings view without a relo
   await expect.element(ka).not.toBeChecked();
 });
 
-test("a clock that advances on every read still settles on the Free plan", async () => {
+test("a clock that advances on every read still settles on Free", async () => {
   let elapsedMs = 0;
   const clock: Clock = {
     now: () => new Date(DAY_0.getTime() + elapsedMs++),
@@ -106,7 +106,7 @@ test("a database that fails to open reaches the nearest error boundary", async (
   await expect.element(page.getByRole("alert")).toHaveTextContent("storage unavailable");
 });
 
-test("displays Free, Thailand Pass, Subscription, and Offline Allowance states plus refund links and fits 360px", async () => {
+test("shows Free, Thailand Pass, Subscription and an ended Pass, names no plans, links to refunds and fits 360px", async () => {
   await page.viewport(360, 780);
   let now = DAY_0;
   const clock: Clock = {
@@ -154,7 +154,7 @@ test("displays Free, Thailand Pass, Subscription, and Offline Allowance states p
 
   await expect.element(page.getByText("Free", { exact: true })).toBeVisible();
   await expect
-    .element(page.getByRole("link", { name: "See plans" }))
+    .element(page.getByRole("link", { name: "See the Thailand Pass" }))
     .toHaveAttribute("href", "/plans");
   await expect
     .element(page.getByRole("link", { name: /Receipts & refunds/i }))
@@ -195,7 +195,7 @@ test("displays Free, Thailand Pass, Subscription, and Offline Allowance states p
     },
     DAY_0,
   );
-  await expect.element(page.getByText("Pro · Subscription")).toBeVisible();
+  await expect.element(page.getByRole("region", { name: "Subscription" })).toBeVisible();
   await expect.element(page.getByText(/Active until/)).toBeVisible();
 
   now = new Date(DAY_0.getTime() + 92 * MS_PER_DAY);
@@ -208,10 +208,10 @@ test("displays Free, Thailand Pass, Subscription, and Offline Allowance states p
     },
     DAY_0,
   );
-  await expect.element(page.getByText("Offline Allowance")).toBeVisible();
-  await expect.element(page.getByText(/Pro stays on offline until/)).toBeVisible();
+  await expect.element(page.getByText("Ended on 1 Apr")).toBeVisible();
+  expect(document.body.textContent).not.toMatch(/\bPro\b|\bplans?\b|offline/i);
   await expect
-    .element(page.getByRole("link", { name: "Extend pass" }))
+    .element(page.getByRole("link", { name: "Extend", exact: true }))
     .toHaveAttribute("href", "/plans");
   expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(360);
 });

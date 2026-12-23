@@ -53,5 +53,5 @@ Revisit this decision if any of these happen:
 
 ## Consequences
 
-- **No second styling system:** no CSS Modules, CSS-in-JS or component-level stylesheets in `apps/web` or `@streetthai/ui`. Global CSS holds only the Tailwind entry, the token properties, font faces, the safe-area utilities, named motion curves and keyframes in `@theme`, and a small `@layer base` of accessibility and mobile defaults (reset, `:focus-visible` ring, `touch-action`, `text-wrap` and reduced motion) taken from the Vercel design guidelines.
+- **No second styling system:** no CSS Modules, CSS-in-JS or component-level stylesheets in `apps/web` or `@streetthai/ui`. Global CSS holds only the Tailwind entry, the token properties, font faces, the safe-area and scroll-fade utilities, named motion curves and keyframes in `@theme`, and a small `@layer base` of accessibility and mobile defaults (reset, `:focus-visible` ring, `touch-action`, `text-wrap` and reduced motion) taken from the Vercel design guidelines.
 - **Marketing routes follow the same stack:** `design-taste-frontend` work under `apps/web/src/routes/_marketing/**` still uses Tailwind and the same tokens.

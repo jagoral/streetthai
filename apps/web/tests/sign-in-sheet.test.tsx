@@ -6,7 +6,10 @@ import { BillingApiError, type BillingApiClient } from "../src/billing/api-clien
 import { createSessionStore, type LearnerSession } from "../src/billing/session-store.ts";
 import { SignInSheet } from "../src/features/account/sign-in-sheet.tsx";
 import globalCss from "../src/styles.css?inline";
+import { FakeClock, clearTestDatabases, openTestConnection } from "./billing-harness.ts";
 
+const TEST_DB_NAME = "streetthai-sign-in-test";
+const connection = openTestConnection(TEST_DB_NAME);
 const unmounts: Array<() => void> = [];
 
 beforeAll(() => {
@@ -15,10 +18,13 @@ beforeAll(() => {
   document.head.append(style);
 });
 
-afterEach(() => {
+afterEach(async () => {
   for (const unmount of unmounts.splice(0)) {
     unmount();
   }
+  const { db } = await connection.open();
+  await db.close();
+  await clearTestDatabases(TEST_DB_NAME);
 });
 
 test("email-code Sign-In sheet validates input, rejects a wrong code, and verifies a valid 6-digit code", async () => {
@@ -50,6 +56,7 @@ test("email-code Sign-In sheet validates input, rejects a wrong code, and verifi
     },
   };
 
+  const { db } = await connection.open();
   let open = true;
   mount(
     <SignInSheet
@@ -59,6 +66,8 @@ test("email-code Sign-In sheet validates input, rejects a wrong code, and verifi
       }}
       reason="paywall"
       billingApi={billingApi}
+      db={db}
+      clock={new FakeClock()}
       onSignedIn={(verified) => signedIn.push(verified)}
     />,
   );

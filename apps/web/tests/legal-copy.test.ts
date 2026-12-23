@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import type { LegalBlock, LegalDocument } from "../src/legal/legal-document.ts";
 import { refundPolicy } from "../src/legal/refund.ts";
+import { privacyPolicy } from "../src/legal/privacy.ts";
 import { termsOfService } from "../src/legal/terms.ts";
 
 const notSoldOrBuilt =
@@ -23,6 +24,14 @@ test("the Terms sell one 90-Day Thailand Pass, once, without renewal, and delete
   expect(text.match(/(?<!90-Day )Thailand Pass|90-Day Pass/g)).toBeNull();
 });
 
+test("the Privacy Policy names Google only for push, no plans, and deletes accounts by email", () => {
+  const withoutPushServices = documentText(privacyPolicy).replace("Google, Apple and Mozilla", "");
+  expect(withoutPushServices).not.toMatch(notSoldOrBuilt);
+  expect(documentText(privacyPolicy)).toContain(
+    "To delete your account, email support@streetthai.app and ask us to delete it.",
+  );
+});
+
 test("the Refund Policy keeps the 14-day right, the statement name and the consumer rights line", () => {
   const text = documentText(refundPolicy);
 
@@ -32,7 +41,7 @@ test("the Refund Policy keeps the 14-day right, the statement name and the consu
   expect(text).toContain("It never renews.");
 });
 
-test.each([termsOfService, refundPolicy])(
+test.each([termsOfService, refundPolicy, privacyPolicy])(
   "the $title numbers its sections in order",
   (document) => {
     expect(document.sections.map((section) => Number.parseInt(section.title, 10))).toEqual(

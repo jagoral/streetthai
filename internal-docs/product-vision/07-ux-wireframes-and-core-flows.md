@@ -52,7 +52,7 @@ Cold pages lead with big Play buttons and plain English (Sound Spelling slightly
 Every Home label says what happens when you tap it, in words a first-time learner understands. Internal names (drill, loop, FSRS, Day N) never reach the screen. Home never claims to know where the learner is. Days left on the 90-day pass appear in Settings, not on Home. There is no Panic button.
 ```text
 ┌───────────── Home (Pack mode, first 45 days) ─────────────┐
-│  StreetThai                           [ ✓ Works offline ] │
+│  StreetThai                                               │
 │  Good evening                                             │
 │  ┌──────────────────────────────────────────────────────┐ │
 │  │  Review · 11 phrases ready · About 2 minutes         │ │
@@ -69,7 +69,7 @@ Every Home label says what happens when you tap it, in words a first-time learne
 └───────────────────────────────────────────────────────────┘
 
 ┌──────────── Home (Capture mode, from Day 45) ─────────────┐
-│  StreetThai                           [ ✓ Works offline ] │
+│  StreetThai                                               │
 │  Good evening                                             │
 │  ┌──────────────────────────────────────────────────────┐ │
 │  │  Review · 9 phrases ready · About 2 minutes          │ │

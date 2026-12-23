@@ -14,6 +14,7 @@ import globalCss from "../src/styles.css?inline";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { PhraseCardPage } from "./phrase-card-page.tsx";
+import { freeList } from "./list-access.ts";
 import { seedPhrases } from "./phrase-content.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
 
@@ -59,7 +60,7 @@ test("saving ka in learner settings switches PhraseList and PhraseCardScreen to 
 
   function ConnectedPhrases() {
     const voice = useLearnerVoice(connection);
-    return <PhraseList phrases={phrases} audio={audio} voice={voice} />;
+    return <PhraseList phrases={phrases} audio={audio} voice={voice} {...freeList()} />;
   }
 
   function ConnectedCard() {

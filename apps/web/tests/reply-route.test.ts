@@ -9,11 +9,13 @@ import { createRequestHandler } from "@tanstack/react-router/ssr/server";
 import { expect, test } from "vitest";
 import thinSlicePack from "../../../src/content/packs/thin-slice.json";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
+import { createAccessStore } from "../src/billing/access-store.ts";
 import { createHttpBillingApiClient } from "../src/billing/api-client.ts";
 import { createSystemClock } from "../src/billing/clock.ts";
 import { createBrowserPaddleAdapter } from "../src/billing/paddle-adapter.ts";
 import { createSessionStore } from "../src/billing/session-store.ts";
 import { createDbConnection } from "../src/db/use-street-thai-db.ts";
+import { createPaywallOpener } from "../src/features/paywall/paywall-opener.ts";
 import { routeTree } from "../src/routeTree.gen.ts";
 import type { RouterContext } from "../src/routes/__root.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
@@ -42,16 +44,21 @@ function openExchange(phrase: PhraseCard): Promise<Response> {
 }
 
 function contextWith(phrase: PhraseCard): RouterContext {
+  const db = createDbConnection({ loadStorage: offline });
+  const clock = createSystemClock();
+  const billingApi = createHttpBillingApiClient({ fetch: offline, session: createSessionStore() });
   return {
     designTokensCss: "",
-    db: createDbConnection({ loadStorage: offline }),
+    db,
     registerServiceWorker: () => {},
     content: createContentCatalog("internal", packEntriesFrom([{ ...pack, phrases: [phrase] }])),
     audio: new FakeAudioPlayer(),
     slower: createSlowerStore(),
-    clock: createSystemClock(),
-    billingApi: createHttpBillingApiClient({ fetch: offline, session: createSessionStore() }),
+    clock,
+    billingApi,
     paddle: createBrowserPaddleAdapter(),
+    access: createAccessStore({ connection: db, billingApi, clock }),
+    paywallOpener: createPaywallOpener(),
   };
 }
 

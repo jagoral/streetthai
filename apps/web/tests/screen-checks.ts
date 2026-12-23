@@ -55,11 +55,16 @@ export function expectReadable(container: Element): void {
   }
 }
 
-/** Waits until an element and everything in it has finished moving into place. */
+/**
+ * Waits until an element and everything in it has finished moving into place. Fades that follow the
+ * scroll position never finish, so they do not count.
+ */
 export async function settle(element: Element): Promise<void> {
   const isMoving = () =>
     (element.closest(starting) ?? element.querySelector(starting)) !== null ||
-    element.getAnimations({ subtree: true }).length > 0 ||
+    element
+      .getAnimations({ subtree: true })
+      .some(({ timeline }) => timeline instanceof DocumentTimeline) ||
     !["none", "0px"].includes(getComputedStyle(element).translate);
   await expect.poll(isMoving, { interval: 4 }).toBe(false);
 }

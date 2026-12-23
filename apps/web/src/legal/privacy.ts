@@ -1,5 +1,5 @@
 import { link, p, type LegalDocument } from "./legal-document.ts";
-import { legalTextDate, merchantOfRecord, sellerLine } from "./seller.ts";
+import { legalTextDate, merchantOfRecord, sellerLine, supportEmail } from "./seller.ts";
 
 /**
  * Interim Privacy Policy text (TOM-68 R2), drafted from Product Vision 04 and ADR-0007/0008.
@@ -41,7 +41,7 @@ export const privacyPolicy: LegalDocument = {
           title: "2.2 When you sign in or pay",
           blocks: [
             p(
-              "Your email address, an account ID, your sign-in sessions, your settings, your review history and your plan. If you sign in with Google, Google tells us your account ID, name and email address. Paddle collects your payment details; we never see your card.",
+              "Your email address, an account ID, your sign-in sessions, your settings, your review history and whether you have a Thailand Pass. Paddle collects your payment details; we never see your card.",
             ),
           ],
         },
@@ -58,7 +58,7 @@ export const privacyPolicy: LegalDocument = {
       title: "3. How we use it and why",
       blocks: [
         p(
-          "To sign you in, keep your progress across phones, send sign-in codes, and check which plan you have. We do this to provide the service you asked for (GDPR Art. 6(1)(b)).",
+          "To sign you in, keep your progress across phones, send sign-in codes, and check whether you have a Thailand Pass. We do this to provide the service you asked for (GDPR Art. 6(1)(b)).",
         ),
         p(
           "To count page visits and keep the service secure, using short-lived server logs. We do this because we have a legitimate interest in a working, safe service (Art. 6(1)(f)).",
@@ -133,14 +133,6 @@ export const privacyPolicy: LegalDocument = {
               [link("Policy", "https://www.paddle.com/legal/privacy")],
             ],
             [
-              ["Google"],
-              ["Sign in with Google (independent controller)"],
-              ["Account ID, name, email"],
-              ["Global"],
-              ["DPF, SCCs"],
-              [link("Policy", "https://policies.google.com/privacy")],
-            ],
-            [
               ["Apple, Google, Mozilla"],
               ["Deliver push reminders you turn on (independent controllers)"],
               ["Push token and an encrypted message with no lesson text"],
@@ -172,7 +164,7 @@ export const privacyPolicy: LegalDocument = {
       title: "6. How long we keep it",
       blocks: [
         p(
-          "We keep your account until you delete it. If you do not sign in for 24 months, we email you and delete the account 30 days later. Deleting your account removes it from our database at once; our database backups expire within 7 days. Server logs are kept only for a short time. Paddle keeps payment records as tax law requires.",
+          "We keep your account until you ask us to delete it. Deleting it removes it from our database; our database backups expire within 7 days. Server logs are kept only for a short time. Paddle keeps payment records as tax law requires.",
         ),
       ],
     },
@@ -181,7 +173,7 @@ export const privacyPolicy: LegalDocument = {
       title: "7. Your rights",
       blocks: [
         p(
-          "You can ask to see, correct, export or delete your data, restrict or object to how we use it, and withdraw a consent you gave. You can delete your account in Settings at any time. We answer requests within one month.",
+          `You can ask to see, correct, export or delete your data, restrict or object to how we use it, and withdraw a consent you gave. To delete your account, email ${supportEmail} and ask us to delete it. We answer requests within one month.`,
         ),
       ],
     },
