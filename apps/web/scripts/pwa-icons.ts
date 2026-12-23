@@ -1,62 +1,61 @@
 import { designTokens } from "@streetthai/ui";
 import { deflateSync } from "node:zlib";
-import { strokeMaster } from "../src/lib/loop-mark-strokes.ts";
+import { logoPaths } from "../src/lib/logo-paths.ts";
 
 export interface PwaIcon {
   file: string;
   size: number;
   tile: "rounded" | "full-bleed";
+  drawing: "full" | "safe-circle" | "pixel";
 }
 
-export type Point = readonly [x: number, y: number];
-
 /**
- * Every PNG icon the PWA ships from `apps/web/public`. The manifest's `any` icons are rounded tiles with
- * transparent corners; the maskable icon and the apple-touch-icon are full-bleed opaque squares that the
- * platform masks itself.
+ * Every PNG icon the web app ships from `apps/web/public`. The manifest's `any` icons and the favicons are
+ * rounded tiles with transparent corners; the maskable icon and the apple-touch-icon are full-bleed opaque
+ * squares that the platform masks itself. The maskable icon uses the smaller `safe-circle` drawing, and the
+ * 16px favicon a `pixel` drawing whose ring, ball and stems sit on whole pixels.
  */
 export const pwaIcons = [
-  { file: "pwa-192x192.png", size: 192, tile: "rounded" },
-  { file: "pwa-512x512.png", size: 512, tile: "rounded" },
-  { file: "maskable-512x512.png", size: 512, tile: "full-bleed" },
-  { file: "apple-touch-icon.png", size: 180, tile: "full-bleed" },
+  { file: "favicon-16x16.png", size: 16, tile: "rounded", drawing: "pixel" },
+  { file: "favicon-32x32.png", size: 32, tile: "rounded", drawing: "full" },
+  { file: "pwa-192x192.png", size: 192, tile: "rounded", drawing: "full" },
+  { file: "pwa-512x512.png", size: 512, tile: "rounded", drawing: "full" },
+  { file: "maskable-512x512.png", size: 512, tile: "full-bleed", drawing: "safe-circle" },
+  { file: "apple-touch-icon.png", size: 180, tile: "full-bleed", drawing: "full" },
 ] as const satisfies readonly PwaIcon[];
 
 /**
- * Renders the loop mark (ADR-0004) as a PNG: the dark `low` tone stroke on a navy ink tile, its ink
- * box 78% of the canvas wide and centred, which keeps every mark pixel inside the 80% maskable safe circle.
- * Rounded tiles have a 12% corner radius and are RGBA; full-bleed tiles are opaque RGB. Coverage is computed
- * analytically per sub-row with arithmetic and square roots only, so the output is anti-aliased and
- * byte-for-byte deterministic on every platform.
+ * Renders the logo (ADR-0004) as a PNG: a red wave, the white letter standing in it and the red ball in the
+ * letter's ring, on a navy ink tile. Rounded tiles have a 12% corner radius and are RGBA; full-bleed tiles
+ * are opaque RGB. Coverage is computed analytically per sub-row with arithmetic and square roots only, so the
+ * output is anti-aliased and byte-for-byte deterministic on every platform.
  */
 export function renderPwaIcon(icon: PwaIcon): Buffer {
   const { size } = icon;
   const rounded = icon.tile === "rounded";
-  const tile = hexToRgb(designTokens.light.color.foreground);
-  const mark = hexToRgb(designTokens.dark.tone.low);
-  const rows = capsuleRows(size);
+  const layers = icon.drawing === "pixel" ? pixelLayers : pathLayers(size, icon.drawing);
   const channels = rounded ? 4 : 3;
   const rowLength = 1 + size * channels;
   const raw = Buffer.alloc(rowLength * size);
   for (let row = 0; row < size; row += 1) {
-    const tileCoverage = new Float64Array(size);
-    const markCoverage = new Float64Array(size);
-    const candidates = rows[row] ?? [];
-    for (let sub = 0; sub < subRows; sub += 1) {
-      const y = row + (sub + 0.5) / subRows;
-      for (const [start, end] of rounded ? roundedTileSpans(y, size) : [[0, size] as const]) {
-        accumulate(tileCoverage, start, end);
-      }
-      for (const [start, end] of union(candidates.flatMap((capsule) => capsuleSpan(capsule, y)))) {
-        accumulate(markCoverage, start, end);
-      }
-    }
+    const tileCoverage = rowCoverage(size, row, (y) =>
+      rounded ? roundedTileSpans(y, size) : [[0, size]],
+    );
+    const painted = layers.map(({ color, spans }) => ({
+      color,
+      coverage: rowCoverage(size, row, spans),
+    }));
     for (let column = 0; column < size; column += 1) {
-      const coverage = (markCoverage[column] ?? 0) / subRows;
-      const pixel = tile.map((channel, at) =>
-        Math.round(channel + ((mark[at] ?? 0) - channel) * coverage),
-      );
-      if (rounded) pixel.push(Math.round(((tileCoverage[column] ?? 0) / subRows) * 255));
+      const pixel = painted
+        .reduce(
+          (below, { color, coverage }) =>
+            below.map(
+              (channel, at) => channel + ((color[at] ?? 0) - channel) * (coverage[column] ?? 0),
+            ),
+          navy,
+        )
+        .map(Math.round);
+      if (rounded) pixel.push(Math.round((tileCoverage[column] ?? 0) * 255));
       raw.set(pixel, row * rowLength + 1 + column * channels);
     }
   }
@@ -68,30 +67,19 @@ export function renderPwaIcon(icon: PwaIcon): Buffer {
   ]);
 }
 
-/**
- * Maps a point of the loop mark's stroke master (the `viewBox` units of its SVG) to pixel coordinates on a
- * `size` icon canvas.
- */
-export function markToPixel(size: number, [x, y]: Point): Point {
-  const { scale, left, top } = placement(size);
-  return [left + x * scale, top + y * scale];
-}
+type Point = readonly [x: number, y: number];
 
 type Span = readonly [start: number, end: number];
 
-interface Capsule {
-  from: Point;
-  to: Point;
-  radius: number;
+interface Layer {
+  color: readonly number[];
+  spans: (y: number) => readonly Span[];
 }
 
-type PixelCapsule = Capsule & {
-  directionX: number;
-  directionY: number;
-  length: number;
-  top: number;
-  bottom: number;
-};
+interface Placement {
+  scale: number;
+  drop: number;
+}
 
 interface Arc {
   center: Point;
@@ -101,51 +89,57 @@ interface Arc {
   ry: number;
 }
 
-const markShare = 0.78;
+const canvas = 120;
+const letterCenter = [60, 58] as const satisfies Point;
+const placements = {
+  full: { letter: { scale: 1, drop: 0 }, wave: { scale: 1, drop: 0 } },
+  "safe-circle": { letter: { scale: 76 / 88, drop: 0 }, wave: { scale: 1, drop: -3 } },
+} as const satisfies Record<"full" | "safe-circle", Record<"letter" | "wave", Placement>>;
 const tileRadiusShare = 0.12;
 const subRows = 16;
-const maxSegment = 2;
+const maxSegment = 0.3;
 const rgbColorType = 2;
 const rgbaColorType = 6;
 
-const strokeMasterErrors = {
-  UNSUPPORTED_COMMAND:
-    "A stroke master path uses a command other than one leading M, then L, C or A",
-  ROTATED_ARC: "A stroke master arc has an x-axis rotation, which the flattener does not support",
+const navy = hexToRgb(designTokens.light.color.foreground);
+const white = hexToRgb(designTokens.light.color.primaryForeground);
+const red = hexToRgb(designTokens.light.color.brandRed);
+
+const pixelDrawing = [
+  "................",
+  "................",
+  "...www...www....",
+  "..wrrrw.wwww....",
+  "..wrrrwww..ww...",
+  "..wrrrww...ww...",
+  "...wwww....ww...",
+  "....www....ww...",
+  "....ww.....ww...",
+  "....ww.....ww...",
+  "rrrrwwrrrrrwwrrr",
+  "rrrrwwrrrrrwwrrr",
+  "rrrrwwrrrrrwwrrr",
+  "rrrrrrrrrrrrrrrr",
+  "rrrrrrrrrrrrrrrr",
+  "rrrrrrrrrrrrrrrr",
+] as const;
+
+const pixelLayers: readonly Layer[] = [
+  { color: white, spans: (y) => pixelSpans("w", y) },
+  { color: red, spans: (y) => pixelSpans("r", y) },
+];
+
+const logoPathErrors = {
+  UNSUPPORTED_COMMAND: "A logo path uses a command other than one leading M, then L, C, A or Z",
+  ROTATED_ARC: "A logo path arc has an x-axis rotation, which the flattener does not support",
 } as const;
 
-class StrokeMasterError extends Error {
-  constructor(reason: keyof typeof strokeMasterErrors) {
-    super(strokeMasterErrors[reason]);
-    this.name = "StrokeMasterError";
+class LogoPathError extends Error {
+  constructor(reason: keyof typeof logoPathErrors) {
+    super(logoPathErrors[reason]);
+    this.name = "LogoPathError";
   }
 }
-
-const markCapsules = strokeMaster.flatMap(({ width, paths }) =>
-  paths.flatMap((path) => {
-    const points = flattenPath(path);
-    return points.slice(1).map((to, index): Capsule => ({
-      from: points[index] ?? to,
-      to,
-      radius: width / 2,
-    }));
-  }),
-);
-
-const inkBox = markCapsules.reduce(
-  (box, { from, to, radius }) => ({
-    left: Math.min(box.left, from[0] - radius, to[0] - radius),
-    top: Math.min(box.top, from[1] - radius, to[1] - radius),
-    right: Math.max(box.right, from[0] + radius, to[0] + radius),
-    bottom: Math.max(box.bottom, from[1] + radius, to[1] + radius),
-  }),
-  {
-    left: Number.POSITIVE_INFINITY,
-    top: Number.POSITIVE_INFINITY,
-    right: Number.NEGATIVE_INFINITY,
-    bottom: Number.NEGATIVE_INFINITY,
-  },
-);
 
 const pngSignature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
@@ -157,99 +151,52 @@ const crcTable = Array.from({ length: 256 }, (_, index) => {
   return crc >>> 0;
 });
 
-interface Placement {
-  scale: number;
-  left: number;
-  top: number;
+function pathLayers(size: number, drawing: keyof typeof placements): readonly Layer[] {
+  const { letter, wave } = placements[drawing];
+  return [
+    { color: red, spans: polygonSpans(placed(logoPaths.wave, size, wave)) },
+    { color: white, spans: polygonSpans(placed(logoPaths.letter, size, letter)) },
+    { color: red, spans: polygonSpans(placed(logoPaths.ball, size, letter)) },
+  ];
 }
 
-function placement(size: number): Placement {
-  const scale = (size * markShare) / (inkBox.right - inkBox.left);
-  return {
-    scale,
-    left: size / 2 - ((inkBox.left + inkBox.right) / 2) * scale,
-    top: size / 2 - ((inkBox.top + inkBox.bottom) / 2) * scale,
+function placed(path: string, size: number, { scale, drop }: Placement): readonly Point[] {
+  const [centerX, centerY] = letterCenter;
+  return flattenPath(path).map(([x, y]): Point => [
+    ((centerX + (x - centerX) * scale) * size) / canvas,
+    ((centerY + (y - centerY) * scale + drop) * size) / canvas,
+  ]);
+}
+
+function polygonSpans(points: readonly Point[]): Layer["spans"] {
+  return (y) => {
+    const crossings = points
+      .flatMap((from, index) => {
+        const to = points[(index + 1) % points.length] ?? from;
+        if (from[1] <= y === to[1] <= y) return [];
+        return [from[0] + ((y - from[1]) / (to[1] - from[1])) * (to[0] - from[0])];
+      })
+      .toSorted((first, second) => first - second);
+    return crossings.flatMap((start, index) =>
+      index % 2 === 0 ? [[start, crossings[index + 1] ?? start] as const] : [],
+    );
   };
 }
 
-function capsuleRows(size: number): readonly PixelCapsule[][] {
-  const { scale } = placement(size);
-  const rows = Array.from({ length: size }, (): PixelCapsule[] => []);
-  for (const capsule of markCapsules) {
-    const from = markToPixel(size, capsule.from);
-    const to = markToPixel(size, capsule.to);
-    const radius = capsule.radius * scale;
-    const length = Math.sqrt(
-      (to[0] - from[0]) * (to[0] - from[0]) + (to[1] - from[1]) * (to[1] - from[1]),
-    );
-    const pixel: PixelCapsule = {
-      from,
-      to,
-      radius,
-      directionX: length === 0 ? 0 : (to[0] - from[0]) / length,
-      directionY: length === 0 ? 0 : (to[1] - from[1]) / length,
-      length,
-      top: Math.min(from[1], to[1]) - radius,
-      bottom: Math.max(from[1], to[1]) + radius,
-    };
-    const last = Math.min(size - 1, Math.floor(pixel.bottom));
-    for (let row = Math.max(0, Math.floor(pixel.top)); row <= last; row += 1) {
-      rows[row]?.push(pixel);
+function pixelSpans(ink: "w" | "r", y: number): readonly Span[] {
+  return Array.from(pixelDrawing[Math.floor(y)] ?? "").flatMap((pixel, column) =>
+    pixel === ink ? [[column, column + 1] as const] : [],
+  );
+}
+
+function rowCoverage(size: number, row: number, spans: Layer["spans"]): Float64Array {
+  const coverage = new Float64Array(size);
+  for (let sub = 0; sub < subRows; sub += 1) {
+    for (const [start, end] of spans(row + (sub + 0.5) / subRows)) {
+      accumulate(coverage, start, end);
     }
   }
-  return rows;
-}
-
-function capsuleSpan(capsule: PixelCapsule, y: number): readonly Span[] {
-  if (y <= capsule.top || y >= capsule.bottom) return [];
-  let start = Number.POSITIVE_INFINITY;
-  let end = Number.NEGATIVE_INFINITY;
-  for (const [x, centerY] of [capsule.from, capsule.to]) {
-    const reach = capsule.radius * capsule.radius - (y - centerY) * (y - centerY);
-    if (reach > 0) {
-      const half = Math.sqrt(reach);
-      start = Math.min(start, x - half);
-      end = Math.max(end, x + half);
-    }
-  }
-  const band = bandSpan(capsule, y);
-  if (band !== undefined) {
-    start = Math.min(start, band[0]);
-    end = Math.max(end, band[1]);
-  }
-  return start < end ? [[start, end]] : [];
-}
-
-function bandSpan(capsule: PixelCapsule, y: number): Span | undefined {
-  const { from, directionX, directionY, length, radius } = capsule;
-  if (length === 0) return undefined;
-  const along = solveRange(
-    directionX,
-    (y - from[1]) * directionY - from[0] * directionX,
-    0,
-    length,
-  );
-  const across = solveRange(
-    -directionY,
-    (y - from[1]) * directionX + from[0] * directionY,
-    -radius,
-    radius,
-  );
-  if (along === undefined || across === undefined) return undefined;
-  const start = Math.max(along[0], across[0]);
-  const end = Math.min(along[1], across[1]);
-  return start < end ? [start, end] : undefined;
-}
-
-function solveRange(slope: number, offset: number, low: number, high: number): Span | undefined {
-  if (slope === 0) {
-    return offset >= low && offset <= high
-      ? [Number.NEGATIVE_INFINITY, Number.POSITIVE_INFINITY]
-      : undefined;
-  }
-  const first = (low - offset) / slope;
-  const second = (high - offset) / slope;
-  return [Math.min(first, second), Math.max(first, second)];
+  return coverage.map((total) => total / subRows);
 }
 
 function flattenPath(path: string): readonly Point[] {
@@ -267,7 +214,8 @@ function flattenPath(path: string): readonly Point[] {
       points.push(...cubicPoints(current, readPoint(), readPoint(), readPoint()));
     else if (command === "A")
       points.push(...arcPoints(current, read(), read(), read(), read(), read(), readPoint()));
-    else throw new StrokeMasterError("UNSUPPORTED_COMMAND");
+    else if (command !== "Z" || index < tokens.length)
+      throw new LogoPathError("UNSUPPORTED_COMMAND");
   }
   return points;
 }
@@ -295,7 +243,7 @@ function arcPoints(
   sweep: number,
   to: Point,
 ): readonly Point[] {
-  if (rotation !== 0) throw new StrokeMasterError("ROTATED_ARC");
+  if (rotation !== 0) throw new LogoPathError("ROTATED_ARC");
   const start: Point = [from[0] / rx, from[1] / ry];
   const end: Point = [to[0] / rx, to[1] / ry];
   const halfX = (start[0] - end[0]) / 2;
@@ -338,16 +286,6 @@ function distance(first: Point, second: Point): number {
   const dx = second[0] - first[0];
   const dy = second[1] - first[1];
   return Math.sqrt(dx * dx + dy * dy);
-}
-
-function union(spans: readonly Span[]): readonly Span[] {
-  const merged: [number, number][] = [];
-  for (const [start, end] of spans.toSorted((first, second) => first[0] - second[0])) {
-    const last = merged.at(-1);
-    if (last !== undefined && start <= last[1]) last[1] = Math.max(last[1], end);
-    else merged.push([start, end]);
-  }
-  return merged;
 }
 
 function roundedTileSpans(y: number, size: number): readonly Span[] {

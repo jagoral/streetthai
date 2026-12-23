@@ -13,7 +13,7 @@ import { useOneShotEnd } from "../lib/one-shot.ts";
 import { prefersReducedMotion } from "../lib/reduced-motion.ts";
 import { useLiveStyle } from "../lib/use-live-style.ts";
 import { cn } from "../lib/utils.ts";
-import { LoopMark } from "./loop-mark.tsx";
+import { LogoMark } from "./logo-mark.tsx";
 import { NavGlyph, navItems, useCurrentNavIndex, type NavItem } from "./nav-items.tsx";
 import { useRailCollapse } from "./rail-collapse.tsx";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip.tsx";
@@ -60,9 +60,9 @@ export function SideRail() {
           <Link
             to="/"
             aria-label="StreetThai"
-            className="flex min-h-11 items-center gap-1.5 rounded-xl px-1 text-ui-md font-medium text-foreground transition-[opacity,visibility] duration-150 ease-settle rail-collapsed:invisible rail-collapsed:opacity-0"
+            className="flex min-h-11 items-center gap-2 rounded-xl px-1 text-ui-md font-medium text-foreground transition-[opacity,visibility] duration-150 ease-settle rail-collapsed:invisible rail-collapsed:opacity-0"
           >
-            <LoopMark className="h-[1.859rem] w-[2.168rem]" />
+            <LogoMark className="h-[1.375rem] w-[1.729rem]" />
             StreetThai
           </Link>
         </div>

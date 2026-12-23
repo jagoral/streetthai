@@ -55,6 +55,10 @@ test("the index route renders the installable app shell in the stored theme afte
 
   const appleTouchIcon = await page.locator('link[rel="apple-touch-icon"]').getAttribute("href");
   await expectSquarePng(page.request, appleTouchIcon, 180);
+  for (const size of [16, 32]) {
+    const favicon = page.locator(`link[rel="icon"][sizes="${size}x${size}"]`);
+    await expectSquarePng(page.request, await favicon.getAttribute("href"), size);
+  }
 
   const manifestHref = await page.locator('link[rel="manifest"]').getAttribute("href");
   const manifestResponse = await page.request.get(manifestHref ?? "");

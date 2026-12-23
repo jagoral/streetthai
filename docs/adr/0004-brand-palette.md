@@ -1,10 +1,10 @@
 # Harbour Navy is the brand palette
 
-StreetThai's colors come from the Color Hunt "popular" palette Harbour Navy: page white `#F9F7F7`, ice `#DBE2EF`, harbour blue `#3F72AF` and navy ink `#112D4E`. The tokens live in `designTokens.light.color` and `designTokens.dark.color` in [`packages/ui/lib/design-tokens.ts`](../../packages/ui/lib/design-tokens.ts), so the PWA, its manifest and theme-color, and the NitroUI app ([ADR-0002](0002-ui-stack.md)) all read the same hex values. Harbour Navy colors the light theme and the logo tile; the dark theme is charcoal. This was the owner's call. The palette keeps the interface cool and calm, so the only warm, saturated color on a learning screen is a tone syllable. It also avoids the generic AI-generated look: no beige or cream surfaces, and no serif type ([ADR-0006](0006-one-focus-per-screen.md)).
+StreetThai's colors come from the Color Hunt "popular" palette Harbour Navy: page white `#F9F7F7`, ice `#DBE2EF`, harbour blue `#3F72AF` and navy ink `#112D4E`. The tokens live in `designTokens.light.color` and `designTokens.dark.color` in [`packages/ui/lib/design-tokens.ts`](../../packages/ui/lib/design-tokens.ts), so the PWA, its manifest and theme-color, and the NitroUI app ([ADR-0002](0002-ui-stack.md)) all read the same hex values. Harbour Navy colors the light theme and the logo tile; the dark theme is charcoal. This was the owner's call. The palette keeps the interface cool and calm, so the only warm, saturated color in a learning screen's content is a tone syllable. It also avoids the generic AI-generated look: no beige or cream surfaces, and no serif type ([ADR-0006](0006-one-focus-per-screen.md)).
 
 ## Navy ink is primary, and harbour blue is only the focus ring
 
-Navy, not a hue, is `primary`. The Phrase Card draws Play and active fills in ink ([ADR-0006](0006-one-focus-per-screen.md)), so one navy button stays the heaviest object on each screen. Harbour blue `#3F72AF` is used only for the light focus `ring`, because a blue button or link would compete with the low tone. Dark mode is near-neutral charcoal, not navy: the owner rejected a blue dark theme. Its surfaces carry almost no chroma and step up in lightness (page, card, `muted`, popover), so they read without borders and the tone syllables are the only color on a dark learning screen. Its `primary` is a soft white, which plays the role ink plays in light.
+Navy, not a hue, is `primary`. The Phrase Card draws Play and active fills in ink ([ADR-0006](0006-one-focus-per-screen.md)), so one navy button stays the heaviest object on each screen. Harbour blue `#3F72AF` is used only for the light focus `ring`, because a blue button or link would compete with the low tone. Dark mode is near-neutral charcoal, not navy: the owner rejected a blue dark theme. Its surfaces carry almost no chroma and step up in lightness (page, card, `muted`, popover), so they read without borders and the tone syllables are the only color in a dark learning screen's content. Its `primary` is a soft white, which plays the role ink plays in light.
 
 | Token | Light | Dark | Role | Contrast |
 | :--- | :--- | :--- | :--- | :--- |
@@ -37,13 +37,20 @@ The floating tab bar ([chapter 07 §1B](../../internal-docs/product-vision/07-ux
 
 The glass is opaque enough that labels keep AA over any content that scrolls under it: the inactive label reaches 6.66 (light) and 7.68 (dark) on the glass over the page, and the active `foreground` label reaches 10.69 and 10.24 on its capsule.
 
-## The logo is the low-tone word อีก drawn in one line
+## The logo is the letter ท with a red ball in its ring
 
-The logo writes อีก (`ìik`, "again") as one round-capped stroke: the leg of ก turns at the baseline into an open line pill around the word, broken at the bottom and at the top, where ี rises out of it. It is drawn in the `low` tone because `ìik` is spoken low, so the color still means spoken tone and the mark looks like the app's own tone syllables. It sits straight on the `background` token, `#384da9` on page white and `#72e1fe` on charcoal, never on a plate and never filled. At 32 px and below, the favicon keeps only ก and the right half of the pill, because ี closes up at that size. [`apps/web/src/lib/loop-mark-strokes.ts`](../../apps/web/src/lib/loop-mark-strokes.ts) holds the stroke master as SVG paths, which the rail logo draws directly. [`apps/web/scripts/pwa-icons.ts`](../../apps/web/scripts/pwa-icons.ts) renders every PWA icon as the dark `low` mark on a navy ink tile (the light `foreground`), 78% of the tile wide, which keeps the maskable icon inside its safe circle.
+The logo is ท, the first consonant of ไทย ("Thai"), drawn with a large open ring head that holds a red ball. Its colors are the Thai flag's navy, red and white, but never the flag's stripes, because Thai law restricts registering the flag as a trademark. This was the owner's call over the full word ไทย: one letter stays bold at 16 px and works without a tile, although someone who can't read Thai connects the word with Thailand more easily.
+
+- **On the app icon,** a white letter stands in a red wave on a navy ink tile (the light `foreground`). The maskable icon draws the letter at 76 of 120 units instead of 88, which keeps it inside the safe circle.
+- **Without a tile,** in the rail and beside the name, only the letter and the ball remain. The letter takes the `foreground` color of its theme, and there is never a plate behind it.
+- **In one color,** the ball is left out and the ring stays open, because a filled ring no longer reads as Thai.
+- **At 16 px,** the favicon has its own pixel drawing, because the ring and ball blur when the full drawing is scaled that far down.
+
+The red is the `brandRed` token, `#e8273c` in both themes, and only the logo uses it. [`apps/web/src/lib/logo-paths.ts`](../../apps/web/src/lib/logo-paths.ts) holds the letter, ball and wave as SVG paths, which [`LogoMark`](../../apps/web/src/components/logo-mark.tsx) draws directly and [`apps/web/scripts/pwa-icons.ts`](../../apps/web/scripts/pwa-icons.ts) renders into every icon and favicon.
 
 ## Tone colors mean spoken tone only, and mid is ink
 
-Each tone colors its Sound Spelling syllable and the contour sign under it, with no box ([chapter 06 §2](../../internal-docs/product-vision/06-thai-phonetics-and-tone-system.md#2-tone-syllables-colour-diacritic-and-contour-sign-wcag-2x-verified)). Mid uses the ink `foreground`, mirroring the romanization, where mid has no diacritic. A tone color never marks consonant class or a state, and the only brand element drawn in a tone color is the logo, which is itself a low-tone word. The semantic variable is `--tone-<tone>` (Paper calls it `--tone-<tone>-text`), and Tailwind exposes it as `text-tone-<tone>`.
+Each tone colors its Sound Spelling syllable and the contour sign under it, with no box ([chapter 06 §2](../../internal-docs/product-vision/06-thai-phonetics-and-tone-system.md#2-tone-syllables-colour-diacritic-and-contour-sign-wcag-2x-verified)). Mid uses the ink `foreground`, mirroring the romanization, where mid has no diacritic. A tone color never marks consonant class, a state or the logo. The semantic variable is `--tone-<tone>` (Paper calls it `--tone-<tone>-text`), and Tailwind exposes it as `text-tone-<tone>`.
 
 | Tone | Light | Dark |
 | :--- | :--- | :--- |
