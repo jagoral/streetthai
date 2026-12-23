@@ -9,6 +9,7 @@ export {
   type PackCounts,
   type PackSummary,
 } from "./lib/loader.ts";
+export { particleScript } from "./lib/data/particles.ts";
 export type { PackEntry } from "./lib/packs.ts";
 export { parseStudioPack, StudioPackError } from "./lib/parse/studio-pack.ts";
 export {
@@ -21,6 +22,7 @@ export {
   phraseCardSchema,
   phraseLineSchema,
   priceItemSchema,
+  replyVariantSchema,
   reviewStatuses,
   spotCheckSchema,
   studioPackSchema,
@@ -35,6 +37,7 @@ export {
   type PhraseCard,
   type PhraseLine,
   type PriceItem,
+  type ReplyVariant,
   type ReviewStatus,
   type SpotCheck,
   type StudioPack,

@@ -1,0 +1,125 @@
+import {
+  dishSchema,
+  phraseCardSchema,
+  priceItemSchema,
+  type Dish,
+  type PhraseCard,
+  type PriceItem,
+  type Voice,
+} from "@streetthai/content";
+import type { z } from "zod";
+import type { DishBrief, PhraseBrief, PriceBrief } from "./briefs.ts";
+import {
+  femaleLineProblems,
+  lineProblems,
+  sharedLineProblems,
+  spacingProblems,
+  spokenBy,
+  type SpokenLine,
+} from "./check-line.ts";
+import { generatedSchemas, parseGenerated, type GeneratedLine } from "./parse/generated.ts";
+import { isNumeral, numberReadings } from "./thai-number.ts";
+
+/** A raw generation either becomes an item, or yields every problem found and no item. */
+export type Check<Item> =
+  | { readonly ok: true; readonly item: Item }
+  | { readonly ok: false; readonly problems: readonly string[] };
+
+export function checkPhrase(brief: PhraseBrief, text: string): Check<PhraseCard> {
+  const parsed = parseGenerated(generatedSchemas.phrase, text);
+  if (!parsed.ok) return parsed;
+  const { meaning, tip, line, female = line, replies } = parsed.value;
+  const problems = [
+    ...lineProblems("line", line),
+    ...(female === line
+      ? sharedLineProblems("line", line)
+      : [...lineProblems("female", female), ...femaleLineProblems("female", female)]),
+    ...replies.flatMap((reply, index) => [
+      ...lineProblems(`replies.${index}`, reply.line, "optional"),
+      ...sharedLineProblems(`replies.${index}`, reply.line),
+    ]),
+    ...(thaiScript.test(tip) ? ["tip: Thai script is not allowed here."] : []),
+  ];
+  return judge(problems, phraseCardSchema, {
+    id: brief.id,
+    status: "generated",
+    meaning,
+    tip,
+    lines: {
+      male: spokenBy("male", brief.sentence, line),
+      female: spokenBy("female", brief.sentence, female),
+    },
+    replyVariants: replies.map((reply) => ({
+      meaning: reply.meaning,
+      lines: bothVoices(reply.question ? "question" : "statement", reply.line),
+    })),
+  });
+}
+
+export function checkPrice(brief: PriceBrief, text: string): Check<PriceItem> {
+  const parsed = parseGenerated(generatedSchemas.price, text);
+  if (!parsed.ok) return parsed;
+  const { line } = parsed.value;
+  const problems = [
+    ...lineProblems("line", line),
+    ...spacingProblems("line", line),
+    ...amountProblems("line", brief, line),
+  ];
+  return judge(problems, priceItemSchema, {
+    id: priceId(brief),
+    status: "generated",
+    amount: brief.amount,
+    lines: bothVoices("statement", line),
+  });
+}
+
+export function checkDish(brief: DishBrief, text: string): Check<Dish> {
+  const parsed = parseGenerated(generatedSchemas.dish, text);
+  if (!parsed.ok) return parsed;
+  const { line } = parsed.value;
+  return judge([...lineProblems("line", line), ...spacingProblems("line", line)], dishSchema, {
+    slug: brief.slug,
+    status: "generated",
+    name: brief.name,
+    sentences: bothVoices("statement", line),
+  });
+}
+
+export function priceId(brief: PriceBrief): string {
+  return `baht-${brief.amount}`;
+}
+
+function bothVoices(
+  sentence: PhraseBrief["sentence"],
+  line: GeneratedLine,
+): Record<Voice, SpokenLine> {
+  return {
+    male: spokenBy("male", sentence, line),
+    female: spokenBy("female", sentence, line),
+  };
+}
+
+function judge<Item>(
+  problems: readonly string[],
+  schema: z.ZodType<Item>,
+  item: object,
+): Check<Item> {
+  if (problems.length > 0) return { ok: false, problems };
+  const parsed = parseGenerated(schema, JSON.stringify(item));
+  return parsed.ok ? { ok: true, item: parsed.value } : parsed;
+}
+
+function amountProblems(where: string, brief: PriceBrief, line: GeneratedLine): string[] {
+  const words = line.words.map((word) => word.thai);
+  const first = words.findIndex(isNumeral);
+  const last = words.findLastIndex(isNumeral);
+  const said = first === -1 ? "" : words.slice(first, last + 1).join("");
+  const accepted = numberReadings(brief.amount, brief.reading);
+  return accepted.includes(said)
+    ? []
+    : [
+        `${where}: the line must say ${brief.amount} as ${accepted.join(" or ")}, in its own words.`,
+      ];
+}
+
+const thaiScript = /\p{Script=Thai}/u;

@@ -6,6 +6,7 @@ import { page } from "vitest/browser";
 import { PhraseCardScreen } from "../src/features/phrases/phrase-card-screen.tsx";
 import { PhraseList } from "../src/features/phrases/phrase-list.tsx";
 import globalCss from "../src/styles.css?inline";
+import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { cardWithClip, fixtureClipUrl, seedPhrases, worstCaseCard } from "./phrase-content.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
@@ -121,6 +122,38 @@ test("the dock plays the chosen voice's line through the audio adapter and shows
   await expect.element(page.getByText("Preview Audio")).not.toBeInTheDocument();
   expect(audio.stops).toBeGreaterThanOrEqual(1);
   expect(audio.started).toEqual([fixtureClipUrl, fixtureClipUrl]);
+});
+
+test("a clip that cannot play says so next to Play, and the next try clears it", async () => {
+  await page.viewport(360, 740);
+  const audio = new FakeAudioPlayer();
+  mountCard(cardWithClip("male"), audio);
+  const play = page.getByRole("button", { name: "Play your line" });
+  const message = page.getByText("This clip didn't play. Check your connection and try again.");
+
+  await play.click();
+  audio.fail(new ClipPlaybackError(fixtureClipUrl));
+
+  await expect.element(message).toBeVisible();
+  expect(page.getByRole("alert").element()).toBe(message.element());
+  await expect.element(play).toHaveAttribute("aria-pressed", "false");
+  expectNoHorizontalOverflow(page.getByRole("main").element());
+
+  await play.click();
+  await expect.element(message).not.toBeInTheDocument();
+  expect(audio.started).toHaveLength(2);
+});
+
+test("a blocked autoplay is not reported as a connection problem", async () => {
+  const audio = new FakeAudioPlayer();
+  mountCard(cardWithClip("male"), audio);
+  const play = page.getByRole("button", { name: "Play your line" });
+
+  await play.click();
+  audio.fail(new DOMException("blocked", "NotAllowedError"));
+
+  await expect.element(play).toHaveAttribute("aria-pressed", "false");
+  await expect.element(page.getByRole("alert")).not.toBeInTheDocument();
 });
 
 test("Play is hidden without a clip for the chosen voice, and a studio clip has no [Preview Audio] badge", async () => {

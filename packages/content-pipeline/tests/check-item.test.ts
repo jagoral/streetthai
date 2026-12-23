@@ -1,0 +1,234 @@
+import { describe, expect, test } from "vitest";
+import { checkDish, checkPhrase, checkPrice, numberReadings } from "../index.ts";
+import {
+  fortyBaht,
+  generated,
+  generatedDish,
+  generatedPrice,
+  marketDish,
+  politeLine,
+  questionBrief,
+  questionReply,
+  softenedLine,
+  statementBrief,
+  vendorReply,
+} from "./builders.ts";
+
+describe("checkPhrase", () => {
+  test("turns one line into a Phrase Card with both voices and joined syllables", () => {
+    expect(checkPhrase(statementBrief, generated())).toMatchObject({
+      ok: true,
+      item: {
+        id: "stop-here",
+        status: "generated",
+        lines: {
+          male: {
+            thai: "จอดตลาดครับ",
+            particle: "kráp",
+            syllables: [
+              { soundSpelling: "jɔ̀ɔt", tone: "low", joinsNext: false },
+              { soundSpelling: "dtà", tone: "low", joinsNext: true },
+              { soundSpelling: "làat", tone: "low", joinsNext: false },
+              { soundSpelling: "kráp", tone: "high", joinsNext: false },
+            ],
+          },
+          female: { thai: "จอดตลาดค่ะ", particle: "kâ" },
+        },
+        replyVariants: [
+          { meaning: "By the market.", lines: { male: { thai: "จอดตลาด" } } },
+          { lines: { male: { particle: "kráp" }, female: { particle: "ká" } } },
+        ],
+      },
+    });
+  });
+
+  test.each([
+    ["a statement", statementBrief, politeLine, "จอดตลาดค่ะ", "kâ", "falling"],
+    ["a question", questionBrief, politeLine, "จอดตลาดคะ", "ká", "high"],
+    ["a statement softened with ná", statementBrief, softenedLine, "จอดตลาดนะคะ", "ká", "high"],
+  ] as const)(
+    "ends %s for a woman as chapter 06 does",
+    (_name, brief, line, thai, particle, tone) => {
+      const check = checkPhrase(brief, generated({ line }));
+      const female = check.ok ? check.item.lines.female : undefined;
+      expect(female).toMatchObject({ thai, particle });
+      expect(female?.syllables.at(-1)).toEqual({ soundSpelling: particle, tone, joinsNext: false });
+    },
+  );
+
+  test("gives a reply without a polite ending no particle in either voice", () => {
+    const check = checkPhrase(statementBrief, generated());
+    const lines = check.ok ? check.item.replyVariants[0]?.lines : undefined;
+    expect([lines?.male.particle, lines?.female.particle]).toEqual([undefined, undefined]);
+  });
+
+  test("takes a separate female line only where the pronoun differs", () => {
+    const check = checkPhrase(
+      statementBrief,
+      generated({ line: `ผม=pǒm:r ${politeLine}`, female: `ฉัน=chán:h ${politeLine}` }),
+    );
+    expect(check).toMatchObject({
+      ok: true,
+      item: { lines: { male: { thai: "ผมจอดตลาดครับ" }, female: { thai: "ฉันจอดตลาดค่ะ" } } },
+    });
+  });
+
+  test.each([
+    ["ไหม=mái:h", "จอดตลาดไหมคะ"],
+    ["เหรอ=rə̌ə:r", "จอดตลาดเหรอคะ"],
+  ])("ends a reply asked with %s high even when the model calls it a statement", (word, thai) => {
+    const reply = { ...vendorReply, line: politeLine.replace("*", `${word} *`) };
+    const check = checkPhrase(statementBrief, generated({ replies: [reply, questionReply] }));
+    const female = check.ok ? check.item.replyVariants[0]?.lines.female : undefined;
+    expect(female).toMatchObject({ thai, particle: "ká" });
+  });
+
+  test("allows words that only look like a glued ending or a known word", () => {
+    const line = withWord("ชนะ=chá:h-ná:h ผ้าไหม=pâa:f-mǎi:r ไหม้=mâi:f");
+    expect(checkPhrase(statementBrief, generated({ line }))).toMatchObject({ ok: true });
+  });
+
+  test("allows a thank-you, which only contains the banned bare pronoun", () => {
+    const line = withWord("ขอบคุณ=kɔ̀ɔp:l-kun:m");
+    expect(checkPhrase(statementBrief, generated({ line })).ok).toBe(true);
+  });
+
+  test("keeps the space Thai itself needs and hides the ones between words", () => {
+    const line = "ช้า=cháa:h ๆ=cháa:h _ หน่อย=nɔ̀i:l *";
+    expect(checkPhrase(statementBrief, generated({ line }))).toMatchObject({
+      ok: true,
+      item: { lines: { male: { thai: "ช้าๆ หน่อยครับ" } } },
+    });
+  });
+
+  test.each([
+    ["not JSON", "Here is your phrase"],
+    ["a missing line", generated({ line: undefined })],
+    ["a line without its polite ending", generated({ line: vendorReply.line })],
+    ["a word without its sound", generated({ line: withWord("หน้า") })],
+    ["an unknown tone letter", generated({ line: withWord("หน้า=nâa:x") })],
+    ["Sound Spelling where the Thai belongs", generated({ line: withWord("nâa=nâa:f") })],
+    ["Latin letters in the Thai", generated({ line: withWord("QR=kiu:m") })],
+    ["digits in the Thai", generated({ line: withWord("5=hâa:f") })],
+    ["a bare คุณ", generated({ line: withWord("คุณ=kun:m") })],
+    ["an RTGS spelling", generated({ line: withWord("เผ็ด=phèt:l") })],
+    ["a tone that contradicts its mark", generated({ line: withWord("เผ็ด=pèt:h") })],
+    [
+      "a word spelled differently from the golden corpus",
+      generated({ line: withWord("ห้อง=hɔ̂ɔng:f") }),
+    ],
+    ["เท่าไหร่ with a falling end", generated({ line: withWord("เท่าไหร่=tâo:f-râi:f") })],
+    [
+      "a known word spelled wrong at the end of a longer one",
+      generated({ line: withWord("เผ็ดน้อย=pèt:l-nɔ̀i:l") }),
+    ],
+    [
+      "a known word spelled wrong at the start of a longer one",
+      generated({ line: withWord("ห้องน้ำ=hɔ̂ɔng:f-náam:h") }),
+    ],
+    ["a particle glued to a word", generated({ line: withWord("ไหมครับ=mái:h-kráp:h") })],
+    ["a softener glued to a word", generated({ line: withWord("รอนะ=rɔɔ:m-ná:h") })],
+    ["a male pronoun both voices would say", generated({ line: withWord("ผม=pǒm:r") })],
+    ["a male pronoun in the female line", generated({ female: withWord("ผม=pǒm:r") })],
+    [
+      "a gendered pronoun in a reply",
+      generated({ replies: [{ ...vendorReply, line: "ฉัน=chán:h *" }, questionReply] }),
+    ],
+    ["a written-out particle", generated({ line: withWord("ครับ=kráp:h") })],
+    ["a polite mark inside the line", generated({ line: `* ${politeLine}` })],
+    ["an unsound female line", generated({ female: withWord("เผ็ด=phèt:l") })],
+    ["allergy copy", generated({ line: withWord("แพ้กุ้ง=pɛ́ɛ:h-gûng:f") })],
+    ["Thai script in the tip", generated({ tip: "Say ครับ last." })],
+    ["one reply", generated({ replies: [vendorReply] })],
+    [
+      "a reply with a wrong tone",
+      generated({ replies: [vendorReply, { ...questionReply, line: "มา=maa:r *" }] }),
+    ],
+  ])("rejects %s", (_name, text) => {
+    const check = checkPhrase(statementBrief, text);
+    expect(check.ok).toBe(false);
+    expect(check).not.toHaveProperty("item");
+  });
+});
+
+describe("checkPrice", () => {
+  test("turns one line into a price in both voices", () => {
+    expect(checkPrice(fortyBaht, generatedPrice())).toMatchObject({
+      ok: true,
+      item: {
+        id: "baht-40",
+        amount: 40,
+        status: "generated",
+        lines: { male: { thai: "สี่สิบบาทครับ" }, female: { thai: "สี่สิบบาทค่ะ" } },
+      },
+    });
+  });
+
+  test("rejects a line that says another amount", () => {
+    expect(checkPrice({ ...fortyBaht, amount: 14 }, generatedPrice()).ok).toBe(false);
+  });
+
+  test("rejects a second number, straight after the right one or after baht", () => {
+    expect(checkPrice(fortyBaht, generatedPrice("สี่สิบห้า=sìi:l-sìp:l-hâa:f")).ok).toBe(false);
+    const text = generatedPrice().replace("*", "ห้า=hâa:f *");
+    expect(checkPrice(fortyBaht, text)).toMatchObject({
+      ok: false,
+      problems: [expect.any(String)],
+    });
+  });
+});
+
+describe("numberReadings", () => {
+  test.each([
+    [14, "full", ["สิบสี่"]],
+    [20, "full", ["ยี่สิบ"]],
+    [21, "full", ["ยี่สิบเอ็ด"]],
+    [40, "full", ["สี่สิบ"]],
+    [105, "full", ["หนึ่งร้อยห้า"]],
+    [150, "full", ["หนึ่งร้อยห้าสิบ", "ร้อยห้าสิบ"]],
+    [250, "full", ["สองร้อยห้าสิบ"]],
+    [1500, "full", ["หนึ่งพันห้าร้อย"]],
+    [100, "short", ["ร้อยหนึ่ง", "ร้อยนึง"]],
+    [120, "short", ["ร้อยยี่"]],
+    [1200, "short", ["พันสอง"]],
+    [1500, "short", ["พันห้า"]],
+  ] as const)("reads %i (%s) as chapter 07 does", (amount, reading, expected) => {
+    expect(numberReadings(amount, reading)).toEqual(expected);
+  });
+});
+
+test("no two prices up to 9,999 baht share a full reading", () => {
+  const seen = new Map<string, number>();
+  const clashes: string[] = [];
+  for (let amount = 1; amount <= 9999; amount += 1) {
+    for (const reading of numberReadings(amount, "full")) {
+      const other = seen.get(reading);
+      if (other !== undefined) clashes.push(`${other} and ${amount}`);
+      seen.set(reading, amount);
+    }
+  }
+  expect(clashes).toEqual([]);
+  expect(seen.size).toBe(9999 + 90);
+});
+
+describe("checkDish", () => {
+  test("names the dish after its brief and orders it in both voices", () => {
+    expect(checkDish(marketDish, generatedDish())).toMatchObject({
+      ok: true,
+      item: {
+        slug: "joke",
+        name: "Joke",
+        sentences: { male: { particle: "kráp" }, female: { particle: "kâ" } },
+      },
+    });
+  });
+
+  test("rejects spaces between the words of an order", () => {
+    const check = checkDish(marketDish, generatedDish({ line: politeLine.replace(" *", " _ *") }));
+    expect(check).toEqual({ ok: false, problems: ["line: write the line without _."] });
+  });
+});
+
+function withWord(word: string): string {
+  return `${word} ${politeLine}`;
+}

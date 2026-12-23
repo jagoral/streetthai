@@ -82,7 +82,7 @@ test("the four root tabs, every loaded Phrase Card and dish page, the price dril
   const catalog = createContentCatalog(BUILD_MODE);
   const phraseCards = (await catalog.listPhrases()).map(({ id }) => `/phrases/${id}`);
   const dishPages = (await catalog.listDishes()).map(({ slug }) => `/food/${slug}`);
-  expect(phraseCards).toContain("/phrases/drop-off");
+  expect(phraseCards).toContain("/phrases/less-spicy");
   expect(dishPages).toContain("/food/pad-kra-pao");
   const routes = [
     "/",

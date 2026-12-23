@@ -7,9 +7,9 @@ export interface PackEntry {
 /** Committed Studio Packs, loaded on demand so routes and builds parse only the packs they need. */
 export const committedPackEntries: readonly PackEntry[] = [
   {
-    id: "placeholder-thin-slice",
+    id: "thin-slice",
     async load() {
-      const module = await import("../../../src/content/packs/placeholder-thin-slice.json");
+      const module = await import("../../../src/content/packs/thin-slice.json");
       return module.default;
     },
   },

@@ -1,0 +1,30 @@
+export const wordsBeforeHighParticle: readonly string[] = ["นะ", "สิ", "ล่ะ"];
+
+/** Words that make any line a question, whatever the brief or the model says. */
+export const questionWords: readonly string[] = ["ไหม", "เหรอ"];
+
+/** Endings that decide the particle, so they are never glued to the word before them. */
+export const wordsThatStandAlone: readonly string[] = [
+  ...questionWords,
+  ...wordsBeforeHighParticle,
+  "ครับ",
+  "ค่ะ",
+  "คะ",
+];
+
+/** Real words that only look like a glued ending. */
+export const wordsWithSuchAnEnding: readonly string[] = ["ชนะ", "ผ้าไหม"];
+
+export const malePronoun = "ผม";
+
+export const femalePronoun = "ฉัน";
+
+export const bannedWords: readonly string[] = ["คุณ", "ดิฉัน"];
+
+export const allergyWord = "แพ้";
+
+export const spokenVariants: readonly (readonly [heard: string, written: string])[] = [
+  ["มั้ย", "ไหม"],
+  ["นึง", "หนึ่ง"],
+  ["เช็ค", "เช็ก"],
+];

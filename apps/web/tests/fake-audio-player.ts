@@ -11,8 +11,9 @@ export class FakeAudioPlayer implements AudioPlayer {
   play(url: string): Promise<void> {
     this.#end();
     this.started.push(url);
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
       this.#resolveCurrent = resolve;
+      this.#rejectCurrent = reject;
     });
   }
 
@@ -25,10 +26,18 @@ export class FakeAudioPlayer implements AudioPlayer {
     this.#end();
   }
 
+  fail(error: Error): void {
+    this.#rejectCurrent?.(error);
+    this.#resolveCurrent = undefined;
+    this.#rejectCurrent = undefined;
+  }
+
   #resolveCurrent: (() => void) | undefined;
+  #rejectCurrent: ((error: Error) => void) | undefined;
 
   #end(): void {
     this.#resolveCurrent?.();
     this.#resolveCurrent = undefined;
+    this.#rejectCurrent = undefined;
   }
 }

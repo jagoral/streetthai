@@ -1,5 +1,5 @@
-import type { Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
+import thinSlice from "../src/content/packs/thin-slice.json" with { type: "json" };
 import { expect, test } from "./network-guard.ts";
 
 test.use({ serviceWorkers: "block" });
@@ -7,8 +7,13 @@ test.use({ serviceWorkers: "block" });
 test("a learner goes from Home to Phrases, opens a card and Play starts its clip", async ({
   page,
 }) => {
-  const clipUrl = "/e2e/thin-slice-clip.mp3";
-  const patchedChunks = await serveCardClip(page, clipUrl);
+  const [card] = thinSlice.phrases;
+  if (card === undefined) throw new Error("the committed pack has no phrases");
+  const clipUrl = card.lines.male.clip.url;
+  const clip = await readFile(new URL("../src/content/fixtures/fixture-clip.mp3", import.meta.url));
+  await page.route(clipUrl, (route) =>
+    route.fulfill({ status: 200, contentType: "audio/mpeg", body: clip }),
+  );
   await page.addInitScript(() => {
     const started: StartedClip[] = [];
     Object.assign(window, { startedClips: started });
@@ -36,36 +41,10 @@ test("a learner goes from Home to Phrases, opens a card and Play starts its clip
 
   await expect
     .poll(() => page.evaluate(() => Reflect.get(window, "startedClips")))
-    .toEqual([{ src: new URL(clipUrl, page.url()).href, outcome: "playing" }]);
-  expect(patchedChunks()).toBe(1);
+    .toEqual([{ src: clipUrl, outcome: "playing" }]);
 });
-
-const card = { id: "drop-off", meaning: "Please leave it at the lobby." } as const;
 
 interface StartedClip {
   src: string;
   outcome: string;
-}
-
-async function serveCardClip(page: Page, clipUrl: string): Promise<() => number> {
-  const clip = await readFile(new URL("../src/content/fixtures/fixture-clip.mp3", import.meta.url));
-  await page.route(`**${clipUrl}`, (route) =>
-    route.fulfill({ status: 200, contentType: "audio/mpeg", body: clip }),
-  );
-  const cardLines = new RegExp(`(id:(["'\`])${card.id}\\2[^]*?lines:\\{male:\\{)`);
-  let patched = 0;
-  await page.route("**/assets/*.js", async (route) => {
-    const response = await route.fetch();
-    const script = await response.text();
-    if (!cardLines.test(script)) {
-      await route.fulfill({ response });
-      return;
-    }
-    patched += 1;
-    await route.fulfill({
-      response,
-      body: script.replace(cardLines, `$1clip:{url:${JSON.stringify(clipUrl)},source:"preview"},`),
-    });
-  });
-  return () => patched;
 }

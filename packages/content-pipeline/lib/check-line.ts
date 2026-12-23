@@ -1,0 +1,127 @@
+import { particleScript, type Particle, type Syllable, type Voice } from "@streetthai/content";
+import type { PhraseBrief } from "./briefs.ts";
+import { knownSpellings } from "./data/known-spellings.ts";
+import {
+  allergyWord,
+  bannedWords,
+  femalePronoun,
+  malePronoun,
+  questionWords,
+  wordsBeforeHighParticle,
+  wordsThatStandAlone,
+  wordsWithSuchAnEnding,
+} from "./data/thai-rules.ts";
+import type { GeneratedLine, GeneratedWord } from "./parse/generated.ts";
+import { soundSpellingProblems } from "./sound-spelling.ts";
+
+/** Whether a line must end politely, as learner lines do, or may go without, as replies do. */
+export type ParticleRule = "required" | "optional";
+
+/** Everything wrong with one generated line, each problem prefixed with `where`. */
+export function lineProblems(
+  where: string,
+  line: GeneratedLine,
+  particleRule: ParticleRule = "required",
+): readonly string[] {
+  return [
+    ...(onlyThaiAndSpaces.test(line.thai)
+      ? []
+      : ["the Thai holds something other than Thai script and spaces."]),
+    ...line.words.flatMap(wordProblems),
+    ...(line.polite || particleRule === "optional" ? [] : ["the line must end with *."]),
+  ].map((problem) => `${where}: ${problem}`);
+}
+
+export function spacingProblems(where: string, line: GeneratedLine): readonly string[] {
+  return line.thai.includes(" ") ? [`${where}: write the line without _.`] : [];
+}
+
+/** A line both voices share must fit both, so it cannot hold a pronoun only one of them uses. */
+export function sharedLineProblems(where: string, line: GeneratedLine): readonly string[] {
+  return line.words
+    .filter(({ thai }) => thai === malePronoun || thai === femalePronoun)
+    .map(({ thai }) => `${where}: "${thai}" fits one voice only.`);
+}
+
+/** Problems in a line that only the female voice says. */
+export function femaleLineProblems(where: string, line: GeneratedLine): readonly string[] {
+  return line.words.some(({ thai }) => thai === malePronoun)
+    ? [`${where}: a woman does not say "${malePronoun}".`]
+    : [];
+}
+
+export interface SpokenLine {
+  readonly thai: string;
+  readonly particle?: Particle;
+  readonly syllables: readonly Syllable[];
+}
+
+/** The line as one voice says it, with the particle chapter 06 pairs with the voice and sentence. */
+export function spokenBy(
+  voice: Voice,
+  sentence: PhraseBrief["sentence"],
+  line: GeneratedLine,
+): SpokenLine {
+  const syllables = line.words.flatMap((word) =>
+    word.syllables.map((syllable, index) => ({
+      ...syllable,
+      joinsNext: index < word.syllables.length - 1,
+    })),
+  );
+  if (!line.polite) return { thai: line.thai, syllables };
+  const lastWord = line.words.at(-1)?.thai ?? "";
+  const high = [...questionWords, ...wordsBeforeHighParticle].includes(lastWord);
+  const female = sentence === "question" || high ? "ká" : "kâ";
+  const particle = voice === "male" ? "kráp" : female;
+  return {
+    thai: `${line.thai}${particleScript[particle]}`,
+    particle,
+    syllables: [
+      ...syllables,
+      { soundSpelling: particle, tone: particle === "kâ" ? "falling" : "high", joinsNext: false },
+    ],
+  };
+}
+
+function wordProblems(word: GeneratedWord): string[] {
+  const problems = word.syllables.flatMap((syllable) =>
+    soundSpellingProblems(syllable.soundSpelling, syllable.tone),
+  );
+  if (bannedWords.includes(word.thai) || word.thai.includes(allergyWord)) {
+    problems.push(`"${word.thai}" is banned.`);
+  }
+  if (particleScripts.includes(word.thai)) {
+    problems.push(`write * instead of "${word.thai}", at the end of the line only.`);
+  }
+  const glued = wordsThatStandAlone.find(
+    (ending) => word.thai !== ending && word.thai.endsWith(ending),
+  );
+  if (glued !== undefined && !wordsWithSuchAnEnding.includes(word.thai)) {
+    problems.push(`write "${glued}" apart from the word before it.`);
+  }
+  return [...problems, ...knownSpellingProblems(word)];
+}
+
+/** Compares a word, and any known word it starts or ends with, with the spellings already fixed. */
+function knownSpellingProblems(word: GeneratedWord): string[] {
+  const spoken = word.syllables.map((syllable) => syllable.soundSpelling);
+  return [...knownSpellings].flatMap(([thai, spelling]) => {
+    const length = spelling.split("-").length;
+    const inside = spoken.length > length && !wordsWithSuchAnEnding.includes(word.thai);
+    const said = [
+      ...(word.thai === thai ? [spoken] : []),
+      ...(inside && startsWithWord(word.thai, thai) ? [spoken.slice(0, length)] : []),
+      ...(inside && word.thai.endsWith(thai) ? [spoken.slice(-length)] : []),
+    ].map((syllables) => syllables.join("-"));
+    return said
+      .filter((candidate) => candidate !== spelling)
+      .map((candidate) => `"${thai}" is spelled ${spelling}, not ${candidate}.`);
+  });
+}
+
+function startsWithWord(text: string, word: string): boolean {
+  return text.startsWith(word) && !/^\p{M}/u.test(text.slice(word.length));
+}
+
+const particleScripts: readonly string[] = Object.values(particleScript);
+const onlyThaiAndSpaces = /^[\p{Script=Thai} ]+$/u;
