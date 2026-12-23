@@ -75,6 +75,7 @@ export function SettingsPane({
             title={title}
             detail={detail}
             open={page === open}
+            oneLine
             onOpen={(event) => {
               if (waiting) event.preventDefault();
             }}

@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AccountScreen } from "../features/settings/account-screen.tsx";
+import { AccountStage } from "../features/settings/account-stage.tsx";
+import { ByWidth } from "../stage/by-width.tsx";
 
 export const Route = createFileRoute("/settings/account")({
   ssr: false,
@@ -7,6 +9,13 @@ export const Route = createFileRoute("/settings/account")({
 });
 
 function AccountPage() {
-  const { db, billingApi, clock } = Route.useRouteContext();
-  return <AccountScreen connection={db} billingApi={billingApi} clock={clock} />;
+  const { db, billingApi, clock, stage } = Route.useRouteContext();
+  return (
+    <ByWidth
+      phone={<AccountScreen connection={db} billingApi={billingApi} clock={clock} />}
+      desktop={
+        <AccountStage connection={db} billingApi={billingApi} clock={clock} memory={stage} />
+      }
+    />
+  );
 }

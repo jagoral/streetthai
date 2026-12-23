@@ -98,6 +98,7 @@ test("the four root tabs, the Settings screens, every loaded Phrase Card, exchan
     "/settings",
     "/settings/account",
     "/settings/pass",
+    "/settings/polite",
     "/settings/help",
     "/prices",
     "/privacy",

@@ -66,7 +66,8 @@ function Account({ connection, billingApi, clock }: AccountScreenProps) {
   );
 }
 
-async function signOut(
+/** Signs out at once, and tells the server without waiting for it. */
+export async function signOut(
   billingApi: BillingApiClient,
   db: StreetThaiDb,
   clock: Clock,

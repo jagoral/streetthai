@@ -1,8 +1,31 @@
 import { Navigate, createFileRoute } from "@tanstack/react-router";
+import { PoliteStage } from "../features/settings/polite-stage.tsx";
+import { ByWidth } from "../stage/by-width.tsx";
 
-export const Route = createFileRoute("/settings/polite")({ component: PolitePage });
+export const Route = createFileRoute("/settings/polite")({
+  ssr: false,
+  loader: async ({ context: { content } }) =>
+    (await content.getPhrase("takeaway")) ?? (await content.listPhrases())[0],
+  component: PolitePage,
+});
 
 /** A desktop address. The phone changes the polite word in a sheet over Settings. */
 function PolitePage() {
-  return <Navigate to="/settings" replace />;
+  const sample = Route.useLoaderData();
+  const { db, billingApi, clock, audio, stage } = Route.useRouteContext();
+  return (
+    <ByWidth
+      phone={<Navigate to="/settings" replace />}
+      desktop={
+        <PoliteStage
+          connection={db}
+          billingApi={billingApi}
+          clock={clock}
+          memory={stage}
+          audio={audio}
+          sample={sample}
+        />
+      }
+    />
+  );
 }

@@ -130,6 +130,8 @@ export interface ListRowProps {
   /** A quiet second line. */
   detail?: string | undefined;
   open: boolean;
+  /** Ends a title that does not fit in an ellipsis, as for an email address. */
+  oneLine?: boolean;
   locked?: boolean;
   /** The open row's ball hops while its line plays. */
   playing?: boolean;
@@ -143,6 +145,7 @@ export function ListRow({
   title,
   detail,
   open,
+  oneLine = false,
   locked = false,
   playing = false,
   onOpen,
@@ -169,9 +172,11 @@ export function ListRow({
       )}
     >
       <span className="flex min-w-0 flex-1 flex-col wrap-anywhere">
-        {title}
+        {oneLine ? <span className="truncate">{title}</span> : title}
         {detail !== undefined && (
-          <span className="text-ui-sm text-muted-foreground grand:text-ui-md">{detail}</span>
+          <span className="text-ui-sm text-muted-foreground grand:text-ui-md grand:leading-5">
+            {detail}
+          </span>
         )}
       </span>
       <span className="flex w-4 shrink-0 items-center justify-end">

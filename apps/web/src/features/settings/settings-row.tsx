@@ -1,4 +1,5 @@
 import { Link, useRouter, type LinkProps } from "@tanstack/react-router";
+import type { ReactNode } from "react";
 import { Chevron } from "../../components/chevron.tsx";
 import { legalReturnStorageKey } from "../../legal/back-href.ts";
 import type { LegalPageSlug } from "../../legal/legal-document.ts";
@@ -63,6 +64,21 @@ export function SettingsLinkRow({ to, focusReturn, name, title, detail }: Settin
 
 /** A row that opens a public legal page, whose Back link leads here again. */
 export function SettingsLegalRow({ page, title, detail }: SettingsLegalRowProps) {
+  return (
+    <LegalLink page={page} className={settingsRowClassName}>
+      <SettingsRowContent title={title} detail={detail} />
+    </LegalLink>
+  );
+}
+
+export interface LegalLinkProps {
+  page: LegalPageSlug;
+  className: string;
+  children: ReactNode;
+}
+
+/** A link to a public legal page, which remembers this screen for the page's Back link. */
+export function LegalLink({ page, className, children }: LegalLinkProps) {
   const { history } = useRouter();
   const href = `/${page}?from=app`;
   return (
@@ -74,9 +90,9 @@ export function SettingsLegalRow({ page, title, detail }: SettingsLegalRowProps)
         event.preventDefault();
         history.push(href);
       }}
-      className={settingsRowClassName}
+      className={className}
     >
-      <SettingsRowContent title={title} detail={detail} />
+      {children}
     </a>
   );
 }
@@ -84,12 +100,27 @@ export function SettingsLegalRow({ page, title, detail }: SettingsLegalRowProps)
 /** A row that opens a mail app or another website. */
 export function SettingsExternalRow({ href, title, detail }: SettingsExternalRowProps) {
   return (
+    <ExternalLink href={href} className={settingsRowClassName}>
+      <SettingsRowContent title={title} detail={detail} external />
+    </ExternalLink>
+  );
+}
+
+export interface ExternalLinkProps {
+  href: string;
+  className: string;
+  children: ReactNode;
+}
+
+/** A link that leaves the app: a website opens in its own tab, an address in the mail app. */
+export function ExternalLink({ href, className, children }: ExternalLinkProps) {
+  return (
     <a
       href={href}
       {...(href.startsWith("https:") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={settingsRowClassName}
+      className={className}
     >
-      <SettingsRowContent title={title} detail={detail} external />
+      {children}
     </a>
   );
 }
@@ -102,7 +133,8 @@ function rememberReturn(): void {
   }
 }
 
-function ExternalIcon() {
+/** Ends what leads out of the app. */
+export function ExternalIcon() {
   return (
     <svg
       aria-hidden="true"

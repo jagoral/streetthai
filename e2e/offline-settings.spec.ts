@@ -16,20 +16,16 @@ test("a polite particle chosen offline is still selected after an offline reload
   await context.setOffline(true);
   await page.evaluate(() => window.location.assign("/settings"));
   await expect(page.getByRole("heading", { level: 1, name: "Settings" })).toBeVisible();
-  await page.getByRole("button", { name: "Polite word" }).click();
+  await page.getByRole("link", { name: "Polite word, kráp" }).click();
   const ka = page.getByRole("radio", { name: politeWords.female.thai });
   await expect(ka).not.toBeChecked();
 
   await ka.check();
   await expect(ka).toBeChecked();
-  await expect(page.getByRole("radiogroup", { name: "Polite word" })).toHaveAttribute(
-    "aria-busy",
-    "false",
-  );
+  await expect(page.getByRole("link", { name: "Polite word, kâ, open" })).toBeVisible();
 
   await page.reload();
 
-  await page.getByRole("button", { name: "Polite word" }).click();
   await expect(ka).toBeChecked();
   await expect(page.getByRole("radio", { name: politeWords.male.thai })).not.toBeChecked();
   expect(await page.evaluate(() => navigator.onLine)).toBe(false);
