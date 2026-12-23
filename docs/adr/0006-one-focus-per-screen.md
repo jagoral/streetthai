@@ -14,6 +14,8 @@ Schibsted Grotesk sets interface text and English meanings: an upright grotesk w
 
 A selected or active control changes its fill. The Slower and recording buttons turn ink, and a selected line turns white. No state draws a 2px ink outline: the owner found those aggressive. Tone syllables have no box at all, also while they play: the ball rides their strokes instead. The active tab gets the `tab-pill` capsule. One ink Play button per screen stays the heaviest object on it, and it is that ball: while it rides, an empty ring keeps its place.
 
-## The default Phrase Card shows no Thai script
+## The default Phrase Card and the dish page show no Thai script
 
-The Thai script lives in Show to Local, which shows it at 32px in the More sheet and full screen for the vendor. It is not a small line under the tone syllables ([chapter 08 Stage 1](../../internal-docs/product-vision/08-progressive-reading-path.md#stage-1--speak-first-mvp-default)). All three personas and four of the five reviewers preferred this, because a learner who can't read Thai gets nothing from the line at the stall. The trade-off is less passive exposure to Thai shapes in Stage 1. Show to Local partly makes up for it by showing them at full size.
+On a Phrase Card the Thai script lives in Show to Local, which shows it at 32px in the More sheet and full screen for the vendor. It is not a small line under the tone syllables ([chapter 08 Stage 1](../../internal-docs/product-vision/08-progressive-reading-path.md#stage-1--speak-first-mvp-default)). All three personas and four of the five reviewers preferred this, because a learner who can't read Thai gets nothing from the line at the stall. The trade-off is less passive exposure to Thai shapes in Stage 1. Show to Local partly makes up for it by showing them at full size.
+
+The dish page follows the same rule: its Thai is only in Show the vendor. That button stands on the page itself, beside Play, and not in a More sheet, because showing the order is half of what the page is for. [Chapter 07 §1D](../../internal-docs/product-vision/07-ux-wireframes-and-core-flows.md#d-dish-page-and-show-the-vendor) holds both layouts.

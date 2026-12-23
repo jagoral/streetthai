@@ -141,6 +141,26 @@ A card with a **Reply Variant** gets a `They may say` row above the player, whic
 - **Duration-Gated Pitch-Contour Overlay:** Whole-phrase cards use `Hold: A/B` audio comparison (`Native 1.0x → 0.4s → User`) with no F0 clutter. Tapping core 1–2 syllable words inside `Word-by-Word` opens Pitch Compare against **`102` isolated studio citation words** (`204` clips): **~77 live/long-vowel words AND the gender-critical `kâ`/`ká` pair display the F0 contour** (3-sec calibration, semitone norm against median F0, DTW alignment, 1-line slope cue), while ultra-short stopped syllables (`< 90ms` voiced vowel like `bàt`, `dtàp`, `kráp`) are suppressed via a **duration gate** to `Hold: A/B` + stop cue. Zero server upload, zero fake % score.
 - **Trust Badges:** `[Audited: Kru Name ✓]` appears **only** on studio cards, in the More sheet; custom AI cards are transparently labeled **`Beta Tone Card (auto-generated)`** with yellow `Check tone` chips + `"Ask a Thai friend to verify"` share + **`Practise in ChatGPT Voice`** prompt copy button; synthetic TTS displays an `auto-voice` badge + ID3/C2PA metadata.
 
+### D. Dish Page and Show the Vendor
+The dish page in the app lets a learner hear one order and show it. It has the Phrase Card's layout: the dish name at the top, the order's tone strokes in the middle, and the actions at the bottom while the rest scrolls.
+
+```text
+┌──────────────────────────────┐  ┌──────────────────────────────┐
+│  ‹                           │  │  ✕                           │
+│  Pad kra pao                 │  │  In Thai (for the vendor)    │
+│  Preview Audio               │  │  the stored sentence,        │
+│                              │  │  as large as it fits         │
+│   (tone syllables, strokes)  │  │                              │
+│                              │  │  Your order (for you)        │
+│  Your polite word [kráp][kâ] │  │  Pad kra pao                 │
+│  ( Show the vendor )   ( ▶ ) │  │  ( ▶ Play it out loud )      │
+└──────────────────────────────┘  └──────────────────────────────┘
+```
+
+- **Your polite word** switches the whole order: `kráp` and `kâ` each have their own stored sentence and **Audio Clip**. Nothing is spliced.
+- **Show the vendor** opens the stored Thai full screen, letter for letter. The type is 54px, or smaller when the widest word needs it; at 360px every dish sentence stays at 48px or more. Rows break only between Sound Spelling words ([`thaiWords`](../../packages/content/lib/thai-words.ts)), so every browser breaks them the same way. Only the words scroll, and `More below` stands above Play while some Thai is hidden.
+- **One clip, two Play buttons:** a clip goes on when Show the vendor opens or closes. There, Play reads `Stop` while it sounds. When a clip fails, one line above the buttons says so on both screens, and the Thai stays.
+
 ---
 
 ## 2. Lesson 0 — Dual-Voice Active Ear Quizzes (19 Cards, 42 Unique Words = 84 Clips) `[MVP v1.0]`

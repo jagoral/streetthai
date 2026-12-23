@@ -58,8 +58,8 @@ Doubled letters always signal a long vowel (~2× duration):
 
   | Size | Used for |
   | :--- | :--- |
-  | `phrase` | The Phrase Card |
-  | `long` | Long phrases, the dish page |
+  | `phrase` | The Phrase Card, the dish page |
+  | `long` | Long phrases |
   | `list` | Price answers, words too wide for `long` |
 
 - **Rows break between words:** syllables of one word join with a hyphen in `foreground`. A row breaks after a hyphen only when the word is wider than a row at every size, which happens at 150% and 200% text. A syllable is never split.

@@ -99,16 +99,16 @@ test("a short phrase stands at Phrase size and a long one at Long phrase size", 
   expect(sizeOf(phraseElement())).toBe("long");
 });
 
-test("the mango sticky rice word steps down a size at 360px instead of breaking", async () => {
+test("the mango sticky rice word steps down a size on a narrow phone instead of breaking", async () => {
   const dish = dishes.find(({ slug }) => slug === "mango-sticky-rice");
   if (dish === undefined) throw new Error("the pack has no mango sticky rice");
 
   await page.viewport(414, 896);
-  await mountScreen(<DishScreen dish={dish} />);
+  await mountScreen(<DishScreen dish={dish} audio={new FakeAudioPlayer()} />);
   expect(sizeOf(phraseElement())).toBe("long");
   expect(brokenWords()).toEqual([]);
 
-  await page.viewport(360, 740);
+  await page.viewport(320, 740);
   await expect.poll(() => sizeOf(phraseElement())).toBe("list");
   expect(brokenWords()).toEqual([]);
   expectNothingCut();
@@ -116,7 +116,10 @@ test("the mango sticky rice word steps down a size at 360px instead of breaking"
 
 describe("every line of the pack at 360px", () => {
   const screens = [
-    ...dishes.map((dish) => ({ name: dish.slug, screen: <DishScreen dish={dish} /> })),
+    ...dishes.map((dish) => ({
+      name: dish.slug,
+      screen: <DishScreen dish={dish} audio={new FakeAudioPlayer()} />,
+    })),
     ...phrases.map((card) => ({
       name: card.id,
       screen: (
