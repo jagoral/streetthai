@@ -1,0 +1,60 @@
+import {
+  createContentCatalog,
+  packEntriesFrom,
+  parseStudioPack,
+  type PhraseCard,
+} from "@streetthai/content";
+import { createRouter } from "@tanstack/react-router";
+import { createRequestHandler } from "@tanstack/react-router/ssr/server";
+import { expect, test } from "vitest";
+import thinSlicePack from "../../../src/content/packs/thin-slice.json";
+import { createSlowerStore } from "../src/audio/slower-store.ts";
+import { createHttpBillingApiClient } from "../src/billing/api-client.ts";
+import { createSystemClock } from "../src/billing/clock.ts";
+import { createBrowserPaddleAdapter } from "../src/billing/paddle-adapter.ts";
+import { createSessionStore } from "../src/billing/session-store.ts";
+import { createDbConnection } from "../src/db/use-street-thai-db.ts";
+import { routeTree } from "../src/routeTree.gen.ts";
+import type { RouterContext } from "../src/routes/__root.tsx";
+import { FakeAudioPlayer } from "./fake-audio-player.ts";
+
+const pack = parseStudioPack(thinSlicePack);
+const [card] = pack.phrases;
+if (card === undefined) throw new Error("the pack has no phrases");
+
+test("the exchange of a card without Reply Variants sends the learner to the card", async () => {
+  const response = await openExchange({ ...card, replyVariants: [] });
+  expect(response.status).toBe(307);
+  expect(response.headers.get("Location")).toBe(`/phrases/${card.id}`);
+});
+
+test("the exchange of a card with Reply Variants opens", async () => {
+  const response = await openExchange(card);
+  expect(await response.text()).toBe(`/phrases/${card.id}/replies`);
+});
+
+function openExchange(phrase: PhraseCard): Promise<Response> {
+  const handle = createRequestHandler({
+    createRouter: () => createRouter({ routeTree, context: contextWith(phrase), isServer: true }),
+    request: new Request(`http://localhost/phrases/${phrase.id}/replies`),
+  });
+  return handle(({ router }) => new Response(router.state.location.pathname));
+}
+
+function contextWith(phrase: PhraseCard): RouterContext {
+  return {
+    designTokensCss: "",
+    db: createDbConnection({ loadStorage: offline }),
+    registerServiceWorker: () => {},
+    content: createContentCatalog("internal", packEntriesFrom([{ ...pack, phrases: [phrase] }])),
+    audio: new FakeAudioPlayer(),
+    slower: createSlowerStore(),
+    clock: createSystemClock(),
+    billingApi: createHttpBillingApiClient({ fetch: offline, session: createSessionStore() }),
+    paddle: createBrowserPaddleAdapter(),
+  };
+}
+
+function offline(): Promise<never> {
+  return Promise.reject(new Error("a loader test has no network or storage"));
+}
