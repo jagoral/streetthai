@@ -198,7 +198,9 @@ export function PriceResultsStage({
           </Link>
           <button
             type="button"
-            onClick={onAgain}
+            onClick={({ detail }) => {
+              if (detail < 2) onAgain();
+            }}
             className="h-13 rounded-full px-6 text-ui-lead font-medium transition-colors duration-120 hover:bg-muted"
           >
             Go again

@@ -1,5 +1,5 @@
 import { tones, toneStrokePath, toneStrokePoint, type Tone } from "@streetthai/ui";
-import { between, mix, type Point } from "../../ride/ball-route.ts";
+import { between, mix, slowFastSlow, type Point } from "../../ride/ball-route.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import type { HopLineSize } from "./hop-line.tsx";
 
@@ -185,9 +185,5 @@ function partOf(stage: HTMLElement, slot: string): HTMLElement | null {
 
 const ringSlot = "ring";
 const ballSlot = "resting-ball";
-
-function slowFastSlow(share: number): number {
-  return share * share * (3 - 2 * share);
-}
 
 const flat: Curve = { start: { x: 0, y: 0.5 }, control: { x: 0.5, y: 0.5 }, end: { x: 1, y: 0.5 } };

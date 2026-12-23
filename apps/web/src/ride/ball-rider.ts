@@ -6,7 +6,7 @@ import {
   type SyllableMoment,
 } from "@streetthai/content";
 import { toneStrokePath } from "@streetthai/ui";
-import { between, mix, pointAlong, routeHome } from "./ball-route.ts";
+import { between, mix, pointAlong, routeHome, slowFastSlow } from "./ball-route.ts";
 import type { ClipReading } from "../audio/audio-player.ts";
 import type { RideMotion } from "./ride-motion.ts";
 import { viewOf, type RideStage, type RideView, type Spot } from "./ride-view.ts";
@@ -247,10 +247,6 @@ function hop(from: Spot, to: Spot, share: number): Spot {
   const { x, y } = between(from, to, share);
   const lift = Math.sin(Math.PI * share) * hopHeight * to.width;
   return { x, y: y - lift, width: mix(from.width, to.width, share) };
-}
-
-function slowFastSlow(share: number): number {
-  return share * share * (3 - 2 * share);
 }
 
 const nowhere: Spot = { x: 0, y: 0, width: 0 };

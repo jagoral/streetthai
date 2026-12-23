@@ -203,6 +203,15 @@ test("the results count the prices, a card plays and stops its price, and Go aga
   expect(audio.started).toHaveLength(started);
 });
 
+test("a double click on the last Next stays on the results", async () => {
+  mountDrill();
+  await expect.element(asks()).toBeVisible();
+  for (let index = 0; index < 14; index += 1) await answer(index);
+  await userEvent.keyboard("1");
+  await page.getByRole("button", { name: "Next" }).dblClick({ position: { x: 130, y: 34 } });
+  await expect.element(heading(/of 15 heard right$/)).toBeVisible();
+});
+
 test("with many missed only the list scrolls, also by keys, and Done stays in sight", async () => {
   mountDrill();
   await expect.element(asks()).toBeVisible();
@@ -279,7 +288,7 @@ function asks() {
   return heading(question);
 }
 
-function heading(name: string) {
+function heading(name: string | RegExp) {
   return page.getByRole("heading", { level: 1, name, exact: true });
 }
 

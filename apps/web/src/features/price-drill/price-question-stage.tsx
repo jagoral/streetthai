@@ -8,7 +8,7 @@ import { PlayButton } from "../../components/play-button.tsx";
 import { cn } from "../../lib/utils.ts";
 import { browserMotion, type RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide, type BallRide } from "../../ride/use-ball-ride.ts";
-import { KeyHint, StageChoice, StagePlayer } from "../../stage/stage-controls.tsx";
+import { KeyHint, StageChoice, StagePlayer, voiceOptions } from "../../stage/stage-controls.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
@@ -260,11 +260,6 @@ export function PriceQuestionStage({
 }
 
 const asks = "Which price did you hear?";
-
-const voiceOptions = [
-  { value: "male", text: "Male" },
-  { value: "female", text: "Female" },
-] as const satisfies readonly { value: Voice; text: string }[];
 
 /** After a right answer the ball stays at the end of the line instead of flying to Play. */
 function withoutFlight(ride: BallRide): BallRide {

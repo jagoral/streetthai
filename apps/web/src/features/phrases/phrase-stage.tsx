@@ -21,7 +21,13 @@ import {
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
-import { KeyHint, StageChoice, StagePlayer, StageSlower } from "../../stage/stage-controls.tsx";
+import {
+  KeyHint,
+  StageChoice,
+  StagePlayer,
+  StageSlower,
+  voiceOptions,
+} from "../../stage/stage-controls.tsx";
 import {
   StageFrame,
   StageHeading,
@@ -362,11 +368,6 @@ const politeOptions = voices.map((value) => ({
   value,
   text: politeWords[value].syllable.soundSpelling,
 }));
-
-const voiceOptions = [
-  { value: "male", text: "Male" },
-  { value: "female", text: "Female" },
-] as const;
 
 interface LineCardProps {
   line: StageLine;
