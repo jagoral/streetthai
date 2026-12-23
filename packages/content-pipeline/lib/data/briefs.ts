@@ -1,7 +1,7 @@
 import type { PackBriefs } from "../briefs.ts";
 
 /**
- * The W4-5 thin slice: 48 phrases, the 15 free-drill prices of chapter 07 §3B plus the 95 baht the
+ * The W4-5 thin slice: 49 phrases, the 15 free-drill prices of chapter 07 §3B plus the 95 baht the
  * Prices screens show, and 30 dishes.
  */
 export const thinSliceBriefs: PackBriefs = {
@@ -217,6 +217,13 @@ export const thinSliceBriefs: PackBriefs = {
       id: "no-chili",
       situation: "Ordering a dish at a street food stall",
       intent: 'Say "No chili, please." in the shortest polite form: leave the chilies out.',
+      sentence: "statement",
+    },
+    {
+      id: "order-holy-basil",
+      situation: "Ordering a whole dish with changes, in one sentence, at a street food stall",
+      intent:
+        'Say "Holy basil stir-fry with minced pork, no chili, and a fried egg, please." as one order: the dish, then no chili, then add a fried egg, with no opening request word and no count.',
       sentence: "statement",
     },
     {
