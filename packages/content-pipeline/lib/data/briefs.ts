@@ -1,6 +1,6 @@
 import type { PackBriefs } from "../briefs.ts";
 
-/** The W4-5 thin slice: 25 phrases, the 15 free-drill prices of chapter 07 §3B, and 30 dishes. */
+/** The W4-5 thin slice: 31 phrases, the 15 free-drill prices of chapter 07 §3B, and 30 dishes. */
 export const thinSliceBriefs: PackBriefs = {
   phrases: [
     {
@@ -14,6 +14,43 @@ export const thinSliceBriefs: PackBriefs = {
       id: "pay-by-scan",
       situation: "Paying at a market stall",
       intent: "Ask whether you can pay by scanning a QR code.",
+      sentence: "question",
+    },
+    {
+      id: "pay-by-card",
+      situation: "Paying at a cafe, restaurant or shop with a foreign Visa or Mastercard",
+      intent: "Ask whether they take credit or debit cards.",
+      sentence: "question",
+    },
+    {
+      id: "card-minimum",
+      situation:
+        "Paying by card at a cafe or convenience store, where small amounts are often refused",
+      intent: "Ask what the minimum amount for paying by card is.",
+      sentence: "question",
+    },
+    {
+      id: "pay-cash",
+      situation: "At a shop or restaurant, after being asked how you want to pay",
+      intent: "Say you will pay in cash.",
+      sentence: "statement",
+    },
+    {
+      id: "change-for-thousand",
+      situation: "Paying at a street stall with a one-thousand-baht note from the ATM",
+      intent: "Ask whether they have change for a thousand baht.",
+      sentence: "question",
+    },
+    {
+      id: "where-atm",
+      situation: "On the street or in a shopping mall, needing cash",
+      intent: "Ask where the ATM is.",
+      sentence: "question",
+    },
+    {
+      id: "split-bill",
+      situation: "Finished eating with friends at a restaurant",
+      intent: "Ask whether you can pay separately.",
       sentence: "question",
     },
     {

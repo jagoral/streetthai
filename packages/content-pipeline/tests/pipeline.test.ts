@@ -165,13 +165,13 @@ describe("runPipeline", () => {
 });
 
 describe("thinSliceBriefs", () => {
-  test("asks for 25 phrases, 15 prices and 30 dishes, all distinct", () => {
+  test("asks for 31 phrases, 15 prices and 30 dishes, all distinct", () => {
     const { phrases, prices, dishes } = thinSliceBriefs;
-    expect(new Set(phrases.map(({ id }) => id)).size).toBe(25);
+    expect(new Set(phrases.map(({ id }) => id)).size).toBe(31);
     expect(new Set(prices.map(({ amount }) => amount)).size).toBe(15);
     expect(new Set(dishes.map(({ slug }) => slug)).size).toBe(30);
     const names = [...phrases.map(({ id }) => id), ...dishes.map(({ slug }) => slug)];
-    expect(new Set(names).size).toBe(55);
+    expect(new Set(names).size).toBe(61);
   });
 });
 

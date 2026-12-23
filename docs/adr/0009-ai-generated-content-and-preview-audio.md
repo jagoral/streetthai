@@ -1,6 +1,6 @@
 # AI generates Studio Pack content, ElevenLabs pregenerates Preview Audio, and a native spot-check gates going live
 
-For the first packs an LLM generates every Studio Pack field: the Thai, the English gloss, Reply Variants, Sound Spelling and per-syllable tones. ElevenLabs `eleven_v4` pregenerates the audio as **Preview Audio**. During user testing, packs reach invited testers after automated checks alone, with no human review. Before StreetThai goes live, a native Thai spot-check of every pack becomes the gate. The owner chose this to fill the W4-5 thin slice (25 phrases, a 15-price drill, 30 dishes) for user testing without waiting for authored scripts, reviewers or studio money. Tone, Sound Spelling and polite-particle errors are a kill-condition, so automated checks run on every card in both phases, and no unreviewed pack reaches the public.
+For the first packs an LLM generates every Studio Pack field: the Thai, the English gloss, Reply Variants, Sound Spelling and per-syllable tones. ElevenLabs `eleven_v4` pregenerates the audio as **Preview Audio**. During user testing, packs reach invited testers after automated checks alone, with no human review. Before StreetThai goes live, a native Thai spot-check of every pack becomes the gate. The owner chose this to fill the W4-5 thin slice (31 phrases, a 15-price drill, 30 dishes) for user testing without waiting for authored scripts, reviewers or studio money. Tone, Sound Spelling and polite-particle errors are a kill-condition, so automated checks run on every card in both phases, and no unreviewed pack reaches the public.
 
 ```mermaid
 flowchart LR
@@ -30,7 +30,7 @@ Each learner line is rendered ahead of time as a full sentence once per particle
 
 ## Every clip is rendered on a paid ElevenLabs plan with a native Thai voice
 
-Starter is the cheapest plan that covers both needs, and a line costs about 10 credits there, so the thin slice (70 items in both voices) takes about 1,400 of the monthly allowance, plus about 1 credit per clip for the ASR round-trip:
+Starter is the cheapest plan that covers both needs, and a line costs about 10 credits there, so the thin slice (76 items, with two Reply Variants per phrase, in both voices) takes about 3,000 of the monthly allowance, plus about 1 credit per clip for the ASR round-trip:
 
 - **Commercial rights follow the plan a clip was made on.** Clips made on Free stay [non-commercial with attribution](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform) even after an upgrade, while clips made on a paid plan keep their rights after cancelling. The subscription is therefore needed only in months that render, and a Free clip never enters `src/content/` or R2.
 - **Native Thai voices need a paid plan.** They live in the Voice Library, which the API refuses to Free accounts with `402 paid_plan_required`. The default voices speak Thai through the model but are not native Thai voices. Female lines use Bua (`wNftMm9mfNi0FgrxUWTC`) and male lines use Kirin (`uI1epevl1X6hqrxEciKt`).
