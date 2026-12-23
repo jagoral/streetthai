@@ -32,6 +32,13 @@ Tests keep importing `test` and `expect` from `vitest`. `bun test` serves those 
 
 A test becomes `*.node.test.ts` only when Bun cannot run it. One does today: `tools/oxlint/tests/no-bare-error.node.test.ts` uses OXLint's `RuleTester`, which refuses non-Node runtimes. `apps/web/tests/vite-config.test.ts` loads the Vite config under `bun test`. Bun has no browser mode, so the browser project stays on Vitest.
 
+## The build, `bun test` and the browser suite take turns
+
+`turbo.json` makes `bun test` wait for the web build and the browser suite wait for `bun test`, because the three compete for the same CPUs: in a CPU-limited container, sharing them doubled the time of `bun test` and added about 40% to the browser suite. The short tasks (type check, lint, format check, `test:node`) still run alongside the build.
+
+- **One browser worker per CPU:** the `browser` project sets `maxWorkers: "100%"` over Vitest's default of one worker fewer, because browser tests spend much of their time waiting. Vitest rejects a run that mixes projects with different worker counts in one group, so `browser` also has its own `sequence.groupOrder`.
+- **A suite's total is the number its runner reports:** `bun test`'s own total and Vitest's `Duration`. `tools/bun/suite-budget.ts` and `tools/vitest/suite-budget-reporter.ts` fail a run whose total is over the budget in `AGENTS.md`.
+
 ## What stays on Node
 
 - **OXLint stays the linter.** `bun lint` exists only in the 1.4.6 canary, so it cannot be pinned. Replace OXLint once a stable Bun ships `bun lint` and runs the repo's custom plugin in `tools/oxlint/` with the same results.

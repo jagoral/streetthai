@@ -84,12 +84,12 @@ test("a pick fills right or wrong, reveals the right amount, and Next plays the 
     .element(page.getByText(`You picked ${baht(1000)}. It was ${baht(95)}.`))
     .toBeVisible();
   await settle();
-  expect(getComputedStyle(right.element()).backgroundColor).toBe(
-    rgb(designTokens.light.color.primary),
-  );
-  expect(getComputedStyle(wrong.element()).backgroundColor).toBe(
-    rgb(designTokens.light.color.secondary),
-  );
+  await expect
+    .poll(() => getComputedStyle(right.element()).backgroundColor)
+    .toBe(rgb(designTokens.light.color.primary));
+  await expect
+    .poll(() => getComputedStyle(wrong.element()).backgroundColor)
+    .toBe(rgb(designTokens.light.color.secondary));
   for (const answer of [right, wrong]) {
     expect(getComputedStyle(answer.element()).borderTopWidth).toBe("0px");
   }
@@ -274,6 +274,7 @@ function expectNoHorizontalOverflow(): void {
 }
 
 async function settle(): Promise<void> {
+  await document.fonts.ready;
   await Promise.all(
     document.body.getAnimations({ subtree: true }).map((animation) => animation.finished),
   );

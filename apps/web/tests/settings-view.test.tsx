@@ -12,6 +12,7 @@ import { createDbConnection, type DbConnection } from "../src/db/use-street-thai
 import { SettingsView } from "../src/features/settings/settings-view.tsx";
 import { paddleBuyerPortalUrl, supportEmail } from "../src/legal/refund.ts";
 import globalCss from "../src/styles.css?inline";
+import { contentShown } from "./content-shown.ts";
 
 const TEST_DB_NAME = "streetthai-settings-view-test";
 const DAY_0 = new Date("2026-01-01T00:00:00.000Z");
@@ -34,7 +35,7 @@ afterEach(async () => {
 });
 
 test("a polite particle saved elsewhere updates the settings view without a reload", async () => {
-  const connection = mountOnTestDb();
+  const connection = await mountOnTestDb();
   const krap = page.getByRole("radio", { name: "krap" });
   const ka = page.getByRole("radio", { name: "ka" });
 
@@ -58,7 +59,7 @@ test("a clock that advances on every read still settles on the Free plan", async
     loadStorage: async () => getRxStorageDexie(),
     name: TEST_DB_NAME,
   });
-  mount(
+  await mount(
     <TestErrorBoundary>
       <SettingsView connection={connection} clock={clock} />
     </TestErrorBoundary>,
@@ -73,7 +74,7 @@ test("a clock that advances on every read still settles on the Free plan", async
 });
 
 test("a chosen polite particle is still selected after the database is closed and reopened", async () => {
-  mountOnTestDb();
+  await mountOnTestDb();
   const ka = page.getByRole("radio", { name: "ka" });
 
   await ka.click();
@@ -83,7 +84,7 @@ test("a chosen polite particle is still selected after the database is closed an
     .toHaveAttribute("aria-busy", "false");
   await unmountAll();
 
-  mountOnTestDb();
+  await mountOnTestDb();
 
   await expect.element(page.getByRole("radio", { name: "ka" })).toBeChecked();
   await expect.element(page.getByRole("radio", { name: "krap" })).not.toBeChecked();
@@ -95,7 +96,7 @@ test("a database that fails to open reaches the nearest error boundary", async (
     name: TEST_DB_NAME,
   });
 
-  mount(
+  await mount(
     <TestErrorBoundary>
       <SettingsView connection={connection} />
     </TestErrorBoundary>,
@@ -142,7 +143,7 @@ test("displays Free, Thailand Pass, Subscription, and Offline Allowance states p
     loadStorage: async () => getRxStorageDexie(),
     name: TEST_DB_NAME,
   });
-  mount(
+  await mount(
     <SettingsView connection={connection} billingApi={billingApi} clock={clock} />,
     async () => {
       const { db } = await connection.open();
@@ -256,7 +257,7 @@ test("clears local session and entitlement best-effort when signOut rejects", as
     },
   };
 
-  mount(
+  await mount(
     <SettingsView connection={connection} billingApi={billingApi} clock={clock} />,
     async () => {
       const opened = await connection.open();
@@ -288,19 +289,19 @@ class TestErrorBoundary extends Component<{ children: ReactNode }, { error: Erro
   }
 }
 
-function mountOnTestDb(): DbConnection {
+async function mountOnTestDb(): Promise<DbConnection> {
   const connection = createDbConnection({
     loadStorage: async () => getRxStorageDexie(),
     name: TEST_DB_NAME,
   });
-  mount(<SettingsView connection={connection} />, async () => {
+  await mount(<SettingsView connection={connection} />, async () => {
     const { db } = await connection.open();
     await db.close();
   });
   return connection;
 }
 
-function mount(element: ReactNode, release: () => Promise<void>): void {
+async function mount(element: ReactNode, release: () => Promise<void>): Promise<void> {
   const container = document.createElement("div");
   document.body.append(container);
   const root = createRoot(container);
@@ -310,6 +311,7 @@ function mount(element: ReactNode, release: () => Promise<void>): void {
     container.remove();
     await release();
   });
+  await contentShown(container);
 }
 
 async function unmountAll(): Promise<void> {
