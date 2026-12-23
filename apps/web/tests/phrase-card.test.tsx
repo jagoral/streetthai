@@ -62,7 +62,7 @@ test("/phrases lists every loaded Phrase Card and each row opens /phrases/$id", 
 
   const [, second] = phrases;
   if (second === undefined) throw new Error("the seed has fewer than two phrases");
-  await page.getByRole("link", { name: second.meaning }).click();
+  await page.getByRole("link", { name: `Open: ${second.meaning}` }).click();
 
   await expect.element(page.getByRole("heading", { level: 1, name: second.meaning })).toBeVisible();
   expect(router.state.location.pathname).toBe(`/phrases/${second.id}`);
@@ -189,7 +189,7 @@ test("Slower stays on in the next card, and off once it is tapped off there", as
   await openCard(second);
   await expect.element(slower).toHaveAttribute("aria-pressed", "true");
   await play.click();
-  expect(audio.started).toEqual([second.lines.male.clip?.url]);
+  expect(audio.started.at(-1)).toBe(second.lines.male.clip?.url);
   expect(audio.speed).toBe(0.75);
 
   await openCard(first);
@@ -422,7 +422,8 @@ test("at 360px long Thai strings with stacked tone marks render without overflow
 
 async function openCard(card: PhraseCard): Promise<void> {
   await page.getByRole("link", { name: "Back to Phrases" }).click();
-  await page.getByRole("link", { name: card.meaning }).click();
+  await page.getByRole("button", { name: `Play: ${card.meaning}` }).click();
+  await page.getByRole("link", { name: `Open: ${card.meaning}` }).click();
   await expect.element(page.getByRole("heading", { level: 1, name: card.meaning })).toBeVisible();
 }
 
@@ -435,7 +436,7 @@ function mountPhrases(
   const routes = mountRoutes({
     initialPath,
     routes: [
-      { path: "/phrases", component: () => <PhraseList phrases={phrases} /> },
+      { path: "/phrases", component: () => <PhraseList phrases={phrases} audio={audio} /> },
       {
         path: "/phrases/$id",
         component: function PhraseRoute() {

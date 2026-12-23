@@ -9,7 +9,7 @@ export const Route = createFileRoute("/_tabs/phrases")({
 
 function PhrasesPage() {
   const phrases = Route.useLoaderData();
-  const { db } = Route.useRouteContext();
+  const { audio, db } = Route.useRouteContext();
   const voice = useLearnerVoice(db);
-  return <PhraseList phrases={phrases} voice={voice} />;
+  return <PhraseList phrases={phrases} audio={audio} voice={voice} />;
 }

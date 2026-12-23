@@ -178,8 +178,11 @@ export function createBallRider({
       if (phase === "waiting") enter("home");
       if (phase !== "leaving" && phase !== "riding") return;
       const view = viewOf(stage);
-      const fromLastRow =
-        phase === "riding" && view?.sameRow(voice.index, syllables.length - 1) === true;
+      if (view === undefined) {
+        enter("home");
+        return;
+      }
+      const fromLastRow = phase === "riding" && view.sameRow(voice.index, syllables.length - 1);
       flight = { from: spot, fromLastRow };
       enter(reduced ? "home" : "returning");
     },

@@ -59,7 +59,7 @@ test("saving ka in learner settings switches PhraseList and PhraseCardScreen to 
 
   function ConnectedPhrases() {
     const voice = useLearnerVoice(connection);
-    return <PhraseList phrases={phrases} voice={voice} />;
+    return <PhraseList phrases={phrases} audio={audio} voice={voice} />;
   }
 
   function ConnectedCard() {
@@ -87,7 +87,7 @@ test("saving ka in learner settings switches PhraseList and PhraseCardScreen to 
 
   await expect.element(page.getByText(/kâ/).first()).toBeVisible();
 
-  await page.getByRole("link", { name: first.meaning }).click();
+  await page.getByRole("link", { name: `Open: ${first.meaning}` }).click();
   await page.getByRole("button", { name: "More" }).click();
   await expect.element(page.getByRole("button", { name: "Female", pressed: true })).toBeVisible();
 

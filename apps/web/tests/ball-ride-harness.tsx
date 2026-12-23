@@ -6,6 +6,7 @@ import {
   type ClipTiming,
   type PhraseCard,
   type PhraseLine,
+  type SpokenLine,
   type SyllableMoment,
 } from "@streetthai/content";
 import { designTokensCss, toneStrokePoint, tones } from "@streetthai/ui";
@@ -19,7 +20,7 @@ import type { RideMotion } from "../src/ride/ride-motion.ts";
 import globalCss from "../src/styles.css?inline";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
-import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
+import { mountRoutes, type MountedRoutes, type MountRoutesOptions } from "./router-harness.tsx";
 
 const catalog = createContentCatalog("internal", packEntriesFrom([parseStudioPack(thinSlicePack)]));
 export const phrases = await catalog.listPhrases();
@@ -92,7 +93,14 @@ export async function mountCard(
 }
 
 export function mountScreen(component: () => React.ReactNode): void {
-  mounted.push(mountRoutes({ initialPath: "/", routes: [{ path: "/", component }] }));
+  mountPaths({ initialPath: "/", routes: [{ path: "/", component }] });
+}
+
+/** Mounts several screens at once, and unmounts them after the test. */
+export function mountPaths(options: MountRoutesOptions): MountedRoutes {
+  const routes = mountRoutes(options);
+  mounted.push(routes);
+  return routes;
 }
 
 export function phraseCard(id: string): PhraseCard {
@@ -122,7 +130,9 @@ export function playButton(): HTMLButtonElement {
 export interface Playing {
   audio: FakeAudioPlayer;
   motion: FakeRideMotion;
-  line: PhraseLine;
+  line: SpokenLine;
+  /** Starts the line. Without it Play of the Phrase Card does. */
+  tap?: () => Promise<void>;
 }
 
 export interface PlayingTo extends Playing {
@@ -130,7 +140,7 @@ export interface PlayingTo extends Playing {
 }
 
 export async function startLeaving(playing: Playing): Promise<void> {
-  await play().click();
+  await (playing.tap ?? (() => play().click()))();
   await expectPhase("waiting");
   sound(playing);
   await expectPhase("leaving");
@@ -162,18 +172,18 @@ export function playTo({ audio, motion, line, position }: PlayingTo): void {
   }
 }
 
-export function timingOf({ clip }: PhraseLine): ClipTiming {
+export function timingOf({ clip }: SpokenLine): ClipTiming {
   if (clip?.timing === undefined) throw new Error("the clip has no timing");
   return clip.timing;
 }
 
-export function momentAt(line: PhraseLine, position: number): SyllableMoment {
+export function momentAt(line: SpokenLine, position: number): SyllableMoment {
   const moment = syllableAt(line, { position, length: timingOf(line).length });
   if (moment === undefined) throw new Error("the phrase has no syllables");
   return moment;
 }
 
-export function pointAt(line: PhraseLine, position: number): Place {
+export function pointAt(line: SpokenLine, position: number): Place {
   const { index, progress } = momentAt(line, position);
   return strokePoint(index, progress);
 }
@@ -184,7 +194,7 @@ export function filledWidth(index: number): number {
 }
 
 export async function expectPhase(phase: string): Promise<void> {
-  await expect.poll(() => slot("tone-syllables").dataset["ride"], { interval: 4 }).toBe(phase);
+  await expect.poll(() => riddenPhrase()?.dataset["ride"], { interval: 4 }).toBe(phase);
 }
 
 export function expectAtRest(motion: FakeRideMotion): void {
@@ -241,7 +251,12 @@ export function strokeOpacities(): string[] {
 }
 
 export function syllableElements(): HTMLElement[] {
-  return [...document.querySelectorAll<HTMLElement>("[data-tone]")];
+  return [...(riddenPhrase() ?? document).querySelectorAll<HTMLElement>("[data-tone]")];
+}
+
+/** The one phrase on the screen that has a ball. */
+function riddenPhrase(): HTMLElement | null {
+  return document.querySelector<HTMLElement>("[data-ride]");
 }
 
 export function rowTop(index: number): number {

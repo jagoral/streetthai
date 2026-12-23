@@ -1,11 +1,14 @@
 import { Outlet } from "@tanstack/react-router";
 import type { AriaRole, ReactNode } from "react";
+import { cn } from "../lib/utils.ts";
 import { RailCollapseScript } from "./rail-collapse.tsx";
 import { SideRail } from "./side-rail.tsx";
 import { TabBar } from "./tab-bar.tsx";
 
 export interface AppShellProps {
   title: string;
+  /** `close` is a 24px gutter under a large title, for a screen of tone strokes. */
+  gutter?: "wide" | "close";
   children?: ReactNode;
 }
 
@@ -33,10 +36,18 @@ export function LearnerShell() {
   );
 }
 
-export function AppShell({ title, children }: AppShellProps) {
+export function AppShell({ title, gutter = "wide", children }: AppShellProps) {
+  const close = gutter === "close";
   return (
-    <main className="min-h-dvh bg-background p-safe-8 text-foreground group-data-learner-shell/shell:pb-(--tab-clear) group-data-learner-shell/shell:lg:mx-auto group-data-learner-shell/shell:lg:max-w-160">
-      <h1 className="my-4 text-ui-lg text-foreground">{title}</h1>
+    <main
+      className={cn(
+        "min-h-dvh bg-background text-foreground group-data-learner-shell/shell:pb-(--tab-clear) group-data-learner-shell/shell:lg:mx-auto group-data-learner-shell/shell:lg:max-w-160",
+        close ? "p-safe-6" : "p-safe-8",
+      )}
+    >
+      <h1 className={cn("text-foreground", close ? "my-2 text-ui-xl" : "my-4 text-ui-lg")}>
+        {title}
+      </h1>
       {children}
     </main>
   );
