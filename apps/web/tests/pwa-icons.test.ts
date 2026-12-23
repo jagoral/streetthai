@@ -30,15 +30,13 @@ test("public ships favicon, Android, maskable and the 180px apple-touch-icon PNG
   ]);
 });
 
-test("every committed PWA icon matches the deterministic render of its size", () => {
-  for (const icon of pwaIcons) {
-    const committed = decode(readFileSync(new URL(icon.file, publicDir)));
-    const rendered = decode(renderPwaIcon(icon));
-    assert.ok(
-      committed.pixels.equals(rendered.pixels),
-      `${icon.file} is stale; run bun run pwa:icons`,
-    );
-  }
+test.each(pwaIcons)("the committed $file matches the deterministic render of its size", (icon) => {
+  const committed = decode(readFileSync(new URL(icon.file, publicDir)));
+  const rendered = decode(renderPwaIcon(icon));
+  assert.ok(
+    committed.pixels.equals(rendered.pixels),
+    `${icon.file} is stale; run bun run pwa:icons`,
+  );
 });
 
 test.each(pwaIcons.filter((icon) => icon.tile === "rounded" && icon.drawing !== "pixel"))(
@@ -121,7 +119,7 @@ test("the maskable icon keeps the letter and ball inside the 80% safe circle", (
   let farthest = 0;
   for (let y = 0; y < icon.size; y += 1) {
     for (let x = 0; x < icon.size; x += 1) {
-      if (image.pixel(x, y).join() === white.join()) {
+      if (image.pixel(x, y).every((channel, at) => channel === white[at])) {
         farthest = Math.max(farthest, Math.hypot(x + 0.5 - center, y + 0.5 - center));
       }
     }
