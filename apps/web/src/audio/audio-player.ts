@@ -1,3 +1,5 @@
+import type { ClipTime } from "@streetthai/content";
+
 /**
  * Plays one Audio Clip at a time. Injected from the composition root (`router.tsx`) through the
  * router context key `audio`, so tests pass a fake instead of touching real media.
@@ -12,6 +14,12 @@ export interface AudioPlayer {
   play(url: string, options?: PlayOptions): Promise<void>;
   /** Stops the clip that is playing, if any. */
   stop(): void;
+  /**
+   * Where the current clip is right now. `undefined` until its length is known, then a time until
+   * `play` settles, `stop` is called or another clip replaces it. It fires no events: read it on
+   * each animation frame while `play` is pending. Until the sound starts the position reads 0.
+   */
+  clipTime(): ClipTime | undefined;
 }
 
 export interface PlayOptions {
@@ -39,6 +47,7 @@ export function createHtmlAudioPlayer(
 ): AudioPlayer {
   let element: HTMLAudioElement | undefined;
   let finishCurrent: (() => void) | undefined;
+  let currentClip: AbortSignal | undefined;
   return {
     async play(url, { playbackRate = 1 } = {}) {
       element ??= createElement();
@@ -48,6 +57,7 @@ export function createHtmlAudioPlayer(
       audio.defaultPlaybackRate = playbackRate;
       audio.src = url;
       const listening = new AbortController();
+      currentClip = listening.signal;
       const finished = new Promise<void>((resolve, reject) => {
         const { signal } = listening;
         finishCurrent = resolve;
@@ -66,7 +76,13 @@ export function createHtmlAudioPlayer(
       }
     },
     stop() {
+      currentClip = undefined;
       element?.pause();
+    },
+    clipTime() {
+      if (element === undefined || currentClip?.aborted !== false) return undefined;
+      const { currentTime: position, duration: length } = element;
+      return Number.isFinite(length) && length > 0 ? { position, length } : undefined;
     },
   };
 }

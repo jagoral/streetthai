@@ -1,3 +1,4 @@
+import type { ClipTime } from "@streetthai/content";
 import { afterEach, expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
 import clipUrl from "../../../src/content/fixtures/fixture-clip.mp3?url";
@@ -6,6 +7,7 @@ import {
   createHtmlAudioPlayer,
   type AudioPlayer,
 } from "../src/audio/audio-player.ts";
+import { FakeAudioPlayer } from "./fake-audio-player.ts";
 
 afterEach(() => {
   document.body.replaceChildren();
@@ -92,6 +94,135 @@ test("plays at the requested rate, and at full speed again when none is given", 
   expect(elements[0]?.playbackRate).toBe(1);
 });
 
+test.each([1, 0.75])(
+  "at %sx the clip time runs in media time, up to the clip's full length",
+  async (playbackRate) => {
+    const { player, elements } = recordingPlayer();
+    const times: ClipTime[] = [];
+
+    await tap(() => {
+      const playing = player.play(clipUrl, { playbackRate });
+      elements[0]?.addEventListener("timeupdate", () => {
+        const time = player.clipTime();
+        if (time !== undefined) times.push(time);
+      });
+      return playing;
+    });
+
+    const length = elements[0]?.duration ?? Number.NaN;
+    expect(length).toBeCloseTo(fixtureClipSeconds, 1);
+    expect(new Set(times.map((time) => time.length))).toEqual(new Set([length]));
+    const positions = times.map((time) => time.position);
+    expect(positions).toEqual(positions.toSorted((a, b) => a - b));
+    expect(positions.at(-1)).toBeCloseTo(length, 2);
+  },
+);
+
+test("there is no clip time before a clip's length is known, also right after another clip", async () => {
+  const { player, elements } = recordingPlayer();
+  expect(player.clipTime()).toBeUndefined();
+  const early: (ClipTime | undefined)[] = [];
+
+  await tap(async () => {
+    const first = player.play(clipUrl);
+    early.push(player.clipTime());
+    await nextEvent(elements[0], "playing");
+    expect(player.clipTime()).toBeDefined();
+    const second = player.play(clipUrl);
+    early.push(player.clipTime());
+    await Promise.all([first, nextEvent(elements[0], "playing")]);
+    expect(player.clipTime()).toBeDefined();
+    await second;
+  });
+
+  expect(early).toEqual([undefined, undefined]);
+});
+
+test("there is no clip time while the browser reports an endless length", async () => {
+  const { player, elements } = recordingPlayer();
+
+  await tap(async () => {
+    const playing = player.play(clipUrl);
+    const [audio] = elements;
+    await nextEvent(audio, "playing");
+    if (audio !== undefined) Object.defineProperty(audio, "duration", { value: Infinity });
+    expect(player.clipTime()).toBeUndefined();
+    await playing;
+  });
+});
+
+test("there is no clip time once the clip has ended", async () => {
+  const { player } = recordingPlayer();
+
+  await tap(() => player.play(clipUrl));
+
+  expect(player.clipTime()).toBeUndefined();
+});
+
+test("there is no clip time from the moment the clip is stopped", async () => {
+  const { player, elements } = recordingPlayer();
+
+  await tap(async () => {
+    const playing = player.play(clipUrl);
+    await nextEvent(elements[0], "playing");
+    player.stop();
+    expect(player.clipTime()).toBeUndefined();
+    await playing;
+  });
+
+  expect(player.clipTime()).toBeUndefined();
+});
+
+test("there is no clip time after a clip fails, whether or not it had started", async () => {
+  const { player, elements } = recordingPlayer();
+
+  await expect(
+    tap(async () => {
+      const playing = player.play(clipUrl);
+      await nextEvent(elements[0], "playing");
+      elements[0]?.dispatchEvent(new Event("error"));
+      await playing;
+    }),
+  ).rejects.toBeInstanceOf(ClipPlaybackError);
+  expect(player.clipTime()).toBeUndefined();
+
+  await expect(tap(() => player.play("/missing-clip.mp3"))).rejects.toBeInstanceOf(
+    ClipPlaybackError,
+  );
+  expect(player.clipTime()).toBeUndefined();
+});
+
+test("the fake player reports the clip time a test sets, until its clip is over", async () => {
+  const audio = new FakeAudioPlayer();
+  expect(() => audio.setClipTime({ position: 0, length: 2 })).toThrow("no clip is playing");
+
+  const first = audio.play("first.mp3");
+  expect(audio.clipTime()).toBeUndefined();
+  audio.setClipTime({ position: 0.5, length: 2 });
+  expect(audio.clipTime()).toEqual({ position: 0.5, length: 2 });
+
+  const second = audio.play("second.mp3");
+  expect(audio.clipTime()).toBeUndefined();
+  audio.setClipTime({ position: 1, length: 3 });
+  audio.finish();
+  expect(audio.clipTime()).toBeUndefined();
+
+  const third = audio.play("third.mp3");
+  audio.setClipTime({ position: 1, length: 3 });
+  audio.stop();
+  expect(audio.clipTime()).toBeUndefined();
+
+  const fourth = audio.play("fourth.mp3");
+  audio.setClipTime({ position: 1, length: 3 });
+  audio.fail(new ClipPlaybackError("fourth.mp3"));
+  expect(audio.clipTime()).toBeUndefined();
+
+  await Promise.all([first, second, third]);
+  await expect(fourth).rejects.toBeInstanceOf(ClipPlaybackError);
+});
+
+const fixtureClipSeconds = 0.37;
+
 interface RecordingPlayer {
   player: AudioPlayer;
   elements: HTMLAudioElement[];
@@ -119,4 +250,11 @@ async function tap(action: () => Promise<void>): Promise<void> {
   if (outcome === undefined) throw new Error("the tap did not run its action");
   const [result] = await outcome;
   if (result?.status === "rejected") throw result.reason;
+}
+
+function nextEvent(audio: HTMLAudioElement | undefined, type: string): Promise<void> {
+  if (audio === undefined) throw new Error("the player has not made its audio element");
+  return new Promise((resolve) => {
+    audio.addEventListener(type, () => resolve(), { once: true });
+  });
 }
