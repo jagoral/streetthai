@@ -7514,6 +7514,576 @@
       ]
     },
     {
+      "id": "no-chili",
+      "status": "generated",
+      "meaning": "No chili, please.",
+      "tip": "Say it right after you name your dish, because the chilies often go into the pan first.",
+      "lines": {
+        "male": {
+          "thai": "ไม่ใส่พริกครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "prík",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/no-chili-male-1ef7117e9c75.mp3",
+            "source": "preview"
+          }
+        },
+        "female": {
+          "thai": "ไม่ใส่พริกค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "prík",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/no-chili-female-7a9faa47dc93.mp3",
+            "source": "preview"
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Is it okay to add pepper?",
+          "lines": {
+            "male": {
+              "thai": "ใส่พริกไทยได้ไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sài",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "prík",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/no-chili-reply-1-male-556df9868ff2.mp3",
+                "source": "preview"
+              }
+            },
+            "female": {
+              "thai": "ใส่พริกไทยได้ไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "sài",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "prík",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/no-chili-reply-1-female-a53f6d59af76.mp3",
+                "source": "preview"
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Sure, I'll make it that way for you.",
+          "lines": {
+            "male": {
+              "thai": "ได้เลย เดี๋ยวทำให้ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tam",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/no-chili-reply-2-male-eb15e920940e.mp3",
+                "source": "preview"
+              }
+            },
+            "female": {
+              "thai": "ได้เลย เดี๋ยวทำให้ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tam",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/no-chili-reply-2-female-f024057012e3.mp3",
+                "source": "preview"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "order-holy-basil",
+      "status": "generated",
+      "meaning": "Holy basil stir-fry with minced pork, no chili, and a fried egg, please.",
+      "tip": "Say the dish first, then pause briefly before each change so the cook catches both.",
+      "lines": {
+        "male": {
+          "thai": "ผัดกะเพราหมูสับ ไม่ใส่พริก เพิ่มไข่ดาวครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "pàt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "prao",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sàp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "prík",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pə̂əm",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kài",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "daao",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/order-holy-basil-male-f3759fbd13aa.mp3",
+            "source": "preview"
+          }
+        },
+        "female": {
+          "thai": "ผัดกะเพราหมูสับ ไม่ใส่พริก เพิ่มไข่ดาวค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "pàt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "prao",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sàp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "prík",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pə̂əm",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kài",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "daao",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/order-holy-basil-female-ef56df7b427f.mp3",
+            "source": "preview"
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "No chili at all, right?",
+          "lines": {
+            "male": {
+              "thai": "ไม่ใส่พริกเลยใช่ไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sài",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "prík",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "châi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/order-holy-basil-reply-1-male-7a2301c1f38b.mp3",
+                "source": "preview"
+              }
+            },
+            "female": {
+              "thai": "ไม่ใส่พริกเลยใช่ไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sài",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "prík",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "châi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/order-holy-basil-reply-1-female-e4ff626a38ca.mp3",
+                "source": "preview"
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Sure, just a moment.",
+          "lines": {
+            "male": {
+              "thai": "ได้เลย รอแป๊บนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpɛ́p",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/order-holy-basil-reply-2-male-6074534eb748.mp3",
+                "source": "preview"
+              }
+            },
+            "female": {
+              "thai": "ได้เลย รอแป๊บนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpɛ́p",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/order-holy-basil-reply-2-female-4f5d5007a67d.mp3",
+                "source": "preview"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "fried-egg",
       "status": "generated",
       "meaning": "Add a fried egg, please.",
