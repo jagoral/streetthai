@@ -8,10 +8,7 @@ export const voiceIds = {
   male: "uI1epevl1X6hqrxEciKt",
 } as const satisfies Readonly<Record<Voice, string>>;
 
-const delivery = {
-  female: "",
-  male: "[calm, unhurried] ",
-} as const satisfies Readonly<Record<Voice, string>>;
+const delivery = "[slowly]";
 
 export interface ElevenLabsOptions {
   readonly apiKey: string;
@@ -37,7 +34,7 @@ export function createElevenLabsSpeaker(options: ElevenLabsOptions): Speak {
       {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          text: `${delivery[voice]}${thai}`,
+          text: `${delivery} ${thai}`,
           model_id: "eleven_v4",
           language_code: "th",
           seed,

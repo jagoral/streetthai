@@ -34,18 +34,18 @@ test("speaks a female line as Bua with eleven_v4 and reads the credits it cost",
   );
   expect(request?.headers.get("xi-api-key")).toBe("key");
   expect(await request?.json()).toEqual({
-    text: "จอดค่ะ",
+    text: "[slowly] จอดค่ะ",
     model_id: "eleven_v4",
     language_code: "th",
     seed: 2,
   });
 });
 
-test("speaks a male line as Kirin, who needs a delivery tag to slow down", async () => {
+test("speaks a male line as Kirin, just as slowly", async () => {
   const { fetch, requests } = answering(() => new Response(new Uint8Array([1])));
   const speech = await createElevenLabsSpeaker({ apiKey: "key", fetch })("จอดครับ", "male", 1);
   expect(requests[0]?.url).toContain("/uI1epevl1X6hqrxEciKt?");
-  expect(await requests[0]?.json()).toMatchObject({ text: "[calm, unhurried] จอดครับ" });
+  expect(await requests[0]?.json()).toMatchObject({ text: "[slowly] จอดครับ" });
   expect(speech.credits).toBeNull();
 });
 
