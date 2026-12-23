@@ -9,15 +9,8 @@ const phrase = getRouteApi("/phrases/$id");
 function PhraseCardPage() {
   const card = phrase.useLoaderData();
   const { audio, slower } = Route.useRouteContext();
-  const { voice, onVoiceChange } = usePhraseVoices();
+  const voices = usePhraseVoices();
   return (
-    <PhraseCardScreen
-      key={card.id}
-      card={card}
-      audio={audio}
-      slower={slower}
-      initialVoice={voice}
-      onVoiceChange={onVoiceChange}
-    />
+    <PhraseCardScreen key={card.id} card={card} audio={audio} slower={slower} voices={voices} />
   );
 }

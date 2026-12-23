@@ -94,7 +94,7 @@ export function DishScreen({
             voice={voice}
             onVoiceChange={setOverrideVoice}
             label="Your polite word"
-            optionLabels={particleLabels}
+            soundSpellings={particleLabels}
           />
         </div>
       </div>

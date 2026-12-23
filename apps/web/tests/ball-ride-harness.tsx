@@ -15,11 +15,12 @@ import { afterEach, beforeAll, beforeEach, expect } from "vitest";
 import { page } from "vitest/browser";
 import thinSlicePack from "../../../src/content/packs/thin-slice.json";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
-import { PhraseCardScreen } from "../src/features/phrases/phrase-card-screen.tsx";
 import type { RideMotion } from "../src/ride/ride-motion.ts";
 import globalCss from "../src/styles.css?inline";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
+import { packDishes } from "./dish-content.ts";
+import { PhraseCardPage } from "./phrase-card-page.tsx";
 import { mountRoutes, type MountedRoutes, type MountRoutesOptions } from "./router-harness.tsx";
 
 const catalog = createContentCatalog("internal", packEntriesFrom([parseStudioPack(thinSlicePack)]));
@@ -38,10 +39,17 @@ export function useRidePage(): void {
     const style = document.createElement("style");
     style.textContent = `${designTokensCss}${globalCss}`;
     document.head.append(style);
-    const spellings = phrases
-      .flatMap(({ lines }) => Object.values(lines))
-      .flatMap(({ syllables }) => syllables.map(({ soundSpelling }) => soundSpelling));
-    await document.fonts.load('600 48px "Noto Sans"', `${spellings.join(" ")} -`);
+    const lines = [
+      ...phrases.flatMap((card) => Object.values(card.lines)),
+      ...packDishes().flatMap(({ sentences }) => Object.values(sentences)),
+    ];
+    const spellings = lines.flatMap(({ syllables }) =>
+      syllables.map(({ soundSpelling }) => soundSpelling),
+    );
+    await Promise.all([
+      document.fonts.load('600 48px "Noto Sans"', `${spellings.join(" ")} -`),
+      ...[400, 500, 600].map((weight) => document.fonts.load(`${weight} 16px "Schibsted Grotesk"`)),
+    ]);
   });
 
   beforeEach(async () => {
@@ -79,7 +87,7 @@ export async function mountCard(
         component: function Card() {
           useParams({ strict: false });
           return (
-            <PhraseCardScreen card={card} audio={audio} slower={slowerStore} motion={injected} />
+            <PhraseCardPage card={card} audio={audio} slower={slowerStore} motion={injected} />
           );
         },
       },
@@ -188,13 +196,29 @@ export function pointAt(line: SpokenLine, position: number): Place {
   return strokePoint(index, progress);
 }
 
-export function filledWidth(index: number): number {
-  const path = document.querySelectorAll<SVGPathElement>('[data-slot="tone-fill"]')[index];
+function filledWidth(index: number): number {
+  const path = syllableElements()[index]?.querySelector<SVGPathElement>('[data-slot="tone-fill"]');
   return path?.getBBox().width ?? Number.NaN;
 }
 
 export async function expectPhase(phase: string): Promise<void> {
-  await expect.poll(() => riddenPhrase()?.dataset["ride"], { interval: 4 }).toBe(phase);
+  await expect.poll(() => onlyPhraseWithBall()?.dataset["ride"], { interval: 4 }).toBe(phase);
+}
+
+/** With reduced motion: the ball stands in the middle of each stroke while the stroke fills. */
+export async function expectStandingOnEachSyllable(playing: Playing): Promise<void> {
+  const { starts, ends } = timingOf(playing.line);
+  for (const [index, start] of starts.entries()) {
+    let last = -1;
+    for (const part of [0.2, 0.5, 0.9]) {
+      const position = start + part * ((ends[index] ?? start) - start);
+      playTo({ ...playing, position });
+      await expectPhase("riding");
+      expectNear(centreOf(slot("ball")), strokePoint(index, 0.5));
+      expect(filledWidth(index)).toBeGreaterThan(last);
+      last = filledWidth(index);
+    }
+  }
 }
 
 export function expectAtRest(motion: FakeRideMotion): void {
@@ -237,13 +261,6 @@ export function paintedSyllables() {
   });
 }
 
-export function rgb(hex: string): string {
-  const [red, green, blue] = [1, 3, 5].map((start) =>
-    Number.parseInt(hex.slice(start, start + 2), 16),
-  );
-  return `rgb(${red}, ${green}, ${blue})`;
-}
-
 export function strokeOpacities(): string[] {
   return [...document.querySelectorAll('[data-slot="tone-stroke"] path:first-child')].map(
     (path) => getComputedStyle(path).opacity,
@@ -251,11 +268,10 @@ export function strokeOpacities(): string[] {
 }
 
 export function syllableElements(): HTMLElement[] {
-  return [...(riddenPhrase() ?? document).querySelectorAll<HTMLElement>("[data-tone]")];
+  return [...(onlyPhraseWithBall() ?? document).querySelectorAll<HTMLElement>("[data-tone]")];
 }
 
-/** The one phrase on the screen that has a ball. */
-function riddenPhrase(): HTMLElement | null {
+function onlyPhraseWithBall(): HTMLElement | null {
   return document.querySelector<HTMLElement>("[data-ride]");
 }
 

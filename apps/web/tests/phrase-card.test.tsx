@@ -9,12 +9,12 @@ import { useParams } from "@tanstack/react-router";
 import { afterEach, beforeAll, describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import thinSlicePack from "../../../src/content/packs/thin-slice.json";
-import { PhraseCardScreen } from "../src/features/phrases/phrase-card-screen.tsx";
 import { PhraseList } from "../src/features/phrases/phrase-list.tsx";
 import globalCss from "../src/styles.css?inline";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
+import { PhraseCardPage } from "./phrase-card-page.tsx";
 import { cardWithClip, fixtureClipUrl, seedPhrases, worstCaseCard } from "./phrase-content.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
 import {
@@ -132,7 +132,10 @@ test("the player plays the learner's line, and a preview clip is labelled on the
 });
 
 test("the card offers only Back, More, They may say, Slower and Play", async () => {
-  mountCard(await longestCard(), new FakeAudioPlayer());
+  const card = await longestCard();
+  const [reply] = card.replyVariants;
+  if (reply === undefined) throw new Error("the card has no Reply Variants");
+  mountCard(card, new FakeAudioPlayer());
   await expect.element(page.getByRole("button", { name: "Play your line" })).toBeVisible();
 
   const controls = [...document.querySelectorAll("a, button")];
@@ -141,7 +144,7 @@ test("the card offers only Back, More, They may say, Slower and Play", async () 
   ).toEqual([
     "Back to Phrases",
     "More",
-    "They may say No chili at all, right?",
+    `They may say ${reply.meaning}`,
     "Slower",
     "Play your line",
   ]);
@@ -446,7 +449,7 @@ function mountPhrases(
           const { id } = useParams({ strict: false });
           const card = phrases.find((phrase) => phrase.id === id);
           return card === undefined ? null : (
-            <PhraseCardScreen card={card} audio={audio} slower={slower} />
+            <PhraseCardPage card={card} audio={audio} slower={slower} />
           );
         },
       },

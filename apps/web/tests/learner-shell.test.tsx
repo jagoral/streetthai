@@ -4,6 +4,7 @@ import { cdp, page } from "vitest/browser";
 import { AppShell, LearnerShell } from "../src/components/app-shell.tsx";
 import globalCss from "../src/styles.css?inline";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
+import { rgb } from "./screen-checks.ts";
 
 const tabs = [
   { name: "Home", path: "/" },
@@ -349,11 +350,4 @@ function playingIcons(lens: Element): string[] {
     .getAnimations({ subtree: true })
     .filter((animation) => animation instanceof CSSAnimation)
     .map((animation) => animation.animationName);
-}
-
-function rgb(hex: string): string {
-  const [red, green, blue] = [1, 3, 5].map((start) =>
-    Number.parseInt(hex.slice(start, start + 2), 16),
-  );
-  return `rgb(${red}, ${green}, ${blue})`;
 }

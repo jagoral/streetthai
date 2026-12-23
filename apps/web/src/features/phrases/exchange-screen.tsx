@@ -5,15 +5,15 @@ import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { useClipPlayback, type ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { Chevron } from "../../components/chevron.tsx";
-import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { PlaySurface } from "../../components/play-surface.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
-import { SlowerToggle, slowerRate } from "../../components/slower-toggle.tsx";
+import { slowerRate } from "../../components/slower-toggle.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide, type BallRide } from "../../ride/use-ball-ride.ts";
 import { PhraseMoreSheet } from "./phrase-more-sheet.tsx";
+import { PhrasePlayer } from "./phrase-player.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
 
 export interface ExchangeScreenProps {
@@ -67,20 +67,12 @@ export function ExchangeScreen({ card, audio, slower, voices, motion }: Exchange
       footerClassName="bg-background pt-3.5 pb-[max(34px,env(safe-area-inset-bottom,0px))]"
       footer={
         line.clip && (
-          <section aria-label="Player" className="@container mx-auto max-w-[390px]">
-            <div className="flex flex-col gap-3 px-2 @min-[320px]:px-6">
-              <ClipError playback={playback} />
-              <div className="grid grid-cols-[1fr_auto_1fr] items-center">
-                <SlowerToggle slower={isSlower} onSlowerChange={slower.set} />
-                <PlayButton
-                  playback={playback}
-                  label={chosen === "yours" ? "Play your line" : "Play their line"}
-                  ride={ride}
-                  size="fitted"
-                />
-              </div>
-            </div>
-          </section>
+          <PhrasePlayer
+            playback={playback}
+            label={chosen === "yours" ? "Play your line" : "Play their line"}
+            ride={ride}
+            slower={slower}
+          />
         )
       }
     >
@@ -101,22 +93,23 @@ export function ExchangeScreen({ card, audio, slower, voices, motion }: Exchange
               meaning={reply.meaning}
               chosen={chosen === "theirs"}
               onChoose={() => setChosen("theirs")}
-            >
-              {card.replyVariants.length > 1 && (
-                <button
-                  type="button"
-                  aria-label="Next reply"
-                  onClick={() => {
-                    playback.stop();
-                    setReplyIndex((replyIndex + 1) % card.replyVariants.length);
-                    setChosen("theirs");
-                  }}
-                  className="pointer-events-auto flex min-h-11 min-w-11 shrink-0 items-center justify-end text-ui-md font-medium underline underline-offset-4 transition-opacity duration-120 ease-settle select-none active:opacity-60"
-                >
-                  Next
-                </button>
-              )}
-            </ExchangeLine>
+              besideWho={
+                card.replyVariants.length > 1 && (
+                  <button
+                    type="button"
+                    aria-label="Next reply"
+                    onClick={() => {
+                      playback.stop();
+                      setReplyIndex((replyIndex + 1) % card.replyVariants.length);
+                      setChosen("theirs");
+                    }}
+                    className="pointer-events-auto flex min-h-11 min-w-11 shrink-0 items-center justify-end text-ui-md font-medium underline underline-offset-4 transition-opacity duration-120 ease-settle select-none active:opacity-60"
+                  >
+                    Next
+                  </button>
+                )
+              }
+            />
           </div>
         )}
       </div>
@@ -152,8 +145,7 @@ interface ExchangeLineProps extends RiddenLine {
   meaning: string;
   chosen: boolean;
   onChoose: () => void;
-  /** Stands at the end of the row that says who speaks. */
-  children?: ReactNode;
+  besideWho?: ReactNode;
 }
 
 function ExchangeLine({
@@ -164,7 +156,7 @@ function ExchangeLine({
   meaning,
   chosen,
   onChoose,
-  children,
+  besideWho,
 }: ExchangeLineProps) {
   const soundId = useId();
   const { clip, syllables } = line;
@@ -186,7 +178,7 @@ function ExchangeLine({
       <div className="pointer-events-none relative flex flex-col gap-1.5">
         <div className="flex items-center justify-between gap-3">
           <p className="text-ui-sm text-muted-foreground">{who}</p>
-          {children}
+          {besideWho}
         </div>
         <p
           aria-hidden={clip !== undefined}

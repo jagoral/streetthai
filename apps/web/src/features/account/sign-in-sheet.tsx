@@ -5,6 +5,7 @@ import type { Clock } from "../../billing/clock.ts";
 import { refreshEntitlementFromServer } from "../../billing/entitlement-sync.ts";
 import { toBillingErrorCopy } from "../../billing/error-copy.ts";
 import type { LearnerSession } from "../../billing/session-store.ts";
+import { CloseIcon } from "../../components/close-icon.tsx";
 import {
   Sheet,
   SheetClose,
@@ -172,17 +173,7 @@ export function SignInSheet({
             aria-label="Close sign in"
             className="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary text-foreground hover:bg-secondary/80"
           >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              className="size-4.5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinecap="round"
-            >
-              <path d="M6 6l12 12M18 6L6 18" />
-            </svg>
+            <CloseIcon className="size-4.5" />
           </SheetClose>
         </div>
 

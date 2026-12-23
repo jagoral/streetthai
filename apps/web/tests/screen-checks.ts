@@ -68,11 +68,14 @@ export function focusIsInside(): boolean {
   return document.activeElement?.closest('[role="dialog"]') instanceof Element;
 }
 
+/** A design token's hex as the browser computes it, with its alpha when it has one. */
 export function rgb(hex: string): string {
-  const [red, green, blue] = [1, 3, 5].map((start) =>
+  const [red, green, blue, alpha] = [1, 3, 5, 7].map((start) =>
     Number.parseInt(hex.slice(start, start + 2), 16),
   );
-  return `rgb(${red}, ${green}, ${blue})`;
+  return alpha === undefined || Number.isNaN(alpha)
+    ? `rgb(${red}, ${green}, ${blue})`
+    : `rgba(${red}, ${green}, ${blue}, ${cssAlpha(alpha)})`;
 }
 
 const starting = "[data-starting-style]";
@@ -98,4 +101,11 @@ function luminance(channels: readonly number[]): number {
     return share <= 0.04045 ? share / 12.92 : ((share + 0.055) / 1.055) ** 2.4;
   });
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+}
+
+function cssAlpha(byte: number): number {
+  const twoDecimals = Math.round((byte / 255) * 100) / 100;
+  return Math.round(twoDecimals * 255) === byte
+    ? twoDecimals
+    : Math.round((byte / 255) * 1000) / 1000;
 }

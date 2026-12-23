@@ -21,6 +21,7 @@ import {
   type EntitlementView,
 } from "../../billing/use-entitlement.ts";
 import { BodyText } from "../../components/app-shell.tsx";
+import { CloseIcon } from "../../components/close-icon.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "../../components/ui/sheet.tsx";
 import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.ts";
@@ -301,17 +302,7 @@ function PaywallContent({
         onClick={onClose}
         className="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary text-foreground hover:bg-secondary/80"
       >
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          className="size-4.5"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={2}
-          strokeLinecap="round"
-        >
-          <path d="M6 6l12 12M18 6L6 18" />
-        </svg>
+        <CloseIcon className="size-4.5" />
       </button>
       {session === null && !isSubscriptionActive && (
         <button

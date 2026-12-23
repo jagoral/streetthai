@@ -83,7 +83,7 @@ export function viewOf(stage: RideStage): RideView | undefined {
       const dock = play?.closest(dockSelector)?.getBoundingClientRect().top;
       const bottom = Math.min(
         dock ?? window.innerHeight,
-        window.innerHeight - coveredBelow() * zoom,
+        window.innerHeight - pageScrollPaddingBottom() * zoom,
       );
       const under = Math.min(row.bottom - bottom, row.top);
       const by = row.top < 0 ? row.top : Math.max(0, under);
@@ -96,8 +96,7 @@ const strokeSelector = '[data-slot="tone-stroke"]';
 const fillSelector = '[data-slot="tone-fill"]';
 const dockSelector = '[data-slot="screen-footer"]';
 
-/** What floats over the bottom of the page, as `scroll-padding-bottom` in `styles.css` says it. */
-function coveredBelow(): number {
+function pageScrollPaddingBottom(): number {
   const { scrollPaddingBottom } = getComputedStyle(document.documentElement);
   return Number.parseFloat(scrollPaddingBottom) || 0;
 }

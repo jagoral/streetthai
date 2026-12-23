@@ -9,11 +9,11 @@ import {
   useLearnerVoice,
   voiceForPoliteParticle,
 } from "../src/features/learner/use-learner-voice.ts";
-import { PhraseCardScreen } from "../src/features/phrases/phrase-card-screen.tsx";
 import { PhraseList } from "../src/features/phrases/phrase-list.tsx";
 import globalCss from "../src/styles.css?inline";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
+import { PhraseCardPage } from "./phrase-card-page.tsx";
 import { seedPhrases } from "./phrase-content.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
 
@@ -64,7 +64,7 @@ test("saving ka in learner settings switches PhraseList and PhraseCardScreen to 
 
   function ConnectedCard() {
     const voice = useLearnerVoice(connection);
-    return <PhraseCardScreen card={card} audio={audio} slower={slower} initialVoice={voice} />;
+    return <PhraseCardPage card={card} audio={audio} slower={slower} learnerVoice={voice} />;
   }
 
   const routes: MountedRoutes = mountRoutes({

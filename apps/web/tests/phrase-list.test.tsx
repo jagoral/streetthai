@@ -10,11 +10,13 @@ import {
   expectAtRest,
   expectNear,
   expectPhase,
+  growth,
   isShown,
   mountPaths,
   phraseCard,
   playTo,
   pointAt,
+  running,
   slot,
   sound,
   startRiding,
@@ -97,7 +99,7 @@ test("a tap plays the row with a small ball, and another tap stops it", async ()
   await expectPhase("returning");
   await expect.element(play(second)).toHaveAttribute("aria-pressed", "false");
   motion.advance();
-  motion.advance(140);
+  motion.advance(growth);
   await expectPhase("home");
   expectAtRest(motion);
   expect(audio.stops).toBe(1);
@@ -131,7 +133,7 @@ test("row A, then B, then A again leaves one clip, one ball and one playing row"
   await startRiding(b);
   await expect.element(play(first)).toHaveAttribute("aria-pressed", "false");
   expect(document.querySelectorAll('[data-slot="ball"]')).toHaveLength(1);
-  expectNear(centreOf(slot("ball")), pointAt(second.lines.male, 0.19));
+  expectNear(centreOf(slot("ball")), pointAt(second.lines.male, running + growth / 1000));
 
   await startRiding(a);
   playTo({ ...a, position: 0.5 });
@@ -143,7 +145,7 @@ test("row A, then B, then A again leaves one clip, one ball and one playing row"
   audio.finish();
   await expect.element(play(first)).toHaveAttribute("aria-pressed", "false");
   motion.advance();
-  motion.advance(140);
+  motion.advance(growth);
   await expectPhase("home");
   expectAtRest(motion);
 });

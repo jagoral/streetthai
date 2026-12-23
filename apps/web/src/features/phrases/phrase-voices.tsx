@@ -20,7 +20,7 @@ export interface PhraseVoicesProviderProps {
   children: ReactNode;
 }
 
-/** Keeps the chosen voices while the learner goes between a card and its exchange. */
+/** Owns the chosen voices, and keeps them while the learner goes between a card and its exchange. */
 export function PhraseVoicesProvider({ learnerVoice, children }: PhraseVoicesProviderProps) {
   const [chosen, setChosen] = useState<Voice | undefined>(undefined);
   const [replyVoice, setReplyVoice] = useState(DEFAULT_REPLY_VOICE);

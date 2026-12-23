@@ -12,6 +12,7 @@ import {
   expectAtRest,
   expectNear,
   expectPhase,
+  expectStandingOnEachSyllable,
   flight,
   mountPaths,
   phraseCard,
@@ -20,6 +21,7 @@ import {
   pointAt,
   slot,
   slower,
+  sound,
   startRiding,
   useRidePage,
   widthOf,
@@ -37,8 +39,8 @@ import {
 import { zoomText } from "./zoom-text.ts";
 
 const card = phraseCard("pay-together");
-const [question, answer] = card.replyVariants;
-if (!question || !answer) throw new Error("the card needs two Reply Variants");
+const [firstReply, secondReply] = card.replyVariants;
+if (!firstReply || !secondReply) throw new Error("the card needs two Reply Variants");
 const replyRow = page.getByRole("link", { name: /^They may say/ });
 const playTheirs = page.getByRole("button", { name: "Play their line" });
 const next = page.getByRole("button", { name: "Next reply" });
@@ -48,7 +50,7 @@ useRidePage();
 describe("the They may say row of a card", () => {
   test("names the first reply, opens the exchange, and Back returns to the card", async () => {
     await mount(card, "card");
-    await expect.element(replyRow).toHaveAccessibleName(`They may say ${question.meaning}`);
+    await expect.element(replyRow).toHaveAccessibleName(`They may say ${firstReply.meaning}`);
 
     await replyRow.click();
     await expect.element(playTheirs).toBeVisible();
@@ -101,7 +103,7 @@ describe("the They may say row of a card", () => {
   });
 });
 
-test("the exchange shows your line and one reply, and no answer, microphone or Thai", async () => {
+test('the exchange shows your line and one reply, and no "You answer", microphone or Thai', async () => {
   await mount();
 
   const main = page.getByRole("main").element();
@@ -117,7 +119,7 @@ test("the exchange shows your line and one reply, and no answer, microphone or T
     "Back to the phrase",
     "More",
     `Play: ${card.meaning}`,
-    `Play: ${question.meaning}`,
+    `Play: ${firstReply.meaning}`,
     "Next reply",
     "Slower",
     "Play their line",
@@ -131,15 +133,15 @@ test("Next goes round the replies, stops the clip, and is not there for a single
   await playTheirs.click();
 
   await next.click();
-  await expect.element(page.getByText(answer.meaning)).toBeVisible();
-  await expect.element(page.getByText(question.meaning)).not.toBeInTheDocument();
+  await expect.element(page.getByText(secondReply.meaning)).toBeVisible();
+  await expect.element(page.getByText(firstReply.meaning)).not.toBeInTheDocument();
   await expect.element(playTheirs).toHaveAttribute("aria-pressed", "false");
   expect(audio.stops).toBe(1);
   await playTheirs.click();
-  expect(audio.started.at(-1)).toBe(answer.lines.male.clip?.url);
+  expect(audio.started.at(-1)).toBe(secondReply.lines.male.clip?.url);
 
   await next.click();
-  await expect.element(page.getByText(question.meaning)).toBeVisible();
+  await expect.element(page.getByText(firstReply.meaning)).toBeVisible();
 });
 
 test("Next also stops your line, and its ball goes with it", async () => {
@@ -153,7 +155,7 @@ test("Next also stops your line, and its ball goes with it", async () => {
 
   await next.click();
 
-  await expect.element(page.getByText(answer.meaning)).toBeVisible();
+  await expect.element(page.getByText(secondReply.meaning)).toBeVisible();
   expect(chosenLine()).toBe("They may say");
   expect(audio.stops).toBe(1);
   expect(audio.clipTime()).toBeUndefined();
@@ -165,7 +167,7 @@ test("Next also stops your line, and its ball goes with it", async () => {
 });
 
 test("one reply has no Next", async () => {
-  await mount({ ...card, replyVariants: [question] });
+  await mount({ ...card, replyVariants: [firstReply] });
   await expect.element(playTheirs).toBeVisible();
   await expect.element(next).not.toBeInTheDocument();
 });
@@ -176,8 +178,8 @@ test("a tap chooses a line and plays it with the ball, there and back, and Play 
   const theirs = {
     audio,
     motion,
-    line: question.lines.male,
-    tap: () => line(question.meaning).click(),
+    line: firstReply.lines.male,
+    tap: () => line(firstReply.meaning).click(),
   };
 
   for (const [playing, who, playName] of [
@@ -209,8 +211,8 @@ test("a tap chooses a line and plays it with the ball, there and back, and Play 
 
   await playTheirs.click();
   expect(audio.started).toHaveLength(4);
-  expect(audio.started.at(-1)).toBe(question.lines.male.clip?.url);
-  await line(question.meaning).click();
+  expect(audio.started.at(-1)).toBe(firstReply.lines.male.clip?.url);
+  await line(firstReply.meaning).click();
   await expect.element(playTheirs).toHaveAttribute("aria-pressed", "false");
   expect(audio.stops).toBe(1);
 });
@@ -236,10 +238,10 @@ test("More switches your voice and their voice apart, and both stay chosen on th
   await startRiding({
     audio,
     motion,
-    line: question.lines.male,
+    line: firstReply.lines.male,
     tap: () => playTheirs.click(),
   });
-  expect(audio.started).toEqual([question.lines.male.clip?.url]);
+  expect(audio.started).toEqual([firstReply.lines.male.clip?.url]);
 
   await chooseVoice("Their voice", "Female", "Male", "Female");
   await expect.element(playTheirs).toHaveAttribute("aria-pressed", "false");
@@ -247,7 +249,7 @@ test("More switches your voice and their voice apart, and both stay chosen on th
   expectAtRest(motion);
   expect(audio.stops).toBe(1);
   await playTheirs.click();
-  expect(audio.started.at(-1)).toBe(question.lines.female.clip?.url);
+  expect(audio.started.at(-1)).toBe(firstReply.lines.female.clip?.url);
   await line(card.meaning).click();
   expect(audio.started.at(-1)).toBe(card.lines.female.clip?.url);
 
@@ -258,18 +260,38 @@ test("More switches your voice and their voice apart, and both stay chosen on th
   await expect.poll(rowOpacity).toBe("1");
   await replyRow.click();
   await playTheirs.click();
-  expect(audio.started.at(-1)).toBe(question.lines.female.clip?.url);
+  expect(audio.started.at(-1)).toBe(firstReply.lines.female.clip?.url);
 });
 
 test("leaving mid-ride stops the clip and every frame", async () => {
   const { audio, motion } = await mount();
-  await startRiding({ audio, motion, line: question.lines.male, tap: () => playTheirs.click() });
+  await startRiding({ audio, motion, line: firstReply.lines.male, tap: () => playTheirs.click() });
 
   await page.getByRole("link", { name: "Back to the phrase" }).click();
 
   await expect.element(play()).toHaveAttribute("aria-pressed", "false");
   expect(audio.stops).toBe(1);
   expect(motion.running).toBe(false);
+});
+
+test("with reduced motion the ball stands on each syllable of either line and is home at once", async () => {
+  const { audio, motion } = await mount(card, "exchange", new FakeRideMotion(true));
+  for (const [spoken, meaning] of [
+    [firstReply.lines.male, firstReply.meaning],
+    [card.lines.male, card.meaning],
+  ] as const) {
+    const playing = { audio, motion, line: spoken };
+    await line(meaning).click();
+    await expectPhase("waiting");
+    sound(playing);
+    await expectPhase("riding");
+    await expectStandingOnEachSyllable(playing);
+    await line(meaning).click();
+    await expectPhase("home");
+    motion.advance();
+    expectAtRest(motion);
+  }
+  expect(audio.stops).toBe(2);
 });
 
 describe.each(["light", "dark"] as const)("in %s, the longest exchange at 360px", (theme) => {
@@ -282,13 +304,13 @@ describe.each(["light", "dark"] as const)("in %s, the longest exchange at 360px"
     const main = page.getByRole("main").element();
 
     await settle(main);
-    expectWhole(main);
+    expectNothingCutAbovePlayer(main);
 
     await line(long.meaning).click();
     audio.fail(new ClipPlaybackError("offline"));
     await expect.element(page.getByRole("alert")).toBeVisible();
     await settle(main);
-    expectWhole(main);
+    expectNothingCutAbovePlayer(main);
   });
 });
 
@@ -300,9 +322,9 @@ interface MountedExchange {
 async function mount(
   phrase: PhraseCard = card,
   screen: "card" | "exchange" = "exchange",
+  motion = new FakeRideMotion(),
 ): Promise<MountedExchange> {
   const audio = new FakeAudioPlayer();
-  const motion = new FakeRideMotion();
   const slowerStore = createSlowerStore();
   const path = `/phrases/${phrase.id}`;
   const shared = { card: phrase, audio, motion, slower: slowerStore };
@@ -316,12 +338,7 @@ async function mount(
     routes: [
       {
         path: "/phrases/$id",
-        component: function Card() {
-          const { voice, onVoiceChange } = usePhraseVoices();
-          return (
-            <PhraseCardScreen {...shared} initialVoice={voice} onVoiceChange={onVoiceChange} />
-          );
-        },
+        component: () => <PhraseCardScreen {...shared} voices={usePhraseVoices()} />,
       },
       {
         path: "/phrases/$id/replies",
@@ -337,8 +354,7 @@ function line(meaning: string) {
   return page.getByRole("button", { name: `Play: ${meaning}` });
 }
 
-/** Nothing is cut or covered, and the player stays whole at the bottom while the lines scroll. */
-function expectWhole(main: Element): void {
+function expectNothingCutAbovePlayer(main: Element): void {
   expectNoHorizontalOverflow(main);
   expectTargets(main);
   expectReadable(main);

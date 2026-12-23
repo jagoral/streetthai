@@ -18,12 +18,13 @@ import { page } from "vitest/browser";
 import thinSlicePack from "../../../src/content/packs/thin-slice.json";
 import { ToneSyllables } from "../src/components/tone-syllables.tsx";
 import { DishScreen } from "../src/features/food/dish-screen.tsx";
-import { PhraseCardScreen } from "../src/features/phrases/phrase-card-screen.tsx";
 import globalCss from "../src/styles.css?inline";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
+import { PhraseCardPage } from "./phrase-card-page.tsx";
 import { worstCaseCard } from "./phrase-content.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
+import { rgb } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
 
 const catalog = createContentCatalog("internal", packEntriesFrom([parseStudioPack(thinSlicePack)]));
@@ -123,7 +124,7 @@ describe("every line of the pack at 360px", () => {
     ...phrases.map((card) => ({
       name: card.id,
       screen: (
-        <PhraseCardScreen card={card} audio={new FakeAudioPlayer()} slower={createSlowerStore()} />
+        <PhraseCardPage card={card} audio={new FakeAudioPlayer()} slower={createSlowerStore()} />
       ),
     })),
     ...prices.flatMap(({ id, lines }) =>
@@ -269,11 +270,4 @@ function expectStrokesApart(name: string): void {
       expect(gap, `${name}: gap between strokes`).toBeGreaterThan((strokeWidth + 1) * zoom);
     }
   });
-}
-
-function rgb(hex: string): string {
-  const [red, green, blue] = [1, 3, 5].map((start) =>
-    Number.parseInt(hex.slice(start, start + 2), 16),
-  );
-  return `rgb(${red}, ${green}, ${blue})`;
 }

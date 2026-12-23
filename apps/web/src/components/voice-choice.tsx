@@ -6,19 +6,20 @@ export interface VoiceChoiceProps {
   voice: Voice;
   onVoiceChange: (voice: Voice) => void;
   label?: string;
-  optionLabels?: Readonly<Record<Voice, string>>;
+  /** Names the options by what each voice says, set as Sound Spelling, instead of Male and Female. */
+  soundSpellings?: Readonly<Record<Voice, string>> | undefined;
 }
 
 /**
  * The male or female voice choice: a two-option segmented control whose selected option fills
  * with the card colour. One option is always selected. The polite word choice reuses it with the
- * particle of each voice as the option label, set as Sound Spelling.
+ * particle of each voice as `soundSpellings`.
  */
 export function VoiceChoice({
   voice,
   onVoiceChange,
   label = "Voice",
-  optionLabels = voiceLabels,
+  soundSpellings,
 }: VoiceChoiceProps) {
   return (
     <ToggleGroup
@@ -37,10 +38,10 @@ export function VoiceChoice({
           value={option}
           className={cn(
             "h-11 min-w-14 shrink rounded-full px-3 text-ui-sm text-secondary-foreground hover:bg-card/60 aria-pressed:bg-card aria-pressed:font-semibold aria-pressed:text-foreground dark:hover:bg-foreground/8 dark:aria-pressed:bg-foreground/16",
-            optionLabels !== voiceLabels && "font-sound text-ui-md",
+            soundSpellings !== undefined && "font-sound text-ui-md",
           )}
         >
-          {optionLabels[option]}
+          {(soundSpellings ?? voiceLabels)[option]}
         </ToggleGroupItem>
       ))}
     </ToggleGroup>

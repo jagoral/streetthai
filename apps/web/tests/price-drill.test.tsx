@@ -9,6 +9,7 @@ import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { fixtureClipUrl } from "./phrase-content.ts";
 import { pricesWithClips, seedPrices } from "./price-content.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
+import { rgb } from "./screen-checks.ts";
 
 const mounted: MountedRoutes[] = [];
 
@@ -276,11 +277,4 @@ async function settle(): Promise<void> {
   await Promise.all(
     document.body.getAnimations({ subtree: true }).map((animation) => animation.finished),
   );
-}
-
-function rgb(hex: string): string {
-  const [red, green, blue] = [1, 3, 5].map((start) =>
-    Number.parseInt(hex.slice(start, start + 2), 16),
-  );
-  return `rgb(${red}, ${green}, ${blue})`;
 }
