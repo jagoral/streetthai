@@ -43,10 +43,10 @@ The logo is ท, the first consonant of ไทย ("Thai"), drawn with a large o
 
 - **On the app icon,** a white letter stands in a red wave on a navy ink tile (the light `foreground`). The maskable icon draws the letter at 76 of 120 units instead of 88, which keeps it inside the safe circle.
 - **Without a tile,** in the rail and beside the name, only the letter and the ball remain. The letter takes the `foreground` color of its theme, and there is never a plate behind it.
-- **In one color,** the ball is left out and the ring stays open, because a filled ring no longer reads as Thai.
+- **In one color,** the ball is left out and the ring stays open, because a filled ring no longer reads as Thai. No screen uses this version yet.
 - **At 16 px,** the favicon has its own pixel drawing, because the ring and ball blur when the full drawing is scaled that far down.
 
-The red is the `brandRed` token, `#e8273c` in both themes, and only the logo uses it. [`apps/web/src/lib/logo-paths.ts`](../../apps/web/src/lib/logo-paths.ts) holds the letter, ball and wave as SVG paths, which [`LogoMark`](../../apps/web/src/components/logo-mark.tsx) draws directly and [`apps/web/scripts/pwa-icons.ts`](../../apps/web/scripts/pwa-icons.ts) renders into every icon and favicon.
+The red is the `brandRed` token, `#e8273c` in both themes, and only the logo uses it. [`apps/web/src/lib/logo-paths.ts`](../../apps/web/src/lib/logo-paths.ts) holds the letter, ball and wave as SVG paths, which [`LogoMark`](../../apps/web/src/components/logo-mark.tsx) draws directly and [`apps/web/scripts/pwa-icons.ts`](../../apps/web/scripts/pwa-icons.ts) renders into every icon except the 16 px favicon, whose pixel drawing lives in that script.
 
 ## Tone colors mean spoken tone only, and mid is ink
 

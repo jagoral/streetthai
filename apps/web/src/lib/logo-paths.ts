@@ -1,7 +1,7 @@
 /**
  * The StreetThai logo (ADR-0004) as closed SVG paths on a 120 x 120 canvas, shared by the in-app mark and
  * the app icons: the letter tho thahan with a ring head, the ball that fills the ring, and the wave the
- * letter stands in on the icon tile.
+ * letter stands in on the icon tile. The letter's head is solid, so always draw the ball on top of it.
  */
 export const logoPaths = {
   letter:

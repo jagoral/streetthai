@@ -88,13 +88,29 @@ test("the 16px favicon keeps a whole-pixel ring, ball and stems", () => {
   const icon = pwaIcons.find((candidate) => candidate.drawing === "pixel");
   assert.ok(icon);
   const image = decode(renderPwaIcon(icon));
-  const row = (y: number) =>
-    Array.from({ length: icon.size }, (_, x) => inkName(image.pixel(x, y).slice(0, 3))).join("");
+  const rows = Array.from({ length: icon.size }, (_, y) =>
+    Array.from({ length: icon.size }, (__, x) => inkName(image.pixel(x, y).slice(0, 3))).join(""),
+  );
 
   expect(image.pixel(0, 0)[3]).toBeLessThan(255);
-  expect(row(4)).toBe("..wrrrwww..ww...");
-  expect(row(9)).toBe("....ww.....ww...");
-  expect(row(11)).toBe("rrrrwwrrrrrwwrrr");
+  expect(rows).toEqual([
+    "................",
+    "................",
+    "...www...www....",
+    "..wrrrw.wwww....",
+    "..wrrrwww..ww...",
+    "..wrrrwww..ww...",
+    "...wwwww...ww...",
+    "....www....ww...",
+    "....ww.....ww...",
+    "....ww.....ww...",
+    "rrrrwwrrrrrwwrrr",
+    "rrrrwwrrrrrwwrrr",
+    "rrrrwwrrrrrwwrrr",
+    "rrrrrrrrrrrrrrrr",
+    "rrrrrrrrrrrrrrrr",
+    "rrrrrrrrrrrrrrrr",
+  ]);
 });
 
 test("the maskable icon keeps the letter and ball inside the 80% safe circle", () => {
