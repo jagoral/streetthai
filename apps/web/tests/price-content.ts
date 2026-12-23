@@ -1,9 +1,10 @@
-import { createContentCatalog, voices, type PriceItem } from "@streetthai/content";
+import { voices, type PriceItem } from "@streetthai/content";
 import { fixtureClipUrl } from "./phrase-content.ts";
+import { placeholderCatalog } from "./placeholder-catalog.ts";
 
-const seededPrices = await createContentCatalog("internal").listPrices();
+const seededPrices = await placeholderCatalog.listPrices();
 
-/** The committed placeholder price items, as the composition root loads them. */
+/** The placeholder fixture price items. */
 export function seedPrices(): readonly PriceItem[] {
   return seededPrices;
 }
