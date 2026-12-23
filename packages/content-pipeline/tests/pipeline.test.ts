@@ -249,13 +249,13 @@ function savedReport({ drafts }: Pick<ReturnType<typeof pipeline>, "drafts">) {
 }
 
 describe("thinSliceBriefs", () => {
-  test("asks for 47 phrases, 16 prices and 30 dishes, all distinct", () => {
+  test("asks for 48 phrases, 16 prices and 30 dishes, all distinct", () => {
     const { phrases, prices, dishes } = thinSliceBriefs;
-    expect(new Set(phrases.map(({ id }) => id)).size).toBe(47);
+    expect(new Set(phrases.map(({ id }) => id)).size).toBe(48);
     expect(new Set(prices.map(({ amount }) => amount)).size).toBe(16);
     expect(new Set(dishes.map(({ slug }) => slug)).size).toBe(30);
     const names = [...phrases.map(({ id }) => id), ...dishes.map(({ slug }) => slug)];
-    expect(new Set(names).size).toBe(77);
+    expect(new Set(names).size).toBe(78);
   });
 });
 
