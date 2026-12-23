@@ -236,13 +236,18 @@ describe.each(["light", "dark"] as const)("in %s, the longest sentence at 360px"
   });
 });
 
-test.each([1, 2])(
-  "at 360px and zoom %s every dish sentence is at least 48px and breaks only between words",
-  async (zoom) => {
-    await page.viewport(360, 740);
+test.each([
+  { width: 360, zoom: 1, brokenDishes: [] },
+  { width: 360, zoom: 2, brokenDishes: [] },
+  { width: 320, zoom: 1, brokenDishes: ["mango-sticky-rice"] },
+])(
+  "at $width px and zoom $zoom every dish sentence is at least 48px and breaks inside a word only when it is too wide",
+  async ({ width, zoom, brokenDishes }) => {
+    await page.viewport(width, 740);
     await zoomText(zoom);
+    const row = width - 24;
     mountScreen(() => (
-      <main style={{ width: 336 / zoom }}>
+      <main style={{ width: row / zoom }}>
         {[...sentences, ...Object.values(worstCaseDish().sentences)].map((sentence) => (
           <VendorThai key={sentence.thai} sentence={sentence} />
         ))}
@@ -253,6 +258,7 @@ test.each([1, 2])(
     expect(shown).toHaveLength(sentences.length + 2);
     expectNoHorizontalOverflow(page.getByRole("main").element());
 
+    const broken = new Set<string>();
     for (const [index, { thai, syllables }] of sentences.entries()) {
       const element = shown[index];
       if (element === undefined) throw new Error(`${thai} is not shown`);
@@ -261,12 +267,20 @@ test.each([1, 2])(
       const words = [...element.children];
       expect(words, `${thai}`).toHaveLength(syllables.filter(({ joinsNext }) => !joinsNext).length);
       for (const word of words) {
-        const text = document.createRange();
-        text.selectNodeContents(word);
-        const rows = new Set([...text.getClientRects()].map(({ top }) => Math.round(top)));
-        expect(rows.size, `${word.textContent}`).toBe(1);
+        const pieces = [...word.querySelectorAll("span")];
+        for (const piece of pieces) expect(rowsOf(piece), `${piece.textContent}`).toBe(1);
+        if (rowsOf(word) === 1) continue;
+        broken.add(thai);
+        expect(paintedSize(element, zoom)).toBe(48);
+        const whole = pieces.reduce((sum, piece) => sum + boxOf(piece).width, 0);
+        expect(whole, `${word.textContent}`).toBeGreaterThan(row);
       }
     }
+    expect([...broken]).toEqual(
+      brokenDishes
+        .map(packDish)
+        .flatMap((dish) => Object.values(dish.sentences).map(({ thai }) => thai)),
+    );
   },
 );
 
@@ -319,6 +333,12 @@ function vendorThai(): HTMLElement {
   const thai = document.querySelector<HTMLElement>('[role="dialog"] [data-slot="vendor-thai"]');
   if (thai === null) throw new Error("no Thai is shown to the vendor");
   return thai;
+}
+
+function rowsOf(element: Element): number {
+  const text = document.createRange();
+  text.selectNodeContents(element);
+  return new Set([...text.getClientRects()].map(({ top }) => Math.round(top))).size;
 }
 
 function paintedSize(element: Element, zoom: number): number {

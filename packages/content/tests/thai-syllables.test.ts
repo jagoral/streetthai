@@ -32,24 +32,28 @@ test.each([
 });
 
 test.each([
-  ["syllables with a hyphen are one word", "ข้าวผัดหมู", "kâao-pàt mǔu", "ข้าวผัด|หมู"],
+  ["syllables with a hyphen are one word", "ข้าวผัดหมู", "kâao-pàt mǔu", "ข้าว·ผัด|หมู"],
   ["a space stays with the word before it", "ได้เลย รอนะ", "dâai ləəi rɔɔ ná", "ได้|เลย |รอ|นะ"],
   [
-    "a letter two syllables share is written once",
+    "syllables that share a letter stay in one piece",
     "แกงมัสมั่นไก่",
     "gɛɛng mát-sà-màn gài",
-    "แกง|มัสมั่น|ไก่",
+    "แกง|มัส·มั่น|ไก่",
   ],
   ["Thai that does not divide in one way is one piece", "ไม่เผ็ด", "mâi", "ไม่เผ็ด"],
-])("divides a line into its Sound Spelling words: %s", (_rule, thai, spelled, expected) => {
-  expect(thaiWords({ thai, syllables: wordsOf(spelled) }).join("|")).toBe(expected);
-});
+])(
+  "divides a line into its Sound Spelling words and their syllables: %s",
+  (_rule, thai, spelled, expected) => {
+    const words = thaiWords({ thai, syllables: wordsOf(spelled) });
+    expect(words.map((pieces) => pieces.join("·")).join("|")).toBe(expected);
+  },
+);
 
 test("every dish sentence divides into its words and stays the same text", () => {
   expect(dishes.length).toBeGreaterThan(0);
   for (const sentence of dishes.flatMap(({ sentences }) => Object.values(sentences))) {
     const words = thaiWords(sentence);
-    expect(words.join("")).toBe(sentence.thai);
+    expect(words.flat().join("")).toBe(sentence.thai);
     expect(words).toHaveLength(sentence.syllables.filter(({ joinsNext }) => !joinsNext).length);
   }
 });

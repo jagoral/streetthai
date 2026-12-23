@@ -8,21 +8,36 @@ export interface WrittenLine {
 }
 
 /**
- * The Thai of a line in the pieces a row may break between: one per Sound Spelling word, with the
- * space that follows it. Joined, they are the same text. Thai that cannot be divided is one piece.
+ * The Thai of a line as its Sound Spelling words, each in the pieces a row may break between when the
+ * whole word is too wide: one per syllable, or one for two syllables that share a letter. A space
+ * ends the piece before it. Joined, they are the same text. Thai that cannot be divided is one piece.
  */
-export function thaiWords({ thai, syllables }: WrittenLine): readonly string[] {
-  const starts = wordStarts(thai, syllables);
-  return starts.map((start, index) => thai.slice(index === 0 ? 0 : start, starts[index + 1]));
+export function thaiWords({ thai, syllables }: WrittenLine): readonly (readonly string[])[] {
+  const starts = pieceStarts(thai, syllables);
+  const words: string[][] = [];
+  for (const [index, { from, opensWord }] of starts.entries()) {
+    const piece = thai.slice(index === 0 ? 0 : from, starts[index + 1]?.from);
+    if (opensWord) words.push([piece]);
+    else words.at(-1)?.push(piece);
+  }
+  return words;
 }
 
-function wordStarts(thai: string, syllables: readonly Syllable[]): readonly number[] {
+interface PieceStart {
+  readonly from: number;
+  readonly opensWord: boolean;
+}
+
+function pieceStarts(thai: string, syllables: readonly Syllable[]): readonly PieceStart[] {
   try {
-    return thaiSyllables(thai, syllables)
-      .filter((_, index) => index === 0 || syllables[index - 1]?.joinsNext === false)
-      .map(({ from }) => from);
+    const spans = thaiSyllables(thai, syllables);
+    return spans.flatMap(({ from }, index) => {
+      const opensWord = index === 0 || syllables[index - 1]?.joinsNext === false;
+      const sharesLetter = from < (spans[index - 1]?.to ?? 0);
+      return opensWord || !sharesLetter ? [{ from, opensWord }] : [];
+    });
   } catch (error) {
-    if (error instanceof SyllableSplitError) return [0];
+    if (error instanceof SyllableSplitError) return [{ from: 0, opensWord: true }];
     throw error;
   }
 }
