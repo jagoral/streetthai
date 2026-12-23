@@ -12,7 +12,7 @@
     - packages/db/ (RxDB Entitlement cache & monotonic highWaterAt evaluator; TOM-95)
 
   Last confirmed sync commit:
-    d374d4e6b01df0e414e6d7becad9cfa3d03bba47
+    f1f665cde785196ba28de8621bc9d1a27102051c
 
   Scaled model bounds (Entitlements.cfg):
     - PASS_DURATION = 2        (production: 90 days)
