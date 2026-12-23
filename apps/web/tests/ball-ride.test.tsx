@@ -399,6 +399,29 @@ test("changing the voice mid-ride stops the clip and leaves no stray ball", asyn
   expect(audio.started.at(-1)).toBe(shortCard().lines.female.clip?.url);
 });
 
+test("changing the voice away and back mid-ride leaves Play ready, not playing", async () => {
+  const { audio, motion, line } = await mountCard(shortCard());
+  await startRiding({ audio, motion, line });
+
+  await page.getByRole("button", { name: "More" }).click();
+  for (const name of ["Female", "Male"]) {
+    await page.getByRole("button", { name, exact: true }).click();
+    await expect
+      .element(page.getByRole("button", { name, exact: true, pressed: true }))
+      .toBeVisible();
+  }
+  await userEvent.keyboard("{Escape}");
+  await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
+
+  await expect.element(play()).toHaveAttribute("aria-pressed", "false");
+  await expectPhase("home");
+  expectAtRest(motion);
+  expect([audio.started.length, audio.stops]).toEqual([1, 1]);
+
+  await startRiding({ audio, motion, line });
+  expect(audio.started).toEqual([line.clip?.url, line.clip?.url]);
+});
+
 test.each([1, 0.75])("at %sx the ball moves on at the speed of the voice", async (speed) => {
   const { audio, motion, line } = await mountCard(shortCard());
   if (speed !== 1) await slower().click();

@@ -60,6 +60,8 @@ export function useClipPlayback({
   useEffect(() => {
     if (autoPlay && url !== undefined) {
       start({ audio, url, playbackRate: rate.current, current, show: setShown });
+    } else {
+      setShown((last) => (last.status === "playing" ? { url, status: "idle" } : last));
     }
     return () => stop(audio, current);
   }, [audio, url, autoPlay]);

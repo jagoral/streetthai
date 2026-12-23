@@ -1,5 +1,6 @@
 import type { PriceItem } from "@streetthai/content";
 import { designTokens, designTokensCss } from "@streetthai/ui";
+import { StrictMode } from "react";
 import { afterEach, beforeAll, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { PriceDrillScreen } from "../src/features/price-drill/price-drill-screen.tsx";
@@ -204,6 +205,33 @@ test("at 360px five-digit amounts, the feedback and the score card fit without o
     .element(page.getByRole("heading", { level: 1, name: "0 of 2 heard right" }))
     .toBeVisible();
   expectNoHorizontalOverflow();
+});
+
+test("in StrictMode, which runs effects twice, the clip still plays by itself and Replay stops it", async () => {
+  const audio = new FakeAudioPlayer();
+  mounted.push(
+    mountRoutes({
+      initialPath: "/prices",
+      routes: [
+        {
+          path: "/prices",
+          component: () => (
+            <StrictMode>
+              <PriceDrillScreen prices={pricesWithClips()} audio={audio} />
+            </StrictMode>
+          ),
+        },
+      ],
+    }),
+  );
+  await page.getByRole("button", { name: "Start" }).click();
+  const replay = page.getByRole("button", { name: "Replay" });
+
+  await expect.element(replay).toHaveAttribute("aria-pressed", "true");
+  expect([audio.started.length, audio.stops]).toEqual([2, 1]);
+  await replay.click();
+  await expect.element(replay).toHaveAttribute("aria-pressed", "false");
+  expect([audio.started.length, audio.stops]).toEqual([2, 2]);
 });
 
 function mountDrill(prices: readonly PriceItem[], audio: FakeAudioPlayer): void {
