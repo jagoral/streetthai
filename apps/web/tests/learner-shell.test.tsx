@@ -4,7 +4,7 @@ import { cdp, page } from "vitest/browser";
 import { AppFrame, AppShell, LearnerShell } from "../src/components/app-shell.tsx";
 import globalCss from "../src/styles.css?inline";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
-import { rgb } from "./screen-checks.ts";
+import { loadFonts, rgb } from "./screen-checks.ts";
 
 const tabs = [
   { name: "Home", path: "/" },
@@ -15,10 +15,11 @@ const tabs = [
 
 const mounted: MountedRoutes[] = [];
 
-beforeAll(() => {
+beforeAll(async () => {
   const style = document.createElement("style");
   style.textContent = `${designTokensCss}${globalCss}`;
   document.head.append(style);
+  await loadFonts();
 });
 
 afterEach(async () => {

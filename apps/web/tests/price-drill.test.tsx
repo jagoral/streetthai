@@ -9,14 +9,15 @@ import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { fixtureClipUrl } from "./phrase-content.ts";
 import { pricesWithClips, seedPrices } from "./price-content.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
-import { rgb } from "./screen-checks.ts";
+import { loadFonts, rgb } from "./screen-checks.ts";
 
 const mounted: MountedRoutes[] = [];
 
-beforeAll(() => {
+beforeAll(async () => {
   const style = document.createElement("style");
   style.textContent = `${designTokensCss}${globalCss}`;
   document.head.append(style);
+  await loadFonts();
 });
 
 afterEach(async () => {
