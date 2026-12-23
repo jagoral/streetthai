@@ -1,16 +1,18 @@
 import { createContentCatalog } from "@streetthai/content";
 import { useState } from "react";
-import { beforeEach, expect, test } from "vitest";
+import { afterEach, beforeEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { loadHomeContent } from "../src/features/home/home-content.ts";
 import { HomeStage } from "../src/features/home/home-stage.tsx";
+import { StageWords } from "../src/stage/stage-words.tsx";
 import {
   centreOf,
   expectNear,
   expectPhase,
   mountPaths,
+  phraseCard,
   playTo,
   pointAt,
   slot,
@@ -27,6 +29,10 @@ useRidePage();
 
 beforeEach(async () => {
   await page.viewport(1280, 800);
+});
+
+afterEach(() => {
+  document.documentElement.style.removeProperty("font-size");
 });
 
 test("Home opens with How much is this, silent, and the words on one line", async () => {
@@ -89,6 +95,31 @@ test("a clip that cannot load says so beside Play, and Space tries again", async
   await userEvent.keyboard(" ");
   await expect.element(page.getByRole("alert")).not.toBeInTheDocument();
   expect(audio.started).toHaveLength(2);
+});
+
+test("a larger browser font breaks a long line where the same layout breaks at the default font", async () => {
+  const { syllables, thai } = phraseCard("leave-at-lobby").lines.male;
+  const rowsAt = async (fontSize: number) => {
+    document.documentElement.style.fontSize = `${fontSize}px`;
+    const { unmount } = mountPaths({
+      initialPath: "/",
+      routes: [
+        {
+          path: "/",
+          component: () => (
+            <div style={{ width: "36rem", height: "20rem", display: "flex" }}>
+              <StageWords syllables={syllables} thai={thai} largest={72} largestInTwoRows={56} />
+            </div>
+          ),
+        },
+      ],
+    });
+    await expect.poll(() => document.querySelector('[data-slot="stage-row"]')).not.toBeNull();
+    const { length } = document.querySelectorAll('[data-slot="stage-row"]');
+    unmount();
+    return length;
+  };
+  expect([await rowsAt(16), await rowsAt(24)]).toEqual([2, 2]);
 });
 
 test("Home names its two ways on, and reads the line as Thai", async () => {

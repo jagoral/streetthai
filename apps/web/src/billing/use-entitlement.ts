@@ -57,7 +57,8 @@ export function remainingCalendarDays(expiresAt: Date, now: Date): number {
 }
 
 /**
- * React hook subscribing to the signed-in `LearnerSession` from `SessionStore`.
+ * React hook subscribing to the signed-in `LearnerSession` from `SessionStore`. It answers signed out on
+ * the server and until hydration ends, so the first render matches the server's HTML.
  */
 export function useLearnerSession(sessionStore: SessionStore): LearnerSession | null {
   const subscribe = useCallback(
@@ -65,7 +66,7 @@ export function useLearnerSession(sessionStore: SessionStore): LearnerSession | 
     [sessionStore],
   );
   const read = useCallback(() => sessionStore.read(), [sessionStore]);
-  return useSyncExternalStore(subscribe, read, read);
+  return useSyncExternalStore(subscribe, read, signedOut);
 }
 
 /**
@@ -96,6 +97,10 @@ export function useOfflineEntitlement(db: StreetThaiDb, clock: Clock): Entitleme
   }, [db, clock]);
 
   return useSyncExternalStore(subscribe, read, read);
+}
+
+function signedOut(): null {
+  return null;
 }
 
 const calendarDateFormatter = new Intl.DateTimeFormat("en-GB", {

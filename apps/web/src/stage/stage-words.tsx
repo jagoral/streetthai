@@ -31,7 +31,7 @@ export function StageWords({
   thai,
   largest,
   largestInTwoRows,
-  smallest,
+  smallest = 40,
   firstRow,
   look = "stage",
   ride,
@@ -61,7 +61,7 @@ export function StageWords({
       room,
       largest: largest * scale,
       largestInTwoRows: largestInTwoRows * scale,
-      ...(smallest === undefined ? {} : { smallest: smallest * scale }),
+      smallest: smallest * scale,
       firstRow,
       look,
     });
