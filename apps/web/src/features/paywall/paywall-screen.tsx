@@ -1,7 +1,6 @@
 import {
   reduceEntitlement,
   THAILAND_PASS_DAYS,
-  type OfflineEntitlementEvaluation,
   type PaidEntitlementStatus,
 } from "@streetthai/entitlements/client";
 import { Suspense, useEffect, useId, useRef, useState } from "react";
@@ -19,6 +18,7 @@ import {
   remainingCalendarDays,
   useLearnerSession,
   useOfflineEntitlement,
+  type EntitlementView,
 } from "../../billing/use-entitlement.ts";
 import { BodyText } from "../../components/app-shell.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
@@ -681,7 +681,7 @@ function PaywallContent({
   );
 }
 
-function isActivePass(entitlement: OfflineEntitlementEvaluation): boolean {
+function isActivePass(entitlement: EntitlementView): boolean {
   return (
     entitlement.hasPaidAccess &&
     !entitlement.inOfflineAllowance &&
@@ -689,7 +689,7 @@ function isActivePass(entitlement: OfflineEntitlementEvaluation): boolean {
   );
 }
 
-function isActiveSubscription(entitlement: OfflineEntitlementEvaluation): boolean {
+function isActiveSubscription(entitlement: EntitlementView): boolean {
   return (
     entitlement.hasPaidAccess &&
     !entitlement.inOfflineAllowance &&
@@ -698,7 +698,7 @@ function isActiveSubscription(entitlement: OfflineEntitlementEvaluation): boolea
 }
 
 function projectExtendedPassExpiry(
-  entitlement: OfflineEntitlementEvaluation,
+  entitlement: EntitlementView,
   passActive: boolean,
   now: Date,
 ): Date {

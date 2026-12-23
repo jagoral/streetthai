@@ -5,6 +5,12 @@ import type { Clock } from "./clock.ts";
 import type { LearnerSession, SessionStore } from "./session-store.ts";
 
 /**
+ * Entitlement as screens render it. It leaves out `highWaterAt`, which moves with the clock on
+ * every read and would make each `useSyncExternalStore` snapshot look like a change.
+ */
+export type EntitlementView = Omit<OfflineEntitlementEvaluation, "highWaterAt">;
+
+/**
  * Formats an instant in UTC as a concise day + short month label matching Paper (for example `"6 Feb"`).
  */
 export function formatCalendarDate(date: Date): string {
@@ -38,11 +44,8 @@ export function useLearnerSession(sessionStore: SessionStore): LearnerSession | 
  * React hook reading the preloaded RxDB Entitlement cache and advancing monotonic `highWaterAt`
  * on mount against the injected `clock`.
  */
-export function useOfflineEntitlement(
-  db: StreetThaiDb,
-  clock: Clock,
-): OfflineEntitlementEvaluation {
-  const cachedRef = useRef<OfflineEntitlementEvaluation | null>(null);
+export function useOfflineEntitlement(db: StreetThaiDb, clock: Clock): EntitlementView {
+  const cachedRef = useRef<EntitlementView | null>(null);
   const subscribe = useCallback(
     (onChange: () => void) => {
       const subscription = db.entitlement.subscribeChanges(onChange);
@@ -51,7 +54,7 @@ export function useOfflineEntitlement(
     [db],
   );
   const read = useCallback(() => {
-    const next = db.readOfflineEntitlement(clock.now());
+    const { highWaterAt: _, ...next } = db.readOfflineEntitlement(clock.now());
     const prev = cachedRef.current;
     if (prev !== null && sameEvaluation(prev, next)) {
       return prev;
@@ -73,13 +76,12 @@ const calendarDateFormatter = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 });
 
-function sameEvaluation(a: OfflineEntitlementEvaluation, b: OfflineEntitlementEvaluation): boolean {
+function sameEvaluation(a: EntitlementView, b: EntitlementView): boolean {
   return (
     a.status === b.status &&
     a.hasPaidAccess === b.hasPaidAccess &&
     a.inOfflineAllowance === b.inOfflineAllowance &&
     a.expiresAt?.getTime() === b.expiresAt?.getTime() &&
-    a.offlineAllowanceEndsAt?.getTime() === b.offlineAllowanceEndsAt?.getTime() &&
-    a.highWaterAt.getTime() === b.highWaterAt.getTime()
+    a.offlineAllowanceEndsAt?.getTime() === b.offlineAllowanceEndsAt?.getTime()
   );
 }

@@ -48,6 +48,30 @@ test("a polite particle saved elsewhere updates the settings view without a relo
   await expect.element(ka).not.toBeChecked();
 });
 
+test("a clock that advances on every read still settles on the Free plan", async () => {
+  let elapsedMs = 0;
+  const clock: Clock = {
+    now: () => new Date(DAY_0.getTime() + elapsedMs++),
+    sleep: async () => {},
+  };
+  const connection = createDbConnection({
+    loadStorage: async () => getRxStorageDexie(),
+    name: TEST_DB_NAME,
+  });
+  mount(
+    <TestErrorBoundary>
+      <SettingsView connection={connection} clock={clock} />
+    </TestErrorBoundary>,
+    async () => {
+      const { db } = await connection.open();
+      await db.close();
+    },
+  );
+
+  await expect.element(page.getByRole("radio", { name: "krap" })).toBeVisible();
+  await expect.element(page.getByText("Free", { exact: true })).toBeVisible();
+});
+
 test("a chosen polite particle is still selected after the database is closed and reopened", async () => {
   mountOnTestDb();
   const ka = page.getByRole("radio", { name: "ka" });

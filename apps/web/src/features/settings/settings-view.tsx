@@ -1,5 +1,4 @@
 import type { PoliteParticle, StreetThaiDb } from "@streetthai/db";
-import type { OfflineEntitlementEvaluation } from "@streetthai/entitlements/client";
 import {
   Suspense,
   useCallback,
@@ -17,6 +16,7 @@ import {
   remainingCalendarDays,
   useLearnerSession,
   useOfflineEntitlement,
+  type EntitlementView,
 } from "../../billing/use-entitlement.ts";
 import { AppShell, BodyText } from "../../components/app-shell.tsx";
 import { Chevron } from "../../components/chevron.tsx";
@@ -276,7 +276,7 @@ function AccountSection({ billingApi, db, clock, onOpenSignIn }: AccountSectionP
 }
 
 interface PlanSectionProps {
-  readonly entitlement: OfflineEntitlementEvaluation;
+  readonly entitlement: EntitlementView;
   readonly now: Date;
   readonly onPlansClick: (event: React.MouseEvent<HTMLAnchorElement>) => void;
 }
