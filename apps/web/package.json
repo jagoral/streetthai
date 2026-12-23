@@ -29,6 +29,7 @@
     "clsx": "catalog:",
     "dexie": "catalog:",
     "drizzle-orm": "catalog:",
+    "motion": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "rxdb": "catalog:",

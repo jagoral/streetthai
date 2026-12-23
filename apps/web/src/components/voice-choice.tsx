@@ -31,14 +31,14 @@ export function VoiceChoice({
         if (chosen !== undefined) onVoiceChange(chosen);
       }}
       spacing={1}
-      className={cn("rounded-full bg-secondary p-1", fullWidth && "w-full")}
+      className={cn("rounded-full bg-secondary p-1 dark:bg-muted", fullWidth && "w-full")}
     >
       {voices.map((option) => (
         <ToggleGroupItem
           key={option}
           value={option}
           className={cn(
-            "h-9 min-w-16 rounded-full px-3.5 text-ui-sm text-secondary-foreground hover:bg-card/60 aria-pressed:bg-card aria-pressed:font-semibold aria-pressed:text-foreground",
+            "h-9 min-w-16 rounded-full px-3.5 text-ui-sm text-secondary-foreground hover:bg-card/60 aria-pressed:bg-card aria-pressed:font-semibold aria-pressed:text-foreground dark:hover:bg-foreground/8 dark:aria-pressed:bg-foreground/16",
             fullWidth && "h-11 flex-1 font-sound text-ui-md",
           )}
         >

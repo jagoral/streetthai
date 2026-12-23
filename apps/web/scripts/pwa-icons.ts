@@ -1,5 +1,6 @@
 import { designTokens } from "@streetthai/ui";
 import { deflateSync } from "node:zlib";
+import { strokeMaster } from "../src/lib/loop-mark-strokes.ts";
 
 export interface PwaIcon {
   file: string;
@@ -22,7 +23,7 @@ export const pwaIcons = [
 ] as const satisfies readonly PwaIcon[];
 
 /**
- * Renders the loop mark (ADR-0004) as a PNG: the dark `low` tone stroke on a dark `background` tile, its ink
+ * Renders the loop mark (ADR-0004) as a PNG: the dark `low` tone stroke on a navy ink tile, its ink
  * box 78% of the canvas wide and centred, which keeps every mark pixel inside the 80% maskable safe circle.
  * Rounded tiles have a 12% corner radius and are RGBA; full-bleed tiles are opaque RGB. Coverage is computed
  * analytically per sub-row with arithmetic and square roots only, so the output is anti-aliased and
@@ -31,7 +32,7 @@ export const pwaIcons = [
 export function renderPwaIcon(icon: PwaIcon): Buffer {
   const { size } = icon;
   const rounded = icon.tile === "rounded";
-  const tile = hexToRgb(designTokens.dark.color.background);
+  const tile = hexToRgb(designTokens.light.color.foreground);
   const mark = hexToRgb(designTokens.dark.tone.low);
   const rows = capsuleRows(size);
   const channels = rounded ? 4 : 3;
@@ -106,27 +107,6 @@ const subRows = 16;
 const maxSegment = 2;
 const rgbColorType = 2;
 const rgbaColorType = 6;
-
-const strokeMaster = [
-  {
-    width: 43,
-    paths: [
-      "M23.12 17.95 A69.88 69.88 0 0 1 139.75 69.88 L139.75 162.28 A44.72 44.72 0 0 1 95.03 207 L44.72 207 A44.72 44.72 0 0 1 0 162.28",
-      "M0 162.28 L0 130.01",
-      "M139.75 -66.65 L0 -66.65 A78.26 68.8 0 0 1 139.75 -109.21",
-      "M139.75 -66.65 L139.75 -199.95",
-      "M234.35 207 L234.35 139.04 C234.35 111.99 254.76 113.04 271.41 91.74 L222.31 69.87 L245.13 33.35 A70.95 70.95 0 0 1 376.25 70.95 L376.25 207 A77.42 77.42 0 0 0 417.22 275.3 C465.46 301.04 519.47 264.2 548.26 233.78 A189.5 189.5 0 0 0 410.65 -86 L258.18 -86",
-      "M284.93 293 L17.5 293 A189.5 189.5 0 0 1 -113.55 -33.38",
-    ],
-  },
-  {
-    width: 33.54,
-    paths: [
-      "M-4.73 130.01 L-4.73 103.88",
-      "M-4.73 103.88 A29.67 29.67 0 0 1 39.78 78.18 A29.67 29.67 0 0 1 39.77 129.57 A29.67 29.67 0 0 1 -4.73 103.88",
-    ],
-  },
-] as const;
 
 const strokeMasterErrors = {
   UNSUPPORTED_COMMAND:

@@ -1,12 +1,12 @@
 # AI generates Studio Pack content, ElevenLabs pregenerates Preview Audio, and a native spot-check gates going live
 
-For the first packs an LLM generates every Studio Pack field: the Thai, the English gloss, Reply Variants, Sound Spelling and per-syllable tones. ElevenLabs `eleven_v3` pregenerates the audio as **Preview Audio**. During user testing, packs reach invited testers after automated checks alone, with no human review. Before StreetThai goes live, a native Thai spot-check of every pack becomes the gate. The owner chose this to fill the W4-5 thin slice (25 phrases, a 15-price drill, 30 dishes) for user testing without waiting for authored scripts, reviewers or studio money. Tone, Sound Spelling and polite-particle errors are a kill-condition, so automated checks run on every card in both phases, and no unreviewed pack reaches the public.
+For the first packs an LLM generates every Studio Pack field: the Thai, the English gloss, Reply Variants, Sound Spelling and per-syllable tones. ElevenLabs `eleven_v4` pregenerates the audio as **Preview Audio**. During user testing, packs reach invited testers after automated checks alone, with no human review. Before StreetThai goes live, a native Thai spot-check of every pack becomes the gate. The owner chose this to fill the W4-5 thin slice (25 phrases, a 15-price drill, 30 dishes) for user testing without waiting for authored scripts, reviewers or studio money. Tone, Sound Spelling and polite-particle errors are a kill-condition, so automated checks run on every card in both phases, and no unreviewed pack reaches the public.
 
 ```mermaid
 flowchart LR
   B["Brief: situations, English intent, pack"] --> G["LLM generates Thai, gloss, Reply Variants, Sound Spelling (.content-drafts/)"]
   G --> K["Automated checks on every card"]
-  K --> V["ElevenLabs eleven_v3 pregenerates clips"]
+  K --> V["ElevenLabs eleven_v4 pregenerates clips"]
   V --> Q["ASR round-trip on every clip"]
   Q --> C["src/content/ typed data, status: generated"]
   C --> T["User testing: invited testers only"]
@@ -26,7 +26,14 @@ The model emits Sound Spelling and per-syllable tones in the same structured out
 
 ## ElevenLabs pregenerates whole sentences per particle
 
-Each learner line is rendered ahead of time as a full sentence once per particle variant, because splicing a particle onto a shared stem breaks the sentence intonation. Reply Variants use the vendor's voice and particle ([chapter 06](../../internal-docs/product-vision/06-thai-phonetics-and-tone-system.md)). Packs ship with their clips already on R2, so the app never calls ElevenLabs at runtime and no learner data reaches it. Every clip passes an ASR round-trip against its card's Thai, and a mismatch is re-rendered. Clips are MP3 mono, normalized to -16 LUFS with silence trimmed, and carry machine-readable AI-voice metadata for EU AI Act Art. 50(2) next to the visible Preview Audio badge. `eleven_v3` is the only ElevenLabs model with Thai; Multilingual v2 and Flash v2.5 have none.
+Each learner line is rendered ahead of time as a full sentence once per particle variant, because splicing a particle onto a shared stem breaks the sentence intonation. Reply Variants use the vendor's voice and particle ([chapter 06](../../internal-docs/product-vision/06-thai-phonetics-and-tone-system.md)). Packs ship with their clips already on R2, so the app never calls ElevenLabs at runtime and no learner data reaches it. Every clip passes an ASR round-trip against its card's Thai, and a mismatch is re-rendered. Clips are MP3 mono, normalized to -16 LUFS with silence trimmed, and carry machine-readable AI-voice metadata for EU AI Act Art. 50(2) next to the visible Preview Audio badge. The model is `eleven_v4`: it speaks Thai and is generally available with no alpha or beta label, so the [Beta Services Addendum](https://elevenlabs.io/bsa), which bans commercial use of beta output, does not cover it.
+
+## Every clip is rendered on a paid ElevenLabs plan with a native Thai voice
+
+Starter is the cheapest plan that covers both needs, and a line costs about 10 credits there, so the thin slice (70 items in both voices) takes about 1,400 of the monthly allowance:
+
+- **Commercial rights follow the plan a clip was made on.** Clips made on Free stay [non-commercial with attribution](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform) even after an upgrade, while clips made on a paid plan keep their rights after cancelling. The subscription is therefore needed only in months that render, and a Free clip never enters `src/content/` or R2.
+- **Native Thai voices need a paid plan.** They live in the Voice Library, which the API refuses to Free accounts with `402 paid_plan_required`. The default voices speak Thai through the model but are not native Thai voices. Female lines use Bua (`wNftMm9mfNi0FgrxUWTC`) and male lines use Kirin (`uI1epevl1X6hqrxEciKt`).
 
 ## Before going live, a native spot-check samples every pack and one error fails it
 
@@ -41,5 +48,4 @@ Preview Audio ships without the 80-clip blind test against Azure; the ASR round-
 - **Testers learn from unreviewed Thai.** User-testing findings about comprehension or tone accuracy can come from content errors, not the product; tester flags feed the first spot-check samples.
 - **Learners may meet unsampled errors after going live.** Up to 80% of a passing pack is unreviewed by a human; the per-card checks, the fail-the-pack rule and the flag queue bound that risk, and cards graduate to `audited` as reviewers reach them.
 - **Owner-side doc updates:** the chapter 04 vendor table gains ElevenLabs and the generating model, and the chapter 02 TFL budget moves the review cost from the thin slice to the pre-launch spot-checks plus any failed-pack reviews. Those chapters are Linear documents, outside this repo.
-- **Licence check before the first render:** confirm that the ElevenLabs plan grants commercial rights for `eleven_v3` Thai output, since some summaries say beta models are excluded.
 - **The generating model runs in the EU.** The pipeline calls Claude through AWS Bedrock EU, the vendor chapter 09 already names, and sends only briefs.

@@ -8,7 +8,7 @@ import { Chevron } from "../../components/chevron.tsx";
  */
 export function HomeScreen() {
   return (
-    <main className="min-h-dvh bg-background p-safe-8 text-foreground group-data-learner-shell/shell:pb-(--tab-clear)">
+    <main className="min-h-dvh bg-background p-safe-8 text-foreground group-data-learner-shell/shell:pb-(--tab-clear) group-data-learner-shell/shell:lg:mx-auto group-data-learner-shell/shell:lg:max-w-160">
       <header className="-mx-2 flex min-h-13 items-center justify-between gap-3 pl-2">
         <h1 className="text-ui-md font-medium">StreetThai</h1>
         <p className="flex min-h-11 items-center gap-1.5 px-2 text-ui-xs font-medium text-muted-foreground">
