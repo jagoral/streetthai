@@ -35,6 +35,8 @@ export interface ListPaneProps {
   notice?: ReactNode;
   /** What stands over the bottom edge of the list. */
   foot?: ReactNode;
+  /** Whether rows go on under the bottom edge and fade out there. */
+  fades?: boolean;
   /** The id of the open row. It scrolls into view, and keeps the focus when a row had it. */
   openId: string | undefined;
   memory: StageMemory;
@@ -51,6 +53,7 @@ export function ListPane({
   back,
   notice,
   foot,
+  fades = true,
   openId,
   memory,
   scroller,
@@ -92,13 +95,15 @@ export function ListPane({
       >
         {children}
       </div>
-      <div
-        aria-hidden="true"
-        className={cn(
-          "pointer-events-none absolute right-0 left-5 bg-linear-to-b from-transparent to-background",
-          foot === undefined ? "bottom-0 h-16" : "bottom-11 h-11 snug:bottom-14",
-        )}
-      />
+      {fades && (
+        <div
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute right-0 left-5 bg-linear-to-b from-transparent to-background",
+            foot === undefined ? "bottom-0 h-16" : "bottom-11 h-11 snug:bottom-14",
+          )}
+        />
+      )}
       {foot}
     </div>
   );

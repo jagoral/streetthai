@@ -40,7 +40,8 @@ export function PhrasesPane({
   const heading = useRef<HTMLHeadingElement>(null);
   const free = items.filter((item) => item.access === "free");
   const others = items.filter((item) => item.access !== "free");
-  const isBelow = useIsBelow(heading, scroller);
+  const place = usePlaceInList(heading, scroller);
+  const isShut = access?.hasPaidAccess !== true && others.length > 0 && place !== "inside";
   const endedAt = access?.passEndedAt ?? null;
   const isLocked = (item: PhraseListItem) => phraseGate(item, access) === "locked";
 
@@ -80,6 +81,7 @@ export function PhrasesPane({
       openId={openId}
       memory={memory}
       scroller={scroller}
+      fades={!isShut || place === "below"}
       notice={
         endedAt === null ? undefined : (
           <div className="flex min-h-11 items-center justify-between gap-2">
@@ -96,7 +98,7 @@ export function PhrasesPane({
         )
       }
       foot={
-        isBelow && access?.hasPaidAccess !== true && others.length > 0 ? (
+        isShut ? (
           <button
             type="button"
             tabIndex={-1}
@@ -145,23 +147,27 @@ function linkTo({ id }: PhraseListItem, locked: boolean) {
     : ({ to: "/phrases/$id", params: { id } } as const);
 }
 
-function useIsBelow(
+type PlaceInList = "inside" | "edge" | "below";
+
+function usePlaceInList(
   target: RefObject<HTMLElement | null>,
   scroller: RefObject<HTMLElement | null>,
-): boolean {
-  const [isBelow, setIsBelow] = useState(false);
+): PlaceInList {
+  const [place, setPlace] = useState<PlaceInList>("inside");
   useEffect(() => {
     if (target.current === null) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry === undefined) return;
-        const { intersectionRatio, boundingClientRect, rootBounds } = entry;
-        setIsBelow(intersectionRatio < 1 && boundingClientRect.top > (rootBounds?.top ?? 0));
+        const { isIntersecting, intersectionRatio, boundingClientRect, rootBounds } = entry;
+        const isPastTop = boundingClientRect.top <= (rootBounds?.top ?? 0);
+        if (intersectionRatio === 1 || isPastTop) setPlace("inside");
+        else setPlace(isIntersecting ? "edge" : "below");
       },
       { root: scroller.current, rootMargin: "0px 0px -56px 0px", threshold: [0, 1] },
     );
     observer.observe(target.current);
     return () => observer.disconnect();
   }, [scroller, target]);
-  return isBelow;
+  return place;
 }
