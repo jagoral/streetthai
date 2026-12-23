@@ -1,4 +1,4 @@
-import type { Syllable } from "@streetthai/content";
+import type { SpokenLine } from "@streetthai/content";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import type { ClipPlayback } from "../audio/use-clip-playback.ts";
 import { createBallRider, type BallPhase, type BallRider } from "./ball-rider.ts";
@@ -6,8 +6,8 @@ import { browserMotion, type RideMotion } from "./ride-motion.ts";
 
 export interface BallRideOptions {
   playback: ClipPlayback;
-  /** The syllables the clip speaks, the same array on every render. */
-  syllables: readonly Syllable[];
+  /** The line the clip speaks, the same object on every render. */
+  line: SpokenLine;
   motion?: RideMotion | undefined;
 }
 
@@ -28,7 +28,7 @@ export interface BallRide {
  */
 export function useBallRide({
   playback: { status, clipTime },
-  syllables,
+  line,
   motion = browserMotion,
 }: BallRideOptions): BallRide {
   const phrase = useRef<HTMLDivElement>(null);
@@ -40,7 +40,7 @@ export function useBallRide({
 
   useEffect(() => {
     const created = createBallRider({
-      syllables,
+      line,
       clipTime,
       motion,
       onPhase: setPhase,
@@ -52,12 +52,12 @@ export function useBallRide({
     });
     rider.current = created;
     return () => created.reset();
-  }, [clipTime, motion, syllables]);
+  }, [clipTime, line, motion]);
 
   useEffect(() => {
     if (playing) rider.current?.play();
     else rider.current?.stop();
-  }, [clipTime, motion, playing, syllables]);
+  }, [clipTime, line, motion, playing]);
 
   const ballIsOut = phase === "leaving" || phase === "riding" || phase === "returning";
   return { phase, ballIsOut, phrase, ball, home };

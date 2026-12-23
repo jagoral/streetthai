@@ -45,7 +45,7 @@ export function PhraseCardScreen({
   const voice = overrideVoice ?? initialVoice;
   const line = card.lines[voice];
   const playback = useClipPlayback({ audio, url: line.clip?.url });
-  const ride = useBallRide({ playback, syllables: line.syllables, motion });
+  const ride = useBallRide({ playback, line, motion });
 
   return (
     <ScreenFrame

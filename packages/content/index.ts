@@ -47,4 +47,9 @@ export {
   type VendorLine,
   type Voice,
 } from "./lib/schema.ts";
-export { syllableAt, type ClipTime, type SyllableMoment } from "./lib/syllable-timing.ts";
+export {
+  syllableAt,
+  type ClipTime,
+  type SpokenLine,
+  type SyllableMoment,
+} from "./lib/syllable-timing.ts";

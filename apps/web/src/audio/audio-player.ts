@@ -17,9 +17,16 @@ export interface AudioPlayer {
   /**
    * Where the current clip is right now. `undefined` until its length is known, then a time until
    * `play` settles, `stop` is called or another clip replaces it. It fires no events: read it on
-   * each animation frame while `play` is pending. Until the sound starts the position reads 0.
+   * each animation frame while `play` is pending. The position is the browser's own: it can stick
+   * just above 0 while the sound starts, and repeat a value for some frames.
    */
-  clipTime(): ClipTime | undefined;
+  clipTime(): ClipReading | undefined;
+}
+
+/** One reading of the clip that plays. */
+export interface ClipReading extends ClipTime {
+  /** Media seconds per second, as `playbackRate` set it. */
+  readonly speed: number;
 }
 
 export interface PlayOptions {
@@ -81,8 +88,8 @@ export function createHtmlAudioPlayer(
     },
     clipTime() {
       if (element === undefined || currentClip?.aborted !== false) return undefined;
-      const { currentTime: position, duration: length } = element;
-      return Number.isFinite(length) && length > 0 ? { position, length } : undefined;
+      const { currentTime: position, duration: length, playbackRate: speed } = element;
+      return Number.isFinite(length) && length > 0 ? { position, length, speed } : undefined;
     },
   };
 }

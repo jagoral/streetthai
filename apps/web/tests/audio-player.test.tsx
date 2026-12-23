@@ -199,7 +199,7 @@ test("the fake player reports the clip time a test sets, until its clip is over"
   const first = audio.play("first.mp3");
   expect(audio.clipTime()).toBeUndefined();
   audio.setClipTime({ position: 0.5, length: 2 });
-  expect(audio.clipTime()).toEqual({ position: 0.5, length: 2 });
+  expect(audio.clipTime()).toEqual({ position: 0.5, length: 2, speed: 1 });
 
   const second = audio.play("second.mp3");
   expect(audio.clipTime()).toBeUndefined();

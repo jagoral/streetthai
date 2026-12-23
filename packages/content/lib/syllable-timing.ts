@@ -1,4 +1,4 @@
-import type { Syllable } from "./schema.ts";
+import type { Clip, ClipTiming, Syllable } from "./schema.ts";
 
 /**
  * Where a playing Audio Clip is, in seconds of media time: `position` runs from 0 to `length` at
@@ -15,30 +15,48 @@ export interface SyllableMoment {
   readonly progress: number;
 }
 
-/**
- * The syllable a clip of `syllables` is speaking at `time`. The syllables share the whole clip, and
- * one with a long vowel gets twice the time of one with a short vowel. Each moment belongs to one
- * syllable: where two meet, to the later one. A position outside the clip counts as its nearest
- * end. Returns `undefined` when there are no syllables.
- */
-export function syllableAt(
-  syllables: readonly Syllable[],
-  time: ClipTime,
-): SyllableMoment | undefined {
-  const shares = syllables.map(estimatedShare);
-  const total = shares.reduce((sum, share) => sum + share, 0);
-  const elapsed = clampToUnit(time.position / time.length) * total;
-  let start = 0;
-  for (const [index, share] of shares.entries()) {
-    if (elapsed < start + share || index === shares.length - 1) {
-      return { index, progress: clampToUnit((elapsed - start) / share) };
-    }
-    start += share;
-  }
-  return undefined;
+/** What `syllableAt` needs of a line: its syllables, and the clip that says them. */
+export interface SpokenLine {
+  readonly syllables: readonly Syllable[];
+  readonly clip?: Clip | undefined;
 }
 
-// SHORTCUT: time is estimated from vowel length; use real word timings when clips carry them.
+/**
+ * The syllable the clip of `line` is speaking at `time`, from the times measured in that clip. In a
+ * pause the voice stays at the end of the syllable before it, and before the first word at the start
+ * of the line. Where two syllables meet, the moment belongs to the later one. A clip without
+ * measured times is shared out by vowel length instead: a long vowel gets twice the time of a short
+ * one, and a position outside the clip counts as its nearest end. Returns `undefined` when there are
+ * no syllables.
+ */
+export function syllableAt(
+  { syllables, clip }: SpokenLine,
+  time: ClipTime,
+): SyllableMoment | undefined {
+  if (syllables.length === 0) return undefined;
+  const { starts, ends } = clip?.timing ?? estimatedTiming(syllables, time.length);
+  const index = Math.max(
+    0,
+    starts.findLastIndex((start) => start <= time.position),
+  );
+  const start = starts[index] ?? 0;
+  const end = ends[index] ?? time.length;
+  return { index, progress: clampToUnit((time.position - start) / (end - start)) };
+}
+
+// SHORTCUT: guesses from vowel length and ignores pauses; drop it once every clip carries its timing.
+function estimatedTiming(syllables: readonly Syllable[], length: number): ClipTiming {
+  const shares = syllables.map(estimatedShare);
+  const total = shares.reduce((sum, share) => sum + share, 0);
+  let spoken = 0;
+  const starts = shares.map((share) => {
+    const start = (spoken / total) * length;
+    spoken += share;
+    return start;
+  });
+  return { starts, ends: [...starts.slice(1), length], length };
+}
+
 function estimatedShare({ soundSpelling }: Syllable): number {
   const letters = soundSpelling.normalize("NFD").replaceAll(/\p{Mark}/gu, "");
   return longVowel.test(letters) ? 2 : 1;

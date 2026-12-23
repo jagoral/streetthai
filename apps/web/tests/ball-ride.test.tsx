@@ -3,8 +3,10 @@ import {
   packEntriesFrom,
   parseStudioPack,
   syllableAt,
+  type ClipTiming,
   type PhraseCard,
-  type Syllable,
+  type PhraseLine,
+  type SyllableMoment,
 } from "@streetthai/content";
 import { designTokensCss, toneStrokePath, toneStrokePoint } from "@streetthai/ui";
 import { useParams } from "@tanstack/react-router";
@@ -27,9 +29,12 @@ import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
 
 const catalog = createContentCatalog("internal", packEntriesFrom([parseStudioPack(thinSlicePack)]));
 const phrases = await catalog.listPhrases();
-const length = 4;
+const firstSound = 0.01;
+const running = 0.05;
 const flight = 340;
 const growth = 140;
+/** Seconds a hop or a move to a new row takes. */
+const hop = 0.14;
 const mounted: MountedRoutes[] = [];
 
 beforeAll(async () => {
@@ -54,7 +59,7 @@ afterEach(async () => {
 });
 
 test("the ring waits on the first stroke and the ball stays in Play until the clip sounds", async () => {
-  const { audio, motion } = await mountCard(shortCard());
+  const { audio, motion, line } = await mountCard(shortCard());
   expect(isShown("ring")).toBe(true);
   expectNear(centreOf(slot("ring")), strokePoint(0, 0));
   expect(isShown("ball")).toBe(false);
@@ -62,8 +67,12 @@ test("the ring waits on the first stroke and the ball stays in Play until the cl
   await play().click();
   await expectPhase("waiting");
   motion.advance(500);
-  audio.setClipTime({ position: 0, length });
-  motion.advance(500);
+  const { length } = timingOf(line);
+  for (const position of [0, firstSound, firstSound + 0.01]) {
+    audio.setClipTime({ position, length });
+    motion.advance(500);
+    motion.advance(500);
+  }
 
   await expectPhase("waiting");
   expect(isShown("ring")).toBe(true);
@@ -71,16 +80,17 @@ test("the ring waits on the first stroke and the ball stays in Play until the cl
   await expect.element(play()).toHaveAttribute("aria-pressed", "true");
   await expect.element(play()).toHaveAttribute("data-ball", "home");
 
-  audio.setClipTime({ position: 0.01, length });
+  audio.setClipTime({ position: running, length });
   motion.advance();
 
   await expectPhase("leaving");
   expect(isShown("ring")).toBe(false);
   await expect.element(play()).toHaveAttribute("data-ball", "away");
   expect(widthOf(slot("ball"))).toBe(0);
-  for (const time of [growth / 2, growth / 2]) {
-    motion.advance(time);
-    expectNear(centreOf(slot("ball")), strokePoint(0, startProgress(shortCard())));
+  for (const step of [1, 2]) {
+    const position = running + (step * growth) / 2000;
+    playTo({ audio, motion, line, position });
+    expectNear(centreOf(slot("ball")), pointAt(line, position));
   }
   await expectPhase("riding");
   expect(widthOf(slot("ball"))).toBeGreaterThan(0);
@@ -90,22 +100,21 @@ test.each(["light", "dark"] as const)(
   "in %s the ball rides every stroke where the player says the voice is, and goes home at the end",
   async (theme) => {
     document.documentElement.classList.toggle("dark", theme === "dark");
-    const { audio, motion, syllables } = await mountCard(shortCard());
-    await startRiding(audio, motion);
+    const { audio, motion, line } = await mountCard(shortCard());
+    const { syllables } = line;
+    const { length } = timingOf(line);
+    await startRiding({ audio, motion, line });
 
-    for (let step = 0; step <= 60; step += 1) {
-      const time = { position: 0.01 + (step / 60) * (length - 0.01), length };
-      const moment = syllableAt(syllables, time);
-      if (moment === undefined) throw new Error("the phrase has no syllables");
-      audio.setClipTime(time);
-      motion.advance();
-      motion.advance(200);
-      expectNear(centreOf(slot("ball")), strokePoint(moment.index, moment.progress));
-      expect(fills()).toEqual(
-        syllables.map(({ tone }, index) => {
-          if (index > moment.index) return null;
-          return toneStrokePath(tone, index === moment.index ? moment.progress : 1);
-        }),
+    for (let position = 0.205; position < length; position += 0.04) {
+      playTo({ audio, motion, line, position });
+      const moment = momentAt(line, position);
+      if (position > (timingOf(line).starts[moment.index] ?? 0) + hop) {
+        expectNear(centreOf(slot("ball")), pointAt(line, position));
+      }
+      const filled = fills().flatMap((path) => (path === null ? [] : [path]));
+      expect(filled).toHaveLength(moment.index + 1);
+      expect(filled.slice(0, -1)).toEqual(
+        syllables.slice(0, moment.index).map(({ tone }) => toneStrokePath(tone, 1)),
       );
     }
     expect(strokeOpacities()).toEqual(syllables.map(() => (theme === "dark" ? "0.56" : "0.75")));
@@ -137,8 +146,8 @@ describe("a second tap stops the clip and brings the ball home", () => {
   });
 
   test("while it grows on the first stroke: it shrinks away from there", async () => {
-    const { audio, motion } = await mountCard(shortCard());
-    await startLeaving(audio, motion);
+    const { audio, motion, line } = await mountCard(shortCard());
+    await startLeaving({ audio, motion, line });
     motion.advance(growth / 2);
     const turnedAt = centreOf(slot("ball"));
 
@@ -154,12 +163,10 @@ describe("a second tap stops the clip and brings the ball home", () => {
   });
 
   test("on the strokes of the first row and of the last", async () => {
-    const { audio, motion } = await mountCard(shortCard());
-    for (const position of [0.5, length * 0.95]) {
-      await startRiding(audio, motion);
-      audio.setClipTime({ position, length });
-      motion.advance();
-      motion.advance(200);
+    const { audio, motion, line } = await mountCard(shortCard());
+    for (const position of [0.3, 1.5]) {
+      await startRiding({ audio, motion, line });
+      playTo({ audio, motion, line, position });
       await play().click();
       await expectPhase("returning");
       motion.advance();
@@ -173,32 +180,34 @@ describe("a second tap stops the clip and brings the ball home", () => {
 });
 
 test("a new tap wins while the ball is on its way home, and the ball shrinks there and starts again", async () => {
-  const { audio, motion } = await mountCard(shortCard());
-  await startRiding(audio, motion);
-  audio.setClipTime({ position: length * 0.95, length });
-  motion.advance();
-  motion.advance(200);
+  const { audio, motion, line } = await mountCard(shortCard());
+  await startRiding({ audio, motion, line });
+  playTo({ audio, motion, line, position: 1.5 });
   await play().click();
   await expectPhase("returning");
   motion.advance();
   motion.advance(60);
-  const caughtAt = centreOf(slot("ball"));
 
   await play().click();
   expect(audio.started).toHaveLength(2);
   await expect.element(play()).toHaveAttribute("aria-pressed", "true");
-  audio.setClipTime({ position: 0.01, length });
+  const { length } = timingOf(line);
+  audio.setClipTime({ position: firstSound, length });
+  motion.advance(1);
+  const caughtAt = centreOf(slot("ball"));
+  audio.setClipTime({ position: running, length });
   motion.advance(1);
   await expectPhase("leaving");
   expect(distance(centreOf(slot("ball")), caughtAt)).toBeLessThan(4);
-  motion.advance(growth);
+  const landing = running + growth / 1000;
+  playTo({ audio, motion, line, position: landing });
   await expectPhase("riding");
-  expectNear(centreOf(slot("ball")), strokePoint(0, startProgress(shortCard())));
+  expectNear(centreOf(slot("ball")), pointAt(line, landing));
 });
 
 test("the ball that lands while a new clip loads waits in Play", async () => {
-  const { audio, motion } = await mountCard(shortCard());
-  await startRiding(audio, motion);
+  const { audio, motion, line } = await mountCard(shortCard());
+  await startRiding({ audio, motion, line });
   await play().click();
   await play().click();
   motion.advance();
@@ -228,35 +237,30 @@ describe("the ball never crosses a word and the words never move", () => {
   test.each([1, 1.5, 2])("at zoom %s, in every phrase of the pack", async (zoom) => {
     await zoomText(zoom);
     for (const card of phrases) {
-      const { audio, motion, syllables, unmount } = await mountCard(card);
+      const { audio, motion, line, unmount } = await mountCard(card);
       window.scrollTo(0, document.documentElement.scrollHeight);
       playButton().click();
       await expectPhase("waiting");
       const words = wordBoxes();
       const layout = wordOffsets();
-      audio.setClipTime({ position: 0.01, length });
-      motion.advance();
+      sound({ audio, motion, line });
       await expectPhase("leaving");
-      const start = strokePoint(0, startProgress(card));
-      for (let time = 0; time <= growth; time += 20) {
-        expect(distance(centreOf(slot("ball")), start), `${card.id} at ${time}`).toBeLessThan(1);
-        motion.advance(20);
-      }
-      await expectPhase("riding");
-      const strokes = syllables.map((_, index) => strokePoints(index));
+      const strokes = line.syllables.map((_, index) => strokePoints(index));
+      const { starts, length } = timingOf(line);
       const strays: string[] = [];
-      for (const [index] of syllables.entries()) {
+      for (let position = running; position < length; position += 0.02) {
+        playTo({ audio, motion, line, position });
+        const { index } = momentAt(line, position);
         const near = strokes.slice(Math.max(0, index - 1), index + 1).flat();
         const newRow = index > 0 && rowTop(index) !== rowTop(index - 1);
-        audio.setClipTime(startOf(syllables, index));
-        for (let time = 0; time <= 160; time += 20) {
-          motion.advance(20);
-          const ball = centreOf(slot("ball"));
-          const gap = Math.min(...near.map((point) => distance(ball, point)));
-          if (newRow && gap > 4 * zoom) strays.push(`${card.id} to row of ${index} at ${time}`);
+        const landed = position > (starts[index] ?? 0) + hop;
+        const ball = centreOf(slot("ball"));
+        const gap = Math.min(...near.map((point) => distance(ball, point)));
+        if ((newRow || landed) && gap > 4 * zoom) {
+          strays.push(`${card.id} on ${index} at ${position.toFixed(2)}`);
         }
-        expect(distance(centreOf(slot("ball")), strokePoint(index, 0.02))).toBeLessThan(8 * zoom);
       }
+      await expectPhase("riding");
       expect(strays).toEqual([]);
 
       audio.finish();
@@ -274,35 +278,29 @@ describe("the ball never crosses a word and the words never move", () => {
 test("the ball stays on its stroke when the page scrolls or the phrase steps down a size", async () => {
   const card = phraseCard("order-holy-basil");
   await page.viewport(900, 500);
-  const { audio, motion, syllables } = await mountCard(card);
-  await startRiding(audio, motion);
-  const time = { position: length * 0.4, length };
-  audio.setClipTime(time);
-  motion.advance();
-  motion.advance(200);
+  const { audio, motion, line } = await mountCard(card);
+  await startRiding({ audio, motion, line });
+  playTo({ audio, motion, line, position: 1.5 });
   const wide = slot("tone-syllables").dataset["size"];
 
   await page.viewport(360, 500);
   await expect.poll(() => slot("tone-syllables").dataset["size"]).not.toBe(wide);
   window.scrollBy(0, 40);
-  motion.advance();
-  motion.advance(200);
+  playTo({ audio, motion, line, position: 1.55 });
 
-  const moment = syllableAt(syllables, time);
-  if (moment === undefined) throw new Error("the phrase has no syllables");
-  expectNear(centreOf(slot("ball")), strokePoint(moment.index, moment.progress));
+  expectNear(centreOf(slot("ball")), pointAt(line, 1.55));
 });
 
 test("a row under the dock scrolls into view when the voice reaches it", async () => {
   await zoomText(2);
-  const { audio, motion, syllables } = await mountCard(
+  const { audio, motion, line } = await mountCard(
     phraseCard("order-holy-basil"),
     new FakeRideMotion(true),
   );
   await play().click();
-  for (const [index] of syllables.entries()) {
-    audio.setClipTime(startOf(syllables, index));
-    motion.advance(16);
+  sound({ audio, motion, line });
+  for (const [index, start] of timingOf(line).starts.entries()) {
+    playTo({ audio, motion, line, position: start + 0.02 });
     await expectPhase("riding");
     const ball = centreOf(slot("ball"));
     const dock = slot("screen-footer").getBoundingClientRect();
@@ -313,19 +311,20 @@ test("a row under the dock scrolls into view when the voice reaches it", async (
 
 test("with reduced motion the ball stands on each syllable in turn and the stroke still fills", async () => {
   const motion = new FakeRideMotion(true);
-  const { audio, syllables } = await mountCard(shortCard(), motion);
+  const { audio, line } = await mountCard(shortCard(), motion);
   await play().click();
+  sound({ audio, motion, line });
 
-  for (const [index, { tone }] of syllables.entries()) {
-    for (const part of [0.1, 0.5, 0.9]) {
-      const time = startOf(syllables, index, part);
-      audio.setClipTime(time);
-      motion.advance(16);
+  const { starts, ends } = timingOf(line);
+  for (const [index, start] of starts.entries()) {
+    let last = -1;
+    for (const part of [0.2, 0.5, 0.9]) {
+      const position = start + part * ((ends[index] ?? start) - start);
+      playTo({ audio, motion, line, position });
       await expectPhase("riding");
       expectNear(centreOf(slot("ball")), strokePoint(index, 0.5));
-      expect(fills()[index]).toBe(
-        toneStrokePath(tone, syllableAt(syllables, time)?.progress ?? Number.NaN),
-      );
+      expect(filledWidth(index)).toBeGreaterThan(last);
+      last = filledWidth(index);
     }
   }
   await play().click();
@@ -336,17 +335,28 @@ test("with reduced motion the ball stands on each syllable in turn and the strok
 
 test("a learner whose device asks for reduced motion gets the standing ball", async () => {
   const audio = new FakeAudioPlayer();
-  const { syllables } = await mountCard(shortCard(), undefined, audio);
+  const { line } = await mountCard(shortCard(), undefined, audio);
+  const { starts, length } = timingOf(line);
+  const target = (starts[1] ?? 0) + 0.02;
   await play().click();
-  audio.setClipTime(startOf(syllables, 1));
-
-  await expectPhase("riding");
+  let position = firstSound;
+  await expect
+    .poll(
+      () => {
+        audio.setClipTime({ position, length });
+        position = Math.min(target, position + 0.02);
+        return slot("tone-syllables").dataset["ride"];
+      },
+      { interval: 4 },
+    )
+    .toBe("riding");
+  audio.setClipTime({ position: target, length });
   await expect.poll(() => distance(centreOf(slot("ball")), strokePoint(1, 0.5))).toBeLessThan(1);
 });
 
 test("a clip that fails sends the ball home and shows the error line", async () => {
-  const { audio, motion } = await mountCard(shortCard());
-  await startRiding(audio, motion);
+  const { audio, motion, line } = await mountCard(shortCard());
+  await startRiding({ audio, motion, line });
   audio.fail(new ClipPlaybackError(audio.started[0] ?? ""));
 
   await expectPhase("returning");
@@ -372,8 +382,8 @@ test("without a clip the strokes show and there is no Play, ring or ball", async
 });
 
 test("changing the voice mid-ride stops the clip and leaves no stray ball", async () => {
-  const { audio, motion } = await mountCard(shortCard());
-  await startRiding(audio, motion);
+  const { audio, motion, line } = await mountCard(shortCard());
+  await startRiding({ audio, motion, line });
 
   await page.getByRole("button", { name: "Female" }).click();
 
@@ -383,13 +393,13 @@ test("changing the voice mid-ride stops the clip and leaves no stray ball", asyn
   expectAtRest(motion);
   await expect.element(play()).toHaveAttribute("aria-pressed", "false");
 
-  await startRiding(audio, motion);
+  await startRiding({ audio, motion, line });
   expect(audio.started.at(-1)).toBe(shortCard().lines.female.clip?.url);
 });
 
 test("leaving the screen while the ball grows stops the clip and every frame", async () => {
-  const { audio, motion } = await mountCard(shortCard());
-  await startLeaving(audio, motion);
+  const { audio, motion, line } = await mountCard(shortCard());
+  await startLeaving({ audio, motion, line });
   motion.advance(100);
 
   await page.getByRole("link", { name: "Phrases" }).click();
@@ -401,26 +411,25 @@ test("leaving the screen while the ball grows stops the clip and every frame", a
 });
 
 test("a phrase without a Play button grows its ball on the first stroke and shrinks it away", async () => {
-  const { syllables, clip } = shortCard().lines.male;
+  const line = shortCard().lines.male;
   const audio = new FakeAudioPlayer();
   const motion = new FakeRideMotion();
   mountScreen(function Row() {
-    const playback = useClipPlayback({ audio, url: clip?.url });
-    const ride = useBallRide({ playback, syllables, motion });
+    const playback = useClipPlayback({ audio, url: line.clip?.url });
+    const ride = useBallRide({ playback, line, motion });
     return (
       <button type="button" onClick={playback.toggle}>
-        <ToneSyllables syllables={syllables} size="list" ride={ride} />
+        <ToneSyllables syllables={line.syllables} size="list" ride={ride} />
       </button>
     );
   });
   const row = page.getByRole("button");
   await row.click();
   await expectPhase("waiting");
-  audio.setClipTime({ position: 0.01, length });
-  motion.advance();
+  sound({ audio, motion, line });
   motion.advance(70);
   await expectPhase("leaving");
-  expect(distance(centreOf(slot("ball")), strokePoint(0, 0))).toBeLessThan(2);
+  expectNear(centreOf(slot("ball")), pointAt(line, running + 0.07));
   expect(widthOf(slot("ball"))).toBeLessThan(10);
   motion.advance(70);
   await expectPhase("riding");
@@ -446,7 +455,7 @@ test("in price practice Play is the new button and the ball never leaves it", as
   ] as const) {
     if (answered) await page.getByRole("button", { name: "1000 baht" }).click();
     if (answered) await replay.click();
-    audio.setClipTime({ position: 1, length });
+    audio.setClipTime({ position: 1, length: 4 });
     await expect.element(replay).toHaveAttribute("aria-pressed", "true");
     await expect.element(replay).toHaveAttribute("data-ball", "home");
     expect(widthOf(replay.element())).toBe(width);
@@ -460,7 +469,7 @@ test("in price practice Play is the new button and the ball never leaves it", as
 interface MountedCard {
   audio: FakeAudioPlayer;
   motion: FakeRideMotion;
-  syllables: readonly Syllable[];
+  line: PhraseLine;
   unmount: () => void;
 }
 
@@ -487,7 +496,7 @@ async function mountCard(
   await expect
     .poll(() => document.querySelector('[data-slot="tone-syllables"]'), { interval: 4 })
     .not.toBeNull();
-  return { audio, motion, syllables: card.lines.male.syllables, unmount: routes.unmount };
+  return { audio, motion, line: card.lines.male, unmount: routes.unmount };
 }
 
 function mountScreen(component: () => React.ReactNode): void {
@@ -523,18 +532,68 @@ function playButton(): HTMLButtonElement {
   return button;
 }
 
-async function startLeaving(audio: FakeAudioPlayer, motion: FakeRideMotion): Promise<void> {
+interface Playing {
+  audio: FakeAudioPlayer;
+  motion: FakeRideMotion;
+  line: PhraseLine;
+}
+
+interface PlayingTo extends Playing {
+  position: number;
+}
+
+async function startLeaving(playing: Playing): Promise<void> {
   await play().click();
   await expectPhase("waiting");
-  audio.setClipTime({ position: 0.01, length });
-  motion.advance();
+  sound(playing);
   await expectPhase("leaving");
 }
 
-async function startRiding(audio: FakeAudioPlayer, motion: FakeRideMotion): Promise<void> {
-  await startLeaving(audio, motion);
-  motion.advance(growth);
+async function startRiding(playing: Playing): Promise<void> {
+  await startLeaving(playing);
+  playTo({ ...playing, position: running + growth / 1000 });
   await expectPhase("riding");
+}
+
+/** The clip starts to sound, and its clock starts to run. */
+function sound({ audio, motion, line }: Playing): void {
+  const { length } = timingOf(line);
+  for (const position of [firstSound, running]) {
+    audio.setClipTime({ position, length });
+    motion.advance((running - firstSound) * 1000);
+  }
+}
+
+/** The clip plays on to `position` at normal speed, with a frame at least every 20 ms. */
+function playTo({ audio, motion, line, position }: PlayingTo): void {
+  const { length } = timingOf(line);
+  const from = audio.clipTime()?.position ?? 0;
+  const frames = Math.ceil((position - from) / 0.02 - 1e-6);
+  for (let frame = 1; frame <= frames; frame += 1) {
+    audio.setClipTime({ position: from + ((position - from) * frame) / frames, length });
+    motion.advance(((position - from) * 1000) / frames);
+  }
+}
+
+function timingOf({ clip }: PhraseLine): ClipTiming {
+  if (clip?.timing === undefined) throw new Error("the clip has no timing");
+  return clip.timing;
+}
+
+function momentAt(line: PhraseLine, position: number): SyllableMoment {
+  const moment = syllableAt(line, { position, length: timingOf(line).length });
+  if (moment === undefined) throw new Error("the phrase has no syllables");
+  return moment;
+}
+
+function pointAt(line: PhraseLine, position: number): Place {
+  const { index, progress } = momentAt(line, position);
+  return strokePoint(index, progress);
+}
+
+function filledWidth(index: number): number {
+  const path = document.querySelectorAll<SVGPathElement>('[data-slot="tone-fill"]')[index];
+  return path?.getBBox().width ?? Number.NaN;
 }
 
 async function expectPhase(phase: string): Promise<void> {
@@ -546,20 +605,6 @@ function expectAtRest(motion: FakeRideMotion): void {
   expect(isShown("ring")).toBe(true);
   expect(motion.running).toBe(false);
   expect(document.querySelector('[data-ball="away"]')).toBeNull();
-}
-
-function startProgress({ lines }: PhraseCard): number {
-  return syllableAt(lines.male.syllables, { position: 0.01, length })?.progress ?? Number.NaN;
-}
-
-function startOf(syllables: readonly Syllable[], index: number, part = 0.02) {
-  const steps = 4000;
-  for (let step = 1; step <= steps; step += 1) {
-    const time = { position: (length * step) / steps, length };
-    const moment = syllableAt(syllables, time);
-    if (moment?.index === index && moment.progress >= part) return time;
-  }
-  throw new Error(`the clip never reaches syllable ${index}`);
 }
 
 function slot(name: string): HTMLElement {

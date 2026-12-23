@@ -1,6 +1,5 @@
-import type { ClipTime } from "@streetthai/content";
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
-import { ClipPlaybackError, type AudioPlayer } from "./audio-player.ts";
+import { ClipPlaybackError, type AudioPlayer, type ClipReading } from "./audio-player.ts";
 
 export interface ClipPlaybackOptions {
   audio: AudioPlayer;
@@ -19,7 +18,7 @@ export interface ClipPlayback {
   /** Plays the clip, or stops it when it is playing. The latest tap always wins. */
   readonly toggle: () => void;
   /** `AudioPlayer.clipTime` of this clip, `undefined` while another clip or none plays. */
-  readonly clipTime: () => ClipTime | undefined;
+  readonly clipTime: () => ClipReading | undefined;
 }
 
 /**

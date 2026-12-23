@@ -1,18 +1,26 @@
-import { syllableAt, type ClipTime, type Syllable, type SyllableMoment } from "@streetthai/content";
+import {
+  syllableAt,
+  type ClipTime,
+  type SpokenLine,
+  type Syllable,
+  type SyllableMoment,
+} from "@streetthai/content";
 import { toneStrokePath } from "@streetthai/ui";
 import { between, mix, pointAlong, routeHome } from "./ball-route.ts";
+import type { ClipReading } from "../audio/audio-player.ts";
 import type { RideMotion } from "./ride-motion.ts";
 import { viewOf, type RideStage, type RideView, type Spot } from "./ride-view.ts";
+import { createVoiceClock } from "./voice-clock.ts";
 
 /**
- * Where the ball is. `home`: in Play. `waiting`: still home, until the clip sounds. `leaving`:
+ * Where the ball is. `home`: in Play. `waiting`: still home, until the clip sounds and runs. `leaving`:
  * growing on the first stroke. `riding`: on the strokes. `returning`: on its way home.
  */
 export type BallPhase = "home" | "waiting" | "leaving" | "riding" | "returning";
 
 export interface BallRiderOptions {
-  readonly syllables: readonly Syllable[];
-  readonly clipTime: () => ClipTime | undefined;
+  readonly line: SpokenLine;
+  readonly clipTime: () => ClipReading | undefined;
   readonly stage: RideStage;
   readonly motion: RideMotion;
   readonly onPhase: (phase: BallPhase) => void;
@@ -30,15 +38,18 @@ export interface BallRider {
 
 /**
  * Draws a ride straight onto the stage, one animation frame at a time. On the strokes the ball is
- * where `clipTime` says the voice is; only the flight home, hops and growing run on frame time.
+ * where `clipTime` says the voice is, smoothed between readings; the flight home, hops and growing run
+ * on frame time alone.
  */
 export function createBallRider({
-  syllables,
+  line,
   clipTime,
   stage,
   motion,
   onPhase,
 }: BallRiderOptions): BallRider {
+  const { syllables } = line;
+  const clock = createVoiceClock(clipTime);
   let phase: BallPhase = "home";
   let playing = false;
   let reduced = false;
@@ -69,7 +80,7 @@ export function createBallRider({
       if (!playing) enter("home");
       return;
     }
-    const heard = playing ? momentOf(syllables, clipTime()) : undefined;
+    const heard = playing ? momentAt(clock.at(time)) : undefined;
     if (heard !== undefined) {
       if (phase === "waiting" || phase === "returning") leave();
       view.fill((index) => strokePath(syllables, heard, index));
@@ -77,6 +88,10 @@ export function createBallRider({
     if (phase === "leaving") growOnPhrase(view, heard ?? voice, time);
     if (phase === "riding" && heard !== undefined) ride(view, heard, time);
     if (phase === "returning") flyHome(view, time);
+  }
+
+  function momentAt(clip: ClipTime | undefined): SyllableMoment | undefined {
+    return clip === undefined ? undefined : syllableAt(line, clip);
   }
 
   function leave(): void {
@@ -152,6 +167,7 @@ export function createBallRider({
   return {
     play() {
       playing = true;
+      clock.restart();
       reduced = motion.reduced();
       if (phase === "home") enter("waiting");
       viewOf(stage)?.showRow(0, !reduced);
@@ -197,13 +213,6 @@ interface Step {
   readonly from: Spot;
   readonly hops: boolean;
   readonly start: number;
-}
-
-function momentOf(
-  syllables: readonly Syllable[],
-  time: ClipTime | undefined,
-): SyllableMoment | undefined {
-  return time !== undefined && time.position > 0 ? syllableAt(syllables, time) : undefined;
 }
 
 function strokePath(
