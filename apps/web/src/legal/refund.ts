@@ -50,18 +50,14 @@ export const refundPolicy: LegalDocument = {
       title: "3. Your 14-day right to withdraw (EU and UK)",
       blocks: [
         p(
-          "If you live in the EU or the UK, you may withdraw from a purchase within 14 days. If you asked us at checkout to start your plan straight away and agreed that this ends the right to withdraw, the right ends when the plan starts.",
+          "If you live in the EU or the UK, you may withdraw from a purchase within 14 days. If you asked us at checkout to start your Thailand Pass straight away and agreed that this ends the right to withdraw, the right ends when the Thailand Pass starts.",
         ),
       ],
     },
     {
-      id: "plans",
-      title: "4. Plans",
-      blocks: [
-        p(
-          "The 90-Day Pass never renews. Monthly and Annual renew until you cancel in Settings, in one tap.",
-        ),
-      ],
+      id: "thailand-pass",
+      title: "4. Thailand Pass",
+      blocks: [p("You pay for the Thailand Pass once. It never renews.")],
     },
   ],
   contact: { title: "Questions about a refund?" },
