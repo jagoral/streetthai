@@ -9,6 +9,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 import type { ContentCatalog } from "@streetthai/content";
 import type { AudioPlayer } from "../audio/audio-player.ts";
+import type { SlowerStore } from "../audio/slower-store.ts";
 import type { BillingApiClient } from "../billing/api-client.ts";
 import type { Clock } from "../billing/clock.ts";
 import type { PaddleCheckoutAdapter } from "../billing/paddle-adapter.ts";
@@ -22,6 +23,7 @@ export interface RouterContext {
   registerServiceWorker: () => void;
   content: ContentCatalog;
   audio: AudioPlayer;
+  slower: SlowerStore;
   clock: Clock;
   billingApi: BillingApiClient;
   paddle: PaddleCheckoutAdapter;

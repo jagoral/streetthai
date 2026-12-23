@@ -12,6 +12,7 @@ import {
 import { PhraseCardScreen } from "../src/features/phrases/phrase-card-screen.tsx";
 import { PhraseList } from "../src/features/phrases/phrase-list.tsx";
 import globalCss from "../src/styles.css?inline";
+import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { seedPhrases } from "./phrase-content.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
@@ -54,6 +55,7 @@ test("saving ka in learner settings switches PhraseList and PhraseCardScreen to 
   if (first === undefined) throw new Error("the seed has no phrase cards");
   const card = first;
   const audio = new FakeAudioPlayer();
+  const slower = createSlowerStore();
 
   function ConnectedPhrases() {
     const voice = useLearnerVoice(connection);
@@ -62,7 +64,7 @@ test("saving ka in learner settings switches PhraseList and PhraseCardScreen to 
 
   function ConnectedCard() {
     const voice = useLearnerVoice(connection);
-    return <PhraseCardScreen card={card} audio={audio} initialVoice={voice} />;
+    return <PhraseCardScreen card={card} audio={audio} slower={slower} initialVoice={voice} />;
   }
 
   const routes: MountedRoutes = mountRoutes({

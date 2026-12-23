@@ -2,6 +2,7 @@ import type { PhraseCard, Voice } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
+import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
@@ -16,6 +17,8 @@ import { PhraseMoreSheet } from "./phrase-more-sheet.tsx";
 export interface PhraseCardScreenProps {
   card: PhraseCard;
   audio: AudioPlayer;
+  /** Shared by every card, so Slower stays on when the learner opens another one. */
+  slower: SlowerStore;
   initialVoice?: Voice;
   motion?: RideMotion | undefined;
 }
@@ -24,22 +27,23 @@ export interface PhraseCardScreenProps {
  * The core ch.07 §1C Phrase Card, a pushed screen at least one screen tall: the meaning, the
  * learner's line as tone syllables, and a player that stays at the bottom while the rest scrolls, with
  * no Thai script (ADR-0006). Play is the ball that rides the strokes with the voice. Slower slows both,
- * also mid-phrase, and stays on until tapped again. Everything else is in the More sheet.
+ * also mid-phrase, and stays on in every card until tapped again. Everything else is in the More sheet.
  */
 export function PhraseCardScreen({
   card,
   audio,
+  slower,
   initialVoice = DEFAULT_LEARNER_VOICE,
   motion,
 }: PhraseCardScreenProps) {
   const [overrideVoice, setOverrideVoice] = useState<Voice | undefined>(undefined);
-  const [slower, setSlower] = useState(false);
+  const isSlower = useSlower(slower);
   const voice = overrideVoice ?? initialVoice;
   const line = card.lines[voice];
   const playback = useClipPlayback({
     audio,
     url: line.clip?.url,
-    playbackRate: slower ? slowerRate : 1,
+    playbackRate: isSlower ? slowerRate : 1,
   });
   const ride = useBallRide({ playback, line, motion });
 
@@ -66,7 +70,7 @@ export function PhraseCardScreen({
             <div className="flex flex-col gap-3 px-2 @min-[320px]:px-6">
               <ClipError playback={playback} />
               <div className="grid grid-cols-[1fr_auto_1fr] items-center">
-                <SlowerToggle slower={slower} onSlowerChange={setSlower} />
+                <SlowerToggle slower={isSlower} onSlowerChange={slower.set} />
                 <PlayButton playback={playback} label="Play your line" ride={ride} size="fitted" />
               </div>
             </div>

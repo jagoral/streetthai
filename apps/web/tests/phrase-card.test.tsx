@@ -13,6 +13,7 @@ import { PhraseCardScreen } from "../src/features/phrases/phrase-card-screen.tsx
 import { PhraseList } from "../src/features/phrases/phrase-list.tsx";
 import globalCss from "../src/styles.css?inline";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
+import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { cardWithClip, fixtureClipUrl, seedPhrases, worstCaseCard } from "./phrase-content.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
@@ -163,6 +164,33 @@ test("Slower stays on until tapped again and fills instead of drawing an outline
   await slower.click();
   await expect.element(slower).toHaveAttribute("aria-pressed", "false");
   await play.click();
+  expect(audio.speed).toBe(1);
+});
+
+test("Slower stays on in the next card, and off once it is tapped off there", async () => {
+  const audio = new FakeAudioPlayer();
+  const [first, second] = await catalog.listPhrases();
+  if (first === undefined || second === undefined) throw new Error("the pack has too few phrases");
+  mountPhrases([first, second], audio, `/phrases/${first.id}`);
+  const slower = page.getByRole("button", { name: "Slower" });
+  const play = page.getByRole("button", { name: "Play your line" });
+  await slower.click();
+
+  await openCard(second);
+  await expect.element(slower).toHaveAttribute("aria-pressed", "true");
+  await play.click();
+  expect(audio.started).toEqual([second.lines.male.clip?.url]);
+  expect(audio.speed).toBe(0.75);
+
+  await openCard(first);
+  await expect.element(slower).toHaveAttribute("aria-pressed", "true");
+
+  await openCard(second);
+  await slower.click();
+  await openCard(first);
+  await expect.element(slower).toHaveAttribute("aria-pressed", "false");
+  await play.click();
+  expect(audio.started.at(-1)).toBe(first.lines.male.clip?.url);
   expect(audio.speed).toBe(1);
 });
 
@@ -379,11 +407,18 @@ test("at 360px long Thai strings with stacked tone marks render without overflow
   expectNoHorizontalOverflow(full.element());
 });
 
+async function openCard(card: PhraseCard): Promise<void> {
+  await page.getByRole("link", { name: "Back to Phrases" }).click();
+  await page.getByRole("link", { name: card.meaning }).click();
+  await expect.element(page.getByRole("heading", { level: 1, name: card.meaning })).toBeVisible();
+}
+
 function mountPhrases(
   phrases: readonly PhraseCard[],
   audio: FakeAudioPlayer,
   initialPath: string,
 ): MountedRoutes {
+  const slower = createSlowerStore();
   const routes = mountRoutes({
     initialPath,
     routes: [
@@ -393,7 +428,9 @@ function mountPhrases(
         component: function PhraseRoute() {
           const { id } = useParams({ strict: false });
           const card = phrases.find((phrase) => phrase.id === id);
-          return card === undefined ? null : <PhraseCardScreen card={card} audio={audio} />;
+          return card === undefined ? null : (
+            <PhraseCardScreen card={card} audio={audio} slower={slower} />
+          );
         },
       },
     ],

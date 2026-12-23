@@ -107,7 +107,7 @@ The Phrase Card fills the screen (`100dvh`) and has one focus: the meaning, the 
 ```
 
 - **Play** is the ball that rides the strokes with the voice ([ch.06 §2](./06-thai-phonetics-and-tone-system.md#2-tone-syllables-colour-diacritic-and-tone-stroke-wcag-2x-verified)). A second tap stops the clip. When a clip fails, one line above the player says so until the next try. A line without an **Audio Clip** shows its strokes and no player.
-- **Slower** plays at 0.75x and stays on until it is tapped again. While it is on, the button turns ink and `0.75x` stands beside it, or under it when the row is too narrow. A tap while the phrase plays slows the voice and the ball from where they are.
+- **Slower** plays at 0.75x and stays on, also in the next Phrase Card, until it is tapped again or the app reloads. While it is on, the button turns ink and `0.75x` stands beside it, or under it when the row is too narrow. A tap while the phrase plays slows the voice and the ball from where they are.
 - **`Preview Audio`** stands under the meaning while the clip is a **Preview Audio** clip.
 - **More (⋯) sheet:** `Show to Local` (the Thai script at 32px, which opens the full-screen view), `Voice` (Male or Female, for the learner's line) and the `Tip`. A clip that plays goes on while the sheet is open.
 - **Only what works is shown.** A feature without its own screen or content has no button and no row. When they ship, Save joins More in the top bar, the microphone takes the place to the right of Play, and `Word by word`, `ChatGPT Voice Roleplay`, the `Audited: Kru Name ✓` badge and `Report` join the More sheet.

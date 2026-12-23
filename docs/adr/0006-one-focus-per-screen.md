@@ -4,7 +4,7 @@ StreetThai screens show one focal element and one primary action, and move every
 
 ## The Phrase Card shows the meaning, the strokes and Play
 
-Slower is the only other control beside Play, because a learner reaches for it while the phrase still sounds. It plays at 0.75x until it is tapped again. A tap while the phrase plays changes the speed of the voice and the ball on the spot: starting the clip again would break the phrase, and waiting for the next play would make the tap look broken. The Tip, the voice choice and Show to Local sit in the More sheet. The `Preview Audio` label stays on the card, under the meaning, so a machine voice is never hidden behind a tap. A feature that does not exist gets no button and no row.
+Slower is the only other control beside Play, because a learner reaches for it while the phrase still sounds. It plays at 0.75x in every Phrase Card until it is tapped again or the app reloads. A tap while the phrase plays changes the speed of the voice and the ball on the spot: starting the clip again would break the phrase, and waiting for the next play would make the tap look broken. The Tip, the voice choice and Show to Local sit in the More sheet. The `Preview Audio` label stays on the card, under the meaning, so a machine voice is never hidden behind a tap. A feature that does not exist gets no button and no row.
 
 ## Schibsted Grotesk sets the interface, Noto sets Thai sounds and script
 

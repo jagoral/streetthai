@@ -20,6 +20,7 @@ import { ToneSyllables } from "../src/components/tone-syllables.tsx";
 import { DishScreen } from "../src/features/food/dish-screen.tsx";
 import { PhraseCardScreen } from "../src/features/phrases/phrase-card-screen.tsx";
 import globalCss from "../src/styles.css?inline";
+import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { worstCaseCard } from "./phrase-content.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
@@ -117,7 +118,9 @@ describe("every line of the pack at 360px", () => {
     ...dishes.map((dish) => ({ name: dish.slug, screen: <DishScreen dish={dish} /> })),
     ...phrases.map((card) => ({
       name: card.id,
-      screen: <PhraseCardScreen card={card} audio={new FakeAudioPlayer()} />,
+      screen: (
+        <PhraseCardScreen card={card} audio={new FakeAudioPlayer()} slower={createSlowerStore()} />
+      ),
     })),
     ...prices.flatMap(({ id, lines }) =>
       Object.entries(lines).map(([voice, line]) => ({

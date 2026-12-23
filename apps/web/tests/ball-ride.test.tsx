@@ -8,12 +8,13 @@ import {
   type PhraseLine,
   type SyllableMoment,
 } from "@streetthai/content";
-import { designTokensCss, toneStrokePath, toneStrokePoint } from "@streetthai/ui";
+import { designTokensCss, toneStrokePath, toneStrokePoint, tones } from "@streetthai/ui";
 import { useParams } from "@tanstack/react-router";
 import { afterEach, beforeAll, beforeEach, describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import thinSlicePack from "../../../src/content/packs/thin-slice.json";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
+import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { useClipPlayback } from "../src/audio/use-clip-playback.ts";
 import { ToneSyllables } from "../src/components/tone-syllables.tsx";
 import { PhraseCardScreen } from "../src/features/phrases/phrase-card-screen.tsx";
@@ -563,6 +564,7 @@ async function mountCard(
   audio = new FakeAudioPlayer(),
 ): Promise<MountedCard> {
   const injected: RideMotion | undefined = arguments.length === 3 ? undefined : motion;
+  const slowerStore = createSlowerStore();
   const routes = mountRoutes({
     initialPath: "/phrases/card",
     routes: [
@@ -571,7 +573,9 @@ async function mountCard(
         path: "/phrases/$id",
         component: function Card() {
           useParams({ strict: false });
-          return <PhraseCardScreen card={card} audio={audio} motion={injected} />;
+          return (
+            <PhraseCardScreen card={card} audio={audio} slower={slowerStore} motion={injected} />
+          );
         },
       },
     ],
@@ -747,7 +751,6 @@ interface Place {
 function strokePoint(index: number, progress: number): Place {
   const syllable = syllableElements()[index];
   const stroke = syllable?.querySelector("svg");
-  const tones = ["mid", "low", "falling", "high", "rising"] as const;
   const tone = tones.find((candidate) => candidate === syllable?.dataset["tone"]);
   if (stroke === undefined || stroke === null || tone === undefined) {
     throw new Error(`no stroke ${index}`);
