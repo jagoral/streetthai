@@ -3,19 +3,14 @@ import {
   phraseCardSchema,
   priceItemSchema,
   type Dish,
-  type Particle,
   type PhraseCard,
   type PriceItem,
-  type Syllable,
+  type Voice,
 } from "@streetthai/content";
+import type { z } from "zod";
 import type { DishBrief, PhraseBrief, PriceBrief } from "./briefs.ts";
-import { lineProblems, particleEnding, spacingProblems, syllablesOf } from "./check-line.ts";
-import {
-  generatedSchemas,
-  parseGenerated,
-  type GeneratedLine,
-  type ParseResult,
-} from "./parse/generated.ts";
+import { lineProblems, spacingProblems, spokenBy, type SpokenLine } from "./check-line.ts";
+import { generatedSchemas, parseGenerated, type GeneratedLine } from "./parse/generated.ts";
 import { isNumeral, numberReadings } from "./thai-number.ts";
 
 /** A raw generation either becomes an item, or yields every problem found and no item. */
@@ -26,121 +21,80 @@ export type Check<Item> =
 export function checkPhrase(brief: PhraseBrief, text: string): Check<PhraseCard> {
   const parsed = parseGenerated(generatedSchemas.phrase, text);
   if (!parsed.ok) return parsed;
-  const { meaning, tip, male, female, replyVariants } = parsed.value;
+  const { meaning, tip, line, female = line, replies } = parsed.value;
   const problems = [
-    ...lineProblems("male", "male", brief.sentence, male),
-    ...lineProblems("female", "female", brief.sentence, female),
-    ...replyVariants.flatMap((reply, index) => [
-      ...lineProblems(
-        `replyVariants.${index}.male`,
-        "male",
-        reply.sentence,
-        reply.male,
-        "optional",
-      ),
-      ...lineProblems(
-        `replyVariants.${index}.female`,
-        "female",
-        reply.sentence,
-        reply.female,
-        "optional",
-      ),
-    ]),
+    ...lineProblems("line", line),
+    ...(female === line ? [] : lineProblems("female", female)),
+    ...replies.flatMap((reply, index) => lineProblems(`replies.${index}`, reply.line, "optional")),
     ...(thaiScript.test(tip) ? ["tip: Thai script is not allowed here."] : []),
   ];
-  return judge(
-    problems,
-    parseGenerated(
-      phraseCardSchema,
-      JSON.stringify({
-        id: brief.id,
-        status: "generated",
-        meaning,
-        tip,
-        lines: { male: toLine(male), female: toLine(female) },
-        replyVariants: replyVariants.map((reply) => ({
-          meaning: reply.meaning,
-          lines: { male: toLine(reply.male), female: toLine(reply.female) },
-        })),
-      }),
-    ),
-  );
+  return judge(problems, phraseCardSchema, {
+    id: brief.id,
+    status: "generated",
+    meaning,
+    tip,
+    lines: {
+      male: spokenBy("male", brief.sentence, line),
+      female: spokenBy("female", brief.sentence, female),
+    },
+    replyVariants: replies.map((reply) => ({
+      meaning: reply.meaning,
+      lines: bothVoices(reply.question ? "question" : "statement", reply.line),
+    })),
+  });
 }
 
 export function checkPrice(brief: PriceBrief, text: string): Check<PriceItem> {
   const parsed = parseGenerated(generatedSchemas.price, text);
   if (!parsed.ok) return parsed;
-  const { male, female } = parsed.value;
+  const { line } = parsed.value;
   const problems = [
-    ...lineProblems("male", "male", "statement", male),
-    ...lineProblems("female", "female", "statement", female),
-    ...spacingProblems("male", male),
-    ...spacingProblems("female", female),
-    ...amountProblems("male", brief, male),
-    ...amountProblems("female", brief, female),
+    ...lineProblems("line", line),
+    ...spacingProblems("line", line),
+    ...amountProblems("line", brief, line),
   ];
-  return judge(
-    problems,
-    parseGenerated(
-      priceItemSchema,
-      JSON.stringify({
-        id: priceId(brief),
-        status: "generated",
-        amount: brief.amount,
-        lines: { male: toLine(male), female: toLine(female) },
-      }),
-    ),
-  );
+  return judge(problems, priceItemSchema, {
+    id: priceId(brief),
+    status: "generated",
+    amount: brief.amount,
+    lines: bothVoices("statement", line),
+  });
 }
 
 export function checkDish(brief: DishBrief, text: string): Check<Dish> {
   const parsed = parseGenerated(generatedSchemas.dish, text);
   if (!parsed.ok) return parsed;
-  const { male, female } = parsed.value;
-  const problems = [
-    ...lineProblems("male", "male", "statement", male),
-    ...lineProblems("female", "female", "statement", female),
-    ...spacingProblems("male", male),
-    ...spacingProblems("female", female),
-  ];
-  return judge(
-    problems,
-    parseGenerated(
-      dishSchema,
-      JSON.stringify({
-        slug: brief.slug,
-        status: "generated",
-        name: brief.name,
-        sentences: { male: toLine(male), female: toLine(female) },
-      }),
-    ),
-  );
+  const { line } = parsed.value;
+  return judge([...lineProblems("line", line), ...spacingProblems("line", line)], dishSchema, {
+    slug: brief.slug,
+    status: "generated",
+    name: brief.name,
+    sentences: bothVoices("statement", line),
+  });
 }
 
 export function priceId(brief: PriceBrief): string {
   return `baht-${brief.amount}`;
 }
 
-function judge<Item>(problems: readonly string[], item: ParseResult<Item>): Check<Item> {
-  const all = item.ok ? problems : [...problems, ...item.problems];
-  return item.ok && all.length === 0
-    ? { ok: true, item: item.value }
-    : { ok: false, problems: all };
-}
-
-interface ContentLine {
-  readonly thai: string;
-  readonly particle?: Particle;
-  readonly syllables: readonly Syllable[];
-}
-
-function toLine(line: GeneratedLine): ContentLine {
-  const particle = particleEnding(line);
+function bothVoices(
+  sentence: PhraseBrief["sentence"],
+  line: GeneratedLine,
+): Record<Voice, SpokenLine> {
   return {
-    thai: line.thai,
-    ...(particle === undefined ? {} : { particle }),
-    syllables: syllablesOf(line),
+    male: spokenBy("male", sentence, line),
+    female: spokenBy("female", sentence, line),
   };
+}
+
+function judge<Item>(
+  problems: readonly string[],
+  schema: z.ZodType<Item>,
+  item: object,
+): Check<Item> {
+  if (problems.length > 0) return { ok: false, problems };
+  const parsed = parseGenerated(schema, JSON.stringify(item));
+  return parsed.ok ? { ok: true, item: parsed.value } : parsed;
 }
 
 function amountProblems(where: string, brief: PriceBrief, line: GeneratedLine): string[] {

@@ -7,20 +7,28 @@ export interface GeneratedWord {
   readonly syllables: readonly Pick<Syllable, "soundSpelling" | "tone">[];
 }
 
-/** One spoken line. Its Thai is the words themselves, so script and Sound Spelling cannot drift. */
+/**
+ * One spoken line without its polite particle, which each voice adds. The Thai is the words
+ * themselves, so script and Sound Spelling cannot drift.
+ */
 export interface GeneratedLine {
   readonly thai: string;
   readonly words: readonly GeneratedWord[];
+  /** Whether the speaker ends the line with a polite particle. */
+  readonly polite: boolean;
 }
 
 /**
  * A line as the model writes it: each word as `thai=sound:tone-sound:tone`, with the tone's first
- * letter, words separated by spaces, and `_` where the Thai itself has a space.
+ * letter, words separated by spaces, `_` where the Thai itself has a space, and a closing `*` for
+ * the polite particle.
  */
 const lineSchema = z.string().transform((text, ctx): GeneratedLine => {
   const words: GeneratedWord[] = [];
   let thai = "";
-  for (const token of text.trim().split(/\s+/)) {
+  const tokens = text.trim().split(/\s+/);
+  const polite = tokens.at(-1) === "*";
+  for (const token of polite ? tokens.slice(0, -1) : tokens) {
     if (token === "_") {
       thai += " ";
       continue;
@@ -33,27 +41,31 @@ const lineSchema = z.string().transform((text, ctx): GeneratedLine => {
     words.push(word);
     thai += word.thai;
   }
-  return { thai, words };
+  return { thai, words, polite };
 });
 
-const replyVariantSchema = z.object({
+const replySchema = z.object({
   meaning: z.string().min(1),
-  sentence: z.enum(["statement", "question"]),
-  male: lineSchema,
-  female: lineSchema,
+  question: z.boolean(),
+  line: lineSchema,
 });
 
-const bothVoicesSchema = z.object({ male: lineSchema, female: lineSchema });
+const lineOnlySchema = z.object({ line: lineSchema });
 
-/** What the model returns for one item of each kind (ADR-0009). */
+/**
+ * What the model returns for one item of each kind (ADR-0009): the bare minimum, because output
+ * tokens cost the most. Code adds the particles and the second voice.
+ */
 export const generatedSchemas = {
-  phrase: bothVoicesSchema.extend({
+  phrase: z.object({
     meaning: z.string().min(1),
     tip: z.string().min(1),
-    replyVariants: z.array(replyVariantSchema).length(2),
+    line: lineSchema,
+    female: lineSchema.optional(),
+    replies: z.array(replySchema).length(2),
   }),
-  price: bothVoicesSchema,
-  dish: bothVoicesSchema,
+  price: lineOnlySchema,
+  dish: lineOnlySchema,
 } as const;
 
 export type ItemKind = keyof typeof generatedSchemas;

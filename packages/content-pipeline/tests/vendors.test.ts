@@ -65,7 +65,7 @@ test("surfaces a refused ElevenLabs request with its status", async () => {
   expect(error).toMatchObject({ status: 402 });
 });
 
-test("asks Gemini Helium for a batch in one call with the rules of its kind and little reasoning", async () => {
+test("asks Gemini Helium for a batch in one call with the rules of its kind and minimal reasoning", async () => {
   const { fetch, requests } = answering(() => geminiAnswer([generatedPrice(), generatedPrice()]));
   const write = createGeminiWriter({ apiKey: "key", fetch });
   const generations = await write("price", [
@@ -82,15 +82,15 @@ test("asks Gemini Helium for a batch in one call with the rules of its kind and 
   for (const part of ["Amount: 40 baht", "Amount: 14 baht", "male: too long.", "listening drill"]) {
     expect(body).toContain(part);
   }
-  expect(JSON.parse(body).generationConfig.thinkingConfig).toEqual({ thinkingLevel: "low" });
+  expect(JSON.parse(body).generationConfig.thinkingConfig).toEqual({ thinkingLevel: "minimal" });
 });
 
 test("keeps the sound items of a batch when another breaks the schema", async () => {
-  const { fetch } = answering(() => geminiAnswer(['{"male":"nonsense"}', generatedPrice()]));
+  const { fetch } = answering(() => geminiAnswer(['{"line":"nonsense"}', generatedPrice()]));
   const write = createGeminiWriter({ apiKey: "key", fetch });
   const request = { prompt: "Dish: Joke", problems: [] };
   const texts = (await write("dish", [request, request])).map(({ text }) => text);
-  expect(texts).toEqual(['{"male":"nonsense"}', generatedPrice()]);
+  expect(texts).toEqual(['{"line":"nonsense"}', generatedPrice()]);
 });
 
 test("trusts no item of a batch that came back with the wrong number of items", async () => {

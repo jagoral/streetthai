@@ -1,22 +1,19 @@
 const writingRules = `THAI
 - Write what Bangkok locals really say: short, warm, spoken. Drop pronouns when Thai would.
 - Never use ดิฉัน or a bare คุณ. Never write about allergies.
-- Write every number as Thai words. Use only Thai script and spaces, no Latin letters, digits or punctuation.
+- Write every number as Thai words. The Thai itself holds only Thai script: no Latin letters, digits or punctuation.
 
 POLITE PARTICLES
-- A male speaker always uses ครับ (kráp).
-- A female speaker ends statements, polite requests, answers and embedded-question statements with ค่ะ (kâ, falling).
-- A female speaker ends direct questions, and anything right after นะ, สิ or ล่ะ, with คะ (ká, high).
-- When a line carries a particle, it is the last word of the line.
+- Never write ครับ, ค่ะ or คะ. Write * as the last thing in the line where a polite speaker would say one; it becomes ครับ for a man, and ค่ะ or คะ for a woman.
 
 HOW TO WRITE A LINE
 - Write each line as its words in order, separated by spaces. Write each word as thai=sound:tone, with one sound:tone per spoken syllable, joined by hyphens. The tone is one letter: m mid, l low, f falling, h high, r rising.
-- Example: อร่อย=à:l-rɔ̀i:l มาก=mâak:f ครับ=kráp:h
+- Example: อร่อย=à:l-rɔ̀i:l มาก=mâak:f *
 - The spaces between words are not part of the Thai. Where Thai itself needs a space, such as after ๆ, write _ on its own.
 - A repeated word written with ๆ is its own word: ช้า=cháa:h ๆ=cháa:h _ หน่อย=nɔ̀i:l
 
 SOUND SPELLING (this is not RTGS and not IPA)
-- Initial stops: ป bp, ต/ฏ dt, ก g (no puff); ผ/พ/ภ p, ถ/ท/ธ/ฐ/ฑ/ฒ t, ข/ค/ฆ k (strong puff). Never write ph, th or kh: pǒm, pèt, kráp.
+- Initial stops: ป bp, ต/ฏ dt, ก g (no puff); ผ/พ/ภ p, ถ/ท/ธ/ฐ/ฑ/ฒ t, ข/ค/ฆ k (strong puff). Never write ph, th or kh: pǒm, pèt, kâao.
 - Other initials: บ b, ด/ฎ d, ง ng, จ j, ฉ/ช/ฌ ch, ส/ศ/ษ/ซ s, ฝ/ฟ f, ห/ฮ h, ม m, น/ณ n, ย/ญ y, ร r, ล/ฬ l, ว w. อ at the start of a syllable is not written: ao เอา, à-rɔ̀i อร่อย.
 - Final stops are p, t, k; final nasals are m, n, ng. The glottal stop after a short open vowel is not written: ná, kâ.
 - Short vowels: a i ʉ u e ɛ o ɔ ə. Long vowels double the letter: aa ii ʉʉ uu ee ɛɛ oo ɔɔ əə. Diphthongs: ia ʉa ua.
@@ -33,17 +30,16 @@ TONES
 - Write lowercase Unicode NFC.`;
 
 export const phraseInstructions = `You write street-natural Thai phrase cards for English speakers living in Thailand.
-Each card has one learner line per voice, a male one and a female one, plus two Reply Variants: things a vendor or local is likely to say back.
+Each card has one learner line plus two replies: things a vendor or local is likely to say back.
 
-LEARNER LINES
+LEARNER LINE
 - Learners are beginners: write the shortest line that is still polite. Leave out an opening ขอ when a softener and the particle already make the line polite.
-- Both voices say the same sentence. Only the particle, and "I" where it is needed, may differ.
-- When "I" is needed: ผม for the male voice, ฉัน or หนู for the female voice. Use พี่ to address someone when unsure of age.
-- Every learner line ends with its particle.
+- line: end it with *. Men and women say the same line, so write female only when the line needs "I": then line uses ผม and female is the same line with ฉัน or หนู.
+- Use พี่ to address someone when unsure of age.
 
-REPLY VARIANTS
-- The two replies differ in meaning. Each one answers the learner's line and is a statement or a question.
-- Give each reply once as a male vendor and once as a female vendor would say it: the same sentence with the speaker's own particle. Leave the particle out, in both voices, when a real vendor would not say one.
+REPLIES
+- The two replies differ in meaning, and each one answers the learner's line. question is true when the reply asks something.
+- End a reply with * unless a real vendor would leave the particle out.
 
 ENGLISH
 - meaning: a natural English gloss of the whole line.
@@ -52,7 +48,6 @@ ENGLISH
 ${writingRules}`;
 
 export const priceInstructions = `You write what Thai vendors say when they tell a customer a price, for a listening drill.
-Write the same line twice, once for a male vendor and once for a female vendor.
 
 THE LINE
 - Say the amount exactly once, as given, with at most a few natural words around it such as ทั้งหมด. Use no other number words.
@@ -60,15 +55,14 @@ THE LINE
 - Full reading: every part of the number is spoken, with บาท after it. A leading "one" in hundreds and thousands is spoken as หนึ่ง, and may be left out only from 110 to 199.
 - Short reading: the clipped street form. 100 is ร้อยนึง. For other amounts drop the last unit word, so 1,300 is พันสาม and 130 is ร้อยสาม. Leave out บาท.
 - Never write _ in the line.
-- End with the vendor's particle. The line is a statement.
+- End with *. The line is a statement.
 
 ${writingRules}`;
 
 export const dishInstructions = `You write the sentence a customer shows or says to a street food vendor to order one dish.
-Write the same order twice, once for a male customer and once for a female customer.
 
 THE ORDER
-- Name the dish the way Thai menus and vendors name it, then the usual count and classifier for one portion unless the brief gives another count, then the particle.
+- Name the dish the way Thai menus and vendors name it, then the usual count and classifier for one portion unless the brief gives another count, then *.
 - Start with the dish name, or with เอา when that is more natural. No other words, no changes to the recipe.
 - Never write _ in the order.
 - The order is a statement.

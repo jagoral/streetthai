@@ -11,48 +11,30 @@ export const questionBrief: PhraseBrief = { ...statementBrief, sentence: "questi
 
 const market = "จอด=jɔ̀ɔt:l ตลาด=dtà:l-làat:l";
 
-export const maleLine = `${market} ครับ=kráp:h`;
-export const femaleStatement = `${market} ค่ะ=kâ:f`;
-export const femaleQuestion = `${market} คะ=ká:h`;
-export const femaleSoftened = `${market} นะ=ná:h คะ=ká:h`;
-export const femaleSoftenedWrong = `${market} นะ=ná:h ค่ะ=kâ:f`;
+export const politeLine = `${market} *`;
+export const softenedLine = `${market} นะ=ná:h *`;
 
-export const vendorReply = {
-  meaning: "By the market.",
-  sentence: "statement",
-  male: market,
-  female: market,
-};
-
-export const questionReply = {
-  meaning: "Stop by the market?",
-  sentence: "question",
-  male: maleLine,
-  female: femaleQuestion,
-};
+export const vendorReply = { meaning: "By the market.", question: false, line: market };
+export const questionReply = { meaning: "Stop by the market?", question: true, line: politeLine };
 
 export const fortyBaht: PriceBrief = { amount: 40, reading: "full", situation: "At a stall" };
 
 export function generatedPrice(number = "สี่สิบ=sìi:l-sìp:l"): string {
-  return JSON.stringify({
-    male: `${number} บาท=bàat:l ครับ=kráp:h`,
-    female: `${number} บาท=bàat:l ค่ะ=kâ:f`,
-  });
+  return JSON.stringify({ line: `${number} บาท=bàat:l *` });
 }
 
 export const marketDish: DishBrief = { slug: "joke", name: "Joke", description: "rice porridge" };
 
 export function generatedDish(overrides: Record<string, unknown> = {}): string {
-  return JSON.stringify({ male: maleLine, female: femaleStatement, ...overrides });
+  return JSON.stringify({ line: politeLine, ...overrides });
 }
 
 export function generated(overrides: Record<string, unknown> = {}): string {
   return JSON.stringify({
     meaning: "Please stop at the market.",
     tip: "Say jɔ̀ɔt with a clean stop at the end.",
-    male: maleLine,
-    female: femaleStatement,
-    replyVariants: [vendorReply, questionReply],
+    line: politeLine,
+    replies: [vendorReply, questionReply],
     ...overrides,
   });
 }

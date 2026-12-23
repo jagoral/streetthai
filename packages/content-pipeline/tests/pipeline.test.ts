@@ -9,13 +9,13 @@ import {
   type PipelineRequest,
 } from "../index.ts";
 import {
-  femaleQuestion,
   fortyBaht,
   generated,
   generatedDish,
   generatedPrice,
   marketDish,
   statementBrief,
+  vendorReply,
 } from "./builders.ts";
 
 interface Script {
@@ -96,10 +96,10 @@ describe("runPipeline", () => {
 
   test("regenerates a failing card with the reasons, and voices only the one that passes", async () => {
     const { run, feedback, spoken, drafts } = pipeline({
-      phraseTexts: [generated({ female: femaleQuestion }), generated()],
+      phraseTexts: [generated({ line: vendorReply.line }), generated()],
     });
     const { pack, reports } = await run();
-    expect(feedback).toEqual([[], ["female: the line must end with kâ."]]);
+    expect(feedback).toEqual([[], ["line: the line must end with *."]]);
     expect(spoken).toHaveLength(6);
     expect(reports[0]?.texts.map((attempt) => attempt.problems.length)).toEqual([1, 0]);
     expect(drafts.has("raw/stop-here-2.json")).toBe(true);

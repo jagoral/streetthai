@@ -31,7 +31,7 @@ export function createGeminiWriter(options: GeminiOptions): WriteBatch {
       const { text, usage } = await generateText({
         model,
         output: Output.object({ schema: z.object({ items: z.array(generatedSchemas[kind]) }) }),
-        providerOptions: { google: { thinkingConfig: { thinkingLevel: "low" } } },
+        providerOptions: { google: { thinkingConfig: { thinkingLevel: "minimal" } } },
         instructions: instructions[kind],
         prompt,
       });
