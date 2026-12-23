@@ -58,9 +58,8 @@ test("the legal pages are public prerendered pages that read without JS, with Ba
 
   await page.getByRole("contentinfo").getByRole("link", { name: "Refund" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Refund Policy" })).toBeVisible();
-  await expect(
-    page.getByText("7-day refund, no questions asked. Your local consumer rights still apply."),
-  ).toBeVisible();
+  await expect(page.getByText("Your local consumer rights still apply.")).toBeVisible();
+  await expect(page.getByText(/7-day|no questions asked/i)).toHaveCount(0);
   expect(await scrollWidths(page.locator("html"))).toMatchObject({ scrolls: false });
 });
 

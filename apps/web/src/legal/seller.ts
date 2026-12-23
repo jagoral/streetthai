@@ -25,4 +25,4 @@ export const sellerLine = `${seller.name}, ${seller.taxId}, ${seller.address}`;
 /**
  * The date shared by every page's "Last updated" and "Effective" meta line.
  */
-export const legalTextDate = "6 Dec 2026";
+export const legalTextDate = "23 Dec 2026";
