@@ -1,50 +1,74 @@
 import type { Syllable } from "@streetthai/content";
-import type { Tone } from "@streetthai/ui";
+import {
+  phraseSizes,
+  toneStrokePath,
+  toneStrokeTop,
+  type PhraseSize,
+  type PhraseSizeName,
+  type Tone,
+} from "@streetthai/ui";
+import { useLayoutEffect, useRef, useState } from "react";
 import { cn } from "../lib/utils.ts";
-
-export type ToneSyllablesSize = keyof typeof textBySize;
 
 export interface ToneSyllablesProps {
   syllables: readonly Syllable[];
-  size?: ToneSyllablesSize;
+  /** The largest size the phrase may take. It steps down until every word fits a row. */
+  size?: PhraseSizeName;
 }
 
 /**
- * A line of boxless ch.06 tone syllables: each Sound Spelling syllable in its tone colour (mid is
- * ink) with its contour sign underneath, and no box. Syllables that join the next one form one
- * hyphenated word, and words wrap as whole units.
+ * A phrase as ch.06 tone syllables: each Sound Spelling syllable in its tone colour (mid is ink)
+ * stands above its tone stroke, as high as the voice. Syllables that join the next one form one
+ * hyphenated word. Rows break between words; a word breaks after a hyphen only when it is wider than
+ * a row at every size.
  */
-export function ToneSyllables({ syllables, size = "lg" }: ToneSyllablesProps) {
+export function ToneSyllables({ syllables, size: largest = "phrase" }: ToneSyllablesProps) {
+  const container = useRef<HTMLDivElement>(null);
+  const phrase = words(syllables);
+  const [measured, setMeasured] = useState<PhraseSizeName | undefined>(undefined);
+  const sizeName = measured ?? fittingSize(estimatedWidths(phrase), typicalRowWidth, largest);
+  const size = phraseSizes[sizeName];
+
+  useLayoutEffect(() => {
+    const element = container.current;
+    if (element === null) return;
+    const fit = () => {
+      const rowWidth = Number.parseFloat(getComputedStyle(element).width);
+      if (!(rowWidth > 0)) return;
+      const widths = measuredWidths(element);
+      const steady = fittingSize(widths, rowWidth - measuringSlack, largest);
+      setMeasured((current) =>
+        current === steady ? current : fittingSize(widths, rowWidth, largest),
+      );
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(element);
+    for (const text of element.querySelectorAll(syllableText)) observer.observe(text);
+    return () => observer.disconnect();
+  }, [largest, syllables]);
+
   return (
     <div
+      ref={container}
       data-slot="tone-syllables"
-      className={cn("flex min-w-0 flex-wrap items-start", gapBySize[size])}
+      data-size={sizeName}
+      className="flex min-w-0 flex-wrap items-start font-sound font-semibold transition-none **:transition-none"
+      style={{
+        columnGap: `${wordGap}em`,
+        fontSize: size.word,
+        lineHeight: `${size.wordLineHeight}px`,
+      }}
     >
-      {words(syllables).map((word, wordIndex) => (
-        <span key={wordIndex} className="flex min-w-0 flex-wrap items-start">
+      {phrase.map((word, wordIndex) => (
+        <span key={wordIndex} data-slot="tone-word" className="flex min-w-0 flex-wrap items-start">
           {word.map((syllable, syllableIndex) => (
-            <span
+            <ToneSyllable
               key={syllableIndex}
-              data-tone={syllable.tone}
-              className={cn("flex min-w-0 flex-col items-center", stackBySize[size])}
-            >
-              <span
-                className={cn(
-                  "font-sound font-semibold",
-                  textBySize[size],
-                  toneText[syllable.tone],
-                )}
-              >
-                {syllable.soundSpelling}
-                {syllable.joinsNext && (
-                  <span aria-hidden="true" className="text-tone-mid">
-                    -
-                  </span>
-                )}
-              </span>
-              <ContourSign tone={syllable.tone} size={size} />
-              <span className="sr-only">{` ${syllable.tone} tone`}</span>
-            </span>
+              syllable={syllable}
+              joinsPrevious={syllableIndex > 0}
+              size={size}
+            />
           ))}
         </span>
       ))}
@@ -52,29 +76,14 @@ export function ToneSyllables({ syllables, size = "lg" }: ToneSyllablesProps) {
   );
 }
 
-const textBySize = {
-  lg: "text-sound-lg",
-  md: "text-sound-md",
-  sm: "text-sound-sm",
-} as const;
-
-const gapBySize = {
-  lg: "gap-x-3 gap-y-2",
-  md: "gap-x-2.5 gap-y-1.5",
-  sm: "gap-x-2 gap-y-1",
-} as const satisfies Record<ToneSyllablesSize, string>;
-
-const stackBySize = {
-  lg: "gap-2",
-  md: "gap-1.5",
-  sm: "gap-1",
-} as const satisfies Record<ToneSyllablesSize, string>;
-
-const contourBySize = {
-  lg: "w-10",
-  md: "w-8",
-  sm: "w-6",
-} as const satisfies Record<ToneSyllablesSize, string>;
+const wordGap = 0.36;
+const joinGap = 0.215;
+const strokeClearance = 2;
+const syllableText = '[data-slot="tone-syllable-text"]';
+const measuringSlack = 1;
+const typicalRowWidth = 312;
+const typicalLetterWidth = 0.6;
+const maxPhraseRows = 2;
 
 const toneText = {
   mid: "text-tone-mid",
@@ -84,34 +93,119 @@ const toneText = {
   rising: "text-tone-rising",
 } as const satisfies Record<Tone, string>;
 
-const contourPaths = {
-  mid: "M1.25 5 L22.75 5",
-  low: "M1.25 1.5 L8.53 8.5 L22.75 8.5",
-  falling: "M1.25 5 C3.3 2.6 5.3 1.5 7.4 1.5 C9.6 1.5 12.3 4.2 22.75 8.5",
-  high: "M1.25 7 L9.92 7 L22.75 1.5",
-  rising: "M1.25 4 C1.25 6.6 2.6 8 4.6 8 L8.4 8 C11 8 13 6 22.75 1.5",
-} as const satisfies Record<Tone, string>;
-
-interface ContourSignProps {
-  tone: Tone;
-  size: ToneSyllablesSize;
+interface ToneSyllableProps {
+  syllable: Syllable;
+  joinsPrevious: boolean;
+  size: PhraseSize;
 }
 
-function ContourSign({ tone, size }: ContourSignProps) {
+function ToneSyllable({ syllable, joinsPrevious, size }: ToneSyllableProps) {
+  const { tone, soundSpelling, joinsNext } = syllable;
+  const startInset = strokeInset(joinsPrevious ? joinGap : wordGap, size);
+  const endInset = strokeInset(joinsNext ? joinGap : wordGap, size);
+  const hyphenWidth = joinsNext ? joinGap * size.word : 0;
+
   return (
-    <svg
-      aria-hidden="true"
-      data-slot="contour-sign"
-      viewBox="0 0 24 10"
-      className={cn("h-auto shrink-0", contourBySize[size], toneText[tone])}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2.5}
-      strokeLinecap="round"
-      strokeLinejoin="round"
+    <span
+      data-tone={tone}
+      className={cn("relative block shrink-0 whitespace-nowrap", toneText[tone])}
+      style={{ height: size.rowHeight }}
     >
-      <path d={contourPaths[tone]} />
-    </svg>
+      <span
+        data-slot="tone-syllable-text"
+        className="relative block"
+        style={{ top: size.strokesTop + toneStrokeTop(tone) * size.high - size.wordToStroke }}
+      >
+        {soundSpelling}
+        {joinsNext && (
+          <span
+            aria-hidden="true"
+            className="relative -top-[0.1em] inline-block text-tone-mid"
+            style={{ width: hyphenWidth }}
+          >
+            <span className="text-[0.67em]">-</span>
+          </span>
+        )}
+      </span>
+      <svg
+        aria-hidden="true"
+        data-slot="tone-stroke"
+        viewBox="0 0 1 1"
+        preserveAspectRatio="none"
+        className="absolute overflow-visible"
+        style={{
+          top: size.strokesTop,
+          left: startInset,
+          width: `calc(100% - ${startInset + endInset + hyphenWidth}px)`,
+          height: size.high,
+        }}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={size.stroke}
+        strokeLinecap="round"
+      >
+        <path d={toneStrokePath(tone)} vectorEffect="non-scaling-stroke" />
+      </svg>
+      <span className="sr-only">{` ${tone} tone`}</span>
+    </span>
+  );
+}
+
+function strokeInset(gap: number, size: PhraseSize): number {
+  return Math.max(0, (size.stroke + strokeClearance - gap * size.word) / 2);
+}
+
+function fittingSize(
+  phrase: readonly (readonly number[])[],
+  rowWidth: number,
+  largest: PhraseSizeName,
+): PhraseSizeName {
+  const wordWidths = phrase.map((word) => word.reduce((total, width) => total + width, 0));
+  const fits = (widths: readonly number[], name: PhraseSizeName) =>
+    widths.every((width) => width * phraseSizes[name].word <= rowWidth);
+  const candidates = sizesUpTo(largest).filter(
+    (name) =>
+      name !== "phrase" || rowCount(wordWidths, rowWidth / phraseSizes[name].word) <= maxPhraseRows,
+  );
+  return (
+    candidates.find((name) => fits(wordWidths, name)) ??
+    candidates.find((name) => name !== "phrase" && fits(phrase.flat(), name)) ??
+    "list"
+  );
+}
+
+function sizesUpTo(largest: PhraseSizeName): readonly PhraseSizeName[] {
+  const names = ["phrase", "long", "list"] as const satisfies readonly PhraseSizeName[];
+  return names.slice(names.indexOf(largest));
+}
+
+function rowCount(wordWidths: readonly number[], rowWidth: number): number {
+  let rows = 1;
+  let used = 0;
+  for (const width of wordWidths) {
+    const next = used === 0 ? width : used + wordGap + width;
+    if (used > 0 && next > rowWidth) rows += 1;
+    used = used > 0 && next > rowWidth ? width : next;
+  }
+  return rows;
+}
+
+function measuredWidths(container: HTMLElement): readonly (readonly number[])[] {
+  return [...container.children].map((word) =>
+    [...word.querySelectorAll(syllableText)].map((text) => {
+      const { width, fontSize } = getComputedStyle(text);
+      return Number.parseFloat(width) / Number.parseFloat(fontSize);
+    }),
+  );
+}
+
+function estimatedWidths(phrase: readonly (readonly Syllable[])[]): readonly (readonly number[])[] {
+  return phrase.map((word) =>
+    word.map(
+      ({ soundSpelling, joinsNext }) =>
+        soundSpelling.normalize("NFD").replace(/\p{M}/gu, "").length * typicalLetterWidth +
+        (joinsNext ? joinGap : 0),
+    ),
   );
 }
 

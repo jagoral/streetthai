@@ -68,6 +68,8 @@ test("a pick fills right or wrong, reveals the right amount, and Next plays the 
   const audio = new FakeAudioPlayer();
   mountDrill(pricesWithClips(), audio);
   await page.getByRole("button", { name: "Start" }).click();
+  await expect.element(page.getByRole("heading", { level: 1, name: "1 of 2" })).toBeVisible();
+  expect(strokeCount()).toBe(0);
 
   await page.getByRole("button", { name: "1000 baht" }).click();
 
@@ -75,6 +77,7 @@ test("a pick fills right or wrong, reveals the right amount, and Next plays the 
   const right = page.getByRole("button", { name: "95 baht, correct answer" });
   await expect.element(wrong).toBeVisible();
   await expect.element(page.getByText("Not quite")).toBeVisible();
+  expect(strokeCount()).toBeGreaterThan(0);
   await expect
     .element(page.getByText(`You picked ${baht(1000)}. It was ${baht(95)}.`))
     .toBeVisible();
@@ -106,6 +109,7 @@ test("a pick fills right or wrong, reveals the right amount, and Next plays the 
   await page.getByRole("button", { name: "Next" }).click();
 
   await expect.element(page.getByRole("heading", { level: 1, name: "2 of 2" })).toBeVisible();
+  expect(strokeCount()).toBe(0);
   expect(audio.started).toEqual([fixtureClipUrl, fixtureClipUrl]);
   await expect.element(page.getByRole("button", { name: "Next" })).not.toBeInTheDocument();
   await page.getByRole("button", { name: "1000 baht" }).click();
@@ -212,6 +216,10 @@ function mountDrill(prices: readonly PriceItem[], audio: FakeAudioPlayer): void 
       ],
     }),
   );
+}
+
+function strokeCount(): number {
+  return document.querySelectorAll('[data-slot="tone-stroke"]').length;
 }
 
 function baht(amount: number): string {

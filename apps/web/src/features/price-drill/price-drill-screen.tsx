@@ -170,13 +170,23 @@ function DrillQuestion({
           <div className="h-full bg-primary" style={{ width: `${(position / total) * 100}%` }} />
         </div>
       </div>
-      <div className="flex flex-col items-center gap-2 px-4 pt-6">
-        <p id="price-question" className="text-ui-md text-muted-foreground">
+      <div
+        className={cn(
+          "flex items-center px-4",
+          answered ? "flex-wrap justify-center gap-x-4 gap-y-2 pt-3" : "flex-col gap-2 pt-6",
+        )}
+      >
+        <p
+          id="price-question"
+          className={cn("text-ui-md text-muted-foreground", answered && "sr-only")}
+        >
           Which price did you hear?
         </p>
         <PlayButton url={question.clipUrl} audio={audio} label="Replay" autoPlay />
-        <p className="text-ui-xs text-muted-foreground">{voiceLabels[vendorVoice]}</p>
-        {question.line.clip?.source === "preview" && <PreviewAudioBadge />}
+        <div className={cn("flex flex-col", answered ? "items-start gap-1" : "items-center gap-2")}>
+          <p className="text-ui-xs text-muted-foreground">{voiceLabels[vendorVoice]}</p>
+          {question.line.clip?.source === "preview" && <PreviewAudioBadge />}
+        </div>
       </div>
       <div className="flex flex-1 flex-col justify-end gap-3 px-4 pt-6">
         {answered && (
@@ -192,7 +202,7 @@ function DrillQuestion({
                 ? `It was ${formatBaht(question.amount)}.`
                 : `You picked ${formatBaht(pick)}. It was ${formatBaht(question.amount)}.`}
             </p>
-            <ToneSyllables syllables={question.line.syllables} size="sm" />
+            <ToneSyllables syllables={question.line.syllables} size="list" />
           </div>
         )}
         <div role="group" aria-labelledby="price-question" className="grid grid-cols-2 gap-3">

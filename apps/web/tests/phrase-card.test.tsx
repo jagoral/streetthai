@@ -70,12 +70,12 @@ test("the card fills the screen with the meaning, boxless tone syllables and the
   for (const syllable of syllables) {
     const tone = toneOf(syllable);
     const [text] = syllable.children;
-    const contour = syllable.querySelector("svg");
-    if (text === undefined || contour === null) throw new Error("a syllable lacks text or contour");
+    const stroke = syllable.querySelector("svg");
+    if (text === undefined || stroke === null) throw new Error("a syllable lacks text or stroke");
     const textStyle = getComputedStyle(text);
     expect(textStyle.color).toBe(rgb(designTokens.light.tone[tone]));
     expect(textStyle.fontWeight).toBe("600");
-    expect(getComputedStyle(contour).color).toBe(rgb(designTokens.light.tone[tone]));
+    expect(getComputedStyle(stroke).stroke).toBe(rgb(designTokens.light.tone[tone]));
     const box = getComputedStyle(syllable);
     expect([box.backgroundColor, box.borderTopWidth]).toEqual(["rgba(0, 0, 0, 0)", "0px"]);
   }
