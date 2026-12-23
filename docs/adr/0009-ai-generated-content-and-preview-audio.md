@@ -4,7 +4,7 @@ For the first packs an LLM generates every Studio Pack field: the Thai, the Engl
 
 ```mermaid
 flowchart LR
-  B["Brief: situations, English intent, pack"] --> G["LLM generates Thai, gloss, Reply Variants, Sound Spelling (.content-drafts/)"]
+  B["Brief: situations, English intent, pack"] --> G["Gemini generates Thai, gloss, Reply Variants, Sound Spelling (.content-drafts/)"]
   G --> K["Automated checks on every card"]
   K --> V["ElevenLabs eleven_v4 pregenerates clips"]
   V --> Q["ASR round-trip on every clip"]
@@ -48,4 +48,4 @@ Preview Audio ships without the 80-clip blind test against Azure; the ASR round-
 - **Testers learn from unreviewed Thai.** User-testing findings about comprehension or tone accuracy can come from content errors, not the product; tester flags feed the first spot-check samples.
 - **Learners may meet unsampled errors after going live.** Up to 80% of a passing pack is unreviewed by a human; the per-card checks, the fail-the-pack rule and the flag queue bound that risk, and cards graduate to `audited` as reviewers reach them.
 - **Owner-side doc updates:** the chapter 04 vendor table gains ElevenLabs and the generating model, and the chapter 02 TFL budget moves the review cost from the thin slice to the pre-launch spot-checks plus any failed-pack reviews. Those chapters are Linear documents, outside this repo.
-- **The generating model runs in the EU.** The pipeline calls Claude through AWS Bedrock EU, the vendor chapter 09 already names, and sends only briefs.
+- **Gemini generates the packs, and sees only briefs.** The pipeline calls `gemini-helium` through the Vercel AI SDK `@ai-sdk/google` adapter, with `GEMINI_API_KEY` passed in explicitly because the adapter looks for a different variable by default. The Gemini API gives [no data-residency guarantee](https://aistudio.google.com/docs/terms), which is acceptable because briefs hold no learner data. This decision covers the content pipeline only, not the learner text that [chapter 09](../../internal-docs/product-vision/09-nlp-pipeline-and-qa-eval.md) processes at runtime.
