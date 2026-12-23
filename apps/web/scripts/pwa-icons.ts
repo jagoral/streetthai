@@ -46,17 +46,15 @@ export function renderPwaIcon(icon: PwaIcon): Buffer {
       coverage: rowCoverage(size, row, spans),
     }));
     for (let column = 0; column < size; column += 1) {
-      const pixel = painted
-        .reduce(
-          (below, { color, coverage }) =>
-            below.map(
-              (channel, at) => channel + ((color[at] ?? 0) - channel) * (coverage[column] ?? 0),
-            ),
-          navy,
-        )
-        .map(Math.round);
-      if (rounded) pixel.push(Math.round((tileCoverage[column] ?? 0) * 255));
-      raw.set(pixel, row * rowLength + 1 + column * channels);
+      const offset = row * rowLength + 1 + column * channels;
+      for (let at = 0; at < navy.length; at += 1) {
+        let channel = navy[at] ?? 0;
+        for (const { color, coverage } of painted) {
+          channel += ((color[at] ?? 0) - channel) * (coverage[column] ?? 0);
+        }
+        raw[offset + at] = Math.round(channel);
+      }
+      if (rounded) raw[offset + navy.length] = Math.round((tileCoverage[column] ?? 0) * 255);
     }
   }
   return Buffer.concat([
@@ -170,13 +168,15 @@ function placed(path: string, size: number, { scale, drop }: Placement): readonl
 
 function polygonSpans(points: readonly Point[]): Layer["spans"] {
   return (y) => {
-    const crossings = points
-      .flatMap((from, index) => {
-        const to = points[(index + 1) % points.length] ?? from;
-        if (from[1] <= y === to[1] <= y) return [];
-        return [from[0] + ((y - from[1]) / (to[1] - from[1])) * (to[0] - from[0])];
-      })
-      .toSorted((first, second) => first - second);
+    const crossings: number[] = [];
+    let from = points.at(-1);
+    for (const to of points) {
+      if (from !== undefined && from[1] <= y !== to[1] <= y) {
+        crossings.push(from[0] + ((y - from[1]) / (to[1] - from[1])) * (to[0] - from[0]));
+      }
+      from = to;
+    }
+    crossings.sort((first, second) => first - second);
     return crossings.flatMap((start, index) =>
       index % 2 === 0 ? [[start, crossings[index + 1] ?? start] as const] : [],
     );
