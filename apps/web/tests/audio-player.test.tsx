@@ -94,6 +94,32 @@ test("plays at the requested rate, and at full speed again when none is given", 
   expect(elements[0]?.playbackRate).toBe(1);
 });
 
+test("the speed of the clip that plays can change without stopping it", async () => {
+  const { player, elements } = recordingPlayer();
+
+  await tap(async () => {
+    const playing = player.play(clipUrl);
+    player.setPlaybackRate(0.75);
+    await nextEvent(elements[0], "playing");
+    expect(player.clipTime()?.speed).toBe(0.75);
+    player.setPlaybackRate(1);
+    expect(player.clipTime()?.speed).toBe(1);
+    expect(elements[0]?.paused).toBe(false);
+    await playing;
+  });
+
+  expect(elements[0]?.ended).toBe(true);
+});
+
+test("a speed set while nothing plays does not reach the next clip", async () => {
+  const { player, elements } = recordingPlayer();
+  player.setPlaybackRate(0.75);
+  await tap(() => player.play(clipUrl));
+  player.setPlaybackRate(0.75);
+
+  expect(elements[0]?.playbackRate).toBe(1);
+});
+
 test.each([1, 0.75])(
   "at %sx the clip time runs in media time, up to the clip's full length",
   async (playbackRate) => {

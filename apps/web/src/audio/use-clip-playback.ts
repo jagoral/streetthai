@@ -7,6 +7,8 @@ export interface ClipPlaybackOptions {
   url: string | undefined;
   /** Starts the clip as soon as the component mounts, and again when `url` changes. */
   autoPlay?: boolean;
+  /** Playback speed with the pitch kept, 1 by default. A change reaches a clip that already plays. */
+  playbackRate?: number;
 }
 
 export type ClipPlaybackStatus = "idle" | "playing" | "failed";
@@ -29,14 +31,16 @@ export function useClipPlayback({
   audio,
   url,
   autoPlay = false,
+  playbackRate = 1,
 }: ClipPlaybackOptions): ClipPlayback {
   const current = useRef<Run | undefined>(undefined);
+  const rate = useRef(playbackRate);
   const [shown, setShown] = useState<ShownStatus>({ url, status: "idle" });
 
   const toggle = useCallback(() => {
     if (url === undefined) return;
     if (current.current === undefined) {
-      start(audio, url, current, setShown);
+      start({ audio, url, playbackRate: rate.current, current, show: setShown });
       return;
     }
     stop(audio, current);
@@ -49,7 +53,14 @@ export function useClipPlayback({
   );
 
   useEffect(() => {
-    if (autoPlay && url !== undefined) start(audio, url, current, setShown);
+    rate.current = playbackRate;
+    if (current.current !== undefined) audio.setPlaybackRate(playbackRate);
+  }, [audio, playbackRate]);
+
+  useEffect(() => {
+    if (autoPlay && url !== undefined) {
+      start({ audio, url, playbackRate: rate.current, current, show: setShown });
+    }
     return () => stop(audio, current);
   }, [audio, url, autoPlay]);
 
@@ -65,12 +76,15 @@ interface ShownStatus {
   readonly status: ClipPlaybackStatus;
 }
 
-function start(
-  audio: AudioPlayer,
-  url: string,
-  current: RefObject<Run | undefined>,
-  show: (shown: ShownStatus) => void,
-): void {
+interface StartOptions {
+  readonly audio: AudioPlayer;
+  readonly url: string;
+  readonly playbackRate: number;
+  readonly current: RefObject<Run | undefined>;
+  readonly show: (shown: ShownStatus) => void;
+}
+
+function start({ audio, url, playbackRate, current, show }: StartOptions): void {
   const run = { url };
   current.current = run;
   const settle = (status: ClipPlaybackStatus) => {
@@ -79,7 +93,7 @@ function start(
     show({ url, status });
   };
   show({ url, status: "playing" });
-  audio.play(url).then(
+  audio.play(url, { playbackRate }).then(
     () => settle("idle"),
     (error) => settle(error instanceof ClipPlaybackError ? "failed" : "idle"),
   );
