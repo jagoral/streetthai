@@ -1,12 +1,12 @@
 import { syllableAt, type ClipTime, type Syllable, type SyllableMoment } from "@streetthai/content";
 import { toneStrokePath } from "@streetthai/ui";
-import { between, mix, pointAlong, routeHome, routeToPhrase, type Point } from "./ball-route.ts";
+import { between, mix, pointAlong, routeHome } from "./ball-route.ts";
 import type { RideMotion } from "./ride-motion.ts";
 import { viewOf, type RideStage, type RideView, type Spot } from "./ride-view.ts";
 
 /**
- * Where the ball is. `home`: in Play. `waiting`: still home, until the clip sounds. `leaving`: on its
- * way to the strokes. `riding`: on the strokes. `returning`: on its way home.
+ * Where the ball is. `home`: in Play. `waiting`: still home, until the clip sounds. `leaving`:
+ * growing on the first stroke. `riding`: on the strokes. `returning`: on its way home.
  */
 export type BallPhase = "home" | "waiting" | "leaving" | "riding" | "returning";
 
@@ -20,7 +20,7 @@ export interface BallRiderOptions {
 
 /** Moves one ball. Every method may be called at any moment, and the latest call wins. */
 export interface BallRider {
-  /** The clip was asked to play: the ball leaves as soon as it sounds. */
+  /** The clip was asked to play: the ball appears on the first stroke as soon as it sounds. */
   play(): void;
   /** The clip ended, stopped or failed: the ball goes home from wherever it is. */
   stop(): void;
@@ -30,7 +30,7 @@ export interface BallRider {
 
 /**
  * Draws a ride straight onto the stage, one animation frame at a time. On the strokes the ball is
- * where `clipTime` says the voice is; only flights and hops between strokes run on frame time.
+ * where `clipTime` says the voice is; only the flight home, hops and growing run on frame time.
  */
 export function createBallRider({
   syllables,
@@ -44,7 +44,7 @@ export function createBallRider({
   let reduced = false;
   let cancelFrame: (() => void) | undefined;
   let spot: Spot = { x: 0, y: 0, width: 0 };
-  let flight: Flight = { from: undefined, turned: false, fromLastRow: false };
+  let flight: Flight = { from: undefined, fromLastRow: false };
   let voice: SyllableMoment = { index: 0, progress: 0 };
   let step: Step | undefined;
   let landedAt: number | undefined;
@@ -74,61 +74,50 @@ export function createBallRider({
       if (phase === "waiting" || phase === "returning") leave();
       view.fill((index) => strokePath(syllables, heard, index));
     }
-    if (phase === "leaving") flyToPhrase(view, heard ?? voice, time);
+    if (phase === "leaving") growOnPhrase(view, heard ?? voice, time);
     if (phase === "riding" && heard !== undefined) ride(view, heard, time);
     if (phase === "returning") flyHome(view, time);
   }
 
   function leave(): void {
-    const turned = phase === "returning";
-    flight = { from: turned ? spot : undefined, turned, fromLastRow: false };
+    flight = { from: phase === "returning" ? spot : undefined, fromLastRow: false };
     voice = { index: 0, progress: 0 };
     step = undefined;
     landedAt = undefined;
     enter(reduced ? "riding" : "leaving");
   }
 
-  function flyToPhrase(view: RideView, heard: SyllableMoment, time: number): void {
+  function growOnPhrase(view: RideView, heard: SyllableMoment, time: number): void {
     const to = heard.index === 0 ? view.on(0, heard.progress) : view.on(0, 1);
-    const from = flight.from ?? view.home;
-    const share = flightShare(from, time);
+    const share = flightShare(growTime, time);
     if (share >= 1) {
       place(view, to);
       enter("riding");
       return;
     }
-    const route = from && routeToPhrase(from, to, view);
-    place(view, inFlight(from, to, route, share));
+    place(view, shrinkAndGrow(flight.from, to, share));
   }
 
   function flyHome(view: RideView, time: number): void {
     const from = flight.from ?? spot;
     const to = view.home;
-    const share = reduced ? 1 : flightShare(to, time);
+    const share = reduced ? 1 : flightShare(to === undefined ? growTime : flightTime, time);
     if (share >= 1) {
       enter(playing ? "waiting" : "home");
       return;
     }
-    const route = to && routeHome(from, to, view, flight.fromLastRow);
-    place(view, inFlight(from, to, route, share));
-  }
-
-  function flightShare(play: Spot | undefined, time: number): number {
-    flight.start ??= time;
-    return (time - flight.start) / (play === undefined ? growTime : flightTime);
-  }
-
-  function inFlight(
-    from: Spot | undefined,
-    to: Spot | undefined,
-    route: readonly Point[] | undefined,
-    share: number,
-  ): Spot {
-    if (from !== undefined && to !== undefined && route !== undefined) {
-      const point = pointAlong(route, flight.turned ? slowDown(share) : slowFastSlow(share));
-      return { ...point, width: flyingWidth(from.width, to.width, share) };
+    const route = to && routeHome(from, to, view.below, flight.fromLastRow);
+    if (to === undefined || route === undefined) {
+      place(view, shrinkAndGrow(from, to, share));
+      return;
     }
-    return shrinkAndGrow(from, to, share);
+    const point = pointAlong(route, slowFastSlow(share));
+    place(view, { ...point, width: flyingWidth(from.width, to.width, share) });
+  }
+
+  function flightShare(duration: number, time: number): number {
+    flight.start ??= time;
+    return (time - flight.start) / duration;
   }
 
   function ride(view: RideView, heard: SyllableMoment, time: number): void {
@@ -175,7 +164,7 @@ export function createBallRider({
       const view = viewOf(stage);
       const fromLastRow =
         phase === "riding" && view?.sameRow(voice.index, syllables.length - 1) === true;
-      flight = { from: spot, turned: phase === "leaving", fromLastRow };
+      flight = { from: spot, fromLastRow };
       enter(reduced ? "home" : "returning");
     },
     reset() {
@@ -198,10 +187,8 @@ const roundAgainAfter = 0.25;
 const hopHeight = 0.25;
 
 interface Flight {
-  /** `undefined` leaves from Play, wherever it is by then. */
+  /** Where the ball was in sight. `undefined` when it starts from Play. */
   readonly from: Spot | undefined;
-  /** Whether the ball was already flying when it was sent the other way. */
-  readonly turned: boolean;
   readonly fromLastRow: boolean;
   start?: number;
 }
@@ -250,10 +237,6 @@ function hop(from: Spot, to: Spot, share: number): Spot {
 
 function slowFastSlow(share: number): number {
   return share * share * (3 - 2 * share);
-}
-
-function slowDown(share: number): number {
-  return 1 - (1 - share) ** 3;
 }
 
 const nowhere: Spot = { x: 0, y: 0, width: 0 };

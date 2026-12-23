@@ -1,11 +1,11 @@
 import { tones, toneStrokePoint, type Tone } from "@streetthai/ui";
-import type { Point, Surroundings } from "./ball-route.ts";
+import type { Point } from "./ball-route.ts";
 
 /** The elements a ride draws on. They are read on every frame, so any of them may move or resize. */
 export interface RideStage {
   readonly phrase: () => HTMLElement | null;
   readonly ball: () => HTMLElement | null;
-  /** The Play button. Without one the ball grows on the first stroke and shrinks away at the end. */
+  /** The Play button. Without one the ball shrinks away at the end. */
   readonly home: () => HTMLElement | null;
 }
 
@@ -15,8 +15,10 @@ export interface Spot extends Point {
 }
 
 /** The stage as it stands on one frame, in px of the phrase before any zoom. */
-export interface RideView extends Surroundings {
+export interface RideView {
   readonly home: Spot | undefined;
+  /** The `y` below the last row. */
+  readonly below: number;
   /** The ball's place on a syllable's stroke. */
   on(index: number, progress: number): Spot;
   sameRow(index: number, other: number): boolean;
@@ -45,7 +47,6 @@ export function viewOf(stage: RideStage): RideView | undefined {
 
   return {
     home: play === null ? undefined : centreOf(play, local, zoom),
-    margin: marginBesideWords,
     below: box.height / zoom,
     on(index, progress) {
       const syllable = syllables[index];
@@ -88,7 +89,6 @@ export function viewOf(stage: RideStage): RideView | undefined {
   };
 }
 
-const marginBesideWords = -13;
 const strokeSelector = '[data-slot="tone-stroke"]';
 const fillSelector = '[data-slot="tone-fill"]';
 const dockSelector = '[data-slot="screen-footer"]';

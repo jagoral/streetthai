@@ -22,9 +22,9 @@ export interface BallRide {
 }
 
 /**
- * Sends the ball over a phrase's strokes while its clip plays, and home when the clip ends, stops or
- * fails. The component renders when the phase changes, never per frame. When no `PlayButton` takes
- * the ride, the ball grows on the first stroke and shrinks away at the end.
+ * Rides the ball over a phrase's strokes while its clip plays, and sends it home when the clip ends,
+ * stops or fails. The component renders when the phase changes, never per frame. The ball appears on
+ * the first stroke. When no `PlayButton` takes the ride, it shrinks away at the end.
  */
 export function useBallRide({
   playback: { status, clipTime },

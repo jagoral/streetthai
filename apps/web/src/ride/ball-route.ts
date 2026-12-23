@@ -4,52 +4,17 @@ export interface Point {
   readonly y: number;
 }
 
-/** The open space around a phrase that the ball flies through. */
-export interface Surroundings {
-  /** The `x` of the empty margin left of the words. */
-  readonly margin: number;
-  /** The `y` below the last row. */
-  readonly below: number;
-}
-
 /**
- * The flight from Play, or from anywhere the ball turned round, to a point on the first row: a bend
- * into the left margin, up beside the words, and in from the side. `undefined` when a word lies
- * between `from` and the margin.
- */
-export function routeToPhrase(
-  from: Point,
-  to: Point,
-  { margin, below }: Surroundings,
-): readonly Point[] | undefined {
-  const enter = { x: margin, y: to.y + entryHeight };
-  const approach = curve(
-    enter,
-    { x: margin, y: to.y + entryHeight / 4 },
-    { x: margin + (to.x - margin) * 0.2, y: to.y },
-    to,
-  );
-  if (from.x <= margin + 1) return [from, ...approach];
-  if (from.y < below) return undefined;
-  const bend = Math.min(bendHeight, from.y - below);
-  const join = { x: margin, y: from.y - bend };
-  return [...bendBetween(from, join), ...approach];
-}
-
-/**
- * The flight home to Play: a soft drop from below the last row or from the last row itself, or back
- * down the margin. `undefined` when a word lies in the way.
+ * The flight home to Play: a soft drop from the last row, or from below it. `undefined` from any other
+ * row, because a word lies in the way. `below` is the `y` under the last row.
  */
 export function routeHome(
   from: Point,
   home: Point,
-  { margin, below }: Surroundings,
+  below: number,
   onLastRow: boolean,
 ): readonly Point[] | undefined {
-  if (from.y >= below || onLastRow) return bendBetween(from, home);
-  if (from.x > margin + 1) return undefined;
-  const bend = Math.min(bendHeight, Math.max(0, home.y - below));
-  return [from, ...bendBetween({ x: margin, y: home.y - bend }, home)];
+  return from.y >= below || onLastRow ? bendBetween(from, home) : undefined;
 }
 
 /** The point a `share` of the way along a route, from 0 to 1, at an even speed. */
@@ -75,8 +40,6 @@ export function mix(from: number, to: number, share: number): number {
   return from + (to - from) * share;
 }
 
-const entryHeight = 16;
-const bendHeight = 112;
 const curveSteps = 24;
 
 function bendBetween(from: Point, to: Point): readonly Point[] {

@@ -29,6 +29,7 @@ const catalog = createContentCatalog("internal", packEntriesFrom([parseStudioPac
 const phrases = await catalog.listPhrases();
 const length = 4;
 const flight = 340;
+const growth = 140;
 const mounted: MountedRoutes[] = [];
 
 beforeAll(async () => {
@@ -76,8 +77,13 @@ test("the ring waits on the first stroke and the ball stays in Play until the cl
   await expectPhase("leaving");
   expect(isShown("ring")).toBe(false);
   await expect.element(play()).toHaveAttribute("data-ball", "away");
-  expectNear(centreOf(slot("ball")), centreOf(play().element()));
-  expect(widthOf(slot("ball"))).toBeCloseTo(widthOf(play().element()), 0);
+  expect(widthOf(slot("ball"))).toBe(0);
+  for (const time of [growth / 2, growth / 2]) {
+    motion.advance(time);
+    expectNear(centreOf(slot("ball")), strokePoint(0, startProgress(shortCard())));
+  }
+  await expectPhase("riding");
+  expect(widthOf(slot("ball"))).toBeGreaterThan(0);
 });
 
 test.each(["light", "dark"] as const)(
@@ -130,10 +136,10 @@ describe("a second tap stops the clip and brings the ball home", () => {
     expectAtRest(motion);
   });
 
-  test("in the air: it turns round where it is", async () => {
+  test("while it grows on the first stroke: it shrinks away from there", async () => {
     const { audio, motion } = await mountCard(shortCard());
     await startLeaving(audio, motion);
-    motion.advance(200);
+    motion.advance(growth / 2);
     const turnedAt = centreOf(slot("ball"));
 
     await play().click();
@@ -166,10 +172,12 @@ describe("a second tap stops the clip and brings the ball home", () => {
   });
 });
 
-test("a new tap wins while the ball is on its way home, and the ball leaves again from there", async () => {
+test("a new tap wins while the ball is on its way home, and the ball shrinks there and starts again", async () => {
   const { audio, motion } = await mountCard(shortCard());
-  await startLeaving(audio, motion);
-  motion.advance(250);
+  await startRiding(audio, motion);
+  audio.setClipTime({ position: length * 0.95, length });
+  motion.advance();
+  motion.advance(200);
   await play().click();
   await expectPhase("returning");
   motion.advance();
@@ -183,8 +191,9 @@ test("a new tap wins while the ball is on its way home, and the ball leaves agai
   motion.advance(1);
   await expectPhase("leaving");
   expect(distance(centreOf(slot("ball")), caughtAt)).toBeLessThan(4);
-  motion.advance(flight);
+  motion.advance(growth);
   await expectPhase("riding");
+  expectNear(centreOf(slot("ball")), strokePoint(0, startProgress(shortCard())));
 });
 
 test("the ball that lands while a new clip loads waits in Play", async () => {
@@ -227,8 +236,10 @@ describe("the ball never crosses a word and the words never move", () => {
       const layout = wordOffsets();
       audio.setClipTime({ position: 0.01, length });
       motion.advance();
-      for (let time = 0; time <= flight; time += 20) {
-        expectOffWords(words, `${card.id} flying out at ${time}`);
+      await expectPhase("leaving");
+      const start = strokePoint(0, startProgress(card));
+      for (let time = 0; time <= growth; time += 20) {
+        expect(distance(centreOf(slot("ball")), start), `${card.id} at ${time}`).toBeLessThan(1);
         motion.advance(20);
       }
       await expectPhase("riding");
@@ -376,7 +387,7 @@ test("changing the voice mid-ride stops the clip and leaves no stray ball", asyn
   expect(audio.started.at(-1)).toBe(shortCard().lines.female.clip?.url);
 });
 
-test("leaving the screen mid-flight stops the clip and every frame", async () => {
+test("leaving the screen while the ball grows stops the clip and every frame", async () => {
   const { audio, motion } = await mountCard(shortCard());
   await startLeaving(audio, motion);
   motion.advance(100);
@@ -522,7 +533,7 @@ async function startLeaving(audio: FakeAudioPlayer, motion: FakeRideMotion): Pro
 
 async function startRiding(audio: FakeAudioPlayer, motion: FakeRideMotion): Promise<void> {
   await startLeaving(audio, motion);
-  motion.advance(flight);
+  motion.advance(growth);
   await expectPhase("riding");
 }
 
@@ -535,6 +546,10 @@ function expectAtRest(motion: FakeRideMotion): void {
   expect(isShown("ring")).toBe(true);
   expect(motion.running).toBe(false);
   expect(document.querySelector('[data-ball="away"]')).toBeNull();
+}
+
+function startProgress({ lines }: PhraseCard): number {
+  return syllableAt(lines.male.syllables, { position: 0.01, length })?.progress ?? Number.NaN;
 }
 
 function startOf(syllables: readonly Syllable[], index: number, part = 0.02) {
