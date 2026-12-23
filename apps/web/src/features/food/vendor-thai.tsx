@@ -1,0 +1,82 @@
+import { thaiWords, type DishSentence } from "@streetthai/content";
+import { Fragment, useLayoutEffect, useMemo, useRef, useState } from "react";
+
+export interface VendorThaiProps {
+  sentence: DishSentence;
+}
+
+/**
+ * A stored Thai sentence for someone else to read, letter for letter. The type steps down from 54px
+ * just enough for the widest word to fit a row, but never below 48px on the screen. Rows break only
+ * between its Sound Spelling words, in every browser. A word still too wide for a row at 48px, as on
+ * a phone narrower than 360px, breaks between its syllables. Thai that cannot be divided wraps as the
+ * browser does it.
+ */
+export function VendorThai({ sentence }: VendorThaiProps) {
+  const text = useRef<HTMLParagraphElement>(null);
+  const [fontSize, setFontSize] = useState(largest);
+  const words = useMemo(() => thaiWords(sentence), [sentence]);
+
+  useLayoutEffect(() => {
+    const element = text.current;
+    if (element === null) return;
+    const wordBoxes = [...element.querySelectorAll(wordSelector)];
+    const fit = () => {
+      const row = pixels(element, "width") - slack;
+      const zoom = element.getBoundingClientRect().width / pixels(element, "width");
+      const widest = Math.max(0, ...wordBoxes.map(unbrokenWidth)) / zoom;
+      if (!(row > 0 && widest > 0)) return;
+      const fitting = (row / widest) * pixels(element, "fontSize");
+      setFontSize(Math.min(largest, Math.max(smallest / zoom, fitting)));
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    for (const watched of [element, ...wordBoxes]) observer.observe(watched);
+    return () => observer.disconnect();
+  }, [words]);
+
+  return (
+    <p
+      ref={text}
+      lang="th"
+      data-slot="vendor-thai"
+      className="pt-2 font-thai leading-[1.5] text-wrap wrap-anywhere transition-none **:transition-none [text-rendering:geometricPrecision]"
+      style={{ fontSize }}
+    >
+      {words.length === 1
+        ? sentence.thai
+        : words.map((pieces, index) => {
+            const word = pieces.join("");
+            return (
+              <Fragment key={index}>
+                <span data-word="" className="inline-block">
+                  {pieces.map((piece, place) => (
+                    <Fragment key={place}>
+                      {place > 0 && <wbr />}
+                      <span className="whitespace-nowrap">{piece.trimEnd()}</span>
+                    </Fragment>
+                  ))}
+                </span>
+                {word.slice(word.trimEnd().length)}
+              </Fragment>
+            );
+          })}
+    </p>
+  );
+}
+
+const largest = 54;
+const smallest = 48;
+const slack = 0.5;
+const wordSelector = "[data-word]";
+
+function unbrokenWidth(word: Element): number {
+  return [...word.querySelectorAll("span")].reduce(
+    (sum, piece) => sum + piece.getBoundingClientRect().width,
+    0,
+  );
+}
+
+function pixels(element: Element, property: "width" | "fontSize"): number {
+  return Number.parseFloat(getComputedStyle(element)[property]);
+}

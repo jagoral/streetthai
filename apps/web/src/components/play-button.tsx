@@ -60,13 +60,17 @@ export function PlayButton({ playback, label, ride, size = "full" }: PlayButtonP
 
 export interface ClipErrorProps {
   playback: ClipPlayback;
+  className?: string;
 }
 
 /** Says that the clip could not load, until the next try. */
-export function ClipError({ playback }: ClipErrorProps) {
+export function ClipError({ playback, className }: ClipErrorProps) {
   if (playback.status !== "failed") return null;
   return (
-    <p role="alert" className="text-center text-ui-sm text-balance text-destructive">
+    <p
+      role="alert"
+      className={cn("text-center text-ui-sm text-balance text-destructive", className)}
+    >
       This clip didn't play. Check your connection and try again.
     </p>
   );

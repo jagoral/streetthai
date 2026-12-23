@@ -15,9 +15,9 @@ export const Route = createFileRoute("/food/$slug")({
 
 function DishPage() {
   const dish = Route.useLoaderData();
-  const { db } = Route.useRouteContext();
+  const { audio, db } = Route.useRouteContext();
   const voice = useLearnerVoice(db);
-  return <DishScreen key={dish.slug} dish={dish} initialVoice={voice} />;
+  return <DishScreen key={dish.slug} dish={dish} audio={audio} initialVoice={voice} />;
 }
 
 function DishNotFound() {

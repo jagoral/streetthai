@@ -1,31 +1,54 @@
 import type { Dish, DishSentence } from "@streetthai/content";
-import { designTokens, designTokensCss } from "@streetthai/ui";
+import { designTokens } from "@streetthai/ui";
 import { useParams } from "@tanstack/react-router";
-import { afterEach, beforeAll, expect, test } from "vitest";
-import { page } from "vitest/browser";
+import { beforeAll, describe, expect, test } from "vitest";
+import { page, userEvent } from "vitest/browser";
+import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { DishScreen } from "../src/features/food/dish-screen.tsx";
 import { FoodList } from "../src/features/food/food-list.tsx";
-import globalCss from "../src/styles.css?inline";
-import { seedDishes, worstCaseDish } from "./dish-content.ts";
-import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
+import { VendorThai } from "../src/features/food/vendor-thai.tsx";
+import {
+  expectAtRest,
+  expectPhase,
+  expectStandingOnEachSyllable,
+  flight,
+  mountPaths,
+  mountScreen,
+  sound,
+  startLeaving,
+  useRidePage,
+} from "./ball-ride-harness.tsx";
+import { longestDish, packDish, packDishes, worstCaseDish } from "./dish-content.ts";
+import { FakeAudioPlayer } from "./fake-audio-player.ts";
+import { FakeRideMotion } from "./fake-ride-motion.ts";
+import type { MountedRoutes } from "./router-harness.tsx";
+import {
+  boxOf,
+  expectNoHorizontalOverflow,
+  expectNoOverlap,
+  expectReadable,
+  expectTargets,
+  focusIsInside,
+  rgb,
+  settle,
+} from "./screen-checks.ts";
+import { zoomText } from "./zoom-text.ts";
 
-const mounted: MountedRoutes[] = [];
+const thaiScript = /[฀-๿]/;
+const outOfScope = /allerg|safe|save|vegetarian|jee/i;
+const sentences = packDishes().flatMap((dish) => Object.values(dish.sentences));
 
-beforeAll(() => {
-  const style = document.createElement("style");
-  style.textContent = `${designTokensCss}${globalCss}`;
-  document.head.append(style);
-});
+useRidePage();
 
-afterEach(async () => {
-  for (const routes of mounted.splice(0)) {
-    routes.unmount();
-  }
-  await page.viewport(414, 896);
+beforeAll(async () => {
+  await document.fonts.load(
+    '400 54px "Noto Sans Thai Looped"',
+    sentences.map(({ thai }) => thai).join(""),
+  );
 });
 
 test("/food lists every loaded dish and each row opens /food/$slug", async () => {
-  const dishes = [...seedDishes(), worstCaseDish()];
+  const dishes = [packDish("khao-soi"), worstCaseDish()];
   const { router } = mountFood(dishes, "/food");
 
   await expect.element(page.getByRole("heading", { level: 1, name: "Food" })).toBeVisible();
@@ -35,14 +58,12 @@ test("/food lists every loaded dish and each row opens /food/$slug", async () =>
     dishes.map(({ slug }) => `/food/${slug}`),
   );
 
-  const [dish] = dishes;
-  if (dish === undefined) throw new Error("the seed has no dishes");
-  await page.getByRole("link", { name: dish.name }).click();
+  await page.getByRole("link", { name: "Khao soi" }).click();
 
-  await expect.element(page.getByRole("heading", { level: 1, name: dish.name })).toBeVisible();
-  expect(router.state.location.pathname).toBe(`/food/${dish.slug}`);
+  await expect.element(page.getByRole("heading", { level: 1, name: "Khao soi" })).toBeVisible();
+  expect(router.state.location.pathname).toBe("/food/khao-soi");
 
-  await page.getByRole("link", { name: "Food" }).click();
+  await page.getByRole("link", { name: "Back to Food" }).click();
   await expect.element(page.getByRole("heading", { level: 1, name: "Food" })).toBeVisible();
 });
 
@@ -53,56 +74,259 @@ test("/food says so when no dishes are loaded", async () => {
   expect(page.getByRole("list").elements()).toEqual([]);
 });
 
-test("the dish page shows the name and the kráp sentence at 48px with its Sound Spelling to show the vendor", async () => {
-  const [dish] = seedDishes();
-  if (dish === undefined) throw new Error("the seed has no dishes");
+test("the dish page shows the name, the polite word, the strokes, Show the vendor and Play, and nothing out of scope", async () => {
+  const dish = longestDish();
   mountDish(dish);
 
   await expect.element(page.getByRole("heading", { level: 1, name: dish.name })).toBeVisible();
-  const block = page.getByRole("region", { name: "Show this to the vendor" });
-  await expect.element(block).toBeVisible();
-  expectSentence(block.element(), dish.sentences.male);
+  await expect.element(page.getByText("Preview Audio")).toBeVisible();
+  const main = page.getByRole("main").element();
+  expectStrokes(dish.sentences.male);
+  expect(controlNames(main)).toEqual([
+    "Back to Food",
+    "kráp",
+    "kâ",
+    "Show the vendor",
+    "Play your order",
+  ]);
+  expect(main.textContent).not.toMatch(thaiScript);
+
+  await openVendor();
+  const vendor = page.getByRole("dialog").element();
+  expect(controlNames(vendor)).toEqual(["Close", "Play it out loudPreview Audio"]);
+  for (const screen of [main, vendor]) {
+    expect(screen.textContent).not.toMatch(outOfScope);
+    expect(screen.querySelector("img, [role=img]")).toBeNull();
+  }
 });
 
-test("the kráp/kâ toggle swaps between the two stored sentences without splicing a particle", async () => {
-  const dish = worstCaseDish();
-  mountDish(dish);
-
+test("the polite word switches to that voice's own stored sentence and clip", async () => {
+  const dish = longestDish();
+  const { audio } = mountDish(dish);
   const choice = page.getByRole("group", { name: "Your polite word" });
-  const krap = choice.getByRole("button", { name: dish.sentences.male.particle });
-  const ka = choice.getByRole("button", { name: dish.sentences.female.particle });
-  await expect.element(krap).toHaveAttribute("aria-pressed", "true");
-  await expect.element(ka).toHaveAttribute("aria-pressed", "false");
-  const block = page.getByRole("region", { name: "Show this to the vendor" }).element();
-  expectSentence(block, dish.sentences.male);
+  const ka = choice.getByRole("button", { name: "kâ" });
+  const play = page.getByRole("button", { name: "Play your order" });
+  await expect
+    .element(choice.getByRole("button", { name: "kráp" }))
+    .toHaveAttribute("aria-pressed", "true");
+  await play.click();
 
   await ka.click();
-  await expect.element(ka).toHaveAttribute("aria-pressed", "true");
-  await expect.element(krap).toHaveAttribute("aria-pressed", "false");
-  expectSentence(block, dish.sentences.female);
 
-  await krap.click();
-  await expect.element(krap).toHaveAttribute("aria-pressed", "true");
-  expectSentence(block, dish.sentences.male);
+  await expect.element(ka).toHaveAttribute("aria-pressed", "true");
+  await expect.element(play).toHaveAttribute("aria-pressed", "false");
+  expect(audio.stops).toBe(1);
+  expectStrokes(dish.sentences.female);
+  await play.click();
+  expect(audio.started).toEqual([dish.sentences.male.clip?.url, dish.sentences.female.clip?.url]);
+  await openVendor();
+  expect(vendorThai().textContent).toBe(dish.sentences.female.thai);
 });
 
-test("at 360px the longest dish sentence with stacked tone marks renders without clipping", async () => {
-  await page.viewport(360, 740);
+test("two stored sentences that share no words are each shown whole, and without a clip there is no Play", async () => {
   const dish = worstCaseDish();
   mountDish(dish);
+  await expect.element(page.getByRole("button", { name: "Show the vendor" })).toBeVisible();
+  expectStrokes(dish.sentences.male);
+  await page.getByRole("button", { name: "ká" }).click();
+  await expect.element(page.getByRole("button", { name: "ká", pressed: true })).toBeVisible();
+  expectStrokes(dish.sentences.female);
+  expect(page.getByRole("button", { name: /Play/ }).elements()).toEqual([]);
 
-  await expect.element(page.getByRole("heading", { level: 1 })).toBeVisible();
-  expectNoClipping(page.getByRole("main").element());
-
-  await page.getByRole("button", { name: dish.sentences.female.particle }).click();
-  await expect
-    .element(page.getByRole("button", { name: dish.sentences.female.particle, pressed: true }))
-    .toBeVisible();
-  expectNoClipping(page.getByRole("main").element());
+  await openVendor();
+  expect(vendorThai().textContent).toBe(dish.sentences.female.thai);
+  expect(page.getByRole("button", { name: /Play/ }).elements()).toEqual([]);
 });
 
-function mountFood(dishes: readonly Dish[], initialPath: string): MountedRoutes {
-  const routes = mountRoutes({
+test("Play is the ball that rides the strokes of the order and comes home", async () => {
+  const motion = new FakeRideMotion();
+  const dish = longestDish();
+  const { audio } = mountDish(dish, motion);
+  const play = page.getByRole("button", { name: "Play your order" });
+  await startLeaving({ audio, motion, line: dish.sentences.male, tap: () => play.click() });
+  await expect.element(play).toHaveAttribute("data-ball", "away");
+
+  audio.finish();
+  await expectPhase("returning");
+  motion.advance();
+  motion.advance(flight);
+  await expect.element(play).toHaveAttribute("data-ball", "home");
+});
+
+test("with reduced motion the ball stands on each syllable of the order and is home at once", async () => {
+  const motion = new FakeRideMotion(true);
+  const dish = packDish("khao-soi");
+  const { audio } = mountDish(dish, motion);
+  const play = page.getByRole("button", { name: "Play your order" });
+  const playing = { audio, motion, line: dish.sentences.male };
+  await play.click();
+  await expectPhase("waiting");
+  sound(playing);
+  await expectStandingOnEachSyllable(playing);
+
+  await play.click();
+  await expectPhase("home");
+  motion.advance();
+  expectAtRest(motion);
+  expect(audio.stops).toBe(1);
+});
+
+test("Show the vendor fills the screen with the stored Thai, plays it, keeps the focus and returns to the dish", async () => {
+  const dish = longestDish();
+  const { audio } = mountDish(dish);
+  await openVendor();
+  const vendor = page.getByRole("dialog", { name: "Show the vendor" });
+  const { top, left, width, height } = boxOf(vendor.element());
+  expect([top, left, width, height]).toEqual([0, 0, window.innerWidth, window.innerHeight]);
+  expect(vendorThai().textContent).toBe(dish.sentences.male.thai);
+  expect(vendorThai().lang).toBe("th");
+  await expect.poll(focusIsInside).toBe(true);
+
+  await vendor.getByRole("button", { name: /^Play it out loud/ }).click();
+  expect(audio.started).toEqual([dish.sentences.male.clip?.url]);
+  const stop = vendor.getByRole("button", { name: /^Stop/ });
+  await expect.element(stop).toBeVisible();
+  await stop.click();
+  expect(audio.stops).toBe(1);
+  await expect.element(vendor.getByRole("button", { name: /^Play it out loud/ })).toBeVisible();
+
+  await vendor.getByRole("button", { name: "Close" }).click();
+  await expect.element(vendor).not.toBeInTheDocument();
+  await expect.element(page.getByRole("button", { name: "Show the vendor" })).toHaveFocus();
+  await expect.element(page.getByRole("heading", { level: 1, name: dish.name })).toBeVisible();
+
+  await userEvent.keyboard("{Enter}");
+  await expect.element(vendor).toBeVisible();
+  await userEvent.keyboard("{Escape}");
+  await expect.element(vendor).not.toBeInTheDocument();
+  await expect.element(page.getByRole("button", { name: "Show the vendor" })).toHaveFocus();
+});
+
+describe.each(["light", "dark"] as const)("in %s, the longest sentence at 360px", (theme) => {
+  test.each([1, 2])("at zoom %s both screens hold, also when the clip fails", async (zoom) => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    await zoomText(zoom);
+    const dish = longestDish();
+    const { audio } = mountDish(dish);
+    await page.getByRole("button", { name: "Play your order" }).click();
+    audio.fail(new ClipPlaybackError("offline"));
+    await expect.element(page.getByRole("alert")).toBeVisible();
+    const main = page.getByRole("main").element();
+    await settle(main);
+
+    expectNoHorizontalOverflow(main);
+    expectTargets(main);
+    expectReadable(main);
+    const footer = main.querySelector('[data-slot="screen-footer"]');
+    if (footer === null) throw new Error("the dish page has no footer");
+    expectNoOverlap([...footer.querySelectorAll("button, [role=alert]")]);
+    expect(boxOf(footer).bottom).toBeCloseTo(window.innerHeight, 0);
+    window.scrollTo(0, document.documentElement.scrollHeight);
+    const choice = page.getByRole("group", { name: "Your polite word" }).element();
+    expect(boxOf(choice).bottom).toBeLessThanOrEqual(boxOf(footer).top);
+
+    await openVendor();
+    const vendor = page.getByRole("dialog").element();
+    await expect.element(page.getByRole("dialog").getByRole("alert")).toBeVisible();
+    expectNoHorizontalOverflow(vendor);
+    expectTargets(vendor);
+    expectReadable(vendor);
+    const words = vendor.querySelector('[data-slot="vendor-words"]');
+    if (words === null) throw new Error("the vendor screen has no words");
+    expect(boxOf(words).height).toBeGreaterThan(window.innerHeight * 0.25);
+    expect(boxOf(vendorThai()).top).toBeGreaterThanOrEqual(boxOf(words).top);
+    const moreBelow = page.getByText("More below");
+    const isCovered = boxOf(vendorThai()).bottom > boxOf(words).bottom;
+    expect(isCovered).toBe(zoom === 2);
+    await expect.poll(() => moreBelow.elements().length, { interval: 4 }).toBe(isCovered ? 1 : 0);
+
+    words.scrollTo(0, words.scrollHeight);
+    await expect.element(moreBelow).not.toBeInTheDocument();
+    expect(boxOf(vendorThai()).bottom).toBeLessThanOrEqual(boxOf(words).bottom);
+    expect(paintedSize(vendorThai(), zoom)).toBeGreaterThanOrEqual(48);
+  });
+});
+
+test.each([
+  { width: 360, zoom: 1, brokenDishes: [] },
+  { width: 360, zoom: 2, brokenDishes: [] },
+  { width: 320, zoom: 1, brokenDishes: ["mango-sticky-rice"] },
+])(
+  "at $width px and zoom $zoom every dish sentence is at least 48px and breaks inside a word only when it is too wide",
+  async ({ width, zoom, brokenDishes }) => {
+    await page.viewport(width, 740);
+    await zoomText(zoom);
+    const row = width - 24;
+    mountScreen(() => (
+      <main style={{ width: row / zoom }}>
+        {[...sentences, ...Object.values(worstCaseDish().sentences)].map((sentence) => (
+          <VendorThai key={sentence.thai} sentence={sentence} />
+        ))}
+      </main>
+    ));
+    await expect.element(page.getByRole("main")).toBeVisible();
+    const shown = [...document.querySelectorAll<HTMLElement>('[data-slot="vendor-thai"]')];
+    expect(shown).toHaveLength(sentences.length + 2);
+    expectNoHorizontalOverflow(page.getByRole("main").element());
+
+    const broken = new Set<string>();
+    for (const [index, { thai, syllables }] of sentences.entries()) {
+      const element = shown[index];
+      if (element === undefined) throw new Error(`${thai} is not shown`);
+      expect(element.textContent).toBe(thai);
+      expect(paintedSize(element, zoom), `${thai}`).toBeGreaterThanOrEqual(48);
+      const words = [...element.children];
+      expect(words, `${thai}`).toHaveLength(syllables.filter(({ joinsNext }) => !joinsNext).length);
+      for (const word of words) {
+        const pieces = [...word.querySelectorAll("span")];
+        for (const piece of pieces) expect(rowsOf(piece), `${piece.textContent}`).toBe(1);
+        if (rowsOf(word) === 1) continue;
+        broken.add(thai);
+        expect(paintedSize(element, zoom)).toBe(48);
+        const whole = pieces.reduce((sum, piece) => sum + boxOf(piece).width, 0);
+        expect(whole, `${word.textContent}`).toBeGreaterThan(row);
+      }
+    }
+    expect([...broken]).toEqual(
+      brokenDishes
+        .map(packDish)
+        .flatMap((dish) => Object.values(dish.sentences).map(({ thai }) => thai)),
+    );
+  },
+);
+
+test.each(["light", "dark"] as const)(
+  "in %s, the ball is the only ink button of the dish page, and Play of the vendor screen",
+  async (theme) => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    mountDish(longestDish());
+    await expect.element(page.getByRole("button", { name: "Play your order" })).toBeVisible();
+    const { primary, secondary, background } = designTokens[theme].color;
+    expect(inkButtons(page.getByRole("main").element(), primary)).toEqual(["Play your order"]);
+    const showTheVendor = getComputedStyle(
+      page.getByRole("button", { name: "Show the vendor" }).element(),
+    );
+    expect(showTheVendor.backgroundColor).toBe(rgb(secondary));
+    expect(showTheVendor.backgroundColor).not.toBe(rgb(background));
+
+    await openVendor();
+    expect(inkButtons(page.getByRole("dialog").element(), primary)).toEqual([
+      "Play it out loudPreview Audio",
+    ]);
+  },
+);
+
+interface MountedDish extends MountedRoutes {
+  audio: FakeAudioPlayer;
+}
+
+function mountFood(
+  dishes: readonly Dish[],
+  initialPath: string,
+  motion?: FakeRideMotion,
+): MountedDish {
+  const audio = new FakeAudioPlayer();
+  const routes = mountPaths({
     initialPath,
     routes: [
       { path: "/food", component: () => <FoodList dishes={dishes} /> },
@@ -111,47 +335,61 @@ function mountFood(dishes: readonly Dish[], initialPath: string): MountedRoutes 
         component: function DishRoute() {
           const { slug } = useParams({ strict: false });
           const dish = dishes.find((candidate) => candidate.slug === slug);
-          return dish === undefined ? null : <DishScreen dish={dish} />;
+          return dish === undefined ? null : (
+            <DishScreen dish={dish} audio={audio} motion={motion} />
+          );
         },
       },
     ],
   });
-  mounted.push(routes);
-  return routes;
+  return { ...routes, audio };
 }
 
-function mountDish(dish: Dish): MountedRoutes {
-  return mountFood([dish], `/food/${dish.slug}`);
+function mountDish(dish: Dish, motion?: FakeRideMotion): MountedDish {
+  return mountFood([dish], `/food/${dish.slug}`, motion);
 }
 
-function expectSentence(block: Element, sentence: DishSentence): void {
-  const thai = block.querySelector<HTMLElement>("[lang=th]");
-  if (thai === null) throw new Error("the vendor block has no Thai sentence");
-  expect(thai.textContent).toBe(sentence.thai);
-  expect(getComputedStyle(thai).fontSize).toBe(designTokens.light.text.thaiXl.size);
-  const syllables = [...block.querySelectorAll<HTMLElement>("[data-tone]")];
-  expect(syllables.map((syllable) => syllable.dataset["tone"])).toEqual(
-    sentence.syllables.map(({ tone }) => tone),
+async function openVendor(): Promise<void> {
+  await page.getByRole("button", { name: "Show the vendor" }).click();
+  const vendor = page.getByRole("dialog", { name: "Show the vendor" });
+  await expect.element(vendor).toBeVisible();
+  await settle(vendor.element());
+}
+
+function vendorThai(): HTMLElement {
+  const thai = document.querySelector<HTMLElement>('[role="dialog"] [data-slot="vendor-thai"]');
+  if (thai === null) throw new Error("no Thai is shown to the vendor");
+  return thai;
+}
+
+function inkButtons(container: Element, ink: string): (string | null)[] {
+  return [...container.querySelectorAll("a, button")]
+    .filter((control) => getComputedStyle(control).backgroundColor === rgb(ink))
+    .map((control) => control.getAttribute("aria-label") ?? control.textContent);
+}
+
+function rowsOf(element: Element): number {
+  const text = document.createRange();
+  text.selectNodeContents(element);
+  return new Set([...text.getClientRects()].map(({ top }) => Math.round(top))).size;
+}
+
+function paintedSize(element: Element, zoom: number): number {
+  return Number.parseFloat(getComputedStyle(element).fontSize) * zoom;
+}
+
+function controlNames(container: Element): (string | null)[] {
+  return [...container.querySelectorAll("a, button")].map(
+    (control) => control.getAttribute("aria-label") ?? control.textContent,
   );
-  expect(syllables.map((syllable) => syllable.firstElementChild?.textContent)).toEqual(
-    sentence.syllables.map(
-      ({ soundSpelling, joinsNext }) => `${soundSpelling}${joinsNext ? "-" : ""}`,
-    ),
-  );
 }
 
-function expectNoClipping(container: Element): void {
-  expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
-  const clipped = [container, ...container.querySelectorAll("*")]
-    .filter((element) => !(element instanceof SVGElement) || element instanceof SVGSVGElement)
-    .filter((element) => !element.classList.contains("sr-only"))
-    .filter(
-      (element) =>
-        element.scrollWidth > (element.clientWidth || element.scrollWidth) ||
-        element.getBoundingClientRect().right > window.innerWidth ||
-        (getComputedStyle(element).overflowY !== "visible" &&
-          element.scrollHeight > (element.clientHeight || element.scrollHeight)),
-    )
-    .map((element) => `${element.tagName} ${element.className}`);
-  expect(clipped).toEqual([]);
+function expectStrokes({ syllables }: DishSentence): void {
+  const shown = [...document.querySelectorAll<HTMLElement>("main [data-tone]")];
+  expect(shown.map((syllable) => syllable.dataset["tone"])).toEqual(
+    syllables.map(({ tone }) => tone),
+  );
+  expect(shown.map((syllable) => syllable.firstElementChild?.textContent)).toEqual(
+    syllables.map(({ soundSpelling, joinsNext }) => `${soundSpelling}${joinsNext ? "-" : ""}`),
+  );
 }

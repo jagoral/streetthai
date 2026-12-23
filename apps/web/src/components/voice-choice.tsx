@@ -6,21 +6,20 @@ export interface VoiceChoiceProps {
   voice: Voice;
   onVoiceChange: (voice: Voice) => void;
   label?: string;
-  optionLabels?: Readonly<Record<Voice, string>>;
-  fullWidth?: boolean;
+  /** Names the options by what each voice says, set as Sound Spelling, instead of Male and Female. */
+  soundSpellings?: Readonly<Record<Voice, string>> | undefined;
 }
 
 /**
  * The male or female voice choice: a two-option segmented control whose selected option fills
  * with the card colour. One option is always selected. The polite word choice reuses it with the
- * particle of each voice as the option label, as a full-width control with equal halves.
+ * particle of each voice as `soundSpellings`.
  */
 export function VoiceChoice({
   voice,
   onVoiceChange,
   label = "Voice",
-  optionLabels = voiceLabels,
-  fullWidth = false,
+  soundSpellings,
 }: VoiceChoiceProps) {
   return (
     <ToggleGroup
@@ -31,10 +30,7 @@ export function VoiceChoice({
         if (chosen !== undefined) onVoiceChange(chosen);
       }}
       spacing={1}
-      className={cn(
-        "max-w-full rounded-full bg-secondary p-1 dark:bg-muted",
-        fullWidth && "w-full",
-      )}
+      className="max-w-full rounded-full bg-secondary p-1 dark:bg-muted"
     >
       {voices.map((option) => (
         <ToggleGroupItem
@@ -42,10 +38,10 @@ export function VoiceChoice({
           value={option}
           className={cn(
             "h-11 min-w-14 shrink rounded-full px-3 text-ui-sm text-secondary-foreground hover:bg-card/60 aria-pressed:bg-card aria-pressed:font-semibold aria-pressed:text-foreground dark:hover:bg-foreground/8 dark:aria-pressed:bg-foreground/16",
-            fullWidth && "flex-1 font-sound text-ui-md",
+            soundSpellings !== undefined && "font-sound text-ui-md",
           )}
         >
-          {optionLabels[option]}
+          {(soundSpellings ?? voiceLabels)[option]}
         </ToggleGroupItem>
       ))}
     </ToggleGroup>

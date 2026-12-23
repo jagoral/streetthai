@@ -1,0 +1,32 @@
+import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
+import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
+import { ClipError, PlayButton } from "../../components/play-button.tsx";
+import { SlowerToggle } from "../../components/slower-toggle.tsx";
+import type { BallRide } from "../../ride/use-ball-ride.ts";
+
+export interface PhrasePlayerProps {
+  playback: ClipPlayback;
+  /** Names Play, and so the line it plays. */
+  label: string;
+  ride: BallRide;
+  slower: SlowerStore;
+}
+
+/**
+ * The player at the bottom of a Phrase Card and its exchange: Slower, Play as the ball, and above
+ * them the line that says a clip failed.
+ */
+export function PhrasePlayer({ playback, label, ride, slower }: PhrasePlayerProps) {
+  const isSlower = useSlower(slower);
+  return (
+    <section aria-label="Player" className="@container mx-auto max-w-[390px]">
+      <div className="flex flex-col gap-3 px-2 @min-[320px]:px-6">
+        <ClipError playback={playback} />
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center">
+          <SlowerToggle slower={isSlower} onSlowerChange={slower.set} />
+          <PlayButton playback={playback} label={label} ride={ride} size="fitted" />
+        </div>
+      </div>
+    </section>
+  );
+}

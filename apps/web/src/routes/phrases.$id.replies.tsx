@@ -1,0 +1,22 @@
+import { createFileRoute, getRouteApi, redirect } from "@tanstack/react-router";
+import { ExchangeScreen } from "../features/phrases/exchange-screen.tsx";
+import { usePhraseVoices } from "../features/phrases/phrase-voices.tsx";
+
+export const Route = createFileRoute("/phrases/$id/replies")({
+  loader: async ({ params, context }) => {
+    const card = await context.content.getPhrase(params.id);
+    if (card?.replyVariants.length === 0) {
+      throw redirect({ to: "/phrases/$id", params, replace: true });
+    }
+  },
+  component: ExchangePage,
+});
+
+const phrase = getRouteApi("/phrases/$id");
+
+function ExchangePage() {
+  const card = phrase.useLoaderData();
+  const { audio, slower } = Route.useRouteContext();
+  const voices = usePhraseVoices();
+  return <ExchangeScreen key={card.id} card={card} audio={audio} slower={slower} voices={voices} />;
+}

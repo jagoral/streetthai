@@ -4,7 +4,7 @@ import { expect, test } from "./network-guard.ts";
 
 test.use({ serviceWorkers: "block" });
 
-test("a learner goes from Home to Phrases, opens a card and Play starts its clip", async ({
+test("a learner goes from Home to Phrases, hears a row, opens its card and Play starts the clip again", async ({
   page,
 }) => {
   const [card] = thinSlice.phrases;
@@ -30,18 +30,23 @@ test("a learner goes from Home to Phrases, opens a card and Play starts its clip
     };
   });
 
+  const startedClips = () => page.evaluate(() => Reflect.get(window, "startedClips"));
+
   await page.goto("/");
 
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
   await page.getByRole("main").getByRole("link", { name: "Phrases" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Phrases" })).toBeVisible();
-  await page.getByRole("link", { name: card.meaning }).click();
+  await page.getByRole("button", { name: `Play: ${card.meaning}` }).click();
+  await expect.poll(startedClips).toEqual([{ src: clipUrl, outcome: "playing" }]);
+  await page.getByRole("link", { name: `Open: ${card.meaning}` }).click();
   await expect(page.getByRole("heading", { level: 1, name: card.meaning })).toBeVisible();
   await page.getByRole("button", { name: "Play your line" }).click();
 
-  await expect
-    .poll(() => page.evaluate(() => Reflect.get(window, "startedClips")))
-    .toEqual([{ src: clipUrl, outcome: "playing" }]);
+  await expect.poll(startedClips).toEqual([
+    { src: clipUrl, outcome: "playing" },
+    { src: clipUrl, outcome: "playing" },
+  ]);
 });
 
 interface StartedClip {

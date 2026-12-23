@@ -2,6 +2,7 @@ import { designTokens, designTokensCss } from "@streetthai/ui";
 import { afterEach, beforeAll, describe, expect, test } from "vitest";
 import { cdp } from "vitest/browser";
 import globalCss from "../src/styles.css?inline";
+import { rgb } from "./screen-checks.ts";
 
 const stackedDiacritics = "ปั๊ม ญี่ปุ่น กิ๊ฟ ฟื้น";
 const soundSpellingVowels = ["a", "e", "i", "o", "u", "ʉ", "ɛ", "ɔ", "ə"];
@@ -197,20 +198,4 @@ function mount(className: string): HTMLElement {
 
 function fontStack(fontFamily: string): string {
   return fontFamily.replaceAll('"', "");
-}
-
-function rgb(hex: string): string {
-  const [red, green, blue, alpha] = [1, 3, 5, 7].map((start) =>
-    Number.parseInt(hex.slice(start, start + 2), 16),
-  );
-  return alpha === undefined || Number.isNaN(alpha)
-    ? `rgb(${red}, ${green}, ${blue})`
-    : `rgba(${red}, ${green}, ${blue}, ${cssAlpha(alpha)})`;
-}
-
-function cssAlpha(byte: number): number {
-  const twoDecimals = Math.round((byte / 255) * 100) / 100;
-  return Math.round(twoDecimals * 255) === byte
-    ? twoDecimals
-    : Math.round((byte / 255) * 1000) / 1000;
 }

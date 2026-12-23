@@ -1,6 +1,7 @@
 import { Dialog as SheetPrimitive } from "@base-ui/react/dialog";
 import type { ComponentProps } from "react";
 import { cn } from "../../lib/utils.ts";
+import { CloseIcon } from "../close-icon.tsx";
 import { Button } from "./button.tsx";
 
 export type SheetSide = "top" | "right" | "bottom" | "left";
@@ -52,17 +53,7 @@ export function SheetContent({
               <Button variant="ghost" className="absolute top-1 right-3 size-11 rounded-full" />
             }
           >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeWidth={2}
-              className="size-5.5"
-            >
-              <path d="M6 6l12 12M18 6L6 18" />
-            </svg>
+            <CloseIcon className="size-5.5" />
             <span className="sr-only">Close</span>
           </SheetPrimitive.Close>
         )}

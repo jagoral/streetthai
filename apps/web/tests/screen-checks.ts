@@ -1,0 +1,111 @@
+import { expect } from "vitest";
+
+export function expectNoHorizontalOverflow(container: Element): void {
+  expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
+  for (const element of [container, ...container.querySelectorAll("*")]) {
+    if (element instanceof SVGElement && !(element instanceof SVGSVGElement)) continue;
+    if (element.classList.contains("sr-only")) continue;
+    expect(element.scrollWidth, `${element.tagName} ${element.className}`).toBeLessThanOrEqual(
+      element.clientWidth || element.scrollWidth,
+    );
+    expect(element.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth);
+  }
+}
+
+export function boxOf(element: Element): DOMRect {
+  return element.getBoundingClientRect();
+}
+
+export function expectTargets(container: Element): void {
+  for (const target of container.querySelectorAll("a, button")) {
+    const { width, height } = boxOf(target);
+    const name = target.getAttribute("aria-label") ?? target.textContent;
+    expect(Math.min(width, height), `${name}`).toBeGreaterThanOrEqual(44);
+  }
+}
+
+export function expectNoOverlap(elements: readonly Element[]): void {
+  expect(elements.length).toBeGreaterThan(1);
+  for (const [index, element] of elements.entries()) {
+    const box = boxOf(element);
+    for (const other of elements.slice(index + 1)) {
+      const next = boxOf(other);
+      const apart =
+        box.right <= next.left ||
+        next.right <= box.left ||
+        box.bottom <= next.top ||
+        next.bottom <= box.top;
+      expect(apart, `${element.outerHTML} and ${other.outerHTML}`).toBe(true);
+    }
+  }
+}
+
+/** WCAG AA for normal text, on the colours the browser paints. */
+export function expectReadable(container: Element): void {
+  const texts = [...container.querySelectorAll("*")].filter((element) =>
+    [...element.childNodes].some((node) => node instanceof Text && node.data.trim() !== ""),
+  );
+  expect(texts.length).toBeGreaterThan(1);
+  for (const text of texts) {
+    const surface = surfacesUnder(text);
+    const back = luminance(paint(surface));
+    const front = luminance(paint([...surface, getComputedStyle(text).color]));
+    const contrast = (Math.max(back, front) + 0.05) / (Math.min(back, front) + 0.05);
+    expect(contrast, `${text.textContent}`).toBeGreaterThanOrEqual(4.5);
+  }
+}
+
+/** Waits until an element and everything in it has finished moving into place. */
+export async function settle(element: Element): Promise<void> {
+  const isMoving = () =>
+    (element.closest(starting) ?? element.querySelector(starting)) !== null ||
+    element.getAnimations({ subtree: true }).length > 0 ||
+    !["none", "0px"].includes(getComputedStyle(element).translate);
+  await expect.poll(isMoving, { interval: 4 }).toBe(false);
+}
+
+export function focusIsInside(): boolean {
+  return document.activeElement?.closest('[role="dialog"]') instanceof Element;
+}
+
+/** A design token's hex as the browser computes it, with its alpha when it has one. */
+export function rgb(hex: string): string {
+  const [red, green, blue, alpha] = [1, 3, 5, 7].map((start) =>
+    Number.parseInt(hex.slice(start, start + 2), 16),
+  );
+  return alpha === undefined || Number.isNaN(alpha)
+    ? `rgb(${red}, ${green}, ${blue})`
+    : `rgba(${red}, ${green}, ${blue}, ${cssAlpha(alpha)})`;
+}
+
+const starting = "[data-starting-style]";
+
+function surfacesUnder(element: Element | null): string[] {
+  if (element === null) return [];
+  return [...surfacesUnder(element.parentElement), getComputedStyle(element).backgroundColor];
+}
+
+function paint(layers: readonly string[]): readonly number[] {
+  const context = document.createElement("canvas").getContext("2d");
+  if (context === null) throw new Error("no canvas");
+  for (const layer of layers) {
+    context.fillStyle = layer;
+    context.fillRect(0, 0, 1, 1);
+  }
+  return Array.from(context.getImageData(0, 0, 1, 1).data.slice(0, 3));
+}
+
+function luminance(channels: readonly number[]): number {
+  const [red = 0, green = 0, blue = 0] = channels.map((channel) => {
+    const share = channel / 255;
+    return share <= 0.04045 ? share / 12.92 : ((share + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+}
+
+function cssAlpha(byte: number): number {
+  const twoDecimals = Math.round((byte / 255) * 100) / 100;
+  return Math.round(twoDecimals * 255) === byte
+    ? twoDecimals
+    : Math.round((byte / 255) * 1000) / 1000;
+}

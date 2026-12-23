@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { Chevron } from "../../components/chevron.tsx";
+import { CloseIcon } from "../../components/close-icon.tsx";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { PreviewAudioBadge } from "../../components/preview-audio-badge.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
@@ -151,9 +152,7 @@ function DrillQuestion({
           aria-label="Close"
           className="flex size-11 items-center justify-center rounded-full"
         >
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5.5" {...strokeIcon}>
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
+          <CloseIcon className="size-5.5" />
         </Link>
       }
       footer={

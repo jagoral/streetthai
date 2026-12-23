@@ -9,11 +9,11 @@ import {
   useLearnerVoice,
   voiceForPoliteParticle,
 } from "../src/features/learner/use-learner-voice.ts";
-import { PhraseCardScreen } from "../src/features/phrases/phrase-card-screen.tsx";
 import { PhraseList } from "../src/features/phrases/phrase-list.tsx";
 import globalCss from "../src/styles.css?inline";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
+import { PhraseCardPage } from "./phrase-card-page.tsx";
 import { seedPhrases } from "./phrase-content.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
 
@@ -59,12 +59,12 @@ test("saving ka in learner settings switches PhraseList and PhraseCardScreen to 
 
   function ConnectedPhrases() {
     const voice = useLearnerVoice(connection);
-    return <PhraseList phrases={phrases} voice={voice} />;
+    return <PhraseList phrases={phrases} audio={audio} voice={voice} />;
   }
 
   function ConnectedCard() {
     const voice = useLearnerVoice(connection);
-    return <PhraseCardScreen card={card} audio={audio} slower={slower} initialVoice={voice} />;
+    return <PhraseCardPage card={card} audio={audio} slower={slower} learnerVoice={voice} />;
   }
 
   const routes: MountedRoutes = mountRoutes({
@@ -87,7 +87,7 @@ test("saving ka in learner settings switches PhraseList and PhraseCardScreen to 
 
   await expect.element(page.getByText(/kâ/).first()).toBeVisible();
 
-  await page.getByRole("link", { name: first.meaning }).click();
+  await page.getByRole("link", { name: `Open: ${first.meaning}` }).click();
   await page.getByRole("button", { name: "More" }).click();
   await expect.element(page.getByRole("button", { name: "Female", pressed: true })).toBeVisible();
 

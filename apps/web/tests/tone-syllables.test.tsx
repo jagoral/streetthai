@@ -18,12 +18,13 @@ import { page } from "vitest/browser";
 import thinSlicePack from "../../../src/content/packs/thin-slice.json";
 import { ToneSyllables } from "../src/components/tone-syllables.tsx";
 import { DishScreen } from "../src/features/food/dish-screen.tsx";
-import { PhraseCardScreen } from "../src/features/phrases/phrase-card-screen.tsx";
 import globalCss from "../src/styles.css?inline";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
+import { PhraseCardPage } from "./phrase-card-page.tsx";
 import { worstCaseCard } from "./phrase-content.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
+import { rgb } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
 
 const catalog = createContentCatalog("internal", packEntriesFrom([parseStudioPack(thinSlicePack)]));
@@ -99,16 +100,16 @@ test("a short phrase stands at Phrase size and a long one at Long phrase size", 
   expect(sizeOf(phraseElement())).toBe("long");
 });
 
-test("the mango sticky rice word steps down a size at 360px instead of breaking", async () => {
+test("the mango sticky rice word steps down a size on a narrow phone instead of breaking", async () => {
   const dish = dishes.find(({ slug }) => slug === "mango-sticky-rice");
   if (dish === undefined) throw new Error("the pack has no mango sticky rice");
 
   await page.viewport(414, 896);
-  await mountScreen(<DishScreen dish={dish} />);
+  await mountScreen(<DishScreen dish={dish} audio={new FakeAudioPlayer()} />);
   expect(sizeOf(phraseElement())).toBe("long");
   expect(brokenWords()).toEqual([]);
 
-  await page.viewport(360, 740);
+  await page.viewport(320, 740);
   await expect.poll(() => sizeOf(phraseElement())).toBe("list");
   expect(brokenWords()).toEqual([]);
   expectNothingCut();
@@ -116,11 +117,14 @@ test("the mango sticky rice word steps down a size at 360px instead of breaking"
 
 describe("every line of the pack at 360px", () => {
   const screens = [
-    ...dishes.map((dish) => ({ name: dish.slug, screen: <DishScreen dish={dish} /> })),
+    ...dishes.map((dish) => ({
+      name: dish.slug,
+      screen: <DishScreen dish={dish} audio={new FakeAudioPlayer()} />,
+    })),
     ...phrases.map((card) => ({
       name: card.id,
       screen: (
-        <PhraseCardScreen card={card} audio={new FakeAudioPlayer()} slower={createSlowerStore()} />
+        <PhraseCardPage card={card} audio={new FakeAudioPlayer()} slower={createSlowerStore()} />
       ),
     })),
     ...prices.flatMap(({ id, lines }) =>
@@ -266,11 +270,4 @@ function expectStrokesApart(name: string): void {
       expect(gap, `${name}: gap between strokes`).toBeGreaterThan((strokeWidth + 1) * zoom);
     }
   });
-}
-
-function rgb(hex: string): string {
-  const [red, green, blue] = [1, 3, 5].map((start) =>
-    Number.parseInt(hex.slice(start, start + 2), 16),
-  );
-  return `rgb(${red}, ${green}, ${blue})`;
 }

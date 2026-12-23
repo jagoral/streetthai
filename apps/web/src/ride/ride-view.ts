@@ -25,7 +25,7 @@ export interface RideView {
   place(spot: Spot, stretchX: number, stretchY: number): void;
   /** Draws each stroke's filled part. `undefined` leaves the stroke empty. */
   fill(pathOf: (index: number) => string | undefined): void;
-  /** Scrolls the page when a syllable's row is off the screen or under the dock. */
+  /** Scrolls the page when a syllable's row is off the screen, or under the dock or the tab bar. */
   showRow(index: number, glide: boolean): void;
 }
 
@@ -81,7 +81,10 @@ export function viewOf(stage: RideStage): RideView | undefined {
       const row = syllables[index]?.getBoundingClientRect();
       if (row === undefined) return;
       const dock = play?.closest(dockSelector)?.getBoundingClientRect().top;
-      const bottom = Math.min(dock ?? window.innerHeight, window.innerHeight);
+      const bottom = Math.min(
+        dock ?? window.innerHeight,
+        window.innerHeight - pageScrollPaddingBottom() * zoom,
+      );
       const under = Math.min(row.bottom - bottom, row.top);
       const by = row.top < 0 ? row.top : Math.max(0, under);
       if (by !== 0) window.scrollBy({ top: by, behavior: glide ? "smooth" : "auto" });
@@ -92,6 +95,11 @@ export function viewOf(stage: RideStage): RideView | undefined {
 const strokeSelector = '[data-slot="tone-stroke"]';
 const fillSelector = '[data-slot="tone-fill"]';
 const dockSelector = '[data-slot="screen-footer"]';
+
+function pageScrollPaddingBottom(): number {
+  const { scrollPaddingBottom } = getComputedStyle(document.documentElement);
+  return Number.parseFloat(scrollPaddingBottom) || 0;
+}
 
 function centreOf(
   element: HTMLElement,

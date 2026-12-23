@@ -1,6 +1,7 @@
 import type { PhraseCard, Voice } from "@streetthai/content";
 import { useRef, useState, type ReactNode } from "react";
 import { Chevron } from "../../components/chevron.tsx";
+import { CloseIcon } from "../../components/close-icon.tsx";
 import { Button } from "../../components/ui/button.tsx";
 import {
   Sheet,
@@ -18,14 +19,21 @@ export interface PhraseMoreSheetProps {
   card: PhraseCard;
   voice: Voice;
   onVoiceChange: (voice: Voice) => void;
+  /** The voice of the Reply Variants, on a screen that plays them. */
+  reply?: VoiceSetting;
+}
+
+export interface VoiceSetting {
+  voice: Voice;
+  onVoiceChange: (voice: Voice) => void;
 }
 
 /**
  * The More button of a Phrase Card and its sheet: Show to Local, which opens the Thai full screen, the
- * voice of the learner's line, and the Tip. A clip that plays goes on while the sheet is open. Closing
+ * voice of the learner's line, in the exchange also the voice of the other person, and the Tip. A clip that plays goes on while the sheet is open. Closing
  * either sheet gives the focus back to the button, and Show to Local keeps it while it is open.
  */
-export function PhraseMoreSheet({ card, voice, onVoiceChange }: PhraseMoreSheetProps) {
+export function PhraseMoreSheet({ card, voice, onVoiceChange, reply }: PhraseMoreSheetProps) {
   const [open, setOpen] = useState<"more" | "local" | undefined>(undefined);
   const button = useRef<HTMLButtonElement>(null);
   const { thai } = card.lines[voice];
@@ -56,9 +64,7 @@ export function PhraseMoreSheet({ card, voice, onVoiceChange }: PhraseMoreSheetP
               aria-label="Close"
               className="flex size-11 shrink-0 items-center justify-center rounded-full"
             >
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5.5" {...strokeIcon}>
-                <path d="M6 6l12 12M18 6L6 18" />
-              </svg>
+              <CloseIcon className="size-5.5" />
             </SheetClose>
           </div>
           <button type="button" onClick={() => setOpen("local")} className={rowClassName}>
@@ -75,16 +81,12 @@ export function PhraseMoreSheet({ card, voice, onVoiceChange }: PhraseMoreSheetP
               </span>
             </span>
           </button>
-          <div className={cn(rowClassName, "items-center")}>
-            <RowIcon>
-              <circle cx="12" cy="8" r="3.75" />
-              <path d="M5 20c.8-3.6 3.6-6 7-6s6.2 2.4 7 6" />
-            </RowIcon>
-            <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-2">
-              <span className="text-ui-md">Voice</span>
-              <VoiceChoice voice={voice} onVoiceChange={onVoiceChange} />
-            </div>
-          </div>
+          <VoiceRow
+            label={reply === undefined ? "Voice" : "Your voice"}
+            voice={voice}
+            onVoiceChange={onVoiceChange}
+          />
+          {reply !== undefined && <VoiceRow label="Their voice" {...reply} />}
           <div className={rowClassName}>
             <RowIcon>
               <circle cx="12" cy="12" r="9" />
@@ -120,6 +122,25 @@ export function PhraseMoreSheet({ card, voice, onVoiceChange }: PhraseMoreSheetP
         </SheetContent>
       </Sheet>
     </>
+  );
+}
+
+interface VoiceRowProps extends VoiceSetting {
+  label: string;
+}
+
+function VoiceRow({ label, voice, onVoiceChange }: VoiceRowProps) {
+  return (
+    <div className={cn(rowClassName, "items-center")}>
+      <RowIcon>
+        <circle cx="12" cy="8" r="3.75" />
+        <path d="M5 20c.8-3.6 3.6-6 7-6s6.2 2.4 7 6" />
+      </RowIcon>
+      <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        <span className="text-ui-md">{label}</span>
+        <VoiceChoice label={label} voice={voice} onVoiceChange={onVoiceChange} />
+      </div>
+    </div>
   );
 }
 

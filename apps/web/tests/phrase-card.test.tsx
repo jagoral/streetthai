@@ -9,20 +9,29 @@ import { useParams } from "@tanstack/react-router";
 import { afterEach, beforeAll, describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import thinSlicePack from "../../../src/content/packs/thin-slice.json";
-import { PhraseCardScreen } from "../src/features/phrases/phrase-card-screen.tsx";
 import { PhraseList } from "../src/features/phrases/phrase-list.tsx";
 import globalCss from "../src/styles.css?inline";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
+import { PhraseCardPage } from "./phrase-card-page.tsx";
 import { cardWithClip, fixtureClipUrl, seedPhrases, worstCaseCard } from "./phrase-content.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
+import {
+  boxOf,
+  expectNoHorizontalOverflow,
+  expectNoOverlap,
+  expectReadable,
+  expectTargets,
+  focusIsInside,
+  rgb,
+  settle,
+} from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
 
 const catalog = createContentCatalog("internal", packEntriesFrom([parseStudioPack(thinSlicePack)]));
 const thaiScript = /[฀-๿]/;
 
-const starting = "[data-starting-style]";
 const mounted: MountedRoutes[] = [];
 
 beforeAll(() => {
@@ -53,7 +62,7 @@ test("/phrases lists every loaded Phrase Card and each row opens /phrases/$id", 
 
   const [, second] = phrases;
   if (second === undefined) throw new Error("the seed has fewer than two phrases");
-  await page.getByRole("link", { name: second.meaning }).click();
+  await page.getByRole("link", { name: `Open: ${second.meaning}` }).click();
 
   await expect.element(page.getByRole("heading", { level: 1, name: second.meaning })).toBeVisible();
   expect(router.state.location.pathname).toBe(`/phrases/${second.id}`);
@@ -122,14 +131,20 @@ test("the player plays the learner's line, and a preview clip is labelled on the
   await expect.element(play).toHaveAttribute("aria-pressed", "false");
 });
 
-test("the card offers only Back, More, Slower and Play", async () => {
-  mountCard(await longestCard(), new FakeAudioPlayer());
+test("the card offers only Back, More, They may say, Slower and Play", async () => {
+  const card = await longestCard();
+  const [reply] = card.replyVariants;
+  if (reply === undefined) throw new Error("the card has no Reply Variants");
+  mountCard(card, new FakeAudioPlayer());
   await expect.element(page.getByRole("button", { name: "Play your line" })).toBeVisible();
 
   const controls = [...document.querySelectorAll("a, button")];
-  expect(controls.map((control) => control.getAttribute("aria-label"))).toEqual([
+  expect(
+    controls.map((control) => control.getAttribute("aria-label") ?? control.textContent),
+  ).toEqual([
     "Back to Phrases",
     "More",
+    `They may say ${reply.meaning}`,
     "Slower",
     "Play your line",
   ]);
@@ -180,7 +195,7 @@ test("Slower stays on in the next card, and off once it is tapped off there", as
   await openCard(second);
   await expect.element(slower).toHaveAttribute("aria-pressed", "true");
   await play.click();
-  expect(audio.started).toEqual([second.lines.male.clip?.url]);
+  expect(audio.started.at(-1)).toBe(second.lines.male.clip?.url);
   expect(audio.speed).toBe(0.75);
 
   await openCard(first);
@@ -413,7 +428,8 @@ test("at 360px long Thai strings with stacked tone marks render without overflow
 
 async function openCard(card: PhraseCard): Promise<void> {
   await page.getByRole("link", { name: "Back to Phrases" }).click();
-  await page.getByRole("link", { name: card.meaning }).click();
+  await page.getByRole("button", { name: `Play: ${card.meaning}` }).click();
+  await page.getByRole("link", { name: `Open: ${card.meaning}` }).click();
   await expect.element(page.getByRole("heading", { level: 1, name: card.meaning })).toBeVisible();
 }
 
@@ -426,14 +442,14 @@ function mountPhrases(
   const routes = mountRoutes({
     initialPath,
     routes: [
-      { path: "/phrases", component: () => <PhraseList phrases={phrases} /> },
+      { path: "/phrases", component: () => <PhraseList phrases={phrases} audio={audio} /> },
       {
         path: "/phrases/$id",
         component: function PhraseRoute() {
           const { id } = useParams({ strict: false });
           const card = phrases.find((phrase) => phrase.id === id);
           return card === undefined ? null : (
-            <PhraseCardScreen card={card} audio={audio} slower={slower} />
+            <PhraseCardPage card={card} audio={audio} slower={slower} />
           );
         },
       },
@@ -447,35 +463,15 @@ function mountCard(card: PhraseCard, audio: FakeAudioPlayer): MountedRoutes {
   return mountPhrases([card], audio, `/phrases/${card.id}`);
 }
 
-function expectNoHorizontalOverflow(container: Element): void {
-  expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
-  for (const element of [container, ...container.querySelectorAll("*")]) {
-    if (element instanceof SVGElement && !(element instanceof SVGSVGElement)) continue;
-    if (element.classList.contains("sr-only")) continue;
-    expect(element.scrollWidth, `${element.tagName} ${element.className}`).toBeLessThanOrEqual(
-      element.clientWidth || element.scrollWidth,
-    );
-    expect(element.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth);
-  }
-}
-
 async function longestCard(): Promise<PhraseCard> {
   const card = await catalog.getPhrase("order-holy-basil");
   if (card === undefined) throw new Error("the pack has no order-holy-basil");
   return card;
 }
 
-function focusIsInside(): boolean {
-  return document.activeElement?.closest('[role="dialog"]') instanceof Element;
-}
-
 /** Lets the page draw `count` frames, in which a closed sheet could still take the focus back. */
 async function nextFrames(count: number): Promise<void> {
   for (let frame = 0; frame < count; frame += 1) await new Promise(requestAnimationFrame);
-}
-
-function boxOf(element: Element): DOMRect {
-  return element.getBoundingClientRect();
 }
 
 /** A sheet stays inside the screen and scrolls to its end, with targets and text as on the card. */
@@ -491,86 +487,8 @@ function expectWholeSheet(sheet: Element): void {
   expect(last && boxOf(last).bottom).toBeLessThanOrEqual(window.innerHeight);
 }
 
-function expectTargets(container: Element): void {
-  for (const target of container.querySelectorAll("a, button")) {
-    const { width, height } = boxOf(target);
-    const name = target.getAttribute("aria-label") ?? target.textContent;
-    expect(Math.min(width, height), `${name}`).toBeGreaterThanOrEqual(44);
-  }
-}
-
-function expectNoOverlap(elements: readonly Element[]): void {
-  expect(elements.length).toBeGreaterThan(1);
-  for (const [index, element] of elements.entries()) {
-    const box = boxOf(element);
-    for (const other of elements.slice(index + 1)) {
-      const next = boxOf(other);
-      const apart =
-        box.right <= next.left ||
-        next.right <= box.left ||
-        box.bottom <= next.top ||
-        next.bottom <= box.top;
-      expect(apart, `${element.outerHTML} and ${other.outerHTML}`).toBe(true);
-    }
-  }
-}
-
-/** WCAG AA for normal text, on the colours the browser paints. */
-function expectReadable(container: Element): void {
-  const texts = [...container.querySelectorAll("*")].filter((element) =>
-    [...element.childNodes].some((node) => node instanceof Text && node.data.trim() !== ""),
-  );
-  expect(texts.length).toBeGreaterThan(1);
-  for (const text of texts) {
-    const surface = surfacesUnder(text);
-    const back = luminance(paint(surface));
-    const front = luminance(paint([...surface, getComputedStyle(text).color]));
-    const contrast = (Math.max(back, front) + 0.05) / (Math.min(back, front) + 0.05);
-    expect(contrast, `${text.textContent}`).toBeGreaterThanOrEqual(4.5);
-  }
-}
-
-function surfacesUnder(element: Element | null): string[] {
-  if (element === null) return [];
-  return [...surfacesUnder(element.parentElement), getComputedStyle(element).backgroundColor];
-}
-
-function paint(layers: readonly string[]): readonly number[] {
-  const context = document.createElement("canvas").getContext("2d");
-  if (context === null) throw new Error("no canvas");
-  for (const layer of layers) {
-    context.fillStyle = layer;
-    context.fillRect(0, 0, 1, 1);
-  }
-  return Array.from(context.getImageData(0, 0, 1, 1).data.slice(0, 3));
-}
-
-function luminance(channels: readonly number[]): number {
-  const [red = 0, green = 0, blue = 0] = channels.map((channel) => {
-    const share = channel / 255;
-    return share <= 0.04045 ? share / 12.92 : ((share + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
-}
-
-/** Waits until an element and everything in it has finished moving into place. */
-async function settle(element: Element): Promise<void> {
-  const isMoving = () =>
-    (element.closest(starting) ?? element.querySelector(starting)) !== null ||
-    element.getAnimations({ subtree: true }).length > 0 ||
-    !["none", "0px"].includes(getComputedStyle(element).translate);
-  await expect.poll(isMoving, { interval: 4 }).toBe(false);
-}
-
 function toneOf(element: HTMLElement): Tone {
   const tone = tones.find((candidate) => candidate === element.dataset["tone"]);
   if (tone === undefined) throw new Error(`unknown tone ${element.dataset["tone"]}`);
   return tone;
-}
-
-function rgb(hex: string): string {
-  const [red, green, blue] = [1, 3, 5].map((start) =>
-    Number.parseInt(hex.slice(start, start + 2), 16),
-  );
-  return `rgb(${red}, ${green}, ${blue})`;
 }

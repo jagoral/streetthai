@@ -1,0 +1,75 @@
+import { expect, test } from "vitest";
+import {
+  createContentCatalog,
+  SyllableSplitError,
+  thaiSyllables,
+  thaiWords,
+  type Syllable,
+} from "../index.ts";
+
+const dishes = await createContentCatalog("user-testing").listDishes();
+
+test.each([
+  ["leading vowels and clusters", "กะเพราไก่", "gà prao gài", "กะ|เพรา|ไก่"],
+  ["a final consonant closes its own syllable", "รับบัตรไหม", "ráp bàt mái", "รับ|บัตร|ไหม"],
+  ["vowels that are not written", "สแกนตลอด", "sà gɛɛn dtà lɔ̀ɔt", "ส|แกน|ต|ลอด"],
+  ["silent letters", "แบงก์กี่เปอร์เซ็นต์", "bɛ́ng gìi bpəə sen", "แบงก์|กี่|เปอร์|เซ็นต์"],
+  ["mai yamok, with a space or without", "ช้าๆ แรง ๆ", "cháa cháa rɛɛng rɛɛng", "ช้า|ๆ|แรง|ๆ"],
+  ["spaces belong to no syllable", "ได้เลย รอนะ", "dâai ləəi rɔɔ ná", "ได้|เลย|รอ|นะ"],
+  ["a letter that closes one syllable and opens the next", "มัสมั่น", "mát sà màn", "มัส|ส|มั่น"],
+  ["vowels of two letters around the consonant", "เหนื่อยเดี๋ยว", "nʉ̀ai dǐao", "เหนื่อย|เดี๋ยว"],
+])("finds the Thai of each syllable: %s", (_rule, thai, spelled, expected) => {
+  const spans = thaiSyllables(thai, syllablesOf(spelled));
+  expect(spans.map(({ from, to }) => thai.slice(from, to)).join("|")).toBe(expected);
+});
+
+test.each([
+  ["a syllable too few", "ไม่เผ็ด", "mâi"],
+  ["a syllable too many", "ไม่เผ็ด", "mâi pèt pèt"],
+  ["another sound", "ไม่เผ็ด", "mâi gèt"],
+])("refuses a line whose Sound Spelling has %s", (_problem, thai, spelled) => {
+  expect(() => thaiSyllables(thai, syllablesOf(spelled))).toThrow(SyllableSplitError);
+});
+
+test.each([
+  ["syllables with a hyphen are one word", "ข้าวผัดหมู", "kâao-pàt mǔu", "ข้าว·ผัด|หมู"],
+  ["a space stays with the word before it", "ได้เลย รอนะ", "dâai ləəi rɔɔ ná", "ได้|เลย |รอ|นะ"],
+  [
+    "syllables that share a letter stay in one piece",
+    "แกงมัสมั่นไก่",
+    "gɛɛng mát-sà-màn gài",
+    "แกง|มัส·มั่น|ไก่",
+  ],
+  ["Thai that does not divide in one way is one piece", "ไม่เผ็ด", "mâi", "ไม่เผ็ด"],
+])(
+  "divides a line into its Sound Spelling words and their syllables: %s",
+  (_rule, thai, spelled, expected) => {
+    const words = thaiWords({ thai, syllables: wordsOf(spelled) });
+    expect(words.map((pieces) => pieces.join("·")).join("|")).toBe(expected);
+  },
+);
+
+test("every dish sentence divides into its words and stays the same text", () => {
+  expect(dishes.length).toBeGreaterThan(0);
+  for (const sentence of dishes.flatMap(({ sentences }) => Object.values(sentences))) {
+    const words = thaiWords(sentence);
+    expect(words.flat().join("")).toBe(sentence.thai);
+    expect(words).toHaveLength(sentence.syllables.filter(({ joinsNext }) => !joinsNext).length);
+  }
+});
+
+function syllablesOf(spelled: string): Syllable[] {
+  return spelled
+    .split(" ")
+    .map((soundSpelling) => ({ soundSpelling, tone: "mid", joinsNext: false }));
+}
+
+function wordsOf(spelled: string): Syllable[] {
+  return spelled.split(" ").flatMap((word) =>
+    word.split("-").map((soundSpelling, index, all) => ({
+      soundSpelling,
+      tone: "mid",
+      joinsNext: index < all.length - 1,
+    })),
+  );
+}

@@ -4,7 +4,7 @@ StreetThai screens show one focal element and one primary action, and move every
 
 ## The Phrase Card shows the meaning, the strokes and Play
 
-Slower is the only other control beside Play, because a learner reaches for it while the phrase still sounds. It plays at 0.75x in every Phrase Card until it is tapped again or the app reloads. A tap while the phrase plays changes the speed of the voice and the ball on the spot: starting the clip again would break the phrase, and waiting for the next play would make the tap look broken. The Tip, the voice choice and Show to Local sit in the More sheet. The `Preview Audio` label stays on the card, under the meaning, so a machine voice is never hidden behind a tap. A feature that does not exist gets no button and no row.
+Slower is the only other control beside Play, because a learner reaches for it while the phrase still sounds. It plays at 0.75x in every Phrase Card and exchange until it is tapped again or the app reloads. A tap while the phrase plays changes the speed of the voice and the ball on the spot: starting the clip again would break the phrase, and waiting for the next play would make the tap look broken. The Tip, the voice choice and Show to Local sit in the More sheet. The `Preview Audio` label stays on the card, under the meaning, so a machine voice is never hidden behind a tap. A feature that does not exist gets no button and no row. What a local may say back opens from one quiet row, which fades out while the phrase plays so that only the strokes and the ball stay.
 
 ## Schibsted Grotesk sets the interface, Noto sets Thai sounds and script
 
@@ -12,8 +12,10 @@ Schibsted Grotesk sets interface text and English meanings: an upright grotesk w
 
 ## Active states fill instead of drawing outlines
 
-A selected or active control changes its fill. The Slower and recording buttons turn ink, and a selected line turns white. No state draws a 2px ink outline: the owner found those aggressive. Tone syllables have no box at all, also while they play: the ball rides their strokes instead. The active tab gets the `tab-pill` capsule. One ink Play button per screen stays the heaviest object on it, and it is that ball: while it rides, an empty ring keeps its place.
+A selected or active control changes its fill. The Slower and recording buttons turn ink, and in the exchange the chosen line grows to the larger size. No state draws a 2px ink outline: the owner found those aggressive. Tone syllables have no box at all, also while they play: the ball rides their strokes instead. The active tab gets the `tab-pill` capsule. Where a screen has Play, one ink button stays the heaviest object on it, and it is that ball: while it rides, an empty ring keeps its place.
 
-## The default Phrase Card shows no Thai script
+## The default Phrase Card and the dish page show no Thai script
 
-The Thai script lives in Show to Local, which shows it at 32px in the More sheet and full screen for the vendor. It is not a small line under the tone syllables ([chapter 08 Stage 1](../../internal-docs/product-vision/08-progressive-reading-path.md#stage-1--speak-first-mvp-default)). All three personas and four of the five reviewers preferred this, because a learner who can't read Thai gets nothing from the line at the stall. The trade-off is less passive exposure to Thai shapes in Stage 1. Show to Local partly makes up for it by showing them at full size.
+On a Phrase Card the Thai script lives in Show to Local, which shows it at 32px in the More sheet and full screen for the vendor. It is not a small line under the tone syllables ([chapter 08 Stage 1](../../internal-docs/product-vision/08-progressive-reading-path.md#stage-1--speak-first-mvp-default)). All three personas and four of the five reviewers preferred this, because a learner who can't read Thai gets nothing from the line at the stall. The trade-off is less passive exposure to Thai shapes in Stage 1. Show to Local partly makes up for it by showing them at full size.
+
+The dish page follows the same rule: its Thai is only in Show the vendor. That button stands on the page itself, beside Play, and not in a More sheet, because showing the order is half of what the page is for. It has a soft fill, so Play stays the only ink button on the page. [Chapter 07 §1D](../../internal-docs/product-vision/07-ux-wireframes-and-core-flows.md#d-dish-page-and-show-the-vendor) holds both layouts.

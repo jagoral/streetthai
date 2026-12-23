@@ -10,6 +10,7 @@ import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { cardWithClip } from "./phrase-content.ts";
 import { pricesWithClips } from "./price-content.ts";
+import { rgb } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
 import {
   firstSound,
@@ -31,14 +32,13 @@ import {
   timingOf,
   momentAt,
   pointAt,
-  filledWidth,
   expectPhase,
+  expectStandingOnEachSyllable,
   expectAtRest,
   slot,
   isShown,
   fills,
   paintedSyllables,
-  rgb,
   strokeOpacities,
   strokePoint,
   centreOf,
@@ -302,22 +302,12 @@ test("with reduced motion the ball stands on each syllable in turn and the strok
   await play().click();
   sound({ audio, motion, line });
 
-  const { starts, ends } = timingOf(line);
-  for (const [index, start] of starts.entries()) {
-    let last = -1;
-    for (const part of [0.2, 0.5, 0.9]) {
-      const position = start + part * ((ends[index] ?? start) - start);
-      playTo({ audio, motion, line, position });
-      await expectPhase("riding");
-      expectNear(centreOf(slot("ball")), strokePoint(index, 0.5));
-      expect(filledWidth(index)).toBeGreaterThan(last);
-      last = filledWidth(index);
-    }
-  }
+  await expectStandingOnEachSyllable({ audio, motion, line });
   await play().click();
   await expectPhase("home");
   motion.advance();
   expectAtRest(motion);
+  expect(audio.stops).toBe(1);
 });
 
 test("a learner whose device asks for reduced motion gets the standing ball", async () => {

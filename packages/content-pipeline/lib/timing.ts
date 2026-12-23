@@ -1,5 +1,6 @@
 import {
   clipTimingSchema,
+  thaiSyllables,
   type Clip,
   type ClipTiming,
   type StudioPack,
@@ -8,7 +9,7 @@ import {
 } from "@streetthai/content";
 import type { Align, Alignment } from "./adapters.ts";
 import { clipSeconds } from "./mastering.ts";
-import { thaiSyllables, writeOutRepeats, type WrittenOut } from "./thai-syllables.ts";
+import { writeOutRepeats, type WrittenOut } from "./write-out-repeats.ts";
 
 export interface TimingAdapters {
   /** Reads a clip by the URL its line gives it: a public address, or a path in the draft folder. */
