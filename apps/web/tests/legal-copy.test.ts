@@ -4,7 +4,7 @@ import { refundPolicy } from "../src/legal/refund.ts";
 import { termsOfService } from "../src/legal/terms.ts";
 
 const notSoldOrBuilt =
-  /\bplans?\b|\bpro\b|monthly|annual|subscription|early access|coming soon|trial|google|one tap|in settings|offline|24 months|7-day/i;
+  /\bplans?\b|\bpro\b|monthly|annual|subscription|early access|coming soon|trial|google|one[ -]tap|in settings|offline|24 months|7-day/i;
 
 test.each([termsOfService, refundPolicy])(
   "the $title names nothing StreetThai does not sell or do today",
