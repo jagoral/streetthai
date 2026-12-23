@@ -38,7 +38,10 @@ export interface PaywallOptions {
   /** Opens `phrase`, once the Learner has access to it. */
   readonly onOpenPhrase: () => void;
   readonly onGoToSettings: () => void;
-  /** Shows the active Pass, which on a desktop is where the Settings list leads. */
+  /**
+   * Shows the new Pass, which on a desktop is where the Settings list leads. After an extension the
+   * Paywall closes instead, because only the Pass page leads to one.
+   */
   readonly onSeePass: () => void;
 }
 
@@ -135,7 +138,7 @@ export function usePaywall({
   }, [tickMissing]);
 
   function leaveWithPass() {
-    if (isDesktop) onSeePass();
+    if (isDesktop && !isExtending) onSeePass();
     else onClose();
   }
 

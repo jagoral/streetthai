@@ -179,8 +179,8 @@ describe("beside the Settings list", () => {
     expect(calls).toEqual(["pass"]);
   });
 
-  test("an active Pass shows the days ahead and says when it would end", async () => {
-    const { server, paddle } = await openCheckout(
+  test("an active Pass shows the days ahead and says when it would end, and Done goes back", async () => {
+    const { server, paddle, calls } = await openCheckout(
       { serve: (billing) => billing.passUntil(daysAfter(12)) },
       "Extend by 90 days - $19.99",
     );
@@ -193,6 +193,8 @@ describe("beside the Settings list", () => {
     paddle.emit("checkout.completed");
     await expect.element(title("Pass extended")).toHaveFocus();
     expect(marks().left).toBe(11);
+    await page.getByRole("button", { name: "Done" }).click();
+    expect(calls).toEqual(["close"]);
   });
 
   test("a Pass that cannot be longer has a plain line where the offer stood", async () => {
