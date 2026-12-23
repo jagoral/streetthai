@@ -11,7 +11,7 @@ import {
 import { designTokensCss, toneStrokePath, toneStrokePoint } from "@streetthai/ui";
 import { useParams } from "@tanstack/react-router";
 import { afterEach, beforeAll, beforeEach, describe, expect, test } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import thinSlicePack from "../../../src/content/packs/thin-slice.json";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { useClipPlayback } from "../src/audio/use-clip-playback.ts";
@@ -385,16 +385,77 @@ test("changing the voice mid-ride stops the clip and leaves no stray ball", asyn
   const { audio, motion, line } = await mountCard(shortCard());
   await startRiding({ audio, motion, line });
 
+  await page.getByRole("button", { name: "More" }).click();
   await page.getByRole("button", { name: "Female" }).click();
 
   await expect.element(page.getByRole("button", { name: "Female", pressed: true })).toBeVisible();
   await expectPhase("home");
   expect(audio.stops).toBe(1);
   expectAtRest(motion);
+  await userEvent.keyboard("{Escape}");
   await expect.element(play()).toHaveAttribute("aria-pressed", "false");
 
   await startRiding({ audio, motion, line });
   expect(audio.started.at(-1)).toBe(shortCard().lines.female.clip?.url);
+});
+
+test.each([1, 0.75])("at %sx the ball moves on at the speed of the voice", async (speed) => {
+  const { audio, motion, line } = await mountCard(shortCard());
+  if (speed !== 1) await slower().click();
+  await startRiding({ audio, motion, line });
+  const { starts, ends } = timingOf(line);
+  const from = (starts[0] ?? 0) + 0.02;
+  playTo({ audio, motion, line, position: Math.max(from, running + growth / 1000) });
+  const position = audio.clipTime()?.position ?? 0;
+  expect(position + 0.04).toBeLessThan(ends[0] ?? 0);
+
+  motion.advance(40);
+
+  expectNear(centreOf(slot("ball")), pointAt(line, position + 0.04 * speed), 0.2);
+});
+
+test("Slower tapped mid-ride slows the voice and the ball where they are, and tapped again speeds them up", async () => {
+  const { audio, motion, line } = await mountCard(shortCard());
+  await startRiding({ audio, motion, line });
+  playTo({ audio, motion, line, position: 0.8 });
+  const tappedAt = centreOf(slot("ball"));
+
+  for (const [speed, position] of [
+    [0.75, 1.1],
+    [1, 1.45],
+  ] as const) {
+    await slower().click();
+    await expect.poll(() => audio.speed, { interval: 4 }).toBe(speed);
+    if (speed === 0.75) expectNear(centreOf(slot("ball")), tappedAt);
+    await expectPhase("riding");
+    playTo({ audio, motion, line, position });
+    expectNear(centreOf(slot("ball")), pointAt(line, position));
+  }
+  expect([audio.started.length, audio.stops]).toEqual([1, 0]);
+});
+
+test("More opened mid-ride leaves the voice and the ball alone", async () => {
+  const { audio, motion, line } = await mountCard(shortCard());
+  await startRiding({ audio, motion, line });
+  await page.getByRole("button", { name: "More" }).click();
+  await expect.element(page.getByRole("dialog", { name: "More" })).toBeVisible();
+  playTo({ audio, motion, line, position: 1.1 });
+  await expectPhase("riding");
+  expectNear(centreOf(slot("ball")), pointAt(line, 1.1));
+  await userEvent.keyboard("{Escape}");
+  await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
+  await expect.element(play()).toHaveAttribute("aria-pressed", "true");
+  playTo({ audio, motion, line, position: 1.45 });
+  expectNear(centreOf(slot("ball")), pointAt(line, 1.45));
+
+  await page.getByRole("button", { name: "More" }).click();
+  audio.finish();
+  await expectPhase("returning");
+  motion.advance();
+  motion.advance(flight);
+  await expectPhase("home");
+  expectAtRest(motion);
+  expect(audio.stops).toBe(0);
 });
 
 test("leaving the screen while the ball grows stops the clip and every frame", async () => {
@@ -402,7 +463,7 @@ test("leaving the screen while the ball grows stops the clip and every frame", a
   await startLeaving({ audio, motion, line });
   motion.advance(100);
 
-  await page.getByRole("link", { name: "Phrases" }).click();
+  await page.getByRole("link", { name: "Back to Phrases" }).click();
 
   await expect.element(page.getByText("the list")).toBeVisible();
   expect(audio.stops).toBe(1);
@@ -526,6 +587,10 @@ function play() {
   return page.getByRole("button", { name: "Play your line" });
 }
 
+function slower() {
+  return page.getByRole("button", { name: "Slower" });
+}
+
 function playButton(): HTMLButtonElement {
   const button = play().element();
   if (!(button instanceof HTMLButtonElement)) throw new Error("Play is not a button");
@@ -560,18 +625,18 @@ function sound({ audio, motion, line }: Playing): void {
   const { length } = timingOf(line);
   for (const position of [firstSound, running]) {
     audio.setClipTime({ position, length });
-    motion.advance((running - firstSound) * 1000);
+    motion.advance(((running - firstSound) * 1000) / audio.speed);
   }
 }
 
-/** The clip plays on to `position` at normal speed, with a frame at least every 20 ms. */
+/** The clip plays on to `position` at its own speed, with a frame at least every 20 ms of it. */
 function playTo({ audio, motion, line, position }: PlayingTo): void {
   const { length } = timingOf(line);
   const from = audio.clipTime()?.position ?? 0;
   const frames = Math.ceil((position - from) / 0.02 - 1e-6);
   for (let frame = 1; frame <= frames; frame += 1) {
     audio.setClipTime({ position: from + ((position - from) * frame) / frames, length });
-    motion.advance(((position - from) * 1000) / frames);
+    motion.advance(((position - from) * 1000) / frames / audio.speed);
   }
 }
 
@@ -682,8 +747,8 @@ function distance(from: Place, to: Place): number {
   return Math.hypot(from.x - to.x, from.y - to.y);
 }
 
-function expectNear(place: Place, expected: Place): void {
-  expect(distance(place, expected)).toBeLessThan(1);
+function expectNear(place: Place, expected: Place, within = 1): void {
+  expect(distance(place, expected)).toBeLessThan(within);
 }
 
 function expectOffWords(words: readonly DOMRect[], moment: string): void {

@@ -89,6 +89,10 @@
   --text-ui-lg--line-height: var(--st-text-ui-lg-line-height);
   --text-ui-lg--letter-spacing: var(--st-text-ui-lg-tracking);
   --text-ui-lg--font-weight: var(--st-text-ui-lg-weight);
+  --text-ui-xl: var(--st-text-ui-xl-size);
+  --text-ui-xl--line-height: var(--st-text-ui-xl-line-height);
+  --text-ui-xl--letter-spacing: var(--st-text-ui-xl-tracking);
+  --text-ui-xl--font-weight: var(--st-text-ui-xl-weight);
   --text-sound-sm: var(--st-text-sound-sm-size);
   --text-sound-sm--line-height: var(--st-text-sound-sm-line-height);
   --text-sound-sm--letter-spacing: var(--st-text-sound-sm-tracking);

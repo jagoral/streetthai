@@ -4,6 +4,7 @@ import { cn } from "../lib/utils.ts";
 export interface ScreenFrameProps {
   slot: string;
   header?: ReactNode;
+  headerClassName?: string;
   footer?: ReactNode;
   footerClassName?: string;
   className?: string;
@@ -18,6 +19,7 @@ export interface ScreenFrameProps {
 export function ScreenFrame({
   slot,
   header,
+  headerClassName,
   footer,
   footerClassName,
   className,
@@ -32,7 +34,12 @@ export function ScreenFrame({
         className,
       )}
     >
-      <header className="flex min-h-13 shrink-0 items-center justify-between pr-2 pl-1.5">
+      <header
+        className={cn(
+          "flex min-h-13 shrink-0 items-center justify-between pr-2 pl-1.5",
+          headerClassName,
+        )}
+      >
         {header}
       </header>
       {children}

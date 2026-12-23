@@ -48,7 +48,9 @@ export function SheetContent({
         {showCloseButton && (
           <SheetPrimitive.Close
             data-slot="sheet-close"
-            render={<Button variant="ghost" className="absolute top-3 right-3" size="icon-sm" />}
+            render={
+              <Button variant="ghost" className="absolute top-1 right-3 size-11 rounded-full" />
+            }
           >
             <svg
               aria-hidden="true"
@@ -57,6 +59,7 @@ export function SheetContent({
               stroke="currentColor"
               strokeLinecap="round"
               strokeWidth={2}
+              className="size-5.5"
             >
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>

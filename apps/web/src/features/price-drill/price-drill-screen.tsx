@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { Chevron } from "../../components/chevron.tsx";
-import { PlayButton } from "../../components/play-button.tsx";
+import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { PreviewAudioBadge } from "../../components/preview-audio-badge.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
@@ -184,7 +184,8 @@ function DrillQuestion({
         >
           Which price did you hear?
         </p>
-        <PlayButton playback={playback} label="Replay" compact={answered} />
+        <PlayButton playback={playback} label="Replay" size={answered ? "compact" : "full"} />
+        <ClipError playback={playback} />
         <div className={cn("flex flex-col", answered ? "items-start gap-1" : "items-center gap-2")}>
           <p className="text-ui-xs text-muted-foreground">{voiceLabels[vendorVoice]}</p>
           {question.line.clip?.source === "preview" && <PreviewAudioBadge />}
