@@ -130,13 +130,14 @@ describe("createDb contract", () => {
       const day100 = new Date("2026-04-11T00:00:00.000Z");
 
       await db.reconcileEntitlement(
-        { status: "thailand_pass", expiresAt: day90, checkedAt: day0 },
+        { status: "thailand_pass", expiresAt: day90, passEndedAt: null, checkedAt: day0 },
         day0,
       );
       expect(entitlementCacheSchema.parse(db.entitlement.get(ENTITLEMENT_CACHE_ID))).toEqual({
         id: ENTITLEMENT_CACHE_ID,
         status: "thailand_pass",
         expiresAt: day90.toISOString(),
+        passEndedAt: null,
         checkedAt: day0.toISOString(),
         highWaterAt: day0.toISOString(),
       });

@@ -9,9 +9,11 @@ import {
 } from "@streetthai/entitlements/client";
 import { createCollection, type Collection, type UtilsRecord } from "@tanstack/db";
 import { rxdbCollectionOptions } from "@tanstack/rxdb-db-collection";
-import { createRxDatabase, type RxCollection, type RxStorage } from "rxdb";
+import { addRxPlugin, createRxDatabase, type RxCollection, type RxStorage } from "rxdb";
+import { RxDBMigrationSchemaPlugin } from "rxdb/plugins/migration-schema";
 import {
   ENTITLEMENT_CACHE_ID,
+  entitlementCacheMigrations,
   entitlementCacheRxSchema,
   entitlementCacheSchema,
   toEntitlementCacheDocument,
@@ -100,6 +102,7 @@ export interface StreetThaiDb {
 export async function createDb<TInternals, TInstanceCreationOptions>(
   options: CreateDbOptions<TInternals, TInstanceCreationOptions>,
 ): Promise<StreetThaiDb> {
+  addRxPlugin(RxDBMigrationSchemaPlugin);
   const name = options.name ?? DEFAULT_DB_NAME;
   const rxDatabase = await createRxDatabase<StreetThaiRxCollections>({
     name,
@@ -112,6 +115,7 @@ export async function createDb<TInternals, TInstanceCreationOptions>(
     },
     entitlement: {
       schema: entitlementCacheRxSchema,
+      migrationStrategies: entitlementCacheMigrations,
     },
   });
 
@@ -140,6 +144,7 @@ export async function createDb<TInternals, TInstanceCreationOptions>(
       id: doc.id,
       status: doc.status,
       expiresAt: doc.expiresAt,
+      passEndedAt: doc.passEndedAt,
       checkedAt: doc.checkedAt,
       highWaterAt: doc.highWaterAt,
     });
@@ -194,7 +199,7 @@ export async function createDb<TInternals, TInstanceCreationOptions>(
       const stored = await readStoredEntitlement();
       const next = reconcileOfflineEntitlement(
         stored?.highWaterAt ?? null,
-        { status: "free", expiresAt: null, checkedAt: deviceNow },
+        { status: "free", expiresAt: null, passEndedAt: null, checkedAt: deviceNow },
         deviceNow,
       );
       await collections.entitlement.incrementalUpsert(toEntitlementCacheDocument(next));
@@ -224,6 +229,7 @@ function freeEvaluation(deviceNow: Date): OfflineEntitlementEvaluation {
     inOfflineAllowance: false,
     expiresAt: null,
     offlineAllowanceEndsAt: null,
+    passEndedAt: null,
     highWaterAt: deviceNow,
   };
 }

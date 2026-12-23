@@ -2,6 +2,7 @@ import type { DishBrief, PhraseBrief, PriceBrief } from "../index.ts";
 
 export const statementBrief: PhraseBrief = {
   id: "stop-here",
+  access: "free",
   situation: "In a taxi",
   intent: "Ask the driver to pull over by the market.",
   sentence: "statement",
@@ -49,6 +50,7 @@ export function generatedPack(overrides: Record<string, unknown> = {}) {
       {
         id: "stop-here",
         status: "generated",
+        access: "free",
         meaning: "Please stop at the market.",
         tip: "Say it early.",
         lines: voiced("stop-here", krápLine, kâLine),

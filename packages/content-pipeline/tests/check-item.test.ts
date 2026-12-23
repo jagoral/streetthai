@@ -21,6 +21,7 @@ describe("checkPhrase", () => {
       item: {
         id: "stop-here",
         status: "generated",
+        access: "free",
         lines: {
           male: {
             thai: "จอดตลาดครับ",

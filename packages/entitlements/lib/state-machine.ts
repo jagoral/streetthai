@@ -53,6 +53,7 @@ export type CheckoutConfig = z.infer<typeof checkoutConfigSchema>;
 export const entitlementSnapshotSchema = z.object({
   status: entitlementStatusSchema,
   expiresAt: z.iso.datetime().nullable(),
+  passEndedAt: z.iso.datetime().nullable(),
   checkedAt: z.iso.datetime(),
   subscriptionActive: z.boolean(),
   offlineAllowanceDays: z.number().int().positive(),
@@ -66,6 +67,7 @@ export type EntitlementSnapshot = z.infer<typeof entitlementSnapshotSchema>;
 export const offlineEntitlementCacheSchema = z.object({
   status: entitlementStatusSchema,
   expiresAt: z.iso.datetime().nullable(),
+  passEndedAt: z.iso.datetime().nullable(),
   checkedAt: z.iso.datetime(),
   highWaterAt: z.iso.datetime(),
 });
@@ -109,6 +111,8 @@ export interface EffectiveEntitlement {
   status: EntitlementStatus;
   expiresAt: Date | null;
   hasPaidAccess: boolean;
+  /** When the last Thailand Pass ended, or `null` with paid access, without one or after a refund. */
+  passEndedAt: Date | null;
 }
 
 /**
@@ -136,6 +140,7 @@ export interface EntitlementTransitionResult {
 export interface EntitlementSnapshotInput {
   status: EntitlementStatus;
   expiresAt: Date | null;
+  passEndedAt: Date | null;
   checkedAt: Date;
 }
 
@@ -145,6 +150,7 @@ export interface EntitlementSnapshotInput {
 export interface OfflineEntitlementCache {
   status: EntitlementStatus;
   expiresAt: Date | null;
+  passEndedAt: Date | null;
   checkedAt: Date;
   highWaterAt: Date;
 }
@@ -158,11 +164,26 @@ export interface OfflineEntitlementEvaluation {
   inOfflineAllowance: boolean;
   expiresAt: Date | null;
   offlineAllowanceEndsAt: Date | null;
+  /** When the last Thailand Pass ended. It stays `null` while the Offline Allowance keeps access. */
+  passEndedAt: Date | null;
   highWaterAt: Date;
 }
 
 /**
- * Computes effective server Entitlement access at `now`, normalizing expired paid states to `free`.
+ * Whether one more Thailand Pass is for sale: only while all of its days fit under the banked
+ * maximum, so nobody pays for days that the cap in `reduceEntitlement` cuts off.
+ */
+export function canExtendThailandPass(
+  expiresAt: Date,
+  now: Date,
+  config: EntitlementConfig = DEFAULT_ENTITLEMENT_CONFIG,
+): boolean {
+  return expiresAt.getTime() + config.passDurationMs <= now.getTime() + config.maxBankedDurationMs;
+}
+
+/**
+ * Computes effective server Entitlement access at `now`, normalizing expired paid states to `free`
+ * and keeping the date an expired Thailand Pass ended.
  */
 export function resolveEffectiveEntitlement(
   state: EntitlementState,
@@ -177,12 +198,14 @@ export function resolveEffectiveEntitlement(
       status: state.status,
       expiresAt: state.expiresAt,
       hasPaidAccess: true,
+      passEndedAt: null,
     };
   }
   return {
     status: "free",
     expiresAt: null,
     hasPaidAccess: false,
+    passEndedAt: state.status === "thailand_pass" ? state.expiresAt : null,
   };
 }
 
@@ -331,6 +354,7 @@ export function reconcileOfflineEntitlement(
   return {
     status: effective.status,
     expiresAt: effective.expiresAt,
+    passEndedAt: effective.hasPaidAccess ? null : (effective.passEndedAt ?? snapshot.passEndedAt),
     checkedAt: snapshot.checkedAt,
     highWaterAt: new Date(highWaterMs),
   };
@@ -360,6 +384,7 @@ export function evaluateOfflineEntitlement(
       inOfflineAllowance: false,
       expiresAt: null,
       offlineAllowanceEndsAt: null,
+      passEndedAt: cache.passEndedAt,
       highWaterAt,
     };
   }
@@ -374,6 +399,7 @@ export function evaluateOfflineEntitlement(
       inOfflineAllowance: false,
       expiresAt: cache.expiresAt,
       offlineAllowanceEndsAt: new Date(allowanceEndMs),
+      passEndedAt: null,
       highWaterAt,
     };
   }
@@ -385,6 +411,7 @@ export function evaluateOfflineEntitlement(
       inOfflineAllowance: true,
       expiresAt: cache.expiresAt,
       offlineAllowanceEndsAt: new Date(allowanceEndMs),
+      passEndedAt: null,
       highWaterAt,
     };
   }
@@ -395,6 +422,7 @@ export function evaluateOfflineEntitlement(
     inOfflineAllowance: false,
     expiresAt: null,
     offlineAllowanceEndsAt: null,
+    passEndedAt: cache.status === "thailand_pass" ? cache.expiresAt : null,
     highWaterAt,
   };
 }

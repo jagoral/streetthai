@@ -18,6 +18,7 @@ export {
   type VerifyPaddleSignatureOptions,
 } from "./lib/signature.ts";
 export {
+  canExtendThailandPass,
   checkoutConfigSchema,
   DEFAULT_ENTITLEMENT_CONFIG,
   entitlementSnapshotSchema,

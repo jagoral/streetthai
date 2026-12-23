@@ -253,6 +253,7 @@ describe("pollEntitlementActivation", () => {
             return {
               status: "free",
               expiresAt: null,
+              passEndedAt: null,
               checkedAt: clock.now().toISOString(),
               subscriptionActive: false,
               offlineAllowanceDays: 7,
@@ -261,6 +262,7 @@ describe("pollEntitlementActivation", () => {
           return {
             status: "thailand_pass",
             expiresAt: "2026-04-01T00:00:00.000Z",
+            passEndedAt: null,
             checkedAt: clock.now().toISOString(),
             subscriptionActive: false,
             offlineAllowanceDays: 7,
@@ -295,6 +297,7 @@ describe("pollEntitlementActivation", () => {
         fetchEntitlement: async (): Promise<EntitlementSnapshot> => ({
           status: "free",
           expiresAt: null,
+          passEndedAt: null,
           checkedAt: clock.now().toISOString(),
           subscriptionActive: false,
           offlineAllowanceDays: 7,
@@ -335,6 +338,7 @@ describe("pollEntitlementActivation", () => {
           return {
             status: "thailand_pass",
             expiresAt: "2026-04-01T00:00:00.000Z",
+            passEndedAt: null,
             checkedAt: clock.now().toISOString(),
             subscriptionActive: false,
             offlineAllowanceDays: 7,
@@ -365,6 +369,7 @@ describe("refreshEntitlementFromServer", () => {
         {
           status: "thailand_pass",
           expiresAt: new Date("2026-04-01T00:00:00.000Z"),
+          passEndedAt: null,
           checkedAt: clock.now(),
         },
         clock.now(),

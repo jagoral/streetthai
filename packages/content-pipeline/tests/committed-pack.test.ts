@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { parseStudioPack, voices } from "@streetthai/content";
 import { expect, test } from "vitest";
-import { committedPack, numberReadings, soundSpellingProblems } from "../index.ts";
+import { committedPack, numberReadings, soundSpellingProblems, thinSliceBriefs } from "../index.ts";
 
 const pack = parseStudioPack(JSON.parse(await readFile(committedPack, "utf8")));
 const spoken = voices.flatMap((voice) =>
@@ -26,6 +26,12 @@ test("kept items still pass today's Sound Spelling rules", () => {
     ),
   );
   expect(problems).toEqual([]);
+});
+
+test("kept phrases are free or locked as their brief says, so a new take keeps the split", () => {
+  const kept = pack.phrases.map(({ id, access }) => `${id}: ${access}`);
+  const briefed = thinSliceBriefs.phrases.map(({ id, access }) => `${id}: ${access}`);
+  expect(new Set(kept)).toEqual(new Set(briefed));
 });
 
 test("kept lines end with the particle of their voice, high after a question word or softener", () => {

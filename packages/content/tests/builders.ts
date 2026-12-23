@@ -34,6 +34,7 @@ export function phraseCard(overrides: Record<string, unknown> = {}) {
   return {
     id: "pull-over",
     status: "generated",
+    access: "free",
     meaning: "Please pull over right in front of the market on the left.",
     tip: "Men always end with kráp.",
     lines: { male: maleLine, female: femaleLine },

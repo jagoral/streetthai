@@ -13,6 +13,8 @@ export const particles = [...particlesByVoice.male, ...particlesByVoice.female] 
 
 export const reviewStatuses = ["placeholder", "generated", "audited"] as const;
 
+export const phraseAccesses = ["free", "pass"] as const;
+
 export const clipSources = ["preview", "studio"] as const;
 
 const timesEverySyllableRule = {
@@ -25,6 +27,9 @@ export type Voice = (typeof voices)[number];
 export type Particle = keyof typeof particleScript;
 
 export type ReviewStatus = (typeof reviewStatuses)[number];
+
+/** `free` for everyone, or `pass` for a Learner with paid access (ADR-0012). */
+export type PhraseAccess = (typeof phraseAccesses)[number];
 
 export type ClipSource = (typeof clipSources)[number];
 
@@ -84,6 +89,7 @@ export const replyVariantSchema = z.strictObject({
 export const phraseCardSchema = z.strictObject({
   id: z.string().trim().min(1),
   status: z.enum(reviewStatuses),
+  access: z.enum(phraseAccesses),
   meaning: z.string().trim().min(1),
   tip: z.string().trim().min(1),
   lines: z.record(z.enum(voices), phraseLineSchema).superRefine(eachMatchesItsVoice),

@@ -131,6 +131,7 @@ test("displays Free, Thailand Pass, Subscription, and Offline Allowance states p
       return {
         status: "free",
         expiresAt: null,
+        passEndedAt: null,
         checkedAt: now.toISOString(),
         subscriptionActive: false,
         offlineAllowanceDays: 7,
@@ -174,6 +175,7 @@ test("displays Free, Thailand Pass, Subscription, and Offline Allowance states p
     {
       status: "thailand_pass",
       expiresAt: new Date(DAY_0.getTime() + 62 * MS_PER_DAY),
+      passEndedAt: null,
       checkedAt: DAY_0,
     },
     DAY_0,
@@ -187,6 +189,7 @@ test("displays Free, Thailand Pass, Subscription, and Offline Allowance states p
     {
       status: "subscription",
       expiresAt: new Date(DAY_0.getTime() + 30 * MS_PER_DAY),
+      passEndedAt: null,
       checkedAt: DAY_0,
     },
     DAY_0,
@@ -199,6 +202,7 @@ test("displays Free, Thailand Pass, Subscription, and Offline Allowance states p
     {
       status: "thailand_pass",
       expiresAt: new Date(DAY_0.getTime() + 90 * MS_PER_DAY),
+      passEndedAt: null,
       checkedAt: DAY_0,
     },
     DAY_0,
@@ -228,6 +232,7 @@ test("clears local session and entitlement best-effort when signOut rejects", as
     {
       status: "thailand_pass",
       expiresAt: new Date(DAY_0.getTime() + 45 * MS_PER_DAY),
+      passEndedAt: null,
       checkedAt: DAY_0,
     },
     DAY_0,
@@ -249,6 +254,7 @@ test("clears local session and entitlement best-effort when signOut rejects", as
       return {
         status: "thailand_pass",
         expiresAt: new Date(DAY_0.getTime() + 45 * MS_PER_DAY).toISOString(),
+        passEndedAt: null,
         checkedAt: DAY_0.toISOString(),
         subscriptionActive: false,
         offlineAllowanceDays: 7,

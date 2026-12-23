@@ -71,6 +71,7 @@ test("preselects 90-Day Thailand Pass, reveals verbatim 4-row matrix, requires A
   let serverEntitlement: EntitlementSnapshot = {
     status: "free",
     expiresAt: null,
+    passEndedAt: null,
     checkedAt: DAY_0.toISOString(),
     subscriptionActive: false,
     offlineAllowanceDays: 7,
@@ -97,6 +98,7 @@ test("preselects 90-Day Thailand Pass, reveals verbatim 4-row matrix, requires A
         serverEntitlement = {
           status: "thailand_pass",
           expiresAt: new Date(DAY_0.getTime() + 90 * MS_PER_DAY).toISOString(),
+          passEndedAt: null,
           checkedAt: clock.now().toISOString(),
           subscriptionActive: false,
           offlineAllowanceDays: 7,
@@ -241,6 +243,7 @@ test("shows Activating your pass while polling and falls back to email message a
       return {
         status: "free",
         expiresAt: null,
+        passEndedAt: null,
         checkedAt: clock.now().toISOString(),
         subscriptionActive: false,
         offlineAllowanceDays: 7,
@@ -288,6 +291,7 @@ test("blocks Subscription purchase when Thailand Pass is active and offers Exten
     {
       status: "thailand_pass",
       expiresAt: new Date(DAY_0.getTime() + 12 * MS_PER_DAY),
+      passEndedAt: null,
       checkedAt: DAY_0,
     },
     DAY_0,
@@ -307,6 +311,7 @@ test("blocks Subscription purchase when Thailand Pass is active and offers Exten
       return {
         status: "thailand_pass",
         expiresAt: new Date(DAY_0.getTime() + 12 * MS_PER_DAY).toISOString(),
+        passEndedAt: null,
         checkedAt: DAY_0.toISOString(),
         subscriptionActive: false,
         offlineAllowanceDays: 7,
@@ -346,6 +351,7 @@ test("blocks Thailand Pass purchase when Subscription is active", async () => {
     {
       status: "subscription",
       expiresAt: new Date(DAY_0.getTime() + 30 * MS_PER_DAY),
+      passEndedAt: null,
       checkedAt: DAY_0,
     },
     DAY_0,
@@ -365,6 +371,7 @@ test("blocks Thailand Pass purchase when Subscription is active", async () => {
       return {
         status: "subscription",
         expiresAt: new Date(DAY_0.getTime() + 30 * MS_PER_DAY).toISOString(),
+        passEndedAt: null,
         checkedAt: DAY_0.toISOString(),
         subscriptionActive: true,
         offlineAllowanceDays: 7,
@@ -403,6 +410,7 @@ test("does not treat an expired Thailand Pass in Offline Allowance as an active 
     {
       status: "thailand_pass",
       expiresAt: new Date(DAY_0.getTime() + 90 * MS_PER_DAY),
+      passEndedAt: null,
       checkedAt: DAY_0,
     },
     DAY_0,
@@ -497,6 +505,7 @@ test("uses subscription-specific activating copy and static error copy on Paddle
         return {
           status: "subscription",
           expiresAt: new Date(DAY_0.getTime() + 30 * MS_PER_DAY).toISOString(),
+          passEndedAt: null,
           checkedAt: clock.now().toISOString(),
           subscriptionActive: true,
           offlineAllowanceDays: 7,
@@ -505,6 +514,7 @@ test("uses subscription-specific activating copy and static error copy on Paddle
       return {
         status: "free",
         expiresAt: null,
+        passEndedAt: null,
         checkedAt: clock.now().toISOString(),
         subscriptionActive: false,
         offlineAllowanceDays: 7,

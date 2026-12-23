@@ -39,6 +39,11 @@
       its own monotonic highWaterAt and reconciles to server truth on reconnect).
     - Opt-in 7-day no-card trial (TOM-75) and Early Access deferred-start pass
       are out of scope for Gate 3 (ADR-0012).
+    - Two rules hold on the TypeScript code only, in
+      packages/entitlements/tests/entitlements.verify.test.ts: the app sells an
+      extension only while all 90 days fit under the cap (the server grants any
+      paid pass, so PurchaseThailandPass stays unguarded), and passEndedAt keeps
+      the end of the last Thailand Pass without ever granting access.
 *)
 
 EXTENDS Integers

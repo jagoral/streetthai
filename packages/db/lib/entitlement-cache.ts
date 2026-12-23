@@ -3,7 +3,7 @@ import {
   offlineEntitlementCacheSchema,
   type OfflineEntitlementCache,
 } from "@streetthai/entitlements/client";
-import type { RxJsonSchema } from "rxdb";
+import type { MigrationStrategies, RxJsonSchema } from "rxdb";
 import { z } from "zod";
 
 /** Primary key of the single on-device Entitlement cache document. */
@@ -18,7 +18,7 @@ export const entitlementCacheSchema = offlineEntitlementCacheSchema.extend({
 export type EntitlementCacheDocument = z.infer<typeof entitlementCacheSchema>;
 
 export const entitlementCacheRxSchema: RxJsonSchema<EntitlementCacheDocument> = {
-  version: 0,
+  version: 1,
   primaryKey: "id",
   type: "object",
   properties: {
@@ -33,6 +33,9 @@ export const entitlementCacheRxSchema: RxJsonSchema<EntitlementCacheDocument> = 
     expiresAt: {
       type: ["string", "null"],
     },
+    passEndedAt: {
+      type: ["string", "null"],
+    },
     checkedAt: {
       type: "string",
     },
@@ -40,8 +43,13 @@ export const entitlementCacheRxSchema: RxJsonSchema<EntitlementCacheDocument> = 
       type: "string",
     },
   },
-  required: ["id", "status", "expiresAt", "checkedAt", "highWaterAt"],
+  required: ["id", "status", "expiresAt", "passEndedAt", "checkedAt", "highWaterAt"],
   additionalProperties: false,
+};
+
+/** Upgrades a document a phone saved before the cache kept the end of the last Thailand Pass. */
+export const entitlementCacheMigrations: MigrationStrategies<EntitlementCacheDocument> = {
+  1: (document) => ({ ...document, passEndedAt: null }),
 };
 
 /** Decodes an RxDB Entitlement cache document into domain `Date` fields. */
@@ -49,6 +57,7 @@ export function toOfflineEntitlementCache(doc: EntitlementCacheDocument): Offlin
   return {
     status: doc.status,
     expiresAt: doc.expiresAt === null ? null : new Date(doc.expiresAt),
+    passEndedAt: doc.passEndedAt === null ? null : new Date(doc.passEndedAt),
     checkedAt: new Date(doc.checkedAt),
     highWaterAt: new Date(doc.highWaterAt),
   };
@@ -62,6 +71,7 @@ export function toEntitlementCacheDocument(
     id: ENTITLEMENT_CACHE_ID,
     status: cache.status,
     expiresAt: cache.expiresAt === null ? null : cache.expiresAt.toISOString(),
+    passEndedAt: cache.passEndedAt === null ? null : cache.passEndedAt.toISOString(),
     checkedAt: cache.checkedAt.toISOString(),
     highWaterAt: cache.highWaterAt.toISOString(),
   };

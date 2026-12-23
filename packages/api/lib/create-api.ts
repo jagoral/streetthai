@@ -112,6 +112,7 @@ export function createApi({
         return {
           status: effective.status,
           expiresAt: effective.expiresAt?.toISOString() ?? null,
+          passEndedAt: effective.passEndedAt?.toISOString() ?? null,
           checkedAt: checkedAt.toISOString(),
           subscriptionActive: stored?.subscriptionActive ?? false,
           offlineAllowanceDays: OFFLINE_ALLOWANCE_DAYS,

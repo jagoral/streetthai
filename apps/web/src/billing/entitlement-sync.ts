@@ -140,6 +140,7 @@ export function toSnapshotInput(snapshot: EntitlementSnapshot): EntitlementSnaps
   return {
     status: snapshot.status,
     expiresAt: snapshot.expiresAt === null ? null : new Date(snapshot.expiresAt),
+    passEndedAt: snapshot.passEndedAt === null ? null : new Date(snapshot.passEndedAt),
     checkedAt: new Date(snapshot.checkedAt),
   };
 }

@@ -140,6 +140,7 @@ test("Paywall -> Art. 16(m) -> Sign-In -> checkout -> active Entitlement in Sett
         body: JSON.stringify({
           status: entitlementStatus,
           expiresAt: entitlementExpiresAt,
+          passEndedAt: null,
           checkedAt: new Date().toISOString(),
           subscriptionActive: false,
           offlineAllowanceDays: 7,
