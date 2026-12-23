@@ -10,6 +10,7 @@ export const knownSpellings: ReadonlyMap<string, string> = new Map([
   ["ไหม", "mái"],
   ["ไม่", "mâi"],
   ["เผ็ด", "pèt"],
+  ["เท่าไหร่", "tâo-rài"],
   ["เอา", "ao"],
   ["นะ", "ná"],
   ["จ่าย", "jàai"],

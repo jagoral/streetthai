@@ -49,6 +49,24 @@ test("a clip that cannot load rejects, and the next clip still plays", async () 
   expect(elements[0]?.ended).toBe(true);
 });
 
+test("a clip replaced by another resolves, and only the new clip reports its failure", async () => {
+  const { player } = recordingPlayer();
+  const outcomes: string[] = [];
+
+  await tap(async () => {
+    const first = player.play(clipUrl).then(
+      () => outcomes.push("first stopped"),
+      (error: unknown) => outcomes.push(`first failed: ${String(error)}`),
+    );
+    const second = player.play("/missing-clip.mp3").catch((error: unknown) => {
+      outcomes.push(error instanceof ClipPlaybackError ? `second failed: ${error.url}` : "other");
+    });
+    await Promise.all([first, second]);
+  });
+
+  expect(outcomes).toEqual(["first stopped", "second failed: /missing-clip.mp3"]);
+});
+
 test("a media error after the clip has started rejects", async () => {
   const { player, elements } = recordingPlayer();
 

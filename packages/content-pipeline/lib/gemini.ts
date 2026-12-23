@@ -4,7 +4,7 @@ import { z } from "zod";
 import { dishInstructions, phraseInstructions, priceInstructions } from "./data/instructions.ts";
 import type { WriteBatch, WriteRequest } from "./batch.ts";
 import { generatedSchemas, splitBatch, type ItemKind } from "./parse/generated.ts";
-import type { Generation } from "./pipeline.ts";
+import type { Generation } from "./adapters.ts";
 
 export interface GeminiOptions {
   readonly apiKey: string;

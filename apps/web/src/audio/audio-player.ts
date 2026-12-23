@@ -38,16 +38,19 @@ export function createHtmlAudioPlayer(
   createElement: () => HTMLAudioElement = () => new Audio(),
 ): AudioPlayer {
   let element: HTMLAudioElement | undefined;
+  let finishCurrent: (() => void) | undefined;
   return {
     async play(url, { playbackRate = 1 } = {}) {
       element ??= createElement();
       const audio = element;
       audio.pause();
+      finishCurrent?.();
       audio.defaultPlaybackRate = playbackRate;
       audio.src = url;
       const listening = new AbortController();
       const finished = new Promise<void>((resolve, reject) => {
         const { signal } = listening;
+        finishCurrent = resolve;
         audio.addEventListener("ended", () => resolve(), { signal });
         audio.addEventListener("pause", () => resolve(), { signal });
         audio.addEventListener("error", () => reject(new ClipPlaybackError(url)), { signal });

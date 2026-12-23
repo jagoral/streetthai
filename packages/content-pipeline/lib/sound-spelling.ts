@@ -1,7 +1,5 @@
 import type { Syllable } from "@streetthai/content";
 
-type Tone = Syllable["tone"];
-
 /**
  * Checks one syllable against the chapter 06 Sound Spelling inventory: its onset, vowel and final,
  * at most one tone mark on the first vowel letter, and a mark that agrees with `tone`.
@@ -25,6 +23,8 @@ export function soundSpellingProblems(spelling: string, tone: Tone): readonly st
   }
   return problems;
 }
+
+type Tone = Syllable["tone"];
 
 const toneByMark: ReadonlyMap<string, Tone> = new Map([
   ["", "mid"],

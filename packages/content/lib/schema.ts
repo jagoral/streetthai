@@ -34,14 +34,16 @@ export const clipSchema = z.strictObject({
   source: z.enum(clipSources),
 });
 
-export const dishSentenceSchema = z.strictObject({
+const learnerLineSchema = z.strictObject({
   thai: z.string().trim().min(1),
   particle: z.enum(particles),
   syllables: z.array(syllableSchema).min(1),
   clip: clipSchema.optional(),
 });
 
-export const phraseLineSchema = dishSentenceSchema;
+export const phraseLineSchema = learnerLineSchema;
+
+export const dishSentenceSchema = learnerLineSchema;
 
 export const vendorLineSchema = z.strictObject({
   thai: z.string().trim().min(1),

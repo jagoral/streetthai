@@ -15,17 +15,16 @@ export interface PlayButtonProps {
  * try. With `autoPlay` the clip starts as soon as the button shows.
  */
 export function PlayButton({ url, audio, label, autoPlay = false }: PlayButtonProps) {
-  const [playing, setPlaying] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [playback, setPlayback] = useState<Playback>("idle");
+  const playing = playback === "playing";
   const run = useRef(0);
 
   useEffect(() => {
-    if (autoPlay) startClip(audio, url, run, setPlaying, setFailed);
+    if (autoPlay) startClip(audio, url, run, setPlayback);
     return () => {
       run.current += 1;
       audio.stop();
-      setPlaying(false);
-      setFailed(false);
+      setPlayback("idle");
     };
   }, [audio, url, autoPlay]);
 
@@ -34,7 +33,7 @@ export function PlayButton({ url, audio, label, autoPlay = false }: PlayButtonPr
       audio.stop();
       return;
     }
-    startClip(audio, url, run, setPlaying, setFailed);
+    startClip(audio, url, run, setPlayback);
   }
 
   return (
@@ -54,7 +53,7 @@ export function PlayButton({ url, audio, label, autoPlay = false }: PlayButtonPr
           )}
         </svg>
       </button>
-      {failed && (
+      {playback === "failed" && (
         <p role="alert" className="text-center text-ui-sm text-destructive">
           This clip didn't play. Check your connection and try again.
         </p>
@@ -63,21 +62,22 @@ export function PlayButton({ url, audio, label, autoPlay = false }: PlayButtonPr
   );
 }
 
+type Playback = "idle" | "playing" | "failed";
+
 function startClip(
   audio: AudioPlayer,
   url: string,
   run: RefObject<number>,
-  setPlaying: (playing: boolean) => void,
-  setFailed: (failed: boolean) => void,
+  setPlayback: (playback: Playback) => void,
 ): void {
   run.current += 1;
   const thisRun = run.current;
-  const settle = (error?: unknown) => {
-    if (run.current !== thisRun) return;
-    setPlaying(false);
-    setFailed(error instanceof ClipPlaybackError);
+  const settle = (playback: Playback) => {
+    if (run.current === thisRun) setPlayback(playback);
   };
-  setPlaying(true);
-  setFailed(false);
-  audio.play(url).then(() => settle(), settle);
+  setPlayback("playing");
+  audio.play(url).then(
+    () => settle("idle"),
+    (error) => settle(error instanceof ClipPlaybackError ? "failed" : "idle"),
+  );
 }

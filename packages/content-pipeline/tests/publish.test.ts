@@ -1,6 +1,6 @@
 import { parseStudioPack, type StudioPack } from "@streetthai/content";
 import { expect, test } from "vitest";
-import { createR2Uploader, PublishError, publishPack } from "../index.ts";
+import { createR2Uploader, itemsToKeep, PublishError, publishPack } from "../index.ts";
 import { generatedPack } from "./builders.ts";
 
 const baseUrl = "https://audio.streetthai.test";
@@ -47,6 +47,29 @@ test("gives a re-rendered clip a new address and leaves the others where they ar
   );
   expect(after[0]).not.toBe(before[0]);
   expect(after.slice(1)).toEqual(before.slice(1));
+});
+
+test("leaves clips that are already public alone, so a pack can mix old and new items", async () => {
+  const published = await publishing().publish(parseStudioPack(generatedPack()));
+  const again = publishing();
+  expect(await again.publish(published)).toEqual(published);
+  expect(again.uploads.size).toBe(0);
+});
+
+test("a draft item replaces the committed one, and every other committed item is kept", () => {
+  const committed = parseStudioPack(generatedPack());
+  const [price] = committed.prices;
+  if (price === undefined) throw new TypeError("the fixture has no price");
+  const draft = { ...committed, phrases: [], dishes: [], prices: [{ ...price, amount: 41 }] };
+  const kept = itemsToKeep([draft, committed], []);
+  expect(kept?.prices).toEqual([{ ...price, amount: 41 }]);
+  expect(kept?.phrases).toEqual(committed.phrases);
+  expect(itemsToKeep([draft, committed], ["baht-40", "joke"])).toMatchObject({
+    prices: [],
+    dishes: [],
+    phrases: [{ id: "stop-here" }],
+  });
+  expect(itemsToKeep([], [])).toBeUndefined();
 });
 
 test("refuses a pack that did not pass its checks, before uploading anything", async () => {

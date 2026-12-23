@@ -1,13 +1,5 @@
 import { z } from "zod";
 
-const numeric = z.string().transform(Number).pipe(z.number());
-const loudnessSchema = z.object({ input_i: numeric, input_tp: numeric });
-
-export interface Loudness {
-  readonly lufs: number;
-  readonly truePeak: number;
-}
-
 /** Thrown when ffmpeg's `loudnorm` filter printed no usable measurement, for example on silence. */
 export class LoudnessReportError extends Error {
   constructor() {
@@ -16,11 +8,13 @@ export class LoudnessReportError extends Error {
   }
 }
 
-/** Reads the JSON block that `loudnorm=print_format=json` prints at the end of ffmpeg's log. */
-export function parseLoudness(log: string): Loudness {
+/** Reads the integrated loudness, in LUFS, from the JSON block that `loudnorm=print_format=json` prints at the end of ffmpeg's log. */
+export function parseLoudness(log: string): number {
   const block = /\{[^{}]*\}/u.exec(log.slice(Math.max(0, log.lastIndexOf("{"))))?.[0];
   if (block === undefined) throw new LoudnessReportError();
   const result = loudnessSchema.safeParse(JSON.parse(block));
   if (!result.success) throw new LoudnessReportError();
-  return { lufs: result.data.input_i, truePeak: result.data.input_tp };
+  return result.data.input_i;
 }
+
+const loudnessSchema = z.object({ input_i: z.string().transform(Number).pipe(z.number()) });

@@ -1,4 +1,4 @@
-/** Thrown when a pipeline command misses a key or finds no draft to work on. */
+/** Thrown when a pipeline command misses a key or a working ffmpeg. */
 export class PipelineSetupError extends Error {
   constructor(message: string) {
     super(message);

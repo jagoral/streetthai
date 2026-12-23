@@ -34,6 +34,7 @@ export async function publishPack(
 
   async function address<Line extends VoicedLine>(where: string, line: Line): Promise<Line> {
     if (line.clip === undefined) throw new PublishError(`${where} has no clip.`);
+    if (line.clip.url.startsWith(`${publicBaseUrl}/`)) return line;
     const mp3 = await adapters.readClip(line.clip.url);
     const hash = createHash("sha256").update(mp3).digest("hex").slice(0, 12);
     const key = `preview/${pack.id}/${where}-${hash}.mp3`;

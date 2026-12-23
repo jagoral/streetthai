@@ -73,6 +73,21 @@ describe("checkPhrase", () => {
     });
   });
 
+  test.each([
+    ["ไหม=mái:h", "จอดตลาดไหมคะ"],
+    ["เหรอ=rə̌ə:r", "จอดตลาดเหรอคะ"],
+  ])("ends a reply asked with %s high even when the model calls it a statement", (word, thai) => {
+    const reply = { ...vendorReply, line: politeLine.replace("*", `${word} *`) };
+    const check = checkPhrase(statementBrief, generated({ replies: [reply, questionReply] }));
+    const female = check.ok ? check.item.replyVariants[0]?.lines.female : undefined;
+    expect(female).toMatchObject({ thai, particle: "ká" });
+  });
+
+  test("allows words that only look like a glued ending or a known word", () => {
+    const line = withWord("ชนะ=chá:h-ná:h ผ้าไหม=pâa:f-mǎi:r ไหม้=mâi:f");
+    expect(checkPhrase(statementBrief, generated({ line }))).toMatchObject({ ok: true });
+  });
+
   test("allows a thank-you, which only contains the banned bare pronoun", () => {
     const line = withWord("ขอบคุณ=kɔ̀ɔp:l-kun:m");
     expect(checkPhrase(statementBrief, generated({ line })).ok).toBe(true);
@@ -101,6 +116,23 @@ describe("checkPhrase", () => {
     [
       "a word spelled differently from the golden corpus",
       generated({ line: withWord("ห้อง=hɔ̂ɔng:f") }),
+    ],
+    ["เท่าไหร่ with a falling end", generated({ line: withWord("เท่าไหร่=tâo:f-râi:f") })],
+    [
+      "a known word spelled wrong at the end of a longer one",
+      generated({ line: withWord("เผ็ดน้อย=pèt:l-nɔ̀i:l") }),
+    ],
+    [
+      "a known word spelled wrong at the start of a longer one",
+      generated({ line: withWord("ห้องน้ำ=hɔ̂ɔng:f-náam:h") }),
+    ],
+    ["a particle glued to a word", generated({ line: withWord("ไหมครับ=mái:h-kráp:h") })],
+    ["a softener glued to a word", generated({ line: withWord("รอนะ=rɔɔ:m-ná:h") })],
+    ["a male pronoun both voices would say", generated({ line: withWord("ผม=pǒm:r") })],
+    ["a male pronoun in the female line", generated({ female: withWord("ผม=pǒm:r") })],
+    [
+      "a gendered pronoun in a reply",
+      generated({ replies: [{ ...vendorReply, line: "ฉัน=chán:h *" }, questionReply] }),
     ],
     ["a written-out particle", generated({ line: withWord("ครับ=kráp:h") })],
     ["a polite mark inside the line", generated({ line: `* ${politeLine}` })],
@@ -163,6 +195,20 @@ describe("numberReadings", () => {
   ] as const)("reads %i (%s) as chapter 07 does", (amount, reading, expected) => {
     expect(numberReadings(amount, reading)).toEqual(expected);
   });
+});
+
+test("no two prices up to 9,999 baht share a full reading", () => {
+  const seen = new Map<string, number>();
+  const clashes: string[] = [];
+  for (let amount = 1; amount <= 9999; amount += 1) {
+    for (const reading of numberReadings(amount, "full")) {
+      const other = seen.get(reading);
+      if (other !== undefined) clashes.push(`${other} and ${amount}`);
+      seen.set(reading, amount);
+    }
+  }
+  expect(clashes).toEqual([]);
+  expect(seen.size).toBe(9999 + 90);
 });
 
 describe("checkDish", () => {

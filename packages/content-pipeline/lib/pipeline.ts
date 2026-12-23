@@ -1,52 +1,12 @@
-import type { Dish, PhraseCard, PriceItem, StudioPack, Voice } from "@streetthai/content";
-import type { PackBriefs, PhraseBrief } from "./briefs.ts";
+import type { Dish, PhraseCard, PriceItem, StudioPack } from "@streetthai/content";
+import type { ClipAttempt, Generation, PipelineAdapters } from "./adapters.ts";
+import type { PackBriefs } from "./briefs.ts";
 import { checkDish, checkPhrase, checkPrice, priceId, type Check } from "./check-item.ts";
+import type { EarlierReport } from "./parse/item-report.ts";
 import type { ItemKind } from "./parse/generated.ts";
-import { dishPrompt, phrasePrompt, pricePrompt, repliesPrompt } from "./prompts.ts";
+import { dishPrompt, phrasePrompt, pricePrompt } from "./prompts.ts";
+import { settleAll } from "./settle.ts";
 import { voiceLines, type Voicing } from "./voicing.ts";
-
-export interface Generation {
-  readonly text: string;
-  readonly inputTokens: number;
-  readonly outputTokens: number;
-}
-
-/** Writes one item. `problems` holds what failed in the previous attempt, if any. */
-export type WriteItem = (
-  kind: ItemKind,
-  prompt: string,
-  problems: readonly string[],
-) => Promise<Generation>;
-
-export interface Speech {
-  readonly mp3: Uint8Array;
-  readonly credits: number | null;
-}
-
-/** Speaks one whole sentence. A new `seed` asks for a new take. */
-export type Speak = (thai: string, voice: Voice, seed: number) => Promise<Speech>;
-
-export interface MasteredClip {
-  readonly mp3: Uint8Array;
-  readonly lufs: number;
-  readonly durationMs: number;
-}
-
-/** Trims silence, sets loudness and tags a clip as AI voice. */
-export type Master = (mp3: Uint8Array) => Promise<MasteredClip>;
-
-export type Transcribe = (mp3: Uint8Array) => Promise<string>;
-
-/** Saves one draft file; paths are relative to the pack's draft folder. */
-export type SaveDraft = (path: string, content: string | Uint8Array) => Promise<void>;
-
-export interface PipelineAdapters {
-  readonly write: WriteItem;
-  readonly speak: Speak;
-  readonly master: Master;
-  readonly transcribe: Transcribe;
-  readonly save: SaveDraft;
-}
 
 export interface PipelineRequest {
   readonly packId: string;
@@ -54,19 +14,11 @@ export interface PipelineRequest {
   readonly maxAttempts: number;
   /** An earlier draft whose items are kept as they are, so only missing items are made. */
   readonly keep?: StudioPack | undefined;
+  /** Reports of items that did not finish; their checked text and good clips are used again. */
+  readonly earlierReports?: readonly EarlierReport[];
 }
 
 export interface TextAttempt extends Generation {
-  readonly problems: readonly string[];
-}
-
-export interface ClipAttempt {
-  readonly seed: number;
-  readonly thai: string;
-  readonly transcript: string;
-  readonly lufs: number;
-  readonly durationMs: number;
-  readonly credits: number | null;
   readonly problems: readonly string[];
 }
 
@@ -96,20 +48,20 @@ export async function runPipeline(
   adapters: PipelineAdapters,
 ): Promise<PipelineResult> {
   const { briefs, keep } = request;
-  const maker = createMaker(adapters, request.maxAttempts);
+  const maker = createMaker(adapters, request.maxAttempts, request.earlierReports ?? []);
   const [phrases, prices, dishes] = await Promise.all([
     Promise.all(
-      briefs.phrases.map((brief) => {
-        const kept = keep?.phrases.find((card) => card.id === brief.id);
-        if (kept !== undefined && kept.replyVariants.length > 0) return kept;
-        return maker.make(
-          brief.id,
-          "phrase",
-          kept === undefined ? phrasePrompt(brief) : repliesPrompt(brief, kept.lines.male.thai),
-          (text) => checkCard(brief, text, kept),
-          voicePhrase,
-        );
-      }),
+      briefs.phrases.map(
+        (brief) =>
+          keep?.phrases.find((card) => card.id === brief.id) ??
+          maker.make(
+            brief.id,
+            "phrase",
+            phrasePrompt(brief),
+            (text) => checkPhrase(brief, text),
+            voicePhrase,
+          ),
+      ),
     ),
     Promise.all(
       briefs.prices.map(
@@ -150,13 +102,11 @@ export async function runPipeline(
   return { pack, reports: maker.reports };
 }
 
-function checkCard(brief: PhraseBrief, text: string, kept?: PhraseCard): Check<PhraseCard> {
-  const check = checkPhrase(brief, text);
-  if (!check.ok || kept === undefined) return check;
-  return { ok: true, item: { ...kept, replyVariants: check.item.replyVariants } };
-}
-
-function createMaker(adapters: PipelineAdapters, maxAttempts: number) {
+function createMaker(
+  adapters: PipelineAdapters,
+  maxAttempts: number,
+  earlierReports: readonly EarlierReport[],
+) {
   const reports: ItemReport[] = [];
 
   async function make<Item>(
@@ -170,18 +120,30 @@ function createMaker(adapters: PipelineAdapters, maxAttempts: number) {
     const takes: Record<string, readonly ClipAttempt[]> = {};
     let made: Item | undefined;
     let failure: string | null = null;
+    const earlier = earlierReports.find((report) => report.id === id);
     try {
-      const item = await writeChecked(id, kind, prompt, check, texts);
-      made = await voice(item, { adapters, maxAttempts, takes });
+      const item =
+        checkedBefore(earlier, check, texts) ??
+        (await writeChecked(id, kind, prompt, check, texts));
+      made = await voice(item, {
+        adapters,
+        maxAttempts,
+        takes,
+        earlierTakes: earlier?.takes ?? {},
+      });
     } catch (error) {
       failure = error instanceof Error ? error.message : String(error);
     }
     const report = { id, kind, failure, texts, takes };
     reports.push(report);
+    await Promise.all(
+      texts.map(({ text }, index) => adapters.save(`raw/${id}-${index + 1}.json`, text)),
+    );
     await adapters.save(`reports/${id}.json`, `${JSON.stringify(report, null, 2)}\n`);
     return made;
   }
 
+  /** Saves nothing between attempts: items that fail together must ask again together, as a batch. */
   async function writeChecked<Item>(
     id: string,
     kind: ItemKind,
@@ -192,7 +154,6 @@ function createMaker(adapters: PipelineAdapters, maxAttempts: number) {
     let problems: readonly string[] = [];
     while (texts.length < maxAttempts) {
       const generation = await adapters.write(kind, prompt, problems);
-      await adapters.save(`raw/${id}-${texts.length + 1}.json`, generation.text);
       const result = check(generation.text);
       problems = result.ok ? [] : result.problems;
       texts.push({ ...generation, problems });
@@ -204,6 +165,20 @@ function createMaker(adapters: PipelineAdapters, maxAttempts: number) {
   return { make, reports };
 }
 
+/** The item an earlier run already wrote and checked, if its text still passes today's checks. */
+function checkedBefore<Item>(
+  earlier: EarlierReport | undefined,
+  check: (text: string) => Check<Item>,
+  texts: TextAttempt[],
+): Item | undefined {
+  const last = earlier?.texts.at(-1);
+  if (last === undefined || last.problems.length > 0) return undefined;
+  const result = check(last.text);
+  if (!result.ok) return undefined;
+  texts.push({ text: last.text, inputTokens: 0, outputTokens: 0, problems: [] });
+  return result.item;
+}
+
 /** Thrown when no generation of an item passed the checks after the allowed attempts. */
 class TextRejectedError extends Error {
   constructor(id: string) {
@@ -213,16 +188,15 @@ class TextRejectedError extends Error {
 }
 
 async function voicePhrase(card: PhraseCard, voicing: Voicing): Promise<PhraseCard> {
-  const [lines, replyVariants] = await Promise.all([
-    voiceLines(card.id, card.lines, voicing),
-    Promise.all(
-      card.replyVariants.map(async (reply, index) => ({
-        ...reply,
-        lines: await voiceLines(`${card.id}-reply-${index + 1}`, reply.lines, voicing),
-      })),
-    ),
-  ]);
-  return { ...card, lines, replyVariants };
+  const replies = settleAll(
+    card.replyVariants.map(async (reply, index) => ({
+      ...reply,
+      lines: await voiceLines(`${card.id}-reply-${index + 1}`, reply.lines, voicing),
+    })),
+  );
+  const [lines] = await Promise.allSettled([voiceLines(card.id, card.lines, voicing), replies]);
+  if (lines.status === "rejected") throw lines.reason;
+  return { ...card, lines: lines.value, replyVariants: await replies };
 }
 
 async function voicePrice(item: PriceItem, voicing: Voicing): Promise<PriceItem> {

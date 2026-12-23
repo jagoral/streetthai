@@ -8,11 +8,6 @@ export function phrasePrompt(brief: PhraseBrief): string {
   ].join("\n");
 }
 
-/** Asks for the usual card, so its replies fit a learner line the owner already approved. */
-export function repliesPrompt(brief: PhraseBrief, learnerThai: string): string {
-  return `${phrasePrompt(brief)}\nThe male learner line is already written: ${learnerThai}. Keep it as it is.`;
-}
-
 export function pricePrompt(brief: PriceBrief): string {
   return `Situation: ${brief.situation}\nAmount: ${brief.amount} baht\nReading: ${brief.reading}`;
 }

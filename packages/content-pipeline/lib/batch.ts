@@ -1,5 +1,5 @@
 import type { ItemKind } from "./parse/generated.ts";
-import type { Generation, WriteItem } from "./pipeline.ts";
+import type { Generation, WriteItem } from "./adapters.ts";
 
 export interface WriteRequest {
   readonly prompt: string;
@@ -53,7 +53,7 @@ export function batched(size: number, write: WriteBatch): WriteItem {
 interface Waiting {
   readonly request: WriteRequest;
   readonly resolve: (generation: Generation) => void;
-  readonly reject: (error: unknown) => void;
+  readonly reject: Parameters<ConstructorParameters<typeof Promise>[0]>[1];
 }
 
 const skipped: Generation = { text: "", inputTokens: 0, outputTokens: 0 };

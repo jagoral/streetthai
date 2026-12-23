@@ -1,12 +1,15 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parseStudioPack } from "@streetthai/content";
-import { createR2Uploader, limited, publishPack, requiredEnv } from "./index.ts";
-
-const packId = "thin-slice";
-const repoRoot = join(import.meta.dirname, "../..");
-const draftDir = join(repoRoot, ".content-drafts", packId);
-const target = join(repoRoot, "src/content/packs", `${packId}.json`);
+import {
+  committedPack,
+  createR2Uploader,
+  draftDir,
+  limited,
+  packId,
+  publishPack,
+  requiredEnv,
+} from "./index.ts";
 
 const draft = parseStudioPack(JSON.parse(await readFile(join(draftDir, "pack.json"), "utf8")));
 const pack = await publishPack(draft, requiredEnv("AUDIO_PUBLIC_BASE_URL"), {
@@ -22,5 +25,5 @@ const pack = await publishPack(draft, requiredEnv("AUDIO_PUBLIC_BASE_URL"), {
     }),
   ),
 });
-await writeFile(target, `${JSON.stringify(pack, null, 2)}\n`);
-console.log(`Published ${packId} to ${target}. Run bun fmt before committing.`);
+await writeFile(committedPack, `${JSON.stringify(pack, null, 2)}\n`);
+console.log(`Published ${packId} to ${committedPack}. Run bun fmt before committing.`);

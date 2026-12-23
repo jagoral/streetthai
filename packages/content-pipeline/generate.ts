@@ -1,33 +1,47 @@
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import { parseStudioPack, type StudioPack } from "@streetthai/content";
 import {
   batched,
+  committedPack,
   createElevenLabsSpeaker,
   createElevenLabsTranscriber,
   createGeminiWriter,
   createMaster,
+  draftDir,
+  itemsToKeep,
   limited,
+  packId,
+  parseItemReport,
   PipelineSetupError,
   requiredEnv,
   runPipeline,
   thinSliceBriefs,
+  type EarlierReport,
   type RunFfmpeg,
 } from "./index.ts";
 
 const { values: options } = parseArgs({
   options: { rewrite: { type: "string", multiple: true, default: [] } },
 });
-const packId = "thin-slice";
-const draftDir = join(import.meta.dirname, "../../.content-drafts", packId);
 const gemini = { apiKey: requiredEnv("GEMINI_API_KEY"), fetch };
 const elevenLabs = { apiKey: requiredEnv("ELEVENLABS_API_KEY"), fetch };
 
+const keep = itemsToKeep(
+  (await Promise.all([join(draftDir, "pack.json"), committedPack].map(readPack))).flat(),
+  options.rewrite,
+);
 const { pack, reports } = await runPipeline(
-  { packId, briefs: thinSliceBriefs, maxAttempts: 3, keep: await earlierDraft() },
+  {
+    packId,
+    briefs: thinSliceBriefs,
+    maxAttempts: 3,
+    keep,
+    earlierReports: await unfinishedReports(),
+  },
   {
     write: batched(8, createGeminiWriter(gemini)),
     speak: limited(3, createElevenLabsSpeaker(elevenLabs)),
@@ -48,20 +62,19 @@ console.log(
 );
 if (!pack.automatedChecksPassed) process.exitCode = 1;
 
-function stays(id: string): boolean {
-  return !options.rewrite.includes(id);
+async function readPack(file: string): Promise<StudioPack[]> {
+  return existsSync(file) ? [parseStudioPack(JSON.parse(await readFile(file, "utf8")))] : [];
 }
 
-async function earlierDraft(): Promise<StudioPack | undefined> {
-  const file = join(draftDir, "pack.json");
-  if (!existsSync(file)) return undefined;
-  const draft = parseStudioPack(JSON.parse(await readFile(file, "utf8")));
-  return {
-    ...draft,
-    phrases: draft.phrases.filter(({ id }) => stays(id)),
-    prices: draft.prices.filter(({ id }) => stays(id)),
-    dishes: draft.dishes.filter(({ slug }) => stays(slug)),
-  };
+async function unfinishedReports(): Promise<EarlierReport[]> {
+  const folder = join(draftDir, "reports");
+  if (!existsSync(folder)) return [];
+  const saved = await Promise.all(
+    (await readdir(folder)).map(async (file) =>
+      parseItemReport(await readFile(join(folder, file), "utf8")),
+    ),
+  );
+  return saved.filter(({ id, failure }) => failure !== null && !options.rewrite.includes(id));
 }
 
 function runFfmpeg(): RunFfmpeg {

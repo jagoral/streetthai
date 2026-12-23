@@ -8,8 +8,10 @@ export interface GeneratedWord {
 }
 
 /**
- * One spoken line without its polite particle, which each voice adds. The Thai is the words
- * themselves, so script and Sound Spelling cannot drift.
+ * One spoken line without its polite particle, which each voice adds. The model writes each word as
+ * `thai=sound:tone-sound:tone` with the tone's first letter, `_` where the Thai has a space, and a
+ * closing `*` for the particle. The Thai is the words themselves, so it cannot drift from the
+ * Sound Spelling.
  */
 export interface GeneratedLine {
   readonly thai: string;
@@ -18,11 +20,6 @@ export interface GeneratedLine {
   readonly polite: boolean;
 }
 
-/**
- * A line as the model writes it: each word as `thai=sound:tone-sound:tone`, with the tone's first
- * letter, words separated by spaces, `_` where the Thai itself has a space, and a closing `*` for
- * the polite particle.
- */
 const lineSchema = z.string().transform((text, ctx): GeneratedLine => {
   const words: GeneratedWord[] = [];
   let thai = "";
@@ -70,20 +67,6 @@ export const generatedSchemas = {
 
 export type ItemKind = keyof typeof generatedSchemas;
 
-function parseWord(token: string): GeneratedWord | undefined {
-  const [thai, spoken, ...rest] = token.split("=");
-  if (thai === undefined || thai === "" || spoken === undefined || rest.length > 0)
-    return undefined;
-  const syllables: GeneratedWord["syllables"][number][] = [];
-  for (const part of spoken.split("-")) {
-    const [soundSpelling, letter, ...extra] = part.split(":");
-    const tone = tones.find((candidate) => candidate[0] === letter);
-    if (soundSpelling === undefined || tone === undefined || extra.length > 0) return undefined;
-    syllables.push({ soundSpelling, tone });
-  }
-  return { thai, syllables };
-}
-
 export type ParseResult<Value> =
   | { readonly ok: true; readonly value: Value }
   | { readonly ok: false; readonly problems: readonly string[] };
@@ -110,4 +93,18 @@ export function parseGenerated<Value>(schema: z.ZodType<Value>, text: string): P
     ok: false,
     problems: result.error.issues.map((issue) => `${issue.path.join(".")}: ${issue.message}`),
   };
+}
+
+function parseWord(token: string): GeneratedWord | undefined {
+  const [thai, spoken, ...rest] = token.split("=");
+  if (thai === undefined || thai === "" || spoken === undefined || rest.length > 0)
+    return undefined;
+  const syllables: GeneratedWord["syllables"][number][] = [];
+  for (const part of spoken.split("-")) {
+    const [soundSpelling, letter, ...extra] = part.split(":");
+    const tone = tones.find((candidate) => candidate[0] === letter);
+    if (soundSpelling === undefined || tone === undefined || extra.length > 0) return undefined;
+    syllables.push({ soundSpelling, tone });
+  }
+  return { thai, syllables };
 }

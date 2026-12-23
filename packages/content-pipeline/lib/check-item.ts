@@ -9,7 +9,14 @@ import {
 } from "@streetthai/content";
 import type { z } from "zod";
 import type { DishBrief, PhraseBrief, PriceBrief } from "./briefs.ts";
-import { lineProblems, spacingProblems, spokenBy, type SpokenLine } from "./check-line.ts";
+import {
+  femaleLineProblems,
+  lineProblems,
+  sharedLineProblems,
+  spacingProblems,
+  spokenBy,
+  type SpokenLine,
+} from "./check-line.ts";
 import { generatedSchemas, parseGenerated, type GeneratedLine } from "./parse/generated.ts";
 import { isNumeral, numberReadings } from "./thai-number.ts";
 
@@ -24,8 +31,13 @@ export function checkPhrase(brief: PhraseBrief, text: string): Check<PhraseCard>
   const { meaning, tip, line, female = line, replies } = parsed.value;
   const problems = [
     ...lineProblems("line", line),
-    ...(female === line ? [] : lineProblems("female", female)),
-    ...replies.flatMap((reply, index) => lineProblems(`replies.${index}`, reply.line, "optional")),
+    ...(female === line
+      ? sharedLineProblems("line", line)
+      : [...lineProblems("female", female), ...femaleLineProblems("female", female)]),
+    ...replies.flatMap((reply, index) => [
+      ...lineProblems(`replies.${index}`, reply.line, "optional"),
+      ...sharedLineProblems(`replies.${index}`, reply.line),
+    ]),
     ...(thaiScript.test(tip) ? ["tip: Thai script is not allowed here."] : []),
   ];
   return judge(problems, phraseCardSchema, {

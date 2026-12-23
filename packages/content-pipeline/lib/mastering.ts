@@ -1,5 +1,5 @@
-import { parseLoudness, type Loudness } from "./parse/loudness.ts";
-import type { Master, MasteredClip } from "./pipeline.ts";
+import { parseLoudness } from "./parse/loudness.ts";
+import type { Master, MasteredClip } from "./adapters.ts";
 import { targetLufs } from "./voicing.ts";
 
 export interface FfmpegOutput {
@@ -18,7 +18,7 @@ export const aiVoiceTags = {
 } as const;
 
 export function createMaster(run: RunFfmpeg): Master {
-  async function measure(args: readonly string[], input: Uint8Array): Promise<Loudness> {
+  async function measure(args: readonly string[], input: Uint8Array): Promise<number> {
     const { stderr } = await run(
       [...args, "-i", "pipe:0", "-af", "loudnorm=print_format=json", "-f", "null", "-"],
       input,
@@ -39,15 +39,14 @@ export function createMaster(run: RunFfmpeg): Master {
       ],
       input,
     );
-    const { lufs } = await measure([], mp3);
-    return { mp3, lufs };
+    return { mp3, lufs: await measure([], mp3) };
   }
 
   return async (source) => {
     const trimmed = await run(["-i", "pipe:0", "-af", trimSilence, ...pcm, "pipe:1"], source);
     const before = await measure(pcm, trimmed.stdout);
     const durationMs = Math.round((trimmed.stdout.byteLength / bytesPerSecond) * 1000);
-    let gain = targetLufs - before.lufs;
+    let gain = targetLufs - before;
     let clip = await encode(trimmed.stdout, gain);
     for (let pass = 1; pass < maxPasses && Math.abs(clip.lufs - targetLufs) > 0.1; pass += 1) {
       gain += targetLufs - clip.lufs;

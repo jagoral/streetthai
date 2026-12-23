@@ -1,11 +1,15 @@
-import type { Particle, Syllable, Voice } from "@streetthai/content";
+import { particleScript, type Particle, type Syllable, type Voice } from "@streetthai/content";
 import type { PhraseBrief } from "./briefs.ts";
 import { knownSpellings } from "./data/known-spellings.ts";
 import {
   allergyWord,
   bannedWords,
-  particleWords,
+  femalePronoun,
+  malePronoun,
+  questionWords,
   wordsBeforeHighParticle,
+  wordsThatStandAlone,
+  wordsWithSuchAnEnding,
 } from "./data/thai-rules.ts";
 import type { GeneratedLine, GeneratedWord } from "./parse/generated.ts";
 import { soundSpellingProblems } from "./sound-spelling.ts";
@@ -32,6 +36,20 @@ export function spacingProblems(where: string, line: GeneratedLine): readonly st
   return line.thai.includes(" ") ? [`${where}: write the line without _.`] : [];
 }
 
+/** A line both voices share must fit both, so it cannot hold a pronoun only one of them uses. */
+export function sharedLineProblems(where: string, line: GeneratedLine): readonly string[] {
+  return line.words
+    .filter(({ thai }) => thai === malePronoun || thai === femalePronoun)
+    .map(({ thai }) => `${where}: "${thai}" fits one voice only.`);
+}
+
+/** Problems in a line that only the female voice says. */
+export function femaleLineProblems(where: string, line: GeneratedLine): readonly string[] {
+  return line.words.some(({ thai }) => thai === malePronoun)
+    ? [`${where}: a woman does not say "${malePronoun}".`]
+    : [];
+}
+
 export interface SpokenLine {
   readonly thai: string;
   readonly particle?: Particle;
@@ -51,11 +69,12 @@ export function spokenBy(
     })),
   );
   if (!line.polite) return { thai: line.thai, syllables };
-  const softened = wordsBeforeHighParticle.includes(line.words.at(-1)?.thai ?? "");
-  const female = sentence === "question" || softened ? "ká" : "kâ";
+  const lastWord = line.words.at(-1)?.thai ?? "";
+  const high = [...questionWords, ...wordsBeforeHighParticle].includes(lastWord);
+  const female = sentence === "question" || high ? "ká" : "kâ";
   const particle = voice === "male" ? "kráp" : female;
   return {
-    thai: `${line.thai}${particleWords[particle]}`,
+    thai: `${line.thai}${particleScript[particle]}`,
     particle,
     syllables: [
       ...syllables,
@@ -74,13 +93,35 @@ function wordProblems(word: GeneratedWord): string[] {
   if (particleScripts.includes(word.thai)) {
     problems.push(`write * instead of "${word.thai}", at the end of the line only.`);
   }
-  const known = knownSpellings.get(word.thai);
-  const spelling = word.syllables.map((syllable) => syllable.soundSpelling).join("-");
-  if (known !== undefined && spelling !== known) {
-    problems.push(`"${word.thai}" is spelled ${known}, not ${spelling}.`);
+  const glued = wordsThatStandAlone.find(
+    (ending) => word.thai !== ending && word.thai.endsWith(ending),
+  );
+  if (glued !== undefined && !wordsWithSuchAnEnding.includes(word.thai)) {
+    problems.push(`write "${glued}" apart from the word before it.`);
   }
-  return problems;
+  return [...problems, ...knownSpellingProblems(word)];
 }
 
-const particleScripts: readonly string[] = Object.values(particleWords);
+/** Compares a word, and any known word it starts or ends with, with the spellings already fixed. */
+function knownSpellingProblems(word: GeneratedWord): string[] {
+  const spoken = word.syllables.map((syllable) => syllable.soundSpelling);
+  return [...knownSpellings].flatMap(([thai, spelling]) => {
+    const length = spelling.split("-").length;
+    const inside = spoken.length > length && !wordsWithSuchAnEnding.includes(word.thai);
+    const said = [
+      ...(word.thai === thai ? [spoken] : []),
+      ...(inside && startsWithWord(word.thai, thai) ? [spoken.slice(0, length)] : []),
+      ...(inside && word.thai.endsWith(thai) ? [spoken.slice(-length)] : []),
+    ].map((syllables) => syllables.join("-"));
+    return said
+      .filter((candidate) => candidate !== spelling)
+      .map((candidate) => `"${thai}" is spelled ${spelling}, not ${candidate}.`);
+  });
+}
+
+function startsWithWord(text: string, word: string): boolean {
+  return text.startsWith(word) && !/^\p{M}/u.test(text.slice(word.length));
+}
+
+const particleScripts: readonly string[] = Object.values(particleScript);
 const onlyThaiAndSpaces = /^[\p{Script=Thai} ]+$/u;

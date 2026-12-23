@@ -1,14 +1,12 @@
 import type { Voice } from "@streetthai/content";
 import { parseTranscript } from "./parse/elevenlabs-responses.ts";
-import type { Speak, Transcribe } from "./pipeline.ts";
+import type { Speak, Transcribe } from "./adapters.ts";
 
 /** Bua (female) and Kirin (male), native Thai voices the owner chose (ADR-0009). */
 export const voiceIds = {
   female: "wNftMm9mfNi0FgrxUWTC",
   male: "uI1epevl1X6hqrxEciKt",
 } as const satisfies Readonly<Record<Voice, string>>;
-
-const delivery = "[slowly]";
 
 export interface ElevenLabsOptions {
   readonly apiKey: string;
@@ -77,3 +75,5 @@ async function send(
   if (!response.ok) throw new ElevenLabsError(path, response.status, await response.text());
   return response;
 }
+
+const delivery = "[slowly]";
