@@ -1,4 +1,3 @@
-import type { Syllable } from "@streetthai/content";
 import {
   clusterLetters,
   finalLetters,
@@ -8,6 +7,7 @@ import {
   toneMark,
   vowelPatterns,
 } from "./data/thai-spelling.ts";
+import type { Syllable } from "./schema.ts";
 
 /** The characters of a Thai text that write one syllable, `to` not included. */
 export interface ThaiSpan {

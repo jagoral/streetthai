@@ -9,8 +9,6 @@ import {
   ClipTimingError,
   createClipTimer,
   createDraftAligner,
-  SyllableSplitError,
-  thaiSyllables,
   timeClips,
   type Align,
 } from "../index.ts";
@@ -20,28 +18,6 @@ const folders: string[] = [];
 
 afterEach(async () => {
   for (const folder of folders.splice(0)) await rm(folder, { recursive: true });
-});
-
-test.each([
-  ["leading vowels and clusters", "กะเพราไก่", "gà prao gài", "กะ|เพรา|ไก่"],
-  ["a final consonant closes its own syllable", "รับบัตรไหม", "ráp bàt mái", "รับ|บัตร|ไหม"],
-  ["vowels that are not written", "สแกนตลอด", "sà gɛɛn dtà lɔ̀ɔt", "ส|แกน|ต|ลอด"],
-  ["silent letters", "แบงก์กี่เปอร์เซ็นต์", "bɛ́ng gìi bpəə sen", "แบงก์|กี่|เปอร์|เซ็นต์"],
-  ["mai yamok, with a space or without", "ช้าๆ แรง ๆ", "cháa cháa rɛɛng rɛɛng", "ช้า|ๆ|แรง|ๆ"],
-  ["spaces belong to no syllable", "ได้เลย รอนะ", "dâai ləəi rɔɔ ná", "ได้|เลย|รอ|นะ"],
-  ["a letter that closes one syllable and opens the next", "มัสมั่น", "mát sà màn", "มัส|ส|มั่น"],
-  ["vowels of two letters around the consonant", "เหนื่อยเดี๋ยว", "nʉ̀ai dǐao", "เหนื่อย|เดี๋ยว"],
-])("finds the Thai of each syllable: %s", (_rule, thai, spelled, expected) => {
-  const spans = thaiSyllables(thai, syllablesOf(spelled));
-  expect(spans.map(({ from, to }) => thai.slice(from, to)).join("|")).toBe(expected);
-});
-
-test.each([
-  ["a syllable too few", "ไม่เผ็ด", "mâi"],
-  ["a syllable too many", "ไม่เผ็ด", "mâi pèt pèt"],
-  ["another sound", "ไม่เผ็ด", "mâi gèt"],
-])("refuses a line whose Sound Spelling has %s", (_problem, thai, spelled) => {
-  expect(() => thaiSyllables(thai, syllablesOf(spelled))).toThrow(SyllableSplitError);
 });
 
 test("times phrase lines, replies and dishes, leaves prices out and changes nothing else", async () => {

@@ -29,12 +29,6 @@ export { publishPack, PublishError, type PublishAdapters, type UploadClip } from
 export { createR2Uploader, type R2Options } from "./lib/r2.ts";
 export { PipelineSetupError, requiredEnv } from "./lib/required-env.ts";
 export { soundSpellingProblems } from "./lib/sound-spelling.ts";
-export {
-  SyllableSplitError,
-  thaiSyllables,
-  writeOutRepeats,
-  type ThaiSpan,
-} from "./lib/thai-syllables.ts";
 export { ClipDownloadError, clipReader } from "./lib/read-clip.ts";
 export { numberReadings } from "./lib/thai-number.ts";
 export { ClipTimingError, timeClips, type TimingAdapters } from "./lib/timing.ts";
