@@ -1,0 +1,103 @@
+import { z } from "zod";
+
+/**
+ * Signed-in Learner identity and bearer token persisted on the device.
+ */
+export interface LearnerSession {
+  readonly learnerId: string;
+  readonly email: string;
+  readonly token: string;
+}
+
+/**
+ * Minimal key-value storage backing `SessionStore`.
+ */
+export interface SessionStorage {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
+  removeItem(key: string): void;
+}
+
+/**
+ * Reactive session store compatible with `useSyncExternalStore`.
+ */
+export interface SessionStore {
+  read(): LearnerSession | null;
+  write(session: LearnerSession | null): void;
+  subscribe(listener: () => void): () => void;
+}
+
+/**
+ * Creates a session store backed by `storage` (defaults to an in-memory map).
+ */
+export function createSessionStore(storage?: SessionStorage): SessionStore {
+  const backing = storage ?? createMemoryStorage();
+  const listeners = new Set<() => void>();
+  let cached: LearnerSession | null = parseStoredSession(backing.getItem(SESSION_STORAGE_KEY));
+
+  return {
+    read() {
+      return cached;
+    },
+    write(session) {
+      cached = session;
+      if (session === null) {
+        backing.removeItem(SESSION_STORAGE_KEY);
+      } else {
+        backing.setItem(SESSION_STORAGE_KEY, JSON.stringify(session));
+      }
+      for (const listener of listeners) {
+        listener();
+      }
+    },
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+  };
+}
+
+/**
+ * Creates a browser session store backed by `localStorage` when running on the client.
+ */
+export function createBrowserSessionStore(): SessionStore {
+  if (typeof window === "undefined") {
+    return createSessionStore();
+  }
+  return createSessionStore(window.localStorage);
+}
+
+const SESSION_STORAGE_KEY = "streetthai.session.v1";
+
+const learnerSessionSchema = z.object({
+  learnerId: z.string().min(1),
+  email: z.string().min(1),
+  token: z.string().min(1),
+});
+
+function parseStoredSession(raw: string | null): LearnerSession | null {
+  if (raw === null) {
+    return null;
+  }
+  try {
+    const parsed = learnerSessionSchema.safeParse(JSON.parse(raw));
+    return parsed.success ? parsed.data : null;
+  } catch {
+    return null;
+  }
+}
+
+function createMemoryStorage(): SessionStorage {
+  const values = new Map<string, string>();
+  return {
+    getItem: (key) => values.get(key) ?? null,
+    setItem: (key, value) => {
+      values.set(key, value);
+    },
+    removeItem: (key) => {
+      values.delete(key);
+    },
+  };
+}

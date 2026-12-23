@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TabsRouteImport } from './routes/_tabs'
+import { Route as PlansRouteImport } from './routes/plans'
 import { Route as PricesRouteImport } from './routes/prices'
 import { Route as MarketingPrivacyRouteImport } from './routes/_marketing/privacy'
 import { Route as MarketingRefundRouteImport } from './routes/_marketing/refund'
@@ -24,6 +25,11 @@ import { Route as PhrasesIdRouteImport } from './routes/phrases.$id'
 
 const TabsRoute = TabsRouteImport.update({
   id: '/_tabs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlansRoute = PlansRouteImport.update({
+  id: '/plans',
+  path: '/plans',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricesRoute = PricesRouteImport.update({
@@ -84,6 +90,7 @@ const PhrasesIdRoute = PhrasesIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof TabsIndexRoute
+  '/plans': typeof PlansRoute
   '/prices': typeof PricesRoute
   '/privacy': typeof MarketingPrivacyRoute
   '/refund': typeof MarketingRefundRoute
@@ -96,6 +103,7 @@ export interface FileRoutesByFullPath {
   '/phrases/$id': typeof PhrasesIdRoute
 }
 export interface FileRoutesByTo {
+  '/plans': typeof PlansRoute
   '/prices': typeof PricesRoute
   '/privacy': typeof MarketingPrivacyRoute
   '/refund': typeof MarketingRefundRoute
@@ -111,6 +119,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_tabs': typeof TabsRouteWithChildren
+  '/plans': typeof PlansRoute
   '/prices': typeof PricesRoute
   '/_marketing/privacy': typeof MarketingPrivacyRoute
   '/_marketing/refund': typeof MarketingRefundRoute
@@ -127,6 +136,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/plans'
     | '/prices'
     | '/privacy'
     | '/refund'
@@ -139,6 +149,7 @@ export interface FileRouteTypes {
     | '/phrases/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/plans'
     | '/prices'
     | '/privacy'
     | '/refund'
@@ -153,6 +164,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/_tabs'
+    | '/plans'
     | '/prices'
     | '/_marketing/privacy'
     | '/_marketing/refund'
@@ -168,6 +180,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   TabsRoute: typeof TabsRouteWithChildren
+  PlansRoute: typeof PlansRoute
   PricesRoute: typeof PricesRoute
   MarketingPrivacyRoute: typeof MarketingPrivacyRoute
   MarketingRefundRoute: typeof MarketingRefundRoute
@@ -184,6 +197,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof TabsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plans': {
+      id: '/plans'
+      path: '/plans'
+      fullPath: '/plans'
+      preLoaderRoute: typeof PlansRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/prices': {
@@ -284,6 +304,7 @@ const TabsRouteWithChildren = TabsRoute._addFileChildren(TabsRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   TabsRoute: TabsRouteWithChildren,
+  PlansRoute: PlansRoute,
   PricesRoute: PricesRoute,
   MarketingPrivacyRoute: MarketingPrivacyRoute,
   MarketingRefundRoute: MarketingRefundRoute,

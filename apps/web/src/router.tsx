@@ -3,6 +3,10 @@ import { designTokensCss } from "@streetthai/ui";
 import { createRouter } from "@tanstack/react-router";
 import { createClientOnlyFn } from "@tanstack/react-start";
 import { createHtmlAudioPlayer } from "./audio/audio-player.ts";
+import { createHttpBillingApiClient } from "./billing/api-client.ts";
+import { createSystemClock } from "./billing/clock.ts";
+import { createBrowserPaddleAdapter } from "./billing/paddle-adapter.ts";
+import { createBrowserSessionStore } from "./billing/session-store.ts";
 import { BUILD_MODE } from "./build-mode.ts";
 import { AppErrorView } from "./components/app-error-view.tsx";
 import { createDbConnection } from "./db/use-street-thai-db.ts";
@@ -13,12 +17,19 @@ import type { RouterContext } from "./routes/__root.tsx";
  * Composition root: builds the router and injects every app-wide dependency through its context.
  */
 export function getRouter() {
+  const session = createBrowserSessionStore();
   const context: RouterContext = {
     designTokensCss,
     db: createDbConnection({ loadStorage: loadDexieStorage }),
     registerServiceWorker,
     content: createContentCatalog(BUILD_MODE),
     audio: createHtmlAudioPlayer(),
+    clock: createSystemClock(),
+    billingApi: createHttpBillingApiClient({
+      fetch: (input, init) => fetch(input, init),
+      session,
+    }),
+    paddle: createBrowserPaddleAdapter(),
   };
   return createRouter({
     routeTree,

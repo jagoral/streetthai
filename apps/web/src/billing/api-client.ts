@@ -1,0 +1,181 @@
+import {
+  checkoutConfigSchema,
+  entitlementSnapshotSchema,
+  type CheckoutConfig,
+  type EntitlementSnapshot,
+} from "@streetthai/entitlements/client";
+import { z } from "zod";
+import type { LearnerSession, SessionStore } from "./session-store.ts";
+
+/**
+ * Error raised when a `/api/v1` auth, checkout-config, or entitlement call fails.
+ */
+export class BillingApiError extends Error {
+  readonly code: string;
+  readonly status: number;
+
+  constructor(code: string, status: number, message: string) {
+    super(message);
+    this.name = "BillingApiError";
+    this.code = code;
+    this.status = status;
+  }
+}
+
+/**
+ * Client-side seam for email-code sign-in, runtime Paddle checkout config, and Entitlement reads.
+ */
+export interface BillingApiClient {
+  readonly session: SessionStore;
+  sendEmailOtp(email: string): Promise<void>;
+  verifyEmailOtp(email: string, otp: string): Promise<LearnerSession>;
+  signOut(): Promise<void>;
+  getCheckoutConfig(): Promise<CheckoutConfig>;
+  getLearnerEntitlement(): Promise<EntitlementSnapshot>;
+}
+
+/**
+ * Dependencies for the HTTP-backed `BillingApiClient`.
+ */
+export interface CreateHttpBillingApiClientOptions {
+  readonly fetch: (input: string, init?: RequestInit) => Promise<Response>;
+  readonly session: SessionStore;
+  readonly basePath?: string;
+}
+
+/**
+ * Creates the HTTP client talking to Better Auth `/api/v1/auth/*`, `/api/v1/checkout/config`,
+ * `/api/v1/learner/me`, and `/api/v1/learner/entitlement`.
+ */
+export function createHttpBillingApiClient({
+  fetch: fetchImpl,
+  session,
+  basePath = "/api/v1",
+}: CreateHttpBillingApiClientOptions): BillingApiClient {
+  return {
+    session,
+
+    async sendEmailOtp(email) {
+      const response = await requestJson(
+        fetchImpl,
+        `${basePath}/auth/email-otp/send-verification-otp`,
+        {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ email: email.trim(), type: "sign-in" }),
+        },
+      );
+      await assertOk(response, "Could not send a sign-in code. Try again.");
+    },
+
+    async verifyEmailOtp(email, otp) {
+      const response = await requestJson(fetchImpl, `${basePath}/auth/sign-in/email-otp`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email: email.trim(), otp: otp.trim() }),
+      });
+      await assertOk(response, "That code isn't right. Check the newest email.");
+      const token = response.headers.get("set-auth-token");
+      if (token === null || token.trim() === "") {
+        throw new BillingApiError(
+          "missing-token",
+          response.status,
+          "Sign-in did not return a session.",
+        );
+      }
+
+      const meResponse = await requestJson(fetchImpl, `${basePath}/learner/me`, {
+        method: "GET",
+        headers: { authorization: `Bearer ${token}` },
+      });
+      await assertOk(meResponse, "Could not load your account after sign-in.");
+      const me = learnerMeSchema.parse(await meResponse.json());
+      const verified: LearnerSession = {
+        learnerId: me.learnerId,
+        email: me.email,
+        token,
+      };
+      session.write(verified);
+      return verified;
+    },
+
+    async signOut() {
+      const current = session.read();
+      session.write(null);
+      if (current === null) {
+        return;
+      }
+      try {
+        await fetchImpl(`${basePath}/auth/sign-out`, {
+          method: "POST",
+          headers: {
+            authorization: `Bearer ${current.token}`,
+            "content-type": "application/json",
+          },
+          body: "{}",
+        });
+      } catch {
+        return;
+      }
+    },
+
+    async getCheckoutConfig() {
+      const response = await requestJson(fetchImpl, `${basePath}/checkout/config`, {
+        method: "GET",
+      });
+      await assertOk(response, "Could not load checkout configuration.");
+      return checkoutConfigSchema.parse(await response.json());
+    },
+
+    async getLearnerEntitlement() {
+      const current = session.read();
+      if (current === null) {
+        throw new BillingApiError("unauthorized", 401, "Sign in to continue.");
+      }
+      const response = await requestJson(fetchImpl, `${basePath}/learner/entitlement`, {
+        method: "GET",
+        headers: { authorization: `Bearer ${current.token}` },
+      });
+      if (response.status === 401) {
+        session.write(null);
+      }
+      await assertOk(response, "Could not refresh your plan status.");
+      return entitlementSnapshotSchema.parse(await response.json());
+    },
+  };
+}
+
+const apiErrorSchema = z.object({
+  error: z.object({
+    code: z.string(),
+    message: z.string(),
+  }),
+});
+
+const learnerMeSchema = z.object({
+  learnerId: z.string().min(1),
+  email: z.string().min(1),
+});
+
+async function requestJson(
+  fetchImpl: CreateHttpBillingApiClientOptions["fetch"],
+  input: string,
+  init: RequestInit,
+): Promise<Response> {
+  try {
+    return await fetchImpl(input, init);
+  } catch {
+    throw new BillingApiError("offline", 0, "You appear to be offline. Connect to continue.");
+  }
+}
+
+async function assertOk(response: Response, fallbackMessage: string): Promise<void> {
+  if (response.ok) {
+    return;
+  }
+  const parsed = apiErrorSchema.safeParse(await response.json().catch(() => null));
+  if (parsed.success) {
+    throw new BillingApiError(parsed.data.error.code, response.status, parsed.data.error.message);
+  }
+  throw new BillingApiError("http-error", response.status, fallbackMessage);
+}

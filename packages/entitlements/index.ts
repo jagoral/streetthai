@@ -49,6 +49,7 @@ export {
   type OfflineEntitlementEvaluation,
   type PaddleEnvironment,
   type PaddlePriceIds,
+  type PaidEntitlementStatus,
   type SerializedOfflineEntitlementCache,
 } from "./lib/state-machine.ts";
 export {

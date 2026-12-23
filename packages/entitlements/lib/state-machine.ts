@@ -12,6 +12,8 @@ export const entitlementStatuses = ["free", "thailand_pass", "subscription"] as 
 
 export type EntitlementStatus = (typeof entitlementStatuses)[number];
 
+export type PaidEntitlementStatus = Exclude<EntitlementStatus, "free">;
+
 export const entitlementStatusSchema = z.enum(entitlementStatuses);
 
 /**

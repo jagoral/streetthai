@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { SettingsView } from "../../features/settings/settings-view.tsx";
 
 export const Route = createFileRoute("/_tabs/settings")({
@@ -7,6 +7,15 @@ export const Route = createFileRoute("/_tabs/settings")({
 });
 
 function SettingsPage() {
-  const { db } = Route.useRouteContext();
-  return <SettingsView connection={db} />;
+  const { db, billingApi, clock } = Route.useRouteContext();
+  const navigate = useNavigate();
+
+  return (
+    <SettingsView
+      connection={db}
+      billingApi={billingApi}
+      clock={clock}
+      onNavigate={(to) => void navigate({ to })}
+    />
+  );
 }
