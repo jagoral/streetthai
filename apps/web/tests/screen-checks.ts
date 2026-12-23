@@ -40,8 +40,8 @@ export function expectNoOverlap(elements: readonly Element[]): void {
   }
 }
 
-/** WCAG AA for normal text, on the colours the browser paints. */
-export function expectReadable(container: Element): void {
+/** WCAG AA on the colours the browser paints: 4.5, or 3 for what `largeText` selects. */
+export function expectReadable(container: Element, largeText = ":not(*)"): void {
   const texts = [...container.querySelectorAll("*")].filter((element) =>
     [...element.childNodes].some((node) => node instanceof Text && node.data.trim() !== ""),
   );
@@ -51,7 +51,9 @@ export function expectReadable(container: Element): void {
     const back = luminance(paint(surface));
     const front = luminance(paint([...surface, getComputedStyle(text).color]));
     const contrast = (Math.max(back, front) + 0.05) / (Math.min(back, front) + 0.05);
-    expect(contrast, `${text.textContent}`).toBeGreaterThanOrEqual(4.5);
+    expect(contrast, `${text.textContent}`).toBeGreaterThanOrEqual(
+      text.matches(largeText) ? 3 : 4.5,
+    );
   }
 }
 

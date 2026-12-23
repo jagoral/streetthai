@@ -22,6 +22,9 @@ import { Route as TabsSettingsRouteImport } from './routes/_tabs/settings'
 import { Route as ApiSplatRouteImport } from './routes/api/$'
 import { Route as FoodSlugRouteImport } from './routes/food.$slug'
 import { Route as PhrasesIdRouteImport } from './routes/phrases.$id'
+import { Route as SettingsAccountRouteImport } from './routes/settings.account'
+import { Route as SettingsHelpRouteImport } from './routes/settings.help'
+import { Route as SettingsPassRouteImport } from './routes/settings.pass'
 import { Route as PhrasesIdIndexRouteImport } from './routes/phrases.$id.index'
 import { Route as PhrasesIdRepliesRouteImport } from './routes/phrases.$id.replies'
 
@@ -89,6 +92,21 @@ const PhrasesIdRoute = PhrasesIdRouteImport.update({
   path: '/phrases/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SettingsAccountRoute = SettingsAccountRouteImport.update({
+  id: '/settings/account',
+  path: '/settings/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsHelpRoute = SettingsHelpRouteImport.update({
+  id: '/settings/help',
+  path: '/settings/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsPassRoute = SettingsPassRouteImport.update({
+  id: '/settings/pass',
+  path: '/settings/pass',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PhrasesIdIndexRoute = PhrasesIdIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -113,6 +131,9 @@ export interface FileRoutesByFullPath {
   '/api/$': typeof ApiSplatRoute
   '/food/$slug': typeof FoodSlugRoute
   '/phrases/$id': typeof PhrasesIdRouteWithChildren
+  '/settings/account': typeof SettingsAccountRoute
+  '/settings/help': typeof SettingsHelpRoute
+  '/settings/pass': typeof SettingsPassRoute
   '/phrases/$id/replies': typeof PhrasesIdRepliesRoute
   '/phrases/$id/': typeof PhrasesIdIndexRoute
 }
@@ -127,6 +148,9 @@ export interface FileRoutesByTo {
   '/settings': typeof TabsSettingsRoute
   '/api/$': typeof ApiSplatRoute
   '/food/$slug': typeof FoodSlugRoute
+  '/settings/account': typeof SettingsAccountRoute
+  '/settings/help': typeof SettingsHelpRoute
+  '/settings/pass': typeof SettingsPassRoute
   '/': typeof TabsIndexRoute
   '/phrases/$id/replies': typeof PhrasesIdRepliesRoute
   '/phrases/$id': typeof PhrasesIdIndexRoute
@@ -145,6 +169,9 @@ export interface FileRoutesById {
   '/api/$': typeof ApiSplatRoute
   '/food/$slug': typeof FoodSlugRoute
   '/phrases/$id': typeof PhrasesIdRouteWithChildren
+  '/settings/account': typeof SettingsAccountRoute
+  '/settings/help': typeof SettingsHelpRoute
+  '/settings/pass': typeof SettingsPassRoute
   '/_tabs/': typeof TabsIndexRoute
   '/phrases/$id/replies': typeof PhrasesIdRepliesRoute
   '/phrases/$id/': typeof PhrasesIdIndexRoute
@@ -164,6 +191,9 @@ export interface FileRouteTypes {
     | '/api/$'
     | '/food/$slug'
     | '/phrases/$id'
+    | '/settings/account'
+    | '/settings/help'
+    | '/settings/pass'
     | '/phrases/$id/replies'
     | '/phrases/$id/'
   fileRoutesByTo: FileRoutesByTo
@@ -178,6 +208,9 @@ export interface FileRouteTypes {
     | '/settings'
     | '/api/$'
     | '/food/$slug'
+    | '/settings/account'
+    | '/settings/help'
+    | '/settings/pass'
     | '/'
     | '/phrases/$id/replies'
     | '/phrases/$id'
@@ -195,6 +228,9 @@ export interface FileRouteTypes {
     | '/api/$'
     | '/food/$slug'
     | '/phrases/$id'
+    | '/settings/account'
+    | '/settings/help'
+    | '/settings/pass'
     | '/_tabs/'
     | '/phrases/$id/replies'
     | '/phrases/$id/'
@@ -210,6 +246,9 @@ export interface RootRouteChildren {
   ApiSplatRoute: typeof ApiSplatRoute
   FoodSlugRoute: typeof FoodSlugRoute
   PhrasesIdRoute: typeof PhrasesIdRouteWithChildren
+  SettingsAccountRoute: typeof SettingsAccountRoute
+  SettingsHelpRoute: typeof SettingsHelpRoute
+  SettingsPassRoute: typeof SettingsPassRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -305,6 +344,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PhrasesIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/settings/account': {
+      id: '/settings/account'
+      path: '/settings/account'
+      fullPath: '/settings/account'
+      preLoaderRoute: typeof SettingsAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings/help': {
+      id: '/settings/help'
+      path: '/settings/help'
+      fullPath: '/settings/help'
+      preLoaderRoute: typeof SettingsHelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings/pass': {
+      id: '/settings/pass'
+      path: '/settings/pass'
+      fullPath: '/settings/pass'
+      preLoaderRoute: typeof SettingsPassRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/phrases/$id/': {
       id: '/phrases/$id/'
       path: '/'
@@ -362,6 +422,9 @@ const rootRouteChildren: RootRouteChildren = {
   ApiSplatRoute: ApiSplatRoute,
   FoodSlugRoute: FoodSlugRoute,
   PhrasesIdRoute: PhrasesIdRouteWithChildren,
+  SettingsAccountRoute: SettingsAccountRoute,
+  SettingsHelpRoute: SettingsHelpRoute,
+  SettingsPassRoute: SettingsPassRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

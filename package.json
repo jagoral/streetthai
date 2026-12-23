@@ -81,6 +81,7 @@
   "devDependencies": {
     "@playwright/test": "catalog:",
     "@streetthai/config": "workspace:*",
+    "@streetthai/content": "workspace:*",
     "@streetthai/ui": "workspace:*",
     "@tailwindcss/vite": "catalog:",
     "@types/node": "catalog:",

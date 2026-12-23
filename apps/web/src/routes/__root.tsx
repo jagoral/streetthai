@@ -16,7 +16,7 @@ import type { Clock } from "../billing/clock.ts";
 import type { PaddleCheckoutAdapter } from "../billing/paddle-adapter.ts";
 import { ThemeProvider } from "../components/theme-provider.tsx";
 import type { DbConnection } from "../db/use-street-thai-db.ts";
-import type { PaywallOpener } from "../features/paywall/paywall-opener.ts";
+import type { FocusReturn } from "../lib/focus-return.ts";
 import stylesHref from "../styles.css?url";
 
 export interface RouterContext {
@@ -30,7 +30,7 @@ export interface RouterContext {
   billingApi: BillingApiClient;
   paddle: PaddleCheckoutAdapter;
   access: AccessStore;
-  paywallOpener: PaywallOpener;
+  focusReturn: FocusReturn;
 }
 
 export const Route = createRootRouteWithContext<RouterContext>()({

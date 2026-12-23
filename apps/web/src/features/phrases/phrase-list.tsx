@@ -13,7 +13,7 @@ import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
-import type { PaywallOpener } from "../paywall/paywall-opener.ts";
+import type { FocusReturn } from "../../lib/focus-return.ts";
 import { DEFAULT_LEARNER_VOICE } from "../learner/use-learner-voice.ts";
 
 export interface PhraseListProps {
@@ -23,7 +23,7 @@ export interface PhraseListProps {
   motion?: RideMotion | undefined;
   /** The Learner's access, or `undefined` while the app does not know it. */
   access: ListAccess | undefined;
-  opener: PaywallOpener;
+  focusReturn: FocusReturn;
 }
 
 /** The part of the Learner's access that the list shows. */
@@ -45,7 +45,7 @@ export function PhraseList({
   voice = DEFAULT_LEARNER_VOICE,
   motion,
   access,
-  opener,
+  focusReturn,
 }: PhraseListProps) {
   const lockedId = useId();
   const [lastPlayed, setLastPlayed] = useState<string | undefined>(undefined);
@@ -64,8 +64,8 @@ export function PhraseList({
           </p>
           <Link
             to="/plans"
-            ref={(element) => opener.returnFocus("extend", element)}
-            onClick={() => opener.opened("extend")}
+            ref={(element) => focusReturn.returnFocus("extend", element)}
+            onClick={() => focusReturn.opened("extend")}
             className="flex min-h-11 min-w-11 items-center justify-end font-medium underline underline-offset-4"
           >
             Extend
@@ -100,8 +100,8 @@ export function PhraseList({
                 <Link
                   to="/plans"
                   search={{ phrase: id }}
-                  ref={(element) => opener.returnFocus(id, element)}
-                  onClick={() => opener.opened(id)}
+                  ref={(element) => focusReturn.returnFocus(id, element)}
+                  onClick={() => focusReturn.opened(id)}
                   aria-label={`${asSentence(meaning)} Locked. Opens the Thailand Pass.`}
                   className="flex min-h-12 items-center gap-3.5 rounded-3xl px-3 py-3 text-ui-md text-muted-foreground transition-colors duration-120 ease-settle wrap-anywhere select-none active:bg-muted"
                 >

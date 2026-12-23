@@ -1,16 +1,9 @@
-import type { PoliteParticle, StreetThaiDb } from "@streetthai/db";
-import {
-  Suspense,
-  useCallback,
-  useEffect,
-  useOptimistic,
-  useState,
-  useSyncExternalStore,
-  useTransition,
-  type ReactNode,
-} from "react";
+import type { PhraseCard, Voice } from "@streetthai/content";
+import type { StreetThaiDb } from "@streetthai/db";
+import { Suspense, useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { BillingApiClient } from "../../billing/api-client.ts";
-import { createSystemClock, type Clock } from "../../billing/clock.ts";
+import type { Clock } from "../../billing/clock.ts";
 import { refreshEntitlementFromServer } from "../../billing/entitlement-sync.ts";
 import {
   accessDates,
@@ -20,386 +13,171 @@ import {
   useOfflineEntitlement,
   type EntitlementView,
 } from "../../billing/use-entitlement.ts";
-import { AppShell, BodyText } from "../../components/app-shell.tsx";
-import { Chevron } from "../../components/chevron.tsx";
+import { AppShell } from "../../components/app-shell.tsx";
 import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.ts";
-import { paddleBuyerPortalUrl, paywallRefundLine, supportEmail } from "../../legal/refund.ts";
+import { paddleBuyerPortalUrl } from "../../legal/refund.ts";
+import type { FocusReturn } from "../../lib/focus-return.ts";
+import type { RideMotion } from "../../ride/ride-motion.ts";
 import { SignInSheet } from "../account/sign-in-sheet.tsx";
-import type { PaywallOpener } from "../paywall/paywall-opener.ts";
-
-/**
- * In-app routes navigable from `SettingsView`.
- */
-export const settingsRoutePaths = ["/plans", "/refund", "/terms", "/privacy"] as const;
-
-export type SettingsRoutePath = (typeof settingsRoutePaths)[number];
+import { voiceForPoliteParticle } from "../learner/use-learner-voice.ts";
+import { PoliteWordRow } from "./polite-word-sheet.tsx";
+import {
+  SettingsExternalRow,
+  SettingsLinkRow,
+  SettingsRowContent,
+  settingsRowClassName,
+} from "./settings-row.tsx";
 
 export interface SettingsViewProps {
   readonly connection: DbConnection;
-  readonly billingApi?: BillingApiClient;
-  readonly clock?: Clock;
-  readonly opener?: PaywallOpener;
-  readonly onNavigate?: (to: SettingsRoutePath) => void;
+  readonly billingApi: BillingApiClient;
+  readonly clock: Clock;
+  readonly audio: AudioPlayer;
+  readonly focusReturn: FocusReturn;
+  /** The phrase that the polite word choices say. */
+  readonly sample: PhraseCard | undefined;
+  readonly motion?: RideMotion | undefined;
 }
 
 /**
- * Learner settings screen (`TOM-55`): shows account sign-in state, current Entitlement state
- * (Free, Thailand Pass days left or end date + Extend, or Subscription), polite particle
- * preference, and refund/withdrawal links (`paddle.net` + support email from `legal/refund.ts`).
+ * The Settings tab: a plain list of rows that each show their value and open a screen or a sheet. It
+ * lists only what exists today: the account, the Learner's access, the polite word, and help.
  */
 export function SettingsView(props: SettingsViewProps) {
   return (
-    <AppShell title="Settings">
-      <Suspense fallback={<BodyText role="status">Loading your settings...</BodyText>}>
-        <SettingsContent {...props} />
+    <AppShell title="Settings" gutter="close">
+      <Suspense fallback={null}>
+        <SettingsRows {...props} />
       </Suspense>
     </AppShell>
   );
 }
 
-const fallbackClock: Clock = createSystemClock();
-
-function SettingsContent({ connection, billingApi, clock, opener, onNavigate }: SettingsViewProps) {
-  const { db, politeParticles } = useStreetThaiDb(connection);
-  const activeClock = clock ?? fallbackClock;
-  const entitlement = useOfflineEntitlement(db, activeClock);
+function SettingsRows({
+  connection,
+  billingApi,
+  clock,
+  audio,
+  focusReturn,
+  sample,
+  motion,
+}: SettingsViewProps) {
+  const { db } = useStreetThaiDb(connection);
+  const session = useLearnerSession(billingApi.session);
+  const access = useOfflineEntitlement(db, clock);
+  const politeVoice = useSavedPoliteVoice(db);
   const [signInOpen, setSignInOpen] = useState(false);
 
   useEffect(() => {
-    if (billingApi === undefined) {
-      return;
-    }
-    void refreshEntitlementFromServer(billingApi, db, activeClock);
-  }, [billingApi, db, activeClock]);
-
-  function navigateTo(to: SettingsRoutePath) {
-    return (event: React.MouseEvent<HTMLAnchorElement>) => {
-      if (onNavigate !== undefined) {
-        event.preventDefault();
-        onNavigate(to);
-      }
-    };
-  }
+    void refreshEntitlementFromServer(billingApi, db, clock);
+  }, [billingApi, db, clock]);
 
   return (
-    <div className="mx-auto flex w-full max-w-[560px] flex-col gap-6 wrap-anywhere">
-      {billingApi !== undefined && (
-        <AccountSection
-          billingApi={billingApi}
-          db={db}
-          clock={activeClock}
-          onOpenSignIn={() => setSignInOpen(true)}
-        />
-      )}
-
-      <AccessSection
-        entitlement={entitlement}
-        now={activeClock.now()}
-        opener={opener}
-        onPaywallClick={navigateTo("/plans")}
+    <>
+      <ul className="-mx-3 flex flex-col">
+        <li>
+          {session === null ? (
+            <button
+              type="button"
+              onClick={() => setSignInOpen(true)}
+              className={settingsRowClassName}
+            >
+              <SettingsRowContent title="Sign in" detail="Your progress is only on this phone" />
+            </button>
+          ) : (
+            <SettingsLinkRow
+              to="/settings/account"
+              focusReturn={focusReturn}
+              name="account"
+              title={session.email}
+              detail="Signed in with email"
+            />
+          )}
+        </li>
+        <li>
+          <AccessRow access={access} now={clock.now()} focusReturn={focusReturn} />
+        </li>
+        <li className="flex flex-col pt-4.5">
+          <PoliteWordRow
+            db={db}
+            audio={audio}
+            saved={politeVoice}
+            sample={sample}
+            motion={motion}
+          />
+        </li>
+        <li className="pt-4.5">
+          <SettingsLinkRow
+            to="/settings/help"
+            focusReturn={focusReturn}
+            name="help"
+            title="Help and legal"
+          />
+        </li>
+      </ul>
+      <SignInSheet
+        open={signInOpen}
+        onOpenChange={setSignInOpen}
+        reason="settings"
+        billingApi={billingApi}
+        db={db}
+        clock={clock}
+        onSignedIn={() => {}}
       />
-
-      <section aria-labelledby="settings-learning-heading" className="flex flex-col gap-2">
-        <h2
-          id="settings-learning-heading"
-          className="px-2 text-ui-sm font-medium text-muted-foreground"
-        >
-          Learning
-        </h2>
-        <PoliteParticlePicker db={db} politeParticles={politeParticles} />
-      </section>
-
-      <section aria-labelledby="settings-billing-heading" className="flex flex-col gap-2">
-        <h2
-          id="settings-billing-heading"
-          className="px-2 text-ui-sm font-medium text-muted-foreground"
-        >
-          Billing &amp; legal
-        </h2>
-        <div className="flex flex-col rounded-2xl bg-card text-card-foreground">
-          <a
-            href={paddleBuyerPortalUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex min-h-14 items-center gap-3 px-4 py-3"
-          >
-            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <span className="text-ui-md font-medium">Receipts &amp; refunds</span>
-              <span className="text-ui-sm text-muted-foreground">Opens paddle.net</span>
-            </span>
-            <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
-          </a>
-
-          <div aria-hidden="true" className="ml-4 h-px bg-border" />
-
-          <a href={`mailto:${supportEmail}`} className="flex min-h-14 items-center gap-3 px-4 py-3">
-            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <span className="text-ui-md font-medium">Refund &amp; withdrawal support</span>
-              <span className="text-ui-sm break-all text-muted-foreground">{supportEmail}</span>
-            </span>
-            <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
-          </a>
-
-          <div aria-hidden="true" className="ml-4 h-px bg-border" />
-
-          <a
-            href="/refund"
-            onClick={navigateTo("/refund")}
-            className="flex min-h-14 items-center gap-3 px-4 py-3"
-          >
-            <span className="min-w-0 flex-1 text-ui-md font-medium">Refund Policy</span>
-            <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
-          </a>
-
-          <div aria-hidden="true" className="ml-4 h-px bg-border" />
-
-          <a
-            href="/terms"
-            onClick={navigateTo("/terms")}
-            className="flex min-h-14 items-center gap-3 px-4 py-3"
-          >
-            <span className="min-w-0 flex-1 text-ui-md font-medium">Terms</span>
-            <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
-          </a>
-
-          <div aria-hidden="true" className="ml-4 h-px bg-border" />
-
-          <a
-            href="/privacy"
-            onClick={navigateTo("/privacy")}
-            className="flex min-h-14 items-center gap-3 px-4 py-3"
-          >
-            <span className="min-w-0 flex-1 text-ui-md font-medium">Privacy</span>
-            <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
-          </a>
-        </div>
-        <p className="px-2 text-ui-xs text-muted-foreground">{paywallRefundLine}</p>
-      </section>
-
-      {billingApi !== undefined && (
-        <SignInSheet
-          open={signInOpen}
-          onOpenChange={setSignInOpen}
-          reason="settings"
-          billingApi={billingApi}
-          db={db}
-          clock={activeClock}
-          onSignedIn={() => {}}
-        />
-      )}
-    </div>
+    </>
   );
 }
 
-interface AccountSectionProps {
-  readonly billingApi: BillingApiClient;
-  readonly db: StreetThaiDb;
-  readonly clock: Clock;
-  readonly onOpenSignIn: () => void;
-}
-
-function AccountSection({ billingApi, db, clock, onOpenSignIn }: AccountSectionProps) {
-  const session = useLearnerSession(billingApi.session);
-  const [signingOut, setSigningOut] = useState(false);
-
-  async function handleSignOut() {
-    setSigningOut(true);
-    try {
-      await runBestEffort(() => billingApi.signOut());
-      await runBestEffort(() => billingApi.session.write(null));
-      await runBestEffort(() => db.clearEntitlement(clock.now()));
-    } finally {
-      setSigningOut(false);
-    }
-  }
-
-  return (
-    <section aria-labelledby="settings-account-heading" className="flex flex-col gap-2">
-      <h2
-        id="settings-account-heading"
-        className="px-2 text-ui-sm font-medium text-muted-foreground"
-      >
-        Account
-      </h2>
-      {session === null ? (
-        <button
-          type="button"
-          onClick={onOpenSignIn}
-          className="flex min-h-16 w-full items-center gap-3 rounded-2xl bg-card px-4 py-3 text-left text-card-foreground"
-        >
-          <span
-            aria-hidden="true"
-            className="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary text-foreground"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              className="size-5.5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={1.9}
-              strokeLinecap="round"
-            >
-              <circle cx="12" cy="8.5" r="3.5" />
-              <path d="M5 20c1-3.6 3.8-5.5 7-5.5s6 1.9 7 5.5" />
-            </svg>
-          </span>
-          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <span className="text-ui-md font-medium">Sign in</span>
-            <span className="text-ui-sm text-muted-foreground">
-              Your progress is only on this phone
-            </span>
-          </span>
-          <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
-        </button>
-      ) : (
-        <div className="flex flex-col rounded-2xl bg-card text-card-foreground">
-          <div className="flex min-h-16 items-center gap-3 px-4 py-3">
-            <span
-              aria-hidden="true"
-              className="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary text-ui-md font-medium text-foreground uppercase"
-            >
-              {session.email.slice(0, 1)}
-            </span>
-            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <span className="text-ui-md font-medium break-all">{session.email}</span>
-              <span className="text-ui-sm text-muted-foreground">Signed in with email</span>
-            </span>
-          </div>
-          <div aria-hidden="true" className="ml-4 h-px bg-border" />
-          <button
-            type="button"
-            disabled={signingOut}
-            onClick={() => void handleSignOut()}
-            className="flex min-h-12 w-full items-center px-4 py-2 text-left text-ui-md font-medium text-foreground disabled:opacity-40"
-          >
-            {signingOut ? "Signing out..." : "Sign out"}
-          </button>
-        </div>
-      )}
-    </section>
-  );
-}
-
-interface AccessSectionProps {
-  readonly entitlement: EntitlementView;
+interface AccessRowProps {
+  readonly access: EntitlementView;
   readonly now: Date;
-  readonly opener: PaywallOpener | undefined;
-  readonly onPaywallClick: (event: React.MouseEvent<HTMLAnchorElement>) => void;
+  readonly focusReturn: FocusReturn;
 }
 
-function AccessSection({ entitlement, now, opener, onPaywallClick }: AccessSectionProps) {
-  const { activeUntil, endedAt } = accessDates(entitlement);
-  const daysLeft = activeUntil === null ? 0 : remainingCalendarDays(activeUntil, now);
-
-  if (activeUntil !== null && entitlement.status === "subscription") {
-    return (
-      <AccessCard name="Subscription" state={`Active until ${formatCalendarDate(activeUntil)}`}>
-        Manage billing and receipts via paddle.net.
-      </AccessCard>
-    );
-  }
-  const paywallLink = (label: string) => (
-    <a
-      href="/plans"
-      ref={(element) => opener?.returnFocus("settings", element)}
-      onClick={(event) => {
-        opener?.opened("settings");
-        onPaywallClick(event);
-      }}
-      className="flex min-h-14 items-center gap-3 px-5 py-3"
-    >
-      <span className="min-w-0 flex-1 text-ui-md font-medium">{label}</span>
-      <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
-    </a>
-  );
+function AccessRow({ access, now, focusReturn }: AccessRowProps) {
+  const { activeUntil, endedAt } = accessDates(access);
   if (activeUntil !== null) {
+    const until = formatCalendarDate(activeUntil);
+    if (access.status === "subscription") {
+      return (
+        <SettingsExternalRow
+          href={paddleBuyerPortalUrl}
+          title="Subscription"
+          detail={`Active until ${until}`}
+        />
+      );
+    }
+    const daysLeft = remainingCalendarDays(activeUntil, now);
     return (
-      <AccessCard
-        name="Thailand Pass"
-        state={`${daysLeft} ${daysLeft === 1 ? "day" : "days"} left - until ${formatCalendarDate(activeUntil)}`}
-        action={paywallLink("Extend by 90 days")}
-      >
-        Your pass does not renew.
-      </AccessCard>
+      <SettingsLinkRow
+        to="/settings/pass"
+        focusReturn={focusReturn}
+        name="access"
+        title="Thailand Pass"
+        detail={`${daysLeft} ${daysLeft === 1 ? "day" : "days"} left - until ${until}`}
+      />
     );
   }
   return endedAt === null ? (
-    <AccessCard name="Your access" state="Free" action={paywallLink("See the Thailand Pass")} />
+    <SettingsLinkRow
+      to="/plans"
+      focusReturn={focusReturn}
+      name="access"
+      title="Free"
+      detail="See the Thailand Pass"
+    />
   ) : (
-    <AccessCard
-      name="Thailand Pass"
-      state={`Ended on ${formatCalendarDate(endedAt)}`}
-      action={paywallLink("Extend")}
+    <SettingsLinkRow
+      to="/plans"
+      focusReturn={focusReturn}
+      name="access"
+      title="Thailand Pass"
+      detail={`Ended on ${formatCalendarDate(endedAt)}`}
     />
   );
 }
 
-interface AccessCardProps {
-  readonly name: string;
-  readonly state: string;
-  readonly action?: ReactNode;
-  readonly children?: ReactNode;
-}
-
-function AccessCard({ name, state, action, children }: AccessCardProps) {
-  return (
-    <section aria-label={name} className="flex flex-col rounded-2xl bg-card text-card-foreground">
-      <div className="flex flex-col gap-0.5 px-5 pt-5 pb-4">
-        <h2 className="text-ui-sm font-normal text-muted-foreground">{name}</h2>
-        <p className="text-ui-lg font-medium tabular-nums">{state}</p>
-        {children !== undefined && <p className="text-ui-sm text-muted-foreground">{children}</p>}
-      </div>
-      {action !== undefined && (
-        <>
-          <div aria-hidden="true" className="ml-5 h-px bg-border" />
-          {action}
-        </>
-      )}
-    </section>
-  );
-}
-
-interface PoliteParticlePickerProps {
-  readonly db: StreetThaiDb;
-  readonly politeParticles: readonly PoliteParticle[];
-}
-
-function PoliteParticlePicker({ db, politeParticles }: PoliteParticlePickerProps) {
-  const [politeParticle, showPoliteParticle] = useOptimistic(useSavedPoliteParticle(db));
-  const [saving, startSaving] = useTransition();
-
-  function choose(next: PoliteParticle) {
-    startSaving(async () => {
-      showPoliteParticle(next);
-      await db.savePoliteParticle(next);
-    });
-  }
-
-  return (
-    <fieldset
-      aria-busy={saving}
-      disabled={saving}
-      className="flex flex-col gap-2 rounded-2xl border border-border bg-card p-4 text-card-foreground"
-    >
-      <legend className="px-2 text-ui-sm font-medium text-muted-foreground">Polite particle</legend>
-      {politeParticles.map((particle) => (
-        <label key={particle} className="flex min-h-11 items-center gap-2 text-ui-md">
-          <input
-            type="radio"
-            name="polite-particle"
-            value={particle}
-            checked={politeParticle === particle}
-            onChange={() => choose(particle)}
-            className="size-5 accent-primary"
-          />
-          {particle}
-        </label>
-      ))}
-    </fieldset>
-  );
-}
-
-function useSavedPoliteParticle(db: StreetThaiDb): PoliteParticle | undefined {
+function useSavedPoliteVoice(db: StreetThaiDb): Voice | undefined {
   const subscribe = useCallback(
     (onChange: () => void) => {
       const subscription = db.learnerSettings.subscribeChanges(onChange);
@@ -407,14 +185,9 @@ function useSavedPoliteParticle(db: StreetThaiDb): PoliteParticle | undefined {
     },
     [db],
   );
-  const read = useCallback(() => db.politeParticle(), [db]);
+  const read = useCallback(() => {
+    const particle = db.politeParticle();
+    return particle === undefined ? undefined : voiceForPoliteParticle(particle);
+  }, [db]);
   return useSyncExternalStore(subscribe, read, read);
-}
-
-async function runBestEffort<T>(operation: () => Promise<T> | T): Promise<void> {
-  try {
-    await operation();
-  } catch {
-    return;
-  }
 }

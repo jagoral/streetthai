@@ -13,6 +13,7 @@ export { particleScript } from "./lib/data/particles.ts";
 export type { PackEntry } from "./lib/packs.ts";
 export { parseStudioPack, StudioPackError } from "./lib/parse/studio-pack.ts";
 export { phraseGate, type PaidAccess, type PhraseGate } from "./lib/phrase-gate.ts";
+export { politeWords, type PoliteWord } from "./lib/data/polite-words.ts";
 export {
   clipSchema,
   clipSources,

@@ -15,7 +15,7 @@ const [phrases, dishes] = await Promise.all([catalog.listPhrases(), catalog.list
 
 /**
  * Routes prerendered to static HTML so the service worker can precache them as the offline shell:
- * the root tabs, one Phrase Card per phrase, with its exchange, and one dish page per dish this build loads, the price
+ * the root tabs, the Settings screens, one Phrase Card per phrase, with its exchange, and one dish page per dish this build loads, the price
  * drill, and the legal pages.
  */
 export const prerenderedRoutes: readonly string[] = [
@@ -28,6 +28,9 @@ export const prerenderedRoutes: readonly string[] = [
   "/food",
   ...dishes.map(({ slug }) => `/food/${slug}`),
   "/settings",
+  "/settings/account",
+  "/settings/pass",
+  "/settings/help",
   "/prices",
   "/privacy",
   "/terms",
