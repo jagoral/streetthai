@@ -131,14 +131,17 @@ test("the player plays the learner's line, and a preview clip is labelled on the
   await expect.element(play).toHaveAttribute("aria-pressed", "false");
 });
 
-test("the card offers only Back, More, Slower and Play", async () => {
+test("the card offers only Back, More, They may say, Slower and Play", async () => {
   mountCard(await longestCard(), new FakeAudioPlayer());
   await expect.element(page.getByRole("button", { name: "Play your line" })).toBeVisible();
 
   const controls = [...document.querySelectorAll("a, button")];
-  expect(controls.map((control) => control.getAttribute("aria-label"))).toEqual([
+  expect(
+    controls.map((control) => control.getAttribute("aria-label") ?? control.textContent),
+  ).toEqual([
     "Back to Phrases",
     "More",
+    "They may say No chili at all, right?",
     "Slower",
     "Play your line",
   ]);

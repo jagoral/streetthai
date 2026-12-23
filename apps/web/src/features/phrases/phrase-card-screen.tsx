@@ -9,6 +9,7 @@ import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { SlowerToggle, slowerRate } from "../../components/slower-toggle.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
+import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { DEFAULT_LEARNER_VOICE } from "../learner/use-learner-voice.ts";
@@ -20,6 +21,8 @@ export interface PhraseCardScreenProps {
   /** Shared by every card, so Slower stays on when the learner opens another one. */
   slower: SlowerStore;
   initialVoice?: Voice;
+  /** Hears of a voice chosen in More, to keep it when the learner comes back to the card. */
+  onVoiceChange?: (voice: Voice) => void;
   motion?: RideMotion | undefined;
 }
 
@@ -27,13 +30,16 @@ export interface PhraseCardScreenProps {
  * The core ch.07 §1C Phrase Card, a pushed screen at least one screen tall: the meaning, the
  * learner's line as tone syllables, and a player that stays at the bottom while the rest scrolls, with
  * no Thai script (ADR-0006). Play is the ball that rides the strokes with the voice. Slower slows both,
- * also mid-phrase, and stays on in every card until tapped again. Everything else is in the More sheet.
+ * also mid-phrase, and stays on in every card until tapped again. A card with Reply Variants has a row
+ * that opens the exchange. It fades out while the phrase plays, but keeps its place and the focus.
+ * Everything else is in the More sheet.
  */
 export function PhraseCardScreen({
   card,
   audio,
   slower,
   initialVoice = DEFAULT_LEARNER_VOICE,
+  onVoiceChange,
   motion,
 }: PhraseCardScreenProps) {
   const [overrideVoice, setOverrideVoice] = useState<Voice | undefined>(undefined);
@@ -46,6 +52,8 @@ export function PhraseCardScreen({
     playbackRate: isSlower ? slowerRate : 1,
   });
   const ride = useBallRide({ playback, line, motion });
+  const [reply] = card.replyVariants;
+  const quiet = playback.status !== "playing" && !ride.ballIsOut;
 
   return (
     <ScreenFrame
@@ -60,7 +68,14 @@ export function PhraseCardScreen({
           >
             <Chevron direction="back" className="size-5.5" />
           </Link>
-          <PhraseMoreSheet card={card} voice={voice} onVoiceChange={setOverrideVoice} />
+          <PhraseMoreSheet
+            card={card}
+            voice={voice}
+            onVoiceChange={(chosen) => {
+              setOverrideVoice(chosen);
+              onVoiceChange?.(chosen);
+            }}
+          />
         </>
       }
       footerClassName="bg-background pt-3.5 pb-[max(34px,env(safe-area-inset-bottom,0px))]"
@@ -91,6 +106,22 @@ export function PhraseCardScreen({
             ride={line.clip === undefined ? undefined : ride}
           />
         </div>
+        {reply !== undefined && (
+          <Link
+            to="/phrases/$id/replies"
+            params={{ id: card.id }}
+            className={cn(
+              "-mx-3 flex min-h-13 items-center gap-3 rounded-3xl px-3 py-2 transition-[opacity,background-color] duration-120 ease-settle select-none active:bg-muted",
+              !quiet && "pointer-events-none opacity-0 focus-visible:opacity-100",
+            )}
+          >
+            <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3">
+              <span className="text-ui-sm text-muted-foreground">They may say</span>{" "}
+              <span className="min-w-0 text-ui-md">{reply.meaning}</span>
+            </span>
+            <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
+          </Link>
+        )}
       </div>
     </ScreenFrame>
   );

@@ -22,6 +22,8 @@ import { Route as TabsSettingsRouteImport } from './routes/_tabs/settings'
 import { Route as ApiSplatRouteImport } from './routes/api/$'
 import { Route as FoodSlugRouteImport } from './routes/food.$slug'
 import { Route as PhrasesIdRouteImport } from './routes/phrases.$id'
+import { Route as PhrasesIdIndexRouteImport } from './routes/phrases.$id.index'
+import { Route as PhrasesIdRepliesRouteImport } from './routes/phrases.$id.replies'
 
 const TabsRoute = TabsRouteImport.update({
   id: '/_tabs',
@@ -87,6 +89,16 @@ const PhrasesIdRoute = PhrasesIdRouteImport.update({
   path: '/phrases/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PhrasesIdIndexRoute = PhrasesIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PhrasesIdRoute,
+} as any)
+const PhrasesIdRepliesRoute = PhrasesIdRepliesRouteImport.update({
+  id: '/replies',
+  path: '/replies',
+  getParentRoute: () => PhrasesIdRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof TabsIndexRoute
@@ -100,7 +112,9 @@ export interface FileRoutesByFullPath {
   '/settings': typeof TabsSettingsRoute
   '/api/$': typeof ApiSplatRoute
   '/food/$slug': typeof FoodSlugRoute
-  '/phrases/$id': typeof PhrasesIdRoute
+  '/phrases/$id': typeof PhrasesIdRouteWithChildren
+  '/phrases/$id/replies': typeof PhrasesIdRepliesRoute
+  '/phrases/$id/': typeof PhrasesIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/plans': typeof PlansRoute
@@ -113,8 +127,9 @@ export interface FileRoutesByTo {
   '/settings': typeof TabsSettingsRoute
   '/api/$': typeof ApiSplatRoute
   '/food/$slug': typeof FoodSlugRoute
-  '/phrases/$id': typeof PhrasesIdRoute
   '/': typeof TabsIndexRoute
+  '/phrases/$id/replies': typeof PhrasesIdRepliesRoute
+  '/phrases/$id': typeof PhrasesIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -129,8 +144,10 @@ export interface FileRoutesById {
   '/_tabs/settings': typeof TabsSettingsRoute
   '/api/$': typeof ApiSplatRoute
   '/food/$slug': typeof FoodSlugRoute
-  '/phrases/$id': typeof PhrasesIdRoute
+  '/phrases/$id': typeof PhrasesIdRouteWithChildren
   '/_tabs/': typeof TabsIndexRoute
+  '/phrases/$id/replies': typeof PhrasesIdRepliesRoute
+  '/phrases/$id/': typeof PhrasesIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -147,6 +164,8 @@ export interface FileRouteTypes {
     | '/api/$'
     | '/food/$slug'
     | '/phrases/$id'
+    | '/phrases/$id/replies'
+    | '/phrases/$id/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/plans'
@@ -159,8 +178,9 @@ export interface FileRouteTypes {
     | '/settings'
     | '/api/$'
     | '/food/$slug'
-    | '/phrases/$id'
     | '/'
+    | '/phrases/$id/replies'
+    | '/phrases/$id'
   id:
     | '__root__'
     | '/_tabs'
@@ -176,6 +196,8 @@ export interface FileRouteTypes {
     | '/food/$slug'
     | '/phrases/$id'
     | '/_tabs/'
+    | '/phrases/$id/replies'
+    | '/phrases/$id/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -187,7 +209,7 @@ export interface RootRouteChildren {
   MarketingTermsRoute: typeof MarketingTermsRoute
   ApiSplatRoute: typeof ApiSplatRoute
   FoodSlugRoute: typeof FoodSlugRoute
-  PhrasesIdRoute: typeof PhrasesIdRoute
+  PhrasesIdRoute: typeof PhrasesIdRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -283,6 +305,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PhrasesIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/phrases/$id/': {
+      id: '/phrases/$id/'
+      path: '/'
+      fullPath: '/phrases/$id/'
+      preLoaderRoute: typeof PhrasesIdIndexRouteImport
+      parentRoute: typeof PhrasesIdRoute
+    }
+    '/phrases/$id/replies': {
+      id: '/phrases/$id/replies'
+      path: '/replies'
+      fullPath: '/phrases/$id/replies'
+      preLoaderRoute: typeof PhrasesIdRepliesRouteImport
+      parentRoute: typeof PhrasesIdRoute
+    }
   }
 }
 
@@ -302,6 +338,20 @@ const TabsRouteChildren: TabsRouteChildren = {
 
 const TabsRouteWithChildren = TabsRoute._addFileChildren(TabsRouteChildren)
 
+interface PhrasesIdRouteChildren {
+  PhrasesIdRepliesRoute: typeof PhrasesIdRepliesRoute
+  PhrasesIdIndexRoute: typeof PhrasesIdIndexRoute
+}
+
+const PhrasesIdRouteChildren: PhrasesIdRouteChildren = {
+  PhrasesIdRepliesRoute: PhrasesIdRepliesRoute,
+  PhrasesIdIndexRoute: PhrasesIdIndexRoute,
+}
+
+const PhrasesIdRouteWithChildren = PhrasesIdRoute._addFileChildren(
+  PhrasesIdRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   TabsRoute: TabsRouteWithChildren,
   PlansRoute: PlansRoute,
@@ -311,7 +361,7 @@ const rootRouteChildren: RootRouteChildren = {
   MarketingTermsRoute: MarketingTermsRoute,
   ApiSplatRoute: ApiSplatRoute,
   FoodSlugRoute: FoodSlugRoute,
-  PhrasesIdRoute: PhrasesIdRoute,
+  PhrasesIdRoute: PhrasesIdRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
