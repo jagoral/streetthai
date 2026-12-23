@@ -9,7 +9,7 @@ const [phrases, prices, dishes] = await Promise.all([
 ]);
 
 test("invited testers get the whole generated thin slice", async () => {
-  expect([phrases.length, prices.length, dishes.length]).toEqual([31, 15, 30]);
+  expect([phrases.length, prices.length, dishes.length]).toEqual([47, 16, 30]);
   const statuses = [...phrases, ...prices, ...dishes].map((item) => item.status);
   expect(new Set(statuses)).toEqual(new Set(["generated"]));
 });
@@ -28,9 +28,9 @@ test("every line, replies included, has its own Preview Audio clip on R2 in both
     ...dishes.map((dish) => dish.sentences[voice]),
   ]);
   const clips = lines.map((line) => line?.clip);
-  expect(clips).toHaveLength(276);
+  expect(clips).toHaveLength(374);
   expect(new Set(clips.map((clip) => clip?.source))).toEqual(new Set(["preview"]));
-  expect(new Set(clips.map((clip) => clip?.url)).size).toBe(276);
+  expect(new Set(clips.map((clip) => clip?.url)).size).toBe(374);
   for (const clip of clips) {
     expect(clip?.url).toMatch(/^https:\/\/audio\.streetthai\.app\/preview\/thin-slice\/.+\.mp3$/);
   }

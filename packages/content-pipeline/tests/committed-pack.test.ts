@@ -19,7 +19,7 @@ const spoken = voices.flatMap((voice) =>
 );
 
 test("kept items still pass today's Sound Spelling rules", () => {
-  expect(spoken).toHaveLength(276);
+  expect(spoken).toHaveLength(374);
   const problems = spoken.flatMap(({ thai, syllables }) =>
     syllables.flatMap(({ soundSpelling, tone }) =>
       soundSpellingProblems(soundSpelling, tone).map((problem) => `${thai}: ${problem}`),

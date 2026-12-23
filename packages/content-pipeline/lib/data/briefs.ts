@@ -1,6 +1,9 @@
 import type { PackBriefs } from "../briefs.ts";
 
-/** The W4-5 thin slice: 31 phrases, the 15 free-drill prices of chapter 07 §3B, and 30 dishes. */
+/**
+ * The W4-5 thin slice: 47 phrases, the 15 free-drill prices of chapter 07 §3B plus the 95 baht the
+ * Prices screens show, and 30 dishes.
+ */
 export const thinSliceBriefs: PackBriefs = {
   phrases: [
     {
@@ -191,6 +194,106 @@ export const thinSliceBriefs: PackBriefs = {
       intent: "Say see you tomorrow.",
       sentence: "statement",
     },
+    {
+      id: "pay-together",
+      situation:
+        "Finished eating with friends at a restaurant, when the staff ask how you want to pay",
+      intent: 'Say "Let\'s just pay it all together." One reply asks "QR scan or cash?"',
+      sentence: "statement",
+    },
+    {
+      id: "pay-with-qr",
+      situation: "At a stall or shop, after the vendor asks whether you pay by QR scan or cash",
+      intent: 'Answer "QR scan." in the shortest polite form: only the word for scanning.',
+      sentence: "statement",
+    },
+    {
+      id: "not-spicy",
+      situation: "Ordering a dish at a street food stall",
+      intent: 'Say "Not spicy, please." in the shortest polite form.',
+      sentence: "statement",
+    },
+    {
+      id: "fried-egg",
+      situation: "Ordering a rice dish at a street food stall",
+      intent: 'Say "Add a fried egg, please." One reply says "We don\'t have any."',
+      sentence: "statement",
+    },
+    {
+      id: "medium-spicy",
+      situation: "Ordering a dish at a street food stall, after being asked how spicy",
+      intent: 'Say "Medium spicy, please." in the shortest polite form.',
+      sentence: "statement",
+    },
+    {
+      id: "no-sugar",
+      situation: "Ordering an iced coffee or tea",
+      intent: 'Say "No sugar, please."',
+      sentence: "statement",
+    },
+    {
+      id: "less-ice",
+      situation: "Ordering an iced drink",
+      intent: 'Say "Less ice, please."',
+      sentence: "statement",
+    },
+    {
+      id: "no-ice",
+      situation: "Ordering a drink",
+      intent: 'Say "No ice, please."',
+      sentence: "statement",
+    },
+    {
+      id: "no-coriander",
+      situation: "Ordering noodles or soup at a street food stall",
+      intent: 'Say "No coriander, please."',
+      sentence: "statement",
+    },
+    {
+      id: "go-harder",
+      situation: "Pad work at a Muay Thai gym, talking to the trainer",
+      intent:
+        'Say "Harder, please." The replies are short trainer calls: one is "Kick again!", because a one-syllable call is too short to voice reliably.',
+      sentence: "statement",
+    },
+    {
+      id: "one-more-round",
+      situation: "Pad work at a Muay Thai gym, talking to the trainer",
+      intent:
+        'Say "One more round!" The replies are short trainer calls: one asks "Tired?", the other says "Keep fighting!"',
+      sentence: "statement",
+    },
+    {
+      id: "admission-fee",
+      situation: "At the ticket desk of a museum or national park",
+      intent:
+        'Ask "How much is the admission fee?" One reply says "The admission fee is 95 baht.", with the number in full.',
+      sentence: "question",
+    },
+    {
+      id: "coming-down",
+      situation: "Messaging a delivery rider or driver waiting outside your condo",
+      intent: 'Say "Coming down now, 5 minutes."',
+      sentence: "statement",
+    },
+    {
+      id: "aircon-technician",
+      situation: "Messaging the condo office",
+      intent: 'Say "The AC isn\'t cold; could you send a technician?"',
+      sentence: "question",
+    },
+    {
+      id: "rent-transferred",
+      situation: "Messaging your landlord",
+      intent: 'Say "I\'ve transferred the rent already."',
+      sentence: "statement",
+    },
+    {
+      id: "time-tomorrow",
+      situation: "Messaging a technician or landlord to arrange a visit",
+      intent: 'Ask "What time works tomorrow?"',
+      sentence: "question",
+    },
   ],
   prices: [
     {
@@ -255,6 +358,11 @@ export const thinSliceBriefs: PackBriefs = {
       amount: 1500,
       reading: "short",
       situation: "A guesthouse worker tells a customer the price of a room for the night",
+    },
+    {
+      amount: 95,
+      reading: "full",
+      situation: "A vendor tells a customer the price, with no words around the amount",
     },
   ],
   dishes: [
