@@ -192,6 +192,10 @@ describe("numberReadings", () => {
     [120, "short", ["ร้อยยี่"]],
     [1200, "short", ["พันสอง"]],
     [1500, "short", ["พันห้า"]],
+    [50, "short", ["ห้าสิบ"]],
+    [105, "short", ["หนึ่งร้อยห้า"]],
+    [250, "short", ["สองร้อยห้าสิบ"]],
+    [3000, "short", ["สามพัน"]],
   ] as const)("reads %i (%s) as chapter 07 does", (amount, reading, expected) => {
     expect(numberReadings(amount, reading)).toEqual(expected);
   });
