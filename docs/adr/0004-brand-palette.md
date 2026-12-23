@@ -23,9 +23,9 @@ Navy, not a hue, is `primary`. The Phrase Card draws Play and active fills in in
 
 `designTokensCss` writes camelCase keys in kebab-case, so `color.mutedForeground` becomes `--st-color-muted-foreground`. It declares the light values on `:root` and overrides the ones that differ on `.dark`, and each semantic variable (`--muted-foreground`) points at its `--st-color-*` property in both themes.
 
-## The tab bar glass and the tone-playing fill have their own tokens
+## The tab bar glass has its own tokens
 
-The floating tab bar ([chapter 07 §1B](../../internal-docs/product-vision/07-ux-wireframes-and-core-flows.md#b-clean-daily-home-screen-pack-mode-vs-capture-mode-strictly-3-daily-actions)) and the tone-playing fill read six tokens, so their contrast is checked with the rest of the palette:
+The floating tab bar ([chapter 07 §1B](../../internal-docs/product-vision/07-ux-wireframes-and-core-flows.md#b-clean-daily-home-screen-pack-mode-vs-capture-mode-strictly-3-daily-actions)) reads five tokens, so its contrast is checked with the rest of the palette:
 
 | Token | Light | Dark | Role |
 | :--- | :--- | :--- | :--- |
@@ -33,7 +33,6 @@ The floating tab bar ([chapter 07 §1B](../../internal-docs/product-vision/07-ux
 | `tabPill` | `#dbe2ef` | `#ffffff24` (white at 14%) | Active tab capsule |
 | `tabInactive` | `#4a5d78` | `#d2d2d5` | Inactive tab label and icon |
 | `tabLensCool`, `tabLensWarm` | `#5fa8ff66`, `#ff9a5c66` | same | Colour fringe at the edges of the moving tab lens; gone at rest |
-| `tonePlaying` | `#e2e8f2` | `#2c2c2d` | Fill behind a tone syllable; no screen uses it |
 
 Labels keep AA on the glass over the page: the inactive label reaches 6.66 (light) and 9.89 (dark), and the active `foreground` label reaches 10.69 and 8.49 on its capsule. The backdrop blur softens whatever scrolls under the glass.
 
@@ -66,7 +65,7 @@ The stroke shows how the voice moves, at its true height, so five shapes at five
 
 `packages/ui/tests/palette-contrast.test.ts` fails the build when a token change breaks any of these rules.
 
-- **WCAG AA in both themes:** `foreground` must reach 4.5:1 on the page and card. `mutedForeground` must reach 4.5:1 on the page, card and `muted`. Every tone must reach 4.5:1 on the page, card, `muted` and `tonePlaying`. The tab labels must reach 4.5:1 on the glass over the page, and the active label also on its capsule. `input` must reach 3:1 on the page and card.
+- **WCAG AA in both themes:** `foreground` must reach 4.5:1 on the page and card. `mutedForeground` must reach 4.5:1 on the page, card and `muted`. Every tone must reach 4.5:1 on the page, card and `muted`. The tab labels must reach 4.5:1 on the glass over the page, and the active label also on its capsule. `input` must reach 3:1 on the page and card.
 - **No beige:** no color or tone may fall in the OKLCH beige band (lightness at least 0.8, chroma 0.012 to 0.09, hue 45 to 110).
 - **Tones stay apart for colour-blind learners:** under a Machado 2009 full-severity simulation, measured as OKLab ΔE x100, every tone pair stays at least 11 apart in normal vision. Under protanopia and deuteranopia the floor is 6.5, and under tritanopia it is 4. Pairs whose tone strokes point the same way (low and falling, high and rising) stay at least 10 apart under every vision type.
 - **Tones stay clear of interface and error colors:** each marked tone stays at least 16 from ink and at least 10 from `primary`, `secondary` and `ring` (navy, ice and the focus ring). It also stays at least 12 from the error red in normal vision, and 7 under each simulation.

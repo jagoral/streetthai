@@ -33,7 +33,6 @@ describe("designTokens", () => {
       tabInactive: "#4a5d78",
       tabLensCool: "#5fa8ff66",
       tabLensWarm: "#ff9a5c66",
-      tonePlaying: "#e2e8f2",
       brandRed: "#e8273c",
     });
   });
@@ -65,7 +64,6 @@ describe("designTokens", () => {
       tabInactive: "#d2d2d5",
       tabLensCool: "#5fa8ff66",
       tabLensWarm: "#ff9a5c66",
-      tonePlaying: "#2c2c2d",
       brandRed: "#e8273c",
     });
   });
@@ -202,7 +200,6 @@ describe("designTokensCss", () => {
       "--tab-inactive": "var(--st-color-tab-inactive)",
       "--tab-lens-cool": "var(--st-color-tab-lens-cool)",
       "--tab-lens-warm": "var(--st-color-tab-lens-warm)",
-      "--tone-playing": "var(--st-color-tone-playing)",
       "--brand-red": "var(--st-color-brand-red)",
       "--radius": "var(--st-radius-base)",
       ...Object.fromEntries(tones.map((tone) => [`--tone-${tone}`, `var(--st-tone-${tone})`])),
@@ -230,7 +227,6 @@ describe("designTokensCss", () => {
     expect(resolveIn(darkTheme, "--tone-rising")).toBe("#da85c9");
     expect(resolveIn(darkTheme, "--tone-mid")).toBe("#f1f1f3");
     expect(resolveIn(darkTheme, "--tab-pill")).toBe("#ffffff24");
-    expect(resolveIn(root, "--tone-playing")).toBe("#e2e8f2");
     expect(resolveIn(darkTheme, "--radius")).toBe("12px");
   });
 });

@@ -16,9 +16,8 @@ export type TokenGroup = keyof ThemeTokens;
  * Design tokens shared by `apps/web` and the NitroUI mobile app (ADR-0002), as a light and a dark theme
  * with the same keys. Colors are the shadcn/ui semantic surface/foreground pairs on the Harbour Navy
  * palette in light and near-black neutrals in dark (ADR-0004), plus the floating tab bar glass, its
- * active capsule, inactive label and moving-lens colour fringe, the tone-playing highlight behind the
- * syllable being spoken, and the logo red. `tone` holds the color of each tone's Sound Spelling
- * syllable text and tone stroke; mid is the ink color.
+ * active capsule, inactive label and moving-lens colour fringe, and the logo red. `tone` holds the
+ * color of each tone's Sound Spelling syllable text and tone stroke; mid is the ink color.
  * Type, spacing, radius and opacity are shared by both themes.
  * Apps style only through these tokens, never through raw color or size literals.
  */
@@ -35,8 +34,9 @@ export type DesignTokens = typeof designTokens;
  * `--st-color-card-foreground`, `space["0.5"]` becomes `--st-space-0_5`; `.dark` repeats only values
  * that differ), then points every semantic variable at one of them: the shadcn/ui `--background`,
  * `--primary`, ..., `--overlay`, the `--tab-glass`, `--tab-pill`, `--tab-inactive`, `--tab-lens-cool`,
- * `--tab-lens-warm`, `--tone-playing` and `--brand-red` colors, `--radius`, and per tone `--tone-<tone>` (syllable text and tone stroke). Semantic variables
- * never hold a raw value, so a Paper change is one edit in `designTokens`.
+ * `--tab-lens-warm` and `--brand-red` colors, `--radius`, and per tone `--tone-<tone>` (syllable text
+ * and tone stroke). Semantic variables never hold a raw value, so a Paper change is one edit in
+ * `designTokens`.
  */
 export const designTokensCss = themeCss();
 
@@ -80,7 +80,6 @@ function lightTheme() {
       tabInactive: "#4a5d78",
       tabLensCool: "#5fa8ff66",
       tabLensWarm: "#ff9a5c66",
-      tonePlaying: "#e2e8f2",
       brandRed: "#e8273c",
     },
     tone: {
@@ -122,7 +121,6 @@ function darkTheme() {
       tabInactive: "#d2d2d5",
       tabLensCool: "#5fa8ff66",
       tabLensWarm: "#ff9a5c66",
-      tonePlaying: "#2c2c2d",
       brandRed: "#e8273c",
     },
     tone: {
