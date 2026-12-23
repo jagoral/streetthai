@@ -1,12 +1,14 @@
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
+import { parseArgs } from "node:util";
 import {
   createElevenLabsSpeaker,
   createElevenLabsTranscriber,
   createGeminiWriter,
   createMaster,
+  reuseTexts,
   runPipeline,
   samplerBriefs,
   type RunFfmpeg,
@@ -19,6 +21,9 @@ class PipelineSetupError extends Error {
   }
 }
 
+const { values: options } = parseArgs({
+  options: { reuse: { type: "string" }, rewrite: { type: "string", multiple: true, default: [] } },
+});
 const packId = "sampler";
 const draftDir = join(import.meta.dirname, "../../.content-drafts", packId);
 const gemini = { apiKey: requiredKey("GEMINI_API_KEY"), fetch };
@@ -30,7 +35,7 @@ if (existsSync(draftDir)) {
 const { pack, reports } = await runPipeline(
   { packId, briefs: samplerBriefs, maxAttempts: 3 },
   {
-    write: createGeminiWriter(gemini),
+    write: reuseTexts(await textsToKeep(), createGeminiWriter(gemini)),
     speak: createElevenLabsSpeaker(elevenLabs),
     transcribe: createElevenLabsTranscriber(elevenLabs),
     master: createMaster(runFfmpeg()),
@@ -49,6 +54,19 @@ for (const report of reports) {
 }
 console.log(`Drafts are in ${draftDir}`);
 if (!pack.automatedChecksPassed) process.exitCode = 1;
+
+async function textsToKeep(): Promise<ReadonlyMap<string, string>> {
+  if (options.reuse === undefined) return new Map();
+  const rawDir = join(options.reuse, "raw");
+  const files = (await readdir(rawDir)).toSorted();
+  const texts = await Promise.all(
+    files.map(
+      async (file) =>
+        [file.replace(/-\d+\.json$/, ""), await readFile(join(rawDir, file), "utf8")] as const,
+    ),
+  );
+  return new Map(texts.filter(([id]) => !options.rewrite.includes(id)));
+}
 
 function requiredKey(name: "GEMINI_API_KEY" | "ELEVENLABS_API_KEY"): string {
   const value = process.env[name]?.trim() ?? "";

@@ -1,6 +1,6 @@
 import { parseStudioPack } from "@streetthai/content";
 import { describe, expect, test } from "vitest";
-import { runPipeline, saysTheSame, type PipelineAdapters } from "../index.ts";
+import { reuseTexts, runPipeline, saysTheSame, type PipelineAdapters } from "../index.ts";
 import { femaleQuestion, generated, statementBrief } from "./builders.ts";
 
 const maleThai = "จอดตลาดครับ";
@@ -133,6 +133,24 @@ test("keeps phrases in brief order however long each one takes", async () => {
     },
   );
   expect(pack.phrases.map((card) => card.id)).toEqual(ids);
+});
+
+describe("reuseTexts", () => {
+  const written = { text: "new", inputTokens: 1, outputTokens: 2 };
+  const write = reuseTexts(new Map([["stop-here", "kept"]]), async () => written);
+
+  test("keeps the text of a listed card without calling the model", async () => {
+    expect(await write(statementBrief, [])).toEqual({
+      text: "kept",
+      inputTokens: 0,
+      outputTokens: 0,
+    });
+  });
+
+  test("writes a new text for an unlisted card, or once the kept one fails a check", async () => {
+    expect(await write({ ...statementBrief, id: "other" }, [])).toEqual(written);
+    expect(await write(statementBrief, ["male: too long."])).toEqual(written);
+  });
 });
 
 describe("saysTheSame", () => {

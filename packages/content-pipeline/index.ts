@@ -11,6 +11,7 @@ export { aiVoiceTags, createMaster, type RunFfmpeg } from "./lib/mastering.ts";
 export { LoudnessReportError } from "./lib/parse/loudness.ts";
 export type { PhraseBrief } from "./lib/phrase-brief.ts";
 export {
+  reuseTexts,
   runPipeline,
   type PipelineAdapters,
   type PipelineRequest,

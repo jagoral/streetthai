@@ -116,6 +116,14 @@ export async function runPipeline(
 
 const phrasesAtOnce = 3;
 
+/** Keeps already accepted raw texts, by brief id, and sends every other brief to `write`. */
+export function reuseTexts(texts: ReadonlyMap<string, string>, write: WritePhrase): WritePhrase {
+  return async (brief, problems) => {
+    const text = problems.length === 0 ? texts.get(brief.id) : undefined;
+    return text === undefined ? write(brief, problems) : { text, inputTokens: 0, outputTokens: 0 };
+  };
+}
+
 interface MadePhrase {
   readonly card: PhraseCard | undefined;
   readonly report: PhraseReport;

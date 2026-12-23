@@ -8,6 +8,11 @@ export const voiceIds = {
   male: "uI1epevl1X6hqrxEciKt",
 } as const satisfies Readonly<Record<Voice, string>>;
 
+const delivery = {
+  female: "",
+  male: "[calm, unhurried] ",
+} as const satisfies Readonly<Record<Voice, string>>;
+
 export interface ElevenLabsOptions {
   readonly apiKey: string;
   readonly fetch: typeof globalThis.fetch;
@@ -31,7 +36,12 @@ export function createElevenLabsSpeaker(options: ElevenLabsOptions): Speak {
       `/v1/text-to-speech/${voiceIds[voice]}?output_format=mp3_44100_128`,
       {
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ text: thai, model_id: "eleven_v4", language_code: "th", seed }),
+        body: JSON.stringify({
+          text: `${delivery[voice]}${thai}`,
+          model_id: "eleven_v4",
+          language_code: "th",
+          seed,
+        }),
       },
     );
     const credits = Number.parseInt(response.headers.get("character-cost") ?? "", 10);

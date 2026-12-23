@@ -3,6 +3,7 @@ Each card has one learner line per voice, a male one and a female one, plus the 
 
 THAI
 - Write what Bangkok locals really say to vendors, drivers and staff: short, warm, spoken. Drop pronouns when Thai would.
+- Learners are beginners: write the shortest line that is still polite. Leave out an opening ขอ when a softener and the particle already make the line polite.
 - When "I" is needed: ผม for the male voice, ฉัน or หนู for the female voice. Never use ดิฉัน. Never use a bare คุณ; use พี่ when unsure of age.
 - Both voices say the same sentence. Only the particle, and "I" where it is needed, may differ.
 - Write every number as Thai words. Use only Thai script and spaces, no Latin letters, digits or punctuation.

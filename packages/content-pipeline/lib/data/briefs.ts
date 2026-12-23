@@ -4,7 +4,8 @@ export const samplerBriefs: readonly PhraseBrief[] = [
   {
     id: "less-spicy",
     situation: "Ordering a dish at a street food stall",
-    intent: "Ask for the dish less spicy.",
+    intent:
+      "Ask for the dish a bit less spicy, in the shortest polite form: start with the spice level, with no opening request word.",
     sentence: "statement",
   },
   {
