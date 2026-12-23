@@ -541,7 +541,6 @@ describe("the ball never crosses a word and the words never move", () => {
       window.scrollTo(0, document.documentElement.scrollHeight);
       playButton().click();
       await expectPhase("waiting");
-      const words = wordBoxes();
       const layout = wordOffsets();
       sound({ audio, motion, line });
       await expectPhase("leaving");
@@ -567,6 +566,7 @@ describe("the ball never crosses a word and the words never move", () => {
 
       audio.finish();
       await expectPhase("returning");
+      const words = wordBoxes();
       for (let time = 0; time < flight; time += 20) {
         motion.advance(20);
         if (time > 60) expectOffWords(words, `${card.id} flying home at ${time}`);
