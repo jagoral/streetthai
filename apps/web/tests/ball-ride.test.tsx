@@ -8,7 +8,13 @@ import {
   type PhraseLine,
   type SyllableMoment,
 } from "@streetthai/content";
-import { designTokensCss, toneStrokePath, toneStrokePoint, tones } from "@streetthai/ui";
+import {
+  designTokens,
+  designTokensCss,
+  toneStrokePath,
+  toneStrokePoint,
+  tones,
+} from "@streetthai/ui";
 import { useParams } from "@tanstack/react-router";
 import { afterEach, beforeAll, beforeEach, describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
@@ -131,6 +137,43 @@ test.each(["light", "dark"] as const)(
 
     await expectPhase("home");
     expectAtRest(motion);
+  },
+);
+
+test.each(["light", "dark"] as const)(
+  "in %s every word, stroke and fill keeps its tone's colour at rest, while it plays and after a failure",
+  async (theme) => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    const { audio, motion, line } = await mountCard(phraseCard("order-holy-basil"));
+    expect(new Set(line.syllables.map(({ tone }) => tone)).size).toBe(tones.length);
+    const toneColours = line.syllables.map(({ tone }) => {
+      const colour = rgb(designTokens[theme].tone[tone]);
+      return { word: colour, wordOpacity: "1", stroke: colour, fill: colour };
+    });
+    expect(paintedSyllables()).toEqual(toneColours);
+
+    await play().click();
+    await expectPhase("waiting");
+    expect(paintedSyllables()).toEqual(toneColours);
+
+    sound({ audio, motion, line });
+    const { starts, ends } = timingOf(line);
+    for (const [index, start] of starts.entries()) {
+      const position = Math.max(running + 0.01, (start + (ends[index] ?? start)) / 2);
+      playTo({ audio, motion, line, position });
+      if (index > 0) await expectPhase("riding");
+      expect(fills().filter((path) => path !== null)).toHaveLength(index + 1);
+      expect(paintedSyllables(), `voice on syllable ${index}`).toEqual(toneColours);
+    }
+
+    audio.fail(new ClipPlaybackError(line.clip?.url ?? ""));
+    await expect.element(page.getByRole("alert")).toBeVisible();
+    await expectPhase("returning");
+    expect(paintedSyllables()).toEqual(toneColours);
+    motion.advance();
+    motion.advance(flight);
+    await expectPhase("home");
+    expect(paintedSyllables()).toEqual(toneColours);
   },
 );
 
@@ -713,6 +756,30 @@ function fills(): (string | null)[] {
   return [...document.querySelectorAll('[data-slot="tone-fill"]')].map((path) =>
     path.getAttribute("d"),
   );
+}
+
+function paintedSyllables() {
+  return syllableElements().map((syllable) => {
+    const styleOf = (selector: string) => {
+      const element = syllable.querySelector(selector);
+      if (element === null) throw new Error(`a syllable has no ${selector}`);
+      return getComputedStyle(element);
+    };
+    const word = styleOf('[data-slot="tone-syllable-text"]');
+    return {
+      word: word.color,
+      wordOpacity: word.opacity,
+      stroke: styleOf('[data-slot="tone-stroke"] path:first-child').stroke,
+      fill: styleOf('[data-slot="tone-fill"]').stroke,
+    };
+  });
+}
+
+function rgb(hex: string): string {
+  const [red, green, blue] = [1, 3, 5].map((start) =>
+    Number.parseInt(hex.slice(start, start + 2), 16),
+  );
+  return `rgb(${red}, ${green}, ${blue})`;
 }
 
 function strokeOpacities(): string[] {
