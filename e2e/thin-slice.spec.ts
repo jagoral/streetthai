@@ -4,11 +4,12 @@ import { expect, test } from "./network-guard.ts";
 
 test.use({ serviceWorkers: "block" });
 
-test("a learner goes from Home to Phrases, hears a row, opens its card and Play starts the clip again", async ({
+test("a learner goes from Home to Phrases, hears the open phrase with Space, stops it on its row and Play starts it again", async ({
   page,
 }) => {
   const card = thinSlice.phrases.find(({ access }) => access === "free");
   if (card === undefined) throw new Error("the committed pack has no free phrase");
+  const title = card.meaning.replace(/\.$/, "");
   const clipUrl = card.lines.male.clip.url;
   const clip = await readFile(new URL("../src/content/fixtures/fixture-clip.mp3", import.meta.url));
   await page.route(clipUrl, (route) =>
@@ -40,11 +41,11 @@ test("a learner goes from Home to Phrases, hears a row, opens its card and Play 
     .getByRole("link", { name: "Phrases" })
     .click();
   await expect(page.getByRole("heading", { level: 1, name: "Phrases" })).toBeVisible();
-  await page.getByRole("button", { name: `Play: ${card.meaning}` }).click();
+  await expect(page.getByRole("heading", { level: 2, name: card.meaning })).toBeVisible();
+  await page.keyboard.press("Space");
   await expect.poll(startedClips).toEqual([{ src: clipUrl, outcome: "playing" }]);
-  await page.getByRole("link", { name: `Open: ${card.meaning}` }).click();
-  await expect(page.getByRole("heading", { level: 1, name: card.meaning })).toBeVisible();
-  await page.getByRole("button", { name: "Play your line" }).click();
+  await page.getByRole("link", { name: `${title}, open` }).click();
+  await page.getByRole("button", { name: `Play: ${card.meaning}`, pressed: false }).click();
 
   await expect.poll(startedClips).toEqual([
     { src: clipUrl, outcome: "playing" },

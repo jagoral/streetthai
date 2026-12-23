@@ -30,6 +30,7 @@ test("a locked phrase opens the Paywall, and buying the Thailand Pass opens the 
 }) => {
   const locked = thinSlice.phrases.find(({ access }) => access === "pass");
   if (locked === undefined) throw new Error("the committed pack has no locked phrase");
+  const title = locked.meaning.replace(/\.$/, "");
   const openedPayloads: FakePaddleOpenPayload[] = [];
   const issuedCode = "482913";
   const sessionToken = "e2e-session-token";
@@ -197,7 +198,7 @@ test("a locked phrase opens the Paywall, and buying the Thailand Pass opens the 
 
   await page.goto("/phrases");
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
-  await page.getByRole("link", { name: `${locked.meaning} Locked.` }).click();
+  await page.getByRole("link", { name: `${title}, locked` }).click();
 
   await expect(page.getByRole("heading", { level: 1, name: "90-Day Thailand Pass" })).toBeVisible();
   await expect(page.getByText(locked.meaning, { exact: true })).toBeFocused();
@@ -232,9 +233,8 @@ test("a locked phrase opens the Paywall, and buying the Thailand Pass opens the 
   });
   await page.getByRole("button", { name: "Done" }).click();
 
-  await expect(page.getByRole("heading", { level: 1, name: locked.meaning })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: locked.meaning })).toBeVisible();
   expect(new URL(page.url()).pathname).toBe(`/phrases/${locked.id}`);
-  await page.getByRole("link", { name: "Back to Phrases" }).click();
-  await expect(page.getByRole("link", { name: `Open: ${locked.meaning}` })).toBeAttached();
-  await expect(page.getByText("With the Thailand Pass")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: `${title}, open` })).toBeVisible();
+  await expect(page.getByRole("link", { name: /, locked$/ })).toHaveCount(0);
 });

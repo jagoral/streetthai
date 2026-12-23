@@ -26,7 +26,10 @@ export function useStageKeys(keys: StageKeys): void {
   }, []);
 }
 
-/** Give it to a switch as `onMouseDown`: a mouse click then leaves the focus where it was. */
+/**
+ * Give it to a switch or a rail item as `onMouseDown`: a mouse click then leaves the focus where it was,
+ * and the keys of the stage keep working.
+ */
 export function keepFocus(event: MouseEvent): void {
   event.preventDefault();
 }
