@@ -30,6 +30,7 @@ export default defineConfig({
           name: "browser",
           include: ["**/*.test.tsx", "**/*.browser.test.ts"],
           exclude,
+          maxWorkers: "100%",
           browser: {
             enabled: true,
             headless: true,

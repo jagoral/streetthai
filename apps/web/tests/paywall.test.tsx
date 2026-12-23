@@ -26,6 +26,7 @@ import { PaywallScreen } from "../src/features/paywall/paywall-screen.tsx";
 import { paywallRefundLine } from "../src/legal/refund.ts";
 import { legalTextDate } from "../src/legal/seller.ts";
 import globalCss from "../src/styles.css?inline";
+import { contentShown } from "./content-shown.ts";
 
 const TEST_DB_NAME = "streetthai-paywall-test";
 const DAY_0 = new Date("2026-01-01T00:00:00.000Z");
@@ -116,7 +117,7 @@ test("preselects 90-Day Thailand Pass, reveals verbatim 4-row matrix, requires A
   };
 
   const connection = createTestConnection();
-  mount(
+  await mount(
     <PaywallScreen
       connection={connection}
       billingApi={billingApi}
@@ -255,7 +256,7 @@ test("shows Activating your pass while polling and falls back to email message a
   };
 
   const connection = createTestConnection();
-  mount(
+  await mount(
     <PaywallScreen
       connection={connection}
       billingApi={billingApi}
@@ -314,7 +315,7 @@ test("blocks Subscription purchase when Thailand Pass is active and offers Exten
     },
   };
 
-  mount(
+  await mount(
     <PaywallScreen
       connection={connection}
       billingApi={billingApi}
@@ -372,7 +373,7 @@ test("blocks Thailand Pass purchase when Subscription is active", async () => {
     },
   };
 
-  mount(
+  await mount(
     <PaywallScreen
       connection={connection}
       billingApi={billingApi}
@@ -429,7 +430,7 @@ test("does not treat an expired Thailand Pass in Offline Allowance as an active 
     },
   };
 
-  mount(
+  await mount(
     <PaywallScreen
       connection={connection}
       billingApi={billingApi}
@@ -525,7 +526,7 @@ test("uses subscription-specific activating copy and static error copy on Paddle
   };
 
   const connection = createTestConnection();
-  mount(
+  await mount(
     <PaywallScreen
       connection={connection}
       billingApi={billingApi}
@@ -576,7 +577,7 @@ function createTestConnection(): DbConnection {
   });
 }
 
-function mount(element: React.ReactNode, connection: DbConnection): void {
+async function mount(element: React.ReactNode, connection: DbConnection): Promise<void> {
   const container = document.createElement("div");
   document.body.append(container);
   const root = createRoot(container);
@@ -587,6 +588,7 @@ function mount(element: React.ReactNode, connection: DbConnection): void {
     const { db } = await connection.open();
     await db.close();
   });
+  await contentShown(container);
 }
 
 async function clearTestDatabases(nameFragment: string): Promise<void> {

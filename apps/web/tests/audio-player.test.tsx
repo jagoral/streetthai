@@ -1,5 +1,5 @@
 import type { ClipTime } from "@streetthai/content";
-import { afterEach, expect, test } from "vitest";
+import { afterAll, expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
 import clipUrl from "../../../src/content/fixtures/fixture-clip.mp3?url";
 import {
@@ -9,11 +9,11 @@ import {
 } from "../src/audio/audio-player.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 
-afterEach(() => {
+afterAll(() => {
   document.body.replaceChildren();
 });
 
-test("the HTML audio player plays a clip and resolves when it ends", async () => {
+test.concurrent("the HTML audio player plays a clip and resolves when it ends", async () => {
   const { player, elements } = recordingPlayer();
 
   await tap(() => player.play(clipUrl));
@@ -23,7 +23,7 @@ test("the HTML audio player plays a clip and resolves when it ends", async () =>
   expect(elements[0]?.ended).toBe(true);
 });
 
-test("stop resolves the clip it interrupts, and the next clip reuses the same audio element", async () => {
+test.concurrent("stop resolves the clip it interrupts, and the next clip reuses the same audio element", async () => {
   const { player, elements } = recordingPlayer();
 
   await tap(() => {
@@ -40,7 +40,7 @@ test("stop resolves the clip it interrupts, and the next clip reuses the same au
   expect(audio?.ended).toBe(true);
 });
 
-test("a clip that cannot load rejects, and the next clip still plays", async () => {
+test.concurrent("a clip that cannot load rejects, and the next clip still plays", async () => {
   const { player, elements } = recordingPlayer();
 
   await expect(tap(() => player.play("/missing-clip.mp3"))).rejects.toBeInstanceOf(
@@ -51,7 +51,7 @@ test("a clip that cannot load rejects, and the next clip still plays", async () 
   expect(elements[0]?.ended).toBe(true);
 });
 
-test("a clip replaced by another resolves, and only the new clip reports its failure", async () => {
+test.concurrent("a clip replaced by another resolves, and only the new clip reports its failure", async () => {
   const { player } = recordingPlayer();
   const outcomes: string[] = [];
 
@@ -69,7 +69,7 @@ test("a clip replaced by another resolves, and only the new clip reports its fai
   expect(outcomes).toEqual(["first stopped", "second failed: /missing-clip.mp3"]);
 });
 
-test("a media error after the clip has started rejects", async () => {
+test.concurrent("a media error after the clip has started rejects", async () => {
   const { player, elements } = recordingPlayer();
 
   await expect(
@@ -83,7 +83,7 @@ test("a media error after the clip has started rejects", async () => {
   ).rejects.toBeInstanceOf(ClipPlaybackError);
 });
 
-test("plays at the requested rate, and at full speed again when none is given", async () => {
+test.concurrent("plays at the requested rate, and at full speed again when none is given", async () => {
   const { player, elements } = recordingPlayer();
 
   await tap(() => player.play(clipUrl, { playbackRate: 0.75 }));
@@ -94,7 +94,7 @@ test("plays at the requested rate, and at full speed again when none is given", 
   expect(elements[0]?.playbackRate).toBe(1);
 });
 
-test("the speed of the clip that plays can change without stopping it", async () => {
+test.concurrent("the speed of the clip that plays can change without stopping it", async () => {
   const { player, elements } = recordingPlayer();
 
   await tap(async () => {
@@ -111,7 +111,7 @@ test("the speed of the clip that plays can change without stopping it", async ()
   expect(elements[0]?.ended).toBe(true);
 });
 
-test("a speed set while nothing plays does not reach the next clip", async () => {
+test.concurrent("a speed set while nothing plays does not reach the next clip", async () => {
   const { player, elements } = recordingPlayer();
   player.setPlaybackRate(0.75);
   await tap(() => player.play(clipUrl));
@@ -120,7 +120,7 @@ test("a speed set while nothing plays does not reach the next clip", async () =>
   expect(elements[0]?.playbackRate).toBe(1);
 });
 
-test.each([1, 0.75])(
+test.concurrent.each([1, 0.75])(
   "at %sx the clip time runs in media time, up to the clip's full length",
   async (playbackRate) => {
     const { player, elements } = recordingPlayer();
@@ -144,7 +144,7 @@ test.each([1, 0.75])(
   },
 );
 
-test("there is no clip time before a clip's length is known, also right after another clip", async () => {
+test.concurrent("there is no clip time before a clip's length is known, also right after another clip", async () => {
   const { player, elements } = recordingPlayer();
   expect(player.clipTime()).toBeUndefined();
   const early: (ClipTime | undefined)[] = [];
@@ -164,7 +164,7 @@ test("there is no clip time before a clip's length is known, also right after an
   expect(early).toEqual([undefined, undefined]);
 });
 
-test("there is no clip time while the browser reports an endless length", async () => {
+test.concurrent("there is no clip time while the browser reports an endless length", async () => {
   const { player, elements } = recordingPlayer();
 
   await tap(async () => {
@@ -177,7 +177,7 @@ test("there is no clip time while the browser reports an endless length", async 
   });
 });
 
-test("there is no clip time once the clip has ended", async () => {
+test.concurrent("there is no clip time once the clip has ended", async () => {
   const { player } = recordingPlayer();
 
   await tap(() => player.play(clipUrl));
@@ -185,7 +185,7 @@ test("there is no clip time once the clip has ended", async () => {
   expect(player.clipTime()).toBeUndefined();
 });
 
-test("there is no clip time from the moment the clip is stopped", async () => {
+test.concurrent("there is no clip time from the moment the clip is stopped", async () => {
   const { player, elements } = recordingPlayer();
 
   await tap(async () => {
@@ -199,7 +199,7 @@ test("there is no clip time from the moment the clip is stopped", async () => {
   expect(player.clipTime()).toBeUndefined();
 });
 
-test("there is no clip time after a clip fails, whether or not it had started", async () => {
+test.concurrent("there is no clip time after a clip fails, whether or not it had started", async () => {
   const { player, elements } = recordingPlayer();
 
   await expect(
@@ -264,6 +264,9 @@ function recordingPlayer(): RecordingPlayer {
   return { player, elements };
 }
 
+/** Real clicks take turns, so that tests that wait on real sound can overlap. */
+let lastClick: Promise<void> = Promise.resolve();
+
 async function tap(action: () => Promise<void>): Promise<void> {
   const button = document.createElement("button");
   button.textContent = "Play";
@@ -271,8 +274,10 @@ async function tap(action: () => Promise<void>): Promise<void> {
   button.addEventListener("click", () => {
     outcome = Promise.allSettled([action()]);
   });
-  document.body.replaceChildren(button);
-  await userEvent.click(button);
+  document.body.append(button);
+  const click = lastClick.then(() => userEvent.click(button));
+  lastClick = click.catch(() => undefined);
+  await click;
   if (outcome === undefined) throw new Error("the tap did not run its action");
   const [result] = await outcome;
   if (result?.status === "rejected") throw result.reason;

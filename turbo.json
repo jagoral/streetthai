@@ -25,6 +25,7 @@
       "cache": false
     },
     "//#test:browser": {
+      "dependsOn": ["//#test:bun"],
       "cache": false
     }
   }
