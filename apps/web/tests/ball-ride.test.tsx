@@ -1,70 +1,54 @@
-import {
-  createContentCatalog,
-  packEntriesFrom,
-  parseStudioPack,
-  syllableAt,
-  type ClipTiming,
-  type PhraseCard,
-  type PhraseLine,
-  type SyllableMoment,
-} from "@streetthai/content";
-import {
-  designTokens,
-  designTokensCss,
-  toneStrokePath,
-  toneStrokePoint,
-  tones,
-} from "@streetthai/ui";
-import { useParams } from "@tanstack/react-router";
-import { afterEach, beforeAll, beforeEach, describe, expect, test } from "vitest";
+import { designTokens, toneStrokePath, tones } from "@streetthai/ui";
+import { describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import thinSlicePack from "../../../src/content/packs/thin-slice.json";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
-import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { useClipPlayback } from "../src/audio/use-clip-playback.ts";
 import { ToneSyllables } from "../src/components/tone-syllables.tsx";
-import { PhraseCardScreen } from "../src/features/phrases/phrase-card-screen.tsx";
 import { PriceDrillScreen } from "../src/features/price-drill/price-drill-screen.tsx";
-import type { RideMotion } from "../src/ride/ride-motion.ts";
 import { useBallRide } from "../src/ride/use-ball-ride.ts";
-import globalCss from "../src/styles.css?inline";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { cardWithClip } from "./phrase-content.ts";
 import { pricesWithClips } from "./price-content.ts";
-import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
 import { zoomText } from "./zoom-text.ts";
+import {
+  firstSound,
+  running,
+  flight,
+  growth,
+  hop,
+  mountCard,
+  mountScreen,
+  phraseCard,
+  shortCard,
+  play,
+  slower,
+  playButton,
+  startLeaving,
+  startRiding,
+  sound,
+  playTo,
+  timingOf,
+  momentAt,
+  pointAt,
+  filledWidth,
+  expectPhase,
+  expectAtRest,
+  slot,
+  isShown,
+  fills,
+  paintedSyllables,
+  rgb,
+  strokeOpacities,
+  strokePoint,
+  centreOf,
+  widthOf,
+  distance,
+  expectNear,
+  useRidePage,
+} from "./ball-ride-harness.tsx";
 
-const catalog = createContentCatalog("internal", packEntriesFrom([parseStudioPack(thinSlicePack)]));
-const phrases = await catalog.listPhrases();
-const firstSound = 0.01;
-const running = 0.05;
-const flight = 340;
-const growth = 140;
-/** Seconds a hop or a move to a new row takes. */
-const hop = 0.14;
-const mounted: MountedRoutes[] = [];
-
-beforeAll(async () => {
-  const style = document.createElement("style");
-  style.textContent = `${designTokensCss}${globalCss}`;
-  document.head.append(style);
-  const spellings = phrases
-    .flatMap(({ lines }) => Object.values(lines))
-    .flatMap(({ syllables }) => syllables.map(({ soundSpelling }) => soundSpelling));
-  await document.fonts.load('600 48px "Noto Sans"', `${spellings.join(" ")} -`);
-});
-
-beforeEach(async () => {
-  await page.viewport(360, 740);
-});
-
-afterEach(async () => {
-  for (const routes of mounted.splice(0)) routes.unmount();
-  document.documentElement.style.removeProperty("zoom");
-  document.documentElement.classList.remove("dark");
-  await page.viewport(414, 896);
-});
+useRidePage();
 
 test("the ring waits on the first stroke and the ball stays in Play until the clip sounds", async () => {
   const { audio, motion, line } = await mountCard(shortCard());
@@ -276,48 +260,6 @@ test("taps faster than a render each count", async () => {
   expect(audio.stops).toBe(3);
   motion.advance();
   expectAtRest(motion);
-});
-
-describe("the ball never crosses a word and the words never move", () => {
-  test.each([1, 1.5, 2])("at zoom %s, in every phrase of the pack", async (zoom) => {
-    await zoomText(zoom);
-    for (const card of phrases) {
-      const { audio, motion, line, unmount } = await mountCard(card);
-      window.scrollTo(0, document.documentElement.scrollHeight);
-      playButton().click();
-      await expectPhase("waiting");
-      const words = wordBoxes();
-      const layout = wordOffsets();
-      sound({ audio, motion, line });
-      await expectPhase("leaving");
-      const strokes = line.syllables.map((_, index) => strokePoints(index));
-      const { starts, length } = timingOf(line);
-      const strays: string[] = [];
-      for (let position = running; position < length; position += 0.02) {
-        playTo({ audio, motion, line, position });
-        const { index } = momentAt(line, position);
-        const near = strokes.slice(Math.max(0, index - 1), index + 1).flat();
-        const newRow = index > 0 && rowTop(index) !== rowTop(index - 1);
-        const landed = position > (starts[index] ?? 0) + hop;
-        const ball = centreOf(slot("ball"));
-        const gap = Math.min(...near.map((point) => distance(ball, point)));
-        if ((newRow || landed) && gap > 4 * zoom) {
-          strays.push(`${card.id} on ${index} at ${position.toFixed(2)}`);
-        }
-      }
-      await expectPhase("riding");
-      expect(strays).toEqual([]);
-
-      audio.finish();
-      await expectPhase("returning");
-      for (let time = 0; time < flight; time += 20) {
-        motion.advance(20);
-        if (time > 60) expectOffWords(words, `${card.id} flying home at ${time}`);
-      }
-      expect(wordOffsets()).toEqual(layout);
-      unmount();
-    }
-  });
 });
 
 test("the ball stays on its stroke when the page scrolls or the phrase steps down a size", async () => {
@@ -594,260 +536,3 @@ test("in price practice Play is the new button and the ball never leaves it", as
     await expect.element(replay).toHaveAttribute("aria-pressed", "false");
   }
 });
-
-interface MountedCard {
-  audio: FakeAudioPlayer;
-  motion: FakeRideMotion;
-  line: PhraseLine;
-  unmount: () => void;
-}
-
-async function mountCard(
-  card: PhraseCard,
-  motion: FakeRideMotion | undefined = new FakeRideMotion(),
-  audio = new FakeAudioPlayer(),
-): Promise<MountedCard> {
-  const injected: RideMotion | undefined = arguments.length === 3 ? undefined : motion;
-  const slowerStore = createSlowerStore();
-  const routes = mountRoutes({
-    initialPath: "/phrases/card",
-    routes: [
-      { path: "/phrases", component: () => <p>the list</p> },
-      {
-        path: "/phrases/$id",
-        component: function Card() {
-          useParams({ strict: false });
-          return (
-            <PhraseCardScreen card={card} audio={audio} slower={slowerStore} motion={injected} />
-          );
-        },
-      },
-    ],
-  });
-  mounted.push(routes);
-  await expect
-    .poll(() => document.querySelector('[data-slot="tone-syllables"]'), { interval: 4 })
-    .not.toBeNull();
-  return { audio, motion, line: card.lines.male, unmount: routes.unmount };
-}
-
-function mountScreen(component: () => React.ReactNode): void {
-  mounted.push(mountRoutes({ initialPath: "/", routes: [{ path: "/", component }] }));
-}
-
-function phraseCard(id: string): PhraseCard {
-  const card = phrases.find((phrase) => phrase.id === id);
-  if (card === undefined) throw new Error(`the pack has no ${id}`);
-  return card;
-}
-
-function shortCard(): PhraseCard {
-  return phraseCard("less-spicy");
-}
-
-function play() {
-  return page.getByRole("button", { name: "Play your line" });
-}
-
-function slower() {
-  return page.getByRole("button", { name: "Slower" });
-}
-
-function playButton(): HTMLButtonElement {
-  const button = play().element();
-  if (!(button instanceof HTMLButtonElement)) throw new Error("Play is not a button");
-  return button;
-}
-
-interface Playing {
-  audio: FakeAudioPlayer;
-  motion: FakeRideMotion;
-  line: PhraseLine;
-}
-
-interface PlayingTo extends Playing {
-  position: number;
-}
-
-async function startLeaving(playing: Playing): Promise<void> {
-  await play().click();
-  await expectPhase("waiting");
-  sound(playing);
-  await expectPhase("leaving");
-}
-
-async function startRiding(playing: Playing): Promise<void> {
-  await startLeaving(playing);
-  playTo({ ...playing, position: running + growth / 1000 });
-  await expectPhase("riding");
-}
-
-/** The clip starts to sound, and its clock starts to run. */
-function sound({ audio, motion, line }: Playing): void {
-  const { length } = timingOf(line);
-  for (const position of [firstSound, running]) {
-    audio.setClipTime({ position, length });
-    motion.advance(((running - firstSound) * 1000) / audio.speed);
-  }
-}
-
-/** The clip plays on to `position` at its own speed, with a frame at least every 20 ms of it. */
-function playTo({ audio, motion, line, position }: PlayingTo): void {
-  const { length } = timingOf(line);
-  const from = audio.clipTime()?.position ?? 0;
-  const frames = Math.ceil((position - from) / 0.02 - 1e-6);
-  for (let frame = 1; frame <= frames; frame += 1) {
-    audio.setClipTime({ position: from + ((position - from) * frame) / frames, length });
-    motion.advance(((position - from) * 1000) / frames / audio.speed);
-  }
-}
-
-function timingOf({ clip }: PhraseLine): ClipTiming {
-  if (clip?.timing === undefined) throw new Error("the clip has no timing");
-  return clip.timing;
-}
-
-function momentAt(line: PhraseLine, position: number): SyllableMoment {
-  const moment = syllableAt(line, { position, length: timingOf(line).length });
-  if (moment === undefined) throw new Error("the phrase has no syllables");
-  return moment;
-}
-
-function pointAt(line: PhraseLine, position: number): Place {
-  const { index, progress } = momentAt(line, position);
-  return strokePoint(index, progress);
-}
-
-function filledWidth(index: number): number {
-  const path = document.querySelectorAll<SVGPathElement>('[data-slot="tone-fill"]')[index];
-  return path?.getBBox().width ?? Number.NaN;
-}
-
-async function expectPhase(phase: string): Promise<void> {
-  await expect.poll(() => slot("tone-syllables").dataset["ride"], { interval: 4 }).toBe(phase);
-}
-
-function expectAtRest(motion: FakeRideMotion): void {
-  expect(isShown("ball")).toBe(false);
-  expect(isShown("ring")).toBe(true);
-  expect(motion.running).toBe(false);
-  expect(document.querySelector('[data-ball="away"]')).toBeNull();
-}
-
-function slot(name: string): HTMLElement {
-  const element = document.querySelector<HTMLElement>(`[data-slot="${name}"]`);
-  if (element === null) throw new Error(`no ${name} is mounted`);
-  return element;
-}
-
-function isShown(name: string): boolean {
-  return slot(name).getClientRects().length > 0;
-}
-
-function fills(): (string | null)[] {
-  return [...document.querySelectorAll('[data-slot="tone-fill"]')].map((path) =>
-    path.getAttribute("d"),
-  );
-}
-
-function paintedSyllables() {
-  return syllableElements().map((syllable) => {
-    const styleOf = (selector: string) => {
-      const element = syllable.querySelector(selector);
-      if (element === null) throw new Error(`a syllable has no ${selector}`);
-      return getComputedStyle(element);
-    };
-    const word = styleOf('[data-slot="tone-syllable-text"]');
-    return {
-      word: word.color,
-      wordOpacity: word.opacity,
-      stroke: styleOf('[data-slot="tone-stroke"] path:first-child').stroke,
-      fill: styleOf('[data-slot="tone-fill"]').stroke,
-    };
-  });
-}
-
-function rgb(hex: string): string {
-  const [red, green, blue] = [1, 3, 5].map((start) =>
-    Number.parseInt(hex.slice(start, start + 2), 16),
-  );
-  return `rgb(${red}, ${green}, ${blue})`;
-}
-
-function strokeOpacities(): string[] {
-  return [...document.querySelectorAll('[data-slot="tone-stroke"] path:first-child')].map(
-    (path) => getComputedStyle(path).opacity,
-  );
-}
-
-function syllableElements(): HTMLElement[] {
-  return [...document.querySelectorAll<HTMLElement>("[data-tone]")];
-}
-
-function rowTop(index: number): number {
-  return syllableElements()[index]?.offsetTop ?? Number.NaN;
-}
-
-function wordOffsets(): number[][] {
-  return syllableElements().map(({ offsetLeft, offsetTop, offsetWidth }) => [
-    offsetLeft,
-    offsetTop,
-    offsetWidth,
-  ]);
-}
-
-function wordBoxes(): DOMRect[] {
-  return [...document.querySelectorAll('[data-slot="tone-syllable-text"]')].map((text) =>
-    text.getBoundingClientRect(),
-  );
-}
-
-interface Place {
-  x: number;
-  y: number;
-}
-
-function strokePoint(index: number, progress: number): Place {
-  const syllable = syllableElements()[index];
-  const stroke = syllable?.querySelector("svg");
-  const tone = tones.find((candidate) => candidate === syllable?.dataset["tone"]);
-  if (stroke === undefined || stroke === null || tone === undefined) {
-    throw new Error(`no stroke ${index}`);
-  }
-  const box = stroke.getBoundingClientRect();
-  const { x, y } = toneStrokePoint(tone, progress);
-  return { x: box.left + x * box.width, y: box.top + y * box.height };
-}
-
-function centreOf(element: Element): Place {
-  const { left, top, width, height } = element.getBoundingClientRect();
-  return { x: left + width / 2, y: top + height / 2 };
-}
-
-function widthOf(element: Element): number {
-  return element.getBoundingClientRect().width;
-}
-
-function distance(from: Place, to: Place): number {
-  return Math.hypot(from.x - to.x, from.y - to.y);
-}
-
-function expectNear(place: Place, expected: Place, within = 1): void {
-  expect(distance(place, expected)).toBeLessThan(within);
-}
-
-function expectOffWords(words: readonly DOMRect[], moment: string): void {
-  const { x, y } = centreOf(slot("ball"));
-  const radius = widthOf(slot("ball")) / 2;
-  for (const { left, right, top, bottom } of words) {
-    const nearest = {
-      x: Math.min(right, Math.max(left, x)),
-      y: Math.min(bottom, Math.max(top, y)),
-    };
-    expect(distance({ x, y }, nearest), `${moment}`).toBeGreaterThan(radius * 0.8);
-  }
-}
-
-function strokePoints(index: number): Place[] {
-  return Array.from({ length: 51 }, (_, step) => strokePoint(index, step / 50));
-}

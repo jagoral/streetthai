@@ -1,0 +1,313 @@
+import {
+  createContentCatalog,
+  packEntriesFrom,
+  parseStudioPack,
+  syllableAt,
+  type ClipTiming,
+  type PhraseCard,
+  type PhraseLine,
+  type SyllableMoment,
+} from "@streetthai/content";
+import { designTokensCss, toneStrokePoint, tones } from "@streetthai/ui";
+import { useParams } from "@tanstack/react-router";
+import { afterEach, beforeAll, beforeEach, expect } from "vitest";
+import { page } from "vitest/browser";
+import thinSlicePack from "../../../src/content/packs/thin-slice.json";
+import { createSlowerStore } from "../src/audio/slower-store.ts";
+import { PhraseCardScreen } from "../src/features/phrases/phrase-card-screen.tsx";
+import type { RideMotion } from "../src/ride/ride-motion.ts";
+import globalCss from "../src/styles.css?inline";
+import { FakeAudioPlayer } from "./fake-audio-player.ts";
+import { FakeRideMotion } from "./fake-ride-motion.ts";
+import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
+
+const catalog = createContentCatalog("internal", packEntriesFrom([parseStudioPack(thinSlicePack)]));
+export const phrases = await catalog.listPhrases();
+export const firstSound = 0.01;
+export const running = 0.05;
+export const flight = 340;
+export const growth = 140;
+/** Seconds a hop or a move to a new row takes. */
+export const hop = 0.14;
+const mounted: MountedRoutes[] = [];
+
+/** Loads the styles and fonts, and clears the page after each test. Call it once per test file. */
+export function useRidePage(): void {
+  beforeAll(async () => {
+    const style = document.createElement("style");
+    style.textContent = `${designTokensCss}${globalCss}`;
+    document.head.append(style);
+    const spellings = phrases
+      .flatMap(({ lines }) => Object.values(lines))
+      .flatMap(({ syllables }) => syllables.map(({ soundSpelling }) => soundSpelling));
+    await document.fonts.load('600 48px "Noto Sans"', `${spellings.join(" ")} -`);
+  });
+
+  beforeEach(async () => {
+    await page.viewport(360, 740);
+  });
+
+  afterEach(async () => {
+    for (const routes of mounted.splice(0)) routes.unmount();
+    document.documentElement.style.removeProperty("zoom");
+    document.documentElement.classList.remove("dark");
+    await page.viewport(414, 896);
+  });
+}
+
+export interface MountedCard {
+  audio: FakeAudioPlayer;
+  motion: FakeRideMotion;
+  line: PhraseLine;
+  unmount: () => void;
+}
+
+export async function mountCard(
+  card: PhraseCard,
+  motion: FakeRideMotion | undefined = new FakeRideMotion(),
+  audio = new FakeAudioPlayer(),
+): Promise<MountedCard> {
+  const injected: RideMotion | undefined = arguments.length === 3 ? undefined : motion;
+  const slowerStore = createSlowerStore();
+  const routes = mountRoutes({
+    initialPath: "/phrases/card",
+    routes: [
+      { path: "/phrases", component: () => <p>the list</p> },
+      {
+        path: "/phrases/$id",
+        component: function Card() {
+          useParams({ strict: false });
+          return (
+            <PhraseCardScreen card={card} audio={audio} slower={slowerStore} motion={injected} />
+          );
+        },
+      },
+    ],
+  });
+  mounted.push(routes);
+  await expect
+    .poll(() => document.querySelector('[data-slot="tone-syllables"]'), { interval: 4 })
+    .not.toBeNull();
+  return { audio, motion, line: card.lines.male, unmount: routes.unmount };
+}
+
+export function mountScreen(component: () => React.ReactNode): void {
+  mounted.push(mountRoutes({ initialPath: "/", routes: [{ path: "/", component }] }));
+}
+
+export function phraseCard(id: string): PhraseCard {
+  const card = phrases.find((phrase) => phrase.id === id);
+  if (card === undefined) throw new Error(`the pack has no ${id}`);
+  return card;
+}
+
+export function shortCard(): PhraseCard {
+  return phraseCard("less-spicy");
+}
+
+export function play() {
+  return page.getByRole("button", { name: "Play your line" });
+}
+
+export function slower() {
+  return page.getByRole("button", { name: "Slower" });
+}
+
+export function playButton(): HTMLButtonElement {
+  const button = play().element();
+  if (!(button instanceof HTMLButtonElement)) throw new Error("Play is not a button");
+  return button;
+}
+
+export interface Playing {
+  audio: FakeAudioPlayer;
+  motion: FakeRideMotion;
+  line: PhraseLine;
+}
+
+export interface PlayingTo extends Playing {
+  position: number;
+}
+
+export async function startLeaving(playing: Playing): Promise<void> {
+  await play().click();
+  await expectPhase("waiting");
+  sound(playing);
+  await expectPhase("leaving");
+}
+
+export async function startRiding(playing: Playing): Promise<void> {
+  await startLeaving(playing);
+  playTo({ ...playing, position: running + growth / 1000 });
+  await expectPhase("riding");
+}
+
+/** The clip starts to sound, and its clock starts to run. */
+export function sound({ audio, motion, line }: Playing): void {
+  const { length } = timingOf(line);
+  for (const position of [firstSound, running]) {
+    audio.setClipTime({ position, length });
+    motion.advance(((running - firstSound) * 1000) / audio.speed);
+  }
+}
+
+/** The clip plays on to `position` at its own speed, with a frame at least every 20 ms of it. */
+export function playTo({ audio, motion, line, position }: PlayingTo): void {
+  const { length } = timingOf(line);
+  const from = audio.clipTime()?.position ?? 0;
+  const frames = Math.ceil((position - from) / 0.02 - 1e-6);
+  for (let frame = 1; frame <= frames; frame += 1) {
+    audio.setClipTime({ position: from + ((position - from) * frame) / frames, length });
+    motion.advance(((position - from) * 1000) / frames / audio.speed);
+  }
+}
+
+export function timingOf({ clip }: PhraseLine): ClipTiming {
+  if (clip?.timing === undefined) throw new Error("the clip has no timing");
+  return clip.timing;
+}
+
+export function momentAt(line: PhraseLine, position: number): SyllableMoment {
+  const moment = syllableAt(line, { position, length: timingOf(line).length });
+  if (moment === undefined) throw new Error("the phrase has no syllables");
+  return moment;
+}
+
+export function pointAt(line: PhraseLine, position: number): Place {
+  const { index, progress } = momentAt(line, position);
+  return strokePoint(index, progress);
+}
+
+export function filledWidth(index: number): number {
+  const path = document.querySelectorAll<SVGPathElement>('[data-slot="tone-fill"]')[index];
+  return path?.getBBox().width ?? Number.NaN;
+}
+
+export async function expectPhase(phase: string): Promise<void> {
+  await expect.poll(() => slot("tone-syllables").dataset["ride"], { interval: 4 }).toBe(phase);
+}
+
+export function expectAtRest(motion: FakeRideMotion): void {
+  expect(isShown("ball")).toBe(false);
+  expect(isShown("ring")).toBe(true);
+  expect(motion.running).toBe(false);
+  expect(document.querySelector('[data-ball="away"]')).toBeNull();
+}
+
+export function slot(name: string): HTMLElement {
+  const element = document.querySelector<HTMLElement>(`[data-slot="${name}"]`);
+  if (element === null) throw new Error(`no ${name} is mounted`);
+  return element;
+}
+
+export function isShown(name: string): boolean {
+  return slot(name).getClientRects().length > 0;
+}
+
+export function fills(): (string | null)[] {
+  return [...document.querySelectorAll('[data-slot="tone-fill"]')].map((path) =>
+    path.getAttribute("d"),
+  );
+}
+
+export function paintedSyllables() {
+  return syllableElements().map((syllable) => {
+    const styleOf = (selector: string) => {
+      const element = syllable.querySelector(selector);
+      if (element === null) throw new Error(`a syllable has no ${selector}`);
+      return getComputedStyle(element);
+    };
+    const word = styleOf('[data-slot="tone-syllable-text"]');
+    return {
+      word: word.color,
+      wordOpacity: word.opacity,
+      stroke: styleOf('[data-slot="tone-stroke"] path:first-child').stroke,
+      fill: styleOf('[data-slot="tone-fill"]').stroke,
+    };
+  });
+}
+
+export function rgb(hex: string): string {
+  const [red, green, blue] = [1, 3, 5].map((start) =>
+    Number.parseInt(hex.slice(start, start + 2), 16),
+  );
+  return `rgb(${red}, ${green}, ${blue})`;
+}
+
+export function strokeOpacities(): string[] {
+  return [...document.querySelectorAll('[data-slot="tone-stroke"] path:first-child')].map(
+    (path) => getComputedStyle(path).opacity,
+  );
+}
+
+export function syllableElements(): HTMLElement[] {
+  return [...document.querySelectorAll<HTMLElement>("[data-tone]")];
+}
+
+export function rowTop(index: number): number {
+  return syllableElements()[index]?.offsetTop ?? Number.NaN;
+}
+
+export function wordOffsets(): number[][] {
+  return syllableElements().map(({ offsetLeft, offsetTop, offsetWidth }) => [
+    offsetLeft,
+    offsetTop,
+    offsetWidth,
+  ]);
+}
+
+export function wordBoxes(): DOMRect[] {
+  return [...document.querySelectorAll('[data-slot="tone-syllable-text"]')].map((text) =>
+    text.getBoundingClientRect(),
+  );
+}
+
+export interface Place {
+  x: number;
+  y: number;
+}
+
+export function strokePoint(index: number, progress: number): Place {
+  const syllable = syllableElements()[index];
+  const stroke = syllable?.querySelector("svg");
+  const tone = tones.find((candidate) => candidate === syllable?.dataset["tone"]);
+  if (stroke === undefined || stroke === null || tone === undefined) {
+    throw new Error(`no stroke ${index}`);
+  }
+  const box = stroke.getBoundingClientRect();
+  const { x, y } = toneStrokePoint(tone, progress);
+  return { x: box.left + x * box.width, y: box.top + y * box.height };
+}
+
+export function centreOf(element: Element): Place {
+  const { left, top, width, height } = element.getBoundingClientRect();
+  return { x: left + width / 2, y: top + height / 2 };
+}
+
+export function widthOf(element: Element): number {
+  return element.getBoundingClientRect().width;
+}
+
+export function distance(from: Place, to: Place): number {
+  return Math.hypot(from.x - to.x, from.y - to.y);
+}
+
+export function expectNear(place: Place, expected: Place, within = 1): void {
+  expect(distance(place, expected)).toBeLessThan(within);
+}
+
+export function expectOffWords(words: readonly DOMRect[], moment: string): void {
+  const { x, y } = centreOf(slot("ball"));
+  const radius = widthOf(slot("ball")) / 2;
+  for (const { left, right, top, bottom } of words) {
+    const nearest = {
+      x: Math.min(right, Math.max(left, x)),
+      y: Math.min(bottom, Math.max(top, y)),
+    };
+    expect(distance({ x, y }, nearest), `${moment}`).toBeGreaterThan(radius * 0.8);
+  }
+}
+
+export function strokePoints(index: number): Place[] {
+  return Array.from({ length: 51 }, (_, step) => strokePoint(index, step / 50));
+}
