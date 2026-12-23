@@ -1,0 +1,238 @@
+import type { PhraseCard } from "@streetthai/content";
+import type { StreetThaiDb } from "@streetthai/db";
+import {
+  canExtendThailandPass,
+  MAX_BANKED_PASS_DAYS,
+  THAILAND_PASS_DAYS,
+} from "@streetthai/entitlements/client";
+import { useEffect, useEffectEvent, useId, useRef, useState, type RefObject } from "react";
+import type { BillingApiClient } from "../../billing/api-client.ts";
+import type { Clock } from "../../billing/clock.ts";
+import {
+  refreshEntitlementFromServer,
+  type EntitlementRefreshResult,
+} from "../../billing/entitlement-sync.ts";
+import type { PaddleCheckoutAdapter } from "../../billing/paddle-adapter.ts";
+import type { LearnerSession } from "../../billing/session-store.ts";
+import {
+  accessDates,
+  useLearnerSession,
+  useOfflineEntitlement,
+  type EntitlementView,
+} from "../../billing/use-entitlement.ts";
+import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.ts";
+import { useIsDesktop } from "../../stage/stage-window.ts";
+import type { SignInReason } from "../account/sign-in-sheet.tsx";
+import { PASS_PRICE } from "./offer.ts";
+import { activatingLabel, checkingLabel } from "./paywall-words.tsx";
+import { usePassCheckout, type CheckoutMessage, type CheckoutPhase } from "./use-pass-checkout.ts";
+
+export interface PaywallOptions {
+  readonly connection: DbConnection;
+  readonly billingApi: BillingApiClient;
+  readonly paddle: PaddleCheckoutAdapter;
+  readonly clock: Clock;
+  /** The locked phrase that led here. */
+  readonly phrase?: PhraseCard | undefined;
+  readonly onClose: () => void;
+  /** Opens `phrase`, once the Learner has access to it. */
+  readonly onOpenPhrase: () => void;
+  readonly onGoToSettings: () => void;
+  /** Shows the active Pass, which on a desktop is where the Settings list leads. */
+  readonly onSeePass: () => void;
+}
+
+/** The Paywall's state and what a Learner can do on it, shared by the phone and the desktop. */
+export interface Paywall {
+  readonly db: StreetThaiDb;
+  readonly session: LearnerSession | null;
+  readonly phase: CheckoutPhase;
+  readonly message: CheckoutMessage | null;
+  readonly now: Date;
+  /** The access the offer was made for. While a payment runs it stays as it was. */
+  readonly access: EntitlementView;
+  readonly activeUntil: Date | null;
+  readonly endedAt: Date | null;
+  readonly isBusy: boolean;
+  /** When the active Subscription ends, or `null` without one. */
+  readonly subscribedUntil: Date | null;
+  readonly canExtend: boolean;
+  /** Whether another 90 days would pass the maximum. */
+  readonly isFull: boolean;
+  /** Whether the last payment added days to an active Pass. */
+  readonly isExtending: boolean;
+  /** Whether `phrase` is already open to the Learner, so the Paywall is about to leave. */
+  readonly opensPhrase: boolean;
+  readonly buttonLabel: string;
+  readonly consentedAt: string | null;
+  readonly tickMissing: boolean;
+  readonly hintId: string;
+  readonly signIn: SignInReason | null;
+  readonly consentBox: RefObject<HTMLInputElement | null>;
+  readonly hint: RefObject<HTMLParagraphElement | null>;
+  readonly buyButton: RefObject<HTMLButtonElement | null>;
+  consent(isTicked: boolean): void;
+  buy(): void;
+  restore(): void;
+  closeSignIn(): void;
+  finishSignIn(buyer: LearnerSession, answer: EntitlementRefreshResult): void;
+  /** Leaves the news that the Pass is on. */
+  done(): void;
+}
+
+export function usePaywall({
+  connection,
+  billingApi,
+  paddle,
+  clock,
+  phrase,
+  onClose,
+  onOpenPhrase,
+  onSeePass,
+}: PaywallOptions): Paywall {
+  const { db } = useStreetThaiDb(connection);
+  const session = useLearnerSession(billingApi.session);
+  const cached = useOfflineEntitlement(db, clock);
+  const isDesktop = useIsDesktop();
+  const { phase, message, start, fail } = usePassCheckout({ db, billingApi, paddle, clock });
+
+  const [soldOn, setSoldOn] = useState<EntitlementView | null>(null);
+  const [consentedAt, setConsentedAt] = useState<string | null>(null);
+  const [tickMissing, setTickMissing] = useState(false);
+  const [signIn, setSignIn] = useState<SignInReason | null>(null);
+  const buyAfterSignIn = useRef(false);
+
+  const consentBox = useRef<HTMLInputElement>(null);
+  const hint = useRef<HTMLParagraphElement>(null);
+  const buyButton = useRef<HTMLButtonElement>(null);
+  const hintId = useId();
+
+  const isBusy =
+    phase.kind === "opening" || phase.kind === "checking" || phase.kind === "activating";
+  const isIdle = phase.kind === "idle";
+  const access = isIdle || soldOn === null ? cached : soldOn;
+  const now = clock.now();
+  const isExtending = soldOn !== null && accessDates(soldOn).activeUntil !== null;
+  const { activeUntil, endedAt } = accessDates(access);
+  const subscribedUntil = access.status === "subscription" ? activeUntil : null;
+  const canExtend = activeUntil !== null && canExtendThailandPass(activeUntil, now);
+  const isFull = activeUntil !== null && !canExtend;
+  const opensPhrase = phrase !== undefined && isIdle && cached.hasPaidAccess;
+
+  useEffect(() => {
+    void refreshEntitlementFromServer(billingApi, db, clock);
+  }, [billingApi, db, clock]);
+
+  const openPhrase = useEffectEvent(onOpenPhrase);
+  useEffect(() => {
+    if (opensPhrase) openPhrase();
+  }, [opensPhrase]);
+
+  useEffect(() => {
+    if (!tickMissing) return;
+    consentBox.current?.focus({ preventScroll: true });
+    hint.current?.scrollIntoView({ block: "nearest" });
+  }, [tickMissing]);
+
+  function leaveWithPass() {
+    if (isDesktop) onSeePass();
+    else onClose();
+  }
+
+  function handleAccessFound() {
+    if (phrase === undefined) leaveWithPass();
+  }
+
+  function startCheckout(buyer: LearnerSession, answer?: EntitlementRefreshResult) {
+    if (consentedAt === null) return;
+    setSoldOn(cached);
+    void start({
+      session: buyer,
+      consentedAt,
+      shownExpiresAt: activeUntil,
+      ...(answer === undefined ? {} : { access: answer }),
+      onAccessFound: handleAccessFound,
+      onBackFromDecline: () => buyButton.current?.focus({ preventScroll: true }),
+      onUnclear: () => setConsentedAt(null),
+    });
+  }
+
+  const buyWords =
+    message?.kind === "declined"
+      ? `Try again - ${PASS_PRICE}`
+      : activeUntil === null
+        ? `Get the Pass - ${PASS_PRICE}`
+        : `Extend by ${THAILAND_PASS_DAYS} days - ${PASS_PRICE}`;
+  const buttonLabel = isFull
+    ? `${MAX_BANKED_PASS_DAYS}-day maximum reached`
+    : phase.kind === "activating"
+      ? activatingLabel
+      : phase.kind === "checking"
+        ? checkingLabel
+        : phase.kind === "opening"
+          ? "Opening checkout..."
+          : buyWords;
+
+  return {
+    db,
+    session,
+    phase,
+    message,
+    now,
+    access,
+    activeUntil,
+    endedAt,
+    isBusy,
+    subscribedUntil,
+    canExtend,
+    isFull,
+    isExtending,
+    opensPhrase,
+    buttonLabel,
+    consentedAt,
+    tickMissing,
+    hintId,
+    signIn,
+    consentBox,
+    hint,
+    buyButton,
+    consent(isTicked) {
+      setConsentedAt(isTicked ? clock.now().toISOString() : null);
+      setTickMissing(false);
+    },
+    buy() {
+      if (isBusy || isFull) return;
+      if (consentedAt === null) {
+        setTickMissing(true);
+        consentBox.current?.focus({ preventScroll: true });
+        return;
+      }
+      if (session === null) {
+        buyAfterSignIn.current = true;
+        setSignIn("paywall");
+        return;
+      }
+      startCheckout(session);
+    },
+    restore: () => setSignIn("restore"),
+    closeSignIn() {
+      setSignIn(null);
+      buyAfterSignIn.current = false;
+    },
+    finishSignIn(buyer, answer) {
+      const wantsToBuy = buyAfterSignIn.current;
+      buyAfterSignIn.current = false;
+      if (wantsToBuy) {
+        startCheckout(buyer, answer);
+      } else if (!answer.refreshed) {
+        fail(answer.error);
+      } else if (answer.snapshot.status !== "free") {
+        handleAccessFound();
+      }
+    },
+    done() {
+      if (phrase === undefined) leaveWithPass();
+      else onOpenPhrase();
+    },
+  };
+}

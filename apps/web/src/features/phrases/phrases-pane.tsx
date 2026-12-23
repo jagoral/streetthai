@@ -8,6 +8,9 @@ import type { StageMemory } from "../../stage/stage-memory.ts";
 import type { ListAccess } from "./phrase-list.tsx";
 import type { PhraseListItem } from "./phrase-rows.ts";
 
+/** The heading over the phrases that need the Thailand Pass. */
+export const passHeading = "With the Thailand Pass";
+
 export interface PhrasesPaneProps {
   items: readonly PhraseListItem[];
   openId: string | undefined;
@@ -48,7 +51,7 @@ export function PhrasesPane({
   const step = useRowSteps(
     items,
     items.findIndex(({ id }) => id === openId),
-    (item) => void navigate({ ...linkTo(item, isLocked(item)), replace: !isLocked(item) }),
+    (item) => void navigate({ ...linkTo(item, isLocked(item)), replace: true }),
   );
   useStageKeys(waiting ? {} : { ArrowDown: () => step(1), ArrowUp: () => step(-1) });
 
@@ -139,8 +142,6 @@ export function PhrasesPane({
   );
 }
 
-const passHeading = "With the Thailand Pass";
-
 function linkTo({ id }: PhraseListItem, locked: boolean) {
   return locked
     ? ({ to: "/plans", search: { phrase: id } } as const)
@@ -148,6 +149,9 @@ function linkTo({ id }: PhraseListItem, locked: boolean) {
 }
 
 type PlaceInList = "inside" | "edge" | "below";
+
+/** The share of the heading, with its space above, that has to be in sight for its words to be read. */
+const textShown = 0.7;
 
 function usePlaceInList(
   target: RefObject<HTMLElement | null>,
@@ -161,10 +165,10 @@ function usePlaceInList(
         if (entry === undefined) return;
         const { isIntersecting, intersectionRatio, boundingClientRect, rootBounds } = entry;
         const isPastTop = boundingClientRect.top <= (rootBounds?.top ?? 0);
-        if (intersectionRatio === 1 || isPastTop) setPlace("inside");
+        if (intersectionRatio >= textShown || isPastTop) setPlace("inside");
         else setPlace(isIntersecting ? "edge" : "below");
       },
-      { root: scroller.current, rootMargin: "0px 0px -56px 0px", threshold: [0, 1] },
+      { root: scroller.current, rootMargin: "0px 0px -56px 0px", threshold: [0, textShown] },
     );
     observer.observe(target.current);
     return () => observer.disconnect();

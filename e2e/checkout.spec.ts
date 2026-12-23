@@ -200,8 +200,8 @@ test("a locked phrase opens the Paywall, and buying the Thailand Pass opens the 
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
   await page.getByRole("link", { name: `${title}, locked` }).click();
 
-  await expect(page.getByRole("heading", { level: 1, name: "90-Day Thailand Pass" })).toBeVisible();
-  await expect(page.getByText(locked.meaning, { exact: true })).toBeFocused();
+  await expect(page.getByRole("heading", { level: 2, name: "90-Day Thailand Pass" })).toBeVisible();
+  await expect(page.getByRole("link", { name: `${title}, locked, open` })).toBeFocused();
   await expect(page.getByText("PADDLE.NET* STREETTHAI")).toBeVisible();
 
   const buyButton = page.getByRole("button", { name: "Get the Pass - $19.99" });
@@ -220,7 +220,9 @@ test("a locked phrase opens the Paywall, and buying the Thailand Pass opens the 
   await page.getByLabel("6-digit code").fill(issuedCode);
   await page.getByRole("button", { name: "Continue" }).click();
 
-  await expect(page.getByText("Your 90-Day Thailand Pass is on")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Your 90-Day Thailand Pass is on" }),
+  ).toBeFocused();
   expect(openedPayloads).toHaveLength(1);
   expect(openedPayloads[0]).toMatchObject({
     items: [{ priceId: "pri_pass_90d", quantity: 1 }],

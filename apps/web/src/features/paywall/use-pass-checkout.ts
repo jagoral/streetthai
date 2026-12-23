@@ -43,6 +43,8 @@ export interface CheckoutStart {
   readonly onAccessFound: () => void;
   /** Called when the Learner is back from Paddle after a declined payment. */
   readonly onBackFromDecline: () => void;
+  /** Called when nobody can say whether the payment went through. */
+  readonly onUnclear: () => void;
 }
 
 export interface PassCheckout {
@@ -76,6 +78,7 @@ export function usePassCheckout({ db, billingApi, paddle, clock }: CheckoutAdapt
     access,
     onAccessFound,
     onBackFromDecline,
+    onUnclear,
   }: CheckoutStart) {
     attempt.current?.abort();
     const { signal } = (attempt.current = new AbortController());
@@ -119,6 +122,7 @@ export function usePassCheckout({ db, billingApi, paddle, clock }: CheckoutAdapt
       } else {
         setPhase({ kind: "idle" });
         setMessage({ kind: "unclear" });
+        onUnclear();
       }
     }
 

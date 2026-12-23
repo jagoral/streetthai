@@ -18,6 +18,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "../../components/ui/popover.tsx";
+import { WarningIcon } from "../../components/warning-icon.tsx";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
@@ -235,18 +236,7 @@ export function StageClipError({ playback }: StageClipErrorProps) {
   if (playback.status !== "failed") return null;
   return (
     <div className="flex items-start gap-3 text-ui-md">
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 24"
-        className="size-5.5 shrink-0"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={2}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M12 4l9 16H3zM12 10v4M12 17h.01" />
-      </svg>
+      <WarningIcon className="size-5.5 shrink-0" />
       <ClipError playback={playback} className="text-left text-ui-md text-pretty text-foreground" />
     </div>
   );
