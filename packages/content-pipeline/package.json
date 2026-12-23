@@ -1,0 +1,28 @@
+{
+  "name": "@streetthai/content-pipeline",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "scripts": {
+    "typecheck": "bun check",
+    "lint": "oxlint --deny-warnings",
+    "fmt": "bun fmt",
+    "fmt:check": "bun fmt --check"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "catalog:",
+    "@streetthai/content": "workspace:*",
+    "@streetthai/ui": "workspace:*",
+    "ai": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@streetthai/config": "workspace:*",
+    "@types/node": "catalog:",
+    "oxlint": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
