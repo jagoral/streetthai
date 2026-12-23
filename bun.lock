@@ -28,6 +28,7 @@
         "@streetthai/api": "workspace:*",
         "@streetthai/content": "workspace:*",
         "@streetthai/db": "workspace:*",
+        "@streetthai/entitlements": "workspace:*",
         "@streetthai/env": "workspace:*",
         "@streetthai/logging": "workspace:*",
         "@streetthai/ui": "workspace:*",
@@ -70,6 +71,7 @@
     "packages/api": {
       "name": "@streetthai/api",
       "dependencies": {
+        "@streetthai/entitlements": "workspace:*",
         "@streetthai/logging": "workspace:*",
         "better-auth": "catalog:",
         "drizzle-orm": "catalog:",
@@ -115,6 +117,20 @@
       "devDependencies": {
         "@streetthai/config": "workspace:*",
         "dexie": "catalog:",
+        "oxlint": "catalog:",
+        "typescript": "catalog:",
+        "vitest": "catalog:",
+      },
+    },
+    "packages/entitlements": {
+      "name": "@streetthai/entitlements",
+      "dependencies": {
+        "drizzle-orm": "catalog:",
+        "zod": "catalog:",
+      },
+      "devDependencies": {
+        "@streetthai/config": "workspace:*",
+        "@types/node": "catalog:",
         "oxlint": "catalog:",
         "typescript": "catalog:",
         "vitest": "catalog:",
@@ -710,6 +726,8 @@
     "@streetthai/content": ["@streetthai/content@workspace:packages/content"],
 
     "@streetthai/db": ["@streetthai/db@workspace:packages/db"],
+
+    "@streetthai/entitlements": ["@streetthai/entitlements@workspace:packages/entitlements"],
 
     "@streetthai/env": ["@streetthai/env@workspace:packages/env"],
 

@@ -1,6 +1,14 @@
-import { createApi, drizzleAuthDatabase, toApiError, type EmailSender } from "@streetthai/api";
+import {
+  authSchema,
+  createApi,
+  drizzleAuthDatabase,
+  toApiError,
+  type EmailSender,
+} from "@streetthai/api";
+import { drizzleEntitlementStore } from "@streetthai/entitlements";
 import { parseEnv, type EnvSource } from "@streetthai/env";
 import { createWideEventLogger } from "@streetthai/logging";
+import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/bun-sql";
 
 /**
@@ -58,18 +66,39 @@ export function createApiRequestHandler(source: EnvSource, io: ServerIo) {
  */
 export function createProductionApi(source: EnvSource, io: ServerIo) {
   const env = parseEnv(source);
+  const db = drizzle({ connection: { url: env.DATABASE_URL, max: databasePoolSize } });
   return createApi({
     now,
     generateId: () => crypto.randomUUID(),
     logger: createWideEventLogger({ now, write: io.write }),
     auth: {
-      database: drizzleAuthDatabase(
-        drizzle({ connection: { url: env.DATABASE_URL, max: databasePoolSize } }),
-      ),
+      database: drizzleAuthDatabase(db),
       emailSender: createResendEmailSender({ apiKey: env.RESEND_API_KEY, fetch: io.fetch }),
       emailFrom: env.EMAIL_FROM,
       secret: env.BETTER_AUTH_SECRET,
       baseURL: env.BETTER_AUTH_URL,
+    },
+    entitlements: drizzleEntitlementStore(db, {
+      learnerExists: async (tx, learnerId) => {
+        const rows = await tx
+          .select({ id: authSchema.user.id })
+          .from(authSchema.user)
+          .where(eq(authSchema.user.id, learnerId))
+          .limit(1);
+        return rows.length > 0;
+      },
+    }),
+    paddle: {
+      webhookSecret: env.PADDLE_WEBHOOK_SECRET,
+      checkoutConfig: {
+        environment: env.PADDLE_ENVIRONMENT,
+        clientToken: env.PADDLE_CLIENT_TOKEN,
+        prices: {
+          pass90d: env.PADDLE_PRICE_PASS_90D,
+          monthly: env.PADDLE_PRICE_MONTHLY,
+          annual: env.PADDLE_PRICE_ANNUAL,
+        },
+      },
     },
   });
 }
