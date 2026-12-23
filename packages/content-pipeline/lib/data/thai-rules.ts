@@ -23,6 +23,9 @@ export const bannedWords: readonly string[] = ["คุณ", "ดิฉัน"];
 
 export const allergyWord = "แพ้";
 
+/** Mai yamok, which says the syllable before it once more. */
+export const repeatMark = "ๆ";
+
 export const spokenVariants: readonly (readonly [heard: string, written: string])[] = [
   ["มั้ย", "ไหม"],
   ["นึง", "หนึ่ง"],

@@ -53,11 +53,5 @@ export {
   type SpokenLine,
   type SyllableMoment,
 } from "./lib/syllable-timing.ts";
-export {
-  SyllableSplitError,
-  thaiSyllables,
-  writeOutRepeats,
-  type ThaiSpan,
-  type WrittenOut,
-} from "./lib/thai-syllables.ts";
-export { thaiWords, type WrittenLine } from "./lib/thai-words.ts";
+export { SyllableSplitError, thaiSyllables } from "./lib/thai-syllables.ts";
+export { thaiWords } from "./lib/thai-words.ts";
