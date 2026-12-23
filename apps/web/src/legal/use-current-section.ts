@@ -32,7 +32,7 @@ function sectionInView(sections: readonly LegalSection[]): string | undefined {
   }));
   const { scrollY, innerHeight } = window;
   const isAtEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-  const named = tops.find(({ id }) => id === decodeURIComponent(window.location.hash.slice(1)));
+  const named = tops.find(({ id }) => `#${id}` === window.location.hash);
   if (isAtEnd && named !== undefined && named.top >= 0 && named.top < innerHeight) return named.id;
   return tops.findLast(({ top }) => top <= readingLine)?.id ?? sections[0]?.id;
 }

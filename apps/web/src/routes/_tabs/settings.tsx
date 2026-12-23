@@ -1,7 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AccountStage } from "../../features/settings/account-stage.tsx";
-import { SettingsView } from "../../features/settings/settings-view.tsx";
-import { ByWidth } from "../../stage/by-width.tsx";
+import { SettingsHome } from "../../features/settings/settings-home.tsx";
 
 export const Route = createFileRoute("/_tabs/settings")({
   ssr: false,
@@ -14,20 +12,14 @@ function SettingsPage() {
   const sample = Route.useLoaderData();
   const { db, billingApi, clock, audio, focusReturn, stage } = Route.useRouteContext();
   return (
-    <ByWidth
-      phone={
-        <SettingsView
-          connection={db}
-          billingApi={billingApi}
-          clock={clock}
-          audio={audio}
-          focusReturn={focusReturn}
-          sample={sample}
-        />
-      }
-      desktop={
-        <AccountStage connection={db} billingApi={billingApi} clock={clock} memory={stage} />
-      }
+    <SettingsHome
+      connection={db}
+      billingApi={billingApi}
+      clock={clock}
+      audio={audio}
+      focusReturn={focusReturn}
+      memory={stage}
+      sample={sample}
     />
   );
 }

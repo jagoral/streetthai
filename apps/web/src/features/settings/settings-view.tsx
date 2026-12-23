@@ -1,6 +1,6 @@
 import type { PhraseCard, Voice } from "@streetthai/content";
 import type { StreetThaiDb } from "@streetthai/db";
-import { Suspense, useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { Suspense, useCallback, useEffect, useSyncExternalStore } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { BillingApiClient } from "../../billing/api-client.ts";
 import type { Clock } from "../../billing/clock.ts";
@@ -18,7 +18,8 @@ import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.
 import { paddleBuyerPortalUrl } from "../../legal/refund.ts";
 import type { FocusReturn } from "../../lib/focus-return.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
-import { SignInSheet } from "../account/sign-in-sheet.tsx";
+import { SignInSteps } from "../account/sign-in-sheet.tsx";
+import type { SignIn } from "../account/use-sign-in.ts";
 import { voiceForPoliteParticle } from "../learner/use-learner-voice.ts";
 import { PoliteWordRow } from "./polite-word-sheet.tsx";
 import {
@@ -37,6 +38,9 @@ export interface SettingsViewProps {
   /** The phrase that the polite word choices say. */
   readonly sample: PhraseCard | undefined;
   readonly motion?: RideMotion | undefined;
+  readonly signIn: SignIn;
+  readonly isSignInOpen: boolean;
+  readonly onSignInOpenChange: (open: boolean) => void;
 }
 
 /**
@@ -61,12 +65,14 @@ function SettingsRows({
   focusReturn,
   sample,
   motion,
+  signIn,
+  isSignInOpen,
+  onSignInOpenChange,
 }: SettingsViewProps) {
   const { db } = useStreetThaiDb(connection);
   const session = useLearnerSession(billingApi.session);
   const access = useOfflineEntitlement(db, clock);
   const politeVoice = useSavedPoliteVoice(db);
-  const [signInOpen, setSignInOpen] = useState(false);
 
   useEffect(() => {
     void refreshEntitlementFromServer(billingApi, db, clock);
@@ -79,7 +85,7 @@ function SettingsRows({
           {session === null ? (
             <button
               type="button"
-              onClick={() => setSignInOpen(true)}
+              onClick={() => onSignInOpenChange(true)}
               className={settingsRowClassName}
             >
               <SettingsRowContent title="Sign in" detail="Your progress is only on this phone" />
@@ -115,14 +121,11 @@ function SettingsRows({
           />
         </li>
       </ul>
-      <SignInSheet
-        open={signInOpen}
-        onOpenChange={setSignInOpen}
+      <SignInSteps
+        open={isSignInOpen || signIn.step === "code"}
+        onOpenChange={onSignInOpenChange}
         reason="settings"
-        billingApi={billingApi}
-        db={db}
-        clock={clock}
-        onSignedIn={() => {}}
+        signIn={signIn}
       />
     </>
   );

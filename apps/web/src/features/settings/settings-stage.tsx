@@ -2,6 +2,9 @@ import type { ReactNode, RefObject } from "react";
 import { Chevron } from "../../components/chevron.tsx";
 import type { LegalPageSlug } from "../../legal/legal-document.ts";
 import { cn } from "../../lib/utils.ts";
+import { headingTop } from "../../stage/stage-frame.tsx";
+import { useStageWindow } from "../../stage/stage-window.ts";
+import { StageGap, StageTitle } from "../paywall/stage-parts.tsx";
 import { ExternalIcon, ExternalLink, LegalLink } from "./settings-row.tsx";
 
 export interface SettingsTitleProps {
@@ -9,16 +12,14 @@ export interface SettingsTitleProps {
   children: string;
 }
 
-/** The title of a Settings page on the stage. */
+/** The title of a Settings page on the stage, at the height that the window gives it. */
 export function SettingsTitle({ title, children }: SettingsTitleProps) {
+  const window = useStageWindow();
   return (
-    <h2
-      ref={title}
-      tabIndex={title === undefined ? undefined : -1}
-      className="shrink-0 text-ui-title leading-11.5 text-wrap wrap-anywhere outline-none"
-    >
-      {children}
-    </h2>
+    <>
+      <StageGap size={headingTop(window)} />
+      <StageTitle {...(title === undefined ? {} : { ref: title })}>{children}</StageTitle>
+    </>
   );
 }
 

@@ -125,14 +125,6 @@ export function ExternalLink({ href, className, children }: ExternalLinkProps) {
   );
 }
 
-function rememberReturn(): void {
-  try {
-    window.sessionStorage.setItem(legalReturnStorageKey, window.location.pathname);
-  } catch {
-    return;
-  }
-}
-
 /** Ends what leads out of the app. */
 export function ExternalIcon() {
   return (
@@ -149,4 +141,12 @@ export function ExternalIcon() {
       <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
     </svg>
   );
+}
+
+function rememberReturn(): void {
+  try {
+    window.sessionStorage.setItem(legalReturnStorageKey, window.location.pathname);
+  } catch {
+    return;
+  }
 }

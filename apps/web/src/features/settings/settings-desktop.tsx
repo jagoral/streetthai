@@ -5,9 +5,8 @@ import type { Clock } from "../../billing/clock.ts";
 import { ErrorFallback } from "../../components/error-fallback.tsx";
 import type { DbConnection } from "../../db/use-street-thai-db.ts";
 import { ListPane, ListStage } from "../../stage/list-stage.tsx";
-import { StageFrame, headingTop } from "../../stage/stage-frame.tsx";
+import { StageFrame } from "../../stage/stage-frame.tsx";
 import { createStageMemory, type StageMemory } from "../../stage/stage-memory.ts";
-import { useStageWindow } from "../../stage/stage-window.ts";
 import { SettingsPane, type SettingsPage } from "./settings-pane.tsx";
 
 /** What every Settings page needs for the list beside it. */
@@ -20,15 +19,22 @@ export interface SettingsListProps {
 
 export interface SettingsDesktopProps extends SettingsListProps {
   open: SettingsPage;
+  /** Shows the page before the app runs, for one that reads nothing from storage. */
+  isStatic?: boolean;
   /** What plays the page, at the bottom of the stage. */
   foot?: ReactNode;
   children: ReactNode;
 }
 
 /** Settings on a desktop: the list, and one of its pages on the stage. */
-export function SettingsDesktop({ open, foot, children, ...list }: SettingsDesktopProps) {
+export function SettingsDesktop({
+  open,
+  isStatic = false,
+  foot,
+  children,
+  ...list
+}: SettingsDesktopProps) {
   const hydrated = useHydrated();
-  const window = useStageWindow();
   const emptyList = (
     <ListPane title="Settings" openId={undefined} memory={nothingRemembered}>
       {null}
@@ -49,8 +55,7 @@ export function SettingsDesktop({ open, foot, children, ...list }: SettingsDeskt
       }
     >
       <StageFrame {...(foot === undefined ? { className: "pb-9" } : { foot })}>
-        <div style={{ height: `${headingTop(window) / 16}rem` }} className="shrink-0" />
-        {hydrated && <Suspense fallback={null}>{children}</Suspense>}
+        {(hydrated || isStatic) && <Suspense fallback={null}>{children}</Suspense>}
       </StageFrame>
     </ListStage>
   );

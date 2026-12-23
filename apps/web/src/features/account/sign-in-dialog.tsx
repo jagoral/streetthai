@@ -19,7 +19,7 @@ export interface SignInDialogProps {
   readonly reason: SignInReason;
   readonly signIn: SignIn;
   /** Takes the focus when the dialog closes, instead of what opened it. */
-  readonly finalFocus?: RefObject<HTMLElement | null>;
+  readonly finalFocus?: RefObject<HTMLElement | null> | undefined;
 }
 
 /** Signing in on a desktop: a dialog over the window the Learner came from. */
@@ -30,10 +30,19 @@ export function SignInDialog({
   signIn,
   finalFocus,
 }: SignInDialogProps) {
+  const { step } = signIn;
+  const email = useRef<HTMLInputElement>(null);
+  const lastStep = useRef(step);
+
+  useEffect(() => {
+    if (open && step === "email" && lastStep.current === "code") email.current?.focus();
+    lastStep.current = step;
+  }, [open, step]);
+
   return (
     <DialogFrame open={open} onOpenChange={onOpenChange} finalFocus={finalFocus}>
-      {signIn.step === "email" ? (
-        <EmailStep reason={reason} signIn={signIn} />
+      {step === "email" ? (
+        <EmailStep reason={reason} signIn={signIn} field={email} />
       ) : (
         <CodeStep signIn={signIn} />
       )}
@@ -111,9 +120,10 @@ const formClassName = "flex flex-col px-8 pb-1";
 interface EmailStepProps {
   reason: SignInReason;
   signIn: SignIn;
+  field: RefObject<HTMLInputElement | null>;
 }
 
-function EmailStep({ reason, signIn }: EmailStepProps) {
+function EmailStep({ reason, signIn, field }: EmailStepProps) {
   const errorId = useId();
   const copy = desktopSignInCopy[reason];
   return (
@@ -123,7 +133,12 @@ function EmailStep({ reason, signIn }: EmailStepProps) {
         <Dialog.Description className="pb-6 text-ui-lead text-muted-foreground">
           {copy.description}
         </Dialog.Description>
-        <EmailField signIn={signIn} errorId={errorId} className="h-16 rounded-[1.3125rem] px-4.5" />
+        <EmailField
+          field={field}
+          signIn={signIn}
+          errorId={errorId}
+          className="h-16 rounded-[1.3125rem] px-4.5"
+        />
         <SignInMessage id={errorId} signIn={signIn} />
         <button
           type="submit"

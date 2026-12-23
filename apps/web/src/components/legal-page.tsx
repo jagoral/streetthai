@@ -31,7 +31,7 @@ export function LegalPage({ document }: LegalPageProps) {
     <div className={pageClassName}>
       <a
         href="#content"
-        className="sr-only z-10 rounded-sm bg-card px-3 underline focus:not-sr-only focus:fixed focus:top-2 focus:left-4 focus:flex focus:min-h-11 focus:items-center lg:focus:left-28"
+        className="sr-only z-10 rounded-sm bg-card px-3 underline focus:not-sr-only focus:fixed focus:top-2 focus:left-4 focus:flex focus:min-h-11 focus:items-center lg:focus:left-28 lg:focus:z-30"
       >
         Skip to content
       </a>
@@ -68,7 +68,7 @@ export function LegalPage({ document }: LegalPageProps) {
         <nav
           id="contents"
           aria-labelledby="contents-title"
-          className="flex flex-col gap-1 lg:fixed lg:inset-y-0 lg:left-24 lg:w-70 lg:gap-0 lg:overflow-y-auto lg:overscroll-contain lg:pt-[calc(4.25rem+max(0rem,var(--stage-top)-0.875rem))] lg:pb-9 lg:pl-5 snug:w-80.5 roomy:w-84 grand:w-96"
+          className="flex flex-col gap-1 lg:fixed lg:top-[calc(4.25rem+max(0rem,var(--stage-top)-0.875rem))] lg:bottom-0 lg:left-24 lg:w-70 lg:gap-0 lg:overflow-y-auto lg:overscroll-contain lg:pb-16 lg:pl-5 snug:w-80.5 roomy:w-84 grand:w-96"
         >
           <p
             id="contents-title"

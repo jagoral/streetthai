@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef, type RefObject } from "react";
+import { useEffect, useId, type RefObject } from "react";
+import { WarningIcon } from "../../components/warning-icon.tsx";
 import { cn } from "../../lib/utils.ts";
 import { invalidEmailMessage, type SignIn } from "./use-sign-in.ts";
 
@@ -9,20 +10,18 @@ export interface EmailFieldProps {
   errorId: string;
   /** Its height, corners and side space. */
   className: string;
-  field?: RefObject<HTMLInputElement | null>;
+  field: RefObject<HTMLInputElement | null>;
 }
 
 /** The email address under its label. The focus comes here when the address is not right. */
 export function EmailField({ signIn, errorId, className, field }: EmailFieldProps) {
   const { email, busy, errorMessage, changeEmail } = signIn;
   const id = useId();
-  const own = useRef<HTMLInputElement>(null);
-  const input = field ?? own;
   const hasError = errorMessage !== null;
 
   useEffect(() => {
-    if (hasError && !busy) input.current?.focus();
-  }, [busy, hasError, input]);
+    if (hasError && !busy) field.current?.focus();
+  }, [busy, hasError, field]);
 
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-2">
@@ -30,7 +29,7 @@ export function EmailField({ signIn, errorId, className, field }: EmailFieldProp
         Email
       </label>
       <input
-        ref={input}
+        ref={field}
         id={id}
         name="email"
         type="email"
@@ -65,18 +64,7 @@ export function SignInMessage({ id, signIn: { errorMessage, statusMessage } }: S
     <div className="flex min-h-12 items-center gap-2 text-ui-sm">
       {errorMessage !== null && (
         <>
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            className="size-4.5 shrink-0"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M12 4l9 16H3zM12 10v4M12 17h.01" />
-          </svg>
+          <WarningIcon className="size-4.5 shrink-0" />
           <p id={id} role="alert" className="flex-1">
             {errorMessage === invalidEmailMessage
               ? "Enter a valid email address, like name@example.com."
@@ -114,8 +102,8 @@ export function SignInAgreement({ className }: SignInAgreementProps) {
   );
 }
 
-const agreementLinkClassName = "text-foreground underline underline-offset-3";
-
 /** The one main button of a step. It turns quiet while it waits. */
 export const signInButtonClassName =
   "flex h-15 shrink-0 items-center justify-center rounded-full bg-primary px-8.5 text-ui-lead font-medium whitespace-nowrap text-primary-foreground transition-[scale] duration-120 ease-settle select-none focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-foreground active:scale-98 disabled:bg-muted disabled:text-muted-foreground motion-reduce:active:scale-100";
+
+const agreementLinkClassName = "text-foreground underline underline-offset-3";

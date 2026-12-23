@@ -1,4 +1,5 @@
 import type { StreetThaiDb } from "@streetthai/db";
+import { Navigate } from "@tanstack/react-router";
 import { useEffect, useId, useRef, type RefObject } from "react";
 import type { BillingApiClient } from "../../billing/api-client.ts";
 import type { Clock } from "../../billing/clock.ts";
@@ -16,7 +17,7 @@ import {
   SignInMessage,
   signInButtonClassName,
 } from "../account/sign-in-parts.tsx";
-import { useSignIn } from "../account/use-sign-in.ts";
+import type { SignIn } from "../account/use-sign-in.ts";
 import { signOut } from "./account-screen.tsx";
 import { SettingsDesktop, type SettingsListProps } from "./settings-desktop.tsx";
 import {
@@ -29,16 +30,22 @@ import {
   settingsTextClassName,
 } from "./settings-stage.tsx";
 
-/** The account on a desktop, and signing in on the same place while nobody is signed in. */
-export function AccountStage(list: SettingsListProps) {
+export interface AccountStageProps extends SettingsListProps {
+  /** Signing in, on the same place while nobody is signed in. Without it the page goes to Settings. */
+  signIn?: SignIn;
+}
+
+/** The account on a desktop. */
+export function AccountStage(props: AccountStageProps) {
+  const { signIn: _, ...list } = props;
   return (
     <SettingsDesktop open="account" {...list}>
-      <Account {...list} />
+      <Account {...props} />
     </SettingsDesktop>
   );
 }
 
-function Account({ connection, billingApi, clock }: SettingsListProps) {
+function Account({ connection, billingApi, clock, signIn }: AccountStageProps) {
   const { db } = useStreetThaiDb(connection);
   const session = useLearnerSession(billingApi.session);
   const title = useRef<HTMLHeadingElement>(null);
@@ -55,22 +62,21 @@ function Account({ connection, billingApi, clock }: SettingsListProps) {
     if (document.activeElement === document.body) title.current?.focus({ preventScroll: true });
   }, [isSignedIn]);
 
-  return session === null ? (
-    <SigningIn title={title} billingApi={billingApi} db={db} clock={clock} />
-  ) : (
-    <SignedIn title={title} session={session} billingApi={billingApi} db={db} clock={clock} />
-  );
+  if (session !== null) {
+    return (
+      <SignedIn title={title} session={session} billingApi={billingApi} db={db} clock={clock} />
+    );
+  }
+  if (signIn === undefined) return <Navigate to="/settings" replace />;
+  return <SigningIn title={title} signIn={signIn} />;
 }
 
-interface AccountPartProps {
+interface SignedInProps {
   title: RefObject<HTMLHeadingElement | null>;
+  session: LearnerSession;
   billingApi: BillingApiClient;
   db: StreetThaiDb;
   clock: Clock;
-}
-
-interface SignedInProps extends AccountPartProps {
-  session: LearnerSession;
 }
 
 function SignedIn({ title, session, billingApi, db, clock }: SignedInProps) {
@@ -117,15 +123,13 @@ function SignedIn({ title, session, billingApi, db, clock }: SignedInProps) {
   );
 }
 
+interface SigningInProps {
+  title: RefObject<HTMLHeadingElement | null>;
+  signIn: SignIn;
+}
+
 /** The email on the stage. The code is asked for in a dialog over it. */
-function SigningIn({ title, billingApi, db, clock }: AccountPartProps) {
-  const signIn = useSignIn({
-    billingApi,
-    db,
-    clock,
-    onSignedIn: () => {},
-    onDone: () => {},
-  });
+function SigningIn({ title, signIn }: SigningInProps) {
   const email = useRef<HTMLInputElement>(null);
   const errorId = useId();
   const { title: heading, description } = desktopSignInCopy.settings;

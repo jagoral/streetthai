@@ -15,7 +15,7 @@ import {
 /** Help and legal on a desktop: support first, then receipts, the legal pages and the licences. */
 export function HelpStage(list: SettingsListProps) {
   return (
-    <SettingsDesktop open="help" {...list}>
+    <SettingsDesktop open="help" isStatic {...list}>
       <SettingsTitle>Help and legal</SettingsTitle>
       <div className="flex flex-col gap-4 pt-6 snug:pt-7 roomy:pt-8 grand:pt-9">
         <ExternalLink

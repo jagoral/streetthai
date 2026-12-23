@@ -1,5 +1,5 @@
 import type { StreetThaiDb } from "@streetthai/db";
-import { useId } from "react";
+import { useId, type RefObject } from "react";
 import type { BillingApiClient } from "../../billing/api-client.ts";
 import type { Clock } from "../../billing/clock.ts";
 import type { EntitlementRefreshResult } from "../../billing/entitlement-sync.ts";
@@ -15,7 +15,7 @@ import {
 import { useIsDesktop } from "../../stage/stage-window.ts";
 import { signInCopy, type SignInReason } from "./sign-in-copy.ts";
 import { SignInDialog } from "./sign-in-dialog.tsx";
-import { useSignIn } from "./use-sign-in.ts";
+import { useSignIn, type SignIn } from "./use-sign-in.ts";
 
 export type { SignInReason } from "./sign-in-copy.ts";
 
@@ -27,6 +27,8 @@ export interface SignInSheetProps {
   readonly db: StreetThaiDb;
   readonly clock: Clock;
   readonly onSignedIn: (session: LearnerSession, access: EntitlementRefreshResult) => void;
+  /** Takes the focus when the dialog of a desktop closes, instead of what opened it. */
+  readonly finalFocus?: RefObject<HTMLElement | null> | undefined;
 }
 
 /**
@@ -34,21 +36,32 @@ export interface SignInSheetProps {
  * a sheet from the bottom on a phone, and a dialog in the middle from 64rem.
  */
 export function SignInSheet({
-  open,
   onOpenChange,
-  reason,
   billingApi,
   db,
   clock,
   onSignedIn,
+  ...view
 }: SignInSheetProps) {
   const signIn = useSignIn({
     billingApi,
-    db,
+    openDb: async () => db,
     clock,
     onSignedIn,
     onDone: () => onOpenChange(false),
   });
+  return <SignInSteps signIn={signIn} onOpenChange={onOpenChange} {...view} />;
+}
+
+export interface SignInStepsProps extends Pick<
+  SignInSheetProps,
+  "open" | "onOpenChange" | "reason" | "finalFocus"
+> {
+  readonly signIn: SignIn;
+}
+
+/** The sheet or the dialog of `SignInSheet`, for a `useSignIn` that lives outside it. */
+export function SignInSteps({ open, onOpenChange, reason, signIn, finalFocus }: SignInStepsProps) {
   const { step, email, code, busy, errorMessage, statusMessage } = signIn;
   const isDesktop = useIsDesktop();
   const emailInputId = useId();
@@ -63,7 +76,13 @@ export function SignInSheet({
 
   if (isDesktop) {
     return (
-      <SignInDialog open={open} onOpenChange={handleOpenChange} reason={reason} signIn={signIn} />
+      <SignInDialog
+        open={open}
+        onOpenChange={handleOpenChange}
+        reason={reason}
+        signIn={signIn}
+        finalFocus={finalFocus}
+      />
     );
   }
 

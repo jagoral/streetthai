@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Suspense, useState } from "react";
+import { Suspense, useRef, useState, type RefObject } from "react";
 import type { BillingApiClient } from "../../billing/api-client.ts";
 import type { Clock } from "../../billing/clock.ts";
 import { useLearnerSession } from "../../billing/use-entitlement.ts";
@@ -21,6 +21,10 @@ export interface RailAccountProps {
 export function RailAccount({ connection, billingApi, clock }: RailAccountProps) {
   const session = useLearnerSession(billingApi.session);
   const [signIn, setSignIn] = useState<"never" | "open" | "closed">("never");
+  const item = useRef<HTMLElement>(null);
+  const holdItem = (element: HTMLElement | null) => {
+    item.current = element;
+  };
   const dialog = {
     open: signIn === "open",
     onOpenChange: (open: boolean) => setSignIn(open ? "open" : "closed"),
@@ -29,12 +33,18 @@ export function RailAccount({ connection, billingApi, clock }: RailAccountProps)
   return (
     <>
       {session === null ? (
-        <button type="button" onClick={() => setSignIn("open")} className={railItemClassName}>
+        <button
+          ref={holdItem}
+          type="button"
+          onClick={() => setSignIn("open")}
+          className={railItemClassName}
+        >
           <PersonIcon />
           Sign in
         </button>
       ) : (
         <Link
+          ref={holdItem}
           to="/settings/account"
           activeProps={{}}
           className={cn(railItemClassName, quietWhenCurrentClassName)}
@@ -46,7 +56,13 @@ export function RailAccount({ connection, billingApi, clock }: RailAccountProps)
       {signIn !== "never" && (
         <ErrorFallback fallback={<SignInFailedDialog {...dialog} />}>
           <Suspense fallback={null}>
-            <RailSignIn connection={connection} billingApi={billingApi} clock={clock} {...dialog} />
+            <RailSignIn
+              connection={connection}
+              billingApi={billingApi}
+              clock={clock}
+              item={item}
+              {...dialog}
+            />
           </Suspense>
         </ErrorFallback>
       )}
@@ -61,9 +77,11 @@ const quietWhenCurrentClassName =
 interface RailSignInProps extends RailAccountProps {
   readonly open: boolean;
   readonly onOpenChange: (open: boolean) => void;
+  /** Sign in, and Account after it: whichever the rail shows takes the focus in the end. */
+  readonly item: RefObject<HTMLElement | null>;
 }
 
-function RailSignIn({ connection, billingApi, clock, open, onOpenChange }: RailSignInProps) {
+function RailSignIn({ connection, billingApi, clock, open, onOpenChange, item }: RailSignInProps) {
   const { db } = useStreetThaiDb(connection);
   return (
     <SignInSheet
@@ -74,6 +92,7 @@ function RailSignIn({ connection, billingApi, clock, open, onOpenChange }: RailS
       db={db}
       clock={clock}
       onSignedIn={() => {}}
+      finalFocus={item}
     />
   );
 }

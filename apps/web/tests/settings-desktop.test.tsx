@@ -8,6 +8,7 @@ import { RailAccount } from "../src/features/account/rail-account.tsx";
 import { AccountStage } from "../src/features/settings/account-stage.tsx";
 import { HelpStage } from "../src/features/settings/help-stage.tsx";
 import { PassStage } from "../src/features/settings/pass-stage.tsx";
+import { SettingsHome } from "../src/features/settings/settings-home.tsx";
 import { PoliteStage } from "../src/features/settings/polite-stage.tsx";
 import { supportEmail } from "../src/legal/refund.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
@@ -24,6 +25,7 @@ import {
 } from "./billing-harness.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
+import { renderOnServer } from "./router-harness.tsx";
 import { expectNoHorizontalOverflow, expectReadable, settle } from "./screen-checks.ts";
 
 const dbName = "streetthai-settings-desktop-test";
@@ -78,6 +80,84 @@ test("Change goes back to the email on the stage, which is still filled in", asy
   await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
   await expect.element(page.getByLabelText("Email")).toHaveValue("alex@example.com");
   await expect.element(page.getByLabelText("Email")).toHaveFocus();
+});
+
+test.each([
+  { from: "a desktop", start: 1280, next: 390 },
+  { from: "a phone", start: 390, next: 1280 },
+])("a code asked for on $from is still asked for past 1024px", async ({ start, next }) => {
+  await page.viewport(start, 800);
+  const { server } = mount("/settings");
+  if (start < 1024) await page.getByRole("button", { name: /^Sign in Your progress/ }).click();
+  await page.getByLabelText("Email").fill("alex@example.com");
+  await userEvent.keyboard("{Enter}");
+  const dialog = page.getByRole("dialog", { name: "Check your inbox" });
+  await expect.element(dialog).toBeVisible();
+
+  for (const width of [next, start]) {
+    await page.viewport(width, 800);
+    await expect
+      .poll(() => document.body.textContent)
+      .toContain(`only on this ${width < 1024 ? "phone" : "device"}`);
+    await expect.element(dialog.getByText("alex@example.com")).toBeVisible();
+  }
+  await dialog.getByLabelText("6-digit code").fill(signInCode);
+  await dialog.getByRole("button", { name: "Continue" }).click();
+  await expect.element(dialog).not.toBeInTheDocument();
+  expect(server.api.session.read()?.email).toBe("alex@example.com");
+});
+
+test("an email typed on a desktop is still there in the phone's sheet", async () => {
+  mount("/settings");
+  await page.getByLabelText("Email").fill("alex@example.com");
+  await page.viewport(390, 800);
+  await page.getByRole("button", { name: /^Sign in Your progress/ }).click();
+  await expect.element(page.getByLabelText("Email")).toHaveValue("alex@example.com");
+});
+
+test.each(["Change", "Back to email"])(
+  "%s in the dialog puts the focus in the email",
+  async (name) => {
+    mount("/rail");
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await page.getByLabelText("Email").fill("alex@example.com");
+    await userEvent.keyboard("{Enter}");
+    await page.getByRole("button", { name }).click();
+    await expect.element(page.getByLabelText("Email")).toHaveValue("alex@example.com");
+    await expect.element(page.getByLabelText("Email")).toHaveFocus();
+  },
+);
+
+test("after signing in from the rail the focus is on Account", async () => {
+  mount("/rail");
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await page.getByLabelText("Email").fill("alex@example.com");
+  await userEvent.keyboard("{Enter}");
+  await page.getByLabelText("6-digit code").fill(signInCode);
+  await userEvent.keyboard("{Enter}");
+  await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
+  await expect.element(page.getByRole("link", { name: "Account" })).toHaveFocus();
+});
+
+test("signed out, the account's own address goes to Settings, where the email goes", async () => {
+  const { router } = mount("/settings/account");
+  await expect.element(title("Sign in")).toBeVisible();
+  await expect.poll(() => router.state.location.pathname).toBe("/settings");
+  await expect
+    .element(row("Sign in, Your progress is only on this device, open"))
+    .toHaveAttribute("href", "/settings");
+});
+
+test("Help can be read before the app runs", async () => {
+  const list = {
+    connection: testConnection(),
+    billingApi: new FakeBillingServer(null).api,
+    clock: new FakeClock(),
+    memory: createStageMemory(),
+  };
+  const html = await renderOnServer({ path: "/help", component: () => <HelpStage {...list} /> });
+  expect(html).toContain(supportEmail);
+  expect(html).toContain("SIL Open Font License 1.1");
 });
 
 test("signing out stays on the page, which then asks for the email", async () => {
@@ -258,7 +338,12 @@ function mount(
   const { router, unmount } = mountPaths({
     initialPath: path,
     routes: [
-      { path: "/settings", component: () => <AccountStage {...list} /> },
+      {
+        path: "/settings",
+        component: () => (
+          <SettingsHome audio={audio} sample={takeaway} focusReturn={focusReturn} {...list} />
+        ),
+      },
       { path: "/settings/account", component: () => <AccountStage {...list} /> },
       {
         path: "/settings/pass",

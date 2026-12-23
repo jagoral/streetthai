@@ -13,7 +13,8 @@ export type SignInStep = "email" | "code";
 
 export interface SignInOptions {
   readonly billingApi: BillingApiClient;
-  readonly db: StreetThaiDb;
+  /** Opens the database that keeps the Entitlement. It is asked for once the code is right. */
+  readonly openDb: () => Promise<StreetThaiDb>;
   readonly clock: Clock;
   readonly onSignedIn: (session: LearnerSession, access: EntitlementRefreshResult) => void;
   /** Called after `onSignedIn`, once the steps are back at the start. */
@@ -46,7 +47,13 @@ export const invalidEmailMessage = "Enter a valid email address.";
  * Collects an email address, sends a 6-digit code, verifies the code, reconciles the server
  * Entitlement into RxDB, and hands the verified `LearnerSession` and that answer to `onSignedIn`.
  */
-export function useSignIn({ billingApi, db, clock, onSignedIn, onDone }: SignInOptions): SignIn {
+export function useSignIn({
+  billingApi,
+  openDb,
+  clock,
+  onSignedIn,
+  onDone,
+}: SignInOptions): SignIn {
   const [step, setStep] = useState<SignInStep>("email");
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
@@ -124,7 +131,7 @@ export function useSignIn({ billingApi, db, clock, onSignedIn, onDone }: SignInO
     setStatusMessage(null);
     try {
       const verified = await billingApi.verifyEmailOtp(email, normalized);
-      const access = await refreshEntitlementFromServer(billingApi, db, clock);
+      const access = await refreshEntitlementFromServer(billingApi, await openDb(), clock);
       if (hasLeft.current) return;
       onSignedIn(verified, access);
       reset();
