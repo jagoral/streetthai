@@ -118,6 +118,7 @@
       "devDependencies": {
         "@streetthai/config": "workspace:*",
         "@types/node": "catalog:",
+        "fast-check": "catalog:",
         "oxlint": "catalog:",
         "typescript": "catalog:",
         "vitest": "catalog:",
