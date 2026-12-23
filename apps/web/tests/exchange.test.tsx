@@ -142,6 +142,28 @@ test("Next goes round the replies, stops the clip, and is not there for a single
   await expect.element(page.getByText(question.meaning)).toBeVisible();
 });
 
+test("Next also stops your line, and its ball goes with it", async () => {
+  const { audio, motion } = await mount();
+  await startRiding({
+    audio,
+    motion,
+    line: card.lines.male,
+    tap: () => line(card.meaning).click(),
+  });
+
+  await next.click();
+
+  await expect.element(page.getByText(answer.meaning)).toBeVisible();
+  expect(chosenLine()).toBe("They may say");
+  expect(audio.stops).toBe(1);
+  expect(audio.clipTime()).toBeUndefined();
+  await expect.element(line(card.meaning)).toHaveAttribute("aria-pressed", "false");
+  await expect.element(playTheirs).toHaveAttribute("aria-pressed", "false");
+  motion.advance();
+  await expectPhase("home");
+  expectAtRest(motion);
+});
+
 test("one reply has no Next", async () => {
   await mount({ ...card, replyVariants: [question] });
   await expect.element(playTheirs).toBeVisible();

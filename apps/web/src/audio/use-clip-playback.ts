@@ -19,6 +19,8 @@ export interface ClipPlayback {
   readonly status: ClipPlaybackStatus;
   /** Plays the clip, or stops it when it is playing. The latest tap always wins. */
   readonly toggle: () => void;
+  /** Stops the clip when it is playing. */
+  readonly stop: () => void;
   /** `AudioPlayer.clipTime` of this clip, `undefined` while another clip or none plays. */
   readonly clipTime: () => ClipReading | undefined;
 }
@@ -37,25 +39,27 @@ export function useClipPlayback({
   const rate = useRef(playbackRate);
   const [shown, setShown] = useState<ShownStatus>({ url, status: "idle" });
 
-  const toggle = useCallback(() => {
-    if (url === undefined) return;
-    if (!hasPlayer(audio, current)) {
-      start({ audio, url, playbackRate: rate.current, current, show: setShown });
-      return;
-    }
-    stop(audio, current);
+  const stop = useCallback(() => {
+    if (!ownsPlayer(audio, current)) return;
+    release(audio, current);
     setShown({ url, status: "idle" });
   }, [audio, url]);
 
+  const toggle = useCallback(() => {
+    if (url === undefined) return;
+    if (ownsPlayer(audio, current)) stop();
+    else start({ audio, url, playbackRate: rate.current, current, show: setShown });
+  }, [audio, url, stop]);
+
   const clipTime = useCallback(
     () =>
-      current.current?.url === url && hasPlayer(audio, current) ? audio.clipTime() : undefined,
+      current.current?.url === url && ownsPlayer(audio, current) ? audio.clipTime() : undefined,
     [audio, url],
   );
 
   useEffect(() => {
     rate.current = playbackRate;
-    if (hasPlayer(audio, current)) audio.setPlaybackRate(playbackRate);
+    if (ownsPlayer(audio, current)) audio.setPlaybackRate(playbackRate);
   }, [audio, playbackRate]);
 
   useEffect(() => {
@@ -64,14 +68,13 @@ export function useClipPlayback({
     } else {
       setShown((last) => (last.status === "playing" ? { url, status: "idle" } : last));
     }
-    return () => stop(audio, current);
+    return () => release(audio, current);
   }, [audio, url, autoPlay]);
 
-  return { status: shown.url === url ? shown.status : "idle", toggle, clipTime };
+  return { status: shown.url === url ? shown.status : "idle", toggle, stop, clipTime };
 }
 
-/** The run that each player started last. A replaced run hears about it only a moment later. */
-const latestRuns = new WeakMap<AudioPlayer, Run>();
+const lastStartedRuns = new WeakMap<AudioPlayer, Run>();
 
 interface Run {
   readonly url: string;
@@ -93,7 +96,7 @@ interface StartOptions {
 function start({ audio, url, playbackRate, current, show }: StartOptions): void {
   const run = { url };
   current.current = run;
-  latestRuns.set(audio, run);
+  lastStartedRuns.set(audio, run);
   const settle = (status: ClipPlaybackStatus) => {
     if (current.current !== run) return;
     current.current = undefined;
@@ -106,13 +109,12 @@ function start({ audio, url, playbackRate, current, show }: StartOptions): void 
   );
 }
 
-function stop(audio: AudioPlayer, current: RefObject<Run | undefined>): void {
-  const playing = hasPlayer(audio, current);
+function release(audio: AudioPlayer, current: RefObject<Run | undefined>): void {
+  const playing = ownsPlayer(audio, current);
   current.current = undefined;
   if (playing) audio.stop();
 }
 
-/** Whether this playback's clip is the one in the player, and not one that replaced it since. */
-function hasPlayer(audio: AudioPlayer, { current }: RefObject<Run | undefined>): boolean {
-  return current !== undefined && latestRuns.get(audio) === current;
+function ownsPlayer(audio: AudioPlayer, { current }: RefObject<Run | undefined>): boolean {
+  return current !== undefined && lastStartedRuns.get(audio) === current;
 }

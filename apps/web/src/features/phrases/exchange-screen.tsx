@@ -107,6 +107,7 @@ export function ExchangeScreen({ card, audio, slower, voices, motion }: Exchange
                   type="button"
                   aria-label="Next reply"
                   onClick={() => {
+                    playback.stop();
                     setReplyIndex((replyIndex + 1) % card.replyVariants.length);
                     setChosen("theirs");
                   }}
