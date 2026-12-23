@@ -16,7 +16,8 @@ export type TokenGroup = keyof ThemeTokens;
  * Design tokens shared by `apps/web` and the NitroUI mobile app (ADR-0002), as a light and a dark theme
  * with the same keys. Colors are the shadcn/ui semantic surface/foreground pairs on the Harbour Navy
  * palette in light and near-black neutrals in dark (ADR-0004), plus the floating tab bar glass, its
- * active capsule, inactive label and moving-lens colour fringe, and the logo red. `tone` holds the
+ * active capsule, inactive label and moving-lens colour fringe, the logo red, and the grey tone strokes
+ * of a locked phrase. `tone` holds the
  * color of each tone's Sound Spelling syllable text and tone stroke; mid is the ink color.
  * Type, spacing, radius and opacity are shared by both themes.
  * Apps style only through these tokens, never through raw color or size literals.
@@ -34,7 +35,7 @@ export type DesignTokens = typeof designTokens;
  * `--st-color-card-foreground`, `space["0.5"]` becomes `--st-space-0_5`; `.dark` repeats only values
  * that differ), then points every semantic variable at one of them: the shadcn/ui `--background`,
  * `--primary`, ..., `--overlay`, the `--tab-glass`, `--tab-pill`, `--tab-inactive`, `--tab-lens-cool`,
- * `--tab-lens-warm` and `--brand-red` colors, `--radius`, and per tone `--tone-<tone>` (syllable text
+ * `--tab-lens-warm`, `--brand-red` and `--stroke-locked` colors, `--radius`, and per tone `--tone-<tone>` (syllable text
  * and tone stroke). Semantic variables never hold a raw value, so a Paper change is one edit in
  * `designTokens`.
  */
@@ -81,6 +82,7 @@ function lightTheme() {
       tabLensCool: "#5fa8ff66",
       tabLensWarm: "#ff9a5c66",
       brandRed: "#e8273c",
+      strokeLocked: "#a3b2ca",
     },
     tone: {
       mid: "#112d4e",
@@ -122,6 +124,7 @@ function darkTheme() {
       tabLensCool: "#5fa8ff66",
       tabLensWarm: "#ff9a5c66",
       brandRed: "#e8273c",
+      strokeLocked: "#4c4c50",
     },
     tone: {
       mid: "#f1f1f3",
@@ -148,6 +151,7 @@ function sharedTokens() {
       uiMd: { size: "16px", lineHeight: "22px", tracking: "0em", weight: "400" },
       uiLg: { size: "23px", lineHeight: "30px", tracking: "-0.015em", weight: "500" },
       uiXl: { size: "28px", lineHeight: "34px", tracking: "-0.02em", weight: "500" },
+      uiNumber: { size: "72px", lineHeight: "76px", tracking: "-0.05em", weight: "400" },
       soundSm: { size: "17px", lineHeight: "22px", tracking: "0em", weight: "600" },
       soundMd: { size: "26px", lineHeight: "34px", tracking: "0em", weight: "600" },
       soundLg: { size: "36px", lineHeight: "44px", tracking: "-0.01em", weight: "600" },

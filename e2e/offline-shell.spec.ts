@@ -14,6 +14,6 @@ test("after one load the service worker controls the page and serves the shell o
 
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
   await expect(page.getByRole("heading", { level: 1, name: "StreetThai" })).toBeVisible();
-  await expect(page.getByText("Works offline", { exact: true })).toBeVisible();
+  await expect(page.getByText("Hello", { exact: true })).toBeVisible();
   expect(await page.evaluate(() => navigator.serviceWorker.controller?.state)).toBe("activated");
 });

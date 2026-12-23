@@ -9,6 +9,8 @@ export interface AppShellProps {
   title: string;
   /** `close` is a 24px gutter under a large title, for a screen of tone strokes. */
   gutter?: "wide" | "close";
+  /** A quiet note right of the title. */
+  note?: string | undefined;
   children?: ReactNode;
 }
 
@@ -36,7 +38,7 @@ export function LearnerShell() {
   );
 }
 
-export function AppShell({ title, gutter = "wide", children }: AppShellProps) {
+export function AppShell({ title, gutter = "wide", note, children }: AppShellProps) {
   const close = gutter === "close";
   return (
     <main
@@ -45,9 +47,12 @@ export function AppShell({ title, gutter = "wide", children }: AppShellProps) {
         close ? "p-safe-6" : "p-safe-8",
       )}
     >
-      <h1 className={cn("text-foreground", close ? "my-2 text-ui-xl" : "my-4 text-ui-lg")}>
-        {title}
-      </h1>
+      <div className="flex flex-wrap items-center justify-between gap-x-3">
+        <h1 className={cn("text-foreground", close ? "my-2 text-ui-xl" : "my-4 text-ui-lg")}>
+          {title}
+        </h1>
+        {note !== undefined && <p className="text-ui-sm text-muted-foreground">{note}</p>}
+      </div>
       {children}
     </main>
   );

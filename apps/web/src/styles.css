@@ -48,6 +48,7 @@
   --color-tab-glass: var(--tab-glass);
   --color-tab-pill: var(--tab-pill);
   --color-tab-inactive: var(--tab-inactive);
+  --color-stroke-locked: var(--stroke-locked);
   --color-tone-mid: var(--tone-mid);
   --color-tone-low: var(--tone-low);
   --color-tone-falling: var(--tone-falling);
@@ -92,6 +93,10 @@
   --text-ui-xl--line-height: var(--st-text-ui-xl-line-height);
   --text-ui-xl--letter-spacing: var(--st-text-ui-xl-tracking);
   --text-ui-xl--font-weight: var(--st-text-ui-xl-weight);
+  --text-ui-number: var(--st-text-ui-number-size);
+  --text-ui-number--line-height: var(--st-text-ui-number-line-height);
+  --text-ui-number--letter-spacing: var(--st-text-ui-number-tracking);
+  --text-ui-number--font-weight: var(--st-text-ui-number-weight);
   --text-sound-sm: var(--st-text-sound-sm-size);
   --text-sound-sm--line-height: var(--st-text-sound-sm-line-height);
   --text-sound-sm--letter-spacing: var(--st-text-sound-sm-tracking);
@@ -230,6 +235,33 @@
       rotate: 12deg;
       animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
     }
+  }
+}
+
+@keyframes scroll-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@utility scroll-fade-top {
+  &::after {
+    @apply pointer-events-none absolute inset-x-0 top-full h-6 bg-linear-to-b from-background to-transparent opacity-0 content-[""];
+    animation: scroll-fade-in linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 24px;
+  }
+}
+
+@utility scroll-fade-bottom {
+  &::before {
+    @apply pointer-events-none absolute inset-x-0 bottom-full h-6 bg-linear-to-t from-background to-transparent opacity-0 content-[""];
+    animation: scroll-fade-in linear both reverse;
+    animation-timeline: scroll(root);
+    animation-range: calc(100% - 24px) 100%;
   }
 }
 

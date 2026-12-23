@@ -1,3 +1,4 @@
+import thinSlice from "../src/content/packs/thin-slice.json" with { type: "json" };
 import { expect, test } from "./network-guard.ts";
 
 test.use({ serviceWorkers: "block" });
@@ -24,9 +25,11 @@ interface FakePaddleInitOptions {
 
 const MS_PER_DAY = 86_400_000;
 
-test("Paywall -> Art. 16(m) -> Sign-In -> checkout -> active Entitlement in Settings", async ({
+test("a locked phrase opens the Paywall, and buying the Thailand Pass opens the phrase", async ({
   page,
 }) => {
+  const locked = thinSlice.phrases.find(({ access }) => access === "pass");
+  if (locked === undefined) throw new Error("the committed pack has no locked phrase");
   const openedPayloads: FakePaddleOpenPayload[] = [];
   const issuedCode = "482913";
   const sessionToken = "e2e-session-token";
@@ -174,6 +177,7 @@ test("Paywall -> Art. 16(m) -> Sign-In -> checkout -> active Entitlement in Sett
           callback = eventCallback;
         },
         Checkout: {
+          close: () => {},
           open: (payload: FakePaddleOpenPayload) => {
             callback?.({ name: "checkout.loaded" });
             const complete: unknown = Reflect.get(window, "__e2eCompletePaddleCheckout");
@@ -191,46 +195,31 @@ test("Paywall -> Art. 16(m) -> Sign-In -> checkout -> active Entitlement in Sett
     });
   });
 
-  await page.goto("/plans");
+  await page.goto("/phrases");
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
-  await expect(page.getByRole("heading", { level: 1, name: "Learn with Pro" })).toBeVisible();
+  await page.getByRole("link", { name: `${locked.meaning} Locked.` }).click();
 
-  await expect(page.getByRole("radio", { name: /90-Day Thailand Pass/i })).toBeChecked();
+  await expect(page.getByRole("heading", { level: 1, name: "90-Day Thailand Pass" })).toBeVisible();
+  await expect(page.getByText(locked.meaning, { exact: true })).toBeFocused();
   await expect(page.getByText("PADDLE.NET* STREETTHAI")).toBeVisible();
-  await expect(page.getByText("Your local consumer rights still apply.")).toBeVisible();
 
-  await page.getByRole("button", { name: "What happens after it ends" }).click();
-  await expect(page.getByText("Your Chosen Goal Pack")).toBeVisible();
-  await expect(page.getByText("Your Personal Captured Cards & FSRS History")).toBeVisible();
-  await expect(
-    page.getByText("Allergy & Dietary Food Builder + 15-Price Drill + Lesson 0"),
-  ).toBeVisible();
-  await expect(
-    page.getByText(
-      "Remaining 4 Pro Packs, Full 30-Price/Street Mode, Commute Loop & New Monthly Decodes",
-    ),
-  ).toBeVisible();
-
-  const consentCheckbox = page.getByRole("checkbox", {
+  const buyButton = page.getByRole("button", { name: "Get the Pass - $19.99" });
+  await buyButton.click();
+  await expect(page.getByText("Tick the box above to continue")).toBeVisible();
+  const consent = page.getByRole("checkbox", {
     name: /I hereby consent to the immediate performance of the contract/i,
   });
-  await expect(consentCheckbox).not.toBeChecked();
-  const buyButton = page.getByRole("button", { name: "Get 90-Day Pass - $19.99" });
-  await expect(buyButton).toHaveAttribute("aria-disabled", "true");
-
-  await consentCheckbox.check();
-  await expect(buyButton).toHaveAttribute("aria-disabled", "false");
+  await expect(consent).toBeFocused();
+  await consent.check();
   await buyButton.click();
 
   await expect(page.getByText("Sign in to continue")).toBeVisible();
   await page.getByLabel("Email").fill("buyer@example.com");
   await page.getByRole("button", { name: "Send 6-digit code" }).click();
-
-  await expect(page.getByText("Check your inbox")).toBeVisible();
   await page.getByLabel("6-digit code").fill(issuedCode);
   await page.getByRole("button", { name: "Continue" }).click();
 
-  await expect(page.getByText("Your 90-Day Pass is on")).toBeVisible();
+  await expect(page.getByText("Your 90-Day Thailand Pass is on")).toBeVisible();
   expect(openedPayloads).toHaveLength(1);
   expect(openedPayloads[0]).toMatchObject({
     items: [{ priceId: "pri_pass_90d", quantity: 1 }],
@@ -241,20 +230,11 @@ test("Paywall -> Art. 16(m) -> Sign-In -> checkout -> active Entitlement in Sett
       legalTextDate: "23 Dec 2026",
     },
   });
-
   await page.getByRole("button", { name: "Done" }).click();
 
-  await expect(page.getByRole("heading", { level: 1, name: "Settings" })).toBeVisible();
-  await expect(page.getByText("buyer@example.com")).toBeVisible();
-  await expect(page.getByText("90-Day Thailand Pass")).toBeVisible();
-  await expect(page.getByText(/90 days left - until/)).toBeVisible();
-  await expect(page.getByRole("link", { name: "Extend by 90 days" })).toBeVisible();
-  await expect(page.getByRole("link", { name: /Receipts & refunds/i })).toHaveAttribute(
-    "href",
-    "https://paddle.net",
-  );
-  await expect(page.getByRole("link", { name: /Refund & withdrawal support/i })).toHaveAttribute(
-    "href",
-    "mailto:support@streetthai.app",
-  );
+  await expect(page.getByRole("heading", { level: 1, name: locked.meaning })).toBeVisible();
+  expect(new URL(page.url()).pathname).toBe(`/phrases/${locked.id}`);
+  await page.getByRole("link", { name: "Back to Phrases" }).click();
+  await expect(page.getByRole("link", { name: `Open: ${locked.meaning}` })).toBeAttached();
+  await expect(page.getByText("With the Thailand Pass")).toHaveCount(0);
 });

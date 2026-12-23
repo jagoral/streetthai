@@ -27,12 +27,12 @@ afterEach(async () => {
   await page.viewport(414, 896);
 });
 
-test("Home shows a static greeting, the Works offline label and three actions in order", async () => {
+test("Home shows a static greeting, no offline promise and three actions in order", async () => {
   mountHome();
 
   await expect.element(page.getByRole("heading", { level: 1, name: "StreetThai" })).toBeVisible();
   await expect.element(page.getByText("Hello", { exact: true })).toBeVisible();
-  await expect.element(page.getByText("Works offline", { exact: true })).toBeVisible();
+  expect(page.getByRole("main").element().textContent).not.toMatch(/offline/i);
   const links = page.getByRole("main").getByRole("link").elements();
   expect(links.map((link) => [link.textContent, link.getAttribute("href")])).toEqual(
     actions.map(({ name, path }) => [name, path]),

@@ -10,12 +10,14 @@ export interface PaddleCustomData {
 }
 
 /**
- * Checkout lifecycle events surfaced by `PaddleCheckoutAdapter`.
+ * Checkout lifecycle events surfaced by `PaddleCheckoutAdapter`. After `checkout.payment_failed` the
+ * Learner was not charged; after `checkout.error` nobody knows.
  */
 export type PaddleCheckoutEvent =
   | { readonly type: "checkout.loaded" }
   | { readonly type: "checkout.completed"; readonly transactionId?: string }
   | { readonly type: "checkout.closed" }
+  | { readonly type: "checkout.payment_failed" }
   | { readonly type: "checkout.error" };
 
 /**
@@ -27,6 +29,8 @@ export interface PaddleCheckoutOpenOptions {
   readonly customerEmail: string;
   readonly customData: PaddleCustomData;
   readonly onEvent: (event: PaddleCheckoutEvent) => void;
+  /** Aborts when the Learner leaves: Paddle does not open, and closes when it is open. */
+  readonly signal: AbortSignal;
 }
 
 /**
@@ -60,6 +64,7 @@ export interface PaddleGlobal {
       readonly customer?: { readonly email: string };
       readonly customData?: PaddleCustomData;
     }): void;
+    close(): void;
   };
 }
 
@@ -92,8 +97,9 @@ export function createBrowserPaddleAdapter(
   let activeListener: ((event: PaddleCheckoutEvent) => void) | null = null;
 
   return {
-    async openCheckout({ config, priceId, customerEmail, customData, onEvent }) {
+    async openCheckout({ config, priceId, customerEmail, customData, onEvent, signal }) {
       const paddle = await loadGlobal();
+      if (signal.aborted) return;
       activeListener = onEvent;
       const nextKey = `${config.environment}:${config.clientToken}`;
       if (initializedKey !== nextKey) {
@@ -117,6 +123,7 @@ export function createBrowserPaddleAdapter(
         customer: { email: customerEmail },
         customData,
       });
+      signal.addEventListener("abort", () => paddle.Checkout.close(), { once: true });
     },
   };
 }
@@ -136,6 +143,7 @@ function mapPaddleEvent(raw: PaddleRawEvent): PaddleCheckoutEvent | null {
     case "checkout.closed":
       return { type: "checkout.closed" };
     case "checkout.payment.failed":
+      return { type: "checkout.payment_failed" };
     case "checkout.error":
       return { type: "checkout.error" };
     default:

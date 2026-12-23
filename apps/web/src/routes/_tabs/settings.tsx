@@ -7,7 +7,7 @@ export const Route = createFileRoute("/_tabs/settings")({
 });
 
 function SettingsPage() {
-  const { db, billingApi, clock } = Route.useRouteContext();
+  const { db, billingApi, clock, paywallOpener } = Route.useRouteContext();
   const navigate = useNavigate();
 
   return (
@@ -15,6 +15,7 @@ function SettingsPage() {
       connection={db}
       billingApi={billingApi}
       clock={clock}
+      opener={paywallOpener}
       onNavigate={(to) => void navigate({ to })}
     />
   );

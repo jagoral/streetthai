@@ -4,6 +4,7 @@ import {
   parseStudioPack,
   type PhraseCard,
 } from "@streetthai/content";
+import { passList } from "./list-access.ts";
 import { designTokens, designTokensCss, tones, type Tone } from "@streetthai/ui";
 import { useParams } from "@tanstack/react-router";
 import { afterEach, beforeAll, describe, expect, test } from "vitest";
@@ -442,7 +443,10 @@ function mountPhrases(
   const routes = mountRoutes({
     initialPath,
     routes: [
-      { path: "/phrases", component: () => <PhraseList phrases={phrases} audio={audio} /> },
+      {
+        path: "/phrases",
+        component: () => <PhraseList phrases={phrases} audio={audio} {...passList()} />,
+      },
       {
         path: "/phrases/$id",
         component: function PhraseRoute() {

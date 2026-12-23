@@ -34,6 +34,7 @@ describe("designTokens", () => {
       tabLensCool: "#5fa8ff66",
       tabLensWarm: "#ff9a5c66",
       brandRed: "#e8273c",
+      strokeLocked: "#a3b2ca",
     });
   });
 
@@ -65,6 +66,7 @@ describe("designTokens", () => {
       tabLensCool: "#5fa8ff66",
       tabLensWarm: "#ff9a5c66",
       brandRed: "#e8273c",
+      strokeLocked: "#4c4c50",
     });
   });
 
@@ -115,6 +117,7 @@ describe("designTokens", () => {
       uiMd: { size: "16px", lineHeight: "22px", tracking: "0em", weight: "400" },
       uiLg: { size: "23px", lineHeight: "30px", tracking: "-0.015em", weight: "500" },
       uiXl: { size: "28px", lineHeight: "34px", tracking: "-0.02em", weight: "500" },
+      uiNumber: { size: "72px", lineHeight: "76px", tracking: "-0.05em", weight: "400" },
       soundSm: { size: "17px", lineHeight: "22px", tracking: "0em", weight: "600" },
       soundMd: { size: "26px", lineHeight: "34px", tracking: "0em", weight: "600" },
       soundLg: { size: "36px", lineHeight: "44px", tracking: "-0.01em", weight: "600" },
@@ -201,6 +204,7 @@ describe("designTokensCss", () => {
       "--tab-lens-cool": "var(--st-color-tab-lens-cool)",
       "--tab-lens-warm": "var(--st-color-tab-lens-warm)",
       "--brand-red": "var(--st-color-brand-red)",
+      "--stroke-locked": "var(--st-color-stroke-locked)",
       "--radius": "var(--st-radius-base)",
       ...Object.fromEntries(tones.map((tone) => [`--tone-${tone}`, `var(--st-tone-${tone})`])),
     };

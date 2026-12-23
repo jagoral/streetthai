@@ -10,11 +10,13 @@ import { useEffect, type ReactNode } from "react";
 import type { ContentCatalog } from "@streetthai/content";
 import type { AudioPlayer } from "../audio/audio-player.ts";
 import type { SlowerStore } from "../audio/slower-store.ts";
+import type { AccessStore } from "../billing/access-store.ts";
 import type { BillingApiClient } from "../billing/api-client.ts";
 import type { Clock } from "../billing/clock.ts";
 import type { PaddleCheckoutAdapter } from "../billing/paddle-adapter.ts";
 import { ThemeProvider } from "../components/theme-provider.tsx";
 import type { DbConnection } from "../db/use-street-thai-db.ts";
+import type { PaywallOpener } from "../features/paywall/paywall-opener.ts";
 import stylesHref from "../styles.css?url";
 
 export interface RouterContext {
@@ -27,6 +29,8 @@ export interface RouterContext {
   clock: Clock;
   billingApi: BillingApiClient;
   paddle: PaddleCheckoutAdapter;
+  access: AccessStore;
+  paywallOpener: PaywallOpener;
 }
 
 export const Route = createRootRouteWithContext<RouterContext>()({
