@@ -5,7 +5,8 @@ import { LegalPage } from "../src/components/legal-page.tsx";
 import { privacyPolicy } from "../src/legal/privacy.ts";
 import { termsOfService } from "../src/legal/terms.ts";
 import { mountPaths, useRidePage } from "./ball-ride-harness.tsx";
-import { boxOf, expectNoHorizontalOverflow, settle } from "./screen-checks.ts";
+import { boxOf, expectNoHorizontalOverflow, expectTargets, settle } from "./screen-checks.ts";
+import { zoomText } from "./zoom-text.ts";
 
 useRidePage();
 
@@ -42,7 +43,7 @@ test("on a desktop the contents stand left of the text and follow what is read",
   window.scrollTo(0, 0);
 });
 
-test("below 1024px the page keeps Back and its contents in the text", async () => {
+test("on a phone the contents open in a sheet, mark what is read and lead to a heading", async () => {
   await page.viewport(360, 740);
   mountPaths({
     initialPath: "/terms",
@@ -50,10 +51,55 @@ test("below 1024px the page keeps Back and its contents in the text", async () =
   });
   await expect.element(page.getByRole("link", { name: "Back", exact: true })).toBeVisible();
   await expect.element(page.getByRole("link", { name: "Help and legal" })).not.toBeInTheDocument();
-  const contents = page.getByRole("navigation", { name: "On this page" });
-  expect(boxOf(contents.element()).top).toBeGreaterThan(
-    boxOf(page.getByRole("heading", { level: 1 }).element()).bottom,
+  await expect
+    .element(page.getByRole("navigation", { name: "On this page" }))
+    .not.toBeInTheDocument();
+  const address = window.location.href;
+  try {
+    const open = page.getByRole("button", { name: "On this page" });
+    await open.click();
+    const sheet = page.getByRole("dialog", { name: "On this page" });
+    await expect
+      .element(sheet.getByRole("link", { name: "1. Who we are" }))
+      .toHaveAttribute("aria-current", "true");
+    await sheet.getByRole("button", { name: "Close" }).click();
+    await expect.element(sheet).not.toBeInTheDocument();
+    await expect.element(open).toHaveFocus();
+
+    await open.click();
+    await sheet.getByRole("link", { name: "3. Your account" }).click();
+    const heading = page.getByRole("heading", { level: 2, name: "3. Your account" });
+    await expect.element(heading).toHaveFocus();
+    await expect.poll(() => window.location.hash).toBe("#your-account");
+    const header = page.getByRole("button", { name: "On this page" });
+    expect(boxOf(heading.element()).top).toBeGreaterThan(boxOf(header.element()).bottom);
+    expect(boxOf(heading.element()).top).toBeLessThan(120);
+  } finally {
+    window.history.replaceState(null, "", address);
+    window.scrollTo(0, 0);
+  }
+});
+
+test.each([1, 2])("on a phone every fact about a company is in sight at zoom %s", async (zoom) => {
+  await page.viewport(360, 740);
+  await zoomText(zoom);
+  mountPaths({ initialPath: "/privacy", routes: [{ path: "/privacy", component: Privacy }] });
+  const companies = page.getByRole("list", { name: "Who processes your data" });
+  await expect.element(companies).toBeVisible();
+  await expect.element(page.getByRole("table")).not.toBeInTheDocument();
+  const [table] = privacyPolicy.sections.flatMap(({ blocks }) =>
+    blocks.filter((block) => block.kind === "table"),
   );
+  const words = (table?.rows ?? []).map((row) =>
+    row.flatMap((cell) => cell.map((run) => (typeof run === "string" ? run : run.text)).join("")),
+  );
+  const shown = [...companies.element().children].map(({ textContent }) => textContent);
+  expect(shown).toHaveLength(words.length);
+  for (const [index, facts] of words.entries()) {
+    for (const fact of facts) expect(shown[index]).toContain(fact);
+  }
+  expectNoHorizontalOverflow(page.getByRole("main").element());
+  expectTargets(companies.element());
 });
 
 test.each([360, 1280])("a damaged hash is ignored at %ipx", async (width) => {

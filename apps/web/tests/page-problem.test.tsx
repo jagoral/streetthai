@@ -35,8 +35,9 @@ test("a page that failed tries again, and Back shows only when there is a way ba
   expect(tries).toBe(1);
   await expect.element(page.getByRole("button", { name: "Back" })).not.toBeInTheDocument();
 
-  await router.navigate({ to: "/" });
-  await router.navigate({ to: "/problem" });
+  router.history.push("/");
+  await expect.element(page.getByText("the Home tab")).toBeVisible();
+  router.history.push("/problem");
   await page.getByRole("button", { name: "Back" }).click();
   await expect.element(page.getByText("the Home tab")).toBeVisible();
 });

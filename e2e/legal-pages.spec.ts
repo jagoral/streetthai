@@ -23,32 +23,34 @@ test("the legal pages are public prerendered pages that read without JS, with Ba
   await expect(page.getByRole("navigation", { name: /tab/i })).toHaveCount(0);
   const back = page.getByRole("link", { name: "Back", exact: true });
   await expect(back).toHaveAttribute("href", "/settings");
-  const contents = page.getByRole("navigation", { name: "On this page" });
+  const openContents = page.getByRole("button", { name: "On this page" });
   const contact = page.getByRole("complementary", { name: "Questions about this policy?" });
   const footer = page.getByRole("contentinfo");
   await expectInDocumentOrder(page, [
     page.getByRole("link", { name: "Skip to content" }),
     back,
+    openContents,
     page.getByRole("heading", { level: 1, name: "Privacy Policy" }),
     page.getByText(/^Last updated .+ · Effective .+$/),
-    contents,
     page.getByRole("heading", { level: 2, name: "1. Who we are" }),
     contact,
     footer,
   ]);
-  await expect(contents.getByRole("link")).toHaveCount(
-    await page.getByRole("main").getByRole("heading", { level: 2 }).count(),
-  );
+  const sections = await page.getByRole("main").getByRole("heading", { level: 2 }).count();
+  await openContents.click();
+  const contents = page.getByRole("dialog", { name: "On this page" });
+  await expect(contents.getByRole("link")).toHaveCount(sections);
+  await contents.getByRole("link", { name: "9. Complaints" }).click();
+  await expect(contents).toHaveCount(0);
+  await expect(page.getByRole("heading", { level: 2, name: "9. Complaints" })).toBeInViewport();
   await expect(contact.getByRole("link", { name: "support@streetthai.app" })).toHaveAttribute(
     "href",
     "mailto:support@streetthai.app",
   );
   await expect(footer).toContainText("Paddle.com Market Ltd");
 
-  const table = page.getByRole("region", { name: "Who processes your data" });
-  await expect(table).toHaveAttribute("tabindex", "0");
-  await expect(table.getByRole("table")).toBeVisible();
-  expect(await scrollWidths(table)).toMatchObject({ scrolls: true });
+  const companies = page.getByRole("list", { name: "Who processes your data" });
+  await expect(companies.getByRole("listitem")).not.toHaveCount(0);
   expect(await scrollWidths(page.locator("html"))).toMatchObject({ scrolls: false });
 
   await footer.getByRole("link", { name: "Terms" }).click();
@@ -80,7 +82,7 @@ async function expectInDocumentOrder(page: Page, locators: Locator[]) {
       return (previous.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
     });
   }, handles);
-  expect(ordered, "skip link, Back, H1, meta, contents, sections, contact, footer").toBe(true);
+  expect(ordered, "skip link, Back, contents, H1, meta, sections, contact, footer").toBe(true);
 }
 
 function scrollWidths(locator: Locator) {
