@@ -8,7 +8,7 @@ export interface HomeSource {
   readonly places: PlaceStore;
   /** Without it, or while access is not known, Home stays in the free Topics. */
   readonly hasPaidAccess: boolean;
-  /** Whether Home waits for the access, and shows no Scene until then. */
+  /** Whether Home waits for the access. Until then it shows no Scene and opens nothing. */
   readonly isWaiting: boolean;
 }
 
@@ -51,7 +51,7 @@ export function useNextOnHome({
   }, []);
 
   function show(phrase: NextPhrase | undefined) {
-    if (phrase === undefined) return;
+    if (phrase === undefined || isWaiting) return;
     setHeld(phrase);
     places.open(phrase.phrase);
   }

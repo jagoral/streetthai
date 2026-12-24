@@ -100,11 +100,13 @@ export function HomeStage({
       },
     },
   });
+  const player = isWaiting ? { ...openAndPlay, toggle() {} } : openAndPlay;
   const isSilent = card !== undefined && url === undefined;
-  useStageKeys({ " ": isSilent || isWaiting ? undefined : openAndPlay.toggle });
+  useStageKeys({ " ": isSilent ? undefined : player.toggle });
   const settled = useHydrated() && !isWaiting;
 
   function openNext() {
+    if (isWaiting) return;
     goOn();
     setStartId(following?.phrase.id);
   }
@@ -177,7 +179,7 @@ export function HomeStage({
           <StagePlayer
             play={
               <PlayButton
-                playback={openAndPlay}
+                playback={player}
                 label={`Play: ${next.phrase.meaning}`}
                 ride={ride}
                 size="stage"
