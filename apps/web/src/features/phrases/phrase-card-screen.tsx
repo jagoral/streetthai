@@ -8,6 +8,7 @@ import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import { asTitle } from "../../lib/as-title.ts";
+import { carryChange, fadeChange } from "../../lib/screen-change.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
@@ -52,6 +53,7 @@ export function PhraseCardScreen({ card, audio, slower, voices, motion }: Phrase
         <>
           <Link
             to="/phrases"
+            viewTransition={fadeChange}
             aria-label="Back to Phrases"
             className="flex size-11 items-center justify-center rounded-full"
           >
@@ -89,6 +91,7 @@ export function PhraseCardScreen({ card, audio, slower, voices, motion }: Phrase
           <Link
             to="/phrases/$id/replies"
             params={{ id: card.id }}
+            viewTransition={carryChange}
             className={cn(
               "-mx-3 flex min-h-13 items-center gap-3 rounded-3xl px-3 py-2 transition-[opacity,background-color] duration-120 ease-settle select-none active:bg-muted",
               !quiet && "pointer-events-none opacity-0 focus-visible:opacity-100",
