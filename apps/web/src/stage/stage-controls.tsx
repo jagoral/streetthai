@@ -59,7 +59,7 @@ export function StageChoice<Option extends string>({
           value={value}
           onMouseDown={keepFocus}
           className={cn(
-            "h-11 min-w-17.5 rounded-full px-3.5 text-ui-md font-medium text-muted-foreground transition-colors duration-120 aria-pressed:bg-secondary aria-pressed:font-semibold aria-pressed:text-foreground forced-colors:aria-pressed:outline-2",
+            "h-11 min-w-17.5 @max-[200px]:min-w-14 rounded-full px-3.5 text-ui-md font-medium text-muted-foreground transition-colors duration-120 aria-pressed:bg-secondary aria-pressed:font-semibold aria-pressed:text-foreground forced-colors:aria-pressed:outline-2",
             sound && "font-sound",
           )}
         >
