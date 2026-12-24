@@ -1,3 +1,4 @@
+import { resetZoom } from "./zoom-text.ts";
 import {
   createContentCatalog,
   packEntriesFrom,
@@ -59,7 +60,7 @@ export function useRidePage(): void {
 
   afterEach(async () => {
     for (const routes of mounted.splice(0)) routes.unmount();
-    document.documentElement.style.removeProperty("zoom");
+    await resetZoom();
     document.documentElement.classList.remove("dark");
     await page.viewport(414, 896);
   });

@@ -1,3 +1,4 @@
+import { resetZoom } from "./zoom-text.ts";
 import type { PhraseCard } from "@streetthai/content";
 import { designTokensCss } from "@streetthai/ui";
 import { useParams, useSearch } from "@tanstack/react-router";
@@ -53,7 +54,7 @@ export function usePaywallPage(name: string): void {
 
   afterEach(async () => {
     for (const unmount of unmounts.splice(0)) await unmount();
-    document.documentElement.style.removeProperty("zoom");
+    await resetZoom();
     document.documentElement.classList.remove("dark");
     await page.viewport(414, 896);
     await clearTestDatabases(name);

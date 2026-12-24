@@ -29,7 +29,7 @@ import {
   settle,
   loadFonts,
 } from "./screen-checks.ts";
-import { zoomText } from "./zoom-text.ts";
+import { resetZoom, zoomText } from "./zoom-text.ts";
 
 const catalog = createContentCatalog("internal", packEntriesFrom([parseStudioPack(thinSlicePack)]));
 const thaiScript = /[฀-๿]/;
@@ -47,7 +47,7 @@ afterEach(async () => {
   for (const routes of mounted.splice(0)) {
     routes.unmount();
   }
-  document.documentElement.style.removeProperty("zoom");
+  await resetZoom();
   document.documentElement.classList.remove("dark");
   await page.viewport(414, 896);
 });

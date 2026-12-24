@@ -10,3 +10,11 @@ export async function zoomText(zoom: number): Promise<void> {
     .toBeCloseTo(zoom, 2);
   await expect.poll(() => Math.round(width()), { interval: 4 }).toBe(window.innerWidth);
 }
+
+/** Takes the zoom away and waits until the next frame is drawn, because Chromium keeps the old zoom on some elements until then. */
+export async function resetZoom(): Promise<void> {
+  const root = document.documentElement;
+  if (root.style.getPropertyValue("zoom") === "") return;
+  root.style.removeProperty("zoom");
+  await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+}
