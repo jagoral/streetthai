@@ -20,7 +20,7 @@ import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
 import { DEFAULT_LEARNER_VOICE } from "../learner/use-learner-voice.ts";
 import { listSearch, type PhraseListName } from "../saved/list-search.ts";
 import { SavedLink } from "../saved/saved-link.tsx";
-import { passHeading } from "./phrases-pane.tsx";
+import { passHeading } from "./pass-heading.ts";
 
 export interface PhraseListProps {
   phrases: readonly PhraseCard[];

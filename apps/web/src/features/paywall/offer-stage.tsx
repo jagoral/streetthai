@@ -5,7 +5,7 @@ import { LockIcon } from "../../components/lock-icon.tsx";
 import { cn } from "../../lib/utils.ts";
 import { StageFrame, headingTop, largestWords, stageWidth } from "../../stage/stage-frame.tsx";
 import { useStageWindow } from "../../stage/stage-window.ts";
-import { passHeading } from "../phrases/phrases-pane.tsx";
+import { passHeading } from "../phrases/pass-heading.ts";
 import { SaveMessage, StageSave } from "../saved/save-button.tsx";
 import type { PhraseSave } from "../saved/use-saved.tsx";
 import { DayLine } from "./day-line.tsx";

@@ -12,11 +12,9 @@ import { Bookmark } from "../saved/bookmark.tsx";
 import { listSearch, type PhraseListName } from "../saved/list-search.ts";
 import { savedLabel } from "../saved/saved-link.tsx";
 import { savedTitle } from "../saved/saved-words.ts";
+import { passHeading } from "./pass-heading.ts";
 import type { ListAccess } from "./phrase-list.tsx";
 import type { PhraseListItem } from "./phrase-rows.ts";
-
-/** The heading over the phrases that need the Thailand Pass. */
-export const passHeading = "With the Thailand Pass";
 
 export interface PhrasesPaneProps {
   items: readonly PhraseListItem[];
@@ -146,6 +144,7 @@ export function PhrasesPane({
         <div ref={savedRow} className="shrink-0 pb-2">
           <Link
             {...phraseLink(opened.id, isLocked(opened), "saved")}
+            resetScroll={false}
             activeProps={{}}
             aria-label={savedLabel(savedCount)}
             aria-disabled={waiting}
@@ -187,7 +186,7 @@ export function phraseLink(id: string, locked: boolean, list?: PhraseListName) {
 
 /**
  * Keeps the list in its place when the row above it comes or goes, and gives that row the focus when
- * the Learner comes back from Saved.
+ * the Learner comes back from Saved. After a key it also scrolls into sight, with its focus ring.
  */
 function useSavedRowPlace(
   scroller: RefObject<HTMLElement | null>,
@@ -210,7 +209,8 @@ function useSavedRowPlace(
     queueMicrotask(() => {
       memory.leftSaved = false;
     });
-    row.current?.querySelector("a")?.focus({ preventScroll: true });
+    const isByKey = document.documentElement.dataset["pointer"] === undefined;
+    row.current?.querySelector("a")?.focus({ preventScroll: !isByKey });
   }, [memory]);
 
   return row;

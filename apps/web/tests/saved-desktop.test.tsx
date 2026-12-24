@@ -2,7 +2,7 @@ import { beforeEach, expect, onTestFinished, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { watchPointerFocus } from "../src/lib/pointer-focus.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
-import { learner } from "./billing-harness.ts";
+import { day0, learner } from "./billing-harness.ts";
 import { boxOf, expectNoOverlap, expectReadable, settle } from "./screen-checks.ts";
 
 useAppPage("saved-desktop-test");
@@ -186,6 +186,58 @@ test("removing the last one says so, takes the notice away, and the arrow leads 
   await expect.element(row("How much is this?, open")).toHaveFocus();
 });
 
+test("Escape brings the Saved row into sight, and a click on the arrow leaves the list where it is", async () => {
+  onTestFinished(watchPointerFocus(document));
+  await mountApp("/phrases/learning-thai", { saved: ["how-much"] });
+  const savedRow = row("Saved, 1 phrase");
+  const list = () => savedRow.element().closest(".overflow-y-auto");
+  await expect.element(savedRow).toBeInTheDocument();
+  await scrollList(savedRow.element(), 200);
+  const click = new MouseEvent("click", { bubbles: true, cancelable: true });
+  savedRow.element().dispatchEvent(click);
+  await expect.element(heading("Saved")).toBeVisible();
+  await page.getByRole("link", { name: "Back to Phrases" }).click();
+  await expect.element(savedRow).toHaveFocus();
+  expect(list()?.scrollTop).toBeGreaterThan(100);
+
+  await userEvent.keyboard("{Enter}");
+  await expect.element(row("How much is this?")).toHaveFocus();
+  await userEvent.keyboard("{ArrowDown}");
+  await expect.element(row("How much is this?, open")).toHaveFocus();
+  await userEvent.keyboard("{Escape}");
+  await expect.element(savedRow).toHaveFocus();
+  await expect.element(savedRow).toBeInViewport({ ratio: 1 });
+});
+
+test("a long Saved opens at its top, also from a scrolled Phrases after a Pass ended", async () => {
+  await page.viewport(1280, 640);
+  const { router } = await mountApp("/phrases/learning-thai", {
+    saved: free,
+    signedInAs: learner,
+    serve: (server) => server.free(day0),
+  });
+  await expect.element(page.getByText(/^Your Thailand Pass ended/)).toBeVisible();
+  const savedRow = row("Saved, 14 phrases");
+  await expect.element(savedRow).toBeInTheDocument();
+  await scrollList(savedRow.element(), 260);
+  const { promise: rendered, resolve } = Promise.withResolvers<unknown>();
+  router.subscribe("onRendered", resolve);
+  const click = new MouseEvent("click", { bubbles: true, cancelable: true });
+  savedRow.element().dispatchEvent(click);
+  await rendered;
+  const list = row("I'm learning Thai, open").element().parentElement;
+  expect(list?.scrollHeight).toBeGreaterThan((list?.clientHeight ?? 0) + 50);
+  expect(list?.scrollTop).toBe(0);
+});
+
+test("removing the only row that has the focus moves it to the arrow back", async () => {
+  await mountApp("/phrases/how-much", { saved: ["how-much"] });
+  await row("Saved, 1 phrase").click();
+  await expect.element(row("How much is this?, open")).toHaveFocus();
+  await save.click();
+  await expect.element(page.getByRole("link", { name: "Back to Phrases" })).toHaveFocus();
+});
+
 test("the address of Saved opens the last saved phrase beside it", async () => {
   const app = await mountApp("/saved", { saved: ["how-much", "pay-cash"] });
   await expect.element(row("I'll pay in cash, open")).toBeVisible();
@@ -221,6 +273,22 @@ test("Saved is readable in both themes", async () => {
   expectReadable(list);
 });
 
+const free = [
+  "pay-cash",
+  "stop-here",
+  "how-much",
+  "takeaway",
+  "bottle-of-water",
+  "less-sweet",
+  "check-bill",
+  "delicious",
+  "speak-slowly",
+  "dont-understand",
+  "where-toilet",
+  "not-spicy",
+  "no-chili",
+  "learning-thai",
+];
 const save = page.getByRole("button", { name: "Save phrase", exact: true });
 const status = page.getByRole("main").getByRole("status");
 const notice = "Saved on this device only. Clearing your browser data removes them.";
@@ -244,4 +312,13 @@ function stops(): readonly (string | null)[] {
   return [...document.querySelectorAll<HTMLElement>("main a[data-stage-keys]")]
     .filter(({ tabIndex }) => tabIndex === 0)
     .map(({ ariaLabel }) => ariaLabel);
+}
+
+/** Scrolls the list around `inside`, and waits until the app has heard of it. */
+async function scrollList(inside: Element, to: number): Promise<void> {
+  const list = inside.closest(".overflow-y-auto");
+  const { promise, resolve } = Promise.withResolvers<Event>();
+  list?.addEventListener("scroll", resolve, { once: true });
+  list?.scrollTo(0, to);
+  await promise;
 }

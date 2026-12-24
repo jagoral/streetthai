@@ -12,12 +12,8 @@ import {
 } from "../../stage/list-stage.tsx";
 import { KeyHint } from "../../stage/stage-controls.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
-import {
-  PhrasesPane,
-  passHeading,
-  phraseLink,
-  type PhrasesPaneProps,
-} from "../phrases/phrases-pane.tsx";
+import { passHeading } from "../phrases/pass-heading.ts";
+import { PhrasesPane, phraseLink, type PhrasesPaneProps } from "../phrases/phrases-pane.tsx";
 import { nothingSavedHelp, nothingSavedTitle, savedNotice, savedTitle } from "./saved-words.ts";
 import type { SavedRow } from "./saved-rows.ts";
 import type { SavedHere } from "./use-saved.tsx";
@@ -39,7 +35,8 @@ interface SavedPaneProps extends PhrasesPaneProps {
 
 /**
  * Saved on a desktop. The open phrase stays on the stage, also when it is not saved or was just removed.
- * Up and Down go through locked phrases too. Escape and the arrow go back to Phrases.
+ * Up and Down go through locked phrases too. Escape and the arrow go back to Phrases. The links between
+ * the two lists leave the scroll alone, because the router would carry it from one list to the other.
  */
 function SavedPane({
   saved: { rows, walk },
@@ -77,25 +74,19 @@ function SavedPane({
           ArrowUp: () => step(-1),
           Escape: () => {
             leave();
-            void navigate(backLink);
+            void navigate({ ...backLink, resetScroll: false });
           },
         },
   );
 
   const hasOpenRow = rows?.some(({ id }) => id === openId) === true;
-  useLayoutEffect(() => {
-    if (hasOpenRow || document.activeElement !== document.body) return;
-    const { current: list } = scroller;
-    if (list === null || !takesFocus(document.activeElement, list)) return;
-    list.querySelector<HTMLElement>('a[tabindex="0"]')?.focus({ preventScroll: true });
-  }, [hasOpenRow]);
-
+  const hasRows = rows !== undefined && rows.length > 0;
   useLayoutEffect(() => {
     const { current: list } = scroller;
     if (list === null || !takesFocus(document.activeElement, list)) return;
     const row = list.querySelector<HTMLElement>('a[tabindex="0"]');
     (row ?? back.current)?.focus({ preventScroll: true });
-  }, []);
+  }, [hasOpenRow, hasRows]);
 
   return (
     <ListPane
@@ -103,6 +94,7 @@ function SavedPane({
       back={
         <Link
           {...backLink}
+          resetScroll={false}
           ref={back}
           activeOptions={{ exact: true }}
           aria-label="Back to Phrases"
@@ -119,8 +111,7 @@ function SavedPane({
       }
       hint={<KeyHint>Esc</KeyHint>}
       notice={
-        rows !== undefined &&
-        rows.length > 0 && (
+        hasRows && (
           <p className="text-ui-sm text-muted-foreground grand:text-ui-md">{savedNotice}</p>
         )
       }
