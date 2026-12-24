@@ -29,7 +29,7 @@ export interface SettingsLegalRowProps extends SettingsRowContentProps {
 
 /** The classes of one whole-row target. Put rows in a `-mx-3` group, so their words meet the gutter. */
 export const settingsRowClassName =
-  "flex min-h-14 w-full items-center gap-3.5 rounded-3xl px-3 py-2.5 text-left wrap-anywhere transition-colors duration-120 ease-settle select-none active:bg-muted";
+  "flex min-h-14 w-full items-center gap-3.5 rounded-3xl px-3 py-2.5 text-left wrap-anywhere transition-colors duration-120 ease-settle touch-control active:bg-muted";
 
 /** The inside of a Settings row: its title, a quiet value under it, and where it leads. */
 export function SettingsRowContent({ title, detail, external = false }: SettingsRowContentProps) {

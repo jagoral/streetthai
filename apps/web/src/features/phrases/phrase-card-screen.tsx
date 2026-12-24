@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
+import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
@@ -55,7 +56,7 @@ export function PhraseCardScreen({ card, audio, slower, voices, motion }: Phrase
             to="/phrases"
             viewTransition={fadeChange}
             aria-label="Back to Phrases"
-            className="flex size-11 items-center justify-center rounded-full"
+            className={iconButtonClassName}
           >
             <Chevron direction="back" className="size-5.5" />
           </Link>
@@ -93,7 +94,7 @@ export function PhraseCardScreen({ card, audio, slower, voices, motion }: Phrase
             params={{ id: card.id }}
             viewTransition={carryChange}
             className={cn(
-              "-mx-3 flex min-h-13 items-center gap-3 rounded-3xl px-3 py-2 transition-[opacity,background-color] duration-120 ease-settle select-none active:bg-muted",
+              "-mx-3 flex min-h-13 items-center gap-3 rounded-3xl px-3 py-2 transition-[opacity,background-color] duration-120 ease-settle touch-control active:bg-muted",
               !quiet && "pointer-events-none opacity-0 focus-visible:opacity-100",
             )}
           >

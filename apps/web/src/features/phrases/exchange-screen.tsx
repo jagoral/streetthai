@@ -4,6 +4,7 @@ import { useId, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { useClipPlayback, type ClipPlayback } from "../../audio/use-clip-playback.ts";
+import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { PlaySurface } from "../../components/play-surface.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
@@ -55,7 +56,7 @@ export function ExchangeScreen({ card, audio, slower, voices, motion }: Exchange
             params={{ id: card.id }}
             viewTransition={carryChange}
             aria-label="Back to the phrase"
-            className="flex size-11 items-center justify-center rounded-full"
+            className={iconButtonClassName}
           >
             <Chevron direction="back" className="size-5.5" />
           </Link>

@@ -5,6 +5,7 @@ import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { formatCalendarDate, type EntitlementView } from "../../billing/use-entitlement.ts";
 import { AppShell, BodyText } from "../../components/app-shell.tsx";
+import { textPressClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { ClipError } from "../../components/play-button.tsx";
 import { LockIcon } from "../../components/lock-icon.tsx";
@@ -68,7 +69,10 @@ export function PhraseList({
             to="/plans"
             ref={(element) => focusReturn.returnFocus("extend", element)}
             onClick={() => focusReturn.opened("extend")}
-            className="flex min-h-11 min-w-11 items-center justify-end font-medium underline underline-offset-4"
+            className={cn(
+              textPressClassName,
+              "touch-control flex min-h-11 min-w-11 items-center justify-end font-medium underline underline-offset-4",
+            )}
           >
             Extend
           </Link>
@@ -105,7 +109,7 @@ export function PhraseList({
                   ref={(element) => focusReturn.returnFocus(id, element)}
                   onClick={() => focusReturn.opened(id)}
                   aria-label={`${asSentence(meaning)} Locked. Opens the Thailand Pass.`}
-                  className="flex min-h-12 items-center gap-3.5 rounded-3xl px-3 py-3 text-ui-lead text-muted-foreground transition-colors duration-120 ease-settle wrap-anywhere select-none active:bg-muted"
+                  className="flex min-h-12 items-center gap-3.5 rounded-3xl px-3 py-3 text-ui-lead text-muted-foreground transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-muted"
                 >
                   <span className="min-w-0 flex-1">{asTitle(meaning)}</span>
                   <LockIcon className="size-4.5 shrink-0" />
@@ -181,7 +185,7 @@ const PhraseRow = memo(function PhraseRow({
         viewTransition={fadeChange}
         aria-label={`Open: ${card.meaning}`}
         className={cn(
-          "flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground",
+          "touch-control flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground",
           playable
             ? "relative transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100"
             : "after:absolute after:inset-0",

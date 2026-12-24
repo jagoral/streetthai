@@ -12,6 +12,7 @@ import {
 import { merchantOfRecord, sellerLine, supportEmail } from "../legal/seller.ts";
 import { useCurrentSection } from "../legal/use-current-section.ts";
 import { cn } from "../lib/utils.ts";
+import { iconButtonClassName } from "./action-class.ts";
 import { Chevron } from "./chevron.tsx";
 import { LegalContentsSheet } from "./legal-contents-sheet.tsx";
 import { LogoMark } from "./logo-mark.tsx";
@@ -46,11 +47,7 @@ export function LegalPage({ document }: LegalPageProps) {
       </Link>
       <header className="scroll-fade-top sticky top-0 z-10 bg-background pt-[env(safe-area-inset-top,0px)] lg:hidden">
         <div className="mx-auto flex min-h-13 w-full max-w-144 items-center justify-between px-3">
-          <a
-            href={backHref}
-            aria-label="Back"
-            className="flex size-11 items-center justify-center rounded-full active:bg-muted"
-          >
+          <a href={backHref} aria-label="Back" className={iconButtonClassName}>
             <Chevron direction="back" className="size-5.5" />
           </a>
           <LegalContentsSheet sections={document.sections} current={currentSection} />
@@ -132,7 +129,10 @@ export function LegalPage({ document }: LegalPageProps) {
         </h2>
         <p className="lg:mt-2">
           Email{" "}
-          <a href={`mailto:${supportEmail}`} className="underline underline-offset-2 wrap-anywhere">
+          <a
+            href={`mailto:${supportEmail}`}
+            className="underline transition-opacity duration-120 ease-settle max-lg:active:opacity-60 underline-offset-2 wrap-anywhere"
+          >
             {supportEmail}
           </a>
           . We reply in English.
@@ -159,7 +159,7 @@ export function LegalPage({ document }: LegalPageProps) {
               ) : (
                 <Link
                   to={`/${slug}`}
-                  className="underline underline-offset-2 max-lg:flex max-lg:min-h-11 max-lg:items-center"
+                  className="underline transition-opacity duration-120 ease-settle max-lg:active:opacity-60 underline-offset-2 max-lg:flex max-lg:min-h-11 max-lg:items-center"
                 >
                   {footerLabels[slug]}
                 </Link>
@@ -170,7 +170,7 @@ export function LegalPage({ document }: LegalPageProps) {
         <Link
           to="/"
           aria-label="StreetThai"
-          className="flex size-11 items-center rounded-xl lg:hidden"
+          className="touch-control flex size-11 items-center rounded-xl transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100 lg:hidden"
         >
           <LogoMark className="h-5.5 w-7" />
         </Link>
@@ -295,7 +295,7 @@ function CompanyLinks({ links }: CompanyLinksProps) {
       <a
         key={run.href}
         href={run.href}
-        className="flex min-h-11 min-w-11 items-center text-ui-md underline underline-offset-4"
+        className="flex min-h-11 min-w-11 items-center text-ui-md underline transition-opacity duration-120 ease-settle max-lg:active:opacity-60 underline-offset-4"
       >
         {run.text}
       </a>
@@ -370,7 +370,7 @@ function renderInline(text: readonly Inline[]): ReactNode[] {
       <a
         key={`${run.href}-${index}`}
         href={run.href}
-        className="underline underline-offset-2 wrap-anywhere"
+        className="underline transition-opacity duration-120 ease-settle max-lg:active:opacity-60 underline-offset-2 wrap-anywhere"
       >
         {run.text}
       </a>

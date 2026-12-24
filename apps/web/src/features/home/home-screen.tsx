@@ -44,7 +44,7 @@ export function HomeScreen({ phrases, voice }: HomeScreenProps) {
             params={{ id: next.id }}
             viewTransition={carryChange}
             aria-label={`Start: ${asTitle(next.meaning)}`}
-            className="screen-act mt-6 flex min-h-16 tall:mt-auto shrink-0 items-center justify-center rounded-full bg-primary px-5 text-ui-lead font-medium text-primary-foreground transition-[scale] duration-120 ease-settle select-none active:scale-96 motion-reduce:active:scale-100"
+            className="screen-act mt-6 flex min-h-16 tall:mt-auto shrink-0 items-center justify-center rounded-full bg-primary px-5 text-ui-lead font-medium text-primary-foreground transition-[scale] duration-120 ease-settle touch-control active:scale-96 motion-reduce:active:scale-100"
           >
             Start
           </Link>
@@ -56,7 +56,7 @@ export function HomeScreen({ phrases, voice }: HomeScreenProps) {
             key={to}
             to={to}
             viewTransition={fadeChange}
-            className="group/shortcut flex min-w-19 flex-col items-center gap-2 text-ui-xs text-muted-foreground select-none"
+            className="group/shortcut flex min-w-19 flex-col items-center gap-2 text-ui-xs text-muted-foreground touch-control"
           >
             <span className="flex size-14 items-center justify-center rounded-full bg-card text-card-foreground transition-[scale] duration-120 ease-settle group-active/shortcut:scale-96 motion-reduce:group-active/shortcut:scale-100">
               <NavGlyph strokeWidth={2} className="size-5.5">

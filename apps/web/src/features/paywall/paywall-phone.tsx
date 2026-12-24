@@ -8,6 +8,11 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
+import {
+  actionClassName,
+  iconButtonClassName,
+  textPressClassName,
+} from "../../components/action-class.ts";
 import { CloseIcon } from "../../components/close-icon.tsx";
 import { LockIcon } from "../../components/lock-icon.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
@@ -96,7 +101,7 @@ export function PaywallPhone({
         <button
           type="button"
           onClick={paywall.restore}
-          className="min-h-11 text-right text-ui-sm font-medium"
+          className={cn(textPressClassName, "min-h-11 text-right text-ui-sm font-medium")}
         >
           Already have a pass?
         </button>
@@ -130,7 +135,7 @@ export function PaywallPhone({
                   "flex min-h-15 w-full items-center justify-center rounded-4xl px-5 py-2 text-center text-ui-md font-medium select-none",
                   isFull
                     ? "bg-muted text-muted-foreground"
-                    : "bg-primary text-primary-foreground transition-[scale] duration-120 ease-settle active:scale-98",
+                    : "bg-primary text-primary-foreground transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100",
                 )}
               >
                 <span className="min-w-0">
@@ -206,7 +211,7 @@ export function PaywallPhone({
               >
                 <ConsentBox
                   paywall={paywall}
-                  className="shadow-[inset_0_0_0_2px_var(--muted-foreground)] aria-invalid:shadow-[inset_0_0_0_2px_var(--foreground),0_0_0_3px_var(--background),0_0_0_5px_var(--foreground)]"
+                  className="transition-colors duration-120 ease-settle not-checked:in-[label:active]:bg-muted shadow-[inset_0_0_0_2px_var(--muted-foreground)] aria-invalid:shadow-[inset_0_0_0_2px_var(--foreground),0_0_0_3px_var(--background),0_0_0_5px_var(--foreground)]"
                 />
                 <span className="min-w-0 flex-1 pt-0.5">{EU_ART_16M_CONSENT_LABEL}</span>
               </label>
@@ -272,12 +277,7 @@ interface CloseButtonProps {
 
 function CloseButton({ onClose }: CloseButtonProps) {
   return (
-    <button
-      type="button"
-      aria-label="Close"
-      onClick={onClose}
-      className="flex size-11 shrink-0 items-center justify-center rounded-full"
-    >
+    <button type="button" aria-label="Close" onClick={onClose} className={iconButtonClassName}>
       <CloseIcon className="size-5.5" />
     </button>
   );
@@ -351,7 +351,10 @@ function SmallPrint({ className, children }: SmallPrintProps) {
         href="/refund"
         target="_blank"
         rel="noopener"
-        className="relative self-start underline underline-offset-3 after:absolute after:inset-x-0 after:-inset-y-3"
+        className={cn(
+          textPressClassName,
+          "relative self-start underline underline-offset-3 after:absolute after:inset-x-0 after:-inset-y-3",
+        )}
       >
         {paywallRefundLine}
       </a>
@@ -464,7 +467,7 @@ function CheckoutAlert({ message }: CheckoutAlertProps) {
           {message.kind === "problem" ? (
             message.text
           ) : (
-            <UnclearWords linkClassName="relative inline-block underline underline-offset-3 after:absolute after:-inset-3" />
+            <UnclearWords linkClassName="relative inline-block underline underline-offset-3 transition-opacity duration-120 ease-settle after:absolute after:-inset-3 active:opacity-60" />
           )}
         </p>
       )}
@@ -488,7 +491,7 @@ function SubscribedNotice({ top, activeUntil, onGoToSettings }: SubscribedNotice
       <button
         type="button"
         onClick={onGoToSettings}
-        className="flex min-h-15 items-center justify-center rounded-4xl bg-primary px-5 font-medium text-primary-foreground"
+        className={cn(actionClassName, "bg-primary text-ui-md text-primary-foreground")}
       >
         Back to Settings
       </button>
@@ -532,7 +535,10 @@ function ResultSheet({ open, title, action, note, onDone, children }: ResultShee
           <button
             type="button"
             onClick={onDone}
-            className="flex min-h-14 w-full items-center justify-center rounded-full bg-primary px-6 text-ui-md font-medium text-primary-foreground"
+            className={cn(
+              actionClassName,
+              "min-h-14 rounded-full bg-primary px-6 text-ui-md text-primary-foreground",
+            )}
           >
             {action}
           </button>

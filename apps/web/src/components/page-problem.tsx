@@ -1,7 +1,7 @@
 import { Link, useCanGoBack, useHydrated, useRouter } from "@tanstack/react-router";
 import { useEffect, useRef, type ReactNode } from "react";
 import { cn } from "../lib/utils.ts";
-import { actionClassName } from "./action-class.ts";
+import { actionClassName, iconButtonClassName } from "./action-class.ts";
 import { Chevron } from "./chevron.tsx";
 import { LogoMark } from "./logo-mark.tsx";
 
@@ -16,7 +16,10 @@ export function PageNotFound() {
     >
       <Link
         to="/"
-        className={cn(actionClassName, "bg-primary text-primary-foreground lg:w-auto lg:px-8.5")}
+        className={cn(
+          actionClassName,
+          "bg-primary text-primary-foreground lg:w-auto lg:px-8.5 lg:active:scale-98",
+        )}
       >
         Go to Home
       </Link>
@@ -43,7 +46,7 @@ export function PageNotLoaded({ onTryAgain }: PageNotLoadedProps) {
             type="button"
             aria-label="Back"
             onClick={() => history.back()}
-            className="-ml-3 flex size-11 items-center justify-center rounded-full"
+            className={cn(iconButtonClassName, "-ml-3")}
           >
             <Chevron direction="back" className="size-5.5" />
           </button>

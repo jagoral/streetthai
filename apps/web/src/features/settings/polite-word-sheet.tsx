@@ -164,7 +164,7 @@ function PoliteWordChoice({
     <div>
       <label
         className={cn(
-          "relative flex cursor-pointer items-center gap-3 rounded-3xl py-2.5 pr-4 pl-3 select-none has-focus-visible:outline-2 has-focus-visible:outline-ring",
+          "relative flex cursor-pointer items-center gap-3 rounded-3xl py-2.5 pr-4 pl-3 touch-control transition-colors duration-120 ease-settle active:bg-muted has-focus-visible:outline-2 has-focus-visible:outline-ring",
           checked && "bg-secondary",
         )}
       >

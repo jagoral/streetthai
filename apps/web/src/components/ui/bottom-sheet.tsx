@@ -1,6 +1,7 @@
 import { Drawer } from "@base-ui/react/drawer";
 import type { ReactNode } from "react";
 import { cn } from "../../lib/utils.ts";
+import { iconButtonClassName } from "../action-class.ts";
 import { CloseIcon } from "../close-icon.tsx";
 
 export type BottomSheetProps = Omit<Drawer.Root.Props, "swipeDirection">;
@@ -58,10 +59,7 @@ export interface BottomSheetCloseProps {
 
 export function BottomSheetClose({ label = "Close" }: BottomSheetCloseProps) {
   return (
-    <Drawer.Close
-      aria-label={label}
-      className="flex size-11 shrink-0 items-center justify-center rounded-full active:bg-muted"
-    >
+    <Drawer.Close aria-label={label} className={iconButtonClassName}>
       <CloseIcon className="size-5.5" />
     </Drawer.Close>
   );

@@ -2,6 +2,7 @@ import { voices, type Dish, type Voice } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
+import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
@@ -41,7 +42,7 @@ export function DishScreen({ dish, audio, voice, onVoiceChange, motion }: DishSc
           to="/food"
           viewTransition={fadeChange}
           aria-label="Back to Food"
-          className="flex size-11 items-center justify-center rounded-full"
+          className={iconButtonClassName}
         >
           <Chevron direction="back" className="size-5.5" />
         </Link>
