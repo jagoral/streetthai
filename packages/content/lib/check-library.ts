@@ -97,7 +97,7 @@ function showsPhrases({ topic, phrases }: StudioPack): boolean {
   return topic !== undefined && phrases.some(({ status }) => status !== "placeholder");
 }
 
-/** No screen shows a pack that holds only single words yet. */
+/** Single words alone keep nothing waiting: the Sound Spelling intro stays hidden until its pack is ready. */
 function hasSomethingToShow({ phrases, prices, dishes }: StudioPack): boolean {
   return phrases.length + prices.length + dishes.length > 0;
 }

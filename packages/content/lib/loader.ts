@@ -1,6 +1,7 @@
 import type { BuildMode } from "./build-mode.ts";
 import { currentPhraseId } from "./current-phrase-id.ts";
 import { notYetLive } from "./data/not-yet-live.ts";
+import { soundIntroPack, soundIntroScreens } from "./data/sound-intro.ts";
 import { retiredPhrases } from "./data/retired-phrases.ts";
 import { indexOf, stepId, type IndexedPack, type Stroke } from "./library-index.ts";
 import { isLiveReady } from "./live-ready.ts";
@@ -107,6 +108,9 @@ export interface LoadedTopic {
   readonly buildUps: readonly BuildUp[];
 }
 
+/** The words of the four screens of the Sound Spelling intro, in the order they are said. */
+export type SoundIntro = readonly (readonly WordCard[])[];
+
 /**
  * The content this build shows. Summaries of the whole library are there at once; cards load with the
  * pack that holds them. A screen reads `topics` and `phrases` from the route context while it renders.
@@ -121,6 +125,8 @@ export interface ContentCatalog {
   /** Every phrase in the order of the Topics and their Scenes. */
   readonly phrases: readonly PhraseSummary[];
   readonly dishCount: number;
+  /** Whether this build has every word of the Sound Spelling intro, each with both clips. */
+  readonly hasSoundIntro: boolean;
   /** Loads one Topic, or `undefined` when this build has no such Topic. */
   loadTopic(id: string): Promise<LoadedTopic | undefined>;
   /** The id a phrase has today, so that an old link leads to the phrase that replaced it. */
@@ -131,6 +137,8 @@ export interface ContentCatalog {
   peekPhrase(this: void, id: string): TopicPhrase | undefined;
   /** Loads the Build-up at an address, or `undefined` when this build cannot show all of it. */
   getBuildUp(id: string): Promise<LoadedBuildUp | undefined>;
+  /** Loads the words of each screen of the Sound Spelling intro, or `undefined` while one is missing. */
+  getSoundIntro(): Promise<SoundIntro | undefined>;
   listPrices(): Promise<readonly PriceItem[]>;
   listDishes(): Promise<readonly Dish[]>;
   /** Loads one dish by its slug. */
@@ -161,6 +169,10 @@ export function createContentCatalog(
     ),
   );
   const load = packLoader(entries);
+  const introWords = admitted.find(({ id }) => id === soundIntroPack)?.words.filter(shows) ?? [];
+  const hasSoundIntro = soundIntroScreens
+    .flat()
+    .every((id) => introWords.some((word) => word.id === id && word.isVoiced));
   const opened = new Map<string, LoadedTopic>();
 
   async function loadTopic(id: string): Promise<LoadedTopic | undefined> {
@@ -239,6 +251,14 @@ export function createContentCatalog(
     return loaded.flatMap(itemsOf).filter(shows);
   }
 
+  async function getSoundIntro(): Promise<SoundIntro | undefined> {
+    if (!hasSoundIntro) return undefined;
+    const { words } = await load(soundIntroPack);
+    return soundIntroScreens.map((screen) =>
+      screen.flatMap((id) => words.filter((word) => word.id === id)),
+    );
+  }
+
   const listDishes = () =>
     loadAll(
       ({ dishes }) => dishes,
@@ -254,6 +274,8 @@ export function createContentCatalog(
     getPhrase,
     peekPhrase,
     getBuildUp,
+    hasSoundIntro,
+    getSoundIntro,
     listPrices: () =>
       loadAll(
         ({ prices }) => prices,

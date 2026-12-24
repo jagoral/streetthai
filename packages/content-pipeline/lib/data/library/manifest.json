@@ -5136,7 +5136,7 @@
         {
           "kind": "word",
           "id": "intro-rice",
-          "situation": "The Sound Spelling intro, on the screen \"The line is your voice\"",
+          "situation": "The Sound Spelling intro, on the screen \"Tone changes meaning\"",
           "intent": "Say \"rice\" on its own.",
           "sentence": "statement",
           "notes": ["Its Sound Spelling is kâao."]
@@ -5144,7 +5144,7 @@
         {
           "kind": "word",
           "id": "intro-white",
-          "situation": "The Sound Spelling intro, on the screen \"The line is your voice\"",
+          "situation": "The Sound Spelling intro, on the screen \"Tone changes meaning\"",
           "intent": "Say \"white\" on its own.",
           "sentence": "statement",
           "notes": ["Its Sound Spelling is kǎao."]
@@ -5152,7 +5152,7 @@
         {
           "kind": "word",
           "id": "intro-card",
-          "situation": "The Sound Spelling intro, on the screen \"Double letters are longer\"",
+          "situation": "The Sound Spelling intro, on the screen \"Short and long vowels\"",
           "intent": "Say \"card\" on its own.",
           "sentence": "statement",
           "notes": ["Its Sound Spelling is bàt."]
@@ -5160,7 +5160,7 @@
         {
           "kind": "word",
           "id": "intro-baht",
-          "situation": "The Sound Spelling intro, on the screen \"Double letters are longer\"",
+          "situation": "The Sound Spelling intro, on the screen \"Short and long vowels\"",
           "intent": "Say \"baht\" on its own.",
           "sentence": "statement",
           "notes": ["Its Sound Spelling is bàat."]
@@ -5168,7 +5168,7 @@
         {
           "kind": "word",
           "id": "intro-shoulder",
-          "situation": "The Sound Spelling intro, on the screen \"Letters that surprise\"",
+          "situation": "The Sound Spelling intro, on the screen \"Similar consonants\"",
           "intent": "Say \"shoulder\" on its own.",
           "sentence": "statement",
           "notes": ["Its Sound Spelling is bàa."]
@@ -5176,7 +5176,7 @@
         {
           "kind": "word",
           "id": "intro-forest",
-          "situation": "The Sound Spelling intro, on the screen \"Letters that surprise\"",
+          "situation": "The Sound Spelling intro, on the screen \"Similar consonants\"",
           "intent": "Say \"forest\" on its own.",
           "sentence": "statement",
           "notes": ["Its Sound Spelling is bpàa."]
@@ -5184,7 +5184,7 @@
         {
           "kind": "word",
           "id": "intro-cut-as-in-surgery",
-          "situation": "The Sound Spelling intro, on the screen \"Letters that surprise\"",
+          "situation": "The Sound Spelling intro, on the screen \"Similar consonants\"",
           "intent": "Say \"cut, as in surgery\" on its own.",
           "sentence": "statement",
           "notes": ["Its Sound Spelling is pàa."]
@@ -5192,7 +5192,7 @@
         {
           "kind": "word",
           "id": "intro-chicken",
-          "situation": "The Sound Spelling intro, on the screen \"Letters that surprise\"",
+          "situation": "The Sound Spelling intro, on the screen \"Similar consonants\"",
           "intent": "Say \"chicken\" on its own.",
           "sentence": "statement",
           "notes": ["Its Sound Spelling is gài."]
@@ -5200,7 +5200,7 @@
         {
           "kind": "word",
           "id": "intro-egg",
-          "situation": "The Sound Spelling intro, on the screen \"Letters that surprise\"",
+          "situation": "The Sound Spelling intro, on the screen \"Similar consonants\"",
           "intent": "Say \"egg\" on its own.",
           "sentence": "statement",
           "notes": ["Its Sound Spelling is kài."]
@@ -5208,7 +5208,7 @@
         {
           "kind": "word",
           "id": "intro-return",
-          "situation": "The Sound Spelling intro, on the screen \"Four new letters\"",
+          "situation": "The Sound Spelling intro, on the screen \"Four new vowel letters\"",
           "intent": "Say \"give back\" on its own.",
           "sentence": "statement",
           "notes": ["Its Sound Spelling is kʉʉn."]
@@ -5216,7 +5216,7 @@
         {
           "kind": "word",
           "id": "intro-exchange",
-          "situation": "The Sound Spelling intro, on the screen \"Four new letters\"",
+          "situation": "The Sound Spelling intro, on the screen \"Four new vowel letters\"",
           "intent": "Say \"exchange\" on its own.",
           "sentence": "statement",
           "notes": ["Its Sound Spelling is lɛ̂ɛk."]
@@ -5224,7 +5224,7 @@
         {
           "kind": "word",
           "id": "intro-tell",
-          "situation": "The Sound Spelling intro, on the screen \"Four new letters\"",
+          "situation": "The Sound Spelling intro, on the screen \"Four new vowel letters\"",
           "intent": "Say \"tell\" on its own.",
           "sentence": "statement",
           "notes": ["Its Sound Spelling is bɔ̀ɔk."]
@@ -5232,7 +5232,7 @@
         {
           "kind": "word",
           "id": "intro-you-to-a-close-friend",
-          "situation": "The Sound Spelling intro, on the screen \"Four new letters\"",
+          "situation": "The Sound Spelling intro, on the screen \"Four new vowel letters\"",
           "intent": "Say \"you, to a close friend\" on its own.",
           "sentence": "statement",
           "notes": ["Its Sound Spelling is təə."]

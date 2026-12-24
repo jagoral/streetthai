@@ -53,7 +53,8 @@ const indexedPackSchema = z.strictObject({
     })
     .optional(),
   phrases: z.array(indexedPhraseSchema),
-  words: z.array(z.strictObject({ id, status })),
+  /** `isVoiced` says that both voices have a clip of the word. */
+  words: z.array(z.strictObject({ id, status, isVoiced: z.boolean() })),
   prices: z.array(z.strictObject({ id, status })),
   dishes: z.array(z.strictObject({ slug: id, status })),
   /** Only those whose every step is published with a clip in both voices. */
@@ -105,7 +106,11 @@ export function indexOf(packs: readonly StudioPack[]): LibraryIndex {
         replies: card.replyVariants.length,
         ...(card.cue === undefined ? {} : { cue: card.cue }),
       })),
-      words: words.map((word) => ({ id: word.id, status: word.status })),
+      words: words.map(({ id, status, lines }) => ({
+        id,
+        status,
+        isVoiced: voices.every((voice) => lines[voice].clip !== undefined),
+      })),
       prices: prices.map((price) => ({ id: price.id, status: price.status })),
       dishes: dishes.map((dish) => ({ slug: dish.slug, status: dish.status })),
       buildUps: buildUps.flatMap((buildUp) => indexedBuildUp(buildUp, said)),
