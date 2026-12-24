@@ -11,6 +11,7 @@ import { createBrowserPaddleAdapter } from "./billing/paddle-adapter.ts";
 import { createBrowserSessionStore } from "./billing/session-store.ts";
 import { BUILD_MODE } from "./build-mode.ts";
 import { AppErrorView } from "./components/app-error-view.tsx";
+import { PageNotFound } from "./components/page-problem.tsx";
 import { createDbConnection } from "./db/use-street-thai-db.ts";
 import { createFocusReturn } from "./lib/focus-return.ts";
 import { routeTree } from "./routeTree.gen.ts";
@@ -47,6 +48,7 @@ export function getRouter() {
     context,
     scrollRestoration: true,
     defaultErrorComponent: AppErrorView,
+    defaultNotFoundComponent: PageNotFound,
   });
 }
 

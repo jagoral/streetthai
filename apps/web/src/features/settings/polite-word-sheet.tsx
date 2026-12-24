@@ -9,17 +9,15 @@ import type { StreetThaiDb } from "@streetthai/db";
 import { useId, useOptimistic, useTransition } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
-import { CloseIcon } from "../../components/close-icon.tsx";
 import { ClipError } from "../../components/play-button.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetDescription,
-  SheetTitle,
-  SheetTrigger,
-} from "../../components/ui/sheet.tsx";
+  BottomSheet,
+  BottomSheetContent,
+  BottomSheetDescription,
+  BottomSheetHeader,
+  BottomSheetTrigger,
+} from "../../components/ui/bottom-sheet.tsx";
 import { Chevron } from "../../components/chevron.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
@@ -54,8 +52,8 @@ export function PoliteWordRow({ db, audio, saved, sample, motion }: PoliteWordRo
   }
 
   return (
-    <Sheet>
-      <SheetTrigger
+    <BottomSheet>
+      <BottomSheetTrigger
         className={cn(settingsRowClassName, word !== undefined && "min-h-19 items-start py-1.5")}
       >
         <span
@@ -82,28 +80,13 @@ export function PoliteWordRow({ db, audio, saved, sample, motion }: PoliteWordRo
           direction="forward"
           className={cn("size-4.5 shrink-0 text-muted-foreground", word !== undefined && "mt-2.5")}
         />
-      </SheetTrigger>
-      <SheetContent
-        side="bottom"
-        showCloseButton={false}
-        className="mx-auto max-h-full w-full max-w-140 gap-0 overflow-y-auto overscroll-contain rounded-t-4xl pb-[max(40px,env(safe-area-inset-bottom,0px))] wrap-anywhere data-[side=bottom]:border-t-0"
-      >
-        <div aria-hidden="true" className="flex h-7 shrink-0 items-center justify-center">
-          <div className="h-1.25 w-10 rounded-full bg-input" />
-        </div>
-        <div className="flex items-center justify-between gap-3 pt-1 pr-3 pb-2 pl-6">
-          <SheetTitle className="text-ui-lg">Polite word</SheetTitle>
-          <SheetClose
-            aria-label="Close"
-            className="flex size-11 shrink-0 items-center justify-center rounded-full"
-          >
-            <CloseIcon className="size-5.5" />
-          </SheetClose>
-        </div>
-        <SheetDescription className="px-6 pb-5 text-ui-md">
+      </BottomSheetTrigger>
+      <BottomSheetContent>
+        <BottomSheetHeader title="Polite word" />
+        <BottomSheetDescription className="px-6 pb-5 text-ui-md">
           Men usually say <PoliteSound voice="male" />, women usually say{" "}
           <PoliteSound voice="female" />.
-        </SheetDescription>
+        </BottomSheetDescription>
         {sample !== undefined && (
           <div className="flex flex-col gap-0.5 px-6 pb-2.5">
             <p className="text-ui-md">{sample.meaning}</p>
@@ -131,8 +114,8 @@ export function PoliteWordRow({ db, audio, saved, sample, motion }: PoliteWordRo
             />
           ))}
         </div>
-      </SheetContent>
-    </Sheet>
+      </BottomSheetContent>
+    </BottomSheet>
   );
 }
 

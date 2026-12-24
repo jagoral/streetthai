@@ -13,16 +13,18 @@ import { merchantOfRecord, sellerLine, supportEmail } from "../legal/seller.ts";
 import { useCurrentSection } from "../legal/use-current-section.ts";
 import { cn } from "../lib/utils.ts";
 import { Chevron } from "./chevron.tsx";
+import { LegalContentsSheet } from "./legal-contents-sheet.tsx";
+import { LogoMark } from "./logo-mark.tsx";
 
 export interface LegalPageProps {
   document: LegalDocument;
 }
 
 /**
- * The public legal page template (TOM-47): skip link, Back, title, meta line, a plain contents
- * list, always-expanded numbered sections, the contact block and the merchant-of-record footer.
- * It renders fully on the server, so the prerendered HTML reads without JavaScript. From 64rem the
- * contents list stands left of the text and marks the section being read; CSS alone moves it there.
+ * The public legal page template (TOM-47): skip link, Back, title, meta line, always-expanded numbered
+ * sections, the contact block and the merchant-of-record footer. It renders fully on the server, so the
+ * prerendered HTML reads without JavaScript. A phone opens the contents in a sheet; from 64rem they stand
+ * left of the text. Both mark the section being read.
  */
 export function LegalPage({ document }: LegalPageProps) {
   const backHref = useBackHref();
@@ -31,7 +33,7 @@ export function LegalPage({ document }: LegalPageProps) {
     <div className={pageClassName}>
       <a
         href="#content"
-        className="sr-only z-10 rounded-sm bg-card px-3 underline focus:not-sr-only focus:fixed focus:top-2 focus:left-4 focus:flex focus:min-h-11 focus:items-center lg:focus:left-28 lg:focus:z-30"
+        className="sr-only z-20 rounded-sm bg-card px-3 underline focus:not-sr-only focus:fixed focus:top-2 focus:left-4 focus:flex focus:min-h-11 focus:items-center lg:focus:left-28 lg:focus:z-30"
       >
         Skip to content
       </a>
@@ -42,37 +44,40 @@ export function LegalPage({ document }: LegalPageProps) {
         <Chevron direction="back" className="size-5 shrink-0" />
         Help and legal
       </Link>
-      <header className="mx-auto flex w-full max-w-144 items-center justify-between px-2 pt-[env(safe-area-inset-top)] lg:hidden">
-        <a href={backHref} className="flex min-h-11 items-center gap-1 pr-3 pl-2 select-none">
-          <Chevron direction="back" className="size-5 shrink-0" />
-          Back
-        </a>
-        <Link to="/" className="flex min-h-11 items-center px-2 font-medium">
-          StreetThai
-        </Link>
+      <header className="scroll-fade-top sticky top-0 z-10 bg-background pt-[env(safe-area-inset-top,0px)] lg:hidden">
+        <div className="mx-auto flex min-h-13 w-full max-w-144 items-center justify-between px-3">
+          <a
+            href={backHref}
+            aria-label="Back"
+            className="flex size-11 items-center justify-center rounded-full active:bg-muted"
+          >
+            <Chevron direction="back" className="size-5.5" />
+          </a>
+          <LegalContentsSheet sections={document.sections} current={currentSection} />
+        </div>
       </header>
       <main
         id="content"
         tabIndex={-1}
-        className="mx-auto flex w-full max-w-144 flex-col gap-6 px-4 pt-4 pb-8 lg:mx-0 lg:outline-none lg:max-w-180 lg:gap-0 lg:px-0 lg:pt-[calc(4rem+var(--stage-top))] grand:max-w-205"
+        className="mx-auto flex w-full max-w-144 flex-col gap-10 px-6 pt-3 lg:mx-0 lg:outline-none lg:max-w-180 lg:gap-0 lg:px-0 lg:pb-8 lg:pt-[calc(4rem+var(--stage-top))] grand:max-w-205"
       >
         <div className="flex flex-col gap-2 lg:gap-2.5">
-          <h1 className="text-ui-lg font-medium lg:text-ui-title lg:leading-11.5">
-            {document.title}
-          </h1>
+          <h1 className="text-ui-xl lg:text-ui-title lg:leading-11.5">{document.title}</h1>
           <p className="text-ui-sm text-muted-foreground">
             Last updated {document.lastUpdated} · Effective {document.effective}
           </p>
-          <p className="pt-2 lg:text-[1.25rem] lg:leading-7.25">{document.summary}</p>
+          <p className="pt-5 text-ui-lead leading-7 lg:pt-2 lg:text-[1.25rem] lg:leading-7.25">
+            {document.summary}
+          </p>
         </div>
         <nav
           id="contents"
           aria-labelledby="contents-title"
-          className="flex flex-col gap-1 lg:fixed lg:top-[calc(4.25rem+max(0rem,var(--stage-top)-0.875rem))] lg:bottom-0 lg:left-24 lg:w-70 lg:gap-0 lg:overflow-y-auto lg:overscroll-contain lg:pb-16 lg:pl-5 snug:w-80.5 roomy:w-84 grand:w-96"
+          className="hidden lg:fixed lg:flex lg:flex-col lg:top-[calc(4.25rem+max(0rem,var(--stage-top)-0.875rem))] lg:bottom-0 lg:left-24 lg:w-70 lg:overflow-y-auto lg:overscroll-contain lg:pb-16 lg:pl-5 snug:w-80.5 roomy:w-84 grand:w-96"
         >
           <p
             id="contents-title"
-            className="font-medium lg:px-3.5 lg:pb-2.5 lg:text-ui-sm lg:font-medium lg:text-muted-foreground"
+            className="px-3.5 pb-2.5 text-ui-sm font-medium text-muted-foreground"
           >
             On this page
           </p>
@@ -83,13 +88,13 @@ export function LegalPage({ document }: LegalPageProps) {
                   href={`#${section.id}`}
                   aria-current={section.id === currentSection ? "true" : undefined}
                   className={cn(
-                    "group/row flex min-h-11 items-center underline underline-offset-2 lg:gap-1 lg:rounded-[1.125rem] lg:py-2.5 lg:pr-3 lg:pl-3.5 lg:no-underline lg:transition-colors lg:duration-120 lg:ease-settle lg:hover:bg-muted lg:focus-visible:-outline-offset-2 lg:focus-visible:outline-foreground grand:min-h-12.5 grand:text-ui-lead-lg lg:dark:hover:bg-card",
+                    "group/row flex min-h-11 items-center gap-1 rounded-[1.125rem] py-2.5 pr-3 pl-3.5 transition-colors duration-120 ease-settle hover:bg-muted focus-visible:-outline-offset-2 focus-visible:outline-foreground grand:min-h-12.5 grand:text-ui-lead-lg dark:hover:bg-card",
                     section.id === currentSection &&
-                      "lg:bg-tab-pill lg:font-medium lg:hover:bg-tab-pill lg:dark:hover:bg-tab-pill lg:forced-colors:outline-1",
+                      "bg-tab-pill font-medium hover:bg-tab-pill dark:hover:bg-tab-pill forced-colors:outline-1",
                   )}
                 >
                   <span className="min-w-0 flex-1">{section.title}</span>
-                  <span aria-hidden="true" className="hidden w-4 shrink-0 justify-end lg:flex">
+                  <span aria-hidden="true" className="flex w-4 shrink-0 justify-end">
                     <span className="size-2.5 rounded-full bg-foreground not-group-aria-[current=true]/row:hidden" />
                   </span>
                 </a>
@@ -97,13 +102,17 @@ export function LegalPage({ document }: LegalPageProps) {
             ))}
           </ol>
         </nav>
-        <div className="flex flex-col gap-8 lg:gap-0 lg:text-ui-lead lg:leading-6.75">
+        <div className="flex flex-col gap-10 leading-6.5 lg:gap-0 lg:text-ui-lead lg:leading-6.75">
           {document.sections.map((section) => (
-            <section key={section.id} aria-labelledby={section.id} className="flex flex-col gap-2">
+            <section
+              key={section.id}
+              aria-labelledby={section.id}
+              className="flex flex-col gap-2.5 lg:gap-2"
+            >
               <h2
                 id={section.id}
                 tabIndex={-1}
-                className="scroll-mt-4 font-medium lg:scroll-mt-16 lg:outline-none lg:pt-8 lg:text-[1.25rem] lg:leading-6.5"
+                className="scroll-mt-[calc(4rem+env(safe-area-inset-top,0px))] text-ui-lead font-medium outline-none lg:scroll-mt-16 lg:pt-8 lg:text-[1.25rem] lg:leading-6.5"
               >
                 {section.title}
               </h2>
@@ -116,12 +125,12 @@ export function LegalPage({ document }: LegalPageProps) {
       </main>
       <aside
         aria-labelledby="contact-title"
-        className="mx-auto w-[calc(100%-2rem)] max-w-136 rounded-md border bg-card p-4 lg:mx-0 lg:w-full lg:max-w-180 lg:rounded-[1.625rem] lg:border-0 lg:px-5.5 lg:py-5 grand:max-w-205"
+        className="mx-auto flex w-full max-w-144 flex-col gap-2.5 px-6 pt-10 leading-6.5 lg:mx-0 lg:block lg:max-w-180 lg:rounded-[1.625rem] lg:bg-card lg:px-5.5 lg:py-5 lg:leading-5.5 grand:max-w-205"
       >
-        <h2 id="contact-title" className="font-medium">
+        <h2 id="contact-title" className="text-ui-lead font-medium lg:text-ui-md lg:font-medium">
           {document.contact.title}
         </h2>
-        <p className="mt-2">
+        <p className="lg:mt-2">
           Email{" "}
           <a href={`mailto:${supportEmail}`} className="underline underline-offset-2 wrap-anywhere">
             {supportEmail}
@@ -129,30 +138,42 @@ export function LegalPage({ document }: LegalPageProps) {
           . We reply in English.
         </p>
         {document.contact.note === undefined ? null : (
-          <p className="mt-2 text-ui-sm text-muted-foreground">{document.contact.note}</p>
+          <p className="text-ui-sm lg:mt-2 text-muted-foreground">{document.contact.note}</p>
         )}
-        <p className="mt-2 text-ui-sm text-muted-foreground">StreetThai is run by {sellerLine}.</p>
+        <p className="text-ui-sm lg:mt-2 text-muted-foreground">
+          StreetThai is run by {sellerLine}.
+        </p>
       </aside>
-      <footer className="mx-auto mt-6 flex w-[calc(100%-2rem)] max-w-136 flex-col gap-3 border-t pt-4 pb-[calc(2rem+env(safe-area-inset-bottom))] text-ui-sm lg:mx-0 lg:w-full lg:max-w-180 lg:pb-16 grand:max-w-205">
-        <p>
+      <footer className="mx-auto flex w-full max-w-144 flex-col gap-2 px-6 pt-18 pb-[calc(2rem+env(safe-area-inset-bottom,0px))] text-ui-sm lg:mx-0 lg:mt-6 lg:max-w-180 lg:gap-3 lg:border-t lg:px-0 lg:pt-4 lg:pb-16 grand:max-w-205">
+        <p className="text-muted-foreground lg:text-foreground">
           {sellerLine} · Sold by {merchantOfRecord}, our merchant of record.
         </p>
         <p className="text-muted-foreground">English is the binding version.</p>
-        <ul className="flex gap-4">
+        <ul className="flex flex-wrap gap-x-5 lg:gap-x-4">
           {legalPageSlugs.map((slug) => (
-            <li key={slug} className="flex min-h-11 items-center">
+            <li key={slug} className="flex min-h-11 items-center max-lg:min-w-11">
               {slug === document.slug ? (
                 <span aria-current="page" className="text-muted-foreground">
                   {footerLabels[slug]}
                 </span>
               ) : (
-                <Link to={`/${slug}`} className="underline underline-offset-2">
+                <Link
+                  to={`/${slug}`}
+                  className="underline underline-offset-2 max-lg:flex max-lg:min-h-11 max-lg:items-center"
+                >
                   {footerLabels[slug]}
                 </Link>
               )}
             </li>
           ))}
         </ul>
+        <Link
+          to="/"
+          aria-label="StreetThai"
+          className="flex size-11 items-center rounded-xl lg:hidden"
+        >
+          <LogoMark className="h-5.5 w-7" />
+        </Link>
       </footer>
       <div
         aria-hidden="true"
@@ -164,7 +185,7 @@ export function LegalPage({ document }: LegalPageProps) {
 
 /** `--stage-top` is `headingTop` of the desktop stages, which these pages need without JavaScript. */
 const pageClassName =
-  "flex min-h-dvh flex-col bg-background text-foreground lg:pr-10 lg:pl-80 lg:[--stage-top:1.75rem] snug:pr-14 snug:pl-94.5 roomy:pl-98 grand:pr-22 grand:pl-118 lg:[@media(height<43.75rem)]:[--stage-top:0.625rem] lg:[@media(43.75rem<=height<48.75rem)]:[--stage-top:0.875rem] lg:[@media(50rem<height<62.5rem)]:[--stage-top:3.75rem] lg:[@media(height>=62.5rem)]:[--stage-top:6.875rem]";
+  "flex min-h-dvh flex-col bg-background text-foreground max-lg:wrap-anywhere lg:pr-10 lg:pl-80 lg:[--stage-top:1.75rem] snug:pr-14 snug:pl-94.5 roomy:pl-98 grand:pr-22 grand:pl-118 lg:[@media(height<43.75rem)]:[--stage-top:0.625rem] lg:[@media(43.75rem<=height<48.75rem)]:[--stage-top:0.875rem] lg:[@media(50rem<height<62.5rem)]:[--stage-top:3.75rem] lg:[@media(height>=62.5rem)]:[--stage-top:6.875rem]";
 
 const footerLabels = {
   terms: "Terms",
@@ -198,7 +219,7 @@ function Block({ block }: BlockProps) {
       return <p>{renderInline(block.text)}</p>;
     case "subsection":
       return (
-        <div className="flex flex-col gap-2 pt-2 lg:-mb-0.5 lg:gap-1 lg:pt-2.5">
+        <div className="flex flex-col gap-1 pt-2 lg:-mb-0.5 lg:pt-2.5">
           <h3 id={block.id} className="text-ui-sm font-medium lg:text-ui-md lg:font-medium">
             {block.title}
           </h3>
@@ -208,7 +229,12 @@ function Block({ block }: BlockProps) {
         </div>
       );
     case "table":
-      return <ProcessorTable table={block} />;
+      return (
+        <>
+          <ProcessorList table={block} />
+          <ProcessorTable table={block} />
+        </>
+      );
   }
 }
 
@@ -216,10 +242,71 @@ interface ProcessorTableProps {
   table: LegalTable;
 }
 
+/** The table on a phone: one block for each company, with every fact in sight. */
+function ProcessorList({ table: { caption, columns, rows } }: ProcessorTableProps) {
+  return (
+    <div className="flex flex-col gap-5 pt-4 lg:hidden">
+      <p className="text-ui-sm font-medium">
+        {caption} ({rows.length})
+      </p>
+      <ul aria-label={caption} className="flex flex-col gap-5">
+        {rows.map(([name = [], purpose = [], ...facts]) => {
+          const links = facts.pop() ?? [];
+          const hasOneLink = links.length === 1;
+          return (
+            <li key={cellText(name)} className="flex flex-col">
+              <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-3">
+                <p className="text-ui-md font-medium">{renderInline(name)}</p>
+                {hasOneLink && <CompanyLinks links={links} />}
+              </div>
+              <p className="text-ui-md">{renderInline(purpose)}</p>
+              <dl className="flex flex-col gap-1.5 pt-2.5 text-ui-sm">
+                {facts.map((fact, index) => (
+                  <div key={columns[index + 2]} className="flex flex-wrap gap-x-3">
+                    <dt className="w-31 text-muted-foreground">{columns[index + 2]}</dt>
+                    <dd className="min-w-31 flex-1">{renderInline(fact)}</dd>
+                  </div>
+                ))}
+              </dl>
+              {!hasOneLink && (
+                <div className="flex flex-wrap">
+                  <CompanyLinks links={links} />
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+interface CompanyLinksProps {
+  links: readonly Inline[];
+}
+
+function CompanyLinks({ links }: CompanyLinksProps) {
+  return links.map((run) =>
+    typeof run === "string" ? (
+      <span key={run} className="flex items-center whitespace-pre">
+        {run}
+      </span>
+    ) : (
+      <a
+        key={run.href}
+        href={run.href}
+        className="flex min-h-11 min-w-11 items-center text-ui-md underline underline-offset-4"
+      >
+        {run.text}
+      </a>
+    ),
+  );
+}
+
 function ProcessorTable({ table }: ProcessorTableProps) {
   const captionId = `${table.id}-caption`;
   return (
-    <div className="flex flex-col gap-2 pt-2">
+    <div className="hidden flex-col gap-2 pt-2 lg:flex">
       <div className="flex flex-col gap-0.5 text-ui-sm">
         <p id={captionId} className="font-medium">
           {table.caption} ({table.rows.length})
@@ -273,7 +360,7 @@ function ProcessorTable({ table }: ProcessorTableProps) {
   );
 }
 
-const firstColumnClass = "w-34 border-r min-[360px]:sticky min-[360px]:left-0";
+const firstColumnClass = "sticky left-0 w-34 border-r";
 
 function renderInline(text: readonly Inline[]): ReactNode[] {
   return text.map((run, index) =>
