@@ -1,10 +1,4 @@
-import {
-  politeWords,
-  voices,
-  type PhraseCard,
-  type SpokenLine,
-  type Voice,
-} from "@streetthai/content";
+import type { PhraseCard, SpokenLine, Voice } from "@streetthai/content";
 import { fitLine, largestFitting, lineSize } from "@streetthai/ui";
 import { useLayoutEffect, useRef, useState, type RefObject } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -22,13 +16,7 @@ import { WarningIcon } from "../../components/warning-icon.tsx";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
-import {
-  KeyHint,
-  StageChoice,
-  StagePlayer,
-  StageSlower,
-  voiceOptions,
-} from "../../stage/stage-controls.tsx";
+import { KeyHint, StagePlayer, StageSlower } from "../../stage/stage-controls.tsx";
 import {
   StageFrame,
   StageHeading,
@@ -43,6 +31,7 @@ import { ThaiWindow } from "../../stage/thai-window.tsx";
 import { SaveMessage, StageSave } from "../saved/save-button.tsx";
 import type { PhraseSave } from "../saved/use-saved.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
+import { VoiceSwitch } from "./voice-switch.tsx";
 
 export interface PhraseStageProps {
   card: PhraseCard;
@@ -67,7 +56,8 @@ export interface StagePlayback {
 
 /**
  * An open phrase on a desktop: the learner's line large, and what they may say as two cards. A card, or
- * its number key, trades places with the large line and plays. The words, the cards and Play keep their
+ * its number key, trades places with the large line and plays. A reaction has no replies: its Cue stands
+ * in their place, and says when to say it. The words, the cards and Play keep their
  * places from phrase to phrase. Key it by the phrase.
  */
 export function PhraseStage({
@@ -114,8 +104,8 @@ export function PhraseStage({
 
   useStageKeys({
     " ": url === undefined ? undefined : playback.toggle,
-    "1": () => choose(0),
-    "2": () => choose(1),
+    "1": cards[0] && (() => choose(0)),
+    "2": cards[1] && (() => choose(1)),
   });
 
   const isWide = window.width >= 1200;
@@ -157,10 +147,13 @@ export function PhraseStage({
             playback={card.lines[chosen.voice].clip && playback}
             note={previewNote(card.lines[chosen.voice])}
           />
-          <VoiceSlot
-            isYours={reply === undefined}
-            voices={chosen}
-            onChange={() => setStartUrl(undefined)}
+          <VoiceSwitch
+            of={reply === undefined ? "learner" : "local"}
+            voice={reply === undefined ? chosen.voice : chosen.replyVoice}
+            onChange={(voice) => {
+              setStartUrl(undefined);
+              (reply === undefined ? chosen.onVoiceChange : chosen.onReplyVoiceChange)(voice);
+            }}
           />
         </>
       }
@@ -237,7 +230,13 @@ export function PhraseStage({
             ride={url === undefined ? undefined : ride}
           />
         </div>
-        <div className="flex shrink-0 flex-col gap-2.5 snug:flex-row snug:gap-4">
+        {card.cue !== undefined && (
+          <p className="flex shrink-0 items-baseline gap-3.5 pb-1.5 text-ui-lead snug:pb-6 grand:text-ui-lead-lg">
+            <span className="shrink-0 text-ui-sm text-muted-foreground grand:text-ui-md">When</span>
+            <span className="min-w-0">{card.cue}</span>
+          </p>
+        )}
+        <div className="flex shrink-0 flex-col gap-2.5 snug:flex-row snug:gap-4 empty:hidden">
           {cards.map((line, index) => (
             <LineCard
               key={index}
@@ -343,43 +342,6 @@ function cardWordSize(
 function previewNote({ clip }: SpokenLine): string | undefined {
   return clip?.source === "preview" ? "Preview Audio" : undefined;
 }
-
-interface VoiceSlotProps {
-  isYours: boolean;
-  voices: PhraseVoices;
-  onChange: () => void;
-}
-
-/** The switch for whoever says the large line, in a slot of one width so nothing beside it moves. */
-function VoiceSlot({ isYours, voices: chosen, onChange }: VoiceSlotProps) {
-  const label = isYours ? "Polite word" : "Their voice";
-  return (
-    <div className="flex w-61.5 shrink-0 items-center justify-end gap-2.5 grand:w-64">
-      <span
-        aria-hidden="true"
-        className="text-ui-sm whitespace-nowrap text-muted-foreground grand:text-ui-md"
-      >
-        {label}
-      </span>
-      <StageChoice
-        key={label}
-        label={label}
-        options={isYours ? politeOptions : voiceOptions}
-        chosen={isYours ? chosen.voice : chosen.replyVoice}
-        onChoose={(voice) => {
-          onChange();
-          (isYours ? chosen.onVoiceChange : chosen.onReplyVoiceChange)(voice);
-        }}
-        sound={isYours}
-      />
-    </div>
-  );
-}
-
-const politeOptions = voices.map((value) => ({
-  value,
-  text: politeWords[value].syllable.soundSpelling,
-}));
 
 interface LineCardProps {
   line: StageLine;

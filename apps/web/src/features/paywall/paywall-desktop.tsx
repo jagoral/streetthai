@@ -1,9 +1,10 @@
-import type { PhraseCard } from "@streetthai/content";
+import type { PhraseCard, TopicSummary } from "@streetthai/content";
 import { Suspense, useState } from "react";
 import type { ClickSoundsSetting } from "../../audio/click-sounds-setting.ts";
 import { useAccess, type AccessStore } from "../../billing/access-store.ts";
 import type { BillingApiClient } from "../../billing/api-client.ts";
 import type { Clock } from "../../billing/clock.ts";
+import type { ListAccess } from "../../billing/last-access.ts";
 import type { DbConnection } from "../../db/use-street-thai-db.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { ListPane, ListStage } from "../../stage/list-stage.tsx";
@@ -11,11 +12,10 @@ import { StageFrame, StageHeading, headingTop } from "../../stage/stage-frame.ts
 import { createStageMemory, type StageMemory } from "../../stage/stage-memory.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { useLearnerVoice } from "../learner/use-learner-voice.ts";
-import type { ListAccess } from "../phrases/phrase-list.tsx";
-import type { PhraseListItem } from "../phrases/phrase-rows.ts";
-import { PhraseListPane } from "../saved/saved-pane.tsx";
+import { SavedPane } from "../saved/saved-pane.tsx";
 import type { PhraseSave, SavedHere } from "../saved/use-saved.tsx";
 import { SettingsPane } from "../settings/settings-pane.tsx";
+import { TopicsPane } from "../topics/topics-pane.tsx";
 import { DelayedDialog } from "./delayed-dialog.tsx";
 import { ExtendStage } from "./extend-stage.tsx";
 import { OfferStage } from "./offer-stage.tsx";
@@ -33,9 +33,11 @@ export interface PaywallDesktopFrameProps {
   accessStore: AccessStore;
   memory: StageMemory;
   clickSoundsSetting: ClickSoundsSetting;
-  items: readonly PhraseListItem[];
+  topics: readonly TopicSummary[];
+  topic?: TopicSummary | undefined;
   phrase?: PhraseCard | undefined;
   saved?: SavedHere | undefined;
+  onClose: () => void;
 }
 
 export interface PaywallDesktopProps extends PaywallDesktopFrameProps {
@@ -162,20 +164,36 @@ function OfferPane({
   clock,
   memory,
   clickSoundsSetting,
-  items,
+  topics,
+  topic,
   phrase,
   saved,
   access,
   waiting,
+  onClose,
 }: OfferPaneProps) {
-  if (phrase !== undefined) {
+  const voice = useLearnerVoice(connection);
+  if (phrase !== undefined && saved?.list === "saved") {
     return (
-      <PhraseListPane
+      <SavedPane
         saved={saved}
-        items={items}
         openId={phrase.id}
         access={access}
         memory={memory}
+        waiting={waiting}
+      />
+    );
+  }
+  if (topic !== undefined) {
+    return (
+      <TopicsPane
+        topics={topics}
+        openId={topic.id}
+        voice={voice}
+        access={access}
+        memory={memory}
+        savedCount={saved?.rows?.length}
+        onReopen={onClose}
         waiting={waiting}
       />
     );
@@ -236,7 +254,7 @@ function SubscribedStage({ activeUntil, onGoToSettings }: SubscribedStageProps) 
   );
 }
 
-/** The access the offer was made for, as the Phrases list reads it. */
+/** The access the offer was made for, as the list beside it reads it. */
 function listAccess({ access, endedAt }: Paywall): ListAccess {
   return { hasPaidAccess: access.hasPaidAccess, passEndedAt: endedAt };
 }

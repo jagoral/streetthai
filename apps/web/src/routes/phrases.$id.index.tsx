@@ -3,12 +3,12 @@ import { createFileRoute, getRouteApi, useNavigate } from "@tanstack/react-route
 import { useAccess } from "../billing/access-store.ts";
 import { PhraseCardScreen } from "../features/phrases/phrase-card-screen.tsx";
 import type { PhraseNeighbours } from "../features/phrases/phrase-swipe.tsx";
-import { phraseListItems } from "../features/phrases/phrase-rows.ts";
 import { usePhraseCards } from "../features/phrases/use-phrase-cards.ts";
 import { usePhraseVoices } from "../features/phrases/phrase-voices.tsx";
 import { listSearch } from "../features/saved/list-search.ts";
 import { openRowBeside } from "../features/saved/saved-rows.ts";
 import { useSavedHere } from "../features/saved/use-saved.tsx";
+import { phrasesOf } from "../features/topics/topic-words.ts";
 
 export const Route = createFileRoute("/phrases/$id/")({ component: PhraseCardPage });
 
@@ -16,15 +16,18 @@ const phrase = getRouteApi("/phrases/$id");
 
 function PhraseCardPage() {
   const { card } = phrase.useLoaderData();
-  const { audio, slower, listScroll } = Route.useRouteContext();
+  const { audio, content, slower, listScroll } = Route.useRouteContext();
   const voices = usePhraseVoices();
   const saved = useSavedHere();
   const { list } = saved;
   const navigate = useNavigate();
+  const topic = content.topics.find(({ id }) => id === card.topicId);
+  if (topic === undefined) return null;
   return (
     <PhraseCardScreen
       key={card.id}
       card={card}
+      topic={topic}
       audio={audio}
       slower={slower}
       voices={voices}
@@ -38,18 +41,18 @@ function PhraseCardPage() {
         })
       }
       saved={saved}
-      onBack={() => listScroll.returnTo(list ?? "phrases")}
+      onBack={() => listScroll.returnTo(list ?? phrasesOf(topic.id))}
     />
   );
 }
 
-/** The phrases beside this one in the list, as far as the learner may open them. */
+/** The phrases beside this one in its Topic, or in Saved, as far as the learner may open them. */
 function useNeighbours(): PhraseNeighbours {
   const { card } = phrase.useLoaderData();
   const { access: store, clock, content } = Route.useRouteContext();
   const access = useAccess(store);
   const { list, walk } = useSavedHere();
-  const items = phraseListItems(content.phrases);
+  const items = content.phrases.filter(({ topicId }) => topicId === card.topicId);
   const beside = (step: 1 | -1): string | undefined => {
     if (list === "saved") return openRowBeside(walk, card.id, step, access)?.id;
     const item = items[items.findIndex(({ id }) => id === card.id) + step];

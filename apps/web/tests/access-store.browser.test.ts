@@ -34,6 +34,7 @@ test("a signed-out Learner is free as soon as the phone's cache is open, without
 
   expect(store.read()).toMatchObject({ hasPaidAccess: false, passEndedAt: null });
   expect(server.asked).toBe(0);
+  expect(store.isConfirmed()).toBe(true);
 });
 
 test("a signed-in Learner without a cached Pass stays unknown until the server answers", async () => {
@@ -54,16 +55,23 @@ test("a signed-in Learner without a cached Pass stays unknown until the server a
   await refreshed;
 
   expect(store.read()).toMatchObject({ hasPaidAccess: true, expiresAt: daysAfter(40) });
+  expect(store.isConfirmed()).toBe(true);
 });
 
 test("a server that does not answer within three seconds leaves the Learner free", async () => {
   const { store, server, clock } = createStore(learner);
-  server.answer = () => new Promise(() => {});
+  const answer = Promise.withResolvers<EntitlementSnapshot>();
+  server.answer = () => answer.promise;
 
   await store.refresh();
 
   expect(clock.now().getTime() - day0.getTime()).toBe(3_000);
   expect(store.read()).toMatchObject({ hasPaidAccess: false });
+  expect(store.isConfirmed()).toBe(false);
+
+  server.free();
+  answer.resolve(await server.answer());
+  await expect.poll(() => store.isConfirmed()).toBe(true);
 });
 
 test("a Pass in the phone's cache counts before the server answers, and also offline", async () => {
@@ -80,6 +88,7 @@ test("a Pass in the phone's cache counts before the server answers, and also off
   await store.refresh();
 
   expect(new Set(seen)).toEqual(new Set([true]));
+  expect(store.isConfirmed()).toBe(false);
 });
 
 test("a change in the phone's cache reaches the screens, and equal reads stay the same object", async () => {

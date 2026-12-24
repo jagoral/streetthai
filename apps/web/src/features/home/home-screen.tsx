@@ -1,15 +1,16 @@
 import type { Voice } from "@streetthai/content";
-import { Link, ScriptOnce, useHydrated } from "@tanstack/react-router";
+import { Link, useHydrated } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
+import { DeviceMarks, hiddenForPlace } from "../../components/device-marks.tsx";
 import { LogoMark } from "../../components/logo-mark.tsx";
 import { NavGlyph } from "../../components/nav-items.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
 import { carryChange, fadeChange } from "../../lib/screen-change.ts";
+import { useOpener } from "../../lib/use-opener.ts";
 import { cn } from "../../lib/utils.ts";
 import type { SceneSeen, StageMemory } from "../../stage/stage-memory.ts";
 import type { NextPhrase } from "../topics/next-phrase.ts";
-import { placesKey } from "../topics/places.ts";
 import { ScenePath } from "./scene-path.tsx";
 import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
 
@@ -28,7 +29,7 @@ export function HomeScreen({ voice, memory, focusReturn, ...source }: HomeScreen
   const { next } = useNextOnHome(source);
   return (
     <main className="mx-auto flex min-h-dvh max-w-120 flex-col sideways:max-w-180 bg-background pt-[env(safe-area-inset-top,0px)] pr-[max(24px,env(safe-area-inset-right,0px))] pb-(--tab-clear) pl-[max(24px,env(safe-area-inset-left,0px))] text-foreground">
-      <HidesChangingScene />
+      <DeviceMarks />
       <header className="flex min-h-13 shrink-0 items-center">
         <h1>
           <LogoMark className="h-7 w-auto" />
@@ -42,6 +43,7 @@ export function HomeScreen({ voice, memory, focusReturn, ...source }: HomeScreen
           voice={voice}
           memory={memory}
           focusReturn={focusReturn}
+          isWaiting={source.isWaiting}
         />
       )}
       <nav aria-label="Practise" className="flex shrink-0 flex-wrap justify-around gap-y-4 py-6">
@@ -65,27 +67,14 @@ export function HomeScreen({ voice, memory, focusReturn, ...source }: HomeScreen
   );
 }
 
-/**
- * The page's HTML shows the first Scene, because only the browser knows the Learner's place. This marks
- * the page before it is painted, so that a Learner who has a place never sees that Scene first.
- */
-export function HidesChangingScene() {
-  return (
-    <ScriptOnce>{`try{if(localStorage.getItem(${JSON.stringify(placesKey)}))document.documentElement.dataset.place=""}catch(e){}`}</ScriptOnce>
-  );
-}
-
-/** The classes of what `HidesChangingScene` hides, on an element with `data-settled`. */
-export const hiddenUntilSettled = "in-data-[place]:data-[settled=false]:invisible";
-
-interface SceneOnHomeProps {
+interface SceneOnHomeProps extends Pick<HomeSource, "isWaiting"> {
   next: NextPhrase;
   voice: Voice;
   memory: StageMemory;
   focusReturn: FocusReturn;
 }
 
-function SceneOnHome({ next, voice, memory, focusReturn }: SceneOnHomeProps) {
+function SceneOnHome({ next, voice, memory, focusReturn, isWaiting }: SceneOnHomeProps) {
   const { topic, scene, phrase, index } = next;
   const [seen] = useState<SceneSeen | undefined>(memory.home);
   const name = sceneName(next);
@@ -93,15 +82,16 @@ function SceneOnHome({ next, voice, memory, focusReturn }: SceneOnHomeProps) {
     memory.home = { scene: name, index };
   }, [index, memory, name]);
   const meaning = asTitle(phrase.meaning);
+  const opener = useOpener(focusReturn, openerIn("home", "start"));
 
   return (
     <section
       aria-labelledby="home-scene"
       data-slot="home-scene"
-      data-settled={useHydrated()}
+      data-settled={useHydrated() && !isWaiting}
       className={cn(
         "flex flex-1 flex-col",
-        hiddenUntilSettled,
+        hiddenForPlace,
         seen !== undefined && seen.scene !== name && "motion-safe:animate-home-scene",
       )}
     >
@@ -127,8 +117,7 @@ function SceneOnHome({ next, voice, memory, focusReturn }: SceneOnHomeProps) {
         to="/phrases/$id"
         params={{ id: phrase.id }}
         viewTransition={carryChange}
-        ref={(element) => focusReturn.returnFocus(start, element)}
-        onClick={() => focusReturn.opened(start)}
+        {...opener}
         aria-label={`Start: ${meaning}`}
         className="screen-act flex min-h-16 shrink-0 items-center sideways:min-h-12 justify-center rounded-full bg-primary px-5 text-ui-lead font-medium text-primary-foreground transition-[scale] duration-120 ease-settle touch-control active:scale-96 motion-reduce:active:scale-100"
       >
@@ -137,8 +126,6 @@ function SceneOnHome({ next, voice, memory, focusReturn }: SceneOnHomeProps) {
     </section>
   );
 }
-
-const start = openerIn("home", "start");
 
 function sceneName({ topic, scene }: NextPhrase): string {
   return `${topic.id}/${scene.id}`;

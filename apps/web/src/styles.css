@@ -535,6 +535,10 @@
     html:has([data-learner-shell]) {
       scroll-padding-bottom: var(--tab-clear);
     }
+
+    html:has([data-slot="topic"]) {
+      scroll-padding-bottom: 148px;
+    }
   }
 
   html.dark {

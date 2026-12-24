@@ -1,4 +1,4 @@
-import { phraseGate, type TopicPhrase } from "@streetthai/content";
+import { phraseGate, type TopicPhrase, type TopicSummary } from "@streetthai/content";
 import { useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { SlowerStore } from "../../audio/slower-store.ts";
@@ -7,17 +7,17 @@ import { StageFrame, StageHeading, headingTop } from "../../stage/stage-frame.ts
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
-import type { ListAccess } from "./phrase-list.tsx";
-import type { PhraseListItem } from "./phrase-rows.ts";
 import { PhraseStage, type StagePlayback } from "./phrase-stage.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
-import { PhraseListPane } from "../saved/saved-pane.tsx";
+import type { ListAccess } from "../../billing/last-access.ts";
+import { SavedPane } from "../saved/saved-pane.tsx";
 import type { PhraseSave, SavedHere } from "../saved/use-saved.tsx";
+import { TopicPane } from "../topics/topic-pane.tsx";
 
 export interface PhrasesDesktopProps {
-  items: readonly PhraseListItem[];
-  /** The open phrase, or `undefined` when there are none. */
-  card: TopicPhrase | undefined;
+  /** The open phrase, and its Topic. */
+  card: TopicPhrase;
+  topic: TopicSummary;
   access: ListAccess | undefined;
   audio: AudioPlayer;
   slower: SlowerStore;
@@ -29,30 +29,36 @@ export interface PhrasesDesktopProps {
   saved?: SavedHere | undefined;
 }
 
-/** Phrases on a desktop: the list, and the open phrase on the stage. */
+/**
+ * A phrase on a desktop: on the stage, beside the other phrases of its Topic, or beside Saved when it was
+ * opened from there.
+ */
 export function PhrasesDesktop({
-  items,
   card,
+  topic,
   access,
   memory,
   saved,
   ...stage
 }: PhrasesDesktopProps) {
   const [playback, setPlayback] = useState<StagePlayback | undefined>(undefined);
-  const isOpen = card !== undefined && phraseGate(card, access) === "open";
+  const isOpen = phraseGate(card, access) === "open";
+  const list = {
+    openId: card.id,
+    access,
+    memory,
+    playing: isOpen && playback?.playing === true,
+    onReplay: isOpen ? playback?.toggle : undefined,
+  };
 
   return (
     <ListStage
       list={
-        <PhraseListPane
-          saved={saved}
-          items={items}
-          openId={card?.id}
-          access={access}
-          memory={memory}
-          playing={isOpen && playback?.playing === true}
-          onReplay={isOpen ? playback?.toggle : undefined}
-        />
+        saved?.list === "saved" ? (
+          <SavedPane saved={saved} {...list} />
+        ) : (
+          <TopicPane topic={topic} {...list} />
+        )
       }
     >
       {isOpen ? (
@@ -65,14 +71,13 @@ export function PhrasesDesktop({
           {...stage}
         />
       ) : (
-        <WaitingStage title={card?.meaning ?? "No phrases yet."} />
+        <WaitingStage title={card.meaning} />
       )}
     </ListStage>
   );
 }
 
-interface OpenPhraseProps extends Omit<PhrasesDesktopProps, "items" | "access" | "card" | "saved"> {
-  card: TopicPhrase;
+interface OpenPhraseProps extends Omit<PhrasesDesktopProps, "topic" | "access" | "saved"> {
   onPlayback: (playback: StagePlayback) => void;
   save: PhraseSave | undefined;
 }

@@ -1,5 +1,20 @@
 import { expect } from "vitest";
 
+/** Swipes the open phrase away to the left, as a finger does. */
+export function swipeToNext(): void {
+  const track = document.querySelector('[data-slot="phrase-swipe"]');
+  if (track === null) throw new Error("no phrase to swipe");
+  for (const [type, clientX] of [
+    ["pointerdown", 320],
+    ["pointermove", 290],
+    ["pointermove", 60],
+    ["pointerup", 60],
+  ] as const) {
+    const at = { bubbles: true, isPrimary: true, pointerId: 1, clientX, clientY: 300 };
+    track.dispatchEvent(new PointerEvent(type, at));
+  }
+}
+
 /** Long enough for a scroll event that is already due to reach its listeners. */
 export async function framesPassed(): Promise<void> {
   for (const _ of [1, 2]) await new Promise((resolve) => requestAnimationFrame(resolve));

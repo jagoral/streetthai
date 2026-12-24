@@ -80,7 +80,7 @@ export async function mountCard(
   const routes = mountRoutes({
     initialPath: "/phrases/card",
     routes: [
-      { path: "/phrases", component: () => <p>the list</p> },
+      { path: "/topics/$id", component: () => <p>the list</p> },
       {
         path: "/phrases/$id",
         component: function Card() {

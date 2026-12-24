@@ -1,6 +1,7 @@
 import type { BuildMode } from "./build-mode.ts";
-import { listOrder } from "./data/list-order.ts";
+import { currentPhraseId } from "./current-phrase-id.ts";
 import { notYetLive } from "./data/not-yet-live.ts";
+import { retiredPhrases } from "./data/retired-phrases.ts";
 import { indexOf, type IndexedPack, type Stroke } from "./library-index.ts";
 import { isLiveReady } from "./live-ready.ts";
 import type { PackEntry, PackLibrary } from "./packs.ts";
@@ -43,6 +44,8 @@ export interface TopicSummary {
   readonly scenes: readonly SceneSummary[];
   /** The phrase that stands for the Topic, with its strokes and no Sound Spelling. */
   readonly bestKnown: BestKnownLine;
+  /** Whether a line of the Topic is Preview Audio. */
+  readonly hasPreviewAudio: boolean;
 }
 
 export interface SceneSummary {
@@ -83,11 +86,13 @@ export interface LoadedTopic {
 export interface ContentCatalog {
   /** Every Topic in the order of the library map. */
   readonly topics: readonly TopicSummary[];
-  /** Every phrase in the order of the Phrases tab, free and locked ones mixed. */
+  /** Every phrase in the order of the Topics and their Scenes. */
   readonly phrases: readonly PhraseSummary[];
   readonly dishCount: number;
   /** Loads one Topic, or `undefined` when this build has no such Topic. */
   loadTopic(id: string): Promise<LoadedTopic | undefined>;
+  /** The id a phrase has today, so that an old link leads to the phrase that replaced it. */
+  currentId(id: string): string;
   /** Loads one Phrase Card, or `undefined` when this build has no such phrase. */
   getPhrase(id: string): Promise<TopicPhrase | undefined>;
   /** The card when its pack is loaded already, so a screen the Learner comes back to is whole at once. */
@@ -106,6 +111,7 @@ export function createContentCatalog(
   mode: BuildMode,
   { index, entries }: PackLibrary,
   waiting: readonly string[] = notYetLive,
+  retired: ReadonlyMap<string, string> = retiredPhrases,
 ): ContentCatalog {
   const admitted = index.filter((pack) => admitsPack(pack, mode, waiting));
   const shows = ({ status }: Reviewed): boolean => mode === "internal" || status !== "placeholder";
@@ -172,9 +178,10 @@ export function createContentCatalog(
 
   return {
     topics,
-    phrases: inListOrder([...phrases.values()]),
+    phrases: [...phrases.values()],
     dishCount: admitted.flatMap(({ dishes }) => dishes.filter(shows)).length,
     loadTopic,
+    currentId: (id) => currentPhraseId(id, retired),
     async getPhrase(id) {
       const topicId = phrases.get(id)?.topicId;
       if (topicId !== undefined) await loadTopic(topicId);
@@ -255,13 +262,6 @@ function summaryOf({ id, topic, phrases }: IndexedPack, shows: ShowsItem): reado
   const best = visible.get(bestKnown);
   if (scenes.length === 0 || best === undefined) return [];
   return [{ ...rest, id, scenes, bestKnown: { id: best.id, meaning: best.meaning, strokes } }];
-}
-
-/** Phrases the list does not know stand last, in the order of their Topics. */
-function inListOrder(phrases: readonly PhraseSummary[]): readonly PhraseSummary[] {
-  const place = new Map(listOrder.map((id, index) => [id, index]));
-  const placeOf = ({ id }: PhraseSummary) => place.get(id) ?? listOrder.length;
-  return phrases.toSorted((one, other) => placeOf(one) - placeOf(other));
 }
 
 function admitsPack(pack: IndexedPack, mode: BuildMode, waiting: readonly string[]): boolean {

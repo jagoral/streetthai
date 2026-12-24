@@ -1,0 +1,187 @@
+import type { TopicSummary, Voice } from "@streetthai/content";
+import { Link, useHydrated } from "@tanstack/react-router";
+import { useId } from "react";
+import type { ListAccess } from "../../billing/last-access.ts";
+import { formatCalendarDate } from "../../billing/use-entitlement.ts";
+import { textPressClassName } from "../../components/action-class.ts";
+import { AppShell, BodyText } from "../../components/app-shell.tsx";
+import { Chevron } from "../../components/chevron.tsx";
+import { DeviceMarks, hiddenForAccess } from "../../components/device-marks.tsx";
+import { LockIcon } from "../../components/lock-icon.tsx";
+import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
+import { fadeChange } from "../../lib/screen-change.ts";
+import { cn } from "../../lib/utils.ts";
+import { SavedLink } from "../saved/saved-link.tsx";
+import { LineStrokes, type StrokeLook } from "./line-strokes.tsx";
+import { topicSections } from "./topic-sections.ts";
+import { countWords, phrasesIn } from "./topic-words.ts";
+
+export interface TopicsTabProps {
+  topics: readonly TopicSummary[];
+  voice: Voice;
+  /** The last access this device knew, or `undefined` when it knows nothing: then no Topic has a lock. */
+  access: ListAccess | undefined;
+  focusReturn: FocusReturn;
+  /** How many phrases are saved. The row that opens Saved shows from the first one on. */
+  savedCount?: number | undefined;
+}
+
+/**
+ * The Phrases tab on a phone: every Topic, the free ones first, each with the strokes of the line it is
+ * best known by. Topics that need the Thailand Pass stand under their own heading with a lock, and open
+ * too. With paid access all of them stand in one list. After a Pass ended, a line under the title says
+ * when. No Thai script on the list (ch.07 §1C).
+ */
+export function TopicsTab({ topics, voice, access, focusReturn, savedCount = 0 }: TopicsTabProps) {
+  const endedAt = access?.passEndedAt ?? null;
+  return (
+    <AppShell
+      title="Phrases"
+      gutter="close"
+      note={topics.some(({ hasPreviewAudio }) => hasPreviewAudio) ? "Preview Audio" : undefined}
+    >
+      <DeviceMarks />
+      <div data-settled={useHydrated()} className={cn("contents", hiddenForAccess)}>
+        {endedAt !== null && (
+          <div className="flex min-h-11 items-center gap-3 pb-3 text-ui-sm">
+            <p className="min-w-0 flex-1">
+              Your Thailand Pass ended on {formatCalendarDate(endedAt)}
+            </p>
+            <Link
+              to="/plans"
+              ref={(element) => focusReturn.returnFocus("extend", element)}
+              onClick={() => focusReturn.opened("extend")}
+              className={cn(
+                textPressClassName,
+                "touch-control flex min-h-11 min-w-11 items-center justify-end font-medium underline underline-offset-4",
+              )}
+            >
+              Extend
+            </Link>
+          </div>
+        )}
+        {savedCount > 0 && (
+          <div className="-mx-3">
+            <SavedLink count={savedCount} />
+          </div>
+        )}
+        {topics.length === 0 && <BodyText>No phrases yet.</BodyText>}
+        {topicSections(topics, access).map(({ heading, topics: rows, isPaid }) => (
+          <TopicSection key={heading ?? "all"} heading={heading} isPaid={isPaid}>
+            {rows.map((topic) =>
+              isPaid ? (
+                <PaidRow
+                  key={topic.id}
+                  topic={topic}
+                  locked={access !== undefined}
+                  focusReturn={focusReturn}
+                />
+              ) : (
+                <OpenRow key={topic.id} topic={topic} voice={voice} focusReturn={focusReturn} />
+              ),
+            )}
+          </TopicSection>
+        ))}
+      </div>
+    </AppShell>
+  );
+}
+
+interface TopicSectionProps {
+  heading: string | undefined;
+  isPaid: boolean;
+  children: React.ReactNode;
+}
+
+function TopicSection({ heading, isPaid, children }: TopicSectionProps) {
+  const headingId = useId();
+  if (heading === undefined) return <ul className="-mx-3 flex flex-col gap-1 pt-1">{children}</ul>;
+  return (
+    <section aria-labelledby={headingId} className="-mx-3 pt-4.5">
+      <h2 id={headingId} className="px-3 pb-1 text-ui-sm font-medium text-muted-foreground">
+        {heading}
+      </h2>
+      <ul className={cn("flex flex-col", !isPaid && "gap-1")}>{children}</ul>
+    </section>
+  );
+}
+
+interface TopicRowProps {
+  topic: TopicSummary;
+  focusReturn: FocusReturn;
+}
+
+interface OpenRowProps extends TopicRowProps {
+  voice: Voice;
+}
+
+function OpenRow({ topic, voice, focusReturn }: OpenRowProps) {
+  return (
+    <li data-slot="topic-row">
+      <Link
+        {...linkTo(topic, focusReturn)}
+        aria-label={`${topic.title}, ${countWords(topic)}`}
+        className="flex flex-col gap-2.5 rounded-3xl py-3 pl-3 transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-tab-pill"
+      >
+        <span className="flex min-h-7 items-center">
+          <span className="min-w-0 flex-1 text-[20px] leading-[28px] font-medium tracking-[-0.01em]">
+            {topic.title}
+          </span>
+          <Count topic={topic} />
+          <span className="-my-2 flex size-11 shrink-0 items-center justify-center text-muted-foreground">
+            <Chevron direction="forward" className="size-5.5" />
+          </span>
+        </span>
+        <span className="block pr-11">
+          <LineStrokes strokes={topic.bestKnown.strokes[voice]} look={rowStrokes} />
+        </span>
+      </Link>
+    </li>
+  );
+}
+
+interface PaidRowProps extends TopicRowProps {
+  /** Whether the app knows that the Learner has no paid access. */
+  locked: boolean;
+}
+
+/** A Topic that needs the Thailand Pass. Without a lock it is as tall as with one. */
+function PaidRow({ topic, locked, focusReturn }: PaidRowProps) {
+  return (
+    <li data-slot={locked ? "locked-topic-row" : "unknown-topic-row"}>
+      <Link
+        {...linkTo(topic, focusReturn)}
+        aria-label={`${topic.title}, ${countWords(topic)}${locked ? ", locked" : ""}`}
+        className="flex min-h-12 items-center rounded-3xl py-2 pl-3 text-ui-lead text-muted-foreground transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-tab-pill"
+      >
+        <span className="min-w-0 flex-1">{topic.title}</span>
+        <Count topic={topic} />
+        <span className="-my-2 flex size-11 shrink-0 items-center justify-center">
+          {locked && <LockIcon className="size-4.5" />}
+        </span>
+      </Link>
+    </li>
+  );
+}
+
+function Count({ topic }: Pick<TopicRowProps, "topic">) {
+  return (
+    <span className="mr-1 min-w-6 shrink-0 pl-2 text-right text-ui-md leading-6 font-normal text-muted-foreground tabular-nums">
+      {phrasesIn(topic)}
+    </span>
+  );
+}
+
+/** Every row opens its Topic, a locked one too, and takes the focus back afterwards. */
+function linkTo({ id }: TopicSummary, focusReturn: FocusReturn) {
+  const opener = openerIn("topics", id);
+  return {
+    to: "/topics/$id",
+    params: { id },
+    viewTransition: fadeChange,
+    ref: (element: HTMLAnchorElement | null) => focusReturn.returnFocus(opener, element),
+    onClick: () => focusReturn.opened(opener),
+  } as const;
+}
+
+const rowStrokes: StrokeLook = { length: 44, gap: 18, line: 8, high: 22 };

@@ -1,8 +1,10 @@
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { lastAccessKey } from "../src/billing/last-access.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
 import { placesKey, type Places } from "../src/features/topics/places.ts";
+import { framesPassed } from "./screen-checks.ts";
 
 useAppPage("streetthai-home-place-test");
 
@@ -56,6 +58,35 @@ test("when the Pass has ended or access is not known, Home goes on in the last f
   await expect
     .element(page.getByRole("heading", { level: 2, name: "Iced tea and a snack" }))
     .toBeVisible();
+});
+
+test("while Home waits for the access of a Learner who had the Pass, Play and Next phrase rest", async () => {
+  await page.viewport(1280, 800);
+  const kept = JSON.stringify(inTaxi);
+  const { audio } = await mountApp("/", {
+    local: new Map([
+      [placesKey, kept],
+      [
+        lastAccessKey,
+        JSON.stringify({
+          learnerId: learner.learnerId,
+          paidUntil: daysAfter(20).toISOString(),
+          endedAt: null,
+        }),
+      ],
+    ]),
+    signedInAs: learner,
+    neverAnswers: true,
+  });
+  const title = page.getByRole("heading", { level: 2 });
+  const before = title.element().textContent;
+  await page.getByRole("button", { name: /^Play: / }).click();
+  await page.getByRole("button", { name: "Next phrase" }).click();
+  await userEvent.keyboard(" ");
+  await framesPassed();
+  expect(audio.started).toEqual([]);
+  expect(title.element().textContent).toBe(before);
+  expect(title.element().closest("[data-settled]")?.getAttribute("data-settled")).toBe("false");
 });
 
 test("an answer about access that comes after a touch does not change Home", async () => {

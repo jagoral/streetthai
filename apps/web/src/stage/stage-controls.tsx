@@ -1,3 +1,4 @@
+import { politeWords, voices } from "@streetthai/content";
 import type { ReactNode } from "react";
 import { slowerRate } from "../components/slower-toggle.tsx";
 import { SelectionPill } from "../components/selection-pill.tsx";
@@ -76,6 +77,12 @@ export function StageChoice<Option extends string>({
     </ToggleGroup>
   );
 }
+
+/** The `options` of the learner's polite word. */
+export const politeOptions = voices.map((value) => ({
+  value,
+  text: politeWords[value].syllable.soundSpelling,
+}));
 
 /** The `options` of the voice of whoever is not the learner. */
 export const voiceOptions = [

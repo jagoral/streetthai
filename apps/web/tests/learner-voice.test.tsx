@@ -14,14 +14,13 @@ import { DishDesktop } from "../src/features/food/dish-desktop.tsx";
 import { FoodMenu } from "../src/features/food/food-menu.tsx";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import { packDishes } from "./dish-content.ts";
-import { PhraseList } from "../src/features/phrases/phrase-list.tsx";
 import globalCss from "../src/styles.css?inline";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { PhraseCardPage } from "./phrase-card-page.tsx";
-import { freeList } from "./list-access.ts";
 import { seedPhrases } from "./phrase-content.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
+import { TopicPage } from "./topic-page.tsx";
 
 const TEST_DB_NAME = "streetthai-learner-voice-test";
 
@@ -51,7 +50,7 @@ test("maps polite particle settings and content voices losslessly in both direct
   expect(politeParticleForVoice("female")).toBe("ka");
 });
 
-test("saving ka in learner settings switches PhraseList and PhraseCardScreen to female voice, and the card saves a change", async () => {
+test("saving ka in learner settings switches a Topic and PhraseCardScreen to female voice, and the card saves a change", async () => {
   const connection = createDbConnection({
     loadStorage: async () => getRxStorageDexie(),
     name: TEST_DB_NAME,
@@ -65,7 +64,7 @@ test("saving ka in learner settings switches PhraseList and PhraseCardScreen to 
 
   function ConnectedPhrases() {
     const voice = useLearnerVoice(connection);
-    return <PhraseList phrases={phrases} audio={audio} voice={voice} {...freeList()} />;
+    return <TopicPage phrases={phrases} audio={audio} voice={voice} />;
   }
 
   function ConnectedCard() {
@@ -82,9 +81,9 @@ test("saving ka in learner settings switches PhraseList and PhraseCardScreen to 
   }
 
   const routes: MountedRoutes = mountRoutes({
-    initialPath: "/phrases",
+    initialPath: "/topics/first-days",
     routes: [
-      { path: "/phrases", component: ConnectedPhrases },
+      { path: "/topics/$id", component: ConnectedPhrases },
       { path: `/phrases/${first.id}`, component: ConnectedCard },
     ],
   });

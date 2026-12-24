@@ -16,6 +16,7 @@ import type { SlowerStore } from "../audio/slower-store.ts";
 import type { AccessStore } from "../billing/access-store.ts";
 import type { BillingApiClient } from "../billing/api-client.ts";
 import type { Clock } from "../billing/clock.ts";
+import type { LastAccess } from "../billing/last-access.ts";
 import type { PaddleCheckoutAdapter } from "../billing/paddle-adapter.ts";
 import { AppFrame } from "../components/app-shell.tsx";
 import { ThemeProvider } from "../components/theme-provider.tsx";
@@ -42,6 +43,7 @@ export interface RouterContext {
   billingApi: BillingApiClient;
   paddle: PaddleCheckoutAdapter;
   access: AccessStore;
+  lastAccess: LastAccess;
   saved: SavedStore;
   firstSave: FirstSave;
   places: PlaceStore;

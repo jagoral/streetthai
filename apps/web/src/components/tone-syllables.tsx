@@ -214,7 +214,7 @@ export function ToneSyllable({
 
 export interface RidingBallProps {
   ride: BallRide;
-  size: PhraseSize;
+  size: Pick<PhraseSize, "ball" | "ballEdge">;
 }
 
 /** The ball that rides the strokes. It belongs in the element that `ride.phrase` points at. */

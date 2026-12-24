@@ -1,8 +1,7 @@
 import { Navigate, createFileRoute } from "@tanstack/react-router";
-import { useLayoutEffect, useMemo } from "react";
+import { useLayoutEffect } from "react";
 import { useAccess } from "../billing/access-store.ts";
 import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
-import { phraseListItems } from "../features/phrases/phrase-rows.ts";
 import { SavedScreen } from "../features/saved/saved-screen.tsx";
 import { savedTitle } from "../features/saved/saved-words.ts";
 import { useSavedRows, useSavedView } from "../features/saved/use-saved.tsx";
@@ -20,30 +19,29 @@ function SavedPage() {
 }
 
 function SavedOnPhone() {
-  const { access, audio, clock, content, db, focusReturn, listScroll, saved } =
+  const { access, audio, clock, content, db, focusReturn, listScroll, saved, stage } =
     Route.useRouteContext();
-  const items = useMemo(() => phraseListItems(content.phrases), [content]);
   useLayoutEffect(() => listScroll.follow("saved"), [listScroll]);
   return (
     <SavedScreen
-      rows={useSavedRows(saved, items)}
+      rows={useSavedRows(saved, content.phrases)}
       content={content}
       clock={clock}
       audio={audio}
       voice={useLearnerVoice(db)}
       access={useAccess(access)}
       focusReturn={focusReturn}
+      memory={stage}
       onBack={() => listScroll.returnTo("phrases")}
     />
   );
 }
 
-/** A desktop shows Saved beside an open phrase: the last saved one, or the first of Phrases. */
+/** A desktop shows Saved beside an open phrase: the last saved one, or the first of all. */
 function SavedOnDesktop() {
   const { content, saved, stage } = Route.useRouteContext();
-  const items = useMemo(() => phraseListItems(content.phrases), [content]);
-  const rows = useSavedRows(saved, items);
-  const first = rows?.[0] ?? items[0];
+  const rows = useSavedRows(saved, content.phrases);
+  const first = rows?.[0] ?? content.phrases[0];
   if (rows !== undefined && first !== undefined) {
     return (
       <Navigate to="/phrases/$id" params={{ id: first.id }} search={{ list: "saved" }} replace />

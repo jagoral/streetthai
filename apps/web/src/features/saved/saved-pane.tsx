@@ -1,6 +1,7 @@
 import { phraseGate } from "@streetthai/content";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useLayoutEffect, useRef } from "react";
+import type { ListAccess } from "../../billing/last-access.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import {
@@ -12,25 +13,25 @@ import {
 } from "../../stage/list-stage.tsx";
 import { KeyHint } from "../../stage/stage-controls.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
+import type { StageMemory } from "../../stage/stage-memory.ts";
 import { passHeading } from "../phrases/pass-heading.ts";
-import { PhrasesPane, phraseLink, type PhrasesPaneProps } from "../phrases/phrases-pane.tsx";
+import { phraseLink } from "../phrases/phrase-link.ts";
 import { nothingSavedHelp, nothingSavedTitle, savedNotice, savedTitle } from "./saved-words.ts";
 import type { SavedRow } from "./saved-rows.ts";
 import type { SavedHere } from "./use-saved.tsx";
 
-export interface PhraseListPaneProps extends PhrasesPaneProps {
-  /** Leave it out where nothing can be saved. */
-  saved: SavedHere | undefined;
-}
-
-/** The list beside an open phrase on a desktop: Saved when it was opened from there, else Phrases. */
-export function PhraseListPane({ saved, ...pane }: PhraseListPaneProps) {
-  if (saved?.list === "saved") return <SavedPane saved={saved} {...pane} />;
-  return <PhrasesPane savedCount={saved?.rows?.length} {...pane} />;
-}
-
-interface SavedPaneProps extends PhrasesPaneProps {
+export interface SavedPaneProps {
   saved: SavedHere;
+  openId: string | undefined;
+  /** The Learner's access, or `undefined` while the app does not know it: then no row has a lock. */
+  access: ListAccess | undefined;
+  memory: StageMemory;
+  /** Whether the open phrase plays. */
+  playing?: boolean;
+  /** Plays or stops the open phrase, as a click on its own row does. */
+  onReplay?: (() => void) | undefined;
+  /** Keeps every row still, as while a payment runs. */
+  waiting?: boolean;
 }
 
 /**
@@ -38,9 +39,8 @@ interface SavedPaneProps extends PhrasesPaneProps {
  * Then Tab stops at the row in its old place, or at the first one.
  * Up and Down go through locked phrases too. Escape and the arrow go back to Phrases.
  */
-function SavedPane({
+export function SavedPane({
   saved: { rows, walk },
-  items,
   openId,
   access,
   memory,
@@ -53,11 +53,6 @@ function SavedPane({
   const back = useRef<HTMLAnchorElement>(null);
   const isLocked = (item: SavedRow) => phraseGate(item, access) === "locked";
   const linkTo = (item: SavedRow) => phraseLink(item.id, isLocked(item), "saved");
-  const opened = items.find(({ id }) => id === openId);
-  const backLink =
-    opened === undefined
-      ? ({ to: "/phrases" } as const)
-      : phraseLink(opened.id, phraseGate(opened, access) === "locked");
   const at = walk.findIndex(({ id }) => id === openId);
   const step = useRowSteps(
     walk,
@@ -72,7 +67,7 @@ function SavedPane({
           ArrowUp: () => step(-1),
           Escape: () => {
             memory.leftSaved = "key";
-            void navigate({ ...backLink, resetScroll: false });
+            void navigate({ to: "/phrases", resetScroll: false });
           },
         },
   );
@@ -93,7 +88,7 @@ function SavedPane({
       title={savedTitle}
       back={
         <Link
-          {...backLink}
+          to="/phrases"
           resetScroll={false}
           ref={back}
           activeOptions={{ exact: true }}

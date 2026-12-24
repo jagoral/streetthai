@@ -27,6 +27,7 @@ import { Route as SettingsAccountRouteImport } from './routes/settings.account'
 import { Route as SettingsHelpRouteImport } from './routes/settings.help'
 import { Route as SettingsPassRouteImport } from './routes/settings.pass'
 import { Route as SettingsPoliteRouteImport } from './routes/settings.polite'
+import { Route as TopicsIdRouteImport } from './routes/topics.$id'
 import { Route as PhrasesIdIndexRouteImport } from './routes/phrases.$id.index'
 import { Route as PhrasesIdRepliesRouteImport } from './routes/phrases.$id.replies'
 
@@ -119,6 +120,11 @@ const SettingsPoliteRoute = SettingsPoliteRouteImport.update({
   path: '/settings/polite',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TopicsIdRoute = TopicsIdRouteImport.update({
+  id: '/topics/$id',
+  path: '/topics/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PhrasesIdIndexRoute = PhrasesIdIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -148,6 +154,7 @@ export interface FileRoutesByFullPath {
   '/settings/help': typeof SettingsHelpRoute
   '/settings/pass': typeof SettingsPassRoute
   '/settings/polite': typeof SettingsPoliteRoute
+  '/topics/$id': typeof TopicsIdRoute
   '/phrases/$id/replies': typeof PhrasesIdRepliesRoute
   '/phrases/$id/': typeof PhrasesIdIndexRoute
 }
@@ -167,6 +174,7 @@ export interface FileRoutesByTo {
   '/settings/help': typeof SettingsHelpRoute
   '/settings/pass': typeof SettingsPassRoute
   '/settings/polite': typeof SettingsPoliteRoute
+  '/topics/$id': typeof TopicsIdRoute
   '/': typeof TabsIndexRoute
   '/phrases/$id/replies': typeof PhrasesIdRepliesRoute
   '/phrases/$id': typeof PhrasesIdIndexRoute
@@ -190,6 +198,7 @@ export interface FileRoutesById {
   '/settings/help': typeof SettingsHelpRoute
   '/settings/pass': typeof SettingsPassRoute
   '/settings/polite': typeof SettingsPoliteRoute
+  '/topics/$id': typeof TopicsIdRoute
   '/_tabs/': typeof TabsIndexRoute
   '/phrases/$id/replies': typeof PhrasesIdRepliesRoute
   '/phrases/$id/': typeof PhrasesIdIndexRoute
@@ -214,6 +223,7 @@ export interface FileRouteTypes {
     | '/settings/help'
     | '/settings/pass'
     | '/settings/polite'
+    | '/topics/$id'
     | '/phrases/$id/replies'
     | '/phrases/$id/'
   fileRoutesByTo: FileRoutesByTo
@@ -233,6 +243,7 @@ export interface FileRouteTypes {
     | '/settings/help'
     | '/settings/pass'
     | '/settings/polite'
+    | '/topics/$id'
     | '/'
     | '/phrases/$id/replies'
     | '/phrases/$id'
@@ -255,6 +266,7 @@ export interface FileRouteTypes {
     | '/settings/help'
     | '/settings/pass'
     | '/settings/polite'
+    | '/topics/$id'
     | '/_tabs/'
     | '/phrases/$id/replies'
     | '/phrases/$id/'
@@ -275,6 +287,7 @@ export interface RootRouteChildren {
   SettingsHelpRoute: typeof SettingsHelpRoute
   SettingsPassRoute: typeof SettingsPassRoute
   SettingsPoliteRoute: typeof SettingsPoliteRoute
+  TopicsIdRoute: typeof TopicsIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -405,6 +418,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsPoliteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/topics/$id': {
+      id: '/topics/$id'
+      path: '/topics/$id'
+      fullPath: '/topics/$id'
+      preLoaderRoute: typeof TopicsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/phrases/$id/': {
       id: '/phrases/$id/'
       path: '/'
@@ -467,6 +487,7 @@ const rootRouteChildren: RootRouteChildren = {
   SettingsHelpRoute: SettingsHelpRoute,
   SettingsPassRoute: SettingsPassRoute,
   SettingsPoliteRoute: SettingsPoliteRoute,
+  TopicsIdRoute: TopicsIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

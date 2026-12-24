@@ -1,11 +1,9 @@
 import { type TopicPhrase } from "@streetthai/content";
 import { allPhrases } from "./all-phrases.ts";
-import { passList } from "./list-access.ts";
 import { designTokens, designTokensCss, tones, type Tone } from "@streetthai/ui";
 import { useParams } from "@tanstack/react-router";
 import { afterEach, beforeAll, describe, expect, test } from "vitest";
 import { cdp, page, userEvent } from "vitest/browser";
-import { PhraseList } from "../src/features/phrases/phrase-list.tsx";
 import globalCss from "../src/styles.css?inline";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
@@ -26,6 +24,7 @@ import {
   settle,
   loadFonts,
 } from "./screen-checks.ts";
+import { TopicPage } from "./topic-page.tsx";
 import { resetZoom, zoomText } from "./zoom-text.ts";
 
 const thaiScript = /[฀-๿]/;
@@ -48,9 +47,9 @@ afterEach(async () => {
   await page.viewport(414, 896);
 });
 
-test("/phrases lists every loaded Phrase Card and each row opens /phrases/$id", async () => {
+test("a Topic lists its Phrase Cards and each row opens /phrases/$id", async () => {
   const phrases = seedPhrases();
-  const { router } = mountPhrases(phrases, new FakeAudioPlayer(), "/phrases");
+  const { router } = mountPhrases(phrases, new FakeAudioPlayer(), "/topics/first-days");
 
   const rows = page.getByRole("list").getByRole("link");
   await expect.element(rows.first()).toBeVisible();
@@ -68,8 +67,8 @@ test("/phrases lists every loaded Phrase Card and each row opens /phrases/$id", 
     .toBeVisible();
   expect(router.state.location.pathname).toBe(`/phrases/${second.id}`);
 
-  await page.getByRole("link", { name: "Back to Phrases" }).click();
-  await expect.element(page.getByRole("heading", { level: 1, name: "Phrases" })).toBeVisible();
+  await page.getByRole("link", { name: "Back to First days" }).click();
+  await expect.element(page.getByRole("heading", { level: 1, name: "First days" })).toBeVisible();
 });
 
 test("the card fills the screen with the meaning and boxless tone syllables, and no Thai script or Tip", async () => {
@@ -145,7 +144,7 @@ test("the card offers only Back, More, They may say, Slower and Play", async () 
   expect(
     controls.map((control) => control.getAttribute("aria-label") ?? control.textContent),
   ).toEqual([
-    "Back to Phrases",
+    "Back to First days",
     "More",
     `They may say ${asTitle(reply.meaning)}`,
     "Slower",
@@ -415,32 +414,37 @@ test("a finger pulls the More sheet down, and letting go closes it", async () =>
   await expect.element(sheet).not.toBeInTheDocument();
 });
 
-test("at 360px long Thai strings with stacked tone marks render without overflow", async () => {
-  await page.viewport(360, 740);
-  const card = worstCaseCard();
-  mountCard(card, new FakeAudioPlayer());
+test.each(["light", "dark"])(
+  "at 360px in %s long Thai strings with stacked tone marks are readable and do not overflow",
+  async (theme) => {
+    await page.viewport(360, 740);
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    const card = worstCaseCard();
+    mountCard(card, new FakeAudioPlayer());
 
-  await expect.element(page.getByRole("heading", { level: 1 })).toBeVisible();
-  expectNoHorizontalOverflow(page.getByRole("main").element());
+    await expect.element(page.getByRole("heading", { level: 1 })).toBeVisible();
+    expectNoHorizontalOverflow(page.getByRole("main").element());
 
-  await page.getByRole("button", { name: "More" }).click();
-  await page.getByRole("button", { name: "Voice Male" }).click();
-  await expect.element(page.getByRole("button", { name: "Voice Female" })).toBeVisible();
-  expectNoHorizontalOverflow(document.querySelector("main") ?? document.body);
-  const sheet = page.getByRole("dialog", { name: "More" });
-  await settle(sheet.element());
-  expectNoHorizontalOverflow(sheet.element());
+    await page.getByRole("button", { name: "More" }).click();
+    await page.getByRole("button", { name: "Voice Male" }).click();
+    await expect.element(page.getByRole("button", { name: "Voice Female" })).toBeVisible();
+    expectNoHorizontalOverflow(document.querySelector("main") ?? document.body);
+    const sheet = page.getByRole("dialog", { name: "More" });
+    await settle(sheet.element());
+    expectNoHorizontalOverflow(sheet.element());
 
-  await sheet.getByRole("button", { name: "Show to Local" }).click();
-  const full = page.getByRole("dialog", { name: asTitle(card.meaning) });
-  await expect.element(full).toBeVisible();
-  expect(full.element().querySelector('[lang="th"]')?.textContent).toBe(card.lines.female.thai);
-  await settle(full.element());
-  expectNoHorizontalOverflow(full.element());
-});
+    await sheet.getByRole("button", { name: "Show to Local" }).click();
+    const full = page.getByRole("dialog", { name: asTitle(card.meaning) });
+    await expect.element(full).toBeVisible();
+    expect(full.element().querySelector('[lang="th"]')?.textContent).toBe(card.lines.female.thai);
+    await settle(full.element());
+    expectNoHorizontalOverflow(full.element());
+    expectReadable(full.element());
+  },
+);
 
 async function openCard(card: TopicPhrase): Promise<void> {
-  await page.getByRole("link", { name: "Back to Phrases" }).click();
+  await page.getByRole("link", { name: "Back to First days" }).click();
   await page.getByRole("button", { name: `Play: ${card.meaning}` }).click();
   await page.getByRole("link", { name: `Open: ${card.meaning}` }).click();
   await expect
@@ -458,8 +462,8 @@ function mountPhrases(
     initialPath,
     routes: [
       {
-        path: "/phrases",
-        component: () => <PhraseList phrases={phrases} audio={audio} {...passList()} />,
+        path: "/topics/$id",
+        component: () => <TopicPage phrases={phrases} audio={audio} />,
       },
       {
         path: "/phrases/$id",

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, Ref } from "react";
 import { cn } from "../lib/utils.ts";
 import type { StageWindow } from "./stage-window.ts";
 
@@ -7,14 +7,26 @@ export interface StageFrameProps {
   controls?: ReactNode;
   /** Bottom left, and what stands beside it. It stays in sight while the rest scrolls. */
   foot?: ReactNode;
+  /** Whether what scrolls fades out above the foot. */
+  fades?: boolean;
+  /** The element that scrolls. */
+  scroller?: Ref<HTMLDivElement>;
   className?: string;
   children: ReactNode;
 }
 
 /** The three slots of a stage. They never move when another row opens. */
-export function StageFrame({ controls, foot, className, children }: StageFrameProps) {
+export function StageFrame({
+  controls,
+  foot,
+  fades = false,
+  scroller,
+  className,
+  children,
+}: StageFrameProps) {
   return (
     <div
+      ref={scroller}
       data-ride-scroller=""
       className="flex min-w-0 flex-1 scroll-pb-36 flex-col overflow-y-auto px-10 pt-5 snug:px-14 grand:px-22"
     >
@@ -25,7 +37,11 @@ export function StageFrame({ controls, foot, className, children }: StageFramePr
       {foot !== undefined && (
         <div
           data-slot="screen-footer"
-          className="sticky bottom-0 w-full max-w-310 shrink-0 bg-background pt-5.5 pb-9 snug:pt-7"
+          className={cn(
+            "sticky bottom-0 z-10 w-full max-w-310 shrink-0 bg-background pt-5.5 pb-9 snug:pt-7",
+            fades &&
+              "pt-2 before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-16 before:bg-linear-to-b before:from-transparent before:to-background snug:pt-2",
+          )}
         >
           {foot}
         </div>

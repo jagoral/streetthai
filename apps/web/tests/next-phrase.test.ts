@@ -173,6 +173,7 @@ function topicOf(
     access,
     story: id,
     cultureNotes: [],
+    hasPreviewAudio: false,
     scenes: Object.entries(scenes).map(([scene, phrases]) => ({
       id: scene,
       title: scene,

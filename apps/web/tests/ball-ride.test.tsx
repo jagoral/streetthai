@@ -468,7 +468,7 @@ test("leaving the screen while the ball grows stops the clip and every frame", a
   await startLeaving({ audio, motion, line });
   motion.advance(100);
 
-  await page.getByRole("link", { name: "Back to Phrases" }).click();
+  await page.getByRole("link", { name: "Back to First days" }).click();
 
   await expect.element(page.getByText("the list")).toBeVisible();
   expect(audio.stops).toBe(1);

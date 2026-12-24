@@ -1,6 +1,6 @@
 import { loadFonts } from "./screen-checks.ts";
 import { resetZoom } from "./zoom-text.ts";
-import type { PhraseCard } from "@streetthai/content";
+import type { PhraseCard, TopicSummary } from "@streetthai/content";
 import { designTokensCss } from "@streetthai/ui";
 import { useParams, useSearch } from "@tanstack/react-router";
 import { createRoot } from "react-dom/client";
@@ -11,7 +11,6 @@ import type { LearnerSession } from "../src/billing/session-store.ts";
 import type { DbConnection } from "../src/db/use-street-thai-db.ts";
 import { EU_ART_16M_CONSENT_LABEL } from "../src/features/paywall/offer.ts";
 import { PaywallScreen } from "../src/features/paywall/paywall-screen.tsx";
-import { phraseListItems } from "../src/features/phrases/phrase-rows.ts";
 import type { RideMotion } from "../src/ride/ride-motion.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import globalCss from "../src/styles.css?inline";
@@ -26,6 +25,7 @@ import {
 } from "./billing-harness.ts";
 import { contentShown } from "./content-shown.ts";
 import { clickSoundsSetting } from "./fake-click-sounds.ts";
+import { frozenCatalog } from "./frozen-pack.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
 
 export const buyWords = "Get the Pass - $19.99";
@@ -120,7 +120,7 @@ export async function mountDesktopPaywall(
           return screen(phrases.find((card) => card.id === id));
         },
       },
-      { path: "/phrases/$id", component: OpenedPhrase },
+      { path: "/topics/$id", component: OpenedTopic },
       { path: "/settings/$page", component: () => <p>a Settings page</p> },
     ],
   });
@@ -169,7 +169,8 @@ async function preparePaywall({
         clock={clock}
         counts={counts}
         phrase={phrase}
-        items={phraseListItems(phrases)}
+        topics={frozenCatalog.topics}
+        topic={topicWith(phrase?.id)}
         accessStore={accessStore}
         memory={memory}
         clickSoundsSetting={clickSoundsSetting()}
@@ -189,7 +190,13 @@ async function preparePaywall({
   };
 }
 
-function OpenedPhrase() {
+function topicWith(phraseId: string | undefined): TopicSummary | undefined {
+  return frozenCatalog.topics.find(({ scenes }) =>
+    scenes.some(({ phrases: inScene }) => inScene.some(({ id }) => id === phraseId)),
+  );
+}
+
+function OpenedTopic() {
   const { id } = useParams({ strict: false });
-  return <p>{`the phrase ${id}`}</p>;
+  return <p>{`the Topic ${id}`}</p>;
 }

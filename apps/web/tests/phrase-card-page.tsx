@@ -7,8 +7,11 @@ import {
 import { PhraseVoicesProvider, usePhraseVoices } from "../src/features/phrases/phrase-voices.tsx";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 
-export type PhraseCardPageProps = Omit<PhraseCardScreenProps, "voices"> &
-  Partial<LearnerVoiceProps>;
+export type PhraseCardPageProps = CardProps & Partial<LearnerVoiceProps>;
+
+/** Without `topic` the phrase stands in First days. */
+type CardProps = Omit<PhraseCardScreenProps, "voices" | "topic"> &
+  Partial<Pick<PhraseCardScreenProps, "topic">>;
 
 export interface LearnerVoiceProps {
   learnerVoice: Voice;
@@ -33,6 +36,8 @@ export function PhraseCardPage({
   );
 }
 
-function CardWithVoices(card: Omit<PhraseCardScreenProps, "voices">) {
-  return <PhraseCardScreen {...card} voices={usePhraseVoices()} />;
+function CardWithVoices({ topic = firstDays, ...card }: CardProps) {
+  return <PhraseCardScreen topic={topic} {...card} voices={usePhraseVoices()} />;
 }
+
+export const firstDays = { id: "first-days", title: "First days" };

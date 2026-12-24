@@ -14,6 +14,7 @@ import { putThaiFirst } from "./audio/thai-first.ts";
 import { createAccessStore } from "./billing/access-store.ts";
 import { createHttpBillingApiClient } from "./billing/api-client.ts";
 import { createSystemClock } from "./billing/clock.ts";
+import { createLastAccess } from "./billing/last-access.ts";
 import { createBrowserPaddleAdapter } from "./billing/paddle-adapter.ts";
 import { createBrowserSessionStore } from "./billing/session-store.ts";
 import { BUILD_MODE } from "./build-mode.ts";
@@ -42,6 +43,7 @@ export function getRouter() {
   });
   const parts = createPartPlayer();
   if (typeof window !== "undefined") unlockOnFirstTap(parts, window);
+  const access = createAccessStore({ connection: db, billingApi, clock });
   const context: RouterContext = {
     designTokensCss,
     db,
@@ -59,7 +61,13 @@ export function getRouter() {
     clock,
     billingApi,
     paddle: createBrowserPaddleAdapter(),
-    access: createAccessStore({ connection: db, billingApi, clock }),
+    access,
+    lastAccess: createLastAccess({
+      access,
+      openStorage: () => window.localStorage,
+      session,
+      clock,
+    }),
     saved: createSavedStore({ connection: db, clock }),
     firstSave: createFirstSave(() => window.localStorage),
     places: createPlaceStore(() => window.localStorage),

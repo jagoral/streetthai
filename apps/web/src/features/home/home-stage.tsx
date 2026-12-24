@@ -1,10 +1,4 @@
-import {
-  politeWords,
-  voices,
-  type SpokenLine,
-  type Syllable,
-  type Voice,
-} from "@streetthai/content";
+import { politeWords, type SpokenLine, type Syllable, type Voice } from "@streetthai/content";
 import { Link, useHydrated } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -12,12 +6,18 @@ import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import type { Clock } from "../../billing/clock.ts";
 import { Chevron } from "../../components/chevron.tsx";
+import { hiddenForPlace } from "../../components/device-marks.tsx";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
-import { StageChoice, StagePlayer, StageSlower } from "../../stage/stage-controls.tsx";
+import {
+  StageChoice,
+  StagePlayer,
+  StageSlower,
+  politeOptions,
+} from "../../stage/stage-controls.tsx";
 import { keepFocus, useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
@@ -25,7 +25,6 @@ import { TuneStrokes } from "../../stage/tune-strokes.tsx";
 import { useCardPlayback } from "../phrases/use-card-playback.ts";
 import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
 import type { HomeContent } from "./home-content.ts";
-import { hiddenUntilSettled } from "./home-screen.tsx";
 import { SceneMark } from "./scene-mark.tsx";
 import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
 
@@ -48,6 +47,7 @@ export function HomeStage({
   content,
   places,
   hasPaidAccess,
+  isWaiting,
   clock,
   first,
   dish,
@@ -58,7 +58,12 @@ export function HomeStage({
   onVoiceChange,
   motion,
 }: HomeStageProps) {
-  const { next, following, open, goOn } = useNextOnHome({ content, places, hasPaidAccess });
+  const { next, following, open, goOn } = useNextOnHome({
+    content,
+    places,
+    hasPaidAccess,
+    isWaiting,
+  });
   const phrase = next?.phrase;
   const [startId, setStartId] = useState<string | undefined>(undefined);
   const isSlower = useSlower(slower);
@@ -94,11 +99,13 @@ export function HomeStage({
       },
     },
   });
+  const player = isWaiting ? { ...openAndPlay, toggle() {} } : openAndPlay;
   const isSilent = card !== undefined && url === undefined;
-  useStageKeys({ " ": isSilent ? undefined : openAndPlay.toggle });
-  const settled = useHydrated();
+  useStageKeys({ " ": isSilent ? undefined : player.toggle });
+  const settled = useHydrated() && !isWaiting;
 
   function openNext() {
+    if (isWaiting) return;
     goOn();
     setStartId(following?.phrase.id);
   }
@@ -132,7 +139,7 @@ export function HomeStage({
         <>
           <div
             data-settled={settled}
-            className={cn("mt-[7.5vh] mb-5 flex shrink-0 flex-col gap-1", hiddenUntilSettled)}
+            className={cn("mt-[7.5vh] mb-5 flex shrink-0 flex-col gap-1", hiddenForPlace)}
           >
             <p className="flex flex-wrap items-center gap-x-3.5 text-ui-sm grand:text-ui-md">
               <span className="text-muted-foreground">{next.topic.title}</span>
@@ -147,7 +154,7 @@ export function HomeStage({
           </div>
           <div
             data-settled={settled}
-            className={cn("flex w-full max-w-375 shrink-0 grow flex-col", hiddenUntilSettled)}
+            className={cn("flex w-full max-w-375 shrink-0 grow flex-col", hiddenForPlace)}
           >
             {card !== undefined && (
               <StageWords
@@ -171,7 +178,7 @@ export function HomeStage({
           <StagePlayer
             play={
               <PlayButton
-                playback={openAndPlay}
+                playback={player}
                 label={`Play: ${next.phrase.meaning}`}
                 ride={ride}
                 size="stage"
@@ -212,11 +219,6 @@ export function HomeStage({
 }
 
 const noLine: SpokenLine = { syllables: [] };
-
-const politeOptions = voices.map((value) => ({
-  value,
-  text: politeWords[value].syllable.soundSpelling,
-}));
 
 interface PoliteSoundProps {
   voice: Voice;

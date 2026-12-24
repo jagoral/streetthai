@@ -1,4 +1,4 @@
-import type { PhraseCard, PhraseLine } from "@streetthai/content";
+import type { PhraseCard, PhraseLine, TopicSummary } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import { useRef } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -35,6 +35,8 @@ export interface PhraseCardScreenProps {
   onOpen?: (card: PhraseCard) => void;
   /** What Save shows and does, and the list to go back to. Without it there is no Save. */
   saved?: SavedHere | undefined;
+  /** The Topic of the phrase, where Back leads unless the phrase was opened from Saved. */
+  topic: Pick<TopicSummary, "id" | "title">;
   /** Hears a tap on the arrow back to the list. */
   onBack?: () => void;
 }
@@ -44,8 +46,9 @@ export interface PhraseCardScreenProps {
  * learner's line as tone syllables, and a player that stays at the bottom while the rest scrolls, with
  * no Thai script (ADR-0006). Play is the ball that rides the strokes with the voice. Slower slows both,
  * also mid-phrase, and stays on in every card until tapped again. A card with Reply Variants has a row
- * that opens the exchange. It fades out while the phrase plays, but keeps its place and the focus.
- * A swipe across the phrase opens the one beside it in the list. Save stands beside More, and does nothing
+ * that opens the exchange. It fades out while the phrase plays, but keeps its place and the focus. In a
+ * reaction, which has none, its Cue stands there.
+ * A swipe across the phrase opens the one beside it in its Topic, or in Saved. Save stands beside More, and does nothing
  * while a swipe takes this phrase away. Everything else is in the More sheet.
  */
 export function PhraseCardScreen({
@@ -57,6 +60,7 @@ export function PhraseCardScreen({
   neighbours = noNeighbours,
   onOpen = () => {},
   saved,
+  topic,
   onBack,
 }: PhraseCardScreenProps) {
   const isSlower = useSlower(slower);
@@ -78,13 +82,15 @@ export function PhraseCardScreen({
       header={
         <>
           <Link
-            to={list === "saved" ? "/saved" : "/phrases"}
+            {...(list === "saved"
+              ? ({ to: "/saved" } as const)
+              : ({ to: "/topics/$id", params: { id: topic.id } } as const))}
             viewTransition={fadeChange}
             resetScroll={false}
             onClick={(event) => {
               if (isPlainClick(event)) onBack?.();
             }}
-            aria-label={list === "saved" ? "Back to Saved" : "Back to Phrases"}
+            aria-label={list === "saved" ? "Back to Saved" : `Back to ${topic.title}`}
             className={iconButtonClassName}
           >
             <Chevron direction="back" className="size-5.5" />
@@ -181,6 +187,12 @@ function PhraseBody({ card, line, ride, quiet = true, list }: PhraseBodyProps) {
           </span>
           <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
         </Link>
+      )}
+      {card.cue !== undefined && (
+        <p className="flex min-h-13 flex-wrap items-baseline gap-x-3 py-3.5">
+          <span className="text-ui-sm text-muted-foreground">When</span>
+          <span className="min-w-0 flex-1 basis-40 text-ui-md">{card.cue}</span>
+        </p>
       )}
     </div>
   );

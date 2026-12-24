@@ -1,0 +1,266 @@
+import {
+  phraseGate,
+  type PhraseGate,
+  type PhraseSummary,
+  type SceneSummary,
+  type TopicSummary,
+  type Voice,
+} from "@streetthai/content";
+import { Link } from "@tanstack/react-router";
+import { useId, useState, type ReactNode } from "react";
+import type { AudioPlayer } from "../../audio/audio-player.ts";
+import type { ListAccess } from "../../billing/last-access.ts";
+import { iconButtonClassName } from "../../components/action-class.ts";
+import { Chevron } from "../../components/chevron.tsx";
+import { ScreenFrame } from "../../components/screen-frame.tsx";
+import { asTitle } from "../../lib/as-title.ts";
+import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
+import { carryChange, fadeChange } from "../../lib/screen-change.ts";
+import { useOpener } from "../../lib/use-opener.ts";
+import type { RideMotion } from "../../ride/ride-motion.ts";
+import { isPlainClick } from "../../stage/list-stage.tsx";
+import type { StageMemory } from "../../stage/stage-memory.ts";
+import { PhraseRow, PlainRow, lockedLabel, type RowCard } from "../phrases/phrase-row.tsx";
+import { BestLine, useBestLine, type BestLineSource } from "./best-line.tsx";
+import { CultureNotes } from "./culture-notes.tsx";
+import type { StrokeLook } from "./line-strokes.tsx";
+import { startOfTopic } from "./next-phrase.ts";
+import type { Places } from "./places.ts";
+import { TopicSize } from "./topic-size.tsx";
+import { phrasesOf, seePass } from "./topic-words.ts";
+
+export interface TopicScreenProps {
+  topic: TopicSummary;
+  /** The card of a phrase, once it is loaded. */
+  cardOf: (id: string) => RowCard | undefined;
+  /** Whether more cards may come soon, and how to ask for the missing ones again. */
+  cards: BestLineSource["cards"];
+  /** The Learner's access, or `undefined` while the app does not know it. */
+  access: ListAccess | undefined;
+  places: Places;
+  audio: AudioPlayer;
+  voice: Voice;
+  motion?: RideMotion | undefined;
+  focusReturn: FocusReturn;
+  /** Keeps which row played or was opened last, for the way back. */
+  memory: Pick<StageMemory, "lastOpen">;
+  /** Hears a tap on the arrow back to Phrases. */
+  onBack?: () => void;
+}
+
+/**
+ * A Topic on a phone, a pushed screen: the line it is best known by, its story, its culture notes and its
+ * Scenes, whose phrases play in place. Start opens the next phrase. In a locked Topic everything can be
+ * read and nothing plays; its rows and its button lead to the Thailand Pass. While the app does not know
+ * the Learner's access, a paid Topic shows its text alone.
+ */
+export function TopicScreen({
+  topic,
+  cardOf,
+  cards,
+  access,
+  places,
+  audio,
+  voice,
+  motion,
+  focusReturn,
+  memory,
+  onBack,
+}: TopicScreenProps) {
+  const gate = phraseGate(topic, access);
+  const first = topic.scenes[0]?.phrases[0]?.id;
+  const list = phrasesOf(topic.id);
+  const [lastPlayed, setLastPlayed] = useState(memory.lastOpen.get(list) ?? first);
+  const playIn = (id: string) => {
+    memory.lastOpen.set(list, id);
+    setLastPlayed(id);
+  };
+  const best = useBestLine({
+    audio,
+    line: gate === "open" ? cardOf(topic.bestKnown.id)?.lines[voice] : undefined,
+    cards,
+    motion,
+  });
+
+  const row = (phrase: PhraseSummary) => {
+    if (gate === "locked") {
+      return <LockedRow key={phrase.id} topic={topic} phrase={phrase} focusReturn={focusReturn} />;
+    }
+    if (gate === "unknown") return <TextRow key={phrase.id} phrase={phrase} />;
+    const card = cardOf(phrase.id);
+    return card === undefined ? (
+      <PlainRow key={phrase.id} phrase={phrase} />
+    ) : (
+      <PhraseRow
+        key={phrase.id}
+        card={card}
+        voice={voice}
+        audio={audio}
+        motion={motion}
+        active={phrase.id === lastPlayed}
+        onPlay={playIn}
+        opener={openerIn(list, phrase.id)}
+        focusReturn={focusReturn}
+      />
+    );
+  };
+
+  return (
+    <ScreenFrame
+      slot="topic"
+      headerClassName="px-3"
+      header={
+        <Link
+          to="/phrases"
+          viewTransition={fadeChange}
+          resetScroll={false}
+          onClick={(event) => {
+            if (isPlainClick(event)) onBack?.();
+          }}
+          aria-label="Back to Phrases"
+          className={iconButtonClassName}
+        >
+          <Chevron direction="back" className="size-5.5" />
+        </Link>
+      }
+      footerClassName="pointer-events-none bg-linear-to-b from-transparent to-background to-30% pt-11 pr-[max(24px,env(safe-area-inset-right,0px))] pb-[max(24px,env(safe-area-inset-bottom,0px))] pl-[max(24px,env(safe-area-inset-left,0px))]"
+      footer={
+        <div className="flex min-h-16 *:pointer-events-auto">
+          <TopicAct topic={topic} gate={gate} places={places} focusReturn={focusReturn} />
+        </div>
+      }
+    >
+      <div className="flex flex-1 flex-col px-6 pt-2">
+        <BestLine
+          topic={topic}
+          voice={voice}
+          look={screenStrokes}
+          best={gate === "open" ? best : undefined}
+          locked={gate !== "open"}
+          className="gap-3.5"
+          wordsClassName="text-ui-sm"
+        />
+        <h1 className="pt-6.5 text-ui-xl font-medium text-balance">{topic.title}</h1>
+        <p className="flex flex-wrap items-center gap-x-3.5 pt-1 text-ui-sm text-muted-foreground">
+          <TopicSize topic={topic} gate={gate} />
+        </p>
+        <p className="pt-3.5 text-ui-lead">{topic.story}</p>
+        <CultureNotes notes={topic.cultureNotes} className="-mx-4 pt-5" />
+        {topic.scenes.map((scene) => (
+          <SceneSection key={scene.id} scene={scene} rowGap={gate === "open"}>
+            {scene.phrases.map(row)}
+          </SceneSection>
+        ))}
+      </div>
+    </ScreenFrame>
+  );
+}
+
+interface TopicActProps extends LockedTopicProps {
+  gate: PhraseGate;
+  places: Places;
+}
+
+/** The one filled button of a Topic: Start, or the way to the Thailand Pass. */
+function TopicAct({ topic, gate, places, focusReturn }: TopicActProps) {
+  const next = startOfTopic(topic, places)?.phrase;
+  const opener = useOpener(
+    focusReturn,
+    openerIn(phrasesOf(topic.id), gate === "locked" ? "pass" : "start"),
+  );
+  if (gate === "open" && next !== undefined) {
+    return (
+      <Link
+        to="/phrases/$id"
+        params={{ id: next.id }}
+        viewTransition={carryChange}
+        {...opener}
+        aria-label={`Start: ${asTitle(next.meaning)}`}
+        className={actClassName}
+      >
+        Start
+      </Link>
+    );
+  }
+  if (gate !== "locked") return null;
+  return (
+    <Link
+      to="/plans"
+      search={{ topic: topic.id }}
+      viewTransition={fadeChange}
+      {...opener}
+      className={actClassName}
+    >
+      {seePass}
+    </Link>
+  );
+}
+
+const actClassName =
+  "screen-act flex flex-1 items-center justify-center rounded-full bg-primary px-5 py-2 text-center text-ui-lead-lg font-medium text-primary-foreground transition-[scale] duration-120 ease-settle touch-control active:scale-96 motion-reduce:active:scale-100";
+
+interface SceneSectionProps {
+  scene: SceneSummary;
+  rowGap: boolean;
+  children: ReactNode;
+}
+
+function SceneSection({ scene, rowGap, children }: SceneSectionProps) {
+  const headingId = useId();
+  return (
+    <section aria-labelledby={headingId} className="-mx-3 pt-7">
+      <h2
+        id={headingId}
+        className="px-3 text-[20px] leading-[28px] font-medium tracking-[-0.01em] wrap-anywhere"
+      >
+        {scene.title}
+      </h2>
+      <ul className={rowGap ? "flex flex-col gap-1 pt-1" : "flex flex-col pt-1"}>{children}</ul>
+    </section>
+  );
+}
+
+interface LockedTopicProps {
+  topic: TopicSummary;
+  focusReturn: FocusReturn;
+}
+
+interface LockedRowProps extends LockedTopicProps {
+  phrase: PhraseSummary;
+}
+
+function LockedRow({ topic, phrase: { id, meaning }, focusReturn }: LockedRowProps) {
+  const opener = openerIn(phrasesOf(topic.id), id);
+  return (
+    <li data-slot="locked-row">
+      <Link
+        to="/plans"
+        search={{ topic: topic.id }}
+        viewTransition={fadeChange}
+        ref={(element) => focusReturn.returnFocus(opener, element)}
+        onClick={() => focusReturn.opened(opener)}
+        aria-label={lockedLabel(meaning)}
+        className="flex min-h-11 items-center rounded-2xl px-3 py-2 text-ui-lead text-muted-foreground transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-tab-pill"
+      >
+        {asTitle(meaning)}
+      </Link>
+    </li>
+  );
+}
+
+interface TextRowProps {
+  phrase: PhraseSummary;
+}
+
+function TextRow({ phrase }: TextRowProps) {
+  return (
+    <li
+      data-slot="text-row"
+      className="flex min-h-11 items-center px-3 py-2 text-ui-lead text-muted-foreground wrap-anywhere"
+    >
+      {asTitle(phrase.meaning)}
+    </li>
+  );
+}
+
+const screenStrokes: StrokeLook = { gap: 27, line: 13 };

@@ -14,7 +14,7 @@ export function homeSource(
 ): HomeSourceFake {
   const places = placeStore();
   for (const id of opened) openPhrase({ content, places }, id);
-  return { content, places, hasPaidAccess: false, clock: new FakeClock() };
+  return { content, places, hasPaidAccess: false, isWaiting: false, clock: new FakeClock() };
 }
 
 /** A device that has kept no place yet, unless `device` holds one. */

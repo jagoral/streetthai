@@ -36,13 +36,13 @@ test("each phrase carries the access and the id of its Topic", async () => {
   expect(new Set(stamps)).toEqual(new Set(["taxi free", "market pass"]));
 });
 
-test("the list keeps its stored order across Topics, and newer phrases follow in Scene order", async () => {
+test("the phrases stand in the order of their Topics and Scenes", async () => {
   const catalog = createContentCatalog("internal", libraryFrom([taxi, market]));
   expect(catalog.phrases.map(({ id }) => id)).toEqual([
-    "less-spicy",
-    "stop-here",
-    "how-much",
     "drive-on",
+    "stop-here",
+    "less-spicy",
+    "how-much",
     "bargain",
   ]);
 });
