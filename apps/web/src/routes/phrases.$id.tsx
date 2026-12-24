@@ -1,14 +1,6 @@
 import { phraseGate } from "@streetthai/content";
-import {
-  Link,
-  Navigate,
-  Outlet,
-  createFileRoute,
-  notFound,
-  useLocation,
-} from "@tanstack/react-router";
+import { Navigate, Outlet, createFileRoute, notFound, useLocation } from "@tanstack/react-router";
 import { useAccess } from "../billing/access-store.ts";
-import { AppShell, BodyText } from "../components/app-shell.tsx";
 import { ScreenFrame } from "../components/screen-frame.tsx";
 import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
 import { phraseListItems } from "../features/phrases/phrase-rows.ts";
@@ -23,7 +15,6 @@ export const Route = createFileRoute("/phrases/$id")({
     return { card, items: phraseListItems(await context.content.listPhrases()) };
   },
   component: PhrasePages,
-  notFoundComponent: PhraseNotFound,
 });
 
 function PhrasePages() {
@@ -64,16 +55,5 @@ function PhraseOnDesktop() {
       memory={stage}
       startWithReply={opensReplies ? 0 : undefined}
     />
-  );
-}
-
-function PhraseNotFound() {
-  return (
-    <AppShell title="Phrase not found">
-      <BodyText>This phrase is not in the app.</BodyText>
-      <Link to="/phrases" className="text-ui-md font-medium underline underline-offset-4">
-        Back to Phrases
-      </Link>
-    </AppShell>
   );
 }
