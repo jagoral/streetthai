@@ -17,7 +17,8 @@ export type TokenGroup = keyof ThemeTokens;
  * with the same keys. Colors are the shadcn/ui semantic surface/foreground pairs on the Harbour Navy
  * palette in light and near-black neutrals in dark (ADR-0004), plus the floating tab bar glass, its
  * active capsule, inactive label and moving-lens colour fringe, the logo red, the grey tone strokes
- * of a locked phrase and the thin line that links strokes on Home. `tone` holds the
+ * of a locked phrase, the thin line that links strokes on Home and the thin line of a sound not told
+ * yet. `tone` holds the
  * color of each tone's Sound Spelling syllable text and tone stroke; mid is the ink color.
  * Type, spacing, radius and opacity are shared by both themes.
  * Apps style only through these tokens, never through raw color or size literals.

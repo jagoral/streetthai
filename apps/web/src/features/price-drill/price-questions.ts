@@ -1,8 +1,10 @@
-import type { PriceItem, VendorLine, Voice } from "@streetthai/content";
+import { voices, type PriceItem, type VendorLine, type Voice } from "@streetthai/content";
 
 export interface PriceQuestion {
   id: string;
   amount: number;
+  /** The voice that says `line`. */
+  voice: Voice;
   line: VendorLine;
   clipUrl: string;
   options: readonly number[];
@@ -18,11 +20,49 @@ export const drillLength = 15;
  * shown in ascending order, so a run is the same every time.
  */
 export function priceQuestions(prices: readonly PriceItem[], vendorVoice: Voice): PriceQuestion[] {
+  return withOptions(
+    prices,
+    prices.flatMap((price) => spoken(price, vendorVoice) ?? []),
+  );
+}
+
+/**
+ * The same questions with voices that take turns, `first` first. A price without a clip in the voice
+ * whose turn it is speaks in the other one.
+ */
+export function questionsInTurns(prices: readonly PriceItem[], first: Voice): PriceQuestion[] {
+  const playable = prices.filter((price) =>
+    voices.some((voice) => spoken(price, voice) !== undefined),
+  );
+  return withOptions(
+    prices,
+    playable.flatMap((price, index) => {
+      const turn = index % 2 === 0 ? first : otherVoice[first];
+      return spoken(price, turn) ?? spoken(price, otherVoice[turn]) ?? [];
+    }),
+  );
+}
+
+/** The same question in the other voice, or as it was when that voice has no clip. */
+export function inOtherVoice(prices: readonly PriceItem[], question: PriceQuestion): PriceQuestion {
+  const price = prices.find(({ id }) => id === question.id);
+  return { ...question, ...(price && spoken(price, otherVoice[question.voice])) };
+}
+
+type SpokenPrice = Omit<PriceQuestion, "options">;
+
+const otherVoice = { female: "male", male: "female" } as const satisfies Record<Voice, Voice>;
+
+function spoken({ id, amount, lines }: PriceItem, voice: Voice): SpokenPrice | undefined {
+  const line = lines[voice];
+  return line?.clip && { id, amount, voice, line, clipUrl: line.clip.url };
+}
+
+function withOptions(
+  prices: readonly PriceItem[],
+  playable: readonly SpokenPrice[],
+): PriceQuestion[] {
   const amounts = [...new Set(prices.map(({ amount }) => amount))].toSorted((a, b) => a - b);
-  const playable = prices.flatMap(({ id, amount, lines }) => {
-    const line = lines[vendorVoice];
-    return line?.clip === undefined ? [] : [{ id, amount, line, clipUrl: line.clip.url }];
-  });
   return playable
     .slice(0, drillLength)
     .map((question, index) => ({ ...question, options: options(amounts, question.amount, index) }));

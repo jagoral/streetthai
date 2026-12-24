@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { browserMotion, type RideMotion } from "../../ride/ride-motion.ts";
-import { createVoiceClock } from "../../ride/voice-clock.ts";
 import type { StageWindow } from "../../stage/stage-window.ts";
+import { useClipShare } from "./clip-share.ts";
 import { byWindow, drillWidth, rem } from "./price-sizes.ts";
 
 export interface HopLineProps {
@@ -95,42 +95,27 @@ export interface HopsOptions {
  * Moves the ball along a `HopLine` at an even speed over the length of the clip. The component renders
  * once for each dash, never per frame. With reduced motion the ball stands on the first dash.
  */
-export function useHops({
-  playback: { status, clipTime },
-  window,
-  motion = browserMotion,
-}: HopsOptions): Hops {
+export function useHops({ playback, window, motion = browserMotion }: HopsOptions): Hops {
   const ball = useRef<SVGCircleElement>(null);
   const line = useRef(hopLine(window));
   const [dash, setDash] = useState<number | undefined>(undefined);
-  const playing = status === "playing";
 
   useEffect(() => {
     line.current = hopLine(window);
   }, [window]);
 
-  useEffect(() => {
-    if (!playing) return;
-    const clock = createVoiceClock(clipTime);
-    const isStill = motion.reduced();
-    let cancel: () => void = () => undefined;
-    const draw = (time: number) => {
-      const clip = clock.at(time);
-      if (clip !== undefined) {
-        const place = isStill ? 0 : (clip.position / clip.length) * (dashCount - 1);
-        const { x, y } = hopPoint(line.current, place);
-        ball.current?.setAttribute("cx", `${x}`);
-        ball.current?.setAttribute("cy", `${y}`);
-        setDash(Math.floor(place));
-      }
-      cancel = motion.nextFrame(draw);
-    };
-    cancel = motion.nextFrame(draw);
-    return () => {
-      cancel();
+  const draw = useCallback((share: number | undefined, isStill: boolean) => {
+    if (share === undefined) {
       setDash(undefined);
-    };
-  }, [clipTime, motion, playing]);
+      return;
+    }
+    const place = isStill ? 0 : share * (dashCount - 1);
+    const { x, y } = hopPoint(line.current, place);
+    ball.current?.setAttribute("cx", `${x}`);
+    ball.current?.setAttribute("cy", `${y}`);
+    setDash(Math.floor(place));
+  }, []);
+  useClipShare({ playback, motion, draw });
 
   return { dash, ball };
 }

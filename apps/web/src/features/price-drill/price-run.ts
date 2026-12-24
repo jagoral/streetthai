@@ -2,14 +2,18 @@ import type { PriceItem, VendorLine, Voice } from "@streetthai/content";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { priceQuestions, type PriceQuestion } from "./price-questions.ts";
 
-/** One run through the price drill on a desktop. Its questions are fixed when it starts. */
-export interface PriceRun {
+/** Prices asked one after another. */
+export interface PriceRound {
   readonly questions: readonly PriceQuestion[];
-  /** The vendor voice that is chosen now. */
-  readonly voice: Voice;
   /** The open question, or the number of questions when the results show. */
   readonly index: number;
   readonly picks: readonly number[];
+}
+
+/** One run through the price drill on a desktop. Its questions are fixed when it starts. */
+export interface PriceRun extends PriceRound {
+  /** The vendor voice that is chosen now. */
+  readonly voice: Voice;
 }
 
 export interface MissedPrice {
@@ -32,7 +36,7 @@ export function vendorLine(
   return line?.clip === undefined ? question.line : line;
 }
 
-export function missedPrices({ questions, picks }: PriceRun): readonly MissedPrice[] {
+export function missedPrices({ questions, picks }: PriceRound): readonly MissedPrice[] {
   return questions.flatMap((question, index) => {
     const picked = picks[index];
     return picked === undefined || picked === question.amount ? [] : [{ index, question, picked }];
