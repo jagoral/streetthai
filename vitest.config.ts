@@ -38,6 +38,7 @@ export default defineConfig({
             enabled: true,
             headless: true,
             provider: playwright({
+              launchOptions: { args: ["--disable-gpu"] },
               contextOptions: { timezoneId: "UTC", locale: "en-US", reducedMotion: "reduce" },
             }),
             instances: [{ browser: "chromium" }],
