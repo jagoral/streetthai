@@ -8,6 +8,7 @@ import { usePhraseVoices } from "../features/phrases/phrase-voices.tsx";
 import { listSearch } from "../features/saved/list-search.ts";
 import { openRowBeside } from "../features/saved/saved-rows.ts";
 import { useSavedHere } from "../features/saved/use-saved.tsx";
+import { phrasesOf } from "../features/topics/topic-words.ts";
 
 export const Route = createFileRoute("/phrases/$id/")({ component: PhraseCardPage });
 
@@ -40,7 +41,7 @@ function PhraseCardPage() {
         })
       }
       saved={saved}
-      onBack={() => listScroll.returnTo(list ?? `topic/${topic.id}`)}
+      onBack={() => listScroll.returnTo(list ?? phrasesOf(topic.id))}
     />
   );
 }

@@ -12,7 +12,6 @@ import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ListAccess } from "../../billing/last-access.ts";
 import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
-import { LockIcon } from "../../components/lock-icon.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
@@ -27,7 +26,8 @@ import { CultureNotes } from "./culture-notes.tsx";
 import type { StrokeLook } from "./line-strokes.tsx";
 import { startOfTopic } from "./next-phrase.ts";
 import type { Places } from "./places.ts";
-import { countWords, lockedWords, seePass } from "./topic-words.ts";
+import { TopicSize } from "./topic-size.tsx";
+import { phrasesOf, seePass } from "./topic-words.ts";
 
 export interface TopicScreenProps {
   topic: TopicSummary;
@@ -69,7 +69,7 @@ export function TopicScreen({
 }: TopicScreenProps) {
   const gate = phraseGate(topic, access);
   const first = topic.scenes[0]?.phrases[0]?.id;
-  const list = topicList(topic);
+  const list = phrasesOf(topic.id);
   const [lastPlayed, setLastPlayed] = useState(memory.lastOpen.get(list) ?? first);
   const playIn = (id: string) => {
     memory.lastOpen.set(list, id);
@@ -166,7 +166,7 @@ function TopicAct({ topic, gate, places, focusReturn }: TopicActProps) {
   const next = startOfTopic(topic, places)?.phrase;
   const opener = useOpener(
     focusReturn,
-    openerIn(topicList(topic), gate === "locked" ? "pass" : "start"),
+    openerIn(phrasesOf(topic.id), gate === "locked" ? "pass" : "start"),
   );
   if (gate === "open" && next !== undefined) {
     return (
@@ -199,29 +199,6 @@ function TopicAct({ topic, gate, places, focusReturn }: TopicActProps) {
 const actClassName =
   "screen-act flex flex-1 items-center justify-center rounded-full bg-primary px-5 py-2 text-center text-ui-lead-lg font-medium text-primary-foreground transition-[scale] duration-120 ease-settle touch-control active:scale-96 motion-reduce:active:scale-100";
 
-export interface TopicSizeProps {
-  topic: TopicSummary;
-  gate: PhraseGate;
-}
-
-/** How many phrases a Topic has, and what they sound like or need. */
-export function TopicSize({ topic, gate }: TopicSizeProps): ReactNode {
-  if (gate === "locked") {
-    return (
-      <span className="flex items-center gap-2">
-        <LockIcon className="size-4 shrink-0" />
-        {lockedWords(topic)}
-      </span>
-    );
-  }
-  return (
-    <>
-      <span>{countWords(topic)}</span>
-      {gate === "open" && topic.hasPreviewAudio && <span>Preview Audio</span>}
-    </>
-  );
-}
-
 interface SceneSectionProps {
   scene: SceneSummary;
   rowGap: boolean;
@@ -253,7 +230,7 @@ interface LockedRowProps extends LockedTopicProps {
 }
 
 function LockedRow({ topic, phrase: { id, meaning }, focusReturn }: LockedRowProps) {
-  const opener = openerIn(topicList(topic), id);
+  const opener = openerIn(phrasesOf(topic.id), id);
   return (
     <li data-slot="locked-row">
       <Link
@@ -284,11 +261,6 @@ function TextRow({ phrase }: TextRowProps) {
       {asTitle(phrase.meaning)}
     </li>
   );
-}
-
-/** The name of the list of phrases of a Topic. */
-function topicList({ id }: TopicSummary): string {
-  return `topic/${id}`;
 }
 
 const screenStrokes: StrokeLook = { gap: 27, line: 13 };

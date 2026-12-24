@@ -1,5 +1,5 @@
-import { politeWords, voices, type Voice } from "@streetthai/content";
-import { StageChoice, voiceOptions } from "../../stage/stage-controls.tsx";
+import type { Voice } from "@streetthai/content";
+import { StageChoice, politeOptions, voiceOptions } from "../../stage/stage-controls.tsx";
 
 export interface VoiceSwitchProps {
   /** Whose voice it changes: the Learner's, by their polite word, or the one of whoever answers. */
@@ -31,8 +31,3 @@ export function VoiceSwitch({ of, voice, onChange }: VoiceSwitchProps) {
     </div>
   );
 }
-
-const politeOptions = voices.map((value) => ({
-  value,
-  text: politeWords[value].syllable.soundSpelling,
-}));

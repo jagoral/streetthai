@@ -37,7 +37,7 @@ function PhrasesOnPhone() {
     <TopicsTab
       topics={content.topics}
       voice={useLearnerVoice(db)}
-      access={useListAccess(access, lastAccess)}
+      access={useListAccess(useAccess(access), lastAccess)}
       focusReturn={focusReturn}
       savedCount={useSavedRows(saved, content.phrases)?.length}
     />
@@ -84,7 +84,7 @@ function PhrasesOnDesktop() {
       topic={topic}
       opensLast
       savedCount={useSavedRows(saved, content.phrases)?.length}
-      listAccess={useListAccess(store, lastAccess)}
+      listAccess={useListAccess(access, lastAccess)}
       access={access}
       best={
         cards.find(({ id }) => id === best) ??

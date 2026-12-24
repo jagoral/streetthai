@@ -1,5 +1,6 @@
 import { signInWithPass } from "./fake-pass.ts";
 import { expect, test } from "./network-guard.ts";
+import { recordScenes, scenesSeen } from "./scenes-seen.ts";
 
 test.use({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
 
@@ -20,22 +21,9 @@ test("a Learner with the Pass never sees another Scene first", async ({ page }) 
         freeTopicId: "first-days",
       }),
     );
-    const seen: string[] = [];
-    Object.assign(window, { scenesSeen: seen });
-    const look = () => {
-      for (const title of document.querySelectorAll("h2")) {
-        const text = title.textContent ?? "";
-        if (title.checkVisibility({ visibilityProperty: true }) && !seen.includes(text)) {
-          seen.push(text);
-        }
-      }
-      requestAnimationFrame(look);
-    };
-    look();
   });
+  await recordScenes(page);
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 2, name: "In the taxi" })).toBeVisible();
-  await expect
-    .poll(() => page.evaluate(() => Reflect.get(window, "scenesSeen")))
-    .toEqual(["In the taxi"]);
+  await expect.poll(() => scenesSeen(page)).toEqual(["In the taxi"]);
 });

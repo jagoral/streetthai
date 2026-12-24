@@ -1,5 +1,12 @@
 import { phraseGate, type TopicPhrase } from "@streetthai/content";
-import { Navigate, Outlet, createFileRoute, notFound, useLocation } from "@tanstack/react-router";
+import {
+  Navigate,
+  Outlet,
+  createFileRoute,
+  notFound,
+  redirect,
+  useLocation,
+} from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useAccess } from "../billing/access-store.ts";
 import { ScreenFrame } from "../components/screen-frame.tsx";
@@ -14,8 +21,18 @@ import { ByWidth } from "../stage/by-width.tsx";
 
 export const Route = createFileRoute("/phrases/$id")({
   validateSearch: readListSearch,
-  loader: async ({ params, context }) => {
-    const card = await context.content.getPhrase(params.id);
+  loaderDeps: ({ search: { list } }) => ({ list }),
+  loader: async ({ params, deps, context: { content } }) => {
+    const id = content.currentId(params.id);
+    if (id !== params.id) {
+      throw redirect({
+        to: "/phrases/$id",
+        params: { id },
+        search: listSearch(deps.list),
+        replace: true,
+      });
+    }
+    const card = await content.getPhrase(id);
     if (card === undefined) throw notFound();
     return { card };
   },

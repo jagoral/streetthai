@@ -1,7 +1,7 @@
 import { useHydrated } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import type { SettingStorage } from "../audio/click-sounds-setting.ts";
-import { useAccess, type AccessStore } from "./access-store.ts";
+import type { AccessStore } from "./access-store.ts";
 import type { BillingApiClient } from "./api-client.ts";
 import type { Clock } from "./clock.ts";
 import { parseKeptAccess } from "./last-access.parse.ts";
@@ -89,8 +89,10 @@ export function createLastAccess({
 }
 
 /** The access that a list of Topics draws: the current one, or the last one this device knew. */
-export function useListAccess(store: AccessStore, last: LastAccess): ListAccess | undefined {
-  const access = useAccess(store);
+export function useListAccess(
+  access: EntitlementView | undefined,
+  last: LastAccess,
+): ListAccess | undefined {
   const hydrated = useHydrated();
   return access ?? (hydrated ? last.read() : undefined);
 }

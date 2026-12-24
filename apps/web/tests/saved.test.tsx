@@ -12,6 +12,7 @@ import {
   framesPassed,
   rgb,
   settle,
+  swipeToNext,
 } from "./screen-checks.ts";
 
 useAppPage("saved-phone-test");
@@ -536,18 +537,4 @@ async function scrollPage(to: number): Promise<void> {
 
 function withPass(server: FakeBillingServer): void {
   server.passUntil(daysAfter(30));
-}
-
-function swipeToNext(): void {
-  const track = document.querySelector('[data-slot="phrase-swipe"]');
-  if (track === null) throw new Error("no phrase to swipe");
-  for (const [type, clientX] of [
-    ["pointerdown", 320],
-    ["pointermove", 290],
-    ["pointermove", 60],
-    ["pointerup", 60],
-  ] as const) {
-    const at = { bubbles: true, isPrimary: true, pointerId: 1, clientX, clientY: 300 };
-    track.dispatchEvent(new PointerEvent(type, at));
-  }
 }

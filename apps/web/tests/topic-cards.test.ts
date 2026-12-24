@@ -84,7 +84,7 @@ function open(id: string, access: EntitlementView | undefined) {
 }
 
 /** Whether a promise has settled after everything that can run now has run. */
-async function isDone(promise: Promise<unknown>): Promise<boolean> {
+async function isDone<Value>(promise: Promise<Value>): Promise<boolean> {
   const turn = new Promise((resolve) => {
     setTimeout(() => resolve("waiting"), 0);
   });

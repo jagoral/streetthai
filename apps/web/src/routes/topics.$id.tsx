@@ -9,6 +9,7 @@ import { useSavedRows } from "../features/saved/use-saved.tsx";
 import { usePlaces } from "../features/topics/places.ts";
 import { loadTopicCards, phraseIds } from "../features/topics/topic-cards.ts";
 import { TopicScreen } from "../features/topics/topic-screen.tsx";
+import { phrasesOf } from "../features/topics/topic-words.ts";
 import { TopicsDesktop } from "../features/topics/topics-desktop.tsx";
 import { ByWidth } from "../stage/by-width.tsx";
 
@@ -50,7 +51,7 @@ function TopicOnPhone() {
   const access = useAccess(store);
   const loads = topic.access === "pass" && phraseGate(topic, access) === "open";
   const loaded = usePhraseCards(content, loads ? phraseIds(topic) : [], clock);
-  useLayoutEffect(() => listScroll.follow(`topic/${topic.id}`), [listScroll, topic.id]);
+  useLayoutEffect(() => listScroll.follow(phrasesOf(topic.id)), [listScroll, topic.id]);
   return (
     <TopicScreen
       key={topic.id}
@@ -92,7 +93,7 @@ function TopicOnDesktop() {
       topics={content.topics}
       topic={topic}
       savedCount={useSavedRows(saved, content.phrases)?.length}
-      listAccess={useListAccess(store, lastAccess)}
+      listAccess={useListAccess(access, lastAccess)}
       access={access}
       best={cards.find(({ id }) => id === best) ?? loaded.cardOf(best)}
       cards={loaded}

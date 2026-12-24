@@ -9,7 +9,9 @@ import {
   expectNoHorizontalOverflow,
   expectReadable,
   expectTargets,
+  framesPassed,
   settle,
+  swipeToNext,
 } from "./screen-checks.ts";
 import { topicCatalog, topicLibrary, topicOf } from "./topic-library.ts";
 import { zoomText } from "./zoom-text.ts";
@@ -189,6 +191,30 @@ describe("a Topic on a phone", () => {
     await page.getByRole("link", { name: /^Start: / }).click();
     await back.click();
     await expect.element(page.getByRole("link", { name: /^Start: / })).toHaveFocus();
+  });
+
+  test("a swipe goes on in the Topic, and after its last phrase nothing opens", async () => {
+    const app = await open("/phrases/takeaway");
+    await expect.element(link("Next phrase: It was really delicious")).toBeInTheDocument();
+    swipeToNext();
+    await expect.element(heading("It was really delicious")).toBeVisible();
+    expect(page.getByRole("link", { name: /^Next phrase/ }).query()).toBeNull();
+    swipeToNext();
+    await framesPassed();
+    expect(app.address()).toBe("/phrases/delicious");
+  });
+
+  test("a reaction says when to say it, where others show what they may say", async () => {
+    await open("/phrases/delicious");
+    await expect.element(page.getByText("You like the food")).toBeVisible();
+    expect(page.getByRole("link", { name: /They may say/ }).query()).toBeNull();
+  });
+
+  test("the old link of a retired phrase leads to the phrase that replaced it, inside its list", async () => {
+    const retired = new Map([["to-go", "takeaway"]]);
+    const content = createContentCatalog("internal", libraryFrom(topicLibrary), [], retired);
+    const app = await open("/phrases/to-go?list=saved", { content });
+    await expect.poll(app.address).toBe("/phrases/takeaway?list=saved");
   });
 
   test("Play on the line of a pack that did not load says so, and plays once it loads", async () => {

@@ -1,5 +1,7 @@
 import type { BuildMode } from "./build-mode.ts";
+import { currentPhraseId } from "./current-phrase-id.ts";
 import { notYetLive } from "./data/not-yet-live.ts";
+import { retiredPhrases } from "./data/retired-phrases.ts";
 import { indexOf, type IndexedPack, type Stroke } from "./library-index.ts";
 import { isLiveReady } from "./live-ready.ts";
 import type { PackEntry, PackLibrary } from "./packs.ts";
@@ -89,6 +91,8 @@ export interface ContentCatalog {
   readonly dishCount: number;
   /** Loads one Topic, or `undefined` when this build has no such Topic. */
   loadTopic(id: string): Promise<LoadedTopic | undefined>;
+  /** The id a phrase has today, so that an old link leads to the phrase that replaced it. */
+  currentId(id: string): string;
   /** Loads one Phrase Card, or `undefined` when this build has no such phrase. */
   getPhrase(id: string): Promise<TopicPhrase | undefined>;
   /** The card when its pack is loaded already, so a screen the Learner comes back to is whole at once. */
@@ -107,6 +111,7 @@ export function createContentCatalog(
   mode: BuildMode,
   { index, entries }: PackLibrary,
   waiting: readonly string[] = notYetLive,
+  retired: ReadonlyMap<string, string> = retiredPhrases,
 ): ContentCatalog {
   const admitted = index.filter((pack) => admitsPack(pack, mode, waiting));
   const shows = ({ status }: Reviewed): boolean => mode === "internal" || status !== "placeholder";
@@ -176,6 +181,7 @@ export function createContentCatalog(
     phrases: [...phrases.values()],
     dishCount: admitted.flatMap(({ dishes }) => dishes.filter(shows)).length,
     loadTopic,
+    currentId: (id) => currentPhraseId(id, retired),
     async getPhrase(id) {
       const topicId = phrases.get(id)?.topicId;
       if (topicId !== undefined) await loadTopic(topicId);

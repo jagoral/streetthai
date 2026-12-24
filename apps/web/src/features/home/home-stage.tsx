@@ -1,10 +1,4 @@
-import {
-  politeWords,
-  voices,
-  type SpokenLine,
-  type Syllable,
-  type Voice,
-} from "@streetthai/content";
+import { politeWords, type SpokenLine, type Syllable, type Voice } from "@streetthai/content";
 import { Link, useHydrated } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -18,7 +12,12 @@ import { slowerRate } from "../../components/slower-toggle.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
-import { StageChoice, StagePlayer, StageSlower } from "../../stage/stage-controls.tsx";
+import {
+  StageChoice,
+  StagePlayer,
+  StageSlower,
+  politeOptions,
+} from "../../stage/stage-controls.tsx";
 import { keepFocus, useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
@@ -220,11 +219,6 @@ export function HomeStage({
 }
 
 const noLine: SpokenLine = { syllables: [] };
-
-const politeOptions = voices.map((value) => ({
-  value,
-  text: politeWords[value].syllable.soundSpelling,
-}));
 
 interface PoliteSoundProps {
   voice: Voice;

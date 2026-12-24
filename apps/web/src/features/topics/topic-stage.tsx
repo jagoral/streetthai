@@ -19,7 +19,7 @@ import { CultureNotes } from "./culture-notes.tsx";
 import type { StrokeLook } from "./line-strokes.tsx";
 import { startOfTopic } from "./next-phrase.ts";
 import type { Places } from "./places.ts";
-import { TopicSize } from "./topic-screen.tsx";
+import { TopicSize } from "./topic-size.tsx";
 import { seePass } from "./topic-words.ts";
 
 export interface TopicStageProps {
