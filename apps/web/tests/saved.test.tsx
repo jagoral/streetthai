@@ -29,8 +29,10 @@ test("Save keeps the phrase on the device, and the first one says where, once pe
   await expect.element(status).toHaveTextContent("Saved on this device");
   expect(await app.stored()).toEqual(["how-much"]);
   expect(boxOf(status.element()).right).toBeLessThanOrEqual(boxOf(save.element()).left);
+  const shownAt = app.clock.now().getTime();
   release();
   await expect.element(status).toHaveTextContent("");
+  expect(app.clock.now().getTime() - shownAt).toBe(4_000);
 
   app.clock.hold();
   await app.router.navigate({ to: "/phrases/$id", params: { id: "pay-cash" } });
@@ -280,6 +282,48 @@ test("a locked phrase opened from Phrases has no bookmark, and Close of a fresh 
   await expect.element(save).toBeVisible();
   await page.getByRole("button", { name: "Close" }).click();
   await expect.poll(app.address).toBe("/saved");
+});
+
+test("buying the Pass from a locked phrase of Saved opens that phrase, still inside Saved", async () => {
+  const app = await mountApp("/plans?phrase=less-spicy&list=saved", {
+    saved: ["how-much", "less-spicy"],
+    signedInAs: learner,
+    serve: (server) => server.free(),
+  });
+  await page.getByRole("checkbox").click();
+  await page.getByRole("button", { name: /^Get the Pass/ }).click();
+  await expect.poll(() => app.paddle.opened).toHaveLength(1);
+  app.server.passUntil(daysAfter(90));
+  app.paddle.emit("checkout.completed", "checkout.closed");
+  await page.getByRole("button", { name: "Done" }).click();
+  await expect.element(page.getByRole("link", { name: "Back to Saved" })).toBeVisible();
+  expect(app.address()).toBe("/phrases/less-spicy?list=saved");
+});
+
+test("a swipe in Saved opens the next open phrase, still inside Saved", async () => {
+  const app = await mountApp("/phrases/pay-cash?list=saved", {
+    saved: ["how-much", "less-spicy", "pay-cash"],
+  });
+  await expect.element(neighbour("Next phrase: How much is this?")).toBeInTheDocument();
+  const track = document.querySelector('[data-slot="phrase-swipe"]');
+  if (track === null) throw new Error("no phrase to swipe");
+  for (const [type, clientX] of [
+    ["pointerdown", 320],
+    ["pointermove", 290],
+    ["pointermove", 60],
+    ["pointerup", 60],
+  ] as const) {
+    const at = { bubbles: true, isPrimary: true, pointerId: 1, clientX, clientY: 300 };
+    track.dispatchEvent(new PointerEvent(type, at));
+  }
+  await expect.element(heading("How much is this?")).toBeVisible();
+  expect(app.address()).toBe("/phrases/how-much?list=saved");
+});
+
+test("the address of a locked phrase leads to the Pass page, still inside Saved", async () => {
+  const app = await mountApp("/phrases/less-spicy?list=saved", { saved: ["less-spicy"] });
+  await expect.element(save).toBeVisible();
+  expect(app.address()).toBe("/plans?phrase=less-spicy&list=saved");
 });
 
 test("the bookmark rests while a payment runs", async () => {

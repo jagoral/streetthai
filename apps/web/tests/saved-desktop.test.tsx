@@ -135,6 +135,45 @@ test("a removed phrase stays on the stage, and Up and Down stay those of its old
   await expect.element(row("How much is this?, open")).toBeVisible();
 });
 
+test("a phrase removed on the bare address keeps its old place when Saved opens beside it", async () => {
+  const app = await mountApp("/phrases", { saved: ["how-much", "pay-by-scan", "pay-cash"] });
+  await expect.element(save).toHaveAttribute("aria-pressed", "true");
+  await save.click();
+  await row("Saved, 2 phrases").click();
+  await expect.element(heading("Saved")).toBeVisible();
+  await save.click();
+  await expect.poll(app.stored).toEqual(["pay-cash", "pay-by-scan", "how-much"]);
+  await save.click();
+  await expect.poll(app.stored).toEqual(["pay-cash", "how-much"]);
+  await userEvent.keyboard("{ArrowDown}");
+  await expect.element(row("How much is this?, open")).toBeVisible();
+});
+
+test("the message stays when Saved opens beside the phrase from the bare address", async () => {
+  const app = await mountApp("/phrases");
+  app.clock.hold();
+  await save.click();
+  await expect.element(status).toHaveTextContent("Saved on this device");
+  await row("Saved, 1 phrase").click();
+  await expect.element(heading("Saved")).toBeVisible();
+  await expect.element(status).toHaveTextContent("Saved on this device");
+});
+
+test("the address of a locked phrase opens the offer beside Saved", async () => {
+  const app = await mountApp("/phrases/less-spicy?list=saved", { saved: ["less-spicy"] });
+  await expect.element(heading("Saved")).toBeVisible();
+  await expect.element(save).toBeVisible();
+  expect(app.address()).toBe("/plans?phrase=less-spicy&list=saved");
+});
+
+test("when the open row leaves Saved, its focus goes to the first row, so the keys still work", async () => {
+  await mountApp("/phrases/pay-cash", { saved: ["how-much", "pay-cash"] });
+  await row("Saved, 2 phrases").click();
+  await expect.element(row("I'll pay in cash, open")).toHaveFocus();
+  await save.click();
+  await expect.element(row("How much is this?")).toHaveFocus();
+});
+
 test("removing the last one says so, takes the notice away, and the arrow leads back to the phrase", async () => {
   await mountApp("/phrases/how-much?list=saved", { saved: ["how-much"] });
   await expect.element(page.getByText(notice)).toBeVisible();

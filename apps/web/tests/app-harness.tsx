@@ -80,6 +80,7 @@ export interface MountedApp {
   router: AnyRouter;
   audio: FakeAudioPlayer;
   paddle: FakePaddle;
+  server: FakeBillingServer;
   /** Lets the time stand still until the returned function is called, so that a line stays. */
   clock: FakeClock;
   /** The ids that the device has stored, newest first. */
@@ -147,6 +148,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     router,
     audio,
     paddle,
+    server,
     clock,
     stored: async () => {
       await db.memoryBank.preload();

@@ -82,14 +82,20 @@ function SavedPane({
         },
   );
 
+  const hasOpenRow = rows?.some(({ id }) => id === openId) === true;
+  useLayoutEffect(() => {
+    if (hasOpenRow || document.activeElement !== document.body) return;
+    const { current: list } = scroller;
+    if (list === null || !takesFocus(document.activeElement, list)) return;
+    list.querySelector<HTMLElement>('a[tabindex="0"]')?.focus({ preventScroll: true });
+  }, [hasOpenRow]);
+
   useLayoutEffect(() => {
     const { current: list } = scroller;
     if (list === null || !takesFocus(document.activeElement, list)) return;
     const row = list.querySelector<HTMLElement>('a[tabindex="0"]');
     (row ?? back.current)?.focus({ preventScroll: true });
   }, []);
-
-  const hasOpenRow = rows?.some(({ id }) => id === openId) === true;
 
   return (
     <ListPane

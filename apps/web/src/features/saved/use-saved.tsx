@@ -4,9 +4,8 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
-  useRef,
-  useState,
   useSyncExternalStore,
   type ReactNode,
 } from "react";
@@ -15,6 +14,7 @@ import type { PhraseListItem } from "../phrases/phrase-rows.ts";
 import type { FirstSave } from "./first-save.ts";
 import type { PhraseListName } from "./list-search.ts";
 import { savedRows, type SavedRow } from "./saved-rows.ts";
+import { newVisit } from "./saved-visit.ts";
 import { withPhrases, type SavedStore, type SavedView } from "./saved-store.ts";
 
 /** How long a line about a save stands, unless a tap or another phrase ends it. */
@@ -93,11 +93,15 @@ function useSaved({
   onFirstSave,
 }: Omit<SavedProviderProps, "children">): SavedHere {
   const { phrases, isLoaded } = useSavedView(store);
-  const [visit, setVisit] = useState<Visit>({ phraseId });
-  const tap = useRef(0);
-  if (visit.phraseId !== phraseId) setVisit({ phraseId });
-  const here: Visit = visit.phraseId === phraseId ? visit : { phraseId };
-  const { removed = noPhrases, moves = false, message } = here;
+  const { visit } = store;
+  const { read, subscribe } = visit;
+  const last = useSyncExternalStore(subscribe, read, read);
+  const { removed, tap, message } = last.phraseId === phraseId ? last : newVisit(phraseId);
+
+  useLayoutEffect(() => visit.enter(), [visit]);
+  useLayoutEffect(() => {
+    if (visit.read().phraseId !== phraseId) visit.set(newVisit(phraseId));
+  }, [visit, phraseId]);
 
   const rows = useMemo(() => savedRows(phrases, items), [phrases, items]);
   const walk = useMemo(
@@ -110,51 +114,40 @@ function useSaved({
     if (message === undefined) return;
     let isShown = true;
     void clock.sleep(SAVE_MESSAGE_MS).then(() => {
-      if (isShown) setVisit((now) => ({ ...now, message: undefined }));
+      if (isShown) visit.set({ ...visit.read(), message: undefined });
     });
     return () => {
       isShown = false;
     };
-  }, [clock, message]);
+  }, [clock, visit, message]);
 
-  useEffect(
-    () => () => {
-      tap.current += 1;
-    },
-    [phraseId],
-  );
+  function begin(id: string, before: readonly SavedPhrase[]): symbol {
+    const next = Symbol(id);
+    visit.set({ phraseId: id, removed: before, tap: next, message: undefined });
+    return next;
+  }
 
-  function say(words: string, id: string, at: number) {
-    if (tap.current !== at) return;
-    setVisit((now) => (now.phraseId === id ? { ...now, message: words } : now));
+  function say(words: string) {
+    visit.set({ ...visit.read(), message: words });
   }
 
   async function keep(id: string) {
-    tap.current += 1;
-    const at = tap.current;
-    setVisit({ phraseId: id, removed, moves: true });
+    const own = begin(id, removed);
     if (!firstSave.isTold()) onFirstSave?.();
     try {
-      if (removed.length > 0) {
-        await store.restore(removed);
-        return;
-      }
-      await store.save(id);
-      if (tap.current !== at || !firstSave.take()) return;
-      say("Saved on this device", id, at);
+      await (removed.length > 0 ? store.restore(removed) : store.save(id));
+      if (visit.read().tap === own && firstSave.take()) say("Saved on this device");
     } catch {
-      say("Couldn't save. Try again.", id, at);
+      if (visit.read().tap === own) say("Couldn't save. Try again.");
     }
   }
 
   async function drop({ id, stored }: SavedRow) {
-    tap.current += 1;
-    const at = tap.current;
-    setVisit({ phraseId: id, removed: stored, moves: true });
+    const own = begin(id, stored);
     try {
       await store.remove(stored);
     } catch {
-      say("Couldn't remove. Try again.", id, at);
+      if (visit.read().tap === own) say("Couldn't remove. Try again.");
     }
   }
 
@@ -165,7 +158,7 @@ function useSaved({
     isInWalk: walk.some(({ id }) => id === phraseId),
     save: {
       isSaved: row !== undefined,
-      moves,
+      moves: tap !== undefined,
       message,
       toggle() {
         if (row !== undefined) void drop(row);
@@ -173,15 +166,6 @@ function useSaved({
       },
     },
   };
-}
-
-/** What the app remembers while one phrase is open. */
-interface Visit {
-  readonly phraseId: string | undefined;
-  /** What was stored for the phrase before the Learner removed it here. */
-  readonly removed?: readonly SavedPhrase[];
-  readonly moves?: boolean;
-  readonly message?: string | undefined;
 }
 
 function useSavedView(store: SavedStore): SavedView {

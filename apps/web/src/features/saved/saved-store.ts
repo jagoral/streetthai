@@ -1,6 +1,7 @@
 import type { SavedPhrase } from "@streetthai/db";
 import type { Clock } from "../../billing/clock.ts";
 import type { DbConnection } from "../../db/use-street-thai-db.ts";
+import { createSavedVisit, type SavedVisit } from "./saved-visit.ts";
 
 export interface SavedStoreOptions {
   readonly connection: DbConnection;
@@ -29,6 +30,8 @@ export interface SavedStore {
   /** Puts phrases that were just removed back in their old places. */
   restore(phrases: readonly SavedPhrase[]): Promise<void>;
   remove(phrases: readonly SavedPhrase[]): Promise<void>;
+  /** What the open phrase remembers about Save until another one opens. */
+  readonly visit: SavedVisit;
 }
 
 /** Creates the store. It does nothing until the first call, so the server can create it too. */
@@ -84,6 +87,7 @@ export function createSavedStore({ connection, clock }: SavedStoreOptions): Save
   }
 
   return {
+    visit: createSavedVisit(),
     read: () => view,
     subscribe(listener) {
       listeners.add(listener);
