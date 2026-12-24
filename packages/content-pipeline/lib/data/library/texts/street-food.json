@@ -1,0 +1,350 @@
+{
+  "build-want": {
+    "meaning": "want to",
+    "line": "อยาก=yàak:l=want_to"
+  },
+  "build-want-to-try": {
+    "meaning": "want to try",
+    "line": "อยาก=yàak:l=want_to ลอง=lɔɔng:m=try"
+  },
+  "can-eat-spicy": {
+    "meaning": "I can eat spicy food.",
+    "tip": "If they offer Thai spicy and you want less, say pèt nɔ́ɔi nɔ̀i. If you can't eat spicy food, say gin pèt mâi dâai.",
+    "line": "กิน=gin:m=eat เผ็ด=pèt:l=spicy ได้=dâai:f=can *",
+    "replies": [
+      {
+        "meaning": "Are you sure?",
+        "question": true,
+        "line": "แน่ใจ=nɛ̂ɛ:f-jai:m ไหม=mái:h *"
+      },
+      {
+        "meaning": "Thai spicy?",
+        "question": true,
+        "line": "เผ็ด=pèt:l แบบ=bɛ̀ɛp:l คน=kon:m ไทย=tai:m เลย=ləəi:m ไหม=mái:h *"
+      }
+    ]
+  },
+  "can-i-order": {
+    "meaning": "Excuse me, may I order, please?",
+    "tip": "Here pîi, older brother or sister, suits almost any vendor. Use bpâa (aunt) or lung (uncle) only for someone clearly older than your parents.",
+    "line": "พี่=pîi:f=older_sibling _ ขอ=kɔ̌ɔ:r=may_I สั่ง=sàng:l=order อาหาร=aa:m-hǎan:r=food หน่อย=nɔ̀i:l=softens *",
+    "replies": [
+      {
+        "meaning": "Coming!",
+        "question": false,
+        "line": "มา=maa:m แล้ว=lɛ́ɛo:h *"
+      },
+      {
+        "meaning": "What would you like?",
+        "question": true,
+        "line": "รับ=ráp:h อะไร=à:l-rai:m ดี=dii:m *"
+      }
+    ]
+  },
+  "didnt-order-this": {
+    "meaning": "Excuse me, I didn't order this.",
+    "tip": "Point at the dish and do not start eating it. Before an action, mâi dâai means did not; after it, it means cannot.",
+    "line": "ขอโทษ=kɔ̌ɔ:r-tôot:f=excuse_me นะ=ná:h=softens _ อัน=an:m=thing นี้=níi:h=this ไม่=mâi:f=not ได้=dâai:f=did สั่ง=sàng:l=order *",
+    "replies": [
+      {
+        "meaning": "Oh, sorry! What did you order?",
+        "question": true,
+        "line": "อ้าว=âao:f _ ขอโทษ=kɔ̌ɔ:r-tôot:f ที=tii:m _ สั่ง=sàng:l อะไร=à:l-rai:m ไป=bpai:m *"
+      },
+      {
+        "meaning": "It's for the next table.",
+        "question": false,
+        "line": "ของ=kɔ̌ɔng:r โต๊ะ=dtó:h ข้าง=kâang:f ๆ=kâang:f _ *"
+      }
+    ]
+  },
+  "eat-here": {
+    "meaning": "We'll eat here.",
+    "tip": "If you want to take the food away instead, say ao glàp bâan.",
+    "line": "กิน=gin:m=eat ที่นี่=tîi:f-nîi:f=here *",
+    "replies": [
+      {
+        "meaning": "What would you like?",
+        "question": true,
+        "line": "เอา=ao:m อะไร=à:l-rai:m ดี=dii:m *"
+      },
+      {
+        "meaning": "Have a seat.",
+        "question": false,
+        "line": "นั่ง=nâng:f ได้=dâai:f เลย=ləəi:m *"
+      }
+    ]
+  },
+  "food-not-here": {
+    "meaning": "My food hasn't come yet.",
+    "tip": "Say it with a smile, so it sounds like a gentle check and not a complaint.",
+    "line": "อาหาร=aa:m-hǎan:r=food ยัง=yang:m=still ไม่=mâi:f=not มา=maa:m=come *",
+    "replies": [
+      {
+        "meaning": "We're very sorry, just a moment.",
+        "question": false,
+        "line": "ต้อง=dtɔ̂ng:f ขอโทษ=kɔ̌ɔ:r-tôot:f ด้วย=dûai:f _ รอ=rɔɔ:m สักครู่=sàk:l-krûu:f นะ=ná:h *"
+      },
+      {
+        "meaning": "What did you order?",
+        "question": true,
+        "line": "สั่ง=sàng:l อะไร=à:l-rai:m ไป=bpai:m *"
+      }
+    ]
+  },
+  "fried-egg": {
+    "meaning": "Add a fried egg, please.",
+    "tip": "If they ask how you want it, say sùk for well done or mâi sùk for runny.",
+    "line": "เพิ่ม=pə̂əm:f=add ไข่ดาว=kài:l-daao:m=fried_egg *",
+    "replies": [
+      {
+        "meaning": "We don't have any.",
+        "question": false,
+        "line": "ไม่=mâi:f มี=mii:m *"
+      },
+      {
+        "meaning": "Do you want it well done or runny?",
+        "question": true,
+        "line": "เอา=ao:m สุก=sùk:l หรือ=rʉ̌ʉ:r ไม่=mâi:f สุก=sùk:l *"
+      }
+    ]
+  },
+  "have-this-one": {
+    "meaning": "I'll have this one.",
+    "tip": "If you want two plates of it, add sɔ̌ɔng jaan after níi.",
+    "line": "เอา=ao:m=take อัน=an:m=thing นี้=níi:h=this *",
+    "replies": [
+      {
+        "meaning": "Just one plate?",
+        "question": true,
+        "line": "จาน=jaan:m เดียว=diao:m ใช่=châi:f ไหม=mái:h *"
+      },
+      {
+        "meaning": "Spicy or not?",
+        "question": true,
+        "line": "เอา=ao:m เผ็ด=pèt:l ไหม=mái:h *"
+      }
+    ]
+  },
+  "iced-coffee": {
+    "meaning": "One iced coffee, please.",
+    "tip": "At a stall it usually comes sweet and milky. For black, say gaa-fɛɛ dam yen, and add mâi sài nám-dtaan for no sugar.",
+    "line": "กาแฟ=gaa:m-fɛɛ:m=coffee เย็น=yen:m=iced แก้ว=gɛ̂ɛo:f=glass นึง=nʉng:m=one *",
+    "replies": [
+      {
+        "meaning": "How sweet?",
+        "question": true,
+        "line": "หวาน=wǎan:r แค่ไหน=kɛ̂ɛ:f-nǎi:r *"
+      },
+      {
+        "meaning": "With milk?",
+        "question": true,
+        "line": "ใส่=sài:l นม=nom:m ไหม=mái:h *"
+      }
+    ]
+  },
+  "less-ice": {
+    "meaning": "Less ice, please.",
+    "tip": "Say it as you order, before they fill the glass with ice.",
+    "line": "น้ำแข็ง=nám:h-kɛ̌ng:r=ice น้อย=nɔ́ɔi:h=little *",
+    "replies": [
+      {
+        "meaning": "Is this much okay?",
+        "question": true,
+        "line": "แค่=kɛ̂ɛ:f นี้=níi:h พอ=pɔɔ:m ไหม=mái:h *"
+      },
+      {
+        "meaning": "This glass has less ice.",
+        "question": false,
+        "line": "แก้ว=gɛ̂ɛo:f นี้=níi:h น้ำแข็ง=nám:h-kɛ̌ng:r น้อย=nɔ́ɔi:h *"
+      }
+    ]
+  },
+  "less-spicy": {
+    "meaning": "A bit less spicy, please.",
+    "tip": "The dish will still have some chili. For none at all, say mâi sài prík (no chili).",
+    "line": "เผ็ด=pèt:l=spicy น้อย=nɔ́ɔi:h=little หน่อย=nɔ̀i:l=softens *",
+    "replies": [
+      {
+        "meaning": "Sure, I can do that.",
+        "question": false,
+        "line": "ได้=dâai:f *"
+      },
+      {
+        "meaning": "Do you want it not spicy at all?",
+        "question": true,
+        "line": "เอา=ao:m ไม่=mâi:f เผ็ด=pèt:l เลย=ləəi:m ไหม=mái:h *"
+      }
+    ]
+  },
+  "no-coriander": {
+    "meaning": "No coriander, please.",
+    "tip": "Say it when you order, because coriander usually goes on top at the very end.",
+    "line": "ไม่=mâi:f=not ใส่=sài:l=put_in ผักชี=pàk:l-chii:m=coriander *",
+    "replies": [
+      {
+        "meaning": "Is spring onion okay?",
+        "question": true,
+        "line": "ใส่=sài:l ต้นหอม=dtôn:f-hɔ̌ɔm:r ได้=dâai:f ไหม=mái:h *"
+      },
+      {
+        "meaning": "I've already put it in.",
+        "question": false,
+        "line": "ใส่=sài:l ไป=bpai:m แล้ว=lɛ́ɛo:h *"
+      }
+    ]
+  },
+  "no-sugar": {
+    "meaning": "No sugar, please.",
+    "tip": "Say it before they start making the drink, because many are sweet by default.",
+    "line": "ไม่=mâi:f=not ใส่=sài:l=put_in น้ำตาล=nám:h-dtaan:m=sugar *",
+    "replies": [
+      {
+        "meaning": "Do you want milk in it?",
+        "question": true,
+        "line": "ใส่=sài:l นม=nom:m ไหม=mái:h *"
+      },
+      {
+        "meaning": "This one is already sweet.",
+        "question": false,
+        "line": "อัน=an:m นี้=níi:h หวาน=wǎan:r อยู่=yùu:l แล้ว=lɛ́ɛo:h *"
+      }
+    ]
+  },
+  "order-holy-basil": {
+    "meaning": "Holy basil stir-fry with minced pork, no chili, and a fried egg, please.",
+    "tip": "Say the dish first, then pause briefly before each change so the cook catches both.",
+    "line": "ผัด=pàt:l=stir_fry กะเพรา=gà:l-prao:m=holy_basil หมูสับ=mǔu:r-sàp:l=minced_pork _ ไม่=mâi:f=not ใส่=sài:l=put_in พริก=prík:h=chili _ เพิ่ม=pə̂əm:f=add ไข่ดาว=kài:l-daao:m=fried_egg *",
+    "replies": [
+      {
+        "meaning": "No chili at all, right?",
+        "question": true,
+        "line": "ไม่=mâi:f ใส่=sài:l พริก=prík:h เลย=ləəi:m ใช่=châi:f ไหม=mái:h *"
+      },
+      {
+        "meaning": "Sure, just a moment.",
+        "question": false,
+        "line": "ได้=dâai:f เลย=ləəi:m _ รอ=rɔɔ:m แป๊บ=bpɛ́p:h นะ=ná:h *"
+      }
+    ]
+  },
+  "same-again": {
+    "meaning": "Same again, please.",
+    "tip": "If they may not remember your order, point at your glass or plate while you say it.",
+    "line": "เหมือน=mʉ̌an:r=same เดิม=dəəm:m=as_before *",
+    "replies": [
+      {
+        "meaning": "Less sweet, right?",
+        "question": true,
+        "line": "หวาน=wǎan:r น้อย=nɔ́ɔi:h ใช่=châi:f ไหม=mái:h *"
+      },
+      {
+        "meaning": "Sure, one moment.",
+        "question": false,
+        "line": "ได้=dâai:f เลย=ləəi:m _ รอ=rɔɔ:m แป๊บ=bpɛ́p:h นะ=ná:h *"
+      }
+    ]
+  },
+  "so-full": {
+    "meaning": "I'm so full!",
+    "tip": "It also works as a friendly no when someone offers you more food.",
+    "line": "อิ่ม=ìm:l=full มาก=mâak:f=very เลย=ləəi:m=really *",
+    "replies": [
+      {
+        "meaning": "Really? Just a bit more!",
+        "question": true,
+        "line": "จริง=jing:m เหรอ=rə̌ə:r _ กิน=gin:m อีก=ìik:l นิด=nít:h นึง=nʉng:m สิ=sì:l"
+      },
+      {
+        "meaning": "Was it good?",
+        "question": true,
+        "line": "อร่อย=à:l-rɔ̀i:l ไหม=mái:h"
+      }
+    ]
+  },
+  "table-for-two": {
+    "meaning": "There are two of us.",
+    "tip": "Say it as you walk up to the stall, and swap in the number of people in your own group.",
+    "line": "สอง=sɔ̌ɔng:r=two คน=kon:m=people *",
+    "replies": [
+      {
+        "meaning": "Sit anywhere you like.",
+        "question": false,
+        "line": "นั่ง=nâng:f ตรงไหน=dtrong:m-nǎi:r ก็=gɔ̂ɔ:f ได้=dâai:f เลย=ləəi:m *"
+      },
+      {
+        "meaning": "Can you wait a little?",
+        "question": true,
+        "line": "รอ=rɔɔ:m หน่อย=nɔ̀i:l ได้=dâai:f ไหม=mái:h *"
+      }
+    ]
+  },
+  "thats-all": {
+    "meaning": "That's all, thanks.",
+    "tip": "It also works as the answer when they ask if you want anything else.",
+    "line": "แค่=kɛ̂ɛ:f=only นี้=níi:h=this *",
+    "replies": [
+      {
+        "meaning": "Just a moment.",
+        "question": false,
+        "line": "รอ=rɔɔ:m แป๊บ=bpɛ́p:h นะ=ná:h *"
+      },
+      {
+        "meaning": "Anything to drink?",
+        "question": true,
+        "line": "เอา=ao:m น้ำ=náam:h ด้วย=dûai:f ไหม=mái:h *"
+      }
+    ]
+  },
+  "too-spicy": {
+    "meaning": "This is too spicy for me!",
+    "tip": "Say it with a laugh, so the cook hears a joke and not a complaint.",
+    "line": "เผ็ด=pèt:l=spicy มาก=mâak:f=very _ กิน=gin:m=eat ไม่=mâi:f=not ไหว=wǎi:r=can_manage *",
+    "replies": [
+      {
+        "meaning": "Would you like some water?",
+        "question": true,
+        "line": "เอา=ao:m น้ำ=náam:h ไหม=mái:h *"
+      },
+      {
+        "meaning": "I only put in one chili!",
+        "question": false,
+        "line": "ใส่=sài:l พริก=prík:h เม็ด=mét:h เดียว=diao:m เอง=eeng:m *"
+      }
+    ]
+  },
+  "want-to-try-this": {
+    "meaning": "I want to try this.",
+    "tip": "Point at the dish while you say it, because the line does not name it.",
+    "line": "อยาก=yàak:l=want_to ลอง=lɔɔng:m=try อัน=an:m=thing นี้=níi:h=this *",
+    "replies": [
+      {
+        "meaning": "It's a bit spicy, OK?",
+        "question": true,
+        "line": "เผ็ด=pèt:l หน่อย=nɔ̀i:l _ กิน=gin:m ได้=dâai:f ไหม=mái:h *"
+      },
+      {
+        "meaning": "Good choice!",
+        "question": false,
+        "line": "เลือก=lʉ̂ak:f ถูก=tùuk:l แล้ว=lɛ́ɛo:h *"
+      }
+    ]
+  },
+  "whats-good": {
+    "meaning": "What's good here?",
+    "tip": "To order what they name, say ao and then the name of the dish.",
+    "line": "ร้าน=ráan:h=shop นี้=níi:h=this อะไร=à:l-rai:m=what อร่อย=à:l-rɔ̀i:l=delicious *",
+    "replies": [
+      {
+        "meaning": "The holy basil is very good.",
+        "question": false,
+        "line": "ผัด=pàt:l กะเพรา=gà:l-prao:m อร่อย=à:l-rɔ̀i:l มาก=mâak:f *"
+      },
+      {
+        "meaning": "Everything's good!",
+        "question": false,
+        "line": "อร่อย=à:l-rɔ̀i:l ทุกอย่าง=túk:h-yàang:l *"
+      }
+    ]
+  }
+}

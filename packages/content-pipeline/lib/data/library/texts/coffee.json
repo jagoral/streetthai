@@ -1,0 +1,42 @@
+{
+  "word-black-coffee": {
+    "meaning": "black coffee",
+    "line": "กาแฟ=gaa:m-fɛɛ:m=coffee ดำ=dam:m=black"
+  },
+  "word-blended": {
+    "meaning": "blended",
+    "line": "ปั่น=bpàn:l=blended"
+  },
+  "word-condensed-milk": {
+    "meaning": "condensed milk",
+    "line": "นม=nom:m=milk ข้น=kôn:f=thick"
+  },
+  "word-fresh-milk": {
+    "meaning": "fresh milk",
+    "line": "นม=nom:m=milk สด=sòt:l=fresh"
+  },
+  "word-green-tea": {
+    "meaning": "green tea",
+    "line": "ชา=chaa:m=tea เขียว=kǐao:r=green"
+  },
+  "word-hot": {
+    "meaning": "hot",
+    "line": "ร้อน=rɔ́ɔn:h=hot"
+  },
+  "word-iced": {
+    "meaning": "iced",
+    "line": "เย็น=yen:m=iced"
+  },
+  "word-latte": {
+    "meaning": "latte",
+    "line": "ลาเต้=laa:m-dtêe:f=latte"
+  },
+  "word-sugar": {
+    "meaning": "sugar",
+    "line": "น้ำตาล=nám:h-dtaan:m=sugar"
+  },
+  "word-thai-tea": {
+    "meaning": "Thai tea",
+    "line": "ชา=chaa:m=tea ไทย=tai:m=Thai"
+  }
+}

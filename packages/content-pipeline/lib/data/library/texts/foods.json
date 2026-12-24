@@ -1,0 +1,42 @@
+{
+  "word-beef": {
+    "meaning": "beef",
+    "line": "เนื้อ=nʉ́a:h=beef"
+  },
+  "word-chicken": {
+    "meaning": "chicken",
+    "line": "ไก่=gài:l=chicken"
+  },
+  "word-egg": {
+    "meaning": "egg",
+    "line": "ไข่=kài:l=egg"
+  },
+  "word-fish": {
+    "meaning": "fish",
+    "line": "ปลา=bplaa:m=fish"
+  },
+  "word-noodles": {
+    "meaning": "noodles",
+    "line": "ก๋วยเตี๋ยว=gǔai:r-dtǐao:r=noodles"
+  },
+  "word-pork": {
+    "meaning": "pork",
+    "line": "หมู=mǔu:r=pork"
+  },
+  "word-rice": {
+    "meaning": "rice",
+    "line": "ข้าว=kâao:f=rice"
+  },
+  "word-shrimp": {
+    "meaning": "shrimp",
+    "line": "กุ้ง=gûng:f=shrimp"
+  },
+  "word-sticky-rice": {
+    "meaning": "sticky rice",
+    "line": "ข้าว=kâao:f=rice เหนียว=nǐao:r=sticky"
+  },
+  "word-vegetables": {
+    "meaning": "vegetables",
+    "line": "ผัก=pàk:l=vegetables"
+  }
+}

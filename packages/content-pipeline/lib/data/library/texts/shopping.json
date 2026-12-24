@@ -1,0 +1,265 @@
+{
+  "bit-expensive": {
+    "meaning": "It's a bit expensive.",
+    "tip": "Use it at markets, but not at food stalls or in shops with price tags. Here bpai means too much, not go.",
+    "line": "แพง=pɛɛng:m=expensive ไป=bpai:m=too_much หน่อย=nɔ̀i:l=a_little *",
+    "replies": [
+      {
+        "meaning": "How much would you pay?",
+        "question": true,
+        "line": "อยาก=yàak:l ได้=dâai:f เท่าไหร่=tâo:f-rài:l *"
+      },
+      {
+        "meaning": "It's good quality.",
+        "question": false,
+        "line": "ของ=kɔ̌ɔng:r ดี=dii:m นะ=ná:h *"
+      }
+    ]
+  },
+  "build-have": {
+    "meaning": "have",
+    "line": "มี=mii:m=have"
+  },
+  "build-have-sunscreen": {
+    "meaning": "have sunscreen",
+    "line": "มี=mii:m=have ครีมกันแดด=kriim:m-gan:m-dɛ̀ɛt:l=sunscreen"
+  },
+  "change-for-thousand": {
+    "meaning": "Do you have change for a thousand baht?",
+    "tip": "Hold up the note and ask before you order, because small stalls often cannot change it.",
+    "line": "แบงก์=bɛ́ng:h=banknote พัน=pan:m=thousand มี=mii:m=have ทอน=tɔɔn:m=change ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "Yes, I have change.",
+        "question": false,
+        "line": "มี=mii:m อยู่=yùu:l *"
+      },
+      {
+        "meaning": "Do you have smaller notes?",
+        "question": true,
+        "line": "มี=mii:m แบงก์=bɛ́ng:h ย่อย=yɔ̂i:f ไหม=mái:h *"
+      }
+    ]
+  },
+  "have-sunscreen": {
+    "meaning": "Do you have sunscreen?",
+    "tip": "Swap kriim-gan-dɛ̀ɛt for anything you need, such as sim (a SIM card).",
+    "line": "มี=mii:m=have ครีมกันแดด=kriim:m-gan:m-dɛ̀ɛt:l=sunscreen ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "Yes, over there.",
+        "question": false,
+        "line": "มี=mii:m _ อยู่=yùu:l ตรงนั้น=dtrong:m-nán:h *"
+      },
+      {
+        "meaning": "Sorry, we're out.",
+        "question": false,
+        "line": "ขอโทษ=kɔ̌ɔ:r-tôot:f ด้วย=dûai:f _ หมด=mòt:l แล้ว=lɛ́ɛo:h *"
+      }
+    ]
+  },
+  "heat-it-up": {
+    "meaning": "Yes, heat it up, please.",
+    "tip": "At the till, listen for ùn mái or wéep mái. Both ask: shall I heat it up?",
+    "line": "อุ่น=ùn:l=heat_up ด้วย=dûai:f=please *",
+    "replies": [
+      {
+        "meaning": "Just a moment.",
+        "question": false,
+        "line": "รอ=rɔɔ:m สักครู่=sàk:l-krûu:f นะ=ná:h *"
+      },
+      {
+        "meaning": "Do you want a spoon?",
+        "question": true,
+        "line": "รับ=ráp:h ช้อน=chɔ́ɔn:h ไหม=mái:h *"
+      }
+    ]
+  },
+  "just-looking": {
+    "meaning": "I'm just looking.",
+    "tip": "Say it with a smile when a seller comes over; it means you are looking first, so you can still buy later.",
+    "line": "ดู=duu:m=look ก่อน=gɔ̀ɔn:l=first นะ=ná:h=softens *",
+    "replies": [
+      {
+        "meaning": "Take your time.",
+        "question": false,
+        "line": "ตามสบาย=dtaam:m-sà:l-baai:m เลย=ləəi:m *"
+      },
+      {
+        "meaning": "Are you looking for something?",
+        "question": true,
+        "line": "หา=hǎa:r อะไร=à:l-rai:m อยู่=yùu:l หรือ=rʉ̌ʉ:r เปล่า=bplàao:l *"
+      }
+    ]
+  },
+  "lower-the-price": {
+    "meaning": "Can you lower the price a bit?",
+    "tip": "Use it only at markets, and ask once or twice with a smile before you decide.",
+    "line": "ลด=lót:h=lower_price หน่อย=nɔ̀i:l=a_little ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "I can take off twenty baht.",
+        "question": false,
+        "line": "ลด=lót:h ให้=hâi:f ยี่สิบ=yîi:f-sìp:l บาท=bàat:l *"
+      },
+      {
+        "meaning": "That's the best price.",
+        "question": false,
+        "line": "นี่=nîi:f ถูก=tùuk:l สุด=sùt:l แล้ว=lɛ́ɛo:h *"
+      }
+    ]
+  },
+  "no-bag": {
+    "meaning": "I don't need a bag.",
+    "tip": "Say this as your items are scanned, or shorten it to mâi ráp once the cashier asks.",
+    "line": "ไม่=mâi:f=not รับ=ráp:h=take ถุง=tǔng:r=bag *",
+    "replies": [
+      {
+        "meaning": "Sure, okay.",
+        "question": false,
+        "line": "ได้=dâai:f *"
+      },
+      {
+        "meaning": "Would you like a receipt?",
+        "question": true,
+        "line": "รับ=ráp:h ใบเสร็จ=bai:m-sèt:l ไหม=mái:h *"
+      }
+    ]
+  },
+  "no-thank-you": {
+    "meaning": "No, thank you.",
+    "tip": "Use it with street sellers, for more food, or when you leave a shop. Saying only mâi ao, don't want, sounds rude.",
+    "line": "ไม่เป็นไร=mâi:f-bpen:m-rai:m=never_mind _ ขอบคุณ=kɔ̀ɔp:l-kun:m=thank_you *",
+    "replies": [
+      {
+        "meaning": "OK!",
+        "question": false,
+        "line": "โอเค=oo:m-kee:m *"
+      },
+      {
+        "meaning": "Just have a look!",
+        "question": false,
+        "line": "ดู=duu:m ก่อน=gɔ̀ɔn:l ได้=dâai:f นะ=ná:h *"
+      }
+    ]
+  },
+  "paid-already": {
+    "meaning": "I've paid already.",
+    "tip": "Say it calmly, and have the payment slip ready on your phone if you paid by QR.",
+    "line": "จ่าย=jàai:l=pay แล้ว=lɛ́ɛo:h=already *",
+    "replies": [
+      {
+        "meaning": "Can I see the payment slip?",
+        "question": true,
+        "line": "ขอ=kɔ̌ɔ:r ดู=duu:m สลิป=sà:l-líp:h ได้=dâai:f ไหม=mái:h *"
+      },
+      {
+        "meaning": "Right, thank you.",
+        "question": false,
+        "line": "อ๋อ=ɔ̌ɔ:r _ ขอบคุณ=kɔ̀ɔp:l-kun:m *"
+      }
+    ]
+  },
+  "pay-by-card": {
+    "meaning": "Do you take cards?",
+    "tip": "Use bàt on its own for either a credit or debit card, and expect staff to reply with ráp for yes or mâi ráp for no.",
+    "line": "รับ=ráp:h=take บัตร=bàt:l=card ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "Yes, we take them.",
+        "question": false,
+        "line": "รับ=ráp:h *"
+      },
+      {
+        "meaning": "No, we don't take cards.",
+        "question": false,
+        "line": "ไม่=mâi:f รับ=ráp:h บัตร=bàt:l *"
+      }
+    ]
+  },
+  "pay-together": {
+    "meaning": "Let's just pay it all together.",
+    "tip": "Say this when one person pays the whole bill and you sort out the shares later.",
+    "line": "จ่าย=jàai:l=pay รวม=ruam:m=combined กัน=gan:m=together เลย=ləəi:m=just *",
+    "replies": [
+      {
+        "meaning": "QR scan or cash?",
+        "question": true,
+        "line": "สแกน=sà:l-gɛɛn:m หรือ=rʉ̌ʉ:r เงินสด=ngən:m-sòt:l *"
+      },
+      {
+        "meaning": "Sure, just a moment.",
+        "question": false,
+        "line": "ได้=dâai:f เลย=ləəi:m _ รอ=rɔɔ:m แป๊บ=bpɛ́p:h นะ=ná:h *"
+      }
+    ]
+  },
+  "see-that-one": {
+    "meaning": "Can I see that one?",
+    "tip": "Point as you ask. When the thing is right beside you, say níi, this, instead of nán.",
+    "line": "ขอ=kɔ̌ɔ:r=may_I ดู=duu:m=look_at อัน=an:m=thing นั้น=nán:h=that ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "This one?",
+        "question": true,
+        "line": "อัน=an:m นี้=níi:h เหรอ=rə̌ə:r *"
+      },
+      {
+        "meaning": "Here you are.",
+        "question": false,
+        "line": "นี่=nîi:f *"
+      }
+    ]
+  },
+  "split-bill": {
+    "meaning": "Can we pay separately?",
+    "tip": "Ask when you call for the bill, before the staff add everything up.",
+    "line": "แยก=yɛ̂ɛk:f=separately จ่าย=jàai:l=pay ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "Yes, you can.",
+        "question": false,
+        "line": "ได้=dâai:f *"
+      },
+      {
+        "meaning": "How many bills should I split it into?",
+        "question": true,
+        "line": "แยก=yɛ̂ɛk:f กี่=gìi:l บิล=bin:m *"
+      }
+    ]
+  },
+  "take-two": {
+    "meaning": "I'll take two.",
+    "tip": "For three, say sǎam instead of sɔ̌ɔng. For clothes, say dtua, piece, instead of an.",
+    "line": "เอา=ao:m=take สอง=sɔ̌ɔng:r=two อัน=an:m=things *",
+    "replies": [
+      {
+        "meaning": "Same colour?",
+        "question": true,
+        "line": "สี=sǐi:r เดียวกัน=diao:m-gan:m ไหม=mái:h *"
+      },
+      {
+        "meaning": "Would you like a bag?",
+        "question": true,
+        "line": "เอา=ao:m ถุง=tǔng:r ไหม=mái:h *"
+      }
+    ]
+  },
+  "where-atm": {
+    "meaning": "Where is the ATM?",
+    "tip": "Follow where they point, and listen for dtrong-nán (over there).",
+    "line": "ตู้=dtûu:f=machine เอทีเอ็ม=ee:m-tii:m-em:m=ATM อยู่=yùu:l=is_at ไหน=nǎi:r=where *",
+    "replies": [
+      {
+        "meaning": "It's right over there.",
+        "question": false,
+        "line": "อยู่=yùu:l ตรงนั้น=dtrong:m-nán:h *"
+      },
+      {
+        "meaning": "There isn't one around here.",
+        "question": false,
+        "line": "แถวนี้=tɛ̌ɛo:r-níi:h ไม่=mâi:f มี=mii:m *"
+      }
+    ]
+  }
+}

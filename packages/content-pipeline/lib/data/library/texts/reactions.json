@@ -1,0 +1,114 @@
+{
+  "congratulations": {
+    "meaning": "Congratulations!",
+    "tip": "It fits any good news, such as a new baby, a new job or a wedding.",
+    "line": "ยินดี=yin:m-dii:m=happy ด้วย=dûai:f=with_you นะ=ná:h=softens *",
+    "replies": []
+  },
+  "dont-know": {
+    "meaning": "I don't know.",
+    "tip": "Here mʉ̌an-gan does not mean \"too\" or \"either\"; it only makes the line sound softer.",
+    "line": "ไม่=mâi:f=not รู้=rúu:h=know เหมือนกัน=mʉ̌an:r-gan:m=softens *",
+    "replies": [
+      {
+        "meaning": "That's OK.",
+        "question": false,
+        "line": "ไม่เป็นไร=mâi:f-bpen:m-rai:m *"
+      },
+      {
+        "meaning": "Let's ask someone else.",
+        "question": false,
+        "line": "ไป=bpai:m ถาม=tǎam:r คน=kon:m อื่น=ʉ̀ʉn:l กัน=gan:m *"
+      }
+    ]
+  },
+  "me-too": {
+    "meaning": "Me too!",
+    "tip": "Put the feeling first to say all of it, as in hǐu mʉ̌an-gan for \"I'm hungry too\".",
+    "line": "เหมือนกัน=mʉ̌an:r-gan:m=also *",
+    "replies": []
+  },
+  "no-worries": {
+    "meaning": "No worries!",
+    "tip": "It also turns down an offer kindly, such as more food.",
+    "line": "ไม่เป็นไร=mâi:f-bpen:m-rai:m=never_mind *",
+    "replies": []
+  },
+  "oh-no": {
+    "meaning": "Oh no!",
+    "tip": "Use it for small bad luck, not for truly sad news such as a death.",
+    "line": "อ้าว=âao:f=oh _ แย่=yɛ̂ɛ:f=bad เลย=ləəi:m=really *",
+    "replies": []
+  },
+  "ok-can-do": {
+    "meaning": "OK, no problem.",
+    "tip": "Use it to say yes to a plan or a favour, not to say that you are fine.",
+    "line": "ได้=dâai:f=can เลย=ləəi:m=go_ahead *",
+    "replies": []
+  },
+  "really": {
+    "meaning": "Really?",
+    "tip": "Say it with a surprised smile. Without one, it can sound as if you do not believe them.",
+    "line": "จริง=jing:m=true เหรอ=rə̌ə:r=is_it *",
+    "replies": []
+  },
+  "so-beautiful": {
+    "meaning": "So beautiful!",
+    "tip": "Say it about views, places and clothes, because about an adult you barely know it can sound like flirting.",
+    "line": "สวย=sǔai:r=beautiful จัง=jang:m=so *",
+    "replies": []
+  },
+  "so-cute": {
+    "meaning": "So cute!",
+    "tip": "Say it about pets, babies and small things, because to an adult you barely know it can sound like flirting.",
+    "line": "น่ารัก=nâa:f-rák:h=cute จัง=jang:m=so *",
+    "replies": []
+  },
+  "so-funny": {
+    "meaning": "So funny!",
+    "tip": "Say it about a joke or a funny photo, not about the looks of someone you barely know.",
+    "line": "ตลก=dtà:l-lòk:l=funny มาก=mâak:f=very *",
+    "replies": []
+  },
+  "so-good-at-this": {
+    "meaning": "You're so good at this!",
+    "tip": "It praises any skill, from cooking to football. Say it to friends, not to a teacher or an elder, who may feel judged.",
+    "line": "เก่ง=gèng:l=skilled จัง=jang:m=so *",
+    "replies": []
+  },
+  "thats-right": {
+    "meaning": "That's right!",
+    "tip": "Use it when someone checks a fact about you, such as your name or your country, and has it right.",
+    "line": "ใช่=châi:f=right *",
+    "replies": []
+  },
+  "up-to-you": {
+    "meaning": "Up to you.",
+    "tip": "Say it with a smile, or it may sound as if you do not care. Keep it for friends, not a boss or an elder.",
+    "line": "แล้วแต่=lɛ́ɛo:h-dtɛ̀ɛ:l=up_to_you เลย=ləəi:m=completely *",
+    "replies": [
+      {
+        "meaning": "Let's get noodles, then.",
+        "question": false,
+        "line": "งั้น=ngán:h กิน=gin:m ก๋วยเตี๋ยว=gǔai:r-dtǐao:r กัน=gan:m *"
+      },
+      {
+        "meaning": "Are you sure?",
+        "question": true,
+        "line": "แน่ใจ=nɛ̂ɛ:f-jai:m เหรอ=rə̌ə:r *"
+      }
+    ]
+  },
+  "what-a-pity": {
+    "meaning": "What a pity!",
+    "tip": "Use it when something is lost or missed, not when someone is ill or hurt.",
+    "line": "เสียดาย=sǐa:r-daai:m=a_pity จัง=jang:m=so *",
+    "replies": []
+  },
+  "you-can-do-it": {
+    "meaning": "You can do it!",
+    "tip": "The words say \"fight, fight\", and they fit before a test, a match or a hard day at work.",
+    "line": "สู้=sûu:f=fight ๆ=sûu:f=fight _ นะ=ná:h=softens *",
+    "replies": []
+  }
+}

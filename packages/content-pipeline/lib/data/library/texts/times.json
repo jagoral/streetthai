@@ -1,0 +1,38 @@
+{
+  "word-eight-in-the-evening": {
+    "meaning": "eight in the evening",
+    "line": "สอง=sɔ̌ɔng:r=two ทุ่ม=tûm:f=evening_hour"
+  },
+  "word-four-in-the-afternoon": {
+    "meaning": "four in the afternoon",
+    "line": "สี่=sìi:l=four โมง=moong:m=o'clock เย็น=yen:m=late_afternoon"
+  },
+  "word-half-past-eight-in-the-evening": {
+    "meaning": "half past eight in the evening",
+    "line": "สอง=sɔ̌ɔng:r=two ทุ่ม=tûm:f=evening_hour ครึ่ง=krʉ̂ng:f=half"
+  },
+  "word-midnight": {
+    "meaning": "midnight",
+    "line": "เที่ยงคืน=tîang:f-kʉʉn:m=midnight"
+  },
+  "word-noon": {
+    "meaning": "noon",
+    "line": "เที่ยง=tîang:f=noon"
+  },
+  "word-one-in-the-afternoon": {
+    "meaning": "one in the afternoon",
+    "line": "บ่าย=bàai:l=afternoon โมง=moong:m=o'clock"
+  },
+  "word-seven-in-the-evening": {
+    "meaning": "seven in the evening",
+    "line": "หนึ่ง=nʉ̀ng:l=one ทุ่ม=tûm:f=evening_hour"
+  },
+  "word-seven-in-the-morning": {
+    "meaning": "seven in the morning",
+    "line": "เจ็ด=jèt:l=seven โมง=moong:m=o'clock เช้า=cháao:h=morning"
+  },
+  "word-ten-in-the-morning": {
+    "meaning": "ten in the morning",
+    "line": "สิบ=sìp:l=ten โมง=moong:m=o'clock"
+  }
+}
