@@ -17,7 +17,7 @@ function HomePage() {
   const { voice, choose } = useLearnerVoiceChoice(useIsDesktop() ? db : undefined);
   return (
     <ByWidth
-      phone={<HomeScreen />}
+      phone={<HomeScreen phrases={content.phrases} voice={voice} />}
       desktop={
         <HomeStage
           {...content}

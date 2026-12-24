@@ -1,68 +1,82 @@
+import type { PhraseCard, Voice } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { Chevron } from "../../components/chevron.tsx";
+import { LogoMark } from "../../components/logo-mark.tsx";
+import { NavGlyph } from "../../components/nav-items.tsx";
+import { asTitle } from "../../lib/as-title.ts";
+import { PhrasePath } from "./phrase-path.tsx";
+
+export interface HomeScreenProps {
+  /** The free phrases, the one to start with first. */
+  phrases: readonly PhraseCard[];
+  voice: Voice;
+}
 
 /**
- * The Home tab: the app name, a static greeting, and one soft card of
- * rows that open the thin-slice flows. No Review, hands-free, days left or time of day (ch.07 §1B).
+ * The Home tab on a phone: how many free phrases there are, the path of their strokes with the ball
+ * at the first one, which is named above it, one pill that opens it, and round shortcuts to Food and
+ * Prices. No Review, hands-free, days left or time of day (ch.07 §1B).
  */
-export function HomeScreen() {
+export function HomeScreen({ phrases, voice }: HomeScreenProps) {
+  const [next] = phrases;
+
   return (
-    <main className="min-h-dvh bg-background p-safe-8 text-foreground group-data-learner-shell/shell:pb-(--tab-clear) group-data-learner-shell/shell:lg:mx-auto group-data-learner-shell/shell:lg:max-w-160">
-      <header className="-mx-2 flex min-h-13 items-center pl-2">
-        <h1 className="text-ui-md font-medium">StreetThai</h1>
+    <main className="mx-auto flex min-h-dvh max-w-120 flex-col bg-background pt-[env(safe-area-inset-top,0px)] pr-[max(24px,env(safe-area-inset-right,0px))] pb-(--tab-clear) pl-[max(24px,env(safe-area-inset-left,0px))] text-foreground">
+      <header className="flex min-h-13 shrink-0 items-center">
+        <h1>
+          <LogoMark className="h-7 w-auto" />
+          <span className="sr-only">StreetThai</span>
+        </h1>
       </header>
-      <p className="mt-6 mb-8 text-ui-lg text-foreground">Hello</p>
-      <ul className="flex flex-col rounded-3xl bg-card py-1 text-card-foreground">
-        {actions.map(({ label, to, icon }) => (
-          <li key={to}>
-            <Link
-              to={to}
-              className="flex min-h-14 items-center gap-3 rounded-3xl pr-4 pl-6 wrap-anywhere"
-            >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                className="size-5 shrink-0"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
+      {next !== undefined && (
+        <>
+          <p className="flex shrink-0 flex-wrap items-baseline gap-x-3 pt-2">
+            <span className="text-ui-number">{phrases.length}</span>{" "}
+            <span className="text-ui-md text-muted-foreground">free phrases to learn</span>
+          </p>
+          <p className="shrink-0 pt-4 pb-5 text-ui-sm tall:pt-6 tall:pb-7">
+            <span className="text-muted-foreground">Next</span> {asTitle(next.meaning)}
+          </p>
+          <PhrasePath phrases={phrases} voice={voice} />
+          <Link
+            to="/phrases/$id"
+            params={{ id: next.id }}
+            aria-label={`Start: ${asTitle(next.meaning)}`}
+            className="mt-6 flex min-h-16 tall:mt-auto shrink-0 items-center justify-center rounded-full bg-primary px-5 text-ui-lead font-medium text-primary-foreground transition-[scale] duration-120 ease-settle select-none active:scale-96 motion-reduce:active:scale-100"
+          >
+            Start
+          </Link>
+        </>
+      )}
+      <nav aria-label="Practise" className="flex shrink-0 flex-wrap justify-around gap-y-4 py-6">
+        {shortcuts.map(({ label, to, icon }) => (
+          <Link
+            key={to}
+            to={to}
+            className="group/shortcut flex min-w-19 flex-col items-center gap-2 text-ui-xs text-muted-foreground select-none"
+          >
+            <span className="flex size-14 items-center justify-center rounded-full bg-card text-card-foreground transition-[scale] duration-120 ease-settle group-active/shortcut:scale-96 motion-reduce:group-active/shortcut:scale-100">
+              <NavGlyph strokeWidth={2} className="size-5.5">
                 {icon}
-              </svg>
-              <span className="min-w-0 flex-1 py-2.5 text-ui-md font-medium">{label}</span>
-              <span className="flex w-6 shrink-0 justify-center text-muted-foreground">
-                <Chevron direction="forward" className="size-4.5" />
-              </span>
-            </Link>
-          </li>
+              </NavGlyph>
+            </span>
+            {label}
+          </Link>
         ))}
-      </ul>
+      </nav>
     </main>
   );
 }
 
-interface HomeAction {
+interface Shortcut {
   readonly label: string;
   readonly to: string;
   readonly icon: ReactNode;
 }
 
-const actions = [
+const shortcuts = [
   {
-    label: "Phrases",
-    to: "/phrases",
-    icon: (
-      <>
-        <rect x="4" y="7" width="16" height="13" rx="2" />
-        <path d="M7 4h10" />
-      </>
-    ),
-  },
-  {
-    label: "Order street food",
+    label: "Order food",
     to: "/food",
     icon: (
       <>
@@ -72,7 +86,7 @@ const actions = [
     ),
   },
   {
-    label: "Practise prices",
+    label: "Prices",
     to: "/prices",
     icon: (
       <>
@@ -81,4 +95,4 @@ const actions = [
       </>
     ),
   },
-] as const satisfies readonly HomeAction[];
+] as const satisfies readonly Shortcut[];
