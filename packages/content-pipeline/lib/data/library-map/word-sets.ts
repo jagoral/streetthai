@@ -75,6 +75,23 @@ export const wordSets: readonly MapWordSet[] = [
     ],
   },
   {
+    id: "coffee",
+    title: "Coffee and tea",
+    endsOnPhraseId: "iced-coffee",
+    words: [
+      { id: "word-hot", meaning: "hot" },
+      { id: "word-iced", meaning: "iced" },
+      { id: "word-blended", meaning: "blended" },
+      { id: "word-black-coffee", meaning: "black coffee" },
+      { id: "word-latte", meaning: "latte" },
+      { id: "word-thai-tea", meaning: "Thai tea" },
+      { id: "word-green-tea", meaning: "green tea" },
+      { id: "word-fresh-milk", meaning: "fresh milk" },
+      { id: "word-condensed-milk", meaning: "condensed milk" },
+      { id: "word-sugar", meaning: "sugar" },
+    ],
+  },
+  {
     id: "fruits",
     title: "Fruit",
     endsOnPhraseId: "like-mango-best",

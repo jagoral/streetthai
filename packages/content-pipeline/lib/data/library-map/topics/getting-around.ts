@@ -5,9 +5,9 @@ export const gettingAround: MapTopic = {
   title: "Getting around",
   access: "pass",
   time: "3:30 pm",
-  promise: "Get there, and help people find you.",
+  promise: "Ask the way, guide a taxi and rent a scooter.",
   story:
-    "Nat rides ahead to the old town. You ask the way, take a taxi, and call Nat to find each other. To get around on your own, you rent a scooter for the week.",
+    "Nat rides ahead to the old town, and you follow. You ask the way and take a taxi. To get around on your own, you rent a scooter for three days.",
   cultureNotes: [],
   scenes: [
     {
@@ -161,29 +161,9 @@ export const gettingAround: MapTopic = {
       ],
     },
     {
-      id: "find-each-other",
-      title: "Find each other, then ride",
+      id: "scooter",
+      title: "Rent a scooter",
       phrases: [
-        {
-          id: "where-are-you-now",
-          meaning: "Where are you now?",
-          intent: "Ask on the phone where someone is.",
-          sentence: "question",
-          to: "friend",
-          verbs: ["be-at"],
-          warnings: [],
-          replies: ["I'm almost there.", "I'm in front of the market."],
-        },
-        {
-          id: "in-front-of-7-eleven",
-          meaning: "I'm in front of the 7-Eleven.",
-          intent: "Tell a friend or a driver where you are standing so that they can find you.",
-          sentence: "statement",
-          to: "friend",
-          verbs: ["be-at"],
-          warnings: [],
-          replies: ["Stay there, I'm coming.", "Which 7-Eleven?"],
-        },
         {
           id: "rent-a-scooter",
           meaning: "I'd like to rent a scooter.",
@@ -195,6 +175,48 @@ export const gettingAround: MapTopic = {
           replies: ["For how many days?", "Do you have a licence?"],
           localUse:
             "Wear a helmet and check that your licence and insurance cover you. Take photos of old scratches, and do not leave your passport as a deposit.",
+        },
+        {
+          id: "how-much-per-day",
+          meaning: "How much is it per day?",
+          intent: "Ask the daily price of a scooter.",
+          sentence: "question",
+          to: "shop",
+          verbs: [],
+          warnings: [],
+          replies: ["Two hundred and fifty baht.", "Cheaper if you take it for a week."],
+        },
+        {
+          id: "for-three-days",
+          meaning: "For three days.",
+          intent: 'Answer "For how many days?" with the shortest natural line.',
+          sentence: "statement",
+          to: "shop",
+          verbs: [],
+          warnings: ["word-for-word"],
+          replies: ["Can I see your passport?", "Bring it back by six."],
+          swapIn: "any number, from the Numbers Word Set",
+        },
+        {
+          id: "have-a-helmet",
+          meaning: "Can I have a helmet?",
+          intent: "Ask for a helmet to go with the scooter.",
+          sentence: "question",
+          to: "shop",
+          verbs: ["ask-for"],
+          warnings: [],
+          replies: ["Of course, try this one.", "One or two?"],
+        },
+        {
+          id: "brakes-not-right",
+          meaning: "The brakes don't feel right.",
+          intent:
+            'Report a fault before you ride off. Say what a Thai would say about bad brakes, not "feel".',
+          sentence: "statement",
+          to: "shop",
+          verbs: [],
+          warnings: ["word-for-word"],
+          replies: ["Let me have a look.", "I'll get you another one."],
         },
         {
           id: "fill-it-up",

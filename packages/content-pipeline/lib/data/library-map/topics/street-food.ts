@@ -150,8 +150,8 @@ export const streetFood: MapTopic = {
       ],
     },
     {
-      id: "something-cold",
-      title: "Something cold",
+      id: "coffee-and-cold-drinks",
+      title: "Coffee and cold drinks",
       phrases: [
         {
           id: "iced-coffee",
@@ -162,6 +162,7 @@ export const streetFood: MapTopic = {
           verbs: ["ask-for"],
           warnings: ["word-for-word"],
           replies: ["How sweet?", "With milk?"],
+          swapIn: "hot coffee or any drink from the Coffee Word Set",
         },
         {
           id: "no-sugar",
@@ -172,6 +173,7 @@ export const streetFood: MapTopic = {
           verbs: ["put-in"],
           warnings: [],
           replies: ["Do you want milk in it?", "This one is already sweet."],
+          swapIn: "milk or condensed milk",
         },
         {
           id: "less-ice",

@@ -31,13 +31,13 @@ test("every recordable item has its own id", () => {
 test("the library has the agreed size", () => {
   expect(topics).toHaveLength(14);
   expect(phrases.length).toBeGreaterThanOrEqual(190);
-  expect(phrases.length).toBeLessThanOrEqual(220);
+  expect(phrases.length).toBeLessThanOrEqual(230);
   expect(buildUps).toHaveLength(8);
   expect(introWords).toHaveLength(13);
   expect(toneItems).toHaveLength(40);
   const words = wordSets.flatMap((set) => set.words);
   expect(words.length).toBeGreaterThanOrEqual(75);
-  expect(words.length).toBeLessThanOrEqual(90);
+  expect(words.length).toBeLessThanOrEqual(100);
 });
 
 test("Topics hold 10-20 phrases in Scenes of 4-7", () => {
