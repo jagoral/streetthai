@@ -189,9 +189,13 @@ describe("a live build refuses", () => {
     ]);
   });
 
-  test("a free Topic that somebody put off, while a paid one may wait", () => {
+  test("a free Topic that somebody put off, while a paid one may wait and stays hidden", async () => {
     const early = topicPack("fruit", "pass", { spotCheck: null });
     expect(problems("live", [...library, early], ["fruit"])).toEqual([]);
+    const ready = [...library, topicPack("fruit", "pass")];
+    const live = createContentCatalog("live", packEntriesFrom(ready), ["fruit"]);
+    const topics = (await live.listPhrases()).map(({ topicId }) => topicId);
+    expect(topics.toSorted()).toEqual(["first-days", "greetings", "shopping"]);
     expect(problems("live", library, ["greetings"])).toContain(
       "The free Topic greetings cannot wait.",
     );

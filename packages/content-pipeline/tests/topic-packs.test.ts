@@ -249,6 +249,18 @@ describe("a spot-check", () => {
   });
 });
 
+test("a card from a pack that failed its spot-check clears the check of the pack it moves to", () => {
+  const [topic] = library([topicPack("taxi", "free", { all: ["go", "turn", "stop", "how-much"] })])
+    .manifest.topics;
+  if (topic === undefined) throw new TypeError("the library has no Topic");
+  const spotChecks = {
+    taxi: recordSpotCheck(taxi, passed),
+    market: recordSpotCheck(market, { ...passed, passed: false }),
+  };
+  const moved = { ...library(), spotChecks, manifest: { topics: [topic] } };
+  expect(refreshed(moved, "taxi").spotCheck).toBeNull();
+});
+
 test("a failed spot-check of an older pack does not turn into a pass", () => {
   const heardElsewhere = recordSpotCheck(taxi, passed);
   const failedBefore = recordSpotCheck(market, { ...passed, passed: false });

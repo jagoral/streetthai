@@ -65,6 +65,7 @@ export interface ContentCatalog {
 export function createContentCatalog(
   mode: BuildMode,
   entries: readonly PackEntry[] = committedPackEntries,
+  waiting: readonly string[] = notYetLive,
 ): ContentCatalog {
   const cache = new Map<string, Promise<StudioPack>>();
 
@@ -79,7 +80,7 @@ export function createContentCatalog(
 
   async function admittedPack(entry: PackEntry): Promise<StudioPack | undefined> {
     const pack = await loadEntry(entry);
-    if (!admitsPack(mode, pack)) return undefined;
+    if (!admitsPack(pack, mode, waiting)) return undefined;
     const visible = <T extends Reviewed>(item: T): boolean => admitsStatus(mode, item.status);
     const phrases = pack.phrases.filter(visible);
     const words = pack.words.filter(visible);
@@ -201,14 +202,14 @@ interface Reviewed {
   readonly status: ReviewStatus;
 }
 
-function admitsPack(mode: BuildMode, pack: StudioPack): boolean {
+function admitsPack(pack: StudioPack, mode: BuildMode, waiting: readonly string[]): boolean {
   switch (mode) {
     case "internal":
       return true;
     case "user-testing":
       return pack.automatedChecksPassed;
     case "live":
-      return isLiveReady(pack, notYetLive);
+      return isLiveReady(pack, waiting);
   }
 }
 

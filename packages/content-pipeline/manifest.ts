@@ -13,6 +13,7 @@ import { topics } from "./library-map.ts";
 const current = await workingCopy(repoRoot).read(libraryFiles.manifest);
 if (current === undefined) throw new PipelineSetupError(`There is no ${libraryFiles.manifest}.`);
 const manifest = manifestOfMap(parseManifest(current));
+parseManifest(JSON.stringify(manifest));
 await writeJson(libraryFiles.manifest, manifest);
 for (const { id, cultureNotes } of topics) {
   for (const note of cultureNotes.filter(({ confirmed }) => confirmed === undefined)) {

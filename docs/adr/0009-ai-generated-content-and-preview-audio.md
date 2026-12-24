@@ -41,7 +41,7 @@ The manifest lists every item of the approved library map with its brief. `conte
 
 One **Topic** is one **Studio Pack**: its title, access, story, confirmed culture notes, Scenes, best-known phrase and cards in one file. Nobody edits that file. `content:topics` derives it from the manifest, the owner's decisions and the cards already published, and a test fails while a committed pack differs. The command makes no text and no sound and needs no recording gate, so a new label, story or order reaches **Learners** without audio.
 
-- **A phrase that moves on the map** takes its clips along and gets the access of its new **Topic**.
+- **A phrase that moves on the map** takes its clips along and gets the access of its new **Topic**. Whoever moves it edits the map, runs `content:manifest`, `content:native` and `content:topics`, and changes the list of free phrases that `committed-packs.test.ts` names.
 - **A held phrase** stays as **Learners** have it.
 - **A cut phrase** leaves. One that the map replaced stays until its replacement is published or cut too, so nobody who paid has fewer phrases in between. A wrong line is marked `leavesAtOnce` in the map and does not wait.
 - **A pack is whole** once every item that is not held or cut is published, an approved one in its approved text. It stays whole when an item is added or rewritten later, because the older, checked card is still good.
@@ -106,7 +106,7 @@ Starter is the cheapest plan that covers both needs. A line costs about 10 credi
 
 The read before recording covers text; the spot-check covers sound. The sample is 20% of a pack's items, at least 5, plus every item an automated check or a tester flagged. The reviewer listens to both voices of each sampled item against its Thai, Sound Spelling and tones. A single tone, Sound Spelling or particle error sends the whole pack to a full check. A fix to English wording alone does not fail the pack.
 
-`content:spot-check` records the result, and no other command can. It stores a hash of each card's text and clip addresses, so a spot-check is cleared as soon as a card is added or changed. Taking a card out keeps it, so a wrong line can leave a live build the same day. After launch, learner 🚩 flags go to the monthly TFL retainer queue described in [chapter 09](../../internal-docs/product-vision/09-nlp-pipeline-and-qa-eval.md), every fix becomes a regression case, and a card becomes `audited` once a native reviewer has checked it individually.
+`content:spot-check` records the result, and no other command can. It stores a hash of each card's text and clip addresses, so a spot-check is cleared as soon as a card is changed or a new one is added. Taking a card out keeps it, and so does moving one in from another pack that passed. A wrong line can therefore leave a live build the same day. After launch, learner 🚩 flags go to the monthly TFL retainer queue described in [chapter 09](../../internal-docs/product-vision/09-nlp-pipeline-and-qa-eval.md), every fix becomes a regression case, and a card becomes `audited` once a native reviewer has checked it individually.
 
 ## The Gate 2 blind test moves to before Gate 4
 
@@ -117,6 +117,6 @@ Preview Audio ships without the 80-clip blind test against Azure; the ASR round-
 - **One undecided item stops all recording.** The owner settles it with Hold, which is one tap, so a doubt never blocks the rest for long.
 - **Up to 80% of the paid phrases are read by no native speaker.** The per-item checks, the blind reviewer, the rule that one error adds the whole **Topic**, and the flag queue bound that risk. AI reviewers cannot confirm natural Thai or a claim about culture; only the native speaker can.
 - **The gate protects against mistakes, not against an agent that edits the gate.** What stops that is the missing key and the owner's own merge.
-- **The published thin slice passes the same gate.** Each of its 49 phrases, 16 prices and 30 dishes needs the owner's decision before anything new is recorded.
+- **What was published before the gate passes it too.** Each of the 49 phrases, 16 prices and 30 dishes needs the owner's decision before anything new is recorded.
 - **Owner-side doc updates:** the chapter 04 vendor table gains ElevenLabs and Anthropic, and the chapter 02 TFL budget moves the review cost to the read before recording and the pre-launch spot-checks. Those chapters are Linear documents, outside this repo.
 - **Subagents see only briefs and writing rules.** Request files hold no learner data. This decision covers the content pipeline only, not the learner text that [chapter 09](../../internal-docs/product-vision/09-nlp-pipeline-and-qa-eval.md) processes at runtime.

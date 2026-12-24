@@ -17,10 +17,14 @@ await Promise.all(packs.map((pack) => writeJson(packFile(pack.id), pack)));
 const kept = new Set(packs.map(({ id }) => id));
 for (const { id } of library.published.filter((pack) => !kept.has(pack.id))) {
   await rm(join(repoRoot, packFile(id)));
-  console.log(`${id} has no published item left, so its pack is gone.`);
+  console.log(
+    `${id} has no published item left, so its pack is gone. Remove it from packages/content/lib/packs.ts.`,
+  );
 }
 for (const { id, waitsFor } of waitingCuts(library)) {
-  console.log(`${id} is cut and stays until ${waitsFor} is published.`);
+  console.log(
+    `${id} is cut and stays until ${waitsFor} is published. If it is wrong, set leavesAtOnce in the map and run content:manifest first.`,
+  );
 }
 for (const line of accessChanges(library.published, packs)) console.log(line);
 console.log(`Refreshed ${packs.length} packs. Run bun fmt before committing.`);
