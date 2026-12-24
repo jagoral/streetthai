@@ -4,7 +4,7 @@ export const wordSets: readonly MapWordSet[] = [
   {
     id: "numbers",
     title: "Numbers",
-    useIt: "bottle-of-water",
+    endsOnPhraseId: "bottle-of-water",
     note: 'Bigger numbers are built from these: 52 is "five ten two". Twenty has its own word, and a final one changes, as in 11 and 21.',
     words: [
       { id: "word-zero", meaning: "zero" },
@@ -26,7 +26,7 @@ export const wordSets: readonly MapWordSet[] = [
   {
     id: "countries",
     title: "Countries",
-    useIt: "from-uk",
+    endsOnPhraseId: "from-uk",
     words: [
       { id: "word-the-uk", meaning: "the UK" },
       { id: "word-the-us", meaning: "the US" },
@@ -43,7 +43,7 @@ export const wordSets: readonly MapWordSet[] = [
   {
     id: "family",
     title: "Family",
-    useIt: "younger-brother",
+    endsOnPhraseId: "younger-brother",
     words: [
       { id: "word-mother", meaning: "mother" },
       { id: "word-father", meaning: "father" },
@@ -60,7 +60,7 @@ export const wordSets: readonly MapWordSet[] = [
   {
     id: "foods",
     title: "Common foods",
-    useIt: "order-holy-basil",
+    endsOnPhraseId: "order-holy-basil",
     words: [
       { id: "word-rice", meaning: "rice" },
       { id: "word-sticky-rice", meaning: "sticky rice" },
@@ -77,7 +77,7 @@ export const wordSets: readonly MapWordSet[] = [
   {
     id: "fruits",
     title: "Fruit",
-    useIt: "like-mango-best",
+    endsOnPhraseId: "like-mango-best",
     words: [
       { id: "word-mango", meaning: "mango" },
       { id: "word-banana", meaning: "banana" },
@@ -95,7 +95,7 @@ export const wordSets: readonly MapWordSet[] = [
   {
     id: "colours",
     title: "Colours",
-    useIt: "the-red-one",
+    endsOnPhraseId: "the-red-one",
     words: [
       { id: "word-black", meaning: "black" },
       { id: "word-white", meaning: "white" },
@@ -112,7 +112,7 @@ export const wordSets: readonly MapWordSet[] = [
   {
     id: "times",
     title: "Clock times",
-    useIt: "what-time",
+    endsOnPhraseId: "what-time",
     note: "Thais count the hours in their own way, so learn the times you need as whole words.",
     words: [
       { id: "word-seven-in-the-morning", meaning: "seven in the morning" },
@@ -129,7 +129,7 @@ export const wordSets: readonly MapWordSet[] = [
   {
     id: "days",
     title: "Days",
-    useIt: "come-again-on-thursday",
+    endsOnPhraseId: "come-again-on-thursday",
     words: [
       { id: "word-monday", meaning: "Monday" },
       { id: "word-tuesday", meaning: "Tuesday" },

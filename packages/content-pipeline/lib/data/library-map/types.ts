@@ -1,5 +1,6 @@
 import type { PhraseAccess } from "@streetthai/content";
 import type { Tone } from "@streetthai/ui";
+import type { PhraseBrief } from "../../briefs.ts";
 import type { people } from "./people.ts";
 import type { verbFamilies } from "./verb-families.ts";
 
@@ -10,7 +11,7 @@ export interface MapPhrase {
   /** The brief for the Thai writer, in the role `PhraseBrief.intent` plays for the thin slice. */
   readonly intent: string;
   /** Decides `kâ` or `ká` on the female line. */
-  readonly sentence: "statement" | "question";
+  readonly sentence: PhraseBrief["sentence"];
   readonly to: PersonId;
   readonly verbs: readonly VerbFamily[];
   /** `word-for-word`: a literal translation goes wrong. `register`: it can offend or mislead. */
@@ -70,8 +71,7 @@ export interface PhraseStep {
 export interface MapWordSet {
   readonly id: string;
   readonly title: string;
-  /** The phrase the set ends on. */
-  readonly useIt: string;
+  readonly endsOnPhraseId: string;
   readonly note?: string;
   readonly words: readonly MapWord[];
 }
@@ -86,7 +86,6 @@ export interface ToneItem extends MapWord {
   readonly tone: Tone;
   /** Set only where the repo already spells the word. */
   readonly soundSpelling?: string;
-  readonly lessonZero: boolean;
 }
 
 export type PersonId = keyof typeof people;

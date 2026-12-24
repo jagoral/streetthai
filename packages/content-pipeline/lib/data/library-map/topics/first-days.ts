@@ -7,7 +7,7 @@ export const firstDays: MapTopic = {
   time: "8 am",
   promise: "Eat, pay, get around and ask for help.",
   story:
-    "Nat goes home to unpack. You eat at Lek's, buy an iced tea from a cart, then lose your way. A taxi brings you home. The last two lines are emergency lines.",
+    "Nat goes home to unpack. You eat at Lek's, buy an iced tea and a snack, then lose your way. A taxi brings you home. The last two lines are emergency lines.",
   cultureNotes: [
     {
       title: "Sounding polite",
@@ -82,8 +82,8 @@ export const firstDays: MapTopic = {
       ],
     },
     {
-      id: "iced-tea-to-go",
-      title: "Iced tea from a cart",
+      id: "tea-and-a-snack",
+      title: "Iced tea and a snack",
       phrases: [
         {
           id: "how-much",
@@ -96,6 +96,16 @@ export const firstDays: MapTopic = {
           replies: ["One hundred baht.", "Which one?"],
         },
         {
+          id: "takeaway",
+          meaning: "I'll take it to go, please.",
+          intent: "Ordering at a street food stall. Say you want the food to take away.",
+          sentence: "statement",
+          to: "seller",
+          verbs: ["take"],
+          warnings: [],
+          replies: ["Wait a moment, please.", "Do you want a spoon and fork?"],
+        },
+        {
           id: "less-sweet",
           meaning: "Less sweet, please.",
           intent: "Ordering an iced coffee or tea. Ask for it less sweet.",
@@ -105,16 +115,6 @@ export const firstDays: MapTopic = {
           warnings: [],
           replies: ["Sure, got it.", "How many percent sweet?"],
           localUse: "Many stalls count sugar in percent. Fifty percent is half sweet.",
-        },
-        {
-          id: "takeaway",
-          meaning: "I'll take it to go, please.",
-          intent: "Ordering at a street food stall. Say you want the food to take away.",
-          sentence: "statement",
-          to: "seller",
-          verbs: ["take"],
-          warnings: [],
-          replies: ["Wait a moment, please.", "Do you want a spoon and fork?"],
         },
         {
           id: "pay-by-scan",
@@ -148,7 +148,7 @@ export const firstDays: MapTopic = {
           meaning: "I'm learning Thai.",
           intent: "Small talk with a vendor or neighbour. Say you are learning Thai.",
           sentence: "statement",
-          to: "stranger",
+          to: "neighbour",
           verbs: [],
           warnings: [],
           replies: ["You're really good!", "Where are you studying?"],

@@ -190,6 +190,7 @@ export const home: MapTopic = {
           verbs: ["do"],
           warnings: ["word-for-word"],
           replies: ["A new one is two hundred baht.", "Do you have your ID?"],
+          swapIn: "phone, card or bag",
         },
         {
           id: "wash-these",

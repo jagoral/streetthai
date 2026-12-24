@@ -67,6 +67,17 @@ export const shopping: MapTopic = {
           replies: ["Same colour?", "Would you like a bag?"],
         },
         {
+          id: "change-for-thousand",
+          meaning: "Do you have change for a thousand baht?",
+          intent:
+            "Paying at a street stall with a one-thousand-baht note from the ATM. Ask whether they have change for a thousand baht.",
+          sentence: "question",
+          to: "seller",
+          verbs: ["have"],
+          warnings: [],
+          replies: ["Yes, I have change.", "Do you have smaller bills?"],
+        },
+        {
           id: "no-thank-you",
           meaning: "No, thank you.",
           intent:
@@ -105,17 +116,6 @@ export const shopping: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Sure, okay.", "Would you like a receipt?"],
-        },
-        {
-          id: "change-for-thousand",
-          meaning: "Do you have change for a thousand baht?",
-          intent:
-            "Paying at a street stall with a one-thousand-baht note from the ATM. Ask whether they have change for a thousand baht.",
-          sentence: "question",
-          to: "shop",
-          verbs: ["have"],
-          warnings: [],
-          replies: ["Yes, I have change.", "Do you have smaller bills?"],
         },
         {
           id: "paid-already",

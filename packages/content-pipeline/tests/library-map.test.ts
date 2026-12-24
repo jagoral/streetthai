@@ -178,7 +178,7 @@ test("a Build-up has 3-5 steps of one Topic and ends on a phrase with its verb",
 });
 
 test("every Word Set ends on a phrase of the map", () => {
-  expect(wordSets.filter(({ useIt }) => !phraseIds.has(useIt))).toEqual([]);
+  expect(wordSets.filter(({ endsOnPhraseId }) => !phraseIds.has(endsOnPhraseId))).toEqual([]);
 });
 
 test("the words of a tone group have different tones and one bare spelling", () => {
@@ -195,7 +195,16 @@ test("the words of a tone group have different tones and one bare spelling", () 
 });
 
 test("the map holds no Thai script and no allergy wording", () => {
-  const text = JSON.stringify([topics, people, verbFamilies, verdicts, buildUps, wordSets]);
+  const text = JSON.stringify([
+    topics,
+    people,
+    verbFamilies,
+    verdicts,
+    buildUps,
+    wordSets,
+    introWords,
+    toneItems,
+  ]);
   expect(text).not.toMatch(/\p{Script=Thai}/u);
   expect(text).not.toMatch(/allerg/i);
 });
