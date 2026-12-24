@@ -40,7 +40,7 @@ test("Home goes on after the last opened phrase, also after a reload, and never 
   });
   await page.reload();
   await expect(page.getByRole("link", { name: "Start: I'll take it to go, please" })).toBeVisible();
-  expect(await page.evaluate(() => Reflect.get(window, "scenesSeen"))).toEqual([
-    "Iced tea and a snack",
-  ]);
+  await expect
+    .poll(() => page.evaluate(() => Reflect.get(window, "scenesSeen")))
+    .toEqual(["Iced tea and a snack"]);
 });
