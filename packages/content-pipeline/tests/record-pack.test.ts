@@ -20,7 +20,7 @@ interface Script {
   readonly silent?: string;
 }
 
-const phraseOnly = parseStudioPack(textPack({ prices: [], dishes: [] }));
+const phraseOnly = parseStudioPack(textPack({ prices: [], dishes: [], words: [] }));
 const oneOfEach = parseStudioPack(textPack());
 
 function recorder(script: Script = {}) {
@@ -65,6 +65,8 @@ describe("recordPack", () => {
       "clips/baht-40-male.mp3",
       "clips/joke-female.mp3",
       "clips/joke-male.mp3",
+      "clips/politely-female.mp3",
+      "clips/politely-male.mp3",
       "clips/stop-here-female.mp3",
       "clips/stop-here-male.mp3",
       "clips/stop-here-reply-1-female.mp3",

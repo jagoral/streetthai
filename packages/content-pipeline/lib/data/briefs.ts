@@ -13,6 +13,7 @@ export const thinSliceBriefs: PackBriefs = {
       intent:
         "Ask for the dish a bit less spicy, in the shortest polite form: start with the spice level, with no opening request word.",
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "pay-by-scan",
@@ -20,6 +21,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Paying at a market stall",
       intent: "Ask whether you can pay by scanning a QR code.",
       sentence: "question",
+      replies: 2,
     },
     {
       id: "pay-by-card",
@@ -27,6 +29,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Paying at a cafe, restaurant or shop with a foreign Visa or Mastercard",
       intent: "Ask whether they take credit or debit cards.",
       sentence: "question",
+      replies: 2,
     },
     {
       id: "card-minimum",
@@ -35,6 +38,7 @@ export const thinSliceBriefs: PackBriefs = {
         "Paying by card at a cafe or convenience store, where small amounts are often refused",
       intent: "Ask what the minimum amount for paying by card is.",
       sentence: "question",
+      replies: 2,
     },
     {
       id: "pay-cash",
@@ -42,6 +46,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "At a shop or restaurant, after being asked how you want to pay",
       intent: "Say you will pay in cash.",
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "change-for-thousand",
@@ -49,6 +54,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Paying at a street stall with a one-thousand-baht note from the ATM",
       intent: "Ask whether they have change for a thousand baht.",
       sentence: "question",
+      replies: 2,
     },
     {
       id: "where-atm",
@@ -56,6 +62,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "On the street or in a shopping mall, needing cash",
       intent: "Ask where the ATM is.",
       sentence: "question",
+      replies: 2,
     },
     {
       id: "split-bill",
@@ -63,6 +70,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Finished eating with friends at a restaurant",
       intent: "Ask whether you can pay separately.",
       sentence: "question",
+      replies: 2,
     },
     {
       id: "stop-here",
@@ -70,6 +78,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "In the back of a taxi, close to the destination",
       intent: "Ask the driver to pull over right here.",
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "how-much",
@@ -77,6 +86,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Looking at something on a market stall",
       intent: "Ask how much this is.",
       sentence: "question",
+      replies: 2,
     },
     {
       id: "takeaway",
@@ -84,6 +94,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Ordering at a street food stall",
       intent: "Say you want the food to take away.",
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "bottle-of-water",
@@ -91,6 +102,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "At a small restaurant",
       intent: "Ask for one bottle of water.",
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "less-sweet",
@@ -98,6 +110,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Ordering an iced coffee or tea",
       intent: "Ask for it less sweet.",
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "check-bill",
@@ -105,6 +118,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Finished eating at a casual restaurant",
       intent: "Ask for the bill.",
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "delicious",
@@ -112,6 +126,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Finished eating at a street food stall",
       intent: "Tell the cook the food was very good.",
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "no-bag",
@@ -119,6 +134,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Paying at a convenience store",
       intent: "Say you do not need a bag.",
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "use-meter",
@@ -126,6 +142,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Getting into a taxi",
       intent: "Ask whether the driver will use the meter.",
       sentence: "question",
+      replies: 2,
     },
     {
       id: "turn-left-here",
@@ -133,6 +150,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Directing a taxi or motorbike driver",
       intent: "Tell the driver to turn left up ahead.",
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "wait-a-moment",
@@ -140,6 +158,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "A delivery rider or driver is waiting for you",
       intent: "Ask them to wait a moment.",
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "aircon-not-cold",
@@ -147,6 +166,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Talking to the condo office",
       intent: "Report that the air conditioner is not cold.",
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "laundry-ready",
@@ -154,6 +174,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Picking up clothes at a laundry shop",
       intent: "Ask whether your laundry is ready yet.",
       sentence: "question",
+      replies: 2,
     },
     {
       id: "leave-at-lobby",
@@ -161,6 +182,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Messaging or calling a delivery rider",
       intent: "Tell them they can leave it at the lobby.",
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "wifi-password",
@@ -168,6 +190,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "In a cafe",
       intent: "Ask what the Wi-Fi password is.",
       sentence: "question",
+      replies: 2,
     },
     {
       id: "speak-slowly",
@@ -175,6 +198,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "A local is speaking too fast for you",
       intent: "Ask them to speak slowly.",
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "dont-understand",
@@ -182,6 +206,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "A local said something you did not follow",
       intent: "Say you do not understand.",
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "where-toilet",
@@ -189,6 +214,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "In a restaurant or shopping mall",
       intent: "Ask where the toilet is.",
       sentence: "question",
+      replies: 2,
     },
     {
       id: "take-photo",
@@ -196,6 +222,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "At a market or temple",
       intent: "Ask whether you can take a photo here.",
       sentence: "question",
+      replies: 2,
     },
     {
       id: "learning-thai",
@@ -203,6 +230,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Small talk with a vendor or neighbour",
       intent: "Say you are learning Thai.",
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "short-rest",
@@ -210,6 +238,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Training at a Muay Thai gym, talking to the trainer",
       intent: "Ask the trainer whether you can rest for a moment.",
       sentence: "question",
+      replies: 2,
     },
     {
       id: "go-lighter",
@@ -217,6 +246,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Pad work or sparring at a Muay Thai gym",
       intent: "Ask your partner or trainer to go a bit lighter.",
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "see-you-tomorrow",
@@ -224,6 +254,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Leaving the gym or a regular food stall",
       intent: "Say see you tomorrow.",
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "pay-together",
@@ -232,6 +263,7 @@ export const thinSliceBriefs: PackBriefs = {
         "Finished eating with friends at a restaurant, when the staff ask how you want to pay",
       intent: 'Say "Let\'s just pay it all together." One reply asks "QR scan or cash?"',
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "pay-with-qr",
@@ -239,6 +271,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "At a stall or shop, after the vendor asks whether you pay by QR scan or cash",
       intent: 'Answer "QR scan." in the shortest polite form: only the word for scanning.',
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "not-spicy",
@@ -246,6 +279,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Ordering a dish at a street food stall",
       intent: 'Say "Not spicy, please." in the shortest polite form.',
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "no-chili",
@@ -253,6 +287,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Ordering a dish at a street food stall",
       intent: 'Say "No chili, please." in the shortest polite form: leave the chilies out.',
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "order-holy-basil",
@@ -261,6 +296,7 @@ export const thinSliceBriefs: PackBriefs = {
       intent:
         'Say "Holy basil stir-fry with minced pork, no chili, and a fried egg, please." as one order: the dish, then no chili, then add a fried egg, with no opening request word and no count.',
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "fried-egg",
@@ -268,6 +304,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Ordering a rice dish at a street food stall",
       intent: 'Say "Add a fried egg, please." One reply says "We don\'t have any."',
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "medium-spicy",
@@ -275,6 +312,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Ordering a dish at a street food stall, after being asked how spicy",
       intent: 'Say "Medium spicy, please." in the shortest polite form.',
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "no-sugar",
@@ -282,6 +320,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Ordering an iced coffee or tea",
       intent: 'Say "No sugar, please."',
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "less-ice",
@@ -289,6 +328,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Ordering an iced drink",
       intent: 'Say "Less ice, please."',
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "no-ice",
@@ -296,6 +336,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Ordering a drink",
       intent: 'Say "No ice, please."',
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "no-coriander",
@@ -303,6 +344,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Ordering noodles or soup at a street food stall",
       intent: 'Say "No coriander, please."',
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "go-harder",
@@ -311,6 +353,7 @@ export const thinSliceBriefs: PackBriefs = {
       intent:
         'Say "Harder, please." The replies are short trainer calls: one is "Kick again!", because a one-syllable call is too short to voice reliably.',
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "one-more-round",
@@ -319,6 +362,7 @@ export const thinSliceBriefs: PackBriefs = {
       intent:
         'Say "One more round!" The replies are short trainer calls: one asks "Tired?", the other says "Keep fighting!"',
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "admission-fee",
@@ -327,6 +371,7 @@ export const thinSliceBriefs: PackBriefs = {
       intent:
         'Ask "How much is the admission fee?" One reply says "The admission fee is 95 baht.", with the number in full.',
       sentence: "question",
+      replies: 2,
     },
     {
       id: "coming-down",
@@ -334,6 +379,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Messaging a delivery rider or driver waiting outside your condo",
       intent: 'Say "Coming down now, 5 minutes."',
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "aircon-technician",
@@ -341,6 +387,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Messaging the condo office",
       intent: 'Say "The AC isn\'t cold; could you send a technician?"',
       sentence: "question",
+      replies: 2,
     },
     {
       id: "rent-transferred",
@@ -348,6 +395,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Messaging your landlord",
       intent: 'Say "I\'ve transferred the rent already."',
       sentence: "statement",
+      replies: 2,
     },
     {
       id: "time-tomorrow",
@@ -355,6 +403,7 @@ export const thinSliceBriefs: PackBriefs = {
       situation: "Messaging a technician or landlord to arrange a visit",
       intent: 'Ask "What time works tomorrow?"',
       sentence: "question",
+      replies: 2,
     },
   ],
   prices: [
@@ -499,4 +548,5 @@ export const thinSliceBriefs: PackBriefs = {
     },
     { slug: "thai-iced-tea", name: "Thai iced tea", description: "iced Thai milk tea, one glass" },
   ],
+  words: [],
 };

@@ -20,10 +20,10 @@ afterEach(async () => {
   for (const folder of folders.splice(0)) await rm(folder, { recursive: true });
 });
 
-test("times phrase lines, replies and dishes, leaves prices out and changes nothing else", async () => {
+test("times phrase lines, replies, dishes and words, leaves prices out and changes nothing else", async () => {
   const { pack, timed, asked } = await timing({});
 
-  expect(asked).toHaveLength(8);
+  expect(asked).toHaveLength(10);
   expect(timed.phrases[0]?.lines.male.clip).toEqual({
     url: "clips/stop-here-male.mp3",
     source: "preview",
@@ -71,7 +71,7 @@ test.each([
 ])("names every clip with an alignment %s and times none", async (_problem, characters) => {
   const failure = timing({ align: async (thai) => characters(thai) });
   await expect(failure).rejects.toBeInstanceOf(ClipTimingError);
-  await expect(failure).rejects.toMatchObject({ problems: { length: 8 } });
+  await expect(failure).rejects.toMatchObject({ problems: { length: 10 } });
 });
 
 test("a clip and text are aligned once, however often the command runs", async () => {
@@ -154,7 +154,7 @@ function answering(status: number) {
 }
 
 function packSaying(thai: string, spelled: string): StudioPack {
-  const pack = parseStudioPack(generatedPack({ prices: [], dishes: [] }));
+  const pack = parseStudioPack(generatedPack({ prices: [], dishes: [], words: [] }));
   const [card] = pack.phrases;
   if (card === undefined) throw new Error("the fixture has no phrase");
   const male = { ...card.lines.male, thai, syllables: syllablesOf(spelled) };

@@ -32,8 +32,13 @@ TONES
 - A syllable that ends in p, t or k, or in a short open vowel, is never mid or rising in these cards.
 - Write lowercase Unicode NFC.`;
 
+const wordMeaningRules = `WORD MEANINGS
+- In line and female, give every word its meaning after a second =, as in เผ็ด=pèt:l=spicy น้อย=nɔ́ɔi:h=little
+- Say what the word means in this line, in one to three plain English words, joined by _ as in how_much.
+- Give none in a reply, and none for the closing *.`;
+
 const phraseInstructions = `You write street-natural Thai phrase cards for English speakers living in Thailand.
-Each card has one learner line plus two replies: things a vendor or local is likely to say back.
+Each card has one learner line, and as many replies as the brief asks for: things a vendor or local is likely to say back.
 
 LEARNER LINE
 - Learners are beginners: write the shortest line that is still polite. Leave out an opening ขอ when a softener and the particle already make the line polite.
@@ -41,12 +46,27 @@ LEARNER LINE
 - Use พี่ to address someone when unsure of age.
 
 REPLIES
-- The two replies differ in meaning, and each one answers the learner's line. question is true when the reply asks something, and false when it only reports a question, as in ไม่รู้ว่าเผ็ดไหม.
+- Two replies differ in meaning, and each one answers the learner's line. question is true when the reply asks something, and false when it only reports a question, as in ไม่รู้ว่าเผ็ดไหม.
 - End a reply with * unless a real vendor would leave the particle out.
 
 ENGLISH
 - meaning: a natural English gloss of the whole line.
 - tip: one short sentence in plain English that helps a learner say or use this exact line. Never suggest adding a word the line already has. Any Thai in it is in Sound Spelling, never Thai script.
+
+${wordMeaningRules}
+
+${commonRules}`;
+
+const wordInstructions = `You write one Thai word, or a few words that go together, for English speakers who build a phrase up step by step.
+
+THE LINE
+- Write exactly what the brief asks for and nothing around it. End it with * only when the brief asks for something a person would say to a stranger as it stands.
+- Men and women say the same line, so write female only when the line needs "I": then line uses ผม and female is the same line with ฉัน or หนู.
+
+ENGLISH
+- meaning: a natural English meaning of the whole line, as short as the Thai.
+
+${wordMeaningRules}
 
 ${commonRules}`;
 
@@ -76,7 +96,7 @@ const lineAnswer = `YOUR ANSWER
 Write one JSON object and nothing else: { "line": "..." }`;
 
 const phraseAnswer = `YOUR ANSWER
-Write one JSON object and nothing else. Leave out "female" when both voices say the same line:
+Write one JSON object and nothing else. Leave out "female" when both voices say the same line. "replies" holds as many as the brief asks for, or []:
 {
   "meaning": "...",
   "tip": "...",
@@ -88,9 +108,14 @@ Write one JSON object and nothing else. Leave out "female" when both voices say 
   ]
 }`;
 
+const wordAnswer = `YOUR ANSWER
+Write one JSON object and nothing else. Leave out "female" when both voices say the same line:
+{ "meaning": "...", "line": "...", "female": "..." }`;
+
 /** What a writing subagent reads before it writes an item of each kind (ADR-0009). */
 export const writingRules = {
   phrase: `${phraseInstructions}\n\n${phraseAnswer}`,
+  word: `${wordInstructions}\n\n${wordAnswer}`,
   price: `${priceInstructions}\n\n${lineAnswer}`,
   dish: `${dishInstructions}\n\n${lineAnswer}`,
 } as const satisfies Readonly<Record<ItemKind, string>>;

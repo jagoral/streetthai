@@ -1,4 +1,4 @@
-import type { DishBrief, PhraseBrief, PriceBrief } from "../index.ts";
+import type { DishBrief, PhraseBrief, PriceBrief, WordBrief } from "../index.ts";
 
 export const statementBrief: PhraseBrief = {
   id: "stop-here",
@@ -6,14 +6,26 @@ export const statementBrief: PhraseBrief = {
   situation: "In a taxi",
   intent: "Ask the driver to pull over by the market.",
   sentence: "statement",
+  replies: 2,
 };
 
 export const questionBrief: PhraseBrief = { ...statementBrief, sentence: "question" };
 
 const market = "จอด=jɔ̀ɔt:l ตลาด=dtà:l-làat:l";
+const explained = "จอด=jɔ̀ɔt:l=stop ตลาด=dtà:l-làat:l=the_market";
 
+/** A line a local says, and the same words as a Learner says them, with their Word Meanings. */
 export const politeLine = `${market} *`;
-export const softenedLine = `${market} นะ=ná:h *`;
+export const learnerLine = `${explained} *`;
+export const softenedLine = `${explained} นะ=ná:h=softly *`;
+
+/** A line in which every word that has no Word Meaning gets one. */
+export function explain(line: string): string {
+  return line
+    .split(" ")
+    .map((token) => (token.split("=").length === 2 ? `${token}=word` : token))
+    .join(" ");
+}
 
 export const vendorReply = { meaning: "By the market.", question: false, line: market };
 export const questionReply = { meaning: "Stop by the market?", question: true, line: politeLine };
@@ -22,6 +34,21 @@ export const fortyBaht: PriceBrief = { amount: 40, reading: "full", situation: "
 
 export function generatedPrice(number = "สี่สิบ=sìi:l-sìp:l"): string {
   return JSON.stringify({ line: `${number} บาท=bàat:l *` });
+}
+
+export const marketWord: WordBrief = {
+  id: "market",
+  situation: "Building up a phrase about the market",
+  intent: "The market.",
+  sentence: "statement",
+};
+
+export function generatedWord(overrides: Record<string, unknown> = {}): string {
+  return JSON.stringify({
+    meaning: "The market",
+    line: "ตลาด=dtà:l-làat:l=the_market",
+    ...overrides,
+  });
 }
 
 export const marketDish: DishBrief = { slug: "joke", name: "Joke", description: "rice porridge" };
@@ -34,7 +61,7 @@ export function generated(overrides: Record<string, unknown> = {}): string {
   return JSON.stringify({
     meaning: "Please stop at the market.",
     tip: "Say jɔ̀ɔt with a clean stop at the end.",
-    line: politeLine,
+    line: learnerLine,
     replies: [vendorReply, questionReply],
     ...overrides,
   });
@@ -87,6 +114,14 @@ function packOf(finish: FinishLine, overrides: Record<string, unknown>) {
         status: "generated",
         name: "Joke",
         sentences: voiced("joke", krápLine, kâLine),
+      },
+    ],
+    words: [
+      {
+        id: "politely",
+        status: "generated",
+        meaning: "Politely",
+        lines: voiced("politely", krápLine, kâLine),
       },
     ],
     ...overrides,

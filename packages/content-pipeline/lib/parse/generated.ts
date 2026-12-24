@@ -1,16 +1,18 @@
-import type { Syllable } from "@streetthai/content";
+import { mostReplies, type Syllable } from "@streetthai/content";
 import { tones } from "@streetthai/ui";
 import { z } from "zod";
 
 export interface GeneratedWord {
   readonly thai: string;
   readonly syllables: readonly Pick<Syllable, "soundSpelling" | "tone">[];
+  /** Its Word Meaning, on the lines a Learner says. */
+  readonly meaning?: string;
 }
 
 /**
  * One spoken line without its polite particle, which each voice adds. The model writes each word as
- * `thai=sound:tone-sound:tone` with the tone's first letter, `_` where the Thai has a space, and a
- * closing `*` for the particle. The Thai is the words themselves, so it cannot drift from the
+ * `thai=sound:tone-sound:tone=meaning` with the tone's first letter, `_` for a space in the meaning or
+ * on its own where the Thai has one, and a closing `*` for the particle. The Thai is the words themselves, so it cannot drift from the
  * Sound Spelling.
  */
 export interface GeneratedLine {
@@ -32,7 +34,10 @@ const lineSchema = z.string().transform((text, ctx): GeneratedLine => {
     }
     const word = parseWord(token);
     if (word === undefined) {
-      ctx.addIssue({ code: "custom", message: `"${token}" is not thai=sound:tone.` });
+      ctx.addIssue({
+        code: "custom",
+        message: `"${token}" is not thai=sound:tone or thai=sound:tone=meaning.`,
+      });
       return z.NEVER;
     }
     words.push(word);
@@ -47,6 +52,12 @@ const replySchema = z.object({
   line: lineSchema,
 });
 
+const wordSchema = z.object({
+  meaning: z.string().min(1),
+  line: lineSchema,
+  female: lineSchema.optional(),
+});
+
 const lineOnlySchema = z.object({ line: lineSchema });
 
 /**
@@ -59,8 +70,9 @@ export const generatedSchemas = {
     tip: z.string().min(1),
     line: lineSchema,
     female: lineSchema.optional(),
-    replies: z.array(replySchema).length(2),
+    replies: z.array(replySchema).max(mostReplies).default([]),
   }),
+  word: wordSchema,
   price: lineOnlySchema,
   dish: lineOnlySchema,
 } as const;
@@ -87,9 +99,10 @@ export function parseGenerated<Value>(schema: z.ZodType<Value>, text: string): P
 }
 
 function parseWord(token: string): GeneratedWord | undefined {
-  const [thai, spoken, ...rest] = token.split("=");
+  const [thai, spoken, meaning, ...rest] = token.split("=");
   if (thai === undefined || thai === "" || spoken === undefined || rest.length > 0)
     return undefined;
+  if (meaning !== undefined && !/^[^_]+(?:_[^_]+)*$/u.test(meaning)) return undefined;
   const syllables: GeneratedWord["syllables"][number][] = [];
   for (const part of spoken.split("-")) {
     const [soundSpelling, letter, ...extra] = part.split(":");
@@ -97,5 +110,9 @@ function parseWord(token: string): GeneratedWord | undefined {
     if (soundSpelling === undefined || tone === undefined || extra.length > 0) return undefined;
     syllables.push({ soundSpelling, tone });
   }
-  return { thai, syllables };
+  return {
+    thai,
+    syllables,
+    ...(meaning === undefined ? {} : { meaning: meaning.replaceAll("_", " ") }),
+  };
 }

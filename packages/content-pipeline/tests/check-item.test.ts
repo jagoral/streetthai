@@ -1,11 +1,15 @@
 import { describe, expect, test } from "vitest";
-import { checkDish, checkPhrase, checkPrice, numberReadings } from "../index.ts";
+import { checkDish, checkPhrase, checkPrice, checkWord, numberReadings } from "../index.ts";
 import {
+  explain,
   fortyBaht,
   generated,
   generatedDish,
   generatedPrice,
+  generatedWord,
+  learnerLine,
   marketDish,
+  marketWord,
   politeLine,
   questionBrief,
   questionReply,
@@ -44,8 +48,8 @@ describe("checkPhrase", () => {
   });
 
   test.each([
-    ["a statement", statementBrief, politeLine, "จอดตลาดค่ะ", "kâ", "falling"],
-    ["a question", questionBrief, politeLine, "จอดตลาดคะ", "ká", "high"],
+    ["a statement", statementBrief, learnerLine, "จอดตลาดค่ะ", "kâ", "falling"],
+    ["a question", questionBrief, learnerLine, "จอดตลาดคะ", "ká", "high"],
     ["a statement softened with ná", statementBrief, softenedLine, "จอดตลาดนะคะ", "ká", "high"],
   ] as const)(
     "ends %s for a woman as chapter 06 does",
@@ -66,7 +70,7 @@ describe("checkPhrase", () => {
   test("takes a separate female line only where the pronoun differs", () => {
     const check = checkPhrase(
       statementBrief,
-      generated({ line: `ผม=pǒm:r ${politeLine}`, female: `ฉัน=chán:h ${politeLine}` }),
+      generated({ line: withWord("ผม=pǒm:r"), female: withWord("ฉัน=chán:h") }),
     );
     expect(check).toMatchObject({
       ok: true,
@@ -90,7 +94,10 @@ describe("checkPhrase", () => {
   ])("ends a statement that only reports a question with %s falling", (word, thai) => {
     const line = `ไม่=mâi:f รู้=rúu:h ว่า=wâa:f เผ็ด=pèt:l ${word} *`;
     const reply = { ...vendorReply, line };
-    const text = generated({ line, replies: [reply, { ...reply, question: true }] });
+    const text = generated({
+      line: explain(line),
+      replies: [reply, { ...reply, question: true }],
+    });
     const spoken = { thai, particle: "kâ" };
     const asked = { thai: thai.replace("ค่ะ", "คะ"), particle: "ká" };
     expect(checkPhrase(statementBrief, text)).toMatchObject({
@@ -110,7 +117,7 @@ describe("checkPhrase", () => {
     ["a softener after ว่า", "ว่า=wâa:f เผ็ด=pèt:l นะ=ná:h *"],
     ["ว่า only inside another word", "ถูก=tùuk:l กว่า=gwàa:l ไหม=mái:h *"],
   ])("still ends a statement high with %s", (_name, line) => {
-    expect(checkPhrase(statementBrief, generated({ line }))).toMatchObject({
+    expect(checkPhrase(statementBrief, generated({ line: explain(line) }))).toMatchObject({
       ok: true,
       item: { lines: { female: { particle: "ká" } } },
     });
@@ -127,17 +134,62 @@ describe("checkPhrase", () => {
   });
 
   test("keeps the space Thai itself needs and hides the ones between words", () => {
-    const line = "ช้า=cháa:h ๆ=cháa:h _ หน่อย=nɔ̀i:l *";
+    const line = explain("ช้า=cháa:h ๆ=cháa:h _ หน่อย=nɔ̀i:l *");
     expect(checkPhrase(statementBrief, generated({ line }))).toMatchObject({
       ok: true,
       item: { lines: { male: { thai: "ช้าๆ หน่อยครับ" } } },
     });
   });
 
+  test("keeps one Word Meaning per word on both lines, none for the particle", () => {
+    expect(checkPhrase(statementBrief, generated())).toMatchObject({
+      ok: true,
+      item: {
+        lines: {
+          male: { wordMeanings: ["stop", "the market"] },
+          female: { wordMeanings: ["stop", "the market"] },
+        },
+      },
+    });
+  });
+
+  test.each([
+    [0, []],
+    [1, [vendorReply]],
+    [2, [vendorReply, questionReply]],
+  ] as const)("takes exactly the %i replies its brief asks for", (replies, written) => {
+    const brief = { ...statementBrief, replies };
+    expect(checkPhrase(brief, generated({ replies: written }))).toMatchObject({ ok: true });
+    for (const other of [[], [vendorReply], [vendorReply, questionReply]]) {
+      if (other.length === replies) continue;
+      expect(checkPhrase(brief, generated({ replies: other }))).toEqual({
+        ok: false,
+        problems: [`replies: write exactly ${replies}, not ${other.length}.`],
+      });
+    }
+  });
+
+  test("a reaction carries the Cue of its brief and no replies", () => {
+    const cue = "A friend shows you their new puppy";
+    const check = checkPhrase({ ...statementBrief, replies: 0, cue }, generated({ replies: [] }));
+    expect(check).toMatchObject({ ok: true, item: { cue, replyVariants: [] } });
+  });
+
+  test("names a word without its meaning", () => {
+    const check = checkPhrase(statementBrief, generated({ line: politeLine }));
+    expect(check).toEqual({
+      ok: false,
+      problems: [
+        'line: give the meaning of "จอด", as in thai=sound:tone=meaning.',
+        'line: give the meaning of "ตลาด", as in thai=sound:tone=meaning.',
+      ],
+    });
+  });
+
   test.each([
     ["not JSON", "Here is your phrase"],
     ["a missing line", generated({ line: undefined })],
-    ["a line without its polite ending", generated({ line: vendorReply.line })],
+    ["a line without its polite ending", generated({ line: explain(vendorReply.line) })],
     ["a word without its sound", generated({ line: withWord("หน้า") })],
     ["an unknown tone letter", generated({ line: withWord("หน้า=nâa:x") })],
     ["Sound Spelling where the Thai belongs", generated({ line: withWord("nâa=nâa:f") })],
@@ -168,7 +220,7 @@ describe("checkPhrase", () => {
       generated({ replies: [{ ...vendorReply, line: "ฉัน=chán:h *" }, questionReply] }),
     ],
     ["a written-out particle", generated({ line: withWord("ครับ=kráp:h") })],
-    ["a polite mark inside the line", generated({ line: `* ${politeLine}` })],
+    ["a polite mark inside the line", generated({ line: `* ${learnerLine}` })],
     ["an unsound female line", generated({ female: withWord("เผ็ด=phèt:l") })],
     ["allergy copy", generated({ line: withWord("แพ้กุ้ง=pɛ́ɛ:h-gûng:f") })],
     ["Thai script in the tip", generated({ tip: "Say ครับ last." })],
@@ -176,7 +228,7 @@ describe("checkPhrase", () => {
       "Thai that does not divide into its Sound Spelling, before any audio is bought",
       generated({ line: withWord("หน้า=nâa:f-nâa:f") }),
     ],
-    ["a line too long for the stage", generated({ line: `${"จอด=jɔ̀ɔt:l ".repeat(24)}*` })],
+    ["a line too long for the stage", generated({ line: explain(`${"จอด=jɔ̀ɔt:l ".repeat(24)}*`) })],
     [
       "a word wider than a phone row",
       generated({ line: withWord(`${"จอด".repeat(9)}=${Array(9).fill("jɔ̀ɔt:l").join("-")}`) }),
@@ -185,7 +237,8 @@ describe("checkPhrase", () => {
       "a reply that does not divide",
       generated({ replies: [{ ...vendorReply, line: "หน้า=nâa:f-nâa:f" }, questionReply] }),
     ],
-    ["one reply", generated({ replies: [vendorReply] })],
+    ["one reply where the brief asks for two", generated({ replies: [vendorReply] })],
+    ["Thai script in a Word Meaning", generated({ line: learnerLine.replace("=stop", "=จอด") })],
     [
       "a reply with a wrong tone",
       generated({ replies: [vendorReply, { ...questionReply, line: "มา=maa:r *" }] }),
@@ -194,6 +247,36 @@ describe("checkPhrase", () => {
     const check = checkPhrase(statementBrief, text);
     expect(check.ok).toBe(false);
     expect(check).not.toHaveProperty("item");
+  });
+});
+
+describe("checkWord", () => {
+  test("turns a single word into a card in both voices, without a particle", () => {
+    expect(checkWord(marketWord, generatedWord())).toMatchObject({
+      ok: true,
+      item: {
+        id: "market",
+        meaning: "The market",
+        lines: { male: { thai: "ตลาด" }, female: { thai: "ตลาด" } },
+      },
+    });
+  });
+
+  test("ends a Build-up step politely for each voice when the writer asks for it", () => {
+    const check = checkWord(marketWord, generatedWord({ line: learnerLine }));
+    expect(check).toMatchObject({
+      ok: true,
+      item: { lines: { male: { particle: "kráp" }, female: { particle: "kâ" } } },
+    });
+  });
+
+  test.each([
+    ["a word without its meaning", { line: "ตลาด=dtà:l-làat:l" }],
+    ["Thai that does not divide", { line: "ตลาด=dtà:l=market" }],
+    ["a pronoun only one voice uses", { line: "ผม=pǒm:r=I" }],
+    ["Thai script in the meaning", { meaning: "ตลาด" }],
+  ])("rejects %s", (_name, overrides) => {
+    expect(checkWord(marketWord, generatedWord(overrides)).ok).toBe(false);
   });
 });
 
@@ -285,5 +368,5 @@ describe("checkDish", () => {
 });
 
 function withWord(word: string): string {
-  return `${word} ${politeLine}`;
+  return explain(`${word} ${politeLine}`);
 }

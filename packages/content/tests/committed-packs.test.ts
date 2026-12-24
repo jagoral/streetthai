@@ -92,6 +92,7 @@ test("each voice says at least four different prices, so every drill question ha
   }
 });
 
-test("every phrase has two Reply Variants", () => {
-  expect(phrases.filter((card) => card.replyVariants.length !== 2)).toEqual([]);
+test("every phrase has Reply Variants or a Cue, so a Learner knows when it is said", () => {
+  const alone = phrases.filter((card) => card.replyVariants.length === 0 && card.cue === undefined);
+  expect(alone.map(({ id }) => id)).toEqual([]);
 });

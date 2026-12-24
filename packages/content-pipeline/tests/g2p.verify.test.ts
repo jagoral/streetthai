@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { z } from "zod";
+import { parseStudioPack, SyllableSplitError } from "@streetthai/content";
 import { tones, type Tone } from "@streetthai/ui";
 import {
   checkDish,
@@ -10,6 +11,8 @@ import {
   checkPrice,
   numberReadings,
   soundSpellingProblems,
+  toneMismatches,
+  type ToneLine,
 } from "../index.ts";
 
 interface GeneratedSyllable {
@@ -61,7 +64,14 @@ const generatedSyllables: readonly GeneratedSyllable[] = onsets.flatMap((onset) 
 ]);
 
 const corpus = z
-  .array(z.object({ id: z.string(), soundSpelling: z.string(), tones: z.array(z.enum(tones)) }))
+  .array(
+    z.object({
+      id: z.string(),
+      rawThai: z.string(),
+      soundSpelling: z.string(),
+      tones: z.array(z.enum(tones)),
+    }),
+  )
   .parse(
     JSON.parse(
       readFileSync(
@@ -130,6 +140,78 @@ describe("tones and Sound Spelling", () => {
   });
 });
 
+describe("tones derived from the Thai letters", () => {
+  test("every living consonant follows the spelling rules under every mark and ending", () => {
+    const letters = Object.values(consonantsByClass).join("");
+    expect(new Set(letters).size).toBe(42);
+    const wrong = Object.entries(consonantsByClass).flatMap(([name, consonants]) =>
+      [...consonants].flatMap((consonant) =>
+        toneForms.flatMap(({ write, rhyme, said }) => {
+          const tone = said[name === "low" ? 0 : name === "mid" ? 1 : 2];
+          const thai = write.replace("-", consonant);
+          const soundSpelling = `${onsetSounds.get(consonant)}${rhyme}`;
+          return tones
+            .filter((candidate) => {
+              const line = {
+                thai,
+                syllables: [{ soundSpelling, tone: candidate, joinsNext: false }],
+              };
+              return (toneMismatches(line).length === 0) !== (candidate === tone);
+            })
+            .map((candidate) => `${thai} ${candidate}`);
+        }),
+      ),
+    );
+    expect(wrong).toEqual([]);
+  });
+
+  test("every tone of the committed content follows from its letters, or waits for a native verdict", () => {
+    const found = committedLines.flatMap((line) =>
+      toneMismatches(line).map(({ word: thai }) => thai),
+    );
+    expect(new Set(found)).toEqual(new Set(awaitingNativeVerdict));
+  });
+
+  test("a wrong tone anywhere in the committed content is found", () => {
+    const missed = committedLines
+      .map((line) => ({ line, known: JSON.stringify(toneMismatches(line)) }))
+      .flatMap(({ line, known }) =>
+        line.syllables.flatMap((syllable, index) =>
+          tones
+            .filter((tone) => tone !== syllable.tone)
+            .filter((tone) => {
+              const syllables = line.syllables.with(index, { ...syllable, tone });
+              return JSON.stringify(toneMismatches({ ...line, syllables })) === known;
+            })
+            .map((tone) => `${line.thai} ${syllable.soundSpelling} ${tone}`),
+        ),
+      );
+    expect(new Set(missed.map((miss) => miss.split(" ").slice(-2).join(" ")))).toEqual(
+      new Set(["mái rising"]),
+    );
+  });
+
+  test("the golden corpus agrees, except in the spoken forms it records on purpose", () => {
+    const readable = corpus.flatMap(({ rawThai, soundSpelling, tones: said }) => {
+      const parts = soundSpelling
+        .split(" ")
+        .flatMap((spelled) =>
+          spelled
+            .split("-")
+            .map((part, index, all) => ({ part, joinsNext: index < all.length - 1 })),
+        );
+      const syllables = parts.map(({ part, joinsNext }, index) => ({
+        soundSpelling: part,
+        tone: said[index] ?? "mid",
+        joinsNext,
+      }));
+      return mismatchesIfReadable({ thai: rawThai, syllables });
+    });
+    expect(readable.length).toBeGreaterThanOrEqual(20);
+    expect(readable.flat()).toEqual(["หนึ่ง low", "เขา rising"]);
+  });
+});
+
 describe("number readings", () => {
   test("every reading of every price from 1 to 9,999 baht says that price, in the form asked for", () => {
     const wrong = everyPrice().flatMap((amount) =>
@@ -177,12 +259,13 @@ describe("polite particles", () => {
               intent: "Ask.",
               sentence: question ? "question" : "statement",
               access: "free",
+              replies: 2,
             },
             JSON.stringify({
               meaning: "A phrase.",
               tip: "Say it slowly.",
-              line: written(male),
-              ...(withPronoun ? { female: written(female) } : {}),
+              line: written(male, true),
+              ...(withPronoun ? { female: written(female, true) } : {}),
               replies: replies.map((variant) => ({
                 meaning: "A reply.",
                 question: variant.question,
@@ -193,8 +276,8 @@ describe("polite particles", () => {
           expect(check).toMatchObject({ ok: true });
           if (!check.ok) return;
           expect(check.item.lines).toEqual({
-            male: spokenByMan(male),
-            female: spokenByWoman(female, question),
+            male: { ...spokenByMan(male), wordMeanings: meaningsOf(male) },
+            female: { ...spokenByWoman(female, question), wordMeanings: meaningsOf(female) },
           });
           expect(check.item.replyVariants.map((variant) => variant.lines)).toEqual(
             replies.map((variant) => ({
@@ -261,6 +344,91 @@ describe("polite particles", () => {
     );
   });
 });
+
+const consonantsByClass = {
+  low: "คฆงชซฌญฑฒณทธนพฟภมยรลวฬฮ",
+  mid: "กจฎฏดตบปอ",
+  high: "ขฉฐถผฝศษสห",
+} as const;
+
+const soundLetters = {
+  bp: "ป",
+  dt: "ตฏ",
+  g: "ก",
+  p: "ผพภ",
+  t: "ถทธฐฑฒ",
+  k: "ขคฆ",
+  "": "อ",
+  b: "บ",
+  d: "ดฎ",
+  ng: "ง",
+  j: "จ",
+  ch: "ฉชฌ",
+  s: "สศษซ",
+  f: "ฝฟ",
+  h: "หฮ",
+  m: "ม",
+  n: "นณ",
+  y: "ยญ",
+  r: "ร",
+  l: "ลฬ",
+  w: "ว",
+} as const;
+
+const onsetSounds = new Map(
+  Object.entries(soundLetters).flatMap(([sound, letters]) =>
+    [...letters].map((letter): [string, string] => [letter, sound]),
+  ),
+);
+
+/** How a syllable is written around its consonant, and its tone for a low, mid and high one. */
+const toneForms: readonly ToneForm[] = [
+  { write: "-า", rhyme: "aa", said: ["mid", "mid", "rising"] },
+  { write: "-าน", rhyme: "aan", said: ["mid", "mid", "rising"] },
+  { write: "ไ-", rhyme: "ai", said: ["mid", "mid", "rising"] },
+  { write: "-่า", rhyme: "aa", said: ["falling", "low", "low"] },
+  { write: "-้า", rhyme: "aa", said: ["high", "falling", "falling"] },
+  { write: "-๊า", rhyme: "aa", said: ["high", "high", "high"] },
+  { write: "-๋า", rhyme: "aa", said: ["rising", "rising", "rising"] },
+  { write: "-ะ", rhyme: "a", said: ["high", "low", "low"] },
+  { write: "-ัก", rhyme: "ak", said: ["high", "low", "low"] },
+  { write: "-าก", rhyme: "aak", said: ["falling", "low", "low"] },
+  { write: "เ-ีย", rhyme: "ia", said: ["mid", "mid", "rising"] },
+  { write: "เ-ือด", rhyme: "ʉat", said: ["falling", "low", "low"] },
+];
+
+interface ToneForm {
+  readonly write: string;
+  readonly rhyme: string;
+  readonly said: readonly [low: Tone, mid: Tone, high: Tone];
+}
+
+/** Loanwords whose spoken tone no letter shows and no chapter or corpus entry fixes. */
+const awaitingNativeVerdict = ["แบงก์", "มิเตอร์", "สลิป"];
+
+const committed = parseStudioPack(
+  JSON.parse(
+    readFileSync(join(import.meta.dirname, "../../../src/content/packs/thin-slice.json"), "utf8"),
+  ),
+);
+const committedLines: readonly ToneLine[] = [
+  ...committed.phrases.flatMap((card) => [
+    card.lines,
+    ...card.replyVariants.map((reply) => reply.lines),
+  ]),
+  ...committed.prices.map((item) => item.lines),
+  ...committed.dishes.map((dish) => dish.sentences),
+].flatMap((said) => Object.values(said));
+
+/** Corpus Thai is often chat slang or digits, which no spelling can be divided into. */
+function mismatchesIfReadable(line: ToneLine): readonly (readonly string[])[] {
+  try {
+    return [toneMismatches(line).map(({ word: thai, derived }) => `${thai} ${derived}`)];
+  } catch (error) {
+    if (error instanceof SyllableSplitError) return [];
+    throw error;
+  }
+}
 
 function passes(spelling: string, tone: Tone): boolean {
   return soundSpellingProblems(spelling, tone).length === 0;
@@ -415,9 +583,13 @@ function startingWith(first: Word, line: Line): Line {
   return { ...line, words: [first, ...line.words] };
 }
 
-function written({ words, spaces, polite }: Line): string {
+function meaningsOf({ words }: Line): readonly string[] {
+  return words.map((_, index) => `word ${index}`);
+}
+
+function written({ words, spaces, polite }: Line, explained = false): string {
   const tokens = words.flatMap(({ thai, syllables }, index) => [
-    `${thai}=${syllables.map(({ soundSpelling, tone }) => `${soundSpelling}:${tone.charAt(0)}`).join("-")}`,
+    `${thai}=${syllables.map(({ soundSpelling, tone }) => `${soundSpelling}:${tone.charAt(0)}`).join("-")}${explained ? `=word_${index}` : ""}`,
     ...(hasSpaceAfter(words, spaces, index) ? ["_"] : []),
   ]);
   return [...tokens, ...(polite ? ["*"] : [])].join(" ");

@@ -90,11 +90,18 @@ export function createContentCatalog(
     const pack = await loadEntry(entry);
     if (!admitsPack(mode, pack)) return undefined;
     const visible = <T extends Reviewed>(item: T): boolean => admitsStatus(mode, item.status);
+    const phrases = pack.phrases.filter(visible);
+    const words = pack.words.filter(visible);
+    const known = new Set([...phrases, ...words].map(({ id }) => id));
     return {
       ...pack,
-      phrases: pack.phrases.filter(visible),
+      phrases,
       prices: pack.prices.filter(visible),
       dishes: pack.dishes.filter(visible),
+      words,
+      buildUps: pack.buildUps.filter(({ steps }) =>
+        steps.every((step) => known.has("word" in step ? step.word : step.phrase)),
+      ),
     };
   }
 
