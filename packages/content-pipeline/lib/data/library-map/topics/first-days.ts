@@ -7,7 +7,7 @@ export const firstDays: MapTopic = {
   time: "8 am",
   promise: "Eat, pay, get around and ask for help.",
   story:
-    "Nat goes home to unpack. You eat at Lek's, buy an iced tea and a snack, then lose your way. A taxi brings you home. The last two lines are emergency lines.",
+    "Nat goes home to unpack. You eat at Lek's, buy an iced tea and a snack, then lose your way. A taxi brings you home. The last Scene also holds your emergency lines.",
   cultureNotes: [
     {
       title: "Sounding polite",
@@ -141,7 +141,7 @@ export const firstDays: MapTopic = {
     },
     {
       id: "finding-your-way",
-      title: "Finding your way, finding help",
+      title: "Finding your way",
       phrases: [
         {
           id: "learning-thai",
@@ -174,6 +174,16 @@ export const firstDays: MapTopic = {
           replies: ["I'll speak slower.", "Can you keep up?"],
         },
         {
+          id: "say-that-again",
+          meaning: "Could you say that again?",
+          intent: "Ask someone to repeat what they said.",
+          sentence: "question",
+          to: "stranger",
+          verbs: ["speak", "can"],
+          warnings: [],
+          replies: ["I said, turn left.", "I'll write it down."],
+        },
+        {
           id: "where-toilet",
           meaning: "Where is the restroom?",
           intent: "In a restaurant or shopping mall. Ask where the toilet is.",
@@ -182,6 +192,22 @@ export const firstDays: MapTopic = {
           verbs: ["be-at"],
           warnings: [],
           replies: ["Go straight, then turn right.", "It's on the second floor."],
+        },
+      ],
+    },
+    {
+      id: "finding-help",
+      title: "Finding help",
+      phrases: [
+        {
+          id: "im-lost",
+          meaning: "I'm lost.",
+          intent: "Tell someone that you do not know the way.",
+          sentence: "statement",
+          to: "stranger",
+          verbs: [],
+          warnings: [],
+          replies: ["Where do you want to go?", "Come, I'll show you."],
         },
         {
           id: "stop-here",
@@ -215,6 +241,17 @@ export const firstDays: MapTopic = {
           verbs: ["go"],
           warnings: [],
           replies: ["Which hospital?", "Get in, quick!"],
+        },
+        {
+          id: "call-an-ambulance",
+          meaning: "Please call an ambulance!",
+          intent: "Ask a passer-by to phone for an ambulance.",
+          sentence: "statement",
+          to: "stranger",
+          verbs: [],
+          warnings: [],
+          replies: ["They're on their way.", "Don't move."],
+          localUse: "The ambulance number is 1669.",
         },
       ],
     },

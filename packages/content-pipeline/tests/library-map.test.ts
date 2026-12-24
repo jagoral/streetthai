@@ -93,10 +93,17 @@ test("Greetings and small talk holds the 20 agreed phrases", () => {
   expect(topics[0]?.cultureNotes).toHaveLength(2);
 });
 
-test("First days holds today's free phrases and the two emergency lines", () => {
+test("First days holds today's free phrases and the emergency lines the owner made free", () => {
   const freeToday = thinSliceBriefs.phrases.filter(({ access }) => access === "free");
   expect(idsIn("first-days").toSorted()).toEqual(
-    [...freeToday.map(({ id }) => id), "help-me", "to-hospital"].toSorted(),
+    [
+      ...freeToday.map(({ id }) => id),
+      "help-me",
+      "to-hospital",
+      "im-lost",
+      "say-that-again",
+      "call-an-ambulance",
+    ].toSorted(),
   );
 });
 

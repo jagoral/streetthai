@@ -27,7 +27,7 @@ export const people = {
     address: 'Usually no word for "you". Older sibling when you need one.',
   },
   staff: {
-    who: "Temple, museum, cafe or massage staff",
+    who: "Temple, museum, cafe, massage, hotel or station staff",
     address: 'Usually no word for "you". Older sibling when you need one.',
   },
   stranger: { who: "A stranger", address: "Older sibling when you need to get their attention." },
