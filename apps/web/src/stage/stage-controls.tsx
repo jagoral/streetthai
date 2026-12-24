@@ -1,5 +1,6 @@
 import { politeWords, voices } from "@streetthai/content";
 import type { ReactNode } from "react";
+import { useVoiced } from "../components/device-marks.tsx";
 import { slowerRate } from "../components/slower-toggle.tsx";
 import { SelectionPill } from "../components/selection-pill.tsx";
 import { Toggle } from "../components/ui/toggle.tsx";
@@ -45,8 +46,10 @@ export function StageChoice<Option extends string>({
   onChoose,
   sound = false,
 }: StageChoiceProps<Option>) {
+  const voiced = useVoiced();
   return (
     <ToggleGroup
+      {...(sound && voiced)}
       aria-label={label}
       value={[chosen]}
       onValueChange={(next) => {

@@ -1,6 +1,5 @@
-import type { PhraseCard, Voice } from "@streetthai/content";
-import type { StreetThaiDb } from "@streetthai/db";
-import { Suspense, useCallback, useEffect, useSyncExternalStore } from "react";
+import type { PhraseCard } from "@streetthai/content";
+import { Suspense, useEffect } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { BillingApiClient } from "../../billing/api-client.ts";
 import type { Clock } from "../../billing/clock.ts";
@@ -20,7 +19,7 @@ import type { FocusReturn } from "../../lib/focus-return.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { SignInSteps } from "../account/sign-in-sheet.tsx";
 import type { SignIn } from "../account/use-sign-in.ts";
-import { voiceForPoliteParticle } from "../learner/use-learner-voice.ts";
+import { useLearner } from "../learner/use-learner-voice.ts";
 import { PoliteWordRow } from "./polite-word-sheet.tsx";
 import {
   SettingsExternalRow,
@@ -72,7 +71,7 @@ function SettingsRows({
   const { db } = useStreetThaiDb(connection);
   const session = useLearnerSession(billingApi.session);
   const access = useOfflineEntitlement(db, clock);
-  const politeVoice = useSavedPoliteVoice(db);
+  const { voice } = useLearner(connection);
 
   useEffect(() => {
     void refreshEntitlementFromServer(billingApi, db, clock);
@@ -105,9 +104,9 @@ function SettingsRows({
         </li>
         <li className="flex flex-col pt-4.5">
           <PoliteWordRow
-            db={db}
             audio={audio}
-            saved={politeVoice}
+            chosen={voice}
+            onChoose={connection.learner.choose}
             sample={sample}
             motion={motion}
           />
@@ -178,19 +177,4 @@ function AccessRow({ access, now, focusReturn }: AccessRowProps) {
       detail={`Ended on ${formatCalendarDate(endedAt)}`}
     />
   );
-}
-
-function useSavedPoliteVoice(db: StreetThaiDb): Voice | undefined {
-  const subscribe = useCallback(
-    (onChange: () => void) => {
-      const subscription = db.learnerSettings.subscribeChanges(onChange);
-      return () => subscription.unsubscribe();
-    },
-    [db],
-  );
-  const read = useCallback(() => {
-    const particle = db.politeParticle();
-    return particle === undefined ? undefined : voiceForPoliteParticle(particle);
-  }, [db]);
-  return useSyncExternalStore(subscribe, read, read);
 }

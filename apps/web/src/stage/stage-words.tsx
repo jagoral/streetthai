@@ -1,6 +1,7 @@
 import type { Syllable } from "@streetthai/content";
 import { fitLine, lineJoinGap, lineWordGap, type LineLook, type PhraseSize } from "@streetthai/ui";
 import { useLayoutEffect, useRef, useState } from "react";
+import { useVoiced } from "../components/device-marks.tsx";
 import { RidingBall, ToneSyllable, type OpeningPart } from "../components/tone-syllables.tsx";
 import type { BallRide } from "../ride/use-ball-ride.ts";
 import { useStageWindow } from "./stage-window.ts";
@@ -44,6 +45,7 @@ export function StageWords({
   restsAtEnd = false,
 }: StageWordsProps) {
   const { scale } = useStageWindow();
+  const voiced = useVoiced();
   const space = useRef<HTMLDivElement>(null);
   const [measured, setMeasured] = useState<MeasuredSpace | undefined>(undefined);
   const [shown, setShown] = useState<readonly Syllable[]>([]);
@@ -89,6 +91,7 @@ export function StageWords({
 
   return (
     <div
+      {...voiced}
       ref={space}
       data-slot="stage-words"
       className="relative min-w-0 flex-1"

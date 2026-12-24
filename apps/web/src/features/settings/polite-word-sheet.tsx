@@ -5,8 +5,7 @@ import {
   type SpokenLine,
   type Voice,
 } from "@streetthai/content";
-import type { StreetThaiDb } from "@streetthai/db";
-import { useId, useOptimistic, useTransition } from "react";
+import { useId } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { ClipError } from "../../components/play-button.tsx";
@@ -22,14 +21,13 @@ import { Chevron } from "../../components/chevron.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
-import { politeParticleForVoice } from "../learner/use-learner-voice.ts";
 import { settingsRowClassName } from "./settings-row.tsx";
 
 export interface PoliteWordRowProps {
-  db: StreetThaiDb;
   audio: AudioPlayer;
-  /** The voice of the saved polite word, or `undefined` before the learner picks one. */
-  saved: Voice | undefined;
+  /** The voice of the polite word, or `undefined` before the learner picks one. */
+  chosen: Voice | undefined;
+  onChoose: (voice: Voice) => void;
   /** The phrase that both choices say. Without one each choice shows its polite word alone. */
   sample: PhraseCard | undefined;
   motion?: RideMotion | undefined;
@@ -39,17 +37,8 @@ export interface PoliteWordRowProps {
  * The polite word in Settings, and the sheet that changes it. A tap on a line picks it and plays the
  * sample once in that voice, while the ball rides its strokes.
  */
-export function PoliteWordRow({ db, audio, saved, sample, motion }: PoliteWordRowProps) {
-  const [picked, showPicked] = useOptimistic(saved);
-  const [saving, startSaving] = useTransition();
-  const word = picked === undefined ? undefined : politeWords[picked];
-
-  function pick(voice: Voice) {
-    startSaving(async () => {
-      showPicked(voice);
-      await db.savePoliteParticle(politeParticleForVoice(voice));
-    });
-  }
+export function PoliteWordRow({ audio, chosen, onChoose, sample, motion }: PoliteWordRowProps) {
+  const word = chosen === undefined ? undefined : politeWords[chosen];
 
   return (
     <BottomSheet>
@@ -95,12 +84,7 @@ export function PoliteWordRow({ db, audio, saved, sample, motion }: PoliteWordRo
             )}
           </div>
         )}
-        <div
-          role="radiogroup"
-          aria-label="Polite word"
-          aria-busy={saving}
-          className="flex flex-col gap-1.5 px-3"
-        >
+        <div role="radiogroup" aria-label="Polite word" className="flex flex-col gap-1.5 px-3">
           {voices.map((voice, index) => (
             <PoliteWordChoice
               key={voice}
@@ -108,9 +92,9 @@ export function PoliteWordRow({ db, audio, saved, sample, motion }: PoliteWordRo
               sample={sample}
               audio={audio}
               motion={motion}
-              checked={picked === voice}
-              holdsRing={picked === undefined ? index === 0 : picked === voice}
-              onPick={pick}
+              checked={chosen === voice}
+              holdsRing={chosen === undefined ? index === 0 : chosen === voice}
+              onPick={onChoose}
             />
           ))}
         </div>

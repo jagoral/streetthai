@@ -1,5 +1,6 @@
 import type { Syllable } from "@streetthai/content";
 import { toneStrokePath, type Tone } from "@streetthai/ui";
+import { useVoiced } from "../components/device-marks.tsx";
 
 export interface TuneStrokesProps {
   syllables: readonly Syllable[];
@@ -11,11 +12,13 @@ export interface TuneStrokesProps {
 
 /** The bare tone strokes of a line as one small mark, every syllable equally wide. */
 export function TuneStrokes({ syllables, step, height, line }: TuneStrokesProps) {
+  const voiced = useVoiced();
   const width = step * syllables.length;
   const each = (width + gap) / syllables.length;
   const high = height - line;
   return (
     <svg
+      {...voiced}
       aria-hidden="true"
       data-slot="tune"
       viewBox={`0 0 ${width} ${height}`}

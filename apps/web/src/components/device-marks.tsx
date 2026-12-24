@@ -1,5 +1,6 @@
-import { ScriptOnce } from "@tanstack/react-router";
+import { ScriptOnce, useHydrated } from "@tanstack/react-router";
 import { lastAccessKey } from "../billing/last-access.ts";
+import { politeWordKey } from "../db/learner-voice-store.ts";
 import { placesKey } from "../features/topics/places.ts";
 
 /**
@@ -11,10 +12,28 @@ export function DeviceMarks() {
   return <ScriptOnce>{marks}</ScriptOnce>;
 }
 
+/**
+ * Marks the page of a Learner who says kâ, before it is painted. The HTML of every page speaks with kráp,
+ * so what depends on the voice stays hidden, in its place, until the app has put it right (`useVoiced`).
+ */
+export const politeMark = `try{if(/^ka/.test(localStorage.getItem(${JSON.stringify(politeWordKey)})))document.documentElement.dataset.polite="ka"}catch(e){}`;
+
+/** Spread it on an element whose words, sound or state depend on the Learner's voice. */
+export function useVoiced(): VoicedMark {
+  return useHydrated() ? settledVoice : waitingVoice;
+}
+
+export interface VoicedMark {
+  readonly "data-voiced"?: "";
+}
+
 /** Hides what depends on the Learner's place in the Topics. */
 export const hiddenForPlace = "in-data-[place]:data-[settled=false]:invisible";
 
 /** Hides what looks different to a Learner who has, or had, paid access. */
 export const hiddenForAccess = "in-data-[had-pass]:data-[settled=false]:invisible";
+
+const settledVoice: VoicedMark = {};
+const waitingVoice: VoicedMark = { "data-voiced": "" };
 
 const marks = `try{var d=document.documentElement.dataset;if(localStorage.getItem(${JSON.stringify(placesKey)}))d.place="";if(/"(paidUntil|endedAt)":"/.test(localStorage.getItem(${JSON.stringify(lastAccessKey)})||""))d.hadPass=""}catch(e){}`;

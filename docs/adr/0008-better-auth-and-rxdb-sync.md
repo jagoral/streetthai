@@ -50,6 +50,19 @@ All three require `{ auth: true }` and scope every query to the session's learne
 
 A learner without an account writes only to local RxDB, and nothing replicates. On first sign-in, replication starts. Local documents the server has never seen are pushed without an `assumedMasterState` and applied. A document that already exists on the server, because the learner used the app on another device first, conflicts and the server version wins. Anonymous server accounts are not created, so the API never holds data for someone who has not signed in.
 
+## Two marks tell a page what the database cannot say in time
+
+The database opens after the first paint, but the page must know at once which polite word the Learner says and whether they have started. [`learner-voice-store.ts`](../../apps/web/src/db/learner-voice-store.ts) therefore keeps two marks in `localStorage`, and it is the only code that writes the polite word.
+
+| Mark | Holds | Written |
+| :--- | :--- | :--- |
+| `streetthai.polite-word.v1` | `krap` or `ka`, with `*` until the database has saved it | with every choice |
+| `streetthai.started.v1` | `1` | when the Learner chooses on a screen of the app, or presses Start; once for a word saved before the marks existed |
+
+- **The database wins over the mark**, except over one with `*`, which is saved again.
+- **A change that the database reports never starts the app** and never replaces a word this tab has not saved yet.
+- **Every page is prerendered with `kráp`.** For somebody who says `kâ`, the parts that depend on the voice (`useVoiced`) stay hidden, in their place, until the app has put them right. Nobody who says `kâ` is greeted with `kráp`.
+
 ## The Memory Bank is one document per saved phrase, on the device only
 
 A saved phrase is one document, `{ id, savedAt }`, in the RxDB collection `memory_bank` ([`memory-bank.ts`](../../packages/db/lib/memory-bank.ts)). It has no replication routes yet, so it never leaves the device. Two devices that save different phrases touch different documents, and removing a phrase leaves RxDB's deleted document as a tombstone, so a later push can tell the server about the removal instead of the server's copy bringing the phrase back.

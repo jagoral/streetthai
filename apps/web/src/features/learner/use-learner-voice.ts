@@ -1,25 +1,12 @@
 import type { Voice } from "@streetthai/content";
-import type { PoliteParticle } from "@streetthai/db";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useSyncExternalStore } from "react";
+import { unknownLearner, type LearnerVoice } from "../../db/learner-voice-store.ts";
 import type { DbConnection } from "../../db/use-street-thai-db.ts";
 
-/** Default speaker voice before the learner saves a polite particle in Settings. */
+/** The voice of every screen until the Learner has chosen a polite word. */
 export const DEFAULT_LEARNER_VOICE: Voice = "male";
 
-/** Maps a persisted `PoliteParticle` preference (`"krap"` / `"ka"`) to its content `Voice`. */
-export function voiceForPoliteParticle(particle: PoliteParticle): Voice {
-  return voiceByPoliteParticle[particle];
-}
-
-/** Maps a content `Voice` (`"male"` / `"female"`) to its persisted `PoliteParticle` preference. */
-export function politeParticleForVoice(voice: Voice): PoliteParticle {
-  return politeParticleByVoice[voice];
-}
-
-/**
- * Non-blocking, SSR-safe subscription to the learner's saved speaker voice from RxDB. Returns
- * `DEFAULT_LEARNER_VOICE` during SSR and until the learner saves a polite particle.
- */
+/** The voice of the Learner's polite word. The server and the first render in the browser say male. */
 export function useLearnerVoice(connection: DbConnection | undefined): Voice {
   return useLearnerVoiceChoice(connection).voice;
 }
@@ -31,63 +18,22 @@ export interface LearnerVoiceChoice {
 }
 
 /**
- * `useLearnerVoice` with a way to change it. A choice shows at once and is saved as the polite
- * particle; when the device cannot save it, it lasts as long as the screen.
+ * `useLearnerVoice` with a way to change it. A choice shows at once and is saved as the polite word;
+ * when the device cannot save it, it lasts until the app closes.
  */
 export function useLearnerVoiceChoice(connection: DbConnection | undefined): LearnerVoiceChoice {
-  const [voice, setVoice] = useState<Voice>(
-    () => (connection && lastKnown.get(connection)) ?? DEFAULT_LEARNER_VOICE,
-  );
-
-  useEffect(() => {
-    if (connection === undefined) return;
-    let active = true;
-    let unsubscribe: (() => void) | undefined;
-
-    void connection.open().then(
-      ({ db }) => {
-        if (!active) return;
-        const sync = () => {
-          const saved = db.politeParticle();
-          const next = saved === undefined ? DEFAULT_LEARNER_VOICE : voiceForPoliteParticle(saved);
-          lastKnown.set(connection, next);
-          setVoice(next);
-        };
-        sync();
-        const subscription = db.learnerSettings.subscribeChanges(sync);
-        unsubscribe = () => subscription.unsubscribe();
-      },
-      () => undefined,
-    );
-
-    return () => {
-      active = false;
-      unsubscribe?.();
-    };
-  }, [connection]);
-
-  const choose = useCallback(
-    (next: Voice) => {
-      setVoice(next);
-      void connection
-        ?.open()
-        .then(({ db }) => db.savePoliteParticle(politeParticleForVoice(next)))
-        .catch(() => undefined);
-    },
-    [connection],
-  );
-
+  const { voice = DEFAULT_LEARNER_VOICE } = useLearner(connection);
+  const choose = useCallback((next: Voice) => connection?.learner.choose(next), [connection]);
   return { voice, choose };
 }
 
-const lastKnown = new WeakMap<DbConnection, Voice>();
+/** Everything this device knows about the Learner's polite word. */
+export function useLearner(connection: DbConnection | undefined): LearnerVoice {
+  const { subscribe, read } = connection?.learner ?? nobody;
+  return useSyncExternalStore(subscribe, read, () => unknownLearner);
+}
 
-const voiceByPoliteParticle = {
-  krap: "male",
-  ka: "female",
-} as const satisfies Readonly<Record<PoliteParticle, Voice>>;
-
-const politeParticleByVoice = {
-  male: "krap",
-  female: "ka",
-} as const satisfies Readonly<Record<Voice, PoliteParticle>>;
+const nobody = {
+  subscribe: () => () => {},
+  read: () => unknownLearner,
+};
