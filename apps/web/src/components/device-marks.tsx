@@ -1,4 +1,5 @@
 import { ScriptOnce, useHydrated } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { lastAccessKey } from "../billing/last-access.ts";
 import { politeWordKey } from "../db/learner-voice-store.ts";
 import { placesKey } from "../features/topics/places.ts";
@@ -20,7 +21,11 @@ export const politeMark = `try{if(/^ka/.test(localStorage.getItem(${JSON.stringi
 
 /** Spread it on an element whose words, sound or state depend on the Learner's voice. */
 export function useVoiced(): VoicedMark {
-  return useHydrated() ? settledVoice : waitingVoice;
+  const hydrated = useHydrated();
+  useEffect(() => {
+    if (hydrated) dropPoliteMark();
+  }, [hydrated]);
+  return hydrated ? settledVoice : waitingVoice;
 }
 
 export interface VoicedMark {
@@ -32,6 +37,13 @@ export const hiddenForPlace = "in-data-[place]:data-[settled=false]:invisible";
 
 /** Hides what looks different to a Learner who has, or had, paid access. */
 export const hiddenForAccess = "in-data-[had-pass]:data-[settled=false]:invisible";
+
+/** Once nothing waits, because the browser would look for waiting parts again with every frame of the ball. */
+function dropPoliteMark(): void {
+  const { dataset } = document.documentElement;
+  if (dataset["polite"] === undefined || document.querySelector("[data-voiced]") !== null) return;
+  delete dataset["polite"];
+}
 
 const settledVoice: VoicedMark = {};
 const waitingVoice: VoicedMark = { "data-voiced": "" };

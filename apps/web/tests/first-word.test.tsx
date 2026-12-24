@@ -63,6 +63,7 @@ test.for(["phrase", "dish"] as const)(
     await expect.element(page.getByText(/^kâ/).first()).toBeVisible();
     expect(seen.filter((text) => text.includes("kráp"))).toEqual([]);
     expect(loadingLine()).toBe("none");
+    await expect.poll(() => html.dataset["polite"]).toBeUndefined();
   },
 );
 
