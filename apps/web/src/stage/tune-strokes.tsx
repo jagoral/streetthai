@@ -38,12 +38,13 @@ export function TuneStrokes({ syllables, step, height, line }: TuneStrokesProps)
   );
 }
 
-const gap = 3;
-
-const toneStroke = {
+/** The colour of a tone's stroke. */
+export const toneStroke = {
   mid: "stroke-tone-mid",
   low: "stroke-tone-low",
   falling: "stroke-tone-falling",
   high: "stroke-tone-high",
   rising: "stroke-tone-rising",
 } as const satisfies Record<Tone, string>;
+
+const gap = 3;

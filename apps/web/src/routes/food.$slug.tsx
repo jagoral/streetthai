@@ -1,23 +1,31 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { AppShell, BodyText } from "../components/app-shell.tsx";
+import { DishDesktop } from "../features/food/dish-desktop.tsx";
 import { DishScreen } from "../features/food/dish-screen.tsx";
-import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
+import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
+import { ByWidth } from "../stage/by-width.tsx";
 
 export const Route = createFileRoute("/food/$slug")({
   loader: async ({ params, context }) => {
     const dish = await context.content.getDish(params.slug);
     if (dish === undefined) throw notFound();
-    return dish;
+    return { dish, dishes: await context.content.listDishes() };
   },
   component: DishPage,
   notFoundComponent: DishNotFound,
 });
 
 function DishPage() {
-  const dish = Route.useLoaderData();
-  const { audio, db } = Route.useRouteContext();
-  const voice = useLearnerVoice(db);
-  return <DishScreen key={dish.slug} dish={dish} audio={audio} initialVoice={voice} />;
+  const { dish, dishes } = Route.useLoaderData();
+  const { audio, db, slower, stage } = Route.useRouteContext();
+  const { voice, choose } = useLearnerVoiceChoice(db);
+  const order = { dish, audio, voice, onVoiceChange: choose };
+  return (
+    <ByWidth
+      phone={<DishScreen key={dish.slug} {...order} />}
+      desktop={<DishDesktop {...order} dishes={dishes} slower={slower} memory={stage} />}
+    />
+  );
 }
 
 function DishNotFound() {

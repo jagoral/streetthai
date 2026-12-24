@@ -1,6 +1,7 @@
-import type { Dish, DishSentence } from "@streetthai/content";
+import type { Dish, DishSentence, Voice } from "@streetthai/content";
 import { designTokens } from "@streetthai/ui";
 import { useParams } from "@tanstack/react-router";
+import { useState } from "react";
 import { beforeAll, describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
@@ -334,9 +335,16 @@ function mountFood(
         path: "/food/$slug",
         component: function DishRoute() {
           const { slug } = useParams({ strict: false });
+          const [voice, setVoice] = useState<Voice>("male");
           const dish = dishes.find((candidate) => candidate.slug === slug);
           return dish === undefined ? null : (
-            <DishScreen dish={dish} audio={audio} motion={motion} />
+            <DishScreen
+              dish={dish}
+              audio={audio}
+              voice={voice}
+              onVoiceChange={setVoice}
+              motion={motion}
+            />
           );
         },
       },

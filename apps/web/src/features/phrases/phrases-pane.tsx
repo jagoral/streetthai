@@ -64,7 +64,6 @@ export function PhrasesPane({
         locked={locked}
         playing={open && playing}
         onOpen={(event) => {
-          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
           if (waiting || (open && onReplay !== undefined)) {
             event.preventDefault();
             if (!waiting) onReplay?.();

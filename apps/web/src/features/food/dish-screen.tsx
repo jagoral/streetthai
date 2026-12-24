@@ -1,6 +1,5 @@
 import type { Dish, Voice } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { Chevron } from "../../components/chevron.tsx";
@@ -10,30 +9,23 @@ import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import { VoiceChoice } from "../../components/voice-choice.tsx";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
-import { DEFAULT_LEARNER_VOICE } from "../learner/use-learner-voice.ts";
 import { ShowTheVendor } from "./show-the-vendor.tsx";
 
 export interface DishScreenProps {
   dish: Dish;
   audio: AudioPlayer;
-  initialVoice?: Voice;
+  voice: Voice;
+  onVoiceChange: (voice: Voice) => void;
   motion?: RideMotion | undefined;
 }
 
 /**
  * The core dish page, a pushed screen: the dish name, the order as tone syllables, the polite word
- * choice (kráp or kâ), and at the bottom Show the vendor and Play, the ball that rides the strokes.
+ * choice (kráp or kâ), which is saved for the whole app, and at the bottom Show the vendor and Play, the ball that rides the strokes.
  * Each polite word has its own stored sentence and clip; the page never splices a particle onto a
  * shared stem. The Thai script is only in Show the vendor.
  */
-export function DishScreen({
-  dish,
-  audio,
-  initialVoice = DEFAULT_LEARNER_VOICE,
-  motion,
-}: DishScreenProps) {
-  const [overrideVoice, setOverrideVoice] = useState<Voice | undefined>(undefined);
-  const voice = overrideVoice ?? initialVoice;
+export function DishScreen({ dish, audio, voice, onVoiceChange, motion }: DishScreenProps) {
   const sentence = dish.sentences[voice];
   const playback = useClipPlayback({ audio, url: sentence.clip?.url });
   const ride = useBallRide({ playback, line: sentence, motion });
@@ -92,7 +84,7 @@ export function DishScreen({
           <p className="text-ui-md">Your polite word</p>
           <VoiceChoice
             voice={voice}
-            onVoiceChange={setOverrideVoice}
+            onVoiceChange={onVoiceChange}
             label="Your polite word"
             soundSpellings={particleLabels}
           />

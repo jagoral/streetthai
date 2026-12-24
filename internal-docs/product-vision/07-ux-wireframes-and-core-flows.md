@@ -96,6 +96,8 @@ Every Home label says what happens when you tap it, in words a first-time learne
 
 **Desktop Phrases is a list beside a stage.** The list keeps its own scroll, puts free phrases first and holds the rest under "With the Thailand Pass". A row opens its phrase at `/phrases/<id>` and plays it. Up and Down open the next or previous row in silence. The replies stand as cards under the phrase: 1 and 2 trade a card with the large words and play it, and the switch at the top then changes their voice instead of the polite word. Show to Local covers the whole window until Esc. Going back to Phrases opens the first phrase in silence.
 
+**Desktop Food shows every dish at once.** The menu fills the width beside the rail with three columns of dish names, each followed by the tone strokes of the dish alone, without how many plates and the polite word. Under the pointer the strokes grow and a ball rides them once. The menu is one stop for Tab: the arrow keys move inside it, and Enter or a click opens the dish and plays it.
+
 **The Phrases tab plays each phrase in place.** A row shows the meaning and its tone strokes at list size, on the page with no box. Tapping it plays the phrase in the learner's voice with a small ball, tapping it again stops it, and starting another row stops the first. The active row, the last one played or else the first, shows the ring and a 44px arrow that opens its Phrase Card. Every row has that link for keyboards and screen readers. Rows play at normal speed, because Slower has no button here. When a clip fails, one line in its row says so. `Preview Audio` stands under the title, and the list shows no Thai script.
 
 ### C. Phrase Card (One Phrase in Focus; Everything Else One Tap Away)
@@ -165,8 +167,9 @@ The dish page in the app lets a learner hear one order and show it. It has the P
 └──────────────────────────────┘  └──────────────────────────────┘
 ```
 
-- **Your polite word** switches the whole order: `kráp` and `kâ` each have their own stored sentence and **Audio Clip**. Nothing is spliced.
+- **Your polite word** switches the whole order: `kráp` and `kâ` each have their own stored sentence and **Audio Clip**. Nothing is spliced. The choice is saved for the whole app.
 - **Show the vendor** opens the stored Thai full screen, letter for letter. The type is 54px, or smaller when the widest word needs it, and never below 48px. Rows break only between Sound Spelling words ([`thaiWords`](../../packages/content/lib/thai-words.ts)), so every browser breaks them the same way. On a phone narrower than 360px, a word still too wide for its row at 48px breaks between its syllables. Only the words scroll, and `More below` stands above Play while some Thai is hidden.
+- **On desktop the dish opens at `/food/<slug>` beside the list of dishes.** Down and Up open the next dish silently, Space plays, and Esc goes back to the menu with the focus on that dish. An order too long for one row breaks before how many plates, and Show the vendor always breaks there ([`orderParts`](../../apps/web/src/features/food/order-parts.ts)). The order also stands in Thai on a card, and that card opens Show the vendor too.
 - **One ink button per screen:** on the dish page it is Play, the ball. Show the vendor has the soft `secondary` fill. On the vendor screen it is `Play it out loud`, the only button there besides Close.
 - **One clip, two Play buttons:** a clip goes on when Show the vendor opens or closes. There, Play reads `Stop` while it sounds. When a clip fails, one line above the buttons says so on both screens, and the Thai stays.
 

@@ -106,7 +106,9 @@ test("the mango sticky rice word steps down a size on a narrow phone instead of 
   if (dish === undefined) throw new Error("the pack has no mango sticky rice");
 
   await page.viewport(414, 896);
-  await mountScreen(<DishScreen dish={dish} audio={new FakeAudioPlayer()} />);
+  await mountScreen(
+    <DishScreen dish={dish} audio={new FakeAudioPlayer()} voice="male" onVoiceChange={() => {}} />,
+  );
   expect(sizeOf(phraseElement())).toBe("long");
   expect(brokenWords()).toEqual([]);
 
@@ -120,7 +122,14 @@ describe("every line of the pack at 360px", () => {
   const screens = [
     ...dishes.map((dish) => ({
       name: dish.slug,
-      screen: <DishScreen dish={dish} audio={new FakeAudioPlayer()} />,
+      screen: (
+        <DishScreen
+          dish={dish}
+          audio={new FakeAudioPlayer()}
+          voice="male"
+          onVoiceChange={() => {}}
+        />
+      ),
     })),
     ...phrases.map((card) => ({
       name: card.id,
