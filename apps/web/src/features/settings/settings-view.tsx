@@ -80,7 +80,7 @@ function SettingsRows({
 
   return (
     <>
-      <ul className="-mx-3 flex flex-col">
+      <ul className="-mx-3 flex flex-col pt-1.5">
         <li>
           {session === null ? (
             <button

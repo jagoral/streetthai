@@ -8,13 +8,14 @@ import {
   remainingCalendarDays,
   useOfflineEntitlement,
 } from "../../billing/use-entitlement.ts";
+import { actionClassName } from "../../components/action-class.ts";
 import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.ts";
 import { paddleBuyerPortalUrl } from "../../legal/refund.ts";
 import type { FocusReturn } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
 import { DaysAhead } from "../paywall/days-ahead.tsx";
 import { SettingsExternalRow, SettingsLegalRow } from "./settings-row.tsx";
-import { SettingsScreen, settingsActionClassName } from "./settings-screen.tsx";
+import { SettingsScreen } from "./settings-screen.tsx";
 
 export interface PassScreenProps {
   connection: DbConnection;
@@ -50,7 +51,7 @@ function Pass({ connection, clock, focusReturn }: PassScreenProps) {
           to="/plans"
           ref={(element) => focusReturn.returnFocus("pass-extend", element)}
           onClick={() => focusReturn.opened("pass-extend")}
-          className={cn(settingsActionClassName, "bg-primary text-primary-foreground")}
+          className={cn(actionClassName, "bg-primary text-primary-foreground")}
         >
           Extend by {THAILAND_PASS_DAYS} days
         </Link>
@@ -64,7 +65,7 @@ function Pass({ connection, clock, focusReturn }: PassScreenProps) {
       <div className="py-4">
         <DaysAhead daysLeft={daysLeft} extended={false} leftColor="ink" />
       </div>
-      <p className="text-ui-md">Until {formatCalendarDate(activeUntil)}</p>
+      <p className="text-ui-lead">Until {formatCalendarDate(activeUntil)}</p>
       <p className="pt-1.5 text-muted-foreground">Your pass does not renew.</p>
       <div className="-mx-3 mt-auto pt-9">
         <SettingsExternalRow

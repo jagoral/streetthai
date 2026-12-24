@@ -4,11 +4,12 @@ import { Suspense } from "react";
 import type { BillingApiClient } from "../../billing/api-client.ts";
 import type { Clock } from "../../billing/clock.ts";
 import { useLearnerSession } from "../../billing/use-entitlement.ts";
+import { actionClassName } from "../../components/action-class.ts";
 import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.ts";
 import { supportEmail } from "../../legal/refund.ts";
 import { cn } from "../../lib/utils.ts";
 import { SettingsExternalRow, SettingsLegalRow } from "./settings-row.tsx";
-import { SettingsScreen, settingsActionClassName } from "./settings-screen.tsx";
+import { SettingsScreen } from "./settings-screen.tsx";
 
 export interface AccountScreenProps {
   connection: DbConnection;
@@ -40,7 +41,7 @@ function Account({ connection, billingApi, clock }: AccountScreenProps) {
         <button
           type="button"
           onClick={() => void signOut(billingApi, db, clock)}
-          className={cn(settingsActionClassName, "bg-secondary text-secondary-foreground")}
+          className={cn(actionClassName, "bg-secondary text-secondary-foreground")}
         >
           Sign out
         </button>

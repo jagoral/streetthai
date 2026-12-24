@@ -1,20 +1,23 @@
 import type { StreetThaiDb } from "@streetthai/db";
-import { useId, type RefObject } from "react";
+import { useId, useRef, type RefObject } from "react";
 import type { BillingApiClient } from "../../billing/api-client.ts";
 import type { Clock } from "../../billing/clock.ts";
 import type { EntitlementRefreshResult } from "../../billing/entitlement-sync.ts";
 import type { LearnerSession } from "../../billing/session-store.ts";
-import { CloseIcon } from "../../components/close-icon.tsx";
+import { actionClassName } from "../../components/action-class.ts";
+import { Chevron } from "../../components/chevron.tsx";
 import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetDescription,
-  SheetTitle,
-} from "../../components/ui/sheet.tsx";
+  BottomSheet,
+  BottomSheetClose,
+  BottomSheetContent,
+  BottomSheetDescription,
+  BottomSheetTitle,
+} from "../../components/ui/bottom-sheet.tsx";
+import { cn } from "../../lib/utils.ts";
 import { useIsDesktop } from "../../stage/stage-window.ts";
 import { signInCopy, type SignInReason } from "./sign-in-copy.ts";
 import { SignInDialog } from "./sign-in-dialog.tsx";
+import { CodeField, EmailField, SignInAgreement, SignInMessage } from "./sign-in-parts.tsx";
 import { useSignIn, type SignIn } from "./use-sign-in.ts";
 
 export type { SignInReason } from "./sign-in-copy.ts";
@@ -62,12 +65,7 @@ export interface SignInStepsProps extends Pick<
 
 /** The sheet or the dialog of `SignInSheet`, for a `useSignIn` that lives outside it. */
 export function SignInSteps({ open, onOpenChange, reason, signIn, finalFocus }: SignInStepsProps) {
-  const { step, email, code, busy, errorMessage, statusMessage } = signIn;
   const isDesktop = useIsDesktop();
-  const emailInputId = useId();
-  const codeInputId = useId();
-  const errorId = useId();
-  const copy = signInCopy[reason];
 
   function handleOpenChange(nextOpen: boolean) {
     if (!nextOpen) signIn.reset();
@@ -87,186 +85,125 @@ export function SignInSteps({ open, onOpenChange, reason, signIn, finalFocus }: 
   }
 
   return (
-    <Sheet open={open} onOpenChange={handleOpenChange}>
-      <SheetContent
-        side="bottom"
-        showCloseButton={false}
-        className="mx-auto w-full max-w-[560px] gap-0 rounded-t-3xl border-0 bg-popover pb-[max(20px,env(safe-area-inset-bottom,0px))] text-popover-foreground"
-      >
-        <div aria-hidden="true" className="flex justify-center pt-2">
-          <div className="h-[5px] w-9 rounded-full bg-input" />
-        </div>
-
-        <div className="flex min-h-13 items-center gap-2 pr-4 pl-3">
-          {step === "code" ? (
-            <button
-              type="button"
-              aria-label="Back to email"
-              disabled={busy}
-              onClick={signIn.backToEmail}
-              className="flex size-11 shrink-0 items-center justify-center rounded-full text-foreground hover:bg-muted disabled:opacity-40"
-            >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                className="size-5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M15 18l-6-6 6-6" />
-              </svg>
-            </button>
-          ) : (
-            <div aria-hidden="true" className="w-7 shrink-0" />
-          )}
-
-          <SheetTitle className="min-w-0 flex-1 text-ui-md font-medium text-popover-foreground">
-            {step === "email" ? copy.title : "Check your inbox"}
-          </SheetTitle>
-
-          <SheetClose
-            aria-label="Close sign in"
-            className="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary text-foreground hover:bg-secondary/80"
-          >
-            <CloseIcon className="size-4.5" />
-          </SheetClose>
-        </div>
-
-        {step === "email" ? (
-          <form onSubmit={signIn.sendCode} noValidate className="flex flex-col">
-            <SheetDescription className="px-6 text-ui-md text-muted-foreground">
-              {copy.description}
-            </SheetDescription>
-
-            <div className="flex flex-col gap-1.5 px-4 pt-6">
-              <label
-                htmlFor={emailInputId}
-                className="px-2 text-ui-sm font-medium text-popover-foreground"
-              >
-                Email
-              </label>
-              <input
-                id={emailInputId}
-                name="email"
-                type="email"
-                inputMode="email"
-                autoComplete="email"
-                autoCapitalize="off"
-                spellCheck={false}
-                required
-                disabled={busy}
-                value={email}
-                onChange={(event) => signIn.changeEmail(event.target.value)}
-                aria-invalid={errorMessage !== null}
-                aria-describedby={errorMessage !== null ? errorId : undefined}
-                placeholder="you@example.com"
-                className="min-h-14 w-full rounded-xl border border-input bg-card px-4 text-ui-md text-card-foreground placeholder:text-muted-foreground/60 focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-ring"
-              />
-              {errorMessage !== null && (
-                <p id={errorId} role="alert" className="px-2 pt-1 text-ui-sm text-destructive">
-                  {errorMessage}
-                </p>
-              )}
-            </div>
-
-            <div className="flex flex-col gap-3 px-4 pt-4">
-              <button
-                type="submit"
-                disabled={busy}
-                aria-busy={busy}
-                className="flex min-h-14 w-full items-center justify-center rounded-full bg-primary px-6 text-ui-md font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-50"
-              >
-                {busy ? "Sending code..." : "Send 6-digit code"}
-              </button>
-              <p className="px-2 text-center text-ui-xs text-muted-foreground">
-                By continuing you agree to the{" "}
-                <a href="/terms" className="text-popover-foreground underline underline-offset-2">
-                  Terms
-                </a>{" "}
-                and{" "}
-                <a href="/privacy" className="text-popover-foreground underline underline-offset-2">
-                  Privacy Policy
-                </a>
-                .
-              </p>
-            </div>
-          </form>
+    <BottomSheet open={open} onOpenChange={handleOpenChange}>
+      <BottomSheetContent>
+        {signIn.step === "email" ? (
+          <EmailStep reason={reason} signIn={signIn} />
         ) : (
-          <form onSubmit={signIn.verifyCode} noValidate className="flex flex-col">
-            <SheetDescription className="flex flex-col gap-0.5 px-6 text-ui-md text-muted-foreground">
-              <span>We sent a 6-digit code to</span>
-              <span className="flex flex-wrap items-center gap-x-2">
-                <strong className="font-medium break-all text-popover-foreground">{email}</strong>
-                <button
-                  type="button"
-                  disabled={busy}
-                  onClick={signIn.backToEmail}
-                  className="inline-flex min-h-11 items-center px-1 text-ui-md font-medium text-popover-foreground underline underline-offset-2"
-                >
-                  Change
-                </button>
-              </span>
-            </SheetDescription>
-
-            <div className="flex flex-col gap-1.5 px-4 pt-5">
-              <label
-                htmlFor={codeInputId}
-                className="px-2 text-ui-sm font-medium text-popover-foreground"
-              >
-                6-digit code
-              </label>
-              <input
-                id={codeInputId}
-                name="code"
-                type="text"
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                maxLength={6}
-                required
-                disabled={busy}
-                value={code}
-                onChange={(event) => signIn.changeCode(event.target.value)}
-                aria-invalid={errorMessage !== null}
-                aria-describedby={errorMessage !== null ? errorId : undefined}
-                placeholder="123456"
-                className="min-h-14 w-full rounded-xl border border-input bg-card px-4 text-ui-lg tracking-[0.25em] tabular-nums text-card-foreground placeholder:tracking-normal placeholder:text-muted-foreground/60 focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-ring"
-              />
-              {errorMessage !== null && (
-                <p id={errorId} role="alert" className="px-2 pt-1 text-ui-sm text-destructive">
-                  {errorMessage}
-                </p>
-              )}
-              {statusMessage !== null && (
-                <p role="status" className="px-2 pt-1 text-ui-sm text-muted-foreground">
-                  {statusMessage}
-                </p>
-              )}
-            </div>
-
-            <div className="flex flex-col gap-2 px-4 pt-4">
-              <button
-                type="submit"
-                disabled={busy}
-                aria-busy={busy}
-                className="flex min-h-14 w-full items-center justify-center rounded-full bg-primary px-6 text-ui-md font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-50"
-              >
-                {busy ? "Signing in..." : "Continue"}
-              </button>
-              <button
-                type="button"
-                disabled={busy}
-                onClick={signIn.resendCode}
-                className="flex min-h-11 items-center justify-center text-ui-sm font-medium text-muted-foreground hover:text-foreground disabled:opacity-40"
-              >
-                Resend code
-              </button>
-            </div>
-          </form>
+          <CodeStep signIn={signIn} />
         )}
-      </SheetContent>
-    </Sheet>
+      </BottomSheetContent>
+    </BottomSheet>
   );
 }
+
+interface EmailStepProps {
+  reason: SignInReason;
+  signIn: SignIn;
+}
+
+function EmailStep({ reason, signIn }: EmailStepProps) {
+  const field = useRef<HTMLInputElement>(null);
+  const errorId = useId();
+  const { title, description } = signInCopy[reason];
+  return (
+    <>
+      <div className="flex items-start justify-between gap-2 pt-1 pr-3 pl-6">
+        <BottomSheetTitle className="min-w-0 flex-1 pt-1.25 text-ui-xl">{title}</BottomSheetTitle>
+        <BottomSheetClose label={closeLabel} />
+      </div>
+      <form onSubmit={signIn.sendCode} noValidate className="flex flex-col px-6">
+        <BottomSheetDescription className="pt-2 pb-5 text-ui-lead">
+          {description}
+        </BottomSheetDescription>
+        <EmailField
+          field={field}
+          signIn={signIn}
+          errorId={errorId}
+          className="min-h-15 rounded-[1.125rem] px-4.5 text-ui-lead"
+        />
+        <SignInMessage id={errorId} signIn={signIn} className={messageClassName} />
+        <button
+          type="submit"
+          disabled={signIn.busy}
+          aria-busy={signIn.busy}
+          className={submitClassName}
+        >
+          {signIn.busy ? "Sending code..." : "Send 6-digit code"}
+        </button>
+        <SignInAgreement className="pt-5 text-center text-ui-xs" />
+      </form>
+    </>
+  );
+}
+
+interface CodeStepProps {
+  signIn: SignIn;
+}
+
+function CodeStep({ signIn }: CodeStepProps) {
+  const { email, code, busy } = signIn;
+  const codeId = useId();
+  const errorId = useId();
+  return (
+    <>
+      <div className="flex justify-between px-3">
+        <button
+          type="button"
+          aria-label="Back to email"
+          disabled={busy}
+          onClick={signIn.backToEmail}
+          className="flex size-11 items-center justify-center rounded-full active:bg-muted disabled:text-muted-foreground"
+        >
+          <Chevron direction="back" className="size-5.5" />
+        </button>
+        <BottomSheetClose label={closeLabel} />
+      </div>
+      <BottomSheetTitle className="px-6 pt-1 text-ui-xl">Check your inbox</BottomSheetTitle>
+      <form onSubmit={signIn.verifyCode} noValidate className="flex flex-col px-6">
+        <div className="flex flex-wrap items-center gap-x-4 pt-2 pb-4">
+          <BottomSheetDescription className="min-w-[min(160px,100%)] flex-1 text-ui-lead">
+            We sent a 6-digit code to{" "}
+            <strong className="font-normal text-foreground">{email}</strong>
+          </BottomSheetDescription>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={signIn.backToEmail}
+            className="min-h-11 min-w-11 shrink-0 text-ui-md font-medium disabled:text-muted-foreground"
+          >
+            Change
+          </button>
+        </div>
+        <label htmlFor={codeId} className="sr-only">
+          6-digit code
+        </label>
+        <CodeField id={codeId} errorId={errorId} signIn={signIn} />
+        <SignInMessage id={errorId} signIn={signIn} className={messageClassName} />
+        <button
+          type="submit"
+          disabled={busy || code.length < 6}
+          aria-busy={busy}
+          className={submitClassName}
+        >
+          {busy ? "Signing in..." : "Continue"}
+        </button>
+        <button
+          type="button"
+          disabled={busy}
+          onClick={signIn.resendCode}
+          className={cn(actionClassName, "mt-1 min-h-13 disabled:text-muted-foreground")}
+        >
+          Resend code
+        </button>
+      </form>
+    </>
+  );
+}
+
+const closeLabel = "Close sign in";
+const messageClassName = "min-h-5 not-empty:pt-3 not-empty:pb-5";
+const submitClassName = cn(
+  actionClassName,
+  "bg-primary text-primary-foreground disabled:bg-muted disabled:text-muted-foreground",
+);

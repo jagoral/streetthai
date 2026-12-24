@@ -6,6 +6,7 @@ import { CloseIcon } from "../../components/close-icon.tsx";
 import { cn } from "../../lib/utils.ts";
 import { desktopSignInCopy, type SignInReason } from "./sign-in-copy.ts";
 import {
+  CodeField,
   EmailField,
   SignInAgreement,
   SignInMessage,
@@ -213,79 +214,3 @@ function CodeStep({ signIn }: CodeStepProps) {
     </>
   );
 }
-
-interface CodeFieldProps {
-  id: string;
-  errorId: string;
-  signIn: SignIn;
-}
-
-/**
- * One field for the whole code, so that paste and autofill work, drawn as six places. The ball stands
- * where the next digit goes. After a wrong code all of it is selected, and typing starts it again.
- */
-function CodeField({
-  id,
-  errorId,
-  signIn: { code, busy, errorMessage, changeCode },
-}: CodeFieldProps) {
-  const field = useRef<HTMLInputElement>(null);
-  const hasError = errorMessage !== null;
-
-  useEffect(() => {
-    if (busy) return;
-    field.current?.focus();
-    if (hasError) field.current?.select();
-  }, [busy, hasError]);
-
-  return (
-    <div className="group/code relative flex gap-2.5">
-      <input
-        ref={field}
-        id={id}
-        name="code"
-        type="text"
-        inputMode="numeric"
-        autoComplete="one-time-code"
-        maxLength={6}
-        required
-        disabled={busy}
-        value={code}
-        onChange={(event) => changeCode(event.target.value)}
-        onSelect={({ currentTarget: { selectionStart, selectionEnd, value }, currentTarget }) => {
-          if (selectionStart === selectionEnd && selectionEnd !== value.length) {
-            currentTarget.setSelectionRange(value.length, value.length);
-          }
-        }}
-        aria-invalid={hasError}
-        aria-describedby={hasError ? errorId : undefined}
-        className="absolute inset-0 z-10 size-full cursor-text opacity-0"
-      />
-      {places.map((place) => {
-        const isNext = place === code.length;
-        return (
-          <span
-            key={place}
-            aria-hidden="true"
-            data-slot="code-place"
-            className={cn(
-              "flex h-16 flex-1 basis-0 items-center justify-center border-b-2 border-input text-ui-title font-medium",
-              place < code.length && "border-foreground",
-              hasError && "border-b-3 border-foreground",
-              isNext &&
-                "group-focus-within/code:border-b-3 group-focus-within/code:border-foreground",
-              code.length === places.length && "group-focus-within/code:border-b-3",
-            )}
-          >
-            {code[place]}
-            {isNext && (
-              <span className="hidden size-4 rounded-full bg-foreground group-focus-within/code:block forced-colors:outline-8" />
-            )}
-          </span>
-        );
-      })}
-    </div>
-  );
-}
-
-const places = [0, 1, 2, 3, 4, 5] as const;
