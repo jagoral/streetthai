@@ -15,6 +15,16 @@ test("the last saved phrase stands first, also after the device's clock went bac
   });
 });
 
+test("a phrase that is put back stays below one that was saved after it, also when the clock went back", async () => {
+  await withMemoryBank("undo-clock", async (db) => {
+    const howMuch = await db.memoryBank.save("how-much", NOON);
+    await db.memoryBank.remove(["how-much"]);
+    await db.memoryBank.save("pay-cash", new Date("2020-01-01T00:00:00.000Z"));
+    await db.memoryBank.restore([howMuch, howMuch]);
+    expect(savedIds(db)).toEqual(["pay-cash", "how-much"]);
+  });
+});
+
 test("saving a saved phrase again changes nothing", async () => {
   await withMemoryBank("twice", async (db) => {
     const first = await db.memoryBank.save("how-much", NOON);

@@ -140,7 +140,7 @@ test("a removed phrase leaves a deleted document, and saving it again makes that
 });
 
 test("after the disk refuses a read or a write, the same tap works once there is room again", async () => {
-  const disk: Disk = { refuses: undefined };
+  const disk: Disk = {};
   await withDb(async (db) => {
     const { memoryBank } = db;
     const howMuch = await memoryBank.save("how-much", NOON);
@@ -151,22 +151,29 @@ test("after the disk refuses a read or a write, the same tap works once there is
         run: () => memoryBank.save("check-bill", NOON),
       },
       { ids: ["check-bill", "pay-cash"], run: () => memoryBank.remove(["how-much"]) },
-      { ids: ["check-bill", "pay-cash", "how-much"], run: () => memoryBank.restore([howMuch]) },
     ];
     for (const { ids, run } of attempts) {
+      const before = savedIds(db);
       for (const refused of ["reads", "writes"] as const) {
         disk.refuses = refused;
-        await run().catch(() => undefined);
+        await expect(run()).rejects.toThrow("the disk is full");
         disk.refuses = undefined;
+        expect(savedIds(db)).toEqual(before);
       }
       await run();
       expect(savedIds(db)).toEqual(ids);
     }
+    disk.refuses = "writes";
+    await expect(memoryBank.restore([howMuch])).rejects.toThrow("the disk is full");
+    disk.refuses = undefined;
+    expect(savedIds(db)).toEqual(["check-bill", "pay-cash"]);
+    await memoryBank.restore([howMuch]);
+    expect(savedIds(db)).toEqual(["check-bill", "pay-cash", "how-much"]);
   }, dexieOn(disk));
 });
 
 test("a refused save rejects, shows nothing as saved, and leaves nothing on the disk", async () => {
-  const disk: Disk = { refuses: undefined };
+  const disk: Disk = {};
   await withDb(async (db) => {
     disk.refuses = "writes";
     await expect(db.memoryBank.save("how-much", NOON)).rejects.toThrow("the disk is full");
@@ -176,25 +183,37 @@ test("a refused save rejects, shows nothing as saved, and leaves nothing on the 
   expect(await onDisk("how-much")).toBeUndefined();
 });
 
-test("removing several phrases removes all of them or none", async () => {
-  const disk: Disk = { refuses: undefined };
+test("several phrases are removed in one write, so a disk that fills up cannot split them", async () => {
+  const disk: Disk = {};
   await withDb(async (db) => {
     await db.memoryBank.save("how-much", NOON);
     await db.memoryBank.save("pay-cash", NOON);
-    disk.refuses = "writes";
-    await expect(db.memoryBank.remove(["how-much", "pay-cash"])).rejects.toThrow(
-      "the disk is full",
-    );
-    disk.refuses = undefined;
-    expect(savedIds(db)).toEqual(["pay-cash", "how-much"]);
+    disk.onWrite = () => {
+      disk.refuses = "writes";
+    };
     await db.memoryBank.remove(["how-much", "pay-cash"]);
     expect(savedIds(db)).toEqual([]);
   }, dexieOn(disk));
 });
 
+test("a phrase that another tab changes at the same moment is still removed", async () => {
+  const disk: Disk = {};
+  await withDb(async (db) => {
+    await db.memoryBank.save("how-much", NOON);
+    await db.memoryBank.save("pay-cash", NOON);
+    disk.onWrite = async (writeAsOtherTab) => {
+      disk.onWrite = undefined;
+      await writeAsOtherTab("pay-cash");
+    };
+    await db.memoryBank.remove(["how-much", "pay-cash"]);
+    expect(savedIds(db)).toEqual([]);
+  }, dexieOn(disk));
+  expect(await onDisk("pay-cash")).toMatchObject({ _deleted: true });
+});
+
 test("phrases that could not be read once load at the next try", async () => {
   await withDb((db) => db.memoryBank.save("how-much", NOON));
-  const disk: Disk = { refuses: undefined };
+  const disk: Disk = {};
   const db = await createDb({ storage: dexieOn(disk), name: TEST_DB_NAME });
   try {
     disk.refuses = "reads";
@@ -235,30 +254,38 @@ test("a phone where RxDB cannot create the Memory Bank still opens its settings 
 });
 
 test("a phone where IndexedDB refuses one more database still opens its settings and its Pass", async () => {
-  await withDb((db) => db.savePoliteParticle("ka"));
+  const name = `${TEST_DB_NAME}-refused`;
+  await clearTestDatabases(name);
+  const first = await createDb({ storage: getRxStorageDexie(), name });
+  await first.savePoliteParticle("ka");
+  await first.close();
   const asked = Promise.withResolvers<void>();
   const storage = getRxStorageDexie({
-    async onCreate(_database, name) {
-      if (!name.endsWith("--memory_bank")) return;
+    async onCreate(_database, created) {
+      if (!created.endsWith("--memory_bank")) return;
       await asked.promise;
       await refuse();
     },
   });
-  const db = await createDb({ storage, name: TEST_DB_NAME });
+  const db = await createDb({ storage, name });
   try {
     const loading = db.memoryBank.preload();
     await Promise.all([db.learnerSettings.preload(), db.entitlement.preload()]);
     asked.resolve();
     await loading;
-    await expect(db.memoryBank.save("how-much", NOON)).rejects.toThrow("the disk is full");
+    for (const attempt of ["first", "second"]) {
+      await expect(db.memoryBank.save(attempt, NOON)).rejects.toThrow("the disk is full");
+      await db.memoryBank.preload();
+    }
     expectOnlyMemoryBankMissing(db);
   } finally {
     await db.close();
+    await clearTestDatabases(name);
   }
 });
 
 test("a Pass and a polite word that the disk refused once can be stored at the next try", async () => {
-  const disk: Disk = { refuses: undefined };
+  const disk: Disk = {};
   const pass = {
     status: "thailand_pass",
     expiresAt: EXPIRES,
@@ -328,7 +355,9 @@ async function onDisk(phraseId: string): Promise<unknown> {
 
 interface Disk {
   /** Set it once the database is open, which itself reads and writes. */
-  refuses: "reads" | "writes" | undefined;
+  refuses?: "reads" | "writes" | undefined;
+  /** Runs before each write that is not refused, with a way to change a document as another tab would. */
+  onWrite?: ((writeAsOtherTab: (id: string) => Promise<void>) => Promise<void> | void) | undefined;
 }
 
 function refuse(): Promise<never> {
@@ -343,8 +372,18 @@ function dexieOn(disk: Disk): DexieStorage {
     async createStorageInstance(params) {
       const instance = await storage.createStorageInstance(params);
       const { bulkWrite, findDocumentsById, query } = instance;
-      instance.bulkWrite = (...write) =>
-        disk.refuses === "writes" ? refuse() : bulkWrite.apply(instance, write);
+      const writeAsOtherTab = async (changedId: string) => {
+        const [previous] = await findDocumentsById.call(instance, [changedId], false);
+        if (previous === undefined) return;
+        const { _meta, _rev } = previous;
+        const document = { ...previous, _rev: `${_rev}other`, _meta: { lwt: _meta.lwt + 1 } };
+        await bulkWrite.call(instance, [{ previous, document }], "other-tab");
+      };
+      instance.bulkWrite = async (...write) => {
+        if (disk.refuses === "writes") return refuse();
+        await disk.onWrite?.(writeAsOtherTab);
+        return bulkWrite.apply(instance, write);
+      };
       instance.findDocumentsById = (...read) =>
         disk.refuses === "reads" ? refuse() : findDocumentsById.apply(instance, read);
       instance.query = (...read) =>
