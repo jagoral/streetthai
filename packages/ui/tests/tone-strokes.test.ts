@@ -59,11 +59,7 @@ describe("tone strokes", () => {
     "at %s size every stroke stays below its word and inside its row",
     (_, size) => {
       for (const tone of tones) {
-        const wordBottom =
-          size.strokesTop +
-          toneStrokeTop(tone) * size.high -
-          size.wordToStroke +
-          size.wordLineHeight;
+        const wordBottom = size.wordsTop + size.wordLineHeight;
         const inkTop = size.strokesTop + toneStrokeTop(tone) * size.high - size.stroke / 2;
         const lowest = Math.max(...steps.map((step) => toneStrokePoint(tone, step).y));
 

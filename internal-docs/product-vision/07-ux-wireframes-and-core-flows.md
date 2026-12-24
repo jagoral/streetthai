@@ -92,7 +92,7 @@ Every Home label says what happens when you tap it, in words a first-time learne
 
 **From 1024px every screen stands right of a 96px rail.** The rail holds the letter mark, the four root tabs as an icon over its name, and at its foot Sign in or Account. The current tab has a soft `tab-pill` behind its icon. The rail never collapses and never leaves: Practise prices belongs to Home, a locked phrase's Paywall to Phrases, and the legal pages to Settings.
 
-**Desktop words stand on one baseline and fill the window.** The Sound Spelling takes the largest size that fits its stage on one row, in width and in height. A line too long for the smallest size takes two rows, each with its strokes right under its own words (`fitLine` in [`packages/ui/lib/word-line.ts`](../../packages/ui/lib/word-line.ts)). The words, Play and its Space key keep their places from phrase to phrase. Phones keep words that stand on their strokes.
+**Desktop words fill the window.** They stand on one baseline, as on phones. The Sound Spelling takes the largest size that fits its stage on one row, in width and in height. A line too long for the smallest size takes two rows, each with its strokes right under its own words (`fitLine` in [`packages/ui/lib/word-line.ts`](../../packages/ui/lib/word-line.ts)). The words, Play and its Space key keep their places from phrase to phrase.
 
 **Phone Home counts the free phrases.** A large number says how many there are, and under it each phrase is one grey stroke in the tone of its first syllable, three in a row and joined by thin links. The ball waits at the first phrase, which is named above it. Start opens that phrase. Two round shortcuts open Food and Prices. Strokes take their colour only once review can tell which phrases are solid.
 

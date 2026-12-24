@@ -80,6 +80,15 @@ test.each(["light", "dark"] as const)(
   },
 );
 
+test("all words of a row stand on one baseline, whatever their tones", async () => {
+  await mountPhrase(tones.map(syllableOf));
+  const heights = toneElements().map((element) =>
+    Math.round(textOf(element).getBoundingClientRect().top - element.getBoundingClientRect().top),
+  );
+  expect(heights).toHaveLength(tones.length);
+  expect(new Set(heights).size).toBe(1);
+});
+
 test("a screen reader hears each syllable and its tone name, and not the stroke or the hyphen", async () => {
   await mountPhrase(tones.map(syllableOf));
 
