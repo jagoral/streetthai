@@ -94,6 +94,8 @@ Every Home label says what happens when you tap it, in words a first-time learne
 
 **Desktop Home opens with one phrase.** "How much is this?" stands ready and silent. Next phrase plays the next free phrase, in list order, and starts again after the last. The polite word switch saves the choice for the whole app.
 
+**Desktop Phrases is a list beside a stage.** The list keeps its own scroll, puts free phrases first and holds the rest under "With the Thailand Pass". A row opens its phrase at `/phrases/<id>` and plays it. Up and Down open the next or previous row in silence. The replies stand as cards under the phrase: 1 and 2 trade a card with the large words and play it, and the switch at the top then changes their voice instead of the polite word. Show to Local covers the whole window until Esc. Going back to Phrases opens the first phrase in silence.
+
 **The Phrases tab plays each phrase in place.** A row shows the meaning and its tone strokes at list size, on the page with no box. Tapping it plays the phrase in the learner's voice with a small ball, tapping it again stops it, and starting another row stops the first. The active row, the last one played or else the first, shows the ring and a 44px arrow that opens its Phrase Card. Every row has that link for keyboards and screen readers. Rows play at normal speed, because Slower has no button here. When a clip fails, one line in its row says so. `Preview Audio` stands under the title, and the list shows no Thai script.
 
 ### C. Phrase Card (One Phrase in Focus; Everything Else One Tap Away)

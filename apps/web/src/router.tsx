@@ -14,6 +14,7 @@ import { AppErrorView } from "./components/app-error-view.tsx";
 import { createDbConnection } from "./db/use-street-thai-db.ts";
 import { createFocusReturn } from "./lib/focus-return.ts";
 import { routeTree } from "./routeTree.gen.ts";
+import { createStageMemory } from "./stage/stage-memory.ts";
 import type { RouterContext } from "./routes/__root.tsx";
 
 /**
@@ -39,6 +40,7 @@ export function getRouter() {
     paddle: createBrowserPaddleAdapter(),
     access: createAccessStore({ connection: db, billingApi, clock }),
     focusReturn: createFocusReturn(),
+    stage: createStageMemory(),
   };
   return createRouter({
     routeTree,

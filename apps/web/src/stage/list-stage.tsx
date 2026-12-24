@@ -1,0 +1,196 @@
+import { Link, type LinkProps } from "@tanstack/react-router";
+import {
+  useCallback,
+  useLayoutEffect,
+  useRef,
+  type MouseEvent,
+  type ReactNode,
+  type RefObject,
+} from "react";
+import { LockIcon } from "../components/lock-icon.tsx";
+import { cn } from "../lib/utils.ts";
+import type { StageMemory } from "./stage-memory.ts";
+
+export interface ListStageProps {
+  list: ReactNode;
+  children: ReactNode;
+}
+
+/** The desktop frame of Phrases, an open dish and Settings: a list with its own scroll, and the stage. */
+export function ListStage({ list, children }: ListStageProps) {
+  return (
+    <main className="flex h-dvh bg-background text-foreground">
+      {list}
+      {children}
+    </main>
+  );
+}
+
+export interface ListPaneProps {
+  /** Names the list, and what its scroll position is remembered under. */
+  title: string;
+  /** What stands left of the title, such as a way back. */
+  back?: ReactNode;
+  /** One quiet line under the title. */
+  notice?: ReactNode;
+  /** What stands over the bottom edge of the list. */
+  foot?: ReactNode;
+  /** Whether rows go on under the bottom edge and fade out there. */
+  fades?: boolean;
+  /** The id of the open row. It scrolls into view and takes the focus from a row, the rail or nowhere. */
+  openId: string | undefined;
+  memory: StageMemory;
+  scroller?: RefObject<HTMLDivElement | null>;
+  children: ReactNode;
+}
+
+/**
+ * The list left of a stage. It is one stop for Tab: the open row, which the arrow keys move. What does
+ * not fit fades out at the bottom edge.
+ */
+export function ListPane({
+  title,
+  back,
+  notice,
+  foot,
+  fades = true,
+  openId,
+  memory,
+  scroller,
+  children,
+}: ListPaneProps) {
+  const own = useRef<HTMLDivElement>(null);
+  const list = scroller ?? own;
+
+  useLayoutEffect(() => {
+    const element = list.current;
+    if (element === null) return;
+    element.scrollTop = memory.scrolled.get(title) ?? 0;
+    const remember = () => memory.scrolled.set(title, element.scrollTop);
+    element.addEventListener("scroll", remember);
+    return () => element.removeEventListener("scroll", remember);
+  }, [list, memory, title]);
+
+  useLayoutEffect(() => {
+    const row = list.current?.querySelector<HTMLElement>("[data-open]");
+    if (row === undefined || row === null) return;
+    row.scrollIntoView({ block: "nearest" });
+    if (takesFocus(document.activeElement, list.current)) row.focus({ preventScroll: true });
+  }, [list, openId]);
+
+  return (
+    <div className="relative flex w-70 shrink-0 flex-col pl-5 snug:w-80.5 roomy:w-84 grand:w-96">
+      <div className="flex min-h-20 shrink-0 items-start px-3.5 pt-5">
+        <div className={cn("flex min-h-11 items-center gap-1", back !== undefined && "-ml-3.5")}>
+          {back}
+          <h1 className="text-ui-xl font-medium">{title}</h1>
+        </div>
+      </div>
+      {notice !== undefined && <div className="shrink-0 px-3.5 pb-3.5">{notice}</div>}
+      <div
+        ref={list}
+        className="-mx-1 flex min-h-0 flex-1 scroll-pt-1 scroll-pb-16 flex-col overflow-y-auto overscroll-contain px-1 pb-9"
+      >
+        {children}
+      </div>
+      {fades && (
+        <div
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute right-0 left-5 bg-linear-to-b from-transparent to-background",
+            foot === undefined ? "bottom-0 h-16" : "bottom-11 h-11 snug:bottom-14",
+          )}
+        />
+      )}
+      {foot}
+    </div>
+  );
+}
+
+export interface ListRowProps {
+  /** Where the row goes. */
+  link: LinkProps;
+  title: string;
+  /** A quiet second line. */
+  detail?: string | undefined;
+  open: boolean;
+  locked?: boolean;
+  /** The open row's ball hops while its line plays. */
+  playing?: boolean;
+  onOpen?: (event: MouseEvent<HTMLAnchorElement>) => void;
+}
+
+/** One row of a `ListPane`. */
+export function ListRow({
+  link,
+  title,
+  detail,
+  open,
+  locked = false,
+  playing = false,
+  onOpen,
+}: ListRowProps) {
+  const state = [locked && "locked", open && "open"].filter((word) => word !== false);
+  return (
+    <Link
+      {...link}
+      activeProps={{}}
+      aria-label={[title, detail, ...state].filter((part) => part !== undefined).join(", ")}
+      aria-current={open ? "true" : undefined}
+      aria-keyshortcuts="ArrowUp ArrowDown"
+      tabIndex={open ? 0 : -1}
+      data-stage-keys=""
+      data-open={open ? "" : undefined}
+      onClick={onOpen}
+      className={cn(
+        "flex min-h-11 shrink-0 items-center gap-1 rounded-[1.125rem] py-2.5 pr-3 pl-3.5 text-ui-md transition-colors duration-120 ease-settle select-none hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-foreground grand:min-h-12.5 grand:text-ui-lead-lg dark:hover:bg-card",
+        open &&
+          "bg-tab-pill font-medium hover:bg-tab-pill dark:hover:bg-tab-pill forced-colors:outline-1",
+        locked && !open && "text-muted-foreground",
+      )}
+    >
+      <span className="flex min-w-0 flex-1 flex-col wrap-anywhere">
+        {title}
+        {detail !== undefined && (
+          <span className="text-ui-sm text-muted-foreground grand:text-ui-md">{detail}</span>
+        )}
+      </span>
+      <span className="flex w-4 shrink-0 items-center justify-end">
+        {locked ? (
+          <LockIcon className="size-4 text-muted-foreground" />
+        ) : (
+          open && (
+            <span
+              data-slot="row-ball"
+              className={cn(
+                "size-2.5 rounded-full bg-foreground",
+                playing && "motion-safe:animate-row-hop",
+              )}
+            />
+          )
+        )}
+      </span>
+    </Link>
+  );
+}
+
+/** Calls `open` with the row `step` away from the open one, and stops at both ends. */
+export function useRowSteps<Row>(
+  rows: readonly Row[],
+  openIndex: number,
+  open: (row: Row) => void,
+): (step: number) => void {
+  return useCallback(
+    (step) => {
+      const next = rows[openIndex + step];
+      if (next !== undefined && openIndex + step >= 0) open(next);
+    },
+    [open, openIndex, rows],
+  );
+}
+
+/** A page that has just loaded keeps its focus where it is, so no focus ring shows on arrival. */
+function takesFocus(active: Element | null, list: HTMLElement | null): boolean {
+  if (active === null || active === document.body) return navigator.userActivation.hasBeenActive;
+  return list?.contains(active) === true || active.closest("nav") !== null;
+}

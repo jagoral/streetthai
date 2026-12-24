@@ -7,6 +7,7 @@ import { createDbConnection, type DbConnection } from "../src/db/use-street-thai
 import {
   politeParticleForVoice,
   useLearnerVoice,
+  useLearnerVoiceChoice,
   voiceForPoliteParticle,
 } from "../src/features/learner/use-learner-voice.ts";
 import { PhraseList } from "../src/features/phrases/phrase-list.tsx";
@@ -46,7 +47,7 @@ test("maps polite particle settings and content voices losslessly in both direct
   expect(politeParticleForVoice("female")).toBe("ka");
 });
 
-test("saving ka in learner settings switches PhraseList and PhraseCardScreen to female voice", async () => {
+test("saving ka in learner settings switches PhraseList and PhraseCardScreen to female voice, and the card saves a change", async () => {
   const connection = createDbConnection({
     loadStorage: async () => getRxStorageDexie(),
     name: TEST_DB_NAME,
@@ -64,8 +65,16 @@ test("saving ka in learner settings switches PhraseList and PhraseCardScreen to 
   }
 
   function ConnectedCard() {
-    const voice = useLearnerVoice(connection);
-    return <PhraseCardPage card={card} audio={audio} slower={slower} learnerVoice={voice} />;
+    const { voice, choose } = useLearnerVoiceChoice(connection);
+    return (
+      <PhraseCardPage
+        card={card}
+        audio={audio}
+        slower={slower}
+        learnerVoice={voice}
+        onLearnerVoiceChange={choose}
+      />
+    );
   }
 
   const routes: MountedRoutes = mountRoutes({
@@ -94,6 +103,7 @@ test("saving ka in learner settings switches PhraseList and PhraseCardScreen to 
 
   await page.getByRole("button", { name: "Male" }).click();
   await expect.element(page.getByRole("button", { name: "Male", pressed: true })).toBeVisible();
+  await expect.poll(() => db.politeParticle()).toBe("krap");
 });
 
 test("useLearnerVoice falls back to male without throwing when storage fails to open", async () => {

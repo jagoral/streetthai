@@ -1,0 +1,123 @@
+import { Dialog } from "@base-ui/react/dialog";
+import { useRef, type ReactElement } from "react";
+import type { ClipPlayback } from "../audio/use-clip-playback.ts";
+import { CloseIcon } from "../components/close-icon.tsx";
+import { ClipError } from "../components/play-button.tsx";
+import { KeyHint } from "./stage-controls.tsx";
+import { useStageWindow, type StageWindow } from "./stage-window.ts";
+
+export interface ThaiWindowProps {
+  /** The button that opens it. The focus goes back there. */
+  trigger: ReactElement;
+  onOpen?: () => void;
+  /** Over the Thai, such as "In Thai". */
+  label: string;
+  thai: string;
+  /** What the Thai is, at the bottom left. */
+  nameLabel: string;
+  name: string;
+  /** Without a clip nothing can be played. */
+  playback: ClipPlayback | undefined;
+  note?: string | undefined;
+}
+
+/**
+ * The whole window for somebody else to read: the Thai as large as fits, letter for letter, and one
+ * button that says it aloud. It covers the rail, and Esc closes it.
+ */
+export function ThaiWindow({
+  trigger,
+  onOpen,
+  label,
+  thai,
+  nameLabel,
+  name,
+  playback,
+  note,
+}: ThaiWindowProps) {
+  const play = useRef<HTMLButtonElement>(null);
+  const window = useStageWindow();
+  const playing = playback?.status === "playing";
+
+  return (
+    <Dialog.Root onOpenChange={(open) => open && onOpen?.()}>
+      <Dialog.Trigger render={trigger} />
+      <Dialog.Portal>
+        <Dialog.Popup
+          initialFocus={play}
+          className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-background px-20 pt-6 pb-11 text-foreground transition-opacity duration-200 ease-settle data-ending-style:opacity-0 data-starting-style:opacity-0 snug:px-24 grand:px-32"
+        >
+          <div className="-ml-3 flex min-h-12 shrink-0 items-center gap-1.5">
+            <Dialog.Close
+              aria-label="Close"
+              className="flex size-11 items-center justify-center rounded-full transition-colors duration-120 hover:bg-muted"
+            >
+              <CloseIcon className="size-5.5" />
+            </Dialog.Close>
+            <KeyHint>Esc</KeyHint>
+          </div>
+          <div className="my-auto flex flex-col gap-1.5 py-6">
+            <Dialog.Description className="text-ui-md text-muted-foreground">
+              {label}
+            </Dialog.Description>
+            <p
+              lang="th"
+              data-slot="thai-window"
+              className="font-thai leading-[1.5]"
+              style={{ fontSize: `${thaiSize(thai, window) / 16}rem` }}
+            >
+              {thai}
+            </p>
+          </div>
+          <div className="flex shrink-0 items-end justify-between gap-6">
+            <div className="flex flex-col gap-0.5">
+              <p className="text-ui-sm text-muted-foreground">{nameLabel}</p>
+              <Dialog.Title className="text-[1.25rem] leading-6.5 font-medium">{name}</Dialog.Title>
+            </div>
+            {playback !== undefined && (
+              <div className="flex items-center gap-4.5">
+                <ClipError playback={playback} className="max-w-70 text-left" />
+                {note !== undefined && <p className="text-ui-sm text-muted-foreground">{note}</p>}
+                <button
+                  ref={play}
+                  type="button"
+                  onClick={playback.toggle}
+                  className="flex h-16 shrink-0 items-center gap-3 rounded-full bg-primary px-8.5 text-ui-lead-lg font-medium text-primary-foreground transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100"
+                >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    className="size-5.5"
+                    fill="currentColor"
+                  >
+                    {playing ? (
+                      <rect x="7" y="7" width="10" height="10" rx="2" />
+                    ) : (
+                      <path
+                        d="M8 5.5v13l10.5-6.5z"
+                        stroke="currentColor"
+                        strokeWidth="3"
+                        strokeLinejoin="round"
+                      />
+                    )}
+                  </svg>
+                  {playing ? "Stop" : "Play it out loud"}
+                </button>
+              </div>
+            )}
+          </div>
+        </Dialog.Popup>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}
+
+const thaiLetterWidth = 0.62;
+
+function thaiSize(thai: string, { width }: StageWindow): number {
+  const base = width >= 1800 ? 112 : width >= 1400 ? 92 : width >= 1200 ? 84 : 72;
+  const side = (width < 1200 ? 40 : width < 1800 ? 56 : 88) + 40;
+  const letters = thai.replace(/\p{Mn}/gu, "").length;
+  const fitting = Math.floor((width - 2 * side) / Math.max(1, letters * thaiLetterWidth));
+  return Math.max(base, Math.min(fitting, Math.floor(base * 1.5)));
+}

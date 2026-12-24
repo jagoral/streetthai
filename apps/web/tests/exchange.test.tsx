@@ -1,5 +1,6 @@
-import type { PhraseCard } from "@streetthai/content";
+import type { PhraseCard, Voice } from "@streetthai/content";
 import { Outlet } from "@tanstack/react-router";
+import { useState } from "react";
 import { describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
@@ -7,6 +8,7 @@ import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { ExchangeScreen } from "../src/features/phrases/exchange-screen.tsx";
 import { PhraseCardScreen } from "../src/features/phrases/phrase-card-screen.tsx";
 import { PhraseVoicesProvider, usePhraseVoices } from "../src/features/phrases/phrase-voices.tsx";
+import { createStageMemory } from "../src/stage/stage-memory.ts";
 import {
   centreOf,
   expectAtRest,
@@ -314,6 +316,16 @@ describe.each(["light", "dark"] as const)("in %s, the longest exchange at 360px"
   });
 });
 
+function VoicesLayout() {
+  const [voice, choose] = useState<Voice>("male");
+  const [memory] = useState(createStageMemory);
+  return (
+    <PhraseVoicesProvider learner={{ voice, choose }} memory={memory}>
+      <Outlet />
+    </PhraseVoicesProvider>
+  );
+}
+
 interface MountedExchange {
   audio: FakeAudioPlayer;
   motion: FakeRideMotion;
@@ -330,11 +342,7 @@ async function mount(
   const shared = { card: phrase, audio, motion, slower: slowerStore };
   mountPaths({
     initialPath: screen === "card" ? path : `${path}/replies`,
-    layout: () => (
-      <PhraseVoicesProvider learnerVoice="male">
-        <Outlet />
-      </PhraseVoicesProvider>
-    ),
+    layout: VoicesLayout,
     routes: [
       {
         path: "/phrases/$id",

@@ -16,6 +16,7 @@ import { createBrowserPaddleAdapter } from "../src/billing/paddle-adapter.ts";
 import { createSessionStore } from "../src/billing/session-store.ts";
 import { createDbConnection } from "../src/db/use-street-thai-db.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
+import { createStageMemory } from "../src/stage/stage-memory.ts";
 import { routeTree } from "../src/routeTree.gen.ts";
 import type { RouterContext } from "../src/routes/__root.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
@@ -59,6 +60,7 @@ function contextWith(phrase: PhraseCard): RouterContext {
     paddle: createBrowserPaddleAdapter(),
     access: createAccessStore({ connection: db, billingApi, clock }),
     focusReturn: createFocusReturn(),
+    stage: createStageMemory(),
   };
 }
 

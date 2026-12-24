@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { isRendered } from "../lib/is-rendered.ts";
 import { useOneShotEnd } from "../lib/one-shot.ts";
 import { prefersReducedMotion } from "../lib/reduced-motion.ts";
+import { keepFocus } from "../stage/stage-keys.ts";
 import { LogoMark } from "./logo-mark.tsx";
 import { NavGlyph, navItems, useCurrentNavIndex, type NavItem } from "./nav-items.tsx";
 
@@ -26,6 +27,7 @@ export function SideRail({ foot }: SideRailProps) {
         to="/"
         aria-label="StreetThai"
         tabIndex={-1}
+        onMouseDown={keepFocus}
         className="mb-4 flex h-13 shrink-0 items-center justify-center rounded-xl px-2"
       >
         <LogoMark className="h-[2.025rem] w-[2.55rem]" />
@@ -89,6 +91,7 @@ function RailTab({ item: { label, to, outline, filled }, active }: RailTabProps)
       to={to}
       aria-current={active ? "page" : undefined}
       activeProps={{}}
+      onMouseDown={keepFocus}
       className={railItemClassName}
     >
       <RailPill>
