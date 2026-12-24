@@ -136,7 +136,7 @@ export function PhraseList({
 }
 
 export interface LockedPhraseLinkProps {
-  phrase: Pick<PhraseCard, "id" | "meaning">;
+  phrase: Pick<TopicPhrase, "id" | "meaning">;
   focusReturn: FocusReturn;
   /** The list that the row stands in, and that closing the Paywall returns to. */
   list: PhraseListName;

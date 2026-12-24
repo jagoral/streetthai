@@ -96,8 +96,11 @@ describe("the committed library", async () => {
   });
 
   test("splits and says one Thai word in one way on every card of the map", () => {
+    const replaced = new Set(
+      verdicts.filter(({ verdict }) => verdict === "replace").map(({ id }) => id),
+    );
     const lines = items
-      .filter(({ topic: { id } }) => id !== beforeTheMap)
+      .filter((item) => item.topic.id !== beforeTheMap && !replaced.has(item.id))
       .flatMap(({ card }) => (card === undefined ? [] : cardLines(card)))
       .map(({ line }) => saidWords(line));
     const said = Map.groupBy(

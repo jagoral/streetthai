@@ -1,4 +1,4 @@
-import { phraseGate, type PhraseCard, type Voice } from "@streetthai/content";
+import { phraseGate, type TopicPhrase, type Voice } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import { useLayoutEffect, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -19,7 +19,7 @@ export interface SavedScreenProps {
   /** `undefined` while the device's saves are not loaded. */
   rows: readonly SavedRow[] | undefined;
   /** Every phrase of the app. */
-  cards: readonly PhraseCard[];
+  cards: readonly TopicPhrase[];
   audio: AudioPlayer;
   voice: Voice;
   motion?: RideMotion | undefined;
