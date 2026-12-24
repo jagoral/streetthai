@@ -14,6 +14,7 @@ import {
   UnknownItemError,
 } from "../index.ts";
 import {
+  explain,
   fortyBaht,
   generated,
   generatedDish,
@@ -27,9 +28,10 @@ const items = briefedItems({
   phrases: [statementBrief],
   prices: [fortyBaht],
   dishes: [marketDish],
+  words: [],
 });
 const all = new Map(items.map(({ id }) => [id, []]));
-const bad = generated({ line: vendorReply.line });
+const bad = generated({ line: explain(vendorReply.line) });
 const missingParticle = "line: the line must end with *.";
 
 afterEach(async () => {
@@ -47,6 +49,7 @@ describe("the writer desk", () => {
       "dish.md",
       "phrase.md",
       "price.md",
+      "word.md",
     ]);
     const request = await read(folder, "requests/stop-here.md");
     expect(request).toContain(statementBrief.intent);
@@ -103,6 +106,7 @@ describe("the writer desk", () => {
       phrases: [{ ...statementBrief, intent: "Ask the driver to stop." }],
       prices: [],
       dishes: [],
+      words: [],
     });
     expect(await askWriters({ folder, items: changed }, wanted)).toEqual({
       asked: ["stop-here"],
@@ -117,6 +121,7 @@ describe("the writer desk", () => {
       phrases: [{ ...statementBrief, intent: "Ask the driver to stop." }],
       prices: [],
       dishes: [],
+      words: [],
     });
     await askWriters({ folder, items }, wanted);
     await answer(folder, "stop-here", generated());

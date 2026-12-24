@@ -1,10 +1,15 @@
-import type { Dish, PhraseCard, PriceItem } from "@streetthai/content";
 import type { PackBriefs } from "./briefs.ts";
-import { checkDish, checkPhrase, checkPrice, priceId, type Check } from "./check-item.ts";
+import {
+  checkDish,
+  checkPhrase,
+  checkPrice,
+  checkWord,
+  priceId,
+  type Check,
+} from "./check-item.ts";
+import type { LibraryCard } from "./map-lines.ts";
 import type { ItemKind } from "./parse/generated.ts";
-import { dishPrompt, phrasePrompt, pricePrompt } from "./prompts.ts";
-
-export type LibraryCard = PhraseCard | PriceItem | Dish;
+import { dishPrompt, phrasePrompt, pricePrompt, wordPrompt } from "./prompts.ts";
 
 /** One item somebody has to write: what to ask for, and what makes an answer good enough. */
 export interface BriefedItem {
@@ -33,6 +38,12 @@ export function briefedItems(briefs: PackBriefs): readonly BriefedItem[] {
       kind: "dish" as const,
       prompt: dishPrompt(brief),
       check: (answer: string) => checkDish(brief, answer),
+    })),
+    ...briefs.words.map((brief) => ({
+      id: brief.id,
+      kind: "word" as const,
+      prompt: wordPrompt(brief),
+      check: (answer: string) => checkWord(brief, answer),
     })),
   ];
 }

@@ -25,17 +25,18 @@ test("uploads every clip once and points each line at its public URL", async () 
   const published = await publish(pack);
 
   const urls = clipUrls(published);
-  expect(urls).toHaveLength(10);
+  expect(urls).toHaveLength(12);
   expect(new Set(urls)).toEqual(new Set([...uploads.keys()].map((key) => `${baseUrl}/${key}`)));
   expect(urls[0]).toMatch(
     /^https:\/\/audio\.streetthai\.test\/preview\/draft\/stop-here-male-[0-9a-f]{12}\.mp3$/,
   );
   expect(parseStudioPack(published)).toEqual(published);
-  expect({ ...published, phrases: [], prices: [], dishes: [] }).toEqual({
+  expect({ ...published, phrases: [], prices: [], dishes: [], words: [] }).toEqual({
     ...pack,
     phrases: [],
     prices: [],
     dishes: [],
+    words: [],
   });
 });
 
@@ -125,5 +126,6 @@ function clipUrls(pack: StudioPack): (string | undefined)[] {
     ]),
     ...pack.prices.flatMap(({ lines }) => [lines.male, lines.female]),
     ...pack.dishes.flatMap(({ sentences }) => [sentences.male, sentences.female]),
+    ...pack.words.flatMap(({ lines }) => [lines.male, lines.female]),
   ].map((line) => line?.clip?.url);
 }

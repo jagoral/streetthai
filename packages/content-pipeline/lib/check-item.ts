@@ -3,19 +3,23 @@ import {
   phraseCardSchema,
   priceItemSchema,
   voices,
+  wordCardSchema,
   type Dish,
   type PhraseCard,
   type PriceItem,
   type Voice,
+  type WordCard,
 } from "@streetthai/content";
 import type { z } from "zod";
-import type { DishBrief, PhraseBrief, PriceBrief } from "./briefs.ts";
+import type { DishBrief, PhraseBrief, PriceBrief, WordBrief } from "./briefs.ts";
 import {
   femaleLineProblems,
   lineProblems,
+  meaningProblems,
   sharedLineProblems,
   spacingProblems,
   spokenBy,
+  type ParticleRule,
   type SpokenLine,
 } from "./check-line.ts";
 import { fitProblems, stageFitProblems } from "./fit-problems.ts";
@@ -32,10 +36,10 @@ export function checkPhrase(brief: PhraseBrief, text: string): Check<PhraseCard>
   if (!parsed.ok) return parsed;
   const { meaning, tip, line, female = line, replies } = parsed.value;
   const problems = [
-    ...lineProblems("line", line),
-    ...(female === line
-      ? sharedLineProblems("line", line)
-      : [...lineProblems("female", female), ...femaleLineProblems("female", female)]),
+    ...learnerLineProblems(line, female, "required"),
+    ...(replies.length === brief.replies
+      ? []
+      : [`replies: write exactly ${brief.replies}, not ${replies.length}.`]),
     ...replies.flatMap((reply, index) => [
       ...lineProblems(`replies.${index}`, reply.line, "optional"),
       ...sharedLineProblems(`replies.${index}`, reply.line),
@@ -51,6 +55,7 @@ export function checkPhrase(brief: PhraseBrief, text: string): Check<PhraseCard>
       access: brief.access,
       meaning,
       tip,
+      ...(brief.cue === undefined ? {} : { cue: brief.cue }),
       lines: {
         male: spokenBy("male", brief.sentence, line),
         female: spokenBy("female", brief.sentence, female),
@@ -68,6 +73,27 @@ export function checkPhrase(brief: PhraseBrief, text: string): Check<PhraseCard>
         ),
       ),
     ],
+  );
+}
+
+/** Checks a single word or a Build-up step, which may stand without a polite particle. */
+export function checkWord(brief: WordBrief, text: string): Check<WordCard> {
+  const parsed = parseGenerated(generatedSchemas.word, text);
+  if (!parsed.ok) return parsed;
+  const { meaning, line, female = line } = parsed.value;
+  return judge(
+    learnerLineProblems(line, female, "optional"),
+    wordCardSchema,
+    {
+      id: brief.id,
+      status: "generated",
+      meaning,
+      lines: {
+        male: spokenBy("male", brief.sentence, line),
+        female: spokenBy("female", brief.sentence, female),
+      },
+    },
+    ({ lines }) => voices.flatMap((voice) => stageFitProblems(`${voice} line`, lines[voice])),
   );
 }
 
@@ -117,6 +143,21 @@ export function checkDish(brief: DishBrief, text: string): Check<Dish> {
 
 export function priceId(brief: PriceBrief): string {
   return `baht-${brief.amount}`;
+}
+
+function learnerLineProblems(
+  line: GeneratedLine,
+  female: GeneratedLine,
+  particleRule: ParticleRule,
+): readonly string[] {
+  const own = [...lineProblems("line", line, particleRule), ...meaningProblems("line", line)];
+  if (female === line) return [...own, ...sharedLineProblems("line", line)];
+  return [
+    ...own,
+    ...lineProblems("female", female, particleRule),
+    ...meaningProblems("female", female),
+    ...femaleLineProblems("female", female),
+  ];
 }
 
 function bothVoices(

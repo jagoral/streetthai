@@ -1,6 +1,12 @@
 import type { StudioPack } from "@streetthai/content";
 import type { ClipAttempt, RecordingAdapters } from "./adapters.ts";
-import { mapDishLines, mapPhraseLines, mapPriceLines, type ChangeLine } from "./map-lines.ts";
+import {
+  mapDishLines,
+  mapPhraseLines,
+  mapPriceLines,
+  mapWordLines,
+  type ChangeLine,
+} from "./map-lines.ts";
 import type { EarlierReport } from "./parse/item-report.ts";
 import { voiceLine } from "./voicing.ts";
 
@@ -57,10 +63,11 @@ export async function recordPack(
     return recorded;
   }
 
-  const [phrases, prices, dishes] = await Promise.all([
+  const [phrases, prices, dishes, words] = await Promise.all([
     Promise.all(pack.phrases.map((card) => record(card.id, card, mapPhraseLines))),
     Promise.all(pack.prices.map((item) => record(item.id, item, mapPriceLines))),
     Promise.all(pack.dishes.map((dish) => record(dish.slug, dish, mapDishLines))),
+    Promise.all(pack.words.map((word) => record(word.id, word, mapWordLines))),
   ]);
   const recorded: StudioPack = {
     ...pack,
@@ -68,6 +75,7 @@ export async function recordPack(
     phrases: phrases.filter((item) => item !== undefined),
     prices: prices.filter((item) => item !== undefined),
     dishes: dishes.filter((item) => item !== undefined),
+    words: words.filter((item) => item !== undefined),
   };
   await adapters.save("pack.json", `${JSON.stringify(recorded, null, 2)}\n`);
   return { pack: recorded, reports };

@@ -1,12 +1,15 @@
 import { describe, expect, test } from "vitest";
 import { tones } from "@streetthai/ui";
 import {
+  buildUpSchema,
   dishSchema,
   particlesByVoice,
   phraseCardSchema,
   phraseLineSchema,
   priceItemSchema,
+  studioPackSchema,
   syllableSchema,
+  wordCardSchema,
 } from "../index.ts";
 import {
   dish,
@@ -14,6 +17,7 @@ import {
   femaleStatementLine,
   maleLine,
   malePriceLine,
+  pack,
   phraseCard,
   priceItem,
 } from "./builders.ts";
@@ -266,3 +270,62 @@ test("accepts a clip timing with pauses", () => {
   const clip = { url: "clip.mp3", source: "preview", timing };
   expect(phraseLineSchema.parse({ ...maleLine, clip }).clip?.timing).toEqual(timing);
 });
+
+describe("Cues, Word Meanings and Build-ups", () => {
+  const reply = { meaning: "Scan or cash?", lines: { male: malePriceLine, female: femaleLine } };
+  const cue = "A friend shows you their new puppy";
+
+  test("a reaction has a Cue in place of Reply Variants", () => {
+    expect(phraseCardSchema.parse(phraseCard({ cue })).cue).toBe(cue);
+    const both = phraseCardSchema.safeParse(phraseCard({ cue, replyVariants: [reply] }));
+    expect(both.error?.issues.map((issue) => issue.path.join("."))).toEqual(["cue"]);
+    expect(phraseCardSchema.safeParse(phraseCard({ cue: "น่ารัก" })).success).toBe(false);
+  });
+
+  test("a card has two Reply Variants at most", () => {
+    const three = phraseCard({ replyVariants: [reply, reply, reply] });
+    expect(phraseCardSchema.safeParse(three).success).toBe(false);
+  });
+
+  test("a line has one Word Meaning per word, counting a hyphenated word once and no particle", () => {
+    const syllables = [
+      { soundSpelling: "dtà", tone: "low", joinsNext: true },
+      { soundSpelling: "làat", tone: "low" },
+      { soundSpelling: "kráp", tone: "high" },
+    ];
+    const line = { thai: "ตลาดครับ", particle: "kráp", syllables };
+    const parse = (wordMeanings: readonly string[]) =>
+      phraseLineSchema.safeParse({ ...line, wordMeanings }).success;
+    expect([parse(["market"]), parse([]), parse(["market", "politely"]), parse(["ตลาด"])]).toEqual([
+      true,
+      false,
+      false,
+      false,
+    ]);
+  });
+
+  test("a Build-up starts with a word, ends on a phrase and has 3 to 5 steps", () => {
+    const word = { word: "eat" };
+    const phrase = { phrase: "lets-go-eat" };
+    expect(parses([word, word, phrase])).toBe(true);
+    expect(parses([word, phrase, phrase, word, phrase])).toBe(true);
+    expect(parses([word, phrase])).toBe(false);
+    expect(parses([word, word, word, word, word, phrase])).toBe(false);
+    expect(parses([phrase, word, phrase])).toBe(false);
+    expect(parses([word, phrase, word])).toBe(false);
+    expect(parses([word, { ...word, ...phrase }, phrase])).toBe(false);
+  });
+
+  test("a pack without words or Build-ups still parses, and a word may stand without a particle", () => {
+    expect(studioPackSchema.parse(pack())).toMatchObject({ words: [], buildUps: [] });
+    const { particle: _particle, ...bare } = maleLine;
+    const word = { id: "eat", status: "generated", meaning: "To eat" };
+    expect(wordCardSchema.safeParse({ ...word, lines: { male: bare, female: bare } }).success).toBe(
+      true,
+    );
+  });
+});
+
+function parses(steps: readonly object[]): boolean {
+  return buildUpSchema.safeParse({ id: "eat", steps }).success;
+}

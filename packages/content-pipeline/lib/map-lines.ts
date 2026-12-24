@@ -1,11 +1,13 @@
-import type {
-  Clip,
-  Dish,
-  PhraseCard,
-  PriceItem,
-  StudioPack,
-  Syllable,
-  Voice,
+import {
+  voices,
+  type Clip,
+  type Dish,
+  type PhraseCard,
+  type PriceItem,
+  type StudioPack,
+  type Syllable,
+  type Voice,
+  type WordCard,
 } from "@streetthai/content";
 import { settleAll } from "./settle.ts";
 
@@ -24,17 +26,48 @@ export interface LinePlace {
   readonly rides: boolean;
 }
 
+export interface NamedLine extends Pick<LinePlace, "name" | "voice"> {
+  readonly line: VoicedLine;
+}
+
+/** Any item the library holds. */
+export type LibraryCard = PhraseCard | PriceItem | Dish | WordCard;
+
 /** Returns a line changed or as it was. It never changes which fields the line has. */
 export type ChangeLine = <Line extends VoicedLine>(line: Line, place: LinePlace) => Promise<Line>;
 
+/** Every line of one card, replies included, with the name of its place. */
+export function cardLines(card: LibraryCard): readonly NamedLine[] {
+  if ("slug" in card) return named(card.slug, card.sentences);
+  return [
+    ...named(card.id, card.lines),
+    ...("replyVariants" in card
+      ? card.replyVariants.flatMap(({ lines }, index) =>
+          named(`${card.id}-reply-${index + 1}`, lines),
+        )
+      : []),
+  ];
+}
+
+function named(
+  name: string,
+  lines: Partial<Readonly<Record<Voice, VoicedLine>>>,
+): readonly NamedLine[] {
+  return voices.flatMap((voice) => {
+    const line = lines[voice];
+    return line === undefined ? [] : [{ name: `${name}-${voice}`, voice, line }];
+  });
+}
+
 /** Changes every line of a pack. Each waits for all the others, and the first failure is thrown. */
 export async function mapPackLines(pack: StudioPack, change: ChangeLine): Promise<StudioPack> {
-  const [phrases, prices, dishes] = await Promise.all([
+  const [phrases, prices, dishes, words] = await Promise.all([
     settleAll(pack.phrases.map((card) => mapPhraseLines(card, change))),
     settleAll(pack.prices.map((item) => mapPriceLines(item, change))),
     settleAll(pack.dishes.map((dish) => mapDishLines(dish, change))),
+    settleAll(pack.words.map((word) => mapWordLines(word, change))),
   ]);
-  return { ...pack, phrases, prices, dishes };
+  return { ...pack, phrases, prices, dishes, words };
 }
 
 export async function mapPhraseLines(card: PhraseCard, change: ChangeLine): Promise<PhraseCard> {
@@ -68,6 +101,10 @@ export async function mapPriceLines(item: PriceItem, change: ChangeLine): Promis
 
 export async function mapDishLines(dish: Dish, change: ChangeLine): Promise<Dish> {
   return { ...dish, sentences: await mapVoices(dish.slug, dish.sentences, change) };
+}
+
+export async function mapWordLines(word: WordCard, change: ChangeLine): Promise<WordCard> {
+  return { ...word, lines: await mapVoices(word.id, word.lines, change) };
 }
 
 async function mapVoices<Line extends VoicedLine>(

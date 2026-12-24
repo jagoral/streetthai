@@ -22,6 +22,11 @@ const timesEverySyllableRule = {
   message: "A clip's timing needs one start and one end per syllable.",
 };
 
+const meansEveryWordRule = {
+  path: ["wordMeanings"],
+  message: "A line needs one Word Meaning per word, and none for its particle.",
+};
+
 export type Voice = (typeof voices)[number];
 
 export type Particle = keyof typeof particleScript;
@@ -59,14 +64,22 @@ export const clipSchema = z.strictObject({
   timing: clipTimingSchema.optional(),
 });
 
+const english = z
+  .string()
+  .trim()
+  .min(1)
+  .refine((text) => !/\p{Script=Thai}/u.test(text), "Thai script is not allowed here.");
+
 const learnerLineSchema = z
   .strictObject({
     thai: z.string().trim().min(1),
     particle: z.enum(particles),
     syllables: z.array(syllableSchema).min(1),
+    wordMeanings: z.array(english).optional(),
     clip: clipSchema.optional(),
   })
-  .refine(timesEverySyllable, timesEverySyllableRule);
+  .refine(timesEverySyllable, timesEverySyllableRule)
+  .refine(meansEveryWord, meansEveryWordRule);
 
 export const phraseLineSchema = learnerLineSchema;
 
@@ -81,21 +94,70 @@ export const vendorLineSchema = z
   })
   .refine(timesEverySyllable, timesEverySyllableRule);
 
+/** A line of a single word or a Build-up step, which may stand without a polite particle. */
+export const wordLineSchema = z
+  .strictObject({
+    thai: z.string().trim().min(1),
+    particle: z.enum(particles).optional(),
+    syllables: z.array(syllableSchema).min(1),
+    wordMeanings: z.array(english).optional(),
+    clip: clipSchema.optional(),
+  })
+  .refine(timesEverySyllable, timesEverySyllableRule)
+  .refine(meansEveryWord, meansEveryWordRule);
+
 export const replyVariantSchema = z.strictObject({
   meaning: z.string().trim().min(1),
   lines: z.record(z.enum(voices), vendorLineSchema).superRefine(eachMatchesItsVoice),
 });
 
-export const phraseCardSchema = z.strictObject({
+/** The most Reply Variants a Phrase Card has. */
+export const mostReplies = 2;
+
+export const phraseCardSchema = z
+  .strictObject({
+    id: z.string().trim().min(1),
+    status: z.enum(reviewStatuses),
+    access: z.enum(phraseAccesses),
+    meaning: z.string().trim().min(1),
+    tip: z.string().trim().min(1),
+    /** How many syllables the first of two rows holds, where the sense breaks, for a long phrase. */
+    firstRow: z.number().int().min(1).optional(),
+    lines: z.record(z.enum(voices), phraseLineSchema).superRefine(eachMatchesItsVoice),
+    /** When to say a reaction, in English. It stands in place of Reply Variants. */
+    cue: english.optional(),
+    replyVariants: z.array(replyVariantSchema).max(mostReplies).default([]),
+  })
+  .refine(({ cue, replyVariants }) => cue === undefined || replyVariants.length === 0, {
+    path: ["cue"],
+    message: "A reaction has a Cue or Reply Variants, not both.",
+  });
+
+/** One spoken item that is not a Phrase Card: a single word, or a Build-up step of a few words. */
+export const wordCardSchema = z.strictObject({
   id: z.string().trim().min(1),
   status: z.enum(reviewStatuses),
-  access: z.enum(phraseAccesses),
-  meaning: z.string().trim().min(1),
-  tip: z.string().trim().min(1),
-  /** How many syllables the first of two rows holds, where the sense breaks, for a long phrase. */
-  firstRow: z.number().int().min(1).optional(),
-  lines: z.record(z.enum(voices), phraseLineSchema).superRefine(eachMatchesItsVoice),
-  replyVariants: z.array(replyVariantSchema).default([]),
+  meaning: english,
+  lines: z.record(z.enum(voices), wordLineSchema).superRefine(eachMatchesItsVoice),
+});
+
+/** A step says a word card or a Phrase Card, which may belong to another Topic. */
+export const buildUpStepSchema = z.union([
+  z.strictObject({ word: z.string().trim().min(1) }),
+  z.strictObject({ phrase: z.string().trim().min(1) }),
+]);
+
+/** A Build-up: its verb first, and a full Phrase Card last. */
+export const buildUpSchema = z.strictObject({
+  id: z.string().trim().min(1),
+  steps: z
+    .array(buildUpStepSchema)
+    .min(3)
+    .max(5)
+    .refine((steps) => {
+      const [first, last] = [steps[0], steps.at(-1)];
+      return first !== undefined && "word" in first && last !== undefined && "phrase" in last;
+    }, "A Build-up starts with a word and ends on a Phrase Card."),
 });
 
 export const priceItemSchema = z.strictObject({
@@ -128,6 +190,8 @@ export const studioPackSchema = z.strictObject({
   phrases: z.array(phraseCardSchema),
   prices: z.array(priceItemSchema),
   dishes: z.array(dishSchema),
+  words: z.array(wordCardSchema).default([]),
+  buildUps: z.array(buildUpSchema).default([]),
 });
 
 export type Syllable = z.infer<typeof syllableSchema>;
@@ -143,6 +207,14 @@ export type ReplyVariant = z.infer<typeof replyVariantSchema>;
 export type PhraseLine = z.infer<typeof phraseLineSchema>;
 
 export type VendorLine = z.infer<typeof vendorLineSchema>;
+
+export type WordLine = z.infer<typeof wordLineSchema>;
+
+export type WordCard = z.infer<typeof wordCardSchema>;
+
+export type BuildUp = z.infer<typeof buildUpSchema>;
+
+export type BuildUpStep = z.infer<typeof buildUpStepSchema>;
 
 export type PriceItem = z.infer<typeof priceItemSchema>;
 
@@ -173,6 +245,18 @@ function timesEverySyllable({ syllables, clip }: TimedLine): boolean {
   if (clip?.timing === undefined) return true;
   const { starts, ends } = clip.timing;
   return starts.length === syllables.length && ends.length === syllables.length;
+}
+
+interface ExplainedLine {
+  readonly particle?: Particle | undefined;
+  readonly syllables: readonly Syllable[];
+  readonly wordMeanings?: readonly string[] | undefined;
+}
+
+function meansEveryWord({ particle, syllables, wordMeanings }: ExplainedLine): boolean {
+  if (wordMeanings === undefined) return true;
+  const words = syllables.filter(({ joinsNext }) => !joinsNext).length;
+  return wordMeanings.length === words - (particle === undefined ? 0 : 1);
 }
 
 function runsForward({ starts, ends, length }: SyllableTimes): boolean {

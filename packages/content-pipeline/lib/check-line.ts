@@ -33,6 +33,13 @@ export function lineProblems(
   ].map((problem) => `${where}: ${problem}`);
 }
 
+/** A Learner reads what each word of their own line means, so none may go without. */
+export function meaningProblems(where: string, line: GeneratedLine): readonly string[] {
+  return line.words
+    .filter(({ meaning }) => meaning === undefined)
+    .map(({ thai }) => `${where}: give the meaning of "${thai}", as in thai=sound:tone=meaning.`);
+}
+
 export function spacingProblems(where: string, line: GeneratedLine): readonly string[] {
   return line.thai.includes(" ") ? [`${where}: write the line without _.`] : [];
 }
@@ -55,6 +62,7 @@ export interface SpokenLine {
   readonly thai: string;
   readonly particle?: Particle;
   readonly syllables: readonly Syllable[];
+  readonly wordMeanings?: readonly string[];
 }
 
 /** The line as one voice says it, with the particle chapter 06 pairs with the voice and sentence. */
@@ -69,7 +77,9 @@ export function spokenBy(
       joinsNext: index < word.syllables.length - 1,
     })),
   );
-  if (!line.polite) return { thai: line.thai, syllables };
+  const meanings = line.words.flatMap(({ meaning }) => (meaning === undefined ? [] : [meaning]));
+  const explained = meanings.length === 0 ? {} : { wordMeanings: meanings };
+  if (!line.polite) return { thai: line.thai, syllables, ...explained };
   const female = sentence === "question" || endsHigh(line) ? "ká" : "kâ";
   const particle = voice === "male" ? "kráp" : female;
   return {
@@ -79,6 +89,7 @@ export function spokenBy(
       ...syllables,
       { soundSpelling: particle, tone: particle === "kâ" ? "falling" : "high", joinsNext: false },
     ],
+    ...explained,
   };
 }
 

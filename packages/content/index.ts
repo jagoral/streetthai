@@ -15,11 +15,14 @@ export { parseStudioPack, StudioPackError } from "./lib/parse/studio-pack.ts";
 export { phraseGate, type PaidAccess, type PhraseGate } from "./lib/phrase-gate.ts";
 export { politeWords, type PoliteWord } from "./lib/data/polite-words.ts";
 export {
+  buildUpSchema,
+  buildUpStepSchema,
   clipSchema,
   clipSources,
   clipTimingSchema,
   dishSchema,
   dishSentenceSchema,
+  mostReplies,
   particles,
   particlesByVoice,
   phraseAccesses,
@@ -33,6 +36,10 @@ export {
   syllableSchema,
   vendorLineSchema,
   voices,
+  wordCardSchema,
+  wordLineSchema,
+  type BuildUp,
+  type BuildUpStep,
   type Clip,
   type ClipSource,
   type ClipTiming,
@@ -50,6 +57,8 @@ export {
   type Syllable,
   type VendorLine,
   type Voice,
+  type WordCard,
+  type WordLine,
 } from "./lib/schema.ts";
 export {
   syllableAt,

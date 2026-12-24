@@ -1,9 +1,9 @@
 export type { Align, Alignment, RecordingAdapters } from "./lib/adapters.ts";
 export { createClipTimer, type ClipTimerOptions } from "./lib/clip-timer.ts";
 export { createDraftAligner } from "./lib/draft-aligner.ts";
-export { briefedItems, type BriefedItem, type LibraryCard } from "./lib/briefed-items.ts";
-export type { DishBrief, PackBriefs, PhraseBrief, PriceBrief } from "./lib/briefs.ts";
-export { checkDish, checkPhrase, checkPrice, type Check } from "./lib/check-item.ts";
+export { briefedItems, type BriefedItem } from "./lib/briefed-items.ts";
+export type { DishBrief, PackBriefs, PhraseBrief, PriceBrief, WordBrief } from "./lib/briefs.ts";
+export { checkDish, checkPhrase, checkPrice, checkWord, type Check } from "./lib/check-item.ts";
 export { thinSliceBriefs } from "./lib/data/briefs.ts";
 export { committedPack, deskDir, draftDir, libraryDir, packId } from "./lib/draft.ts";
 export {
@@ -37,6 +37,7 @@ export { PipelineSetupError, requiredEnv } from "./lib/required-env.ts";
 export { soundSpellingProblems } from "./lib/sound-spelling.ts";
 export { ClipDownloadError, clipReader } from "./lib/read-clip.ts";
 export { numberReadings } from "./lib/thai-number.ts";
+export { cardLines, type LibraryCard, type NamedLine } from "./lib/map-lines.ts";
 export { ClipTimingError, timeClips, type TimingAdapters } from "./lib/timing.ts";
 export { saysTheSame } from "./lib/transcript.ts";
 export {
@@ -49,3 +50,10 @@ export {
   type WriterDesk,
   type WriterReasons,
 } from "./lib/writer-desk.ts";
+export {
+  cardToneMismatches,
+  toneMismatches,
+  type ToneLine,
+  type ToneMismatch,
+} from "./lib/tone-check.ts";
+export { fixedToneExceptions, type ToneException } from "./lib/data/tone-rules.ts";
