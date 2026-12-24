@@ -291,6 +291,15 @@ function WaitingRing({ ride, size, left, top }: WaitingRingProps) {
         )}
         style={{ ...place, borderWidth: size.ringLine }}
       />
+      {ride.handle !== undefined && (
+        <span
+          {...ride.handle}
+          aria-hidden="true"
+          data-slot="ball-handle"
+          className="absolute z-20 size-13 -translate-1/2 touch-none rounded-full select-none"
+          style={{ left, top }}
+        />
+      )}
     </>
   );
 }

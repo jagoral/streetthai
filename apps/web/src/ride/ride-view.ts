@@ -1,3 +1,4 @@
+import type { SyllableMoment } from "@streetthai/content";
 import { tones, toneStrokePoint, type Tone } from "@streetthai/ui";
 import type { Point } from "./ball-route.ts";
 
@@ -22,6 +23,12 @@ export interface RideView {
   /** The ball's place on a syllable's stroke. */
   on(index: number, progress: number): Spot;
   sameRow(index: number, other: number): boolean;
+  /** A point of the screen, such as a finger, in the px of the phrase. */
+  toPhrase(screen: Point): Point;
+  /** The place on the strokes nearest to a point: first its row, then the stroke over or under it. */
+  nearest(point: Point): SyllableMoment | undefined;
+  /** How visible the ball is, from 0 to 1. */
+  fade(opacity: number): void;
   place(spot: Spot, stretchX: number, stretchY: number): void;
   /** Draws each stroke's filled part. `undefined` leaves the stroke empty. */
   fill(pathOf: (index: number) => string | undefined): void;
@@ -61,6 +68,27 @@ export function viewOf(stage: RideStage): RideView | undefined {
       const { left, top, width, height } = stroke.getBoundingClientRect();
       const { x, y } = toneStrokePoint(tone, progress);
       return { ...local(left + x * width, top + y * height), width: ballWidth };
+    },
+    toPhrase: ({ x, y }) => local(x, y),
+    nearest({ x, y }) {
+      const strokes = syllables.map((syllable, index) => {
+        const line = syllable.querySelector(strokeSelector)?.getBoundingClientRect();
+        const { x: left, y: top } = local(line?.left ?? 0, line?.top ?? 0);
+        const width = (line?.width ?? 0) / zoom;
+        const besides = Math.max(left - x, x - left - width, 0);
+        const middle = top + (line?.height ?? 0) / zoom / 2;
+        return { index, left, width, besides, away: Math.abs(y - middle) };
+      });
+      const row = Math.min(...strokes.map(({ away }) => away));
+      const [nearest] = strokes
+        .filter(({ away }) => away < row + 1)
+        .toSorted((one, other) => one.besides - other.besides);
+      if (nearest === undefined || nearest.width === 0) return undefined;
+      const progress = Math.min(1, Math.max(0, (x - nearest.left) / nearest.width));
+      return { index: nearest.index, progress };
+    },
+    fade(opacity) {
+      ball.style.opacity = opacity === 1 ? "" : `${opacity}`;
     },
     sameRow(index, other) {
       const top = syllables[index]?.getBoundingClientRect().top;

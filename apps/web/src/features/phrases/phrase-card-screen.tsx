@@ -42,7 +42,7 @@ export function PhraseCardScreen({ card, audio, slower, voices, motion }: Phrase
     url: line.clip?.url,
     playbackRate: isSlower ? slowerRate : 1,
   });
-  const ride = useBallRide({ playback, line, motion });
+  const ride = useBallRide({ playback, line, motion, carry: audio });
   const [reply] = card.replyVariants;
   const quiet = playback.status !== "playing" && !ride.ballIsOut;
 

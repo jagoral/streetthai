@@ -6,7 +6,7 @@ import {
   type SyllableMoment,
 } from "@streetthai/content";
 import { toneStrokePath } from "@streetthai/ui";
-import { between, mix, pointAlong, routeHome, slowFastSlow } from "./ball-route.ts";
+import { between, mix, pointAlong, routeHome, slowFastSlow, type Point } from "./ball-route.ts";
 import type { ClipReading } from "../audio/audio-player.ts";
 import type { RideMotion } from "./ride-motion.ts";
 import { viewOf, type RideStage, type RideView, type Spot } from "./ride-view.ts";
@@ -25,6 +25,8 @@ export interface BallRiderOptions {
   readonly stage: RideStage;
   readonly motion: RideMotion;
   readonly onPhase: (phase: BallPhase) => void;
+  /** The learner carried the ball into this syllable. */
+  readonly onEnter?: ((index: number) => void) | undefined;
 }
 
 /** Moves one ball. Every method may be called at any moment, and the latest call wins. */
@@ -33,6 +35,12 @@ export interface BallRider {
   play(): void;
   /** The clip ended, stopped or failed: the ball goes home from wherever it is. */
   stop(): void;
+  /** A finger takes the ball from the ring, at a point of the screen. Only while the ball is home. */
+  grab(finger: Point): void;
+  /** The finger moved. The ball follows on the strokes and never skips a syllable. */
+  drag(finger: Point): void;
+  /** The finger let go: the ball waits a moment, fades, and the ring is back. */
+  letGo(): void;
   /** The phrase is going away: the ball is home at once. */
   reset(): void;
 }
@@ -48,6 +56,7 @@ export function createBallRider({
   stage,
   motion,
   onPhase,
+  onEnter,
 }: BallRiderOptions): BallRider {
   const { syllables } = line;
   const clock = createVoiceClock(clipTime);
@@ -60,6 +69,7 @@ export function createBallRider({
   let voice: SyllableMoment = { index: 0, progress: 0 };
   let step: Step | undefined;
   let landedAt: number | undefined;
+  let carried: Carried | undefined;
 
   function enter(next: BallPhase): void {
     if (next === phase) return;
@@ -79,6 +89,10 @@ export function createBallRider({
     const view = viewOf(stage);
     if (view === undefined) {
       if (!playing) enter("home");
+      return;
+    }
+    if (carried !== undefined) {
+      followFinger(view, carried, time);
       return;
     }
     const heard = playing ? momentAt(clock.at(time)) : undefined;
@@ -161,6 +175,53 @@ export function createBallRider({
     place(view, to, Math.min(1, Math.max(0, flat)));
   }
 
+  function followFinger(view: RideView, ball: Carried, time: number): void {
+    const passed = time - (ball.frame ?? time);
+    ball.frame = time;
+    if (ball.finger === undefined) {
+      ball.freeAt ??= time;
+      const share = (time - ball.freeAt - restTime) / fadeTime;
+      if (share >= 1 || reduced) {
+        endCarry(view);
+        enter("home");
+      } else {
+        view.fade(1 - Math.max(0, share));
+      }
+      return;
+    }
+    const finger = view.toPhrase(ball.finger);
+    ball.grip ??= gripOf(finger, view.on(0, 0));
+    const point = { x: finger.x - ball.grip.x, y: finger.y - ball.grip.y };
+    const wanted = view.nearest(point);
+    if (wanted === undefined) return;
+    const before = Math.min(syllables.length - 1, Math.floor(ball.along));
+    const nearest = wanted.index + Math.min(wanted.progress, almostNext);
+    const goesDown = ball.entered !== undefined && point.y > spot.y + spot.width;
+    const target = goesDown ? Math.max(nearest, ball.along) : nearest;
+    const reach = passed / syllableTime;
+    ball.along =
+      Math.floor(target) === before
+        ? target
+        : ball.along + Math.min(reach, Math.max(-reach, target - ball.along));
+    const index = Math.min(syllables.length - 1, Math.floor(ball.along));
+    if (ball.entered !== index) {
+      if (ball.entered !== undefined && !view.sameRow(ball.entered, index)) {
+        view.showRow(index, !reduced);
+      }
+      ball.entered = index;
+      onEnter?.(index);
+    }
+    voice = { index, progress: Math.min(1, (ball.along - index) / almostNext) };
+    view.fill((other) => strokePath(syllables, voice, other));
+    spot = view.on(voice.index, voice.progress);
+    view.place(spot, heldSize, heldSize);
+  }
+
+  function endCarry(view: RideView | undefined): void {
+    carried = undefined;
+    view?.fade(1);
+  }
+
   function place(view: RideView, next: Spot, flat = 0): void {
     spot = next;
     view.place(next, mix(1, flatWidth, flat), mix(1, flatHeight, flat));
@@ -168,6 +229,10 @@ export function createBallRider({
 
   return {
     play() {
+      if (carried !== undefined) {
+        endCarry(viewOf(stage));
+        enter("home");
+      }
       playing = true;
       clock.restart();
       reduced = motion.reduced();
@@ -188,8 +253,23 @@ export function createBallRider({
       flight = { from: spot, fromLastRow };
       enter(reduced ? "home" : "returning");
     },
+    grab(finger) {
+      if (playing || (phase !== "home" && carried === undefined)) return;
+      reduced = motion.reduced();
+      viewOf(stage)?.fade(1);
+      carried = { finger, along: 0 };
+      enter("riding");
+      requestFrame();
+    },
+    drag(finger) {
+      if (carried?.finger !== undefined) carried.finger = finger;
+    },
+    letGo() {
+      if (carried !== undefined) carried.finger = undefined;
+    },
     reset() {
       playing = false;
+      if (carried !== undefined) endCarry(viewOf(stage));
       cancelFrame?.();
       cancelFrame = undefined;
       enter("home");
@@ -202,6 +282,13 @@ const hopTime = 70;
 const growTime = 2 * hopTime;
 const flyingBall = 22;
 const resizeShare = 0.3;
+/** The least time a carried ball spends on a syllable that the finger runs past. */
+const syllableTime = 75;
+/** The end of a stroke, just short of the start of the next one. */
+const almostNext = 0.999;
+const heldSize = 1.1;
+const restTime = 500;
+const fadeTime = 180;
 const flatWidth = 1.3;
 const flatHeight = 0.72;
 const roundAgainAfter = 0.25;
@@ -214,10 +301,26 @@ interface Flight {
   start?: number;
 }
 
+interface Carried {
+  /** Where the finger is on the screen. `undefined` once it let go. */
+  finger: Point | undefined;
+  /** How far along the phrase the ball is, in syllables. */
+  along: number;
+  /** From the ball to the finger, so that the ball does not jump under it. */
+  grip?: Point;
+  entered?: number;
+  frame?: number;
+  freeAt?: number;
+}
+
 interface Step {
   readonly from: Spot;
   readonly hops: boolean;
   readonly start: number;
+}
+
+function gripOf(finger: Point, ball: Point): Point {
+  return { x: finger.x - ball.x, y: finger.y - ball.y };
 }
 
 function strokePath(

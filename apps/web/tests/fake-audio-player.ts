@@ -1,5 +1,5 @@
 import type { ClipTime } from "@streetthai/content";
-import type { AudioPlayer, ClipReading, PlayOptions } from "../src/audio/audio-player.ts";
+import type { AudioPlayer, ClipPart, ClipReading, PlayOptions } from "../src/audio/audio-player.ts";
 
 /**
  * An in-memory AudioPlayer: records every clip URL it was asked to play and every stop, and keeps
@@ -9,6 +9,7 @@ import type { AudioPlayer, ClipReading, PlayOptions } from "../src/audio/audio-p
  */
 export class FakeAudioPlayer implements AudioPlayer {
   readonly started: string[] = [];
+  readonly parts: ClipPart[] = [];
   stops = 0;
   speed = 1;
 
@@ -20,6 +21,11 @@ export class FakeAudioPlayer implements AudioPlayer {
       this.#resolveCurrent = resolve;
       this.#rejectCurrent = reject;
     });
+  }
+
+  playPart(_url: string, part: ClipPart): void {
+    this.#end();
+    this.parts.push(part);
   }
 
   stop(): void {

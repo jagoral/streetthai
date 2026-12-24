@@ -12,7 +12,13 @@ export interface AudioPlayer {
    * autoplay.
    */
   play(url: string, options?: PlayOptions): Promise<void>;
-  /** Stops the clip that is playing, if any. */
+  /**
+   * Plays only the part of a clip between two media times, such as one word, instead of whatever
+   * plays now. It is an extra: when the sound cannot load or the browser refuses it, nothing happens.
+   * `clipTime` stays `undefined`.
+   */
+  playPart(url: string, part: ClipPart): void;
+  /** Stops the clip or the part that is playing, if any. */
   stop(): void;
   /**
    * Changes the speed of the clip that is playing, with the pitch kept and no gap in the sound. Does
@@ -32,6 +38,12 @@ export interface AudioPlayer {
 export interface ClipReading extends ClipTime {
   /** Media seconds per second, as `playbackRate` or `setPlaybackRate` set it. */
   readonly speed: number;
+}
+
+/** Two media times of a clip, in seconds. */
+export interface ClipPart {
+  readonly from: number;
+  readonly to: number;
 }
 
 export interface PlayOptions {
@@ -60,10 +72,14 @@ export function createHtmlAudioPlayer(
   let element: HTMLAudioElement | undefined;
   let finishCurrent: (() => void) | undefined;
   let currentClip: AbortSignal | undefined;
+  let partUrl: string | undefined;
+  let endPart: (() => void) | undefined;
   return {
     async play(url, { playbackRate = 1 } = {}) {
       element ??= createElement();
       const audio = element;
+      endPart?.();
+      partUrl = undefined;
       audio.pause();
       finishCurrent?.();
       audio.defaultPlaybackRate = playbackRate;
@@ -87,7 +103,32 @@ export function createHtmlAudioPlayer(
         listening.abort();
       }
     },
+    playPart(url, { from, to }) {
+      element ??= createElement();
+      const audio = element;
+      endPart?.();
+      if (partUrl !== url) {
+        audio.pause();
+        currentClip = undefined;
+        audio.defaultPlaybackRate = 1;
+        audio.src = url;
+        partUrl = url;
+      }
+      audio.currentTime = from;
+      const watch = setInterval(() => {
+        if (audio.currentTime < to) return;
+        audio.pause();
+        end();
+      }, partCheckEvery);
+      const end = () => {
+        clearInterval(watch);
+        if (endPart === end) endPart = undefined;
+      };
+      endPart = end;
+      audio.play().catch(end);
+    },
     stop() {
+      endPart?.();
       currentClip = undefined;
       element?.pause();
     },
@@ -102,3 +143,6 @@ export function createHtmlAudioPlayer(
     },
   };
 }
+
+/** How often, in ms, a part looks whether it is over. The media element's own events come too late. */
+const partCheckEvery = 10;
