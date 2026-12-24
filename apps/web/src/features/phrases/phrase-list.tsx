@@ -11,6 +11,7 @@ import { LockIcon } from "../../components/lock-icon.tsx";
 import { PlaySurface } from "../../components/play-surface.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import { asTitle } from "../../lib/as-title.ts";
+import { fadeChange } from "../../lib/screen-change.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
@@ -177,6 +178,7 @@ const PhraseRow = memo(function PhraseRow({
       <Link
         to="/phrases/$id"
         params={{ id: card.id }}
+        viewTransition={fadeChange}
         aria-label={`Open: ${card.meaning}`}
         className={cn(
           "flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground",

@@ -24,7 +24,9 @@ export function PhrasePlayer({ playback, label, ride, slower }: PhrasePlayerProp
         <ClipError playback={playback} />
         <div className="grid grid-cols-[1fr_auto_1fr] items-center">
           <SlowerToggle slower={isSlower} onSlowerChange={slower.set} />
-          <PlayButton playback={playback} label={label} ride={ride} size="fitted" />
+          <div className="screen-act rounded-full">
+            <PlayButton playback={playback} label={label} ride={ride} size="fitted" />
+          </div>
         </div>
       </div>
     </section>

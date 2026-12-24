@@ -299,6 +299,67 @@
   }
 }
 
+/** The one solid shape that travels when the screen changes, such as Start that becomes Play. */
+@utility screen-act {
+  html:active-view-transition-type(carry) & {
+    view-transition-name: screen-act;
+  }
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root) {
+  animation: screen-out 90ms linear both;
+}
+
+::view-transition-new(root) {
+  animation: scroll-fade-in 150ms 90ms linear both;
+}
+
+::view-transition-group(screen-act) {
+  overflow: clip;
+  border-radius: 9999px;
+  background: var(--primary);
+  animation-duration: 250ms;
+  animation-delay: 60ms;
+  animation-timing-function: cubic-bezier(0.35, 0.9, 0.4, 1);
+}
+
+::view-transition-image-pair(screen-act) {
+  isolation: auto;
+}
+
+::view-transition-old(screen-act),
+::view-transition-new(screen-act) {
+  height: 100%;
+  object-fit: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(screen-act) {
+  animation: screen-out 90ms linear both;
+}
+
+::view-transition-new(screen-act) {
+  animation: scroll-fade-in 150ms 160ms linear both;
+}
+
+@keyframes screen-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 @utility scroll-fade-top {
   &::after {
     @apply pointer-events-none absolute inset-x-0 top-full h-6 bg-linear-to-b from-background to-transparent opacity-0 content-[""];
