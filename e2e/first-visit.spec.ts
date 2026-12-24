@@ -1,3 +1,4 @@
+import { firstPhraseTitle } from "./first-phrase.ts";
 import { expect, test } from "./network-guard.ts";
 
 test.use({ viewport: { width: 390, height: 844 }, isNew: true });
@@ -20,7 +21,7 @@ test("a stranger chooses their polite word, starts, and finds Home with it, also
   });
   await page.getByRole("button", { name: "kâ", exact: true }).click();
   await clip;
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Not spicy, please");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(firstPhraseTitle());
 
   await page.getByRole("link", { name: "Privacy" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Privacy" })).toBeVisible();

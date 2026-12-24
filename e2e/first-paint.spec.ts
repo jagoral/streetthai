@@ -1,4 +1,5 @@
 import type { Page } from "@playwright/test";
+import { firstPhraseTitle } from "./first-phrase.ts";
 import { expect, test } from "./network-guard.ts";
 
 test.use({ viewport: { width: 390, height: 844 }, serviceWorkers: "block", isNew: true });
@@ -21,13 +22,13 @@ test("before the app runs, the HTML already shows the right page, and remembers 
   await word("kâ").click();
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "false");
   await release();
-  await expect(heading).toHaveText("Not spicy, please");
+  await expect(heading).toHaveText(firstPhraseTitle());
   await expect.poll(() => markOf(page, "streetthai.polite-word.v1")).toBe("ka");
   expect(await markOf(page, "streetthai.started.v1")).toBeNull();
 
   const releaseChosen = await holdTheApp(page);
   await page.reload({ waitUntil: "commit" });
-  await expect(heading).toHaveText("Not spicy, please");
+  await expect(heading).toHaveText(firstPhraseTitle());
   await expect(word("kâ")).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Start" }).click();
   await releaseChosen();

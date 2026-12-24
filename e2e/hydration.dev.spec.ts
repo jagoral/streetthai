@@ -1,13 +1,14 @@
 import { collectConsoleProblems } from "./console-problems.ts";
 import { signInWithPass } from "./fake-pass.ts";
+import { firstPhraseTitle } from "./first-phrase.ts";
 import { expect, test } from "./network-guard.ts";
 
 test.use({ isNew: true });
 
 /** Somebody with a word who has not pressed Start, before and after they do. */
 const visitors = [
-  { marks: { "streetthai.polite-word.v1": "krap" }, title: "Not spicy, please" },
-  { marks: { "streetthai.polite-word.v1": "ka" }, title: "Not spicy, please" },
+  { marks: { "streetthai.polite-word.v1": "krap" }, title: firstPhraseTitle() },
+  { marks: { "streetthai.polite-word.v1": "ka" }, title: firstPhraseTitle() },
   { marks: { "streetthai.started.v1": "1" }, title: "StreetThai" },
 ] as const;
 
