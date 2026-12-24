@@ -6,10 +6,12 @@ import { parseStudioPack } from "@streetthai/content";
 import { afterEach, describe, expect, test } from "vitest";
 import {
   ApprovedLibrary,
+  DoubleTextError,
   libraryFiles,
   LibraryFileError,
   readLibrary,
   recordTopic,
+  textsFolder,
   UnknownTopicError,
   workingCopy,
   type Library,
@@ -128,7 +130,9 @@ describe("the recording gate", () => {
 
   test("refuses an empty library", () => {
     const empty = libraryOf(
-      parseStudioPack(textPack({ phrases: [], prices: [], dishes: [], words: [] })),
+      parseStudioPack(
+        textPack({ topic: undefined, phrases: [], prices: [], dishes: [], words: [] }),
+      ),
     );
     expect(gateProblems(empty)).toEqual(["The manifest has no items."]);
   });
@@ -206,6 +210,17 @@ describe("recording reads only what the owner merged", () => {
     await expect(readLibrary(workingCopy(root))).rejects.toBeInstanceOf(LibraryFileError);
     await recordTopic(root, "draft", recorder.create);
     expect(recorder.built).toEqual(["recorder"]);
+  });
+
+  test("two texts for one item stop the library, because nobody knows which was reviewed", async () => {
+    const { root } = await repository();
+    await writeLibrary(root, complete);
+    await mkdir(join(root, textsFolder), { recursive: true });
+    for (const topic of ["taxi", "market"]) {
+      const texts = JSON.stringify({ go: JSON.parse(generated()) });
+      await writeFile(join(root, textsFolder, `${topic}.json`), texts);
+    }
+    await expect(readLibrary(workingCopy(root))).rejects.toThrow(DoubleTextError);
   });
 
   test("a decision file that is missing on main is an error, not an empty one", async () => {

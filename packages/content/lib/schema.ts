@@ -33,7 +33,7 @@ export type Particle = keyof typeof particleScript;
 
 export type ReviewStatus = (typeof reviewStatuses)[number];
 
-/** `free` for everyone, or `pass` for a Learner with paid access (ADR-0012). */
+/** Whether a Topic is `free` for everyone or needs paid access, `pass` (ADR-0012). */
 export type PhraseAccess = (typeof phraseAccesses)[number];
 
 export type ClipSource = (typeof clipSources)[number];
@@ -118,7 +118,6 @@ export const phraseCardSchema = z
   .strictObject({
     id: z.string().trim().min(1),
     status: z.enum(reviewStatuses),
-    access: z.enum(phraseAccesses),
     meaning: z.string().trim().min(1),
     tip: z.string().trim().min(1),
     /** How many syllables the first of two rows holds, where the sense breaks, for a long phrase. */
@@ -183,16 +182,46 @@ export const spotCheckSchema = z.strictObject({
   date: z.iso.date(),
 });
 
-export const studioPackSchema = z.strictObject({
+/** A run of Phrase Cards by id, in the order Learners see them. */
+export const sceneSchema = z.strictObject({
   id: z.string().trim().min(1),
-  automatedChecksPassed: z.boolean(),
-  spotCheck: spotCheckSchema.nullable(),
-  phrases: z.array(phraseCardSchema),
-  prices: z.array(priceItemSchema),
-  dishes: z.array(dishSchema),
-  words: z.array(wordCardSchema).default([]),
-  buildUps: z.array(buildUpSchema).default([]),
+  title: english,
+  phrases: z.array(z.string().trim().min(1)).min(1),
 });
+
+/** What a native speaker confirmed about Thai manners, in English. */
+export const cultureNoteSchema = z.strictObject({ title: english, text: english });
+
+/** What a Topic says about itself. The library map decides it, and `content:topics` writes it. */
+export const packTopicSchema = z.strictObject({
+  title: english,
+  access: z.enum(phraseAccesses),
+  story: english,
+  cultureNotes: z.array(cultureNoteSchema),
+  scenes: z.array(sceneSchema).min(1),
+  /** The id of the phrase that stands for the Topic in a list. */
+  bestKnown: z.string().trim().min(1),
+});
+
+/** One Topic with its phrases, or the prices and dishes, which belong to none and are free. */
+export const studioPackSchema = z
+  .strictObject({
+    id: z.string().trim().min(1),
+    automatedChecksPassed: z.boolean(),
+    spotCheck: spotCheckSchema.nullable(),
+    /**
+     * Whether it has held every item of its part of the library that nobody held or cut. It stays true,
+     * so an item added or rewritten later does not take the pack from a live build.
+     */
+    isWhole: z.boolean(),
+    topic: packTopicSchema.optional(),
+    phrases: z.array(phraseCardSchema),
+    prices: z.array(priceItemSchema),
+    dishes: z.array(dishSchema),
+    words: z.array(wordCardSchema).default([]),
+    buildUps: z.array(buildUpSchema).default([]),
+  })
+  .superRefine(scenesHoldEveryPhrase);
 
 export type Syllable = z.infer<typeof syllableSchema>;
 
@@ -225,6 +254,40 @@ export type DishSentence = z.infer<typeof dishSentenceSchema>;
 export type SpotCheck = z.infer<typeof spotCheckSchema>;
 
 export type StudioPack = z.infer<typeof studioPackSchema>;
+
+export type PackTopic = z.infer<typeof packTopicSchema>;
+
+export type Scene = z.infer<typeof sceneSchema>;
+
+export type CultureNote = z.infer<typeof cultureNoteSchema>;
+
+interface ScenedPack {
+  readonly topic?: PackTopic | undefined;
+  readonly phrases: readonly Pick<PhraseCard, "id">[];
+}
+
+function scenesHoldEveryPhrase({ topic, phrases }: ScenedPack, ctx: z.RefinementCtx): void {
+  const refuse = (path: (string | number)[], message: string) =>
+    ctx.addIssue({ code: "custom", path, message });
+  if (topic === undefined) {
+    if (phrases.length > 0) refuse(["topic"], "Phrases need a Topic.");
+    return;
+  }
+  const inPack = new Set(phrases.map(({ id }) => id));
+  const seen = new Set<string>();
+  for (const [index, scene] of topic.scenes.entries()) {
+    for (const id of scene.phrases) {
+      const path = ["topic", "scenes", index, "phrases"];
+      if (!inPack.has(id)) refuse(path, `The pack has no phrase ${id}.`);
+      if (seen.has(id)) refuse(path, `${id} is in the Scenes twice.`);
+      seen.add(id);
+    }
+  }
+  for (const id of inPack) if (!seen.has(id)) refuse(["phrases"], `${id} is in no Scene.`);
+  if (!inPack.has(topic.bestKnown)) {
+    refuse(["topic", "bestKnown"], `The pack has no phrase ${topic.bestKnown}.`);
+  }
+}
 
 interface SyllableTimes {
   readonly starts: readonly number[];

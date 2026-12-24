@@ -1,0 +1,2026 @@
+{
+  "id": "shopping",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": false,
+  "topic": {
+    "title": "Paying and shopping",
+    "access": "pass",
+    "story": "You and Nat cross the road to the market. You look, you bargain, you say no once. Then the 7-Eleven, and iced drinks at a cafe. Who is paying?",
+    "cultureNotes": [],
+    "scenes": [
+      {
+        "id": "at-the-market",
+        "title": "At the market",
+        "phrases": ["change-for-thousand"]
+      },
+      {
+        "id": "at-the-7-eleven",
+        "title": "At the 7-Eleven",
+        "phrases": ["card-minimum", "no-bag", "pay-with-qr"]
+      },
+      {
+        "id": "who-is-paying",
+        "title": "Who is paying?",
+        "phrases": ["where-atm", "pay-by-card", "split-bill", "pay-together"]
+      }
+    ],
+    "bestKnown": "change-for-thousand"
+  },
+  "phrases": [
+    {
+      "id": "change-for-thousand",
+      "status": "generated",
+      "meaning": "Do you have change for a thousand baht?",
+      "tip": "Hold up the bill as you ask; bɛ́ng pan puts the thousand-baht note up front, followed by mii tɔɔn mái (do you have change?).",
+      "lines": {
+        "male": {
+          "thai": "แบงก์พันมีทอนไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "bɛ́ng",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tɔɔn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/change-for-thousand-male-7746253503a2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.58, 1.32, 1.54, 1.8, 1.96],
+              "ends": [0.58, 1.32, 1.54, 1.8, 1.96, 2.24],
+              "length": 2.43
+            }
+          }
+        },
+        "female": {
+          "thai": "แบงก์พันมีทอนไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "bɛ́ng",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tɔɔn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/change-for-thousand-female-9dc30aeb85c5.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.6, 1.04, 1.24, 1.56, 1.74],
+              "ends": [0.58, 1.02, 1.24, 1.56, 1.74, 1.96],
+              "length": 2.17
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Yes, I have change.",
+          "lines": {
+            "male": {
+              "thai": "มีอยู่ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yùu",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/change-for-thousand-reply-1-male-d7b4cfee9920.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.38, 0.72, 1.04],
+                  "ends": [0.72, 1.04, 1.42],
+                  "length": 1.65
+                }
+              }
+            },
+            "female": {
+              "thai": "มีอยู่ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yùu",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/change-for-thousand-reply-1-female-952bceca6922.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.62, 1.06],
+                  "ends": [0.6, 1.06, 1.36],
+                  "length": 1.52
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Do you have smaller bills?",
+          "lines": {
+            "male": {
+              "thai": "มีแบงก์ย่อยไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bɛ́ng",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yɔ̂i",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/change-for-thousand-reply-2-male-2cb2ead79a33.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.32, 0.62, 1.06, 1.36, 1.56],
+                  "ends": [0.62, 1.06, 1.36, 1.56, 1.88],
+                  "length": 2.14
+                }
+              }
+            },
+            "female": {
+              "thai": "มีแบงก์ย่อยไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bɛ́ng",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yɔ̂i",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/change-for-thousand-reply-2-female-1da2533d39c1.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.58, 1, 1.28, 1.5],
+                  "ends": [0.52, 1, 1.28, 1.5, 1.76],
+                  "length": 1.99
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "card-minimum",
+      "status": "generated",
+      "meaning": "What's the minimum amount to pay by card?",
+      "tip": "Keep kân falling and dtàm low for 'minimum', and you can use jàai bàt for both tapping and swiping.",
+      "lines": {
+        "male": {
+          "thai": "จ่ายบัตรขั้นต่ำเท่าไหร่ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "jàai",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bàt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kân",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtàm",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tâo",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/card-minimum-male-d34f3119f441.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.44, 0.76, 1.08, 1.38, 1.6, 1.88],
+              "ends": [0.44, 0.76, 1.08, 1.38, 1.6, 1.88, 2.16],
+              "length": 2.3
+            }
+          }
+        },
+        "female": {
+          "thai": "จ่ายบัตรขั้นต่ำเท่าไหร่คะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "jàai",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bàt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kân",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtàm",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tâo",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/card-minimum-female-38129e3244c2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.48, 0.8, 1.14, 1.46, 1.7, 2.04],
+              "ends": [0.48, 0.78, 1.14, 1.42, 1.7, 2.04, 2.26],
+              "length": 2.46
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Two hundred baht.",
+          "lines": {
+            "male": {
+              "thai": "สองร้อยบาทครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sɔ̌ɔng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔ́ɔi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/card-minimum-reply-1-male-d6bbc950b754.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.56, 0.9, 1.3],
+                  "ends": [0.56, 0.9, 1.3, 1.58],
+                  "length": 1.7
+                }
+              }
+            },
+            "female": {
+              "thai": "สองร้อยบาทค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "sɔ̌ɔng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔ́ɔi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/card-minimum-reply-1-female-8288508df01a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.56, 0.86, 1.26],
+                  "ends": [0.54, 0.86, 1.26, 1.56],
+                  "length": 1.72
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "There's no minimum.",
+          "lines": {
+            "male": {
+              "thai": "ไม่มีขั้นต่ำครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kân",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "dtàm",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/card-minimum-reply-2-male-779b24f7fb82.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.56, 0.86, 1.22, 1.56],
+                  "ends": [0.56, 0.86, 1.22, 1.56, 1.88],
+                  "length": 2.06
+                }
+              }
+            },
+            "female": {
+              "thai": "ไม่มีขั้นต่ำค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kân",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "dtàm",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/card-minimum-reply-2-female-df05656ec91b.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.42, 0.68, 0.98, 1.38],
+                  "ends": [0.42, 0.66, 0.98, 1.38, 1.66],
+                  "length": 1.85
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-bag",
+      "status": "generated",
+      "meaning": "I don't need a bag.",
+      "tip": "Say this as your items are scanned, or shorten it to mâi ráp once the cashier asks.",
+      "lines": {
+        "male": {
+          "thai": "ไม่รับถุงครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ráp",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tǔng",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/no-bag-male-a94eec863b54.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3, 0.6, 0.96, 1.3],
+              "ends": [0.6, 0.96, 1.3, 1.66],
+              "length": 1.88
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่รับถุงค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ráp",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tǔng",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/no-bag-female-3503abbfe001.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.5, 0.82, 1.24],
+              "ends": [0.5, 0.82, 1.22, 1.54],
+              "length": 1.78
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Sure, okay.",
+          "lines": {
+            "male": {
+              "thai": "ได้ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/no-bag-reply-1-male-fea6a18560f3.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.64],
+                  "ends": [0.64, 1.06],
+                  "length": 1.46
+                }
+              }
+            },
+            "female": {
+              "thai": "ได้ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/no-bag-reply-1-female-641e04f13e05.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.68],
+                  "ends": [0.68, 1.02],
+                  "length": 1.33
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Would you like a receipt?",
+          "lines": {
+            "male": {
+              "thai": "รับใบเสร็จไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ráp",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bai",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sèt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/no-bag-reply-2-male-399c6750bcdf.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.56, 0.8, 1.08, 1.26],
+                  "ends": [0.56, 0.76, 1.08, 1.26, 1.56],
+                  "length": 1.78
+                }
+              }
+            },
+            "female": {
+              "thai": "รับใบเสร็จไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "ráp",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bai",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sèt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/no-bag-reply-2-female-a4adb8e76652.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.48, 0.76, 1.12, 1.36],
+                  "ends": [0.48, 0.74, 1.12, 1.34, 1.6],
+                  "length": 1.88
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pay-with-qr",
+      "status": "generated",
+      "meaning": "QR scan.",
+      "tip": "Have your banking app open before you say it, because the vendor will point to the code right away.",
+      "lines": {
+        "male": {
+          "thai": "สแกนครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gɛɛn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/pay-with-qr-male-1ae820b60179.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.36, 1.02],
+              "ends": [0.36, 1.02, 1.38],
+              "length": 1.7
+            }
+          }
+        },
+        "female": {
+          "thai": "สแกนค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gɛɛn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/pay-with-qr-female-1ac969da4d66.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.38, 1.14],
+              "ends": [0.36, 1.14, 1.48],
+              "length": 1.7
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "You can scan right here.",
+          "lines": {
+            "male": {
+              "thai": "สแกนตรงนี้ได้เลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gɛɛn",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/pay-with-qr-reply-1-male-05913b1f3375.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.3, 0.38, 0.94, 1.2, 1.48, 1.74, 1.96],
+                  "ends": [0.38, 0.94, 1.2, 1.48, 1.74, 1.96, 2.3],
+                  "length": 2.48
+                }
+              }
+            },
+            "female": {
+              "thai": "สแกนตรงนี้ได้เลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gɛɛn",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/pay-with-qr-reply-1-female-d2f8bb20f846.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.32, 0.8, 1.06, 1.28, 1.5, 1.76],
+                  "ends": [0.3, 0.8, 1.06, 1.28, 1.5, 1.76, 2],
+                  "length": 2.22
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Can I see the payment slip?",
+          "lines": {
+            "male": {
+              "thai": "ขอดูสลิปหน่อยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "duu",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "líp",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/pay-with-qr-reply-2-male-2cc716ed4a5b.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.62, 0.88, 1.02, 1.28, 1.58],
+                  "ends": [0.62, 0.88, 0.96, 1.28, 1.56, 1.88],
+                  "length": 1.99
+                }
+              }
+            },
+            "female": {
+              "thai": "ขอดูสลิปหน่อยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "duu",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "líp",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/pay-with-qr-reply-2-female-cbc81835b1b3.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.54, 0.8, 0.92, 1.16, 1.5],
+                  "ends": [0.54, 0.78, 0.86, 1.16, 1.5, 1.78],
+                  "length": 2.01
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "where-atm",
+      "status": "generated",
+      "meaning": "Where is the ATM?",
+      "tip": "Use dtûu for the machine itself, and keep all three syllables of ee tii em on a flat mid tone.",
+      "lines": {
+        "male": {
+          "thai": "ตู้เอทีเอ็มอยู่ไหนครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "dtûu",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ee",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tii",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "em",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yùu",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/where-atm-male-10293e7c0d81.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.34, 0.54, 0.7, 1.4, 1.58, 1.86],
+              "ends": [0.34, 0.48, 0.7, 1.4, 1.58, 1.84, 2.12],
+              "length": 2.3
+            }
+          }
+        },
+        "female": {
+          "thai": "ตู้เอทีเอ็มอยู่ไหนคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "dtûu",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ee",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tii",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "em",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yùu",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/where-atm-female-a8ed87bd0b82.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.34, 0.54, 0.72, 1.34, 1.52, 1.88],
+              "ends": [0.26, 0.54, 0.72, 1.34, 1.52, 1.88, 2.08],
+              "length": 2.27
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "It's right over there.",
+          "lines": {
+            "male": {
+              "thai": "อยู่ตรงนั้นครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "yùu",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nán",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/where-atm-reply-1-male-44616febe3a3.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.6, 0.9, 1.24],
+                  "ends": [0.6, 0.86, 1.24, 1.54],
+                  "length": 1.72
+                }
+              }
+            },
+            "female": {
+              "thai": "อยู่ตรงนั้นค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "yùu",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nán",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/where-atm-reply-1-female-36b63c3f6c04.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.56, 0.88, 1.26],
+                  "ends": [0.56, 0.86, 1.26, 1.54],
+                  "length": 1.78
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "There isn't one around here.",
+          "lines": {
+            "male": {
+              "thai": "แถวนี้ไม่มีครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "tɛ̌ɛo",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/where-atm-reply-2-male-5a3996edf7f0.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.52, 1.18, 1.44, 1.76],
+                  "ends": [0.5, 0.88, 1.44, 1.76, 2.06],
+                  "length": 2.19
+                }
+              }
+            },
+            "female": {
+              "thai": "แถวนี้ไม่มีค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "tɛ̌ɛo",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/where-atm-reply-2-female-f4402804ece5.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.5, 1.14, 1.42, 1.72],
+                  "ends": [0.5, 0.92, 1.38, 1.72, 2.02],
+                  "length": 2.22
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pay-by-card",
+      "status": "generated",
+      "meaning": "Do you take cards?",
+      "tip": "Use bàt on its own for either a credit or debit card, and expect staff to reply with ráp for yes or mâi ráp for no.",
+      "lines": {
+        "male": {
+          "thai": "รับบัตรไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "ráp",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bàt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/pay-by-card-male-3325c6c643e9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.56, 0.82, 1.02],
+              "ends": [0.54, 0.82, 1.02, 1.32],
+              "length": 1.57
+            }
+          }
+        },
+        "female": {
+          "thai": "รับบัตรไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "ráp",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bàt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/pay-by-card-female-126b182a34ff.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.52, 0.76, 1],
+              "ends": [0.5, 0.76, 1, 1.24],
+              "length": 1.46
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Yes, we take them.",
+          "lines": {
+            "male": {
+              "thai": "รับครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ráp",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/pay-by-card-reply-1-male-2cc8ca562885.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.64],
+                  "ends": [0.62, 1.04],
+                  "length": 1.33
+                }
+              }
+            },
+            "female": {
+              "thai": "รับค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "ráp",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/pay-by-card-reply-1-female-d6a23cdbeec1.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.62],
+                  "ends": [0.62, 1.04],
+                  "length": 1.31
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "No, we don't take cards.",
+          "lines": {
+            "male": {
+              "thai": "ไม่รับบัตรครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ráp",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/pay-by-card-reply-2-male-566b6a5179ff.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.58, 0.92, 1.22],
+                  "ends": [0.48, 0.9, 1.22, 1.56],
+                  "length": 1.75
+                }
+              }
+            },
+            "female": {
+              "thai": "ไม่รับบัตรค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ráp",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/pay-by-card-reply-2-female-069f7d4c0e31.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.48, 0.8, 1.14],
+                  "ends": [0.48, 0.78, 1.12, 1.38],
+                  "length": 1.65
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "split-bill",
+      "status": "generated",
+      "meaning": "Can we pay separately?",
+      "tip": "Put yɛ̂ɛk jàai before dâai mái to ask about splitting the payment, and hit the high tone on mái to make it a clear question.",
+      "lines": {
+        "male": {
+          "thai": "แยกจ่ายได้ไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "yɛ̂ɛk",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàai",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/split-bill-male-d533dc59d1a6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.6, 0.92, 1.1, 1.26],
+              "ends": [0.58, 0.92, 1.1, 1.26, 1.56],
+              "length": 1.85
+            }
+          }
+        },
+        "female": {
+          "thai": "แยกจ่ายได้ไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "yɛ̂ɛk",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàai",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/split-bill-female-e16132c8375a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.6, 0.9, 1.08, 1.28],
+              "ends": [0.6, 0.9, 1.08, 1.28, 1.52],
+              "length": 1.78
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Yes, you can.",
+          "lines": {
+            "male": {
+              "thai": "ได้ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/split-bill-reply-1-male-53400c8c318a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.66],
+                  "ends": [0.64, 1.08],
+                  "length": 1.38
+                }
+              }
+            },
+            "female": {
+              "thai": "ได้ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/split-bill-reply-1-female-b73844b89e1e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.7],
+                  "ends": [0.68, 1.02],
+                  "length": 1.33
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "How many bills should I split it into?",
+          "lines": {
+            "male": {
+              "thai": "แยกกี่บิลครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "yɛ̂ɛk",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bin",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/split-bill-reply-2-male-19edec585965.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.72, 1, 1.32],
+                  "ends": [0.7, 1, 1.32, 1.64],
+                  "length": 1.85
+                }
+              }
+            },
+            "female": {
+              "thai": "แยกกี่บิลคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "yɛ̂ɛk",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bin",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/split-bill-reply-2-female-ea5b85435aaf.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.54, 0.74, 1.08],
+                  "ends": [0.54, 0.74, 1.08, 1.32],
+                  "length": 1.54
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pay-together",
+      "status": "generated",
+      "meaning": "Let's just pay it all together.",
+      "tip": "Say this when one person pays the whole bill and you sort out the shares later.",
+      "lines": {
+        "male": {
+          "thai": "จ่ายรวมกันเลยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "jàai",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ruam",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ləəi",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/pay-together-male-50cd52cf7d1f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.54, 0.94, 1.06, 1.3],
+              "ends": [0.52, 0.92, 1.06, 1.3, 1.64],
+              "length": 1.85
+            }
+          }
+        },
+        "female": {
+          "thai": "จ่ายรวมกันเลยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "jàai",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ruam",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ləəi",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/pay-together-female-3fbb6a269e3a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.44, 0.84, 0.96, 1.24],
+              "ends": [0.42, 0.84, 0.96, 1.24, 1.54],
+              "length": 1.83
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "QR scan or cash?",
+          "lines": {
+            "male": {
+              "thai": "สแกนหรือเงินสดครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gɛɛn",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rʉ̌ʉ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ngən",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sòt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/pay-together-reply-1-male-e225a326d28e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.28, 1.2, 1.48, 1.82, 2.08],
+                  "ends": [0.28, 1.18, 1.48, 1.82, 2.08, 2.32],
+                  "length": 2.38
+                }
+              }
+            },
+            "female": {
+              "thai": "สแกนหรือเงินสดคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gɛɛn",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rʉ̌ʉ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ngən",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sòt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/pay-together-reply-1-female-c3b35b0ac2ce.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.3, 1.3, 1.62, 1.96, 2.22],
+                  "ends": [0.28, 1.28, 1.62, 1.96, 2.2, 2.44],
+                  "length": 2.61
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Sure, just a moment.",
+          "lines": {
+            "male": {
+              "thai": "ได้เลย รอแป๊บนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpɛ́p",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/pay-together-reply-2-male-97c697d4c6b2.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.5, 1.54, 1.72, 1.92, 2.04],
+                  "ends": [0.5, 0.88, 1.72, 1.92, 2.04, 2.26],
+                  "length": 2.4
+                }
+              }
+            },
+            "female": {
+              "thai": "ได้เลย รอแป๊บนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpɛ́p",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/pay-together-reply-2-female-354dd1c6dc43.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.44, 1.54, 1.72, 1.96, 2.12],
+                  "ends": [0.44, 0.92, 1.68, 1.96, 2.12, 2.36],
+                  "length": 2.56
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "prices": [],
+  "dishes": [],
+  "words": [],
+  "buildUps": []
+}

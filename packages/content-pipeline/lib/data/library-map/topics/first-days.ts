@@ -6,6 +6,7 @@ export const firstDays: MapTopic = {
   access: "free",
   time: "8 am",
   promise: "Eat, pay, get around and ask for help.",
+  bestKnown: "how-much",
   story:
     "Nat goes home to unpack. You eat at Lek's, buy an iced tea and a snack, then lose your way. A taxi brings you home. Finding help has your emergency lines.",
   cultureNotes: [

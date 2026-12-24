@@ -129,12 +129,12 @@ function entryOf(item: LibraryItem, { nativeList }: Library): ReviewEntry {
   const lines = card === undefined ? undefined : "slug" in card ? card.sentences : card.lines;
   const male = lines?.male === undefined ? null : shownLine(lines.male);
   const female = lines?.female === undefined ? null : shownLine(lines.female);
-  const isPhrase = card !== undefined && "access" in card;
+  const isPhrase = card !== undefined && "replyVariants" in card;
   return {
     id,
     textHash: hash ?? null,
     intent: intentOf(brief),
-    isFree: brief.kind === "phrase" && brief.access === "free",
+    isFree: brief.kind === "phrase" && item.topic.about?.access === "free",
     state,
     note: decision?.note ?? null,
     meaning: card === undefined ? null : meaningOf(card),

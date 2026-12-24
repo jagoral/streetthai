@@ -1,4 +1,4 @@
-import { phraseGate, type PhraseCard, type Voice } from "@streetthai/content";
+import { phraseGate, type TopicPhrase, type Voice } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import { memo, useId, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -23,7 +23,7 @@ import { SavedLink } from "../saved/saved-link.tsx";
 import { passHeading } from "./pass-heading.ts";
 
 export interface PhraseListProps {
-  phrases: readonly PhraseCard[];
+  phrases: readonly TopicPhrase[];
   audio: AudioPlayer;
   voice?: Voice;
   motion?: RideMotion | undefined;
@@ -136,7 +136,7 @@ export function PhraseList({
 }
 
 export interface LockedPhraseLinkProps {
-  phrase: Pick<PhraseCard, "id" | "meaning">;
+  phrase: Pick<TopicPhrase, "id" | "meaning">;
   focusReturn: FocusReturn;
   /** The list that the row stands in, and that closing the Paywall returns to. */
   list: PhraseListName;
@@ -167,7 +167,7 @@ export function LockedPhraseLink({ phrase, focusReturn, list }: LockedPhraseLink
 }
 
 export interface PhraseRowProps {
-  card: PhraseCard;
+  card: TopicPhrase;
   voice: Voice;
   audio: AudioPlayer;
   motion: RideMotion | undefined;

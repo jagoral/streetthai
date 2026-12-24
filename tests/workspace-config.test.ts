@@ -87,6 +87,11 @@ test("apps/web is a workspace that builds through turbo and CI", () => {
 
   const turboTasks = asRecord(readJson(join(repoRoot, "turbo.json"))["tasks"]);
   assert.ok("build" in turboTasks, "turbo.json lacks a build task");
+  assert.deepEqual(
+    asRecord(turboTasks["build"])["env"],
+    ["VITE_CONTENT_BUILD_MODE"],
+    "turbo hides a variable it does not list, so a live build would become an internal one",
+  );
   assert.equal(
     asRecord(readJson(join(repoRoot, "package.json"))["scripts"])["build"],
     "turbo run build",

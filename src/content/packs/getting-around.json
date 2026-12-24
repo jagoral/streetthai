@@ -1,0 +1,486 @@
+{
+  "id": "getting-around",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": false,
+  "topic": {
+    "title": "Getting around",
+    "access": "pass",
+    "story": "Nat rides ahead to the old town, and you follow. You ask the way and take a taxi. To get around on your own, you rent a scooter for three days.",
+    "cultureNotes": [],
+    "scenes": [
+      {
+        "id": "in-the-taxi",
+        "title": "In the taxi",
+        "phrases": ["use-meter", "turn-left-here"]
+      }
+    ],
+    "bestKnown": "use-meter"
+  },
+  "phrases": [
+    {
+      "id": "use-meter",
+      "status": "generated",
+      "meaning": "Will you use the meter?",
+      "tip": "Ask gòt mí-dtə̂ə mái before you close the door, since some drivers expect a flat fare.",
+      "lines": {
+        "male": {
+          "thai": "กดมิเตอร์ไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "gòt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mí",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtə̂ə",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/use-meter-male-9e728ea34254.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.46, 0.58, 0.98, 1.16],
+              "ends": [0.46, 0.58, 0.98, 1.14, 1.48],
+              "length": 1.65
+            }
+          }
+        },
+        "female": {
+          "thai": "กดมิเตอร์ไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "gòt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mí",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtə̂ə",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/use-meter-female-e35eacc03d64.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.34, 0.48, 0.8, 1.02],
+              "ends": [0.34, 0.46, 0.8, 1.02, 1.24],
+              "length": 1.46
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Yes, I'll use the meter.",
+          "lines": {
+            "male": {
+              "thai": "กดครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "gòt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/use-meter-reply-1-male-7698016a48d4.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.6],
+                  "ends": [0.58, 1.04],
+                  "length": 1.41
+                }
+              }
+            },
+            "female": {
+              "thai": "กดค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "gòt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/use-meter-reply-1-female-c6876dab2c45.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.52],
+                  "ends": [0.48, 0.78],
+                  "length": 1.07
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Could we do a flat rate?",
+          "lines": {
+            "male": {
+              "thai": "เหมาได้ไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mǎo",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/use-meter-reply-2-male-40422a5789e4.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.3, 0.64, 0.9, 1.08],
+                  "ends": [0.64, 0.9, 1.08, 1.4],
+                  "length": 1.7
+                }
+              }
+            },
+            "female": {
+              "thai": "เหมาได้ไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "mǎo",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/use-meter-reply-2-female-f0f0d64e98bf.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.6, 0.86, 1.08],
+                  "ends": [0.6, 0.86, 1.06, 1.34],
+                  "length": 1.62
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "turn-left-here",
+      "status": "generated",
+      "meaning": "Turn left up ahead, please.",
+      "tip": "Say this a little before the corner so the driver has time to change lanes, and note that kâang nâa comes before líao sáai.",
+      "lines": {
+        "male": {
+          "thai": "ข้างหน้าเลี้ยวซ้ายนะครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kâang",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nâa",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "líao",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sáai",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/turn-left-here-male-8b1eeed9f838.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.44, 0.92, 1.5, 1.82, 1.96],
+              "ends": [0.44, 0.92, 1.5, 1.8, 1.96, 2.24],
+              "length": 2.27
+            }
+          }
+        },
+        "female": {
+          "thai": "ข้างหน้าเลี้ยวซ้ายนะคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "kâang",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nâa",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "líao",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sáai",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/turn-left-here-female-d871ac23cbec.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.44, 0.92, 1.38, 1.72, 1.88],
+              "ends": [0.44, 0.92, 1.38, 1.72, 1.88, 2.12],
+              "length": 2.35
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Sure.",
+          "lines": {
+            "male": {
+              "thai": "ได้ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/turn-left-here-reply-1-male-0b006adf0a67.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.66],
+                  "ends": [0.64, 1.06],
+                  "length": 1.41
+                }
+              }
+            },
+            "female": {
+              "thai": "ได้ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/turn-left-here-reply-1-female-1f6883a32e2d.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.7],
+                  "ends": [0.68, 1.02],
+                  "length": 1.33
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "The next alley, right?",
+          "lines": {
+            "male": {
+              "thai": "ซอยหน้าใช่ไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sɔɔi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "châi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/turn-left-here-reply-2-male-56f0a13ab797.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.58, 1.16, 1.38, 1.56],
+                  "ends": [0.58, 1.16, 1.38, 1.56, 1.84],
+                  "length": 2.01
+                }
+              }
+            },
+            "female": {
+              "thai": "ซอยหน้าใช่ไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "sɔɔi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "châi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/turn-left-here-reply-2-female-fd631e3fa79d.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.3, 0.68, 1.14, 1.32, 1.54],
+                  "ends": [0.68, 1.14, 1.32, 1.54, 1.78],
+                  "length": 2.01
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "prices": [],
+  "dishes": [],
+  "words": [],
+  "buildUps": []
+}

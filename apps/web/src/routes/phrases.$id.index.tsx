@@ -1,4 +1,4 @@
-import { phraseGate, type PhraseCard } from "@streetthai/content";
+import { phraseGate, type TopicPhrase } from "@streetthai/content";
 import { createFileRoute, getRouteApi, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useAccess } from "../billing/access-store.ts";
@@ -48,7 +48,7 @@ function useNeighbours(): PhraseNeighbours {
   const { access: store, content } = Route.useRouteContext();
   const access = useAccess(store);
   const { list, walk } = useSavedHere();
-  const [cards, setCards] = useState<readonly PhraseCard[]>([]);
+  const [cards, setCards] = useState<readonly TopicPhrase[]>([]);
 
   useEffect(() => {
     void content.listPhrases().then(setCards);

@@ -1,4 +1,4 @@
-import { type PhraseCard } from "@streetthai/content";
+import { type TopicPhrase } from "@streetthai/content";
 import { passList } from "./list-access.ts";
 import { designTokens, designTokensCss, tones, type Tone } from "@streetthai/ui";
 import { useParams } from "@tanstack/react-router";
@@ -438,7 +438,7 @@ test("at 360px long Thai strings with stacked tone marks render without overflow
   expectNoHorizontalOverflow(full.element());
 });
 
-async function openCard(card: PhraseCard): Promise<void> {
+async function openCard(card: TopicPhrase): Promise<void> {
   await page.getByRole("link", { name: "Back to Phrases" }).click();
   await page.getByRole("button", { name: `Play: ${card.meaning}` }).click();
   await page.getByRole("link", { name: `Open: ${card.meaning}` }).click();
@@ -448,7 +448,7 @@ async function openCard(card: PhraseCard): Promise<void> {
 }
 
 function mountPhrases(
-  phrases: readonly PhraseCard[],
+  phrases: readonly TopicPhrase[],
   audio: FakeAudioPlayer,
   initialPath: string,
 ): MountedRoutes {
@@ -476,11 +476,11 @@ function mountPhrases(
   return routes;
 }
 
-function mountCard(card: PhraseCard, audio: FakeAudioPlayer): MountedRoutes {
+function mountCard(card: TopicPhrase, audio: FakeAudioPlayer): MountedRoutes {
   return mountPhrases([card], audio, `/phrases/${card.id}`);
 }
 
-async function longestCard(): Promise<PhraseCard> {
+async function longestCard(): Promise<TopicPhrase> {
   const card = await frozenCatalog.getPhrase("order-holy-basil");
   if (card === undefined) throw new Error("the pack has no order-holy-basil");
   return card;

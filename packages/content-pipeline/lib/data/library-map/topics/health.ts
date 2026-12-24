@@ -6,6 +6,7 @@ export const health: MapTopic = {
   access: "pass",
   time: "10 pm",
   promise: "Say what is wrong and get help.",
+  bestKnown: "dont-feel-well",
   story:
     "Too much sun, too much chili. A pharmacy is still open, and you say where it hurts. When it goes wrong is not part of the day: learn it before you need it.",
   cultureNotes: [],

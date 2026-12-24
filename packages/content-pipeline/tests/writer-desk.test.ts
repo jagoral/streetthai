@@ -145,6 +145,22 @@ test("stored texts read back as they were written, beside the texts already ther
   );
 });
 
+test("a text follows its phrase to another Topic and leaves the file of the old one", async () => {
+  const folder = await emptyFolder();
+  const texts = new Map([
+    ["stop-here", generated()],
+    ["go", generated()],
+  ]);
+  await storeLibraryTexts(folder, "taxi", texts);
+  await storeLibraryTexts(folder, "market", new Map([["go", generated({ meaning: "Go." })]]));
+  const textsIn = async (topic: string) =>
+    parseLibraryTexts(
+      await read(folder, `packages/content-pipeline/lib/data/library/texts/${topic}.json`),
+    );
+  expect([...(await textsIn("taxi")).keys()]).toEqual(["stop-here"]);
+  expect((await textsIn("market")).get("go")).toEqual(generated({ meaning: "Go." }));
+});
+
 async function emptyFolder(): Promise<string> {
   const folder = await mkdtemp(join(tmpdir(), "writer-desk-"));
   folders.push(folder);

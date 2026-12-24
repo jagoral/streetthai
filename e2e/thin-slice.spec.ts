@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import thinSlice from "../src/content/packs/thin-slice.json" with { type: "json" };
+import firstDays from "../src/content/packs/first-days.json" with { type: "json" };
 import { expect, test } from "./network-guard.ts";
 
 test.use({ serviceWorkers: "block" });
@@ -7,8 +7,8 @@ test.use({ serviceWorkers: "block" });
 test("a learner goes from Home to Phrases, hears the open phrase with Space, stops it on its row and Play starts it again", async ({
   page,
 }) => {
-  const card = thinSlice.phrases.find(({ access }) => access === "free");
-  if (card === undefined) throw new Error("the committed pack has no free phrase");
+  const card = firstDays.phrases.find(({ id }) => id === "pay-by-scan");
+  if (card === undefined) throw new Error("the committed pack lacks the first phrase of the list");
   const title = card.meaning.replace(/\.$/, "");
   const clipUrl = card.lines.male.clip.url;
   const clip = await readFile(new URL("../src/content/fixtures/fixture-clip.mp3", import.meta.url));

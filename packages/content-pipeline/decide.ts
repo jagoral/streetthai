@@ -18,5 +18,5 @@ const library = await readLibrary(workingCopy(repoRoot));
 const decisions = ownerDecisions(library, await readFile(file, "utf8"));
 await writeJson(libraryFiles.decisions, decisions);
 console.log(
-  `Wrote ${libraryFiles.decisions}. Run bun fmt, then open a PR: a decision counts once the owner merges it.`,
+  `Wrote ${libraryFiles.decisions}. Run content:topics and bun fmt, then open a PR: a decision counts once the owner merges it.`,
 );

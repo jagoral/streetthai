@@ -6,6 +6,7 @@ export const shopping: MapTopic = {
   access: "pass",
   time: "2 pm",
   promise: "Bargain, pay and leave politely.",
+  bestKnown: "lower-the-price",
   story:
     "You and Nat cross the road to the market. You look, you bargain, you say no once. Then the 7-Eleven, and iced drinks at a cafe. Who is paying?",
   cultureNotes: [],

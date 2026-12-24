@@ -1,4 +1,4 @@
-import type { PhraseAccess } from "@streetthai/content";
+import type { CultureNote, PhraseAccess } from "@streetthai/content";
 import type { Tone } from "@streetthai/ui";
 import type { PhraseBrief } from "../../parse/manifest.ts";
 import type { people } from "./people.ts";
@@ -34,16 +34,23 @@ export interface MapScene {
   readonly phrases: readonly MapPhrase[];
 }
 
+/** A claim about Thai manners. Learners see it only once a native speaker confirmed this text. */
+export interface MapCultureNote extends CultureNote {
+  readonly confirmed?: ConfirmedNote;
+}
+
+export interface ConfirmedNote {
+  readonly reviewer: string;
+  readonly date: string;
+  /** The `cultureNoteHash` of the text they read, so an edited note is a claim again. */
+  readonly textHash: string;
+}
+
 /** An item the owner is asked to hold or cut, because its text cannot be made good enough. */
 export interface Proposal {
   readonly id: string;
   readonly decision: "Hold" | "Cut";
   readonly reason: string;
-}
-
-export interface CultureNote {
-  readonly title: string;
-  readonly text: string;
 }
 
 export interface MapTopic {
@@ -54,9 +61,11 @@ export interface MapTopic {
   readonly time: string;
   /** Completes "After this you can". */
   readonly promise: string;
+  /** The phrase most Learners will know the Topic by. Its strokes stand for the Topic in a list. */
+  readonly bestKnown: string;
   readonly story: string;
   /** Claims until a native speaker confirms them. */
-  readonly cultureNotes: readonly CultureNote[];
+  readonly cultureNotes: readonly MapCultureNote[];
   readonly scenes: readonly MapScene[];
 }
 
@@ -119,5 +128,7 @@ interface ReplacedPhrase {
   readonly verdict: "replace";
   readonly before: string;
   readonly replacedBy: string;
+  /** Set for a wrong line: once cut, it goes without waiting for its replacement. */
+  readonly leavesAtOnce?: true;
   readonly reason: string;
 }

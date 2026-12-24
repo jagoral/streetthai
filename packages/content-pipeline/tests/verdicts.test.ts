@@ -208,7 +208,9 @@ function sampleLibrary(count: number): Library {
     dishes.map((dish) => ({ ...dish, slug: `dish-${index}` })),
   ).flat();
   const library = libraryOf(
-    parseStudioPack(textPack({ phrases: [], prices: [], words: [], dishes: many })),
+    parseStudioPack(
+      textPack({ topic: undefined, phrases: [], prices: [], words: [], dishes: many }),
+    ),
   );
   const topics = library.manifest.topics.map((topic) => ({
     ...topic,

@@ -67,7 +67,14 @@ export {
   type Topic,
   type WordBrief,
 } from "./lib/parse/manifest.ts";
-export { LibraryFileError, libraryFiles, readLibrary, type Library } from "./lib/library.ts";
+export {
+  DoubleTextError,
+  LibraryFileError,
+  libraryFiles,
+  readLibrary,
+  textsFolder,
+  type Library,
+} from "./lib/library.ts";
 export { mergedMain, workingCopy, type LibrarySource } from "./lib/library-source.ts";
 export { cardsOf, libraryItems, type LibraryItem } from "./lib/library-item.ts";
 export { missingFromNativeList, nativeList } from "./lib/native-list.ts";
@@ -87,5 +94,7 @@ export {
   type TakenReviews,
 } from "./lib/reviewer-desk.ts";
 export { recordSpotCheck, spotCheckOf } from "./lib/spot-check.ts";
+export { accessChanges, LostCardError, refreshedPacks, waitingCuts } from "./lib/topic-packs.ts";
+export { confirmedNotes, cultureNoteHash, StaleConfirmationError } from "./lib/culture-notes.ts";
 export { nativeVerdicts, ownerDecisions } from "./lib/verdicts.ts";
 export { ExportRefusedError } from "./lib/parse/library-records.ts";

@@ -3,6 +3,47 @@
     {
       "id": "greetings",
       "title": "Greetings and small talk",
+      "about": {
+        "access": "free",
+        "story": "You step out for a walk, and Lek calls from the food stall in your lane. Nat, a friend from a short trip last year, gets off the night bus. A new neighbour joins you.",
+        "cultureNotes": [],
+        "scenes": [
+          {
+            "id": "lek-calls-out",
+            "title": "Lek calls out",
+            "phrases": [
+              "hello",
+              "eaten-yet",
+              "eaten-already",
+              "not-yet-hungry",
+              "where-off-to",
+              "out-for-walk"
+            ]
+          },
+          {
+            "id": "nat-is-back",
+            "title": "Nat is back",
+            "phrases": ["long-time-no-see", "slept-well", "hows-it-going", "im-good", "and-you"]
+          },
+          {
+            "id": "new-neighbour",
+            "title": "A new neighbour",
+            "phrases": [
+              "whats-your-name",
+              "my-name-sam",
+              "so-hot-today",
+              "sorry",
+              "thank-you-so-much"
+            ]
+          },
+          {
+            "id": "off-you-go",
+            "title": "Off you go",
+            "phrases": ["really-really-delicious", "awesome", "im-off-see-you", "take-care"]
+          }
+        ],
+        "bestKnown": "hello"
+      },
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
@@ -12,7 +53,6 @@
           "situation": "Greetings and small talk, Lek calls out",
           "intent": "The everyday polite hello, said to anyone at any time of day.",
           "sentence": "statement",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: Hello!",
@@ -28,7 +68,6 @@
           "situation": "Greetings and small talk, Lek calls out",
           "intent": "The everyday greeting about eating. It must sound like hello, not like a dinner invitation. Use the full form that keeps the word for \"already\", so that it grows out of \"I've eaten already\".",
           "sentence": "question",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: Have you eaten yet?",
@@ -46,7 +85,6 @@
           "situation": "Greetings and small talk, Lek calls out",
           "intent": "The short, friendly answer to \"Have you eaten yet?\".",
           "sentence": "statement",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: I've eaten already.",
@@ -61,7 +99,6 @@
           "situation": "Greetings and small talk, Lek calls out",
           "intent": "The other answer to \"Have you eaten yet?\": not yet, and hungry.",
           "sentence": "statement",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: Not yet. I'm hungry!",
@@ -77,7 +114,6 @@
           "situation": "Greetings and small talk, Lek calls out",
           "intent": "The passing greeting to someone you know who is on the way somewhere.",
           "sentence": "question",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: Where are you off to?",
@@ -95,7 +131,6 @@
           "situation": "Greetings and small talk, Lek calls out",
           "intent": "The easy, vague answer to \"Where are you off to?\".",
           "sentence": "statement",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: Just out for a walk.",
@@ -110,7 +145,6 @@
           "situation": "Greetings and small talk, Nat is back",
           "intent": "Greet a friend you have not met for months.",
           "sentence": "statement",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: Long time no see!",
@@ -125,7 +159,6 @@
           "situation": "Greetings and small talk, Nat is back",
           "intent": "Ask a friend who just got off the night bus whether they slept well.",
           "sentence": "question",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: Did you sleep well?",
@@ -143,7 +176,6 @@
           "situation": "Greetings and small talk, Nat is back",
           "intent": "A casual \"How have you been?\" to a friend, not the textbook \"How are you?\".",
           "sentence": "question",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: How's it going?",
@@ -161,7 +193,6 @@
           "situation": "Greetings and small talk, Nat is back",
           "intent": "The short, relaxed answer to \"How's it going?\".",
           "sentence": "statement",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: I'm good.",
@@ -177,7 +208,6 @@
           "situation": "Greetings and small talk, Nat is back",
           "intent": "Return the question just asked. It must work without a cold word for \"you\".",
           "sentence": "question",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: And you?",
@@ -196,7 +226,6 @@
           "situation": "Greetings and small talk, A new neighbour",
           "intent": "Ask a new neighbour's name in a warm, everyday way. Nicknames are what people give.",
           "sentence": "question",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: What's your name?",
@@ -213,7 +242,6 @@
           "situation": "Greetings and small talk, A new neighbour",
           "intent": "Give your first name or nickname.",
           "sentence": "statement",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: My name's Sam.",
@@ -229,7 +257,6 @@
           "situation": "Greetings and small talk, A new neighbour",
           "intent": "The safest small talk in Thailand: today's heat.",
           "sentence": "statement",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: It's so hot today!",
@@ -245,7 +272,6 @@
           "situation": "Greetings and small talk, A new neighbour",
           "intent": "Say sorry for a small bump or spill, or say \"excuse me\" to get past.",
           "sentence": "statement",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: Sorry!",
@@ -262,7 +288,6 @@
           "situation": "Greetings and small talk, A new neighbour",
           "intent": "Thank someone warmly for help or a small gift.",
           "sentence": "statement",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: Thank you so much.",
@@ -277,7 +302,6 @@
           "situation": "Greetings and small talk, Off you go",
           "intent": "The delighted version, much stronger than the polite \"It was really delicious\".",
           "sentence": "statement",
-          "access": "free",
           "replies": 0,
           "cue": "Lek gives you a spoon to taste the new soup.",
           "notes": [
@@ -292,7 +316,6 @@
           "situation": "Greetings and small talk, Off you go",
           "intent": "A cheerful \"great!\" for good news, safe with friends and friendly stall staff.",
           "sentence": "statement",
-          "access": "free",
           "replies": 0,
           "cue": "Nat tells you about a new job.",
           "notes": [
@@ -309,7 +332,6 @@
           "situation": "Greetings and small talk, Off you go",
           "intent": "Announce that you are leaving and will meet again, in one short line.",
           "sentence": "statement",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: I'm off, see you!",
@@ -325,7 +347,6 @@
           "situation": "Greetings and small talk, Off you go",
           "intent": "A warm goodbye to someone who is about to travel. Here the neighbour is leaving for a trip.",
           "sentence": "statement",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: Take care!",
@@ -403,6 +424,40 @@
     {
       "id": "first-days",
       "title": "First days",
+      "about": {
+        "access": "free",
+        "story": "Nat goes home to unpack. You eat at Lek's, buy an iced tea and a snack, then lose your way. A taxi brings you home. Finding help has your emergency lines.",
+        "cultureNotes": [],
+        "scenes": [
+          {
+            "id": "first-breakfast",
+            "title": "Breakfast at Lek's",
+            "phrases": ["not-spicy", "no-chili", "bottle-of-water", "delicious", "check-bill"]
+          },
+          {
+            "id": "tea-and-a-snack",
+            "title": "Iced tea and a snack",
+            "phrases": ["how-much", "takeaway", "less-sweet", "pay-by-scan", "pay-cash"]
+          },
+          {
+            "id": "finding-your-way",
+            "title": "Finding your way",
+            "phrases": [
+              "learning-thai",
+              "dont-understand",
+              "speak-slowly",
+              "say-that-again",
+              "where-toilet"
+            ]
+          },
+          {
+            "id": "finding-help",
+            "title": "Finding help",
+            "phrases": ["im-lost", "stop-here", "help-me", "to-hospital", "call-an-ambulance"]
+          }
+        ],
+        "bestKnown": "how-much"
+      },
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
@@ -412,7 +467,6 @@
           "situation": "First days, Breakfast at Lek's",
           "intent": "Ordering a dish at a street food stall. Say \"Not spicy, please.\" in the shortest polite form.",
           "sentence": "statement",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: Not spicy, please.",
@@ -429,7 +483,6 @@
           "situation": "First days, Breakfast at Lek's",
           "intent": "Ordering a dish at a street food stall. Say \"No chili, please.\" in the shortest polite form: leave the chilies out.",
           "sentence": "statement",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: No chili, please.",
@@ -445,7 +498,6 @@
           "situation": "First days, Breakfast at Lek's",
           "intent": "At a small restaurant. Ask for one bottle of water.",
           "sentence": "statement",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: One bottle of plain water, please.",
@@ -461,7 +513,6 @@
           "situation": "First days, Breakfast at Lek's",
           "intent": "Finished eating at a street food stall. Tell the cook the food was very good.",
           "sentence": "statement",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: It was really delicious.",
@@ -478,7 +529,6 @@
           "situation": "First days, Breakfast at Lek's",
           "intent": "Finished eating at a casual restaurant. Ask for the bill.",
           "sentence": "statement",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: Could I get the bill, please?",
@@ -494,7 +544,6 @@
           "situation": "First days, Iced tea and a snack",
           "intent": "Looking at something on a market stall. Ask how much this is.",
           "sentence": "question",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: How much is this?",
@@ -509,7 +558,6 @@
           "situation": "First days, Iced tea and a snack",
           "intent": "Ordering at a street food stall. Say you want the food to take away.",
           "sentence": "statement",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: I'll take it to go, please.",
@@ -525,7 +573,6 @@
           "situation": "First days, Iced tea and a snack",
           "intent": "Ordering an iced coffee or tea. Ask for it less sweet.",
           "sentence": "statement",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: Less sweet, please.",
@@ -542,7 +589,6 @@
           "situation": "First days, Iced tea and a snack",
           "intent": "Paying at a market stall. Ask whether you can pay by scanning a QR code.",
           "sentence": "question",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: Can I pay by scanning a QR code?",
@@ -558,7 +604,6 @@
           "situation": "First days, Iced tea and a snack",
           "intent": "At a shop or restaurant, after being asked how you want to pay. Say you will pay in cash.",
           "sentence": "statement",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: I'll pay in cash.",
@@ -574,7 +619,6 @@
           "situation": "First days, Finding your way",
           "intent": "Small talk with a vendor or neighbour. Say you are learning Thai.",
           "sentence": "statement",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: I'm learning Thai.",
@@ -590,7 +634,6 @@
           "situation": "First days, Finding your way",
           "intent": "A local said something you did not follow. Say you do not understand.",
           "sentence": "statement",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: I don't understand.",
@@ -606,7 +649,6 @@
           "situation": "First days, Finding your way",
           "intent": "A local is speaking too fast for you. Ask them to speak slowly.",
           "sentence": "statement",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: Please speak a bit slower.",
@@ -622,7 +664,6 @@
           "situation": "First days, Finding your way",
           "intent": "Ask someone to repeat what they said.",
           "sentence": "question",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: Could you say that again?",
@@ -637,7 +678,6 @@
           "situation": "First days, Finding your way",
           "intent": "In a restaurant or shopping mall. Ask where the toilet is.",
           "sentence": "question",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: Where is the restroom?",
@@ -653,7 +693,6 @@
           "situation": "First days, Finding help",
           "intent": "Tell someone that you do not know the way.",
           "sentence": "statement",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: I'm lost.",
@@ -668,7 +707,6 @@
           "situation": "First days, Finding help",
           "intent": "In the back of a taxi, close to the destination. Ask the driver to pull over right here.",
           "sentence": "statement",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: Please pull over right here.",
@@ -684,7 +722,6 @@
           "situation": "First days, Finding help",
           "intent": "A loud call for help in a real emergency, understood at once by people nearby. Not a polite request for a small favour.",
           "sentence": "statement",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: Please help me!",
@@ -702,7 +739,6 @@
           "situation": "First days, Finding help",
           "intent": "Ask a driver or a passer-by to take you to a hospital now.",
           "sentence": "statement",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: Please take me to hospital.",
@@ -718,7 +754,6 @@
           "situation": "First days, Finding help",
           "intent": "Ask a passer-by to phone for an ambulance.",
           "sentence": "statement",
-          "access": "free",
           "replies": 2,
           "notes": [
             "The line means: Please call an ambulance!",
@@ -773,6 +808,29 @@
     {
       "id": "reactions",
       "title": "Everyday reactions",
+      "about": {
+        "access": "pass",
+        "story": "Nat is awake and comes over for coffee. First the photos: a puppy, a beach, a bad haircut. Then the news: lost sunglasses, a driving test, a new baby. Then your plans for today.",
+        "cultureNotes": [],
+        "scenes": [
+          {
+            "id": "nats-photos",
+            "title": "Nat's photos",
+            "phrases": ["so-cute", "so-beautiful", "so-funny", "so-good-at-this", "really"]
+          },
+          {
+            "id": "nats-news",
+            "title": "Nat's news",
+            "phrases": ["oh-no", "what-a-pity", "no-worries", "you-can-do-it", "congratulations"]
+          },
+          {
+            "id": "making-up-your-minds",
+            "title": "Making up your minds",
+            "phrases": ["thats-right", "me-too", "ok-can-do", "up-to-you", "dont-know"]
+          }
+        ],
+        "bestKnown": "so-cute"
+      },
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
@@ -782,7 +840,6 @@
           "situation": "Everyday reactions, Nat's photos",
           "intent": "React to a small animal, a child's drawing or a tiny object.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 0,
           "cue": "Nat shows you a photo of a new puppy.",
           "notes": [
@@ -797,7 +854,6 @@
           "situation": "Everyday reactions, Nat's photos",
           "intent": "React to a view, a place or a piece of clothing.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 0,
           "cue": "Nat shows you a photo of a quiet beach at sunset.",
           "notes": [
@@ -812,7 +868,6 @@
           "situation": "Everyday reactions, Nat's photos",
           "intent": "React to something that makes you laugh: funny, not strange.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 0,
           "cue": "Nat shows you a photo of a very bad haircut.",
           "notes": [
@@ -826,7 +881,6 @@
           "situation": "Everyday reactions, Nat's photos",
           "intent": "Praise a skill you have just seen.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 0,
           "cue": "You find out that Nat took all these photos.",
           "notes": [
@@ -841,7 +895,6 @@
           "situation": "Everyday reactions, Nat's photos",
           "intent": "Surprised \"Really?\" that invites the other person to go on.",
           "sentence": "question",
-          "access": "pass",
           "replies": 0,
           "cue": "Nat says the haircut cost two thousand baht.",
           "notes": [
@@ -855,7 +908,6 @@
           "situation": "Everyday reactions, Nat's news",
           "intent": "A mild cry at a small disaster, safe to say in front of anyone.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 0,
           "cue": "Nat's sunglasses fell into the sea.",
           "notes": [
@@ -869,7 +921,6 @@
           "situation": "Everyday reactions, Nat's news",
           "intent": "Regret about something missed or lost.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 0,
           "cue": "Your favourite noodle shop has closed for good.",
           "notes": [
@@ -883,7 +934,6 @@
           "situation": "Everyday reactions, Nat's news",
           "intent": "The famous easy \"never mind\" after someone says sorry or thanks you.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 0,
           "cue": "Nat spills a little coffee and says sorry.",
           "notes": [
@@ -899,7 +949,6 @@
           "situation": "Everyday reactions, Nat's news",
           "intent": "Cheer someone on before or during something hard.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 0,
           "cue": "Nat has a driving test this week.",
           "notes": [
@@ -914,7 +963,6 @@
           "situation": "Everyday reactions, Nat's news",
           "intent": "Congratulate someone on good news.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 0,
           "cue": "Nat's sister has a new baby.",
           "notes": [
@@ -928,7 +976,6 @@
           "situation": "Everyday reactions, Making up your minds",
           "intent": "Confirm that someone has understood or guessed correctly. The everyday \"yes, exactly\".",
           "sentence": "statement",
-          "access": "pass",
           "replies": 0,
           "cue": "Nat asks, \"You're learning Thai, right?\"",
           "notes": [
@@ -943,7 +990,6 @@
           "situation": "Everyday reactions, Making up your minds",
           "intent": "Say that the same is true for you, for feelings and wishes: hungry, tired, wanting to go. Ordering the same dish takes another line.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 0,
           "cue": "Nat says, \"I'm hungry.\"",
           "notes": [
@@ -958,7 +1004,6 @@
           "situation": "Everyday reactions, Making up your minds",
           "intent": "Agree to a plan or a request: yes, that works.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 0,
           "cue": "Nat asks, \"Shall we have lunch at one?\"",
           "notes": [
@@ -974,7 +1019,6 @@
           "situation": "Everyday reactions, Making up your minds",
           "intent": "Let the other person choose, in a friendly tone that cannot sound bored.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Up to you.",
@@ -993,7 +1037,6 @@
           "situation": "Everyday reactions, Making up your minds",
           "intent": "Say you do not know, politely.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I don't know.",
@@ -1009,6 +1052,50 @@
     {
       "id": "about-me",
       "title": "About me",
+      "about": {
+        "access": "pass",
+        "story": "Two of Nat's friends join you. They want to know where you are from, how long you are staying, who you came with and what you do. You ask them back.",
+        "cultureNotes": [],
+        "scenes": [
+          {
+            "id": "where-are-you-from",
+            "title": "Where are you from?",
+            "phrases": [
+              "nice-to-meet-you",
+              "where-from",
+              "from-uk",
+              "here-a-week",
+              "staying-another-month",
+              "on-holiday"
+            ]
+          },
+          {
+            "id": "getting-to-know-you",
+            "title": "Getting to know you",
+            "phrases": [
+              "im-thirty",
+              "came-alone",
+              "came-with-partner",
+              "not-married-yet",
+              "younger-brother"
+            ]
+          },
+          {
+            "id": "what-do-you-do",
+            "title": "What do you do?",
+            "phrases": [
+              "what-do-you-do",
+              "work-online",
+              "live-near-here",
+              "speak-a-little-thai",
+              "not-that-good-yet",
+              "said-that-right",
+              "like-thailand"
+            ]
+          }
+        ],
+        "bestKnown": "where-from"
+      },
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
@@ -1018,7 +1105,6 @@
           "situation": "About me, Where are you from?",
           "intent": "Say you are pleased to meet someone, once names are known.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Nice to meet you.",
@@ -1035,7 +1121,6 @@
           "situation": "About me, Where are you from?",
           "intent": "Ask which country or province someone comes from.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Where are you from?",
@@ -1051,7 +1136,6 @@
           "situation": "About me, Where are you from?",
           "intent": "Say your country.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I'm from the UK.",
@@ -1068,7 +1152,6 @@
           "situation": "About me, Where are you from?",
           "intent": "Say how long you have been in Thailand so far.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I've been here a week.",
@@ -1085,7 +1168,6 @@
           "situation": "About me, Where are you from?",
           "intent": "Answer \"How long are you staying?\" with the time still to come.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I'm staying another month.",
@@ -1103,7 +1185,6 @@
           "situation": "About me, Where are you from?",
           "intent": "Say why you came to Thailand: to travel.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I'm here on holiday.",
@@ -1119,7 +1200,6 @@
           "situation": "About me, Getting to know you",
           "intent": "Say your age.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I'm thirty.",
@@ -1138,7 +1218,6 @@
           "situation": "About me, Getting to know you",
           "intent": "Say you are travelling by yourself.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I came alone.",
@@ -1155,7 +1234,6 @@
           "situation": "About me, Getting to know you",
           "intent": "Say you came with your partner, with a word that fits any couple.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I came with my partner.",
@@ -1173,7 +1251,6 @@
           "situation": "About me, Getting to know you",
           "intent": "The light, normal answer to \"Are you married?\", with \"yet\".",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I'm not married yet.",
@@ -1190,7 +1267,6 @@
           "situation": "About me, Getting to know you",
           "intent": "Say one thing about your family. Thai always says whether a brother or sister is older or younger.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I have a younger brother.",
@@ -1207,7 +1283,6 @@
           "situation": "About me, What do you do?",
           "intent": "Ask about someone's job.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: What do you do?",
@@ -1222,7 +1297,6 @@
           "situation": "About me, What do you do?",
           "intent": "Say you work on your laptop over the internet.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I work online.",
@@ -1239,7 +1313,6 @@
           "situation": "About me, What do you do?",
           "intent": "Say you live close by, without giving an address.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I live near here.",
@@ -1255,7 +1328,6 @@
           "situation": "About me, What do you do?",
           "intent": "Say modestly that you can speak a little Thai.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I can speak a little Thai.",
@@ -1271,7 +1343,6 @@
           "situation": "About me, What do you do?",
           "intent": "The modest answer when someone praises your Thai, which happens daily.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I'm not that good yet!",
@@ -1288,7 +1359,6 @@
           "situation": "About me, What do you do?",
           "intent": "Ask someone friendly to check your Thai.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Did I say that right?",
@@ -1305,7 +1375,6 @@
           "situation": "About me, What do you do?",
           "intent": "Say how much you like it here.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I really like Thailand.",
@@ -1359,6 +1428,49 @@
     {
       "id": "street-food",
       "title": "Street food and drinks",
+      "about": {
+        "access": "pass",
+        "story": "Nat's friends leave, and you two go to Lek's for lunch. It is full, but there is space for two. You call Lek over, order your way, and find out how spicy \"a little\" is.",
+        "cultureNotes": [],
+        "scenes": [
+          {
+            "id": "sit-down-and-choose",
+            "title": "Sit down and choose",
+            "phrases": [
+              "table-for-two",
+              "eat-here",
+              "can-i-order",
+              "whats-good",
+              "want-to-try-this",
+              "have-this-one"
+            ]
+          },
+          {
+            "id": "order-it-your-way",
+            "title": "Order it your way",
+            "phrases": [
+              "less-spicy",
+              "can-eat-spicy",
+              "fried-egg",
+              "no-coriander",
+              "order-holy-basil",
+              "medium-spicy",
+              "thats-all"
+            ]
+          },
+          {
+            "id": "coffee-and-cold-drinks",
+            "title": "Coffee and cold drinks",
+            "phrases": ["iced-coffee", "no-sugar", "less-ice", "same-again"]
+          },
+          {
+            "id": "at-the-table",
+            "title": "At the table",
+            "phrases": ["food-not-here", "no-ice", "too-spicy", "didnt-order-this", "so-full"]
+          }
+        ],
+        "bestKnown": "less-spicy"
+      },
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
@@ -1368,7 +1480,6 @@
           "situation": "Street food and drinks, Sit down and choose",
           "intent": "Tell the staff how many people need a table.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: There are two of us.",
@@ -1384,7 +1495,6 @@
           "situation": "Street food and drinks, Sit down and choose",
           "intent": "Answer \"Eat here or take away?\".",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: We'll eat here.",
@@ -1399,7 +1509,6 @@
           "situation": "Street food and drinks, Sit down and choose",
           "intent": "Get the cook's attention and ask to order. Call with the family word and the polite ending, never a bare \"hey\".",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Excuse me, can I order?",
@@ -1418,7 +1527,6 @@
           "situation": "Street food and drinks, Sit down and choose",
           "intent": "Ask what the stall is known for.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: What's good here?",
@@ -1434,7 +1542,6 @@
           "situation": "Street food and drinks, Sit down and choose",
           "intent": "Point at a dish you do not know and say you want to try it.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I want to try this.",
@@ -1449,7 +1556,6 @@
           "situation": "Street food and drinks, Sit down and choose",
           "intent": "Point at a picture or a tray and order that one.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I'll have this one.",
@@ -1465,7 +1571,6 @@
           "situation": "Street food and drinks, Order it your way",
           "intent": "Ordering a dish at a street food stall. Ask for the dish a bit less spicy, in the shortest polite form: start with the spice level, with no opening request word.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: A bit less spicy, please.",
@@ -1482,7 +1587,6 @@
           "situation": "Street food and drinks, Order it your way",
           "intent": "Tell the cook you are fine with spicy food.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I can eat spicy food.",
@@ -1499,7 +1603,6 @@
           "situation": "Street food and drinks, Order it your way",
           "intent": "Ordering a rice dish at a street food stall. Say \"Add a fried egg, please.\" One reply says \"We don't have any.\"",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Add a fried egg, please.",
@@ -1515,7 +1618,6 @@
           "situation": "Street food and drinks, Order it your way",
           "intent": "Ordering noodles or soup at a street food stall. Say \"No coriander, please.\"",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: No coriander, please.",
@@ -1530,7 +1632,6 @@
           "situation": "Street food and drinks, Order it your way",
           "intent": "Ordering a whole dish with changes, in one sentence, at a street food stall. Say \"Holy basil stir-fry with minced pork, no chili, and a fried egg, please.\" as one order: the dish, then no chili, then add a fried egg, with no opening request word and no count.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Holy basil stir-fry with minced pork, no chili, and a fried egg, please.",
@@ -1541,11 +1642,19 @@
         },
         {
           "kind": "phrase",
+          "id": "medium-spicy",
+          "situation": "Ordering a dish at a street food stall, after being asked how spicy",
+          "intent": "Say \"Medium spicy, please.\" in the shortest polite form.",
+          "sentence": "statement",
+          "replies": 2,
+          "replacedBy": "thats-all"
+        },
+        {
+          "kind": "phrase",
           "id": "thats-all",
           "situation": "Street food and drinks, Order it your way",
           "intent": "End an order: nothing else.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: That's all, thanks.",
@@ -1560,7 +1669,6 @@
           "situation": "Street food and drinks, Coffee and cold drinks",
           "intent": "Order one glass of iced coffee.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: One iced coffee, please.",
@@ -1578,7 +1686,6 @@
           "situation": "Street food and drinks, Coffee and cold drinks",
           "intent": "Ordering an iced coffee or tea. Say \"No sugar, please.\"",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: No sugar, please.",
@@ -1594,7 +1701,6 @@
           "situation": "Street food and drinks, Coffee and cold drinks",
           "intent": "Ordering an iced drink. Say \"Less ice, please.\"",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Less ice, please.",
@@ -1609,7 +1715,6 @@
           "situation": "Street food and drinks, Coffee and cold drinks",
           "intent": "Order the same thing as before: another round now, or your usual dish on the next visit.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Same again, please.",
@@ -1626,7 +1731,6 @@
           "situation": "Street food and drinks, At the table",
           "intent": "Say politely that you are still waiting, without blaming anyone.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: My food hasn't come yet.",
@@ -1638,11 +1742,19 @@
         },
         {
           "kind": "phrase",
+          "id": "no-ice",
+          "situation": "Ordering a drink",
+          "intent": "Say \"No ice, please.\"",
+          "sentence": "statement",
+          "replies": 2,
+          "replacedBy": "too-spicy"
+        },
+        {
+          "kind": "phrase",
           "id": "too-spicy",
           "situation": "Street food and drinks, At the table",
           "intent": "Say with good humour that the dish is hotter than you can eat.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: This is too spicy for me!",
@@ -1657,7 +1769,6 @@
           "situation": "Street food and drinks, At the table",
           "intent": "Say kindly that a wrong dish has arrived, without blaming anyone. Open softly, with the everyday \"excuse me\". Beware: the word that means \"can\" after a verb means \"did\" before one.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I didn't order this.",
@@ -1676,7 +1787,6 @@
           "situation": "Street food and drinks, At the table",
           "intent": "Say happily that you cannot eat any more. It also turns down more food politely.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I'm so full!",
@@ -1720,6 +1830,44 @@
     {
       "id": "shopping",
       "title": "Paying and shopping",
+      "about": {
+        "access": "pass",
+        "story": "You and Nat cross the road to the market. You look, you bargain, you say no once. Then the 7-Eleven, and iced drinks at a cafe. Who is paying?",
+        "cultureNotes": [],
+        "scenes": [
+          {
+            "id": "at-the-market",
+            "title": "At the market",
+            "phrases": [
+              "just-looking",
+              "see-that-one",
+              "bit-expensive",
+              "lower-the-price",
+              "take-two",
+              "change-for-thousand",
+              "no-thank-you"
+            ]
+          },
+          {
+            "id": "at-the-7-eleven",
+            "title": "At the 7-Eleven",
+            "phrases": [
+              "card-minimum",
+              "have-sunscreen",
+              "no-bag",
+              "pay-with-qr",
+              "paid-already",
+              "heat-it-up"
+            ]
+          },
+          {
+            "id": "who-is-paying",
+            "title": "Who is paying?",
+            "phrases": ["where-atm", "pay-by-card", "split-bill", "pay-together"]
+          }
+        ],
+        "bestKnown": "lower-the-price"
+      },
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
@@ -1729,7 +1877,6 @@
           "situation": "Paying and shopping, At the market",
           "intent": "Tell a seller kindly that you are only looking around.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I'm just looking.",
@@ -1744,7 +1891,6 @@
           "situation": "Paying and shopping, At the market",
           "intent": "Ask to look at something behind the counter or on a high shelf.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Can I see that one?",
@@ -1759,7 +1905,6 @@
           "situation": "Paying and shopping, At the market",
           "intent": "A gentle opening to bargaining at a market.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: It's a bit expensive.",
@@ -1777,7 +1922,6 @@
           "situation": "Paying and shopping, At the market",
           "intent": "Ask for a small discount, with a smile.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Can you lower the price a bit?",
@@ -1794,7 +1938,6 @@
           "situation": "Paying and shopping, At the market",
           "intent": "Buy two of the thing you are holding.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I'll take two.",
@@ -1811,7 +1954,6 @@
           "situation": "Paying and shopping, At the market",
           "intent": "Paying at a street stall with a one-thousand-baht note from the ATM. Ask whether they have change for a thousand baht.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Do you have change for a thousand baht?",
@@ -1827,7 +1969,6 @@
           "situation": "Paying and shopping, At the market",
           "intent": "The warm everyday refusal, built on \"never mind\", for an offer, a tout or more food. Not a bare \"don't want\", which is blunt.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: No, thank you.",
@@ -1841,11 +1982,19 @@
         },
         {
           "kind": "phrase",
+          "id": "card-minimum",
+          "situation": "Paying by card at a cafe or convenience store, where small amounts are often refused",
+          "intent": "Ask what the minimum amount for paying by card is.",
+          "sentence": "question",
+          "replies": 2,
+          "replacedBy": "have-sunscreen"
+        },
+        {
+          "kind": "phrase",
           "id": "have-sunscreen",
           "situation": "Paying and shopping, At the 7-Eleven",
           "intent": "Ask whether a shop sells something.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Do you have sunscreen?",
@@ -1861,7 +2010,6 @@
           "situation": "Paying and shopping, At the 7-Eleven",
           "intent": "Paying at a convenience store. Say you do not need a bag.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I don't need a bag.",
@@ -1872,11 +2020,19 @@
         },
         {
           "kind": "phrase",
+          "id": "pay-with-qr",
+          "situation": "At a stall or shop, after the vendor asks whether you pay by QR scan or cash",
+          "intent": "Answer \"QR scan.\" in the shortest polite form: only the word for scanning.",
+          "sentence": "statement",
+          "replies": 2,
+          "replacedBy": "paid-already"
+        },
+        {
+          "kind": "phrase",
           "id": "paid-already",
           "situation": "Paying and shopping, At the 7-Eleven",
           "intent": "Say calmly that you have already paid.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I've paid already.",
@@ -1891,7 +2047,6 @@
           "situation": "Paying and shopping, At the 7-Eleven",
           "intent": "Answer the question every 7-Eleven asks about a toastie or a ready meal: shall I heat it up?",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Yes, heat it up, please.",
@@ -1908,7 +2063,6 @@
           "situation": "Paying and shopping, Who is paying?",
           "intent": "On the street or in a shopping mall, needing cash. Ask where the ATM is.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Where is the ATM?",
@@ -1924,7 +2078,6 @@
           "situation": "Paying and shopping, Who is paying?",
           "intent": "Paying at a cafe, restaurant or shop with a foreign Visa or Mastercard. Ask whether they take credit or debit cards.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Do you take cards?",
@@ -1939,7 +2092,6 @@
           "situation": "Paying and shopping, Who is paying?",
           "intent": "Finished eating with friends at a restaurant. Ask whether you can pay separately.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Can we pay separately?",
@@ -1955,7 +2107,6 @@
           "situation": "Paying and shopping, Who is paying?",
           "intent": "Finished eating with friends at a restaurant, when the staff ask how you want to pay. Say \"Let's just pay it all together.\" One reply asks \"QR scan or cash?\"",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Let's just pay it all together.",
@@ -1999,6 +2150,31 @@
     {
       "id": "fruit",
       "title": "Fruit",
+      "about": {
+        "access": "pass",
+        "story": "The fruit seller waves you over. You taste, you ask, and you finally meet a durian. You pick your own mangoes and leave with a kilo and a cold shake.",
+        "cultureNotes": [],
+        "scenes": [
+          {
+            "id": "taste-first",
+            "title": "Taste first",
+            "phrases": ["is-it-sweet", "try-a-piece", "never-eaten-durian", "like-mango-best"]
+          },
+          {
+            "id": "buy-by-the-kilo",
+            "title": "Buy by the kilo",
+            "phrases": [
+              "price-per-kilo",
+              "pick-them-myself",
+              "kilo-of-mangoes",
+              "ripe-for-today",
+              "cut-it-for-me",
+              "watermelon-shake"
+            ]
+          }
+        ],
+        "bestKnown": "price-per-kilo"
+      },
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
@@ -2008,7 +2184,6 @@
           "situation": "Fruit, Taste first",
           "intent": "Ask whether the fruit is sweet today.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Is it sweet?",
@@ -2023,7 +2198,6 @@
           "situation": "Fruit, Taste first",
           "intent": "Ask to taste before buying.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Can I try a piece?",
@@ -2038,7 +2212,6 @@
           "situation": "Fruit, Taste first",
           "intent": "Say you have never tried a food.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I've never eaten durian.",
@@ -2055,7 +2228,6 @@
           "situation": "Fruit, Taste first",
           "intent": "Say which one is your favourite.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I like mango best.",
@@ -2071,7 +2243,6 @@
           "situation": "Fruit, Buy by the kilo",
           "intent": "Ask the price per kilo.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: How much is a kilo?",
@@ -2088,7 +2259,6 @@
           "situation": "Fruit, Buy by the kilo",
           "intent": "Ask to choose the fruit yourself.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Can I pick them myself?",
@@ -2103,7 +2273,6 @@
           "situation": "Fruit, Buy by the kilo",
           "intent": "Order a kilo of one fruit.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: One kilo of mangoes, please.",
@@ -2121,7 +2290,6 @@
           "situation": "Fruit, Buy by the kilo",
           "intent": "Tell the seller when you will eat the fruit, so that they pick ripe ones.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I'll eat them today.",
@@ -2137,7 +2305,6 @@
           "situation": "Fruit, Buy by the kilo",
           "intent": "Ask the seller to peel and cut the fruit.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Can you cut it for me?",
@@ -2154,7 +2321,6 @@
           "situation": "Fruit, Buy by the kilo",
           "intent": "Order one fruit shake.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: One watermelon shake, please.",
@@ -2198,6 +2364,30 @@
     {
       "id": "colours-clothes",
       "title": "Colours and clothes",
+      "about": {
+        "access": "pass",
+        "story": "Two rows on, you and Nat both need a shirt for the temple. You cannot agree on a colour. The first one is too tight, and the red one wins.",
+        "cultureNotes": [],
+        "scenes": [
+          {
+            "id": "pick-a-colour",
+            "title": "Pick a colour",
+            "phrases": [
+              "which-looks-better",
+              "dont-like-this-colour",
+              "like-the-blue-one",
+              "other-colours",
+              "have-it-in-black"
+            ]
+          },
+          {
+            "id": "try-it-on",
+            "title": "Try it on",
+            "phrases": ["try-it-on", "too-tight", "have-a-bigger-one", "suits-you", "the-red-one"]
+          }
+        ],
+        "bestKnown": "have-a-bigger-one"
+      },
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
@@ -2207,7 +2397,6 @@
           "situation": "Colours and clothes, Pick a colour",
           "intent": "Hold up two things and ask a friend to choose.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Which one looks better?",
@@ -2222,7 +2411,6 @@
           "situation": "Colours and clothes, Pick a colour",
           "intent": "Say honestly, to a friend, that you do not like a colour.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I don't like this colour.",
@@ -2238,7 +2426,6 @@
           "situation": "Colours and clothes, Pick a colour",
           "intent": "Point out one item by its colour. Thai has separate words for dark blue and sky blue; use the dark one.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I like the blue one.",
@@ -2256,7 +2443,6 @@
           "situation": "Colours and clothes, Pick a colour",
           "intent": "Ask whether the same thing comes in other colours.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Do you have other colours?",
@@ -2271,7 +2457,6 @@
           "situation": "Colours and clothes, Pick a colour",
           "intent": "Ask for the same thing in one colour.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Do you have it in black?",
@@ -2287,7 +2472,6 @@
           "situation": "Colours and clothes, Try it on",
           "intent": "Ask to try on clothes before buying.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Can I try it on?",
@@ -2303,7 +2487,6 @@
           "situation": "Colours and clothes, Try it on",
           "intent": "Say a piece of clothing does not fit because it is too small.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: It's too tight.",
@@ -2319,7 +2502,6 @@
           "situation": "Colours and clothes, Try it on",
           "intent": "Ask for the next size up.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Do you have a bigger one?",
@@ -2334,7 +2516,6 @@
           "situation": "Colours and clothes, Try it on",
           "intent": "Tell a friend that something looks good on them.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: It suits you!",
@@ -2351,7 +2532,6 @@
           "situation": "Colours and clothes, Try it on",
           "intent": "Choose one item by colour and buy it. This is buying; \"I like the blue one\" is an opinion.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: The red one, please.",
@@ -2368,6 +2548,52 @@
     {
       "id": "getting-around",
       "title": "Getting around",
+      "about": {
+        "access": "pass",
+        "story": "Nat rides ahead to the old town, and you follow. You ask the way and take a taxi. To get around on your own, you rent a scooter for three days.",
+        "cultureNotes": [],
+        "scenes": [
+          {
+            "id": "which-way",
+            "title": "Which way?",
+            "phrases": [
+              "speak-english",
+              "how-to-get-there",
+              "show-me-on-the-map",
+              "is-it-far",
+              "how-long-to-get-there",
+              "going-to-old-town",
+              "how-much-to-station"
+            ]
+          },
+          {
+            "id": "in-the-taxi",
+            "title": "In the taxi",
+            "phrases": [
+              "to-this-place",
+              "use-meter",
+              "go-straight",
+              "turn-left-here",
+              "turn-right-ahead",
+              "drive-slower"
+            ]
+          },
+          {
+            "id": "scooter",
+            "title": "Rent a scooter",
+            "phrases": [
+              "rent-a-scooter",
+              "how-much-per-day",
+              "for-three-days",
+              "have-a-helmet",
+              "brakes-not-right",
+              "fill-it-up",
+              "be-careful"
+            ]
+          }
+        ],
+        "bestKnown": "use-meter"
+      },
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
@@ -2377,7 +2603,6 @@
           "situation": "Getting around, Which way?",
           "intent": "Ask politely whether someone speaks English.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Do you speak English?",
@@ -2393,7 +2618,6 @@
           "situation": "Getting around, Which way?",
           "intent": "Ask a stranger the way to a place.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: How do I get to the old town?",
@@ -2410,7 +2634,6 @@
           "situation": "Getting around, Which way?",
           "intent": "Hold out your phone and ask someone to point, when the spoken answer is too fast.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Can you show me on the map?",
@@ -2426,7 +2649,6 @@
           "situation": "Getting around, Which way?",
           "intent": "Ask whether a place is far. \"Far\" and \"near\" differ mostly by tone in Thai.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Is it far?",
@@ -2443,7 +2665,6 @@
           "situation": "Getting around, Which way?",
           "intent": "Ask how much time a trip takes.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: How long does it take?",
@@ -2459,7 +2680,6 @@
           "situation": "Getting around, Which way?",
           "intent": "Check with the driver of a bus or a shared truck, before getting on, that they go where you need.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Are you going to the old town?",
@@ -2476,7 +2696,6 @@
           "situation": "Getting around, Which way?",
           "intent": "Agree the fare with a tuk-tuk, a shared truck or a motorbike taxi before you get in. Not for a taxi with a meter.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: How much to the station?",
@@ -2493,7 +2712,6 @@
           "situation": "Getting around, In the taxi",
           "intent": "Show the driver a map or an address and ask to go there.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: To this place, please.",
@@ -2508,7 +2726,6 @@
           "situation": "Getting around, In the taxi",
           "intent": "Getting into a taxi. Ask whether the driver will use the meter.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Will you use the meter?",
@@ -2525,7 +2742,6 @@
           "situation": "Getting around, In the taxi",
           "intent": "Tell the driver to keep going straight.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Go straight.",
@@ -2540,7 +2756,6 @@
           "situation": "Getting around, In the taxi",
           "intent": "Directing a taxi or motorbike driver. Tell the driver to turn left up ahead.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Turn left up ahead, please.",
@@ -2556,7 +2771,6 @@
           "situation": "Getting around, In the taxi",
           "intent": "Tell the driver to turn right. The partner of \"Turn left up ahead\".",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Turn right up ahead.",
@@ -2571,7 +2785,6 @@
           "situation": "Getting around, In the taxi",
           "intent": "Ask the driver to slow down without making them lose face.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Please drive a bit slower.",
@@ -2589,7 +2802,6 @@
           "situation": "Getting around, Rent a scooter",
           "intent": "Say at a rental shop that you want a scooter.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I'd like to rent a scooter.",
@@ -2606,7 +2818,6 @@
           "situation": "Getting around, Rent a scooter",
           "intent": "Ask the daily price of a scooter.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: How much is it per day?",
@@ -2621,7 +2832,6 @@
           "situation": "Getting around, Rent a scooter",
           "intent": "Answer \"For how many days?\" with the shortest natural line.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: For three days.",
@@ -2639,7 +2849,6 @@
           "situation": "Getting around, Rent a scooter",
           "intent": "Ask for a helmet to go with the scooter.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Can I have a helmet?",
@@ -2654,7 +2863,6 @@
           "situation": "Getting around, Rent a scooter",
           "intent": "Report a fault before you ride off. Say what a Thai would say about bad brakes, not \"feel\".",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: The brakes don't feel right.",
@@ -2670,7 +2878,6 @@
           "situation": "Getting around, Rent a scooter",
           "intent": "Ask for a full tank at a petrol station and name the fuel, because staff fill it for you.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Fill it up with 95 petrol, please.",
@@ -2689,7 +2896,6 @@
           "situation": "Getting around, Rent a scooter",
           "intent": "A short warning, called out at once.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 0,
           "cue": "Nat steps into the road in front of a scooter.",
           "notes": [
@@ -2704,6 +2910,49 @@
     {
       "id": "out-and-about",
       "title": "Out and about",
+      "about": {
+        "access": "pass",
+        "story": "You and Nat see the temple and its small museum. Then you find a cafe, charge your phone, and end the afternoon with a massage. Between cities is for travel days.",
+        "cultureNotes": [],
+        "scenes": [
+          {
+            "id": "temple-and-museum",
+            "title": "Temple and museum",
+            "phrases": [
+              "can-i-go-in",
+              "shoes-off-here",
+              "admission-fee",
+              "two-tickets",
+              "take-photo",
+              "photo-of-us"
+            ]
+          },
+          {
+            "id": "cafe-and-massage",
+            "title": "Cafe and massage",
+            "phrases": [
+              "can-i-sit-here",
+              "wifi-password",
+              "is-the-internet-fast",
+              "charge-my-phone",
+              "whats-this-in-thai",
+              "what-time-close",
+              "one-hour-massage"
+            ]
+          },
+          {
+            "id": "between-cities",
+            "title": "Between cities",
+            "phrases": [
+              "have-a-booking",
+              "ticket-to-chiang-mai",
+              "what-time-leave",
+              "which-platform"
+            ]
+          }
+        ],
+        "bestKnown": "take-photo"
+      },
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
@@ -2713,7 +2962,6 @@
           "situation": "Out and about, Temple and museum",
           "intent": "Ask whether you may enter.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Can I go in?",
@@ -2728,7 +2976,6 @@
           "situation": "Out and about, Temple and museum",
           "intent": "Check whether to remove your shoes at this spot.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Do I take my shoes off here?",
@@ -2744,7 +2991,6 @@
           "situation": "Out and about, Temple and museum",
           "intent": "At the ticket desk of a museum or national park. Ask \"How much is the admission fee?\" One reply says \"The admission fee is 95 baht.\", with the number in full.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: How much is the admission fee?",
@@ -2760,7 +3006,6 @@
           "situation": "Out and about, Temple and museum",
           "intent": "Buy two entrance tickets.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Two tickets, please.",
@@ -2777,7 +3022,6 @@
           "situation": "Out and about, Temple and museum",
           "intent": "At a market or temple. Ask whether you can take a photo here.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Can I take a photo here?",
@@ -2793,7 +3037,6 @@
           "situation": "Out and about, Temple and museum",
           "intent": "Ask a stranger to take a photo of you and a friend.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Can you take a photo of us?",
@@ -2808,7 +3051,6 @@
           "situation": "Out and about, Cafe and massage",
           "intent": "Ask whether a seat is free.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Can I sit here?",
@@ -2823,7 +3065,6 @@
           "situation": "Out and about, Cafe and massage",
           "intent": "In a cafe. Ask what the Wi-Fi password is.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: What is the Wi-Fi password?",
@@ -2839,7 +3080,6 @@
           "situation": "Out and about, Cafe and massage",
           "intent": "Ask before you sit down to work or rent a room.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Is the internet fast here?",
@@ -2855,7 +3095,6 @@
           "situation": "Out and about, Cafe and massage",
           "intent": "Ask to use a socket.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Can I charge my phone?",
@@ -2871,7 +3110,6 @@
           "situation": "Out and about, Cafe and massage",
           "intent": "Point at anything and learn its name.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: What's this called in Thai?",
@@ -2886,7 +3124,6 @@
           "situation": "Out and about, Cafe and massage",
           "intent": "Ask when the place closes today.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: What time do you close?",
@@ -2902,7 +3139,6 @@
           "situation": "Out and about, Cafe and massage",
           "intent": "Ask for one hour of Thai massage at the front desk of a massage shop.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: A one-hour Thai massage, please.",
@@ -2919,7 +3155,6 @@
           "situation": "Out and about, Between cities",
           "intent": "Say at a hotel, guesthouse or bus counter that you have already booked.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I have a booking.",
@@ -2934,7 +3169,6 @@
           "situation": "Out and about, Between cities",
           "intent": "Buy one bus or train ticket at the counter.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: One ticket to Chiang Mai, please.",
@@ -2951,7 +3185,6 @@
           "situation": "Out and about, Between cities",
           "intent": "Ask when the bus or train leaves.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: What time does it leave?",
@@ -2967,7 +3200,6 @@
           "situation": "Out and about, Between cities",
           "intent": "Ask where the bus or train leaves from, while you show the ticket.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Which platform?",
@@ -2982,6 +3214,49 @@
     {
       "id": "home",
       "title": "Home and deliveries",
+      "about": {
+        "access": "pass",
+        "story": "Back at the condo you rent for a month, a rider is at the wrong door and the air conditioner is warm. You drop off your washing and ask to stay another month.",
+        "cultureNotes": [],
+        "scenes": [
+          {
+            "id": "the-rider-is-here",
+            "title": "The rider is here",
+            "phrases": [
+              "leave-at-lobby",
+              "wait-a-moment",
+              "coming-down",
+              "send-me-a-message",
+              "parcel-arrived"
+            ]
+          },
+          {
+            "id": "something-is-broken",
+            "title": "Something is broken",
+            "phrases": [
+              "aircon-not-cold",
+              "no-hot-water",
+              "internet-down",
+              "aircon-technician",
+              "room-512",
+              "time-tomorrow"
+            ]
+          },
+          {
+            "id": "rent-keys-laundry",
+            "title": "Rent, keys and laundry",
+            "phrases": [
+              "how-much-a-month",
+              "stay-another-month",
+              "rent-transferred",
+              "lost-my-key",
+              "wash-these",
+              "laundry-ready"
+            ]
+          }
+        ],
+        "bestKnown": "leave-at-lobby"
+      },
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
@@ -2991,7 +3266,6 @@
           "situation": "Home and deliveries, The rider is here",
           "intent": "Messaging or calling a delivery rider. Tell them they can leave it at the lobby.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: You can leave it at the lobby.",
@@ -3008,7 +3282,6 @@
           "situation": "Home and deliveries, The rider is here",
           "intent": "A delivery rider or driver is waiting for you. Ask them to wait a moment.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Please wait a moment.",
@@ -3024,7 +3297,6 @@
           "situation": "Home and deliveries, The rider is here",
           "intent": "Tell the rider you are on your way down. One idea only, with no number of minutes.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I'm coming down now.",
@@ -3040,7 +3312,6 @@
           "situation": "Home and deliveries, The rider is here",
           "intent": "Rescue a phone call that is too fast for you: ask the rider or driver to write.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Please send me a message instead.",
@@ -3057,7 +3328,6 @@
           "situation": "Home and deliveries, The rider is here",
           "intent": "Ask the front desk whether a parcel is there for you.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Has my parcel arrived?",
@@ -3072,7 +3342,6 @@
           "situation": "Home and deliveries, Something is broken",
           "intent": "Talking to the condo office. Report that the air conditioner is not cold.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: The air conditioner isn't cold.",
@@ -3087,7 +3356,6 @@
           "situation": "Home and deliveries, Something is broken",
           "intent": "Report that the shower has no hot water.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: There's no hot water.",
@@ -3102,7 +3370,6 @@
           "situation": "Home and deliveries, Something is broken",
           "intent": "Report that the internet is not working.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: The internet is down.",
@@ -3118,7 +3385,6 @@
           "situation": "Home and deliveries, Something is broken",
           "intent": "Ask politely for someone to come and fix any fault, not only the air conditioner.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Can you send a technician?",
@@ -3133,7 +3399,6 @@
           "situation": "Home and deliveries, Something is broken",
           "intent": "Answer \"Which room?\", the first thing every office asks. The digits are read one by one.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I'm in room 512.",
@@ -3150,7 +3415,6 @@
           "situation": "Home and deliveries, Something is broken",
           "intent": "Messaging a technician or landlord to arrange a visit. Ask \"What time works tomorrow?\"",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: What time works tomorrow?",
@@ -3166,7 +3430,6 @@
           "situation": "Home and deliveries, Rent, keys and laundry",
           "intent": "Ask the monthly rent.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: How much is it per month?",
@@ -3182,7 +3445,6 @@
           "situation": "Home and deliveries, Rent, keys and laundry",
           "intent": "Ask the condo office or landlord to extend your stay.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Can I stay another month?",
@@ -3199,7 +3461,6 @@
           "situation": "Home and deliveries, Rent, keys and laundry",
           "intent": "Tell a landlord or seller that you have sent the money by bank app. It fits any payment.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I've transferred it already.",
@@ -3215,7 +3476,6 @@
           "situation": "Home and deliveries, Rent, keys and laundry",
           "intent": "Tell the front desk you have lost your room key.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I've lost my key.",
@@ -3233,7 +3493,6 @@
           "situation": "Home and deliveries, Rent, keys and laundry",
           "intent": "Hand over a bag of clothes at a laundry shop.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Can you wash these for me?",
@@ -3249,7 +3508,6 @@
           "situation": "Home and deliveries, Rent, keys and laundry",
           "intent": "Picking up clothes at a laundry shop. Ask whether your laundry is ready yet.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Is my laundry ready yet?",
@@ -3264,6 +3522,48 @@
     {
       "id": "plans",
       "title": "Plans with friends",
+      "about": {
+        "access": "pass",
+        "story": "Nat texts: dinner tonight? You agree on a place and still arrive late. Nat's friends are there too. After two plates and one beer you are all planning a trip to the sea.",
+        "cultureNotes": [],
+        "scenes": [
+          {
+            "id": "nat-texts",
+            "title": "Nat texts",
+            "phrases": [
+              "what-are-you-doing",
+              "free-tonight",
+              "lets-go-eat",
+              "cant-go-today",
+              "where-shall-we-meet",
+              "what-time"
+            ]
+          },
+          {
+            "id": "at-dinner",
+            "title": "At dinner",
+            "phrases": [
+              "on-my-way",
+              "where-are-you-now",
+              "in-front-of-7-eleven",
+              "sorry-im-late",
+              "cheers",
+              "what-did-you-do-yesterday"
+            ]
+          },
+          {
+            "id": "the-next-plan",
+            "title": "The next plan",
+            "phrases": [
+              "want-to-go-to-the-sea",
+              "want-to-come-along",
+              "add-on-line",
+              "that-was-fun"
+            ]
+          }
+        ],
+        "bestKnown": "lets-go-eat"
+      },
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
@@ -3273,7 +3573,6 @@
           "situation": "Plans with friends, Nat texts",
           "intent": "Ask a friend what they are up to right now.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: What are you doing?",
@@ -3288,7 +3587,6 @@
           "situation": "Plans with friends, Nat texts",
           "intent": "Ask whether a friend has time this evening.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Are you free tonight?",
@@ -3305,7 +3603,6 @@
           "situation": "Plans with friends, Nat texts",
           "intent": "Suggest going out for food together.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Let's go eat!",
@@ -3321,7 +3618,6 @@
           "situation": "Plans with friends, Nat texts",
           "intent": "Turn down an invitation without a long excuse.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I can't go today.",
@@ -3338,7 +3634,6 @@
           "situation": "Plans with friends, Nat texts",
           "intent": "Agree on a meeting place.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Where shall we meet?",
@@ -3354,7 +3649,6 @@
           "situation": "Plans with friends, Nat texts",
           "intent": "Ask what time to meet. Thais count evening hours in their own way.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: What time?",
@@ -3371,7 +3665,6 @@
           "situation": "Plans with friends, At dinner",
           "intent": "Tell a waiting friend that you have already left.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I'm on my way.",
@@ -3387,7 +3680,6 @@
           "situation": "Plans with friends, At dinner",
           "intent": "Ask on the phone where someone is.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Where are you now?",
@@ -3402,7 +3694,6 @@
           "situation": "Plans with friends, At dinner",
           "intent": "Tell a friend or a driver where you are standing so that they can find you.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I'm in front of the 7-Eleven.",
@@ -3417,7 +3708,6 @@
           "situation": "Plans with friends, At dinner",
           "intent": "Apologise for arriving late.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Sorry I'm late.",
@@ -3432,7 +3722,6 @@
           "situation": "Plans with friends, At dinner",
           "intent": "Said when glasses touch.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 0,
           "cue": "Nat lifts a glass.",
           "notes": [
@@ -3446,7 +3735,6 @@
           "situation": "Plans with friends, At dinner",
           "intent": "Ask someone about their day yesterday.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: What did you do yesterday?",
@@ -3463,7 +3751,6 @@
           "situation": "Plans with friends, The next plan",
           "intent": "Say where you would like to go.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I want to go to the sea.",
@@ -3480,7 +3767,6 @@
           "situation": "Plans with friends, The next plan",
           "intent": "Invite someone to join a plan you already have.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Want to come along?",
@@ -3496,7 +3782,6 @@
           "situation": "Plans with friends, The next plan",
           "intent": "Swap contacts in LINE, the chat app of Thailand, with someone you have a reason to write to.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Can I add you on LINE?",
@@ -3514,7 +3799,6 @@
           "situation": "Plans with friends, The next plan",
           "intent": "Say how much you enjoyed an evening or a trip.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 0,
           "cue": "The evening ends and you say goodbye.",
           "notes": [
@@ -3557,6 +3841,32 @@
     {
       "id": "health",
       "title": "Health and help",
+      "about": {
+        "access": "pass",
+        "story": "Too much sun, too much chili. A pharmacy is still open, and you say where it hurts. When it goes wrong is not part of the day: learn it before you need it.",
+        "cultureNotes": [],
+        "scenes": [
+          {
+            "id": "at-the-pharmacy",
+            "title": "At the pharmacy",
+            "phrases": [
+              "dont-feel-well",
+              "headache",
+              "stomach-hurts",
+              "have-a-fever",
+              "it-hurts-here",
+              "medicine-for-this",
+              "how-many-times-a-day"
+            ]
+          },
+          {
+            "id": "when-it-goes-wrong",
+            "title": "When it goes wrong",
+            "phrases": ["lost-my-phone", "leave-me-alone", "fell-off-scooter", "call-the-police"]
+          }
+        ],
+        "bestKnown": "dont-feel-well"
+      },
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
@@ -3566,7 +3876,6 @@
           "situation": "Health and help, At the pharmacy",
           "intent": "Say that you feel ill, before any details.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I don't feel well.",
@@ -3582,7 +3891,6 @@
           "situation": "Health and help, At the pharmacy",
           "intent": "Say your head aches.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I have a headache.",
@@ -3600,7 +3908,6 @@
           "situation": "Health and help, At the pharmacy",
           "intent": "Say your stomach aches.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: My stomach hurts.",
@@ -3616,7 +3923,6 @@
           "situation": "Health and help, At the pharmacy",
           "intent": "Say you have a temperature.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I have a fever.",
@@ -3633,7 +3939,6 @@
           "situation": "Health and help, At the pharmacy",
           "intent": "Point at the place that hurts. It works for any part of the body.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: It hurts here.",
@@ -3648,7 +3953,6 @@
           "situation": "Health and help, At the pharmacy",
           "intent": "Ask for medicine while you show or describe the problem.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Do you have medicine for this?",
@@ -3663,7 +3967,6 @@
           "situation": "Health and help, At the pharmacy",
           "intent": "Ask how often to take the medicine.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: How many times a day?",
@@ -3679,7 +3982,6 @@
           "situation": "Health and help, When it goes wrong",
           "intent": "Say that your phone is gone.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I've lost my phone.",
@@ -3697,7 +3999,6 @@
           "situation": "Health and help, When it goes wrong",
           "intent": "A firm, clear line to someone who does not stop bothering you, loud enough for others to hear. Firm but not an insult.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Please leave me alone!",
@@ -3716,7 +4017,6 @@
           "situation": "Health and help, When it goes wrong",
           "intent": "Say what happened after a scooter fall. Thais say that the bike fell over, not that they fell off it.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I fell off my scooter.",
@@ -3732,7 +4032,6 @@
           "situation": "Health and help, When it goes wrong",
           "intent": "Ask a passer-by to phone the police.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Please call the police!",
@@ -3749,6 +4048,37 @@
     {
       "id": "muay-thai",
       "title": "Muay Thai",
+      "about": {
+        "access": "pass",
+        "story": "You are well again, and Lek calls out as you walk to your first class. The trainer lends you gloves, shows you a kick, holds the pads, and does not believe you are tired.",
+        "cultureNotes": [],
+        "scenes": [
+          {
+            "id": "before-class",
+            "title": "Before class",
+            "phrases": ["first-time", "borrow-gloves", "how-much-a-class", "next-class-time"]
+          },
+          {
+            "id": "on-the-pads",
+            "title": "On the pads",
+            "phrases": ["show-me-again", "like-this", "go-lighter", "one-more-round"]
+          },
+          {
+            "id": "catch-your-breath",
+            "title": "Catch your breath",
+            "phrases": [
+              "worn-out",
+              "go-harder",
+              "get-some-water",
+              "short-rest",
+              "leg-hurts",
+              "come-again-on-thursday",
+              "see-you-tomorrow"
+            ]
+          }
+        ],
+        "bestKnown": "one-more-round"
+      },
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
@@ -3758,7 +4088,6 @@
           "situation": "Muay Thai, Before class",
           "intent": "Tell the trainer you have never done this before.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: It's my first time.",
@@ -3773,7 +4102,6 @@
           "situation": "Muay Thai, Before class",
           "intent": "Ask to borrow gloves for the class.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Can I borrow some gloves?",
@@ -3788,7 +4116,6 @@
           "situation": "Muay Thai, Before class",
           "intent": "Ask the price of one class.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: How much is a class?",
@@ -3803,7 +4130,6 @@
           "situation": "Muay Thai, Before class",
           "intent": "Ask when the next class starts.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: What time is the next class?",
@@ -3820,7 +4146,6 @@
           "situation": "Muay Thai, On the pads",
           "intent": "Ask the trainer to demonstrate once more.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Can you show me again?",
@@ -3835,7 +4160,6 @@
           "situation": "Muay Thai, On the pads",
           "intent": "Copy a movement and ask whether it is right.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Like this?",
@@ -3850,7 +4174,6 @@
           "situation": "Muay Thai, On the pads",
           "intent": "Pad work or sparring at a Muay Thai gym. Ask your partner or trainer to go a bit lighter.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Go a bit lighter, please.",
@@ -3867,7 +4190,6 @@
           "situation": "Muay Thai, On the pads",
           "intent": "Pad work at a Muay Thai gym, talking to the trainer. Say \"One more round!\" The replies are short trainer calls: one asks \"Tired?\", the other says \"Keep fighting!\"",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: One more round!",
@@ -3883,7 +4205,6 @@
           "situation": "Muay Thai, Catch your breath",
           "intent": "Say, laughing, that you have no energy left.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 0,
           "cue": "The bell rings after your third round.",
           "notes": [
@@ -3894,11 +4215,19 @@
         },
         {
           "kind": "phrase",
+          "id": "go-harder",
+          "situation": "Pad work at a Muay Thai gym, talking to the trainer",
+          "intent": "Say \"Harder, please.\" The replies are short trainer calls: one is \"Kick again!\", because a one-syllable call is too short to voice reliably.",
+          "sentence": "statement",
+          "replies": 2,
+          "replacedBy": "get-some-water"
+        },
+        {
+          "kind": "phrase",
           "id": "get-some-water",
           "situation": "Muay Thai, Catch your breath",
           "intent": "Tell the trainer you are stepping out for a drink.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I'm going to get some water.",
@@ -3914,7 +4243,6 @@
           "situation": "Muay Thai, Catch your breath",
           "intent": "Training at a Muay Thai gym, talking to the trainer. Ask the trainer whether you can rest for a moment.",
           "sentence": "question",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: Can I rest for a moment?",
@@ -3930,7 +4258,6 @@
           "situation": "Muay Thai, Catch your breath",
           "intent": "Say your leg hurts, so that the trainer changes the exercise.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: My leg hurts.",
@@ -3946,7 +4273,6 @@
           "situation": "Muay Thai, Catch your breath",
           "intent": "Say when you will be back, which every trainer asks.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: I'll come again on Thursday.",
@@ -3963,7 +4289,6 @@
           "situation": "Muay Thai, Catch your breath",
           "intent": "Leaving the gym or a regular food stall. Say see you tomorrow.",
           "sentence": "statement",
-          "access": "pass",
           "replies": 2,
           "notes": [
             "The line means: See you tomorrow.",
@@ -5240,51 +5565,6 @@
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
-        {
-          "kind": "phrase",
-          "id": "card-minimum",
-          "situation": "Paying by card at a cafe or convenience store, where small amounts are often refused",
-          "intent": "Ask what the minimum amount for paying by card is.",
-          "sentence": "question",
-          "access": "pass",
-          "replies": 2
-        },
-        {
-          "kind": "phrase",
-          "id": "pay-with-qr",
-          "situation": "At a stall or shop, after the vendor asks whether you pay by QR scan or cash",
-          "intent": "Answer \"QR scan.\" in the shortest polite form: only the word for scanning.",
-          "sentence": "statement",
-          "access": "pass",
-          "replies": 2
-        },
-        {
-          "kind": "phrase",
-          "id": "medium-spicy",
-          "situation": "Ordering a dish at a street food stall, after being asked how spicy",
-          "intent": "Say \"Medium spicy, please.\" in the shortest polite form.",
-          "sentence": "statement",
-          "access": "pass",
-          "replies": 2
-        },
-        {
-          "kind": "phrase",
-          "id": "no-ice",
-          "situation": "Ordering a drink",
-          "intent": "Say \"No ice, please.\"",
-          "sentence": "statement",
-          "access": "pass",
-          "replies": 2
-        },
-        {
-          "kind": "phrase",
-          "id": "go-harder",
-          "situation": "Pad work at a Muay Thai gym, talking to the trainer",
-          "intent": "Say \"Harder, please.\" The replies are short trainer calls: one is \"Kick again!\", because a one-syllable call is too short to voice reliably.",
-          "sentence": "statement",
-          "access": "pass",
-          "replies": 2
-        },
         {
           "kind": "price",
           "id": "baht-20",

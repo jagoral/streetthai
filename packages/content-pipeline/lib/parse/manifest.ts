@@ -1,4 +1,4 @@
-import { buildUpSchema, mostReplies, phraseAccesses } from "@streetthai/content";
+import { buildUpSchema, mostReplies, packTopicSchema } from "@streetthai/content";
 import { z } from "zod";
 
 /** Every item StreetThai gives a voice, by Topic, with the brief the owner agreed to. */
@@ -56,11 +56,37 @@ function libraryProblems({ topics }: Manifest): readonly string[] {
         return kinds.get(item) === kind ? [] : [`The Build-up ${id} needs the ${kind} ${item}.`];
       }),
     ),
+    ...topics.flatMap(aboutProblems),
+    ...items.flatMap((item) =>
+      item.kind === "phrase" &&
+      item.replacedBy !== undefined &&
+      kinds.get(item.replacedBy) !== "phrase"
+        ? [`${item.id} is replaced by ${item.replacedBy}, which is no phrase.`]
+        : [],
+    ),
     ...items.flatMap((item) =>
       item.kind === "price" && item.id !== `baht-${item.amount}`
         ? [`The price ${item.id} must be called baht-${item.amount}.`]
         : [],
     ),
+  ];
+}
+
+/** Every phrase of a Topic is in one of its Scenes, so none is lost when the pack is made. */
+function aboutProblems({ id, about, items }: Topic): readonly string[] {
+  const phrases = items.filter(({ kind }) => kind === "phrase").map((item) => item.id);
+  if (about === undefined) {
+    return phrases.length === 0 ? [] : [`The Topic ${id} has phrases and no access or Scenes.`];
+  }
+  const placed = about.scenes.flatMap((scene) => scene.phrases);
+  return [
+    ...phrases
+      .filter((phrase) => !placed.includes(phrase))
+      .map((phrase) => `The phrase ${phrase} is in no Scene of ${id}.`),
+    ...repeated(placed).map((phrase) => `The phrase ${phrase} is in the Scenes of ${id} twice.`),
+    ...[...placed, about.bestKnown]
+      .filter((phrase) => !phrases.includes(phrase))
+      .map((phrase) => `The Topic ${id} has no phrase ${phrase}.`),
   ];
 }
 
@@ -88,12 +114,12 @@ const phraseSchema = z
   .strictObject({
     kind: z.literal("phrase"),
     ...spoken,
-    /** Whether the phrase is free or needs the Thailand Pass, which the owner decides. */
-    access: z.enum(phraseAccesses),
     /** How many Reply Variants the card has. */
     replies: z.number().int().min(0).max(mostReplies),
     /** When to say a reaction. A phrase with a Cue has no Reply Variants. */
     cue: english.optional(),
+    /** The phrase of the map that takes this one's place. A cut phrase stays until that one is published. */
+    replacedBy: id.optional(),
   })
   .refine(({ cue, replies }) => cue === undefined || replies === 0, {
     path: ["cue"],
@@ -130,6 +156,8 @@ const itemSchema = z.discriminatedUnion("kind", [
 const topicSchema = z.strictObject({
   id,
   title: english,
+  /** What a Topic of phrases says about itself. The owner decides its access. */
+  about: packTopicSchema.omit({ title: true }).optional(),
   /** Whether the native speaker reads every item of the Topic, or a sample of it. */
   nativeReads: z.enum(["all", "sample"]),
   /** Recorded for a test of the voice, and never published to Learners. */
