@@ -55,7 +55,7 @@ export interface SavedProviderProps {
   list: PhraseListName | undefined;
   /** The phrase that is open. */
   phraseId: string | undefined;
-  /** Hears the first save on this device. */
+  /** Hears a tap on Save while nothing has been saved on this device yet. */
   onFirstSave?: () => void;
   children: ReactNode;
 }
@@ -117,6 +117,13 @@ function useSaved({
     };
   }, [clock, message]);
 
+  useEffect(
+    () => () => {
+      tap.current += 1;
+    },
+    [phraseId],
+  );
+
   function say(words: string, id: string, at: number) {
     if (tap.current !== at) return;
     setVisit((now) => (now.phraseId === id ? { ...now, message: words } : now));
@@ -126,6 +133,7 @@ function useSaved({
     tap.current += 1;
     const at = tap.current;
     setVisit({ phraseId: id, removed, moves: true });
+    if (!firstSave.isTold()) onFirstSave?.();
     try {
       if (removed.length > 0) {
         await store.restore(removed);
@@ -133,7 +141,6 @@ function useSaved({
       }
       await store.save(id);
       if (tap.current !== at || !firstSave.take()) return;
-      onFirstSave?.();
       say("Saved on this device", id, at);
     } catch {
       say("Couldn't save. Try again.", id, at);

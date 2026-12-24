@@ -221,7 +221,7 @@ export function PhraseStage({
           save && (
             <SaveMessage
               save={save}
-              className="ml-auto w-103.75 min-w-max snug:w-118.25 grand:w-120.75"
+              className="ml-auto w-103.75 min-w-max snug:w-118.25 grand:w-117.25"
             />
           )
         }

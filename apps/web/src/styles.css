@@ -377,7 +377,7 @@
   }
 }
 
-/** The ink of a bookmark: it rises from the bottom once the ball is in, and drains the same way. */
+/** The ink of a bookmark: it rises from the bottom, after the ball when it was empty, and drains the same way. */
 @utility bookmark-ink {
   clip-path: inset(90% 0 0);
 
@@ -390,7 +390,7 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    [data-moves="true"][data-saved="true"] > & {
+    [data-moves="true"][data-saved="true"][data-empty="true"] > & {
       transition-delay: 140ms;
     }
   }

@@ -25,7 +25,7 @@ export function SavedLink({ count, ref }: SavedLinkProps) {
       <span className="min-w-0 flex-1 text-ui-lead font-medium">{savedTitle}</span>
       <span className="flex shrink-0 items-center text-ui-md text-muted-foreground tabular-nums">
         {count}
-        <span className="flex size-11 items-center justify-center">
+        <span className="ml-1 flex size-11 items-center justify-center">
           <Chevron direction="forward" className="size-5.5" />
         </span>
       </span>

@@ -207,7 +207,9 @@ function useSavedRowPlace(
 
   useLayoutEffect(() => {
     if (!memory.leftSaved) return;
-    memory.leftSaved = false;
+    queueMicrotask(() => {
+      memory.leftSaved = false;
+    });
     row.current?.querySelector("a")?.focus({ preventScroll: true });
   }, [memory]);
 

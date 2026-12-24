@@ -2,6 +2,7 @@ import type { SettingStorage } from "../../audio/click-sounds-setting.ts";
 
 /** Remembers on this device that the Learner has been told where saves live. */
 export interface FirstSave {
+  isTold(): boolean;
   /** Answers `true` once per device, and remembers that it did. */
   take(): boolean;
 }
@@ -11,15 +12,24 @@ export interface FirstSave {
  * until the app reloads.
  */
 export function createFirstSave(openStorage: () => SettingStorage): FirstSave {
-  let isTold = false;
+  let told = false;
+
+  function isTold(): boolean {
+    try {
+      told ||= openStorage().getItem(storageKey) !== null;
+    } catch {
+      return told;
+    }
+    return told;
+  }
+
   return {
+    isTold,
     take() {
-      if (isTold) return false;
-      isTold = true;
+      if (isTold()) return false;
+      told = true;
       try {
-        const storage = openStorage();
-        if (storage.getItem(storageKey) !== null) return false;
-        storage.setItem(storageKey, "told");
+        openStorage().setItem(storageKey, "told");
       } catch {
         return true;
       }

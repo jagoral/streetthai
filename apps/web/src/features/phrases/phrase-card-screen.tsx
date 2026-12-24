@@ -89,7 +89,7 @@ export function PhraseCardScreen({
           <div className="flex min-w-0 items-center">
             {saved !== undefined && (
               <>
-                <SaveMessage save={saved.save} className="min-w-0 text-right text-ui-sm" />
+                <SaveMessage save={saved.save} className="mr-0.5 min-w-0 text-right text-ui-sm" />
                 <SaveButton save={saved.save} />
               </>
             )}

@@ -1,6 +1,6 @@
 import { phraseGate, type PhraseCard, type Voice } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
@@ -34,6 +34,9 @@ export interface SavedListProps {
  * in Phrases. A locked one keeps its place and opens the Paywall.
  */
 export function SavedList({ rows, onBack, ...list }: SavedListProps) {
+  const back = useRef<HTMLAnchorElement>(null);
+  const { focusReturn } = list;
+  useLayoutEffect(() => focusReturn.returnElsewhere("saved", back.current), [focusReturn]);
   return (
     <ScreenFrame
       slot="saved"
@@ -41,6 +44,7 @@ export function SavedList({ rows, onBack, ...list }: SavedListProps) {
       header={
         <Link
           to="/phrases"
+          ref={back}
           viewTransition={fadeChange}
           resetScroll={false}
           onClick={(event) => {
@@ -75,7 +79,7 @@ function SavedRows({ rows, cards, audio, voice, motion, access, focusReturn }: S
   return (
     <div className="flex flex-col gap-6 px-6 pt-4">
       <div className="flex flex-col gap-2">
-        <div className="flex flex-wrap items-center justify-between gap-x-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3">
           <h1 className="text-ui-xl font-medium">{savedTitle}</h1>
           {isPreview && <p className="text-ui-sm text-muted-foreground">Preview Audio</p>}
         </div>

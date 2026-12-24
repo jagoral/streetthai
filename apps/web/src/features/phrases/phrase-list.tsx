@@ -16,7 +16,7 @@ import { fadeChange } from "../../lib/screen-change.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
-import type { FocusReturn } from "../../lib/focus-return.ts";
+import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
 import { DEFAULT_LEARNER_VOICE } from "../learner/use-learner-voice.ts";
 import { listSearch, type PhraseListName } from "../saved/list-search.ts";
 import { SavedLink } from "../saved/saved-link.tsx";
@@ -149,12 +149,13 @@ export interface LockedPhraseLinkProps {
 /** A locked phrase among open ones: it says itself what opens it, and leads to the Paywall. */
 export function LockedPhraseLink({ phrase, focusReturn, list }: LockedPhraseLinkProps) {
   const { id, meaning } = phrase;
+  const opener = openerIn(list, id);
   return (
     <Link
       to="/plans"
       search={{ phrase: id, ...listSearch(list) }}
-      ref={(element) => focusReturn.returnFocus(id, element)}
-      onClick={() => focusReturn.opened(id)}
+      ref={(element) => focusReturn.returnFocus(opener, element)}
+      onClick={() => focusReturn.opened(opener)}
       aria-label={`${asSentence(meaning)} Locked. Opens the Thailand Pass.`}
       className="flex min-h-16 items-center gap-1 rounded-3xl py-2 pl-3 text-muted-foreground transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-muted"
     >

@@ -231,6 +231,47 @@ test("a locked row opens the Pass page with the bookmark, which removes and undo
   await expect.element(locked).toHaveFocus();
 });
 
+test("after a locked phrase was removed the focus goes to the arrow, and never to its row in Phrases", async () => {
+  const app = await mountApp("/saved", { saved: ["how-much", "less-spicy"] });
+  await page.getByRole("link", { name: /^A bit less spicy, please/ }).click();
+  await save.click();
+  await expect.poll(app.stored).toEqual(["how-much"]);
+  await page.getByRole("button", { name: "Close" }).click();
+  await expect.element(page.getByRole("link", { name: "Back to Phrases" })).toHaveFocus();
+  await page.getByRole("link", { name: "Back to Phrases" }).click();
+  await expect.element(savedRow("Saved, 1 phrase")).toBeVisible();
+  await expect.element(page.getByRole("link", { name: /^A bit less spicy/ })).not.toHaveFocus();
+});
+
+test("a first save that is still being written when the Learner leaves tells where saves live next time", async () => {
+  const writing = Promise.withResolvers<void>();
+  const app = await mountApp("/phrases/how-much", {
+    device: (own) => ({ ...own, open: () => writing.promise.then(own.open) }),
+  });
+  app.clock.hold();
+  await save.click();
+  await app.router.navigate({ to: "/phrases/$id", params: { id: "pay-cash" } });
+  await expect.element(heading("I'll pay in cash")).toBeVisible();
+  writing.resolve();
+  await expect.poll(app.stored).toEqual(["how-much"]);
+  await save.click();
+  await expect.element(status).toHaveTextContent("Saved on this device");
+});
+
+test("Save again while the ink drains turns it around without a ball", async () => {
+  await mountApp("/phrases/how-much", { saved: ["how-much"] });
+  await expect.element(save).toHaveAttribute("aria-pressed", "true");
+  const bookmark = document.querySelector('[data-slot="bookmark"]');
+  await save.click();
+  const ink = document.querySelector('[data-slot="bookmark-ink"]');
+  await expect.poll(() => bookmark?.getAttribute("data-empty")).toBe("true");
+  ink?.dispatchEvent(new TransitionEvent("transitionstart", { bubbles: true }));
+  await expect.poll(() => bookmark?.getAttribute("data-empty")).toBe("false");
+  await save.click();
+  await expect.element(save).toHaveAttribute("aria-pressed", "true");
+  expect(document.querySelector('[data-slot="bookmark-ball"]')).toBeNull();
+});
+
 test("a locked phrase opened from Phrases has no bookmark, and Close of a fresh page follows the list", async () => {
   const app = await mountApp("/plans?phrase=less-spicy", { saved: ["less-spicy"] });
   await expect.element(page.getByRole("button", { name: "Close" })).toBeVisible();
@@ -319,6 +360,9 @@ test("with reduced motion the ink fades at once, without a ball, and a saved phr
   const ink = document.querySelector('[data-slot="bookmark-ink"]');
   if (ink === null) throw new Error("the bookmark has no ink");
   await save.click();
+  await expect
+    .poll(() => document.querySelector('[data-slot="bookmark"]')?.getAttribute("data-empty"))
+    .toBe("true");
   await save.click();
   const { transitionProperty, transitionDuration, transitionDelay } = getComputedStyle(ink);
   expect([transitionProperty, transitionDuration, transitionDelay]).toEqual([
@@ -326,9 +370,9 @@ test("with reduced motion the ink fades at once, without a ball, and a saved phr
     "0.12s",
     "0s",
   ]);
-  const ball = document.querySelector('[data-slot="bookmark-ball"]');
-  expect(ball && getComputedStyle(ball).opacity).toBe("0");
-  expect(ball?.getAnimations()).toEqual([]);
+  const balls = [...document.querySelectorAll('[data-slot="bookmark-ball"]')];
+  expect(balls.filter((ball) => getComputedStyle(ball).opacity !== "0")).toEqual([]);
+  expect(balls.flatMap((ball) => ball.getAnimations())).toEqual([]);
 });
 
 const save = page.getByRole("button", { name: "Save phrase", exact: true });
