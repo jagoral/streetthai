@@ -235,7 +235,8 @@
     ],
     "words": [],
     "prices": [],
-    "dishes": []
+    "dishes": [],
+    "buildUps": []
   },
   {
     "id": "street-food",
@@ -389,7 +390,8 @@
     ],
     "words": [],
     "prices": [],
-    "dishes": []
+    "dishes": [],
+    "buildUps": []
   },
   {
     "id": "shopping",
@@ -559,7 +561,8 @@
     ],
     "words": [],
     "prices": [],
-    "dishes": []
+    "dishes": [],
+    "buildUps": []
   },
   {
     "id": "getting-around",
@@ -651,7 +654,8 @@
     ],
     "words": [],
     "prices": [],
-    "dishes": []
+    "dishes": [],
+    "buildUps": []
   },
   {
     "id": "out-and-about",
@@ -774,7 +778,8 @@
     ],
     "words": [],
     "prices": [],
-    "dishes": []
+    "dishes": [],
+    "buildUps": []
   },
   {
     "id": "home",
@@ -960,7 +965,8 @@
     ],
     "words": [],
     "prices": [],
-    "dishes": []
+    "dishes": [],
+    "buildUps": []
   },
   {
     "id": "muay-thai",
@@ -1071,7 +1077,8 @@
     ],
     "words": [],
     "prices": [],
-    "dishes": []
+    "dishes": [],
+    "buildUps": []
   },
   {
     "id": "thin-slice",
@@ -1267,6 +1274,7 @@
         "slug": "thai-iced-tea",
         "status": "generated"
       }
-    ]
+    ],
+    "buildUps": []
   }
 ]

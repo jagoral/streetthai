@@ -1,13 +1,19 @@
 import { z } from "zod";
+import { lineWords, matchWords, type LineWord } from "./line-words.ts";
 import {
+  buildUpSchema,
   mostReplies,
   packTopicSchema,
   reviewStatuses,
   spotCheckSchema,
   syllableSchema,
   voices,
+  type BuildUp,
+  type BuildUpStep,
   type StudioPack,
   type Syllable,
+  type Voice,
+  type WordLine,
 } from "./schema.ts";
 
 const id = z.string().min(1);
@@ -24,6 +30,13 @@ const indexedPhraseSchema = z.strictObject({
   tones: z.record(z.enum(voices), syllableSchema.shape.tone),
   replies: z.number().int().min(0).max(mostReplies),
   cue: z.string().min(1).optional(),
+});
+
+const indexedBuildUpSchema = buildUpSchema.extend({
+  /** What its first step means, which names the Build-up. */
+  meaning: z.string().min(1),
+  /** The tone of the first new word of each step, so its strokes are drawn without a pack. */
+  tones: z.record(z.enum(voices), z.array(syllableSchema.shape.tone)),
 });
 
 const indexedPackSchema = z.strictObject({
@@ -43,6 +56,8 @@ const indexedPackSchema = z.strictObject({
   words: z.array(z.strictObject({ id, status })),
   prices: z.array(z.strictObject({ id, status })),
   dishes: z.array(z.strictObject({ slug: id, status })),
+  /** Only those whose every step is published with a clip in both voices. */
+  buildUps: z.array(indexedBuildUpSchema),
 });
 
 const libraryIndexSchema = z.array(indexedPackSchema);
@@ -60,7 +75,8 @@ export function parseLibraryIndex(input: unknown): LibraryIndex {
 
 /** Makes the index of `packs`. The pipeline writes it to `src/content/index.json`. */
 export function indexOf(packs: readonly StudioPack[]): LibraryIndex {
-  return packs.map(({ topic, phrases, words, prices, dishes, buildUps: _buildUps, ...pack }) => {
+  const said = new Map(packs.flatMap(({ words, phrases }) => [...words, ...phrases].map(spoken)));
+  return packs.map(({ topic, phrases, words, prices, dishes, buildUps, ...pack }) => {
     const best = phrases.find((card) => card.id === topic?.bestKnown);
     return {
       ...pack,
@@ -92,7 +108,47 @@ export function indexOf(packs: readonly StudioPack[]): LibraryIndex {
       words: words.map((word) => ({ id: word.id, status: word.status })),
       prices: prices.map((price) => ({ id: price.id, status: price.status })),
       dishes: dishes.map((dish) => ({ slug: dish.slug, status: dish.status })),
+      buildUps: buildUps.flatMap((buildUp) => indexedBuildUp(buildUp, said)),
     };
+  });
+}
+
+/** The id of the card that a step says. */
+export function stepId(step: BuildUpStep): string {
+  return "word" in step ? step.word : step.phrase;
+}
+
+interface SpokenCard {
+  readonly id: string;
+  readonly meaning: string;
+  readonly lines: Readonly<Record<Voice, WordLine>>;
+}
+
+function spoken(card: SpokenCard): readonly [string, SpokenCard] {
+  return [card.id, card];
+}
+
+function indexedBuildUp(
+  buildUp: BuildUp,
+  said: ReadonlyMap<string, SpokenCard>,
+): readonly z.infer<typeof indexedBuildUpSchema>[] {
+  const cards = buildUp.steps.flatMap((step) => said.get(stepId(step)) ?? []);
+  const isWhole =
+    cards.length === buildUp.steps.length &&
+    cards.every(({ lines }) => voices.every((voice) => lines[voice].clip !== undefined));
+  const [first] = cards;
+  if (!isWhole || first === undefined) return [];
+  const tones = { male: newTones(cards, "male"), female: newTones(cards, "female") };
+  return [{ ...buildUp, meaning: first.meaning, tones }];
+}
+
+function newTones(cards: readonly SpokenCard[], voice: Voice): Syllable["tone"][] {
+  let before: readonly LineWord[] = [];
+  return cards.map(({ lines }) => {
+    const words = lineWords(lines[voice]);
+    const matches = matchWords(before, words);
+    before = words;
+    return firstTone((words[matches.indexOf(undefined)] ?? words[0])?.syllables ?? []);
   });
 }
 

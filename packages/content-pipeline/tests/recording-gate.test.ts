@@ -162,14 +162,29 @@ describe("the pack of a Topic", () => {
   });
 
   test("leaves out a Build-up that lacks a step", () => {
-    const [topic] = start.manifest.topics;
-    if (topic === undefined) throw new TypeError("the fixture has no Topic");
-    const steps = [{ word: "politely" }, { word: "politely" }, { phrase: "stop-here" }];
-    const topics = [{ ...topic, buildUps: [{ id: "stop-politely", steps }] }];
-    const library = settled({ ...start, manifest: { topics } });
+    const library = settled(withBuildUp());
     expect(ApprovedLibrary.open(library).packOf("draft").buildUps).toHaveLength(1);
     const without = decided(library, "cut", ["politely"]);
     expect(ApprovedLibrary.open(without).packOf("draft").buildUps).toEqual([]);
+  });
+
+  test("leaves out a Build-up with a held step that Learners do not have yet", () => {
+    const library = withBuildUp([{ ...pack, words: [], buildUps: [] }]);
+    const written = ids.filter((id) => id !== "politely");
+    const others = decided(read(listed(reviewed(library))), "approve", written);
+    const held = decided(others, "hold", ["politely"]);
+    expect(ApprovedLibrary.open(held).packOf("draft").buildUps).toEqual([]);
+  });
+
+  test("cannot be made while a step of a Build-up is undecided or changed after its approval", () => {
+    const library = settled(withBuildUp());
+    const { politely, ...others } = library.decisions;
+    if (politely === undefined) throw new TypeError("nobody decided about the step");
+    expect(gateProblems({ ...library, decisions: others })).toEqual(["politely is undecided."]);
+    const decisions = { ...others, politely: { ...politely, textHash: "another-text" } };
+    expect(gateProblems({ ...library, decisions })).toEqual([
+      "politely changed after the owner approved it.",
+    ]);
   });
 });
 
@@ -284,6 +299,15 @@ async function writeLibrary(root: string, library: Library): Promise<void> {
     await mkdir(dirname(join(root, path)), { recursive: true });
     await writeFile(join(root, path), JSON.stringify(value));
   }
+}
+
+/** The library whose Topic has a Build-up that says the word "politely" and ends on a phrase. */
+function withBuildUp(published = start.published): Library {
+  const [topic] = start.manifest.topics;
+  if (topic === undefined) throw new TypeError("the fixture has no Topic");
+  const steps = [{ word: "politely" }, { word: "politely" }, { phrase: "stop-here" }];
+  const topics = [{ ...topic, buildUps: [{ id: "stop-politely", steps }] }];
+  return { ...start, published, manifest: { topics } };
 }
 
 function fakeRecorder() {

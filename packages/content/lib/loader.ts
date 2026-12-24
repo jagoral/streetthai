@@ -2,7 +2,7 @@ import type { BuildMode } from "./build-mode.ts";
 import { currentPhraseId } from "./current-phrase-id.ts";
 import { notYetLive } from "./data/not-yet-live.ts";
 import { retiredPhrases } from "./data/retired-phrases.ts";
-import { indexOf, type IndexedPack, type Stroke } from "./library-index.ts";
+import { indexOf, stepId, type IndexedPack, type Stroke } from "./library-index.ts";
 import { isLiveReady } from "./live-ready.ts";
 import type { PackEntry, PackLibrary } from "./packs.ts";
 import { parseStudioPack } from "./parse/studio-pack.ts";
@@ -17,6 +17,7 @@ import type {
   StudioPack,
   Voice,
   WordCard,
+  WordLine,
 } from "./schema.ts";
 
 /** What the app knows about a phrase without loading its pack. */
@@ -52,6 +53,37 @@ export interface SceneSummary {
   readonly id: string;
   readonly title: string;
   readonly phrases: readonly PhraseSummary[];
+  /** The Build-ups that end on one of its phrases. */
+  readonly buildUps: readonly BuildUpSummary[];
+}
+
+/** What the app knows about a Build-up without loading its steps. */
+export interface BuildUpSummary {
+  /** The name in its address, such as `can`. */
+  readonly id: string;
+  /** What its first step means, such as "can". */
+  readonly meaning: string;
+  readonly topicId: string;
+  readonly access: PhraseAccess;
+  /** The Phrase Card it ends on. */
+  readonly phrase: PhraseSummary;
+  /** The tone of the first new word of each step. There are as many as steps. */
+  readonly tones: Readonly<Record<Voice, readonly Stroke["tone"][]>>;
+}
+
+/** One line of a Build-up. */
+export interface StepCard {
+  readonly id: string;
+  readonly meaning: string;
+  readonly lines: Readonly<Record<Voice, WordLine>>;
+}
+
+/** A Build-up with every line it says. */
+export interface LoadedBuildUp {
+  readonly summary: BuildUpSummary;
+  readonly steps: readonly StepCard[];
+  /** The Phrase Card that the last step is. */
+  readonly card: TopicPhrase;
 }
 
 export interface BestKnownLine {
@@ -97,6 +129,8 @@ export interface ContentCatalog {
   getPhrase(id: string): Promise<TopicPhrase | undefined>;
   /** The card when its pack is loaded already, so a screen the Learner comes back to is whole at once. */
   peekPhrase(this: void, id: string): TopicPhrase | undefined;
+  /** Loads the Build-up at an address, or `undefined` when this build cannot show all of it. */
+  getBuildUp(id: string): Promise<LoadedBuildUp | undefined>;
   listPrices(): Promise<readonly PriceItem[]>;
   listDishes(): Promise<readonly Dish[]>;
   /** Loads one dish by its slug. */
@@ -115,16 +149,17 @@ export function createContentCatalog(
 ): ContentCatalog {
   const admitted = index.filter((pack) => admitsPack(pack, mode, waiting));
   const shows = ({ status }: Reviewed): boolean => mode === "internal" || status !== "placeholder";
-  const topics = admitted.flatMap((pack) => summaryOf(pack, shows));
+  const sayable = new Set(
+    admitted.flatMap(({ words, phrases: said }) =>
+      [...words, ...said].filter(shows).map(({ id }) => id),
+    ),
+  );
+  const topics = admitted.flatMap((pack) => summaryOf(pack, shows, sayable));
   const phrases = new Map(
     topics.flatMap(({ scenes }) =>
       scenes.flatMap((scene) => scene.phrases.map((phrase) => [phrase.id, phrase] as const)),
     ),
   );
-  const steps = new Set([
-    ...phrases.keys(),
-    ...admitted.flatMap(({ words }) => words.filter(shows).map(({ id }) => id)),
-  ]);
   const load = packLoader(entries);
   const opened = new Map<string, LoadedTopic>();
 
@@ -151,7 +186,7 @@ export function createContentCatalog(
       ),
       words: pack.words.filter(shows),
       buildUps: pack.buildUps.filter((buildUp) =>
-        buildUp.steps.every((step) => steps.has("word" in step ? step.word : step.phrase)),
+        buildUp.steps.every((step) => sayable.has(stepId(step))),
       ),
     };
   }
@@ -159,6 +194,40 @@ export function createContentCatalog(
   function peekPhrase(id: string): TopicPhrase | undefined {
     const topic = opened.get(phrases.get(id)?.topicId ?? "");
     return topic?.phrases.find((card) => card.id === id);
+  }
+
+  async function getBuildUp(id: string): Promise<LoadedBuildUp | undefined> {
+    const summary = topics
+      .flatMap(({ scenes }) => scenes.flatMap(({ buildUps }) => buildUps))
+      .find((buildUp) => buildUp.id === id);
+    const steps = admitted
+      .flatMap(({ buildUps }) => buildUps)
+      .find((buildUp) => addressOf(buildUp.id) === id)?.steps;
+    if (summary === undefined || steps === undefined) return undefined;
+    const ids = steps.map(stepId);
+    const holders = admitted.filter(({ words, phrases: said }) =>
+      [...words, ...said].some((card) => ids.includes(card.id)),
+    );
+    const packs = await Promise.all(holders.map((pack) => load(pack.id)));
+    const cards = packs.flatMap(({ words, phrases: said }): StepCard[] => [...words, ...said]);
+    const card = await getPhrase(summary.phrase.id);
+    if (card === undefined) return undefined;
+    return {
+      summary,
+      card,
+      steps: ids.flatMap((step) => {
+        const found = cards.find((candidate) => candidate.id === step);
+        return found === undefined
+          ? []
+          : [{ id: found.id, meaning: found.meaning, lines: found.lines }];
+      }),
+    };
+  }
+
+  async function getPhrase(id: string): Promise<TopicPhrase | undefined> {
+    const topicId = phrases.get(id)?.topicId;
+    if (topicId !== undefined) await loadTopic(topicId);
+    return peekPhrase(id);
   }
 
   async function loadAll<Item extends Reviewed>(
@@ -182,12 +251,9 @@ export function createContentCatalog(
     dishCount: admitted.flatMap(({ dishes }) => dishes.filter(shows)).length,
     loadTopic,
     currentId: (id) => currentPhraseId(id, retired),
-    async getPhrase(id) {
-      const topicId = phrases.get(id)?.topicId;
-      if (topicId !== undefined) await loadTopic(topicId);
-      return peekPhrase(id);
-    },
+    getPhrase,
     peekPhrase,
+    getBuildUp,
     listPrices: () =>
       loadAll(
         ({ prices }) => prices,
@@ -237,7 +303,11 @@ function packLoader(entries: readonly PackEntry[]): (id: string) => Promise<Stud
 type ShowsItem = (item: Reviewed) => boolean;
 
 /** The Topic of a pack without the phrases this build hides, or nothing when none is left. */
-function summaryOf({ id, topic, phrases }: IndexedPack, shows: ShowsItem): readonly TopicSummary[] {
+function summaryOf(
+  { id, topic, phrases, buildUps }: IndexedPack,
+  shows: ShowsItem,
+  sayable: ReadonlySet<string>,
+): readonly TopicSummary[] {
   if (topic === undefined) return [];
   const { strokes, bestKnown, ...rest } = topic;
   const visible = new Map(phrases.filter(shows).map((phrase) => [phrase.id, phrase]));
@@ -258,7 +328,19 @@ function summaryOf({ id, topic, phrases }: IndexedPack, shows: ShowsItem): reado
         ];
       }),
     }))
-    .filter((scene) => scene.phrases.length > 0);
+    .filter((scene) => scene.phrases.length > 0)
+    .map((scene) => ({
+      ...scene,
+      buildUps: buildUps
+        .filter(({ steps }) => steps.every((step) => sayable.has(stepId(step))))
+        .flatMap(({ id: buildUpId, meaning, steps, tones }) => {
+          const end = steps.at(-1);
+          const phrase = scene.phrases.find((one) => end && one.id === stepId(end));
+          if (phrase === undefined) return [];
+          const { topicId, access } = phrase;
+          return [{ id: addressOf(buildUpId), meaning, topicId, access, phrase, tones }];
+        }),
+    }));
   const best = visible.get(bestKnown);
   if (scenes.length === 0 || best === undefined) return [];
   return [{ ...rest, id, scenes, bestKnown: { id: best.id, meaning: best.meaning, strokes } }];
@@ -273,4 +355,9 @@ function admitsPack(pack: IndexedPack, mode: BuildMode, waiting: readonly string
     case "live":
       return isLiveReady(pack, waiting);
   }
+}
+
+/** The library names a Build-up `build-up-can`, and its address says `can`. */
+function addressOf(id: string): string {
+  return id.replace(/^build-up-/, "");
 }

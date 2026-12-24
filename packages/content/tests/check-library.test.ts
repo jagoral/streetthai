@@ -90,7 +90,16 @@ describe("every build refuses", () => {
             lines: { male: maleLine, female: femaleLine },
           },
         ],
-        buildUps: [{ id: "fruit-phrase", steps: [{ word: "a" }, { word: "b" }, { phrase: "c" }] }],
+        buildUps: [
+          {
+            id: "fruit-phrase",
+            steps: [
+              { word: "first-days-phrase" },
+              { phrase: "greetings-phrase" },
+              { phrase: "shopping-phrase" },
+            ],
+          },
+        ],
       }),
     );
     const scenes = topicPack("fruit", "pass", {
