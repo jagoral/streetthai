@@ -13,4 +13,6 @@ if (current === undefined) throw new PipelineSetupError(`There is no ${libraryFi
 const manifest = manifestOfMap(parseManifest(current));
 await writeJson(libraryFiles.manifest, manifest);
 const count = manifest.topics.reduce((total, { items }) => total + items.length, 0);
-console.log(`The library has ${count} items. Run content:native and bun fmt before committing.`);
+console.log(
+  `The library has ${count} items. Run content:native, content:topics and bun fmt before committing.`,
+);

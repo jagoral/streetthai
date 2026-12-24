@@ -23,6 +23,7 @@ import {
   workingCopy,
   type Library,
 } from "../index.ts";
+import { verdicts } from "../library-map.ts";
 import { generated, generatedDish, textPack } from "./builders.ts";
 import {
   day,
@@ -62,6 +63,17 @@ describe("the committed library", async () => {
     expect(library.manifest.topics.filter(({ isTestOnly }) => isTestOnly)).toHaveLength(1);
   });
 
+  test("places each phrase the map replaced right before its replacement, however often it is made", () => {
+    const again = manifestOfMap(manifestOfMap(library.manifest));
+    expect(again).toEqual(library.manifest);
+    const scenes = library.manifest.topics.flatMap(({ about: said }) => said?.scenes ?? []);
+    for (const verdict of verdicts) {
+      if (verdict.verdict !== "replace") continue;
+      const { phrases = [] } = scenes.find((one) => one.phrases.includes(verdict.id)) ?? {};
+      expect(phrases[phrases.indexOf(verdict.id) + 1]).toBe(verdict.replacedBy);
+    }
+  });
+
   test("has a complete list for the native speaker", () => {
     expect(missingFromNativeList(library)).toEqual([]);
   });
@@ -80,10 +92,9 @@ describe("the manifest", () => {
     situation: "In a taxi",
     intent: "Stop.",
     sentence: "statement",
-    access: "free",
     replies: 1,
   };
-  const word = { ...phrase, kind: "word", id: "stop", access: undefined, replies: undefined };
+  const word = { ...phrase, kind: "word", id: "stop", replies: undefined };
   const price = { kind: "price", id: "baht-40", amount: 40, reading: "full", situation: "A stall" };
 
   test("reads a library, and lets a Build-up use words of another Topic", () => {
@@ -112,6 +123,29 @@ describe("the manifest", () => {
       "must be called baht-40",
     ],
     ["Thai script", [topic("a", [{ ...phrase, intent: "จอด" }])], "no Thai script"],
+    [
+      "phrases without access and Scenes",
+      [{ ...topic("a", [phrase]), about: undefined }],
+      "phrases and no access",
+    ],
+    [
+      "a phrase in no Scene",
+      [{ ...topic("a", [phrase, { ...phrase, id: "go" }]), about: about({ phrases: ["go"] }) }],
+      "stop-here is in no Scene of a",
+    ],
+    [
+      "a Scene with a phrase of another Topic",
+      [
+        { ...topic("a", [phrase]), about: about({ phrases: ["stop-here", "go"] }) },
+        topic("b", [{ ...phrase, id: "go" }]),
+      ],
+      "The Topic a has no phrase go",
+    ],
+    [
+      "a phrase replaced by nothing",
+      [topic("a", [{ ...phrase, replacedBy: "go" }])],
+      "replaced by go, which is no phrase",
+    ],
     ["a Cue beside replies", [topic("a", [{ ...phrase, cue: "Later" }])], "not both"],
   ])("refuses %s", (_name, topics, message) => {
     const text = JSON.stringify({ topics });
@@ -228,8 +262,39 @@ function nameOf(id: string): string {
   );
 }
 
-function topic(id: string, items: readonly object[], buildUps: readonly object[] = []) {
-  return { id, title: "Topic", nativeReads: "sample", isTestOnly: false, items, buildUps };
+interface BriefedItem extends Record<string, unknown> {
+  readonly id: string;
+  readonly kind: string;
+}
+
+/** A Topic whose phrases, if it has any, stand in one Scene. */
+function topic(id: string, items: readonly BriefedItem[], buildUps: readonly object[] = []) {
+  const phrases = items.filter(({ kind }) => kind === "phrase").map((item) => item.id);
+  const [bestKnown] = phrases;
+  return {
+    id,
+    title: "Topic",
+    ...(bestKnown === undefined ? {} : { about: about({ phrases, bestKnown }) }),
+    nativeReads: "sample",
+    isTestOnly: false,
+    items,
+    buildUps,
+  };
+}
+
+interface AboutParts {
+  readonly phrases: readonly string[];
+  readonly bestKnown?: string;
+}
+
+function about({ phrases, bestKnown = "stop-here" }: AboutParts) {
+  return {
+    access: "free",
+    story: "A ride.",
+    cultureNotes: [],
+    scenes: [{ id: "ride", title: "A ride", phrases }],
+    bestKnown,
+  };
 }
 
 async function emptyFolder(): Promise<string> {

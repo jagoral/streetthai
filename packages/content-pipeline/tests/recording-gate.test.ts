@@ -128,7 +128,9 @@ describe("the recording gate", () => {
 
   test("refuses an empty library", () => {
     const empty = libraryOf(
-      parseStudioPack(textPack({ phrases: [], prices: [], dishes: [], words: [] })),
+      parseStudioPack(
+        textPack({ topic: undefined, phrases: [], prices: [], dishes: [], words: [] }),
+      ),
     );
     expect(gateProblems(empty)).toEqual(["The manifest has no items."]);
   });

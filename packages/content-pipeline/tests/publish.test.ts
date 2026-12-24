@@ -99,13 +99,20 @@ test("refuses a draft with a text nobody approved, and names it", async () => {
   expect(uploads.size).toBe(0);
 });
 
-test("refuses a draft that would take an item or its free access from Learners", async () => {
+test("refuses a draft that would take an item from Learners", async () => {
   const { publish, uploads } = publishing();
   const draft = parseStudioPack(generatedPack());
   await expect(publish({ ...draft, words: [] })).rejects.toThrow(/politely is missing/);
-  const phrases = draft.phrases.map((card) => ({ ...card, access: "pass" as const }));
-  await expect(publish({ ...draft, phrases })).rejects.toThrow(/stop-here is pass in the draft/);
   expect(uploads.size).toBe(0);
+});
+
+test("a draft recorded before a label changed gets the label the library has now", async () => {
+  const draft = parseStudioPack(generatedPack());
+  if (draft.topic === undefined) throw new TypeError("the fixture has no Topic");
+  const old = { ...draft, isWhole: false, topic: { ...draft.topic, access: "pass" as const } };
+  const published = await publishing().publish(old);
+  expect(published.topic?.access).toBe("free");
+  expect(published.isWhole).toBe(true);
 });
 
 test("refuses to publish a pack without a phrase that moved to another Topic", async () => {

@@ -1,4 +1,4 @@
-import type { PhraseCard } from "@streetthai/content";
+import type { TopicPhrase } from "@streetthai/content";
 import { useParams, useRouter, useSearch } from "@tanstack/react-router";
 import { describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
@@ -360,7 +360,7 @@ interface MountedList {
 }
 
 async function mountList(
-  phrases: readonly PhraseCard[] = shortList,
+  phrases: readonly TopicPhrase[] = shortList,
   motion = new FakeRideMotion(),
   access = passList(),
 ): Promise<MountedList> {
@@ -387,15 +387,15 @@ async function mountList(
   return { audio, motion };
 }
 
-function play({ meaning }: PhraseCard) {
+function play({ meaning }: TopicPhrase) {
   return page.getByRole("button", { name: `Play: ${meaning}` });
 }
 
-function open({ meaning }: PhraseCard) {
+function open({ meaning }: TopicPhrase) {
   return page.getByRole("link", { name: `Open: ${meaning}` });
 }
 
-function tapNow(card: PhraseCard): void {
+function tapNow(card: TopicPhrase): void {
   const button = play(card).element();
   if (button instanceof HTMLElement) button.click();
 }

@@ -2,11 +2,32 @@
   "id": "placeholder-thin-slice",
   "automatedChecksPassed": false,
   "spotCheck": null,
+  "isWhole": false,
+  "topic": {
+    "title": "Placeholder",
+    "access": "free",
+    "story": "Placeholder phrases for tests.",
+    "cultureNotes": [],
+    "scenes": [
+      {
+        "id": "placeholder",
+        "title": "Placeholder",
+        "phrases": [
+          "drop-off",
+          "arriving-soon",
+          "condo-repair",
+          "rent-paid",
+          "laundry-check",
+          "pickup-time"
+        ]
+      }
+    ],
+    "bestKnown": "drop-off"
+  },
   "phrases": [
     {
       "id": "drop-off",
       "status": "placeholder",
-      "access": "free",
       "meaning": "Please leave it at the lobby.",
       "tip": "Women end statements and polite requests with kâ; men always use kráp.",
       "lines": {
@@ -93,7 +114,6 @@
     {
       "id": "arriving-soon",
       "status": "placeholder",
-      "access": "free",
       "meaning": "Coming down now, 5 minutes.",
       "tip": "Women end statements and polite requests with kâ; men always use kráp.",
       "lines": {
@@ -190,7 +210,6 @@
     {
       "id": "condo-repair",
       "status": "placeholder",
-      "access": "free",
       "meaning": "AC isn't cold; could you send a technician?",
       "tip": "Women use kâ after the statement and ká after the question.",
       "lines": {
@@ -325,7 +344,6 @@
     {
       "id": "rent-paid",
       "status": "placeholder",
-      "access": "free",
       "meaning": "Transferred the rent already.",
       "tip": "Women end statements and polite requests with kâ; men always use kráp.",
       "lines": {
@@ -404,7 +422,6 @@
     {
       "id": "laundry-check",
       "status": "placeholder",
-      "access": "free",
       "meaning": "Is the laundry ready yet?",
       "tip": "Women end direct questions with ká; men always use kráp.",
       "lines": {
@@ -473,7 +490,6 @@
     {
       "id": "pickup-time",
       "status": "placeholder",
-      "access": "free",
       "meaning": "What time works tomorrow?",
       "tip": "Women end direct questions with ká; men always use kráp.",
       "lines": {

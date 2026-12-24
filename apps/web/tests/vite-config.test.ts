@@ -3,7 +3,9 @@ import { readFileSync } from "node:fs";
 import { createContentCatalog } from "@streetthai/content";
 import { expect, test } from "vitest";
 import { BUILD_MODE } from "../src/build-mode.ts";
+import { loadBuildContent } from "../src/build-content.ts";
 import viteConfig, {
+  buildModeDefine,
   nitroOptions,
   prerenderedRoutes,
   pwaOptions,
@@ -76,6 +78,19 @@ test("the service worker build fails loudly when Nitro has not set its public ou
     // SAFETY: beforeBuildServiceWorker reads only filename and workbox from the resolved options.
     pwaOptions.integration.beforeBuildServiceWorker(resolved as never),
   ).toThrow(expect.objectContaining({ name: "ServiceWorkerBuildError" }));
+});
+
+test("a live build stops while a free Topic is missing, and other builds load the committed packs", async () => {
+  await expect(loadBuildContent("live")).rejects.toThrow("The free Topic greetings is missing.");
+  for (const mode of ["internal", "user-testing"] as const) {
+    const content = await loadBuildContent(mode);
+    expect((await content.listPhrases()).length).toBeGreaterThan(0);
+  }
+});
+
+test("the app runs in the build mode whose content was checked, whatever an env file says", () => {
+  expect(viteConfig.define).toBe(buildModeDefine);
+  expect(Object.values(buildModeDefine)).toEqual([JSON.stringify(BUILD_MODE)]);
 });
 
 test("the four root tabs, the Settings screens, every loaded Phrase Card, exchange and dish page, the price drill and the legal pages are prerendered through both Nitro routeRules and tanstackStart pages", async () => {

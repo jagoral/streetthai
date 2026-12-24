@@ -10,19 +10,38 @@ import type {
   MapTopic,
   MapWord,
 } from "./data/library-map/types.ts";
+import { verdicts } from "./data/library-map/verdicts.ts";
 import { wordSets } from "./data/library-map/word-sets.ts";
+import { confirmedNotes } from "./culture-notes.ts";
 import type { Manifest, ManifestItem, Topic } from "./parse/manifest.ts";
 
-/** The Topic of everything recorded before the map: prices, dishes and the phrases the map replaced. */
+/** The Topic of the prices and dishes, which were recorded before the map. */
 export const beforeTheMap = "thin-slice";
 
 /**
- * The manifest of the approved library map, so nothing on the map can be left undecided. The items of
- * `current` that the map does not have stay in their old Topic.
+ * The manifest of the approved library map, so nothing on the map can be left undecided. A phrase the
+ * map replaced keeps its brief from `current` and stands right before its replacement, until the owner
+ * cuts it. The prices and dishes stay in their own Topic.
  */
 export function manifestOfMap(current: Manifest): Manifest {
+  const briefs = new Map(
+    current.topics.flatMap(({ items }) => items.map((item) => [item.id, item] as const)),
+  );
+  const replacedIn = ({ phrases }: MapScene) =>
+    new Map(
+      phrases.flatMap(({ id }) => {
+        const old = verdicts.flatMap((verdict) => {
+          if (verdict.verdict !== "replace" || verdict.replacedBy !== id) return [];
+          const brief = briefs.get(verdict.id);
+          if (brief?.kind !== "phrase") return [];
+          const { replacedBy: _replacedBy, ...phrase } = brief;
+          return [verdict.leavesAtOnce ? phrase : { ...phrase, replacedBy: id }];
+        });
+        return old.length === 0 ? [] : [[id, old] as const];
+      }),
+    );
   const mapped = [
-    ...topics.map(phraseTopic),
+    ...topics.map((topic) => phraseTopic(topic, replacedIn)),
     ...wordSets.map(({ id, title, note, words }) =>
       wordTopic(
         { id, title },
@@ -67,7 +86,18 @@ export function manifestOfMap(current: Manifest): Manifest {
   };
 }
 
-function phraseTopic(topic: MapTopic): Topic {
+/** The older phrases of a Scene, by the id of the phrase that replaces them. */
+type ReplacedIn = (scene: MapScene) => ReadonlyMap<string, readonly ManifestItem[]>;
+
+function phraseTopic(topic: MapTopic, replacedIn: ReplacedIn): Topic {
+  const scenes = topic.scenes.map((scene) => {
+    const replaced = replacedIn(scene);
+    const items = scene.phrases.flatMap((phrase) => [
+      ...(replaced.get(phrase.id) ?? []),
+      phraseItem(phrase, scene, topic),
+    ]);
+    return { id: scene.id, title: scene.title, items };
+  });
   const ids = new Set(topic.scenes.flatMap(({ phrases }) => phrases.map(({ id }) => id)));
   const own = buildUps.filter(({ steps }) =>
     steps.some((step) => "phraseId" in step && ids.has(step.phraseId)),
@@ -75,12 +105,20 @@ function phraseTopic(topic: MapTopic): Topic {
   return {
     id: topic.id,
     title: topic.title,
+    about: {
+      access: topic.access,
+      story: topic.story,
+      cultureNotes: confirmedNotes(topic.cultureNotes),
+      scenes: scenes.map(({ items, ...scene }) => ({
+        ...scene,
+        phrases: items.map(({ id }) => id),
+      })),
+      bestKnown: topic.bestKnown,
+    },
     nativeReads: "sample",
     isTestOnly: false,
     items: [
-      ...topic.scenes.flatMap((scene) =>
-        scene.phrases.map((phrase) => phraseItem(phrase, scene, topic)),
-      ),
+      ...scenes.flatMap(({ items }) => items),
       ...own.flatMap(({ verb, steps }) =>
         steps.flatMap((step) =>
           "id" in step ? [wordItem(step, `A step of the Build-up for "${verb}"`, [])] : [],
@@ -95,7 +133,7 @@ function wordTopic(topic: Pick<Topic, "id" | "title">, items: ManifestItem[]): T
   return { ...topic, nativeReads: "sample", isTestOnly: false, items, buildUps: [] };
 }
 
-function phraseItem(phrase: MapPhrase, scene: MapScene, { title, access }: MapTopic): ManifestItem {
+function phraseItem(phrase: MapPhrase, scene: MapScene, { title }: MapTopic): ManifestItem {
   const { id, meaning, intent, sentence, to, warnings, replies, cue, localUse, swapIn } = phrase;
   const { who, address } = people[to];
   return {
@@ -104,7 +142,6 @@ function phraseItem(phrase: MapPhrase, scene: MapScene, { title, access }: MapTo
     situation: `${title}, ${scene.title}`,
     intent,
     sentence,
-    access,
     replies: replies.length,
     ...(cue === undefined ? {} : { cue }),
     notes: [

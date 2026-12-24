@@ -6,6 +6,7 @@ export const gettingAround: MapTopic = {
   access: "pass",
   time: "3:30 pm",
   promise: "Ask the way, guide a taxi and rent a scooter.",
+  bestKnown: "use-meter",
   story:
     "Nat rides ahead to the old town, and you follow. You ask the way and take a taxi. To get around on your own, you rent a scooter for three days.",
   cultureNotes: [],

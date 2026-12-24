@@ -1,0 +1,81 @@
+import type { BuildMode } from "./build-mode.ts";
+import { freeTopics } from "./data/free-topics.ts";
+import { notYetLive } from "./data/not-yet-live.ts";
+import { isLiveReady } from "./live-ready.ts";
+import type { StudioPack } from "./schema.ts";
+
+/** Thrown when the packs do not make one library this build may show. It names every problem. */
+export class LibraryError extends Error {
+  readonly problems: readonly string[];
+
+  constructor(problems: readonly string[]) {
+    super(`This build cannot show the library:\n${problems.map((p) => `  - ${p}`).join("\n")}`);
+    this.name = "LibraryError";
+    this.problems = problems;
+  }
+}
+
+/**
+ * Refuses to build a library that breaks a rule. In every build each id is used once and exactly the
+ * `freeTopics` are free. A live build also has both free Topics, sells something, and leaves out no pack
+ * that is not on the `waiting` list, so a Topic somebody paid for never disappears unnoticed.
+ */
+export function checkLibrary(
+  mode: BuildMode,
+  packs: readonly StudioPack[],
+  waiting: readonly string[] = notYetLive,
+): void {
+  const problems = [
+    ...repeated(packs.map(({ id }) => id)).map((id) => `The pack ${id} is there twice.`),
+    ...repeated(packs.flatMap(itemIds)).map((id) => `The id ${id} is used twice.`),
+    ...repeated(packs.flatMap(({ topic }) => topic?.scenes.map(({ id }) => id) ?? [])).map(
+      (id) => `The Scene ${id} is there twice.`,
+    ),
+    ...packs.flatMap(accessProblems),
+    ...(mode === "live" ? liveProblems(packs, waiting) : []),
+  ];
+  if (problems.length > 0) throw new LibraryError(problems);
+}
+
+function itemIds({ phrases, prices, dishes, words, buildUps }: StudioPack): readonly string[] {
+  return [
+    ...[...phrases, ...prices, ...words, ...buildUps].map(({ id }) => id),
+    ...dishes.map(({ slug }) => slug),
+  ];
+}
+
+function accessProblems({ id, topic }: StudioPack): readonly string[] {
+  if (topic === undefined || (topic.access === "free") === freeTopics.includes(id)) return [];
+  return [
+    topic.access === "free"
+      ? `The Topic ${id} must need the Thailand Pass.`
+      : `The Topic ${id} must be free.`,
+  ];
+}
+
+function liveProblems(packs: readonly StudioPack[], waiting: readonly string[]): readonly string[] {
+  const live = packs.filter((pack) => isLiveReady(pack, waiting));
+  const sells = live.some(({ topic, phrases }) => topic?.access === "pass" && phrases.length > 0);
+  return [
+    ...freeTopics
+      .filter((id) => !packs.some((pack) => pack.id === id))
+      .map((id) => `The free Topic ${id} is missing.`),
+    ...freeTopics
+      .filter((id) => waiting.includes(id))
+      .map((id) => `The free Topic ${id} cannot wait.`),
+    ...packs
+      .filter(hasSomethingToShow)
+      .filter((pack) => !live.includes(pack) && !waiting.includes(pack.id))
+      .map(({ id }) => `The pack ${id} is not ready to go live.`),
+    ...(sells ? [] : ["There is no phrase for the Thailand Pass to open."]),
+  ];
+}
+
+/** No screen shows a pack that holds only single words yet. */
+function hasSomethingToShow({ phrases, prices, dishes }: StudioPack): boolean {
+  return phrases.length + prices.length + dishes.length > 0;
+}
+
+function repeated(ids: readonly string[]): readonly string[] {
+  return [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))].toSorted();
+}

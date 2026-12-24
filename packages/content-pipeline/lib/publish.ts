@@ -2,7 +2,6 @@ import { createHash } from "node:crypto";
 import type { StudioPack } from "@streetthai/content";
 import { mapPackLines } from "./map-lines.ts";
 import type { ApprovedLibrary } from "./recording-gate.ts";
-import { spotCheckOf } from "./spot-check.ts";
 
 /** Thrown when a draft cannot be published, or R2 refuses a clip. */
 export class PublishError extends Error {
@@ -31,7 +30,9 @@ export interface PublishAdapters {
 /**
  * Checks that every text of a draft was approved, uploads its clips and returns the pack with public
  * clip URLs. A clip's address holds a hash of its bytes, so a new take never replaces one a shipped
- * build plays. The pack keeps its spot-check only when neither its text nor its audio changed.
+ * build plays. What the Topic says about itself comes from the library, never from the draft, so an old
+ * draft cannot bring back an old label. The pack keeps its spot-check only when neither its text nor its
+ * audio changed.
  */
 export async function publishPack(
   { library, draft: pack, publicBaseUrl }: PublishRequest,
@@ -64,5 +65,5 @@ export async function publishPack(
     return { ...line, clip: { ...line.clip, url: `${publicBaseUrl}/${key}` } };
   });
   await Promise.all([...uploads].map(([key, mp3]) => adapters.upload(key, mp3)));
-  return { ...published, spotCheck: spotCheckOf(published, library.spotChecks) };
+  return library.packWith(published);
 }

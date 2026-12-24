@@ -2,7 +2,6 @@ import type { DishBrief, PhraseBrief, PriceBrief, WordBrief } from "../index.ts"
 
 export const statementBrief: PhraseBrief = {
   id: "stop-here",
-  access: "free",
   situation: "In a taxi",
   intent: "Ask the driver to pull over by the market.",
   sentence: "statement",
@@ -95,7 +94,6 @@ function packOf(finish: FinishLine, overrides: Record<string, unknown>) {
       {
         id: "stop-here",
         status: "generated",
-        access: "free",
         meaning: "Please stop at the market.",
         tip: "Say it early.",
         lines: voiced("stop-here", krápLine, kâLine),
@@ -129,6 +127,15 @@ function packOf(finish: FinishLine, overrides: Record<string, unknown>) {
         lines: voiced("politely", krápLine, kâLine),
       },
     ],
+    isWhole: true,
+    topic: {
+      title: "Draft",
+      access: "free",
+      story: "You take a taxi to the market.",
+      cultureNotes: [],
+      scenes: [{ id: "in-the-taxi", title: "In the taxi", phrases: ["stop-here"] }],
+      bestKnown: "stop-here",
+    },
     ...overrides,
   };
 }

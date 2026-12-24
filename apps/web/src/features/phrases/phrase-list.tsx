@@ -1,4 +1,4 @@
-import { phraseGate, type PhraseCard, type Voice } from "@streetthai/content";
+import { phraseGate, type TopicPhrase, type Voice } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import { memo, useId, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -20,7 +20,7 @@ import type { FocusReturn } from "../../lib/focus-return.ts";
 import { DEFAULT_LEARNER_VOICE } from "../learner/use-learner-voice.ts";
 
 export interface PhraseListProps {
-  phrases: readonly PhraseCard[];
+  phrases: readonly TopicPhrase[];
   audio: AudioPlayer;
   voice?: Voice;
   motion?: RideMotion | undefined;
@@ -128,7 +128,7 @@ function asSentence(meaning: string): string {
 }
 
 interface PhraseRowProps {
-  card: PhraseCard;
+  card: TopicPhrase;
   voice: Voice;
   audio: AudioPlayer;
   motion: RideMotion | undefined;

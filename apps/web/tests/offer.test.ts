@@ -1,7 +1,12 @@
-import { createContentCatalog, packEntriesFrom } from "@streetthai/content";
+import {
+  createContentCatalog,
+  packEntriesFrom,
+  type PhraseCard,
+  type StudioPack,
+} from "@streetthai/content";
 import { expect, test } from "vitest";
 import { countOffer } from "../src/features/paywall/offer.ts";
-import { frozenCatalog, frozenPack as pack } from "./frozen-pack.ts";
+import { frozenCatalog, frozenPack as pack, frozenPacks } from "./frozen-pack.ts";
 
 test("the frozen pack offers 34 phrases and 68 replies beside 15 free phrases", async () => {
   expect(await countOffer(frozenCatalog)).toEqual({
@@ -13,18 +18,31 @@ test("the frozen pack offers 34 phrases and 68 replies beside 15 free phrases", 
 });
 
 test("the counts follow the loaded content", async () => {
-  const phrases = pack.phrases.slice(0, 3).map((card, index) => ({
-    ...card,
-    access: index === 0 ? ("free" as const) : ("pass" as const),
-  }));
-  const [, second, third] = phrases;
+  const free = frozenPacks.find(({ topic }) => topic?.access === "free");
+  const pass = frozenPacks.find(({ topic }) => topic?.access === "pass");
+  if (free === undefined || pass === undefined) throw new Error("the frozen library lacks a Topic");
+  const [one] = free.phrases;
+  const [second, third] = pass.phrases;
+  if (one === undefined || second === undefined || third === undefined) {
+    throw new Error("the frozen Topics lack phrases");
+  }
   const counts = await countOffer(
-    createContentCatalog("internal", packEntriesFrom([{ ...pack, phrases, dishes: [] }])),
+    createContentCatalog(
+      "internal",
+      packEntriesFrom([withPhrases(free, [one]), withPhrases(pass, [second, third])]),
+    ),
   );
   expect(counts).toEqual({
     passPhrases: 2,
-    passReplies: (second?.replyVariants.length ?? 0) + (third?.replyVariants.length ?? 0),
+    passReplies: second.replyVariants.length + third.replyVariants.length,
     freePhrases: 1,
     dishes: 0,
   });
 });
+
+function withPhrases(pack: StudioPack, phrases: PhraseCard[]): StudioPack {
+  if (pack.topic === undefined) throw new Error("the pack has no Topic");
+  const ids = phrases.map(({ id }) => id);
+  const scenes = [{ id: "only", title: "Only", phrases: ids }];
+  return { ...pack, phrases, topic: { ...pack.topic, scenes, bestKnown: ids[0] ?? "" } };
+}

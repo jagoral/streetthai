@@ -1,5 +1,4 @@
 import { createHash } from "node:crypto";
-import type { StudioPack } from "@streetthai/content";
 import type { LibraryCard } from "./map-lines.ts";
 
 /**
@@ -7,13 +6,12 @@ import type { LibraryCard } from "./map-lines.ts";
  * layout and its clips are left out, so moving or recording a phrase keeps every verdict on its text.
  */
 export function textHash(card: LibraryCard): string {
-  return hashOf(card, new Set(["id", "slug", "status", "access", "firstRow", "clip"]));
+  return hashOf(card, new Set(["id", "slug", "status", "firstRow", "clip"]));
 }
 
-/** A hash of the text and the clips of a pack, which a spot-check is tied to. */
-export function packHash(pack: StudioPack): string {
-  const { phrases, prices, dishes, words, buildUps } = pack;
-  return hashOf({ phrases, prices, dishes, words, buildUps }, new Set(["status", "access"]));
+/** A hash of the text and the clips of a card, which a spot-check is tied to. */
+export function heardHash(card: LibraryCard): string {
+  return hashOf(card, new Set(["status", "firstRow"]));
 }
 
 export function hashOf(value: object, leftOut: ReadonlySet<string> = new Set()): string {

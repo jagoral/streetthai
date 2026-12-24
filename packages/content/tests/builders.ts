@@ -34,7 +34,6 @@ export function phraseCard(overrides: Record<string, unknown> = {}) {
   return {
     id: "pull-over",
     status: "generated",
-    access: "free",
     meaning: "Please pull over right in front of the market on the left.",
     tip: "Men always end with kráp.",
     lines: { male: maleLine, female: femaleLine },
@@ -76,16 +75,51 @@ export function dish(overrides: Record<string, unknown> = {}) {
   };
 }
 
-export function pack(overrides: Record<string, unknown> = {}) {
+interface PackOverrides extends Record<string, unknown> {
+  readonly phrases?: readonly Record<string, unknown>[];
+}
+
+/** A pack whose Topic holds all its phrases in one Scene, unless `topic` says otherwise. */
+export function pack({ phrases = [phraseCard()], ...overrides }: PackOverrides = {}) {
+  const ids = phrases.map(({ id }) => id);
   return {
     id: "pack",
     automatedChecksPassed: true,
     spotCheck: null,
-    phrases: [phraseCard()],
+    isWhole: true,
+    ...(ids.length === 0 ? {} : { topic: topic({ scenes: [scene({ phrases: ids })] }) }),
+    phrases,
     prices: [priceItem()],
     dishes: [dish()],
     ...overrides,
   };
+}
+
+export function topic(overrides: TopicOverrides = {}) {
+  const scenes = overrides.scenes ?? [scene()];
+  return {
+    title: "Getting around",
+    access: "free",
+    story: "You take a taxi to the market.",
+    cultureNotes: [],
+    scenes,
+    bestKnown: scenes[0]?.phrases[0],
+    ...overrides,
+  };
+}
+
+interface TopicOverrides extends Record<string, unknown> {
+  readonly scenes?: readonly BuiltScene[];
+}
+
+interface BuiltScene {
+  readonly id: string;
+  readonly title: string;
+  readonly phrases: readonly unknown[];
+}
+
+export function scene(overrides: Partial<BuiltScene> = {}): BuiltScene {
+  return { id: "in-the-taxi", title: "In the taxi", phrases: ["pull-over"], ...overrides };
 }
 
 export function withParticle(line: object, particle: Particle) {

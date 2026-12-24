@@ -1,0 +1,1163 @@
+{
+  "id": "muay-thai",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": false,
+  "topic": {
+    "title": "Muay Thai",
+    "access": "pass",
+    "story": "You are well again, and Lek calls out as you walk to your first class. The trainer lends you gloves, shows you a kick, holds the pads, and does not believe you are tired.",
+    "cultureNotes": [],
+    "scenes": [
+      {
+        "id": "on-the-pads",
+        "title": "On the pads",
+        "phrases": ["go-lighter", "one-more-round"]
+      },
+      {
+        "id": "catch-your-breath",
+        "title": "Catch your breath",
+        "phrases": ["go-harder", "short-rest", "see-you-tomorrow"]
+      }
+    ],
+    "bestKnown": "one-more-round"
+  },
+  "phrases": [
+    {
+      "id": "go-lighter",
+      "status": "generated",
+      "meaning": "Go a bit lighter, please.",
+      "tip": "Works for both pad work and sparring, and saying bao bao gently keeps the vibe friendly.",
+      "lines": {
+        "male": {
+          "thai": "เบาๆ หน่อยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "bao",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bao",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/go-lighter-male-0b32e440293d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3, 0.44, 0.76, 0.98],
+              "ends": [0.44, 0.74, 0.98, 1.42],
+              "length": 1.7
+            }
+          }
+        },
+        "female": {
+          "thai": "เบาๆ หน่อยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "bao",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bao",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/go-lighter-female-a1bd27584a51.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.4, 0.72, 1],
+              "ends": [0.4, 0.62, 1, 1.38],
+              "length": 1.57
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "I'll go lighter for you.",
+          "lines": {
+            "male": {
+              "thai": "เดี๋ยวเบาให้นะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/go-lighter-reply-1-male-0e7595318e64.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.58, 1, 1.26, 1.42],
+                  "ends": [0.58, 1, 1.26, 1.4, 1.72],
+                  "length": 1.85
+                }
+              }
+            },
+            "female": {
+              "thai": "เดี๋ยวเบาให้นะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/go-lighter-reply-1-female-d61951045eca.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.52, 0.86, 1.1, 1.26],
+                  "ends": [0.46, 0.86, 1.1, 1.26, 1.54],
+                  "length": 1.83
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Are you hurt?",
+          "lines": {
+            "male": {
+              "thai": "เจ็บไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "jèp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/go-lighter-reply-2-male-60010cb9a823.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.66, 0.88],
+                  "ends": [0.66, 0.86, 1.22],
+                  "length": 1.59
+                }
+              }
+            },
+            "female": {
+              "thai": "เจ็บไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "jèp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/go-lighter-reply-2-female-bd315199811a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.42, 0.66],
+                  "ends": [0.42, 0.66, 0.96],
+                  "length": 1.23
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "one-more-round",
+      "status": "generated",
+      "meaning": "One more round!",
+      "tip": "Yók is the word for a round in the ring or on the pads.",
+      "lines": {
+        "male": {
+          "thai": "อีกยกครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "ìik",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yók",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/one-more-round-male-018eae70153d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.64, 1],
+              "ends": [0.64, 1, 1.36],
+              "length": 1.59
+            }
+          }
+        },
+        "female": {
+          "thai": "อีกยกค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "ìik",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yók",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/one-more-round-female-84c36742bb78.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.6, 0.96],
+              "ends": [0.56, 0.96, 1.26],
+              "length": 1.54
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Tired?",
+          "lines": {
+            "male": {
+              "thai": "เหนื่อยไหม",
+              "syllables": [
+                {
+                  "soundSpelling": "nʉ̀ai",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/one-more-round-reply-1-male-10e116fa1a71.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.3, 0.66],
+                  "ends": [0.66, 0.98],
+                  "length": 1.36
+                }
+              }
+            },
+            "female": {
+              "thai": "เหนื่อยไหม",
+              "syllables": [
+                {
+                  "soundSpelling": "nʉ̀ai",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/one-more-round-reply-1-female-8f8825bf752b.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.66],
+                  "ends": [0.66, 1.08],
+                  "length": 1.41
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Keep fighting!",
+          "lines": {
+            "male": {
+              "thai": "สู้ต่อ",
+              "syllables": [
+                {
+                  "soundSpelling": "sûu",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtɔ̀ɔ",
+                  "tone": "low",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/one-more-round-reply-2-male-c9f6c831e54f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.3, 0.7],
+                  "ends": [0.7, 1.02],
+                  "length": 1.36
+                }
+              }
+            },
+            "female": {
+              "thai": "สู้ต่อ",
+              "syllables": [
+                {
+                  "soundSpelling": "sûu",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtɔ̀ɔ",
+                  "tone": "low",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/one-more-round-reply-2-female-33267cd24d69.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.32, 0.76],
+                  "ends": [0.76, 1.2],
+                  "length": 1.49
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "go-harder",
+      "status": "generated",
+      "meaning": "Harder, please.",
+      "tip": "Say it between combinations, when your trainer can hear you.",
+      "lines": {
+        "male": {
+          "thai": "แรงอีกหน่อยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "rɛɛng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ìik",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/go-harder-male-12fb55725a8a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.62, 0.82, 1.14],
+              "ends": [0.62, 0.82, 1.12, 1.44],
+              "length": 1.67
+            }
+          }
+        },
+        "female": {
+          "thai": "แรงอีกหน่อยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "rɛɛng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ìik",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/go-harder-female-935560ecd5f1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.52, 0.72, 1.14],
+              "ends": [0.52, 0.72, 1.14, 1.4],
+              "length": 1.67
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Kick again!",
+          "lines": {
+            "male": {
+              "thai": "เตะอีกที",
+              "syllables": [
+                {
+                  "soundSpelling": "dtè",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ìik",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tii",
+                  "tone": "mid",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/go-harder-reply-1-male-9954797d766e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.06, 0.46, 0.74],
+                  "ends": [0.46, 0.74, 1.14],
+                  "length": 1.57
+                }
+              }
+            },
+            "female": {
+              "thai": "เตะอีกที",
+              "syllables": [
+                {
+                  "soundSpelling": "dtè",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ìik",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tii",
+                  "tone": "mid",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/go-harder-reply-1-female-617a8ecc2014.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.06, 0.46, 0.74],
+                  "ends": [0.44, 0.74, 1.2],
+                  "length": 1.62
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Punch hard!",
+          "lines": {
+            "male": {
+              "thai": "ต่อยแรงๆ",
+              "syllables": [
+                {
+                  "soundSpelling": "dtɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɛɛng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɛɛng",
+                  "tone": "mid",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/go-harder-reply-2-male-7ff863e3837a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.36, 0.78],
+                  "ends": [0.36, 0.78, 1.3],
+                  "length": 1.54
+                }
+              }
+            },
+            "female": {
+              "thai": "ต่อยแรงๆ",
+              "syllables": [
+                {
+                  "soundSpelling": "dtɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɛɛng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɛɛng",
+                  "tone": "mid",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/go-harder-reply-2-female-a2578ad8d28f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.38, 0.74],
+                  "ends": [0.36, 0.74, 1.28],
+                  "length": 1.46
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-rest",
+      "status": "generated",
+      "meaning": "Can I rest for a moment?",
+      "tip": "Say bpɛ́p nʉng smoothly as one chunk for a moment, and keep the final mái high so it sounds like a polite question.",
+      "lines": {
+        "male": {
+          "thai": "พักแป๊บนึงได้ไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "pák",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpɛ́p",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/short-rest-male-12e7aea10cd8.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.52, 0.84, 1.48, 1.72, 1.9],
+              "ends": [0.42, 0.84, 1.48, 1.72, 1.9, 2.16],
+              "length": 2.32
+            }
+          }
+        },
+        "female": {
+          "thai": "พักแป๊บนึงได้ไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "pák",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpɛ́p",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/short-rest-female-7e7f6f22f0eb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.4, 0.78, 1.02, 1.22, 1.42],
+              "ends": [0.4, 0.78, 1.02, 1.22, 1.42, 1.66],
+              "length": 1.93
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Sure, go ahead and rest.",
+          "lines": {
+            "male": {
+              "thai": "พักได้เลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "pák",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/short-rest-reply-1-male-99ba9dd5a43e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.54, 0.8, 1.06],
+                  "ends": [0.54, 0.8, 1.06, 1.46],
+                  "length": 1.78
+                }
+              }
+            },
+            "female": {
+              "thai": "พักได้เลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "pák",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/short-rest-reply-1-female-0117ddb34af4.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.48, 0.76, 1.08],
+                  "ends": [0.46, 0.76, 1.06, 1.44],
+                  "length": 1.72
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Just a little longer, okay?",
+          "lines": {
+            "male": {
+              "thai": "อีกนิดเดียวนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ìik",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nít",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "diao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/short-rest-reply-2-male-e104642377d3.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.4, 0.7, 1.02, 1.2],
+                  "ends": [0.4, 0.64, 1.02, 1.2, 1.5],
+                  "length": 1.8
+                }
+              }
+            },
+            "female": {
+              "thai": "อีกนิดเดียวนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "ìik",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nít",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "diao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/short-rest-reply-2-female-542c7cb250fc.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.42, 0.68, 1.06, 1.22],
+                  "ends": [0.42, 0.68, 1.04, 1.22, 1.48],
+                  "length": 1.75
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "see-you-tomorrow",
+      "status": "generated",
+      "meaning": "See you tomorrow.",
+      "tip": "Say this with a wave as you head out; women use ká (high tone) right after ná.",
+      "lines": {
+        "male": {
+          "thai": "เจอกันพรุ่งนี้นะครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "jəə",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "prûng",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/see-you-tomorrow-male-47051f49f02d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.5, 0.82, 1.06, 1.24, 1.38],
+              "ends": [0.5, 0.82, 1.06, 1.24, 1.38, 1.7],
+              "length": 1.91
+            }
+          }
+        },
+        "female": {
+          "thai": "เจอกันพรุ่งนี้นะคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "jəə",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "prûng",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/see-you-tomorrow-female-543a199c5106.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.4, 0.66, 0.92, 1.1, 1.28],
+              "ends": [0.38, 0.66, 0.92, 1.1, 1.28, 1.6],
+              "length": 1.88
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "See you!",
+          "lines": {
+            "male": {
+              "thai": "เจอกันครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "jəə",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/see-you-tomorrow-reply-1-male-d14a78b9b1fe.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.56, 0.88],
+                  "ends": [0.56, 0.86, 1.2],
+                  "length": 1.52
+                }
+              }
+            },
+            "female": {
+              "thai": "เจอกันค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "jəə",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/see-you-tomorrow-reply-1-female-c8feb4d0fc7f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.46, 0.76],
+                  "ends": [0.44, 0.76, 1.16],
+                  "length": 1.49
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "What time are you coming tomorrow?",
+          "lines": {
+            "male": {
+              "thai": "พรุ่งนี้มากี่โมงครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "prûng",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "moong",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/see-you-tomorrow-reply-2-male-3fc7ffdf5b2b.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.48, 1.36, 1.58, 1.76, 2.08],
+                  "ends": [0.46, 1.36, 1.58, 1.76, 2.08, 2.36],
+                  "length": 2.46
+                }
+              }
+            },
+            "female": {
+              "thai": "พรุ่งนี้มากี่โมงคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "prûng",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "moong",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/see-you-tomorrow-reply-2-female-880b19c583e4.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.44, 1.1, 1.34, 1.54, 1.94],
+                  "ends": [0.44, 1.1, 1.34, 1.54, 1.92, 2.2],
+                  "length": 2.4
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "prices": [],
+  "dishes": [],
+  "words": [],
+  "buildUps": []
+}

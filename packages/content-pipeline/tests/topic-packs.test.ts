@@ -1,0 +1,269 @@
+import { parseStudioPack, type StudioPack } from "@streetthai/content";
+import { describe, expect, test } from "vitest";
+import {
+  accessChanges,
+  ApprovedLibrary,
+  confirmedNotes,
+  cultureNoteHash,
+  LostCardError,
+  publishPack,
+  recordSpotCheck,
+  refreshedPacks,
+  type Library,
+  type Topic,
+} from "../index.ts";
+import { generated, generatedPack } from "./builders.ts";
+import { decided, libraryOf, listed, read, reviewed, topicBase } from "./library-builders.ts";
+
+const [card] = parseStudioPack(generatedPack()).phrases;
+if (card === undefined) throw new TypeError("the fixture has no phrase");
+
+const passed = { passed: true, reviewer: "AB", date: "2027-02-01" };
+const taxi = topicPack("taxi", "free", { start: ["go", "turn"], end: ["stop"] });
+const market = topicPack("market", "pass", { stall: ["how-much"] });
+
+function phrase(id: string) {
+  return { ...card, id };
+}
+
+function topicPack(
+  id: string,
+  access: "free" | "pass",
+  scenes: Readonly<Record<string, readonly string[]>>,
+): StudioPack {
+  const ids = Object.values(scenes).flat();
+  return parseStudioPack({
+    id,
+    automatedChecksPassed: true,
+    spotCheck: null,
+    isWhole: true,
+    topic: {
+      title: id,
+      access,
+      story: "A day in town.",
+      cultureNotes: [],
+      scenes: Object.entries(scenes).map(([scene, phrases]) => ({
+        id: scene,
+        title: scene,
+        phrases,
+      })),
+      bestKnown: ids[0],
+    },
+    phrases: ids.map(phrase),
+    prices: [],
+    dishes: [],
+  });
+}
+
+/** A library whose manifest says what `packs` say, unless a test changes it. */
+function library(packs: readonly StudioPack[] = [taxi, market]): Library {
+  const topics = packs.flatMap((pack) => libraryOf(pack).manifest.topics);
+  return { ...libraryOf(taxi), manifest: { topics }, published: packs };
+}
+
+function withTopic(start: Library, id: string, change: (topic: Topic) => Topic): Library {
+  const topics = start.manifest.topics.map((topic) => (topic.id === id ? change(topic) : topic));
+  return { ...start, manifest: { topics } };
+}
+
+function refreshed(from: Library, id: string): StudioPack {
+  const pack = refreshedPacks(from).find((candidate) => candidate.id === id);
+  if (pack === undefined) throw new TypeError(`there is no pack ${id}`);
+  return parseStudioPack(JSON.parse(JSON.stringify(pack)));
+}
+
+function idsIn({ topic }: StudioPack): Record<string, readonly string[]> {
+  return Object.fromEntries((topic?.scenes ?? []).map(({ id, phrases }) => [id, phrases]));
+}
+
+/** The manifest with "turn" replaced by "turn-left", which stands right after it. */
+function withReplacement(start: Library): Library {
+  return withTopic(start, "taxi", (topic) => ({
+    ...topic,
+    ...(topic.about && {
+      about: {
+        ...topic.about,
+        scenes: topic.about.scenes.map((scene) => ({
+          ...scene,
+          phrases: scene.phrases.flatMap((id) => (id === "turn" ? [id, "turn-left"] : [id])),
+        })),
+      },
+    }),
+    items: topic.items.flatMap((item) =>
+      item.kind === "phrase" && item.id === "turn"
+        ? [
+            { ...item, replacedBy: "turn-left" },
+            { ...item, id: "turn-left" },
+          ]
+        : [item],
+    ),
+  }));
+}
+
+test("packs that say what the manifest says stay as they are", () => {
+  expect(refreshedPacks(library())).toEqual([taxi, market]);
+});
+
+test("a new label, story, title or Scene order reaches a pack without a draft", () => {
+  const changed = withTopic(library(), "taxi", (topic) => ({
+    ...topic,
+    title: "Taxis",
+    ...(topic.about && {
+      about: {
+        ...topic.about,
+        access: "pass" as const,
+        story: "Another day.",
+        scenes: topic.about.scenes.toReversed(),
+      },
+    }),
+  }));
+  const pack = refreshed(changed, "taxi");
+  expect(pack.topic).toMatchObject({ title: "Taxis", access: "pass", story: "Another day." });
+  expect(idsIn(pack)).toEqual({ end: ["stop"], start: ["go", "turn"] });
+  expect(accessChanges([taxi, market], refreshedPacks(changed))).toEqual([
+    "go was free and is pass now.",
+    "turn was free and is pass now.",
+    "stop was free and is pass now.",
+  ]);
+});
+
+test("a phrase the map moves takes its clips along and gets the access of its new Topic", () => {
+  const moved = library([
+    topicPack("taxi", "free", { start: ["go", "turn"], end: ["stop", "how-much"] }),
+  ]);
+  const [topic] = moved.manifest.topics;
+  if (topic === undefined) throw new TypeError("the library has no Topic");
+  const from = { ...moved, published: [taxi, market] };
+  const packs = refreshedPacks(from);
+  expect(packs.map(({ id }) => id)).toEqual(["taxi"]);
+  expect(refreshed(from, "taxi").phrases.find(({ id }) => id === "how-much")).toEqual(
+    market.phrases[0],
+  );
+  expect(accessChanges(from.published, packs)).toEqual(["how-much was pass and is free now."]);
+});
+
+describe("a phrase the owner decided on", () => {
+  test("keeps its card and place when held", () => {
+    expect(refreshed(decided(library(), "hold", ["turn"]), "taxi")).toEqual(taxi);
+  });
+
+  test("leaves at once when cut, and an emptied Scene with it", () => {
+    const pack = refreshed(decided(library(), "cut", ["stop"]), "taxi");
+    expect(idsIn(pack)).toEqual({ start: ["go", "turn"] });
+    expect(pack.phrases.map(({ id }) => id)).toEqual(["go", "turn"]);
+  });
+
+  test("stands for its Topic no longer when cut", () => {
+    const pack = refreshed(decided(library(), "cut", ["go"]), "taxi");
+    expect(pack.topic?.bestKnown).toBe("turn");
+  });
+
+  test("takes the pack along when it was the last one", () => {
+    const packs = refreshedPacks(decided(library(), "cut", ["how-much"]));
+    expect(packs.map(({ id }) => id)).toEqual(["taxi"]);
+  });
+
+  test("stays although it is cut until Learners have its replacement", () => {
+    const cut = decided(withReplacement(library()), "cut", ["turn"]);
+    expect(idsIn(refreshed(cut, "taxi"))).toEqual({ start: ["go", "turn"], end: ["stop"] });
+    const newer = { ...taxi, phrases: [...taxi.phrases, { ...card, id: "turn-left" }] };
+    const replaced = { ...cut, published: [newer, market] };
+    expect(idsIn(refreshed(replaced, "taxi"))).toEqual({
+      start: ["go", "turn-left"],
+      end: ["stop"],
+    });
+  });
+
+  test("stays through publishing while its replacement is held", async () => {
+    const start = read(listed(reviewed(withReplacement(library()))));
+    const kept = decided(start, "approve", ["go", "stop", "how-much"]);
+    const cut = decided(decided(kept, "cut", ["turn"]), "hold", ["turn-left"]);
+    const approved = ApprovedLibrary.open(cut);
+    const draft = approved.packOf("taxi");
+    expect(draft.phrases.map(({ id }) => id)).toEqual(["go", "stop"]);
+    const published = await publishPack(
+      { library: approved, draft, publicBaseUrl: "https://audio.streetthai.test" },
+      { readClip: async () => new Uint8Array([1]), upload: async () => {} },
+    );
+    expect(idsIn(published)).toEqual({ start: ["go", "turn"], end: ["stop"] });
+  });
+});
+
+describe("a pack is whole", () => {
+  const partial = { ...taxi, isWhole: false };
+
+  test("once every wanted item is published, a held or cut one aside", () => {
+    expect(refreshed(library([partial, market]), "taxi").isWhole).toBe(true);
+    const waiting = withReplacement(library([partial, market]));
+    expect(refreshed(waiting, "taxi").isWhole).toBe(false);
+    expect(refreshed(decided(waiting, "hold", ["turn-left"]), "taxi").isWhole).toBe(true);
+    expect(refreshed(decided(waiting, "cut", ["turn-left"]), "taxi").isWhole).toBe(true);
+  });
+
+  test("not before Learners have the text the owner approved", () => {
+    const start = library([partial, market]);
+    const rewritten = reviewed({ ...start, texts: new Map([["go", generated()]]) });
+    expect(refreshed(decided(rewritten, "approve", ["go"]), "taxi").isWhole).toBe(false);
+  });
+
+  test("and stays so when an item is rewritten or added later", () => {
+    const rewritten = reviewed({ ...library(), texts: new Map([["go", generated()]]) });
+    expect(refreshed(decided(rewritten, "approve", ["go"]), "taxi").isWhole).toBe(true);
+    expect(refreshed(withReplacement(library()), "taxi").isWhole).toBe(true);
+  });
+});
+
+describe("a spot-check", () => {
+  const heard = {
+    ...library(),
+    spotChecks: { taxi: recordSpotCheck(taxi, passed), market: recordSpotCheck(market, passed) },
+  };
+
+  test("survives a cut and a move between packs that passed", () => {
+    expect(refreshed(decided(heard, "cut", ["stop"]), "taxi").spotCheck).toEqual(passed);
+    const [topic] = library([
+      topicPack("taxi", "free", { all: ["go", "turn", "stop", "how-much"] }),
+    ]).manifest.topics;
+    if (topic === undefined) throw new TypeError("the library has no Topic");
+    const moved = { ...heard, manifest: { topics: [topic] } };
+    expect(refreshed(moved, "taxi").spotCheck).toEqual(passed);
+  });
+
+  test("is cleared by a card nobody has heard, and a failed one never passes for a move", () => {
+    const added = topicPack("taxi", "free", { start: ["go", "turn", "new"], end: ["stop"] });
+    expect(refreshed({ ...library([added]), spotChecks: heard.spotChecks }, "taxi").spotCheck).toBe(
+      null,
+    );
+    const failed = { ...passed, passed: false };
+    const spotChecks = { ...heard.spotChecks, taxi: recordSpotCheck(taxi, failed) };
+    expect(refreshed({ ...heard, spotChecks }, "taxi").spotCheck).toEqual(failed);
+  });
+});
+
+test("a published card without an item stops the refresh, because nobody knows its Topic", () => {
+  const start = library();
+  const topics = start.manifest.topics.filter(({ id }) => id !== "market");
+  expect(() => refreshedPacks({ ...start, manifest: { topics } })).toThrow(LostCardError);
+});
+
+test("prices and dishes have a pack without a Topic", () => {
+  const { prices, dishes } = parseStudioPack(generatedPack());
+  const pack = parseStudioPack({
+    ...taxi,
+    id: "food",
+    topic: undefined,
+    phrases: [],
+    prices,
+    dishes,
+  });
+  expect(refreshed(library([pack]), "food")).toEqual(pack);
+  expect(library([pack]).manifest.topics).toEqual([expect.objectContaining(topicBase)]);
+});
+
+test("only a culture note confirmed word for word leaves the map", () => {
+  const note = { title: "Hello", text: "People smile a lot." };
+  const confirmed = { reviewer: "AB", date: "2027-01-08", textHash: cultureNoteHash(note) };
+  expect(confirmedNotes([note])).toEqual([]);
+  expect(confirmedNotes([{ ...note, confirmed }])).toEqual([note]);
+  expect(confirmedNotes([{ ...note, text: "Nobody smiles.", confirmed }])).toEqual([]);
+});

@@ -1,4 +1,4 @@
-import { phraseGate, type PhraseCard } from "@streetthai/content";
+import { phraseGate, type TopicPhrase } from "@streetthai/content";
 import { useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { SlowerStore } from "../../audio/slower-store.ts";
@@ -16,7 +16,7 @@ import { PhrasesPane } from "./phrases-pane.tsx";
 export interface PhrasesDesktopProps {
   items: readonly PhraseListItem[];
   /** The open phrase, or `undefined` when there are none. */
-  card: PhraseCard | undefined;
+  card: TopicPhrase | undefined;
   access: ListAccess | undefined;
   audio: AudioPlayer;
   slower: SlowerStore;
@@ -54,7 +54,7 @@ export function PhrasesDesktop({ items, card, access, memory, ...stage }: Phrase
 }
 
 interface OpenPhraseProps extends Omit<PhrasesDesktopProps, "items" | "access" | "card"> {
-  card: PhraseCard;
+  card: TopicPhrase;
   onPlayback: (playback: StagePlayback) => void;
 }
 

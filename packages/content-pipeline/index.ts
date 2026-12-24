@@ -87,5 +87,7 @@ export {
   type TakenReviews,
 } from "./lib/reviewer-desk.ts";
 export { recordSpotCheck, spotCheckOf } from "./lib/spot-check.ts";
+export { accessChanges, LostCardError, refreshedPacks } from "./lib/topic-packs.ts";
+export { confirmedNotes, cultureNoteHash } from "./lib/culture-notes.ts";
 export { nativeVerdicts, ownerDecisions } from "./lib/verdicts.ts";
 export { ExportRefusedError } from "./lib/parse/library-records.ts";

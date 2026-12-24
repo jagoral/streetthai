@@ -31,11 +31,21 @@ flowchart LR
 
 ## Every item has one record, and its hash ties each verdict to the exact text
 
-The manifest lists every item of the approved library map with its brief. `content:manifest` builds it from the map in `lib/data/library-map/`, a test keeps the two equal, and items recorded before the map that the map does not keep stay in the Topic `thin-slice` until the owner cuts them. Each item has a permanent id, unique across the library: the same intent keeps its id, and a new intent gets a new one. An item is in exactly one state: undecided, approved, held or cut. Its record holds the hash of the text, the blind reviewer's verdict, the tone check, the native verdict where one is required, the owner's decision, and their dates. The hash covers everything a **Learner** reads or hears and leaves out the **Topic**, the order and the access label, so moving a phrase keeps its approval and changing one tone mark loses it.
+The manifest lists every item of the approved library map with its brief. `content:manifest` builds it from the map in `lib/data/library-map/`, and a test keeps the two equal. A phrase recorded before the map that the map replaced stands in the Scene of its replacement, right before it. The prices and dishes keep a pack of their own, `thin-slice`. Each item has a permanent id, unique across the library: the same intent keeps its id, and a new intent gets a new one. An item is in exactly one state: undecided, approved, held or cut. Its record holds the hash of the text, the blind reviewer's verdict, the tone check, the native verdict where one is required, the owner's decision, and their dates. The hash covers everything a **Learner** reads or hears and leaves out the **Topic**, the order and the access label, so moving a phrase keeps its approval and changing one tone mark loses it.
 
 **The blind reviewer translates the Thai back before it sees the intent.** `content:brief` writes the scoring request only after the back-translation has been handed in, so the reviewer cannot read the answer into the Thai. It then scores meaning, naturalness, word order, register, brevity, replies and consistency from 0 to 2. Any 0, or fewer than 12 of 14 points, fails the text.
 
 **Only the owner approves.** `content:review` builds a page that shows every item with its verdicts. The page exports the owner's decisions as a file, and `content:decide` is the only code that turns such a file into decisions. The export carries a fingerprint of the page it came from, so decisions made on a page that no longer matches the library are refused. The decision, native-verdict and spot-check files change only in a pull request the owner merges, and the recording command reads them from `origin/main`, so a local edit approves nothing. The ElevenLabs key stays out of agent worktrees until the recording trial in TOM-119, and no other ElevenLabs tool makes library audio, because a script cannot stop someone who holds the key and edits the script.
+
+## A published pack follows the manifest and the decisions
+
+One **Topic** is one **Studio Pack**: its title, access, story, confirmed culture notes, Scenes, best-known phrase and cards in one file. Nobody edits that file. `content:topics` derives it from the manifest, the owner's decisions and the cards already published, and a test fails while a committed pack differs. The command makes no text and no sound and needs no recording gate, so a new label, story or order reaches **Learners** without audio.
+
+- **A phrase that moves on the map** takes its clips along and gets the access of its new **Topic**.
+- **A held phrase** stays as **Learners** have it.
+- **A cut phrase** leaves. One that the map replaced stays until its replacement is published, so nobody who paid has fewer phrases in between. A wrong line is marked `leavesAtOnce` in the map and does not wait.
+- **A pack is whole** once every item that is not held or cut is published in its approved text. It stays whole when an item is added or rewritten later, because the older, checked card is still good.
+- **A culture note** is a claim until a native speaker confirms it. It enters the pack only while the confirmation matches its exact words.
 
 ## The recording gate refuses the whole library for one unsettled item
 
@@ -95,7 +105,7 @@ Starter is the cheapest plan that covers both needs. A line costs about 10 credi
 
 The read before recording covers text; the spot-check covers sound. The sample is 20% of a pack's items, at least 5, plus every item an automated check or a tester flagged. The reviewer listens to both voices of each sampled item against its Thai, Sound Spelling and tones. A single tone, Sound Spelling or particle error sends the whole pack to a full check. A fix to English wording alone does not fail the pack.
 
-`content:spot-check` records the result, and no other command can. It stores a hash of the pack's text and clip addresses, so a spot-check is cleared as soon as either changes. After launch, learner 🚩 flags go to the monthly TFL retainer queue described in [chapter 09](../../internal-docs/product-vision/09-nlp-pipeline-and-qa-eval.md), every fix becomes a regression case, and a card becomes `audited` once a native reviewer has checked it individually.
+`content:spot-check` records the result, and no other command can. It stores a hash of each card's text and clip addresses, so a spot-check is cleared as soon as a card is added or changed. Taking a card out keeps it, so a wrong line can leave a live build the same day. After launch, learner 🚩 flags go to the monthly TFL retainer queue described in [chapter 09](../../internal-docs/product-vision/09-nlp-pipeline-and-qa-eval.md), every fix becomes a regression case, and a card becomes `audited` once a native reviewer has checked it individually.
 
 ## The Gate 2 blind test moves to before Gate 4
 
