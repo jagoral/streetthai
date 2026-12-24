@@ -1,0 +1,380 @@
+import { designTokens } from "@streetthai/ui";
+import { beforeEach, expect, test } from "vitest";
+import { page, userEvent } from "vitest/browser";
+import type { DbConnection } from "../src/db/use-street-thai-db.ts";
+import { mountApp, useAppPage } from "./app-harness.tsx";
+import { day0, daysAfter, learner } from "./billing-harness.ts";
+import {
+  boxOf,
+  expectNoHorizontalOverflow,
+  expectReadable,
+  expectTargets,
+  rgb,
+  settle,
+} from "./screen-checks.ts";
+
+useAppPage("saved-phone-test");
+
+beforeEach(async () => {
+  await page.viewport(360, 740);
+});
+
+test("Save keeps the phrase on the device, and the first one says where, once per device", async () => {
+  const local = new Map<string, string>();
+  const app = await mountApp("/phrases/how-much", { local });
+  const release = app.clock.hold();
+  await expect.element(save).toHaveAttribute("aria-pressed", "false");
+  await save.click();
+  await expect.element(save).toHaveAttribute("aria-pressed", "true");
+  await expect.element(status).toHaveTextContent("Saved on this device");
+  expect(await app.stored()).toEqual(["how-much"]);
+  expect(boxOf(status.element()).right).toBeLessThanOrEqual(boxOf(save.element()).left);
+  release();
+  await expect.element(status).toHaveTextContent("");
+
+  app.clock.hold();
+  await app.router.navigate({ to: "/phrases/$id", params: { id: "pay-cash" } });
+  await expect.element(heading("I'll pay in cash")).toBeVisible();
+  await save.click();
+  await expect.element(save).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(app.stored).toEqual(["pay-cash", "how-much"]);
+  await expect.element(status).toHaveTextContent("");
+  expect(local.size).toBe(1);
+});
+
+test("a second tap takes the message and the phrase away at once", async () => {
+  const app = await mountApp("/phrases/how-much");
+  app.clock.hold();
+  await save.click();
+  await expect.element(status).toHaveTextContent("Saved on this device");
+  await save.click();
+  await expect.element(status).toHaveTextContent("");
+  await expect.element(save).toHaveAttribute("aria-pressed", "false");
+  await expect.poll(app.stored).toEqual([]);
+});
+
+test("another phrase takes the message away", async () => {
+  const app = await mountApp("/phrases/how-much");
+  app.clock.hold();
+  await save.click();
+  await expect.element(status).toHaveTextContent("Saved on this device");
+  await app.router.navigate({ to: "/phrases/$id", params: { id: "pay-cash" } });
+  await expect.element(heading("I'll pay in cash")).toBeVisible();
+  await expect.element(status).toHaveTextContent("");
+});
+
+test("Save never stops a phrase that plays", async () => {
+  const app = await mountApp("/phrases/how-much");
+  await page.getByRole("button", { name: "Play your line" }).click();
+  await expect.poll(() => app.audio.started).toHaveLength(1);
+  await save.click();
+  await expect.element(save).toHaveAttribute("aria-pressed", "true");
+  await expect
+    .element(page.getByRole("button", { name: "Play your line" }))
+    .toHaveAttribute("aria-pressed", "true");
+});
+
+test("a device that refuses empties the bookmark and says so, and the same tap works later", async () => {
+  const disk = { isFull: true };
+  const app = await mountApp("/phrases/how-much", { device: (own) => refusing(own, disk) });
+  const release = app.clock.hold();
+  await save.click();
+  await expect.element(status).toHaveTextContent("Couldn't save. Try again.");
+  await expect.element(save).toHaveAttribute("aria-pressed", "false");
+  expect(boxOf(status.element()).left).toBeGreaterThanOrEqual(
+    boxOf(page.getByRole("link", { name: "Back to Phrases" }).element()).right,
+  );
+  release();
+  await expect.element(status).toHaveTextContent("");
+
+  disk.isFull = false;
+  await save.click();
+  await expect.element(save).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(app.stored).toEqual(["how-much"]);
+
+  disk.isFull = true;
+  app.clock.hold();
+  await save.click();
+  await expect.element(status).toHaveTextContent("Couldn't remove. Try again.");
+  await expect.element(save).toHaveAttribute("aria-pressed", "true");
+});
+
+test("Phrases has a Saved row from the first save on, and it leads to the last saved one first", async () => {
+  const app = await mountApp("/phrases", { saved: ["how-much", "less-spicy"] });
+  await savedRow("Saved, 2 phrases").click();
+  await expect.element(heading("Saved")).toBeVisible();
+  expect(app.address()).toBe("/saved");
+  await expect
+    .poll(() => rows().map((row) => row.textContent))
+    .toEqual([
+      expect.stringContaining("A bit less spicy, please"),
+      expect.stringContaining("How much is this?"),
+    ]);
+  await expect.element(page.getByText(notice)).toBeVisible();
+  expect(document.querySelector("nav a")).not.toBeVisible();
+});
+
+test("Phrases has no Saved row before the first save", async () => {
+  await mountApp("/phrases");
+  await expect.element(heading("Phrases")).toBeVisible();
+  await expect.element(page.getByRole("link", { name: "Open: How much is this?" })).toBeVisible();
+  expect(page.getByRole("link", { name: /^Saved/ }).query()).toBeNull();
+});
+
+test("the arrow after the first save shows Phrases from the top, and later at its old place", async () => {
+  const app = await mountApp("/phrases");
+  const openCard = async (name: string) => {
+    await page.getByRole("button", { name: `Play: ${name}` }).click();
+    await page.getByRole("link", { name: `Open: ${name}` }).click();
+    await expect.element(save).toBeVisible();
+  };
+  await expect.element(page.getByRole("link", { name: "Open: How much is this?" })).toBeVisible();
+  await openCard("I'm learning Thai.");
+  await save.click();
+  await expect.poll(app.stored).toHaveLength(1);
+  await page.getByRole("link", { name: "Back to Phrases" }).click();
+  await expect.element(savedRow("Saved, 1 phrase")).toBeVisible();
+  expect(window.scrollY).toBe(0);
+
+  await openCard("No chili, please.");
+  await save.click();
+  await expect.poll(app.stored).toHaveLength(2);
+  await page.getByRole("link", { name: "Back to Phrases" }).click();
+  await expect.element(savedRow("Saved, 2 phrases")).toBeInTheDocument();
+  await expect
+    .element(page.getByRole("button", { name: "Play: No chili, please." }))
+    .toBeInViewport();
+  expect(window.scrollY).toBeGreaterThan(300);
+});
+
+test("nothing saved shows the mark and how to save, without the line about browser data", async () => {
+  await mountApp("/saved");
+  await expect.element(page.getByText("Nothing saved yet.")).toBeVisible();
+  await expect
+    .element(page.getByText("Tap the bookmark on a phrase to keep it here."))
+    .toBeVisible();
+  expect(page.getByText(notice).query()).toBeNull();
+  expect(page.getByText("Preview Audio").query()).toBeNull();
+});
+
+test("Saved says nothing about being empty until the saves are read", async () => {
+  const opening = Promise.withResolvers<void>();
+  await mountApp("/saved", {
+    saved: ["how-much"],
+    device: (own) => ({
+      ...own,
+      current: () => undefined,
+      open: () => opening.promise.then(own.open),
+    }),
+  }).catch(() => undefined);
+  expect(page.getByText("Nothing saved yet.").query()).toBeNull();
+  opening.resolve();
+  await expect.element(page.getByRole("button", { name: "Play: How much is this?" })).toBeVisible();
+});
+
+test("a phrase opened from Saved goes back to Saved, also after its replies and a reload", async () => {
+  const app = await mountApp("/phrases/how-much/replies?list=saved", { saved: ["how-much"] });
+  await page.getByRole("link", { name: "Back to the phrase" }).click();
+  await expect.element(save).toHaveAttribute("aria-pressed", "true");
+  expect(app.address()).toBe("/phrases/how-much?list=saved");
+  await page.getByRole("link", { name: /^They may say/ }).click();
+  await expect.element(page.getByRole("link", { name: "Back to the phrase" })).toBeVisible();
+  expect(app.address()).toBe("/phrases/how-much/replies?list=saved");
+  await page.getByRole("link", { name: "Back to the phrase" }).click();
+  await page.getByRole("link", { name: "Back to Saved" }).click();
+  await expect.element(heading("Saved")).toBeVisible();
+});
+
+test("in Saved the neighbours pass over a locked phrase, and a removed one keeps its place", async () => {
+  const app = await mountApp("/phrases/pay-cash?list=saved", {
+    saved: ["how-much", "less-spicy", "pay-cash", "delicious"],
+  });
+  await expect.element(neighbour("Previous phrase: It was really delicious")).toBeInTheDocument();
+  await expect.element(neighbour("Next phrase: How much is this?")).toBeInTheDocument();
+  await save.click();
+  await expect.element(save).toHaveAttribute("aria-pressed", "false");
+  await expect.poll(app.stored).toEqual(["delicious", "less-spicy", "how-much"]);
+  await expect.element(neighbour("Previous phrase: It was really delicious")).toBeInTheDocument();
+  await expect.element(neighbour("Next phrase: How much is this?")).toBeInTheDocument();
+  await save.click();
+  await expect.poll(app.stored).toEqual(["delicious", "pay-cash", "less-spicy", "how-much"]);
+});
+
+test("a phrase that was removed and saved again later goes first", async () => {
+  const app = await mountApp("/phrases/how-much?list=saved", { saved: ["how-much", "pay-cash"] });
+  await expect.element(save).toHaveAttribute("aria-pressed", "true");
+  await save.click();
+  await expect.poll(app.stored).toEqual(["pay-cash"]);
+  await app.router.navigate({ to: "/phrases/$id", params: { id: "pay-cash" } });
+  await expect.element(heading("I'll pay in cash")).toBeVisible();
+  await app.router.navigate({ to: "/phrases/$id", params: { id: "how-much" } });
+  await expect.element(heading("How much is this?")).toBeVisible();
+  await save.click();
+  await expect.poll(app.stored).toEqual(["how-much", "pay-cash"]);
+});
+
+test("a locked row opens the Pass page with the bookmark, which removes and undoes, and Close goes back", async () => {
+  const app = await mountApp("/saved", { saved: ["how-much", "less-spicy"] });
+  const locked = page.getByRole("link", {
+    name: "A bit less spicy, please. Locked. Opens the Thailand Pass.",
+  });
+  await expect.element(locked).toHaveTextContent("A bit less spicy, pleaseWith the Thailand Pass");
+  await locked.click();
+  await expect.element(save).toHaveAttribute("aria-pressed", "true");
+  await save.click();
+  await expect.poll(app.stored).toEqual(["how-much"]);
+  await expect.element(save).toHaveAttribute("aria-pressed", "false");
+  await save.click();
+  await expect.poll(app.stored).toEqual(["less-spicy", "how-much"]);
+  await page.getByRole("button", { name: "Close" }).click();
+  await expect.element(heading("Saved")).toBeVisible();
+  await expect.element(locked).toHaveFocus();
+});
+
+test("a locked phrase opened from Phrases has no bookmark, and Close of a fresh page follows the list", async () => {
+  const app = await mountApp("/plans?phrase=less-spicy", { saved: ["less-spicy"] });
+  await expect.element(page.getByRole("button", { name: "Close" })).toBeVisible();
+  expect(save.query()).toBeNull();
+  await app.router.navigate({ href: "/plans?phrase=less-spicy&list=saved", replace: true });
+  await expect.element(save).toBeVisible();
+  await page.getByRole("button", { name: "Close" }).click();
+  await expect.poll(app.address).toBe("/saved");
+});
+
+test("the bookmark rests while a payment runs", async () => {
+  const app = await mountApp("/plans?phrase=less-spicy&list=saved", {
+    saved: ["less-spicy"],
+    signedInAs: learner,
+  });
+  await expect.element(save).toHaveAttribute("aria-disabled", "false");
+  await page.getByRole("checkbox").click();
+  await page.getByRole("button", { name: /^Get the Pass/ }).click();
+  await expect.poll(() => app.paddle.opened).toHaveLength(1);
+  await expect.element(save).toHaveAttribute("aria-disabled", "true");
+  save.element().dispatchEvent(new MouseEvent("click", { bubbles: true }));
+  await expect.element(save).toHaveAttribute("aria-pressed", "true");
+  expect(await app.stored()).toEqual(["less-spicy"]);
+});
+
+test("while the access is unknown a saved Pass phrase shows its meaning only", async () => {
+  await mountApp("/saved", {
+    saved: ["how-much", "less-spicy"],
+    signedInAs: learner,
+    neverAnswers: true,
+  });
+  await expect.element(page.getByRole("button", { name: "Play: How much is this?" })).toBeVisible();
+  const row = document.querySelector('[data-slot="unknown-row"]');
+  expect(row?.textContent).toBe("A bit less spicy, please");
+  expect(row?.querySelector("a, svg")).toBeNull();
+});
+
+test("with a Pass every saved phrase plays in place", async () => {
+  const { audio } = await mountApp("/saved", {
+    saved: ["how-much", "less-spicy"],
+    signedInAs: learner,
+    serve: (server) => server.passUntil(daysAfter(30)),
+  });
+  await page.getByRole("button", { name: "Play: A bit less spicy, please." }).click();
+  await expect.poll(() => audio.started).toHaveLength(1);
+  await expect.element(page.getByText("Preview Audio")).toBeVisible();
+});
+
+test("Preview Audio is hidden when every saved phrase is locked", async () => {
+  await mountApp("/saved", { saved: ["less-spicy"] });
+  await expect.element(page.getByText("With the Thailand Pass")).toBeVisible();
+  expect(page.getByText("Preview Audio").query()).toBeNull();
+});
+
+test("the long meanings of a full Saved fit a 360 px phone, readable and large enough to tap, in both themes", async () => {
+  await mountApp("/saved", { saved: ["order-holy-basil", "aircon-technician", "pay-by-scan"] });
+  await expect.element(page.getByText(notice)).toBeVisible();
+  const main = page.getByRole("main").element();
+  await settle(main);
+  expectNoHorizontalOverflow(main);
+  expectTargets(main);
+  expectReadable(main);
+  document.documentElement.classList.add("dark");
+  await settle(main);
+  expectReadable(main);
+  expect(getComputedStyle(main).backgroundColor).toBe(rgb(designTokens.dark.color.background));
+});
+
+test("Save is 44 px, beside More, and the keyboard turns it on and off", async () => {
+  await mountApp("/phrases/how-much");
+  await expect.element(save).toBeVisible();
+  const { width, height, right } = boxOf(save.element());
+  expect([width, height]).toEqual([44, 44]);
+  expect(boxOf(page.getByRole("button", { name: "More" }).element()).left).toBe(right);
+  save.element().focus();
+  await userEvent.keyboard("{Enter}");
+  await expect.element(save).toHaveAttribute("aria-pressed", "true");
+  await userEvent.keyboard(" ");
+  await expect.element(save).toHaveAttribute("aria-pressed", "false");
+});
+
+test("with reduced motion the ink fades at once, without a ball, and a saved phrase opens without motion", async () => {
+  await mountApp("/phrases/how-much", { saved: ["how-much"] });
+  await expect.element(save).toHaveAttribute("aria-pressed", "true");
+  expect(document.querySelector('[data-slot="bookmark"]')).toHaveAttribute("data-moves", "false");
+  const ink = document.querySelector('[data-slot="bookmark-ink"]');
+  if (ink === null) throw new Error("the bookmark has no ink");
+  await save.click();
+  await save.click();
+  const { transitionProperty, transitionDuration, transitionDelay } = getComputedStyle(ink);
+  expect([transitionProperty, transitionDuration, transitionDelay]).toEqual([
+    "opacity",
+    "0.12s",
+    "0s",
+  ]);
+  const ball = document.querySelector('[data-slot="bookmark-ball"]');
+  expect(ball && getComputedStyle(ball).opacity).toBe("0");
+  expect(ball?.getAnimations()).toEqual([]);
+});
+
+const save = page.getByRole("button", { name: "Save phrase", exact: true });
+const status = page.getByRole("status");
+const notice = "Saved on this device only. Clearing your browser data removes them.";
+
+function heading(name: string) {
+  return page.getByRole("heading", { name, exact: true });
+}
+
+function savedRow(name: string) {
+  return page.getByRole("link", { name, exact: true });
+}
+
+function neighbour(name: string) {
+  return page.getByRole("link", { name, exact: true });
+}
+
+function rows(): readonly Element[] {
+  return [...document.querySelectorAll("main li")];
+}
+
+interface FullDisk {
+  isFull: boolean;
+}
+
+/** The same device, whose Memory Bank refuses every write while the disk is full. */
+function refusing(own: DbConnection, disk: FullDisk): DbConnection {
+  const open = async () => {
+    const { db, politeParticles } = await own.open();
+    const { memoryBank } = db;
+    return {
+      politeParticles,
+      db: {
+        ...db,
+        memoryBank: {
+          ...memoryBank,
+          save: (id: string) => unlessFull(disk, () => memoryBank.save(id, day0)),
+          remove: (ids: readonly string[]) => unlessFull(disk, () => memoryBank.remove(ids)),
+        },
+      },
+    };
+  };
+  return { open, current: () => own.current() };
+}
+
+function unlessFull<Result>(disk: FullDisk, write: () => Promise<Result>): Promise<Result> {
+  return disk.isFull ? Promise.reject(new Error("the disk is full")) : write();
+}

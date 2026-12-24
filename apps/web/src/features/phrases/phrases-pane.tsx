@@ -1,11 +1,17 @@
 import { phraseGate } from "@streetthai/content";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { formatCalendarDate } from "../../billing/use-entitlement.ts";
+import { Chevron } from "../../components/chevron.tsx";
 import { asTitle } from "../../lib/as-title.ts";
-import { ListPane, ListRow, useRowSteps } from "../../stage/list-stage.tsx";
+import { cn } from "../../lib/utils.ts";
+import { ListPane, ListRow, listStageRowClassName, useRowSteps } from "../../stage/list-stage.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
+import { Bookmark } from "../saved/bookmark.tsx";
+import { listSearch, type PhraseListName } from "../saved/list-search.ts";
+import { savedLabel } from "../saved/saved-link.tsx";
+import { savedTitle } from "../saved/saved-words.ts";
 import type { ListAccess } from "./phrase-list.tsx";
 import type { PhraseListItem } from "./phrase-rows.ts";
 
@@ -24,11 +30,14 @@ export interface PhrasesPaneProps {
   onReplay?: (() => void) | undefined;
   /** Keeps every row still, as while a payment runs. */
   waiting?: boolean;
+  /** How many phrases are saved. The row that opens Saved shows from the first one on. */
+  savedCount?: number | undefined;
 }
 
 /**
  * The phrases left of the stage. A click opens a phrase and plays it, and adds a step to Back. Up and
- * Down open the next one silently and replace the address. A locked phrase opens the Paywall.
+ * Down open the next one silently and replace the address. A locked phrase opens the Paywall. The row
+ * that opens Saved stands first, and the arrow keys pass it by.
  */
 export function PhrasesPane({
   items,
@@ -38,6 +47,7 @@ export function PhrasesPane({
   playing = false,
   onReplay,
   waiting = false,
+  savedCount = 0,
 }: PhrasesPaneProps) {
   const navigate = useNavigate();
   const scroller = useRef<HTMLDivElement>(null);
@@ -47,12 +57,14 @@ export function PhrasesPane({
   const place = usePlaceInList(heading, scroller);
   const isShut = access?.hasPaidAccess !== true && others.length > 0 && place !== "inside";
   const endedAt = access?.passEndedAt ?? null;
+  const savedRow = useSavedRowPlace(scroller, savedCount > 0, memory);
+  const opened = items.find(({ id }) => id === openId);
   const isLocked = (item: PhraseListItem) => phraseGate(item, access) === "locked";
 
   const step = useRowSteps(
     items,
     items.findIndex(({ id }) => id === openId),
-    (item) => void navigate({ ...linkTo(item, isLocked(item)), replace: true }),
+    (item) => void navigate({ ...phraseLink(item.id, isLocked(item)), replace: true }),
   );
   useStageKeys(waiting ? {} : { ArrowDown: () => step(1), ArrowUp: () => step(-1) });
 
@@ -62,7 +74,7 @@ export function PhrasesPane({
     return (
       <ListRow
         key={item.id}
-        link={linkTo(item, locked)}
+        link={phraseLink(item.id, locked)}
         title={asTitle(item.meaning)}
         open={open}
         locked={locked}
@@ -130,6 +142,28 @@ export function PhrasesPane({
         ) : undefined
       }
     >
+      {savedCount > 0 && opened !== undefined && (
+        <div ref={savedRow} className="shrink-0 pb-2">
+          <Link
+            {...phraseLink(opened.id, isLocked(opened), "saved")}
+            activeProps={{}}
+            aria-label={savedLabel(savedCount)}
+            aria-disabled={waiting}
+            data-stage-keys=""
+            onClick={(event) => {
+              if (waiting) event.preventDefault();
+            }}
+            className={cn(listStageRowClassName, "pr-3.75")}
+          >
+            <Bookmark saved className="mr-1.5 -ml-0.75 size-4.5" />
+            <span className="min-w-0 flex-1 font-medium">{savedTitle}</span>
+            <span className="text-ui-sm text-muted-foreground tabular-nums grand:text-ui-md">
+              {savedCount}
+            </span>
+            <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
+          </Link>
+        </div>
+      )}
       {free.map(row)}
       {others.length > 0 && (
         <h2
@@ -144,10 +178,40 @@ export function PhrasesPane({
   );
 }
 
-function linkTo({ id }: PhraseListItem, locked: boolean) {
+/** Where a row leads: to the phrase, or to the Paywall when it is locked. `list` keeps the list beside it. */
+export function phraseLink(id: string, locked: boolean, list?: PhraseListName) {
   return locked
-    ? ({ to: "/plans", search: { phrase: id } } as const)
-    : ({ to: "/phrases/$id", params: { id } } as const);
+    ? ({ to: "/plans", search: { phrase: id, ...listSearch(list) } } as const)
+    : ({ to: "/phrases/$id", params: { id }, search: listSearch(list) } as const);
+}
+
+/**
+ * Keeps the list in its place when the row above it comes or goes, and gives that row the focus when
+ * the Learner comes back from Saved.
+ */
+function useSavedRowPlace(
+  scroller: RefObject<HTMLElement | null>,
+  isThere: boolean,
+  memory: StageMemory,
+): RefObject<HTMLDivElement | null> {
+  const row = useRef<HTMLDivElement>(null);
+  const height = useRef<number | undefined>(undefined);
+
+  useLayoutEffect(() => {
+    const { current: list } = scroller;
+    const before = height.current;
+    height.current = row.current?.offsetHeight ?? 0;
+    if (list === null || before === undefined || list.scrollTop === 0) return;
+    list.scrollTop += height.current - before;
+  }, [isThere, scroller]);
+
+  useLayoutEffect(() => {
+    if (!memory.leftSaved) return;
+    memory.leftSaved = false;
+    row.current?.querySelector("a")?.focus({ preventScroll: true });
+  }, [memory]);
+
+  return row;
 }
 
 type PlaceInList = "inside" | "edge" | "below";

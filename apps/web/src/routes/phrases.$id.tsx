@@ -6,9 +6,13 @@ import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts"
 import { phraseListItems } from "../features/phrases/phrase-rows.ts";
 import { PhraseVoicesProvider, usePhraseVoices } from "../features/phrases/phrase-voices.tsx";
 import { PhrasesDesktop } from "../features/phrases/phrases-desktop.tsx";
+import { listSearch, readListSearch } from "../features/saved/list-search.ts";
+import { useListName } from "../features/saved/use-list-name.ts";
+import { SavedProvider, useSavedHere } from "../features/saved/use-saved.tsx";
 import { ByWidth } from "../stage/by-width.tsx";
 
 export const Route = createFileRoute("/phrases/$id")({
+  validateSearch: readListSearch,
   loader: async ({ params, context }) => {
     const card = await context.content.getPhrase(params.id);
     if (card === undefined) throw notFound();
@@ -18,10 +22,21 @@ export const Route = createFileRoute("/phrases/$id")({
 });
 
 function PhrasePages() {
-  const { db, stage } = Route.useRouteContext();
+  const { card, items } = Route.useLoaderData();
+  const { db, stage, saved, firstSave, clock, listScroll } = Route.useRouteContext();
   return (
     <PhraseVoicesProvider learner={useLearnerVoiceChoice(db)} memory={stage}>
-      <ByWidth phone={<PhraseOnPhone />} desktop={<PhraseOnDesktop />} />
+      <SavedProvider
+        store={saved}
+        firstSave={firstSave}
+        clock={clock}
+        items={items}
+        list={useListName()}
+        phraseId={card.id}
+        onFirstSave={() => listScroll.forget("phrases")}
+      >
+        <ByWidth phone={<PhraseOnPhone />} desktop={<PhraseOnDesktop />} />
+      </SavedProvider>
     </PhraseVoicesProvider>
   );
 }
@@ -29,9 +44,12 @@ function PhrasePages() {
 function PhraseOnPhone() {
   const { card } = Route.useLoaderData();
   const { access } = Route.useRouteContext();
+  const { list } = useSavedHere();
   const gate = phraseGate(card, useAccess(access));
   if (gate === "unknown") return <ScreenFrame slot="phrase-unknown">{null}</ScreenFrame>;
-  if (gate === "locked") return <Navigate to="/plans" search={{ phrase: card.id }} replace />;
+  if (gate === "locked") {
+    return <Navigate to="/plans" search={{ phrase: card.id, ...listSearch(list) }} replace />;
+  }
   return <Outlet />;
 }
 
@@ -40,9 +58,10 @@ function PhraseOnDesktop() {
   const { access: store, audio, slower, stage } = Route.useRouteContext();
   const access = useAccess(store);
   const voices = usePhraseVoices();
+  const saved = useSavedHere();
   const opensReplies = useLocation({ select: ({ pathname }) => pathname.endsWith("/replies") });
   if (phraseGate(card, access) === "locked") {
-    return <Navigate to="/plans" search={{ phrase: card.id }} replace />;
+    return <Navigate to="/plans" search={{ phrase: card.id, ...listSearch(saved.list) }} replace />;
   }
   return (
     <PhrasesDesktop
@@ -54,6 +73,7 @@ function PhraseOnDesktop() {
       voices={voices}
       memory={stage}
       startWithReply={opensReplies ? 0 : undefined}
+      saved={saved}
     />
   );
 }

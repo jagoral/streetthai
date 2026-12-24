@@ -107,7 +107,7 @@ A free-forever, offline-ready Thai safety card assembled strictly from audited a
 _Avoid_: food card, translation card
 
 **Memory Bank**:
-A **Learner**'s personal saved collection of **Phrase Cards** and captured expressions synced offline-first.
+A **Learner**'s personal saved collection of **Phrase Cards** and captured expressions, kept on the device and later synced offline-first. On screen it is called "Saved".
 _Avoid_: favorites, bookmarks, saved list
 
 ## Phonetics, Decoding & Script

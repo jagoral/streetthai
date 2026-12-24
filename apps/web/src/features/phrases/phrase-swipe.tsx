@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { useRef, type PointerEvent, type ReactNode } from "react";
 import { asTitle } from "../../lib/as-title.ts";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
+import { listSearch, type PhraseListName } from "../saved/list-search.ts";
 
 /** The phrases beside the open one in the list. `undefined` at an end, and before a locked phrase. */
 export interface PhraseNeighbours {
@@ -12,6 +13,8 @@ export interface PhraseNeighbours {
 
 export interface PhraseSwipeProps {
   neighbours: PhraseNeighbours;
+  /** The list that the neighbours stand in, unless it is Phrases. */
+  list?: PhraseListName | undefined;
   onOpen: (card: PhraseCard) => void;
   /** Draws a neighbour while it slides in. */
   drawn: (card: PhraseCard) => ReactNode;
@@ -23,7 +26,7 @@ export interface PhraseSwipeProps {
  * far drag or a quick flick opens the neighbour, anything less springs back, and at an end the phrase
  * gives way only a little. The ball keeps its own drag. A keyboard and a screen reader have two links.
  */
-export function PhraseSwipe({ neighbours, onOpen, drawn, children }: PhraseSwipeProps) {
+export function PhraseSwipe({ neighbours, list, onOpen, drawn, children }: PhraseSwipeProps) {
   const { previous, next } = neighbours;
   const track = useRef<HTMLDivElement>(null);
   const swipe = useRef<Swipe | undefined>(undefined);
@@ -108,8 +111,8 @@ export function PhraseSwipe({ neighbours, onOpen, drawn, children }: PhraseSwipe
           </div>
         )}
       </div>
-      <NeighbourLink label="Previous phrase" card={previous} />
-      <NeighbourLink label="Next phrase" card={next} />
+      <NeighbourLink label="Previous phrase" card={previous} list={list} />
+      <NeighbourLink label="Next phrase" card={next} list={list} />
     </div>
   );
 }
@@ -117,15 +120,17 @@ export function PhraseSwipe({ neighbours, onOpen, drawn, children }: PhraseSwipe
 interface NeighbourLinkProps {
   label: string;
   card: PhraseCard | undefined;
+  list: PhraseListName | undefined;
 }
 
 /** Out of sight until it has the focus. */
-function NeighbourLink({ label, card }: NeighbourLinkProps) {
+function NeighbourLink({ label, card, list }: NeighbourLinkProps) {
   if (card === undefined) return null;
   return (
     <Link
       to="/phrases/$id"
       params={{ id: card.id }}
+      search={listSearch(list)}
       replace
       className="sr-only rounded-full bg-card text-ui-sm focus:not-sr-only focus:mx-6 focus:flex focus:min-h-11 focus:items-center focus:px-4"
     >

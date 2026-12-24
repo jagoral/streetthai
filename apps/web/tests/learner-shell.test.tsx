@@ -302,6 +302,7 @@ test("the rail stays on pushed screens and marks the tab that owns them", async 
   await expect.element(nav).toBeVisible();
   for (const [path, owner] of [
     ["/prices", "Home"],
+    ["/saved", "Phrases"],
     ["/phrases/how-much", "Phrases"],
     ["/plans?phrase=how-much", "Phrases"],
     ["/plans", "Settings"],
@@ -349,7 +350,7 @@ function mountShell(initialPath: string): MountedRoutes {
     ),
     routes: [
       ...tabs.map(({ name, path }) => ({ path, component: () => <AppShell title={name} /> })),
-      ...["/prices", "/phrases/$id", "/plans", "/terms"].map((path) => ({
+      ...["/prices", "/saved", "/phrases/$id", "/plans", "/terms"].map((path) => ({
         path,
         component: () => <AppShell title={path} />,
       })),

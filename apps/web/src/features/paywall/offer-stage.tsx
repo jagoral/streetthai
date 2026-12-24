@@ -6,6 +6,8 @@ import { cn } from "../../lib/utils.ts";
 import { StageFrame, headingTop, largestWords, stageWidth } from "../../stage/stage-frame.tsx";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { passHeading } from "../phrases/phrases-pane.tsx";
+import { SaveMessage, StageSave } from "../saved/save-button.tsx";
+import type { PhraseSave } from "../saved/use-saved.tsx";
 import { DayLine } from "./day-line.tsx";
 import { LargeLockedTune } from "./large-locked-tune.tsx";
 import type { OfferCounts } from "./offer.ts";
@@ -28,13 +30,15 @@ export interface OfferStageProps {
   counts: OfferCounts;
   phrase: PhraseCard | undefined;
   syllables: readonly Syllable[];
+  /** Removes a locked phrase from Saved. It rests while a payment runs. */
+  save: PhraseSave | undefined;
 }
 
 /**
  * The offer of a Pass on a desktop stage. On top stands what led here: a locked phrase, or the 90 days
  * as outlines. Under it stands what the Learner gets, beside the act of paying.
  */
-export function OfferStage({ paywall, counts, phrase, syllables }: OfferStageProps) {
+export function OfferStage({ paywall, counts, phrase, syllables, save }: OfferStageProps) {
   const window = useStageWindow();
   const { session, message, phase, endedAt, now } = paywall;
   const compact = isCompact(window);
@@ -77,15 +81,23 @@ export function OfferStage({ paywall, counts, phrase, syllables }: OfferStagePro
     <StageFrame
       className="pb-3"
       controls={
-        session === null && (
-          <button
-            type="button"
-            onClick={paywall.restore}
-            className="mr-3.5 h-11 shrink-0 rounded-full bg-card px-4.5 text-ui-md font-medium text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 motion-reduce:active:scale-100"
-          >
-            Already have a pass?
-          </button>
-        )
+        <div className="mr-3.5 flex items-center gap-3">
+          {save !== undefined && (
+            <>
+              <SaveMessage save={save} className="text-ui-sm grand:text-ui-md" />
+              <StageSave save={save} waiting={paywall.isBusy} />
+            </>
+          )}
+          {session === null && (
+            <button
+              type="button"
+              onClick={paywall.restore}
+              className="h-11 shrink-0 rounded-full bg-card px-4.5 text-ui-md font-medium text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 motion-reduce:active:scale-100"
+            >
+              Already have a pass?
+            </button>
+          )}
+        </div>
       }
     >
       <StageGap size={headingTop(window)} />

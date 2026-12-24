@@ -98,7 +98,7 @@ export function ListPane({
       {notice !== undefined && <div className="shrink-0 px-3.5 pb-3.5">{notice}</div>}
       <div
         ref={list}
-        className="-mx-1 -mt-1 flex min-h-0 flex-1 scroll-pt-1 scroll-pb-16 flex-col overflow-y-auto overscroll-contain px-1 pt-1 pb-9"
+        className="-mx-1 -mt-1 flex min-h-0 flex-1 scroll-pt-1 scroll-pb-16 flex-col overflow-y-auto overscroll-contain [overflow-anchor:none] px-1 pt-1 pb-9"
       >
         {children}
       </div>
@@ -130,6 +130,8 @@ export interface ListRowProps {
   /** A quiet second line. */
   detail?: string | undefined;
   open: boolean;
+  /** Whether Tab stops at the row, which is the open one unless said otherwise. */
+  tabStop?: boolean;
   /** Ends a title that does not fit in an ellipsis, as for an email address. */
   oneLine?: boolean;
   locked?: boolean;
@@ -151,6 +153,7 @@ export function ListRow({
   title,
   detail,
   open,
+  tabStop = open,
   oneLine = false,
   locked = false,
   playing = false,
@@ -165,7 +168,7 @@ export function ListRow({
       aria-label={[title, detail, ...state].filter((part) => part !== undefined).join(", ")}
       aria-current={open ? "true" : undefined}
       aria-keyshortcuts="ArrowUp ArrowDown"
-      tabIndex={open ? 0 : -1}
+      tabIndex={tabStop ? 0 : -1}
       data-stage-keys=""
       data-open={open ? "" : undefined}
       data-practice={playsThai ? "" : undefined}
@@ -226,8 +229,11 @@ export function useRowSteps<Row>(
   );
 }
 
-/** A page that has just loaded keeps its focus where it is, so no focus ring shows on arrival. */
-function takesFocus(active: Element | null, list: HTMLElement | null): boolean {
+/**
+ * Whether a list may take the focus from `active`. A page that has just loaded keeps its focus where it
+ * is, so no focus ring shows on arrival.
+ */
+export function takesFocus(active: Element | null, list: HTMLElement | null): boolean {
   if (active === null || active === document.body) return navigator.userActivation.hasBeenActive;
   return list?.contains(active) === true || active.closest("nav") !== null;
 }

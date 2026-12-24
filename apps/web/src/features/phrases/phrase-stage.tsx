@@ -40,6 +40,8 @@ import { keepFocus, useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow, type StageWindow } from "../../stage/stage-window.ts";
 import { StageWords, WordRow } from "../../stage/stage-words.tsx";
 import { ThaiWindow } from "../../stage/thai-window.tsx";
+import { SaveMessage, StageSave } from "../saved/save-button.tsx";
+import type { PhraseSave } from "../saved/use-saved.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
 
 export interface PhraseStageProps {
@@ -54,6 +56,8 @@ export interface PhraseStageProps {
   /** Hears whether a clip plays, and how to play or stop it. */
   onPlayback?: ((playback: StagePlayback) => void) | undefined;
   motion?: RideMotion | undefined;
+  /** Always about the phrase, also while a reply stands large. Without it there is no Save. */
+  save?: PhraseSave | undefined;
 }
 
 export interface StagePlayback {
@@ -75,6 +79,7 @@ export function PhraseStage({
   startWithReply,
   onPlayback,
   motion,
+  save,
 }: PhraseStageProps) {
   const window = useStageWindow();
   const isSlower = useSlower(slower);
@@ -127,6 +132,11 @@ export function PhraseStage({
     <StageFrame
       controls={
         <>
+          {save !== undefined && (
+            <div className="mr-2 flex">
+              <StageSave save={save} />
+            </div>
+          )}
           <ThaiWindow
             trigger={
               <button
@@ -203,7 +213,19 @@ export function PhraseStage({
       }
     >
       <div style={{ height: `${headingTop(window) / 16}rem` }} className="shrink-0" />
-      <StageHeading label={large.who} note={previewNote(large.line)} title={large.meaning} />
+      <StageHeading
+        label={large.who}
+        note={previewNote(large.line)}
+        title={large.meaning}
+        message={
+          save && (
+            <SaveMessage
+              save={save}
+              className="ml-auto w-103.75 min-w-max snug:w-118.25 grand:w-120.75"
+            />
+          )
+        }
+      />
       <div ref={stage} className="flex min-h-0 flex-1 shrink-0 flex-col gap-5.5">
         <div data-trade="large" className="flex flex-1 origin-top-left flex-col">
           <StageWords

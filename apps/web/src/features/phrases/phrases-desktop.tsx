@@ -11,7 +11,8 @@ import type { ListAccess } from "./phrase-list.tsx";
 import type { PhraseListItem } from "./phrase-rows.ts";
 import { PhraseStage, type StagePlayback } from "./phrase-stage.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
-import { PhrasesPane } from "./phrases-pane.tsx";
+import { PhraseListPane } from "../saved/saved-pane.tsx";
+import type { PhraseSave, SavedHere } from "../saved/use-saved.tsx";
 
 export interface PhrasesDesktopProps {
   items: readonly PhraseListItem[];
@@ -24,17 +25,27 @@ export interface PhrasesDesktopProps {
   memory: StageMemory;
   startWithReply?: number | undefined;
   motion?: RideMotion | undefined;
+  /** What Save shows and does, and the list beside the phrase. Without it there is no Save. */
+  saved?: SavedHere | undefined;
 }
 
 /** Phrases on a desktop: the list, and the open phrase on the stage. */
-export function PhrasesDesktop({ items, card, access, memory, ...stage }: PhrasesDesktopProps) {
+export function PhrasesDesktop({
+  items,
+  card,
+  access,
+  memory,
+  saved,
+  ...stage
+}: PhrasesDesktopProps) {
   const [playback, setPlayback] = useState<StagePlayback | undefined>(undefined);
   const isOpen = card !== undefined && phraseGate(card, access) === "open";
 
   return (
     <ListStage
       list={
-        <PhrasesPane
+        <PhraseListPane
+          saved={saved}
           items={items}
           openId={card?.id}
           access={access}
@@ -45,7 +56,14 @@ export function PhrasesDesktop({ items, card, access, memory, ...stage }: Phrase
       }
     >
       {isOpen ? (
-        <OpenPhrase key={card.id} card={card} memory={memory} onPlayback={setPlayback} {...stage} />
+        <OpenPhrase
+          key={card.id}
+          card={card}
+          memory={memory}
+          onPlayback={setPlayback}
+          save={saved?.save}
+          {...stage}
+        />
       ) : (
         <WaitingStage title={card?.meaning ?? "No phrases yet."} />
       )}
@@ -53,9 +71,10 @@ export function PhrasesDesktop({ items, card, access, memory, ...stage }: Phrase
   );
 }
 
-interface OpenPhraseProps extends Omit<PhrasesDesktopProps, "items" | "access" | "card"> {
+interface OpenPhraseProps extends Omit<PhrasesDesktopProps, "items" | "access" | "card" | "saved"> {
   card: PhraseCard;
   onPlayback: (playback: StagePlayback) => void;
+  save: PhraseSave | undefined;
 }
 
 function OpenPhrase({ memory, ...stage }: OpenPhraseProps) {

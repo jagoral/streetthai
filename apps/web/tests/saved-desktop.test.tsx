@@ -1,0 +1,208 @@
+import { beforeEach, expect, onTestFinished, test } from "vitest";
+import { page, userEvent } from "vitest/browser";
+import { watchPointerFocus } from "../src/lib/pointer-focus.ts";
+import { mountApp, useAppPage } from "./app-harness.tsx";
+import { learner } from "./billing-harness.ts";
+import { boxOf, expectNoOverlap, expectReadable, settle } from "./screen-checks.ts";
+
+useAppPage("saved-desktop-test");
+
+beforeEach(async () => {
+  await page.viewport(1280, 800);
+});
+
+test("Save is as wide on as off, left of Show to Local, and its message stands under it", async () => {
+  const app = await mountApp("/phrases/how-much");
+  app.clock.hold();
+  await expect.element(save).toHaveTextContent("Save");
+  const off = boxOf(save.element());
+  const local = boxOf(page.getByRole("button", { name: "Show to Local" }).element());
+  expect([off.width, off.height, local.left - off.right]).toEqual([102, 44, 12]);
+  const title = boxOf(heading("How much is this?").element());
+  await save.click();
+  await expect.element(save).toHaveTextContent("Saved");
+  await expect.element(status).toHaveTextContent("Saved on this device");
+  expect(boxOf(save.element())).toEqual(off);
+  expect(boxOf(heading("How much is this?").element())).toEqual(title);
+  const message = boxOf(status.element());
+  expect(Math.round(message.left - off.left)).toBe(18);
+  expect(message.top).toBeGreaterThan(off.bottom);
+});
+
+test.each([1024, 1280, 1440, 1920])(
+  "at %i px the message covers nothing and moves nothing, also beside a reply",
+  async (width) => {
+    await page.viewport(width, 800);
+    const app = await mountApp("/phrases/how-much/replies");
+    app.clock.hold();
+    await expect.element(heading("One hundred baht.")).toBeVisible();
+    const title = boxOf(heading("One hundred baht.").element());
+    await save.click();
+    await expect.element(status).toHaveTextContent("Saved on this device");
+    await expect.poll(app.stored).toEqual(["how-much"]);
+    expect(boxOf(heading("One hundred baht.").element())).toEqual(title);
+    const line = status.element().parentElement;
+    expectNoOverlap([...(line?.children ?? [])]);
+    expect(boxOf(status.element()).right).toBeLessThanOrEqual(width);
+    expect(boxOf(save.element()).width).toBe(width < 1200 ? 44 : 102);
+  },
+);
+
+test("a mouse click on Save leaves the focus on the row, so Space still plays", async () => {
+  const { audio } = await mountApp("/phrases/how-much");
+  await row("I'll pay in cash").click();
+  await expect.element(row("I'll pay in cash, open")).toHaveFocus();
+  await expect.poll(() => audio.started).toHaveLength(1);
+  await save.click();
+  await expect.element(save).toHaveAttribute("aria-pressed", "true");
+  await expect.element(row("I'll pay in cash, open")).toHaveFocus();
+  await userEvent.keyboard(" ");
+  await expect
+    .element(page.getByRole("button", { name: "Play: I'll pay in cash." }))
+    .toHaveAttribute("aria-pressed", "false");
+});
+
+test("a scrolled list keeps its place when the Saved row comes and goes", async () => {
+  await mountApp("/phrases/learning-thai");
+  const open = row("I'm learning Thai, open");
+  await expect.element(open).toBeVisible();
+  const list = open.element().parentElement;
+  if (list === null) throw new Error("the row has no list");
+  list.scrollTop = 200;
+  const { top } = boxOf(open.element());
+  await save.click();
+  await expect.element(row("Saved, 1 phrase")).toBeInTheDocument();
+  expect(boxOf(open.element()).top).toBe(top);
+  await save.click();
+  await expect.element(row("Saved, 1 phrase")).not.toBeInTheDocument();
+  expect(boxOf(open.element()).top).toBe(top);
+});
+
+test("the Saved row is a Tab stop of its own, before the list and outside Up and Down", async () => {
+  await mountApp("/phrases/pay-by-scan", { saved: ["how-much"] });
+  await expect.poll(stops).toEqual(["Saved, 1 phrase", "Can I pay by scanning a QR code?, open"]);
+  await userEvent.keyboard("{ArrowUp}");
+  await expect.element(heading("Can I pay by scanning a QR code?")).toBeVisible();
+});
+
+test("Saved opens beside the same phrase, goes through locked rows, and Escape returns to its row", async () => {
+  onTestFinished(watchPointerFocus(document));
+  const app = await mountApp("/phrases/how-much", {
+    saved: ["how-much", "less-spicy", "pay-cash"],
+  });
+  await row("Saved, 3 phrases").click();
+  await expect.element(heading("Saved")).toBeVisible();
+  expect(app.address()).toBe("/phrases/how-much?list=saved");
+  await expect.element(row("How much is this?, open")).toHaveFocus();
+  expect(labels()).toEqual([
+    "I'll pay in cash",
+    "A bit less spicy, please, With the Thailand Pass, locked",
+    "How much is this?, open",
+  ]);
+
+  await userEvent.keyboard("{ArrowUp}");
+  await expect.element(page.getByRole("heading", { name: "90-Day Thailand Pass" })).toBeVisible();
+  expect(app.address()).toBe("/plans?phrase=less-spicy&list=saved");
+  await expect.element(save).toHaveAttribute("aria-pressed", "true");
+  await userEvent.keyboard("{ArrowUp}");
+  await expect.element(heading("I'll pay in cash.")).toBeVisible();
+
+  await userEvent.keyboard("{Escape}");
+  await expect.element(heading("Phrases")).toBeVisible();
+  expect(app.address()).toBe("/phrases/pay-cash");
+  await expect.element(row("Saved, 3 phrases")).toHaveFocus();
+});
+
+test("an open phrase that is not saved marks no row: the first takes the focus, and Down opens it", async () => {
+  await mountApp("/phrases/takeaway", { saved: ["how-much", "pay-cash"] });
+  await row("Saved, 2 phrases").click();
+  await expect.element(row("I'll pay in cash")).toHaveFocus();
+  expect(document.querySelector("main [aria-current]")).toBeNull();
+  await userEvent.keyboard("{ArrowDown}");
+  await expect.element(row("I'll pay in cash, open")).toHaveFocus();
+});
+
+test("a removed phrase stays on the stage, and Up and Down stay those of its old place", async () => {
+  const app = await mountApp("/phrases/pay-cash?list=saved", {
+    saved: ["how-much", "pay-cash", "delicious"],
+  });
+  await expect.element(row("I'll pay in cash, open")).toBeVisible();
+  await save.click();
+  await expect.element(row("I'll pay in cash, open")).not.toBeInTheDocument();
+  await expect.element(heading("I'll pay in cash.")).toBeVisible();
+  await expect.poll(app.stored).toEqual(["delicious", "how-much"]);
+  await userEvent.keyboard("{ArrowDown}");
+  await expect.element(row("How much is this?, open")).toBeVisible();
+});
+
+test("removing the last one says so, takes the notice away, and the arrow leads back to the phrase", async () => {
+  await mountApp("/phrases/how-much?list=saved", { saved: ["how-much"] });
+  await expect.element(page.getByText(notice)).toBeVisible();
+  await save.click();
+  await expect
+    .element(page.getByText("Nothing saved yet. Tap the bookmark on a phrase to keep it here."))
+    .toBeVisible();
+  expect(page.getByText(notice).query()).toBeNull();
+  await page.getByRole("link", { name: "Back to Phrases" }).click();
+  await expect.element(row("How much is this?, open")).toHaveFocus();
+});
+
+test("the address of Saved opens the last saved phrase beside it", async () => {
+  const app = await mountApp("/saved", { saved: ["how-much", "pay-cash"] });
+  await expect.element(row("I'll pay in cash, open")).toBeVisible();
+  expect(app.address()).toBe("/phrases/pay-cash?list=saved");
+});
+
+test("Save and Escape rest while a payment runs", async () => {
+  const app = await mountApp("/plans?phrase=less-spicy&list=saved", {
+    saved: ["less-spicy"],
+    signedInAs: learner,
+  });
+  await expect.element(save).toHaveAttribute("aria-disabled", "false");
+  await page.getByRole("checkbox").click();
+  await page.getByRole("button", { name: /^Get the Pass/ }).click();
+  await expect.poll(() => app.paddle.opened).toHaveLength(1);
+  await expect.element(save).toHaveAttribute("aria-disabled", "true");
+  await userEvent.keyboard("{Escape}");
+  save.element().dispatchEvent(new MouseEvent("click", { bubbles: true }));
+  await expect.element(save).toHaveAttribute("aria-pressed", "true");
+  expect(app.address()).toBe("/plans?phrase=less-spicy&list=saved");
+  expect(await app.stored()).toEqual(["less-spicy"]);
+});
+
+test("Saved is readable in both themes", async () => {
+  await mountApp("/phrases/how-much?list=saved", { saved: ["less-spicy", "how-much"] });
+  await expect.element(page.getByText(notice)).toBeVisible();
+  const list = page.getByText(notice).element().parentElement?.parentElement;
+  if (!(list instanceof Element)) throw new Error("no list");
+  await settle(list);
+  expectReadable(list);
+  document.documentElement.classList.add("dark");
+  await settle(list);
+  expectReadable(list);
+});
+
+const save = page.getByRole("button", { name: "Save phrase", exact: true });
+const status = page.getByRole("main").getByRole("status");
+const notice = "Saved on this device only. Clearing your browser data removes them.";
+
+function heading(name: string) {
+  return page.getByRole("heading", { name, exact: true });
+}
+
+function row(name: string) {
+  return page.getByRole("link", { name, exact: true });
+}
+
+function labels(): readonly (string | null)[] {
+  return [...document.querySelectorAll("main a[data-stage-keys]")].map(
+    ({ ariaLabel }) => ariaLabel,
+  );
+}
+
+/** The names of the links in the list where Tab stops. */
+function stops(): readonly (string | null)[] {
+  return [...document.querySelectorAll<HTMLElement>("main a[data-stage-keys]")]
+    .filter(({ tabIndex }) => tabIndex === 0)
+    .map(({ ariaLabel }) => ariaLabel);
+}

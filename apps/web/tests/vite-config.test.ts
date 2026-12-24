@@ -47,6 +47,9 @@ test("the PWA plugin generates a claiming Workbox service worker without manifes
     includeManifestIcons: false,
     workbox: { clientsClaim: true, skipWaiting: true, navigateFallback: null },
   });
+  const ignored = pwaOptions.workbox.ignoreURLParametersMatching;
+  const isIgnored = (name: string) => ignored.some((pattern) => pattern.test(name));
+  expect(["list", "utm_source", "phrase"].map(isIgnored)).toEqual([true, true, false]);
 });
 
 test("the nested index.html workaround keys index.html by route (/ and a/b) under a PLATFORM comment", async () => {
@@ -91,6 +94,7 @@ test("the four root tabs, the Settings screens, every loaded Phrase Card, exchan
     "/phrases",
     ...phraseCards,
     ...exchanges,
+    "/saved",
     "/food",
     ...dishPages,
     "/settings",

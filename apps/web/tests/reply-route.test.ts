@@ -9,7 +9,10 @@ import { createSystemClock } from "../src/billing/clock.ts";
 import { createBrowserPaddleAdapter } from "../src/billing/paddle-adapter.ts";
 import { createSessionStore } from "../src/billing/session-store.ts";
 import { createDbConnection } from "../src/db/use-street-thai-db.ts";
+import { createFirstSave } from "../src/features/saved/first-save.ts";
+import { createSavedStore } from "../src/features/saved/saved-store.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
+import { createListScroll } from "../src/lib/list-scroll.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import { routeTree } from "../src/routeTree.gen.ts";
 import type { RouterContext } from "../src/routes/__root.tsx";
@@ -56,7 +59,10 @@ function contextWith(phrase: PhraseCard): RouterContext {
     billingApi,
     paddle: createBrowserPaddleAdapter(),
     access: createAccessStore({ connection: db, billingApi, clock }),
+    saved: createSavedStore({ connection: db, clock }),
+    firstSave: createFirstSave(() => window.localStorage),
     focusReturn: createFocusReturn(),
+    listScroll: createListScroll(),
     stage: createStageMemory(),
   };
 }

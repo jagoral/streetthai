@@ -1,0 +1,186 @@
+import { designTokensCss } from "@streetthai/ui";
+import {
+  RouterProvider,
+  createMemoryHistory,
+  createRouter,
+  type AnyRoute,
+  type AnyRouter,
+} from "@tanstack/react-router";
+import { createRoot } from "react-dom/client";
+import { afterEach, beforeAll, beforeEach, expect, onTestFinished } from "vitest";
+import { page } from "vitest/browser";
+import { createSlowerStore } from "../src/audio/slower-store.ts";
+import { createAccessStore } from "../src/billing/access-store.ts";
+import type { LearnerSession } from "../src/billing/session-store.ts";
+import type { DbConnection } from "../src/db/use-street-thai-db.ts";
+import { createFirstSave } from "../src/features/saved/first-save.ts";
+import { createSavedStore } from "../src/features/saved/saved-store.ts";
+import { createFocusReturn } from "../src/lib/focus-return.ts";
+import { createListScroll } from "../src/lib/list-scroll.ts";
+import { Route as rootRoute, type RouterContext } from "../src/routes/__root.tsx";
+import { Route as tabsRoute } from "../src/routes/_tabs.tsx";
+import { Route as phrasesRoute } from "../src/routes/_tabs/phrases.tsx";
+import { Route as cardRoute } from "../src/routes/phrases.$id.index.tsx";
+import { Route as repliesRoute } from "../src/routes/phrases.$id.replies.tsx";
+import { Route as phraseRoute } from "../src/routes/phrases.$id.tsx";
+import { Route as plansRoute } from "../src/routes/plans.tsx";
+import { Route as savedRoute } from "../src/routes/saved.tsx";
+import { createStageMemory } from "../src/stage/stage-memory.ts";
+import globalCss from "../src/styles.css?inline";
+import {
+  FakeBillingServer,
+  FakeClock,
+  FakePaddle,
+  clearTestDatabases,
+  day0,
+  openTestConnection,
+} from "./billing-harness.ts";
+import { FakeAudioPlayer } from "./fake-audio-player.ts";
+import { FakeClickSounds, clickSoundsSetting } from "./fake-click-sounds.ts";
+import { frozenCatalog } from "./frozen-pack.ts";
+import { loadFonts } from "./screen-checks.ts";
+
+let dbName = "";
+
+/** Loads the styles and gives each test an empty device. Call it once per file, with its own name. */
+export function useAppPage(name: string): void {
+  dbName = name;
+
+  beforeAll(async () => {
+    const style = document.createElement("style");
+    style.textContent = `${designTokensCss}${globalCss}`;
+    document.head.append(style);
+    await loadFonts();
+  });
+
+  beforeEach(async () => {
+    await clearTestDatabases(name);
+  });
+
+  afterEach(async () => {
+    document.documentElement.classList.remove("dark");
+    await page.viewport(414, 896);
+  });
+}
+
+export interface AppSetup {
+  /** The ids that are saved on the device, the last one last. */
+  saved?: readonly string[];
+  signedInAs?: LearnerSession | null;
+  serve?: (server: FakeBillingServer) => void;
+  /** Changes the device's storage before the app opens it. */
+  device?: (connection: DbConnection) => DbConnection;
+  /** Lets the server's answer about access, and the wait for it, never end. */
+  neverAnswers?: boolean;
+  /** What the browser keeps for the app besides its database. */
+  local?: Map<string, string>;
+}
+
+export interface MountedApp {
+  router: AnyRouter;
+  audio: FakeAudioPlayer;
+  paddle: FakePaddle;
+  /** Lets the time stand still until the returned function is called, so that a line stays. */
+  clock: FakeClock;
+  /** The ids that the device has stored, newest first. */
+  stored: () => Promise<readonly string[]>;
+  /** The address without its origin. */
+  address: () => string;
+}
+
+/** The phrase pages, Saved and the Paywall with their real routes, on a device of their own. */
+export async function mountApp(path: string, setup: AppSetup = {}): Promise<MountedApp> {
+  const { saved = [], signedInAs = null, serve, device, local = new Map<string, string>() } = setup;
+  const own = openTestConnection(dbName);
+  const { db } = await own.open();
+  for (const id of saved) await db.memoryBank.save(id, day0);
+  const connection = device?.(own) ?? own;
+  const server = new FakeBillingServer(signedInAs);
+  serve?.(server);
+  const clock = new FakeClock();
+  if (setup.neverAnswers === true) {
+    clock.hold();
+    server.answer = () => new Promise(() => {});
+  }
+  const audio = new FakeAudioPlayer();
+  const paddle = new FakePaddle();
+  const localStorage = {
+    getItem: (key: string) => local.get(key) ?? null,
+    setItem: (key: string, value: string) => void local.set(key, value),
+  };
+  const context: RouterContext = {
+    designTokensCss: "",
+    db: connection,
+    registerServiceWorker: () => {},
+    content: frozenCatalog,
+    audio,
+    clickSounds: new FakeClickSounds(),
+    clickSoundsSetting: clickSoundsSetting(),
+    slower: createSlowerStore(),
+    clock,
+    billingApi: server.api,
+    paddle,
+    access: createAccessStore({ connection, billingApi: server.api, clock }),
+    saved: createSavedStore({ connection, clock }),
+    firstSave: createFirstSave(() => localStorage),
+    focusReturn: createFocusReturn(),
+    listScroll: createListScroll(),
+    stage: createStageMemory(),
+  };
+  const router = createRouter({
+    routeTree,
+    context,
+    history: createMemoryHistory({ initialEntries: [path] }),
+    scrollRestoration: true,
+  });
+  const container = document.createElement("div");
+  document.body.append(container);
+  const root = createRoot(container);
+  root.render(<RouterProvider router={router} />);
+  onTestFinished(async () => {
+    root.unmount();
+    container.remove();
+    await db.close();
+  });
+  await expect.poll(() => container.querySelector("main")).not.toBeNull();
+  return {
+    router,
+    audio,
+    paddle,
+    clock,
+    stored: async () => {
+      await db.memoryBank.preload();
+      return (db.memoryBank.phrases() ?? []).map(({ id }) => id);
+    },
+    address: () => router.state.location.href,
+  };
+}
+
+const routeTree = joinRoutes();
+
+/** Joins the pages as `routeTree.gen.ts` does, without the API route, whose code runs on a server only. */
+function joinRoutes() {
+  Object.assign(rootRoute.options, { shellComponent: undefined });
+  place(tabsRoute, rootRoute, { id: "/_tabs" });
+  place(phrasesRoute, tabsRoute, { id: "/phrases", path: "/phrases" });
+  place(phraseRoute, rootRoute, { id: "/phrases/$id", path: "/phrases/$id" });
+  place(cardRoute, phraseRoute, { id: "/", path: "/" });
+  place(repliesRoute, phraseRoute, { id: "/replies", path: "/replies" });
+  place(plansRoute, rootRoute, { id: "/plans", path: "/plans" });
+  place(savedRoute, rootRoute, { id: "/saved", path: "/saved" });
+  return rootRoute.addChildren([
+    tabsRoute.addChildren([phrasesRoute]),
+    phraseRoute.addChildren([cardRoute, repliesRoute]),
+    plansRoute,
+    savedRoute,
+  ]);
+}
+
+interface RoutePlace {
+  id: string;
+  path?: string;
+}
+
+function place(route: AnyRoute, parent: AnyRoute, at: RoutePlace): void {
+  Object.assign(route.options, { ...at, getParentRoute: () => parent });
+}
