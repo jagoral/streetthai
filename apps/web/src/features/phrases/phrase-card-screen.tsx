@@ -1,4 +1,4 @@
-import type { PhraseCard } from "@streetthai/content";
+import type { PhraseCard, PhraseLine } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
@@ -12,8 +12,9 @@ import { asTitle } from "../../lib/as-title.ts";
 import { carryChange, fadeChange } from "../../lib/screen-change.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
-import { useBallRide } from "../../ride/use-ball-ride.ts";
+import { useBallRide, type BallRide } from "../../ride/use-ball-ride.ts";
 import { PhraseMoreSheet } from "./phrase-more-sheet.tsx";
+import { PhraseSwipe } from "./phrase-swipe.tsx";
 import { PhrasePlayer } from "./phrase-player.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
 
@@ -24,6 +25,10 @@ export interface PhraseCardScreenProps {
   slower: SlowerStore;
   voices: PhraseVoices;
   motion?: RideMotion | undefined;
+  /** The phrases a swipe opens. */
+  previous?: PhraseCard | undefined;
+  next?: PhraseCard | undefined;
+  onOpen?: (card: PhraseCard) => void;
 }
 
 /**
@@ -34,7 +39,16 @@ export interface PhraseCardScreenProps {
  * that opens the exchange. It fades out while the phrase plays, but keeps its place and the focus.
  * Everything else is in the More sheet.
  */
-export function PhraseCardScreen({ card, audio, slower, voices, motion }: PhraseCardScreenProps) {
+export function PhraseCardScreen({
+  card,
+  audio,
+  slower,
+  voices,
+  motion,
+  previous,
+  next,
+  onOpen = () => {},
+}: PhraseCardScreenProps) {
   const isSlower = useSlower(slower);
   const line = card.lines[voices.voice];
   const playback = useClipPlayback({
@@ -43,7 +57,6 @@ export function PhraseCardScreen({ card, audio, slower, voices, motion }: Phrase
     playbackRate: isSlower ? slowerRate : 1,
   });
   const ride = useBallRide({ playback, line, motion, carry: audio });
-  const [reply] = card.replyVariants;
   const quiet = playback.status !== "playing" && !ride.ballIsOut;
 
   return (
@@ -75,37 +88,62 @@ export function PhraseCardScreen({ card, audio, slower, voices, motion }: Phrase
         )
       }
     >
-      <div className="flex flex-1 flex-col px-6">
-        <div className="flex flex-col gap-2 pt-4">
-          <h1 className="text-ui-xl font-medium">{asTitle(card.meaning)}</h1>
-          {line.clip?.source === "preview" && (
-            <p className="text-ui-sm text-muted-foreground">Preview Audio</p>
-          )}
-        </div>
-        <div className="flex flex-1 flex-col justify-center py-6">
-          <ToneSyllables
-            syllables={line.syllables}
-            ride={line.clip === undefined ? undefined : ride}
-          />
-        </div>
-        {reply !== undefined && (
-          <Link
-            to="/phrases/$id/replies"
-            params={{ id: card.id }}
-            viewTransition={carryChange}
-            className={cn(
-              "-mx-3 flex min-h-13 items-center gap-3 rounded-3xl px-3 py-2 transition-[opacity,background-color] duration-120 ease-settle touch-control active:bg-muted",
-              !quiet && "pointer-events-none opacity-0 focus-visible:opacity-100",
-            )}
-          >
-            <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3">
-              <span className="text-ui-sm text-muted-foreground">They may say</span>{" "}
-              <span className="min-w-0 text-ui-md">{asTitle(reply.meaning)}</span>
-            </span>
-            <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
-          </Link>
+      <PhraseSwipe
+        previous={previous}
+        next={next}
+        onOpen={onOpen}
+        drawn={(other) => (
+          <PhraseBody card={other} line={other.lines[voices.voice]} ride={undefined} quiet />
+        )}
+      >
+        <PhraseBody
+          card={card}
+          line={line}
+          ride={line.clip === undefined ? undefined : ride}
+          quiet={quiet}
+        />
+      </PhraseSwipe>
+    </ScreenFrame>
+  );
+}
+
+interface PhraseBodyProps {
+  card: PhraseCard;
+  line: PhraseLine;
+  ride: BallRide | undefined;
+  quiet: boolean;
+}
+
+function PhraseBody({ card, line, ride, quiet }: PhraseBodyProps) {
+  const [reply] = card.replyVariants;
+  return (
+    <div className="flex flex-1 flex-col px-6">
+      <div className="flex flex-col gap-2 pt-4">
+        <h1 className="text-ui-xl font-medium">{asTitle(card.meaning)}</h1>
+        {line.clip?.source === "preview" && (
+          <p className="text-ui-sm text-muted-foreground">Preview Audio</p>
         )}
       </div>
-    </ScreenFrame>
+      <div className="flex flex-1 flex-col justify-center py-6">
+        <ToneSyllables syllables={line.syllables} ride={ride} />
+      </div>
+      {reply !== undefined && (
+        <Link
+          to="/phrases/$id/replies"
+          params={{ id: card.id }}
+          viewTransition={carryChange}
+          className={cn(
+            "-mx-3 flex min-h-13 items-center gap-3 rounded-3xl px-3 py-2 transition-[opacity,background-color] duration-120 ease-settle touch-control active:bg-muted",
+            !quiet && "pointer-events-none opacity-0 focus-visible:opacity-100",
+          )}
+        >
+          <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3">
+            <span className="text-ui-sm text-muted-foreground">They may say</span>{" "}
+            <span className="min-w-0 text-ui-md">{asTitle(reply.meaning)}</span>
+          </span>
+          <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
+        </Link>
+      )}
+    </div>
   );
 }

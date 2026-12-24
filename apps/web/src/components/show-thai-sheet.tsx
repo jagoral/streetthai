@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import type { ClipPlayback } from "../audio/use-clip-playback.ts";
 import { cn } from "../lib/utils.ts";
 import { iconButtonClassName } from "./action-class.ts";
@@ -29,6 +29,7 @@ export function ShowThaiSheet({
   finalFocus,
 }: ShowThaiSheetProps) {
   const playing = playback.status === "playing";
+  const [turned, setTurned] = useState(false);
   return (
     <SheetContent
       side="bottom"
@@ -38,12 +39,39 @@ export function ShowThaiSheet({
     >
       <SheetTitle className="sr-only">{title}</SheetTitle>
       <div className="@container flex min-h-0 flex-1 flex-col">
-        <div className="flex min-h-13 shrink-0 items-center @min-[384px]:px-3">
+        <div className="flex min-h-13 shrink-0 items-center justify-between @min-[384px]:px-3">
           <SheetClose aria-label="Close" className={iconButtonClassName}>
             <CloseIcon className="size-5.5" />
           </SheetClose>
+          <button
+            type="button"
+            aria-pressed={turned}
+            onClick={() => setTurned(!turned)}
+            className="flex min-h-11 items-center gap-2 rounded-full px-3 text-ui-md font-medium active:bg-muted"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="size-5.5 transition-transform duration-350 ease-settle aria-hidden:block motion-reduce:transition-none"
+              style={{ rotate: turned ? "180deg" : "0deg", transitionProperty: "rotate" }}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5" />
+            </svg>
+            {turned ? "Turn back" : "Turn to them"}
+          </button>
         </div>
-        {children}
+        <div
+          data-slot="turning"
+          className="flex min-h-0 flex-1 flex-col ease-[cubic-bezier(0.45,0.05,0.3,1)] motion-reduce:transition-none"
+          style={{ rotate: turned ? "180deg" : "0deg", transition: "rotate 340ms" }}
+        >
+          {children}
+        </div>
         <div
           className={cn(
             showThaiGutter,

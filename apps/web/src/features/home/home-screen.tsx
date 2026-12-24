@@ -1,6 +1,6 @@
 import type { PhraseCard, Voice } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
-import type { MouseEvent, ReactNode } from "react";
+import { useState, type MouseEvent, type ReactNode } from "react";
 import { LogoMark } from "../../components/logo-mark.tsx";
 import { NavGlyph } from "../../components/nav-items.tsx";
 import { asTitle } from "../../lib/as-title.ts";
@@ -21,7 +21,8 @@ export interface HomeScreenProps {
  * Prices. No Review, hands-free, days left or time of day (ch.07 §1B).
  */
 export function HomeScreen({ phrases, voice }: HomeScreenProps) {
-  const [next] = phrases;
+  const [picked, setPicked] = useState(0);
+  const next = phrases[picked];
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-120 flex-col bg-background pt-[env(safe-area-inset-top,0px)] pr-[max(24px,env(safe-area-inset-right,0px))] pb-(--tab-clear) pl-[max(24px,env(safe-area-inset-left,0px))] text-foreground">
@@ -40,7 +41,7 @@ export function HomeScreen({ phrases, voice }: HomeScreenProps) {
           <p className="shrink-0 pt-4 pb-5 text-ui-sm tall:pt-6 tall:pb-7">
             <span className="text-muted-foreground">Next</span> {asTitle(next.meaning)}
           </p>
-          <PhrasePath phrases={phrases} voice={voice} />
+          <PhrasePath phrases={phrases} voice={voice} picked={picked} onPick={setPicked} />
           <Link
             to="/phrases/$id"
             params={{ id: next.id }}
