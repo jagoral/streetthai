@@ -1,14 +1,14 @@
-import { useEffect, useId, type RefObject } from "react";
+import { useEffect, useId, useRef, type RefObject } from "react";
 import { WarningIcon } from "../../components/warning-icon.tsx";
 import { cn } from "../../lib/utils.ts";
 import { invalidEmailMessage, type SignIn } from "./use-sign-in.ts";
 
-/** The parts of signing in that the dialog and the Settings stage share on a desktop. */
+/** The parts of signing in that the sheet of a phone, the dialog and the Settings stage share. */
 export interface EmailFieldProps {
   signIn: SignIn;
   /** The id of the `SignInMessage` under it. */
   errorId: string;
-  /** Its height, corners and side space. */
+  /** Its height, corners, side space and text size. */
   className: string;
   field: RefObject<HTMLInputElement | null>;
 }
@@ -53,15 +53,95 @@ export function EmailField({ signIn, errorId, className, field }: EmailFieldProp
   );
 }
 
-export interface SignInMessageProps {
+export interface CodeFieldProps {
   id: string;
+  /** The id of the `SignInMessage` under it. */
+  errorId: string;
   signIn: SignIn;
 }
 
-/** The place under a field. It keeps its height, so nothing moves when a message comes. */
-export function SignInMessage({ id, signIn: { errorMessage, statusMessage } }: SignInMessageProps) {
+/**
+ * One field for the whole code, so that paste and autofill work, drawn as six places. The ball stands
+ * where the next digit goes. After a wrong code all of it is selected, and typing starts it again.
+ */
+export function CodeField({
+  id,
+  errorId,
+  signIn: { code, busy, errorMessage, changeCode },
+}: CodeFieldProps) {
+  const field = useRef<HTMLInputElement>(null);
+  const hasError = errorMessage !== null;
+
+  useEffect(() => {
+    if (busy) return;
+    field.current?.focus();
+    if (hasError) field.current?.select();
+  }, [busy, hasError]);
+
   return (
-    <div className="flex min-h-12 items-center gap-2 text-ui-sm">
+    <div className="group/code relative flex gap-2.5 max-lg:@container max-lg:gap-[min(10px,3%)]">
+      <input
+        ref={field}
+        id={id}
+        name="code"
+        type="text"
+        inputMode="numeric"
+        autoComplete="one-time-code"
+        maxLength={6}
+        required
+        disabled={busy}
+        value={code}
+        onChange={(event) => changeCode(event.target.value)}
+        onSelect={({ currentTarget: { selectionStart, selectionEnd, value }, currentTarget }) => {
+          if (selectionStart === selectionEnd && selectionEnd !== value.length) {
+            currentTarget.setSelectionRange(value.length, value.length);
+          }
+        }}
+        aria-invalid={hasError}
+        aria-describedby={hasError ? errorId : undefined}
+        className="absolute inset-0 z-10 size-full cursor-text opacity-0"
+      />
+      {places.map((place) => {
+        const isNext = place === code.length;
+        return (
+          <span
+            key={place}
+            aria-hidden="true"
+            data-slot="code-place"
+            className={cn(
+              "flex h-16 min-w-0 flex-1 basis-0 items-center justify-center border-b-2 border-input text-ui-title font-medium max-lg:text-[min(40px,16cqw)]",
+              place < code.length && "border-foreground",
+              hasError && "border-b-3 border-foreground",
+              isNext &&
+                "group-focus-within/code:border-b-3 group-focus-within/code:border-foreground",
+              code.length === places.length && "group-focus-within/code:border-b-3",
+            )}
+          >
+            {code[place]}
+            {isNext && (
+              <span className="hidden size-4 rounded-full bg-foreground group-focus-within/code:block forced-colors:outline-8" />
+            )}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
+export interface SignInMessageProps {
+  id: string;
+  signIn: SignIn;
+  className?: string;
+}
+
+/** The place under a field. It keeps its height, so nothing moves when a message comes. */
+export function SignInMessage({
+  id,
+  signIn: { errorMessage, statusMessage },
+  className,
+}: SignInMessageProps) {
+  return (
+    <div className={cn("flex min-h-12 items-center gap-2 text-ui-sm", className)}>
       {errorMessage !== null && (
         <>
           <WarningIcon className="size-4.5 shrink-0" />
@@ -107,3 +187,5 @@ export const signInButtonClassName =
   "flex h-15 shrink-0 items-center justify-center rounded-full bg-primary px-8.5 text-ui-lead font-medium whitespace-nowrap text-primary-foreground transition-[scale] duration-120 ease-settle select-none focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-foreground active:scale-98 disabled:bg-muted disabled:text-muted-foreground motion-reduce:active:scale-100";
 
 const agreementLinkClassName = "text-foreground underline underline-offset-3";
+
+const places = [0, 1, 2, 3, 4, 5] as const;

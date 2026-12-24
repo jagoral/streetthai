@@ -62,9 +62,9 @@ export function PoliteWordRow({ db, audio, saved, sample, motion }: PoliteWordRo
             word === undefined && "items-center",
           )}
         >
-          <span className={cn("text-ui-md", word !== undefined && "pt-1.75")}>Polite word</span>{" "}
+          <span className={cn("text-ui-lead", word !== undefined && "pt-1.75")}>Polite word</span>{" "}
           {word === undefined ? (
-            <span className="text-muted-foreground">Not set</span>
+            <span className="text-ui-md text-muted-foreground">Not set</span>
           ) : (
             <>
               <span lang="th" className="sr-only">
@@ -89,7 +89,7 @@ export function PoliteWordRow({ db, audio, saved, sample, motion }: PoliteWordRo
         </BottomSheetDescription>
         {sample !== undefined && (
           <div className="flex flex-col gap-0.5 px-6 pb-2.5">
-            <p className="text-ui-md">{sample.meaning}</p>
+            <p className="text-ui-lead">{sample.meaning}</p>
             {voices.some((voice) => sample.lines[voice].clip?.source === "preview") && (
               <p className="text-ui-sm text-muted-foreground">Preview Audio</p>
             )}

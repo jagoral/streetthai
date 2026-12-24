@@ -36,7 +36,7 @@ export function SettingsRowContent({ title, detail, external = false }: Settings
   return (
     <>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="text-ui-md">{title}</span>
+        <span className="text-ui-lead">{title}</span>
         {detail !== undefined && <span className="text-ui-sm text-muted-foreground">{detail}</span>}
       </span>
       {external ? (

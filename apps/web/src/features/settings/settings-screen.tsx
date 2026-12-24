@@ -10,10 +10,6 @@ export interface SettingsScreenProps {
   children: ReactNode;
 }
 
-/** The classes of the button at the bottom of a Settings screen, without its colours. */
-export const settingsActionClassName =
-  "flex min-h-15 w-full items-center justify-center rounded-4xl px-5 py-2 text-center text-ui-md font-medium select-none transition-[scale] duration-120 ease-settle active:scale-98 motion-reduce:active:scale-100";
-
 /** A screen that a Settings row opens, with a way back to Settings. */
 export function SettingsScreen({ slot, action, children }: SettingsScreenProps) {
   return (
