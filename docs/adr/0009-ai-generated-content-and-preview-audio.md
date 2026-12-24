@@ -54,7 +54,7 @@ Held and cut items are skipped, so one doubtful phrase waits without stopping th
 
 A line's tones come from the same writer as its Thai, so a wrong tone looks consistent. The tone check therefore derives each tone from the letters alone: the class of the opening consonant, the tone mark, and whether the syllable ends in a stop. A syllable takes its class from the single consonant before it when that consonant carries an unwritten vowel, which is why the second syllable of `ตลาด` is low.
 
-A mismatch blocks approval and goes to the native speaker. A short exception list holds words whose spoken tone differs from their spelling. It holds only what chapter 06, chapter 07 or the golden corpus already fixes, which is `ไหม`, said `mái`. After that only a recorded native verdict adds a word.
+A mismatch blocks approval and goes to the native speaker. A short exception list holds words whose spoken tone differs from their spelling. It holds only what chapter 06, chapter 07 or the golden corpus already fixes, which is `ไหม`, said `mái`, and `ก็`, said `gɔ̂ɔ`. After that only a recorded native verdict adds a word.
 
 The check trusts the Sound Spelling for where a syllable ends and for how long its vowel is. It finds wrong tones but not every wrong vowel length, which the blind reviewer and the native speaker cover.
 

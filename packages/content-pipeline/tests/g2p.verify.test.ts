@@ -167,6 +167,36 @@ describe("tones derived from the Thai letters", () => {
     expect(wrong).toEqual([]);
   });
 
+  test("a consonant said inside a vowel written before it gives its class to the next syllable", () => {
+    const wrong = Object.entries(consonantsByClass).flatMap(([name, consonants]) =>
+      [...consonants].flatMap((consonant) =>
+        [..."งญนมยรลว"].flatMap((following) => {
+          const first = name === "low" ? "high" : "low";
+          const second = name === "high" ? "rising" : "mid";
+          const thai = `แ${consonant}${following}ง`;
+          const spelled = [
+            spell({ onset: onsetSounds.get(consonant) ?? "", vowel: "a", coda: "" }, first),
+            spell({ onset: onsetSounds.get(following) ?? "", vowel: "ɛɛ", coda: "ng" }, second),
+          ];
+          return tones.flatMap((one) =>
+            tones
+              .filter((other) => {
+                const syllables = [one, other].map((tone, index) => ({
+                  soundSpelling: spelled[index] ?? "",
+                  tone,
+                  joinsNext: index === 0,
+                }));
+                const agrees = toneMismatches({ thai, syllables }).length === 0;
+                return agrees !== (one === first && other === second);
+              })
+              .map((other) => `${thai} ${one} ${other}`),
+          );
+        }),
+      ),
+    );
+    expect(wrong).toEqual([]);
+  });
+
   test("every tone of the committed content follows from its letters, or waits for a native verdict", () => {
     const found = committedLines.flatMap((line) =>
       toneMismatches(line).map(({ word: thai }) => thai),

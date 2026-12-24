@@ -43,4 +43,7 @@ export interface ToneException {
  * Words said with another tone than their letters give. Only what chapter 06, chapter 07 or the golden
  * corpus fixes stands here. Every other exception comes from a recorded native verdict (ADR-0009).
  */
-export const fixedToneExceptions: readonly ToneException[] = [{ word: "ไหม", tones: ["high"] }];
+export const fixedToneExceptions: readonly ToneException[] = [
+  { word: "ไหม", tones: ["high"] },
+  { word: "ก็", tones: ["falling"] },
+];
