@@ -1,36 +1,50 @@
-import type { Dish } from "@streetthai/content";
+import type { Dish, Voice } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import { AppShell, BodyText } from "../../components/app-shell.tsx";
-import { ListRowContent, listRowClassName } from "../../components/list-row.tsx";
+import { Chevron } from "../../components/chevron.tsx";
+import { ToneSyllables } from "../../components/tone-syllables.tsx";
+import { DEFAULT_LEARNER_VOICE } from "../learner/use-learner-voice.ts";
+import { orderParts } from "./order-parts.ts";
 
 export interface FoodListProps {
   dishes: readonly Dish[];
+  voice?: Voice;
 }
 
 /**
- * The Food tab: one soft row per loaded dish, each opening its dish page with the order to show
- * the vendor.
+ * The Food tab: one row per loaded dish with its name and the dish alone as tone syllables, without how
+ * many and the polite word. A row opens its dish page with the order to show the vendor.
  */
-export function FoodList({ dishes }: FoodListProps) {
+export function FoodList({ dishes, voice = DEFAULT_LEARNER_VOICE }: FoodListProps) {
   return (
-    <AppShell title="Food">
+    <AppShell title="Food" gutter="close">
       {dishes.length === 0 ? (
         <BodyText>No dishes yet.</BodyText>
       ) : (
-        <section aria-labelledby="pick-a-dish" className="flex flex-col gap-2">
-          <h2 id="pick-a-dish" className="text-ui-sm text-muted-foreground">
-            Pick a dish
-          </h2>
-          <ul className="flex flex-col gap-2">
-            {dishes.map((dish) => (
-              <li key={dish.slug}>
-                <Link to="/food/$slug" params={{ slug: dish.slug }} className={listRowClassName}>
-                  <ListRowContent title={dish.name} />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <ul className="-mx-3 flex flex-col gap-1 pt-2">
+          {dishes.map(({ slug, name, sentences }) => (
+            <li key={slug}>
+              <Link
+                to="/food/$slug"
+                params={{ slug }}
+                aria-label={name}
+                className="flex items-center gap-4 rounded-3xl px-3 pt-2.5 pb-1.5 transition-colors duration-120 ease-settle wrap-anywhere select-none active:bg-muted"
+              >
+                <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+                  <span className="text-ui-lead">{name}</span>
+                  <ToneSyllables
+                    syllables={sentences[voice].syllables.slice(
+                      0,
+                      orderParts(sentences[voice]).firstRow,
+                    )}
+                    size="list"
+                  />
+                </span>
+                <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
+              </Link>
+            </li>
+          ))}
+        </ul>
       )}
     </AppShell>
   );

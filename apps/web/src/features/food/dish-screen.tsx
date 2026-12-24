@@ -1,4 +1,4 @@
-import type { Dish, Voice } from "@streetthai/content";
+import { voices, type Dish, type Voice } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
@@ -6,9 +6,9 @@ import { Chevron } from "../../components/chevron.tsx";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
-import { VoiceChoice } from "../../components/voice-choice.tsx";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
+import { StageChoice } from "../../stage/stage-controls.tsx";
 import { ShowTheVendor } from "./show-the-vendor.tsx";
 
 export interface DishScreenProps {
@@ -21,7 +21,8 @@ export interface DishScreenProps {
 
 /**
  * The core dish page, a pushed screen: the dish name, the order as tone syllables, the polite word
- * choice (kráp or kâ), which is saved for the whole app, and at the bottom Show the vendor and Play, the ball that rides the strokes.
+ * choice (kráp or kâ), which is saved for the whole app, and at the bottom Show the vendor, the main
+ * button, with a quiet Play beside it, whose ball rides the strokes.
  * Each polite word has its own stored sentence and clip; the page never splices a particle onto a
  * shared stem. The Thai script is only in Show the vendor.
  */
@@ -29,10 +30,6 @@ export function DishScreen({ dish, audio, voice, onVoiceChange, motion }: DishSc
   const sentence = dish.sentences[voice];
   const playback = useClipPlayback({ audio, url: sentence.clip?.url });
   const ride = useBallRide({ playback, line: sentence, motion });
-  const particleLabels = {
-    male: dish.sentences.male.particle,
-    female: dish.sentences.female.particle,
-  } satisfies Record<Voice, string>;
 
   return (
     <ScreenFrame
@@ -60,6 +57,7 @@ export function DishScreen({ dish, audio, voice, onVoiceChange, motion }: DishSc
                   label="Play your order"
                   ride={ride}
                   size="compact"
+                  quiet
                 />
               )}
             </div>
@@ -80,14 +78,17 @@ export function DishScreen({ dish, audio, voice, onVoiceChange, motion }: DishSc
             ride={sentence.clip === undefined ? undefined : ride}
           />
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-          <p className="text-ui-md">Your polite word</p>
-          <VoiceChoice
-            voice={voice}
-            onVoiceChange={onVoiceChange}
-            label="Your polite word"
-            soundSpellings={particleLabels}
-          />
+        <div className="@container">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+            <p className="text-ui-md">Your polite word</p>
+            <StageChoice
+              label="Your polite word"
+              options={voices.map((value) => ({ value, text: dish.sentences[value].particle }))}
+              chosen={voice}
+              onChoose={onVoiceChange}
+              sound
+            />
+          </div>
         </div>
       </div>
     </ScreenFrame>

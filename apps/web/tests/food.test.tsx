@@ -59,7 +59,10 @@ test("/food lists every loaded dish and each row opens /food/$slug", async () =>
     dishes.map(({ slug }) => `/food/${slug}`),
   );
 
-  await page.getByRole("link", { name: "Khao soi" }).click();
+  const khaoSoi = page.getByRole("link", { name: "Khao soi" });
+  const strokes = khaoSoi.element().querySelectorAll('[data-slot="tone-stroke"]');
+  expect(strokes).toHaveLength(packDish("khao-soi").sentences.male.syllables.length - 3);
+  await khaoSoi.click();
 
   await expect.element(page.getByRole("heading", { level: 1, name: "Khao soi" })).toBeVisible();
   expect(router.state.location.pathname).toBe("/food/khao-soi");
@@ -67,6 +70,20 @@ test("/food lists every loaded dish and each row opens /food/$slug", async () =>
   await page.getByRole("link", { name: "Back to Food" }).click();
   await expect.element(page.getByRole("heading", { level: 1, name: "Food" })).toBeVisible();
 });
+
+test.each(["light", "dark"] as const)(
+  "in %s, every row of /food fits 360px at double text size",
+  async (theme) => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    await zoomText(2);
+    mountFood([packDish("massaman-curry"), worstCaseDish()], "/food");
+    const main = page.getByRole("main");
+    await expect.element(main).toBeVisible();
+    expectNoHorizontalOverflow(main.element());
+    expectTargets(main.element());
+    expectReadable(main.element());
+  },
+);
 
 test("/food says so when no dishes are loaded", async () => {
   mountFood([], "/food");
@@ -297,18 +314,15 @@ test.each([
 );
 
 test.each(["light", "dark"] as const)(
-  "in %s, the ball is the only ink button of the dish page, and Play of the vendor screen",
+  "in %s, Show the vendor is the only ink button of the dish page, and Play of the vendor screen",
   async (theme) => {
     document.documentElement.classList.toggle("dark", theme === "dark");
     mountDish(longestDish());
     await expect.element(page.getByRole("button", { name: "Play your order" })).toBeVisible();
-    const { primary, secondary, background } = designTokens[theme].color;
-    expect(inkButtons(page.getByRole("main").element(), primary)).toEqual(["Play your order"]);
-    const showTheVendor = getComputedStyle(
-      page.getByRole("button", { name: "Show the vendor" }).element(),
-    );
-    expect(showTheVendor.backgroundColor).toBe(rgb(secondary));
-    expect(showTheVendor.backgroundColor).not.toBe(rgb(background));
+    const { primary, card } = designTokens[theme].color;
+    expect(inkButtons(page.getByRole("main").element(), primary)).toEqual(["Show the vendor"]);
+    const play = page.getByRole("button", { name: "Play your order" }).element();
+    expect(getComputedStyle(play).backgroundColor).toBe(rgb(card));
 
     await openVendor();
     expect(inkButtons(page.getByRole("dialog").element(), primary)).toEqual([
