@@ -1,4 +1,5 @@
 import type { ClipTime } from "@streetthai/content";
+import { createPartPlayer, type ClipPart, type PartPlayer } from "./part-player.ts";
 
 /**
  * Plays one Audio Clip at a time. Injected from the composition root (`router.tsx`) through the
@@ -12,7 +13,12 @@ export interface AudioPlayer {
    * autoplay.
    */
   play(url: string, options?: PlayOptions): Promise<void>;
-  /** Stops the clip that is playing, if any. */
+  /**
+   * Plays only the part of a clip between two media times, such as one word, as `PartPlayer` does. It
+   * ends a clip that plays. `clipTime` stays `undefined`.
+   */
+  playPart(url: string, part: ClipPart): void;
+  /** Stops the clip or the part that is playing, if any. */
   stop(): void;
   /**
    * Changes the speed of the clip that is playing, with the pitch kept and no gap in the sound. Does
@@ -56,6 +62,7 @@ export class ClipPlaybackError extends Error {
  */
 export function createHtmlAudioPlayer(
   createElement: () => HTMLAudioElement = () => new Audio(),
+  parts: PartPlayer = createPartPlayer(),
 ): AudioPlayer {
   let element: HTMLAudioElement | undefined;
   let finishCurrent: (() => void) | undefined;
@@ -64,6 +71,7 @@ export function createHtmlAudioPlayer(
     async play(url, { playbackRate = 1 } = {}) {
       element ??= createElement();
       const audio = element;
+      parts.stop();
       audio.pause();
       finishCurrent?.();
       audio.defaultPlaybackRate = playbackRate;
@@ -87,7 +95,13 @@ export function createHtmlAudioPlayer(
         listening.abort();
       }
     },
+    playPart(url, part) {
+      currentClip = undefined;
+      element?.pause();
+      parts.play(url, part);
+    },
     stop() {
+      parts.stop();
       currentClip = undefined;
       element?.pause();
     },

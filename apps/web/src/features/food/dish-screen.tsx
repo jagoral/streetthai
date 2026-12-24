@@ -31,7 +31,7 @@ export interface DishScreenProps {
 export function DishScreen({ dish, audio, voice, onVoiceChange, motion }: DishScreenProps) {
   const sentence = dish.sentences[voice];
   const playback = useClipPlayback({ audio, url: sentence.clip?.url });
-  const ride = useBallRide({ playback, line: sentence, motion });
+  const ride = useBallRide({ playback, line: sentence, motion, carry: audio });
 
   return (
     <ScreenFrame

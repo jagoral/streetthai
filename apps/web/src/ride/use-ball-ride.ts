@@ -1,7 +1,9 @@
 import type { SpokenLine } from "@streetthai/content";
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useMemo, useRef, useState, type ComponentProps, type RefObject } from "react";
+import type { AudioPlayer } from "../audio/audio-player.ts";
 import type { ClipPlayback } from "../audio/use-clip-playback.ts";
 import { createBallRider, type BallPhase, type BallRider } from "./ball-rider.ts";
+import { useRingLean } from "./use-ring-lean.ts";
 import { browserMotion, type RideMotion } from "./ride-motion.ts";
 
 export interface BallRideOptions {
@@ -9,6 +11,8 @@ export interface BallRideOptions {
   /** The line the clip speaks, the same object on every render. */
   line: SpokenLine;
   motion?: RideMotion | undefined;
+  /** Lets the learner carry the ball along the strokes with a finger, and plays each syllable it enters. */
+  carry?: AudioPlayer | undefined;
 }
 
 /** One phrase and its ball. Give it to `ToneSyllables`, and to the `PlayButton` that is the ball. */
@@ -19,7 +23,14 @@ export interface BallRide {
   readonly phrase: RefObject<HTMLDivElement | null>;
   readonly ball: RefObject<HTMLSpanElement | null>;
   readonly home: RefObject<HTMLButtonElement | null>;
+  /** The handlers of the place where a finger takes the ball. `undefined` when it cannot be carried. */
+  readonly handle?: BallHandle | undefined;
 }
+
+export type BallHandle = Pick<
+  ComponentProps<"span">,
+  "onPointerDown" | "onPointerMove" | "onPointerUp" | "onPointerCancel"
+>;
 
 /**
  * Rides the ball over a phrase's strokes while its clip plays, and sends it home when the clip ends,
@@ -30,6 +41,7 @@ export function useBallRide({
   playback: { status, clipTime },
   line,
   motion = browserMotion,
+  carry,
 }: BallRideOptions): BallRide {
   const phrase = useRef<HTMLDivElement>(null);
   const ball = useRef<HTMLSpanElement>(null);
@@ -44,6 +56,13 @@ export function useBallRide({
       clipTime,
       motion,
       onPhase: setPhase,
+      onEnter: (index) => {
+        const { url, timing } = line.clip ?? {};
+        const [from, to] = [timing?.starts[index], timing?.ends[index]];
+        if (url !== undefined && from !== undefined && to !== undefined) {
+          carry?.playPart(url, { from, to });
+        }
+      },
       stage: {
         phrase: () => phrase.current,
         ball: () => ball.current,
@@ -52,13 +71,33 @@ export function useBallRide({
     });
     rider.current = created;
     return () => created.reset();
-  }, [clipTime, line, motion]);
+  }, [carry, clipTime, line, motion]);
 
   useEffect(() => {
     if (playing) rider.current?.play();
     else rider.current?.stop();
-  }, [clipTime, line, motion, playing]);
+  }, [carry, clipTime, line, motion, playing]);
+
+  const canCarry = carry !== undefined && line.clip?.timing !== undefined;
+  useRingLean({ phrase, tone: canCarry ? line.syllables[0]?.tone : undefined });
+  const handle = useMemo(() => (canCarry ? handleOf(rider) : undefined), [canCarry]);
 
   const ballIsOut = phase === "leaving" || phase === "riding" || phase === "returning";
-  return { phase, ballIsOut, phrase, ball, home };
+  return { phase, ballIsOut, phrase, ball, home, handle };
+}
+
+function handleOf(rider: RefObject<BallRider | undefined>): BallHandle {
+  const letGo = () => rider.current?.letGo();
+  return {
+    onPointerDown(event) {
+      if (!event.isPrimary || event.button !== 0) return;
+      event.currentTarget.setPointerCapture(event.pointerId);
+      rider.current?.grab({ x: event.clientX, y: event.clientY });
+    },
+    onPointerMove(event) {
+      if (event.isPrimary) rider.current?.drag({ x: event.clientX, y: event.clientY });
+    },
+    onPointerUp: letGo,
+    onPointerCancel: letGo,
+  };
 }
