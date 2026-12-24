@@ -19,11 +19,12 @@ import { TopicsPane } from "../topics/topics-pane.tsx";
 import { DelayedDialog } from "./delayed-dialog.tsx";
 import { ExtendStage } from "./extend-stage.tsx";
 import { OfferStage } from "./offer-stage.tsx";
+import { offerLead } from "./offer-lead.ts";
 import type { OfferCounts } from "./offer.ts";
 import { PassDays, PassNotice } from "./pass-days.tsx";
 import { PassOnDays, PassOnPhrase } from "./pass-on-stage.tsx";
 import { StageButton, StageGap, StageTitle } from "./stage-parts.tsx";
-import { subscribedWords } from "./paywall-words.tsx";
+import { doneLabel, subscribedWords } from "./paywall-words.tsx";
 import type { Paywall } from "./use-paywall.ts";
 
 export interface PaywallDesktopFrameProps {
@@ -61,13 +62,14 @@ export function PaywallDesktop({
   save,
   ...frame
 }: PaywallDesktopProps) {
-  const { connection, phrase } = frame;
+  const { connection, phrase, topic, onClose, saved } = frame;
   const access = useLastKnownAccess(frame.accessStore);
   const voice = useLearnerVoice(connection);
   const [awake, setAwake] = useState(false);
   const { phase, now, activeUntil, subscribedUntil, isFull } = paywall;
   const isResting = phase.kind !== "idle" && !(phase.kind === "activated" && awake);
   const waking = phrase !== undefined && isResting;
+  const lead = offerLead(phrase, topic, voice);
 
   function stage() {
     if (phase.kind === "activated") {
@@ -76,6 +78,7 @@ export function PaywallDesktop({
           expiresAt={phase.expiresAt}
           now={now}
           isExtending={paywall.isExtending}
+          action={doneLabel(phrase, topic)}
           onDone={paywall.done}
         />
       ) : (
@@ -90,8 +93,8 @@ export function PaywallDesktop({
         />
       );
     }
-    if (phrase !== undefined && (access === undefined || paywall.opensPhrase)) {
-      return <UnsureStage title={phrase.meaning} />;
+    if (lead !== undefined && (access === undefined || paywall.opensLead)) {
+      return <UnsureStage title={lead.title} />;
     }
     if (subscribedUntil !== null) {
       return <SubscribedStage activeUntil={subscribedUntil} onGoToSettings={onGoToSettings} />;
@@ -101,8 +104,8 @@ export function PaywallDesktop({
         <OfferStage
           paywall={paywall}
           counts={counts}
-          phrase={phrase}
-          syllables={phrase?.lines[voice].syllables ?? []}
+          lead={lead}
+          onBack={lead === undefined || saved?.list === "saved" ? undefined : onClose}
           save={save}
         />
       );
@@ -142,13 +145,10 @@ export function PaywallDesktop({
 /** The list and an empty stage while the device's storage opens. */
 export function PaywallDesktopFrame(props: PaywallDesktopFrameProps) {
   const [memory] = useState(createStageMemory);
+  const title = props.phrase?.meaning ?? props.topic?.title;
   return (
     <ListStage list={<OfferPane {...props} memory={memory} access={undefined} waiting={false} />}>
-      {props.phrase === undefined ? (
-        <StageFrame>{null}</StageFrame>
-      ) : (
-        <UnsureStage title={props.phrase.meaning} />
-      )}
+      {title === undefined ? <StageFrame>{null}</StageFrame> : <UnsureStage title={title} />}
     </ListStage>
   );
 }
@@ -223,7 +223,7 @@ interface UnsureStageProps {
   title: string;
 }
 
-/** The title alone, until the app knows whether the phrase is locked. */
+/** The title alone, until the app knows whether what led here is locked. */
 function UnsureStage({ title }: UnsureStageProps) {
   const window = useStageWindow();
   return (

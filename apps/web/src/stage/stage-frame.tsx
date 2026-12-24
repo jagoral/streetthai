@@ -28,10 +28,13 @@ export function StageFrame({
     <div
       ref={scroller}
       data-ride-scroller=""
-      className="flex min-w-0 flex-1 scroll-pb-36 flex-col overflow-y-auto px-10 pt-5 snug:px-14 grand:px-22"
+      className={cn(
+        "flex min-w-0 flex-1 flex-col overflow-y-auto px-10 pt-5 snug:px-14 grand:px-22",
+        fades ? "scroll-pb-44" : "scroll-pb-36",
+      )}
     >
       <div className="flex min-h-11 w-full max-w-[78.375rem] shrink-0 justify-end gap-1 self-start">
-        <div className="-mr-3.5 flex gap-1">{controls}</div>
+        <div className="-mr-3.5 flex flex-1 justify-end gap-1">{controls}</div>
       </div>
       <div className={cn("flex w-full max-w-310 flex-1 flex-col", className)}>{children}</div>
       {foot !== undefined && (

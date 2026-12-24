@@ -1,15 +1,18 @@
-import type { PhraseCard, Syllable } from "@streetthai/content";
 import { THAILAND_PASS_DAYS } from "@streetthai/entitlements/client";
 import type { ReactNode } from "react";
+import { Chevron } from "../../components/chevron.tsx";
 import { LockIcon } from "../../components/lock-icon.tsx";
 import { cn } from "../../lib/utils.ts";
 import { StageFrame, headingTop, largestWords, stageWidth } from "../../stage/stage-frame.tsx";
+import { KeyHint } from "../../stage/stage-controls.tsx";
+import { useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { passHeading } from "../phrases/pass-heading.ts";
 import { SaveMessage, StageSave } from "../saved/save-button.tsx";
 import type { PhraseSave } from "../saved/use-saved.tsx";
 import { DayLine } from "./day-line.tsx";
 import { LargeLockedTune } from "./large-locked-tune.tsx";
+import type { OfferLead } from "./offer-lead.ts";
 import type { OfferCounts } from "./offer.ts";
 import { PayCard, SmallPrint, offerColumns } from "./pay-card.tsx";
 import {
@@ -28,17 +31,19 @@ import type { Paywall } from "./use-paywall.ts";
 export interface OfferStageProps {
   paywall: Paywall;
   counts: OfferCounts;
-  phrase: PhraseCard | undefined;
-  syllables: readonly Syllable[];
+  /** What led here, unless Settings did. */
+  lead: OfferLead | undefined;
+  /** Goes back to the Topic that led here. Without it there is no Back. */
+  onBack: (() => void) | undefined;
   /** Removes a locked phrase from Saved. It rests while a payment runs. */
   save: PhraseSave | undefined;
 }
 
 /**
- * The offer of a Pass on a desktop stage. On top stands what led here: a locked phrase, or the 90 days
- * as outlines. Under it stands what the Learner gets, beside the act of paying.
+ * The offer of a Pass on a desktop stage. On top stands what led here, a locked phrase or Topic, or
+ * the 90 days as outlines. Under it stands what the Learner gets, beside the act of paying.
  */
-export function OfferStage({ paywall, counts, phrase, syllables, save }: OfferStageProps) {
+export function OfferStage({ paywall, counts, lead, onBack, save }: OfferStageProps) {
   const window = useStageWindow();
   const { session, message, phase, endedAt, now } = paywall;
   const compact = isCompact(window);
@@ -46,7 +51,7 @@ export function OfferStage({ paywall, counts, phrase, syllables, save }: OfferSt
   const { height } = window;
   const isLowError = height < 700 && (message?.kind === "declined" || message?.kind === "unclear");
   const { gap, right } = offerColumns(window);
-  const ended = phrase === undefined && endedAt !== null ? endedWords(endedAt, now) : undefined;
+  const ended = lead === undefined && endedAt !== null ? endedWords(endedAt, now) : undefined;
 
   const youGet = (
     <section className={compact ? "flex flex-col gap-1.5" : "flex flex-col gap-2"}>
@@ -81,29 +86,32 @@ export function OfferStage({ paywall, counts, phrase, syllables, save }: OfferSt
     <StageFrame
       className="pb-3"
       controls={
-        <div className="mr-3.5 flex items-center gap-3">
-          {save !== undefined && (
-            <>
-              <SaveMessage save={save} className="text-ui-sm grand:text-ui-md" />
-              <StageSave save={save} waiting={paywall.isBusy} />
-            </>
-          )}
-          {session === null && (
-            <button
-              type="button"
-              onClick={paywall.restore}
-              className="h-11 shrink-0 rounded-full bg-card px-4.5 text-ui-md font-medium text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 motion-reduce:active:scale-100"
-            >
-              Already have a pass?
-            </button>
-          )}
-        </div>
+        <>
+          {onBack !== undefined && <OfferBack waiting={paywall.isBusy} onBack={onBack} />}
+          <div className="mr-3.5 flex items-center gap-3">
+            {save !== undefined && (
+              <>
+                <SaveMessage save={save} className="text-ui-sm grand:text-ui-md" />
+                <StageSave save={save} waiting={paywall.isBusy} />
+              </>
+            )}
+            {session === null && (
+              <button
+                type="button"
+                onClick={paywall.restore}
+                className="h-11 shrink-0 rounded-full bg-card px-4.5 text-ui-md font-medium text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 motion-reduce:active:scale-100"
+              >
+                Already have a pass?
+              </button>
+            )}
+          </div>
+        </>
       }
     >
       <StageGap size={headingTop(window)} />
-      {phrase !== undefined && (
+      {lead !== undefined && (
         <>
-          <LockedPhrase meaning={phrase.meaning} syllables={syllables} hidesTune={isLowError} />
+          <LockedLead lead={lead} hidesTune={isLowError} />
           <StageGap size={isLowError ? 28 : compact ? 20 : height < 1000 ? 44 : 60} />
         </>
       )}
@@ -114,7 +122,7 @@ export function OfferStage({ paywall, counts, phrase, syllables, save }: OfferSt
         </div>
       )}
       <StageTitle>{passName}</StageTitle>
-      {phrase === undefined && (
+      {lead === undefined && (
         <>
           <StageGap size={compact ? 14 : 22} />
           <DayLine
@@ -132,7 +140,7 @@ export function OfferStage({ paywall, counts, phrase, syllables, save }: OfferSt
           className="grid shrink-0 items-start"
           style={{ gridTemplateColumns: `minmax(0, 1fr) ${rem(right)}`, columnGap: rem(gap) }}
         >
-          <div className={phrase === undefined ? undefined : "pt-1"}>
+          <div className={lead === undefined ? undefined : "pt-1"}>
             {youGet}
             <StageGap size={height < 900 ? 16 : 26} />
             {afterwards}
@@ -166,20 +174,44 @@ export function OfferStage({ paywall, counts, phrase, syllables, save }: OfferSt
   );
 }
 
-interface LockedPhraseProps {
-  meaning: string;
-  syllables: readonly Syllable[];
+interface OfferBackProps {
+  waiting: boolean;
+  onBack: () => void;
+}
+
+/** Back to the Topic that led here, also with Escape. It rests while a payment runs. */
+function OfferBack({ waiting, onBack }: OfferBackProps) {
+  useStageKeys({ Escape: waiting ? undefined : onBack });
+  return (
+    <button
+      type="button"
+      aria-keyshortcuts="Escape"
+      aria-disabled={waiting}
+      onClick={() => {
+        if (!waiting) onBack();
+      }}
+      className="mr-auto -ml-2.5 flex h-11 shrink-0 items-center gap-2.5 rounded-full pr-3 pl-2 text-ui-md font-medium transition-colors duration-120 ease-settle select-none hover:bg-muted"
+    >
+      <Chevron direction="back" className="-mr-1 size-5.5" />
+      Back
+      <KeyHint>Esc</KeyHint>
+    </button>
+  );
+}
+
+interface LockedLeadProps {
+  lead: OfferLead;
   /** Leaves out the strokes, where a message needs their room. */
   hidesTune: boolean;
 }
 
-/** The locked phrase that led here: its meaning, and its strokes in grey without words or sound. */
-function LockedPhrase({ meaning, syllables, hidesTune }: LockedPhraseProps) {
+/** The locked phrase or Topic that led here: its title, and its strokes in grey without words or sound. */
+function LockedLead({ lead: { title, strokes }, hidesTune }: LockedLeadProps) {
   const window = useStageWindow();
   const width = stageWidth(window);
   const compact = isCompact(window);
-  const count = syllables.length;
-  const textWidth = meaning.length * averageLetter * (window.width >= 1800 ? 34 : 28);
+  const count = strokes.length;
+  const textWidth = title.length * averageLetter * (window.width >= 1800 ? 34 : 28);
   const isLong = textWidth > width;
   const isBeside = compact && textWidth + 40 + 34 * count <= width;
   const largest = largestWords(window).largest;
@@ -193,7 +225,7 @@ function LockedPhrase({ meaning, syllables, hidesTune }: LockedPhraseProps) {
         <LockIcon className="relative -left-0.5 size-4 shrink-0" />
         {passHeading}
       </p>
-      <p className="text-ui-xl font-medium text-balance grand:text-ui-xl-wide">{meaning}</p>
+      <p className="text-ui-xl font-medium text-balance grand:text-ui-xl-wide">{title}</p>
     </div>
   );
   if (hidesTune) return words;
@@ -201,7 +233,7 @@ function LockedPhrase({ meaning, syllables, hidesTune }: LockedPhraseProps) {
     <div className="flex shrink-0 items-end justify-between gap-10">
       {words}
       <LargeLockedTune
-        syllables={syllables}
+        strokes={strokes}
         width={Math.min(300, width - textWidth - 40)}
         height={40}
         line={12}
@@ -212,7 +244,7 @@ function LockedPhrase({ meaning, syllables, hidesTune }: LockedPhraseProps) {
     <div className="flex shrink-0 flex-col" style={{ gap: rem(space) }}>
       {words}
       <LargeLockedTune
-        syllables={syllables}
+        strokes={strokes}
         width={width}
         height={height}
         line={line}

@@ -1,22 +1,22 @@
-import type { Syllable } from "@streetthai/content";
 import { toneStrokePath } from "@streetthai/ui";
+import type { OfferLead } from "./offer-lead.ts";
 
 export interface LockedTuneProps {
-  syllables: readonly Syllable[];
+  strokes: OfferLead["strokes"];
 }
 
 /**
  * The tone strokes of a locked phrase in grey, without words or sound: one mark per syllable, all
  * equally wide, up to 44px each and narrower when they would not fit one row.
  */
-export function LockedTune({ syllables }: LockedTuneProps) {
+export function LockedTune({ strokes }: LockedTuneProps) {
   return (
     <div
       aria-hidden="true"
       data-slot="locked-tune"
       className="flex h-[34px] pt-[9.5px] text-stroke-locked"
     >
-      {syllables.map(({ tone }, index) => (
+      {strokes.map(({ tone }, index) => (
         <span key={index} className="min-w-0 max-w-11 flex-1">
           <svg
             viewBox="0 0 1 1"

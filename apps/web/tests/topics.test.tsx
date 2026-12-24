@@ -161,6 +161,50 @@ describe("a Topic on a phone", () => {
     expect(button("Play: Do you take cards?").query()).toBeNull();
   });
 
+  test("buying the Pass from a locked one opens it, and its phrases play", async () => {
+    const app = await open("/plans?topic=shopping", {
+      signedInAs: learner,
+      serve: (server) => server.free(),
+    });
+    await expect.element(page.getByText("The Topic shopping")).toHaveFocus();
+    await page.getByRole("checkbox").click();
+    await page.getByRole("button", { name: /^Get the Pass/ }).click();
+    await expect.poll(() => app.paddle.opened).toHaveLength(1);
+    app.server.passUntil(daysAfter(90));
+    app.paddle.emit("checkout.completed", "checkout.closed");
+    await button("Open The Topic shopping").click();
+    await expect.poll(app.address).toBe("/topics/shopping");
+    await button("Play: Do you take cards?").last().click();
+    await expect.poll(() => app.audio.started).toHaveLength(1);
+  });
+
+  test("after buying from the page of a Topic, Back does not lead to the same Topic again", async () => {
+    const app = await open("/phrases", {
+      signedInAs: learner,
+      serve: (server) => server.free(),
+    });
+    await link("The Topic shopping, 2 phrases, locked").click();
+    await link("See the Thailand Pass").click();
+    await page.getByRole("checkbox").click();
+    await page.getByRole("button", { name: /^Get the Pass/ }).click();
+    await expect.poll(() => app.paddle.opened).toHaveLength(1);
+    app.server.passUntil(daysAfter(90));
+    app.paddle.emit("checkout.completed", "checkout.closed");
+    await button("Open The Topic shopping").click();
+    await expect.poll(app.address).toBe("/topics/shopping");
+    app.router.history.back();
+    await expect.poll(app.address).toBe("/phrases");
+  });
+
+  test.each([
+    ["/plans?topic=greetings", "/topics/greetings"],
+    ["/plans?phrase=how-much&list=saved", "/phrases/how-much?list=saved"],
+  ])("the address %s, which needs no Pass, leads to what is free", async (path, target) => {
+    const app = await open(path);
+    await expect.poll(app.address).toBe(target);
+    expect(app.router.history.canGoBack()).toBe(false);
+  });
+
   test("while the access is unknown a paid one is text alone", async () => {
     await open("/topics/shopping", unknown);
     await expect.element(page.getByText("Do you take cards?").first()).toBeVisible();
@@ -230,6 +274,13 @@ describe("a Topic on a phone", () => {
     const content = createContentCatalog("internal", libraryFrom(topicLibrary), [], retired);
     const app = await open("/phrases/to-go?list=saved", { content });
     await expect.poll(app.address).toBe("/phrases/takeaway?list=saved");
+  });
+
+  test("the Pass page of a retired phrase shows the phrase that replaced it", async () => {
+    const retired = new Map([["card-please", "pay-by-card"]]);
+    const content = createContentCatalog("internal", libraryFrom(topicLibrary), [], retired);
+    await open("/plans?phrase=card-please", { content });
+    await expect.element(page.getByText("Do you take cards?")).toBeVisible();
   });
 
   test("Play on the line of a pack that did not load says so, and plays once it loads", async () => {
@@ -435,6 +486,49 @@ describe("on a desktop", () => {
     await expect.poll(app.address).toBe("/plans?topic=shopping");
     await expect.element(link("The Topic shopping, 2 phrases, locked, open")).toBeVisible();
     expect(app.audio.started).toEqual([]);
+  });
+
+  test.each(["Escape", "Back", "the marked row"])(
+    "%s on the Pass page returns to the locked Topic, with the focus on what opened it",
+    async (way) => {
+      const app = await open("/topics/shopping");
+      const phrase = link("Do you take cards? Locked. Opens the Thailand Pass.");
+      await phrase.click();
+      await expect.poll(app.address).toBe("/plans?topic=shopping");
+      if (way === "Escape") await userEvent.keyboard("{Escape}");
+      else if (way === "Back") await button("Back").click();
+      else await link("The Topic shopping, 2 phrases, locked, open").click();
+      await expect.element(phrase).toHaveFocus();
+      expect(app.address()).toBe("/topics/shopping");
+    },
+  );
+
+  test("after a reload of the offer, buying still leads back to the Topic that led there", async () => {
+    const app = await open("/plans?topic=shopping", {
+      before: ["/phrases"],
+      signedInAs: learner,
+      serve: (server) => server.free(),
+    });
+    await page.getByRole("checkbox").click();
+    await page.getByRole("button", { name: /^Get the Pass/ }).click();
+    await expect.poll(() => app.paddle.opened).toHaveLength(1);
+    app.server.passUntil(daysAfter(90));
+    app.paddle.emit("checkout.completed", "checkout.closed");
+    await button("Open The Topic shopping").click();
+    await expect.poll(app.address).toBe("/phrases");
+    await expect.element(heading("The Topic shopping")).toBeVisible();
+  });
+
+  test("a double click on Back leaves the Pass page once", async () => {
+    const app = await open("/phrases");
+    await link("The Topic shopping, 2 phrases, locked").click();
+    await link("See the Thailand Pass").click();
+    await expect.poll(app.address).toBe("/plans?topic=shopping");
+    const back = button("Back").element();
+    for (const _ of [1, 2]) back.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    await expect.poll(app.address).toBe("/topics/shopping");
+    await framesPassed();
+    expect(app.address()).toBe("/topics/shopping");
   });
 
   test("while the access is unknown a paid Topic is text without a way on", async () => {

@@ -1,3 +1,4 @@
+import type { PhraseCard, TopicSummary } from "@streetthai/content";
 import { MS_PER_DAY, THAILAND_PASS_DAYS } from "@streetthai/entitlements/client";
 import type { ReactNode } from "react";
 import { formatCalendarDate, remainingCalendarDays } from "../../billing/use-entitlement.ts";
@@ -31,6 +32,11 @@ export interface ResultWords {
 /** The headline once a payment turned the Pass on. */
 export function passOnTitle(isExtending: boolean): string {
   return isExtending ? "Pass extended" : `Your ${passName} is on`;
+}
+
+/** The button that leaves this news. From a locked Topic it says where it leads. */
+export function doneLabel(phrase: PhraseCard | undefined, topic: TopicSummary | undefined): string {
+  return phrase === undefined && topic !== undefined ? `Open ${topic.title}` : "Done";
 }
 
 export function passOnText(expiresAt: Date, now: Date): string {
@@ -112,8 +118,8 @@ export function MoreReplies({ counts }: CountedWordsProps) {
 export function AlwaysFree({ counts }: CountedWordsProps) {
   return (
     <>
-      <span className="font-medium text-foreground">Always free:</span> {counts.freePhrases} phrases
-      with replies, {counts.dishes} dishes and the price drill.
+      <span className="font-medium text-foreground">Always free:</span> {counts.freePhrases}{" "}
+      phrases, {counts.dishes} dishes and the price drill.
     </>
   );
 }

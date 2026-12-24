@@ -4,18 +4,21 @@ import { expect, test } from "./network-guard.ts";
 
 test.use({ serviceWorkers: "block", viewport: { width: 390, height: 844 } });
 
-test("on a phone a locked phrase opens the Paywall, and buying the Thailand Pass opens the phrase", async ({
+test("on a phone a locked Topic leads to the Paywall, and buying the Thailand Pass opens the Topic", async ({
   page,
 }) => {
   const [locked] = shopping.phrases;
   if (locked === undefined) throw new Error("the committed pack has no phrase");
   const openedPayloads = await fakeCheckout(page);
 
-  await page.goto(`/phrases/${locked.id}`);
+  await page.goto("/phrases");
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
 
+  await page.getByRole("link", { name: /^Paying and shopping, .*, locked$/ }).click();
+  await page.getByRole("link", { name: "See the Thailand Pass" }).click();
+
   await expect(page.getByRole("heading", { level: 1, name: "90-Day Thailand Pass" })).toBeVisible();
-  await expect(page.getByText(locked.meaning, { exact: true })).toBeFocused();
+  await expect(page.getByText("Paying and shopping", { exact: true })).toBeFocused();
   await expect(page.getByText("PADDLE.NET* STREETTHAI")).toBeVisible();
 
   const buyButton = page.getByRole("button", { name: "Get the Pass - $19.99" });
@@ -38,13 +41,9 @@ test("on a phone a locked phrase opens the Paywall, and buying the Thailand Pass
   expect(openedPayloads).toHaveLength(1);
   expect(openedPayloads[0]).toMatchObject(passPayload("buyer@example.com"));
   expect(openedPayloads[0]?.customData?.art16mConsentedAt).toEqual(expect.any(String));
-  await page.getByRole("button", { name: "Done" }).click();
+  await page.getByRole("button", { name: "Open Paying and shopping" }).click();
 
-  await expect(
-    page.getByRole("heading", { level: 1, name: locked.meaning.replace(/\.$/, "") }),
-  ).toBeVisible();
-  expect(new URL(page.url()).pathname).toBe(`/phrases/${locked.id}`);
-  await page.getByRole("link", { name: "Back to Paying and shopping" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Paying and shopping" })).toBeVisible();
   await expect(page.getByRole("link", { name: `Open: ${locked.meaning}` })).toBeAttached();
   await page.getByRole("link", { name: "Back to Phrases" }).click();
   await expect(
