@@ -41,6 +41,7 @@ test("a learner goes from Home to Phrases, hears a phrase of the open Topic with
     .getByRole("link", { name: "Phrases" })
     .click();
   await expect(page.getByRole("heading", { level: 1, name: "Phrases" })).toBeVisible();
+  await page.getByRole("link", { name: /^First days, / }).click();
   await page.getByRole("link", { name: title, exact: true }).click();
   await expect(page.getByRole("heading", { level: 2, name: card.meaning })).toBeVisible();
   await expect.poll(startedClips).toEqual([{ src: clipUrl, outcome: "playing" }]);
