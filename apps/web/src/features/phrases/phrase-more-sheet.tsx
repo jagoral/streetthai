@@ -7,6 +7,7 @@ import { ThaiToShow } from "../../components/thai-to-show.tsx";
 import {
   BottomSheet,
   BottomSheetContent,
+  BottomSheetHeader,
   BottomSheetTrigger,
 } from "../../components/ui/bottom-sheet.tsx";
 import { Sheet } from "../../components/ui/sheet.tsx";
@@ -62,10 +63,8 @@ export function PhraseMoreSheet({
             <circle cx="18.5" cy="12" r="2" />
           </svg>
         </BottomSheetTrigger>
-        <BottomSheetContent
-          title="More"
-          finalFocus={() => (open === "local" ? false : button.current)}
-        >
+        <BottomSheetContent finalFocus={() => (open === "local" ? false : button.current)}>
+          <BottomSheetHeader title="More" />
           <button
             type="button"
             onClick={() => setOpen("local")}
