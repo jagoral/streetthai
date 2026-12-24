@@ -22,6 +22,7 @@ import { PageNotFound } from "./components/page-problem.tsx";
 import { createDbConnection } from "./db/use-street-thai-db.ts";
 import { createFirstSave } from "./features/saved/first-save.ts";
 import { createSavedStore } from "./features/saved/saved-store.ts";
+import { createPlaceStore } from "./features/topics/places.ts";
 import { createFocusReturn } from "./lib/focus-return.ts";
 import { createListScroll } from "./lib/list-scroll.ts";
 import { routeTree } from "./routeTree.gen.ts";
@@ -61,6 +62,7 @@ export function getRouter() {
     access: createAccessStore({ connection: db, billingApi, clock }),
     saved: createSavedStore({ connection: db, clock }),
     firstSave: createFirstSave(() => window.localStorage),
+    places: createPlaceStore(() => window.localStorage),
     focusReturn: createFocusReturn(),
     listScroll: createListScroll(),
     stage: createStageMemory(),

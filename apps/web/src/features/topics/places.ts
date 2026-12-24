@@ -77,7 +77,7 @@ export function usePlaces({ read, subscribe }: PlaceStore): Places {
 }
 
 /** The places once `phrase` was opened, or the same object when that changes nothing. */
-function placesAfter(places: Places, { id, topicId, access }: OpenedPhrase): Places {
+export function placesAfter(places: Places, { id, topicId, access }: OpenedPhrase): Places {
   const freeTopicId = access === "free" ? topicId : places.freeTopicId;
   if (
     places.opened[topicId] === id &&

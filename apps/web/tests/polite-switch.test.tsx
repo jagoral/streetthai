@@ -25,7 +25,9 @@ import {
 import { packDish } from "./dish-content.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
+import { homeSource } from "./home-source.ts";
 import { packPrices } from "./price-content.ts";
+import { topicCatalog } from "./topic-library.ts";
 
 const howMuch = phraseCard("how-much");
 const takeaway = phraseCard("takeaway");
@@ -195,7 +197,8 @@ function Home({ audio, motion }: ScreenProps) {
   const [slower] = useState(createSlowerStore);
   return (
     <HomeStage
-      phrases={[howMuch, takeaway]}
+      {...homeSource(topicCatalog)}
+      first={howMuch}
       dish={undefined}
       price={undefined}
       audio={audio}

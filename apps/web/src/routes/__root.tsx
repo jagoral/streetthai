@@ -23,6 +23,7 @@ import type { DbConnection } from "../db/use-street-thai-db.ts";
 import { RailAccount } from "../features/account/rail-account.tsx";
 import type { FirstSave } from "../features/saved/first-save.ts";
 import type { SavedStore } from "../features/saved/saved-store.ts";
+import type { PlaceStore } from "../features/topics/places.ts";
 import type { FocusReturn } from "../lib/focus-return.ts";
 import type { ListScroll } from "../lib/list-scroll.ts";
 import type { StageMemory } from "../stage/stage-memory.ts";
@@ -43,6 +44,7 @@ export interface RouterContext {
   access: AccessStore;
   saved: SavedStore;
   firstSave: FirstSave;
+  places: PlaceStore;
   focusReturn: FocusReturn;
   listScroll: ListScroll;
   stage: StageMemory;

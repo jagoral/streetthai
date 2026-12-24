@@ -22,7 +22,9 @@ import { packDishes } from "./dish-content.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeClickSounds, clickSoundsSetting } from "./fake-click-sounds.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
+import { homeSource } from "./home-source.ts";
 import { packPrices } from "./price-content.ts";
+import { topicCatalog } from "./topic-library.ts";
 
 const cleanups: (() => void)[] = [];
 
@@ -221,7 +223,8 @@ const screens: readonly Screen[] = [
     path: "/",
     show: ({ audio, slower, voice, onVoiceChange, motion }) => (
       <HomeStage
-        phrases={cards}
+        {...homeSource(topicCatalog)}
+        first={undefined}
         dish={dish}
         price={prices[0]}
         {...{ audio, slower, voice, onVoiceChange, motion }}

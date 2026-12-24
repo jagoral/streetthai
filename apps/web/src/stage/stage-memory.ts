@@ -1,6 +1,6 @@
 import type { Voice } from "@streetthai/content";
 
-/** What a desktop screen leaves for the next one. In memory only, so a reload starts clean. */
+/** What a screen leaves for the next one. In memory only, so a reload starts clean. */
 export interface StageMemory {
   /** Asks the stage that opens `id` to play at once, as after a click on its row. */
   playNext(id: string): void;
@@ -14,6 +14,15 @@ export interface StageMemory {
   readonly lastOpen: Map<string, string>;
   /** How the Learner has just gone from Saved back to Phrases, for the moment in which Phrases opens. */
   leftSaved: "key" | "click" | undefined;
+  /** What Home showed last, so that the ball rides on from there. */
+  home: SceneSeen | undefined;
+}
+
+export interface SceneSeen {
+  /** The Topic and the Scene, as one name. */
+  readonly scene: string;
+  /** Where the ball stood in the Scene. */
+  readonly index: number;
 }
 
 export function createStageMemory(): StageMemory {
@@ -31,5 +40,6 @@ export function createStageMemory(): StageMemory {
     replyVoice: undefined,
     lastOpen: new Map(),
     leftSaved: undefined,
+    home: undefined,
   };
 }

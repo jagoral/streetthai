@@ -24,6 +24,7 @@ import type { RouterContext } from "../src/routes/__root.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeClickSounds, clickSoundsSetting } from "./fake-click-sounds.ts";
 import { frozenPacks } from "./frozen-pack.ts";
+import { placeStore } from "./home-source.ts";
 
 const [pack] = frozenPacks;
 const [card] = pack?.phrases ?? [];
@@ -66,6 +67,7 @@ function contextWith(phrase: PhraseCard): RouterContext {
     paddle: createBrowserPaddleAdapter(),
     access: createAccessStore({ connection: db, billingApi, clock }),
     saved: createSavedStore({ connection: db, clock }),
+    places: placeStore(),
     firstSave: createFirstSave(() => window.localStorage),
     focusReturn: createFocusReturn(),
     listScroll: createListScroll(),

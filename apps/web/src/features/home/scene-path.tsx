@@ -1,0 +1,231 @@
+import type { SceneSummary, Voice } from "@streetthai/content";
+import { toneStrokePath, toneStrokePoint, type Tone } from "@streetthai/ui";
+import { Fragment, useLayoutEffect, useRef } from "react";
+import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
+import { toneStroke } from "../../stage/tune-strokes.tsx";
+
+export interface ScenePathProps {
+  scene: SceneSummary;
+  voice: Voice;
+  /** The place of the next phrase, where the ball waits. The strokes before it have their colour. */
+  next: number;
+  /** Lets the ball ride the stroke before the next one when the path appears, and colour it. */
+  rides: boolean;
+}
+
+/**
+ * The phrases of a Scene as one path: a stroke for each, in the tone of its first syllable, three in a
+ * row and joined by thin links.
+ */
+export function ScenePath({ scene, voice, next, rides }: ScenePathProps) {
+  const tones = scene.phrases.map((phrase) => phrase.tones[voice]);
+  const rows = Array.from({ length: Math.ceil(tones.length / perRow) }, (_, row) =>
+    tones.slice(row * perRow, (row + 1) * perRow),
+  );
+  const path = useRide(tones, next, rides);
+
+  return (
+    <div
+      ref={path}
+      aria-hidden="true"
+      data-slot="scene-path"
+      className="flex flex-1 flex-col justify-center px-1 py-4"
+    >
+      {rows.map((row, rowIndex) => (
+        <Fragment key={rowIndex}>
+          {rowIndex > 0 && <span className="max-h-9 min-h-5 flex-36" />}
+          <div className="flex max-h-21 min-h-12 flex-84">
+            {Array.from({ length: perRow }, (_, column) => {
+              const index = rowIndex * perRow + column;
+              const tone = row[column];
+              const after = row[column + 1];
+              return (
+                <Fragment key={column}>
+                  <span className="relative z-1 min-w-0 flex-1">
+                    {tone !== undefined && (
+                      <>
+                        <PathStroke tone={tone} done={index < next} />
+                        {index === next && <PathBall tone={tone} slot="path-ball" />}
+                        {rides && leavesRow(index, next) && (
+                          <PathBall tone={tone} slot="path-ball-leaving" />
+                        )}
+                      </>
+                    )}
+                  </span>
+                  {column < perRow - 1 && (
+                    <span className="relative w-5 shrink-0">
+                      {tone !== undefined && after !== undefined && (
+                        <PathLink from={tone} to={after} />
+                      )}
+                    </span>
+                  )}
+                </Fragment>
+              );
+            })}
+          </div>
+        </Fragment>
+      ))}
+    </div>
+  );
+}
+
+/** Whether the stroke at `index` is the last of its row and the next phrase stands in the row below. */
+function leavesRow(index: number, next: number): boolean {
+  return index === next - 1 && next % perRow === 0;
+}
+
+interface PathStrokeProps {
+  tone: Tone;
+  done: boolean;
+}
+
+function PathStroke({ tone, done }: PathStrokeProps) {
+  return (
+    <>
+      <StrokeLine tone={tone} className="stroke-stroke-locked" slot="path-stroke" />
+      {done && <StrokeLine tone={tone} className={toneStroke[tone]} slot="path-stroke-done" />}
+    </>
+  );
+}
+
+interface StrokeLineProps {
+  tone: Tone;
+  className: string;
+  slot: string;
+}
+
+function StrokeLine({ tone, className, slot }: StrokeLineProps) {
+  return (
+    <svg
+      data-slot={slot}
+      viewBox="0 0 1 1"
+      preserveAspectRatio="none"
+      className="absolute inset-0 size-full overflow-visible"
+      fill="none"
+      strokeWidth={13}
+      strokeLinecap="round"
+    >
+      <path d={toneStrokePath(tone)} vectorEffect="non-scaling-stroke" className={className} />
+    </svg>
+  );
+}
+
+interface PathLinkProps {
+  from: Tone;
+  to: Tone;
+}
+
+function PathLink({ from, to }: PathLinkProps) {
+  const start = toneStrokePoint(from, 1).y;
+  const end = toneStrokePoint(to, 0).y;
+  return (
+    <svg
+      viewBox="0 0 1 1"
+      preserveAspectRatio="none"
+      className="absolute inset-0 size-full overflow-visible"
+      fill="none"
+      strokeWidth={3}
+      strokeLinecap="round"
+    >
+      <path
+        d={`M0 ${start}C0.7 ${start} 0.3 ${end} 1 ${end}`}
+        vectorEffect="non-scaling-stroke"
+        className="stroke-stroke-link"
+      />
+    </svg>
+  );
+}
+
+interface PathBallProps {
+  tone: Tone;
+  slot: "path-ball" | "path-ball-leaving";
+}
+
+/** The ball at the start of a stroke. The one that leaves a row shows only while it rides. */
+function PathBall({ tone, slot }: PathBallProps) {
+  return (
+    <span
+      data-slot={slot}
+      className="absolute left-0 z-1 size-8.5 -translate-1/2 rounded-full bg-primary ring-4 ring-background data-[slot=path-ball-leaving]:opacity-0"
+      style={{ top: `${toneStrokePoint(tone, 0).y * 100}%` }}
+    />
+  );
+}
+
+/** Plays the ride once, when the path appears. */
+function useRide(tones: readonly Tone[], next: number, rides: boolean) {
+  const path = useRef<HTMLDivElement>(null);
+  const plan = useRef({ tones, next, rides });
+
+  useLayoutEffect(() => {
+    const { tones: all, next: to, rides: wanted } = plan.current;
+    const before = all[to - 1];
+    const after = all[to];
+    if (!wanted || before === undefined || after === undefined || prefersReducedMotion()) return;
+    const part = (slot: string) => path.current?.querySelector(`[data-slot="${slot}"]`);
+    const stroke = [...(path.current?.querySelectorAll('[data-slot="path-stroke-done"]') ?? [])].at(
+      -1,
+    );
+    const ball = part("path-ball");
+    const leaving = part("path-ball-leaving");
+    if (stroke === undefined || ball === null || ball === undefined) return;
+    const { width, height } = stroke.getBoundingClientRect();
+    const crosses = leaving !== null && leaving !== undefined;
+    const gap = crosses ? 0 : gapBetween(stroke, ball);
+    const home = toneStrokePoint(crosses ? before : after, 0).y;
+    const strokeShare = width / (width + gap);
+    const steps = Array.from({ length: 13 }, (_, step) => {
+      const { x, y } = toneStrokePoint(before, step / 12);
+      const shift = crosses ? 0 : width + gap;
+      return {
+        offset: x * strokeShare,
+        transform: `translate(${x * width - shift}px, ${(y - home) * height}px)`,
+      };
+    });
+    const riding = crosses
+      ? [
+          leaving.animate(steps, ride),
+          leaving.animate([{ opacity: 1 }, { opacity: 1, offset: 0.7 }, { opacity: 0 }], {
+            ...ride,
+            easing: "linear",
+          }),
+          ball.animate([{ opacity: 0 }, { opacity: 1 }], {
+            duration: 150,
+            delay: ride.delay + ride.duration - 50,
+            fill: "backwards",
+          }),
+        ]
+      : [ball.animate([...steps, { offset: 1, transform: "translate(0, 0)" }], ride)];
+    riding.push(
+      stroke.animate(
+        [
+          { offset: 0, clipPath: "inset(-200% 100% -200% -7px)" },
+          { offset: strokeShare, clipPath: "inset(-200% -7px -200% -7px)" },
+          { offset: 1, clipPath: "inset(-200% -7px -200% -7px)" },
+        ],
+        ride,
+      ),
+    );
+    return () => {
+      for (const animation of riding) animation.cancel();
+    };
+  }, []);
+
+  return path;
+}
+
+/** How far the start of the next stroke stands from the end of this one, in CSS px. */
+function gapBetween(stroke: Element, ball: Element): number {
+  const { left, width } = ball.getBoundingClientRect();
+  return left + width / 2 - stroke.getBoundingClientRect().right;
+}
+
+const perRow = 3;
+
+/** The ride starts once the screen before it has faded. */
+const ride = {
+  duration: 400,
+  delay: 160,
+  easing: "cubic-bezier(0.645, 0.045, 0.355, 1)",
+  fill: "backwards",
+} as const satisfies KeyframeAnimationOptions;

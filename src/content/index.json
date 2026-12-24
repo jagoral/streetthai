@@ -13,41 +13,22 @@
         {
           "id": "first-breakfast",
           "title": "Breakfast at Lek's",
-          "phrases": [
-            "not-spicy",
-            "no-chili",
-            "bottle-of-water",
-            "delicious",
-            "check-bill"
-          ]
+          "phrases": ["not-spicy", "no-chili", "bottle-of-water", "delicious", "check-bill"]
         },
         {
           "id": "tea-and-a-snack",
           "title": "Iced tea and a snack",
-          "phrases": [
-            "how-much",
-            "takeaway",
-            "less-sweet",
-            "pay-by-scan",
-            "pay-cash"
-          ]
+          "phrases": ["how-much", "takeaway", "less-sweet", "pay-by-scan", "pay-cash"]
         },
         {
           "id": "finding-your-way",
           "title": "Finding your way",
-          "phrases": [
-            "learning-thai",
-            "dont-understand",
-            "speak-slowly",
-            "where-toilet"
-          ]
+          "phrases": ["learning-thai", "dont-understand", "speak-slowly", "where-toilet"]
         },
         {
           "id": "finding-help",
           "title": "Finding help",
-          "phrases": [
-            "stop-here"
-          ]
+          "phrases": ["stop-here"]
         }
       ],
       "bestKnown": "how-much",
@@ -268,28 +249,17 @@
         {
           "id": "order-it-your-way",
           "title": "Order it your way",
-          "phrases": [
-            "less-spicy",
-            "fried-egg",
-            "no-coriander",
-            "order-holy-basil",
-            "medium-spicy"
-          ]
+          "phrases": ["less-spicy", "fried-egg", "no-coriander", "order-holy-basil", "medium-spicy"]
         },
         {
           "id": "coffee-and-cold-drinks",
           "title": "Coffee and cold drinks",
-          "phrases": [
-            "no-sugar",
-            "less-ice"
-          ]
+          "phrases": ["no-sugar", "less-ice"]
         },
         {
           "id": "at-the-table",
           "title": "At the table",
-          "phrases": [
-            "no-ice"
-          ]
+          "phrases": ["no-ice"]
         }
       ],
       "bestKnown": "less-spicy",
@@ -432,28 +402,17 @@
         {
           "id": "at-the-market",
           "title": "At the market",
-          "phrases": [
-            "change-for-thousand"
-          ]
+          "phrases": ["change-for-thousand"]
         },
         {
           "id": "at-the-7-eleven",
           "title": "At the 7-Eleven",
-          "phrases": [
-            "card-minimum",
-            "no-bag",
-            "pay-with-qr"
-          ]
+          "phrases": ["card-minimum", "no-bag", "pay-with-qr"]
         },
         {
           "id": "who-is-paying",
           "title": "Who is paying?",
-          "phrases": [
-            "where-atm",
-            "pay-by-card",
-            "split-bill",
-            "pay-together"
-          ]
+          "phrases": ["where-atm", "pay-by-card", "split-bill", "pay-together"]
         }
       ],
       "bestKnown": "change-for-thousand",
@@ -612,10 +571,7 @@
         {
           "id": "in-the-taxi",
           "title": "In the taxi",
-          "phrases": [
-            "use-meter",
-            "turn-left-here"
-          ]
+          "phrases": ["use-meter", "turn-left-here"]
         }
       ],
       "bestKnown": "use-meter",
@@ -706,17 +662,12 @@
         {
           "id": "temple-and-museum",
           "title": "Temple and museum",
-          "phrases": [
-            "admission-fee",
-            "take-photo"
-          ]
+          "phrases": ["admission-fee", "take-photo"]
         },
         {
           "id": "cafe-and-massage",
           "title": "Cafe and massage",
-          "phrases": [
-            "wifi-password"
-          ]
+          "phrases": ["wifi-password"]
         }
       ],
       "bestKnown": "take-photo",
@@ -833,28 +784,17 @@
         {
           "id": "the-rider-is-here",
           "title": "The rider is here",
-          "phrases": [
-            "leave-at-lobby",
-            "wait-a-moment",
-            "coming-down"
-          ]
+          "phrases": ["leave-at-lobby", "wait-a-moment", "coming-down"]
         },
         {
           "id": "something-is-broken",
           "title": "Something is broken",
-          "phrases": [
-            "aircon-not-cold",
-            "aircon-technician",
-            "time-tomorrow"
-          ]
+          "phrases": ["aircon-not-cold", "aircon-technician", "time-tomorrow"]
         },
         {
           "id": "rent-keys-laundry",
           "title": "Rent, keys and laundry",
-          "phrases": [
-            "rent-transferred",
-            "laundry-ready"
-          ]
+          "phrases": ["rent-transferred", "laundry-ready"]
         }
       ],
       "bestKnown": "leave-at-lobby",
@@ -1029,19 +969,12 @@
         {
           "id": "on-the-pads",
           "title": "On the pads",
-          "phrases": [
-            "go-lighter",
-            "one-more-round"
-          ]
+          "phrases": ["go-lighter", "one-more-round"]
         },
         {
           "id": "catch-your-breath",
           "title": "Catch your breath",
-          "phrases": [
-            "go-harder",
-            "short-rest",
-            "see-you-tomorrow"
-          ]
+          "phrases": ["go-harder", "short-rest", "see-you-tomorrow"]
         }
       ],
       "bestKnown": "one-more-round",

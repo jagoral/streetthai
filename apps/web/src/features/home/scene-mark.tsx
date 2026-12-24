@@ -1,0 +1,73 @@
+import type { SceneSummary, Voice } from "@streetthai/content";
+import { toneStrokePath, toneStrokePoint } from "@streetthai/ui";
+import { Fragment } from "react";
+import { cn } from "../../lib/utils.ts";
+import { toneStroke } from "../../stage/tune-strokes.tsx";
+
+export interface SceneMarkProps {
+  scene: SceneSummary;
+  voice: Voice;
+  /** The place of the open phrase, where the ball stands. The strokes before it have their colour. */
+  next: number;
+}
+
+/** The phrases of a Scene as one small row of joined strokes, beside the name of the Scene. */
+export function SceneMark({ scene, voice, next }: SceneMarkProps) {
+  const tones = scene.phrases.map((phrase) => phrase.tones[voice]);
+  const width = tones.length * step - gap;
+  const place = (index: number, y: number) => ({ x: index * step, y: y * high });
+  const ball = place(next, toneStrokePoint(tones[next] ?? "mid", 0).y);
+
+  return (
+    <svg
+      aria-hidden="true"
+      data-slot="scene-mark"
+      viewBox={`0 0 ${width} ${high}`}
+      className="shrink-0 overflow-visible"
+      style={{ width: `${width / 16}rem`, height: `${high / 16}rem` }}
+      fill="none"
+      strokeLinecap="round"
+    >
+      {tones.map((tone, index) => {
+        const after = tones[index + 1];
+        const from = toneStrokePoint(tone, 1).y * high;
+        const to = after === undefined ? from : toneStrokePoint(after, 0).y * high;
+        const end = index * step + stroke;
+        return (
+          <Fragment key={index}>
+            {after !== undefined && (
+              <path
+                d={`M${end} ${from}C${end + gap * 0.7} ${from} ${end + gap * 0.3} ${to} ${end + gap} ${to}`}
+                strokeWidth={3}
+                className="stroke-stroke-link"
+              />
+            )}
+            <path
+              data-slot="scene-mark-stroke"
+              d={toneStrokePath(tone)}
+              transform={`translate(${index * step} 0) scale(${stroke} ${high})`}
+              vectorEffect="non-scaling-stroke"
+              strokeWidth={4}
+              className={cn(
+                "transition-[stroke] duration-200 ease-settle motion-reduce:transition-none",
+                index < next ? toneStroke[tone] : "stroke-stroke-locked",
+              )}
+            />
+          </Fragment>
+        );
+      })}
+      <circle
+        data-slot="scene-mark-ball"
+        r={6.16}
+        strokeWidth={1.32}
+        className="fill-primary stroke-background transition-transform duration-240 ease-settle motion-reduce:transition-none"
+        style={{ transform: `translate(${ball.x}px, ${ball.y}px)` }}
+      />
+    </svg>
+  );
+}
+
+const stroke = 30;
+const gap = 8;
+const step = stroke + gap;
+const high = 12;

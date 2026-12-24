@@ -4,7 +4,7 @@ import {
   type SceneSummary,
   type TopicSummary,
 } from "@streetthai/content";
-import type { Places } from "./places.ts";
+import { placesAfter, type Places } from "./places.ts";
 
 /** The phrase that comes next for the Learner, and the Scene it stands in. */
 export interface NextPhrase {
@@ -36,6 +36,16 @@ export function nextOnHome(
     phraseAfterPlace(last, places) ??
     (following === undefined ? firstUnfinished(open, places) : startOfTopic(following, places))
   );
+}
+
+/** What follows on Home once `next` was opened. */
+export function followingOnHome(
+  topics: readonly TopicSummary[],
+  places: Places,
+  hasPaidAccess: boolean,
+  { phrase }: NextPhrase,
+): NextPhrase | undefined {
+  return nextOnHome(topics, placesAfter(places, phrase), hasPaidAccess);
 }
 
 /** What Start of a Topic opens: the phrase after the last one that was opened, or the first again. */

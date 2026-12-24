@@ -15,10 +15,12 @@ import type { LearnerSession } from "../src/billing/session-store.ts";
 import type { DbConnection } from "../src/db/use-street-thai-db.ts";
 import { createFirstSave } from "../src/features/saved/first-save.ts";
 import { createSavedStore } from "../src/features/saved/saved-store.ts";
+import { createPlaceStore } from "../src/features/topics/places.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createListScroll } from "../src/lib/list-scroll.ts";
 import { Route as rootRoute, type RouterContext } from "../src/routes/__root.tsx";
 import { Route as tabsRoute } from "../src/routes/_tabs.tsx";
+import { Route as homeRoute } from "../src/routes/_tabs/index.tsx";
 import { Route as phrasesRoute } from "../src/routes/_tabs/phrases.tsx";
 import { Route as cardRoute } from "../src/routes/phrases.$id.index.tsx";
 import { Route as repliesRoute } from "../src/routes/phrases.$id.replies.tsx";
@@ -90,7 +92,7 @@ export interface MountedApp {
   address: () => string;
 }
 
-/** The phrase pages, Saved and the Paywall with their real routes, on a device of their own. */
+/** Home, the phrase pages, Saved and the Paywall with their real routes, on a device of their own. */
 export async function mountApp(path: string, setup: AppSetup = {}): Promise<MountedApp> {
   const { saved = [], signedInAs = null, serve, device, local = new Map<string, string>() } = setup;
   const own = openTestConnection(dbName);
@@ -126,6 +128,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     access: createAccessStore({ connection, billingApi: server.api, clock }),
     saved: createSavedStore({ connection, clock }),
     firstSave: createFirstSave(() => localStorage),
+    places: createPlaceStore(() => localStorage),
     focusReturn: createFocusReturn(),
     listScroll: createListScroll(),
     stage: createStageMemory(),
@@ -167,6 +170,7 @@ const routeTree = joinRoutes();
 function joinRoutes() {
   Object.assign(rootRoute.options, { shellComponent: undefined });
   place(tabsRoute, rootRoute, { id: "/_tabs" });
+  place(homeRoute, tabsRoute, { id: "/", path: "/" });
   place(phrasesRoute, tabsRoute, { id: "/phrases", path: "/phrases" });
   place(phraseRoute, rootRoute, { id: "/phrases/$id", path: "/phrases/$id" });
   place(cardRoute, phraseRoute, { id: "/", path: "/" });
@@ -174,7 +178,7 @@ function joinRoutes() {
   place(plansRoute, rootRoute, { id: "/plans", path: "/plans" });
   place(savedRoute, rootRoute, { id: "/saved", path: "/saved" });
   return rootRoute.addChildren([
-    tabsRoute.addChildren([phrasesRoute]),
+    tabsRoute.addChildren([homeRoute, phrasesRoute]),
     phraseRoute.addChildren([cardRoute, repliesRoute]),
     plansRoute,
     savedRoute,

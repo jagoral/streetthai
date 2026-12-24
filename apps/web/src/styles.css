@@ -130,6 +130,10 @@
   --text-ui-title-wide--line-height: var(--st-text-ui-title-wide-line-height);
   --text-ui-title-wide--letter-spacing: var(--st-text-ui-title-wide-tracking);
   --text-ui-title-wide--font-weight: var(--st-text-ui-title-wide-weight);
+  --text-ui-scene: var(--st-text-ui-scene-size);
+  --text-ui-scene--line-height: var(--st-text-ui-scene-line-height);
+  --text-ui-scene--letter-spacing: var(--st-text-ui-scene-tracking);
+  --text-ui-scene--font-weight: var(--st-text-ui-scene-weight);
   --text-ui-number: var(--st-text-ui-number-size);
   --text-ui-number--line-height: var(--st-text-ui-number-line-height);
   --text-ui-number--letter-spacing: var(--st-text-ui-number-tracking);
@@ -175,6 +179,7 @@
   --animate-tab-gear: tab-gear 760ms cubic-bezier(0.645, 0.045, 0.355, 1);
   --animate-rail-swell: rail-swell 520ms var(--ease-settle);
   --animate-row-hop: row-hop 480ms cubic-bezier(0.645, 0.045, 0.355, 1) infinite alternate;
+  --animate-home-scene: scroll-fade-in 200ms linear;
   --animate-words-rise: words-rise 180ms var(--ease-settle);
   --animate-line-draw: line-draw 300ms linear backwards;
   --animate-ring-pulse: ring-pulse 1s var(--ease-settle) infinite;
