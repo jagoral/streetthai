@@ -10,6 +10,7 @@ import { ClipError } from "../../components/play-button.tsx";
 import { LockIcon } from "../../components/lock-icon.tsx";
 import { PlaySurface } from "../../components/play-surface.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
+import { asTitle } from "../../lib/as-title.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
@@ -75,7 +76,7 @@ export function PhraseList({
       {phrases.length === 0 ? (
         <BodyText>No phrases yet.</BodyText>
       ) : (
-        <ul className="-mx-3 flex flex-col gap-1">
+        <ul className="-mx-3 flex flex-col gap-1 pt-2">
           {open.map((card) => (
             <PhraseRow
               key={card.id}
@@ -103,9 +104,9 @@ export function PhraseList({
                   ref={(element) => focusReturn.returnFocus(id, element)}
                   onClick={() => focusReturn.opened(id)}
                   aria-label={`${asSentence(meaning)} Locked. Opens the Thailand Pass.`}
-                  className="flex min-h-12 items-center gap-3.5 rounded-3xl px-3 py-3 text-ui-md text-muted-foreground transition-colors duration-120 ease-settle wrap-anywhere select-none active:bg-muted"
+                  className="flex min-h-12 items-center gap-3.5 rounded-3xl px-3 py-3 text-ui-lead text-muted-foreground transition-colors duration-120 ease-settle wrap-anywhere select-none active:bg-muted"
                 >
-                  <span className="min-w-0 flex-1">{meaning}</span>
+                  <span className="min-w-0 flex-1">{asTitle(meaning)}</span>
                   <LockIcon className="size-4.5 shrink-0" />
                 </Link>
               </li>
@@ -161,8 +162,8 @@ const PhraseRow = memo(function PhraseRow({
         />
       )}
       <div className="pointer-events-none relative flex min-w-0 flex-1 flex-col gap-1.5">
-        <p aria-hidden="true" className="text-ui-md">
-          {card.meaning}
+        <p aria-hidden="true" className="text-ui-lead">
+          {asTitle(card.meaning)}
         </p>
         <div id={soundId} aria-hidden="true">
           <ToneSyllables

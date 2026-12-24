@@ -25,6 +25,7 @@ import {
   widthOf,
   type Playing,
 } from "./ball-ride-harness.tsx";
+import { asTitle } from "../src/lib/as-title.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { freeList, passList } from "./list-access.ts";
@@ -53,7 +54,7 @@ test("each row shows its meaning and list-size strokes, with no Thai, search, pi
   expect(rows).toHaveLength(shortList.length);
   for (const [index, card] of shortList.entries()) {
     const row = rows[index];
-    expect(row?.querySelector("p")?.textContent).toBe(card.meaning);
+    expect(row?.querySelector("p")?.textContent).toBe(asTitle(card.meaning));
     const phrase = row?.querySelector<HTMLElement>('[data-slot="tone-syllables"]');
     expect(phrase?.dataset["size"]).toBe("list");
     expect(phrase?.querySelectorAll('[data-slot="tone-stroke"]')).toHaveLength(
@@ -256,7 +257,9 @@ describe("the free sample", () => {
     await expect.element(heading).toBeVisible();
     expect(document.querySelectorAll('[data-slot="phrase-row"]')).toHaveLength(free.length);
     const rows = [...document.querySelectorAll('[data-slot="locked-row"]')];
-    expect(rows.map((row) => row.textContent)).toEqual(locked.map(({ meaning }) => meaning));
+    expect(rows.map((row) => row.textContent)).toEqual(
+      locked.map(({ meaning }) => asTitle(meaning)),
+    );
     for (const row of rows) {
       expect(row.querySelectorAll("a, button")).toHaveLength(1);
       expect(row.querySelector('[data-slot="tone-stroke"]')).toBeNull();
@@ -288,7 +291,7 @@ describe("the free sample", () => {
     await mountList(mixed);
     expect(
       [...document.querySelectorAll('[data-slot="phrase-row"] p')].map((row) => row.textContent),
-    ).toEqual(mixed.map(({ meaning }) => meaning));
+    ).toEqual(mixed.map(({ meaning }) => asTitle(meaning)));
     expect(document.querySelectorAll('[data-slot="locked-row"]')).toHaveLength(0);
   });
 

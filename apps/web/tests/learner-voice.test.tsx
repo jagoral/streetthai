@@ -103,10 +103,10 @@ test("saving ka in learner settings switches PhraseList and PhraseCardScreen to 
 
   await page.getByRole("link", { name: `Open: ${first.meaning}` }).click();
   await page.getByRole("button", { name: "More" }).click();
-  await expect.element(page.getByRole("button", { name: "Female", pressed: true })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "Voice Female" })).toBeVisible();
 
-  await page.getByRole("button", { name: "Male" }).click();
-  await expect.element(page.getByRole("button", { name: "Male", pressed: true })).toBeVisible();
+  await page.getByRole("button", { name: "Voice Female" }).click();
+  await expect.element(page.getByRole("button", { name: "Voice Male" })).toBeVisible();
   await expect.poll(() => db.politeParticle()).toBe("krap");
 });
 

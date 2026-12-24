@@ -9,6 +9,7 @@ import { PlaySurface } from "../../components/play-surface.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
+import { asTitle } from "../../lib/as-title.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide, type BallRide } from "../../ride/use-ball-ride.ts";
@@ -58,6 +59,7 @@ export function ExchangeScreen({ card, audio, slower, voices, motion }: Exchange
           </Link>
           <PhraseMoreSheet
             card={card}
+            playback={yours.playback}
             voice={voices.voice}
             onVoiceChange={voices.onVoiceChange}
             reply={{ voice: voices.replyVoice, onVoiceChange: voices.onReplyVoiceChange }}
@@ -176,16 +178,21 @@ function ExchangeLine({
         />
       )}
       <div className="pointer-events-none relative flex flex-col gap-1.5">
-        <div className="flex items-center justify-between gap-3">
-          <p className="text-ui-sm text-muted-foreground">{who}</p>
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3">
+            <p className={cn("text-ui-sm text-muted-foreground", chosen && "w-full py-3")}>{who}</p>
+            <p
+              aria-hidden={clip !== undefined}
+              className={cn(
+                "min-w-0",
+                chosen ? "text-ui-xl font-medium text-balance" : "text-ui-md",
+              )}
+            >
+              {asTitle(meaning)}
+            </p>
+          </div>
           {besideWho}
         </div>
-        <p
-          aria-hidden={clip !== undefined}
-          className={cn(chosen ? "text-ui-xl font-medium text-balance" : "text-ui-md")}
-        >
-          {meaning}
-        </p>
         {chosen && clip?.source === "preview" && (
           <p className="text-ui-sm text-muted-foreground">Preview Audio</p>
         )}
