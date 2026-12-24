@@ -1,21 +1,21 @@
-import { thaiWords, type DishSentence } from "@streetthai/content";
+import { thaiWords, type PhraseLine } from "@streetthai/content";
 import { Fragment, useLayoutEffect, useMemo, useRef, useState } from "react";
 
-export interface VendorThaiProps {
-  sentence: DishSentence;
+export interface ThaiToShowProps {
+  line: Pick<PhraseLine, "thai" | "syllables">;
 }
 
 /**
- * A stored Thai sentence for someone else to read, letter for letter. The type steps down from 54px
+ * A stored Thai line for someone else to read, letter for letter. The type steps down from 54px
  * just enough for the widest word to fit a row, but never below 48px on the screen. Rows break only
  * between its Sound Spelling words, in every browser. A word still too wide for a row at 48px, as on
  * a phone narrower than 360px, breaks between its syllables. Thai that cannot be divided wraps as the
  * browser does it.
  */
-export function VendorThai({ sentence }: VendorThaiProps) {
+export function ThaiToShow({ line }: ThaiToShowProps) {
   const text = useRef<HTMLParagraphElement>(null);
   const [fontSize, setFontSize] = useState(largest);
-  const words = useMemo(() => thaiWords(sentence), [sentence]);
+  const words = useMemo(() => thaiWords(line), [line]);
 
   useLayoutEffect(() => {
     const element = text.current;
@@ -39,12 +39,12 @@ export function VendorThai({ sentence }: VendorThaiProps) {
     <p
       ref={text}
       lang="th"
-      data-slot="vendor-thai"
+      data-slot="thai-to-show"
       className="pt-2 font-thai leading-[1.5] text-wrap wrap-anywhere transition-none **:transition-none [text-rendering:geometricPrecision]"
       style={{ fontSize }}
     >
       {words.length === 1
-        ? sentence.thai
+        ? line.thai
         : words.map((pieces, index) => {
             const word = pieces.join("");
             return (

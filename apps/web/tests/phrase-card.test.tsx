@@ -8,12 +8,13 @@ import { passList } from "./list-access.ts";
 import { designTokens, designTokensCss, tones, type Tone } from "@streetthai/ui";
 import { useParams } from "@tanstack/react-router";
 import { afterEach, beforeAll, describe, expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { cdp, page, userEvent } from "vitest/browser";
 import thinSlicePack from "../../../src/content/packs/thin-slice.json";
 import { PhraseList } from "../src/features/phrases/phrase-list.tsx";
 import globalCss from "../src/styles.css?inline";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
+import { asTitle } from "../src/lib/as-title.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { PhraseCardPage } from "./phrase-card-page.tsx";
 import { cardWithClip, fixtureClipUrl, seedPhrases, worstCaseCard } from "./phrase-content.ts";
@@ -67,7 +68,9 @@ test("/phrases lists every loaded Phrase Card and each row opens /phrases/$id", 
   if (second === undefined) throw new Error("the seed has fewer than two phrases");
   await page.getByRole("link", { name: `Open: ${second.meaning}` }).click();
 
-  await expect.element(page.getByRole("heading", { level: 1, name: second.meaning })).toBeVisible();
+  await expect
+    .element(page.getByRole("heading", { level: 1, name: asTitle(second.meaning) }))
+    .toBeVisible();
   expect(router.state.location.pathname).toBe(`/phrases/${second.id}`);
 
   await page.getByRole("link", { name: "Back to Phrases" }).click();
@@ -79,7 +82,9 @@ test("the card fills the screen with the meaning and boxless tone syllables, and
   if (card === undefined) throw new Error("the seed has no phrase cards");
   mountCard(card, new FakeAudioPlayer());
 
-  await expect.element(page.getByRole("heading", { level: 1, name: card.meaning })).toBeVisible();
+  await expect
+    .element(page.getByRole("heading", { level: 1, name: asTitle(card.meaning) }))
+    .toBeVisible();
   await expect.element(page.getByText(card.tip)).not.toBeInTheDocument();
   const main = page.getByRole("main").element();
   expect(getComputedStyle(main).minHeight).toBe(`${window.innerHeight}px`);
@@ -147,7 +152,7 @@ test("the card offers only Back, More, They may say, Slower and Play", async () 
   ).toEqual([
     "Back to Phrases",
     "More",
-    `They may say ${reply.meaning}`,
+    `They may say ${asTitle(reply.meaning)}`,
     "Slower",
     "Play your line",
   ]);
@@ -252,7 +257,7 @@ test("without a clip for the chosen voice there is no player, and a studio clip 
   await expect.element(page.getByRole("region", { name: "Player" })).not.toBeInTheDocument();
 
   await page.getByRole("button", { name: "More" }).click();
-  await page.getByRole("button", { name: "Female" }).click();
+  await page.getByRole("button", { name: "Voice Male" }).click();
   await userEvent.keyboard("{Escape}");
 
   await expect.element(page.getByRole("button", { name: "Play your line" })).toBeVisible();
@@ -267,13 +272,10 @@ test("More holds Show to Local, the voice and the Tip, and nothing for a missing
   const sheet = page.getByRole("dialog", { name: "More" });
 
   await expect.element(sheet.getByText(card.tip)).toBeVisible();
-  await expect
-    .element(sheet.getByRole("group", { name: "Voice" }).getByRole("button", { name: "Male" }))
-    .toHaveAttribute("aria-pressed", "true");
   const controls = sheet.getByRole("button").elements();
   expect(
     controls.map((control) => control.getAttribute("aria-label") ?? control.textContent),
-  ).toEqual(["Close", `Show to Local${card.lines.male.thai}`, "Male", "Female"]);
+  ).toEqual(["Close", "Show to Local", "Voice Male"]);
 });
 
 test("the voice chosen in More is the one the card shows and plays", async () => {
@@ -282,8 +284,8 @@ test("the voice chosen in More is the one the card shows and plays", async () =>
   mountCard(card, audio);
   await page.getByRole("button", { name: "Slower" }).click();
   await page.getByRole("button", { name: "More" }).click();
-  await page.getByRole("button", { name: "Female" }).click();
-  await expect.element(page.getByRole("button", { name: "Female", pressed: true })).toBeVisible();
+  await page.getByRole("button", { name: "Voice Male" }).click();
+  await expect.element(page.getByRole("button", { name: "Voice Female" })).toBeVisible();
   await userEvent.keyboard("{Escape}");
   await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
 
@@ -372,37 +374,50 @@ describe.each(["light", "dark"] as const)("in %s, the longest phrase at 360px", 
   });
 });
 
-test("the More sheet shows the Thai at 32px in Show to Local, and tapping that Thai expands it to a full-screen view", async () => {
+test("Show to Local fills the screen with the Thai of the chosen voice and plays that line", async () => {
+  const audio = new FakeAudioPlayer();
   const card = cardWithClip("male");
-  mountCard(card, new FakeAudioPlayer());
+  mountCard(card, audio);
 
   await page.getByRole("button", { name: "More" }).click();
-
   const sheet = page.getByRole("dialog", { name: "More" });
   await expect.element(sheet).toBeVisible();
-  const thai = sheet.getByText(card.lines.male.thai);
-  await expect.element(thai).toHaveAttribute("lang", "th");
-  expect(getComputedStyle(thai.element()).fontSize).toBe("32px");
-  await expect
-    .element(sheet.getByRole("button", { name: `Show to Local ${card.lines.male.thai}` }))
-    .toBeVisible();
+  expect(sheet.element().textContent).not.toMatch(thaiScript);
+  await sheet.getByRole("button", { name: "Show to Local" }).click();
 
-  await thai.click();
-
-  const full = page.getByRole("dialog", { name: card.meaning });
+  const full = page.getByRole("dialog", { name: asTitle(card.meaning) });
   await expect.element(full).toBeVisible();
   await expect.element(sheet).not.toBeInTheDocument();
-  const fullThai = full.getByText(card.lines.male.thai);
-  await expect.element(fullThai).toHaveAttribute("lang", "th");
   await settle(full.element());
-  const bounds = full.element().getBoundingClientRect();
-  expect([bounds.top, bounds.left, bounds.width, bounds.height]).toEqual([
-    0,
-    0,
-    window.innerWidth,
-    window.innerHeight,
-  ]);
-  expect(Number.parseFloat(getComputedStyle(fullThai.element()).fontSize)).toBeGreaterThan(32);
+  const { top, left, width, height } = boxOf(full.element());
+  expect([top, left, width, height]).toEqual([0, 0, window.innerWidth, window.innerHeight]);
+  const thai = full.element().querySelector('[lang="th"]');
+  if (thai === null) throw new Error("the screen has no Thai");
+  expect(thai.textContent).toBe(card.lines.male.thai);
+  expect(Number.parseFloat(getComputedStyle(thai).fontSize)).toBeGreaterThanOrEqual(48);
+
+  await full.getByRole("button", { name: "Play it out loud Preview Audio" }).click();
+  expect(audio.started).toEqual([fixtureClipUrl]);
+  await expect.element(full.getByRole("button", { name: "Stop Preview Audio" })).toBeVisible();
+});
+
+test("a finger pulls the More sheet down, and letting go closes it", async () => {
+  mountCard(cardWithClip("male"), new FakeAudioPlayer());
+  await page.getByRole("button", { name: "More" }).click();
+  const sheet = page.getByRole("dialog", { name: "More" });
+  await expect.element(sheet).toBeVisible();
+  await settle(sheet.element());
+  const { left, top, height } = boxOf(sheet.element());
+  const finger = { x: left + 60, y: top + 14 };
+
+  await touch("touchStart", [finger]);
+  for (const share of [0.2, 0.5, 0.8]) {
+    await touch("touchMove", [{ x: finger.x, y: finger.y + height * share }]);
+  }
+  expect(boxOf(sheet.element()).top).toBeGreaterThan(top + height * 0.3);
+  await touch("touchEnd", []);
+
+  await expect.element(sheet).not.toBeInTheDocument();
 });
 
 test("at 360px long Thai strings with stacked tone marks render without overflow", async () => {
@@ -414,17 +429,17 @@ test("at 360px long Thai strings with stacked tone marks render without overflow
   expectNoHorizontalOverflow(page.getByRole("main").element());
 
   await page.getByRole("button", { name: "More" }).click();
-  await page.getByRole("button", { name: "Female" }).click();
-  await expect.element(page.getByRole("button", { name: "Female", pressed: true })).toBeVisible();
+  await page.getByRole("button", { name: "Voice Male" }).click();
+  await expect.element(page.getByRole("button", { name: "Voice Female" })).toBeVisible();
   expectNoHorizontalOverflow(document.querySelector("main") ?? document.body);
   const sheet = page.getByRole("dialog", { name: "More" });
-  await expect.element(sheet.getByText(card.lines.female.thai)).toBeVisible();
   await settle(sheet.element());
   expectNoHorizontalOverflow(sheet.element());
 
-  await sheet.getByText(card.lines.female.thai).click();
-  const full = page.getByRole("dialog", { name: card.meaning });
-  await expect.element(full.getByText(card.lines.female.thai)).toBeVisible();
+  await sheet.getByRole("button", { name: "Show to Local" }).click();
+  const full = page.getByRole("dialog", { name: asTitle(card.meaning) });
+  await expect.element(full).toBeVisible();
+  expect(full.element().querySelector('[lang="th"]')?.textContent).toBe(card.lines.female.thai);
   await settle(full.element());
   expectNoHorizontalOverflow(full.element());
 });
@@ -433,7 +448,9 @@ async function openCard(card: PhraseCard): Promise<void> {
   await page.getByRole("link", { name: "Back to Phrases" }).click();
   await page.getByRole("button", { name: `Play: ${card.meaning}` }).click();
   await page.getByRole("link", { name: `Open: ${card.meaning}` }).click();
-  await expect.element(page.getByRole("heading", { level: 1, name: card.meaning })).toBeVisible();
+  await expect
+    .element(page.getByRole("heading", { level: 1, name: asTitle(card.meaning) }))
+    .toBeVisible();
 }
 
 function mountPhrases(
@@ -478,6 +495,24 @@ async function longestCard(): Promise<PhraseCard> {
 /** Lets the page draw `count` frames, in which a closed sheet could still take the focus back. */
 async function nextFrames(count: number): Promise<void> {
   for (let frame = 0; frame < count; frame += 1) await new Promise(requestAnimationFrame);
+}
+
+interface Finger {
+  x: number;
+  y: number;
+}
+
+type TouchType = "touchStart" | "touchMove" | "touchEnd";
+
+async function touch(type: TouchType, touchPoints: readonly Finger[]): Promise<void> {
+  const frame = window.frameElement?.getBoundingClientRect();
+  await cdp().send("Input.dispatchTouchEvent", {
+    type,
+    touchPoints: touchPoints.map(({ x, y }) => ({
+      x: x + (frame?.left ?? 0),
+      y: y + (frame?.top ?? 0),
+    })),
+  });
 }
 
 /** A sheet stays inside the screen and scrolls to its end, with targets and text as on the card. */
