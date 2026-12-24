@@ -38,6 +38,7 @@ export const shopping: MapTopic = {
           id: "bit-expensive",
           meaning: "It's a bit expensive.",
           intent: "A gentle opening to bargaining at a market.",
+          hint: "The Word Meaning of bpai is too_much. The tip says to use it at markets, but not at food stalls or in shops with price tags, and that bpai here means too much, not go.",
           sentence: "statement",
           to: "seller",
           verbs: [],
@@ -60,6 +61,7 @@ export const shopping: MapTopic = {
           id: "take-two",
           meaning: "I'll take two.",
           intent: "Buy two of the thing you are holding.",
+          hint: "The tip has no grammar: sǎam, three, to swap in, and dtua in place of an for clothes. The Word Meaning of an is things here.",
           sentence: "statement",
           to: "seller",
           verbs: ["take"],
@@ -71,6 +73,7 @@ export const shopping: MapTopic = {
           meaning: "Do you have change for a thousand baht?",
           intent:
             "Paying at a street stall with a one-thousand-baht note from the ATM. Ask whether they have change for a thousand baht.",
+          hint: "The tip says to hold up the note and to ask before you order, because small stalls often cannot change it. Say note, not bill, also in the reply.",
           sentence: "question",
           to: "seller",
           verbs: ["have"],
@@ -82,6 +85,7 @@ export const shopping: MapTopic = {
           meaning: "No, thank you.",
           intent:
             'The warm everyday refusal, built on "never mind", for an offer, a tout or more food. Not a bare "don\'t want", which is blunt.',
+          hint: "The first reply is a plain friendly OK. It does not repeat the learner's own mâi-bpen-rai. The tip has no hard English: use it with street sellers, for more food, or when you leave a shop, because mâi ao, don't want, alone sounds rude.",
           sentence: "statement",
           to: "seller",
           verbs: [],
@@ -132,6 +136,7 @@ export const shopping: MapTopic = {
           meaning: "Yes, heat it up, please.",
           intent:
             "Answer the question every 7-Eleven asks about a toastie or a ready meal: shall I heat it up?",
+          hint: "The tip gives both questions to listen for at the till: ùn mái and wéep mái (shall I heat it up?).",
           sentence: "statement",
           to: "shop",
           verbs: [],
@@ -149,6 +154,7 @@ export const shopping: MapTopic = {
           id: "where-atm",
           meaning: "Where is the ATM?",
           intent: "On the street or in a shopping mall, needing cash. Ask where the ATM is.",
+          hint: "The tip does not tell anybody to hold up a bank card. It helps to follow the answer, for example dtrong-nán, over there.",
           sentence: "question",
           to: "stranger",
           verbs: ["be-at"],
@@ -171,6 +177,7 @@ export const shopping: MapTopic = {
           meaning: "Can we pay separately?",
           intent:
             "Finished eating with friends at a restaurant. Ask whether you can pay separately.",
+          hint: "The tip does not describe the word order. It says when to ask, or how the staff may answer.",
           sentence: "question",
           to: "staff",
           verbs: ["pay", "can"],

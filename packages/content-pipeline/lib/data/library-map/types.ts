@@ -10,6 +10,8 @@ export interface MapPhrase {
   readonly meaning: string;
   /** The brief for the Thai writer, in the role `PhraseBrief.intent` plays for the thin slice. */
   readonly intent: string;
+  /** What a reviewer found, so that the next version avoids it. Only the writer reads it. */
+  readonly hint?: string;
   /** Decides `kâ` or `ká` on the female line. */
   readonly sentence: PhraseBrief["sentence"];
   readonly to: PersonId;
@@ -30,6 +32,13 @@ export interface MapScene {
   readonly id: string;
   readonly title: string;
   readonly phrases: readonly MapPhrase[];
+}
+
+/** An item the owner is asked to hold or cut, because its text cannot be made good enough. */
+export interface Proposal {
+  readonly id: string;
+  readonly decision: "Hold" | "Cut";
+  readonly reason: string;
 }
 
 export interface CultureNote {

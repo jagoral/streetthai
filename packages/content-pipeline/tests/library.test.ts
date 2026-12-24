@@ -2,10 +2,11 @@ import { existsSync } from "node:fs";
 import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { parseStudioPack } from "@streetthai/content";
+import { parseStudioPack, type PhraseCard, type StudioPack } from "@streetthai/content";
 import { afterEach, describe, expect, test } from "vitest";
 import {
   askReviewer,
+  beforeTheMap,
   cardsOf,
   clearReviews,
   libraryItems,
@@ -23,6 +24,7 @@ import {
   workingCopy,
   type Library,
 } from "../index.ts";
+import { proposals } from "../library-map.ts";
 import { generated, generatedDish, textPack } from "./builders.ts";
 import {
   day,
@@ -36,7 +38,7 @@ import {
 } from "./library-builders.ts";
 
 const pack = parseStudioPack(textPack());
-const start = libraryOf(pack);
+const start = libraryOf(explainedPack());
 const unpublished: Library = { ...start, published: [] };
 const missingParticle = "line: the line must end with *.";
 const folders: string[] = [];
@@ -60,6 +62,11 @@ describe("the committed library", async () => {
     expect(library.manifest).toEqual(manifestOfMap(library.manifest));
     expect(items.length).toBeGreaterThan(300);
     expect(library.manifest.topics.filter(({ isTestOnly }) => isTestOnly)).toHaveLength(1);
+  });
+
+  test("knows every item somebody proposes to hold or cut", () => {
+    const ids = new Set(items.map(({ id }) => id));
+    expect(proposals.map(({ id }) => id).filter((id) => !ids.has(id))).toEqual([]);
   });
 
   test("has a complete list for the native speaker", () => {
@@ -159,6 +166,30 @@ describe("the texts still to write", () => {
     expect([...missingTexts(decided(ready, "hold", ["joke"])).keys()]).not.toContain("joke");
   });
 
+  test("include a published phrase of the map without Word Meanings, with the card as it is", () => {
+    const bare = libraryOf(pack);
+    const missing = missingTexts(bare);
+    expect([...missing.keys()]).toEqual(["stop-here"]);
+    expect(missing.get("stop-here")?.[0]).toContain("has no Word Meanings");
+    expect(missing.get("stop-here")).toContain("Meaning: Please stop at the market.");
+    const topics = bare.manifest.topics.map((each) => ({ ...each, id: beforeTheMap }));
+    expect([...missingTexts({ ...bare, manifest: { topics } }).keys()]).toEqual([]);
+  });
+
+  test("ask only for the change when the owner wants a published phrase changed", () => {
+    const wanted = missingTexts(decided(settled(libraryOf(pack)), "change", ["stop-here"]));
+    expect(wanted.get("stop-here")).toEqual(["The owner wants a change: As agreed."]);
+  });
+
+  test("include a published phrase the map changed, to be written anew", () => {
+    const [card] = pack.phrases;
+    const phrases = card === undefined ? [] : [{ ...card, id: "coming-down" }];
+    const missing = missingTexts(libraryOf({ ...pack, phrases }));
+    expect(missing.get("coming-down")).toEqual([
+      "The published card says something else than this brief. Write a new one.",
+    ]);
+  });
+
   test("include an item somebody wants rewritten, and refuse one the library does not have", () => {
     expect([...missingTexts(start, ["joke"]).keys()]).toEqual(["joke"]);
     expect(() => missingTexts(start, ["jok"])).toThrow(UnknownItemError);
@@ -184,7 +215,17 @@ describe("the blind reviewer's desk", () => {
     expect((await askReviewer(folder, start)).toScore).toEqual(["joke"]);
     const request = await readFile(join(folder, `${name}.score.md`), "utf8");
     expect(request).toContain("Joke");
+    expect(request).toContain("A customer orders one portion");
     expect(request).toContain(answered.line);
+  });
+
+  test("tells the reviewer where a line is said, once the Thai is translated", async () => {
+    const folder = await emptyFolder();
+    const name = nameOf("baht-40");
+    await writeFile(join(folder, `${name}.translate.json`), JSON.stringify(answered));
+    await askReviewer(folder, start);
+    const request = await readFile(join(folder, `${name}.score.md`), "utf8");
+    expect(request).toContain("Where it is said: At a stall. A listening drill");
   });
 
   test("takes a finished review once, and clears the desk of it", async () => {
@@ -236,4 +277,20 @@ async function emptyFolder(): Promise<string> {
   const folder = await mkdtemp(join(tmpdir(), "library-"));
   folders.push(folder);
   return folder;
+}
+
+/** The pack with a Word Meaning for every word of its phrases, as the library writes them today. */
+function explainedPack(): StudioPack {
+  return {
+    ...pack,
+    phrases: pack.phrases.map((card) => ({
+      ...card,
+      lines: { male: explainedLine(card.lines.male), female: explainedLine(card.lines.female) },
+    })),
+  };
+}
+
+function explainedLine(line: PhraseCard["lines"]["male"]): PhraseCard["lines"]["male"] {
+  const words = line.syllables.filter(({ joinsNext }) => !joinsNext);
+  return { ...line, wordMeanings: words.slice(1).map(() => "word") };
 }

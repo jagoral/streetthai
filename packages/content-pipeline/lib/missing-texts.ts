@@ -1,3 +1,4 @@
+import { verdicts } from "./data/library-map/verdicts.ts";
 import {
   isWanted,
   libraryItems,
@@ -6,6 +7,8 @@ import {
   type LibraryItem,
 } from "./library-item.ts";
 import type { Library } from "./library.ts";
+import { beforeTheMap } from "./map-manifest.ts";
+import { saidText } from "./review-page-data.ts";
 import type { WriterReasons } from "./writer-desk.ts";
 
 /** A text the blind reviewer failed this many times is not written again. People decide about it. */
@@ -21,8 +24,8 @@ export class UnknownItemError extends Error {
 
 /**
  * The items a writer must write, each with its reasons: those without a text, those whose text fails
- * today's checks, the blind review or the native speaker, those the owner wants changed, and those in
- * `rewrite`. Held and cut items wait.
+ * today's checks, the blind review or the native speaker, those the owner wants changed, phrases of the
+ * map published before there were Word Meanings, and those in `rewrite`. Held and cut items wait.
  */
 export function missingTexts(library: Library, rewrite: readonly string[] = []): WriterReasons {
   const items = libraryItems(library);
@@ -47,7 +50,7 @@ function reasonsFor(item: LibraryItem, { reviews }: Library): readonly string[] 
     native === undefined &&
     failures < maxFailedReviews;
   const wantsChange = decision?.decision === "change" && decision.textHash === (hash ?? null);
-  return [
+  const problems = [
     ...textProblems,
     ...(isFailed ? ["The blind reviewer failed it.", ...review.problems] : []),
     ...(isFailed && review.better !== null ? [`The reviewer would say: ${review.better}`] : []),
@@ -55,5 +58,24 @@ function reasonsFor(item: LibraryItem, { reviews }: Library): readonly string[] 
       ? [`The native speaker refused it${native.note === null ? "." : `: ${native.note}`}`]
       : []),
     ...(wantsChange ? [`The owner wants a change: ${decision.note ?? "no note."}`] : []),
+  ];
+  return problems.length > 0 ? problems : wordMeaningReasons(item);
+}
+
+/**
+ * Asks for the card Learners have now, unless the map changed what it says, because its clips are used
+ * again only while its Thai is equal.
+ */
+function wordMeaningReasons({ id, card, topic }: LibraryItem): readonly string[] {
+  if (card === undefined || !("replyVariants" in card) || topic.id === beforeTheMap) return [];
+  if (card.lines.male.wordMeanings !== undefined) return [];
+  const verdict = verdicts.find((each) => each.id === id)?.verdict;
+  if (verdict === "replace") return [];
+  if (verdict === "change") {
+    return ["The published card says something else than this brief. Write a new one."];
+  }
+  return [
+    "The published card has no Word Meanings. Write it again with a meaning for each word of the line, and keep its Thai, Sound Spelling, replies and meanings exactly. Change its tip only where the tip is wrong or unclear. The card says:",
+    ...saidText(card),
   ];
 }

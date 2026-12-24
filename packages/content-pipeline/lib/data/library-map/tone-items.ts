@@ -7,7 +7,7 @@ export const toneItems: readonly ToneItem[] = [
   {
     id: "tone-aunt-or-uncle-younger-than-a-parent",
     group: 2,
-    meaning: "aunt or uncle (younger than a parent)",
+    meaning: "mother's younger sister or brother",
     tone: "high",
     soundSpelling: "náa",
   },
@@ -69,6 +69,12 @@ export const toneItems: readonly ToneItem[] = [
   { id: "tone-face", group: 16, meaning: "face", tone: "falling" },
   { id: "tone-news", group: 17, meaning: "news", tone: "low", soundSpelling: "kàao" },
   { id: "tone-fishy-smell", group: 17, meaning: "fishy smell", tone: "mid" },
-  { id: "tone-time-turn", group: 18, meaning: "time, turn", tone: "mid", soundSpelling: "tii" },
+  {
+    id: "tone-time-turn",
+    group: 18,
+    meaning: "time, as in one more time",
+    tone: "mid",
+    soundSpelling: "tii",
+  },
   { id: "tone-place-at", group: 18, meaning: "place, at", tone: "falling", soundSpelling: "tîi" },
 ];
