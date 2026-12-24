@@ -1,0 +1,141 @@
+import { buildUpSchema, mostReplies, phraseAccesses } from "@streetthai/content";
+import { z } from "zod";
+
+/** Every item StreetThai gives a voice, by Topic, with the brief the owner agreed to. */
+export type Manifest = z.infer<typeof manifestSchema>;
+
+export type Topic = z.infer<typeof topicSchema>;
+
+export type ManifestItem = z.infer<typeof itemSchema>;
+
+export type ItemKind = ManifestItem["kind"];
+
+export type PhraseBrief = Omit<z.infer<typeof phraseSchema>, "kind">;
+
+export type WordBrief = Omit<z.infer<typeof wordSchema>, "kind">;
+
+export type PriceBrief = Omit<z.infer<typeof priceSchema>, "kind">;
+
+export type DishBrief = Omit<z.infer<typeof dishSchema>, "kind">;
+
+/** Thrown when the manifest is not one library: it names every problem. */
+export class ManifestError extends Error {
+  readonly problems: readonly string[];
+
+  constructor(problems: readonly string[]) {
+    super(`The library manifest is invalid:\n${problems.map((line) => `  - ${line}`).join("\n")}`);
+    this.name = "ManifestError";
+    this.problems = problems;
+  }
+}
+
+export function parseManifest(text: string): Manifest {
+  const result = manifestSchema.safeParse(JSON.parse(text));
+  if (!result.success) {
+    throw new ManifestError(
+      result.error.issues.map(({ path, message }) => `${path.map(String).join(".")}: ${message}`),
+    );
+  }
+  const problems = libraryProblems(result.data);
+  if (problems.length > 0) throw new ManifestError(problems);
+  return result.data;
+}
+
+function libraryProblems({ topics }: Manifest): readonly string[] {
+  const items = topics.flatMap((topic) => topic.items);
+  const buildUps = topics.flatMap((topic) => topic.buildUps);
+  const kinds = new Map(items.map(({ id, kind }) => [id, kind]));
+  return [
+    ...repeated([...items, ...buildUps].map(({ id }) => id)).map(
+      (id) => `The id ${id} is used twice.`,
+    ),
+    ...repeated(topics.map(({ id }) => id)).map((id) => `The Topic ${id} is there twice.`),
+    ...buildUps.flatMap(({ id, steps }) =>
+      steps.flatMap((step) => {
+        const [kind, item] = "word" in step ? ["word", step.word] : ["phrase", step.phrase];
+        return kinds.get(item) === kind ? [] : [`The Build-up ${id} needs the ${kind} ${item}.`];
+      }),
+    ),
+    ...items.flatMap((item) =>
+      item.kind === "price" && item.id !== `baht-${item.amount}`
+        ? [`The price ${item.id} must be called baht-${item.amount}.`]
+        : [],
+    ),
+  ];
+}
+
+function repeated(ids: readonly string[]): readonly string[] {
+  return [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
+}
+
+const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const english = z
+  .string()
+  .trim()
+  .min(1)
+  .refine((text) => !/\p{Script=Thai}/u.test(text), "The manifest holds no Thai script.");
+const spoken = {
+  id,
+  situation: english,
+  intent: english,
+  /** Decides `kâ` or `ká` on the female line. */
+  sentence: z.enum(["statement", "question"]),
+  /** What else the writer must know, such as who hears the line. */
+  notes: z.array(english).optional(),
+};
+
+const phraseSchema = z
+  .strictObject({
+    kind: z.literal("phrase"),
+    ...spoken,
+    /** Whether the phrase is free or needs the Thailand Pass, which the owner decides. */
+    access: z.enum(phraseAccesses),
+    /** How many Reply Variants the card has. */
+    replies: z.number().int().min(0).max(mostReplies),
+    /** When to say a reaction. A phrase with a Cue has no Reply Variants. */
+    cue: english.optional(),
+  })
+  .refine(({ cue, replies }) => cue === undefined || replies === 0, {
+    path: ["cue"],
+    message: "A reaction has a Cue or replies, not both.",
+  });
+
+/** A single word, or a Build-up step of a few words. */
+const wordSchema = z.strictObject({ kind: z.literal("word"), ...spoken });
+
+/** A price a vendor says. `short` asks for the clipped spoken form, such as "thousand two". */
+const priceSchema = z.strictObject({
+  kind: z.literal("price"),
+  id,
+  amount: z.number().int().min(1).max(9999),
+  reading: z.enum(["full", "short"]),
+  situation: english,
+});
+
+/** A dish to order. Learners see `name`; `description` tells the writer which dish it is. */
+const dishSchema = z.strictObject({
+  kind: z.literal("dish"),
+  id,
+  name: english,
+  description: english,
+});
+
+const itemSchema = z.discriminatedUnion("kind", [
+  phraseSchema,
+  wordSchema,
+  priceSchema,
+  dishSchema,
+]);
+
+const topicSchema = z.strictObject({
+  id,
+  title: english,
+  /** Whether the native speaker reads every item of the Topic, or a sample of it. */
+  nativeReads: z.enum(["all", "sample"]),
+  /** Recorded for a test of the voice, and never published to Learners. */
+  isTestOnly: z.boolean(),
+  items: z.array(itemSchema),
+  buildUps: z.array(buildUpSchema),
+});
+
+const manifestSchema = z.strictObject({ topics: z.array(topicSchema) });

@@ -62,6 +62,23 @@ export function cardToneMismatches(
   return [...found.values()];
 }
 
+/** The words of a card that are said with other tones than their letters give, as exceptions. */
+export function wordsWithOtherTones(card: LibraryCard): readonly ToneException[] {
+  const found = new Map(
+    cardLines(card)
+      .flatMap(({ line }) => wordsOf(line))
+      .filter(({ syllables }) => syllables.some(({ written, derived }) => written !== derived))
+      .map(({ thai, syllables }) => ({
+        word: thai,
+        tones: syllables.map(({ written }) => written),
+      }))
+      .map((exception) => [JSON.stringify(exception), exception]),
+  );
+  return [...found.values()].filter(
+    ({ word }) => !fixedToneExceptions.some((exception) => exception.word === word),
+  );
+}
+
 interface CheckedWord {
   readonly thai: string;
   readonly syllables: readonly ToneMismatch[];

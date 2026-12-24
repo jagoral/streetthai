@@ -1,6 +1,7 @@
 import { mostReplies, type Syllable } from "@streetthai/content";
 import { tones } from "@streetthai/ui";
 import { z } from "zod";
+import type { ItemKind } from "./manifest.ts";
 
 export interface GeneratedWord {
   readonly thai: string;
@@ -75,9 +76,7 @@ export const generatedSchemas = {
   word: wordSchema,
   price: lineOnlySchema,
   dish: lineOnlySchema,
-} as const;
-
-export type ItemKind = keyof typeof generatedSchemas;
+} as const satisfies Readonly<Record<ItemKind, z.ZodType>>;
 
 export type ParseResult<Value> =
   | { readonly ok: true; readonly value: Value }

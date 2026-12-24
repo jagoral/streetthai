@@ -1,0 +1,239 @@
+import { existsSync } from "node:fs";
+import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { parseStudioPack } from "@streetthai/content";
+import { afterEach, describe, expect, test } from "vitest";
+import {
+  askReviewer,
+  cardsOf,
+  clearReviews,
+  libraryItems,
+  manifestOfMap,
+  ManifestError,
+  maxFailedReviews,
+  missingFromNativeList,
+  missingTexts,
+  parseManifest,
+  readLibrary,
+  repoRoot,
+  spotCheckOf,
+  takeReviews,
+  UnknownItemError,
+  workingCopy,
+  type Library,
+} from "../index.ts";
+import { generated, generatedDish, textPack } from "./builders.ts";
+import {
+  day,
+  decided,
+  fullScores,
+  libraryOf,
+  listed,
+  read,
+  reviewed,
+  settled,
+} from "./library-builders.ts";
+
+const pack = parseStudioPack(textPack());
+const start = libraryOf(pack);
+const unpublished: Library = { ...start, published: [] };
+const missingParticle = "line: the line must end with *.";
+const folders: string[] = [];
+
+afterEach(async () => {
+  for (const folder of folders.splice(0)) await rm(folder, { recursive: true });
+});
+
+describe("the committed library", async () => {
+  const library = await readLibrary(workingCopy(repoRoot));
+  const items = libraryItems(library);
+
+  test("has a brief for every published item, and a text that passes for every stored one", () => {
+    const briefed = new Set(items.map(({ id }) => id));
+    const published = library.published.flatMap(cardsOf).map(([id]) => id);
+    expect(published.filter((id) => !briefed.has(id))).toEqual([]);
+    expect(items.filter(({ textProblems }) => textProblems.length > 0)).toEqual([]);
+  });
+
+  test("has every item of the library map, as the map has it", () => {
+    expect(library.manifest).toEqual(manifestOfMap(library.manifest));
+    expect(items.length).toBeGreaterThan(300);
+    expect(library.manifest.topics.filter(({ isTestOnly }) => isTestOnly)).toHaveLength(1);
+  });
+
+  test("has a complete list for the native speaker", () => {
+    expect(missingFromNativeList(library)).toEqual([]);
+  });
+
+  test("a pack shows a spot-check only while it is the pack that was heard", () => {
+    for (const published of library.published) {
+      expect(published.spotCheck).toEqual(spotCheckOf(published, library.spotChecks));
+    }
+  });
+});
+
+describe("the manifest", () => {
+  const phrase = {
+    kind: "phrase",
+    id: "stop-here",
+    situation: "In a taxi",
+    intent: "Stop.",
+    sentence: "statement",
+    access: "free",
+    replies: 1,
+  };
+  const word = { ...phrase, kind: "word", id: "stop", access: undefined, replies: undefined };
+  const price = { kind: "price", id: "baht-40", amount: 40, reading: "full", situation: "A stall" };
+
+  test("reads a library, and lets a Build-up use words of another Topic", () => {
+    const steps = [{ word: "stop" }, { word: "stop" }, { phrase: "stop-here" }];
+    const topics = [topic("taxi", [phrase], [{ id: "build-stop", steps }]), topic("words", [word])];
+    expect(parseManifest(JSON.stringify({ topics })).topics).toHaveLength(2);
+  });
+
+  test.each([
+    ["an id used in two Topics", [topic("a", [phrase]), topic("b", [phrase])], "used twice"],
+    ["a Topic that is there twice", [topic("a", []), topic("a", [])], "there twice"],
+    [
+      "a Build-up step nobody writes",
+      [
+        topic(
+          "a",
+          [phrase],
+          [{ id: "b", steps: [{ word: "x" }, { word: "x" }, { phrase: "stop-here" }] }],
+        ),
+      ],
+      "needs the word x",
+    ],
+    [
+      "a price with another id",
+      [topic("a", [{ ...price, id: "baht-50" }])],
+      "must be called baht-40",
+    ],
+    ["Thai script", [topic("a", [{ ...phrase, intent: "จอด" }])], "no Thai script"],
+    ["a Cue beside replies", [topic("a", [{ ...phrase, cue: "Later" }])], "not both"],
+  ])("refuses %s", (_name, topics, message) => {
+    const text = JSON.stringify({ topics });
+    expect(() => parseManifest(text)).toThrow(ManifestError);
+    expect(() => parseManifest(text)).toThrow(message);
+  });
+});
+
+describe("the texts still to write", () => {
+  test("are the items without a text, and not those already published or stored", () => {
+    expect([...missingTexts(unpublished).keys()]).toEqual([
+      "stop-here",
+      "baht-40",
+      "politely",
+      "joke",
+    ]);
+    expect([...missingTexts(start).keys()]).toEqual([]);
+    const texts = new Map([["joke", generatedDish()]]);
+    expect([...missingTexts({ ...unpublished, texts }).keys()]).not.toContain("joke");
+  });
+
+  test("include a stored text that fails today's checks, with its problems", () => {
+    const texts = new Map([["stop-here", generated({ line: "จอด=jɔ̀ɔt:l=stop" })]]);
+    expect(missingTexts({ ...start, texts }).get("stop-here")).toContain(missingParticle);
+  });
+
+  test("include what the reviewer failed, until it failed too often", () => {
+    const weak = { ...fullScores, meaning: 0 };
+    let library = reviewed(start, weak);
+    expect(missingTexts(library).get("joke")).toEqual(["The blind reviewer failed it."]);
+    for (let round = 1; round < maxFailedReviews; round += 1) library = reviewed(library, weak);
+    expect(missingTexts(library).has("joke")).toBe(false);
+  });
+
+  test("include what the native speaker refused and what the owner wants changed", () => {
+    const refused = read(listed(reviewed(start)), { refused: ["joke"] });
+    expect(missingTexts(refused).get("joke")).toEqual(["The native speaker refused it."]);
+    expect(missingTexts(decided(settled(start), "change", ["joke"])).get("joke")).toEqual([
+      "The owner wants a change: As agreed.",
+    ]);
+  });
+
+  test("leave out held and cut items", () => {
+    const ready = reviewed(unpublished);
+    expect([...missingTexts(decided(ready, "hold", ["joke"])).keys()]).not.toContain("joke");
+  });
+
+  test("include an item somebody wants rewritten, and refuse one the library does not have", () => {
+    expect([...missingTexts(start, ["joke"]).keys()]).toEqual(["joke"]);
+    expect(() => missingTexts(start, ["jok"])).toThrow(UnknownItemError);
+  });
+});
+
+describe("the blind reviewer's desk", () => {
+  const answered = { line: "Stop at the market.", replies: [] };
+
+  test("asks for a translation of the Thai alone, and shows the intent only after it", async () => {
+    const folder = await emptyFolder();
+    expect((await askReviewer(folder, start)).toTranslate).toHaveLength(4);
+    const requests = await readdir(folder);
+    for (const file of requests) {
+      const request = await readFile(join(folder, file), "utf8");
+      expect(file).toMatch(/^[0-9a-f]{16}\.translate\.md$/);
+      for (const hint of ["stop-here", "Say it.", "Politely", "Joke", "market"]) {
+        expect(request).not.toContain(hint);
+      }
+    }
+    const name = nameOf("joke");
+    await writeFile(join(folder, `${name}.translate.json`), JSON.stringify(answered));
+    expect((await askReviewer(folder, start)).toScore).toEqual(["joke"]);
+    const request = await readFile(join(folder, `${name}.score.md`), "utf8");
+    expect(request).toContain("Joke");
+    expect(request).toContain(answered.line);
+  });
+
+  test("takes a finished review once, and clears the desk of it", async () => {
+    const folder = await emptyFolder();
+    const name = nameOf("joke");
+    const scores = { scores: fullScores, problems: [], better: null };
+    await writeFile(join(folder, `${name}.translate.json`), JSON.stringify(answered));
+    await writeFile(join(folder, `${name}.score.json`), JSON.stringify(scores));
+    const { reviews, taken, refused } = await takeReviews(folder, start, dateOf);
+    expect(refused.size).toBe(0);
+    expect(reviews["joke"]).toMatchObject([{ backTranslation: answered, date: day }]);
+    await clearReviews(folder, taken);
+    expect(await readdir(folder)).toEqual([]);
+    expect((await askReviewer(folder, { ...start, reviews })).toTranslate).not.toContain("joke");
+  });
+
+  test("scores without a translation do not count, and a bad answer is thrown away", async () => {
+    const folder = await emptyFolder();
+    const name = nameOf("joke");
+    const file = join(folder, `${name}.score.json`);
+    await writeFile(file, JSON.stringify({ scores: fullScores, problems: [], better: null }));
+    expect((await takeReviews(folder, start, dateOf)).taken).toEqual([]);
+    await writeFile(join(folder, `${name}.translate.json`), JSON.stringify(answered));
+    await writeFile(file, JSON.stringify({ scores: { meaning: 9 } }));
+    const { taken, refused } = await takeReviews(folder, start, dateOf);
+    expect(taken).toEqual([]);
+    expect([...refused.keys()]).toEqual(["joke"]);
+    expect(existsSync(file)).toBe(false);
+  });
+});
+
+async function dateOf(): Promise<string> {
+  return day;
+}
+
+function nameOf(id: string): string {
+  return (
+    libraryItems(start)
+      .find((item) => item.id === id)
+      ?.hash?.slice(0, 16) ?? ""
+  );
+}
+
+function topic(id: string, items: readonly object[], buildUps: readonly object[] = []) {
+  return { id, title: "Topic", nativeReads: "sample", isTestOnly: false, items, buildUps };
+}
+
+async function emptyFolder(): Promise<string> {
+  const folder = await mkdtemp(join(tmpdir(), "library-"));
+  folders.push(folder);
+  return folder;
+}

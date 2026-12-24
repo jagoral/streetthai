@@ -1,0 +1,170 @@
+import { type StudioPack } from "@streetthai/content";
+import { briefedItem, type BriefedItem } from "./briefed-items.ts";
+import { fixedToneExceptions, type ToneException } from "./data/tone-rules.ts";
+import type { Library } from "./library.ts";
+import type { LibraryCard } from "./map-lines.ts";
+import {
+  reviewCriteria,
+  type Decision,
+  type NativeVerdict,
+  type Review,
+} from "./parse/library-records.ts";
+import type { ManifestItem, Topic } from "./parse/manifest.ts";
+import { textHash } from "./text-hash.ts";
+import { cardToneMismatches, type ToneMismatch } from "./tone-check.ts";
+
+export type ItemState = "undecided" | "approved" | "held" | "cut";
+
+/** The one record of an item: its text, and what everybody said about exactly that text. */
+export interface LibraryItem extends BriefedItem {
+  readonly topic: Topic;
+  readonly brief: ManifestItem;
+  /** The checked text, or the published card while nobody has written a new one. */
+  readonly card: LibraryCard | undefined;
+  readonly hash: string | undefined;
+  /** What today's checks find wrong with the stored answer. */
+  readonly textProblems: readonly string[];
+  /** The card Learners have now. */
+  readonly published: LibraryCard | undefined;
+  /** Tones the letters contradict and no native speaker has confirmed. */
+  readonly tones: readonly ToneMismatch[];
+  /** The blind review of this text. */
+  readonly review: Review | undefined;
+  /** The native verdict on this text. */
+  readonly native: NativeVerdict | undefined;
+  /** Whether the native speaker refused an earlier text of this item. */
+  readonly wasRefused: boolean;
+  /** The owner's latest decision, which may be about an earlier text. */
+  readonly decision: Decision | undefined;
+  readonly state: ItemState;
+  /** Whether the text changed after the owner approved it. */
+  readonly hasChanged: boolean;
+}
+
+/** Puts together the record of every item, in the order of the manifest. */
+export function libraryItems(library: Library): readonly LibraryItem[] {
+  const exceptions = [
+    ...fixedToneExceptions,
+    ...library.nativeVerdicts.flatMap(({ confirmedTones }) => confirmedTones),
+  ];
+  const published = new Map(library.published.flatMap(cardsOf));
+  return library.manifest.topics.flatMap((topic) =>
+    topic.items.map((brief) => libraryItem({ library, topic, brief, exceptions, published })),
+  );
+}
+
+/** Every card of a pack by its id, a dish by its slug. */
+export function cardsOf(pack: StudioPack): readonly (readonly [string, LibraryCard])[] {
+  return [
+    ...[...pack.phrases, ...pack.prices, ...pack.words].map((card) => [card.id, card] as const),
+    ...pack.dishes.map((dish) => [dish.slug, dish] as const),
+  ];
+}
+
+/** The points of a review without a fault: 2 for each criterion. */
+export const mostPoints = 2 * reviewCriteria.length;
+
+const fewestPoints = 12;
+
+/** A review fails a text for any 0, and for fewer than `fewestPoints` of `mostPoints`. */
+export function reviewPasses({ scores }: Pick<Review, "scores">): boolean {
+  const points = Object.values(scores);
+  return !points.includes(0) && points.reduce((total, point) => total + point, 0) >= fewestPoints;
+}
+
+/** Whether the native speaker said "no" to any part. */
+export function nativeRefuses({ marks }: Pick<NativeVerdict, "marks">): boolean {
+  return Object.values(marks).includes("no");
+}
+
+/** Whether an item is still meant to be recorded, so not held and not cut. */
+export function isWanted({ state }: Pick<LibraryItem, "state">): boolean {
+  return state === "undecided" || state === "approved";
+}
+
+/** Why an item cannot be approved, whoever asks. */
+export function approvalBlockers(item: LibraryItem): readonly string[] {
+  return [
+    ...(item.card === undefined ? ["It has no text that passes the checks."] : []),
+    ...(item.card !== undefined && item.review === undefined
+      ? ["The blind reviewer has not read this text."]
+      : []),
+    ...(item.native !== undefined && nativeRefuses(item.native)
+      ? ["The native speaker refused this text."]
+      : []),
+    ...item.tones.map(
+      ({ word, written, derived }) =>
+        `"${word}" is written ${written} but spelled ${derived}, and no native speaker has confirmed it.`,
+    ),
+  ];
+}
+
+interface ItemSource {
+  readonly library: Library;
+  readonly topic: Topic;
+  readonly brief: ManifestItem;
+  readonly exceptions: readonly ToneException[];
+  readonly published: ReadonlyMap<string, LibraryCard>;
+}
+
+function libraryItem(source: ItemSource): LibraryItem {
+  const { library, topic, brief, exceptions } = source;
+  const briefed = briefedItem(brief);
+  const published = source.published.get(brief.id);
+  const { card, textProblems } = currentText(briefed, library.texts.get(brief.id), published);
+  const hash = card === undefined ? undefined : textHash(card);
+  const verdicts = library.nativeVerdicts.filter(({ id }) => id === brief.id);
+  const decision = library.decisions[brief.id];
+  const isSameText = decision?.textHash === hash;
+  return {
+    ...briefed,
+    topic,
+    brief,
+    card,
+    hash,
+    textProblems,
+    published,
+    tones: card === undefined ? [] : cardToneMismatches(card, exceptions),
+    review: library.reviews[brief.id]?.findLast((review) => review.textHash === hash),
+    native: verdicts.findLast((verdict) => verdict.textHash === hash),
+    wasRefused: verdicts.some((verdict) => verdict.textHash !== hash && nativeRefuses(verdict)),
+    decision,
+    state: stateOf(decision, isSameText),
+    hasChanged: decision?.decision === "approve" && !isSameText,
+  };
+}
+
+function stateOf(decision: Decision | undefined, isSameText: boolean): ItemState {
+  switch (decision?.decision) {
+    case "hold":
+      return "held";
+    case "cut":
+      return "cut";
+    case "approve":
+      return isSameText ? "approved" : "undecided";
+    case "change":
+    case undefined:
+      return "undecided";
+  }
+}
+
+type CurrentText = Pick<LibraryItem, "card" | "textProblems">;
+
+function currentText(
+  { check }: BriefedItem,
+  answer: string | undefined,
+  published: LibraryCard | undefined,
+): CurrentText {
+  if (answer === undefined) return { card: published, textProblems: [] };
+  const result = check(answer);
+  if (!result.ok) return { card: undefined, textProblems: result.problems };
+  return { card: withRowBreak(result.item, published), textProblems: [] };
+}
+
+/** Where the first of two rows ends is set once a phrase is drawn, and holds while its Thai does. */
+function withRowBreak(card: LibraryCard, published: LibraryCard | undefined): LibraryCard {
+  if (!("access" in card) || published === undefined || !("access" in published)) return card;
+  const { firstRow } = published;
+  const isSame = card.lines.male.thai === published.lines.male.thai;
+  return isSame && firstRow !== undefined ? { ...card, firstRow } : card;
+}

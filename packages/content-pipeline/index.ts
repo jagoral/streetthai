@@ -1,11 +1,9 @@
 export type { Align, Alignment, RecordingAdapters } from "./lib/adapters.ts";
 export { createClipTimer, type ClipTimerOptions } from "./lib/clip-timer.ts";
 export { createDraftAligner } from "./lib/draft-aligner.ts";
-export { briefedItems, type BriefedItem } from "./lib/briefed-items.ts";
-export type { DishBrief, PackBriefs, PhraseBrief, PriceBrief, WordBrief } from "./lib/briefs.ts";
+export { briefedItem, briefedItems, type BriefedItem } from "./lib/briefed-items.ts";
 export { checkDish, checkPhrase, checkPrice, checkWord, type Check } from "./lib/check-item.ts";
-export { thinSliceBriefs } from "./lib/data/briefs.ts";
-export { committedPack, deskDir, draftDir, libraryDir, packId } from "./lib/draft.ts";
+export { deskDir, draftDir, packFile, repoRoot, writeJson } from "./lib/draft.ts";
 export {
   createElevenLabsAligner,
   createElevenLabsSpeaker,
@@ -13,11 +11,11 @@ export {
   ElevenLabsError,
   voiceIds,
 } from "./lib/elevenlabs.ts";
-export { readLibraryTexts, storeLibraryTexts } from "./lib/library-files.ts";
+export { storeLibraryTexts } from "./lib/library-files.ts";
 export { limited } from "./lib/limit.ts";
 export { aiVoiceTags, createMaster, type RunFfmpeg } from "./lib/mastering.ts";
 export { parseItemReport, type EarlierReport } from "./lib/parse/item-report.ts";
-export { missingTexts, UnknownItemError, type KnownTexts } from "./lib/missing-texts.ts";
+export { maxFailedReviews, missingTexts, UnknownItemError } from "./lib/missing-texts.ts";
 export {
   formatLibraryTexts,
   parseLibraryTexts,
@@ -57,3 +55,37 @@ export {
   type ToneMismatch,
 } from "./lib/tone-check.ts";
 export { fixedToneExceptions, type ToneException } from "./lib/data/tone-rules.ts";
+export { beforeTheMap, manifestOfMap } from "./lib/map-manifest.ts";
+export {
+  ManifestError,
+  parseManifest,
+  type DishBrief,
+  type Manifest,
+  type ManifestItem,
+  type PhraseBrief,
+  type PriceBrief,
+  type Topic,
+  type WordBrief,
+} from "./lib/parse/manifest.ts";
+export { LibraryFileError, libraryFiles, readLibrary, type Library } from "./lib/library.ts";
+export { mergedMain, workingCopy, type LibrarySource } from "./lib/library-source.ts";
+export { cardsOf, libraryItems, type LibraryItem } from "./lib/library-item.ts";
+export { missingFromNativeList, nativeList } from "./lib/native-list.ts";
+export {
+  ApprovedLibrary,
+  approvedOnMain,
+  RecordingRefusedError,
+  UnknownTopicError,
+} from "./lib/recording-gate.ts";
+export { recordTopic, type Recorder } from "./lib/record-library.ts";
+export { nativePage, ownerPage } from "./lib/review-page-data.ts";
+export {
+  askReviewer,
+  clearReviews,
+  takeReviews,
+  type ReviewRequests,
+  type TakenReviews,
+} from "./lib/reviewer-desk.ts";
+export { recordSpotCheck, spotCheckOf } from "./lib/spot-check.ts";
+export { nativeVerdicts, ownerDecisions } from "./lib/verdicts.ts";
+export { ExportRefusedError } from "./lib/parse/library-records.ts";

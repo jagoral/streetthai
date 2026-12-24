@@ -1,7 +1,6 @@
 import { join } from "node:path";
 import type { StudioPack } from "@streetthai/content";
 import { createDraftAligner } from "./draft-aligner.ts";
-import { draftDir } from "./draft.ts";
 import { createElevenLabsAligner, type ElevenLabsOptions } from "./elevenlabs.ts";
 import { limited } from "./limit.ts";
 import { clipReader } from "./read-clip.ts";
@@ -9,7 +8,7 @@ import { timeClips } from "./timing.ts";
 
 export interface ClipTimerOptions extends ElevenLabsOptions {
   /** The draft folder, which holds the draft clips and every alignment already paid for. */
-  readonly folder?: string;
+  readonly folder: string;
 }
 
 /**
@@ -19,7 +18,7 @@ export interface ClipTimerOptions extends ElevenLabsOptions {
 export function createClipTimer({
   apiKey,
   fetch,
-  folder = draftDir,
+  folder,
 }: ClipTimerOptions): (pack: StudioPack) => Promise<StudioPack> {
   const readClip = limited(6, clipReader(folder, fetch));
   const align = createDraftAligner(

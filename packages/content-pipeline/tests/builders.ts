@@ -30,7 +30,12 @@ export function explain(line: string): string {
 export const vendorReply = { meaning: "By the market.", question: false, line: market };
 export const questionReply = { meaning: "Stop by the market?", question: true, line: politeLine };
 
-export const fortyBaht: PriceBrief = { amount: 40, reading: "full", situation: "At a stall" };
+export const fortyBaht: PriceBrief = {
+  id: "baht-40",
+  amount: 40,
+  reading: "full",
+  situation: "At a stall",
+};
 
 export function generatedPrice(number = "สี่สิบ=sìi:l-sìp:l"): string {
   return JSON.stringify({ line: `${number} บาท=bàat:l *` });
@@ -51,7 +56,7 @@ export function generatedWord(overrides: Record<string, unknown> = {}): string {
   });
 }
 
-export const marketDish: DishBrief = { slug: "joke", name: "Joke", description: "rice porridge" };
+export const marketDish: DishBrief = { id: "joke", name: "Joke", description: "rice porridge" };
 
 export function generatedDish(overrides: Record<string, unknown> = {}): string {
   return JSON.stringify({ line: politeLine, ...overrides });

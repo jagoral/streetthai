@@ -31,11 +31,11 @@ flowchart LR
 
 ## Every item has one record, and its hash ties each verdict to the exact text
 
-The manifest lists every item of the approved library map with its brief. Each item has a permanent id, unique across the library: the same intent keeps its id, and a new intent gets a new one. An item is in exactly one state: undecided, approved, held or cut. Its record holds the hash of the text, the blind reviewer's verdict, the tone check, the native verdict where one is required, the owner's decision, and their dates. The hash covers everything a **Learner** reads or hears and leaves out the **Topic**, the order and the access label, so moving a phrase keeps its approval and changing one tone mark loses it.
+The manifest lists every item of the approved library map with its brief. `content:manifest` builds it from the map in `lib/data/library-map/`, a test keeps the two equal, and items recorded before the map that the map does not keep stay in the Topic `thin-slice` until the owner cuts them. Each item has a permanent id, unique across the library: the same intent keeps its id, and a new intent gets a new one. An item is in exactly one state: undecided, approved, held or cut. Its record holds the hash of the text, the blind reviewer's verdict, the tone check, the native verdict where one is required, the owner's decision, and their dates. The hash covers everything a **Learner** reads or hears and leaves out the **Topic**, the order and the access label, so moving a phrase keeps its approval and changing one tone mark loses it.
 
 **The blind reviewer translates the Thai back before it sees the intent.** `content:brief` writes the scoring request only after the back-translation has been handed in, so the reviewer cannot read the answer into the Thai. It then scores meaning, naturalness, word order, register, brevity, replies and consistency from 0 to 2. Any 0, or fewer than 12 of 14 points, fails the text.
 
-**Only the owner approves.** The review page exports the owner's decisions as a file, and `content:decide` is the only code that turns such a file into decisions. The export carries a fingerprint of the page it came from, so decisions made on a page that no longer matches the library are refused. The decision, native-verdict and spot-check files change only in a pull request the owner merges, and the recording command reads them from `origin/main`, so a local edit approves nothing. The ElevenLabs key stays out of agent worktrees until the recording trial in TOM-119, and no other ElevenLabs tool makes library audio, because a script cannot stop someone who holds the key and edits the script.
+**Only the owner approves.** `content:review` builds a page that shows every item with its verdicts. The page exports the owner's decisions as a file, and `content:decide` is the only code that turns such a file into decisions. The export carries a fingerprint of the page it came from, so decisions made on a page that no longer matches the library are refused. The decision, native-verdict and spot-check files change only in a pull request the owner merges, and the recording command reads them from `origin/main`, so a local edit approves nothing. The ElevenLabs key stays out of agent worktrees until the recording trial in TOM-119, and no other ElevenLabs tool makes library audio, because a script cannot stop someone who holds the key and edits the script.
 
 ## The recording gate refuses the whole library for one unsettled item
 
@@ -45,6 +45,8 @@ The manifest lists every item of the approved library map with its brief. Each i
 - the native speaker said "no" to a text, or has not read the rewrite of one;
 - the native speaker has not read an item on the required list, or that list is out of date;
 - a tone mismatch has no native verdict, or the blind reviewer has not read the text.
+
+A draft is published only when it holds exactly the settled items, so an old or partial draft takes nothing away from Learners.
 
 Held and cut items are skipped, so one doubtful phrase waits without stopping the others. A published clip is used again only when its voice and its Thai are both equal; when only the Sound Spelling changed, the clip stays and is timed again.
 
@@ -58,7 +60,7 @@ The check trusts the Sound Spelling for where a syllable ends and for how long i
 
 ## Code picks what the native speaker must read
 
-The required list is every free phrase, every **Build-up** step, single word and reaction, every item of a **Topic** marked for full reading, every tone mismatch, every text the blind reviewer failed, and 20% of the rest of each **Topic**. The sample uses a fixed seed and the list is stored, so nobody can draw again until an easy sample comes up. An item never leaves the list. The native speaker marks the Thai, the Sound Spelling and the tip separately. An error in the Thai or the Sound Spelling of a sampled line adds its whole **Topic**, because one sampled error means the unsampled lines are likely to carry the same fault.
+The required list is every free phrase, every **Build-up** step, single word and reaction, every item of a **Topic** marked for full reading, every tone mismatch, every text the blind reviewer failed, and 20% of the rest of each **Topic**. The sample uses a fixed seed and the list is stored, so nobody can draw again until an easy sample comes up. An item never leaves the list. `content:native` stores the list. The native speaker works on a page of their own, marks the Thai, the Sound Spelling and the tip separately, and exports a file that the same command records. A text is read once, so an old file cannot replace a "no". An error in the Thai or the Sound Spelling of a sampled line adds its whole **Topic**, because one sampled error means the unsampled lines are likely to carry the same fault.
 
 ## User-testing builds load generated packs, and live builds load only spot-checked packs
 

@@ -1,0 +1,240 @@
+import { particleScript, type StudioPack } from "@streetthai/content";
+import type { Tone } from "@streetthai/ui";
+import {
+  approvalBlockers,
+  isWanted,
+  libraryItems,
+  mostPoints,
+  reviewPasses,
+  type LibraryItem,
+} from "./library-item.ts";
+import type { Library } from "./library.ts";
+import type { LibraryCard } from "./map-lines.ts";
+import { reviewCriteria } from "./parse/library-records.ts";
+import { hashOf } from "./text-hash.ts";
+
+/** Everything a review page shows. It holds text only, so a page can be built in any browser. */
+export interface ReviewPageData {
+  /** Changes with anything on the page, so a decision made on an old page is refused. */
+  readonly fingerprint: string;
+  readonly reader: "owner" | "native";
+  readonly topics: readonly ReviewTopic[];
+}
+
+export interface ReviewTopic {
+  readonly id: string;
+  readonly title: string;
+  readonly items: readonly ReviewEntry[];
+}
+
+export interface ShownLine {
+  readonly thai: string;
+  readonly words: readonly (readonly ShownSyllable[])[];
+  readonly wordMeanings: readonly string[];
+}
+
+export interface ShownSyllable {
+  readonly soundSpelling: string;
+  readonly tone: Tone;
+}
+
+export interface ShownReply extends ShownLine {
+  readonly meaning: string;
+  readonly backTranslation: string | null;
+}
+
+/** What an item said, one labelled row for each part a Learner reads. */
+export type SaidText = readonly string[];
+
+export interface ReviewEntry {
+  readonly id: string;
+  readonly textHash: string | null;
+  readonly intent: string;
+  readonly isFree: boolean;
+  readonly state: LibraryItem["state"];
+  readonly note: string | null;
+  readonly meaning: string | null;
+  readonly tip: string | null;
+  readonly cue: string | null;
+  readonly line: ShownLine | null;
+  /** The female line, where a woman says other words. */
+  readonly female: ShownLine | null;
+  readonly backTranslation: string | null;
+  readonly replies: readonly ShownReply[];
+  readonly review: string | null;
+  readonly tones: readonly string[];
+  readonly native: string | null;
+  readonly mustBeRead: readonly string[];
+  readonly old: SaidText | null;
+  /** Why the owner cannot approve this item yet. Empty when they can. */
+  readonly blockers: readonly string[];
+}
+
+export function ownerPage(library: Library): ReviewPageData {
+  return pageOf(library, "owner", libraryItems(library));
+}
+
+/** The page of the native speaker: every item they must read and have not read in its current text. */
+export function nativePage(library: Library): ReviewPageData {
+  const unread = libraryItems(library).filter(
+    ({ id, card, native, state, wasRefused }) =>
+      card !== undefined &&
+      native === undefined &&
+      isWanted({ state }) &&
+      (wasRefused || library.nativeList.required[id] !== undefined),
+  );
+  return pageOf(library, "native", unread);
+}
+
+/** Everything a Learner reads of an item, one labelled row each, to show beside a later change. */
+export function saidText(card: LibraryCard): SaidText {
+  const { male, female } = "slug" in card ? card.sentences : card.lines;
+  return [
+    `Meaning: ${meaningOf(card)}`,
+    ...spelled("He says", male),
+    ...spelled("She says", female),
+    ...("tip" in card ? [`Tip: ${card.tip}`] : []),
+    ...("cue" in card && card.cue !== undefined ? [`Said when: ${card.cue}`] : []),
+    ...("replyVariants" in card
+      ? card.replyVariants.flatMap(({ meaning, lines }, index) => [
+          `Reply ${index + 1}: ${meaning}`,
+          ...spelled(`Reply ${index + 1}, he says`, lines.male),
+          ...spelled(`Reply ${index + 1}, she says`, lines.female),
+        ])
+      : []),
+  ];
+}
+
+function pageOf(
+  library: Library,
+  reader: ReviewPageData["reader"],
+  items: readonly LibraryItem[],
+): ReviewPageData {
+  const topics = library.manifest.topics
+    .map(({ id, title }) => ({
+      id,
+      title,
+      items: items.filter(({ topic }) => topic.id === id).map((item) => entryOf(item, library)),
+    }))
+    .filter((topic) => topic.items.length > 0);
+  return { fingerprint: hashOf({ reader, topics }), reader, topics };
+}
+
+function entryOf(item: LibraryItem, { nativeList }: Library): ReviewEntry {
+  const { id, card, hash, brief, decision, review, native, tones, state } = item;
+  const lines = card === undefined ? undefined : "slug" in card ? card.sentences : card.lines;
+  const male = lines?.male === undefined ? null : shownLine(lines.male);
+  const female = lines?.female === undefined ? null : shownLine(lines.female);
+  const isPhrase = card !== undefined && "access" in card;
+  return {
+    id,
+    textHash: hash ?? null,
+    intent: intentOf(brief),
+    isFree: brief.kind === "phrase" && brief.access === "free",
+    state,
+    note: decision?.note ?? null,
+    meaning: card === undefined ? null : meaningOf(card),
+    tip: isPhrase ? card.tip : null,
+    cue: isPhrase ? (card.cue ?? null) : null,
+    line: male,
+    female:
+      male !== null && female !== null && differsByMoreThanParticle(male, female) ? female : null,
+    backTranslation: review?.backTranslation.line ?? null,
+    replies: isPhrase
+      ? card.replyVariants.map((reply, index) => ({
+          ...shownLine(reply.lines.male),
+          meaning: reply.meaning,
+          backTranslation: review?.backTranslation.replies[index] ?? null,
+        }))
+      : [],
+    review: review === undefined ? null : reviewText(review),
+    tones: tones.map(
+      ({ word, written, derived }) =>
+        `"${word}" is written ${written}, its letters say ${derived}.`,
+    ),
+    native: native === undefined ? null : nativeText(native),
+    mustBeRead: nativeList.required[id] ?? [],
+    old: oldTextOf(item),
+    blockers: approvalBlockers(item),
+  };
+}
+
+function oldTextOf({ card, hash, decision, published }: LibraryItem): SaidText | null {
+  if (card === undefined) return null;
+  const now = JSON.stringify(saidText(card));
+  const decided = decision?.textHash === hash ? null : (decision?.said ?? null);
+  const live = published === undefined ? null : saidText(published);
+  return [decided, live].find((old) => old !== null && JSON.stringify(old) !== now) ?? null;
+}
+
+function meaningOf(card: LibraryCard): string {
+  if ("slug" in card) return card.name;
+  return "amount" in card ? `${card.amount} baht` : card.meaning;
+}
+
+function intentOf(brief: LibraryItem["brief"]): string {
+  switch (brief.kind) {
+    case "phrase":
+    case "word":
+      return brief.intent;
+    case "price":
+      return `Say ${brief.amount} baht, ${brief.reading} reading.`;
+    case "dish":
+      return `Order ${brief.name}: ${brief.description}.`;
+  }
+}
+
+function reviewText({ scores, problems, better }: NonNullable<LibraryItem["review"]>): string {
+  const points = reviewCriteria.map((criterion) => scores[criterion]);
+  const total = points.reduce((sum, point) => sum + point, 0);
+  return [
+    `${reviewPasses({ scores }) ? "Passed" : "Failed"} with ${total} of ${mostPoints}.`,
+    ...problems,
+    ...(better === null ? [] : [`Would say: ${better}`]),
+  ].join(" ");
+}
+
+function nativeText({ marks, note, reader, date }: NonNullable<LibraryItem["native"]>): string {
+  const wrong = [
+    marks.thai === "no" && "the Thai",
+    marks.soundSpelling === "no" && "the Sound Spelling",
+    marks.tip === "no" && "the tip",
+  ].filter((part) => typeof part === "string");
+  const verdict = wrong.length === 0 ? "Good" : `No to ${wrong.join(" and ")}`;
+  return `${verdict} (${reader}, ${date})${note === null ? "" : `: ${note}`}`;
+}
+
+type SpokenLine = StudioPack["dishes"][number]["sentences"]["male"];
+
+type SpelledLine = Pick<SpokenLine, "thai" | "syllables"> &
+  Partial<Pick<SpokenLine, "wordMeanings">>;
+
+function spelled(label: string, line: SpelledLine | undefined): readonly string[] {
+  if (line === undefined) return [];
+  const { thai, words, wordMeanings } = shownLine(line);
+  const sound = words.map((word) => word.map(({ soundSpelling }) => soundSpelling).join("-"));
+  return [
+    `${label}: ${thai}`,
+    `${label}, Sound Spelling: ${sound.join(" ")}`,
+    ...(wordMeanings.length === 0 ? [] : [`${label}, Word Meanings: ${wordMeanings.join(", ")}`]),
+  ];
+}
+
+function shownLine(line: SpelledLine): ShownLine {
+  const words: ShownSyllable[][] = [];
+  for (const [index, { soundSpelling, tone }] of line.syllables.entries()) {
+    const syllable = { soundSpelling, tone };
+    if (line.syllables[index - 1]?.joinsNext === true) words.at(-1)?.push(syllable);
+    else words.push([syllable]);
+  }
+  return { thai: line.thai, words, wordMeanings: line.wordMeanings ?? [] };
+}
+
+function differsByMoreThanParticle(male: ShownLine, female: ShownLine): boolean {
+  const withoutEnding = ({ thai }: ShownLine) =>
+    Object.values(particleScript).reduce(
+      (said, particle) => (said.endsWith(particle) ? said.slice(0, -particle.length) : said),
+      thai,
+    );
+  return withoutEnding(male) !== withoutEnding(female);
+}

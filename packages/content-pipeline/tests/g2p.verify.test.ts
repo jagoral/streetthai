@@ -15,6 +15,8 @@ import {
   type ToneLine,
 } from "../index.ts";
 
+const priceBrief = { id: "price", situation: "At a stall" };
+
 interface GeneratedSyllable {
   readonly onset: string;
   readonly vowel: string;
@@ -307,7 +309,7 @@ describe("polite particles", () => {
           const words = [...before, ...number, ...after, ...(ending ? [ending] : [])];
           const line: Line = { words, spaces: [], polite: true };
           const text = JSON.stringify({ line: written(line) });
-          const check = checkPrice({ amount, reading, situation: "At a stall" }, text);
+          const check = checkPrice({ ...priceBrief, amount, reading }, text);
           expect(check).toMatchObject({ ok: true, item: { amount } });
           if (!check.ok) return;
           expect(check.item.lines).toEqual({
@@ -316,7 +318,7 @@ describe("polite particles", () => {
           });
           for (const wrong of [amount - 1, amount + 1, amount * 10, other]) {
             if (wrong === amount || wrong < 1 || wrong > 9999) continue;
-            const brief = { amount: wrong, reading, situation: "At a stall" };
+            const brief = { ...priceBrief, amount: wrong, reading };
             expect({ wrong, ok: checkPrice(brief, text).ok }).toEqual({ wrong, ok: false });
           }
         },
@@ -330,7 +332,7 @@ describe("polite particles", () => {
       fc.property(lines(fc.constant(true)), (spaced) => {
         const line = { ...spaced, spaces: [] };
         const check = checkDish(
-          { slug: "dish", name: "Dish", description: "a dish" },
+          { id: "dish", name: "Dish", description: "a dish" },
           JSON.stringify({ line: written(line) }),
         );
         expect(check).toMatchObject({ ok: true });

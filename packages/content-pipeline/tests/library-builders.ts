@@ -1,0 +1,155 @@
+import type { StudioPack } from "@streetthai/content";
+import {
+  ApprovedLibrary,
+  cardsOf,
+  libraryItems,
+  nativeList,
+  nativePage,
+  nativeVerdicts,
+  ownerDecisions,
+  ownerPage,
+  type Library,
+  type ManifestItem,
+} from "../index.ts";
+
+export const day = "2027-01-05";
+
+/** A library of one Topic whose items are the cards of `pack`, all published and none settled. */
+export function libraryOf(pack: StudioPack, overrides: Partial<Library> = {}): Library {
+  return {
+    manifest: { topics: [{ ...topicBase, id: pack.id, items: briefsOf(pack), buildUps: [] }] },
+    texts: new Map(),
+    published: [pack],
+    reviews: {},
+    nativeList: { seed: 1, required: {} },
+    nativeVerdicts: [],
+    decisions: {},
+    spotChecks: {},
+    ...overrides,
+  };
+}
+
+export const topicBase = {
+  title: "Draft",
+  nativeReads: "all",
+  isTestOnly: false,
+} as const;
+
+export const fullScores = {
+  meaning: 2,
+  naturalness: 2,
+  wordOrder: 2,
+  register: 2,
+  brevity: 2,
+  replies: 2,
+  consistency: 2,
+};
+
+/** Every text of the library read by the blind reviewer, with the same scores. */
+export function reviewed(library: Library, scores = fullScores): Library {
+  const reviews = libraryItems(library).flatMap(({ id, hash, card }) => {
+    if (hash === undefined || card === undefined) return [];
+    const replies = "replyVariants" in card ? card.replyVariants.map(() => "By the market.") : [];
+    const review = {
+      textHash: hash,
+      backTranslation: { line: "Stop at the market.", replies },
+      scores,
+      problems: [],
+      better: null,
+      date: day,
+    };
+    return [[id, [...(library.reviews[id] ?? []), review]] as const];
+  });
+  return { ...library, reviews: { ...library.reviews, ...Object.fromEntries(reviews) } };
+}
+
+export function listed(library: Library): Library {
+  return { ...library, nativeList: nativeList(library) };
+}
+
+export interface NativeAnswer {
+  readonly refused?: readonly string[];
+  readonly only?: readonly string[];
+}
+
+/** The native speaker marks every item on their page, or `only` some, and refuses `refused`. */
+export function read(library: Library, { refused = [], only }: NativeAnswer = {}): Library {
+  const verdicts = nativePage(library)
+    .topics.flatMap(({ items }) => items)
+    .filter(({ id }) => only?.includes(id) ?? true)
+    .map(({ id, textHash }) => ({
+      id,
+      textHash,
+      marks: { thai: refused.includes(id) ? "no" : "ok", soundSpelling: "ok", tip: "ok" },
+      note: null,
+    }));
+  if (verdicts.length === 0) return library;
+  const exported = JSON.stringify({
+    kind: "native-verdicts",
+    reader: "AB",
+    date: day,
+    verdicts,
+  });
+  return { ...library, nativeVerdicts: nativeVerdicts(library, exported) };
+}
+
+/** What the review page exports when the owner says `decision` to `ids`, or to every item. */
+export function decisionFile(library: Library, decision = "approve", ids?: readonly string[]) {
+  return {
+    kind: "owner-decisions",
+    page: ownerPage(library).fingerprint,
+    date: day,
+    decisions: libraryItems(library)
+      .filter(({ id }) => ids?.includes(id) ?? true)
+      .map(({ id, hash }) => ({ id, textHash: hash ?? null, decision, note: "As agreed." })),
+  };
+}
+
+export function decided(library: Library, decision = "approve", ids?: readonly string[]): Library {
+  return { ...library, decisions: decide(library, decisionFile(library, decision, ids)) };
+}
+
+/** What `content:decide` does with an exported file. */
+export function decide(library: Library, file: object): Library["decisions"] {
+  return ownerDecisions(library, JSON.stringify(file));
+}
+
+/** A library that went through every step: reviewed, listed, read and approved. */
+export function settled(library: Library): Library {
+  return decided(read(listed(reviewed(library))));
+}
+
+export function approvedOf(pack: StudioPack): ApprovedLibrary {
+  return ApprovedLibrary.open(settled(libraryOf(pack)));
+}
+
+/** The problems the gate finds, or none when it opens. */
+export function gateProblems(library: Library): readonly string[] {
+  try {
+    ApprovedLibrary.open(library);
+    return [];
+  } catch (error) {
+    if (error instanceof Error && "problems" in error && Array.isArray(error.problems)) {
+      return error.problems.map(String);
+    }
+    throw error;
+  }
+}
+
+function briefsOf(pack: StudioPack): ManifestItem[] {
+  const spoken = { situation: "In a taxi", intent: "Say it.", sentence: "statement" } as const;
+  return cardsOf(pack).map(([id, card]): ManifestItem => {
+    if ("slug" in card) return { kind: "dish", id, name: card.name, description: "A dish" };
+    if ("amount" in card) {
+      return { kind: "price", id, amount: card.amount, reading: "full", situation: "At a stall" };
+    }
+    if (!("access" in card)) return { kind: "word", id, ...spoken };
+    return {
+      kind: "phrase",
+      id,
+      ...spoken,
+      access: card.access,
+      replies: card.replyVariants.length,
+    };
+  });
+}

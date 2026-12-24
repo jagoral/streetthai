@@ -1,21 +1,34 @@
 import { parseStudioPack, type StudioPack } from "@streetthai/content";
 import { expect, test } from "vitest";
-import { createR2Uploader, PublishError, publishPack } from "../index.ts";
-import { generatedPack } from "./builders.ts";
+import {
+  ApprovedLibrary,
+  createR2Uploader,
+  PublishError,
+  publishPack,
+  recordSpotCheck,
+  type ManifestItem,
+} from "../index.ts";
+import { generatedPack, textPack } from "./builders.ts";
+import { approvedOf, libraryOf, settled } from "./library-builders.ts";
 
 const baseUrl = "https://audio.streetthai.test";
 
-function publishing(files: Readonly<Record<string, string>> = {}) {
+const approved = approvedOf(parseStudioPack(textPack()));
+
+function publishing(files: Readonly<Record<string, string>> = {}, library = approved) {
   const uploads = new Map<string, Uint8Array>();
   return {
     uploads,
-    publish: (pack: StudioPack) =>
-      publishPack(pack, baseUrl, {
-        readClip: async (path) => new TextEncoder().encode(files[path] ?? path),
-        upload: async (key, mp3) => {
-          uploads.set(key, mp3);
+    publish: (draft: StudioPack) =>
+      publishPack(
+        { library, draft, publicBaseUrl: baseUrl },
+        {
+          readClip: async (path) => new TextEncoder().encode(files[path] ?? path),
+          upload: async (key, mp3) => {
+            uploads.set(key, mp3);
+          },
         },
-      }),
+      ),
   };
 }
 
@@ -75,6 +88,63 @@ test("refuses a pack with a line that has no clip", async () => {
   expect(uploads.size).toBe(0);
 });
 
+test("refuses a draft with a text nobody approved, and names it", async () => {
+  const { publish, uploads } = publishing();
+  const pack = parseStudioPack(generatedPack());
+  const [dish] = pack.dishes;
+  if (dish === undefined) throw new TypeError("the fixture has no dish");
+  const male = { ...dish.sentences.male, thai: "นะครับ" };
+  const dishes = [{ ...dish, sentences: { ...dish.sentences, male } }];
+  await expect(publish({ ...pack, dishes })).rejects.toThrow(/joke has a text nobody approved/);
+  expect(uploads.size).toBe(0);
+});
+
+test("refuses a draft that would take an item or its free access from Learners", async () => {
+  const { publish, uploads } = publishing();
+  const draft = parseStudioPack(generatedPack());
+  await expect(publish({ ...draft, words: [] })).rejects.toThrow(/politely is missing/);
+  const phrases = draft.phrases.map((card) => ({ ...card, access: "pass" as const }));
+  await expect(publish({ ...draft, phrases })).rejects.toThrow(/stop-here is pass in the draft/);
+  expect(uploads.size).toBe(0);
+});
+
+test("refuses to publish a pack without a phrase that moved to another Topic", async () => {
+  const start = libraryOf(parseStudioPack(textPack()));
+  const [topic] = start.manifest.topics;
+  if (topic === undefined) throw new TypeError("the fixture has no Topic");
+  const topics = [
+    { ...topic, items: topic.items.filter((item) => !isDish(item)) },
+    { ...topic, id: "food", items: topic.items.filter(isDish) },
+  ];
+  const library = ApprovedLibrary.open(settled({ ...start, manifest: { topics } }));
+  const { publish } = publishing({}, library);
+  const draft = parseStudioPack(generatedPack({ dishes: [] }));
+  await expect(publish(draft)).rejects.toThrow(/joke is in the published pack/);
+});
+
+test("refuses a Topic that is recorded for tests only", async () => {
+  const library = libraryOf(parseStudioPack(textPack()));
+  const topics = library.manifest.topics.map((topic) => ({ ...topic, isTestOnly: true }));
+  const testOnly = ApprovedLibrary.open(settled({ ...library, manifest: { topics } }));
+  const { publish, uploads } = publishing({}, testOnly);
+  await expect(publish(parseStudioPack(generatedPack()))).rejects.toBeInstanceOf(PublishError);
+  expect(uploads.size).toBe(0);
+});
+
+test("a spot-check stays while the pack does, and is cleared when a clip changes", async () => {
+  const draft = parseStudioPack(generatedPack());
+  const heard = await publishing().publish(draft);
+  const result = { passed: true, reviewer: "AB", date: "2027-02-01" };
+  const library = ApprovedLibrary.open({
+    ...settled(libraryOf(parseStudioPack(textPack()))),
+    spotChecks: { draft: recordSpotCheck(heard, result) },
+  });
+  const again = await publishing({}, library).publish(draft);
+  expect(again.spotCheck).toEqual(result);
+  const retaken = { "clips/joke-male.mp3": "a new take" };
+  expect((await publishing(retaken, library).publish(draft)).spotCheck).toBeNull();
+});
+
 test("puts a clip in the EU bucket as an immutable MP3", async () => {
   const requests: Request[] = [];
   const upload = createR2Uploader({
@@ -116,6 +186,10 @@ test("surfaces a refused upload", async () => {
   });
   await expect(upload("a.mp3", new Uint8Array([1]))).rejects.toBeInstanceOf(PublishError);
 });
+
+function isDish({ id }: ManifestItem): boolean {
+  return id === "joke";
+}
 
 function clipUrls(pack: StudioPack): (string | undefined)[] {
   return [

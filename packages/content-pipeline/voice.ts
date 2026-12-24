@@ -1,0 +1,80 @@
+import { spawn } from "node:child_process";
+import { existsSync } from "node:fs";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { parseArgs } from "node:util";
+import {
+  createClipTimer,
+  createElevenLabsSpeaker,
+  createElevenLabsTranscriber,
+  createMaster,
+  draftDir,
+  limited,
+  parseItemReport,
+  PipelineSetupError,
+  recordTopic,
+  repoRoot,
+  requiredEnv,
+  type EarlierReport,
+  type Recorder,
+  type RunFfmpeg,
+} from "./index.ts";
+
+const [topicId] = parseArgs({ allowPositionals: true }).positionals;
+if (topicId === undefined) {
+  throw new PipelineSetupError("Name a Topic: bun run content:voice <topic>");
+}
+const folder = draftDir(topicId);
+const { pack, reports } = await recordTopic(repoRoot, topicId, createRecorder);
+for (const { id, failure } of reports) {
+  if (failure !== null) console.log(`FAIL ${id}: ${failure}`);
+}
+console.log(`Recorded ${reports.length} items of ${topicId}: ${folder}`);
+if (!pack.automatedChecksPassed) process.exitCode = 1;
+
+async function createRecorder(): Promise<Recorder> {
+  const elevenLabs = { apiKey: requiredEnv("ELEVENLABS_API_KEY"), fetch };
+  return {
+    adapters: {
+      speak: limited(3, createElevenLabsSpeaker(elevenLabs)),
+      transcribe: limited(8, createElevenLabsTranscriber(elevenLabs)),
+      master: limited(4, createMaster(runFfmpeg())),
+      save: async (path, content) => {
+        const target = join(folder, path);
+        await mkdir(dirname(target), { recursive: true });
+        await writeFile(target, content);
+      },
+    },
+    time: createClipTimer({ ...elevenLabs, folder }),
+    earlierReports: await savedReports(join(folder, "reports")),
+  };
+}
+
+async function savedReports(reportsDir: string): Promise<readonly EarlierReport[]> {
+  if (!existsSync(reportsDir)) return [];
+  return Promise.all(
+    (await readdir(reportsDir)).map(async (file) =>
+      parseItemReport(await readFile(join(reportsDir, file), "utf8")),
+    ),
+  );
+}
+
+function runFfmpeg(): RunFfmpeg {
+  return (args, input) =>
+    new Promise((resolve, reject) => {
+      const child = spawn("ffmpeg", ["-hide_banner", "-nostdin", ...args]);
+      const stdout: Uint8Array[] = [];
+      let stderr = "";
+      child.stdout.on("data", (chunk: Uint8Array) => stdout.push(chunk));
+      child.stderr.on("data", (chunk: Uint8Array) => {
+        stderr += Buffer.from(chunk).toString("utf8");
+      });
+      child.on("error", reject);
+      child.on("close", (code) => {
+        if (code === 0) resolve({ stdout: Buffer.concat(stdout), stderr });
+        else reject(new PipelineSetupError(`ffmpeg exited with ${code}: ${stderr.slice(-500)}`));
+      });
+      child.stdin.on("error", reject);
+      child.stdin.end(input);
+    });
+}

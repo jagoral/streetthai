@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
-import { thinSliceBriefs } from "../index.ts";
+import { parseStudioPack } from "@streetthai/content";
+import thinSlice from "../../../src/content/fixtures/frozen-thin-slice.json";
 import {
   buildUps,
   introWords,
@@ -11,6 +12,7 @@ import {
   wordSets,
 } from "../library-map.ts";
 
+const existing = parseStudioPack(thinSlice);
 const scenes = topics.flatMap((topic) => topic.scenes);
 const phrases = scenes.flatMap((scene) => scene.phrases);
 const phraseIds = new Set(phrases.map(({ id }) => id));
@@ -94,7 +96,7 @@ test("Greetings and small talk holds the 20 agreed phrases", () => {
 });
 
 test("First days holds today's free phrases and the emergency lines the owner made free", () => {
-  const freeToday = thinSliceBriefs.phrases.filter(({ access }) => access === "free");
+  const freeToday = existing.phrases.filter(({ access }) => access === "free");
   expect(idsIn("first-days").toSorted()).toEqual(
     [
       ...freeToday.map(({ id }) => id),
@@ -131,7 +133,7 @@ test("everything the friends asked for is in", () => {
 
 test("every existing phrase has one verdict, and the map follows it", () => {
   expect(verdicts.map(({ id }) => id).toSorted()).toEqual(
-    thinSliceBriefs.phrases.map(({ id }) => id).toSorted(),
+    existing.phrases.map(({ id }) => id).toSorted(),
   );
   const ignored = verdicts.filter((verdict) =>
     verdict.verdict === "replace"
