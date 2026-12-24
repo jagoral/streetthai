@@ -1,9 +1,9 @@
 import { z } from "zod";
-import { noPlaces, type Places } from "./places.ts";
+import type { Places } from "./places.ts";
 
-/** Reads what the device kept, and starts without places when it is not readable. */
-export function parsePlaces(kept: string | null): Places {
-  if (kept === null) return noPlaces;
+/** Reads what the device kept, or `undefined` when it kept nothing that can be read. */
+export function parsePlaces(kept: string | null): Places | undefined {
+  if (kept === null) return undefined;
   try {
     const { opened, topicId, freeTopicId } = placesSchema.parse(JSON.parse(kept));
     return {
@@ -12,7 +12,7 @@ export function parsePlaces(kept: string | null): Places {
       ...(freeTopicId === undefined ? {} : { freeTopicId }),
     };
   } catch {
-    return noPlaces;
+    return undefined;
   }
 }
 

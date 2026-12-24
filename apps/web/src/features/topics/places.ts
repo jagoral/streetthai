@@ -42,7 +42,7 @@ export function createPlaceStore(openStorage: () => SettingStorage): PlaceStore 
 
   function readKept(): Places {
     try {
-      return parsePlaces(openStorage().getItem(placesKey));
+      return parsePlaces(openStorage().getItem(placesKey)) ?? noPlaces;
     } catch {
       return noPlaces;
     }

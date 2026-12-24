@@ -15,7 +15,7 @@ export interface ScenePathProps {
 
 /**
  * The phrases of a Scene as one path: a stroke for each, in the tone of its first syllable, three in a
- * row and joined by thin links.
+ * row and joined by thin links. On a phone held sideways the rows stand beside each other.
  */
 export function ScenePath({ scene, voice, next, rides }: ScenePathProps) {
   const tones = scene.phrases.map((phrase) => phrase.tones[voice]);
@@ -29,12 +29,14 @@ export function ScenePath({ scene, voice, next, rides }: ScenePathProps) {
       ref={path}
       aria-hidden="true"
       data-slot="scene-path"
-      className="flex flex-1 flex-col justify-center px-1 py-4"
+      className="flex flex-1 flex-col justify-center px-1 py-4 sideways:flex-row sideways:items-center"
     >
       {rows.map((row, rowIndex) => (
         <Fragment key={rowIndex}>
-          {rowIndex > 0 && <span className="max-h-9 min-h-5 flex-36" />}
-          <div className="flex max-h-21 min-h-12 flex-84">
+          {rowIndex > 0 && (
+            <span className="max-h-9 min-h-5 flex-36 sideways:max-h-none sideways:min-h-0 sideways:w-7 sideways:flex-none" />
+          )}
+          <div className="flex max-h-21 min-h-12 flex-84 sideways:h-12 sideways:flex-1">
             {Array.from({ length: perRow }, (_, column) => {
               const index = rowIndex * perRow + column;
               const tone = row[column];

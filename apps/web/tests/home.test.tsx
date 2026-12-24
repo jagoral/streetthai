@@ -149,6 +149,27 @@ test.each(actions)("the $name action opens $path", async ({ name, path }) => {
   expect(router.state.location.pathname).toBe(path);
 });
 
+test.each([
+  [844, 390, "not-spicy"],
+  [800, 360, "check-bill"],
+  [667, 375, "takeaway"],
+])(
+  "on a phone held sideways at %i x %i Start stands above the tab bar",
+  async (width, height, opened) => {
+    await page.viewport(width, height);
+    mountHome({ opened: [opened] });
+    const start = page.getByRole("link", { name: /^Start: / });
+    await expect.element(start).toBeVisible();
+    const main = page.getByRole("main").element();
+    const spaceAboveBar = 16;
+    const bar = Number.parseFloat(getComputedStyle(main).paddingBottom) - spaceAboveBar;
+    expect(bar).toBeGreaterThan(60);
+    expect(boxOf(start.element()).bottom).toBeLessThanOrEqual(height - bar);
+    expectBallAt(document.querySelectorAll('[data-slot="path-stroke-done"]').length);
+    expectNoHorizontalOverflow(main);
+  },
+);
+
 test("Home shows no Review, hands-free, days left, time of day or internal names (ch.07 §1B)", async () => {
   await page.viewport(360, 640);
   mountHome();

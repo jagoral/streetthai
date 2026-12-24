@@ -126,7 +126,7 @@ test("blocked storage keeps the places until a reload, and an unreadable value c
   open(blocked, "hi");
   expect(blocked.read().freeTopicId).toBe("greetings");
   for (const kept of ["", "{", "[]", '{"opened":{"greetings":3}}', '"hi"']) {
-    expect(parsePlaces(kept)).toEqual(noPlaces);
+    expect(parsePlaces(kept)).toBeUndefined();
     expect(placeStore(new Map([[placesKey, kept]])).read()).toEqual(noPlaces);
   }
 });

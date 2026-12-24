@@ -27,7 +27,7 @@ export interface HomeScreenProps extends HomeSource {
 export function HomeScreen({ voice, memory, focusReturn, ...source }: HomeScreenProps) {
   const { next } = useNextOnHome(source);
   return (
-    <main className="mx-auto flex min-h-dvh max-w-120 flex-col bg-background pt-[env(safe-area-inset-top,0px)] pr-[max(24px,env(safe-area-inset-right,0px))] pb-(--tab-clear) pl-[max(24px,env(safe-area-inset-left,0px))] text-foreground">
+    <main className="mx-auto flex min-h-dvh max-w-120 flex-col sideways:max-w-180 bg-background pt-[env(safe-area-inset-top,0px)] pr-[max(24px,env(safe-area-inset-right,0px))] pb-(--tab-clear) pl-[max(24px,env(safe-area-inset-left,0px))] text-foreground">
       <HidesChangingScene />
       <header className="flex min-h-13 shrink-0 items-center">
         <h1>
@@ -109,7 +109,7 @@ function SceneOnHome({ next, voice, memory, focusReturn }: SceneOnHomeProps) {
       <h2 id="home-scene" className="mt-0.5 shrink-0 text-ui-scene text-balance wrap-anywhere">
         {scene.title}
       </h2>
-      <p className="shrink-0 pt-3 text-ui-sm tall:pt-5">
+      <p className="shrink-0 pt-3 text-ui-sm sideways:pt-1 tall:pt-5">
         <span aria-hidden="true">
           <span className="text-muted-foreground">Next</span> {meaning}
         </span>
@@ -130,7 +130,7 @@ function SceneOnHome({ next, voice, memory, focusReturn }: SceneOnHomeProps) {
         ref={(element) => focusReturn.returnFocus(start, element)}
         onClick={() => focusReturn.opened(start)}
         aria-label={`Start: ${meaning}`}
-        className="screen-act flex min-h-16 shrink-0 items-center justify-center rounded-full bg-primary px-5 text-ui-lead font-medium text-primary-foreground transition-[scale] duration-120 ease-settle touch-control active:scale-96 motion-reduce:active:scale-100"
+        className="screen-act flex min-h-16 shrink-0 items-center sideways:min-h-12 justify-center rounded-full bg-primary px-5 text-ui-lead font-medium text-primary-foreground transition-[scale] duration-120 ease-settle touch-control active:scale-96 motion-reduce:active:scale-100"
       >
         Start
       </Link>
