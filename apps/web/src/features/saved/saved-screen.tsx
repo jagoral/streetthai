@@ -15,7 +15,7 @@ import { EmptyBookmark } from "./empty-bookmark.tsx";
 import type { SavedRow } from "./saved-rows.ts";
 import { nothingSavedHelp, nothingSavedTitle, savedNotice, savedTitle } from "./saved-words.ts";
 
-export interface SavedListProps {
+export interface SavedScreenProps {
   /** `undefined` while the device's saves are not loaded. */
   rows: readonly SavedRow[] | undefined;
   /** Every phrase of the app. */
@@ -33,7 +33,7 @@ export interface SavedListProps {
  * Saved on a phone, a pushed screen: the saved phrases, the last saved one first, which play in place as
  * in Phrases. A locked one keeps its place and opens the Paywall.
  */
-export function SavedList({ rows, onBack, ...list }: SavedListProps) {
+export function SavedScreen({ rows, onBack, ...list }: SavedScreenProps) {
   const back = useRef<HTMLAnchorElement>(null);
   const { focusReturn } = list;
   useLayoutEffect(() => focusReturn.returnElsewhere("saved", back.current), [focusReturn]);
@@ -62,7 +62,7 @@ export function SavedList({ rows, onBack, ...list }: SavedListProps) {
   );
 }
 
-interface SavedRowsProps extends Omit<SavedListProps, "rows" | "onBack"> {
+interface SavedRowsProps extends Omit<SavedScreenProps, "rows" | "onBack"> {
   rows: readonly SavedRow[];
 }
 

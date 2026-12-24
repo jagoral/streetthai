@@ -35,8 +35,7 @@ interface SavedPaneProps extends PhrasesPaneProps {
 
 /**
  * Saved on a desktop. The open phrase stays on the stage, also when it is not saved or was just removed.
- * Up and Down go through locked phrases too. Escape and the arrow go back to Phrases. The links between
- * the two lists leave the scroll alone, because the router would carry it from one list to the other.
+ * Up and Down go through locked phrases too. Escape and the arrow go back to Phrases.
  */
 function SavedPane({
   saved: { rows, walk },
@@ -61,11 +60,8 @@ function SavedPane({
   const step = useRowSteps(
     walk,
     walk.findIndex(({ id }) => id === openId),
-    (item) => void navigate({ ...linkTo(item), replace: true }),
+    (item) => void navigate({ ...linkTo(item), replace: true, resetScroll: false }),
   );
-  const leave = () => {
-    memory.leftSaved = true;
-  };
   useStageKeys(
     waiting
       ? {}
@@ -73,7 +69,7 @@ function SavedPane({
           ArrowDown: () => step(1),
           ArrowUp: () => step(-1),
           Escape: () => {
-            leave();
+            memory.leftSaved = "key";
             void navigate({ ...backLink, resetScroll: false });
           },
         },
@@ -102,7 +98,7 @@ function SavedPane({
           aria-disabled={waiting}
           onClick={(event) => {
             if (waiting) event.preventDefault();
-            else if (isPlainClick(event)) leave();
+            else if (isPlainClick(event)) memory.leftSaved = event.detail === 0 ? "key" : "click";
           }}
           className="flex size-11 items-center justify-center rounded-full transition-colors duration-120 hover:bg-muted"
         >

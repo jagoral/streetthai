@@ -3,7 +3,7 @@ import { useLayoutEffect } from "react";
 import { useAccess } from "../billing/access-store.ts";
 import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
 import { phraseListItems } from "../features/phrases/phrase-rows.ts";
-import { SavedList } from "../features/saved/saved-list.tsx";
+import { SavedScreen } from "../features/saved/saved-screen.tsx";
 import { savedTitle } from "../features/saved/saved-words.ts";
 import { useSavedRows } from "../features/saved/use-saved.tsx";
 import { ByWidth } from "../stage/by-width.tsx";
@@ -27,7 +27,7 @@ function SavedOnPhone() {
   const { access, audio, db, focusReturn, listScroll, saved } = Route.useRouteContext();
   useLayoutEffect(() => listScroll.follow("saved"), [listScroll]);
   return (
-    <SavedList
+    <SavedScreen
       rows={useSavedRows(saved, items)}
       cards={cards}
       audio={audio}

@@ -65,15 +65,18 @@ test("another phrase takes the message away", async () => {
   await expect.element(status).toHaveTextContent("");
 });
 
-test("Save never stops a phrase that plays", async () => {
+test("Save never stops a phrase that plays, and makes no sound", async () => {
   const app = await mountApp("/phrases/how-much");
   await page.getByRole("button", { name: "Play your line" }).click();
   await expect.poll(() => app.audio.started).toHaveLength(1);
+  const { heard } = app.clickSounds;
+  const before = heard.length;
   await save.click();
   await expect.element(save).toHaveAttribute("aria-pressed", "true");
   await expect
     .element(page.getByRole("button", { name: "Play your line" }))
     .toHaveAttribute("aria-pressed", "true");
+  expect(heard).toHaveLength(before);
 });
 
 test("a device that refuses empties the bookmark and says so, and the same tap works later", async () => {

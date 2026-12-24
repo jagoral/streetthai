@@ -49,7 +49,8 @@ export interface ListPaneProps {
 
 /**
  * The list left of a stage. It is one stop for Tab: the open row, which the arrow keys move. An open row
- * far out of sight comes to the middle. What does not fit fades out at the bottom edge.
+ * far out of sight comes to the middle. Every link and key that opens a row or another list needs
+ * `resetScroll: false`, because the router would put back the scroll from before. What does not fit fades out at the bottom edge.
  */
 export function ListPane({
   title,
@@ -164,6 +165,7 @@ export function ListRow({
   return (
     <Link
       {...link}
+      resetScroll={false}
       activeProps={{}}
       aria-label={[title, detail, ...state].filter((part) => part !== undefined).join(", ")}
       aria-current={open ? "true" : undefined}

@@ -1,5 +1,6 @@
 import { useHydrated, useSearch } from "@tanstack/react-router";
-import { readListSearch, type PhraseListName } from "./list-search.ts";
+import { readListSearch } from "./list-search.parse.ts";
+import { type PhraseListName } from "./list-search.ts";
 
 /**
  * The list that the address names. The first render has none, because the server sends one page for

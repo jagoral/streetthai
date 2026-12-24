@@ -15,7 +15,7 @@ import type { FirstSave } from "./first-save.ts";
 import type { PhraseListName } from "./list-search.ts";
 import { savedRows, type SavedRow } from "./saved-rows.ts";
 import { newVisit } from "./saved-visit.ts";
-import { withPhrases, type SavedStore, type SavedView } from "./saved-store.ts";
+import { nothingLoaded, withPhrases, type SavedStore, type SavedView } from "./saved-store.ts";
 
 /** How long a line about a save stands, unless a tap or another phrase ends it. */
 export const SAVE_MESSAGE_MS = 4_000;
@@ -172,14 +172,11 @@ function useSavedView(store: SavedStore): SavedView {
   const subscribe = useCallback((onChange: () => void) => store.subscribe(onChange), [store]);
   const read = useCallback(() => store.read(), [store]);
   useEffect(() => void store.load(), [store]);
-  return useSyncExternalStore(subscribe, read, nothingSaved);
+  return useSyncExternalStore(subscribe, read, readOnServer);
 }
 
-const noPhrases: readonly SavedPhrase[] = [];
-const serverView: SavedView = { isLoaded: false, phrases: noPhrases };
-
-function nothingSaved(): SavedView {
-  return serverView;
+function readOnServer(): SavedView {
+  return nothingLoaded;
 }
 
 const SavedContext = createContext<SavedHere | undefined>(undefined);

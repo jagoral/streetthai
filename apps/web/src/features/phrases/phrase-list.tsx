@@ -135,10 +135,6 @@ export function PhraseList({
   );
 }
 
-function asSentence(meaning: string): string {
-  return /[.!?]$/.test(meaning) ? meaning : `${meaning}.`;
-}
-
 export interface LockedPhraseLinkProps {
   phrase: Pick<PhraseCard, "id" | "meaning">;
   focusReturn: FocusReturn;
@@ -246,3 +242,7 @@ export const PhraseRow = memo(function PhraseRow({
     </li>
   );
 });
+
+function asSentence(meaning: string): string {
+  return /[.!?]$/.test(meaning) ? meaning : `${meaning}.`;
+}

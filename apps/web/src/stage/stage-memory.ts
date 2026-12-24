@@ -12,8 +12,8 @@ export interface StageMemory {
   replyVoice: Voice | undefined;
   /** The id of the row that was open last in each list, by its name. */
   readonly lastOpen: Map<string, string>;
-  /** Whether the Learner has just gone from Saved back to Phrases. */
-  leftSaved: boolean;
+  /** How the Learner has just gone from Saved back to Phrases, for the moment in which Phrases opens. */
+  leftSaved: "key" | "click" | undefined;
 }
 
 export function createStageMemory(): StageMemory {
@@ -30,6 +30,6 @@ export function createStageMemory(): StageMemory {
     scrolled: new Map(),
     replyVoice: undefined,
     lastOpen: new Map(),
-    leftSaved: false,
+    leftSaved: undefined,
   };
 }

@@ -62,7 +62,8 @@ export function PhrasesPane({
   const step = useRowSteps(
     items,
     items.findIndex(({ id }) => id === openId),
-    (item) => void navigate({ ...phraseLink(item.id, isLocked(item)), replace: true }),
+    (item) =>
+      void navigate({ ...phraseLink(item.id, isLocked(item)), replace: true, resetScroll: false }),
   );
   useStageKeys(waiting ? {} : { ArrowDown: () => step(1), ArrowUp: () => step(-1) });
 
@@ -205,12 +206,12 @@ function useSavedRowPlace(
   }, [isThere, scroller]);
 
   useLayoutEffect(() => {
-    if (!memory.leftSaved) return;
+    const { leftSaved } = memory;
+    if (leftSaved === undefined) return;
     queueMicrotask(() => {
-      memory.leftSaved = false;
+      memory.leftSaved = undefined;
     });
-    const isByKey = document.documentElement.dataset["pointer"] === undefined;
-    row.current?.querySelector("a")?.focus({ preventScroll: !isByKey });
+    row.current?.querySelector("a")?.focus({ preventScroll: leftSaved === "click" });
   }, [memory]);
 
   return row;

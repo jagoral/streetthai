@@ -2,7 +2,8 @@ import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router"
 import { countOffer } from "../features/paywall/offer.ts";
 import { PaywallScreen } from "../features/paywall/paywall-screen.tsx";
 import { phraseListItems } from "../features/phrases/phrase-rows.ts";
-import { listSearch, readListSearch, type ListSearch } from "../features/saved/list-search.ts";
+import { readListSearch } from "../features/saved/list-search.parse.ts";
+import { listSearch, type ListSearch } from "../features/saved/list-search.ts";
 import { SavedProvider, useSavedHere } from "../features/saved/use-saved.tsx";
 
 export interface PaywallSearch extends ListSearch {

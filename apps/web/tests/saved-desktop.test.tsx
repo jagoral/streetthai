@@ -202,8 +202,6 @@ test("Escape brings the Saved row into sight, and a click on the arrow leaves th
 
   await userEvent.keyboard("{Enter}");
   await expect.element(row("How much is this?")).toHaveFocus();
-  await userEvent.keyboard("{ArrowDown}");
-  await expect.element(row("How much is this?, open")).toHaveFocus();
   await userEvent.keyboard("{Escape}");
   await expect.element(savedRow).toHaveFocus();
   await expect.element(savedRow).toBeInViewport({ ratio: 1 });
@@ -228,6 +226,26 @@ test("a long Saved opens at its top, also from a scrolled Phrases after a Pass e
   const list = row("I'm learning Thai, open").element().parentElement;
   expect(list?.scrollHeight).toBeGreaterThan((list?.clientHeight ?? 0) + 50);
   expect(list?.scrollTop).toBe(0);
+});
+
+test.each([
+  ["Saved", "/phrases/learning-thai?list=saved", "Can I pay by scanning a QR code?"],
+  ["Phrases", "/phrases/pay-by-scan", "No chili, please"],
+])("in %s the open row stays in sight while Down walks a long list", async (list, path, last) => {
+  await page.viewport(1280, 500);
+  const { router } = await mountApp(path, { saved: ["pay-by-scan", ...free] });
+  await expect.element(heading(list)).toBeVisible();
+  await expect.poll(openRow).not.toBeNull();
+  const count = document.querySelectorAll("main [aria-keyshortcuts='ArrowUp ArrowDown']").length;
+  expect(count).toBeGreaterThan(14);
+  for (let steps = 1; steps < 15; steps += 1) {
+    const { promise: rendered, resolve } = Promise.withResolvers<unknown>();
+    const stop = router.subscribe("onRendered", resolve);
+    await userEvent.keyboard("{ArrowDown}");
+    await rendered;
+    stop();
+  }
+  await expect.element(row(`${last}, open`)).toBeInViewport({ ratio: 1 });
 });
 
 test("removing the only row that has the focus moves it to the arrow back", async () => {
@@ -312,6 +330,10 @@ function stops(): readonly (string | null)[] {
   return [...document.querySelectorAll<HTMLElement>("main a[data-stage-keys]")]
     .filter(({ tabIndex }) => tabIndex === 0)
     .map(({ ariaLabel }) => ariaLabel);
+}
+
+function openRow(): Element | null {
+  return document.querySelector("main [data-open]");
 }
 
 /** Scrolls the list around `inside`, and waits until the app has heard of it. */

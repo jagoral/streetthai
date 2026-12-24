@@ -53,7 +53,7 @@ export function DishDesktop({ dishes, dish, memory, ...stage }: DishDesktopProps
   const step = useRowSteps(
     dishes,
     dishes.findIndex((candidate) => candidate.slug === slug),
-    (next) => void navigate({ ...linkTo(next), replace: true }),
+    (next) => void navigate({ ...linkTo(next), replace: true, resetScroll: false }),
   );
   useStageKeys({
     ArrowDown: () => step(1),

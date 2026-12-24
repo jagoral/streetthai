@@ -6,7 +6,8 @@ import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts"
 import { phraseListItems } from "../features/phrases/phrase-rows.ts";
 import { PhraseVoicesProvider, usePhraseVoices } from "../features/phrases/phrase-voices.tsx";
 import { PhrasesDesktop } from "../features/phrases/phrases-desktop.tsx";
-import { listSearch, readListSearch } from "../features/saved/list-search.ts";
+import { readListSearch } from "../features/saved/list-search.parse.ts";
+import { listSearch } from "../features/saved/list-search.ts";
 import { useListName } from "../features/saved/use-list-name.ts";
 import { SavedProvider, useSavedHere } from "../features/saved/use-saved.tsx";
 import { ByWidth } from "../stage/by-width.tsx";

@@ -34,6 +34,9 @@ export interface SavedStore {
   readonly visit: SavedVisit;
 }
 
+/** The view before the device's saves are loaded, and on the server. */
+export const nothingLoaded: SavedView = { isLoaded: false, phrases: [] };
+
 /** Creates the store. It does nothing until the first call, so the server can create it too. */
 export function createSavedStore({ connection, clock }: SavedStoreOptions): SavedStore {
   const listeners = new Set<() => void>();
@@ -135,5 +138,3 @@ export function withPhrases(
 type Edit = (list: readonly SavedPhrase[]) => readonly SavedPhrase[];
 
 type MemoryBank = Awaited<ReturnType<DbConnection["open"]>>["db"]["memoryBank"];
-
-const nothingLoaded: SavedView = { isLoaded: false, phrases: [] };

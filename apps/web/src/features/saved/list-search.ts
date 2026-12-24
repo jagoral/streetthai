@@ -13,8 +13,3 @@ export interface ListSearch {
 export function listSearch(list: PhraseListName | undefined): ListSearch {
   return list === undefined ? {} : { list };
 }
-
-/** Reads the list from an address, and leaves out one that the app does not have. */
-export function readListSearch(search: Record<string, unknown>): ListSearch {
-  return listSearch(phraseListNames.find((name) => name === search["list"]));
-}

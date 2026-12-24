@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import type { PhraseListItem } from "../src/features/phrases/phrase-rows.ts";
-import { listSearch, readListSearch } from "../src/features/saved/list-search.ts";
+import { readListSearch } from "../src/features/saved/list-search.parse.ts";
+import { listSearch } from "../src/features/saved/list-search.ts";
 import { openRowBeside, savedRows } from "../src/features/saved/saved-rows.ts";
 import { withPhrases } from "../src/features/saved/saved-store.ts";
 

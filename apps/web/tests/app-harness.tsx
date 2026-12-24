@@ -79,6 +79,7 @@ export interface AppSetup {
 export interface MountedApp {
   router: AnyRouter;
   audio: FakeAudioPlayer;
+  clickSounds: FakeClickSounds;
   paddle: FakePaddle;
   server: FakeBillingServer;
   /** Lets the time stand still until the returned function is called, so that a line stays. */
@@ -105,6 +106,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
   }
   const audio = new FakeAudioPlayer();
   const paddle = new FakePaddle();
+  const clickSounds = new FakeClickSounds();
   const localStorage = {
     getItem: (key: string) => local.get(key) ?? null,
     setItem: (key: string, value: string) => void local.set(key, value),
@@ -115,7 +117,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     registerServiceWorker: () => {},
     content: frozenCatalog,
     audio,
-    clickSounds: new FakeClickSounds(),
+    clickSounds,
     clickSoundsSetting: clickSoundsSetting(),
     slower: createSlowerStore(),
     clock,
@@ -147,6 +149,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
   return {
     router,
     audio,
+    clickSounds,
     paddle,
     server,
     clock,
