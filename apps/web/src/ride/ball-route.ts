@@ -36,6 +36,11 @@ export function between(from: Point, to: Point, share: number): Point {
   return { x: mix(from.x, to.x, share), y: mix(from.y, to.y, share) };
 }
 
+/** Eases a `share` of a move: slow at both ends. */
+export function slowFastSlow(share: number): number {
+  return share * share * (3 - 2 * share);
+}
+
 export function mix(from: number, to: number, share: number): number {
   return from + (to - from) * share;
 }

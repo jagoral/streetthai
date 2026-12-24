@@ -19,6 +19,10 @@ export interface StageWordsProps {
   look?: LineLook;
   /** The ball that rides these strokes. Leave it out for a line that has no clip. */
   ride?: BallRide | undefined;
+  /** Stands the line in the middle of its space instead of at the top. */
+  centred?: boolean;
+  /** Rests the ball at the end of the line instead of the ring at its start. */
+  restsAtEnd?: boolean;
 }
 
 /**
@@ -35,6 +39,8 @@ export function StageWords({
   firstRow,
   look = "stage",
   ride,
+  centred = false,
+  restsAtEnd = false,
 }: StageWordsProps) {
   const { scale } = useStageWindow();
   const space = useRef<HTMLDivElement>(null);
@@ -66,6 +72,11 @@ export function StageWords({
       look,
     });
   const line = measured && fitted(measured.room, measured.width);
+  const spare =
+    centred && measured !== undefined && line !== undefined
+      ? Math.max(0, measured.room - line.height)
+      : 0;
+  const ballRests = restsAtEnd && ride?.phase === "home";
 
   return (
     <div
@@ -83,8 +94,8 @@ export function StageWords({
           aria-hidden="true"
           data-slot="tone-syllables"
           data-ride={ride?.phase}
-          className="absolute inset-x-0 top-0 flex flex-col font-sound font-semibold transition-none **:transition-none"
-          style={{ rowGap: line.gap }}
+          className="absolute inset-x-0 flex flex-col font-sound font-semibold transition-none **:transition-none"
+          style={{ top: spare / 2, rowGap: line.gap }}
         >
           {line.rows.map(({ from, to, size }) => (
             <WordRow
@@ -92,7 +103,8 @@ export function StageWords({
               syllables={syllables.slice(from, to)}
               size={size}
               ride={ride}
-              isFirst={from === 0}
+              isFirst={from === 0 && !ballRests}
+              restsAtEnd={ballRests && to === syllables.length}
               opening={{ index: from, of: syllables.length }}
             />
           ))}
@@ -111,12 +123,21 @@ export interface WordRowProps {
   ride?: BallRide | undefined;
   /** Whether the line starts here, which is where the ring waits. */
   isFirst?: boolean;
+  /** Whether the ball rests at the end of this row. */
+  restsAtEnd?: boolean;
   /** Where this row starts in the line, when the line draws itself as it opens. */
   opening?: OpeningPart;
 }
 
 /** One row of words on one baseline over their strokes. It never wraps. */
-export function WordRow({ syllables, size, ride, isFirst = true, opening }: WordRowProps) {
+export function WordRow({
+  syllables,
+  size,
+  ride,
+  isFirst = true,
+  restsAtEnd = false,
+  opening,
+}: WordRowProps) {
   return (
     <div
       data-slot="stage-row"
@@ -139,6 +160,7 @@ export function WordRow({ syllables, size, ride, isFirst = true, opening }: Word
             gaps={gaps}
             ride={ride}
             isFirst={isFirst && index === 0}
+            isRest={restsAtEnd && index === syllables.length - 1}
             opening={opening && { index: opening.index + index, of: opening.of }}
           />
         </span>

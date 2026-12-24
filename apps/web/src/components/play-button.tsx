@@ -8,13 +8,15 @@ export interface PlayButtonProps {
   playback: ClipPlayback;
   label: string;
   /** The ride whose ball this button is. Without one the ball never leaves the button. */
-  ride?: BallRide;
+  ride?: Pick<BallRide, "home" | "ballIsOut">;
   /**
    * `compact` is for a screen where hearing the clip again is no longer the main action. `fitted` is
    * `full` that turns compact in an `@container` too narrow for it, as at 200% text. `stage` is the
    * one on a desktop stage.
    */
   size?: PlayButtonSize;
+  /** Keeps its place and its size but leaves the strongest fill to the next step beside it. */
+  quiet?: boolean;
 }
 
 /**
@@ -23,7 +25,13 @@ export interface PlayButtonProps {
  * is the ball: an empty ring keeps its place until the ball is home. Put a
  * `ClipError` near it.
  */
-export function PlayButton({ playback, label, ride, size = "full" }: PlayButtonProps) {
+export function PlayButton({
+  playback,
+  label,
+  ride,
+  size = "full",
+  quiet = false,
+}: PlayButtonProps) {
   const playing = playback.status === "playing";
   const away = ride?.ballIsOut ?? false;
 
@@ -40,7 +48,9 @@ export function PlayButton({ playback, label, ride, size = "full" }: PlayButtonP
         sizes[size].button,
         away
           ? "text-foreground inset-ring-[2.5px] inset-ring-secondary"
-          : "bg-primary text-primary-foreground",
+          : quiet
+            ? "bg-card text-card-foreground"
+            : "bg-primary text-primary-foreground",
       )}
     >
       <svg aria-hidden="true" viewBox="0 0 24 24" className={sizes[size].icon} fill="currentColor">

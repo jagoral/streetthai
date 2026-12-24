@@ -6,7 +6,7 @@ import {
   type SyllableMoment,
 } from "@streetthai/content";
 import { toneStrokePath } from "@streetthai/ui";
-import { between, mix, pointAlong, routeHome } from "./ball-route.ts";
+import { between, mix, pointAlong, routeHome, slowFastSlow } from "./ball-route.ts";
 import type { ClipReading } from "../audio/audio-player.ts";
 import type { RideMotion } from "./ride-motion.ts";
 import { viewOf, type RideStage, type RideView, type Spot } from "./ride-view.ts";
@@ -14,7 +14,8 @@ import { createVoiceClock } from "./voice-clock.ts";
 
 /**
  * Where the ball is. `home`: in Play. `waiting`: still home, until the clip sounds and runs. `leaving`:
- * growing on the first stroke. `riding`: on the strokes. `returning`: on its way home.
+ * growing on the first stroke, or on the one being said when the phrase appears in the middle of a
+ * clip. `riding`: on the strokes. `returning`: on its way home.
  */
 export type BallPhase = "home" | "waiting" | "leaving" | "riding" | "returning";
 
@@ -82,7 +83,7 @@ export function createBallRider({
     }
     const heard = playing ? momentAt(clock.at(time)) : undefined;
     if (heard !== undefined) {
-      if (phase === "waiting" || phase === "returning") leave();
+      if (phase === "waiting" || phase === "returning") leave(heard.index);
       view.fill((index) => strokePath(syllables, heard, index));
     }
     if (phase === "leaving") growOnPhrase(view, heard ?? voice, time);
@@ -94,16 +95,17 @@ export function createBallRider({
     return clip === undefined ? undefined : syllableAt(line, clip);
   }
 
-  function leave(): void {
+  function leave(index: number): void {
     flight = { from: phase === "returning" ? spot : undefined, fromLastRow: false };
-    voice = { index: 0, progress: 0 };
+    voice = { index, progress: 0 };
     step = undefined;
     landedAt = undefined;
     enter(reduced ? "riding" : "leaving");
   }
 
   function growOnPhrase(view: RideView, heard: SyllableMoment, time: number): void {
-    const to = heard.index === 0 ? view.on(0, heard.progress) : view.on(0, 1);
+    const { index } = voice;
+    const to = view.on(index, heard.index === index ? heard.progress : 1);
     const share = flightShare(growTime, time);
     if (share >= 1) {
       place(view, to);
@@ -245,10 +247,6 @@ function hop(from: Spot, to: Spot, share: number): Spot {
   const { x, y } = between(from, to, share);
   const lift = Math.sin(Math.PI * share) * hopHeight * to.width;
   return { x, y: y - lift, width: mix(from.width, to.width, share) };
-}
-
-function slowFastSlow(share: number): number {
-  return share * share * (3 - 2 * share);
 }
 
 const nowhere: Spot = { x: 0, y: 0, width: 0 };
