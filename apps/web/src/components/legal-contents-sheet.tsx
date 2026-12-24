@@ -1,8 +1,12 @@
 import { useRef, useState } from "react";
 import type { LegalSection } from "../legal/legal-document.ts";
 import { cn } from "../lib/utils.ts";
-import { BottomSheetContent, BottomSheetHeader } from "./bottom-sheet.tsx";
-import { Sheet, SheetTrigger } from "./ui/sheet.tsx";
+import {
+  BottomSheet,
+  BottomSheetContent,
+  BottomSheetHeader,
+  BottomSheetTrigger,
+} from "./ui/bottom-sheet.tsx";
 
 export interface LegalContentsSheetProps {
   sections: readonly LegalSection[];
@@ -28,8 +32,8 @@ export function LegalContentsSheet({ sections, current }: LegalContentsSheetProp
   }
 
   return (
-    <Sheet open={open} onOpenChange={changeOpen} onOpenChangeComplete={moveToPicked}>
-      <SheetTrigger
+    <BottomSheet open={open} onOpenChange={changeOpen} onOpenChangeComplete={moveToPicked}>
+      <BottomSheetTrigger
         aria-label="On this page"
         className="flex size-11 items-center justify-center rounded-full active:bg-muted"
       >
@@ -44,7 +48,7 @@ export function LegalContentsSheet({ sections, current }: LegalContentsSheetProp
         >
           <path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01" />
         </svg>
-      </SheetTrigger>
+      </BottomSheetTrigger>
       <BottomSheetContent
         finalFocus={() =>
           picked.current === undefined ? true : document.getElementById(picked.current)
@@ -81,6 +85,6 @@ export function LegalContentsSheet({ sections, current }: LegalContentsSheetProp
           ))}
         </ol>
       </BottomSheetContent>
-    </Sheet>
+    </BottomSheet>
   );
 }
