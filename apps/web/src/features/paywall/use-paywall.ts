@@ -1,4 +1,4 @@
-import type { PhraseCard } from "@streetthai/content";
+import type { PhraseCard, TopicSummary } from "@streetthai/content";
 import type { StreetThaiDb } from "@streetthai/db";
 import {
   canExtendThailandPass,
@@ -34,9 +34,11 @@ export interface PaywallOptions {
   readonly clock: Clock;
   /** The locked phrase that led here. */
   readonly phrase?: PhraseCard | undefined;
+  /** The locked Topic that led here, or the one of `phrase`. */
+  readonly topic?: TopicSummary | undefined;
   readonly onClose: () => void;
-  /** Opens `phrase`, once the Learner has access to it. */
-  readonly onOpenPhrase: () => void;
+  /** Opens the phrase or the Topic that led here, once the Learner has access to it. */
+  readonly onOpenLead: () => void;
   readonly onGoToSettings: () => void;
   /**
    * Shows the new Pass, which on a desktop is where the Settings list leads. After an extension the
@@ -64,8 +66,8 @@ export interface Paywall {
   readonly isFull: boolean;
   /** Whether the last payment added days to an active Pass. */
   readonly isExtending: boolean;
-  /** Whether `phrase` is already open to the Learner, so the Paywall is about to leave. */
-  readonly opensPhrase: boolean;
+  /** Whether what led here is already open to the Learner, so the Paywall is about to leave. */
+  readonly opensLead: boolean;
   readonly buttonLabel: string;
   readonly consentedAt: string | null;
   readonly tickMissing: boolean;
@@ -89,8 +91,9 @@ export function usePaywall({
   paddle,
   clock,
   phrase,
+  topic,
   onClose,
-  onOpenPhrase,
+  onOpenLead,
   onSeePass,
 }: PaywallOptions): Paywall {
   const { db } = useStreetThaiDb(connection);
@@ -120,16 +123,17 @@ export function usePaywall({
   const subscribedUntil = access.status === "subscription" ? activeUntil : null;
   const canExtend = activeUntil !== null && canExtendThailandPass(activeUntil, now);
   const isFull = activeUntil !== null && !canExtend;
-  const opensPhrase = phrase !== undefined && isIdle && cached.hasPaidAccess;
+  const hasLead = phrase !== undefined || topic !== undefined;
+  const opensLead = hasLead && isIdle && cached.hasPaidAccess;
 
   useEffect(() => {
     void refreshEntitlementFromServer(billingApi, db, clock);
   }, [billingApi, db, clock]);
 
-  const openPhrase = useEffectEvent(onOpenPhrase);
+  const openLead = useEffectEvent(onOpenLead);
   useEffect(() => {
-    if (opensPhrase) openPhrase();
-  }, [opensPhrase]);
+    if (opensLead) openLead();
+  }, [opensLead]);
 
   useEffect(() => {
     if (!tickMissing) return;
@@ -143,7 +147,7 @@ export function usePaywall({
   }
 
   function handleAccessFound() {
-    if (phrase === undefined) leaveWithPass();
+    if (!hasLead) leaveWithPass();
   }
 
   function startCheckout(buyer: LearnerSession, answer?: EntitlementRefreshResult) {
@@ -190,7 +194,7 @@ export function usePaywall({
     canExtend,
     isFull,
     isExtending,
-    opensPhrase,
+    opensLead,
     buttonLabel,
     consentedAt,
     tickMissing,
@@ -234,8 +238,8 @@ export function usePaywall({
       }
     },
     done() {
-      if (phrase === undefined) leaveWithPass();
-      else onOpenPhrase();
+      if (hasLead) onOpenLead();
+      else leaveWithPass();
     },
   };
 }

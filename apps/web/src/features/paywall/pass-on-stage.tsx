@@ -81,11 +81,13 @@ export interface PassOnDaysProps {
   expiresAt: Date;
   now: Date;
   isExtending: boolean;
+  /** What the button says, which leads on from here. */
+  action: string;
   onDone: () => void;
 }
 
 /** The Pass is on, or longer, without a phrase that led here: its days fill. */
-export function PassOnDays({ expiresAt, now, isExtending, onDone }: PassOnDaysProps) {
+export function PassOnDays({ expiresAt, now, isExtending, action, onDone }: PassOnDaysProps) {
   const title = useFocusOnArrival();
   return (
     <StageFrame className="pb-3">
@@ -97,8 +99,8 @@ export function PassOnDays({ expiresAt, now, isExtending, onDone }: PassOnDaysPr
         note={`${doesNotRenew} ${receiptLine}`}
         isNew
       >
-        <StageButton onClick={onDone} className="w-50">
-          Done
+        <StageButton onClick={onDone} className="min-w-50">
+          {action}
         </StageButton>
       </PassDays>
     </StageFrame>

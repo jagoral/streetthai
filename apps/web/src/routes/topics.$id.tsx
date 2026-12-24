@@ -79,6 +79,7 @@ function TopicOnDesktop() {
     clock,
     content,
     db,
+    focusReturn,
     lastAccess,
     places,
     saved,
@@ -103,6 +104,7 @@ function TopicOnDesktop() {
       voice={voice}
       onVoiceChange={choose}
       memory={stage}
+      focusReturn={focusReturn}
     />
   );
 }

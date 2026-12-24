@@ -30,7 +30,7 @@ describe("the offer of a locked phrase", () => {
       "$19.99 once, tax included. Never renews.",
       "34 more phrases, in a male and a female voice",
       "68 replies you may hear back",
-      "Always free: 15 phrases with replies, 6 dishes and the price drill.",
+      "Always free: 15 phrases, 6 dishes and the price drill.",
       "After 90 days: the extra phrases lock. Nothing else changes, and you can extend at any time.",
       "Audio is a machine voice for now.",
       "Charged once by Paddle. Shows on your statement as PADDLE.NET* STREETTHAI.",
@@ -112,6 +112,50 @@ describe("the offer of a locked phrase", () => {
     paddle.emit("checkout.completed");
     await expect.element(row("Paying and shopping, 8 phrases, open")).toBeVisible();
     expect(wordOpacities()).toEqual(["1", "1", "1", "1", "1"]);
+  });
+});
+
+describe("the offer of a locked Topic", () => {
+  const topic = "shopping";
+
+  test("has the Topic on top beside the Topics, and Back, Escape and its row go back", async () => {
+    const { calls } = await mountDesktopPaywall({ topic });
+    await expect.element(row(lockedTopic)).toBeVisible();
+    const stage = document.querySelector("[data-ride-scroller]");
+    await expect.element(buyButton).toBeVisible();
+    expect(stage?.textContent).toContain("With the Thailand PassPaying and shopping");
+    await expect
+      .poll(() => document.querySelectorAll('[data-slot="locked-tune"] path').length)
+      .toBeGreaterThan(1);
+    await page.getByRole("button", { name: "Back" }).click();
+    await userEvent.keyboard("{Escape}");
+    await row(lockedTopic).click();
+    expect(calls).toEqual(["close", "close", "close"]);
+  });
+
+  test("all three wait while a payment runs, and a new Pass has one button that opens the Topic", async () => {
+    const { server, paddle, calls } = await openCheckout({ topic });
+    await userEvent.keyboard("{Escape}");
+    await page.getByRole("button", { name: "Back" }).click({ force: true });
+    await row(lockedTopic).click();
+    expect(calls).toEqual([]);
+
+    server.passUntil(daysAfter(90));
+    paddle.emit("checkout.completed");
+    await expect.element(title("Your 90-Day Thailand Pass is on")).toHaveFocus();
+    await expect.element(row("Paying and shopping, 8 phrases, open")).toBeVisible();
+    await page.getByRole("button", { name: "Open Paying and shopping" }).click();
+    expect(calls).toEqual(["topic"]);
+  });
+
+  test("a Learner who turns out to have a Pass goes on to the Topic", async () => {
+    const { calls } = await mountDesktopPaywall({
+      topic,
+      signedInAs: learner,
+      serve: (billing) => billing.passUntil(daysAfter(12)),
+    });
+    await expect.poll(() => calls).toEqual(["topic"]);
+    expect(buyButton.elements()).toHaveLength(0);
   });
 });
 
@@ -238,12 +282,14 @@ describe.each(["light", "dark"] as const)("in %s", (theme) => {
   ])("at %ix%i", (width, height) => {
     test.each([
       { what: "the longest phrase", phrase: phraseCard("order-holy-basil"), days: 0 },
+      { what: "a Topic", topic: "home", days: 0 },
       { what: "the longest extension", phrase: undefined, days: 275 },
-    ])("$what fits and reads", async ({ phrase, days }) => {
+    ])("$what fits and reads", async ({ phrase, topic, days }) => {
       document.documentElement.classList.toggle("dark", theme === "dark");
       await mountDesktopPaywall(
         {
           phrase,
+          topic,
           signedInAs: learner,
           serve: (billing) => {
             if (days > 0) billing.passUntil(daysAfter(days));

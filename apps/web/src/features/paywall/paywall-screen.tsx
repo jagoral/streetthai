@@ -16,8 +16,6 @@ export interface PaywallScreenProps extends PaywallOptions {
   readonly counts: OfferCounts;
   /** The Topics that stand beside the offer on a desktop, unless Settings led there. */
   readonly topics: readonly TopicSummary[];
-  /** The locked Topic that led here, or the one of the locked phrase. */
-  readonly topic?: TopicSummary | undefined;
   readonly accessStore: AccessStore;
   readonly memory: StageMemory;
   readonly clickSoundsSetting: ClickSoundsSetting;
@@ -28,9 +26,9 @@ export interface PaywallScreenProps extends PaywallOptions {
 
 /**
  * The Paywall sells one thing, the 90-Day Thailand Pass (ADR-0012), in three forms: from a locked
- * phrase, which stands on top with its strokes in grey; after a Pass ended, with the end date on top;
+ * phrase or Topic, which stands on top with its strokes in grey; after a Pass ended, with the end date on top;
  * and while a Pass is active, as an extension with the days ahead. On a desktop it stands on the stage,
- * beside the list that led there. Key it by the phrase, so that leaving an offer empties the box.
+ * beside the list that led there. Key it by what led there, so that leaving an offer empties the box.
  */
 export function PaywallScreen(props: PaywallScreenProps) {
   return (
@@ -49,7 +47,8 @@ export function PaywallScreen(props: PaywallScreenProps) {
 
 function PaywallContent(props: PaywallScreenProps) {
   const paywall = usePaywall(props);
-  const { connection, billingApi, clock, counts, phrase, onClose, onGoToSettings, saved } = props;
+  const { connection, billingApi, clock, counts, phrase, topic, onClose, onGoToSettings, saved } =
+    props;
 
   return (
     <>
@@ -60,6 +59,7 @@ function PaywallContent(props: PaywallScreenProps) {
             connection={connection}
             counts={counts}
             phrase={phrase}
+            topic={topic}
             onClose={onClose}
             onGoToSettings={onGoToSettings}
             save={offeredSave(saved)}

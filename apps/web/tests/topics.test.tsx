@@ -161,6 +161,23 @@ describe("a Topic on a phone", () => {
     expect(button("Play: Do you take cards?").query()).toBeNull();
   });
 
+  test("buying the Pass from a locked one opens it, and its phrases play", async () => {
+    const app = await open("/plans?topic=shopping", {
+      signedInAs: learner,
+      serve: (server) => server.free(),
+    });
+    await expect.element(page.getByText("The Topic shopping")).toHaveFocus();
+    await page.getByRole("checkbox").click();
+    await page.getByRole("button", { name: /^Get the Pass/ }).click();
+    await expect.poll(() => app.paddle.opened).toHaveLength(1);
+    app.server.passUntil(daysAfter(90));
+    app.paddle.emit("checkout.completed", "checkout.closed");
+    await button("Open The Topic shopping").click();
+    await expect.poll(app.address).toBe("/topics/shopping");
+    await button("Play: Do you take cards?").last().click();
+    await expect.poll(() => app.audio.started).toHaveLength(1);
+  });
+
   test("while the access is unknown a paid one is text alone", async () => {
     await open("/topics/shopping", unknown);
     await expect.element(page.getByText("Do you take cards?").first()).toBeVisible();
@@ -436,6 +453,21 @@ describe("on a desktop", () => {
     await expect.element(link("The Topic shopping, 2 phrases, locked, open")).toBeVisible();
     expect(app.audio.started).toEqual([]);
   });
+
+  test.each(["Escape", "Back", "the marked row"])(
+    "%s on the Pass page returns to the locked Topic, with the focus on what opened it",
+    async (way) => {
+      const app = await open("/topics/shopping");
+      const phrase = link("Do you take cards? Locked. Opens the Thailand Pass.");
+      await phrase.click();
+      await expect.poll(app.address).toBe("/plans?topic=shopping");
+      if (way === "Escape") await userEvent.keyboard("{Escape}");
+      else if (way === "Back") await button("Back").click();
+      else await link("The Topic shopping, 2 phrases, locked, open").click();
+      await expect.element(phrase).toHaveFocus();
+      expect(app.address()).toBe("/topics/shopping");
+    },
+  );
 
   test("while the access is unknown a paid Topic is text without a way on", async () => {
     await open("/topics/shopping", unknown);

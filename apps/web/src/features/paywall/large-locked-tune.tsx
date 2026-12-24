@@ -1,9 +1,9 @@
-import type { Syllable } from "@streetthai/content";
 import { toneStrokePath } from "@streetthai/ui";
+import type { OfferLead } from "./offer-lead.ts";
 import { rem } from "./stage-parts.tsx";
 
 export interface LargeLockedTuneProps {
-  syllables: readonly Syllable[];
+  strokes: OfferLead["strokes"];
   /** The box of the strokes, their line and the space between two of them, in frame px. */
   width: number;
   height: number;
@@ -15,14 +15,14 @@ export interface LargeLockedTuneProps {
 
 /** A locked phrase on a desktop without its words: one grey stroke per syllable, all equally wide. */
 export function LargeLockedTune({
-  syllables,
+  strokes,
   width,
   height,
   line,
   gap,
   widest = Number.POSITIVE_INFINITY,
 }: LargeLockedTuneProps) {
-  const step = Math.min((width + gap) / syllables.length, widest);
+  const step = Math.min((width + gap) / strokes.length, widest);
   return (
     <svg
       aria-hidden="true"
@@ -33,7 +33,7 @@ export function LargeLockedTune({
       fill="none"
       strokeLinecap="round"
     >
-      {syllables.map(({ tone }, index) => (
+      {strokes.map(({ tone }, index) => (
         <path
           key={index}
           d={toneStrokePath(tone)}

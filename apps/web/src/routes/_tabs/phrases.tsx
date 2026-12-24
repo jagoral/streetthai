@@ -56,6 +56,7 @@ function PhrasesOnDesktop() {
     clock,
     content,
     db,
+    focusReturn,
     lastAccess,
     places,
     saved,
@@ -96,6 +97,7 @@ function PhrasesOnDesktop() {
       voice={voice}
       onVoiceChange={choose}
       memory={stage}
+      focusReturn={focusReturn}
     />
   );
 }

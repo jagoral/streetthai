@@ -64,6 +64,8 @@ export function usePaywallPage(name: string): void {
 /** Who opens the Paywall, from where, and what the server answers. */
 export interface PaywallSetup {
   phrase?: PhraseCard | undefined;
+  /** The id of the locked Topic that leads there. */
+  topic?: string | undefined;
   signedInAs?: LearnerSession | null;
   connection?: DbConnection;
   serve?: (server: FakeBillingServer) => void;
@@ -111,7 +113,7 @@ export async function mountDesktopPaywall(
   await page.viewport(width, height);
   const { screen, unmounted, ...mounted } = await preparePaywall(setup);
   const { router, unmount } = mountRoutes({
-    initialPath: setup.phrase === undefined ? "/plans" : `/plans?phrase=${setup.phrase.id}`,
+    initialPath: addressOf(setup),
     routes: [
       {
         path: "/plans",
@@ -141,6 +143,7 @@ async function preparePaywall({
   serve,
   holdsAnswer,
   motion,
+  topic,
 }: PaywallSetup): Promise<PreparedPaywall> {
   await openFirst(connection);
   const server = new FakeBillingServer(signedInAs);
@@ -170,13 +173,13 @@ async function preparePaywall({
         counts={counts}
         phrase={phrase}
         topics={frozenCatalog.topics}
-        topic={topicWith(phrase?.id)}
+        topic={frozenCatalog.topics.find(({ id }) => id === topic) ?? topicWith(phrase?.id)}
         accessStore={accessStore}
         memory={memory}
         clickSoundsSetting={clickSoundsSetting()}
         motion={motion}
         onClose={() => calls.push("close")}
-        onOpenPhrase={() => calls.push("phrase")}
+        onOpenLead={() => calls.push(phrase === undefined ? "topic" : "phrase")}
         onGoToSettings={() => calls.push("settings")}
         onSeePass={() => calls.push("pass")}
       />
@@ -188,6 +191,11 @@ async function preparePaywall({
         await db.close();
       }),
   };
+}
+
+function addressOf({ phrase, topic }: PaywallSetup): string {
+  if (phrase !== undefined) return `/plans?phrase=${phrase.id}`;
+  return topic === undefined ? "/plans" : `/plans?topic=${topic}`;
 }
 
 function topicWith(phraseId: string | undefined): TopicSummary | undefined {

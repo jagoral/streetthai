@@ -1,4 +1,4 @@
-import type { PhraseCard } from "@streetthai/content";
+import type { PhraseCard, TopicSummary } from "@streetthai/content";
 import { THAILAND_PASS_DAYS } from "@streetthai/entitlements/client";
 import {
   useEffect,
@@ -26,6 +26,7 @@ import type { PhraseSave } from "../saved/use-saved.tsx";
 import { ConsentBox } from "./consent-box.tsx";
 import { DaysAhead } from "./days-ahead.tsx";
 import { LockedTune } from "./locked-tune.tsx";
+import { offerLead } from "./offer-lead.ts";
 import { EU_ART_16M_CONSENT_LABEL, PASS_PRICE, type OfferCounts } from "./offer.ts";
 import {
   activatingWords,
@@ -35,6 +36,7 @@ import {
   checkingLabel,
   declinedWords,
   delayedWords,
+  doneLabel,
   endedWords,
   extensionWords,
   MorePhrases,
@@ -56,6 +58,8 @@ export interface PaywallPhoneProps {
   connection: DbConnection;
   counts: OfferCounts;
   phrase: PhraseCard | undefined;
+  /** The locked Topic that led here, or the one of `phrase`. */
+  topic: TopicSummary | undefined;
   /** Removes a locked phrase from Saved. It rests while a payment runs. */
   save: PhraseSave | undefined;
   onClose: () => void;
@@ -68,6 +72,7 @@ export function PaywallPhone({
   connection,
   counts,
   phrase,
+  topic,
   save,
   onClose,
   onGoToSettings,
@@ -79,6 +84,7 @@ export function PaywallPhone({
   const label = useRef<HTMLSpanElement>(null);
   const top = useRef<HTMLHeadingElement & HTMLParagraphElement>(null);
   const joinsPage = useButtonJoinsPage(footer, label);
+  const lead = offerLead(phrase, topic, voice);
   const ended = endedAt === null ? undefined : endedWords(endedAt, now);
   const delayed = delayedWords(isExtending);
 
@@ -168,7 +174,7 @@ export function PaywallPhone({
             />
           ) : activeUntil === null ? (
             <>
-              {phrase !== undefined ? (
+              {lead !== undefined ? (
                 <div className="flex flex-col gap-2 px-6 pt-1 pb-7">
                   <div className="flex items-start gap-2.5">
                     <LockIcon className="h-5.5 w-4.5 shrink-0" />
@@ -177,10 +183,10 @@ export function PaywallPhone({
                       tabIndex={-1}
                       className="min-w-0 flex-1 text-ui-md font-medium outline-none"
                     >
-                      {phrase.meaning}
+                      {lead.title}
                     </p>
                   </div>
-                  <LockedTune syllables={phrase.lines[voice].syllables} />
+                  <LockedTune strokes={lead.strokes} />
                 </div>
               ) : (
                 ended !== undefined && (
@@ -196,7 +202,7 @@ export function PaywallPhone({
               )}
               <div className="flex flex-col gap-1 px-6">
                 <h1
-                  ref={phrase === undefined ? top : undefined}
+                  ref={lead === undefined ? top : undefined}
                   tabIndex={-1}
                   className="text-ui-xl outline-none"
                 >
@@ -244,7 +250,7 @@ export function PaywallPhone({
       <ResultSheet
         open={phase.kind === "activated"}
         title={passOnTitle(isExtending)}
-        action="Done"
+        action={doneLabel(phrase, topic)}
         onDone={paywall.done}
       >
         {phase.kind === "activated" && passOnText(phase.expiresAt, now)}

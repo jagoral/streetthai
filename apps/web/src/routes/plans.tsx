@@ -79,8 +79,12 @@ function Paywall() {
         if (history.canGoBack()) history.back();
         else void navigate({ ...origin, replace: true });
       }}
-      onOpenPhrase={() => {
-        if (phrase === undefined) return;
+      onOpenLead={() => {
+        if (phrase === undefined) {
+          if (topic === undefined) return;
+          void navigate({ to: "/topics/$id", params: { id: topic.id }, replace: true });
+          return;
+        }
         void navigate({
           to: "/phrases/$id",
           params: { id: phrase.id },

@@ -4,6 +4,7 @@ import { useId, useLayoutEffect, useRef, type ReactNode, type RefObject } from "
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ListAccess } from "../../billing/last-access.ts";
 import { asTitle } from "../../lib/as-title.ts";
+import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
@@ -34,6 +35,7 @@ export interface TopicStageProps {
   voice: Voice;
   onVoiceChange: (voice: Voice) => void;
   memory: StageMemory;
+  focusReturn: FocusReturn;
   motion?: RideMotion | undefined;
 }
 
@@ -53,6 +55,7 @@ export function TopicStage({
   voice,
   onVoiceChange,
   memory,
+  focusReturn,
   motion,
 }: TopicStageProps) {
   const window = useStageWindow();
@@ -67,19 +70,28 @@ export function TopicStage({
       : gate === "open" && next !== undefined
         ? ({ to: "/phrases/$id", params: { id: next.id } } as const)
         : undefined;
+  const passOpener = openerIn(`topic/${topic.id}`, "pass");
   useStageKeys({
     " ": gate === "open" ? best?.playback.toggle : undefined,
-    Enter: act && (() => void navigate(act)),
+    Enter:
+      act &&
+      (() => {
+        if (gate === "locked") focusReturn.opened(passOpener);
+        void navigate(act);
+      }),
   });
 
   const row = ({ id, meaning }: PhraseSummary) => {
     if (gate === "unknown") {
       return <span className={cn(rowClassName, "text-muted-foreground")}>{asTitle(meaning)}</span>;
     }
+    const opener = openerIn(`topic/${topic.id}`, id);
     return gate === "locked" ? (
       <Link
         to="/plans"
         search={{ topic: topic.id }}
+        ref={(element) => focusReturn.returnFocus(opener, element)}
+        onClick={() => focusReturn.opened(opener)}
         aria-label={lockedLabel(meaning)}
         className={cn(rowClassName, linkClassName, "text-muted-foreground")}
       >
@@ -113,6 +125,10 @@ export function TopicStage({
             <>
               <Link
                 {...act}
+                {...(gate === "locked" && {
+                  ref: (element) => focusReturn.returnFocus(passOpener, element),
+                  onClick: () => focusReturn.opened(passOpener),
+                })}
                 aria-label={
                   gate === "open" && next !== undefined
                     ? `Start: ${asTitle(next.meaning)}`
