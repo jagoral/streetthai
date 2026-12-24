@@ -17,10 +17,12 @@ import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
 import { carryChange, fadeChange } from "../../lib/screen-change.ts";
+import { useOpener } from "../../lib/use-opener.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
+import type { StageMemory } from "../../stage/stage-memory.ts";
 import { PhraseRow, PlainRow, lockedLabel, type RowCard } from "../phrases/phrase-row.tsx";
-import { BestLine, useBestLine } from "./best-line.tsx";
+import { BestLine, useBestLine, type BestLineSource } from "./best-line.tsx";
 import { CultureNotes } from "./culture-notes.tsx";
 import type { StrokeLook } from "./line-strokes.tsx";
 import { startOfTopic } from "./next-phrase.ts";
@@ -31,6 +33,8 @@ export interface TopicScreenProps {
   topic: TopicSummary;
   /** The card of a phrase, once it is loaded. */
   cardOf: (id: string) => RowCard | undefined;
+  /** Whether more cards may come soon, and how to ask for the missing ones again. */
+  cards: BestLineSource["cards"];
   /** The Learner's access, or `undefined` while the app does not know it. */
   access: ListAccess | undefined;
   places: Places;
@@ -38,6 +42,8 @@ export interface TopicScreenProps {
   voice: Voice;
   motion?: RideMotion | undefined;
   focusReturn: FocusReturn;
+  /** Keeps which row played or was opened last, for the way back. */
+  memory: Pick<StageMemory, "lastOpen">;
   /** Hears a tap on the arrow back to Phrases. */
   onBack?: () => void;
 }
@@ -51,20 +57,28 @@ export interface TopicScreenProps {
 export function TopicScreen({
   topic,
   cardOf,
+  cards,
   access,
   places,
   audio,
   voice,
   motion,
   focusReturn,
+  memory,
   onBack,
 }: TopicScreenProps) {
   const gate = phraseGate(topic, access);
   const first = topic.scenes[0]?.phrases[0]?.id;
-  const [lastPlayed, setLastPlayed] = useState(first);
+  const list = topicList(topic);
+  const [lastPlayed, setLastPlayed] = useState(memory.lastOpen.get(list) ?? first);
+  const playIn = (id: string) => {
+    memory.lastOpen.set(list, id);
+    setLastPlayed(id);
+  };
   const best = useBestLine({
     audio,
     line: gate === "open" ? cardOf(topic.bestKnown.id)?.lines[voice] : undefined,
+    cards,
     motion,
   });
 
@@ -84,7 +98,9 @@ export function TopicScreen({
         audio={audio}
         motion={motion}
         active={phrase.id === lastPlayed}
-        onPlay={setLastPlayed}
+        onPlay={playIn}
+        opener={openerIn(list, phrase.id)}
+        focusReturn={focusReturn}
       />
     );
   };
@@ -148,12 +164,17 @@ interface TopicActProps extends LockedTopicProps {
 /** The one filled button of a Topic: Start, or the way to the Thailand Pass. */
 function TopicAct({ topic, gate, places, focusReturn }: TopicActProps) {
   const next = startOfTopic(topic, places)?.phrase;
+  const opener = useOpener(
+    focusReturn,
+    openerIn(topicList(topic), gate === "locked" ? "pass" : "start"),
+  );
   if (gate === "open" && next !== undefined) {
     return (
       <Link
         to="/phrases/$id"
         params={{ id: next.id }}
         viewTransition={carryChange}
+        {...opener}
         aria-label={`Start: ${asTitle(next.meaning)}`}
         className={actClassName}
       >
@@ -162,14 +183,12 @@ function TopicAct({ topic, gate, places, focusReturn }: TopicActProps) {
     );
   }
   if (gate !== "locked") return null;
-  const opener = openerIn(`topic/${topic.id}`, "pass");
   return (
     <Link
       to="/plans"
       search={{ topic: topic.id }}
       viewTransition={fadeChange}
-      ref={(element) => focusReturn.returnFocus(opener, element)}
-      onClick={() => focusReturn.opened(opener)}
+      {...opener}
       className={actClassName}
     >
       {seePass}
@@ -215,7 +234,7 @@ function SceneSection({ scene, rowGap, children }: SceneSectionProps) {
     <section aria-labelledby={headingId} className="-mx-3 pt-7">
       <h2
         id={headingId}
-        className="px-3 text-[1.25rem] leading-7 font-medium tracking-[-0.01em] wrap-anywhere"
+        className="px-3 text-[20px] leading-[28px] font-medium tracking-[-0.01em] wrap-anywhere"
       >
         {scene.title}
       </h2>
@@ -234,7 +253,7 @@ interface LockedRowProps extends LockedTopicProps {
 }
 
 function LockedRow({ topic, phrase: { id, meaning }, focusReturn }: LockedRowProps) {
-  const opener = openerIn(`topic/${topic.id}`, id);
+  const opener = openerIn(topicList(topic), id);
   return (
     <li data-slot="locked-row">
       <Link
@@ -244,7 +263,7 @@ function LockedRow({ topic, phrase: { id, meaning }, focusReturn }: LockedRowPro
         ref={(element) => focusReturn.returnFocus(opener, element)}
         onClick={() => focusReturn.opened(opener)}
         aria-label={lockedLabel(meaning)}
-        className="flex min-h-11 items-center rounded-2xl px-3 py-2 text-ui-lead text-muted-foreground transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-muted"
+        className="flex min-h-11 items-center rounded-2xl px-3 py-2 text-ui-lead text-muted-foreground transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-tab-pill"
       >
         {asTitle(meaning)}
       </Link>
@@ -265,6 +284,11 @@ function TextRow({ phrase }: TextRowProps) {
       {asTitle(phrase.meaning)}
     </li>
   );
+}
+
+/** The name of the list of phrases of a Topic. */
+function topicList({ id }: TopicSummary): string {
+  return `topic/${id}`;
 }
 
 const screenStrokes: StrokeLook = { gap: 27, line: 13 };

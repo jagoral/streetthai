@@ -26,6 +26,11 @@ export interface AccessStore {
    * paid on another phone.
    */
   read(): EntitlementView | undefined;
+  /**
+   * Whether the last answer came from the server, or nobody is signed in. Without it, "free" can also mean
+   * that the server did not answer in time.
+   */
+  isConfirmed(): boolean;
   subscribe(listener: () => void): () => void;
   /**
    * Opens the phone's cache, then brings it up to date with the server. Several calls at once share one
@@ -46,6 +51,7 @@ export function createAccessStore({
   let storageFailed = false;
   let answered = false;
   let checking: AccessCheck | undefined;
+  let confirmed = false;
   let shown: EntitlementView | undefined;
 
   function notify() {
@@ -65,6 +71,7 @@ export function createAccessStore({
   billingApi.session.subscribe(() => {
     if (opening === undefined) return;
     answered = false;
+    confirmed = false;
     void refresh();
   });
 
@@ -83,19 +90,26 @@ export function createAccessStore({
     opening ??= open();
     await opening;
     const token = billingApi.session.read()?.token;
-    if (db !== undefined && token !== undefined) {
-      await Promise.race([
-        refreshEntitlementFromServer(billingApi, db, clock),
-        clock.sleep(ACCESS_ANSWER_TIMEOUT_MS),
-      ]);
+    if (token === undefined) {
+      confirmed = true;
+    } else if (db !== undefined) {
+      await Promise.race([ask(db, token), clock.sleep(ACCESS_ANSWER_TIMEOUT_MS)]);
       if (billingApi.session.read()?.token !== token) return;
     }
     answered = true;
     notify();
   }
 
+  async function ask(from: StreetThaiDb, token: string) {
+    const { refreshed } = await refreshEntitlementFromServer(billingApi, from, clock);
+    if (billingApi.session.read()?.token !== token) return;
+    confirmed = refreshed;
+    notify();
+  }
+
   return {
     refresh,
+    isConfirmed: () => confirmed,
     read() {
       if (db === undefined) return storageFailed ? freeAccess : undefined;
       const { highWaterAt: _, ...next } = db.readOfflineEntitlement(clock.now());

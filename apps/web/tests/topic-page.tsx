@@ -39,6 +39,8 @@ export function TopicPage({
       access={access}
       places={usePlaces(places)}
       focusReturn={focusReturn}
+      cards={noCards}
+      memory={{ lastOpen: new Map() }}
       {...screen}
     />
   );
@@ -96,4 +98,5 @@ function strokesOf(line: SpokenLine | undefined) {
 }
 
 const noPlaces = placeStore();
+const noCards = { isWaiting: false, retry: () => {} };
 const noFocus = createFocusReturn();

@@ -176,6 +176,33 @@ describe("a Topic on a phone", () => {
       .toHaveAttribute("href", "/phrases/pay-by-card");
   });
 
+  test("the way back from a phrase finds the row that opened it, with its arrow, and Start too", async () => {
+    await open("/topics/greetings");
+    const arrow = link("Open: It was really delicious.");
+    const row = button("Play: It was really delicious.");
+    const back = link("Back to The Topic greetings");
+    await row.click();
+    await arrow.click();
+    await back.click();
+    await expect.element(arrow).toHaveFocus();
+    expect(getComputedStyle(arrow.element()).opacity).toBe("1");
+    await page.getByRole("link", { name: /^Start: / }).click();
+    await back.click();
+    await expect.element(page.getByRole("link", { name: /^Start: / })).toHaveFocus();
+  });
+
+  test("Play on the line of a pack that did not load says so, and plays once it loads", async () => {
+    const network = { isOffline: true };
+    const app = await open("/topics/shopping", { ...withPass, content: flakyPacks(network) });
+    const play = button("Play: Do you take cards?");
+    await play.click();
+    await expect.element(page.getByRole("alert")).toBeVisible();
+    network.isOffline = false;
+    await play.click();
+    await expect.poll(() => app.audio.started).toHaveLength(1);
+    await expect.element(page.getByRole("alert")).not.toBeInTheDocument();
+  });
+
   test("an address without a Topic says so", async () => {
     await open("/topics/nowhere").catch(() => undefined);
     await expect
@@ -243,6 +270,40 @@ describe("on a desktop", () => {
     await expect.element(heading("The Topic shopping")).toBeVisible();
     await expect.element(link("The Topic shopping, 2 phrases, locked, open")).toHaveFocus();
     expect([app.router.history.length, app.audio.started]).toEqual([before, []]);
+  });
+
+  test("Back to Phrases shows the Topic that stood there before the click", async () => {
+    const app = await open("/phrases");
+    await expect.element(link("The Topic greetings, 3 phrases, open")).toBeVisible();
+    await link("The Topic shopping, 2 phrases, locked").click();
+    await expect.element(heading("The Topic shopping")).toBeVisible();
+    app.router.history.back();
+    await expect.poll(app.address).toBe("/phrases");
+    await expect.element(heading("The Topic greetings")).toBeVisible();
+  });
+
+  test("after a click on the line Space stops it, and after a click on a note Space still plays", async () => {
+    const app = await open("/topics/greetings");
+    await button("Play: I'll take it to go, please").click();
+    await expect.element(button("Stop: I'll take it to go, please")).toBeVisible();
+    await userEvent.keyboard(" ");
+    await expect.element(button("Play: I'll take it to go, please")).toBeVisible();
+    await button("Sounding polite").click();
+    await userEvent.keyboard(" ");
+    await expect.element(button("Stop: I'll take it to go, please")).toBeVisible();
+    await expect.element(button("Sounding polite")).toHaveAttribute("aria-expanded", "true");
+    expect(app.audio.started).toHaveLength(2);
+  });
+
+  test("Space asks again for a pack that did not load", async () => {
+    const network = { isOffline: true };
+    const app = await open("/topics/shopping", { ...withPass, content: flakyPacks(network) });
+    await expect.element(button("Play: Do you take cards?")).toBeVisible();
+    await userEvent.keyboard(" ");
+    await expect.element(page.getByRole("alert")).toBeVisible();
+    network.isOffline = false;
+    await userEvent.keyboard(" ");
+    await expect.poll(() => app.audio.started).toHaveLength(1);
   });
 
   test("Space plays the best-known line, and Enter opens the next phrase in silence", async () => {
@@ -324,6 +385,24 @@ function slowPacks() {
       })),
     }),
   };
+}
+
+interface Network {
+  isOffline: boolean;
+}
+
+/** Paid packs load only while the network is not offline. */
+function flakyPacks(network: Network) {
+  return createContentCatalog("internal", {
+    index: libraryFrom(topicLibrary).index,
+    entries: topicLibrary.map((pack) => ({
+      id: pack.id,
+      async load(): Promise<StudioPack> {
+        if (network.isOffline && pack.topic?.access === "pass") throw new TypeError("offline");
+        return pack;
+      },
+    })),
+  });
 }
 
 /** How many rows stand with strokes and without. */

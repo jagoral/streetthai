@@ -7,12 +7,16 @@ import { asTitle } from "../../lib/as-title.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide, type BallRide } from "../../ride/use-ball-ride.ts";
+import { keepFocus } from "../../stage/stage-keys.ts";
+import { useCardPlayback, type CardPlaybackOptions } from "../phrases/use-card-playback.ts";
 import { LineStrokes, type StrokeLook } from "./line-strokes.tsx";
 
 export interface BestLineSource {
   audio: AudioPlayer;
   /** The best-known line in the Learner's voice, once its card is loaded. */
   line: SpokenLine | undefined;
+  /** The cards of the Topic, which Play asks for again when that of the line is missing. */
+  cards: CardPlaybackOptions["cards"];
   motion?: RideMotion | undefined;
 }
 
@@ -25,9 +29,11 @@ export interface BestLinePlayback {
 export function useBestLine({
   audio,
   line = noLine,
+  cards,
   motion,
 }: BestLineSource): BestLinePlayback | undefined {
-  const playback = useClipPlayback({ audio, url: line.clip?.url });
+  const clip = useClipPlayback({ audio, url: line.clip?.url });
+  const playback = useCardPlayback({ playback: clip, isMissing: line === noLine, cards });
   const ride = useBallRide({ playback, line, motion });
   return line !== noLine && line.clip === undefined ? undefined : { playback, ride };
 }
@@ -79,8 +85,9 @@ export function BestLine({
         type="button"
         data-practice=""
         aria-label={`${isPlaying ? "Stop" : "Play"}: ${meaning}`}
+        onMouseDown={keepFocus}
         onClick={playback.toggle}
-        className="absolute inset-x-0 -inset-y-2 rounded-3xl transition-colors duration-120 ease-settle select-none active:bg-muted hover:bg-muted/60"
+        className="absolute inset-x-0 -inset-y-2 rounded-3xl transition-colors duration-120 ease-settle select-none active:bg-tab-pill hover:bg-muted/60"
       />
       <span className="pointer-events-none relative block">{strokes}</span>
       <span

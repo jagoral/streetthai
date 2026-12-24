@@ -7,11 +7,12 @@ import type { ListAccess } from "../../billing/last-access.ts";
 import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
-import type { FocusReturn } from "../../lib/focus-return.ts";
+import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
 import { asTitle } from "../../lib/as-title.ts";
 import { fadeChange } from "../../lib/screen-change.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
+import type { StageMemory } from "../../stage/stage-memory.ts";
 import { LockedPhraseLink, PhraseRow, PlainRow } from "../phrases/phrase-row.tsx";
 import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
 import { EmptyBookmark } from "./empty-bookmark.tsx";
@@ -29,6 +30,8 @@ export interface SavedScreenProps {
   motion?: RideMotion | undefined;
   access: ListAccess | undefined;
   focusReturn: FocusReturn;
+  /** Keeps which row played or was opened last, for the way back. */
+  memory: Pick<StageMemory, "lastOpen">;
   /** Hears a tap on the arrow back to Phrases. */
   onBack?: () => void;
 }
@@ -79,8 +82,13 @@ function SavedRows({
   motion,
   access,
   focusReturn,
+  memory,
 }: SavedRowsProps) {
-  const [lastPlayed, setLastPlayed] = useState<string | undefined>(undefined);
+  const [lastPlayed, setLastPlayed] = useState(memory.lastOpen.get("saved"));
+  const playIn = (id: string) => {
+    memory.lastOpen.set("saved", id);
+    setLastPlayed(id);
+  };
   const openIds = rows.filter((row) => phraseGate(row, access) === "open").map(({ id }) => id);
   const { cardOf, isWaiting } = usePhraseCards(content, openIds, clock);
   const shown = isWaiting ? [] : rows;
@@ -112,8 +120,10 @@ function SavedRows({
                 audio={audio}
                 motion={motion}
                 active={row.id === activeId}
-                onPlay={setLastPlayed}
+                onPlay={playIn}
                 list="saved"
+                opener={openerIn("saved", row.id)}
+                focusReturn={focusReturn}
               />
             );
           }

@@ -19,7 +19,7 @@ function SavedPage() {
 }
 
 function SavedOnPhone() {
-  const { access, audio, clock, content, db, focusReturn, listScroll, saved } =
+  const { access, audio, clock, content, db, focusReturn, listScroll, saved, stage } =
     Route.useRouteContext();
   useLayoutEffect(() => listScroll.follow("saved"), [listScroll]);
   return (
@@ -31,6 +31,7 @@ function SavedOnPhone() {
       voice={useLearnerVoice(db)}
       access={useAccess(access)}
       focusReturn={focusReturn}
+      memory={stage}
       onBack={() => listScroll.returnTo("phrases")}
     />
   );

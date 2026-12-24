@@ -48,6 +48,7 @@ export function HomeStage({
   content,
   places,
   hasPaidAccess,
+  isWaiting,
   clock,
   first,
   dish,
@@ -58,7 +59,12 @@ export function HomeStage({
   onVoiceChange,
   motion,
 }: HomeStageProps) {
-  const { next, following, open, goOn } = useNextOnHome({ content, places, hasPaidAccess });
+  const { next, following, open, goOn } = useNextOnHome({
+    content,
+    places,
+    hasPaidAccess,
+    isWaiting,
+  });
   const phrase = next?.phrase;
   const [startId, setStartId] = useState<string | undefined>(undefined);
   const isSlower = useSlower(slower);
@@ -95,8 +101,8 @@ export function HomeStage({
     },
   });
   const isSilent = card !== undefined && url === undefined;
-  useStageKeys({ " ": isSilent ? undefined : openAndPlay.toggle });
-  const settled = useHydrated();
+  useStageKeys({ " ": isSilent || isWaiting ? undefined : openAndPlay.toggle });
+  const settled = useHydrated() && !isWaiting;
 
   function openNext() {
     goOn();

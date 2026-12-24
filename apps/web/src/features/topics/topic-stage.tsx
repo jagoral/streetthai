@@ -14,7 +14,7 @@ import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { lockedLabel, type RowCard } from "../phrases/phrase-row.tsx";
 import { VoiceSwitch } from "../phrases/voice-switch.tsx";
-import { BestLine, useBestLine } from "./best-line.tsx";
+import { BestLine, useBestLine, type BestLineSource } from "./best-line.tsx";
 import { CultureNotes } from "./culture-notes.tsx";
 import type { StrokeLook } from "./line-strokes.tsx";
 import { startOfTopic } from "./next-phrase.ts";
@@ -26,6 +26,8 @@ export interface TopicStageProps {
   topic: TopicSummary;
   /** The card of the best-known phrase, once it is loaded. */
   best: RowCard | undefined;
+  /** Whether that card may come soon, and how to ask for it again. */
+  cards: BestLineSource["cards"];
   access: ListAccess | undefined;
   places: Places;
   audio: AudioPlayer;
@@ -44,6 +46,7 @@ export interface TopicStageProps {
 export function TopicStage({
   topic,
   best: card,
+  cards,
   access,
   places,
   audio,
@@ -56,7 +59,7 @@ export function TopicStage({
   const navigate = useNavigate();
   const gate = phraseGate(topic, access);
   const line = gate === "open" ? card?.lines[voice] : undefined;
-  const best = useBestLine({ audio, line, motion });
+  const best = useBestLine({ audio, line, cards, motion });
   const next = startOfTopic(topic, places)?.phrase;
   const act =
     gate === "locked"
@@ -65,7 +68,7 @@ export function TopicStage({
         ? ({ to: "/phrases/$id", params: { id: next.id } } as const)
         : undefined;
   useStageKeys({
-    " ": line?.clip && best?.playback.toggle,
+    " ": gate === "open" ? best?.playback.toggle : undefined,
     Enter: act && (() => void navigate(act)),
   });
 
@@ -151,7 +154,10 @@ export function TopicStage({
           }
         />
       </div>
-      <CultureNotes notes={topic.cultureNotes} className="-mx-4 shrink-0 pt-6.5 snug:grid-cols-2" />
+      <CultureNotes
+        notes={topic.cultureNotes}
+        className="-mx-4 shrink-0 pt-6.5 snug:grid-cols-[calc(50%-0.625rem)_minmax(0,1fr)]"
+      />
       <div
         className={cn(
           "grid shrink-0 grid-cols-2 gap-x-7 gap-y-5.5 pt-7.5 pb-6",

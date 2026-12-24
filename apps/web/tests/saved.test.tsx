@@ -341,6 +341,16 @@ test("buying the Pass from a locked phrase of Saved opens that phrase, still ins
   expect(app.address()).toBe("/phrases/less-spicy?list=saved");
 });
 
+test("the way back to Saved finds the row that opened the phrase", async () => {
+  await mountApp("/saved", { saved: ["how-much", "less-sweet"] });
+  const arrow = page.getByRole("link", { name: "Open: How much is this?" });
+  await page.getByRole("button", { name: "Play: How much is this?" }).click();
+  await arrow.click();
+  await page.getByRole("link", { name: "Back to Saved" }).click();
+  await expect.element(arrow).toHaveFocus();
+  expect(getComputedStyle(arrow.element()).opacity).toBe("1");
+});
+
 test("a swipe in Saved opens the next open phrase, still inside Saved", async () => {
   const app = await mountApp("/phrases/pay-cash?list=saved", {
     saved: ["how-much", "less-spicy", "pay-cash"],

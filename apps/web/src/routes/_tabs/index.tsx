@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useAccess } from "../../billing/access-store.ts";
+import { useAwaitsPaidAccess } from "../../billing/last-access.ts";
 import { loadHomeContent } from "../../features/home/home-content.ts";
 import { HomeScreen } from "../../features/home/home-screen.tsx";
 import { HomeStage } from "../../features/home/home-stage.tsx";
@@ -12,13 +13,15 @@ export const Route = createFileRoute("/_tabs/")({
 });
 
 function HomePage() {
-  const { audio, slower, db, content, places, access, clock, focusReturn, stage } =
+  const { audio, slower, db, content, places, clock, focusReturn, stage, ...context } =
     Route.useRouteContext();
+  const access = useAccess(context.access);
   const { voice, choose } = useLearnerVoiceChoice(db);
   const source = {
     content,
     places,
-    hasPaidAccess: useAccess(access)?.hasPaidAccess === true,
+    hasPaidAccess: access?.hasPaidAccess === true,
+    isWaiting: useAwaitsPaidAccess(access, context.lastAccess, clock),
   };
   return (
     <ByWidth

@@ -7,6 +7,7 @@ import { NavGlyph } from "../../components/nav-items.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
 import { carryChange, fadeChange } from "../../lib/screen-change.ts";
+import { useOpener } from "../../lib/use-opener.ts";
 import { cn } from "../../lib/utils.ts";
 import type { SceneSeen, StageMemory } from "../../stage/stage-memory.ts";
 import type { NextPhrase } from "../topics/next-phrase.ts";
@@ -42,6 +43,7 @@ export function HomeScreen({ voice, memory, focusReturn, ...source }: HomeScreen
           voice={voice}
           memory={memory}
           focusReturn={focusReturn}
+          isWaiting={source.isWaiting}
         />
       )}
       <nav aria-label="Practise" className="flex shrink-0 flex-wrap justify-around gap-y-4 py-6">
@@ -65,14 +67,14 @@ export function HomeScreen({ voice, memory, focusReturn, ...source }: HomeScreen
   );
 }
 
-interface SceneOnHomeProps {
+interface SceneOnHomeProps extends Pick<HomeSource, "isWaiting"> {
   next: NextPhrase;
   voice: Voice;
   memory: StageMemory;
   focusReturn: FocusReturn;
 }
 
-function SceneOnHome({ next, voice, memory, focusReturn }: SceneOnHomeProps) {
+function SceneOnHome({ next, voice, memory, focusReturn, isWaiting }: SceneOnHomeProps) {
   const { topic, scene, phrase, index } = next;
   const [seen] = useState<SceneSeen | undefined>(memory.home);
   const name = sceneName(next);
@@ -80,12 +82,13 @@ function SceneOnHome({ next, voice, memory, focusReturn }: SceneOnHomeProps) {
     memory.home = { scene: name, index };
   }, [index, memory, name]);
   const meaning = asTitle(phrase.meaning);
+  const opener = useOpener(focusReturn, openerIn("home", "start"));
 
   return (
     <section
       aria-labelledby="home-scene"
       data-slot="home-scene"
-      data-settled={useHydrated()}
+      data-settled={useHydrated() && !isWaiting}
       className={cn(
         "flex flex-1 flex-col",
         hiddenForPlace,
@@ -114,8 +117,7 @@ function SceneOnHome({ next, voice, memory, focusReturn }: SceneOnHomeProps) {
         to="/phrases/$id"
         params={{ id: phrase.id }}
         viewTransition={carryChange}
-        ref={(element) => focusReturn.returnFocus(start, element)}
-        onClick={() => focusReturn.opened(start)}
+        {...opener}
         aria-label={`Start: ${meaning}`}
         className="screen-act flex min-h-16 shrink-0 items-center sideways:min-h-12 justify-center rounded-full bg-primary px-5 text-ui-lead font-medium text-primary-foreground transition-[scale] duration-120 ease-settle touch-control active:scale-96 motion-reduce:active:scale-100"
       >
@@ -124,8 +126,6 @@ function SceneOnHome({ next, voice, memory, focusReturn }: SceneOnHomeProps) {
     </section>
   );
 }
-
-const start = openerIn("home", "start");
 
 function sceneName({ topic, scene }: NextPhrase): string {
   return `${topic.id}/${scene.id}`;

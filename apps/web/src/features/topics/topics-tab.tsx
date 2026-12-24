@@ -121,10 +121,10 @@ function OpenRow({ topic, voice, focusReturn }: OpenRowProps) {
       <Link
         {...linkTo(topic, focusReturn)}
         aria-label={`${topic.title}, ${countWords(topic)}`}
-        className="flex flex-col gap-2.5 rounded-3xl py-3 pl-3 transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-muted"
+        className="flex flex-col gap-2.5 rounded-3xl py-3 pl-3 transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-tab-pill"
       >
         <span className="flex min-h-7 items-center">
-          <span className="min-w-0 flex-1 text-[1.25rem] leading-7 font-medium tracking-[-0.01em]">
+          <span className="min-w-0 flex-1 text-[20px] leading-[28px] font-medium tracking-[-0.01em]">
             {topic.title}
           </span>
           <Count topic={topic} />
@@ -152,7 +152,7 @@ function PaidRow({ topic, locked, focusReturn }: PaidRowProps) {
       <Link
         {...linkTo(topic, focusReturn)}
         aria-label={`${topic.title}, ${countWords(topic)}${locked ? ", locked" : ""}`}
-        className="flex min-h-12 items-center rounded-3xl py-2 pl-3 text-ui-lead text-muted-foreground transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-muted"
+        className="flex min-h-12 items-center rounded-3xl py-2 pl-3 text-ui-lead text-muted-foreground transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-tab-pill"
       >
         <span className="min-w-0 flex-1">{topic.title}</span>
         <Count topic={topic} />

@@ -1,6 +1,7 @@
 import type { CultureNote } from "@streetthai/content";
 import { useId, useState } from "react";
 import { cn } from "../../lib/utils.ts";
+import { keepFocus } from "../../stage/stage-keys.ts";
 
 export interface CultureNotesProps {
   /** Only notes that a native speaker confirmed. */
@@ -41,8 +42,12 @@ function Note({ note: { title, text }, isOpen, onToggle }: NoteProps) {
           type="button"
           aria-expanded={isOpen}
           aria-controls={textId}
+          onMouseDown={keepFocus}
           onClick={onToggle}
-          className="flex min-h-13 w-full items-center gap-3 rounded-[1.25rem] py-2 pr-2.5 pl-4 text-left text-ui-lead transition-colors duration-120 ease-settle select-none -outline-offset-2 active:bg-muted hover:bg-muted/60"
+          className={cn(
+            "flex min-h-13 w-full items-center gap-3 rounded-[1.25rem] py-2 pr-2.5 pl-4 text-left text-ui-lead transition-colors duration-120 ease-settle select-none -outline-offset-2 active:bg-tab-pill hover:bg-muted/60",
+            isOpen && "rounded-b-none",
+          )}
         >
           <span className="min-w-0 flex-1">{title}</span>
           <svg

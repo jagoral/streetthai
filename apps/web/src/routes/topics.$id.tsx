@@ -45,21 +45,24 @@ function TopicOnPhone() {
     focusReturn,
     listScroll,
     places,
+    stage,
   } = Route.useRouteContext();
   const access = useAccess(store);
   const loads = topic.access === "pass" && phraseGate(topic, access) === "open";
-  const { cardOf } = usePhraseCards(content, loads ? phraseIds(topic) : [], clock);
+  const loaded = usePhraseCards(content, loads ? phraseIds(topic) : [], clock);
   useLayoutEffect(() => listScroll.follow(`topic/${topic.id}`), [listScroll, topic.id]);
   return (
     <TopicScreen
       key={topic.id}
       topic={topic}
-      cardOf={(id) => cards.find((card) => card.id === id) ?? cardOf(id)}
+      cardOf={(id) => cards.find((card) => card.id === id) ?? loaded.cardOf(id)}
+      cards={loaded}
       access={access}
       places={usePlaces(places)}
       audio={audio}
       voice={useLearnerVoice(db)}
       focusReturn={focusReturn}
+      memory={stage}
       onBack={() => listScroll.returnTo("phrases")}
     />
   );
@@ -83,7 +86,7 @@ function TopicOnDesktop() {
   const { voice, choose } = useLearnerVoiceChoice(db);
   const best = topic.bestKnown.id;
   const loads = topic.access === "pass" && phraseGate(topic, access) === "open";
-  const { cardOf } = usePhraseCards(content, loads ? [best] : [], clock);
+  const loaded = usePhraseCards(content, loads ? [best] : [], clock);
   return (
     <TopicsDesktop
       topics={content.topics}
@@ -91,7 +94,8 @@ function TopicOnDesktop() {
       savedCount={useSavedRows(saved, content.phrases)?.length}
       listAccess={useListAccess(store, lastAccess)}
       access={access}
-      best={cards.find(({ id }) => id === best) ?? cardOf(best)}
+      best={cards.find(({ id }) => id === best) ?? loaded.cardOf(best)}
+      cards={loaded}
       places={usePlaces(places)}
       audio={audio}
       voice={voice}

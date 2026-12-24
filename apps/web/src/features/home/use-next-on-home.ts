@@ -8,6 +8,8 @@ export interface HomeSource {
   readonly places: PlaceStore;
   /** Without it, or while access is not known, Home stays in the free Topics. */
   readonly hasPaidAccess: boolean;
+  /** Whether Home waits for the access, and shows no Scene until then. */
+  readonly isWaiting: boolean;
 }
 
 export interface NextOnHome {
@@ -24,14 +26,21 @@ export interface NextOnHome {
  * The phrase Home stands at. An answer about access that comes late can still change it, but not once the
  * Learner has touched the screen or a key. Only a paid phrase goes when the access to it ends.
  */
-export function useNextOnHome({ content, places, hasPaidAccess }: HomeSource): NextOnHome {
+export function useNextOnHome({
+  content,
+  places,
+  hasPaidAccess,
+  isWaiting,
+}: HomeSource): NextOnHome {
   const [held, setHeld] = useState<NextPhrase | undefined>(undefined);
   const known = usePlaces(places);
   const isHeld = held !== undefined && (hasPaidAccess || held.topic.access === "free");
   const next = isHeld ? held : nextOnHome(content.topics, known, hasPaidAccess);
   const following = next && followingOnHome(content.topics, known, hasPaidAccess, next);
 
-  const hold = useEffectEvent(() => setHeld(next));
+  const hold = useEffectEvent(() => {
+    if (!isWaiting) setHeld(next);
+  });
   useEffect(() => {
     const onTouch = () => hold();
     const events = ["pointerdown", "keydown"] as const;

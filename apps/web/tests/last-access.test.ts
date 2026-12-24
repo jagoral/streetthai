@@ -32,15 +32,15 @@ test("the last access of the same Learner comes back, with the day a Pass ended"
     [ended, { hasPaidAccess: false, passEndedAt: ended.passEndedAt }],
     [active, { hasPaidAccess: true, passEndedAt: null }],
   ] as const) {
-    const { last } = device();
-    last.remember(seen);
+    const { last, tell } = device();
+    tell(seen);
     expect(last.read()).toEqual(shown);
   }
 });
 
 test("paid access is shown no longer than the device may use it without the server", () => {
-  const { last, at } = device();
-  last.remember(active);
+  const { last, at, tell } = device();
+  tell(active);
   at.now = new Date("2026-12-30T23:59:59.999Z");
   expect(last.read()?.hasPaidAccess).toBe(true);
   at.now = new Date("2026-12-31T00:00:00.000Z");
@@ -48,8 +48,8 @@ test("paid access is shown no longer than the device may use it without the serv
 });
 
 test("another Learner, or nobody signed in, sees nothing of it", () => {
-  const { last, session } = device();
-  last.remember(active);
+  const { last, session, tell } = device();
+  tell(active);
   for (const other of [null, { ...learner, learnerId: "learner-2" }]) {
     session.write(other);
     expect(last.read()).toBeUndefined();
@@ -62,23 +62,59 @@ test("a broken note, or a browser that blocks storage, counts as knowing nothing
     kept.set(lastAccessKey, broken);
     expect(last.read()).toBeUndefined();
   }
+  const told = accessTold();
   const blocked = createLastAccess({
+    access: told.access,
     openStorage: () => {
       throw new Error("blocked");
     },
     session: createSessionStore(),
     clock: { now: () => now },
   });
-  blocked.remember(active);
+  told.tell(active);
   expect(blocked.read()).toBeUndefined();
 });
 
+test("a free answer that the server did not confirm changes nothing, and paid access always counts", () => {
+  const { last, tell } = device();
+  tell(active, false);
+  expect(last.read()?.hasPaidAccess).toBe(true);
+  tell(none, false);
+  expect(last.read()?.hasPaidAccess).toBe(true);
+  tell(none, true);
+  expect(last.read()?.hasPaidAccess).toBe(false);
+});
+
+/** An `AccessStore` that says what the test tells it. */
+function accessTold() {
+  const listeners = new Set<() => void>();
+  let current: EntitlementView | undefined;
+  let confirmed = false;
+  return {
+    access: {
+      read: () => current,
+      isConfirmed: () => confirmed,
+      subscribe(listener: () => void) {
+        listeners.add(listener);
+        return () => void listeners.delete(listener);
+      },
+    },
+    tell(next: EntitlementView, isConfirmed = true) {
+      current = next;
+      confirmed = isConfirmed;
+      for (const listener of listeners) listener();
+    },
+  };
+}
+
 function device() {
+  const { access, tell } = accessTold();
   const kept = new Map<string, string>();
   const session = createSessionStore();
   session.write(learner);
   const at = { now };
   const last = createLastAccess({
+    access,
     openStorage: () => ({
       getItem: (key) => kept.get(key) ?? null,
       setItem: (key, value) => void kept.set(key, value),
@@ -86,5 +122,5 @@ function device() {
     session,
     clock: { now: () => at.now },
   });
-  return { last, kept, at, session };
+  return { last, kept, at, session, tell };
 }

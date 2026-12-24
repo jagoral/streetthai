@@ -125,6 +125,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     getItem: (key: string) => local.get(key) ?? null,
     setItem: (key: string, value: string) => void local.set(key, value),
   };
+  const access = createAccessStore({ connection, billingApi: server.api, clock });
   const context: RouterContext = {
     designTokensCss: "",
     db: connection,
@@ -137,8 +138,9 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     clock,
     billingApi: server.api,
     paddle,
-    access: createAccessStore({ connection, billingApi: server.api, clock }),
+    access,
     lastAccess: createLastAccess({
+      access,
       openStorage: () => localStorage,
       session: server.api.session,
       clock,

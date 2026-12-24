@@ -1,5 +1,5 @@
 import { useHydrated } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import type { SettingStorage } from "../audio/click-sounds-setting.ts";
 import { useAccess, type AccessStore } from "./access-store.ts";
 import type { BillingApiClient } from "./api-client.ts";
@@ -11,16 +11,17 @@ import type { EntitlementView } from "./use-entitlement.ts";
 export type ListAccess = Pick<EntitlementView, "hasPaidAccess" | "passEndedAt">;
 
 /**
- * The last access that this device knew, for the first moment of the list of Topics. It only draws the
- * list: what opens and plays always waits for the `AccessStore`.
+ * The last access that this device knew, for the first moment of Home and of the list of Topics. It only
+ * decides what they draw: what opens and plays always waits for the `AccessStore`. It keeps paid access,
+ * and "free" only when the server said so.
  */
 export interface LastAccess {
   /** Nothing when the device knows nothing about this Learner, or when the paid time has run out. */
   read(): ListAccess | undefined;
-  remember(access: EntitlementView): void;
 }
 
 export interface LastAccessOptions {
+  readonly access: Pick<AccessStore, "read" | "isConfirmed" | "subscribe">;
   readonly openStorage: () => SettingStorage;
   readonly session: BillingApiClient["session"];
   readonly clock: Pick<Clock, "now">;
@@ -28,7 +29,12 @@ export interface LastAccessOptions {
 
 export const lastAccessKey = "streetthai.last-access.v1";
 
-export function createLastAccess({ openStorage, session, clock }: LastAccessOptions): LastAccess {
+export function createLastAccess({
+  access,
+  openStorage,
+  session,
+  clock,
+}: LastAccessOptions): LastAccess {
   const learnerId = () => session.read()?.learnerId ?? null;
 
   function readKept() {
@@ -38,6 +44,34 @@ export function createLastAccess({ openStorage, session, clock }: LastAccessOpti
       return undefined;
     }
   }
+
+  let remembered: string | undefined;
+  function remember({
+    hasPaidAccess,
+    offlineAllowanceEndsAt,
+    expiresAt,
+    passEndedAt,
+  }: EntitlementView) {
+    const until = hasPaidAccess ? (offlineAllowanceEndsAt ?? expiresAt) : null;
+    if (hasPaidAccess && until === null) return;
+    const kept = JSON.stringify({
+      learnerId: learnerId(),
+      paidUntil: until?.toISOString() ?? null,
+      endedAt: passEndedAt?.toISOString() ?? null,
+    });
+    if (kept === remembered) return;
+    remembered = kept;
+    try {
+      openStorage().setItem(lastAccessKey, kept);
+    } catch {
+      return;
+    }
+  }
+
+  access.subscribe(() => {
+    const now = access.read();
+    if (now !== undefined && (now.hasPaidAccess || access.isConfirmed())) remember(now);
+  });
 
   return {
     read() {
@@ -51,20 +85,6 @@ export function createLastAccess({ openStorage, session, clock }: LastAccessOpti
         ? { hasPaidAccess: true, passEndedAt: null }
         : undefined;
     },
-    remember({ hasPaidAccess, offlineAllowanceEndsAt, expiresAt, passEndedAt }) {
-      const until = hasPaidAccess ? (offlineAllowanceEndsAt ?? expiresAt) : null;
-      if (hasPaidAccess && until === null) return;
-      const kept = JSON.stringify({
-        learnerId: learnerId(),
-        paidUntil: until?.toISOString() ?? null,
-        endedAt: passEndedAt?.toISOString() ?? null,
-      });
-      try {
-        openStorage().setItem(lastAccessKey, kept);
-      } catch {
-        return;
-      }
-    },
   };
 }
 
@@ -72,8 +92,33 @@ export function createLastAccess({ openStorage, session, clock }: LastAccessOpti
 export function useListAccess(store: AccessStore, last: LastAccess): ListAccess | undefined {
   const access = useAccess(store);
   const hydrated = useHydrated();
-  useEffect(() => {
-    if (access !== undefined) last.remember(access);
-  }, [access, last]);
   return access ?? (hydrated ? last.read() : undefined);
+}
+
+/** How long a screen waits for the access of a Learner who had paid access here before. */
+export const PAID_ACCESS_WAIT_MS = 2_000;
+
+/**
+ * Whether a screen should wait before it shows a Learner without paid access: the current access is not
+ * known yet, and this device last knew paid access. It ends after two seconds.
+ */
+export function useAwaitsPaidAccess(
+  access: EntitlementView | undefined,
+  last: LastAccess,
+  clock: Pick<Clock, "sleep">,
+): boolean {
+  const hydrated = useHydrated();
+  const [isLate, setIsLate] = useState(false);
+  const isUnknown = access === undefined;
+  useEffect(() => {
+    if (!isUnknown) return;
+    let isCurrent = true;
+    void clock.sleep(PAID_ACCESS_WAIT_MS).then(() => {
+      if (isCurrent) setIsLate(true);
+    });
+    return () => {
+      isCurrent = false;
+    };
+  }, [clock, isUnknown]);
+  return isUnknown && !isLate && hydrated && last.read()?.hasPaidAccess === true;
 }

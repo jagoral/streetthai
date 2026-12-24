@@ -43,6 +43,7 @@ export function getRouter() {
   });
   const parts = createPartPlayer();
   if (typeof window !== "undefined") unlockOnFirstTap(parts, window);
+  const access = createAccessStore({ connection: db, billingApi, clock });
   const context: RouterContext = {
     designTokensCss,
     db,
@@ -60,8 +61,13 @@ export function getRouter() {
     clock,
     billingApi,
     paddle: createBrowserPaddleAdapter(),
-    access: createAccessStore({ connection: db, billingApi, clock }),
-    lastAccess: createLastAccess({ openStorage: () => window.localStorage, session, clock }),
+    access,
+    lastAccess: createLastAccess({
+      access,
+      openStorage: () => window.localStorage,
+      session,
+      clock,
+    }),
     saved: createSavedStore({ connection: db, clock }),
     firstSave: createFirstSave(() => window.localStorage),
     places: createPlaceStore(() => window.localStorage),

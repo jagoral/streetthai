@@ -15,6 +15,7 @@ import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
+import { useOpener } from "../../lib/use-opener.ts";
 import { listSearch, type PhraseListName } from "../saved/list-search.ts";
 import { passHeading } from "./pass-heading.ts";
 
@@ -36,7 +37,7 @@ export function LockedPhraseLink({ phrase, focusReturn, list }: LockedPhraseLink
       ref={(element) => focusReturn.returnFocus(opener, element)}
       onClick={() => focusReturn.opened(opener)}
       aria-label={lockedLabel(meaning)}
-      className="flex min-h-16 items-center gap-1 rounded-3xl py-2 pl-3 text-muted-foreground transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-muted"
+      className="flex min-h-16 items-center gap-1 rounded-3xl py-2 pl-3 text-muted-foreground transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-tab-pill"
     >
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="text-ui-lead">{asTitle(meaning)}</span>
@@ -86,9 +87,13 @@ export interface PhraseRowProps {
   motion: RideMotion | undefined;
   /** Whether the row shows the ring and the arrow. */
   active: boolean;
+  /** Hears that the row plays, or that its arrow opens the card: it is then the active one. */
   onPlay: (id: string) => void;
   /** The list that the row stands in, unless it is the Topic of the phrase. */
   list?: PhraseListName;
+  /** The name under which its arrow takes the focus back. */
+  opener: string;
+  focusReturn: FocusReturn;
 }
 
 /** One open phrase of a phone list. A tap plays it, and the arrow opens its card. */
@@ -100,12 +105,15 @@ export const PhraseRow = memo(function PhraseRow({
   active,
   onPlay,
   list,
+  opener,
+  focusReturn,
 }: PhraseRowProps) {
   const soundId = useId();
   const line = card.lines[voice];
   const playback = useClipPlayback({ audio, url: line.clip?.url });
   const ride = useBallRide({ playback, line, motion });
   const playable = line.clip !== undefined;
+  const arrow = useOpener(focusReturn, opener);
 
   return (
     <li
@@ -141,6 +149,11 @@ export const PhraseRow = memo(function PhraseRow({
         params={{ id: card.id }}
         search={listSearch(list)}
         viewTransition={fadeChange}
+        ref={arrow.ref}
+        onClick={() => {
+          arrow.onClick();
+          onPlay(card.id);
+        }}
         aria-label={`Open: ${card.meaning}`}
         className={cn(
           "touch-control flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground",

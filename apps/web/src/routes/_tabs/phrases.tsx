@@ -1,6 +1,6 @@
 import { phraseGate } from "@streetthai/content";
-import { createFileRoute } from "@tanstack/react-router";
-import { useLayoutEffect } from "react";
+import { createFileRoute, useLocation } from "@tanstack/react-router";
+import { useEffect, useLayoutEffect } from "react";
 import { useAccess } from "../../billing/access-store.ts";
 import { useListAccess } from "../../billing/last-access.ts";
 import {
@@ -44,7 +44,10 @@ function PhrasesOnPhone() {
   );
 }
 
-/** Opens the Topic that was open last, or the one the Learner is in, or the first. */
+/**
+ * Opens the Topic that was open last, or the one the Learner is in, or the first. The way back to an earlier
+ * visit shows the Topic of that visit again.
+ */
 function PhrasesOnDesktop() {
   const cards = Route.useLoaderData();
   const {
@@ -62,11 +65,19 @@ function PhrasesOnDesktop() {
   const { voice, choose } = useLearnerVoiceChoice(db);
   const here = usePlaces(places);
   const topicOf = (id: string | undefined) => content.topics.find((topic) => topic.id === id);
+  const visit = `${topicsList}@${useLocation({ select: ({ state }) => state.key })}`;
   const topic =
-    topicOf(stage.lastOpen.get(topicsList)) ?? topicOf(here.topicId) ?? content.topics[0];
+    topicOf(stage.lastOpen.get(visit)) ??
+    topicOf(stage.lastOpen.get(topicsList)) ??
+    topicOf(here.topicId) ??
+    content.topics[0];
+  const shownId = topic?.id;
+  useEffect(() => {
+    if (shownId !== undefined) stage.lastOpen.set(visit, shownId);
+  }, [shownId, stage, visit]);
   const best = topic?.bestKnown.id;
   const loads = topic !== undefined && phraseGate(topic, access) === "open";
-  const { cardOf } = usePhraseCards(content, loads ? [topic.bestKnown.id] : [], clock);
+  const loaded = usePhraseCards(content, loads ? [topic.bestKnown.id] : [], clock);
   return (
     <TopicsDesktop
       topics={content.topics}
@@ -75,7 +86,11 @@ function PhrasesOnDesktop() {
       savedCount={useSavedRows(saved, content.phrases)?.length}
       listAccess={useListAccess(store, lastAccess)}
       access={access}
-      best={cards.find(({ id }) => id === best) ?? (best === undefined ? undefined : cardOf(best))}
+      best={
+        cards.find(({ id }) => id === best) ??
+        (best === undefined ? undefined : loaded.cardOf(best))
+      }
+      cards={loaded}
       places={here}
       audio={audio}
       voice={voice}
