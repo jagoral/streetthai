@@ -14,7 +14,7 @@ export interface ShowTheVendorProps {
 }
 
 /**
- * The quiet Show the vendor button and the full screen it opens: the stored Thai sentence as large
+ * The Show the vendor button and the full screen it opens: the stored Thai sentence as large
  * as the phone allows, the dish name for the learner, and Play. Only the words scroll. Closing gives
  * the focus back to the button.
  */
@@ -22,7 +22,7 @@ export function ShowTheVendor({ name, sentence, playback }: ShowTheVendorProps) 
   return (
     <Sheet>
       <SheetTrigger
-        className={cn(pillClassName, "min-w-0 flex-1 bg-secondary text-secondary-foreground")}
+        className={cn(pillClassName, "min-w-0 flex-1 bg-primary text-primary-foreground")}
       >
         Show the vendor
       </SheetTrigger>
