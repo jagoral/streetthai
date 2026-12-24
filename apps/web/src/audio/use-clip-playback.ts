@@ -9,6 +9,8 @@ export interface ClipPlaybackOptions {
   autoPlay?: boolean;
   /** Playback speed with the pitch kept, 1 by default. A change reaches a clip that already plays. */
   playbackRate?: number;
+  /** Called when a clip sounded to its end, not when it was stopped, replaced or refused. */
+  onEnd?: (() => void) | undefined;
 }
 
 export type ClipPlaybackStatus = "idle" | "playing" | "failed";
@@ -34,9 +36,11 @@ export function useClipPlayback({
   url,
   autoPlay = false,
   playbackRate = 1,
+  onEnd,
 }: ClipPlaybackOptions): ClipPlayback {
   const current = useRef<Run | undefined>(undefined);
   const rate = useRef(playbackRate);
+  const ended = useRef(onEnd);
   const [shown, setShown] = useState<ShownStatus>({ url, status: "idle" });
 
   const stop = useCallback(() => {
@@ -48,7 +52,7 @@ export function useClipPlayback({
   const toggle = useCallback(() => {
     if (url === undefined) return;
     if (ownsPlayer(audio, current)) stop();
-    else start({ audio, url, playbackRate: rate.current, current, show: setShown });
+    else start({ audio, url, playbackRate: rate.current, current, show: setShown, ended });
   }, [audio, url, stop]);
 
   const clipTime = useCallback(
@@ -58,13 +62,17 @@ export function useClipPlayback({
   );
 
   useEffect(() => {
+    ended.current = onEnd;
+  }, [onEnd]);
+
+  useEffect(() => {
     rate.current = playbackRate;
     if (ownsPlayer(audio, current)) audio.setPlaybackRate(playbackRate);
   }, [audio, playbackRate]);
 
   useEffect(() => {
     if (autoPlay && url !== undefined) {
-      start({ audio, url, playbackRate: rate.current, current, show: setShown });
+      start({ audio, url, playbackRate: rate.current, current, show: setShown, ended });
     } else {
       setShown((last) => (last.status === "playing" ? { url, status: "idle" } : last));
     }
@@ -91,21 +99,27 @@ interface StartOptions {
   readonly playbackRate: number;
   readonly current: RefObject<Run | undefined>;
   readonly show: (shown: ShownStatus) => void;
+  readonly ended: RefObject<(() => void) | undefined>;
 }
 
-function start({ audio, url, playbackRate, current, show }: StartOptions): void {
+function start({ audio, url, playbackRate, current, show, ended }: StartOptions): void {
   const run = { url };
   current.current = run;
   lastStartedRuns.set(audio, run);
   const settle = (status: ClipPlaybackStatus) => {
-    if (current.current !== run) return;
+    if (current.current !== run) return false;
     current.current = undefined;
     show({ url, status });
+    return true;
   };
   show({ url, status: "playing" });
   audio.play(url, { playbackRate }).then(
-    () => settle("idle"),
-    (error) => settle(error instanceof ClipPlaybackError ? "failed" : "idle"),
+    () => {
+      if (settle("idle")) ended.current?.();
+    },
+    (error) => {
+      settle(error instanceof ClipPlaybackError ? "failed" : "idle");
+    },
   );
 }
 

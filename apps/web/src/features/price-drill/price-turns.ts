@@ -1,0 +1,82 @@
+import type { PriceItem } from "@streetthai/content";
+import { inOtherVoice, questionsInTurns, type PriceQuestion } from "./price-questions.ts";
+import { missedPrices, type MissedPrice, type PriceRound } from "./price-run.ts";
+
+/**
+ * One run through the price drill on a phone. The voices take turns, and after the results the missed
+ * prices can be asked again.
+ */
+export interface PriceTurns {
+  /** Every price of the run, without the skipped ones, each in the voice it was asked in last. */
+  readonly questions: readonly PriceQuestion[];
+  /** What was picked last for each price, by its id. */
+  readonly lastPicks: ReadonlyMap<string, number>;
+  /** The prices asked now: all of them, or the missed ones again. */
+  readonly round: PriceRound;
+}
+
+export interface PriceScore {
+  readonly heard: number;
+  readonly of: number;
+}
+
+export function startTurns(prices: readonly PriceItem[]): PriceTurns {
+  const questions = questionsInTurns(prices, "female");
+  return { questions, lastPicks: new Map(), round: { questions, index: 0, picks: [] } };
+}
+
+export function answerPrice(turns: PriceTurns, amount: number): PriceTurns {
+  const { lastPicks, round } = turns;
+  const question = round.questions[round.index];
+  if (question === undefined) return turns;
+  return {
+    ...turns,
+    lastPicks: new Map(lastPicks).set(question.id, amount),
+    round: { ...round, picks: [...round.picks, amount] },
+  };
+}
+
+export function nextPrice({ round, ...turns }: PriceTurns): PriceTurns {
+  return { ...turns, round: { ...round, index: round.index + 1 } };
+}
+
+/** Leaves the open price out of the count. A price that was missed before stays missed. */
+export function skipPrice({ questions, lastPicks, round }: PriceTurns): PriceTurns {
+  const skipped = round.questions[round.index]?.id;
+  return {
+    lastPicks,
+    questions: questions.filter(({ id }) => id !== skipped || lastPicks.has(id)),
+    round: { ...round, questions: round.questions.filter(({ id }) => id !== skipped) },
+  };
+}
+
+/** Asks only the missed prices again, each in the other voice. */
+export function retryMissed(turns: PriceTurns, prices: readonly PriceItem[]): PriceTurns {
+  const missed = new Set(stillMissed(turns).map(({ question }) => question.id));
+  const questions = turns.questions.map((question) =>
+    missed.has(question.id) ? inOtherVoice(prices, question) : question,
+  );
+  return {
+    ...turns,
+    questions,
+    round: { questions: questions.filter(({ id }) => missed.has(id)), index: 0, picks: [] },
+  };
+}
+
+/** The prices of the whole run that were not heard right yet, with their places in it. */
+export function stillMissed({ questions, lastPicks }: PriceTurns): readonly MissedPrice[] {
+  return questions.flatMap((question, index) => {
+    const picked = lastPicks.get(question.id);
+    return picked === undefined || picked === question.amount ? [] : [{ index, question, picked }];
+  });
+}
+
+/** The count of the last round, or of the whole run when every price of that round was skipped. */
+export function scoreOf(turns: PriceTurns): PriceScore {
+  const { questions, round } = turns;
+  const [of, missed] =
+    round.questions.length > 0
+      ? [round.questions.length, missedPrices(round).length]
+      : [questions.length, stillMissed(turns).length];
+  return { heard: of - missed, of };
+}

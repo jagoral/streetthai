@@ -1,9 +1,9 @@
 import type { PriceItem, SpokenLine } from "@streetthai/content";
 import { largestFitting, lineSize } from "@streetthai/ui";
 import { Link } from "@tanstack/react-router";
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type RefObject } from "react";
+import { useEffect, useId, useRef, type KeyboardEvent, type RefObject } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
-import { useClipPlayback, type ClipPlayback } from "../../audio/use-clip-playback.ts";
+import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { RidingBall } from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
@@ -14,6 +14,7 @@ import { WordRow } from "../../stage/stage-words.tsx";
 import { StageClipError } from "../phrases/phrase-stage.tsx";
 import { Baht } from "./baht.tsx";
 import { formatBaht } from "./price-format.ts";
+import { useOneOfMany } from "./use-one-of-many.ts";
 import { missedPrices, vendorLine, type MissedPrice, type PriceRun } from "./price-run.ts";
 import { byWindow, drillWidth, rem } from "./price-sizes.ts";
 import { RunDashes } from "./run-dashes.tsx";
@@ -44,8 +45,7 @@ export function PriceResultsStage({
   const missedId = useId();
   const title = useRef<HTMLHeadingElement>(null);
   const list = useRef<HTMLUListElement>(null);
-  const [playing, setPlaying] = useState<PlayingCard | undefined>(undefined);
-  const playback = useClipPlayback({ audio, url: playing?.url, autoPlay: true });
+  const { playback, playbackOf, toggle } = useOneOfMany(audio);
   const missed = missedPrices(run).map((price) => ({
     ...price,
     line: vendorLine(prices, price.question, run.voice),
@@ -61,12 +61,6 @@ export function PriceResultsStage({
 
   useEffect(() => title.current?.focus({ preventScroll: true }), []);
   useStageKeys({ Escape: onClose });
-
-  function toggle(id: string, url: string | undefined) {
-    if (url === undefined) return;
-    if (playing?.id === id) playback.toggle();
-    else setPlaying({ id, url });
-  }
 
   function scrollList(event: KeyboardEvent) {
     const { current } = list;
@@ -157,7 +151,7 @@ export function PriceResultsStage({
                     price={price}
                     line={price.line}
                     word={Math.min(shared, words[place] ?? shared)}
-                    playback={playing?.id === price.question.id ? playback : silent}
+                    playback={playbackOf(price.question.id)}
                     onToggle={() => toggle(price.question.id, price.line.clip?.url)}
                     motion={motion}
                   />
@@ -220,18 +214,6 @@ const scrollSteps: Readonly<Record<string, number>> = {
   PageDown: 0.9,
   PageUp: -0.9,
 };
-
-const silent: ClipPlayback = {
-  status: "idle",
-  toggle: () => undefined,
-  stop: () => undefined,
-  clipTime: () => undefined,
-};
-
-interface PlayingCard {
-  readonly id: string;
-  readonly url: string;
-}
 
 interface ScoreProps {
   correct: number;
