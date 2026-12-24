@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
 import { countOffer } from "../features/paywall/offer.ts";
 import { PaywallScreen } from "../features/paywall/paywall-screen.tsx";
+import { phraseListItems } from "../features/phrases/phrase-rows.ts";
 
 export interface PaywallSearch {
   /** The id of the locked phrase that led here. */
@@ -14,24 +15,29 @@ export const Route = createFileRoute("/plans")({
   loader: async ({ deps, context: { content } }) => ({
     counts: await countOffer(content),
     phrase: deps.phrase === undefined ? undefined : await content.getPhrase(deps.phrase),
+    items: phraseListItems(await content.listPhrases()),
   }),
   component: PaywallPage,
 });
 
 function PaywallPage() {
-  const { counts, phrase } = Route.useLoaderData();
-  const { db, billingApi, paddle, clock } = Route.useRouteContext();
+  const { counts, phrase, items } = Route.useLoaderData();
+  const { db, billingApi, paddle, clock, access, stage } = Route.useRouteContext();
   const { history } = useRouter();
   const navigate = useNavigate();
 
   return (
     <PaywallScreen
+      key={phrase?.id ?? "settings"}
       connection={db}
       billingApi={billingApi}
       paddle={paddle}
       clock={clock}
       counts={counts}
       phrase={phrase}
+      items={items}
+      accessStore={access}
+      memory={stage}
       onClose={() => {
         if (history.canGoBack()) history.back();
         else void navigate({ to: phrase === undefined ? "/settings" : "/phrases", replace: true });
@@ -41,6 +47,7 @@ function PaywallPage() {
         void navigate({ to: "/phrases/$id", params: { id: phrase.id }, replace: true });
       }}
       onGoToSettings={() => void navigate({ to: "/settings", replace: true })}
+      onSeePass={() => void navigate({ to: "/settings/pass", replace: true })}
     />
   );
 }

@@ -123,15 +123,14 @@ test("a click with Cmd is left to the browser and plays nothing here", async () 
   expect(audio.started).toEqual([]);
 });
 
-test("Back returns from the offer that Down opened to the phrase before it", async () => {
+test("Down from the last free phrase shows the offer in the place of the phrase", async () => {
   const last = items.findLast(({ access }) => access === "free");
   if (last === undefined) throw new Error("no free phrase");
   const { router } = mount(last.id);
   await expect.element(heading(phraseCard(last.id).meaning)).toBeVisible();
   await userEvent.keyboard("{ArrowDown}");
   await expect.element(page.getByText("the offer")).toBeVisible();
-  router.history.back();
-  await expect.element(heading(phraseCard(last.id).meaning)).toBeVisible();
+  expect(router.history.canGoBack()).toBe(false);
 });
 
 test("keys do nothing with Cmd held or while Show to Local is open", async () => {

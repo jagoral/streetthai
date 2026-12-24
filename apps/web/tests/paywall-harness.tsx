@@ -1,13 +1,19 @@
 import type { PhraseCard } from "@streetthai/content";
 import { designTokensCss } from "@streetthai/ui";
+import { useParams, useSearch } from "@tanstack/react-router";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeAll, beforeEach, expect } from "vitest";
 import { page } from "vitest/browser";
+import { createAccessStore } from "../src/billing/access-store.ts";
 import type { LearnerSession } from "../src/billing/session-store.ts";
 import type { DbConnection } from "../src/db/use-street-thai-db.ts";
 import { EU_ART_16M_CONSENT_LABEL } from "../src/features/paywall/offer.ts";
 import { PaywallScreen } from "../src/features/paywall/paywall-screen.tsx";
+import { phraseListItems } from "../src/features/phrases/phrase-rows.ts";
+import type { RideMotion } from "../src/ride/ride-motion.ts";
+import { createStageMemory } from "../src/stage/stage-memory.ts";
 import globalCss from "../src/styles.css?inline";
+import { phrases } from "./ball-ride-harness.tsx";
 import {
   FakeBillingServer,
   FakeClock,
@@ -16,6 +22,7 @@ import {
   openTestConnection,
 } from "./billing-harness.ts";
 import { contentShown } from "./content-shown.ts";
+import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
 
 export const buyWords = "Get the Pass - $19.99";
 export const consent = page.getByRole("checkbox", { name: EU_ART_16M_CONSENT_LABEL });
@@ -58,6 +65,10 @@ export interface PaywallSetup {
   signedInAs?: LearnerSession | null;
   connection?: DbConnection;
   serve?: (server: FakeBillingServer) => void;
+  /** The server answers about access only after this. */
+  holdsAnswer?: Promise<void>;
+  /** Steps the ball by hand, when the phrase wakes up on a desktop. */
+  motion?: RideMotion | undefined;
 }
 
 export interface MountedPaywall {
@@ -70,43 +81,109 @@ export interface MountedPaywall {
   leave: () => void;
 }
 
-export async function mountPaywall({
-  phrase,
-  signedInAs = null,
-  connection = openTestConnection(dbName),
-  serve,
-}: PaywallSetup = {}): Promise<MountedPaywall> {
-  const server = new FakeBillingServer(signedInAs);
-  serve?.(server);
-  const paddle = new FakePaddle();
-  const clock = new FakeClock();
-  const calls: string[] = [];
+export async function mountPaywall(setup: PaywallSetup = {}): Promise<MountedPaywall> {
+  const { screen, unmounted, ...mounted } = preparePaywall(setup);
   const container = document.createElement("div");
   document.body.append(container);
   const root = createRoot(container);
-  root.render(
-    <PaywallScreen
-      connection={connection}
-      billingApi={server.api}
-      paddle={paddle}
-      clock={clock}
-      counts={counts}
-      phrase={phrase}
-      onClose={() => calls.push("close")}
-      onOpenPhrase={() => calls.push("phrase")}
-      onGoToSettings={() => calls.push("settings")}
-    />,
-  );
+  root.render(screen(setup.phrase));
   const leave = () => {
     root.unmount();
     container.remove();
   };
-  unmounts.push(async () => {
-    leave();
-    const { db } = await connection.open();
-    await db.close();
-  });
+  unmounted(leave);
   await contentShown(container);
   await expect.poll(() => document.querySelector("main h1")).not.toBeNull();
-  return { server, paddle, clock, calls, leave };
+  return { ...mounted, leave };
+}
+
+export interface MountedDesktopPaywall extends Omit<MountedPaywall, "leave"> {
+  router: MountedRoutes["router"];
+}
+
+/** The Paywall in a 1280x800 window, at its own address, so that its list can lead to other pages. */
+export async function mountDesktopPaywall(
+  setup: PaywallSetup = {},
+): Promise<MountedDesktopPaywall> {
+  await page.viewport(1280, 800);
+  const { screen, unmounted, ...mounted } = preparePaywall(setup);
+  const { router, unmount } = mountRoutes({
+    initialPath: setup.phrase === undefined ? "/plans" : `/plans?phrase=${setup.phrase.id}`,
+    routes: [
+      {
+        path: "/plans",
+        component: function Plans() {
+          const id: unknown = Reflect.get(useSearch({ strict: false }), "phrase");
+          return screen(phrases.find((card) => card.id === id));
+        },
+      },
+      { path: "/phrases/$id", component: OpenedPhrase },
+      { path: "/settings/$page", component: () => <p>a Settings page</p> },
+    ],
+  });
+  unmounted(unmount);
+  await expect.poll(() => document.querySelector("main h2")).not.toBeNull();
+  return { ...mounted, router };
+}
+
+interface PreparedPaywall extends Omit<MountedPaywall, "leave"> {
+  screen: (phrase: PhraseCard | undefined) => React.ReactNode;
+  /** Runs `unmount` and closes the database after the test. */
+  unmounted: (unmount: () => void) => void;
+}
+
+function preparePaywall({
+  signedInAs = null,
+  connection = openTestConnection(dbName),
+  serve,
+  holdsAnswer,
+  motion,
+}: PaywallSetup): PreparedPaywall {
+  const server = new FakeBillingServer(signedInAs);
+  serve?.(server);
+  if (holdsAnswer !== undefined) {
+    const { answer } = server;
+    server.answer = () => holdsAnswer.then(answer);
+  }
+  const paddle = new FakePaddle();
+  const clock = new FakeClock();
+  const calls: string[] = [];
+  const accessStore = createAccessStore({ connection, billingApi: server.api, clock });
+  const memory = createStageMemory();
+  return {
+    server,
+    paddle,
+    clock,
+    calls,
+    screen: (phrase) => (
+      <PaywallScreen
+        key={phrase?.id}
+        connection={connection}
+        billingApi={server.api}
+        paddle={paddle}
+        clock={clock}
+        counts={counts}
+        phrase={phrase}
+        items={phraseListItems(phrases)}
+        accessStore={accessStore}
+        memory={memory}
+        motion={motion}
+        onClose={() => calls.push("close")}
+        onOpenPhrase={() => calls.push("phrase")}
+        onGoToSettings={() => calls.push("settings")}
+        onSeePass={() => calls.push("pass")}
+      />
+    ),
+    unmounted: (unmount) =>
+      unmounts.push(async () => {
+        unmount();
+        const { db } = await connection.open();
+        await db.close();
+      }),
+  };
+}
+
+function OpenedPhrase() {
+  const { id } = useParams({ strict: false });
+  return <p>{`the phrase ${id}`}</p>;
 }

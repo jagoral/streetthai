@@ -291,8 +291,11 @@ describe("buying", () => {
     await expect
       .element(page.getByRole("link", { name: "contact us" }))
       .toHaveAttribute("href", `mailto:${supportEmail}`);
-    await expect.element(page.getByRole("button", { name: buyWords })).toBeVisible();
     expect(document.body.textContent).not.toContain("You weren't charged");
+    await expect.element(consent).not.toBeChecked();
+    await page.getByRole("button", { name: buyWords }).click();
+    await expect.element(page.getByText("Tick the box above to continue")).toBeVisible();
+    expect(paddle.opened).toHaveLength(1);
   });
 
   test("a payment that went through in spite of a Paddle error turns the Pass on", async () => {
