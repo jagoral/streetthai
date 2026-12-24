@@ -3,6 +3,7 @@ import { afterEach, beforeAll, expect, test } from "vitest";
 import { cdp, page } from "vitest/browser";
 import { AppShell } from "../src/components/app-shell.tsx";
 import { HomeScreen } from "../src/features/home/home-screen.tsx";
+import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createStageMemory, type StageMemory } from "../src/stage/stage-memory.ts";
 import globalCss from "../src/styles.css?inline";
 import { frozenCatalog } from "./frozen-pack.ts";
@@ -168,10 +169,16 @@ interface HomeSetup {
 
 function mountHome({ opened = [], memory = createStageMemory() }: HomeSetup = {}): MountedRoutes {
   const source = homeSource(frozenCatalog, opened);
+  const focusReturn = createFocusReturn();
   const routes = mountRoutes({
     initialPath: "/",
     routes: [
-      { path: "/", component: () => <HomeScreen {...source} memory={memory} voice="male" /> },
+      {
+        path: "/",
+        component: () => (
+          <HomeScreen {...source} memory={memory} focusReturn={focusReturn} voice="male" />
+        ),
+      },
       ...actions.map(({ path }) => ({ path, component: () => <AppShell title={path} /> })),
     ],
   });

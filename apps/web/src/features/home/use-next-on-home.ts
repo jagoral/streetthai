@@ -22,12 +22,13 @@ export interface NextOnHome {
 
 /**
  * The phrase Home stands at. An answer about access that comes late can still change it, but not once the
- * Learner has touched the screen or a key.
+ * Learner has touched the screen or a key. Only a paid phrase goes when the access to it ends.
  */
 export function useNextOnHome({ content, places, hasPaidAccess }: HomeSource): NextOnHome {
   const [held, setHeld] = useState<NextPhrase | undefined>(undefined);
   const known = usePlaces(places);
-  const next = held ?? nextOnHome(content.topics, known, hasPaidAccess);
+  const isHeld = held !== undefined && (hasPaidAccess || held.topic.access === "free");
+  const next = isHeld ? held : nextOnHome(content.topics, known, hasPaidAccess);
   const following = next && followingOnHome(content.topics, known, hasPaidAccess, next);
 
   const hold = useEffectEvent(() => setHeld(next));

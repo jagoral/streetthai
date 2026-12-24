@@ -1,0 +1,72 @@
+import { createContentCatalog, libraryFrom } from "@streetthai/content";
+import { beforeEach, expect, test } from "vitest";
+import { page, userEvent } from "vitest/browser";
+import { placesKey } from "../src/features/topics/places.ts";
+import { mountApp, useAppPage } from "./app-harness.tsx";
+import { daysAfter, learner } from "./billing-harness.ts";
+import { frozenPacks } from "./frozen-pack.ts";
+
+useAppPage("streetthai-missing-card-test");
+
+beforeEach(async () => {
+  await page.viewport(1280, 800);
+});
+
+test("Play on Home says when the card of a paid phrase does not load, and plays it once it does", async () => {
+  const network = { isOffline: true };
+  const place = { opened: { "getting-around": "use-meter" }, topicId: "getting-around" };
+  const { audio, local } = await mountOnHome(network, place);
+  await expect
+    .element(page.getByRole("heading", { level: 2, name: "Turn left up ahead, please." }))
+    .toBeVisible();
+  await userEvent.keyboard(" ");
+  await expect.element(page.getByRole("alert")).toBeVisible();
+  expect(audio.started).toEqual([]);
+  expect(JSON.parse(local.get(placesKey) ?? "")).toEqual(place);
+
+  network.isOffline = false;
+  await userEvent.keyboard(" ");
+  await expect.poll(() => audio.started).toHaveLength(1);
+  await expect.element(page.getByRole("alert")).not.toBeInTheDocument();
+});
+
+test("Space after a click on Next phrase plays or stops, and does not go on again", async () => {
+  await mountOnHome(
+    { isOffline: false },
+    { opened: { "first-days": "how-much" }, topicId: "first-days" },
+  );
+  await page.getByRole("button", { name: "Next phrase" }).click();
+  const title = page.getByRole("heading", { level: 2, name: "Less sweet, please." });
+  await expect.element(title).toBeVisible();
+  await userEvent.keyboard(" ");
+  await expect
+    .element(page.getByRole("button", { name: "Play: Less sweet, please." }))
+    .toHaveAttribute("aria-pressed", "false");
+  await expect.element(title).toBeVisible();
+});
+
+interface Network {
+  isOffline: boolean;
+}
+
+/** Home on a desktop of a Learner with the Pass. Only free packs load while the network is offline. */
+async function mountOnHome(network: Network, place: object) {
+  const local = new Map([[placesKey, JSON.stringify(place)]]);
+  const content = createContentCatalog("internal", {
+    index: libraryFrom(frozenPacks).index,
+    entries: frozenPacks.map((pack) => ({
+      id: pack.id,
+      load: async () => {
+        if (network.isOffline && pack.topic?.access === "pass") throw new TypeError("offline");
+        return pack;
+      },
+    })),
+  });
+  const app = await mountApp("/", {
+    local,
+    content,
+    signedInAs: learner,
+    serve: (server) => server.passUntil(daysAfter(40)),
+  });
+  return { ...app, local };
+}

@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { LogoMark } from "../../components/logo-mark.tsx";
 import { NavGlyph } from "../../components/nav-items.tsx";
 import { asTitle } from "../../lib/as-title.ts";
+import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
 import { carryChange, fadeChange } from "../../lib/screen-change.ts";
 import { cn } from "../../lib/utils.ts";
 import type { SceneSeen, StageMemory } from "../../stage/stage-memory.ts";
@@ -15,6 +16,7 @@ import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
 export interface HomeScreenProps extends HomeSource {
   voice: Voice;
   memory: StageMemory;
+  focusReturn: FocusReturn;
 }
 
 /**
@@ -22,7 +24,7 @@ export interface HomeScreenProps extends HomeSource {
  * phrase, one button that opens this phrase, and round shortcuts to Food and Prices. No Review,
  * hands-free, days left or time of day (ch.07 §1B).
  */
-export function HomeScreen({ voice, memory, ...source }: HomeScreenProps) {
+export function HomeScreen({ voice, memory, focusReturn, ...source }: HomeScreenProps) {
   const { next } = useNextOnHome(source);
   return (
     <main className="mx-auto flex min-h-dvh max-w-120 flex-col bg-background pt-[env(safe-area-inset-top,0px)] pr-[max(24px,env(safe-area-inset-right,0px))] pb-(--tab-clear) pl-[max(24px,env(safe-area-inset-left,0px))] text-foreground">
@@ -34,7 +36,13 @@ export function HomeScreen({ voice, memory, ...source }: HomeScreenProps) {
         </h1>
       </header>
       {next !== undefined && (
-        <SceneOnHome key={sceneName(next)} next={next} voice={voice} memory={memory} />
+        <SceneOnHome
+          key={sceneName(next)}
+          next={next}
+          voice={voice}
+          memory={memory}
+          focusReturn={focusReturn}
+        />
       )}
       <nav aria-label="Practise" className="flex shrink-0 flex-wrap justify-around gap-y-4 py-6">
         {shortcuts.map(({ label, to, icon }) => (
@@ -74,9 +82,10 @@ interface SceneOnHomeProps {
   next: NextPhrase;
   voice: Voice;
   memory: StageMemory;
+  focusReturn: FocusReturn;
 }
 
-function SceneOnHome({ next, voice, memory }: SceneOnHomeProps) {
+function SceneOnHome({ next, voice, memory, focusReturn }: SceneOnHomeProps) {
   const { topic, scene, phrase, index } = next;
   const [seen] = useState<SceneSeen | undefined>(memory.home);
   const name = sceneName(next);
@@ -118,6 +127,8 @@ function SceneOnHome({ next, voice, memory }: SceneOnHomeProps) {
         to="/phrases/$id"
         params={{ id: phrase.id }}
         viewTransition={carryChange}
+        ref={(element) => focusReturn.returnFocus(start, element)}
+        onClick={() => focusReturn.opened(start)}
         aria-label={`Start: ${meaning}`}
         className="screen-act flex min-h-16 shrink-0 items-center justify-center rounded-full bg-primary px-5 text-ui-lead font-medium text-primary-foreground transition-[scale] duration-120 ease-settle touch-control active:scale-96 motion-reduce:active:scale-100"
       >
@@ -126,6 +137,8 @@ function SceneOnHome({ next, voice, memory }: SceneOnHomeProps) {
     </section>
   );
 }
+
+const start = openerIn("home", "start");
 
 function sceneName({ topic, scene }: NextPhrase): string {
   return `${topic.id}/${scene.id}`;

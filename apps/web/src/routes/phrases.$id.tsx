@@ -28,7 +28,7 @@ function PhrasePages() {
   const { content, db, stage, saved, firstSave, clock, listScroll } = Route.useRouteContext();
   const items = useMemo(() => phraseListItems(content.phrases), [content]);
   const list = useListName();
-  useRememberPlace(card, list);
+  useRememberPlace(card, Route.useSearch().list);
   return (
     <PhraseVoicesProvider learner={useLearnerVoiceChoice(db)} memory={stage}>
       <SavedProvider

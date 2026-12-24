@@ -76,3 +76,26 @@ test("an answer about access that comes after a touch does not change Home", asy
   await page.getByRole("link", { name: "Order food" }).hover();
   await expect.element(free).toBeVisible();
 });
+
+test("when the Pass ends while Home is open, a paid phrase leaves it, also after a touch", async () => {
+  const { server } = await mountApp("/", {
+    local: new Map([[placesKey, JSON.stringify(inTaxi)]]),
+    signedInAs: learner,
+    serve: (fake) => fake.passUntil(daysAfter(40)),
+  });
+  await expect.element(page.getByRole("heading", { name: "In the taxi" })).toBeVisible();
+  await userEvent.keyboard("{Tab}");
+  server.free(daysAfter(-1));
+  document.dispatchEvent(new Event("visibilitychange"));
+  await expect
+    .element(page.getByRole("heading", { level: 2, name: "Iced tea and a snack" }))
+    .toBeVisible();
+});
+
+test("Back on Home from the phrase that Start opened, Start has the focus", async () => {
+  const { router } = await mountApp("/");
+  await page.getByRole("link", { name: "Start: Not spicy, please" }).click();
+  await expect.element(page.getByRole("heading", { name: "Not spicy, please" })).toBeVisible();
+  router.history.back();
+  await expect.element(page.getByRole("link", { name: "Start: No chili, please" })).toHaveFocus();
+});

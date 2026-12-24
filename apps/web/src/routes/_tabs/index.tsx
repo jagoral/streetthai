@@ -12,7 +12,8 @@ export const Route = createFileRoute("/_tabs/")({
 });
 
 function HomePage() {
-  const { audio, slower, db, content, places, access, clock, stage } = Route.useRouteContext();
+  const { audio, slower, db, content, places, access, clock, focusReturn, stage } =
+    Route.useRouteContext();
   const { voice, choose } = useLearnerVoiceChoice(db);
   const source = {
     content,
@@ -21,7 +22,7 @@ function HomePage() {
   };
   return (
     <ByWidth
-      phone={<HomeScreen {...source} voice={voice} memory={stage} />}
+      phone={<HomeScreen {...source} voice={voice} memory={stage} focusReturn={focusReturn} />}
       desktop={
         <HomeStage
           {...source}

@@ -1,3 +1,4 @@
+import type { ContentCatalog } from "@streetthai/content";
 import { designTokensCss } from "@streetthai/ui";
 import {
   RouterProvider,
@@ -76,6 +77,8 @@ export interface AppSetup {
   neverAnswers?: boolean;
   /** What the browser keeps for the app besides its database. */
   local?: Map<string, string>;
+  /** The library, unless it is the frozen one. */
+  content?: ContentCatalog;
 }
 
 export interface MountedApp {
@@ -94,7 +97,14 @@ export interface MountedApp {
 
 /** Home, the phrase pages, Saved and the Paywall with their real routes, on a device of their own. */
 export async function mountApp(path: string, setup: AppSetup = {}): Promise<MountedApp> {
-  const { saved = [], signedInAs = null, serve, device, local = new Map<string, string>() } = setup;
+  const {
+    saved = [],
+    signedInAs = null,
+    serve,
+    device,
+    content = frozenCatalog,
+    local = new Map<string, string>(),
+  } = setup;
   const own = openTestConnection(dbName);
   const { db } = await own.open();
   for (const id of saved) await db.memoryBank.save(id, day0);
@@ -117,7 +127,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     designTokensCss: "",
     db: connection,
     registerServiceWorker: () => {},
-    content: frozenCatalog,
+    content,
     audio,
     clickSounds,
     clickSoundsSetting: clickSoundsSetting(),

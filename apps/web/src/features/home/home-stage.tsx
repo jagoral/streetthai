@@ -18,10 +18,11 @@ import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { StageChoice, StagePlayer, StageSlower } from "../../stage/stage-controls.tsx";
-import { useStageKeys } from "../../stage/stage-keys.ts";
+import { keepFocus, useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
 import { TuneStrokes } from "../../stage/tune-strokes.tsx";
+import { useCardPlayback } from "../phrases/use-card-playback.ts";
 import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
 import type { HomeContent } from "./home-content.ts";
 import { hiddenUntilSettled } from "./home-screen.tsx";
@@ -63,8 +64,8 @@ export function HomeStage({
   const isSlower = useSlower(slower);
   const window = useStageWindow();
   const ids = [phrase?.id, following?.phrase.id].filter((id) => id !== undefined);
-  const { cardOf } = usePhraseCards(content, ids, clock);
-  const loaded = phrase && cardOf(phrase.id);
+  const cards = usePhraseCards(content, ids, clock);
+  const loaded = phrase && cards.cardOf(phrase.id);
   const card = loaded ?? (first?.id === phrase?.id ? first : undefined);
   const line: SpokenLine = card?.lines[voice] ?? noLine;
   const url = line.clip?.url;
@@ -75,14 +76,19 @@ export function HomeStage({
     playbackRate: isSlower ? slowerRate : 1,
   });
   const ride = useBallRide({ playback, line, motion });
-  const openAndPlay = {
-    ...playback,
-    toggle() {
-      open();
-      playback.toggle();
+  const openAndPlay = useCardPlayback({
+    playback: {
+      ...playback,
+      toggle() {
+        open();
+        playback.toggle();
+      },
     },
-  };
-  useStageKeys({ " ": url === undefined ? undefined : openAndPlay.toggle });
+    isMissing: card === undefined,
+    cards,
+  });
+  const isSilent = card !== undefined && url === undefined;
+  useStageKeys({ " ": isSilent ? undefined : openAndPlay.toggle });
   const settled = useHydrated();
 
   function openNext() {
@@ -169,13 +175,14 @@ export function HomeStage({
             <button
               type="button"
               data-practice=""
+              onMouseDown={keepFocus}
               onClick={openNext}
               className="flex h-13 shrink-0 items-center gap-2 rounded-full bg-card pr-4 pl-5 text-ui-md font-medium text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 motion-reduce:active:scale-100"
             >
               Next phrase
               <Chevron direction="forward" className="size-4.5" />
             </button>
-            <ClipError playback={playback} className="max-w-60 text-left" />
+            <ClipError playback={openAndPlay} className="max-w-60 text-left" />
           </StagePlayer>
         )}
         <div className="ml-auto flex shrink-0 items-center gap-6 snug:gap-10">
