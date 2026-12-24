@@ -28,7 +28,8 @@ export const Route = createFileRoute("/plans")({
     return typeof topic === "string" ? { topic } : {};
   },
   loaderDeps: ({ search: { phrase, topic, list } }) => ({ phrase, topic, list }),
-  loader: async ({ deps: { phrase, topic, list }, context: { content } }) => {
+  loader: async ({ deps: { phrase: phraseId, topic, list }, context: { content } }) => {
+    const phrase = phraseId === undefined ? undefined : content.currentId(phraseId);
     if (content.phrases.find(({ id }) => id === phrase)?.access === "free") {
       throw redirect({
         to: "/phrases/$id",

@@ -276,6 +276,13 @@ describe("a Topic on a phone", () => {
     await expect.poll(app.address).toBe("/phrases/takeaway?list=saved");
   });
 
+  test("the Pass page of a retired phrase shows the phrase that replaced it", async () => {
+    const retired = new Map([["card-please", "pay-by-card"]]);
+    const content = createContentCatalog("internal", libraryFrom(topicLibrary), [], retired);
+    await open("/plans?phrase=card-please", { content });
+    await expect.element(page.getByText("Do you take cards?")).toBeVisible();
+  });
+
   test("Play on the line of a pack that did not load says so, and plays once it loads", async () => {
     const network = { isOffline: true };
     const app = await open("/topics/shopping", { ...withPass, content: flakyPacks(network) });
