@@ -1,0 +1,42 @@
+{
+  "word-australia": {
+    "meaning": "Australia",
+    "line": "ออสเตรเลีย=ɔ́t:h-dtree:m-lia:m=Australia"
+  },
+  "word-canada": {
+    "meaning": "Canada",
+    "line": "แคนาดา=kɛɛ:m-naa:m-daa:m=Canada"
+  },
+  "word-france": {
+    "meaning": "France",
+    "line": "ฝรั่งเศส=fà:l-ràng:l-sèet:l=France"
+  },
+  "word-germany": {
+    "meaning": "Germany",
+    "line": "เยอรมัน=yəə:m-rá:h-man:m=Germany"
+  },
+  "word-india": {
+    "meaning": "India",
+    "line": "อินเดีย=in:m-dia:m=India"
+  },
+  "word-japan": {
+    "meaning": "Japan",
+    "line": "ญี่ปุ่น=yîi:f-bpùn:l=Japan"
+  },
+  "word-poland": {
+    "meaning": "Poland",
+    "line": "โปแลนด์=bpoo:m-lɛɛn:m=Poland"
+  },
+  "word-thailand": {
+    "meaning": "Thailand",
+    "line": "เมือง=mʉang:m=country ไทย=tai:m=Thai"
+  },
+  "word-the-uk": {
+    "meaning": "the UK",
+    "line": "อังกฤษ=ang:m-grìt:l=the_UK"
+  },
+  "word-the-us": {
+    "meaning": "the US",
+    "line": "อเมริกา=à:l-mee:m-rí:h-gaa:m=the_US"
+  }
+}

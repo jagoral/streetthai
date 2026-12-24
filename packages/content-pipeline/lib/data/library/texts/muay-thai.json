@@ -1,0 +1,229 @@
+{
+  "borrow-gloves": {
+    "meaning": "Can I borrow some gloves?",
+    "tip": "To borrow hand wraps, say pâa-pan-mʉʉ in place of nuam.",
+    "line": "ยืม=yʉʉm:m=borrow นวม=nuam:m=gloves ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "Take these.",
+        "question": false,
+        "line": "เอา=ao:m คู่=kûu:f นี้=níi:h ไป=bpai:m *"
+      },
+      {
+        "meaning": "What size, in ounces?",
+        "question": true,
+        "line": "เอา=ao:m กี่=gìi:l ออนซ์=ɔɔn:m *"
+      }
+    ]
+  },
+  "come-again-on-thursday": {
+    "meaning": "I'll come again on Thursday.",
+    "tip": "Swap in the day you will really come, such as wan jan for Monday.",
+    "line": "วัน=wan:m=day พฤหัส=pá:h-rʉ́:h-hàt:l=Thursday จะ=jà:l=will มา=maa:m=come ใหม่=mài:l=again นะ=ná:h=softens *",
+    "replies": [
+      {
+        "meaning": "See you on Thursday!",
+        "question": false,
+        "line": "เจอ=jəə:m กัน=gan:m วัน=wan:m พฤหัส=pá:h-rʉ́:h-hàt:l *"
+      },
+      {
+        "meaning": "Morning or afternoon?",
+        "question": true,
+        "line": "เช้า=cháao:h หรือ=rʉ̌ʉ:r บ่าย=bàai:l *"
+      }
+    ]
+  },
+  "first-time": {
+    "meaning": "It's my first time.",
+    "tip": "Say it before class starts, and call your trainer kruu, which means teacher.",
+    "line": "ครั้ง=kráng:h=time แรก=rɛ̂ɛk:f=first *",
+    "replies": [
+      {
+        "meaning": "No problem, I'll teach you.",
+        "question": false,
+        "line": "ไม่เป็นไร=mâi:f-bpen:m-rai:m _ เดี๋ยว=dǐao:r สอน=sɔ̌ɔn:r ให้=hâi:f *"
+      },
+      {
+        "meaning": "Have you warmed up?",
+        "question": true,
+        "line": "วอร์ม=wɔɔm:m หรือ=rʉ̌ʉ:r ยัง=yang:m *"
+      }
+    ]
+  },
+  "get-some-water": {
+    "meaning": "I'm going to get some water.",
+    "tip": "Gin means eat, but in everyday Thai it also means drink.",
+    "line": "ครู=kruu:m=teacher _ ไป=bpai:m=go กิน=gin:m=drink น้ำ=náam:h=water ก่อน=gɔ̀ɔn:l=first นะ=ná:h=softens *",
+    "replies": [
+      {
+        "meaning": "Go ahead.",
+        "question": false,
+        "line": "ไป=bpai:m เลย=ləəi:m *"
+      },
+      {
+        "meaning": "Hurry back!",
+        "question": false,
+        "line": "รีบ=rîip:f กลับ=glàp:l มา=maa:m นะ=ná:h *"
+      }
+    ]
+  },
+  "go-lighter": {
+    "meaning": "Go a bit lighter, please.",
+    "tip": "It also works during a massage that is too strong.",
+    "line": "เบา=bao:m=gently ๆ=bao:m=gently _ หน่อย=nɔ̀i:l=a_little *",
+    "replies": [
+      {
+        "meaning": "I'll go lighter for you.",
+        "question": false,
+        "line": "เดี๋ยว=dǐao:r เบา=bao:m ให้=hâi:f นะ=ná:h *"
+      },
+      {
+        "meaning": "Does it hurt?",
+        "question": true,
+        "line": "เจ็บ=jèp:l ไหม=mái:h *"
+      }
+    ]
+  },
+  "how-much-a-class": {
+    "meaning": "How much is a class?",
+    "tip": "To ask the price of a whole month, say dʉan in place of kláat.",
+    "line": "คลาส=kláat:h=class ละ=lá:h=per เท่าไหร่=tâo:f-rài:l=how_much *",
+    "replies": [
+      {
+        "meaning": "Three hundred baht.",
+        "question": false,
+        "line": "สาม=sǎam:r ร้อย=rɔ́ɔi:h บาท=bàat:l *"
+      },
+      {
+        "meaning": "Group or private?",
+        "question": true,
+        "line": "กลุ่ม=glùm:l หรือ=rʉ̌ʉ:r ตัวต่อตัว=dtua:m-dtɔ̀ɔ:l-dtua:m *"
+      }
+    ]
+  },
+  "leg-hurts": {
+    "meaning": "My leg hurts.",
+    "tip": "Swap kǎa for táao if it is your foot, or mʉʉ if it is your hand.",
+    "line": "เจ็บ=jèp:l=hurts ขา=kǎa:r=leg *",
+    "replies": [
+      {
+        "meaning": "Where does it hurt?",
+        "question": true,
+        "line": "เจ็บ=jèp:l ตรงไหน=dtrong:m-nǎi:r *"
+      },
+      {
+        "meaning": "Rest first.",
+        "question": false,
+        "line": "พัก=pák:h ก่อน=gɔ̀ɔn:l *"
+      }
+    ]
+  },
+  "like-this": {
+    "meaning": "Like this?",
+    "tip": "Hold the position while you ask, so the trainer can correct it.",
+    "line": "แบบนี้=bɛ̀ɛp:l-níi:h=like_this ใช่=châi:f=right ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "That's it!",
+        "question": false,
+        "line": "ใช่=châi:f เลย=ləəi:m *"
+      },
+      {
+        "meaning": "Turn your hip more.",
+        "question": false,
+        "line": "บิด=bìt:l สะโพก=sà:l-pôok:f อีก=ìik:l"
+      }
+    ]
+  },
+  "next-class-time": {
+    "meaning": "What time is the next class?",
+    "tip": "Listen for the word after the number: cháao means morning, and yen means four to six in the afternoon or evening.",
+    "line": "คลาส=kláat:h=class ต่อไป=dtɔ̀ɔ:l-bpai:m=next กี่โมง=gìi:l-moong:m=what_time *",
+    "replies": [
+      {
+        "meaning": "At four in the afternoon.",
+        "question": false,
+        "line": "สี่=sìi:l โมง=moong:m เย็น=yen:m *"
+      },
+      {
+        "meaning": "In ten minutes!",
+        "question": false,
+        "line": "อีก=ìik:l สิบ=sìp:l นาที=naa:m-tii:m *"
+      }
+    ]
+  },
+  "one-more-round": {
+    "meaning": "One more round!",
+    "tip": "If you cannot do another round, say pák gɔ̀ɔn (rest first).",
+    "line": "อีก=ìik:l=one_more ยก=yók:h=round *",
+    "replies": [
+      {
+        "meaning": "Tired?",
+        "question": true,
+        "line": "เหนื่อย=nʉ̀ai:l ไหม=mái:h"
+      },
+      {
+        "meaning": "Keep fighting!",
+        "question": false,
+        "line": "สู้=sûu:f ต่อ=dtɔ̀ɔ:l"
+      }
+    ]
+  },
+  "see-you-tomorrow": {
+    "meaning": "See you tomorrow.",
+    "tip": "Swap prûng-níi for another day, such as wan jan (Monday).",
+    "line": "เจอ=jəə:m=meet กัน=gan:m=each_other พรุ่งนี้=prûng:f-níi:h=tomorrow นะ=ná:h=softens *",
+    "replies": [
+      {
+        "meaning": "See you!",
+        "question": false,
+        "line": "เจอ=jəə:m กัน=gan:m *"
+      },
+      {
+        "meaning": "What time are you coming tomorrow?",
+        "question": true,
+        "line": "พรุ่งนี้=prûng:f-níi:h มา=maa:m กี่โมง=gìi:l-moong:m *"
+      }
+    ]
+  },
+  "short-rest": {
+    "meaning": "Can I rest for a moment?",
+    "tip": "Say it between rounds. If you feel dizzy, stop and sit down first, then say it.",
+    "line": "พัก=pák:h=rest แป๊บนึง=bpɛ́p:h-nʉng:m=a_moment ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "Sure, go ahead and rest.",
+        "question": false,
+        "line": "พัก=pák:h ได้=dâai:f เลย=ləəi:m *"
+      },
+      {
+        "meaning": "Just a little more first, okay?",
+        "question": false,
+        "line": "อีก=ìik:l นิดเดียว=nít:h-diao:m นะ=ná:h *"
+      }
+    ]
+  },
+  "show-me-again": {
+    "meaning": "Can you show me again?",
+    "tip": "If the move was too fast, ask for cháa cháa nɔ̀i, a bit slower.",
+    "line": "ทำ=tam:m=do ให้=hâi:f=for_me ดู=duu:m=watch อีก=ìik:l=one_more ที=tii:m=time ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "Watch this.",
+        "question": false,
+        "line": "ดู=duu:m นะ=ná:h *"
+      },
+      {
+        "meaning": "Slowly, like this.",
+        "question": false,
+        "line": "ช้า=cháa:h ๆ=cháa:h _ แบบนี้=bɛ̀ɛp:l-níi:h *"
+      }
+    ]
+  },
+  "worn-out": {
+    "meaning": "I'm worn out!",
+    "tip": "It means that you are very tired. If you feel ill, say mâi sà-baai (not well) instead.",
+    "line": "หมด=mòt:l=used_up แรง=rɛɛng:m=strength แล้ว=lɛ́ɛo:h=now *",
+    "replies": []
+  }
+}

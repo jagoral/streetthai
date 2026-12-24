@@ -1,0 +1,46 @@
+{
+  "word-friday": {
+    "meaning": "Friday",
+    "line": "วัน=wan:m=day ศุกร์=sùk:l=Friday"
+  },
+  "word-monday": {
+    "meaning": "Monday",
+    "line": "วัน=wan:m=day จันทร์=jan:m=Monday"
+  },
+  "word-saturday": {
+    "meaning": "Saturday",
+    "line": "วัน=wan:m=day เสาร์=sǎo:r=Saturday"
+  },
+  "word-sunday": {
+    "meaning": "Sunday",
+    "line": "วัน=wan:m=day อาทิตย์=aa:m-tít:h=Sunday"
+  },
+  "word-thursday": {
+    "meaning": "Thursday",
+    "line": "วัน=wan:m=day พฤหัส=pá:h-rʉ́:h-hàt:l=Thursday"
+  },
+  "word-today": {
+    "meaning": "today",
+    "line": "วันนี้=wan:m-níi:h=today"
+  },
+  "word-tomorrow": {
+    "meaning": "tomorrow",
+    "line": "พรุ่งนี้=prûng:f-níi:h=tomorrow"
+  },
+  "word-tuesday": {
+    "meaning": "Tuesday",
+    "line": "วัน=wan:m=day อังคาร=ang:m-kaan:m=Tuesday"
+  },
+  "word-wednesday": {
+    "meaning": "Wednesday",
+    "line": "วัน=wan:m=day พุธ=pút:h=Wednesday"
+  },
+  "word-weekend": {
+    "meaning": "weekend",
+    "line": "เสาร์=sǎo:r=Saturday อาทิตย์=aa:m-tít:h=Sunday"
+  },
+  "word-yesterday": {
+    "meaning": "yesterday",
+    "line": "เมื่อวาน=mʉ̂a:f-waan:m=yesterday"
+  }
+}

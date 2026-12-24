@@ -1,0 +1,320 @@
+{
+  "build-can-speak-thai": {
+    "meaning": "can speak Thai",
+    "line": "พูด=pûut:f=speak ไทย=tai:m=Thai ได้=dâai:f=can"
+  },
+  "build-speak": {
+    "meaning": "speak",
+    "line": "พูด=pûut:f=speak"
+  },
+  "build-speak-thai": {
+    "meaning": "speak Thai",
+    "line": "พูด=pûut:f=speak ไทย=tai:m=Thai"
+  },
+  "came-alone": {
+    "meaning": "I came alone.",
+    "tip": "If a stranger asks at night, you can say pʉ̂an rɔɔ yùu instead: a friend is waiting.",
+    "line": "มา=maa:m=come คนเดียว=kon:m-diao:m=alone *",
+    "replies": [
+      {
+        "meaning": "You're brave!",
+        "question": false,
+        "line": "กล้า=glâa:f จัง=jang:m *"
+      },
+      {
+        "meaning": "Is it fun on your own?",
+        "question": true,
+        "line": "เที่ยว=tîao:f คนเดียว=kon:m-diao:m สนุก=sà:l-nùk:l ไหม=mái:h *"
+      }
+    ]
+  },
+  "came-with-partner": {
+    "meaning": "I came with my partner.",
+    "tip": "It fits any couple, married or not; if you came with a friend, swap in pʉ̂an.",
+    "line": "มา=maa:m=come กับ=gàp:l=with แฟน=fɛɛn:m=partner *",
+    "replies": [
+      {
+        "meaning": "Where are they now?",
+        "question": true,
+        "line": "แล้ว=lɛ́ɛo:h แฟน=fɛɛn:m อยู่=yùu:l ไหน=nǎi:r *"
+      },
+      {
+        "meaning": "Are you married?",
+        "question": true,
+        "line": "แต่งงาน=dtɛ̀ng:l-ngaan:m กัน=gan:m หรือ=rʉ̌ʉ:r ยัง=yang:m *"
+      }
+    ]
+  },
+  "from-uk": {
+    "meaning": "I'm from the UK.",
+    "tip": "Put your own country after jàak; ang-grìt covers both England and the whole UK.",
+    "line": "มา=maa:m=come จาก=jàak:l=from อังกฤษ=ang:m-grìt:l=the_UK *",
+    "replies": [
+      {
+        "meaning": "Is it cold there?",
+        "question": true,
+        "line": "ที่นั่น=tîi:f-nân:f หนาว=nǎao:r ไหม=mái:h *"
+      },
+      {
+        "meaning": "Have you been here long?",
+        "question": true,
+        "line": "มา=maa:m อยู่=yùu:l นาน=naan:m หรือ=rʉ̌ʉ:r ยัง=yang:m *"
+      }
+    ]
+  },
+  "here-a-week": {
+    "meaning": "I've been here a week.",
+    "tip": "Put your own time after dâai, such as sɔ̌ɔng dʉan for two months.",
+    "line": "มา=maa:m=come ได้=dâai:f=for หนึ่ง=nʉ̀ng:l=one อาทิตย์=aa:m-tít:h=week แล้ว=lɛ́ɛo:h=already *",
+    "replies": [
+      {
+        "meaning": "Do you like it here?",
+        "question": true,
+        "line": "ชอบ=chɔ̂ɔp:f เมือง=mʉang:m ไทย=tai:m ไหม=mái:h *"
+      },
+      {
+        "meaning": "Your Thai is good already!",
+        "question": false,
+        "line": "พูด=pûut:f ไทย=tai:m เก่ง=gèng:l แล้ว=lɛ́ɛo:h นะ=ná:h *"
+      }
+    ]
+  },
+  "im-thirty": {
+    "meaning": "I'm thirty.",
+    "tip": "Put your own age after aa-yú, with no word for \"am\".",
+    "line": "อายุ=aa:m-yú:h=age สามสิบ=sǎam:r-sìp:l=thirty *",
+    "replies": [
+      {
+        "meaning": "So you're older than me.",
+        "question": false,
+        "line": "งั้น=ngán:h ก็=gɔ̂ɔ:f อายุ=aa:m-yú:h มาก=mâak:f กว่า=gwàa:l เรา=rao:m *"
+      },
+      {
+        "meaning": "You look younger!",
+        "question": false,
+        "line": "หน้า=nâa:f เด็ก=dèk:l จัง=jang:m *"
+      }
+    ]
+  },
+  "like-thailand": {
+    "meaning": "I really like Thailand.",
+    "tip": "Swap mʉang tai for anything else you like, such as aa-hǎan tai for Thai food.",
+    "line": "ชอบ=chɔ̂ɔp:f=like เมือง=mʉang:m=country ไทย=tai:m=Thai มาก=mâak:f=very_much *",
+    "replies": [
+      {
+        "meaning": "What do you like most?",
+        "question": true,
+        "line": "ชอบ=chɔ̂ɔp:f อะไร=à:l-rai:m ที่สุด=tîi:f-sùt:l *"
+      },
+      {
+        "meaning": "You should stay longer!",
+        "question": false,
+        "line": "น่าจะ=nâa:f-jà:l อยู่=yùu:l นาน=naan:m กว่า=gwàa:l นี้=níi:h นะ=ná:h *"
+      }
+    ]
+  },
+  "live-near-here": {
+    "meaning": "I live near here.",
+    "tip": "To say a little more, swap tɛ̌ɛo-níi for a landmark, as in yùu glâi dtà-làat, near the market.",
+    "line": "อยู่=yùu:l=live แถวนี้=tɛ̌ɛo:r-níi:h=near_here *",
+    "replies": [
+      {
+        "meaning": "Which lane?",
+        "question": true,
+        "line": "ซอย=sɔɔi:m ไหน=nǎi:r *"
+      },
+      {
+        "meaning": "Me too!",
+        "question": false,
+        "line": "อยู่=yùu:l แถวนี้=tɛ̌ɛo:r-níi:h เหมือนกัน=mʉ̌an:r-gan:m *"
+      }
+    ]
+  },
+  "nice-to-meet-you": {
+    "meaning": "Nice to meet you.",
+    "tip": "It is more formal than in English, so a smile and a hello often do the job.",
+    "line": "ยินดี=yin:m-dii:m=happy ที่=tîi:f=that ได้=dâai:f=get_to รู้จัก=rúu:h-jàk:l=know *",
+    "replies": [
+      {
+        "meaning": "Nice to meet you too.",
+        "question": false,
+        "line": "เช่นกัน=chên:f-gan:m *"
+      },
+      {
+        "meaning": "Is this your first time in Thailand?",
+        "question": true,
+        "line": "มา=maa:m เมือง=mʉang:m ไทย=tai:m ครั้ง=kráng:h แรก=rɛ̂ɛk:f เหรอ=rə̌ə:r *"
+      }
+    ]
+  },
+  "not-married-yet": {
+    "meaning": "I'm not married yet.",
+    "tip": "Before an action, mâi dâai means did not; after it, it means cannot. If you are married, the answer is dtɛ̀ng-ngaan lɛ́ɛo.",
+    "line": "ยัง=yang:m=still ไม่=mâi:f=not ได้=dâai:f=did แต่งงาน=dtɛ̀ng:l-ngaan:m=marry *",
+    "replies": [
+      {
+        "meaning": "Do you have a partner?",
+        "question": true,
+        "line": "มี=mii:m แฟน=fɛɛn:m หรือ=rʉ̌ʉ:r ยัง=yang:m *"
+      },
+      {
+        "meaning": "Me neither!",
+        "question": false,
+        "line": "ยัง=yang:m เหมือนกัน=mʉ̌an:r-gan:m *"
+      }
+    ]
+  },
+  "not-that-good-yet": {
+    "meaning": "I'm not that good yet!",
+    "tip": "When someone praises your Thai, say kɔ̀ɔp-kun (thank you) first, then this with a smile.",
+    "line": "ยัง=yang:m=still ไม่=mâi:f=not เก่ง=gèng:l=skilled เลย=ləəi:m=at_all *",
+    "replies": [
+      {
+        "meaning": "You are, really!",
+        "question": false,
+        "line": "เก่ง=gèng:l จริง=jing:m ๆ=jing:m _ นะ=ná:h *"
+      },
+      {
+        "meaning": "Keep practising!",
+        "question": false,
+        "line": "ฝึก=fʉ̀k:l ไป=bpai:m เรื่อย=rʉ̂ai:f ๆ=rʉ̂ai:f _ นะ=ná:h *"
+      }
+    ]
+  },
+  "on-holiday": {
+    "meaning": "I'm here on holiday.",
+    "tip": "Say maa tam-ngaan if you came to work, or maa rian if you came to study.",
+    "line": "มา=maa:m=come เที่ยว=tîao:f=travel *",
+    "replies": [
+      {
+        "meaning": "Where have you been so far?",
+        "question": true,
+        "line": "ไป=bpai:m ไหน=nǎi:r มา=maa:m บ้าง=bâang:f แล้ว=lɛ́ɛo:h *"
+      },
+      {
+        "meaning": "When do you go home?",
+        "question": true,
+        "line": "กลับ=glàp:l เมื่อไหร่=mʉ̂a:f-rài:l *"
+      }
+    ]
+  },
+  "said-that-right": {
+    "meaning": "Did I say that right?",
+    "tip": "Friends may say yes to be kind, so ask them to say it once more and copy them.",
+    "line": "พูด=pûut:f=speak ถูก=tùuk:l=correct ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "Yes, perfect!",
+        "question": false,
+        "line": "ถูก=tùuk:l แล้ว=lɛ́ɛo:h _ เป๊ะ=bpé:h เลย=ləəi:m *"
+      },
+      {
+        "meaning": "Almost. Say it like this.",
+        "question": false,
+        "line": "เกือบ=gʉ̀ap:l แล้ว=lɛ́ɛo:h _ พูด=pûut:f แบบนี้=bɛ̀ɛp:l-níi:h นะ=ná:h *"
+      }
+    ]
+  },
+  "speak-a-little-thai": {
+    "meaning": "I can speak a little Thai.",
+    "tip": "If the answer comes too fast, say pûut cháa cháa nɔ̀i to ask them to slow down.",
+    "line": "พูด=pûut:f=speak ไทย=tai:m=Thai ได้=dâai:f=can นิดหน่อย=nít:h-nɔ̀i:l=a_little *",
+    "replies": [
+      {
+        "meaning": "You speak really well!",
+        "question": false,
+        "line": "พูด=pûut:f เก่ง=gèng:l มาก=mâak:f เลย=ləəi:m *"
+      },
+      {
+        "meaning": "Where did you learn?",
+        "question": true,
+        "line": "ไป=bpai:m เรียน=rian:m ที่ไหน=tîi:f-nǎi:r มา=maa:m *"
+      }
+    ]
+  },
+  "staying-another-month": {
+    "meaning": "I'm staying another month.",
+    "tip": "For two months, say ìik sɔ̌ɔng dʉan, without nʉng. Here ìik means more time from now.",
+    "line": "อยู่=yùu:l=stay อีก=ìik:l=another เดือน=dʉan:m=month นึง=nʉng:m=one *",
+    "replies": [
+      {
+        "meaning": "So short!",
+        "question": false,
+        "line": "แป๊บ=bpɛ́p:h เดียว=diao:m เอง=eeng:m *"
+      },
+      {
+        "meaning": "Where will you go next?",
+        "question": true,
+        "line": "แล้ว=lɛ́ɛo:h ไป=bpai:m ไหน=nǎi:r ต่อ=dtɔ̀ɔ:l *"
+      }
+    ]
+  },
+  "what-do-you-do": {
+    "meaning": "What do you do?",
+    "tip": "If they ask you back, say bpen and your job, such as bpen kruu for a teacher.",
+    "line": "ทำงาน=tam:m-ngaan:m=work อะไร=à:l-rai:m=what *",
+    "replies": [
+      {
+        "meaning": "I'm a nurse.",
+        "question": false,
+        "line": "เป็น=bpen:m พยาบาล=pá:h-yaa:m-baan:m *"
+      },
+      {
+        "meaning": "I sell clothes at the market.",
+        "question": false,
+        "line": "ขาย=kǎai:r เสื้อผ้า=sʉ̂a:f-pâa:f ที่=tîi:f ตลาด=dtà:l-làat:l *"
+      }
+    ]
+  },
+  "where-from": {
+    "meaning": "Where are you from?",
+    "tip": "Use this for someone's home, because maa jàak nǎi can also ask where they have just been.",
+    "line": "เป็น=bpen:m=be คน=kon:m=person ที่ไหน=tîi:f-nǎi:r=where *",
+    "replies": [
+      {
+        "meaning": "I'm from Chiang Mai.",
+        "question": false,
+        "line": "เป็น=bpen:m คน=kon:m เชียงใหม่=chiang:m-mài:l *"
+      },
+      {
+        "meaning": "I'm from Bangkok. And you?",
+        "question": true,
+        "line": "เป็น=bpen:m คน=kon:m กรุงเทพ=grung:m-têep:f _ แล้ว=lɛ́ɛo:h พี่=pîi:f ล่ะ=lâ:f *"
+      }
+    ]
+  },
+  "work-online": {
+    "meaning": "I work online.",
+    "tip": "To say where you work instead, use tîi, at: tam-ngaan tîi bâan means I work at home.",
+    "line": "ทำงาน=tam:m-ngaan:m=work ออนไลน์=ɔɔn:m-laai:m=online *",
+    "replies": [
+      {
+        "meaning": "That's great, you can work anywhere!",
+        "question": false,
+        "line": "ดี=dii:m จัง=jang:m _ ทำ=tam:m ที่ไหน=tîi:f-nǎi:r ก็=gɔ̂ɔ:f ได้=dâai:f *"
+      },
+      {
+        "meaning": "What kind of work?",
+        "question": true,
+        "line": "งาน=ngaan:m แบบ=bɛ̀ɛp:l ไหน=nǎi:r *"
+      }
+    ]
+  },
+  "younger-brother": {
+    "meaning": "I have a younger brother.",
+    "tip": "Swap in your own family, such as pîi-chaai for an older brother or nɔ́ɔng-sǎao for a younger sister.",
+    "line": "มี=mii:m=have น้องชาย=nɔ́ɔng:h-chaai:m=younger_brother *",
+    "replies": [
+      {
+        "meaning": "How old is he?",
+        "question": true,
+        "line": "น้อง=nɔ́ɔng:h อายุ=aa:m-yú:h เท่าไหร่=tâo:f-rài:l *"
+      },
+      {
+        "meaning": "Does he live in Thailand too?",
+        "question": true,
+        "line": "น้อง=nɔ́ɔng:h อยู่=yùu:l เมือง=mʉang:m ไทย=tai:m ด้วย=dûai:f ไหม=mái:h *"
+      }
+    ]
+  }
+}

@@ -2,11 +2,12 @@ import { existsSync } from "node:fs";
 import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { parseStudioPack, type PhraseCard, type StudioPack } from "@streetthai/content";
+import { parseStudioPack, thaiWords, type PhraseCard, type StudioPack } from "@streetthai/content";
 import { afterEach, describe, expect, test } from "vitest";
 import {
   askReviewer,
   beforeTheMap,
+  cardLines,
   cardsOf,
   clearReviews,
   libraryItems,
@@ -23,6 +24,7 @@ import {
   UnknownItemError,
   workingCopy,
   type Library,
+  type NamedLine,
 } from "../index.ts";
 import { proposals } from "../library-map.ts";
 import { generated, generatedDish, textPack } from "./builders.ts";
@@ -71,6 +73,26 @@ describe("the committed library", async () => {
 
   test("has a complete list for the native speaker", () => {
     expect(missingFromNativeList(library)).toEqual([]);
+  });
+
+  test("splits and says one Thai word in one way on every card of the map", () => {
+    const lines = items
+      .filter(({ topic: { id } }) => id !== beforeTheMap)
+      .flatMap(({ card }) => (card === undefined ? [] : cardLines(card)))
+      .map(({ line }) => saidWords(line));
+    const said = Map.groupBy(
+      new Set(lines.flat().map(({ thai, sound }) => `${thai} ${sound}`)),
+      (pair) => pair.split(" ").at(0),
+    );
+    said.delete("ๆ");
+    expect([...said.values()].filter((ways) => ways.length > 1)).toEqual([]);
+    const neighbours = lines.flatMap((line) =>
+      line.flatMap((_, from) => [2, 3].map((length) => line.slice(from, from + length))),
+    );
+    const apart = neighbours
+      .filter((run) => run.length > 1)
+      .map((run) => run.map(({ thai }) => thai).join(""));
+    expect([...new Set(apart)].filter((thai) => said.has(thai))).toEqual([]);
   });
 
   test("a pack shows a spot-check only while it is the pack that was heard", () => {
@@ -293,4 +315,20 @@ function explainedPack(): StudioPack {
 function explainedLine(line: PhraseCard["lines"]["male"]): PhraseCard["lines"]["male"] {
   const words = line.syllables.filter(({ joinsNext }) => !joinsNext);
   return { ...line, wordMeanings: words.slice(1).map(() => "word") };
+}
+
+interface SaidWord {
+  readonly thai: string;
+  readonly sound: string;
+}
+
+/** The words of a line without its spaces, each with its Sound Spelling. */
+function saidWords(line: NamedLine["line"]): readonly SaidWord[] {
+  let next = 0;
+  return thaiWords(line).map((pieces) => {
+    const from = next;
+    next = line.syllables.findIndex(({ joinsNext }, index) => index >= from && !joinsNext) + 1;
+    const sound = line.syllables.slice(from, next).map(({ soundSpelling }) => soundSpelling);
+    return { thai: pieces.join("").trim(), sound: sound.join("-") };
+  });
 }
