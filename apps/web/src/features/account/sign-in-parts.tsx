@@ -186,6 +186,7 @@ export function SignInAgreement({ className }: SignInAgreementProps) {
 export const signInButtonClassName =
   "flex h-15 shrink-0 items-center justify-center rounded-full bg-primary px-8.5 text-ui-lead font-medium whitespace-nowrap text-primary-foreground transition-[scale] duration-120 ease-settle select-none focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-foreground active:scale-98 disabled:bg-muted disabled:text-muted-foreground motion-reduce:active:scale-100";
 
-const agreementLinkClassName = "text-foreground underline underline-offset-3";
+const agreementLinkClassName =
+  "text-foreground underline underline-offset-3 transition-opacity duration-120 ease-settle max-lg:active:opacity-60";
 
 const places = [0, 1, 2, 3, 4, 5] as const;

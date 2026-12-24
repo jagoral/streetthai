@@ -5,43 +5,68 @@ import { isRendered } from "../lib/is-rendered.ts";
 import { useOneShotEnd } from "../lib/one-shot.ts";
 import { prefersReducedMotion } from "../lib/reduced-motion.ts";
 import { useLiveStyle } from "../lib/use-live-style.ts";
+import { cn } from "../lib/utils.ts";
 import { NavGlyph, navItems, useCurrentNavIndex } from "./nav-items.tsx";
 
 /**
  * The floating liquid-glass capsule that links the four root tabs. One lens marks the current tab
  * (pill, filled icon, semibold label): on a tab change it lifts into clear glass that magnifies the
- * tabs it passes over, springs to the new tab, settles back into the pill and plays that tab's icon.
+ * tabs it passes over, springs to the new tab and settles back into the pill. The icon answers a tap with
+ * one act. It starts again on every tap, also on the open tab, and never without one.
  */
 export function TabBar() {
   const current = useCurrentNavIndex();
+  const [act, setAct] = useState<TabAct | undefined>(undefined);
+  const nav = useRef<HTMLElement>(null);
+
+  useOneShotEnd(
+    nav,
+    useCallback(() => setAct(undefined), []),
+  );
+
+  function startAct(tab: number) {
+    if (prefersReducedMotion()) return;
+    setAct((last) => ({ tab, run: (last?.run ?? 0) + 1 }));
+  }
 
   return (
     <nav
+      ref={nav}
       aria-label="Main"
       className="@container fixed right-(--tab-inset-right) bottom-(--tab-bottom) left-(--tab-inset-left) z-40 mx-auto flex min-h-(--tab-bar-h) max-w-105 rounded-full bg-tab-glass p-1.5 shadow-[inset_0_1px_0_#ffffff,0_0_0_1px_#112d4e0f,0_8px_24px_#112d4e1a,0_1px_3px_#112d4e0f] backdrop-blur-[24px] backdrop-saturate-150 lg:hidden dark:shadow-[inset_0_1px_0_#ffffff1a,inset_0_0_0_1px_#ffffff0f,0_12px_32px_#00000080,0_2px_6px_#00000059]"
     >
-      <div className="relative flex min-w-0 flex-1">
-        {navItems.map(({ label, to, outline }) => (
+      <div className="group/tabs relative flex min-w-0 flex-1">
+        {navItems.map(({ label, to, outline, filled }, index) => (
           <Link
             key={to}
             to={to}
             activeOptions={{ exact: to === "/" }}
-            className="group/tab flex min-h-12 min-w-0 flex-1 basis-0 rounded-full font-medium text-tab-inactive"
+            onClick={() => startAct(index)}
+            className="group/tab touch-control flex min-h-12 min-w-0 flex-1 basis-0 rounded-full font-medium text-tab-inactive"
           >
-            <TabFace label={label}>{outline}</TabFace>
+            <TabFace label={label} act={actOf(act, index)}>
+              {act?.tab === index ? filled(false) : outline}
+            </TabFace>
           </Link>
         ))}
-        {current >= 0 && <TabLens current={current} />}
+        {current >= 0 && <TabLens current={current} act={act} />}
       </div>
     </nav>
   );
 }
 
-interface TabLensProps {
-  current: number;
+interface TabAct {
+  readonly tab: number;
+  /** Counts the taps, so that a new one starts the act from the beginning. */
+  readonly run: number;
 }
 
-function TabLens({ current }: TabLensProps) {
+interface TabLensProps {
+  current: number;
+  act: TabAct | undefined;
+}
+
+function TabLens({ current, act }: TabLensProps) {
   const [start] = useState(current);
   const [travel, setTravel] = useState<LensTravel>("resting");
   const slider = useRef<HTMLSpanElement>(null);
@@ -59,10 +84,6 @@ function TabLens({ current }: TabLensProps) {
   const stretch = useTransform(speed, (slots) => 0.12 * (1 - Math.exp(-Math.abs(slots) / 12)));
   const refraction = useTransform(() => lift.get() * Math.min(Math.abs(speed.get()) / 4, 1));
 
-  useOneShotEnd(
-    slider,
-    useCallback(() => setTravel((phase) => (phase === "landed" ? "resting" : phase)), []),
-  );
   useLiveStyle(slider, position, slide);
   useLiveStyle(row, position, counterSlide);
   useLiveStyle(edgeRow, position, counterSlide);
@@ -86,7 +107,7 @@ function TabLens({ current }: TabLensProps) {
     const stopWatching = position.on("change", (slot) => {
       if (Math.abs(slot - current) > landingZone) return;
       stopWatching();
-      setTravel(isRendered(slider.current) ? "landed" : "resting");
+      setTravel("resting");
       lift.set(0);
     });
     return stopWatching;
@@ -101,16 +122,15 @@ function TabLens({ current }: TabLensProps) {
       className="pointer-events-none absolute inset-y-0 left-0 w-1/4"
     >
       <span ref={glass} className="absolute inset-0">
-        <span ref={stretched} className="absolute inset-0">
+        <span
+          ref={stretched}
+          className="absolute inset-0 transition-[scale] duration-120 ease-settle group-has-[a[aria-current=page]:active]/tabs:scale-96 motion-reduce:scale-100!"
+        >
           <span className="absolute inset-0 overflow-hidden rounded-full bg-[rgb(from_var(--tab-glass)_r_g_b_/_1)]">
             <span className="absolute inset-0 bg-linear-to-b from-card to-muted" />
             <span ref={pill} data-tab-pill="" className="absolute inset-0 bg-tab-pill" />
             <span ref={centre} className="absolute inset-0">
-              <LensRow
-                ref={row}
-                start={start}
-                playing={travel === "landed" ? current : undefined}
-              />
+              <LensRow ref={row} start={start} act={act} />
             </span>
             <span
               ref={edge}
@@ -133,10 +153,10 @@ function TabLens({ current }: TabLensProps) {
 interface LensRowProps {
   ref: Ref<HTMLSpanElement>;
   start: number;
-  playing?: number | undefined;
+  act?: TabAct | undefined;
 }
 
-function LensRow({ ref, start, playing }: LensRowProps) {
+function LensRow({ ref, start, act }: LensRowProps) {
   return (
     <span
       ref={ref}
@@ -145,7 +165,9 @@ function LensRow({ ref, start, playing }: LensRowProps) {
     >
       {navItems.map(({ label, to, filled }, index) => (
         <span key={to} className="flex w-full shrink-0">
-          <TabFace label={label}>{filled(index === playing)}</TabFace>
+          <TabFace label={label} act={actOf(act, index)}>
+            {filled(false)}
+          </TabFace>
         </span>
       ))}
     </span>
@@ -154,19 +176,41 @@ function LensRow({ ref, start, playing }: LensRowProps) {
 
 interface TabFaceProps {
   label: string;
+  /** The running act of this tab. */
+  act: TabAct | undefined;
   children: ReactNode;
 }
 
-function TabFace({ label, children }: TabFaceProps) {
+function TabFace({ label, act, children }: TabFaceProps) {
   return (
-    <span className="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 transition-[scale] duration-100 ease-settle group-active/tab:scale-96 text-[0.75rem]/[1.1667] tracking-[0.01em]">
-      <NavGlyph className="size-6 shrink-0">{children}</NavGlyph>
+    <span className="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 transition-[scale] duration-120 ease-settle group-active/tab:scale-96 motion-reduce:group-active/tab:scale-100 text-[0.75rem]/[1.1667] tracking-[0.01em]">
+      <NavGlyph
+        key={act?.run}
+        className={cn(
+          "size-6 shrink-0 overflow-visible",
+          act !== undefined && ["text-foreground", acts[act.tab]],
+        )}
+      >
+        {children}
+      </NavGlyph>
       <span className="max-w-full truncate px-1 @max-[16.25rem]:sr-only">{label}</span>
     </span>
   );
 }
 
-type LensTravel = "resting" | "lifted" | "landed";
+type LensTravel = "resting" | "lifted";
+
+/** What the icon of each tab in `navItems` does on a tap. */
+const acts = [
+  "animate-act-tilt",
+  "animate-act-tilt",
+  "**:data-steam:animate-act-steam **:data-steam:[animation-delay:0s]!",
+  "animate-act-turn",
+] as const;
+
+function actOf(act: TabAct | undefined, tab: number): TabAct | undefined {
+  return act?.tab === tab ? act : undefined;
+}
 
 const lensLift = 0.18;
 

@@ -30,7 +30,7 @@ export function FoodList({ dishes, voice = DEFAULT_LEARNER_VOICE }: FoodListProp
                 params={{ slug }}
                 viewTransition={fadeChange}
                 aria-label={name}
-                className="flex items-center gap-4 rounded-3xl px-3 pt-2.5 pb-1.5 transition-colors duration-120 ease-settle wrap-anywhere select-none active:bg-muted"
+                className="flex items-center gap-4 rounded-3xl px-3 pt-2.5 pb-1.5 transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-muted"
               >
                 <span className="flex min-w-0 flex-1 flex-col gap-1.5">
                   <span className="text-ui-lead">{name}</span>

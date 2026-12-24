@@ -10,6 +10,7 @@ import {
 } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
+import { iconButtonClassName } from "../../components/action-class.ts";
 import { CloseIcon } from "../../components/close-icon.tsx";
 import { PlayButton } from "../../components/play-button.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
@@ -241,11 +242,7 @@ export function PriceScreenFrame({ count, footer, children }: PriceScreenFramePr
       headerClassName="grid grid-cols-[1fr_auto_1fr] px-3"
       header={
         <>
-          <Link
-            to="/"
-            aria-label="Close"
-            className="flex size-11 items-center justify-center rounded-full transition-colors duration-120 active:bg-muted"
-          >
+          <Link to="/" aria-label="Close" className={iconButtonClassName}>
             <CloseIcon className="size-5.5" />
           </Link>
           <p className="text-ui-md text-muted-foreground">{count}</p>
@@ -284,10 +281,10 @@ export function QuietButton({ onClick, className, children }: PriceButtonProps) 
 }
 
 export const pillLook =
-  "flex min-h-15 items-center justify-center rounded-full bg-primary px-5 py-2 text-ui-lead font-medium text-primary-foreground transition-[scale] duration-120 ease-settle select-none active:scale-98 motion-reduce:active:scale-100";
+  "flex min-h-15 items-center justify-center rounded-full bg-primary px-5 py-2 text-ui-lead font-medium text-primary-foreground transition-[scale] duration-120 ease-settle touch-control active:scale-96 motion-reduce:active:scale-100";
 
 export const quietLook =
-  "flex min-h-13 items-center justify-center rounded-full px-5 py-2 text-ui-lead font-medium transition-colors duration-120 ease-settle select-none active:bg-muted";
+  "flex min-h-13 items-center justify-center rounded-full px-5 py-2 text-ui-lead font-medium transition-colors duration-120 ease-settle touch-control active:bg-muted";
 
 const asks = "Which price did you hear?";
 const couldNotPlay = "Couldn't play this price.";

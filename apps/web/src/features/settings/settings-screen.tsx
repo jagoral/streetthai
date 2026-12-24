@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 
@@ -17,11 +18,7 @@ export function SettingsScreen({ slot, action, children }: SettingsScreenProps) 
       slot={slot}
       headerClassName="px-3"
       header={
-        <Link
-          to="/settings"
-          aria-label="Back to Settings"
-          className="flex size-11 items-center justify-center rounded-full"
-        >
+        <Link to="/settings" aria-label="Back to Settings" className={iconButtonClassName}>
           <Chevron direction="back" className="size-5.5" />
         </Link>
       }

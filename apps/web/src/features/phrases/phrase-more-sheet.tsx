@@ -1,6 +1,7 @@
 import type { PhraseCard, Voice } from "@streetthai/content";
 import { useRef, useState, type ReactNode } from "react";
 import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
+import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { ShowThaiSheet, showThaiGutter } from "../../components/show-thai-sheet.tsx";
 import { ThaiToShow } from "../../components/thai-to-show.tsx";
@@ -52,11 +53,7 @@ export function PhraseMoreSheet({
         open={open === "more"}
         onOpenChange={(next) => setOpen(next ? "more" : undefined)}
       >
-        <BottomSheetTrigger
-          ref={button}
-          aria-label="More"
-          className="flex size-11 items-center justify-center rounded-full"
-        >
+        <BottomSheetTrigger ref={button} aria-label="More" className={iconButtonClassName}>
           <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5.5" fill="currentColor">
             <circle cx="5.5" cy="12" r="2" />
             <circle cx="12" cy="12" r="2" />
