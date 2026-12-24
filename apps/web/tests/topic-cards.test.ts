@@ -1,7 +1,7 @@
 import { createContentCatalog, indexOf } from "@streetthai/content";
 import { expect, test } from "vitest";
 import type { EntitlementView } from "../src/billing/use-entitlement.ts";
-import { loadTopicCards } from "../src/features/topics/topic-cards.ts";
+import { PACK_WAIT_MS, loadTopicCards } from "../src/features/topics/topic-cards.ts";
 import { frozenPacks } from "./frozen-pack.ts";
 
 const withPass: EntitlementView = {
@@ -28,7 +28,7 @@ test("a paid Topic opens without its cards when they take too long", async () =>
   expect(await isDone(opening)).toBe(false);
   passTime();
   expect(await opening).toEqual([]);
-  expect(waits).toEqual([5_000]);
+  expect(waits).toEqual([PACK_WAIT_MS]);
 });
 
 test("without the Pass, or before the app knows, a paid Topic asks for no card", async () => {

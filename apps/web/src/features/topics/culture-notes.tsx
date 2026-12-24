@@ -45,8 +45,8 @@ function Note({ note: { title, text }, isOpen, onToggle }: NoteProps) {
           onMouseDown={keepFocus}
           onClick={onToggle}
           className={cn(
-            "flex min-h-13 w-full items-center gap-3 rounded-[1.25rem] py-2 pr-2.5 pl-4 text-left text-ui-lead transition-colors duration-120 ease-settle select-none -outline-offset-2 active:bg-tab-pill hover:bg-muted/60",
-            isOpen && "rounded-b-none",
+            "flex min-h-13 w-full items-center gap-3 rounded-[1.25rem] py-2 pr-2.5 pl-4 text-left text-ui-lead transition-colors duration-120 ease-settle select-none -outline-offset-2 active:bg-tab-pill",
+            isOpen ? "rounded-b-none" : "hover:bg-muted/60",
           )}
         >
           <span className="min-w-0 flex-1">{title}</span>

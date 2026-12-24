@@ -106,6 +106,7 @@ export function ListPane({
       {notice !== undefined && <div className="shrink-0 px-3.5 pb-3.5">{notice}</div>}
       <div
         ref={list}
+        data-scroll-restoration-id={title}
         className="-mx-1 -mt-1 flex min-h-0 flex-1 scroll-pt-1 scroll-pb-16 flex-col overflow-y-auto overscroll-contain [overflow-anchor:none] px-1 pt-1 pb-9"
       >
         {children}

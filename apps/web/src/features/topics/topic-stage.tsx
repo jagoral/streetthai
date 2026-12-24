@@ -160,7 +160,7 @@ export function TopicStage({
       />
       <div
         className={cn(
-          "grid shrink-0 grid-cols-2 gap-x-7 gap-y-5.5 pt-7.5 pb-6",
+          "grid shrink-0 grid-cols-2 gap-x-7 gap-y-5.5 pt-7.5 pb-16",
           topic.scenes.length === 3 && "snug:grid-cols-3",
         )}
       >

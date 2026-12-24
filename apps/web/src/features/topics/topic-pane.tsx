@@ -64,7 +64,7 @@ export function TopicPane({
           activeOptions={{ exact: true }}
           aria-label={`Back to ${topic.title}`}
           aria-keyshortcuts="Escape"
-          className="flex size-11 shrink-0 items-center justify-center rounded-full transition-colors duration-120 hover:bg-muted"
+          className="flex size-11 shrink-0 items-center justify-center rounded-full transition-colors duration-120 ease-settle hover:bg-muted active:bg-tab-pill"
         >
           <Chevron direction="back" className="size-5.5" />
         </Link>

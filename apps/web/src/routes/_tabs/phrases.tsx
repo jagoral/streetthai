@@ -2,7 +2,7 @@ import { phraseGate } from "@streetthai/content";
 import { createFileRoute, useLocation } from "@tanstack/react-router";
 import { useEffect, useLayoutEffect } from "react";
 import { useAccess } from "../../billing/access-store.ts";
-import { useListAccess } from "../../billing/last-access.ts";
+import { useListAccess, useTopicAccess } from "../../billing/last-access.ts";
 import {
   useLearnerVoice,
   useLearnerVoiceChoice,
@@ -85,7 +85,7 @@ function PhrasesOnDesktop() {
       opensLast
       savedCount={useSavedRows(saved, content.phrases)?.length}
       listAccess={useListAccess(access, lastAccess)}
-      access={access}
+      access={useTopicAccess(access, lastAccess)}
       best={
         cards.find(({ id }) => id === best) ??
         (best === undefined ? undefined : loaded.cardOf(best))

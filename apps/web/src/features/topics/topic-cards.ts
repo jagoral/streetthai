@@ -1,8 +1,10 @@
 import type { ContentCatalog, TopicSummary } from "@streetthai/content";
 import type { AccessStore } from "../../billing/access-store.ts";
 import type { Clock } from "../../billing/clock.ts";
-import { CARDS_TIMEOUT_MS } from "../phrases/phrase-cards.ts";
 import type { RowCard } from "../phrases/phrase-row.tsx";
+
+/** How long a paid Topic waits for its pack. Then it opens with its text alone, and its rows fill in. */
+export const PACK_WAIT_MS = 300;
 
 export interface TopicCardsSource {
   readonly content: ContentCatalog;
@@ -25,7 +27,7 @@ export async function loadTopicCards(
   if (access.read()?.hasPaidAccess === true) {
     await Promise.race([
       Promise.allSettled([content.loadTopic(topic.id)]),
-      clock.sleep(CARDS_TIMEOUT_MS),
+      clock.sleep(PACK_WAIT_MS),
     ]);
   }
   return [];

@@ -62,7 +62,7 @@ test("the page of a paid Topic has its text and no Sound Spelling, and no Topic 
   const problems = topics.flatMap(({ id, access, title }) => {
     const html = builtFile(`topics/${id}`).toString("utf8");
     const size = Buffer.byteLength(html);
-    const tells = access === "pass" && /soundSpelling|data-slot="tone-syllable/.test(html);
+    const tells = access === "pass" && /soundSpelling|data-slot="tone-syllable|\.mp3/.test(html);
     return html.includes(title) && !tells && size <= ceiling.raw.topic[access]
       ? []
       : [`${id}: ${size} bytes`];

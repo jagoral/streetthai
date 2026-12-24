@@ -97,6 +97,18 @@ export function useListAccess(
   return access ?? (hydrated ? last.read() : undefined);
 }
 
+/**
+ * The access that the page of a Topic draws. While the current one is not known, a Learner who had none
+ * the last time sees the locked Topic at once. Paid access always waits, because it opens and plays.
+ */
+export function useTopicAccess(
+  access: EntitlementView | undefined,
+  last: LastAccess,
+): ListAccess | undefined {
+  const known = useListAccess(access, last);
+  return access ?? (known?.hasPaidAccess === false ? known : undefined);
+}
+
 /** How long a screen waits for the access of a Learner who had paid access here before. */
 export const PAID_ACCESS_WAIT_MS = 2_000;
 

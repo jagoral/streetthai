@@ -2,7 +2,7 @@ import { phraseGate } from "@streetthai/content";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { useLayoutEffect } from "react";
 import { useAccess } from "../billing/access-store.ts";
-import { useListAccess } from "../billing/last-access.ts";
+import { useListAccess, useTopicAccess } from "../billing/last-access.ts";
 import { useLearnerVoice, useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
 import { usePhraseCards } from "../features/phrases/use-phrase-cards.ts";
 import { useSavedRows } from "../features/saved/use-saved.tsx";
@@ -44,6 +44,7 @@ function TopicOnPhone() {
     content,
     db,
     focusReturn,
+    lastAccess,
     listScroll,
     places,
     stage,
@@ -58,7 +59,7 @@ function TopicOnPhone() {
       topic={topic}
       cardOf={(id) => cards.find((card) => card.id === id) ?? loaded.cardOf(id)}
       cards={loaded}
-      access={access}
+      access={useTopicAccess(access, lastAccess)}
       places={usePlaces(places)}
       audio={audio}
       voice={useLearnerVoice(db)}
@@ -94,7 +95,7 @@ function TopicOnDesktop() {
       topic={topic}
       savedCount={useSavedRows(saved, content.phrases)?.length}
       listAccess={useListAccess(access, lastAccess)}
-      access={access}
+      access={useTopicAccess(access, lastAccess)}
       best={cards.find(({ id }) => id === best) ?? loaded.cardOf(best)}
       cards={loaded}
       places={usePlaces(places)}

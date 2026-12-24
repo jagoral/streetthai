@@ -146,6 +146,21 @@ describe("a Topic on a phone", () => {
     expect(app.audio.started).toEqual([]);
   });
 
+  test("a device that knew no Pass shows the locked Topic at once", async () => {
+    const note = JSON.stringify({ learnerId: learner.learnerId, paidUntil: null, endedAt: null });
+    await open("/topics/shopping", { ...unknown, local: new Map([[lastAccessKey, note]]) });
+    await expect.element(link("See the Thailand Pass")).toBeVisible();
+  });
+
+  test("a device that knew a Pass shows a paid Topic as text until the access is known", async () => {
+    const paidUntil = daysAfter(20).toISOString();
+    const note = JSON.stringify({ learnerId: learner.learnerId, paidUntil, endedAt: null });
+    await open("/topics/shopping", { ...unknown, local: new Map([[lastAccessKey, note]]) });
+    await expect.element(page.getByText("Do you take cards?").first()).toBeVisible();
+    expect(link("See the Thailand Pass").query()).toBeNull();
+    expect(button("Play: Do you take cards?").query()).toBeNull();
+  });
+
   test("while the access is unknown a paid one is text alone", async () => {
     await open("/topics/shopping", unknown);
     await expect.element(page.getByText("Do you take cards?").first()).toBeVisible();
@@ -298,6 +313,40 @@ describe("on a desktop", () => {
     expect([app.router.history.length, app.audio.started]).toEqual([before, []]);
   });
 
+  test("at the end of the scroll the last phrases stand clear of the fade above Start", async () => {
+    await page.viewport(1024, 500);
+    await open("/topics/greetings");
+    await expect.element(link("Start: How much is this?")).toBeVisible();
+    const foot = document.querySelector('[data-slot="screen-footer"]') ?? document.body;
+    const stage = foot.closest("[data-ride-scroller]");
+    stage?.scrollTo({ top: stage.scrollHeight, behavior: "instant" });
+    const fade = Number.parseFloat(getComputedStyle(foot, "::before").height);
+    expect(fade).toBeGreaterThan(0);
+    for (const row of stage?.querySelectorAll("section li") ?? []) {
+      expect(boxOf(row).bottom).toBeLessThanOrEqual(boxOf(foot).top - fade);
+    }
+  });
+
+  test("Back from a phrase far down its list shows the open Topic in the list of Topics", async () => {
+    await page.viewport(1280, 380);
+    const app = await mountApp("/topics/first-days");
+    await expect.element(link("First days, 15 phrases, open")).toBeVisible();
+    await app.router.navigate({ to: "/phrases/$id", params: { id: "stop-here" } });
+    await expect.poll(app.address).toBe("/phrases/stop-here");
+    await expect.poll(() => openList().scrollTop).toBeGreaterThan(100);
+    await framesPassed();
+    const before = openList().scrollTop;
+    openList().scrollBy({ top: -8, behavior: "instant" });
+    await framesPassed();
+    expect(openList().scrollTop).toBeLessThan(before);
+    app.router.history.back();
+    await expect.element(link("First days, 15 phrases, open")).toBeInTheDocument();
+    await framesPassed();
+    const row = boxOf(link("First days, 15 phrases, open").element());
+    const box = boxOf(openList());
+    expect([row.top >= box.top, row.bottom <= box.bottom]).toEqual([true, true]);
+  });
+
   test("Back to Phrases shows the Topic that stood there before the click", async () => {
     const app = await open("/phrases");
     await expect.element(link("The Topic greetings, 3 phrases, open")).toBeVisible();
@@ -446,6 +495,11 @@ function rowNames(): readonly (string | null)[] {
 
 function headings(level: number): readonly (string | null)[] {
   return [...document.querySelectorAll(`main h${level}`)].map(({ textContent }) => textContent);
+}
+
+/** The list that holds the open row. */
+function openList(): Element {
+  return document.querySelector("[data-open]")?.closest(".overflow-y-auto") ?? document.body;
 }
 
 function heading(name: string) {
