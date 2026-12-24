@@ -24,6 +24,8 @@ export interface PhraseSummary {
   readonly meaning: string;
   readonly topicId: string;
   readonly access: PhraseAccess;
+  /** The tone of its first syllable, which draws the phrase as one stroke. */
+  readonly tones: Readonly<Record<Voice, Stroke["tone"]>>;
   /** How many Reply Variants the card has. */
   readonly replies: number;
   /** When to say a reaction. */

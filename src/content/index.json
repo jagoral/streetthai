@@ -13,22 +13,41 @@
         {
           "id": "first-breakfast",
           "title": "Breakfast at Lek's",
-          "phrases": ["not-spicy", "no-chili", "bottle-of-water", "delicious", "check-bill"]
+          "phrases": [
+            "not-spicy",
+            "no-chili",
+            "bottle-of-water",
+            "delicious",
+            "check-bill"
+          ]
         },
         {
           "id": "tea-and-a-snack",
           "title": "Iced tea and a snack",
-          "phrases": ["how-much", "takeaway", "less-sweet", "pay-by-scan", "pay-cash"]
+          "phrases": [
+            "how-much",
+            "takeaway",
+            "less-sweet",
+            "pay-by-scan",
+            "pay-cash"
+          ]
         },
         {
           "id": "finding-your-way",
           "title": "Finding your way",
-          "phrases": ["learning-thai", "dont-understand", "speak-slowly", "where-toilet"]
+          "phrases": [
+            "learning-thai",
+            "dont-understand",
+            "speak-slowly",
+            "where-toilet"
+          ]
         },
         {
           "id": "finding-help",
           "title": "Finding help",
-          "phrases": ["stop-here"]
+          "phrases": [
+            "stop-here"
+          ]
         }
       ],
       "bestKnown": "how-much",
@@ -84,90 +103,150 @@
         "id": "not-spicy",
         "status": "generated",
         "meaning": "Not spicy, please.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
         "replies": 2
       },
       {
         "id": "no-chili",
         "status": "generated",
         "meaning": "No chili, please.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
         "replies": 2
       },
       {
         "id": "bottle-of-water",
         "status": "generated",
         "meaning": "One bottle of plain water, please.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
         "replies": 2
       },
       {
         "id": "delicious",
         "status": "generated",
         "meaning": "It was really delicious.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
         "replies": 2
       },
       {
         "id": "check-bill",
         "status": "generated",
         "meaning": "Could I get the bill, please?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
         "replies": 2
       },
       {
         "id": "how-much",
         "status": "generated",
         "meaning": "How much is this?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
         "replies": 2
       },
       {
         "id": "takeaway",
         "status": "generated",
         "meaning": "I'll take it to go, please.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
         "replies": 2
       },
       {
         "id": "less-sweet",
         "status": "generated",
         "meaning": "Less sweet, please.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
         "replies": 2
       },
       {
         "id": "pay-by-scan",
         "status": "generated",
         "meaning": "Can I pay by scanning a QR code?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
         "replies": 2
       },
       {
         "id": "pay-cash",
         "status": "generated",
         "meaning": "I'll pay in cash.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
         "replies": 2
       },
       {
         "id": "learning-thai",
         "status": "generated",
         "meaning": "I'm learning Thai.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
         "replies": 2
       },
       {
         "id": "dont-understand",
         "status": "generated",
         "meaning": "I don't understand.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
         "replies": 2
       },
       {
         "id": "speak-slowly",
         "status": "generated",
         "meaning": "Please speak a bit slower.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
         "replies": 2
       },
       {
         "id": "where-toilet",
         "status": "generated",
         "meaning": "Where is the restroom?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
         "replies": 2
       },
       {
         "id": "stop-here",
         "status": "generated",
         "meaning": "Please pull over right here.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
         "replies": 2
       }
     ],
@@ -189,17 +268,28 @@
         {
           "id": "order-it-your-way",
           "title": "Order it your way",
-          "phrases": ["less-spicy", "fried-egg", "no-coriander", "order-holy-basil", "medium-spicy"]
+          "phrases": [
+            "less-spicy",
+            "fried-egg",
+            "no-coriander",
+            "order-holy-basil",
+            "medium-spicy"
+          ]
         },
         {
           "id": "coffee-and-cold-drinks",
           "title": "Coffee and cold drinks",
-          "phrases": ["no-sugar", "less-ice"]
+          "phrases": [
+            "no-sugar",
+            "less-ice"
+          ]
         },
         {
           "id": "at-the-table",
           "title": "At the table",
-          "phrases": ["no-ice"]
+          "phrases": [
+            "no-ice"
+          ]
         }
       ],
       "bestKnown": "less-spicy",
@@ -247,48 +337,80 @@
         "id": "less-spicy",
         "status": "generated",
         "meaning": "A bit less spicy, please.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
         "replies": 2
       },
       {
         "id": "fried-egg",
         "status": "generated",
         "meaning": "Add a fried egg, please.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
         "replies": 2
       },
       {
         "id": "no-coriander",
         "status": "generated",
         "meaning": "No coriander, please.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
         "replies": 2
       },
       {
         "id": "order-holy-basil",
         "status": "generated",
         "meaning": "Holy basil stir-fry with minced pork, no chili, and a fried egg, please.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
         "replies": 2
       },
       {
         "id": "medium-spicy",
         "status": "generated",
         "meaning": "Medium spicy, please.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
         "replies": 2
       },
       {
         "id": "no-sugar",
         "status": "generated",
         "meaning": "No sugar, please.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
         "replies": 2
       },
       {
         "id": "less-ice",
         "status": "generated",
         "meaning": "Less ice, please.",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
         "replies": 2
       },
       {
         "id": "no-ice",
         "status": "generated",
         "meaning": "No ice, please.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
         "replies": 2
       }
     ],
@@ -310,17 +432,28 @@
         {
           "id": "at-the-market",
           "title": "At the market",
-          "phrases": ["change-for-thousand"]
+          "phrases": [
+            "change-for-thousand"
+          ]
         },
         {
           "id": "at-the-7-eleven",
           "title": "At the 7-Eleven",
-          "phrases": ["card-minimum", "no-bag", "pay-with-qr"]
+          "phrases": [
+            "card-minimum",
+            "no-bag",
+            "pay-with-qr"
+          ]
         },
         {
           "id": "who-is-paying",
           "title": "Who is paying?",
-          "phrases": ["where-atm", "pay-by-card", "split-bill", "pay-together"]
+          "phrases": [
+            "where-atm",
+            "pay-by-card",
+            "split-bill",
+            "pay-together"
+          ]
         }
       ],
       "bestKnown": "change-for-thousand",
@@ -384,48 +517,80 @@
         "id": "change-for-thousand",
         "status": "generated",
         "meaning": "Do you have change for a thousand baht?",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
         "replies": 2
       },
       {
         "id": "card-minimum",
         "status": "generated",
         "meaning": "What's the minimum amount to pay by card?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
         "replies": 2
       },
       {
         "id": "no-bag",
         "status": "generated",
         "meaning": "I don't need a bag.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
         "replies": 2
       },
       {
         "id": "pay-with-qr",
         "status": "generated",
         "meaning": "QR scan.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
         "replies": 2
       },
       {
         "id": "where-atm",
         "status": "generated",
         "meaning": "Where is the ATM?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
         "replies": 2
       },
       {
         "id": "pay-by-card",
         "status": "generated",
         "meaning": "Do you take cards?",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
         "replies": 2
       },
       {
         "id": "split-bill",
         "status": "generated",
         "meaning": "Can we pay separately?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
         "replies": 2
       },
       {
         "id": "pay-together",
         "status": "generated",
         "meaning": "Let's just pay it all together.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
         "replies": 2
       }
     ],
@@ -447,7 +612,10 @@
         {
           "id": "in-the-taxi",
           "title": "In the taxi",
-          "phrases": ["use-meter", "turn-left-here"]
+          "phrases": [
+            "use-meter",
+            "turn-left-here"
+          ]
         }
       ],
       "bestKnown": "use-meter",
@@ -503,12 +671,20 @@
         "id": "use-meter",
         "status": "generated",
         "meaning": "Will you use the meter?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
         "replies": 2
       },
       {
         "id": "turn-left-here",
         "status": "generated",
         "meaning": "Turn left up ahead, please.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
         "replies": 2
       }
     ],
@@ -530,12 +706,17 @@
         {
           "id": "temple-and-museum",
           "title": "Temple and museum",
-          "phrases": ["admission-fee", "take-photo"]
+          "phrases": [
+            "admission-fee",
+            "take-photo"
+          ]
         },
         {
           "id": "cafe-and-massage",
           "title": "Cafe and massage",
-          "phrases": ["wifi-password"]
+          "phrases": [
+            "wifi-password"
+          ]
         }
       ],
       "bestKnown": "take-photo",
@@ -607,18 +788,30 @@
         "id": "admission-fee",
         "status": "generated",
         "meaning": "How much is the admission fee?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
         "replies": 2
       },
       {
         "id": "take-photo",
         "status": "generated",
         "meaning": "Can I take a photo here?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
         "replies": 2
       },
       {
         "id": "wifi-password",
         "status": "generated",
         "meaning": "What is the Wi-Fi password?",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
         "replies": 2
       }
     ],
@@ -640,17 +833,28 @@
         {
           "id": "the-rider-is-here",
           "title": "The rider is here",
-          "phrases": ["leave-at-lobby", "wait-a-moment", "coming-down"]
+          "phrases": [
+            "leave-at-lobby",
+            "wait-a-moment",
+            "coming-down"
+          ]
         },
         {
           "id": "something-is-broken",
           "title": "Something is broken",
-          "phrases": ["aircon-not-cold", "aircon-technician", "time-tomorrow"]
+          "phrases": [
+            "aircon-not-cold",
+            "aircon-technician",
+            "time-tomorrow"
+          ]
         },
         {
           "id": "rent-keys-laundry",
           "title": "Rent, keys and laundry",
-          "phrases": ["rent-transferred", "laundry-ready"]
+          "phrases": [
+            "rent-transferred",
+            "laundry-ready"
+          ]
         }
       ],
       "bestKnown": "leave-at-lobby",
@@ -730,48 +934,80 @@
         "id": "leave-at-lobby",
         "status": "generated",
         "meaning": "You can leave it at the lobby.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
         "replies": 2
       },
       {
         "id": "wait-a-moment",
         "status": "generated",
         "meaning": "Please wait a moment.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
         "replies": 2
       },
       {
         "id": "coming-down",
         "status": "generated",
         "meaning": "Coming down now, 5 minutes.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
         "replies": 2
       },
       {
         "id": "aircon-not-cold",
         "status": "generated",
         "meaning": "The air conditioner isn't cold.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
         "replies": 2
       },
       {
         "id": "aircon-technician",
         "status": "generated",
         "meaning": "The AC isn't cold; could you send a technician?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
         "replies": 2
       },
       {
         "id": "time-tomorrow",
         "status": "generated",
         "meaning": "What time works tomorrow?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
         "replies": 2
       },
       {
         "id": "rent-transferred",
         "status": "generated",
         "meaning": "I've transferred the rent already.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
         "replies": 2
       },
       {
         "id": "laundry-ready",
         "status": "generated",
         "meaning": "Is my laundry ready yet?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
         "replies": 2
       }
     ],
@@ -793,12 +1029,19 @@
         {
           "id": "on-the-pads",
           "title": "On the pads",
-          "phrases": ["go-lighter", "one-more-round"]
+          "phrases": [
+            "go-lighter",
+            "one-more-round"
+          ]
         },
         {
           "id": "catch-your-breath",
           "title": "Catch your breath",
-          "phrases": ["go-harder", "short-rest", "see-you-tomorrow"]
+          "phrases": [
+            "go-harder",
+            "short-rest",
+            "see-you-tomorrow"
+          ]
         }
       ],
       "bestKnown": "one-more-round",
@@ -838,30 +1081,50 @@
         "id": "go-lighter",
         "status": "generated",
         "meaning": "Go a bit lighter, please.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
         "replies": 2
       },
       {
         "id": "one-more-round",
         "status": "generated",
         "meaning": "One more round!",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
         "replies": 2
       },
       {
         "id": "go-harder",
         "status": "generated",
         "meaning": "Harder, please.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
         "replies": 2
       },
       {
         "id": "short-rest",
         "status": "generated",
         "meaning": "Can I rest for a moment?",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
         "replies": 2
       },
       {
         "id": "see-you-tomorrow",
         "status": "generated",
         "meaning": "See you tomorrow.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
         "replies": 2
       }
     ],

@@ -111,6 +111,7 @@ test("the whole library is there at once, in the order of its Topics, before a p
     meaning: "Please pull over right in front of the market on the left.",
     topicId: "market",
     access: "pass",
+    tones: { male: "low", female: "falling" },
     replies: 0,
   });
 });

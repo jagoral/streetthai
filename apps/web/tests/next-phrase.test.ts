@@ -1,0 +1,190 @@
+import type { PhraseAccess, PhraseSummary, TopicSummary } from "@streetthai/content";
+import { expect, test } from "vitest";
+import { nextOnHome, startOfTopic, type NextPhrase } from "../src/features/topics/next-phrase.ts";
+import { parsePlaces } from "../src/features/topics/places.parse.ts";
+import {
+  createPlaceStore,
+  noPlaces,
+  placesKey,
+  type PlaceStore,
+} from "../src/features/topics/places.ts";
+
+const greetings = topicOf("greetings", "free", { hello: ["hi", "bye"], more: ["thanks"] });
+const firstDays = topicOf("first-days", "free", { food: ["water", "bill"] });
+const taxi = topicOf("taxi", "pass", { ride: ["stop", "meter"] });
+const market = topicOf("market", "pass", { stall: ["price"] });
+const topics = [greetings, firstDays, taxi, market];
+
+test("a first visit starts with the first Scene of the first free Topic, with nothing done", () => {
+  expect(shown(nextOnHome([taxi, ...topics], noPlaces, false))).toBe("greetings/hello/hi 0");
+});
+
+test("Home goes on after the last opened phrase, and into the next Scene and Topic", () => {
+  const store = placeStore();
+  expect(walk(store, false, 4)).toEqual([
+    "greetings/hello/hi 0",
+    "greetings/hello/bye 1",
+    "greetings/more/thanks 0",
+    "first-days/food/water 0",
+  ]);
+});
+
+test("going back to an earlier phrase moves the next one back too", () => {
+  const store = placeStore();
+  open(store, "thanks");
+  open(store, "hi");
+  expect(shown(nextOnHome(topics, store.read(), false))).toBe("greetings/hello/bye 1");
+});
+
+test("a Topic that has a place goes on there when its turn comes, or starts again when it is done", () => {
+  const store = placeStore();
+  open(store, "water");
+  open(store, "thanks");
+  expect(shown(nextOnHome(topics, store.read(), false))).toBe("first-days/food/bill 1");
+  open(store, "bill");
+  open(store, "thanks");
+  expect(shown(nextOnHome(topics, store.read(), false))).toBe("first-days/food/water 0");
+});
+
+test("after the last free phrase, Home takes up an unfinished free Topic, or starts again", () => {
+  const store = placeStore();
+  open(store, "hi");
+  open(store, "bill");
+  expect(shown(nextOnHome(topics, store.read(), false))).toBe("greetings/hello/bye 1");
+  open(store, "thanks");
+  open(store, "bill");
+  expect(shown(nextOnHome(topics, store.read(), false))).toBe("greetings/hello/hi 0");
+});
+
+test("paid Topics follow the free ones with paid access, and Home never opens one without it", () => {
+  const store = placeStore();
+  open(store, "bill");
+  expect(shown(nextOnHome(topics, store.read(), true))).toBe("taxi/ride/stop 0");
+  open(store, "stop");
+  expect(shown(nextOnHome(topics, store.read(), true))).toBe("taxi/ride/meter 1");
+  open(store, "water");
+  open(store, "stop");
+  expect(shown(nextOnHome(topics, store.read(), false))).toBe("first-days/food/bill 1");
+});
+
+test("whatever was opened, Home shows a phrase the Learner may open, in its own Scene", () => {
+  const ids = topics.flatMap((topic) => phrasesOf(topic).map(({ id }) => id));
+  const walks = ids.flatMap((one) => ids.flatMap((two) => ids.map((three) => [one, two, three])));
+  for (const opened of walks) {
+    const store = placeStore();
+    for (const id of opened) open(store, id);
+    for (const hasPaidAccess of [true, false]) {
+      const next = nextOnHome(topics, store.read(), hasPaidAccess);
+      expect(next?.scene.phrases[next.index]).toBe(next?.phrase);
+      expect(hasPaidAccess || next?.topic.access === "free", `${opened}`).toBe(true);
+    }
+  }
+});
+
+test("Start of a Topic opens the phrase after its place, and the first one after the last", () => {
+  const store = placeStore();
+  expect(shown(startOfTopic(taxi, store.read()))).toBe("taxi/ride/stop 0");
+  open(store, "stop");
+  open(store, "hi");
+  expect(shown(startOfTopic(taxi, store.read()))).toBe("taxi/ride/meter 1");
+  open(store, "meter");
+  expect(shown(startOfTopic(taxi, store.read()))).toBe("taxi/ride/stop 0");
+});
+
+test("a place at a phrase that this build does not have starts its Topic again", () => {
+  const places = { opened: { greetings: "gone" }, freeTopicId: "greetings" };
+  expect(shown(nextOnHome(topics, places, false))).toBe("greetings/hello/hi 0");
+  expect(nextOnHome([], places, false)).toBeUndefined();
+});
+
+test("the device keeps the places, tells who listens, and says nothing when nothing changes", () => {
+  const device = new Map<string, string>();
+  const store = placeStore(device);
+  let changes = 0;
+  const stop = store.subscribe(() => (changes += 1));
+  open(store, "hi");
+  const places = store.read();
+  open(store, "hi");
+  expect(store.read()).toBe(places);
+  expect(changes).toBe(1);
+  open(store, "stop");
+  stop();
+  open(store, "price");
+  expect(changes).toBe(2);
+  expect(placeStore(device).read()).toEqual({
+    opened: { greetings: "hi", taxi: "stop", market: "price" },
+    topicId: "market",
+    freeTopicId: "greetings",
+  });
+});
+
+test("blocked storage keeps the places until a reload, and an unreadable value counts as none", () => {
+  const blocked = createPlaceStore(() => {
+    throw new DOMException("blocked", "SecurityError");
+  });
+  expect(blocked.read()).toEqual(noPlaces);
+  open(blocked, "hi");
+  expect(blocked.read().freeTopicId).toBe("greetings");
+  for (const kept of ["", "{", "[]", '{"opened":{"greetings":3}}', '"hi"']) {
+    expect(parsePlaces(kept)).toEqual(noPlaces);
+    expect(placeStore(new Map([[placesKey, kept]])).read()).toEqual(noPlaces);
+  }
+});
+
+function walk(store: PlaceStore, hasPaidAccess: boolean, steps: number): string[] {
+  return Array.from({ length: steps }, () => {
+    const next = nextOnHome(topics, store.read(), hasPaidAccess);
+    if (next !== undefined) store.open(next.phrase);
+    return shown(next);
+  });
+}
+
+function shown(next: NextPhrase | undefined): string {
+  return next === undefined
+    ? "nothing"
+    : `${next.topic.id}/${next.scene.id}/${next.phrase.id} ${next.index}`;
+}
+
+function open(store: PlaceStore, id: string): void {
+  const phrase = topics.flatMap(phrasesOf).find((candidate) => candidate.id === id);
+  if (phrase === undefined) throw new Error(`no Topic has ${id}`);
+  store.open(phrase);
+}
+
+function placeStore(device = new Map<string, string>()): PlaceStore {
+  return createPlaceStore(() => ({
+    getItem: (key) => device.get(key) ?? null,
+    setItem: (key, value) => void device.set(key, value),
+  }));
+}
+
+function phrasesOf({ scenes }: TopicSummary): readonly PhraseSummary[] {
+  return scenes.flatMap(({ phrases }) => phrases);
+}
+
+function topicOf(
+  id: string,
+  access: PhraseAccess,
+  scenes: Readonly<Record<string, readonly string[]>>,
+): TopicSummary {
+  return {
+    id,
+    title: id,
+    access,
+    story: id,
+    cultureNotes: [],
+    scenes: Object.entries(scenes).map(([scene, phrases]) => ({
+      id: scene,
+      title: scene,
+      phrases: phrases.map((phrase) => ({
+        id: phrase,
+        meaning: phrase,
+        topicId: id,
+        access,
+        tones: { male: "mid", female: "mid" },
+        replies: 0,
+      })),
+    })),
+    bestKnown: { id, meaning: id, strokes: { male: [], female: [] } },
+  };
+}
