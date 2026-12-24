@@ -16,6 +16,8 @@ export interface PassDaysProps {
   note?: string;
   /** The Pass has just turned on: the ball runs along the days and fills them. */
   isNew?: boolean;
+  /** Fits a page with more under the days: the space before `children` follows the window, and a low window has less of all. */
+  isTight?: boolean;
   /** What stands under the days, such as a button. */
   children: ReactNode;
 }
@@ -28,16 +30,18 @@ export function PassDays({
   now,
   note = doesNotRenew,
   isNew = false,
+  isTight = false,
   children,
 }: PassDaysProps) {
   const window = useStageWindow();
   const daysLeft = remainingCalendarDays(activeUntil, now);
   const isLow = window.height < 700;
+  const share = isTight && isLow ? 0.7 : 1;
   return (
     <>
       <StageGap size={headingTop(window)} />
       <StageTitle {...(titleRef === undefined ? {} : { ref: titleRef })}>{title}</StageTitle>
-      <StageGap size={forWindow(window, isNew ? [14, 18, 24, 32] : [12, 10, 16, 20])} />
+      <StageGap size={forWindow(window, isNew ? [14, 18, 24, 32] : [12, 10, 16, 20]) * share} />
       <p
         className="flex shrink-0 items-baseline"
         style={numberStyle(isLow ? 136 : forWindow(window, [160, 176, 224, 280]))}
@@ -54,16 +58,17 @@ export function PassDays({
         mark={window.width >= 1800 ? 30 : 22}
         fills={isNew}
       />
-      <StageGap size={forWindow(window, isNew ? [20, 22, 28, 32] : [20, 20, 26, 32])} />
+      <StageGap size={forWindow(window, isNew ? [20, 22, 28, 32] : [20, 20, 26, 32]) * share} />
       <p className="shrink-0 text-ui-xl font-medium">Until {formatCalendarDate(activeUntil)}</p>
       <p
         className={cn(
-          "mt-0.5 mb-7 shrink-0 text-ui-lead text-muted-foreground",
+          "mt-0.5 shrink-0 text-ui-lead text-muted-foreground",
           !isNew && "grand:text-[1.25rem] grand:leading-7",
         )}
       >
         {note}
       </p>
+      <StageGap size={isTight ? forWindow(window, [22, 24, 28, 32]) * share : 28} />
       {children}
     </>
   );

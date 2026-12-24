@@ -1,12 +1,8 @@
 import type { StreetThaiDb } from "@streetthai/db";
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useId, type RefObject } from "react";
 import type { BillingApiClient } from "../../billing/api-client.ts";
 import type { Clock } from "../../billing/clock.ts";
-import {
-  refreshEntitlementFromServer,
-  type EntitlementRefreshResult,
-} from "../../billing/entitlement-sync.ts";
-import { toBillingErrorCopy } from "../../billing/error-copy.ts";
+import type { EntitlementRefreshResult } from "../../billing/entitlement-sync.ts";
 import type { LearnerSession } from "../../billing/session-store.ts";
 import { CloseIcon } from "../../components/close-icon.tsx";
 import {
@@ -16,8 +12,12 @@ import {
   SheetDescription,
   SheetTitle,
 } from "../../components/ui/sheet.tsx";
+import { useIsDesktop } from "../../stage/stage-window.ts";
+import { signInCopy, type SignInReason } from "./sign-in-copy.ts";
+import { SignInDialog } from "./sign-in-dialog.tsx";
+import { useSignIn, type SignIn } from "./use-sign-in.ts";
 
-export type SignInReason = "paywall" | "restore" | "settings";
+export type { SignInReason } from "./sign-in-copy.ts";
 
 export interface SignInSheetProps {
   readonly open: boolean;
@@ -27,111 +27,63 @@ export interface SignInSheetProps {
   readonly db: StreetThaiDb;
   readonly clock: Clock;
   readonly onSignedIn: (session: LearnerSession, access: EntitlementRefreshResult) => void;
+  /** Takes the focus when the dialog of a desktop closes, instead of what opened it. */
+  readonly finalFocus?: RefObject<HTMLElement | null> | undefined;
 }
 
 /**
- * Minimal email-code Sign-In bottom sheet wired to Better Auth `/api/v1/auth/*` routes.
- * Collects an email address, sends a 6-digit code, verifies the code, reconciles server
- * Entitlement into RxDB, and hands the verified `LearnerSession` and that answer to `onSignedIn`.
+ * Signs in with a 6-digit code by email (`useSignIn`), against the Better Auth `/api/v1/auth/*` routes:
+ * a sheet from the bottom on a phone, and a dialog in the middle from 64rem.
  */
 export function SignInSheet({
-  open,
   onOpenChange,
-  reason,
   billingApi,
   db,
   clock,
   onSignedIn,
+  ...view
 }: SignInSheetProps) {
-  const [step, setStep] = useState<SignInStep>("email");
-  const [email, setEmail] = useState("");
-  const [code, setCode] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const signIn = useSignIn({
+    billingApi,
+    openDb: async () => db,
+    clock,
+    onSignedIn,
+    onDone: () => onOpenChange(false),
+  });
+  return <SignInSteps signIn={signIn} onOpenChange={onOpenChange} {...view} />;
+}
 
+export interface SignInStepsProps extends Pick<
+  SignInSheetProps,
+  "open" | "onOpenChange" | "reason" | "finalFocus"
+> {
+  readonly signIn: SignIn;
+}
+
+/** The sheet or the dialog of `SignInSheet`, for a `useSignIn` that lives outside it. */
+export function SignInSteps({ open, onOpenChange, reason, signIn, finalFocus }: SignInStepsProps) {
+  const { step, email, code, busy, errorMessage, statusMessage } = signIn;
+  const isDesktop = useIsDesktop();
   const emailInputId = useId();
   const codeInputId = useId();
   const errorId = useId();
-
-  const hasLeft = useRef(false);
-  useEffect(() => {
-    hasLeft.current = false;
-    return () => {
-      hasLeft.current = true;
-    };
-  }, []);
-
   const copy = signInCopy[reason];
 
   function handleOpenChange(nextOpen: boolean) {
-    if (!nextOpen) {
-      setStep("email");
-      setCode("");
-      setErrorMessage(null);
-      setStatusMessage(null);
-      setBusy(false);
-    }
+    if (!nextOpen) signIn.reset();
     onOpenChange(nextOpen);
   }
 
-  async function handleSendCode(event: FormEvent) {
-    event.preventDefault();
-    const trimmed = email.trim();
-    if (trimmed === "" || !trimmed.includes("@")) {
-      setErrorMessage("Enter a valid email address.");
-      return;
-    }
-    setBusy(true);
-    setErrorMessage(null);
-    setStatusMessage(null);
-    try {
-      await billingApi.sendEmailOtp(trimmed);
-      setEmail(trimmed);
-      setCode("");
-      setStep("code");
-    } catch (caught) {
-      setErrorMessage(toBillingErrorCopy(caught, "send-code"));
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function handleResend() {
-    setBusy(true);
-    setErrorMessage(null);
-    setStatusMessage(null);
-    try {
-      await billingApi.sendEmailOtp(email);
-      setStatusMessage("Sent a new 6-digit code.");
-    } catch (caught) {
-      setErrorMessage(toBillingErrorCopy(caught, "resend-code"));
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function handleVerifyCode(event: FormEvent) {
-    event.preventDefault();
-    const normalized = code.replace(/\s+/g, "");
-    if (!/^\d{6}$/.test(normalized)) {
-      setErrorMessage("Enter the 6-digit code from your email.");
-      return;
-    }
-    setBusy(true);
-    setErrorMessage(null);
-    setStatusMessage(null);
-    try {
-      const verified = await billingApi.verifyEmailOtp(email, normalized);
-      const access = await refreshEntitlementFromServer(billingApi, db, clock);
-      if (hasLeft.current) return;
-      onSignedIn(verified, access);
-      handleOpenChange(false);
-    } catch (caught) {
-      setErrorMessage(toBillingErrorCopy(caught, "verify-code"));
-    } finally {
-      setBusy(false);
-    }
+  if (isDesktop) {
+    return (
+      <SignInDialog
+        open={open}
+        onOpenChange={handleOpenChange}
+        reason={reason}
+        signIn={signIn}
+        finalFocus={finalFocus}
+      />
+    );
   }
 
   return (
@@ -151,11 +103,7 @@ export function SignInSheet({
               type="button"
               aria-label="Back to email"
               disabled={busy}
-              onClick={() => {
-                setStep("email");
-                setErrorMessage(null);
-                setStatusMessage(null);
-              }}
+              onClick={signIn.backToEmail}
               className="flex size-11 shrink-0 items-center justify-center rounded-full text-foreground hover:bg-muted disabled:opacity-40"
             >
               <svg
@@ -188,7 +136,7 @@ export function SignInSheet({
         </div>
 
         {step === "email" ? (
-          <form onSubmit={handleSendCode} noValidate className="flex flex-col">
+          <form onSubmit={signIn.sendCode} noValidate className="flex flex-col">
             <SheetDescription className="px-6 text-ui-md text-muted-foreground">
               {copy.description}
             </SheetDescription>
@@ -211,10 +159,7 @@ export function SignInSheet({
                 required
                 disabled={busy}
                 value={email}
-                onChange={(event) => {
-                  setEmail(event.target.value);
-                  if (errorMessage !== null) setErrorMessage(null);
-                }}
+                onChange={(event) => signIn.changeEmail(event.target.value)}
                 aria-invalid={errorMessage !== null}
                 aria-describedby={errorMessage !== null ? errorId : undefined}
                 placeholder="you@example.com"
@@ -250,7 +195,7 @@ export function SignInSheet({
             </div>
           </form>
         ) : (
-          <form onSubmit={handleVerifyCode} noValidate className="flex flex-col">
+          <form onSubmit={signIn.verifyCode} noValidate className="flex flex-col">
             <SheetDescription className="flex flex-col gap-0.5 px-6 text-ui-md text-muted-foreground">
               <span>We sent a 6-digit code to</span>
               <span className="flex flex-wrap items-center gap-x-2">
@@ -258,11 +203,7 @@ export function SignInSheet({
                 <button
                   type="button"
                   disabled={busy}
-                  onClick={() => {
-                    setStep("email");
-                    setErrorMessage(null);
-                    setStatusMessage(null);
-                  }}
+                  onClick={signIn.backToEmail}
                   className="inline-flex min-h-11 items-center px-1 text-ui-md font-medium text-popover-foreground underline underline-offset-2"
                 >
                   Change
@@ -287,11 +228,7 @@ export function SignInSheet({
                 required
                 disabled={busy}
                 value={code}
-                onChange={(event) => {
-                  const digitsOnly = event.target.value.replace(/\D+/g, "").slice(0, 6);
-                  setCode(digitsOnly);
-                  if (errorMessage !== null) setErrorMessage(null);
-                }}
+                onChange={(event) => signIn.changeCode(event.target.value)}
                 aria-invalid={errorMessage !== null}
                 aria-describedby={errorMessage !== null ? errorId : undefined}
                 placeholder="123456"
@@ -321,7 +258,7 @@ export function SignInSheet({
               <button
                 type="button"
                 disabled={busy}
-                onClick={handleResend}
+                onClick={signIn.resendCode}
                 className="flex min-h-11 items-center justify-center text-ui-sm font-medium text-muted-foreground hover:text-foreground disabled:opacity-40"
               >
                 Resend code
@@ -333,25 +270,3 @@ export function SignInSheet({
     </Sheet>
   );
 }
-
-type SignInStep = "email" | "code";
-
-interface SignInCopy {
-  readonly title: string;
-  readonly description: string;
-}
-
-const signInCopy: Record<SignInReason, SignInCopy> = {
-  paywall: {
-    title: "Sign in to continue",
-    description: "Your pass is saved to your account, so it works on any phone.",
-  },
-  restore: {
-    title: "Sign in to your pass",
-    description: "Use the email you paid with.",
-  },
-  settings: {
-    title: "Sign in",
-    description: "Keep your progress and use it on another phone.",
-  },
-};

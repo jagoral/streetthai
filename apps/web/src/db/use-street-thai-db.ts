@@ -23,6 +23,8 @@ export interface OpenStreetThaiDb {
 export interface DbConnection {
   /** Opens the database on first call and returns the same promise afterwards. */
   open(): Promise<OpenStreetThaiDb>;
+  /** The database once it is open. */
+  current(): OpenStreetThaiDb | undefined;
 }
 
 /** Creates a connection whose database (and `@streetthai/db` code) loads only when first opened. */
@@ -30,20 +32,29 @@ export function createDbConnection<TInternals, TInstanceCreationOptions>(
   options: DbConnectionOptions<TInternals, TInstanceCreationOptions>,
 ): DbConnection {
   let opening: Promise<OpenStreetThaiDb> | undefined;
+  let opened: OpenStreetThaiDb | undefined;
+
+  async function openAndKeep(): Promise<OpenStreetThaiDb> {
+    opened = await openStreetThaiDb(options);
+    return opened;
+  }
+
   return {
     open() {
-      opening ??= openStreetThaiDb(options);
+      opening ??= openAndKeep();
       return opening;
     },
+    current: () => opened,
   };
 }
 
 /**
  * Client hook that suspends until the connection's database is open; a failure to open reaches
- * the nearest error boundary.
+ * the nearest error boundary. It does not suspend for a database that is already open, because React
+ * keeps a fallback on screen for 300 ms.
  */
 export function useStreetThaiDb(connection: DbConnection): OpenStreetThaiDb {
-  return use(connection.open());
+  return connection.current() ?? use(connection.open());
 }
 
 async function openStreetThaiDb<TInternals, TInstanceCreationOptions>(

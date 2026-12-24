@@ -45,7 +45,7 @@ export function SettingsPane({
   const rows: readonly SettingsRow[] = [
     {
       page: "account",
-      link: { to: "/settings/account" },
+      link: { to: session === null ? "/settings" : "/settings/account" },
       title: session?.email ?? "Sign in",
       detail: session === null ? "Your progress is only on this device" : "Signed in with email",
     },
@@ -75,6 +75,7 @@ export function SettingsPane({
             title={title}
             detail={detail}
             open={page === open}
+            oneLine
             onOpen={(event) => {
               if (waiting) event.preventDefault();
             }}

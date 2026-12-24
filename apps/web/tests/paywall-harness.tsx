@@ -19,6 +19,7 @@ import {
   FakeClock,
   FakePaddle,
   clearTestDatabases,
+  openFirst,
   openTestConnection,
 } from "./billing-harness.ts";
 import { contentShown } from "./content-shown.ts";
@@ -65,7 +66,7 @@ export interface PaywallSetup {
   signedInAs?: LearnerSession | null;
   connection?: DbConnection;
   serve?: (server: FakeBillingServer) => void;
-  /** The server answers about access only after this. */
+  /** The server answers about access only after this, and the clock stands still until then. */
   holdsAnswer?: Promise<void>;
   /** Steps the ball by hand, when the phrase wakes up on a desktop. */
   motion?: RideMotion | undefined;
@@ -82,7 +83,7 @@ export interface MountedPaywall {
 }
 
 export async function mountPaywall(setup: PaywallSetup = {}): Promise<MountedPaywall> {
-  const { screen, unmounted, ...mounted } = preparePaywall(setup);
+  const { screen, unmounted, ...mounted } = await preparePaywall(setup);
   const container = document.createElement("div");
   document.body.append(container);
   const root = createRoot(container);
@@ -106,7 +107,7 @@ export async function mountDesktopPaywall(
   setup: PaywallSetup = {},
 ): Promise<MountedDesktopPaywall> {
   await page.viewport(1280, 800);
-  const { screen, unmounted, ...mounted } = preparePaywall(setup);
+  const { screen, unmounted, ...mounted } = await preparePaywall(setup);
   const { router, unmount } = mountRoutes({
     initialPath: setup.phrase === undefined ? "/plans" : `/plans?phrase=${setup.phrase.id}`,
     routes: [
@@ -132,13 +133,14 @@ interface PreparedPaywall extends Omit<MountedPaywall, "leave"> {
   unmounted: (unmount: () => void) => void;
 }
 
-function preparePaywall({
+async function preparePaywall({
   signedInAs = null,
   connection = openTestConnection(dbName),
   serve,
   holdsAnswer,
   motion,
-}: PaywallSetup): PreparedPaywall {
+}: PaywallSetup): Promise<PreparedPaywall> {
+  await openFirst(connection);
   const server = new FakeBillingServer(signedInAs);
   serve?.(server);
   if (holdsAnswer !== undefined) {
@@ -147,6 +149,7 @@ function preparePaywall({
   }
   const paddle = new FakePaddle();
   const clock = new FakeClock();
+  if (holdsAnswer !== undefined) clock.hold();
   const calls: string[] = [];
   const accessStore = createAccessStore({ connection, billingApi: server.api, clock });
   const memory = createStageMemory();

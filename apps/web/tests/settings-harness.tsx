@@ -8,8 +8,9 @@ import type { DbConnection } from "../src/db/use-street-thai-db.ts";
 import { AccountScreen } from "../src/features/settings/account-screen.tsx";
 import { HelpScreen } from "../src/features/settings/help-screen.tsx";
 import { PassScreen } from "../src/features/settings/pass-screen.tsx";
-import { SettingsView } from "../src/features/settings/settings-view.tsx";
+import { SettingsHome } from "../src/features/settings/settings-home.tsx";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
+import { createStageMemory } from "../src/stage/stage-memory.ts";
 import { mountPaths, phraseCard, useRidePage } from "./ball-ride-harness.tsx";
 import {
   FakeBillingServer,
@@ -96,6 +97,7 @@ export function mountRoutesFor(
   const audio = new FakeAudioPlayer();
   const clock = new FakeClock();
   const focusReturn = createFocusReturn();
+  const memory = createStageMemory();
   mountPaths({
     initialPath: path,
     routes: [
@@ -103,7 +105,8 @@ export function mountRoutesFor(
         path: "/settings",
         component: () => (
           <TestErrorBoundary>
-            <SettingsView
+            <SettingsHome
+              memory={memory}
               connection={connection}
               billingApi={server.api}
               clock={clock}

@@ -9,6 +9,7 @@ import {
   type RouteComponent,
 } from "@tanstack/react-router";
 import { createRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 
 export interface HarnessRoute {
   path: string;
@@ -24,6 +25,19 @@ export interface MountRoutesOptions {
 export interface MountedRoutes {
   router: AnyRouter;
   unmount: () => void;
+}
+
+/** The HTML that the server sends for a screen, before any of the app runs in the browser. */
+export async function renderOnServer({ path, component }: HarnessRoute): Promise<string> {
+  const rootRoute = createRootRoute({ component: Outlet });
+  const router = createRouter({
+    routeTree: rootRoute.addChildren([
+      createRoute({ getParentRoute: () => rootRoute, path, component }),
+    ]),
+    history: createMemoryHistory({ initialEntries: [path] }),
+  });
+  await router.load();
+  return renderToString(<RouterProvider router={router} />);
 }
 
 /**

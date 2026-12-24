@@ -61,6 +61,14 @@ describe("the list", () => {
       .toHaveAttribute("href", paddleBuyerPortalUrl);
   });
 
+  test("with the database already open the rows are there at once, without an empty page first", async () => {
+    await mountSettings();
+    await expect
+      .poll(() => document.querySelector("h1")?.textContent, { interval: 1 })
+      .toBe("Settings");
+    expect(row("Help and legal").elements()).toHaveLength(1);
+  });
+
   test("a database that fails to open reaches the nearest error boundary", async () => {
     const connection = createDbConnection({
       loadStorage: () => Promise.reject(new Error("storage unavailable")),

@@ -40,7 +40,7 @@ export function StageTitle({ ref, children }: StageTitleProps) {
     <h2
       ref={ref}
       tabIndex={ref === undefined ? undefined : -1}
-      className="shrink-0 text-ui-title leading-11.5 font-medium outline-none"
+      className="shrink-0 text-ui-title leading-11.5 font-medium wrap-anywhere outline-none"
     >
       {children}
     </h2>
