@@ -215,6 +215,18 @@ test("a phrase that was removed and saved again later goes first", async () => {
   await expect.poll(app.stored).toEqual(["how-much", "pay-cash"]);
 });
 
+test("leaving a removed phrase ends the visit: opened again from Phrases, a new save goes first", async () => {
+  const app = await mountApp("/phrases/how-much", { saved: ["how-much", "pay-cash"] });
+  await expect.element(save).toHaveAttribute("aria-pressed", "true");
+  await save.click();
+  await expect.poll(app.stored).toEqual(["pay-cash"]);
+  await page.getByRole("link", { name: "Back to Phrases" }).click();
+  await page.getByRole("button", { name: "Play: How much is this?" }).click();
+  await page.getByRole("link", { name: "Open: How much is this?" }).click();
+  await save.click();
+  await expect.poll(app.stored).toEqual(["how-much", "pay-cash"]);
+});
+
 test("a locked row opens the Pass page with the bookmark, which removes and undoes, and Close goes back", async () => {
   const app = await mountApp("/saved", { saved: ["how-much", "less-spicy"] });
   const locked = page.getByRole("link", {
