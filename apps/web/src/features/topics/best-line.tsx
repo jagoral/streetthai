@@ -21,17 +21,22 @@ export interface BestLinePlayback {
   readonly ride: BallRide;
 }
 
-/** The sound and the ball of the best-known line. */
-export function useBestLine({ audio, line = noLine, motion }: BestLineSource): BestLinePlayback {
+/** The sound and the ball of the best-known line, or `undefined` for a line that has no clip. */
+export function useBestLine({
+  audio,
+  line = noLine,
+  motion,
+}: BestLineSource): BestLinePlayback | undefined {
   const playback = useClipPlayback({ audio, url: line.clip?.url });
-  return { playback, ride: useBallRide({ playback, line, motion }) };
+  const ride = useBallRide({ playback, line, motion });
+  return line !== noLine && line.clip === undefined ? undefined : { playback, ride };
 }
 
 export interface BestLineProps {
   topic: TopicSummary;
   voice: Voice;
   look: StrokeLook;
-  /** Leave it out for a line that does not play: a locked one, or one whose access is not known. */
+  /** Leave it out for a line that does not play: a locked one, one without a clip, or one whose access is not known. */
   best?: BestLinePlayback | undefined;
   locked?: boolean;
   className?: string;
@@ -69,13 +74,13 @@ export function BestLine({
   const { playback } = best;
   const isPlaying = playback.status === "playing";
   return (
-    <div data-slot="best-line" className={cn("relative flex flex-col", className)}>
+    <div data-slot="best-line" className={cn("relative -mx-3 flex flex-col px-3", className)}>
       <button
         type="button"
         data-practice=""
         aria-label={`${isPlaying ? "Stop" : "Play"}: ${meaning}`}
         onClick={playback.toggle}
-        className="absolute -inset-x-3 -inset-y-2 rounded-3xl transition-colors duration-120 ease-settle select-none active:bg-muted hover:bg-muted/60"
+        className="absolute inset-x-0 -inset-y-2 rounded-3xl transition-colors duration-120 ease-settle select-none active:bg-muted hover:bg-muted/60"
       />
       <span className="pointer-events-none relative block">{strokes}</span>
       <span

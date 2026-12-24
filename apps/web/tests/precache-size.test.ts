@@ -4,8 +4,6 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { expect, test } from "vitest";
-import { phraseListItems } from "../src/features/phrases/phrase-rows.ts";
-import { rowsInHtml } from "../src/features/phrases/phrases-pane.tsx";
 
 const publicDir = join(import.meta.dirname, "../.output/public");
 
@@ -24,11 +22,13 @@ const ceiling = {
 /** The largest page of a phrase, in bytes. The page of a free phrase also holds its phone layout. */
 const largestPage: Readonly<Record<PhraseAccess, number>> = { free: 103_000, pass: 60_500 };
 
+/** The largest page of a Topic, in bytes. That of a free Topic holds the strokes of all its phrases. */
+const largestTopicPage: Readonly<Record<PhraseAccess, number>> = { free: 1, pass: 1 };
+
 /** An id in an address, or in the data that the page hands to the app. */
 const idInPage = /(?:phrases\/|phrase=|\bid:")([a-z0-9-]+)/g;
 
-const { phrases } = createContentCatalog("internal", committedLibrary);
-const items = phraseListItems(phrases);
+const { phrases, topics } = createContentCatalog("internal", committedLibrary);
 const pages = phrases.flatMap(({ id, access, replies }) =>
   [`phrases/${id}`, ...(replies > 0 ? [`phrases/${id}/replies`] : [])].map((route) => ({
     id,
@@ -38,15 +38,26 @@ const pages = phrases.flatMap(({ id, access, replies }) =>
   })),
 );
 
-test("a phrase page draws the first rows of the list and names no phrase beyond them but its own", () => {
-  const beyond = items.slice(rowsInHtml).map(({ id }) => id);
+test("a phrase page names no phrase outside its own Topic", () => {
+  const topicOf = new Map(phrases.map(({ id, topicId }) => [id, topicId]));
   const problems = pages.flatMap(({ id, route, html }) => {
-    const rows = html.match(/data-stage-keys/g)?.length ?? 0;
     const named = new Set([...html.matchAll(idInPage)].map(([, name]) => name));
-    const extra = beyond.filter((other) => other !== id && named.has(other));
-    return rows === Math.min(rowsInHtml, items.length) && extra.length === 0
+    const extra = phrases.filter(
+      (other) => named.has(other.id) && other.topicId !== topicOf.get(id),
+    );
+    return extra.length === 0 ? [] : [`${route}: ${extra.map((other) => other.id)}`];
+  });
+  expect(problems).toEqual([]);
+});
+
+test("the page of a paid Topic has its text and no Sound Spelling, and no Topic page is too large", () => {
+  const problems = topics.flatMap(({ id, access, title }) => {
+    const html = builtFile(`topics/${id}`).toString("utf8");
+    const size = Buffer.byteLength(html);
+    const tells = access === "pass" && /soundSpelling|data-slot="tone-syllable/.test(html);
+    return html.includes(title) && !tells && size <= largestTopicPage[access]
       ? []
-      : [`${route}: ${rows} rows, ${extra}`];
+      : [`${id}: ${size} bytes`];
   });
   expect(problems).toEqual([]);
 });

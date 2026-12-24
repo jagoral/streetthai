@@ -3,27 +3,24 @@ import { useParams } from "@tanstack/react-router";
 import { useState, type PropsWithChildren } from "react";
 import { beforeEach, expect, onTestFinished, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import type { Voice } from "@streetthai/content";
+import type { PhraseCard, Voice } from "@streetthai/content";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
-import type { ListAccess } from "../src/features/phrases/phrase-list.tsx";
-import { phraseListItems } from "../src/features/phrases/phrase-rows.ts";
+import type { ListAccess } from "../src/billing/last-access.ts";
 import { PhraseVoicesProvider, usePhraseVoices } from "../src/features/phrases/phrase-voices.tsx";
-import { PhrasesPane } from "../src/features/phrases/phrases-pane.tsx";
 import { PhrasesDesktop } from "../src/features/phrases/phrases-desktop.tsx";
 import { asTitle } from "../src/lib/as-title.ts";
 import { watchPointerFocus } from "../src/lib/pointer-focus.ts";
 import { createStageMemory, type StageMemory } from "../src/stage/stage-memory.ts";
-import { mountPaths, phraseCard, phrases, useRidePage } from "./ball-ride-harness.tsx";
+import { mountPaths, phraseCard, useRidePage } from "./ball-ride-harness.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
-import { renderOnServer, type MountedRoutes } from "./router-harness.tsx";
+import { frozenCatalog } from "./frozen-pack.ts";
+import type { MountedRoutes } from "./router-harness.tsx";
+import { free, paid } from "./topic-page.tsx";
 import { expectReadable, rgb, settle } from "./screen-checks.ts";
 
-const free: ListAccess = { hasPaidAccess: false, passEndedAt: null };
-const paid: ListAccess = { hasPaidAccess: true, passEndedAt: null };
 const howMuch = phraseCard("how-much");
-const items = phraseListItems(phrases);
 
 useRidePage();
 
@@ -31,34 +28,31 @@ beforeEach(async () => {
   await page.viewport(1280, 800);
 });
 
-test("the list has the free phrases first, then the locked ones, as one stop for Tab", async () => {
+test("the phrases of the Topic stand beside the open one, under their Scenes, as one stop for Tab", async () => {
   mount("how-much");
   await expect.element(row("How much is this?, open")).toBeVisible();
-  const rows = document.querySelectorAll<HTMLElement>("main a[data-stage-keys]");
-  expect(rows).toHaveLength(49);
-  expect([...rows].filter((link) => link.tabIndex === 0)).toHaveLength(1);
-  const locked = [...rows].map((link) => link.ariaLabel?.endsWith(", locked"));
-  expect(locked.indexOf(true)).toBe(15);
-  expect(locked.lastIndexOf(false)).toBe(14);
+  const [topic] = frozenCatalog.topics;
+  const scenes = topic?.scenes ?? [];
   await expect
-    .element(row("Do you take cards?, locked"))
-    .toHaveAttribute("href", "/plans?phrase=pay-by-card");
+    .element(page.getByRole("heading", { level: 1, name: topic?.title ?? "" }))
+    .toBeVisible();
+  expect(rows().map(({ textContent }) => textContent)).toEqual(
+    scenes.flatMap(({ phrases: inScene }) => inScene.map(({ meaning }) => asTitle(meaning))),
+  );
+  const list = rows()[0]?.parentElement;
+  expect([...(list?.querySelectorAll("h2") ?? [])].map(({ textContent }) => textContent)).toEqual(
+    scenes.map(({ title }) => title),
+  );
+  expect(rows().filter(({ tabIndex }) => tabIndex === 0)).toHaveLength(1);
 });
 
-test("the HTML of a page draws the first 24 rows, and the app opens the last row in sight", async () => {
-  const last = items.at(-1);
-  if (last === undefined) throw new Error("the list is empty");
-  const html = await renderOnServer({
-    path: `/phrases/${last.id}`,
-    component: () => (
-      <PhrasesPane items={items} openId={last.id} access={undefined} memory={createStageMemory()} />
-    ),
-  });
-  expect(html.match(/data-stage-keys/g)).toHaveLength(24);
-
-  mount(last.id);
-  const open = row(`${asTitle(last.meaning)}, locked, open`);
-  await expect.element(open).toBeInViewport();
+test.each(["Escape", "a click"])("%s on the way back opens the Topic", async (way) => {
+  const { router } = mount("how-much");
+  await expect.element(heading(howMuch.meaning)).toBeVisible();
+  if (way === "Escape") await userEvent.keyboard("{Escape}");
+  else await page.getByRole("link", { name: "Back to First days" }).click();
+  await expect.element(page.getByText("the Topic")).toBeVisible();
+  expect(router.state.location.pathname).toBe("/topics/first-days");
 });
 
 test("a click opens a phrase, plays it, adds a step to Back and keeps the focus on the row", async () => {
@@ -80,7 +74,7 @@ test("Down and Up open the next row silently and replace the address", async () 
   await userEvent.keyboard("{ArrowDown}");
   await expect.element(heading("I'll take it to go, please.")).toBeVisible();
   await userEvent.keyboard("{ArrowUp}{ArrowUp}");
-  await expect.element(heading("Please pull over right here.")).toBeVisible();
+  await expect.element(heading("Could I get the bill, please?")).toBeVisible();
   expect(audio.started).toEqual([]);
   expect(router.history.length).toBe(1);
 
@@ -109,12 +103,12 @@ test("1 puts what they may say in the large place and plays it, and 1 again trad
   expect(audio.started.at(-1)).toBe(howMuch.lines.male.clip?.url);
 });
 
-test("the first click and Down from the bare address keep the focus on the open row", async () => {
-  mount(undefined);
+test("a click and Down keep the focus on the open row", async () => {
+  mount("not-spicy");
   await row("I'll pay in cash").click();
   await expect.element(row("I'll pay in cash, open")).toHaveFocus();
   await userEvent.keyboard("{ArrowDown}");
-  await expect.element(row("Please pull over right here, open")).toHaveFocus();
+  await expect.element(row("I'm learning Thai, open")).toHaveFocus();
 });
 
 test("a row shows its focus ring inside its own edge, and only when a key moved the focus there", async () => {
@@ -128,7 +122,7 @@ test("a row shows its focus ring inside its own edge, and only when a key moved 
   expect(getComputedStyle(clicked.element()).outlineColor).toBe("rgba(0, 0, 0, 0)");
 
   await userEvent.keyboard("{ArrowDown}");
-  const reached = row("Could I get the bill, please?, open");
+  const reached = row("Can I pay by scanning a QR code?, open");
   await expect.element(reached).toHaveFocus();
   const { outlineColor, outlineOffset, outlineStyle } = getComputedStyle(reached.element());
   expect(outlineColor).toBe(rgb(designTokens.light.color.foreground));
@@ -136,9 +130,8 @@ test("a row shows its focus ring inside its own edge, and only when a key moved 
 });
 
 test("the voice picked for a reply stays for the next phrase", async () => {
-  mount(undefined);
-  const [first] = items;
-  await expect.element(heading(first?.meaning ?? "")).toBeVisible();
+  mount("pay-cash");
+  await expect.element(heading("I'll pay in cash.")).toBeVisible();
   await userEvent.keyboard("1");
   await page.getByRole("button", { name: "Female" }).click();
   await row("How much is this?").click();
@@ -164,14 +157,26 @@ test("a click with Cmd is left to the browser and plays nothing here", async () 
   expect(audio.started).toEqual([]);
 });
 
-test("Down from the last free phrase shows the offer in the place of the phrase", async () => {
-  const last = items.findLast(({ access }) => access === "free");
-  if (last === undefined) throw new Error("no free phrase");
-  const { router } = mount(last.id);
-  await expect.element(heading(phraseCard(last.id).meaning)).toBeVisible();
-  await userEvent.keyboard("{ArrowDown}");
-  await expect.element(page.getByText("the offer")).toBeVisible();
-  expect(router.history.canGoBack()).toBe(false);
+test("Down stays in the Topic: after its last phrase nothing opens", async () => {
+  const { router } = mount("stop-here");
+  await expect.element(heading("Please pull over right here.")).toBeVisible();
+  await userEvent.keyboard("{ArrowDown}{ArrowUp}");
+  await expect.element(heading("Where is the restroom?")).toBeVisible();
+  expect(router.state.location.pathname).toBe("/phrases/where-toilet");
+});
+
+test("a reaction says when to say it where the replies stand, and 1 and 2 rest", async () => {
+  const { audio } = mount("how-much", free, {
+    replyVariants: [],
+    cue: "a friend shows you the price of a new shirt.",
+  });
+  await expect
+    .element(page.getByText("a friend shows you the price of a new shirt."))
+    .toBeVisible();
+  expect(page.getByRole("button", { name: /^They may say/ }).elements()).toHaveLength(0);
+  await userEvent.keyboard("12");
+  await expect.element(heading(howMuch.meaning)).toBeVisible();
+  expect(audio.started).toEqual([]);
 });
 
 test("keys do nothing with Cmd held or while Show to Local is open", async () => {
@@ -208,23 +213,6 @@ test("while access is unknown nothing is locked, and a Pass phrase opens its tit
   expect(document.querySelector('[data-slot="stage-words"]')).toBeNull();
   await expect.element(row("Do you take cards?, open")).toBeVisible();
   expect(document.querySelector('a[aria-label$=", locked"]')).toBeNull();
-});
-
-test("the heading of the locked phrases waits at the bottom edge, and a click jumps to them", async () => {
-  mount("how-much");
-  const jump = page.getByRole("button", { name: "With the Thailand Pass 34" });
-  await expect.element(jump).toBeVisible();
-  await jump.click();
-  await expect.element(jump).not.toBeInTheDocument();
-  await expect.element(row("A bit less spicy, please, locked")).toBeInViewport();
-});
-
-test("after a Pass ended the list says when and offers to extend", async () => {
-  mount("how-much", { hasPaidAccess: false, passEndedAt: new Date("2027-01-06T00:00:00Z") });
-  await expect.element(page.getByText("Your Thailand Pass ended on 6 Jan")).toBeVisible();
-  await expect
-    .element(page.getByRole("link", { name: "Extend" }))
-    .toHaveAttribute("href", "/plans");
 });
 
 test.each([
@@ -269,8 +257,9 @@ interface MountedPhrases extends MountedRoutes {
 }
 
 function mount(
-  id: string | undefined,
+  id: string,
   access: ListAccess | undefined = arguments.length > 1 ? undefined : free,
+  change: Partial<PhraseCard> = {},
 ): MountedPhrases {
   const audio = new FakeAudioPlayer();
   const motion = new FakeRideMotion();
@@ -278,11 +267,14 @@ function mount(
   const memory = createStageMemory();
 
   function Screen() {
-    const { id: open = items[0]?.id } = useParams({ strict: false });
+    const { id: open = id } = useParams({ strict: false });
+    const card = phraseCard(open);
+    const topic = frozenCatalog.topics.find((one) => one.id === card.topicId);
+    if (topic === undefined) throw new Error(`${open} has no Topic`);
     return (
       <PhrasesDesktop
-        items={items}
-        card={phrases.find((card) => card.id === open)}
+        topic={topic}
+        card={{ ...card, ...change }}
         access={access}
         audio={audio}
         slower={slower}
@@ -294,19 +286,11 @@ function mount(
   }
 
   const routes = mountPaths({
-    initialPath: id === undefined ? "/phrases" : `/phrases/${id}`,
+    initialPath: `/phrases/${id}`,
     routes: [
-      { path: "/plans", component: () => <p>the offer</p> },
+      { path: "/topics/$id", component: () => <p>the Topic</p> },
       {
         path: "/phrases/$id",
-        component: () => (
-          <WithVoices memory={memory}>
-            <Screen />
-          </WithVoices>
-        ),
-      },
-      {
-        path: "/phrases",
         component: () => (
           <WithVoices memory={memory}>
             <Screen />
@@ -329,6 +313,10 @@ function WithVoices({ memory, children }: WithVoicesProps) {
       {children}
     </PhraseVoicesProvider>
   );
+}
+
+function rows(): readonly HTMLElement[] {
+  return [...document.querySelectorAll<HTMLElement>("main a[data-stage-keys]")];
 }
 
 function row(name: string) {

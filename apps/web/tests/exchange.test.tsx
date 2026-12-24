@@ -29,6 +29,7 @@ import {
   widthOf,
 } from "./ball-ride-harness.tsx";
 import { asTitle } from "../src/lib/as-title.ts";
+import { firstDays } from "./phrase-card-page.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import {
@@ -347,7 +348,9 @@ async function mount(
     routes: [
       {
         path: "/phrases/$id",
-        component: () => <PhraseCardScreen {...shared} voices={usePhraseVoices()} />,
+        component: () => (
+          <PhraseCardScreen {...shared} topic={firstDays} voices={usePhraseVoices()} />
+        ),
       },
       {
         path: "/phrases/$id/replies",

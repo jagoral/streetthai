@@ -1,10 +1,8 @@
 import type { TopicPhrase } from "@streetthai/content";
-import { useParams, useRouter, useSearch } from "@tanstack/react-router";
+import { useParams } from "@tanstack/react-router";
 import { describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
-import { LearnerShell } from "../src/components/app-shell.tsx";
-import { PhraseList } from "../src/features/phrases/phrase-list.tsx";
 import {
   centreOf,
   expectAtRest,
@@ -28,7 +26,6 @@ import {
 import { asTitle } from "../src/lib/as-title.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
-import { freeList, passList } from "./list-access.ts";
 import { cardWithClip, seedPhrases } from "./phrase-content.ts";
 import {
   boxOf,
@@ -37,6 +34,7 @@ import {
   expectTargets,
   settle,
 } from "./screen-checks.ts";
+import { TopicPage } from "./topic-page.tsx";
 import { zoomText } from "./zoom-text.ts";
 
 const shortList = ["less-spicy", "pay-by-scan", "order-holy-basil", "turn-left-here"].map(
@@ -47,7 +45,7 @@ if (!first || !second || !longest || !last) throw new Error("the list is too sho
 
 useRidePage();
 
-test("each row shows its meaning and list-size strokes, with no Thai, search, picker or count", async () => {
+test("each row shows its meaning and list-size strokes, with no Thai, search or picker", async () => {
   await mountList();
 
   const rows = [...document.querySelectorAll('[data-slot="phrase-row"]')];
@@ -66,7 +64,11 @@ test("each row shows its meaning and list-size strokes, with no Thai, search, pi
   expect(main.querySelector("input, select, a a, a button, button a, button button")).toBeNull();
   expect(
     [...main.querySelectorAll("a, button")].map((control) => control.getAttribute("aria-label")),
-  ).toEqual(shortList.flatMap(({ meaning }) => [`Play: ${meaning}`, `Open: ${meaning}`]));
+  ).toEqual([
+    "Back to Phrases",
+    ...shortList.flatMap(({ meaning }) => [`Play: ${meaning}`, `Open: ${meaning}`]),
+    `Start: ${asTitle(first.meaning)}`,
+  ]);
   await expect.element(page.getByText("Preview Audio")).toBeVisible();
 });
 
@@ -182,10 +184,11 @@ test("opening the card mid-ride stops the clip and every frame", async () => {
 test("the keyboard reaches Play and the open link of every row, also where no arrow shows", async () => {
   const { audio } = await mountList();
   const link = open(second).element();
-  const reached: (string | null)[] = [];
-  for (let tab = 0; tab < 4; tab += 1) {
+  play(first).element().focus();
+  const reached = [play(first).element().ariaLabel];
+  for (let tab = 1; tab < 4; tab += 1) {
     await userEvent.keyboard("{Tab}");
-    reached.push(document.activeElement?.getAttribute("aria-label") ?? null);
+    reached.push(document.activeElement?.ariaLabel ?? null);
   }
   expect(reached).toEqual(
     [first, second].flatMap(({ meaning }) => [`Play: ${meaning}`, `Open: ${meaning}`]),
@@ -224,10 +227,10 @@ test("a row without a clip has no Play, and the whole row opens its card", async
   expect(document.elementFromPoint(left + 4, top + 4)).toBe(row?.querySelector("a"));
 });
 
-test("a second line that the tab bar covers scrolls into view when its row plays", async () => {
+test("a second line that Start covers scrolls into view when its row plays", async () => {
   const { audio, motion } = await mountList(shortList, new FakeRideMotion(true));
   const row = play(longest).element();
-  const bar = page.getByRole("navigation", { name: "Main" }).element();
+  const bar = page.getByRole("link", { name: /^Start/ }).element();
   window.scrollBy(0, boxOf(row).top - (boxOf(bar).top - 60));
   tapNow(longest);
   await expectPhase("waiting");
@@ -242,83 +245,6 @@ test("a second line that the tab bar covers scrolls into view when its row plays
     playTo({ ...playing, position });
     expect(centreOf(slot("ball")).y).toBeLessThan(boxOf(bar).top);
   }
-});
-
-describe("the free sample", () => {
-  const mixed = ["less-spicy", "pay-by-scan", "order-holy-basil"].map(phraseCard);
-  const free = mixed.filter(({ access }) => access === "free");
-  const locked = mixed.filter(({ access }) => access === "pass");
-
-  test("free phrases come first, then each locked one as a single control without strokes", async () => {
-    await mountList(mixed, new FakeRideMotion(), freeList());
-
-    expect([free.length, locked.length]).toEqual([1, 2]);
-    const heading = page.getByRole("heading", { level: 2, name: "With the Thailand Pass" });
-    await expect.element(heading).toBeVisible();
-    expect(document.querySelectorAll('[data-slot="phrase-row"]')).toHaveLength(free.length);
-    const rows = [...document.querySelectorAll('[data-slot="locked-row"]')];
-    expect(rows.map((row) => row.textContent)).toEqual(
-      locked.map(({ meaning }) => asTitle(meaning)),
-    );
-    for (const row of rows) {
-      expect(row.querySelectorAll("a, button")).toHaveLength(1);
-      expect(row.querySelector('[data-slot="tone-stroke"]')).toBeNull();
-      expect(boxOf(row).height).toBeGreaterThanOrEqual(48);
-      expect(boxOf(row).top).toBeGreaterThan(boxOf(heading.element()).bottom - 1);
-    }
-  });
-
-  test("a locked row opens the Paywall for its phrase, and closing it gives the focus back", async () => {
-    await mountList(mixed, new FakeRideMotion(), freeList());
-    const lastLocked = locked.at(-1);
-    if (lastLocked === undefined) throw new Error("the sample has no locked phrase");
-    const row = page.getByRole("link", {
-      name: `${lastLocked.meaning} Locked. Opens the Thailand Pass.`,
-    });
-    await row.click();
-    await page.getByRole("button", { name: `paywall for ${lastLocked.id}` }).click();
-    await expect.element(row).toHaveFocus();
-  });
-
-  test("while access is unknown only the free phrases show, without heading or locks", async () => {
-    await mountList(mixed, new FakeRideMotion(), { ...freeList(), access: undefined });
-    expect(document.querySelectorAll('[data-slot="phrase-row"]')).toHaveLength(free.length);
-    expect(page.getByRole("heading", { level: 2 }).elements()).toHaveLength(0);
-    expect(document.querySelectorAll('[data-slot="locked-row"]')).toHaveLength(0);
-  });
-
-  test("with a Pass every phrase is a normal row, in content order", async () => {
-    await mountList(mixed);
-    expect(
-      [...document.querySelectorAll('[data-slot="phrase-row"] p')].map((row) => row.textContent),
-    ).toEqual(mixed.map(({ meaning }) => asTitle(meaning)));
-    expect(document.querySelectorAll('[data-slot="locked-row"]')).toHaveLength(0);
-  });
-
-  test("after a Pass ended a line says when, and Extend opens the Paywall and gets the focus back", async () => {
-    const ended = freeList(new Date("2026-02-06T10:00:00.000Z"));
-    await mountList(mixed, new FakeRideMotion(), ended);
-    await expect.element(page.getByText("Your Thailand Pass ended on 6 Feb")).toBeVisible();
-    const extend = page.getByRole("link", { name: "Extend" });
-    await extend.click();
-    await page.getByRole("button", { name: "paywall for no phrase" }).click();
-    await expect.element(extend).toHaveFocus();
-  });
-
-  test.each(["light", "dark"] as const)(
-    "fits, reads and can be tapped in %s at double text size",
-    async (theme) => {
-      document.documentElement.classList.toggle("dark", theme === "dark");
-      await zoomText(2);
-      await mountList(mixed, new FakeRideMotion(), freeList(new Date("2026-02-06T10:00:00.000Z")));
-      expect(document.querySelectorAll('[data-slot="locked-row"]')).toHaveLength(locked.length);
-      const main = page.getByRole("main").element();
-      await settle(main);
-      expectNoHorizontalOverflow(main);
-      expectTargets(main);
-      expectReadable(main);
-    },
-  );
 });
 
 describe.each(["light", "dark"] as const)("in %s at 360px", (theme) => {
@@ -348,12 +274,6 @@ function OpenedCard() {
   return <p>card {id}</p>;
 }
 
-function PaywallStub() {
-  const { history } = useRouter();
-  const { phrase } = useSearch({ strict: false });
-  return <button onClick={() => history.back()}>paywall for {phrase ?? "no phrase"}</button>;
-}
-
 interface MountedList {
   audio: FakeAudioPlayer;
   motion: FakeRideMotion;
@@ -362,28 +282,22 @@ interface MountedList {
 async function mountList(
   phrases: readonly TopicPhrase[] = shortList,
   motion = new FakeRideMotion(),
-  access = passList(),
 ): Promise<MountedList> {
   const audio = new FakeAudioPlayer();
   mountPaths({
-    initialPath: "/phrases",
-    layout: LearnerShell,
+    initialPath: "/topics/first-days",
     routes: [
       {
-        path: "/phrases",
-        component: () => <PhraseList phrases={phrases} audio={audio} motion={motion} {...access} />,
+        path: "/topics/$id",
+        component: () => <TopicPage phrases={phrases} audio={audio} motion={motion} />,
       },
       {
         path: "/phrases/$id",
         component: OpenedCard,
       },
-      {
-        path: "/plans",
-        component: PaywallStub,
-      },
     ],
   });
-  await expect.element(page.getByRole("heading", { level: 1, name: "Phrases" })).toBeVisible();
+  await expect.element(page.getByRole("heading", { level: 1, name: "First days" })).toBeVisible();
   return { audio, motion };
 }
 
@@ -413,6 +327,6 @@ function arrows(): number[] {
 function rowBoxes(): number[][] {
   return [...document.querySelectorAll('[data-slot="phrase-row"], [data-tone]')].map((element) => {
     const { left, top, width, height } = boxOf(element);
-    return [left, top, width, height];
+    return [left, top + window.scrollY, width, height];
   });
 }

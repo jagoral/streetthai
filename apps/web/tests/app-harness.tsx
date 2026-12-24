@@ -12,6 +12,7 @@ import { afterEach, beforeAll, beforeEach, expect, onTestFinished } from "vitest
 import { page } from "vitest/browser";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { createAccessStore } from "../src/billing/access-store.ts";
+import { createLastAccess } from "../src/billing/last-access.ts";
 import type { LearnerSession } from "../src/billing/session-store.ts";
 import type { DbConnection } from "../src/db/use-street-thai-db.ts";
 import { createFirstSave } from "../src/features/saved/first-save.ts";
@@ -28,6 +29,7 @@ import { Route as repliesRoute } from "../src/routes/phrases.$id.replies.tsx";
 import { Route as phraseRoute } from "../src/routes/phrases.$id.tsx";
 import { Route as plansRoute } from "../src/routes/plans.tsx";
 import { Route as savedRoute } from "../src/routes/saved.tsx";
+import { Route as topicRoute } from "../src/routes/topics.$id.tsx";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import globalCss from "../src/styles.css?inline";
 import {
@@ -95,7 +97,7 @@ export interface MountedApp {
   address: () => string;
 }
 
-/** Home, the phrase pages, Saved and the Paywall with their real routes, on a device of their own. */
+/** Home, the Topics, the phrase pages, Saved and the Paywall with their real routes, on a device of their own. */
 export async function mountApp(path: string, setup: AppSetup = {}): Promise<MountedApp> {
   const {
     saved = [],
@@ -136,6 +138,11 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     billingApi: server.api,
     paddle,
     access: createAccessStore({ connection, billingApi: server.api, clock }),
+    lastAccess: createLastAccess({
+      openStorage: () => localStorage,
+      session: server.api.session,
+      clock,
+    }),
     saved: createSavedStore({ connection, clock }),
     firstSave: createFirstSave(() => localStorage),
     places: createPlaceStore(() => localStorage),
@@ -187,11 +194,13 @@ function joinRoutes() {
   place(repliesRoute, phraseRoute, { id: "/replies", path: "/replies" });
   place(plansRoute, rootRoute, { id: "/plans", path: "/plans" });
   place(savedRoute, rootRoute, { id: "/saved", path: "/saved" });
+  place(topicRoute, rootRoute, { id: "/topics/$id", path: "/topics/$id" });
   return rootRoute.addChildren([
     tabsRoute.addChildren([homeRoute, phrasesRoute]),
     phraseRoute.addChildren([cardRoute, repliesRoute]),
     plansRoute,
     savedRoute,
+    topicRoute,
   ]);
 }
 

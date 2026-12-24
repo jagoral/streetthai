@@ -220,7 +220,9 @@ export function ListRow({
         )}
       </span>
       {count !== undefined && <RowNumber>{count.number}</RowNumber>}
-      <span className="flex w-4 shrink-0 items-center justify-end">
+      <span
+        className={cn("flex w-4 shrink-0 items-center", isTopic ? "justify-center" : "justify-end")}
+      >
         {locked ? (
           <LockIcon className="size-4 text-muted-foreground" />
         ) : (

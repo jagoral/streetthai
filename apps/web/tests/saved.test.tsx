@@ -3,7 +3,7 @@ import { beforeEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import type { DbConnection } from "../src/db/use-street-thai-db.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
-import { day0, daysAfter, learner } from "./billing-harness.ts";
+import { day0, daysAfter, learner, type FakeBillingServer } from "./billing-harness.ts";
 import {
   boxOf,
   expectNoHorizontalOverflow,
@@ -88,7 +88,7 @@ test("a device that refuses empties the bookmark and says so, and the same tap w
   await expect.element(status).toHaveTextContent("Couldn't save. Try again.");
   await expect.element(save).toHaveAttribute("aria-pressed", "false");
   expect(boxOf(status.element()).left).toBeGreaterThanOrEqual(
-    boxOf(page.getByRole("link", { name: "Back to Phrases" }).element()).right,
+    boxOf(page.getByRole("link", { name: "Back to First days" }).element()).right,
   );
   release();
   await expect.element(status).toHaveTextContent("");
@@ -123,55 +123,50 @@ test("Phrases has a Saved row from the first save on, and it leads to the last s
 test("Phrases has no Saved row before the first save", async () => {
   await mountApp("/phrases");
   await expect.element(heading("Phrases")).toBeVisible();
-  await expect.element(page.getByRole("link", { name: "Open: How much is this?" })).toBeVisible();
+  await expect.element(page.getByRole("link", { name: "First days, 15 phrases" })).toBeVisible();
   expect(page.getByRole("link", { name: /^Saved/ }).query()).toBeNull();
 });
 
-test("the arrow after the first save shows Phrases from the top, and later at its old place", async () => {
-  const app = await mountApp("/phrases");
-  const openCard = async (name: string) => {
-    await page.getByRole("button", { name: `Play: ${name}` }).click();
-    await page.getByRole("link", { name: `Open: ${name}` }).click();
-    await expect.element(save).toBeVisible();
-  };
-  await expect.element(page.getByRole("link", { name: "Open: How much is this?" })).toBeVisible();
-  await openCard("I'm learning Thai.");
+test("Back from a phrase opens its Topic at the old place, and after the first save Phrases from the top", async () => {
+  await page.viewport(360, 420);
+  const app = await mountApp("/phrases", { signedInAs: learner, serve: withPass });
+  const topic = page.getByRole("link", { name: "Home and deliveries, 8 phrases" });
+  await expect.element(topic).toBeInTheDocument();
+  await scrollPage(200);
+  topic.element().dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+  const openRow = page.getByRole("link", { name: /^Open: / }).last();
+  await expect.element(page.getByRole("button", { name: /^Play: / }).last()).toBeInTheDocument();
+  await scrollPage(document.documentElement.scrollHeight);
+  const before = window.scrollY;
+  openRow.element().dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+  await expect.element(save).toBeVisible();
   await save.click();
   await expect.poll(app.stored).toHaveLength(1);
+
+  await page.getByRole("link", { name: "Back to Home and deliveries" }).click();
+  await expect.element(heading("Home and deliveries")).toBeInTheDocument();
+  expect([before > 300, window.scrollY]).toEqual([true, before]);
   await page.getByRole("link", { name: "Back to Phrases" }).click();
   await expect.element(savedRow("Saved, 1 phrase")).toBeVisible();
   expect(window.scrollY).toBe(0);
-
-  await openCard("No chili, please.");
-  await save.click();
-  await expect.poll(app.stored).toHaveLength(2);
-  await page.getByRole("link", { name: "Back to Phrases" }).click();
-  await expect.element(savedRow("Saved, 2 phrases")).toBeInTheDocument();
-  await expect
-    .element(page.getByRole("button", { name: "Play: No chili, please." }))
-    .toBeInViewport();
-  expect(window.scrollY).toBeGreaterThan(300);
 });
 
-test("a new visit to Phrases or Saved forgets how far an earlier one was scrolled", async () => {
+test("a new visit to a Topic or Saved forgets how far an earlier one was scrolled", async () => {
   const saved = ["less-sweet", "takeaway", "delicious", "pay-cash", "no-chili", "how-much"];
-  const app = await mountApp("/phrases", { saved });
-  const visit = async (list: "/phrases" | "/saved", first: string, back: string) => {
+  const app = await mountApp("/topics/first-days", { saved });
+  const visit = async (list: "/topics/first-days" | "/saved", first: string, back: string) => {
     await expect.element(page.getByRole("link", { name: `Open: ${first}` })).toBeVisible();
-    const { promise: scrolled, resolve } = Promise.withResolvers<Event>();
-    window.addEventListener("scroll", resolve, { once: true });
-    window.scrollTo(0, 150);
-    await scrolled;
+    await scrollPage(150);
     await app.router.navigate({ to: "/phrases/$id", params: { id: "check-bill" } });
     await expect.poll(() => window.scrollY).toBe(0);
     await framesPassed();
-    await app.router.navigate({ to: list });
+    await app.router.navigate({ href: list });
     await page.getByRole("link", { name: `Open: ${first}` }).click();
     await page.getByRole("link", { name: back }).click();
     await expect.element(page.getByRole("link", { name: `Open: ${first}` })).toBeVisible();
     expect(window.scrollY).toBe(0);
   };
-  await visit("/phrases", "Can I pay by scanning a QR code?", "Back to Phrases");
+  await visit("/topics/first-days", "Not spicy, please.", "Back to First days");
   await app.router.navigate({ to: "/saved" });
   await visit("/saved", "How much is this?", "Back to Saved");
 });
@@ -250,13 +245,13 @@ test("a phrase that was removed and saved again later goes first", async () => {
   await expect.poll(app.stored).toEqual(["how-much", "pay-cash"]);
 });
 
-test("leaving a removed phrase ends the visit: opened again from Phrases, a new save goes first", async () => {
+test("leaving a removed phrase ends the visit: opened again from its Topic, a new save goes first", async () => {
   const app = await mountApp("/phrases/how-much", { saved: ["how-much", "pay-cash"] });
   await expect.element(save).toHaveAttribute("aria-pressed", "true");
   await save.click();
   await expect.poll(app.stored).toEqual(["pay-cash"]);
-  await page.getByRole("link", { name: "Back to Phrases" }).click();
-  await page.getByRole("button", { name: "Play: How much is this?" }).click();
+  await page.getByRole("link", { name: "Back to First days" }).click();
+  await page.getByRole("button", { name: "Play: How much is this?" }).last().click();
   await page.getByRole("link", { name: "Open: How much is this?" }).click();
   await save.click();
   await expect.poll(app.stored).toEqual(["how-much", "pay-cash"]);
@@ -280,7 +275,7 @@ test("a locked row opens the Pass page with the bookmark, which removes and undo
   await expect.element(locked).toHaveFocus();
 });
 
-test("after a locked phrase was removed the focus goes to the arrow, and never to its row in Phrases", async () => {
+test("after a locked phrase was removed the focus goes to the arrow", async () => {
   const app = await mountApp("/saved", { saved: ["how-much", "less-spicy"] });
   await page.getByRole("link", { name: /^A bit less spicy, please/ }).click();
   await save.click();
@@ -289,7 +284,6 @@ test("after a locked phrase was removed the focus goes to the arrow, and never t
   await expect.element(page.getByRole("link", { name: "Back to Phrases" })).toHaveFocus();
   await page.getByRole("link", { name: "Back to Phrases" }).click();
   await expect.element(savedRow("Saved, 1 phrase")).toBeVisible();
-  await expect.element(page.getByRole("link", { name: /^A bit less spicy/ })).not.toHaveFocus();
 });
 
 test("a first save that is still being written when the Learner leaves tells where saves live next time", async () => {
@@ -521,6 +515,17 @@ async function openWithoutSaves(own: DbConnection) {
   const { db, politeParticles } = await own.open();
   const memoryBank = { ...db.memoryBank, preload: async () => {}, phrases: () => undefined };
   return { politeParticles, db: { ...db, memoryBank } };
+}
+
+async function scrollPage(to: number): Promise<void> {
+  const { promise: scrolled, resolve } = Promise.withResolvers<Event>();
+  window.addEventListener("scroll", resolve, { once: true });
+  window.scrollTo(0, to);
+  await scrolled;
+}
+
+function withPass(server: FakeBillingServer): void {
+  server.passUntil(daysAfter(30));
 }
 
 function swipeToNext(): void {

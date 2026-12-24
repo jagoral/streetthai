@@ -66,6 +66,7 @@ function contextWith(phrase: PhraseCard): RouterContext {
     billingApi,
     paddle: createBrowserPaddleAdapter(),
     access: createAccessStore({ connection: db, billingApi, clock }),
+    lastAccess: { read: () => undefined, remember: () => {} },
     saved: createSavedStore({ connection: db, clock }),
     places: placeStore(),
     firstSave: createFirstSave(() => window.localStorage),

@@ -1,0 +1,356 @@
+import { createContentCatalog, libraryFrom, type StudioPack } from "@streetthai/content";
+import { beforeEach, describe, expect, test } from "vitest";
+import { page, userEvent } from "vitest/browser";
+import { lastAccessKey } from "../src/billing/last-access.ts";
+import { mountApp, useAppPage, type AppSetup } from "./app-harness.tsx";
+import { daysAfter, learner } from "./billing-harness.ts";
+import {
+  boxOf,
+  expectNoHorizontalOverflow,
+  expectReadable,
+  expectTargets,
+  settle,
+} from "./screen-checks.ts";
+import { topicCatalog, topicLibrary, topicOf } from "./topic-library.ts";
+import { zoomText } from "./zoom-text.ts";
+
+const withPass: AppSetup = {
+  signedInAs: learner,
+  serve: (server) => server.passUntil(daysAfter(30)),
+};
+const afterPass: AppSetup = {
+  signedInAs: learner,
+  serve: (server) => server.free(daysAfter(-20)),
+};
+const unknown: AppSetup = { signedInAs: learner, neverAnswers: true };
+
+useAppPage("topics-test");
+
+beforeEach(async () => {
+  await page.viewport(390, 844);
+});
+
+describe("the list on a phone", () => {
+  test("without a Pass the free Topics stand first, and the others have a lock and open too", async () => {
+    const app = await open("/phrases");
+    await expect.element(link("The Topic shopping, 2 phrases, locked")).toBeVisible();
+    expect(headings(2)).toEqual(["Free", "With the Thailand Pass"]);
+    expect(rowNames()).toEqual([
+      "The Topic greetings, 3 phrases",
+      "The Topic first-days, 1 phrase",
+      "The Topic shopping, 2 phrases, locked",
+    ]);
+    await link("The Topic shopping, 2 phrases, locked").click();
+    await expect.element(heading("The Topic shopping")).toBeVisible();
+    expect(app.address()).toBe("/topics/shopping");
+  });
+
+  test("with a Pass all Topics are one list without headings and locks", async () => {
+    await open("/phrases", withPass);
+    await expect.element(link("The Topic shopping, 2 phrases")).toBeVisible();
+    expect(headings(2)).toEqual([]);
+    expect(document.querySelectorAll('[data-slot="topic-row"]')).toHaveLength(3);
+  });
+
+  test("after a Pass ended it says when, and the locks are back", async () => {
+    await open("/phrases", afterPass);
+    await expect.element(page.getByText("Your Thailand Pass ended on 6 Jan")).toBeVisible();
+    await expect.element(link("Extend")).toHaveAttribute("href", "/plans");
+    await expect.element(link("The Topic shopping, 2 phrases, locked")).toBeVisible();
+  });
+
+  test("while the access is unknown no Topic has a lock, and the rows keep their heights", async () => {
+    await open("/phrases", unknown);
+    await expect.element(link("The Topic shopping, 2 phrases")).toBeVisible();
+    expect(headings(2)).toEqual(["Free", "With the Thailand Pass"]);
+    expect(document.querySelector('main [data-slot="locked-topic-row"]')).toBeNull();
+    const row = document.querySelector('[data-slot="unknown-topic-row"]');
+    expect(boxOf(row ?? document.body).height).toBe(48);
+  });
+
+  test("a device that knew an ended Pass shows that until the server answers", async () => {
+    const kept = JSON.stringify({
+      learnerId: learner.learnerId,
+      paidUntil: null,
+      endedAt: daysAfter(-20).toISOString(),
+    });
+    await open("/phrases", { ...unknown, local: new Map([[lastAccessKey, kept]]) });
+    await expect.element(page.getByText("Your Thailand Pass ended on 6 Jan")).toBeVisible();
+    await expect.element(link("The Topic shopping, 2 phrases, locked")).toBeVisible();
+  });
+});
+
+describe("a Topic on a phone", () => {
+  test("has its line, story, note and Scenes, and Start opens the first phrase", async () => {
+    const app = await open("/topics/greetings");
+    await expect.element(heading("The Topic greetings")).toBeVisible();
+    await expect.element(page.getByText("A day with greetings.")).toBeVisible();
+    expect(headings(2)).toEqual(["Sounding polite", "The Scene meet", "The Scene react"]);
+    await link("Start: How much is this?").click();
+    await expect.element(page.getByRole("button", { name: "Play your line" })).toBeVisible();
+    expect(app.address()).toBe("/phrases/how-much");
+    expect(app.audio.started).toEqual([]);
+  });
+
+  test("Start goes on after the phrase that was opened last, and after the last one at the first", async () => {
+    const app = await open("/topics/greetings");
+    for (const [opened, next] of [
+      ["how-much", "Start: I'll take it to go, please"],
+      ["takeaway", "Start: It was really delicious"],
+      ["delicious", "Start: How much is this?"],
+    ] as const) {
+      await app.router.navigate({ to: "/phrases/$id", params: { id: opened } });
+      await link("Back to The Topic greetings").click();
+      await expect.element(link(next)).toBeVisible();
+    }
+  });
+
+  test("its best-known line plays and stops, and gives way to a row", async () => {
+    const { audio } = await open("/topics/greetings");
+    const name = "I'll take it to go, please";
+    await button(`Play: ${name}`).click();
+    await expect.element(button(`Stop: ${name}`)).toBeVisible();
+    await button("Play: How much is this?").click();
+    await expect.element(button(`Play: ${name}`)).toBeVisible();
+    expect(audio.started).toHaveLength(2);
+    await expect.element(button("Play: How much is this?")).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("a note opens in its place, and closes again", async () => {
+    await open("/topics/greetings");
+    const note = button("Sounding polite");
+    const text = page.getByText("Every line ends with a polite word.");
+    await expect.element(note).toHaveAttribute("aria-expanded", "false");
+    await note.click();
+    await expect.element(note).toHaveAttribute("aria-expanded", "true");
+    await expect.element(text).toBeVisible();
+    await note.click();
+    await expect.element(note).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("a locked one can be read, plays nothing, and leads to the Pass page and back", async () => {
+    const app = await open("/topics/shopping");
+    await expect.element(page.getByText("2 phrases with the Thailand Pass")).toBeVisible();
+    expect(document.querySelector('main [data-slot="tone-syllables"]')).toBeNull();
+    expect(page.getByRole("button", { name: /^Play/ }).elements()).toHaveLength(0);
+    const row = link("Do you take cards? Locked. Opens the Thailand Pass.");
+    await row.click();
+    await expect.poll(app.address).toBe("/plans?topic=shopping");
+    await page.getByRole("button", { name: "Close" }).click();
+    await expect.element(row).toHaveFocus();
+    await expect
+      .element(link("See the Thailand Pass"))
+      .toHaveAttribute("href", "/plans?topic=shopping");
+    expect(app.audio.started).toEqual([]);
+  });
+
+  test("while the access is unknown a paid one is text alone", async () => {
+    await open("/topics/shopping", unknown);
+    await expect.element(page.getByText("Do you take cards?").first()).toBeVisible();
+    const main = page.getByRole("main").element();
+    const controls = [...main.querySelectorAll("a, button")].map(
+      ({ ariaLabel, textContent }) => ariaLabel ?? textContent,
+    );
+    expect(controls).toEqual(["Back to Phrases", "At a stall"]);
+    expect(main.textContent).not.toContain("Thailand Pass");
+  });
+
+  test("with a Pass a paid one asks for its own pack alone, and its rows play once it is there", async () => {
+    const packs = slowPacks();
+    await open("/topics/shopping", { ...withPass, content: packs.content });
+    await expect.poll(countRows).toEqual([0, 2]);
+    const plain = rowHeights("plain-row");
+    packs.arrive();
+    await expect.poll(countRows).toEqual([2, 0]);
+    expect(Math.abs((plain[0] ?? 0) - (rowHeights("phrase-row")[0] ?? 0))).toBeLessThan(1);
+    expect(packs.asked).toEqual(["shopping"]);
+  });
+
+  test("a pack that does not load leaves rows that open the phrase", async () => {
+    const packs = slowPacks();
+    await open("/topics/shopping", { ...withPass, content: packs.content });
+    packs.fail();
+    await expect.poll(countRows).toEqual([0, 2]);
+    await expect
+      .element(link("Open: Do you take cards?"))
+      .toHaveAttribute("href", "/phrases/pay-by-card");
+  });
+
+  test("an address without a Topic says so", async () => {
+    await open("/topics/nowhere").catch(() => undefined);
+    await expect
+      .element(page.getByText(/not found|Not Found|doesn't exist/i).first())
+      .toBeVisible();
+  });
+});
+
+describe.each([
+  ["a free Topic", "/topics/long", {}],
+  ["a locked Topic", "/topics/shopping", {}],
+  ["the list", "/phrases", afterPass],
+] as const)("%s", (_, path, setup) => {
+  test.each([
+    [360, 1],
+    [360, 2],
+    [1024, 1],
+    [1280, 1],
+    [1920, 1],
+  ])("fits, reads and can be tapped at %i px and zoom %i", async (width, zoom) => {
+    await page.viewport(width, width < 1000 ? 640 : 800);
+    await zoomText(zoom);
+    await open(path, { ...setup, content: longCatalog });
+    const main = page.getByRole("main").element();
+    await expect.element(main).toBeVisible();
+    for (const theme of ["light", "dark"]) {
+      document.documentElement.classList.toggle("dark", theme === "dark");
+      await settle(main);
+      expectReadable(main);
+    }
+    if (width < 1000) {
+      expectNoHorizontalOverflow(main);
+      expectTargets(main);
+      return;
+    }
+    for (const scroller of main.querySelectorAll("[data-ride-scroller], .overflow-y-auto")) {
+      expect(scroller.scrollWidth).toBeLessThanOrEqual(scroller.clientWidth);
+    }
+  });
+});
+
+describe("on a desktop", () => {
+  beforeEach(async () => {
+    await page.viewport(1280, 800);
+  });
+
+  test("Phrases opens the Topic the Learner is in, and later the one that was open last", async () => {
+    const app = await open("/phrases/pay-cash");
+    await app.router.navigate({ to: "/phrases" });
+    await expect.element(link("The Topic first-days, 1 phrase, open")).toBeVisible();
+    await link("The Topic shopping, 2 phrases, locked").click();
+    await expect.element(heading("The Topic shopping")).toBeVisible();
+    await app.router.navigate({ to: "/phrases" });
+    await expect.element(link("The Topic shopping, 2 phrases, locked, open")).toBeVisible();
+    expect(app.address()).toBe("/phrases");
+  });
+
+  test("Up and Down walk through all Topics in silence and add no step to Back", async () => {
+    const app = await open("/topics/greetings");
+    await expect.element(heading("The Topic greetings")).toBeVisible();
+    const before = app.router.history.length;
+    await userEvent.keyboard("{ArrowDown}");
+    await expect.element(heading("The Topic first-days")).toBeVisible();
+    await userEvent.keyboard("{ArrowDown}");
+    await expect.element(heading("The Topic shopping")).toBeVisible();
+    await expect.element(link("The Topic shopping, 2 phrases, locked, open")).toHaveFocus();
+    expect([app.router.history.length, app.audio.started]).toEqual([before, []]);
+  });
+
+  test("Space plays the best-known line, and Enter opens the next phrase in silence", async () => {
+    const app = await open("/topics/greetings");
+    await expect.element(button("Play: I'll take it to go, please")).toBeVisible();
+    await userEvent.keyboard(" ");
+    await expect.element(button("Stop: I'll take it to go, please")).toBeVisible();
+    await userEvent.keyboard("{Enter}");
+    await expect.poll(app.address).toBe("/phrases/how-much");
+    expect(app.audio.started).toHaveLength(1);
+  });
+
+  test("a click on a phrase opens it and plays it", async () => {
+    const app = await open("/topics/greetings");
+    await link("It was really delicious").click();
+    await expect.poll(app.address).toBe("/phrases/delicious");
+    await expect.poll(() => app.audio.started).toHaveLength(1);
+  });
+
+  test("in a locked Topic Space rests and Enter opens the Pass page beside the Topics", async () => {
+    const app = await open("/topics/shopping");
+    await expect.element(link("See the Thailand Pass")).toBeVisible();
+    await userEvent.keyboard(" {Enter}");
+    await expect.poll(app.address).toBe("/plans?topic=shopping");
+    await expect.element(link("The Topic shopping, 2 phrases, locked, open")).toBeVisible();
+    expect(app.audio.started).toEqual([]);
+  });
+
+  test("while the access is unknown a paid Topic is text without a way on", async () => {
+    await open("/topics/shopping", unknown);
+    await expect.element(heading("The Topic shopping")).toBeVisible();
+    expect(link("See the Thailand Pass").query()).toBeNull();
+    expect(page.getByRole("link", { name: "Do you take cards?" }).query()).toBeNull();
+    expect(page.getByText("Polite word").query()).toBeNull();
+  });
+});
+
+const longCatalog = createContentCatalog(
+  "internal",
+  libraryFrom([
+    ...topicLibrary,
+    topicOf({
+      id: "long",
+      access: "free",
+      title: "Appointments, technicians and everything about your apartment",
+      scenes: { visit: ["order-holy-basil", "aircon-technician"], bill: ["pay-by-scan"] },
+      note: {
+        title: "What to say when a technician comes to your apartment",
+        text: "Leave your shoes at the door.",
+      },
+    }),
+  ]),
+);
+
+function open(path: string, setup: AppSetup = {}) {
+  return mountApp(path, { content: topicCatalog, ...setup });
+}
+
+/** Free packs load at once. The others wait until the test lets them arrive or fail. */
+function slowPacks() {
+  const network = Promise.withResolvers<void>();
+  const asked: string[] = [];
+  network.promise.catch(() => {});
+  return {
+    asked,
+    arrive: () => network.resolve(),
+    fail: () => network.reject(new TypeError("offline")),
+    content: createContentCatalog("internal", {
+      index: libraryFrom(topicLibrary).index,
+      entries: topicLibrary.map((pack) => ({
+        id: pack.id,
+        async load(): Promise<StudioPack> {
+          if (pack.topic?.access === "pass") {
+            asked.push(pack.id);
+            await network.promise;
+          }
+          return pack;
+        },
+      })),
+    }),
+  };
+}
+
+/** How many rows stand with strokes and without. */
+function countRows(): readonly number[] {
+  return ["phrase-row", "plain-row"].map((slot) => rowHeights(slot).length);
+}
+
+function rowHeights(slot: string): readonly number[] {
+  return [...document.querySelectorAll(`[data-slot="${slot}"]`)].map((row) => boxOf(row).height);
+}
+
+function rowNames(): readonly (string | null)[] {
+  return [...document.querySelectorAll("main li a")].map(({ ariaLabel }) => ariaLabel);
+}
+
+function headings(level: number): readonly (string | null)[] {
+  return [...document.querySelectorAll(`main h${level}`)].map(({ textContent }) => textContent);
+}
+
+function heading(name: string) {
+  return page.getByRole("heading", { name, exact: true });
+}
+
+function link(name: string) {
+  return page.getByRole("link", { name, exact: true });
+}
+
+function button(name: string) {
+  return page.getByRole("button", { name, exact: true });
+}

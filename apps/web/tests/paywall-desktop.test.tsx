@@ -15,14 +15,15 @@ import {
 import { expectReadable, settle } from "./screen-checks.ts";
 
 const locked = phraseCard("split-bill");
+const lockedTopic = "Paying and shopping, 8 phrases, locked, open";
 const buyButton = page.getByRole("button", { name: buyWords });
 
 usePaywallPage("streetthai-paywall-desktop-test");
 
 describe("the offer of a locked phrase", () => {
-  test("stands beside the Phrases list with the phrase open, and arrows walk on", async () => {
+  test("stands beside the Topics with the one of the phrase open, and arrows walk on", async () => {
     const { router, calls } = await mountDesktopPaywall({ phrase: locked });
-    await expect.element(row("Can we pay separately?, locked, open")).toBeVisible();
+    await expect.element(row(lockedTopic)).toBeVisible();
     await expect.element(title("90-Day Thailand Pass")).toBeVisible();
     const words = page.getByRole("main").element().textContent;
     for (const line of [
@@ -37,13 +38,11 @@ describe("the offer of a locked phrase", () => {
       expect(words).toContain(line);
     }
     await consent.click();
-    focus(row("Can we pay separately?, locked, open").element());
+    focus(row(lockedTopic).element());
 
     await userEvent.keyboard("{ArrowDown}");
-    await expect.element(row("I don't need a bag, locked, open")).toBeVisible();
-    await expect.element(consent).not.toBeChecked();
+    await expect.element(page.getByText("the Topic getting-around")).toBeVisible();
     expect(router.history.length).toBe(1);
-    await expect.element(row("I don't need a bag, locked, open")).toHaveFocus();
     expect(calls).toEqual([]);
   });
 
@@ -65,13 +64,13 @@ describe("the offer of a locked phrase", () => {
     const { paddle, router } = await openCheckout({ phrase: locked });
     await expect.element(page.getByRole("button", { name: "Opening checkout..." })).toBeVisible();
     await userEvent.keyboard("{ArrowDown}");
-    await row("I'm learning Thai").click();
+    await row("First days, 15 phrases").click();
     expect(router.state.location.href).toBe("/plans?phrase=split-bill");
 
     paddle.emit("checkout.closed");
     await expect.element(buyButton).toBeVisible();
-    await row("I'm learning Thai").click();
-    await expect.element(page.getByText(/^the phrase /)).toBeVisible();
+    await row("First days, 15 phrases").click();
+    await expect.element(page.getByText("the Topic first-days")).toBeVisible();
   });
 
   test("wakes up: a silent ball gives each word back, and only then the locks go", async () => {
@@ -88,7 +87,7 @@ describe("the offer of a locked phrase", () => {
         ),
       )
       .toBeVisible();
-    await expect.element(row("Can we pay separately?, locked, open")).toBeVisible();
+    await expect.element(row(lockedTopic)).toBeVisible();
     await expect.poll(() => wordOpacities()).toEqual(["0", "0", "0", "0", "0"]);
 
     for (let frame = 0; frame < 55; frame += 1) motion.advance(20);
@@ -98,7 +97,7 @@ describe("the offer of a locked phrase", () => {
     for (let frame = 0; frame < 200; frame += 1) motion.advance(20);
     await expect.poll(() => document.querySelector('[data-awake="true"]')).not.toBeNull();
     expect(wordOpacities()).toEqual(["1", "1", "1", "1", "1"]);
-    await expect.element(row("Can we pay separately?, open")).toBeVisible();
+    await expect.element(row("Paying and shopping, 8 phrases, open")).toBeVisible();
     expect(document.querySelector('a[aria-label*="locked"]')).toBeNull();
     await page.getByRole("button", { name: "Done" }).click();
     expect(calls).toEqual(["phrase"]);
@@ -111,7 +110,7 @@ describe("the offer of a locked phrase", () => {
     });
     server.passUntil(daysAfter(90));
     paddle.emit("checkout.completed");
-    await expect.element(row("Can we pay separately?, open")).toBeVisible();
+    await expect.element(row("Paying and shopping, 8 phrases, open")).toBeVisible();
     expect(wordOpacities()).toEqual(["1", "1", "1", "1", "1"]);
   });
 });

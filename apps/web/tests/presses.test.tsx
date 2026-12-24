@@ -10,7 +10,6 @@ import { AppFrame } from "../src/components/app-shell.tsx";
 import { DishDesktop } from "../src/features/food/dish-desktop.tsx";
 import { FoodMenu } from "../src/features/food/food-menu.tsx";
 import { HomeStage } from "../src/features/home/home-stage.tsx";
-import { phraseListItems } from "../src/features/phrases/phrase-rows.ts";
 import { PhraseVoicesProvider, usePhraseVoices } from "../src/features/phrases/phrase-voices.tsx";
 import { PhrasesDesktop } from "../src/features/phrases/phrases-desktop.tsx";
 import { PriceDrillStage } from "../src/features/price-drill/price-drill-stage.tsx";
@@ -25,6 +24,7 @@ import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { homeSource } from "./home-source.ts";
 import { packPrices } from "./price-content.ts";
 import { topicCatalog } from "./topic-library.ts";
+import { topicOfCards } from "./topic-page.tsx";
 
 const cleanups: (() => void)[] = [];
 
@@ -365,8 +365,8 @@ function controlOf(key: string): Element {
 function Phrases({ id, ...stage }: Omit<ScreenParts, "voice" | "onVoiceChange">) {
   return (
     <PhrasesDesktop
-      items={phraseListItems(cards)}
-      card={cards.find((card) => card.id === id) ?? cards[0]}
+      topic={topicOfCards(cards)}
+      card={cards.find((card) => card.id === id) ?? phraseCard("how-much")}
       access={{ hasPaidAccess: false, passEndedAt: null }}
       voices={usePhraseVoices()}
       {...stage}

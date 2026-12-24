@@ -41,7 +41,7 @@ export function TopicsTab({ topics, voice, access, focusReturn, savedCount = 0 }
       note={topics.some(({ hasPreviewAudio }) => hasPreviewAudio) ? "Preview Audio" : undefined}
     >
       <DeviceMarks />
-      <div data-settled={useHydrated()} className={hiddenForAccess}>
+      <div data-settled={useHydrated()} className={cn("contents", hiddenForAccess)}>
         {endedAt !== null && (
           <div className="flex min-h-11 items-center gap-3 pb-3 text-ui-sm">
             <p className="min-w-0 flex-1">

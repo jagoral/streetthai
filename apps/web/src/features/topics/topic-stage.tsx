@@ -65,7 +65,7 @@ export function TopicStage({
         ? ({ to: "/phrases/$id", params: { id: next.id } } as const)
         : undefined;
   useStageKeys({
-    " ": line?.clip && best.playback.toggle,
+    " ": line?.clip && best?.playback.toggle,
     Enter: act && (() => void navigate(act)),
   });
 

@@ -99,7 +99,6 @@ export function TopicsPane({
             activeProps={{}}
             aria-label={savedLabel(savedCount)}
             aria-disabled={waiting}
-            data-stage-keys=""
             onClick={(event) => {
               if (waiting) event.preventDefault();
             }}
