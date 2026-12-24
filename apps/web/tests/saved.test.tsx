@@ -152,6 +152,37 @@ test("the arrow after the first save shows Phrases from the top, and later at it
   expect(window.scrollY).toBeGreaterThan(300);
 });
 
+test("a new visit to Phrases or Saved forgets how far an earlier one was scrolled", async () => {
+  const saved = ["less-sweet", "takeaway", "delicious", "pay-cash", "no-chili", "how-much"];
+  const app = await mountApp("/phrases", { saved });
+  const visit = async (list: "/phrases" | "/saved", first: string, back: string) => {
+    await expect.element(page.getByRole("link", { name: `Open: ${first}` })).toBeVisible();
+    const { promise: scrolled, resolve } = Promise.withResolvers<Event>();
+    window.addEventListener("scroll", resolve, { once: true });
+    window.scrollTo(0, 150);
+    await scrolled;
+    await app.router.navigate({ to: "/phrases/$id", params: { id: "check-bill" } });
+    await expect.poll(() => window.scrollY).toBe(0);
+    await framesPassed();
+    await app.router.navigate({ to: list });
+    await page.getByRole("link", { name: `Open: ${first}` }).click();
+    await page.getByRole("link", { name: back }).click();
+    await expect.element(page.getByRole("link", { name: `Open: ${first}` })).toBeVisible();
+    expect(window.scrollY).toBe(0);
+  };
+  await visit("/phrases", "Can I pay by scanning a QR code?", "Back to Phrases");
+  await app.router.navigate({ to: "/saved" });
+  await visit("/saved", "How much is this?", "Back to Saved");
+});
+
+test("a device that cannot read its saves shows Phrases instead of an empty Saved", async () => {
+  const app = await mountApp("/saved", {
+    device: (own) => ({ ...own, open: () => openWithoutSaves(own) }),
+  });
+  await expect.element(heading("Phrases")).toBeVisible();
+  expect(app.address()).toBe("/phrases");
+});
+
 test("nothing saved shows the mark and how to save, without the line about browser data", async () => {
   await mountApp("/saved");
   await expect.element(page.getByText("Nothing saved yet.")).toBeVisible();
@@ -480,4 +511,16 @@ function refusing(own: DbConnection, disk: FullDisk): DbConnection {
 
 function unlessFull<Result>(disk: FullDisk, write: () => Promise<Result>): Promise<Result> {
   return disk.isFull ? Promise.reject(new Error("the disk is full")) : write();
+}
+
+/** The device's storage, with a Memory Bank that could not open. */
+async function openWithoutSaves(own: DbConnection) {
+  const { db, politeParticles } = await own.open();
+  const memoryBank = { ...db.memoryBank, preload: async () => {}, phrases: () => undefined };
+  return { politeParticles, db: { ...db, memoryBank } };
+}
+
+/** Long enough for a scroll event that is already due to reach its listeners. */
+async function framesPassed(): Promise<void> {
+  for (const _ of [1, 2]) await new Promise((resolve) => requestAnimationFrame(resolve));
 }

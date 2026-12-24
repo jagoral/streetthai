@@ -5,7 +5,7 @@ import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
 import { phraseListItems } from "../features/phrases/phrase-rows.ts";
 import { SavedScreen } from "../features/saved/saved-screen.tsx";
 import { savedTitle } from "../features/saved/saved-words.ts";
-import { useSavedRows } from "../features/saved/use-saved.tsx";
+import { useSavedRows, useSavedView } from "../features/saved/use-saved.tsx";
 import { ByWidth } from "../stage/by-width.tsx";
 import { ListPane, ListStage } from "../stage/list-stage.tsx";
 import { StageFrame } from "../stage/stage-frame.tsx";
@@ -18,7 +18,10 @@ export const Route = createFileRoute("/saved")({
   component: SavedPage,
 });
 
+/** When the device cannot read its saves there is nothing to show here, so Phrases opens instead. */
 function SavedPage() {
+  const { saved } = Route.useRouteContext();
+  if (useSavedView(saved).hasFailed) return <Navigate to="/phrases" replace />;
   return <ByWidth phone={<SavedOnPhone />} desktop={<SavedOnDesktop />} />;
 }
 

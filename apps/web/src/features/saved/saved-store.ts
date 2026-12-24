@@ -12,6 +12,8 @@ export interface SavedStoreOptions {
 export interface SavedView {
   /** Whether the device's saves are in `phrases`. Until then only what was tapped just now is. */
   readonly isLoaded: boolean;
+  /** Whether the device could not read them. The next call of `load` tries again. */
+  readonly hasFailed: boolean;
   /** Every saved phrase, the last saved one first. */
   readonly phrases: readonly SavedPhrase[];
 }
@@ -35,7 +37,7 @@ export interface SavedStore {
 }
 
 /** The view before the device's saves are loaded, and on the server. */
-export const nothingLoaded: SavedView = { isLoaded: false, phrases: [] };
+export const nothingLoaded: SavedView = { isLoaded: false, hasFailed: false, phrases: [] };
 
 /** Creates the store. It does nothing until the first call, so the server can create it too. */
 export function createSavedStore({ connection, clock }: SavedStoreOptions): SavedStore {
@@ -43,11 +45,12 @@ export function createSavedStore({ connection, clock }: SavedStoreOptions): Save
   let edits: readonly Edit[] = [];
   let stored: readonly SavedPhrase[] | undefined;
   let watching: Promise<MemoryBank> | undefined;
+  let hasFailed = false;
   let view: SavedView = nothingLoaded;
 
   function show() {
     const phrases = edits.reduce((list, edit) => edit(list), stored ?? []);
-    view = { isLoaded: stored !== undefined, phrases };
+    view = { isLoaded: stored !== undefined, hasFailed, phrases };
     for (const listener of listeners) listener();
   }
 
@@ -69,9 +72,11 @@ export function createSavedStore({ connection, clock }: SavedStoreOptions): Save
     try {
       const memoryBank = await open();
       await memoryBank.preload();
+      hasFailed = memoryBank.phrases() === undefined;
     } catch {
-      stored = undefined;
+      hasFailed = true;
     }
+    if (hasFailed !== view.hasFailed) show();
   }
 
   async function write(

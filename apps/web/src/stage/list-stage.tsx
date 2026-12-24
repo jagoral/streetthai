@@ -74,11 +74,15 @@ export function ListPane({
     element.scrollTop = memory.scrolled.get(title) ?? 0;
     const remember = () => {
       memory.scrolled.set(title, element.scrollTop);
-      setIsAtEnd(element.scrollTop + element.clientHeight >= element.scrollHeight - 1);
+      setIsAtEnd(endsInSight(element));
     };
     element.addEventListener("scroll", remember);
     return () => element.removeEventListener("scroll", remember);
   }, [list, memory, title]);
+
+  useLayoutEffect(() => {
+    if (list.current !== null) setIsAtEnd(endsInSight(list.current));
+  }, [list, children]);
 
   useLayoutEffect(() => {
     const row = list.current?.querySelector<HTMLElement>("[data-open]");
@@ -115,6 +119,10 @@ export function ListPane({
       {foot}
     </div>
   );
+}
+
+function endsInSight({ scrollTop, clientHeight, scrollHeight }: Element): boolean {
+  return scrollTop + clientHeight >= scrollHeight - 1;
 }
 
 function isFarOff(row: Element, list: Element | null): boolean {

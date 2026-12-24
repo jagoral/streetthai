@@ -1,4 +1,7 @@
-/** How far each phone list was scrolled, for the arrow that leads back to it. In memory only. */
+/**
+ * How far each phone list was scrolled when the Learner left it, for the arrow that leads back to it. Any
+ * other way to a list starts a new visit. In memory only.
+ */
 export interface ListScroll {
   /** Call it when a Back arrow leads to the list called `name`, so that the list opens at its old place. */
   returnTo(name: string): void;
@@ -20,6 +23,7 @@ export function createListScroll(): ListScroll {
     },
     follow(name) {
       if (returning === name) window.scrollTo({ top: places.get(name) ?? 0, behavior: "instant" });
+      else places.delete(name);
       returning = undefined;
       const remember = () => places.set(name, window.scrollY);
       window.addEventListener("scroll", remember, { passive: true });

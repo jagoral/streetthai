@@ -168,7 +168,8 @@ function useSaved({
   };
 }
 
-function useSavedView(store: SavedStore): SavedView {
+/** Follows the store, and asks the device for its saves. */
+export function useSavedView(store: SavedStore): SavedView {
   const subscribe = useCallback((onChange: () => void) => store.subscribe(onChange), [store]);
   const read = useCallback(() => store.read(), [store]);
   useEffect(() => void store.load(), [store]);

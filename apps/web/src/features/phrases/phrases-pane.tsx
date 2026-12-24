@@ -187,7 +187,8 @@ export function phraseLink(id: string, locked: boolean, list?: PhraseListName) {
 
 /**
  * Keeps the list in its place when the row above it comes or goes, and gives that row the focus when
- * the Learner comes back from Saved. After a key it also scrolls into sight, with its focus ring.
+ * the Learner comes back from Saved, or the open row when nothing is saved any more. After a key it also
+ * scrolls into sight, with its focus ring.
  */
 function useSavedRowPlace(
   scroller: RefObject<HTMLElement | null>,
@@ -211,8 +212,10 @@ function useSavedRowPlace(
     queueMicrotask(() => {
       memory.leftSaved = undefined;
     });
-    row.current?.querySelector("a")?.focus({ preventScroll: leftSaved === "click" });
-  }, [memory]);
+    const savedLink = row.current?.querySelector("a");
+    const target = savedLink ?? scroller.current?.querySelector<HTMLElement>("[data-open]");
+    target?.focus({ preventScroll: leftSaved === "click" });
+  }, [memory, scroller]);
 
   return row;
 }

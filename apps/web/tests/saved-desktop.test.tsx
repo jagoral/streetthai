@@ -268,6 +268,18 @@ test("removing the only row that has the focus moves it to the arrow back", asyn
   await expect.element(page.getByRole("link", { name: "Back to Phrases" })).toHaveFocus();
 });
 
+test("leaving an emptied Saved with Escape puts the focus on the open row", async () => {
+  await mountApp("/phrases/how-much?list=saved", { saved: ["how-much"] });
+  await expect.element(row("How much is this?, open")).toBeVisible();
+  save.element().focus();
+  await userEvent.keyboard(" ");
+  await expect.element(page.getByText(/^Nothing saved yet/)).toBeVisible();
+  await expect.element(save).toHaveFocus();
+  await userEvent.keyboard("{Escape}");
+  await expect.element(heading("Phrases")).toBeVisible();
+  await expect.element(row("How much is this?, open")).toHaveFocus();
+});
+
 test("the address of Saved opens the last saved phrase beside it", async () => {
   const app = await mountApp("/saved", { saved: ["how-much", "pay-cash"] });
   await expect.element(row("I'll pay in cash, open")).toBeVisible();
