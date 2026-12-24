@@ -9,6 +9,7 @@ import {
   expectNoHorizontalOverflow,
   expectReadable,
   expectTargets,
+  framesPassed,
   rgb,
   settle,
 } from "./screen-checks.ts";
@@ -520,11 +521,6 @@ async function openWithoutSaves(own: DbConnection) {
   const { db, politeParticles } = await own.open();
   const memoryBank = { ...db.memoryBank, preload: async () => {}, phrases: () => undefined };
   return { politeParticles, db: { ...db, memoryBank } };
-}
-
-/** Long enough for a scroll event that is already due to reach its listeners. */
-async function framesPassed(): Promise<void> {
-  for (const _ of [1, 2]) await new Promise((resolve) => requestAnimationFrame(resolve));
 }
 
 function swipeToNext(): void {

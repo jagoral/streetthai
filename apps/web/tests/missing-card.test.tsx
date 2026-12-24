@@ -5,6 +5,7 @@ import { placesKey } from "../src/features/topics/places.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
 import { frozenPacks } from "./frozen-pack.ts";
+import { framesPassed } from "./screen-checks.ts";
 
 useAppPage("streetthai-missing-card-test");
 
@@ -28,6 +29,38 @@ test("Play on Home says when the card of a paid phrase does not load, and plays 
   await userEvent.keyboard(" ");
   await expect.poll(() => audio.started).toHaveLength(1);
   await expect.element(page.getByRole("alert")).not.toBeInTheDocument();
+});
+
+const lastFree = { opened: { "first-days": "stop-here" }, topicId: "first-days" };
+const play = page.getByRole("button", { name: /^Play: / });
+const next = page.getByRole("button", { name: "Next phrase" });
+
+test("Next phrase, then Space while its card is missing, plays it once it loads and does not stop it", async () => {
+  const network = { isOffline: true };
+  const { audio } = await mountOnHome(network, lastFree);
+  await next.click();
+  await userEvent.keyboard(" ");
+  await expect.element(page.getByRole("alert")).toBeVisible();
+  network.isOffline = false;
+  await userEvent.keyboard(" ");
+  await expect.element(play).toHaveAttribute("aria-pressed", "true");
+  await framesPassed();
+  await expect.element(play).toHaveAttribute("aria-pressed", "true");
+  expect(audio.started).toHaveLength(1);
+});
+
+test("Next phrase after a Play that failed plays, and does not stop at once", async () => {
+  const network = { isOffline: true };
+  const { audio } = await mountOnHome(network, lastFree);
+  await expect.element(play).toBeVisible();
+  await userEvent.keyboard(" ");
+  await expect.element(page.getByRole("alert")).toBeVisible();
+  network.isOffline = false;
+  await next.click();
+  await expect.element(play).toHaveAttribute("aria-pressed", "true");
+  await framesPassed();
+  await expect.element(play).toHaveAttribute("aria-pressed", "true");
+  expect(audio.started).toHaveLength(1);
 });
 
 test("Space after a click on Next phrase plays or stops, and does not go on again", async () => {

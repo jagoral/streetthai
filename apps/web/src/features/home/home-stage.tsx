@@ -84,8 +84,15 @@ export function HomeStage({
         playback.toggle();
       },
     },
+    id: phrase?.id,
     isMissing: card === undefined,
-    cards,
+    cards: {
+      isWaiting: cards.isWaiting,
+      retry() {
+        setStartId(undefined);
+        cards.retry();
+      },
+    },
   });
   const isSilent = card !== undefined && url === undefined;
   useStageKeys({ " ": isSilent ? undefined : openAndPlay.toggle });

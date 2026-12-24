@@ -1,5 +1,10 @@
 import { expect } from "vitest";
 
+/** Long enough for a scroll event that is already due to reach its listeners. */
+export async function framesPassed(): Promise<void> {
+  for (const _ of [1, 2]) await new Promise((resolve) => requestAnimationFrame(resolve));
+}
+
 /**
  * Loads every font of the page. A browser asks for a font only when text needs it, so
  * `document.fonts.ready` can answer before that, and a test would measure the fallback font.
