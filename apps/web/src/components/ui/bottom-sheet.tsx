@@ -1,0 +1,48 @@
+import { Drawer } from "@base-ui/react/drawer";
+import type { ReactNode } from "react";
+import { CloseIcon } from "../close-icon.tsx";
+
+export type BottomSheetProps = Omit<Drawer.Root.Props, "swipeDirection">;
+
+export interface BottomSheetContentProps extends Pick<Drawer.Popup.Props, "finalFocus"> {
+  title: string;
+  children: ReactNode;
+}
+
+/** A sheet that rises from the bottom of a phone, follows the finger down and closes when it is let go. */
+export function BottomSheet(props: BottomSheetProps) {
+  return <Drawer.Root {...props} />;
+}
+
+export function BottomSheetTrigger(props: Drawer.Trigger.Props) {
+  return <Drawer.Trigger {...props} />;
+}
+
+/** The sheet itself: a grabber, its title beside Close, and content that scrolls when it is too tall. */
+export function BottomSheetContent({ title, children, finalFocus }: BottomSheetContentProps) {
+  return (
+    <Drawer.Portal>
+      <Drawer.Backdrop className="fixed inset-0 z-50 min-h-dvh bg-overlay opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity duration-500 ease-sheet supports-backdrop-filter:backdrop-blur-xs data-ending-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-starting-style:opacity-0 data-swiping:duration-0" />
+      <Drawer.Viewport className="fixed inset-0 z-50 flex items-end justify-center">
+        <Drawer.Popup
+          finalFocus={finalFocus}
+          className="@container flex max-h-full w-full max-w-140 [transform:translateY(var(--drawer-swipe-movement-y))] touch-auto flex-col overflow-y-auto overscroll-contain rounded-t-4xl bg-popover pb-[max(40px,env(safe-area-inset-bottom,0px))] text-popover-foreground shadow-lg outline-none wrap-anywhere transition-transform duration-500 ease-sheet data-ending-style:[transform:translateY(100%)] data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-starting-style:[transform:translateY(100%)] data-swiping:select-none"
+        >
+          <div aria-hidden="true" className="flex h-7 shrink-0 items-center justify-center">
+            <div className="h-1.25 w-10 rounded-full bg-stroke-link" />
+          </div>
+          <div className="flex shrink-0 items-center justify-between gap-3 pt-1 pr-3 pb-2 pl-4 @min-[320px]:pl-6">
+            <Drawer.Title className="text-ui-lg">{title}</Drawer.Title>
+            <Drawer.Close
+              aria-label="Close"
+              className="flex size-11 shrink-0 items-center justify-center rounded-full"
+            >
+              <CloseIcon className="size-5.5" />
+            </Drawer.Close>
+          </div>
+          {children}
+        </Drawer.Popup>
+      </Drawer.Viewport>
+    </Drawer.Portal>
+  );
+}

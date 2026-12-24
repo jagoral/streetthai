@@ -7,6 +7,7 @@ import { Chevron } from "../../components/chevron.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
+import { asTitle } from "../../lib/as-title.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
@@ -56,7 +57,12 @@ export function PhraseCardScreen({ card, audio, slower, voices, motion }: Phrase
           >
             <Chevron direction="back" className="size-5.5" />
           </Link>
-          <PhraseMoreSheet card={card} voice={voices.voice} onVoiceChange={voices.onVoiceChange} />
+          <PhraseMoreSheet
+            card={card}
+            playback={playback}
+            voice={voices.voice}
+            onVoiceChange={voices.onVoiceChange}
+          />
         </>
       }
       footerClassName="bg-background pt-3.5 pb-[max(34px,env(safe-area-inset-bottom,0px))]"
@@ -68,7 +74,7 @@ export function PhraseCardScreen({ card, audio, slower, voices, motion }: Phrase
     >
       <div className="flex flex-1 flex-col px-6">
         <div className="flex flex-col gap-2 pt-4">
-          <h1 className="text-ui-xl font-medium">{card.meaning}</h1>
+          <h1 className="text-ui-xl font-medium">{asTitle(card.meaning)}</h1>
           {line.clip?.source === "preview" && (
             <p className="text-ui-sm text-muted-foreground">Preview Audio</p>
           )}
@@ -90,7 +96,7 @@ export function PhraseCardScreen({ card, audio, slower, voices, motion }: Phrase
           >
             <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3">
               <span className="text-ui-sm text-muted-foreground">They may say</span>{" "}
-              <span className="min-w-0 text-ui-md">{reply.meaning}</span>
+              <span className="min-w-0 text-ui-md">{asTitle(reply.meaning)}</span>
             </span>
             <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
           </Link>

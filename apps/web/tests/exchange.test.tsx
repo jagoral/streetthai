@@ -28,6 +28,7 @@ import {
   useRidePage,
   widthOf,
 } from "./ball-ride-harness.tsx";
+import { asTitle } from "../src/lib/as-title.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import {
@@ -135,15 +136,15 @@ test("Next goes round the replies, stops the clip, and is not there for a single
   await playTheirs.click();
 
   await next.click();
-  await expect.element(page.getByText(secondReply.meaning)).toBeVisible();
-  await expect.element(page.getByText(firstReply.meaning)).not.toBeInTheDocument();
+  await expect.element(page.getByText(asTitle(secondReply.meaning))).toBeVisible();
+  await expect.element(page.getByText(asTitle(firstReply.meaning))).not.toBeInTheDocument();
   await expect.element(playTheirs).toHaveAttribute("aria-pressed", "false");
   expect(audio.stops).toBe(1);
   await playTheirs.click();
   expect(audio.started.at(-1)).toBe(secondReply.lines.male.clip?.url);
 
   await next.click();
-  await expect.element(page.getByText(firstReply.meaning)).toBeVisible();
+  await expect.element(page.getByText(asTitle(firstReply.meaning))).toBeVisible();
 });
 
 test("Next also stops your line, and its ball goes with it", async () => {
@@ -157,7 +158,7 @@ test("Next also stops your line, and its ball goes with it", async () => {
 
   await next.click();
 
-  await expect.element(page.getByText(secondReply.meaning)).toBeVisible();
+  await expect.element(page.getByText(asTitle(secondReply.meaning))).toBeVisible();
   expect(chosenLine()).toBe("They may say");
   expect(audio.stops).toBe(1);
   expect(audio.clipTime()).toBeUndefined();
@@ -235,7 +236,7 @@ test("Slower is shared with the card and slows both lines", async () => {
 
 test("More switches your voice and their voice apart, and both stay chosen on the way back", async () => {
   const { audio, motion } = await mount(card, "card");
-  await chooseVoice("Voice", "Female");
+  await switchVoice("Voice", "Female");
   await replyRow.click();
   await startRiding({
     audio,
@@ -245,7 +246,7 @@ test("More switches your voice and their voice apart, and both stay chosen on th
   });
   expect(audio.started).toEqual([firstReply.lines.male.clip?.url]);
 
-  await chooseVoice("Their voice", "Female", "Male", "Female");
+  await switchVoice("Their voice", "Female", "Male", "Female");
   await expect.element(playTheirs).toHaveAttribute("aria-pressed", "false");
   await expectPhase("home");
   expectAtRest(motion);
@@ -378,14 +379,13 @@ function expectNothingCutAbovePlayer(main: Element): void {
   window.scrollTo(0, 0);
 }
 
-async function chooseVoice(group: string, ...names: readonly string[]): Promise<void> {
+/** Taps the voice row of the More sheet once for each of `names`, the voices it goes through. */
+async function switchVoice(label: string, ...names: readonly string[]): Promise<void> {
   await page.getByRole("button", { name: "More" }).click();
+  const row = page.getByRole("dialog").getByRole("button", { name: new RegExp(`^${label} `) });
   for (const name of names) {
-    const option = page
-      .getByRole("group", { name: group, exact: true })
-      .getByRole("button", { name, exact: true });
-    await option.click();
-    await expect.element(option).toHaveAttribute("aria-pressed", "true");
+    await row.click();
+    await expect.element(row).toHaveTextContent(`${label} ${name}`);
   }
   await userEvent.keyboard("{Escape}");
   await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();

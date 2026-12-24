@@ -7,7 +7,7 @@ import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { DishScreen } from "../src/features/food/dish-screen.tsx";
 import { FoodList } from "../src/features/food/food-list.tsx";
-import { VendorThai } from "../src/features/food/vendor-thai.tsx";
+import { ThaiToShow } from "../src/components/thai-to-show.tsx";
 import {
   expectAtRest,
   expectPhase,
@@ -261,12 +261,12 @@ test.each([
     mountScreen(() => (
       <main style={{ width: row / zoom }}>
         {[...sentences, ...Object.values(worstCaseDish().sentences)].map((sentence) => (
-          <VendorThai key={sentence.thai} sentence={sentence} />
+          <ThaiToShow key={sentence.thai} line={sentence} />
         ))}
       </main>
     ));
     await expect.element(page.getByRole("main")).toBeVisible();
-    const shown = [...document.querySelectorAll<HTMLElement>('[data-slot="vendor-thai"]')];
+    const shown = [...document.querySelectorAll<HTMLElement>('[data-slot="thai-to-show"]')];
     expect(shown).toHaveLength(sentences.length + 2);
     expectNoHorizontalOverflow(page.getByRole("main").element());
 
@@ -365,7 +365,7 @@ async function openVendor(): Promise<void> {
 }
 
 function vendorThai(): HTMLElement {
-  const thai = document.querySelector<HTMLElement>('[role="dialog"] [data-slot="vendor-thai"]');
+  const thai = document.querySelector<HTMLElement>('[role="dialog"] [data-slot="thai-to-show"]');
   if (thai === null) throw new Error("no Thai is shown to the vendor");
   return thai;
 }

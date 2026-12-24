@@ -369,9 +369,9 @@ test("changing the voice mid-ride stops the clip and leaves no stray ball", asyn
   await startRiding({ audio, motion, line });
 
   await page.getByRole("button", { name: "More" }).click();
-  await page.getByRole("button", { name: "Female" }).click();
+  await page.getByRole("button", { name: "Voice Male" }).click();
 
-  await expect.element(page.getByRole("button", { name: "Female", pressed: true })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "Voice Female" })).toBeVisible();
   await expectPhase("home");
   expect(audio.stops).toBe(1);
   expectAtRest(motion);
@@ -387,11 +387,12 @@ test("changing the voice away and back mid-ride leaves Play ready, not playing",
   await startRiding({ audio, motion, line });
 
   await page.getByRole("button", { name: "More" }).click();
-  for (const name of ["Female", "Male"]) {
-    await page.getByRole("button", { name, exact: true }).click();
-    await expect
-      .element(page.getByRole("button", { name, exact: true, pressed: true }))
-      .toBeVisible();
+  for (const [from, to] of [
+    ["Male", "Female"],
+    ["Female", "Male"],
+  ]) {
+    await page.getByRole("button", { name: `Voice ${from}` }).click();
+    await expect.element(page.getByRole("button", { name: `Voice ${to}` })).toBeVisible();
   }
   await userEvent.keyboard("{Escape}");
   await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();

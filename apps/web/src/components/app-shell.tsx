@@ -58,13 +58,15 @@ export function AppShell({ title, gutter = "wide", note, children }: AppShellPro
     <main
       className={cn(
         "min-h-dvh bg-background text-foreground group-data-learner-shell/shell:pb-(--tab-clear) group-data-learner-shell/shell:lg:mx-auto group-data-learner-shell/shell:lg:max-w-160",
-        close ? "p-safe-6" : "p-safe-8",
+        close
+          ? "pt-[env(safe-area-inset-top,0px)] pr-[max(24px,env(safe-area-inset-right,0px))] pb-[max(24px,env(safe-area-inset-bottom,0px))] pl-[max(24px,env(safe-area-inset-left,0px))]"
+          : "p-safe-8",
       )}
     >
-      <div className="flex flex-wrap items-center justify-between gap-x-3">
-        <h1 className={cn("text-foreground", close ? "my-2 text-ui-xl" : "my-4 text-ui-lg")}>
-          {title}
-        </h1>
+      <div
+        className={cn("flex flex-wrap items-center justify-between gap-x-3", close && "min-h-13")}
+      >
+        <h1 className={cn("text-foreground", close ? "text-ui-xl" : "my-4 text-ui-lg")}>{title}</h1>
         {note !== undefined && <p className="text-ui-sm text-muted-foreground">{note}</p>}
       </div>
       {children}

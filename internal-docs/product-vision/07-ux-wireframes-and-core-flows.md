@@ -110,7 +110,7 @@ Every Home label says what happens when you tap it, in words a first-time learne
 
 **The desktop legal pages keep their contents list beside the text.** The list marks the section being read, and the way back leads to Help and legal. CSS alone places the list, so the pages read the same without JavaScript.
 
-**The Phrases tab plays each phrase in place.** A row shows the meaning and its tone strokes at list size, on the page with no box. Tapping it plays the phrase in the learner's voice with a small ball, tapping it again stops it, and starting another row stops the first. The active row, the last one played or else the first, shows the ring and a 44px arrow that opens its Phrase Card. Every row has that link for keyboards and screen readers. Rows play at normal speed, because Slower has no button here. When a clip fails, one line in its row says so. `Preview Audio` stands under the title, and the list shows no Thai script.
+**The Phrases tab plays each phrase in place.** A row shows the meaning and its tone strokes at list size, on the page with no box. Tapping it plays the phrase in the learner's voice with a small ball, tapping it again stops it, and starting another row stops the first. The active row, the last one played or else the first, shows the ring and a 44px arrow that opens its Phrase Card. Every row has that link for keyboards and screen readers. Rows play at normal speed, because Slower has no button here. When a clip fails, one line in its row says so. `Preview Audio` stands beside the title, and the list shows no Thai script.
 
 ### C. Phrase Card (One Phrase in Focus; Everything Else One Tap Away)
 The Phrase Card fills the screen (`100dvh`) and has one focus: the meaning, the Sound Spelling tone syllables with their strokes, and Play. Slower sits beside Play, and every other control opens from More, so the eye lands on the strokes and the thumb lands on Play. The meaning stands at the top and the phrase is centred in the space under it. The screen has a minimum height, never a fixed one: on a short phone or at 200% text size the player stays whole at the bottom and the rest scrolls.
@@ -133,7 +133,7 @@ The Phrase Card fills the screen (`100dvh`) and has one focus: the meaning, the 
 - **Play** is the ball that rides the strokes with the voice ([ch.06 §2](./06-thai-phonetics-and-tone-system.md#2-tone-syllables-colour-diacritic-and-tone-stroke-wcag-2x-verified)). A second tap stops the clip. When a clip fails, one line above the player says so until the next try. A line without an **Audio Clip** shows its strokes and no player.
 - **Slower** plays at 0.75x and stays on, also in the next Phrase Card, until it is tapped again or the app reloads. While it is on, the button turns ink and `0.75x` stands beside it, or under it when the row is too narrow. A tap while the phrase plays slows the voice and the ball from where they are.
 - **`Preview Audio`** stands under the meaning while the clip is a **Preview Audio** clip.
-- **More (⋯) sheet:** `Show to Local` (the Thai script at 32px, which opens the full-screen view), `Voice` (Male or Female, for the learner's line) and the `Tip`. A clip that plays goes on while the sheet is open.
+- **More (⋯) sheet:** `Show to Local` (the Thai script full screen, at least 48px, with `Play it out loud`), `Voice` (Male or Female, for the learner's line; a tap switches it in place) and the `Tip`. The sheet follows the finger down and closes when it is let go. A clip that plays goes on while the sheet is open.
 - **Only what works is shown.** A feature without its own screen or content has no button and no row. When they ship, Save joins More in the top bar, the microphone takes the place to the right of Play, and `Word by word`, `ChatGPT Voice Roleplay`, the `Audited: Kru Name ✓` badge and `Report` join the More sheet.
 
 A card with a **Reply Variant** has a `They may say` row above the player, with the English of the first one. The row fades out while the phrase plays, keeps its place so nothing moves, and opens the exchange:
@@ -141,8 +141,7 @@ A card with a **Reply Variant** has a `They may say` row above the player, with 
 ```text
 ┌──────────────────────────────────────────────────────────┐
 │  ‹                                                 [ ⋯ ] │
-│  You say                                                 │
-│  Let's just pay it all together                          │
+│  You say  Let's just pay it all together                 │
 │   (tone syllables, strokes, small)                       │
 │                                                          │
 │  They may say                                       Next │
