@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
+import { useMemo } from "react";
 import { countOffer } from "../features/paywall/offer.ts";
 import { PaywallScreen } from "../features/paywall/paywall-screen.tsx";
 import { phraseListItems } from "../features/phrases/phrase-rows.ts";
@@ -13,19 +14,18 @@ export const Route = createFileRoute("/plans")({
   validateSearch: ({ phrase }): PaywallSearch => (typeof phrase === "string" ? { phrase } : {}),
   loaderDeps: ({ search }) => search,
   loader: async ({ deps, context: { content } }) => ({
-    counts: await countOffer(content),
     phrase: deps.phrase === undefined ? undefined : await content.getPhrase(deps.phrase),
-    items: phraseListItems(await content.listPhrases()),
   }),
   component: PaywallPage,
 });
 
 function PaywallPage() {
-  const { counts, phrase, items } = Route.useLoaderData();
-  const { db, billingApi, paddle, clock, access, stage, clickSoundsSetting } =
+  const { phrase } = Route.useLoaderData();
+  const { content, db, billingApi, paddle, clock, access, stage, clickSoundsSetting } =
     Route.useRouteContext();
   const { history } = useRouter();
   const navigate = useNavigate();
+  const items = useMemo(() => phraseListItems(content.phrases), [content]);
 
   return (
     <PaywallScreen
@@ -34,7 +34,7 @@ function PaywallPage() {
       billingApi={billingApi}
       paddle={paddle}
       clock={clock}
-      counts={counts}
+      counts={countOffer(content)}
       phrase={phrase}
       items={items}
       accessStore={access}

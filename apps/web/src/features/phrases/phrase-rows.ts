@@ -1,10 +1,10 @@
-import type { TopicPhrase } from "@streetthai/content";
+import type { PhraseSummary } from "@streetthai/content";
 
-/** What the desktop list knows about a phrase, small enough to travel with every phrase page. */
-export type PhraseListItem = Pick<TopicPhrase, "id" | "meaning" | "access">;
+/** What the desktop list knows about a phrase. */
+export type PhraseListItem = Pick<PhraseSummary, "id" | "meaning" | "access">;
 
 /** The desktop list: free phrases stand first for everybody, so nothing moves when a Pass turns on. */
-export function phraseListItems(phrases: readonly TopicPhrase[]): readonly PhraseListItem[] {
+export function phraseListItems(phrases: readonly PhraseListItem[]): readonly PhraseListItem[] {
   const items = phrases.map(({ id, meaning, access }) => ({ id, meaning, access }));
   return [
     ...items.filter(({ access }) => access === "free"),

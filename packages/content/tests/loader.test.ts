@@ -2,14 +2,14 @@ import { describe, expect, test } from "vitest";
 import {
   buildModes,
   createContentCatalog,
+  indexOf,
   InvalidBuildModeError,
-  packEntriesFrom,
+  libraryFrom,
   parseBuildMode,
   parseStudioPack,
   StudioPackError,
-  type PackEntry,
 } from "../index.ts";
-import { dish, pack, phraseCard, priceItem } from "./builders.ts";
+import { cardsOf, dish, pack, phraseCard, priceItem } from "./builders.ts";
 
 const mixedPhrases = [
   phraseCard({ id: "p-placeholder", status: "placeholder" }),
@@ -46,7 +46,7 @@ const unchecked = pack({
   phrases: [phraseCard({ id: "unchecked-placeholder", status: "placeholder" })],
   dishes: [dish({ slug: "unchecked-dish", status: "placeholder" })],
 });
-const entries = packEntriesFrom(
+const library = libraryFrom(
   [spotChecked, checksOnly, failedSpotCheck, unchecked].map(parseStudioPack),
 );
 
@@ -74,8 +74,8 @@ describe("parseBuildMode", () => {
 
 describe("createContentCatalog", () => {
   test("internal mode loads every pack and status, placeholder included", async () => {
-    const catalog = createContentCatalog("internal", entries);
-    expect(ids(await catalog.listPhrases())).toEqual([
+    const catalog = createContentCatalog("internal", library);
+    expect(ids(catalog.phrases)).toEqual([
       "p-placeholder",
       "p-generated",
       "p-audited",
@@ -87,8 +87,8 @@ describe("createContentCatalog", () => {
   });
 
   test("user-testing mode loads generated and audited items from packs that passed the automated checks", async () => {
-    const catalog = createContentCatalog("user-testing", entries);
-    expect(ids(await catalog.listPhrases())).toEqual([
+    const catalog = createContentCatalog("user-testing", library);
+    expect(ids(catalog.phrases)).toEqual([
       "p-generated",
       "p-audited",
       "checks-generated",
@@ -102,17 +102,17 @@ describe("createContentCatalog", () => {
   });
 
   test("live mode loads only packs whose spot-check passed", async () => {
-    const catalog = createContentCatalog("live", entries);
-    expect(ids(await catalog.listPhrases())).toEqual(["p-generated", "p-audited"]);
+    const catalog = createContentCatalog("live", library);
+    expect(ids(catalog.phrases)).toEqual(["p-generated", "p-audited"]);
     expect(ids(await catalog.listPrices())).toEqual(["spot-price"]);
     expect((await catalog.listDishes()).map((item) => item.slug)).toEqual(["spot-dish"]);
   });
 
   test("placeholder items never load in user-testing or live", async () => {
     for (const mode of ["user-testing", "live"] as const) {
-      const catalog = createContentCatalog(mode, entries);
+      const catalog = createContentCatalog(mode, library);
       const [phrases, prices, dishes] = await Promise.all([
-        catalog.listPhrases(),
+        cardsOf(catalog),
         catalog.listPrices(),
         catalog.listDishes(),
       ]);
@@ -124,7 +124,7 @@ describe("createContentCatalog", () => {
   test("a spot-check pass does not admit a pack that failed the automated checks", async () => {
     const catalog = createContentCatalog(
       "live",
-      packEntriesFrom([
+      libraryFrom([
         parseStudioPack(
           pack({
             automatedChecksPassed: false,
@@ -133,50 +133,36 @@ describe("createContentCatalog", () => {
         ),
       ]),
     );
-    expect(await catalog.listPhrases()).toEqual([]);
+    expect(catalog.phrases).toEqual([]);
   });
 
-  test("loads packs lazily on demand, caches each pack once, and supports pack-scoped lookups", async () => {
+  test("loads a pack on the first request for something in it, and once", async () => {
     const loads: string[] = [];
-    const lazyEntries: readonly PackEntry[] = [spotChecked, checksOnly].map((raw) => ({
-      id: raw.id,
-      async load() {
-        loads.push(raw.id);
-        return raw;
-      },
-    }));
-    const catalog = createContentCatalog("user-testing", lazyEntries);
-
+    const packs = [spotChecked, checksOnly].map(parseStudioPack);
+    const catalog = createContentCatalog("user-testing", {
+      index: indexOf(packs),
+      entries: packs.map((loaded) => ({
+        id: loaded.id,
+        async load() {
+          loads.push(loaded.id);
+          return loaded;
+        },
+      })),
+    });
+    expect(catalog.phrases).toHaveLength(3);
+    expect(catalog.dishCount).toBe(2);
     expect(loads).toEqual([]);
-    const onlyChecks = await catalog.listPhrases("checks-only");
-    expect(ids(onlyChecks)).toEqual(["checks-generated"]);
+
+    expect(catalog.peekPhrase("checks-generated")).toBeUndefined();
+    expect((await catalog.loadTopic("checks-only"))?.summary).toBe(catalog.topics[1]);
+    expect((await catalog.getPhrase("checks-generated"))?.id).toBe("checks-generated");
+    expect(catalog.peekPhrase("checks-generated")?.id).toBe("checks-generated");
+    expect(await catalog.getPhrase("p-placeholder")).toBeUndefined();
     expect(loads).toEqual(["checks-only"]);
 
-    const loadedPack = await catalog.loadPack("checks-only");
-    expect(loadedPack?.id).toBe("checks-only");
-    expect(loads).toEqual(["checks-only"]);
-
-    const foundPhrase = await catalog.getPhrase("p-audited");
-    expect(foundPhrase?.id).toBe("p-audited");
-    expect(loads).toEqual(["checks-only", "spot-checked"]);
-
-    const foundDish = await catalog.getDish("spot-dish");
-    expect(foundDish?.slug).toBe("spot-dish");
+    expect((await catalog.getDish("spot-dish"))?.slug).toBe("spot-dish");
     expect(await catalog.getDish("missing")).toBeUndefined();
-    expect(await catalog.listPacks()).toEqual([
-      {
-        id: "spot-checked",
-        automatedChecksPassed: true,
-        spotCheck: { passed: true, reviewer: "TFL reviewer", date: "2026-12-01" },
-        counts: { phrases: 2, prices: 1, dishes: 1 },
-      },
-      {
-        id: "checks-only",
-        automatedChecksPassed: true,
-        spotCheck: null,
-        counts: { phrases: 1, prices: 1, dishes: 1 },
-      },
-    ]);
+    expect(loads).toEqual(["checks-only", "spot-checked"]);
   });
 
   test("parseStudioPack throws a StudioPackError naming each broken field", () => {

@@ -9,6 +9,7 @@ import {
   spotCheckOf,
   UnknownTopicError,
   workingCopy,
+  writeIndex,
   writeJson,
 } from "./index.ts";
 
@@ -41,6 +42,7 @@ const spotChecks = {
 };
 await writeJson(libraryFiles.spotChecks, spotChecks);
 await writeJson(packFile(topicId), { ...pack, spotCheck: spotCheckOf(pack, spotChecks) });
+await writeIndex();
 console.log(
   `Recorded the spot-check of ${topicId}. Run bun fmt, then open a PR: it counts once the owner merges it.`,
 );

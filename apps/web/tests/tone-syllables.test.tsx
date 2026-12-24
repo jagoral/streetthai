@@ -1,4 +1,5 @@
 import { createContentCatalog, type Syllable } from "@streetthai/content";
+import { committedLibrary } from "@streetthai/content/committed";
 import {
   designTokens,
   designTokensCss,
@@ -14,6 +15,7 @@ import { ToneSyllables } from "../src/components/tone-syllables.tsx";
 import { DishScreen } from "../src/features/food/dish-screen.tsx";
 import globalCss from "../src/styles.css?inline";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
+import { allPhrases } from "./all-phrases.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import { lineExtremes } from "./line-extremes.ts";
@@ -25,7 +27,7 @@ import { rgb } from "./screen-checks.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
 
 const dishes = await frozenCatalog.listDishes();
-const phrases = await frozenCatalog.listPhrases();
+const phrases = await allPhrases(frozenCatalog);
 const prices = await frozenCatalog.listPrices();
 const extremes = await newExtremes();
 const steps = Array.from({ length: 21 }, (_, index) => index / 20);
@@ -194,7 +196,7 @@ describe("every line of the frozen pack, and the extremes of newer content, at 3
 
 /** The extreme lines of the committed packs that the frozen pack does not already hold. */
 async function newExtremes() {
-  const committed = createContentCatalog("internal");
+  const committed = createContentCatalog("internal", committedLibrary);
   const frozen = new Set(
     [
       ...phrases.flatMap(({ lines }) => Object.values(lines)),
@@ -203,7 +205,7 @@ async function newExtremes() {
     ].map(({ syllables }) => spelled(syllables)),
   );
   const lines = [
-    ...(await committed.listPhrases()).flatMap(({ id, lines: { male, female } }) => [
+    ...(await allPhrases(committed)).flatMap(({ id, lines: { male, female } }) => [
       { name: `${id} male`, syllables: male.syllables },
       { name: `${id} female`, syllables: female.syllables },
     ]),

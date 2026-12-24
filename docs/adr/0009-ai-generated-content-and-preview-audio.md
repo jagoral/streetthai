@@ -48,6 +48,14 @@ One **Topic** is one **Studio Pack**: its title, access, story, confirmed cultur
 - **A culture note** is a claim until a native speaker confirms it. It enters the pack only with a confirmation of its exact words; `content:manifest` prints the hash to record and refuses one of other words.
 - **A new field of a Topic** starts optional, because `content:manifest` and `content:topics` read the old files before they write new ones. Run both, then make it required and add it to the two fixtures with a Topic, `frozen-library.json` and `placeholder-thin-slice.json`, and to the test builders of `packages/content` and `packages/content-pipeline`.
 
+## The app knows the whole library at once and loads one Topic at a time
+
+`src/content/index.json` holds what lists and the Paywall need: each **Topic** with its Scenes and the tone strokes of its best-known phrase, and each phrase with its meaning and its number of **Reply Variants**. It is about a twentieth of the size of the packs. `content:topics`, `content:publish` and `content:spot-check` write it from the packs, and a test and the web build refuse one that differs. The catalog therefore answers `topics` and `phrases` without waiting, and loads a pack only for a card. Tests of screens that show Topics use the small library in `apps/web/tests/topic-library.ts`.
+
+**A page's HTML never holds the whole list.** Every phrase has two prerendered pages and the phone stores them all, so a list in each page makes the app grow with the square of the library: about 100 MB for the 223 phrases of the map, against 35 MB in this format (13 MB with the 49 phrases of today). A route loader returns only cards, and the desktop list draws 24 rows until the app runs.
+
+**The size of the installed app has a ceiling per phrase**, in `apps/web/tests/precache-size.test.ts`, so new phrases never need a new number and heavier pages fail the check. A new kind of page, such as one per **Topic**, gets its own allowance there. `library-size.yml` builds the app with a filler card for each of the 223 phrases and runs the same tests, except four that compare the committed library with the map, so a slow suite or page shows before the phrases exist.
+
 ## The recording gate refuses the whole library for one unsettled item
 
 `content:voice` builds no ElevenLabs client until the gate has passed. The gate stops, and names every item, when:

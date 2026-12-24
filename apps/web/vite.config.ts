@@ -11,7 +11,8 @@ import { loadBuildContent } from "./src/build-content.ts";
 import { BUILD_MODE } from "./src/build-mode.ts";
 
 const catalog = await loadBuildContent(BUILD_MODE);
-const [phrases, dishes] = await Promise.all([catalog.listPhrases(), catalog.listDishes()]);
+const { phrases } = catalog;
+const dishes = await catalog.listDishes();
 
 /**
  * Routes prerendered to static HTML so the service worker can precache them as the offline shell:
@@ -22,9 +23,7 @@ export const prerenderedRoutes: readonly string[] = [
   "/",
   "/phrases",
   ...phrases.map(({ id }) => `/phrases/${id}`),
-  ...phrases
-    .filter(({ replyVariants }) => replyVariants.length > 0)
-    .map(({ id }) => `/phrases/${id}/replies`),
+  ...phrases.filter(({ replies }) => replies > 0).map(({ id }) => `/phrases/${id}/replies`),
   "/food",
   ...dishes.map(({ slug }) => `/food/${slug}`),
   "/settings",

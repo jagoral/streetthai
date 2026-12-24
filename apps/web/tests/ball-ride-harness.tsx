@@ -1,3 +1,4 @@
+import { allPhrases } from "./all-phrases.ts";
 import { resetZoom } from "./zoom-text.ts";
 import {
   syllableAt,
@@ -22,7 +23,7 @@ import { pageReady } from "./page-changed.ts";
 import { PhraseCardPage } from "./phrase-card-page.tsx";
 import { mountRoutes, type MountedRoutes, type MountRoutesOptions } from "./router-harness.tsx";
 
-export const phrases = await frozenCatalog.listPhrases();
+export const phrases = await allPhrases(frozenCatalog);
 export const firstSound = 0.01;
 export const running = 0.05;
 export const flight = 340;

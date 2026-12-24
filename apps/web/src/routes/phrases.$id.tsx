@@ -1,5 +1,6 @@
 import { phraseGate } from "@streetthai/content";
 import { Navigate, Outlet, createFileRoute, notFound, useLocation } from "@tanstack/react-router";
+import { useMemo } from "react";
 import { useAccess } from "../billing/access-store.ts";
 import { ScreenFrame } from "../components/screen-frame.tsx";
 import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/phrases/$id")({
   loader: async ({ params, context }) => {
     const card = await context.content.getPhrase(params.id);
     if (card === undefined) throw notFound();
-    return { card, items: phraseListItems(await context.content.listPhrases()) };
+    return { card };
   },
   component: PhrasePages,
 });
@@ -36,9 +37,10 @@ function PhraseOnPhone() {
 }
 
 function PhraseOnDesktop() {
-  const { card, items } = Route.useLoaderData();
-  const { access: store, audio, slower, stage } = Route.useRouteContext();
+  const { card } = Route.useLoaderData();
+  const { access: store, content, audio, slower, stage } = Route.useRouteContext();
   const access = useAccess(store);
+  const items = useMemo(() => phraseListItems(content.phrases), [content]);
   const voices = usePhraseVoices();
   const opensReplies = useLocation({ select: ({ pathname }) => pathname.endsWith("/replies") });
   if (phraseGate(card, access) === "locked") {

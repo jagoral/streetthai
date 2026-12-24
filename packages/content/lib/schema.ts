@@ -263,7 +263,7 @@ export type CultureNote = z.infer<typeof cultureNoteSchema>;
 
 interface ScenedPack {
   readonly topic?: PackTopic | undefined;
-  readonly phrases: readonly Pick<PhraseCard, "id">[];
+  readonly phrases: readonly Pick<PhraseCard, "id" | "status">[];
 }
 
 function scenesHoldEveryPhrase({ topic, phrases }: ScenedPack, ctx: z.RefinementCtx): void {
@@ -284,8 +284,14 @@ function scenesHoldEveryPhrase({ topic, phrases }: ScenedPack, ctx: z.Refinement
     }
   }
   for (const id of inPack) if (!seen.has(id)) refuse(["phrases"], `${id} is in no Scene.`);
-  if (!inPack.has(topic.bestKnown)) {
+  const best = phrases.find(({ id }) => id === topic.bestKnown);
+  if (best === undefined) {
     refuse(["topic", "bestKnown"], `The pack has no phrase ${topic.bestKnown}.`);
+  } else if (
+    best.status === "placeholder" &&
+    phrases.some(({ status }) => status !== best.status)
+  ) {
+    refuse(["topic", "bestKnown"], `${best.id} is a placeholder, so testers would not see it.`);
   }
 }
 

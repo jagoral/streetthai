@@ -9,13 +9,15 @@ import { createSlowerStore } from "../src/audio/slower-store.ts";
 import type { ListAccess } from "../src/features/phrases/phrase-list.tsx";
 import { phraseListItems } from "../src/features/phrases/phrase-rows.ts";
 import { PhraseVoicesProvider, usePhraseVoices } from "../src/features/phrases/phrase-voices.tsx";
+import { PhrasesPane } from "../src/features/phrases/phrases-pane.tsx";
 import { PhrasesDesktop } from "../src/features/phrases/phrases-desktop.tsx";
+import { asTitle } from "../src/lib/as-title.ts";
 import { watchPointerFocus } from "../src/lib/pointer-focus.ts";
 import { createStageMemory, type StageMemory } from "../src/stage/stage-memory.ts";
 import { mountPaths, phraseCard, phrases, useRidePage } from "./ball-ride-harness.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
-import type { MountedRoutes } from "./router-harness.tsx";
+import { renderOnServer, type MountedRoutes } from "./router-harness.tsx";
 import { expectReadable, rgb, settle } from "./screen-checks.ts";
 
 const free: ListAccess = { hasPaidAccess: false, passEndedAt: null };
@@ -41,6 +43,22 @@ test("the list has the free phrases first, then the locked ones, as one stop for
   await expect
     .element(row("Do you take cards?, locked"))
     .toHaveAttribute("href", "/plans?phrase=pay-by-card");
+});
+
+test("the HTML of a page draws the first 24 rows, and the app opens the last row in sight", async () => {
+  const last = items.at(-1);
+  if (last === undefined) throw new Error("the list is empty");
+  const html = await renderOnServer({
+    path: `/phrases/${last.id}`,
+    component: () => (
+      <PhrasesPane items={items} openId={last.id} access={undefined} memory={createStageMemory()} />
+    ),
+  });
+  expect(html.match(/data-stage-keys/g)).toHaveLength(24);
+
+  mount(last.id);
+  const open = row(`${asTitle(last.meaning)}, locked, open`);
+  await expect.element(open).toBeInViewport();
 });
 
 test("a click opens a phrase, plays it, adds a step to Back and keeps the focus on the row", async () => {

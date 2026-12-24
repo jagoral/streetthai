@@ -1,0 +1,1068 @@
+[
+  {
+    "id": "first-days",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": false,
+    "topic": {
+      "title": "First days",
+      "access": "free",
+      "story": "Nat goes home to unpack. You eat at Lek's, buy an iced tea and a snack, then lose your way. A taxi brings you home. Finding help has your emergency lines.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "first-breakfast",
+          "title": "Breakfast at Lek's",
+          "phrases": ["not-spicy", "no-chili", "bottle-of-water", "delicious", "check-bill"]
+        },
+        {
+          "id": "tea-and-a-snack",
+          "title": "Iced tea and a snack",
+          "phrases": ["how-much", "takeaway", "less-sweet", "pay-by-scan", "pay-cash"]
+        },
+        {
+          "id": "finding-your-way",
+          "title": "Finding your way",
+          "phrases": ["learning-thai", "dont-understand", "speak-slowly", "where-toilet"]
+        },
+        {
+          "id": "finding-help",
+          "title": "Finding help",
+          "phrases": ["stop-here"]
+        }
+      ],
+      "bestKnown": "how-much",
+      "strokes": {
+        "male": [
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ]
+      }
+    },
+    "phrases": [
+      {
+        "id": "not-spicy",
+        "status": "generated",
+        "meaning": "Not spicy, please.",
+        "replies": 2
+      },
+      {
+        "id": "no-chili",
+        "status": "generated",
+        "meaning": "No chili, please.",
+        "replies": 2
+      },
+      {
+        "id": "bottle-of-water",
+        "status": "generated",
+        "meaning": "One bottle of plain water, please.",
+        "replies": 2
+      },
+      {
+        "id": "delicious",
+        "status": "generated",
+        "meaning": "It was really delicious.",
+        "replies": 2
+      },
+      {
+        "id": "check-bill",
+        "status": "generated",
+        "meaning": "Could I get the bill, please?",
+        "replies": 2
+      },
+      {
+        "id": "how-much",
+        "status": "generated",
+        "meaning": "How much is this?",
+        "replies": 2
+      },
+      {
+        "id": "takeaway",
+        "status": "generated",
+        "meaning": "I'll take it to go, please.",
+        "replies": 2
+      },
+      {
+        "id": "less-sweet",
+        "status": "generated",
+        "meaning": "Less sweet, please.",
+        "replies": 2
+      },
+      {
+        "id": "pay-by-scan",
+        "status": "generated",
+        "meaning": "Can I pay by scanning a QR code?",
+        "replies": 2
+      },
+      {
+        "id": "pay-cash",
+        "status": "generated",
+        "meaning": "I'll pay in cash.",
+        "replies": 2
+      },
+      {
+        "id": "learning-thai",
+        "status": "generated",
+        "meaning": "I'm learning Thai.",
+        "replies": 2
+      },
+      {
+        "id": "dont-understand",
+        "status": "generated",
+        "meaning": "I don't understand.",
+        "replies": 2
+      },
+      {
+        "id": "speak-slowly",
+        "status": "generated",
+        "meaning": "Please speak a bit slower.",
+        "replies": 2
+      },
+      {
+        "id": "where-toilet",
+        "status": "generated",
+        "meaning": "Where is the restroom?",
+        "replies": 2
+      },
+      {
+        "id": "stop-here",
+        "status": "generated",
+        "meaning": "Please pull over right here.",
+        "replies": 2
+      }
+    ],
+    "words": [],
+    "prices": [],
+    "dishes": []
+  },
+  {
+    "id": "street-food",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": false,
+    "topic": {
+      "title": "Street food and drinks",
+      "access": "pass",
+      "story": "Nat's friends leave, and you two go to Lek's for lunch. It is full, but there is space for two. You call Lek over, order your way, and find out how spicy \"a little\" is.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "order-it-your-way",
+          "title": "Order it your way",
+          "phrases": ["less-spicy", "fried-egg", "no-coriander", "order-holy-basil", "medium-spicy"]
+        },
+        {
+          "id": "coffee-and-cold-drinks",
+          "title": "Coffee and cold drinks",
+          "phrases": ["no-sugar", "less-ice"]
+        },
+        {
+          "id": "at-the-table",
+          "title": "At the table",
+          "phrases": ["no-ice"]
+        }
+      ],
+      "bestKnown": "less-spicy",
+      "strokes": {
+        "male": [
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ]
+      }
+    },
+    "phrases": [
+      {
+        "id": "less-spicy",
+        "status": "generated",
+        "meaning": "A bit less spicy, please.",
+        "replies": 2
+      },
+      {
+        "id": "fried-egg",
+        "status": "generated",
+        "meaning": "Add a fried egg, please.",
+        "replies": 2
+      },
+      {
+        "id": "no-coriander",
+        "status": "generated",
+        "meaning": "No coriander, please.",
+        "replies": 2
+      },
+      {
+        "id": "order-holy-basil",
+        "status": "generated",
+        "meaning": "Holy basil stir-fry with minced pork, no chili, and a fried egg, please.",
+        "replies": 2
+      },
+      {
+        "id": "medium-spicy",
+        "status": "generated",
+        "meaning": "Medium spicy, please.",
+        "replies": 2
+      },
+      {
+        "id": "no-sugar",
+        "status": "generated",
+        "meaning": "No sugar, please.",
+        "replies": 2
+      },
+      {
+        "id": "less-ice",
+        "status": "generated",
+        "meaning": "Less ice, please.",
+        "replies": 2
+      },
+      {
+        "id": "no-ice",
+        "status": "generated",
+        "meaning": "No ice, please.",
+        "replies": 2
+      }
+    ],
+    "words": [],
+    "prices": [],
+    "dishes": []
+  },
+  {
+    "id": "shopping",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": false,
+    "topic": {
+      "title": "Paying and shopping",
+      "access": "pass",
+      "story": "You and Nat cross the road to the market. You look, you bargain, you say no once. Then the 7-Eleven, and iced drinks at a cafe. Who is paying?",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "at-the-market",
+          "title": "At the market",
+          "phrases": ["change-for-thousand"]
+        },
+        {
+          "id": "at-the-7-eleven",
+          "title": "At the 7-Eleven",
+          "phrases": ["card-minimum", "no-bag", "pay-with-qr"]
+        },
+        {
+          "id": "who-is-paying",
+          "title": "Who is paying?",
+          "phrases": ["where-atm", "pay-by-card", "split-bill", "pay-together"]
+        }
+      ],
+      "bestKnown": "change-for-thousand",
+      "strokes": {
+        "male": [
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ]
+      }
+    },
+    "phrases": [
+      {
+        "id": "change-for-thousand",
+        "status": "generated",
+        "meaning": "Do you have change for a thousand baht?",
+        "replies": 2
+      },
+      {
+        "id": "card-minimum",
+        "status": "generated",
+        "meaning": "What's the minimum amount to pay by card?",
+        "replies": 2
+      },
+      {
+        "id": "no-bag",
+        "status": "generated",
+        "meaning": "I don't need a bag.",
+        "replies": 2
+      },
+      {
+        "id": "pay-with-qr",
+        "status": "generated",
+        "meaning": "QR scan.",
+        "replies": 2
+      },
+      {
+        "id": "where-atm",
+        "status": "generated",
+        "meaning": "Where is the ATM?",
+        "replies": 2
+      },
+      {
+        "id": "pay-by-card",
+        "status": "generated",
+        "meaning": "Do you take cards?",
+        "replies": 2
+      },
+      {
+        "id": "split-bill",
+        "status": "generated",
+        "meaning": "Can we pay separately?",
+        "replies": 2
+      },
+      {
+        "id": "pay-together",
+        "status": "generated",
+        "meaning": "Let's just pay it all together.",
+        "replies": 2
+      }
+    ],
+    "words": [],
+    "prices": [],
+    "dishes": []
+  },
+  {
+    "id": "getting-around",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": false,
+    "topic": {
+      "title": "Getting around",
+      "access": "pass",
+      "story": "Nat rides ahead to the old town, and you follow. You ask the way and take a taxi. To get around on your own, you rent a scooter for three days.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "in-the-taxi",
+          "title": "In the taxi",
+          "phrases": ["use-meter", "turn-left-here"]
+        }
+      ],
+      "bestKnown": "use-meter",
+      "strokes": {
+        "male": [
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ]
+      }
+    },
+    "phrases": [
+      {
+        "id": "use-meter",
+        "status": "generated",
+        "meaning": "Will you use the meter?",
+        "replies": 2
+      },
+      {
+        "id": "turn-left-here",
+        "status": "generated",
+        "meaning": "Turn left up ahead, please.",
+        "replies": 2
+      }
+    ],
+    "words": [],
+    "prices": [],
+    "dishes": []
+  },
+  {
+    "id": "out-and-about",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": false,
+    "topic": {
+      "title": "Out and about",
+      "access": "pass",
+      "story": "You and Nat see the temple and its small museum. Then you find a cafe, charge your phone, and end the afternoon with a massage. Between cities is for travel days.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "temple-and-museum",
+          "title": "Temple and museum",
+          "phrases": ["admission-fee", "take-photo"]
+        },
+        {
+          "id": "cafe-and-massage",
+          "title": "Cafe and massage",
+          "phrases": ["wifi-password"]
+        }
+      ],
+      "bestKnown": "take-photo",
+      "strokes": {
+        "male": [
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ]
+      }
+    },
+    "phrases": [
+      {
+        "id": "admission-fee",
+        "status": "generated",
+        "meaning": "How much is the admission fee?",
+        "replies": 2
+      },
+      {
+        "id": "take-photo",
+        "status": "generated",
+        "meaning": "Can I take a photo here?",
+        "replies": 2
+      },
+      {
+        "id": "wifi-password",
+        "status": "generated",
+        "meaning": "What is the Wi-Fi password?",
+        "replies": 2
+      }
+    ],
+    "words": [],
+    "prices": [],
+    "dishes": []
+  },
+  {
+    "id": "home",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": false,
+    "topic": {
+      "title": "Home and deliveries",
+      "access": "pass",
+      "story": "Back at the condo you rent for a month, a rider is at the wrong door and the air conditioner is warm. You drop off your washing and ask to stay another month.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "the-rider-is-here",
+          "title": "The rider is here",
+          "phrases": ["leave-at-lobby", "wait-a-moment", "coming-down"]
+        },
+        {
+          "id": "something-is-broken",
+          "title": "Something is broken",
+          "phrases": ["aircon-not-cold", "aircon-technician", "time-tomorrow"]
+        },
+        {
+          "id": "rent-keys-laundry",
+          "title": "Rent, keys and laundry",
+          "phrases": ["rent-transferred", "laundry-ready"]
+        }
+      ],
+      "bestKnown": "leave-at-lobby",
+      "strokes": {
+        "male": [
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ]
+      }
+    },
+    "phrases": [
+      {
+        "id": "leave-at-lobby",
+        "status": "generated",
+        "meaning": "You can leave it at the lobby.",
+        "replies": 2
+      },
+      {
+        "id": "wait-a-moment",
+        "status": "generated",
+        "meaning": "Please wait a moment.",
+        "replies": 2
+      },
+      {
+        "id": "coming-down",
+        "status": "generated",
+        "meaning": "Coming down now, 5 minutes.",
+        "replies": 2
+      },
+      {
+        "id": "aircon-not-cold",
+        "status": "generated",
+        "meaning": "The air conditioner isn't cold.",
+        "replies": 2
+      },
+      {
+        "id": "aircon-technician",
+        "status": "generated",
+        "meaning": "The AC isn't cold; could you send a technician?",
+        "replies": 2
+      },
+      {
+        "id": "time-tomorrow",
+        "status": "generated",
+        "meaning": "What time works tomorrow?",
+        "replies": 2
+      },
+      {
+        "id": "rent-transferred",
+        "status": "generated",
+        "meaning": "I've transferred the rent already.",
+        "replies": 2
+      },
+      {
+        "id": "laundry-ready",
+        "status": "generated",
+        "meaning": "Is my laundry ready yet?",
+        "replies": 2
+      }
+    ],
+    "words": [],
+    "prices": [],
+    "dishes": []
+  },
+  {
+    "id": "muay-thai",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": false,
+    "topic": {
+      "title": "Muay Thai",
+      "access": "pass",
+      "story": "You are well again, and Lek calls out as you walk to your first class. The trainer lends you gloves, shows you a kick, holds the pads, and does not believe you are tired.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "on-the-pads",
+          "title": "On the pads",
+          "phrases": ["go-lighter", "one-more-round"]
+        },
+        {
+          "id": "catch-your-breath",
+          "title": "Catch your breath",
+          "phrases": ["go-harder", "short-rest", "see-you-tomorrow"]
+        }
+      ],
+      "bestKnown": "one-more-round",
+      "strokes": {
+        "male": [
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ]
+      }
+    },
+    "phrases": [
+      {
+        "id": "go-lighter",
+        "status": "generated",
+        "meaning": "Go a bit lighter, please.",
+        "replies": 2
+      },
+      {
+        "id": "one-more-round",
+        "status": "generated",
+        "meaning": "One more round!",
+        "replies": 2
+      },
+      {
+        "id": "go-harder",
+        "status": "generated",
+        "meaning": "Harder, please.",
+        "replies": 2
+      },
+      {
+        "id": "short-rest",
+        "status": "generated",
+        "meaning": "Can I rest for a moment?",
+        "replies": 2
+      },
+      {
+        "id": "see-you-tomorrow",
+        "status": "generated",
+        "meaning": "See you tomorrow.",
+        "replies": 2
+      }
+    ],
+    "words": [],
+    "prices": [],
+    "dishes": []
+  },
+  {
+    "id": "thin-slice",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "phrases": [],
+    "words": [],
+    "prices": [
+      {
+        "id": "baht-20",
+        "status": "generated"
+      },
+      {
+        "id": "baht-40",
+        "status": "generated"
+      },
+      {
+        "id": "baht-14",
+        "status": "generated"
+      },
+      {
+        "id": "baht-50",
+        "status": "generated"
+      },
+      {
+        "id": "baht-15",
+        "status": "generated"
+      },
+      {
+        "id": "baht-60",
+        "status": "generated"
+      },
+      {
+        "id": "baht-16",
+        "status": "generated"
+      },
+      {
+        "id": "baht-21",
+        "status": "generated"
+      },
+      {
+        "id": "baht-100",
+        "status": "generated"
+      },
+      {
+        "id": "baht-105",
+        "status": "generated"
+      },
+      {
+        "id": "baht-120",
+        "status": "generated"
+      },
+      {
+        "id": "baht-150",
+        "status": "generated"
+      },
+      {
+        "id": "baht-250",
+        "status": "generated"
+      },
+      {
+        "id": "baht-1200",
+        "status": "generated"
+      },
+      {
+        "id": "baht-1500",
+        "status": "generated"
+      },
+      {
+        "id": "baht-95",
+        "status": "generated"
+      }
+    ],
+    "dishes": [
+      {
+        "slug": "pad-kra-pao",
+        "status": "generated"
+      },
+      {
+        "slug": "khao-soi",
+        "status": "generated"
+      },
+      {
+        "slug": "som-tam",
+        "status": "generated"
+      },
+      {
+        "slug": "pad-thai",
+        "status": "generated"
+      },
+      {
+        "slug": "tom-yum-goong",
+        "status": "generated"
+      },
+      {
+        "slug": "tom-kha-gai",
+        "status": "generated"
+      },
+      {
+        "slug": "green-curry",
+        "status": "generated"
+      },
+      {
+        "slug": "massaman-curry",
+        "status": "generated"
+      },
+      {
+        "slug": "panang-curry",
+        "status": "generated"
+      },
+      {
+        "slug": "khao-man-gai",
+        "status": "generated"
+      },
+      {
+        "slug": "khao-pad",
+        "status": "generated"
+      },
+      {
+        "slug": "khao-kha-moo",
+        "status": "generated"
+      },
+      {
+        "slug": "moo-ping",
+        "status": "generated"
+      },
+      {
+        "slug": "gai-yang",
+        "status": "generated"
+      },
+      {
+        "slug": "larb-moo",
+        "status": "generated"
+      },
+      {
+        "slug": "nam-tok-moo",
+        "status": "generated"
+      },
+      {
+        "slug": "pad-see-ew",
+        "status": "generated"
+      },
+      {
+        "slug": "rad-na",
+        "status": "generated"
+      },
+      {
+        "slug": "boat-noodles",
+        "status": "generated"
+      },
+      {
+        "slug": "khao-mok-gai",
+        "status": "generated"
+      },
+      {
+        "slug": "khao-kai-jiao",
+        "status": "generated"
+      },
+      {
+        "slug": "pad-pak-boong",
+        "status": "generated"
+      },
+      {
+        "slug": "mango-sticky-rice",
+        "status": "generated"
+      },
+      {
+        "slug": "sticky-rice",
+        "status": "generated"
+      },
+      {
+        "slug": "sai-krok-isan",
+        "status": "generated"
+      },
+      {
+        "slug": "hoi-tod",
+        "status": "generated"
+      },
+      {
+        "slug": "joke",
+        "status": "generated"
+      },
+      {
+        "slug": "kana-moo-krob",
+        "status": "generated"
+      },
+      {
+        "slug": "tom-yum-noodles",
+        "status": "generated"
+      },
+      {
+        "slug": "thai-iced-tea",
+        "status": "generated"
+      }
+    ]
+  }
+]

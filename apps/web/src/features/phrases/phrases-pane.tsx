@@ -1,5 +1,5 @@
 import { phraseGate } from "@streetthai/content";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useHydrated, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { formatCalendarDate } from "../../billing/use-entitlement.ts";
 import { asTitle } from "../../lib/as-title.ts";
@@ -28,9 +28,23 @@ export interface PhrasesPaneProps {
 
 /**
  * The phrases left of the stage. A click opens a phrase and plays it, and adds a step to Back. Up and
- * Down open the next one silently and replace the address. A locked phrase opens the Paywall.
+ * Down open the next one silently and replace the address. A locked phrase opens the Paywall. The HTML
+ * of a page holds only the first rows, because every phrase page would otherwise carry the whole list;
+ * all of them come, and the open one into sight, when the app runs.
  */
-export function PhrasesPane({
+export function PhrasesPane({ items, ...pane }: PhrasesPaneProps) {
+  const hydrated = useHydrated();
+  return hydrated ? (
+    <Pane key="all" items={items} {...pane} />
+  ) : (
+    <Pane key="first" items={items.slice(0, rowsInHtml)} {...pane} />
+  );
+}
+
+/** How many rows stand in the HTML of a page. They fill a window 1280 px high before the app runs. */
+export const rowsInHtml = 24;
+
+function Pane({
   items,
   openId,
   access,

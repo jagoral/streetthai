@@ -4,7 +4,7 @@ import {
   checkLibrary,
   createContentCatalog,
   LibraryError,
-  packEntriesFrom,
+  libraryFrom,
   parseStudioPack,
   type BuildMode,
   type PhraseAccess,
@@ -141,7 +141,7 @@ describe("a live build refuses", () => {
     ["it failed the native spot-check", { spotCheck: { ...passed, passed: false } }],
     ["some of its items are not published in their approved text", { isWhole: false }],
     ["its automated checks did not pass", { automatedChecksPassed: false }],
-  ])("a free or a paid Topic when %s, and the catalog hides it", async (reason, overrides) => {
+  ])("a free or a paid Topic when %s, and the catalog hides it", (reason, overrides) => {
     for (const [id, access] of [
       ["first-days", "free"],
       ["shopping", "pass"],
@@ -149,7 +149,7 @@ describe("a live build refuses", () => {
       const packs = [...library.filter((one) => one.id !== id), topicPack(id, access, overrides)];
       expect(problems("live", packs)).toContain(`The pack ${id} cannot go live: ${reason}.`);
       expect(problems("internal", packs)).toEqual([]);
-      const shown = await createContentCatalog("live", packEntriesFrom(packs)).listPhrases();
+      const shown = createContentCatalog("live", libraryFrom(packs)).phrases;
       expect(shown.map(({ topicId }) => topicId)).not.toContain(id);
       expect(shown.length).toBeGreaterThan(0);
     }
@@ -189,12 +189,12 @@ describe("a live build refuses", () => {
     ]);
   });
 
-  test("a free Topic that somebody put off, while a paid one may wait and stays hidden", async () => {
+  test("a free Topic that somebody put off, while a paid one may wait and stays hidden", () => {
     const early = topicPack("fruit", "pass", { spotCheck: null });
     expect(problems("live", [...library, early], ["fruit"])).toEqual([]);
     const ready = [...library, topicPack("fruit", "pass")];
-    const live = createContentCatalog("live", packEntriesFrom(ready), ["fruit"]);
-    const topics = (await live.listPhrases()).map(({ topicId }) => topicId);
+    const live = createContentCatalog("live", libraryFrom(ready), ["fruit"]);
+    const topics = live.phrases.map(({ topicId }) => topicId);
     expect(topics.toSorted()).toEqual(["first-days", "greetings", "shopping"]);
     expect(problems("live", library, ["greetings"])).toContain(
       "The free Topic greetings cannot wait.",

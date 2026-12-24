@@ -1,4 +1,5 @@
 import { type TopicPhrase } from "@streetthai/content";
+import { allPhrases } from "./all-phrases.ts";
 import { passList } from "./list-access.ts";
 import { designTokens, designTokensCss, tones, type Tone } from "@streetthai/ui";
 import { useParams } from "@tanstack/react-router";
@@ -187,7 +188,7 @@ test("Slower stays on until tapped again and fills instead of drawing an outline
 
 test("Slower stays on in the next card, and off once it is tapped off there", async () => {
   const audio = new FakeAudioPlayer();
-  const [first, second] = await frozenCatalog.listPhrases();
+  const [first, second] = await allPhrases(frozenCatalog);
   if (first === undefined || second === undefined) throw new Error("the pack has too few phrases");
   mountPhrases([first, second], audio, `/phrases/${first.id}`);
   const slower = page.getByRole("button", { name: "Slower" });

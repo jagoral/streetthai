@@ -1,6 +1,6 @@
 import type { ContentCatalog } from "@streetthai/content";
 
-/** What the Thailand Pass unlocks and what is free, counted from the loaded content. */
+/** What the Thailand Pass unlocks and what is free, counted from the content of this build. */
 export interface OfferCounts {
   readonly passPhrases: number;
   readonly passReplies: number;
@@ -18,13 +18,12 @@ export const STATEMENT_DESCRIPTOR = "PADDLE.NET* STREETTHAI";
 export const EU_ART_16M_CONSENT_LABEL =
   "I hereby consent to the immediate performance of the contract and acknowledge that I will lose my right of withdrawal once the download or streaming of the digital content has begun.";
 
-export async function countOffer(content: ContentCatalog): Promise<OfferCounts> {
-  const [phrases, dishes] = await Promise.all([content.listPhrases(), content.listDishes()]);
+export function countOffer({ phrases, dishCount }: ContentCatalog): OfferCounts {
   const pass = phrases.filter(({ access }) => access === "pass");
   return {
     passPhrases: pass.length,
-    passReplies: pass.flatMap(({ replyVariants }) => replyVariants).length,
+    passReplies: pass.reduce((total, { replies }) => total + replies, 0),
     freePhrases: phrases.length - pass.length,
-    dishes: dishes.length,
+    dishes: dishCount,
   };
 }

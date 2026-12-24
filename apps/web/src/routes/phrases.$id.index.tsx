@@ -1,9 +1,10 @@
-import { phraseGate, type TopicPhrase } from "@streetthai/content";
+import { phraseGate } from "@streetthai/content";
 import { createFileRoute, getRouteApi, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
 import { useAccess } from "../billing/access-store.ts";
 import { PhraseCardScreen } from "../features/phrases/phrase-card-screen.tsx";
 import type { PhraseNeighbours } from "../features/phrases/phrase-swipe.tsx";
+import { phraseListItems } from "../features/phrases/phrase-rows.ts";
+import { usePhraseCards } from "../features/phrases/use-phrase-cards.ts";
 import { usePhraseVoices } from "../features/phrases/phrase-voices.tsx";
 
 export const Route = createFileRoute("/phrases/$id/")({ component: PhraseCardPage });
@@ -30,20 +31,24 @@ function PhraseCardPage() {
 
 /** The phrases beside this one in the list, as far as the learner may open them. */
 function useNeighbours(): PhraseNeighbours {
-  const { card, items } = phrase.useLoaderData();
-  const { access: store, content } = Route.useRouteContext();
+  const { card } = phrase.useLoaderData();
+  const { access: store, clock, content } = Route.useRouteContext();
   const access = useAccess(store);
-  const [cards, setCards] = useState<readonly TopicPhrase[]>([]);
-
-  useEffect(() => {
-    void content.listPhrases().then(setCards);
-  }, [content]);
-
+  const items = phraseListItems(content.phrases);
   const at = items.findIndex(({ id }) => id === card.id);
   const openAt = (index: number) => {
-    const id = items[index]?.id;
-    const found = cards.find((other) => other.id === id);
-    return found !== undefined && phraseGate(found, access) === "open" ? found : undefined;
+    const item = items[index];
+    return item !== undefined && phraseGate(item, access) === "open" ? item.id : undefined;
   };
-  return { previous: openAt(at - 1), next: openAt(at + 1) };
+  const previous = openAt(at - 1);
+  const next = openAt(at + 1);
+  const { cardOf } = usePhraseCards(
+    content,
+    [previous, next].filter((id) => id !== undefined),
+    clock,
+  );
+  return {
+    previous: previous === undefined ? undefined : cardOf(previous),
+    next: next === undefined ? undefined : cardOf(next),
+  };
 }

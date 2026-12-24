@@ -3,12 +3,13 @@ import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import {
   createContentCatalog,
-  packEntriesFrom,
+  libraryFrom,
   parseStudioPack,
   voices,
   type Syllable,
   type Voice,
 } from "../index.ts";
+import { cardsOf } from "./builders.ts";
 
 const repoRoot = join(import.meta.dirname, "../../..");
 const committedThaiSources = [
@@ -21,16 +22,16 @@ const politePair = /ครับ\/(ค่ะ|คะ)/g;
 
 const decisionsLogExceptions = ["dish pad-kra-pao female"];
 
-const placeholderEntries = packEntriesFrom([
+const placeholderLibrary = libraryFrom([
   parseStudioPack(
     JSON.parse(
       readFileSync(join(repoRoot, "src/content/fixtures/placeholder-thin-slice.json"), "utf8"),
     ),
   ),
 ]);
-const internalCatalog = createContentCatalog("internal", placeholderEntries);
+const internalCatalog = createContentCatalog("internal", placeholderLibrary);
 const seed = {
-  phrases: await internalCatalog.listPhrases(),
+  phrases: await cardsOf(internalCatalog),
   prices: await internalCatalog.listPrices(),
   dishes: await internalCatalog.listDishes(),
 };
@@ -46,8 +47,8 @@ describe("placeholder fixture pack", () => {
     const statuses = [...seed.phrases, ...seed.prices, ...seed.dishes].map((item) => item.status);
     expect(new Set(statuses)).toEqual(new Set(["placeholder"]));
     for (const mode of ["user-testing", "live"] as const) {
-      const catalog = createContentCatalog(mode, placeholderEntries);
-      expect(await catalog.listPhrases()).toEqual([]);
+      const catalog = createContentCatalog(mode, placeholderLibrary);
+      expect(catalog.phrases).toEqual([]);
       expect(await catalog.listPrices()).toEqual([]);
       expect(await catalog.listDishes()).toEqual([]);
     }

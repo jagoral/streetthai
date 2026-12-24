@@ -1,6 +1,6 @@
 import {
   createContentCatalog,
-  packEntriesFrom,
+  libraryFrom,
   type PhraseCard,
   type StudioPack,
 } from "@streetthai/content";
@@ -53,7 +53,7 @@ function contextWith(phrase: PhraseCard): RouterContext {
     designTokensCss: "",
     db,
     registerServiceWorker: () => {},
-    content: createContentCatalog("internal", packEntriesFrom([packWith(phrase)])),
+    content: createContentCatalog("internal", libraryFrom([packWith(phrase)])),
     audio: new FakeAudioPlayer(),
     clickSounds: new FakeClickSounds(),
     clickSoundsSetting: clickSoundsSetting(),

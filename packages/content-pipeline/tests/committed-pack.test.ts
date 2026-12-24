@@ -1,13 +1,16 @@
-import { committedPackEntries, freeTopics, parseStudioPack, voices } from "@streetthai/content";
+import { freeTopics, parseStudioPack, voices } from "@streetthai/content";
+import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import frozenLibrary from "../../../src/content/fixtures/frozen-library.json";
 import {
   cardsOf,
   numberReadings,
+  publishedIndex,
   readLibrary,
   refreshedPacks,
   repoRoot,
   soundSpellingProblems,
+  unlisted,
   workingCopy,
   type Library,
 } from "../index.ts";
@@ -47,6 +50,15 @@ test("each pack is what the manifest and the decisions make of it; if not, run c
   expect(byId(library.published)).toEqual(byId(refreshedPacks(library)));
 });
 
+test("the index says what the packs say, in the order of the map; if not, run content:topics", () => {
+  expect(committedLibrary.index).toEqual(publishedIndex(library));
+});
+
+test("a pack that packs.ts does not import is named", () => {
+  const list = 'await import("../../../src/content/packs/first-days.json")';
+  expect(unlisted(["first-days", "greetings"], list)).toEqual(["greetings"]);
+});
+
 test("Learners have every item from before the map that nobody cut", () => {
   const published = new Set(library.published.flatMap(cardsOf).map(([id]) => id));
   const lost = frozenLibrary
@@ -60,7 +72,7 @@ test("Learners have every item from before the map that nobody cut", () => {
 test("packages/content/lib/packs.ts has every published pack, in the order of the library map", () => {
   const published = new Set(library.published.map(({ id }) => id));
   const inMapOrder = library.manifest.topics.map(({ id }) => id).filter((id) => published.has(id));
-  expect(committedPackEntries.map(({ id }) => id)).toEqual(inMapOrder);
+  expect(committedLibrary.entries.map(({ id }) => id)).toEqual(inMapOrder);
 });
 
 test("exactly the Topics the map gives away are free", () => {

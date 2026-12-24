@@ -1,17 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useMemo } from "react";
 import { useAccess } from "../../billing/access-store.ts";
 import {
   useLearnerVoice,
   useLearnerVoiceChoice,
 } from "../../features/learner/use-learner-voice.ts";
-import { PhraseList } from "../../features/phrases/phrase-list.tsx";
+import { loadPhrasesTab } from "../../features/phrases/phrase-cards.ts";
 import { phraseListItems } from "../../features/phrases/phrase-rows.ts";
 import { PhraseVoicesProvider, usePhraseVoices } from "../../features/phrases/phrase-voices.tsx";
+import { PhrasesTab } from "../../features/phrases/phrases-tab.tsx";
 import { PhrasesDesktop } from "../../features/phrases/phrases-desktop.tsx";
 import { ByWidth } from "../../stage/by-width.tsx";
 
 export const Route = createFileRoute("/_tabs/phrases")({
-  loader: ({ context }) => context.content.listPhrases(),
+  loader: ({ context }) => loadPhrasesTab(context),
   component: PhrasesPage,
 });
 
@@ -30,14 +32,15 @@ function PhrasesPage() {
 }
 
 function PhrasesOnPhone() {
-  const phrases = Route.useLoaderData();
-  const { access, audio, db, focusReturn } = Route.useRouteContext();
-  const voice = useLearnerVoice(db);
+  const free = Route.useLoaderData();
+  const { access, audio, clock, content, db, focusReturn } = Route.useRouteContext();
   return (
-    <PhraseList
-      phrases={phrases}
+    <PhrasesTab
+      content={content}
+      free={free}
+      clock={clock}
       audio={audio}
-      voice={voice}
+      voice={useLearnerVoice(db)}
       access={useAccess(access)}
       focusReturn={focusReturn}
     />
@@ -46,13 +49,13 @@ function PhrasesOnPhone() {
 
 /** The first free phrase is open and silent. */
 function PhrasesOnDesktop() {
-  const phrases = Route.useLoaderData();
-  const { access, audio, slower, stage } = Route.useRouteContext();
-  const items = phraseListItems(phrases);
+  const cards = Route.useLoaderData();
+  const { access, audio, content, slower, stage } = Route.useRouteContext();
+  const items = useMemo(() => phraseListItems(content.phrases), [content]);
   return (
     <PhrasesDesktop
       items={items}
-      card={phrases.find(({ id }) => id === items[0]?.id)}
+      card={cards.find(({ id }) => id === items[0]?.id)}
       access={useAccess(access)}
       audio={audio}
       slower={slower}

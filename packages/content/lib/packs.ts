@@ -1,14 +1,20 @@
+import committedIndex from "../../../src/content/index.json" with { type: "json" };
+import { parseLibraryIndex, type LibraryIndex } from "./library-index.ts";
+
 /** Lazy loader for one committed Studio Pack JSON file. */
 export interface PackEntry {
   readonly id: string;
   load(): Promise<unknown>;
 }
 
-/**
- * Committed Studio Packs, loaded on demand so routes and builds parse only the packs they need. Topics
- * stand in the order of the library map, which is the order Learners see them in.
- */
-export const committedPackEntries: readonly PackEntry[] = [
+/** Packs that load on demand, and an index that is there at once. */
+export interface PackLibrary {
+  readonly index: LibraryIndex;
+  readonly entries: readonly PackEntry[];
+}
+
+/** The committed Studio Packs, in the order of the library map, which is the order of the Topics. */
+const committedPackEntries: readonly PackEntry[] = [
   {
     id: "first-days",
     async load() {
@@ -66,3 +72,9 @@ export const committedPackEntries: readonly PackEntry[] = [
     },
   },
 ];
+
+/** What the app shows. `content:topics` writes the index, and the web build refuses a stale one. */
+export const committedLibrary: PackLibrary = {
+  index: parseLibraryIndex(committedIndex),
+  entries: committedPackEntries,
+};
