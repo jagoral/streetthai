@@ -139,40 +139,156 @@ test("a removed phrase leaves a deleted document, and saving it again makes that
   expect(await onDisk("how-much")).toMatchObject({ id: "how-much", _deleted: false });
 });
 
-test("a save that the disk refuses fails, shows nothing as saved, and the next one works", async () => {
-  const disk = { isFull: false };
+test("after the disk refuses a read or a write, the same tap works once there is room again", async () => {
+  const disk: Disk = { refuses: undefined };
   await withDb(async (db) => {
-    disk.isFull = true;
+    const { memoryBank } = db;
+    const howMuch = await memoryBank.save("how-much", NOON);
+    await memoryBank.save("pay-cash", NOON);
+    const attempts = [
+      {
+        ids: ["check-bill", "pay-cash", "how-much"],
+        run: () => memoryBank.save("check-bill", NOON),
+      },
+      { ids: ["check-bill", "pay-cash"], run: () => memoryBank.remove(["how-much"]) },
+      { ids: ["check-bill", "pay-cash", "how-much"], run: () => memoryBank.restore([howMuch]) },
+    ];
+    for (const { ids, run } of attempts) {
+      for (const refused of ["reads", "writes"] as const) {
+        disk.refuses = refused;
+        await run().catch(() => undefined);
+        disk.refuses = undefined;
+      }
+      await run();
+      expect(savedIds(db)).toEqual(ids);
+    }
+  }, dexieOn(disk));
+});
+
+test("a refused save rejects, shows nothing as saved, and leaves nothing on the disk", async () => {
+  const disk: Disk = { refuses: undefined };
+  await withDb(async (db) => {
+    disk.refuses = "writes";
     await expect(db.memoryBank.save("how-much", NOON)).rejects.toThrow("the disk is full");
     expect(savedIds(db)).toEqual([]);
-    disk.isFull = false;
-    await db.memoryBank.save("pay-cash", NOON);
-    expect(savedIds(db)).toEqual(["pay-cash"]);
-  }, dexieThatCanFill(disk));
+    disk.refuses = undefined;
+  }, dexieOn(disk));
+  expect(await onDisk("how-much")).toBeUndefined();
+});
+
+test("removing several phrases removes all of them or none", async () => {
+  const disk: Disk = { refuses: undefined };
   await withDb(async (db) => {
-    expect(savedIds(db)).toEqual(["pay-cash"]);
+    await db.memoryBank.save("how-much", NOON);
+    await db.memoryBank.save("pay-cash", NOON);
+    disk.refuses = "writes";
+    await expect(db.memoryBank.remove(["how-much", "pay-cash"])).rejects.toThrow(
+      "the disk is full",
+    );
+    disk.refuses = undefined;
+    expect(savedIds(db)).toEqual(["pay-cash", "how-much"]);
+    await db.memoryBank.remove(["how-much", "pay-cash"]);
+    expect(savedIds(db)).toEqual([]);
+  }, dexieOn(disk));
+});
+
+test("phrases that could not be read once load at the next try", async () => {
+  await withDb((db) => db.memoryBank.save("how-much", NOON));
+  const disk: Disk = { refuses: undefined };
+  const db = await createDb({ storage: dexieOn(disk), name: TEST_DB_NAME });
+  try {
+    disk.refuses = "reads";
+    await db.memoryBank.preload();
+    expect(savedIds(db)).toBeUndefined();
+    disk.refuses = undefined;
+    await db.memoryBank.preload();
+    expect(savedIds(db)).toEqual(["how-much"]);
+  } finally {
+    await db.close();
+  }
+});
+
+test("saves that were asked for before the app closes are there in their order", async () => {
+  await withDb((db) => {
+    for (const phraseId of ["how-much", "pay-cash", "check-bill"]) {
+      void db.memoryBank.save(phraseId, NOON);
+    }
+    return Promise.resolve();
+  });
+  await withDb(async (db) => {
+    expect(savedIds(db)).toEqual(["check-bill", "pay-cash", "how-much"]);
   });
 });
 
-test("a phone without room for the Memory Bank still opens its settings and its Pass", async () => {
+test("a phone where RxDB cannot create the Memory Bank still opens its settings and its Pass", async () => {
   await withDb((db) => db.savePoliteParticle("ka"));
   const storage = getRxStorageDexie();
-  const withoutRoom: DexieStorage = {
+  const refusing: DexieStorage = {
     ...storage,
     createStorageInstance: (params) =>
-      params.collectionName === "memory_bank"
-        ? Promise.reject(new Error("the disk is full"))
-        : storage.createStorageInstance(params),
+      params.collectionName === "memory_bank" ? refuse() : storage.createStorageInstance(params),
   };
   await withDb(async (db) => {
-    expect(db.politeParticle()).toBe("ka");
-    expect(db.memoryBank.phrases()).toBeUndefined();
-    await expect(db.memoryBank.save("how-much", NOON)).rejects.toThrow("could not open");
-  }, withoutRoom);
+    await expect(db.memoryBank.save("how-much", NOON)).rejects.toThrow("the disk is full");
+    expectOnlyMemoryBankMissing(db);
+  }, refusing);
 });
 
-function savedIds(db: StreetThaiDb): string[] {
-  return (db.memoryBank.phrases() ?? []).map((phrase) => phrase.id);
+test("a phone where IndexedDB refuses one more database still opens its settings and its Pass", async () => {
+  await withDb((db) => db.savePoliteParticle("ka"));
+  const asked = Promise.withResolvers<void>();
+  const storage = getRxStorageDexie({
+    async onCreate(_database, name) {
+      if (!name.endsWith("--memory_bank")) return;
+      await asked.promise;
+      await refuse();
+    },
+  });
+  const db = await createDb({ storage, name: TEST_DB_NAME });
+  try {
+    const loading = db.memoryBank.preload();
+    await Promise.all([db.learnerSettings.preload(), db.entitlement.preload()]);
+    asked.resolve();
+    await loading;
+    await expect(db.memoryBank.save("how-much", NOON)).rejects.toThrow("the disk is full");
+    expectOnlyMemoryBankMissing(db);
+  } finally {
+    await db.close();
+  }
+});
+
+test("a Pass and a polite word that the disk refused once can be stored at the next try", async () => {
+  const disk: Disk = { refuses: undefined };
+  const pass = {
+    status: "thailand_pass",
+    expiresAt: EXPIRES,
+    passEndedAt: null,
+    checkedAt: NOON,
+  } as const;
+  await withDb(async (db) => {
+    for (const refused of ["reads", "writes"] as const) {
+      disk.refuses = refused;
+      await db.reconcileEntitlement(pass, NOON).catch(() => undefined);
+      await db.savePoliteParticle("ka").catch(() => undefined);
+    }
+    disk.refuses = undefined;
+    await db.reconcileEntitlement(pass, NOON);
+    await db.savePoliteParticle("ka");
+  }, dexieOn(disk));
+  await withDb(async (db) => {
+    expect(db.readOfflineEntitlement(NOON).hasPaidAccess).toBe(true);
+    expect(db.politeParticle()).toBe("ka");
+  });
+});
+
+function expectOnlyMemoryBankMissing(db: StreetThaiDb): void {
+  expect(db.politeParticle()).toBe("ka");
+  expect(db.readOfflineEntitlement(NOON).status).toBe("free");
+  expect(db.memoryBank.phrases()).toBeUndefined();
+}
+
+function savedIds(db: StreetThaiDb): string[] | undefined {
+  return db.memoryBank.phrases()?.map((phrase) => phrase.id);
 }
 
 type DexieStorage = ReturnType<typeof getRxStorageDexie>;
@@ -211,20 +327,29 @@ async function onDisk(phraseId: string): Promise<unknown> {
 }
 
 interface Disk {
-  isFull: boolean;
+  /** Set it once the database is open, which itself reads and writes. */
+  refuses: "reads" | "writes" | undefined;
 }
 
-/** Dexie storage whose writes fail while the disk is full. */
-function dexieThatCanFill(disk: Disk): DexieStorage {
+function refuse(): Promise<never> {
+  return Promise.reject(new Error("the disk is full"));
+}
+
+/** Dexie storage on a disk that can refuse to read or write. */
+function dexieOn(disk: Disk): DexieStorage {
   const storage = getRxStorageDexie();
-  const createStorageInstance: DexieStorage["createStorageInstance"] = async (params) => {
-    const instance = await storage.createStorageInstance(params);
-    const write = instance.bulkWrite.bind(instance);
-    instance.bulkWrite = (rows, context) => {
-      if (disk.isFull) return Promise.reject(new Error("the disk is full"));
-      return write(rows, context);
-    };
-    return instance;
+  return {
+    ...storage,
+    async createStorageInstance(params) {
+      const instance = await storage.createStorageInstance(params);
+      const { bulkWrite, findDocumentsById, query } = instance;
+      instance.bulkWrite = (...write) =>
+        disk.refuses === "writes" ? refuse() : bulkWrite.apply(instance, write);
+      instance.findDocumentsById = (...read) =>
+        disk.refuses === "reads" ? refuse() : findDocumentsById.apply(instance, read);
+      instance.query = (...read) =>
+        disk.refuses === "reads" ? refuse() : query.apply(instance, read);
+      return instance;
+    },
   };
-  return { ...storage, createStorageInstance };
 }

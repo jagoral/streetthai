@@ -33,6 +33,42 @@ test("removing a phrase that is not saved does nothing", async () => {
   });
 });
 
+test("putting back a phrase that was saved again since leaves it where it is now", async () => {
+  await withMemoryBank("late-restore", async (db) => {
+    const first = await db.memoryBank.save("how-much", NOON);
+    await db.memoryBank.save("pay-cash", NOON);
+    await db.memoryBank.remove(["how-much"]);
+    await db.memoryBank.save("how-much", NOON);
+    await db.memoryBank.restore([first]);
+    expect(savedIds(db)).toEqual(["how-much", "pay-cash"]);
+  });
+});
+
+test("a listener hears the first load and each change, and the list stays the same in between", async () => {
+  const db = await createDb({ storage: getRxStorageMemory(), name: "memory-bank-listener" });
+  try {
+    const { memoryBank } = db;
+    const heard: number[] = [];
+    const stop = memoryBank.subscribe(() => heard.push(memoryBank.phrases()?.length ?? -1));
+    expect(memoryBank.phrases()).toBeUndefined();
+    await memoryBank.preload();
+    expect(heard.at(-1)).toBe(0);
+    const { id, savedAt } = await memoryBank.save("how-much", NOON);
+    expect(heard.at(-1)).toBe(1);
+    expect(memoryBank.phrases()).toEqual([{ id, savedAt }]);
+    expect(Object.keys(memoryBank.phrases()?.[0] ?? {})).toEqual(["id", "savedAt"]);
+    expect(memoryBank.phrases()).toBe(memoryBank.phrases());
+    await memoryBank.remove(["how-much"]);
+    expect(heard.at(-1)).toBe(0);
+    stop();
+    const count = heard.length;
+    await memoryBank.save("pay-cash", NOON);
+    expect(heard).toHaveLength(count);
+  } finally {
+    await db.close();
+  }
+});
+
 const phraseId = constantFrom("how-much", "pay-cash", "check-bill");
 const step = record({
   kind: constantFrom("save", "remove", "remove and put back"),

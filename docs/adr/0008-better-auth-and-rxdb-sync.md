@@ -52,12 +52,14 @@ A learner without an account writes only to local RxDB, and nothing replicates. 
 
 ## The Memory Bank is one document per saved phrase, on the device only
 
-A saved phrase is one document, `{ id, savedAt }`, in the RxDB collection `memory_bank` ([`memory-bank.ts`](../../packages/db/lib/memory-bank.ts)). It has no replication routes yet, so it never leaves the device. The shape is ready for them: two devices that save different phrases touch different documents, so nothing has to be merged, and removing a phrase leaves RxDB's deleted document as a tombstone, so a later push can tell the server about the removal instead of the server's copy bringing the phrase back.
+A saved phrase is one document, `{ id, savedAt }`, in the RxDB collection `memory_bank` ([`memory-bank.ts`](../../packages/db/lib/memory-bank.ts)). It has no replication routes yet, so it never leaves the device. Two devices that save different phrases touch different documents, and removing a phrase leaves RxDB's deleted document as a tombstone, so a later push can tell the server about the removal instead of the server's copy bringing the phrase back.
 
 - **A new collection leaves the old data alone.** Dexie storage keeps each collection in an IndexedDB database of its own, so adding one runs no migration on a Learner's settings or Pass. `memory-bank.browser.test.ts` proves it in real IndexedDB, from a copy of the schemas that shipped before.
 - **The Memory Bank may fail alone.** On a phone without room for the new collection, settings and the Pass still open and saving reports an error, because a full disk must not lock out a **Learner** who paid.
 - **`savedAt` only moves forward.** A save counts as at least 1 ms later than the newest one, so the newest phrase stands first also after the device's clock went back.
-- **Ids are never rewritten.** A document keeps the id of the **Phrase Card** that was saved. [`retired-phrases.ts`](../../packages/content/lib/data/retired-phrases.ts) maps a retired id to its replacement when the app reads it, so an old version of the app and a wrong row in the table can both be corrected without touching what the Learner saved.
+- **Ids are never rewritten.** A document keeps the id of the **Phrase Card** that was saved. `currentPhraseId` in `@streetthai/content` maps a retired id to its replacement at the moment of reading, so a wrong row in [`retired-phrases.ts`](../../packages/content/lib/data/retired-phrases.ts) can be corrected without touching what the Learner saved.
+- **One refused write never blocks the next.** RxDB's cached queries and `incrementalUpsert` keep a rejected promise until the app reloads. Settings, the Pass and the Memory Bank therefore read and write through [`documents.ts`](../../packages/db/lib/documents.ts) or the storage itself, in a queue per collection.
+- **Replication needs a conflict rule of its own.** With RxDB's default handler the server wins, so a phrase a guest saves again would be lost at first sign-in when the server holds its tombstone. Settle that rule, and model it in `verify:sync`, together with the routes.
 
 ## Consequences
 

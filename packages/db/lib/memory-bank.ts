@@ -1,7 +1,8 @@
 import { createCollection, type Collection } from "@tanstack/db";
 import { rxdbCollectionOptions } from "@tanstack/rxdb-db-collection";
-import type { RxCollection, RxDatabase, RxJsonSchema } from "rxdb";
+import { prepareQuery, type RxCollection, type RxDatabase, type RxJsonSchema } from "rxdb";
 import { z } from "zod";
+import { createQueue, DocumentWriteError } from "./documents.ts";
 
 /** Zod schema for one phrase in the Memory Bank. */
 export const savedPhraseSchema = z.object({
@@ -15,21 +16,32 @@ export type SavedPhrase = z.infer<typeof savedPhraseSchema>;
 
 /**
  * The Learner's Memory Bank on this device, one document per phrase. Saves, restores and removals take
- * effect in the order of the calls, and each one is on disk when its promise resolves.
+ * effect in the order of the calls. Each one is on disk when its promise resolves, and one that rejects
+ * changed nothing and can be tried again.
  */
 export interface MemoryBank {
-  /** Loads the phrases. It never rejects: when the device cannot, `phrases` stays `undefined`. */
+  /**
+   * Loads the phrases. It never rejects: when the device cannot read them, `phrases` stays `undefined`,
+   * and the next call tries again.
+   */
   preload(): Promise<void>;
-  /** Every saved phrase, the last saved one first, or `undefined` while they are not loaded. */
+  /**
+   * Every saved phrase, the last saved one first, or `undefined` while they are not loaded. It returns
+   * the same array until something changes.
+   */
   phrases(): readonly SavedPhrase[] | undefined;
-  /** Calls `listener` after each change, until the returned function is called. */
+  /** Calls `listener` once the phrases have loaded and after each change, until the returned function is called. */
   subscribe(listener: () => void): () => void;
   /** Saves a phrase as the newest one. A phrase that is already saved keeps its place. */
   save(id: string, now: Date): Promise<SavedPhrase>;
-  /** Puts phrases that were just removed back in their old places. */
+  /** Puts phrases that were just removed back in their old places. One saved again since stays put. */
   restore(phrases: readonly SavedPhrase[]): Promise<void>;
-  /** Removes phrases. Each leaves a deleted document, which later tells the server about it. */
+  /**
+   * Removes the phrases saved under exactly these ids, all of them or none. Each leaves a deleted
+   * document, which later tells the server about the removal. An id that is not saved is skipped.
+   */
   remove(ids: readonly string[]): Promise<void>;
+  /** Waits for the writes that were asked for, and closes. */
   close(): Promise<void>;
 }
 
@@ -77,35 +89,84 @@ function createMemoryBank(stored: RxCollection<SavedPhrase>, name: string): Memo
       schema: savedPhraseSchema,
     }),
   );
+  const { storageInstance } = stored;
   const inOrder = createQueue();
+  const listeners = new Set<() => void>();
+  let phrases: readonly SavedPhrase[] | undefined;
+  let loading: Promise<void> | undefined;
+
+  function refresh() {
+    if (!shown.isReady()) return;
+    phrases = shown.toArray.map(({ id, savedAt }) => ({ id, savedAt })).toSorted(newestFirst);
+    for (const listener of listeners) listener();
+  }
+
+  async function load() {
+    const changes = shown.subscribeChanges(refresh);
+    try {
+      await shown.preload();
+      refresh();
+    } catch {
+      changes.unsubscribe();
+      await shown.cleanup();
+      loading = undefined;
+    }
+  }
+
+  async function readNewest(): Promise<SavedPhrase | undefined> {
+    const query = prepareQuery<SavedPhrase>(storageInstance.schema, {
+      selector: { _deleted: { $eq: false } },
+      sort: [{ savedAt: "desc" }, { id: "asc" }],
+      skip: 0,
+      limit: 1,
+    });
+    const { documents } = await storageInstance.query(query);
+    return documents[0];
+  }
+
+  async function removeAll(ids: readonly string[]): Promise<void> {
+    const live = await storageInstance.findDocumentsById([...ids], false);
+    if (live.length === 0) return;
+    const { error } = await storageInstance.bulkWrite(
+      live.map((previous) => ({ previous, document: { ...previous, _deleted: true } })),
+      "memory-bank-remove",
+    );
+    const changedMeanwhile = error.filter(({ status }) => status === conflict);
+    if (changedMeanwhile.length < error.length) throw new DocumentWriteError(error);
+    await removeAll(changedMeanwhile.map(({ documentId }) => documentId));
+  }
 
   return {
-    preload: () => shown.preload().catch(() => undefined),
-    phrases: () => (shown.isReady() ? shown.toArray.toSorted(newestFirst) : undefined),
+    preload: () => (loading ??= load()),
+    phrases: () => phrases,
     subscribe(listener) {
-      const subscription = shown.subscribeChanges(listener);
-      return () => subscription.unsubscribe();
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
     },
     save: (id, now) =>
       inOrder(async () => {
-        const [newest] = await stored.find({ sort: [{ savedAt: "desc" }], limit: 1 }).exec();
-        const saved = await stored.insertIfNotExists({ id, savedAt: savedAfter(newest, now) });
+        const savedAt = savedAfter(await readNewest(), now);
+        const saved = await stored.insertIfNotExists({ id, savedAt });
         return { id: saved.id, savedAt: saved.savedAt };
       }),
-    restore: (phrases) =>
+    restore: (removed) =>
       inOrder(async () => {
-        for (const { id, savedAt } of phrases) await stored.incrementalUpsert({ id, savedAt });
+        const documents = removed.map(({ id, savedAt }) => ({ id, savedAt }));
+        const { error } = await stored.bulkInsert(documents);
+        if (error.some(({ status }) => status !== conflict)) throw new DocumentWriteError(error);
       }),
-    remove: (ids) =>
-      inOrder(async () => {
-        for (const id of ids) {
-          const phrase = await stored.findOne(id).exec();
-          await phrase?.incrementalRemove();
-        }
-      }),
-    close: () => shown.cleanup(),
+    remove: (ids) => inOrder(() => removeAll(ids)),
+    async close() {
+      await inOrder(() => shown.cleanup());
+      await stored.close().catch(() => undefined);
+    },
   };
 }
+
+/** The status of a write that lost to another one, as from a second tab. */
+const conflict = 409;
 
 function closedMemoryBank(reason: unknown): MemoryBank {
   const refuse = () => Promise.reject(new MemoryBankClosedError(reason));
@@ -134,21 +195,9 @@ function savedAfter(newest: SavedPhrase | undefined, now: Date): string {
   return new Date(Math.max(now.getTime(), earliest)).toISOString();
 }
 
-type Queue = <Result>(write: () => Promise<Result>) => Promise<Result>;
-
-/** Starts each write after the one before it has ended, also when that one failed. */
-function createQueue(): Queue {
-  let last: Promise<unknown> = Promise.resolve();
-  return (write) => {
-    const next = last.then(write, write);
-    last = next;
-    return next;
-  };
-}
-
 class MemoryBankClosedError extends Error {
   constructor(cause: unknown) {
-    super("The Memory Bank could not open on this device.", { cause });
+    super(`The Memory Bank could not open on this device: ${String(cause)}`, { cause });
     this.name = "MemoryBankClosedError";
   }
 }

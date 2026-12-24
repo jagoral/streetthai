@@ -11,6 +11,7 @@ import { createCollection, type Collection, type UtilsRecord } from "@tanstack/d
 import { rxdbCollectionOptions } from "@tanstack/rxdb-db-collection";
 import { addRxPlugin, createRxDatabase, type RxCollection, type RxStorage } from "rxdb";
 import { RxDBMigrationSchemaPlugin } from "rxdb/plugins/migration-schema";
+import { createQueue, readDocument, writeDocument } from "./documents.ts";
 import {
   ENTITLEMENT_CACHE_ID,
   entitlementCacheMigrations,
@@ -140,18 +141,27 @@ export async function createDb<TInternals, TInstanceCreationOptions>(
 
   const memoryBank = await openMemoryBank(rxDatabase, name);
 
+  const settingsInOrder = createQueue();
+  const entitlementInOrder = createQueue();
+
   async function readStoredEntitlement(): Promise<OfflineEntitlementCache | undefined> {
-    const doc = await collections.entitlement.findOne(ENTITLEMENT_CACHE_ID).exec();
-    if (doc === null) {
-      return undefined;
-    }
-    return toOfflineEntitlementCache({
-      id: doc.id,
-      status: doc.status,
-      expiresAt: doc.expiresAt,
-      passEndedAt: doc.passEndedAt,
-      checkedAt: doc.checkedAt,
-      highWaterAt: doc.highWaterAt,
+    const stored = await readDocument(collections.entitlement, ENTITLEMENT_CACHE_ID);
+    return stored === undefined ? undefined : toOfflineEntitlementCache(stored);
+  }
+
+  async function writeEntitlement(cache: OfflineEntitlementCache): Promise<void> {
+    await writeDocument(collections.entitlement, toEntitlementCacheDocument(cache));
+  }
+
+  function reconcileEntitlement(
+    snapshot: EntitlementSnapshotInput,
+    deviceNow: Date,
+  ): Promise<OfflineEntitlementCache> {
+    return entitlementInOrder(async () => {
+      const stored = await readStoredEntitlement();
+      const next = reconcileOfflineEntitlement(stored?.highWaterAt ?? null, snapshot, deviceNow);
+      await writeEntitlement(next);
+      return next;
     });
   }
 
@@ -162,11 +172,10 @@ export async function createDb<TInternals, TInstanceCreationOptions>(
     politeParticle() {
       return learnerSettings.get(LEARNER_SETTINGS_ID)?.politeParticle;
     },
-    async savePoliteParticle(politeParticle) {
-      await collections.learner_settings.incrementalUpsert({
-        id: LEARNER_SETTINGS_ID,
-        politeParticle,
-      });
+    savePoliteParticle(politeParticle) {
+      return settingsInOrder(() =>
+        writeDocument(collections.learner_settings, { id: LEARNER_SETTINGS_ID, politeParticle }),
+      );
     },
     entitlementCache() {
       const doc = entitlement.get(ENTITLEMENT_CACHE_ID);
@@ -179,37 +188,25 @@ export async function createDb<TInternals, TInstanceCreationOptions>(
       }
       return evaluateOfflineEntitlement(toOfflineEntitlementCache(doc), deviceNow, config);
     },
-    async evaluateEntitlement(deviceNow, config = DEFAULT_ENTITLEMENT_CONFIG) {
-      const stored = await readStoredEntitlement();
-      if (stored === undefined) {
-        return freeEvaluation(deviceNow);
-      }
-      const evaluation = evaluateOfflineEntitlement(stored, deviceNow, config);
-      if (evaluation.highWaterAt.getTime() > stored.highWaterAt.getTime()) {
-        await collections.entitlement.incrementalUpsert(
-          toEntitlementCacheDocument({
-            ...stored,
-            highWaterAt: evaluation.highWaterAt,
-          }),
-        );
-      }
-      return evaluation;
+    evaluateEntitlement(deviceNow, config = DEFAULT_ENTITLEMENT_CONFIG) {
+      return entitlementInOrder(async () => {
+        const stored = await readStoredEntitlement();
+        if (stored === undefined) {
+          return freeEvaluation(deviceNow);
+        }
+        const evaluation = evaluateOfflineEntitlement(stored, deviceNow, config);
+        if (evaluation.highWaterAt.getTime() > stored.highWaterAt.getTime()) {
+          await writeEntitlement({ ...stored, highWaterAt: evaluation.highWaterAt });
+        }
+        return evaluation;
+      });
     },
-    async reconcileEntitlement(snapshot, deviceNow) {
-      const stored = await readStoredEntitlement();
-      const next = reconcileOfflineEntitlement(stored?.highWaterAt ?? null, snapshot, deviceNow);
-      await collections.entitlement.incrementalUpsert(toEntitlementCacheDocument(next));
-      return next;
-    },
-    async clearEntitlement(deviceNow) {
-      const stored = await readStoredEntitlement();
-      const next = reconcileOfflineEntitlement(
-        stored?.highWaterAt ?? null,
+    reconcileEntitlement,
+    clearEntitlement(deviceNow) {
+      return reconcileEntitlement(
         { status: "free", expiresAt: null, passEndedAt: null, checkedAt: deviceNow },
         deviceNow,
       );
-      await collections.entitlement.incrementalUpsert(toEntitlementCacheDocument(next));
-      return next;
     },
     async close() {
       try {
