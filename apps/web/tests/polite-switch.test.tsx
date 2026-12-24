@@ -261,8 +261,12 @@ function record({ target, animationName }: AnimationEvent): void {
   if (index >= 0) openings.push({ name: animationName, index });
 }
 
+/** The words that opened, from left to right. Those that start in one frame report in any order. */
 function opened(name: string): number[] {
-  return openings.filter((opening) => opening.name === name).map(({ index }) => index);
+  return openings
+    .filter((opening) => opening.name === name)
+    .map(({ index }) => index)
+    .toSorted((one, other) => one - other);
 }
 
 function syllables(): Element[] {
