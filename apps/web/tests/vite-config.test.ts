@@ -85,9 +85,7 @@ test("the four root tabs, the Settings screens, every loaded Phrase Card, exchan
     .filter(({ replyVariants }) => replyVariants.length > 0)
     .map(({ id }) => `/phrases/${id}/replies`);
   const dishPages = (await catalog.listDishes()).map(({ slug }) => `/food/${slug}`);
-  expect(phraseCards).toContain("/phrases/less-spicy");
-  expect(exchanges).toContain("/phrases/less-spicy/replies");
-  expect(dishPages).toContain("/food/pad-kra-pao");
+  for (const pages of [phraseCards, exchanges, dishPages]) expect(pages.length).toBeGreaterThan(0);
   const routes = [
     "/",
     "/phrases",

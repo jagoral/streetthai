@@ -1,19 +1,15 @@
 import { array, assert, constantFrom, double, property } from "fast-check";
 import { describe, expect, test } from "vitest";
+import frozenThinSlice from "../../../src/content/fixtures/frozen-thin-slice.json";
 import {
-  createContentCatalog,
+  parseStudioPack,
   syllableAt,
   voices,
   type Syllable,
   type SyllableMoment,
 } from "../index.ts";
 
-const catalog = createContentCatalog("user-testing");
-const [phrases, prices, dishes] = await Promise.all([
-  catalog.listPhrases(),
-  catalog.listPrices(),
-  catalog.listDishes(),
-]);
+const { phrases, prices, dishes } = parseStudioPack(frozenThinSlice);
 const packLines = voices
   .flatMap((voice) => [
     ...phrases.flatMap((card) => [

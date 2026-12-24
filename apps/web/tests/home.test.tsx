@@ -1,4 +1,3 @@
-import { createContentCatalog } from "@streetthai/content";
 import { designTokensCss } from "@streetthai/ui";
 import { afterEach, beforeAll, expect, test } from "vitest";
 import { page } from "vitest/browser";
@@ -6,6 +5,7 @@ import { AppShell } from "../src/components/app-shell.tsx";
 import { loadHomeContent } from "../src/features/home/home-content.ts";
 import { HomeScreen } from "../src/features/home/home-screen.tsx";
 import globalCss from "../src/styles.css?inline";
+import { frozenCatalog } from "./frozen-pack.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
 import {
   boxOf,
@@ -17,7 +17,7 @@ import {
 } from "./screen-checks.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
 
-const { phrases } = await loadHomeContent(createContentCatalog("internal"));
+const { phrases } = await loadHomeContent(frozenCatalog);
 
 const actions = [
   { name: "Start: How much is this?", path: "/phrases/how-much" },
