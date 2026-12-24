@@ -1,4 +1,5 @@
 import { collectConsoleProblems } from "./console-problems.ts";
+import { signInWithPass } from "./fake-pass.ts";
 import { expect, test } from "./network-guard.ts";
 
 test("the index route hydrates in the stored theme, signed in, without a hydration warning", async ({
@@ -6,15 +7,12 @@ test("the index route hydrates in the stored theme, signed in, without a hydrati
 }) => {
   const consoleProblems = collectConsoleProblems(page);
   await page.emulateMedia({ colorScheme: "light" });
+  await signInWithPass(page);
   await page.addInitScript(() => {
     localStorage.setItem("theme", "dark");
     localStorage.setItem(
       "streetthai.places.v1",
       JSON.stringify({ opened: { "first-days": "how-much" }, freeTopicId: "first-days" }),
-    );
-    localStorage.setItem(
-      "streetthai.session.v1",
-      JSON.stringify({ learnerId: "learner-1", email: "learner@example.com", token: "token-1" }),
     );
   });
 
@@ -24,5 +22,6 @@ test("the index route hydrates in the stored theme, signed in, without a hydrati
   await expect(page.locator("html")).toHaveClass("dark");
   await expect(page.getByRole("heading", { level: 1, name: "StreetThai" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Account" })).toBeVisible();
+  await page.waitForLoadState("networkidle");
   expect(consoleProblems).toEqual([]);
 });
