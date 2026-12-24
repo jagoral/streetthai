@@ -40,7 +40,8 @@ export const streetFood: MapTopic = {
           meaning: "Excuse me, can I order?",
           intent:
             'Get the cook\'s attention and ask to order. Call with the family word and the polite ending, never a bare "hey".',
-          sentence: "question",
+          hint: 'Ask softly to order, as in "may I order, please", not whether ordering is possible. The line is a polite statement, not a question: pîi, then may I order, please. The tip says that pîi, older brother or sister, is safe for almost any vendor, and that bpâa (aunt) or lung (uncle) is only for someone clearly older than your parents.',
+          sentence: "statement",
           to: "vendor",
           verbs: ["can"],
           warnings: ["word-for-word", "register"],
@@ -89,6 +90,7 @@ export const streetFood: MapTopic = {
           meaning: "A bit less spicy, please.",
           intent:
             "Ordering a dish at a street food stall. Ask for the dish a bit less spicy, in the shortest polite form: start with the spice level, with no opening request word.",
+          hint: "The tip has nothing about sounds. It says that the dish still has some chili, and that mâi sài prík asks for none at all. The Word Meaning of nɔ̀i is softens. The second reply asks whether the learner wants it not spicy at all.",
           sentence: "statement",
           to: "vendor",
           verbs: [],
@@ -100,6 +102,7 @@ export const streetFood: MapTopic = {
           id: "can-eat-spicy",
           meaning: "I can eat spicy food.",
           intent: "Tell the cook you are fine with spicy food.",
+          hint: "Keep the line, the Word Meanings and the replies. The tip: if they offer Thai spicy and you want less, say pèt nɔ́ɔi nɔ̀i. If you can't eat spicy food, say gin pèt mâi dâai.",
           sentence: "statement",
           to: "vendor",
           verbs: ["eat", "can"],
@@ -111,6 +114,7 @@ export const streetFood: MapTopic = {
           meaning: "Add a fried egg, please.",
           intent:
             'Ordering a rice dish at a street food stall. Say "Add a fried egg, please." One reply says "We don\'t have any."',
+          hint: "The tip teaches the answer to the second reply: sùk for well done, mâi sùk for runny.",
           sentence: "statement",
           to: "vendor",
           verbs: [],
@@ -158,6 +162,7 @@ export const streetFood: MapTopic = {
           id: "iced-coffee",
           meaning: "One iced coffee, please.",
           intent: "Order one glass of iced coffee.",
+          hint: "Keep the line, the Word Meanings and the replies. The tip: at a stall it usually comes sweet and milky. For black, say gaa-fɛɛ dam yen, and add mâi sài nám-dtaan for no sugar.",
           sentence: "statement",
           to: "vendor",
           verbs: ["ask-for"],
@@ -208,6 +213,7 @@ export const streetFood: MapTopic = {
           id: "food-not-here",
           meaning: "My food hasn't come yet.",
           intent: "Say politely that you are still waiting, without blaming anyone.",
+          hint: "The first reply is a full, polite apology from restaurant staff.",
           sentence: "statement",
           to: "vendor",
           verbs: [],
@@ -229,6 +235,7 @@ export const streetFood: MapTopic = {
           meaning: "I didn't order this.",
           intent:
             'Say kindly that a wrong dish has arrived, without blaming anyone. Open softly, with the everyday "excuse me". Beware: the word that means "can" after a verb means "did" before one.',
+          hint: "Keep the line, the Word Meanings and the replies. The tip: point at the dish and do not start eating it. Before an action, mâi dâai means did not; after it, it means cannot.",
           sentence: "statement",
           to: "vendor",
           verbs: [],

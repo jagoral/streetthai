@@ -110,5 +110,6 @@ Skill overrides (`.agents/skills/`):
 - `design-taste-frontend` - marketing routes under `apps/web/src/routes/_marketing/**` only, never in-app PWA screens.
 - `break-ui` - include long Thai strings (imported from `src/content/fixtures/` into a `*.test.tsx` browser test, never a route or toggle), stacked tone marks/diacritics, empty states, and 360px viewports.
 - `code-review` - fixed point `main` (or the stacked base branch), spec = the Linear issue in `StreetThai`, then its governing chapter (00-05 from the generated `.product-docs/` mirror, 06-09 from `internal-docs/product-vision/`); run on the branch diff before handoff.
+- `gh-stack` - use it whenever one task ships as two or more dependent PRs, because separate squash merges force a rebase and a new CI run per PR: open them ready for review (`gh stack submit --auto --open`, or `gh stack link <pr> <pr>...` for PRs that already exist), write each body with `pr`, and once the owner asks to merge, land them together with `gh stack merge <top PR> --yes --squash`.
 
 User-run commands (`disable-model-invocation: true`; suggest to the owner when relevant): `/add-rule`, `/no-comments`, `/grill-with-docs`, `/retro`, `/improve-codebase-architecture`, `/pick-ui-library`, `/refine-streamlines`, `/to-linear-task`, `/to-subtasks`, `/take-subtasks-to-pr`.

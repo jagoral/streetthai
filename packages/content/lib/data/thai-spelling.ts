@@ -30,7 +30,7 @@ export const clusterLetters: Readonly<Record<string, string>> = { r: "ร", l: "
 export const finalLetters: Readonly<Record<string, readonly string[]>> = {
   "": [""],
   p: ["บ", "ป", "พ", "ฟ", "ภ"],
-  t: ["ด", "ต", "ท", "ธ", "ถ", "จ", "ช", "ซ", "ส", "ศ", "ษ", "ฎ", "ฏ", "ฐ", "ตร", "ติ", "ตุ"],
+  t: ["ด", "ต", "ท", "ธ", "ถ", "จ", "ช", "ซ", "ส", "ศ", "ษ", "ฎ", "ฏ", "ฐ", "ตร", "ติ", "ตุ", "ฑ"],
   k: ["ก", "ข", "ค", "ฆ"],
   m: ["ม"],
   n: ["น", "ณ", "ญ", "ร", "ล", "ฬ"],
@@ -44,6 +44,8 @@ export const finalLetters: Readonly<Record<string, readonly string[]>> = {
 export const vowelPatterns: Readonly<Record<string, readonly string[]>> = {
   a: ["OTะ", "OT", "OัTF", "OรรF", "Oรร"],
   am: ["OTำ"],
+  ang: ["OTาง"],
+  an: ["Oรร"],
   aa: ["OTา", "OTาF"],
   aam: ["OTำ"],
   i: ["OิT", "OิTF"],
@@ -59,7 +61,7 @@ export const vowelPatterns: Readonly<Record<string, readonly string[]>> = {
   o: ["โOTะ", "OTF"],
   oo: ["โOT", "โOTF"],
   ɔ: ["เOTาะ", "O็", "O็อF", "OTอF"],
-  ɔɔ: ["OTอ", "OTอF", "OTF"],
+  ɔɔ: ["OTอ", "OTอF", "OTF", "O", "O็"],
   ə: ["เOTอะ", "เOิTF"],
   əə: ["เOTอ", "เOTอF", "เOิTF"],
   ia: ["เOีTย", "เOีTยF"],
@@ -84,11 +86,25 @@ export const vowelPatterns: Readonly<Record<string, readonly string[]>> = {
   ɛɛo: ["แOTว"],
 };
 
+/** Syllables of single words whose letters follow no pattern, without their tone marks. */
+export const irregularSyllables: Readonly<Record<string, readonly string[]>> = {
+  grit: ["กฤษ"],
+  maat: ["มารถ"],
+  rʉ: ["ฤ"],
+  too: ["โทร"],
+};
+
+/** The vowels written before the consonant they are said after. */
+export const aLeadingVowel = /^[เแโใไ]$/u;
+
 /** Any tone mark, or none. */
 export const toneMark = "[่้๊๋]?";
 
+/** A cancelled ร that English loanwords keep before their closing sound, as in ชาร์จ. */
+export const silentR = "(?:ร์)?";
+
 /** Letters a cancellation mark makes silent, at the end of a syllable. */
-export const silentLetters = "(?:[ก-ฮ][ิุ]?์)?";
+export const silentLetters = "(?:[ก-ฮ]{1,2}[ิุ]?์)?";
 
 /** Mai yamok: the word before it is said again. */
 export const repeatMark = "ๆ";

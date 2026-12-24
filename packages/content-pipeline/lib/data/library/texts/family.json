@@ -1,0 +1,42 @@
+{
+  "word-child": {
+    "meaning": "child (son or daughter)",
+    "line": "ลูก=lûuk:f=child"
+  },
+  "word-father": {
+    "meaning": "father",
+    "line": "พ่อ=pɔ̂ɔ:f=father"
+  },
+  "word-husband": {
+    "meaning": "husband",
+    "line": "สามี=sǎa:r-mii:m=husband"
+  },
+  "word-mother": {
+    "meaning": "mother",
+    "line": "แม่=mɛ̂ɛ:f=mother"
+  },
+  "word-older-brother": {
+    "meaning": "older brother",
+    "line": "พี่ชาย=pîi:f-chaai:m=older_brother"
+  },
+  "word-older-sister": {
+    "meaning": "older sister",
+    "line": "พี่สาว=pîi:f-sǎao:r=older_sister"
+  },
+  "word-partner": {
+    "meaning": "partner",
+    "line": "แฟน=fɛɛn:m=partner"
+  },
+  "word-wife": {
+    "meaning": "wife",
+    "line": "ภรรยา=pan:m-rá:h-yaa:m=wife"
+  },
+  "word-younger-brother": {
+    "meaning": "younger brother",
+    "line": "น้องชาย=nɔ́ɔng:h-chaai:m=younger_brother"
+  },
+  "word-younger-sister": {
+    "meaning": "younger sister",
+    "line": "น้องสาว=nɔ́ɔng:h-sǎao:r=younger_sister"
+  }
+}

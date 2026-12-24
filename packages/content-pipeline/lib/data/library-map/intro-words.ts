@@ -26,7 +26,7 @@ export const introWords: readonly IntroWord[] = [
     soundSpelling: "gài",
   },
   { id: "intro-egg", screen: "Letters that surprise", meaning: "egg", soundSpelling: "kài" },
-  { id: "intro-return", screen: "Four new letters", meaning: "return", soundSpelling: "kʉʉn" },
+  { id: "intro-return", screen: "Four new letters", meaning: "give back", soundSpelling: "kʉʉn" },
   { id: "intro-exchange", screen: "Four new letters", meaning: "exchange", soundSpelling: "lɛ̂ɛk" },
   { id: "intro-tell", screen: "Four new letters", meaning: "tell", soundSpelling: "bɔ̀ɔk" },
   {

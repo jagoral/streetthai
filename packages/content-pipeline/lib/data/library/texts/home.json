@@ -1,0 +1,291 @@
+{
+  "aircon-not-cold": {
+    "meaning": "The air conditioner isn't cold.",
+    "tip": "Have your room number ready, because the office needs to know which hɔ̂ng, room, to send help to.",
+    "line": "แอร์=ɛɛ:m=air_conditioner ไม่=mâi:f=not เย็น=yen:m=cold *",
+    "replies": [
+      {
+        "meaning": "Which room?",
+        "question": true,
+        "line": "ห้อง=hɔ̂ng:f ไหน=nǎi:r *"
+      },
+      {
+        "meaning": "I'll let the technician know shortly.",
+        "question": false,
+        "line": "เดี๋ยว=dǐao:r แจ้ง=jɛ̂ɛng:f ช่าง=châng:f ให้=hâi:f *"
+      }
+    ]
+  },
+  "aircon-technician": {
+    "meaning": "Can you send a technician?",
+    "tip": "Châng is anyone who repairs things, so this works for any fault in your room.",
+    "line": "ส่ง=sòng:l=send ช่าง=châng:f=technician มา=maa:m=come ดู=duu:m=look หน่อย=nɔ̀i:l=softens ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "Which room are you in?",
+        "question": true,
+        "line": "อยู่=yùu:l ห้อง=hɔ̂ng:f ไหน=nǎi:r *"
+      },
+      {
+        "meaning": "The technician will come and take a look tomorrow.",
+        "question": false,
+        "line": "พรุ่งนี้=prûng:f-níi:h ช่าง=châng:f จะ=jà:l เข้า=kâo:f ไป=bpai:m ดู=duu:m ให้=hâi:f นะ=ná:h *"
+      }
+    ]
+  },
+  "coming-down": {
+    "meaning": "I'm coming down now.",
+    "tip": "Say it as soon as the rider calls, so that they wait for you.",
+    "line": "กำลัง=gam:m-lang:m=in_progress ลง=long:m=down ไป=bpai:m=go *",
+    "replies": [
+      {
+        "meaning": "I'm waiting in front of the building.",
+        "question": false,
+        "line": "รอ=rɔɔ:m อยู่=yùu:l หน้า=nâa:f ตึก=dtʉ̀k:l นะ=ná:h *"
+      },
+      {
+        "meaning": "Can I leave it with the security guard?",
+        "question": true,
+        "line": "ฝาก=fàak:l ไว้=wái:h กับ=gàp:l พี่=pîi:f ยาม=yaam:m ได้=dâai:f ไหม=mái:h *"
+      }
+    ]
+  },
+  "how-much-a-month": {
+    "meaning": "How much is it per month?",
+    "tip": "Swap dʉan, month, for wan, day, or aa-tít, week, to ask for a shorter stay.",
+    "line": "เดือน=dʉan:m=month ละ=lá:h=per เท่าไหร่=tâo:f-rài:l=how_much *",
+    "replies": [
+      {
+        "meaning": "Eight thousand baht.",
+        "question": false,
+        "line": "แปด=bpɛ̀ɛt:l พัน=pan:m บาท=bàat:l *"
+      },
+      {
+        "meaning": "Water and electricity are extra.",
+        "question": false,
+        "line": "ยัง=yang:m ไม่=mâi:f รวม=ruam:m ค่า=kâa:f น้ำ=náam:h ค่า=kâa:f ไฟ=fai:m นะ=ná:h *"
+      }
+    ]
+  },
+  "internet-down": {
+    "meaning": "The internet is down.",
+    "tip": "Swap nét for anything else that does not work, such as ɛɛ, the air conditioner.",
+    "line": "เน็ต=nét:h=internet ใช้=chái:h=use ไม่=mâi:f=not ได้=dâai:f=can *",
+    "replies": [
+      {
+        "meaning": "The whole building is down.",
+        "question": false,
+        "line": "ล่ม=lôm:f ทั้ง=táng:h ตึก=dtʉ̀k:l เลย=ləəi:m *"
+      },
+      {
+        "meaning": "Try turning it off and on.",
+        "question": false,
+        "line": "ลอง=lɔɔng:m ปิด=bpìt:l แล้ว=lɛ́ɛo:h เปิด=bpə̀ət:l ใหม่=mài:l ดู=duu:m นะ=ná:h *"
+      }
+    ]
+  },
+  "laundry-ready": {
+    "meaning": "Is my laundry ready yet?",
+    "tip": "Without pâa, laundry, the same question works for anything you are waiting for, such as a repair.",
+    "line": "ผ้า=pâa:f=laundry เสร็จ=sèt:l=finished หรือ=rʉ̌ʉ:r=or ยัง=yang:m=not_yet *",
+    "replies": [
+      {
+        "meaning": "It's ready.",
+        "question": false,
+        "line": "เสร็จ=sèt:l แล้ว=lɛ́ɛo:h *"
+      },
+      {
+        "meaning": "It's not ready yet.",
+        "question": false,
+        "line": "ยัง=yang:m ไม่=mâi:f เสร็จ=sèt:l *"
+      }
+    ]
+  },
+  "leave-at-lobby": {
+    "meaning": "You can leave it at the lobby.",
+    "tip": "The closing dâai ləəi means go ahead, so the rider need not ask you again.",
+    "line": "วาง=waang:m=put ไว้=wái:h=leave_there ที่=tîi:f=at ล็อบบี้=lɔ́p:h-bîi:f=lobby ได้=dâai:f=can เลย=ləəi:m=go_ahead *",
+    "replies": [
+      {
+        "meaning": "I'll leave it there for you.",
+        "question": false,
+        "line": "เดี๋ยว=dǐao:r วาง=waang:m ไว้=wái:h ให้=hâi:f นะ=ná:h *"
+      },
+      {
+        "meaning": "Can I leave it on the table?",
+        "question": true,
+        "line": "วาง=waang:m ไว้=wái:h ตรง=dtrong:m โต๊ะ=dtó:h ได้=dâai:f ไหม=mái:h *"
+      }
+    ]
+  },
+  "lost-my-key": {
+    "meaning": "I've lost my key.",
+    "tip": "Swap gun-jɛɛ for what you lost: mʉʉ-tʉ̌ʉ (phone), bàt (card) or grà-bpǎo (bag).",
+    "line": "ทำ=tam:m=caused กุญแจ=gun:m-jɛɛ:m=key หาย=hǎai:r=lost *",
+    "replies": [
+      {
+        "meaning": "A new one is two hundred baht.",
+        "question": false,
+        "line": "ดอก=dɔ̀ɔk:l ใหม่=mài:l สอง=sɔ̌ɔng:r ร้อย=rɔ́ɔi:h บาท=bàat:l *"
+      },
+      {
+        "meaning": "Do you have your ID?",
+        "question": true,
+        "line": "มี=mii:m บัตร=bàt:l ประจำตัว=bprà:l-jam:m-dtua:m ไหม=mái:h *"
+      }
+    ]
+  },
+  "no-hot-water": {
+    "meaning": "There's no hot water.",
+    "tip": "The words say \"the water isn't hot\", so use it for a shower that stays cold, not when no water comes out.",
+    "line": "น้ำ=náam:h=water ไม่=mâi:f=not ร้อน=rɔ́ɔn:h=hot *",
+    "replies": [
+      {
+        "meaning": "Since when?",
+        "question": true,
+        "line": "ตั้งแต่=dtâng:f-dtɛ̀ɛ:l เมื่อไหร่=mʉ̂a:f-rài:l *"
+      },
+      {
+        "meaning": "I'll come and have a look.",
+        "question": false,
+        "line": "เดี๋ยว=dǐao:r ขึ้น=kʉ̂n:f ไป=bpai:m ดู=duu:m ให้=hâi:f นะ=ná:h *"
+      }
+    ]
+  },
+  "parcel-arrived": {
+    "meaning": "Has my parcel arrived?",
+    "tip": "Give your room number right after it, so the desk knows which parcel to look for.",
+    "line": "พัสดุ=pát:h-sà:l-dù:l=parcel มา=maa:m=come หรือ=rʉ̌ʉ:r=or ยัง=yang:m=not_yet *",
+    "replies": [
+      {
+        "meaning": "Yes, sign here.",
+        "question": false,
+        "line": "มา=maa:m แล้ว=lɛ́ɛo:h _ เซ็น=sen:m ตรงนี้=dtrong:m-níi:h เลย=ləəi:m *"
+      },
+      {
+        "meaning": "Not yet.",
+        "question": false,
+        "line": "ยัง=yang:m ไม่=mâi:f มา=maa:m เลย=ləəi:m *"
+      }
+    ]
+  },
+  "rent-transferred": {
+    "meaning": "I've transferred it already.",
+    "tip": "Say it right after you pay by bank app; oon means to transfer, so it does not work for cash.",
+    "line": "โอน=oon:m=transfer แล้ว=lɛ́ɛo:h=already นะ=ná:h=softens *",
+    "replies": [
+      {
+        "meaning": "Send me the slip too, please.",
+        "question": false,
+        "line": "ส่ง=sòng:l สลิป=sà:l-líp:h มา=maa:m ด้วย=dûai:f นะ=ná:h *"
+      },
+      {
+        "meaning": "The money's in, thank you.",
+        "question": false,
+        "line": "เงิน=ngən:m เข้า=kâo:f แล้ว=lɛ́ɛo:h _ ขอบคุณ=kɔ̀ɔp:l-kun:m *"
+      }
+    ]
+  },
+  "room-512": {
+    "meaning": "I'm in room 512.",
+    "tip": "Swap in your own room number, and read it one digit at a time.",
+    "line": "ห้อง=hɔ̂ng:f=room ห้า=hâa:f=five หนึ่ง=nʉ̀ng:l=one สอง=sɔ̌ɔng:r=two *",
+    "replies": [
+      {
+        "meaning": "I'll be up in a minute.",
+        "question": false,
+        "line": "เดี๋ยว=dǐao:r ขึ้น=kʉ̂n:f ไป=bpai:m นะ=ná:h *"
+      },
+      {
+        "meaning": "Will you be in this afternoon?",
+        "question": true,
+        "line": "บ่ายนี้=bàai:l-níi:h อยู่=yùu:l ห้อง=hɔ̂ng:f ไหม=mái:h *"
+      }
+    ]
+  },
+  "send-me-a-message": {
+    "meaning": "Please send me a message instead.",
+    "tip": "Say it when a phone call is too fast for you, then let your phone translate the message.",
+    "line": "ช่วย=chûai:f=help พิมพ์=pim:m=type มา=maa:m=to_me แทน=tɛɛn:m=instead นะ=ná:h=softens *",
+    "replies": [
+      {
+        "meaning": "OK, I'll text you.",
+        "question": false,
+        "line": "โอเค=oo:m-kee:m _ เดี๋ยว=dǐao:r พิมพ์=pim:m ไป=bpai:m นะ=ná:h *"
+      },
+      {
+        "meaning": "Sure. I'm downstairs now.",
+        "question": false,
+        "line": "ได้=dâai:f _ ตอนนี้=dtɔɔn:m-níi:h อยู่=yùu:l ข้างล่าง=kâang:f-lâang:f แล้ว=lɛ́ɛo:h *"
+      }
+    ]
+  },
+  "stay-another-month": {
+    "meaning": "Can I stay another month?",
+    "tip": "Swap dʉan, month, for aa-tít, week, or kʉʉn, night, to ask for a shorter time.",
+    "line": "อยู่=yùu:l=stay ต่อ=dtɔ̀ɔ:l=on อีก=ìik:l=another เดือน=dʉan:m=month ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "Yes, no problem.",
+        "question": false,
+        "line": "ได้=dâai:f เลย=ləəi:m _ ไม่=mâi:f มี=mii:m ปัญหา=bpan:m-hǎa:r *"
+      },
+      {
+        "meaning": "Sorry, the room is already booked.",
+        "question": false,
+        "line": "ขอโทษ=kɔ̌ɔ:r-tôot:f นะ=ná:h _ ห้อง=hɔ̂ng:f มี=mii:m คน=kon:m จอง=jɔɔng:m แล้ว=lɛ́ɛo:h *"
+      }
+    ]
+  },
+  "time-tomorrow": {
+    "meaning": "What time works tomorrow?",
+    "tip": "Sà-dùak means convenient, so you are politely asking what time suits them.",
+    "line": "พรุ่งนี้=prûng:f-níi:h=tomorrow สะดวก=sà:l-dùak:l=convenient กี่โมง=gìi:l-moong:m=what_time *",
+    "replies": [
+      {
+        "meaning": "Is 10 a.m. okay?",
+        "question": true,
+        "line": "สิบ=sìp:l โมง=moong:m ได้=dâai:f ไหม=mái:h *"
+      },
+      {
+        "meaning": "Any time after noon is fine.",
+        "question": false,
+        "line": "หลัง=lǎng:r เที่ยง=tîang:f ได้=dâai:f ตลอด=dtà:l-lɔ̀ɔt:l *"
+      }
+    ]
+  },
+  "wait-a-moment": {
+    "meaning": "Please wait a moment.",
+    "tip": "Use it for a wait of a minute or two, such as when the rider calls and you are not ready.",
+    "line": "รอ=rɔɔ:m=wait แป๊บนึง=bpɛ́p:h-nʉng:m=a_moment นะ=ná:h=softens *",
+    "replies": [
+      {
+        "meaning": "Sure, no problem.",
+        "question": false,
+        "line": "ได้=dâai:f เลย=ləəi:m *"
+      },
+      {
+        "meaning": "Will it be long?",
+        "question": true,
+        "line": "อีก=ìik:l นาน=naan:m ไหม=mái:h *"
+      }
+    ]
+  },
+  "wash-these": {
+    "meaning": "Can you wash these for me?",
+    "tip": "Fàak means leaving something in someone's care, so say it as you hand over the bag.",
+    "line": "ฝาก=fàak:l=leave_with_you ซัก=sák:h=wash ผ้า=pâa:f=clothes หน่อย=nɔ̀i:l=softens ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "Forty baht a kilo.",
+        "question": false,
+        "line": "กิโล=gì:l-loo:m ละ=lá:h สี่สิบ=sìi:l-sìp:l บาท=bàat:l *"
+      },
+      {
+        "meaning": "Ready tomorrow evening.",
+        "question": false,
+        "line": "เสร็จ=sèt:l พรุ่งนี้=prûng:f-níi:h เย็น=yen:m นะ=ná:h *"
+      }
+    ]
+  }
+}

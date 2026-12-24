@@ -1,0 +1,260 @@
+{
+  "add-on-line": {
+    "meaning": "Can I add you on LINE?",
+    "tip": "Give a reason first, such as the trip, because without one it can sound like asking for a date.",
+    "line": "ขอ=kɔ̌ɔ:r=may_I แอด=ɛ̀ɛt:l=add ไลน์=laai:m=LINE ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "Sure, scan this.",
+        "question": false,
+        "line": "ได้=dâai:f เลย=ləəi:m _ สแกน=sà:l-gɛɛn:m อัน=an:m นี้=níi:h นะ=ná:h *"
+      },
+      {
+        "meaning": "What's your phone number?",
+        "question": true,
+        "line": "เบอร์=bəə:m อะไร=à:l-rai:m *"
+      }
+    ]
+  },
+  "build-do": {
+    "meaning": "do",
+    "line": "ทำ=tam:m=do"
+  },
+  "build-do-what": {
+    "meaning": "do what?",
+    "line": "ทำ=tam:m=do อะไร=à:l-rai:m=what"
+  },
+  "cant-go-today": {
+    "meaning": "I can't go today.",
+    "tip": "To offer another day, ask prûng-níi dâai mái (is tomorrow OK?) right after it.",
+    "line": "วันนี้=wan:m-níi:h=today ไป=bpai:m=go ไม่=mâi:f=not ได้=dâai:f=can *",
+    "replies": [
+      {
+        "meaning": "That's OK, next time.",
+        "question": false,
+        "line": "ไม่เป็นไร=mâi:f-bpen:m-rai:m _ ไว้=wái:h คราว=kraao:m หน้า=nâa:f นะ=ná:h *"
+      },
+      {
+        "meaning": "What a pity!",
+        "question": false,
+        "line": "เสียดาย=sǐa:r-daai:m จัง=jang:m *"
+      }
+    ]
+  },
+  "cheers": {
+    "meaning": "Cheers!",
+    "tip": "The words mean \"bump glasses\", so say it as you lift yours, whatever is in it.",
+    "line": "ชน=chon:m=bump แก้ว=gɛ̂ɛo:f=glass *",
+    "replies": []
+  },
+  "free-tonight": {
+    "meaning": "Are you free tonight?",
+    "tip": "Fine with friends, but to someone you have just met it can sound like asking for a date.",
+    "line": "คืนนี้=kʉʉn:m-níi:h=tonight ว่าง=wâang:f=free ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "I'm free.",
+        "question": false,
+        "line": "ว่าง=wâang:f *"
+      },
+      {
+        "meaning": "Not tonight. How about tomorrow?",
+        "question": true,
+        "line": "คืนนี้=kʉʉn:m-níi:h ไม่=mâi:f ว่าง=wâang:f _ พรุ่งนี้=prûng:f-níi:h ได้=dâai:f ไหม=mái:h *"
+      }
+    ]
+  },
+  "in-front-of-7-eleven": {
+    "meaning": "I'm in front of the 7-Eleven.",
+    "tip": "See-wên is enough for 7-Eleven, and you can swap in any landmark, such as dtà-làat, the market.",
+    "line": "อยู่=yùu:l=is_at หน้า=nâa:f=in_front_of เซเว่น=see:m-wên:f=7-Eleven *",
+    "replies": [
+      {
+        "meaning": "Stay there, I'm coming.",
+        "question": false,
+        "line": "รอ=rɔɔ:m อยู่=yùu:l ตรงนั้น=dtrong:m-nán:h นะ=ná:h _ กำลัง=gam:m-lang:m ไป=bpai:m *"
+      },
+      {
+        "meaning": "Which 7-Eleven?",
+        "question": true,
+        "line": "เซเว่น=see:m-wên:f ไหน=nǎi:r *"
+      }
+    ]
+  },
+  "lets-go-eat": {
+    "meaning": "Let's go eat!",
+    "tip": "You can say this to one friend or to a whole group.",
+    "line": "ไป=bpai:m=go กิน=gin:m=eat ข้าว=kâao:f=meal กัน=gan:m=together *",
+    "replies": [
+      {
+        "meaning": "Let's go!",
+        "question": false,
+        "line": "ไป=bpai:m กัน=gan:m เลย=ləəi:m *"
+      },
+      {
+        "meaning": "Where shall we eat?",
+        "question": true,
+        "line": "กิน=gin:m ที่ไหน=tîi:f-nǎi:r ดี=dii:m *"
+      }
+    ]
+  },
+  "on-my-way": {
+    "meaning": "I'm on my way.",
+    "tip": "Say it only once you have left. Before that, say dǐao bpai (I will go soon).",
+    "line": "กำลัง=gam:m-lang:m=in_progress ไป=bpai:m=go *",
+    "replies": [
+      {
+        "meaning": "OK, see you soon.",
+        "question": false,
+        "line": "โอเค=oo:m-kee:m _ เดี๋ยว=dǐao:r เจอ=jəə:m กัน=gan:m *"
+      },
+      {
+        "meaning": "How many more minutes?",
+        "question": true,
+        "line": "อีก=ìik:l กี่=gìi:l นาที=naa:m-tii:m *"
+      }
+    ]
+  },
+  "sorry-im-late": {
+    "meaning": "Sorry I'm late.",
+    "tip": "Sǎai is late for a set time; late at night is a different word, dʉ̀k.",
+    "line": "ขอโทษ=kɔ̌ɔ:r-tôot:f=sorry ที่=tîi:f=that มา=maa:m=come สาย=sǎai:r=late *",
+    "replies": [
+      {
+        "meaning": "No worries, I just got here.",
+        "question": false,
+        "line": "ไม่เป็นไร=mâi:f-bpen:m-rai:m _ เพิ่ง=pə̂ng:f มา=maa:m ถึง=tʉ̌ng:r *"
+      },
+      {
+        "meaning": "Was there traffic?",
+        "question": true,
+        "line": "รถ=rót:h ติด=dtìt:l เหรอ=rə̌ə:r *"
+      }
+    ]
+  },
+  "that-was-fun": {
+    "meaning": "That was so much fun!",
+    "tip": "Say it as you part; with wan-níi, today, in front it clearly covers the whole day.",
+    "line": "สนุก=sà:l-nùk:l=fun มาก=mâak:f=very เลย=ləəi:m=really *",
+    "replies": []
+  },
+  "want-to-come-along": {
+    "meaning": "Want to come along?",
+    "tip": "Use bpai, go, and not maa, come, because you will be going there together.",
+    "line": "ไป=bpai:m=go ด้วยกัน=dûai:f-gan:m=together ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "Yes, I'll come!",
+        "question": false,
+        "line": "ไป=bpai:m ด้วย=dûai:f *"
+      },
+      {
+        "meaning": "Who's going?",
+        "question": true,
+        "line": "มี=mii:m ใคร=krai:m ไป=bpai:m บ้าง=bâang:f *"
+      }
+    ]
+  },
+  "want-to-go-to-the-sea": {
+    "meaning": "I want to go to the sea.",
+    "tip": "Swap tá-lee for any place, such as chiang-mài; you need no word for \"to\".",
+    "line": "อยาก=yàak:l=want_to ไป=bpai:m=go ทะเล=tá:h-lee:m=sea *",
+    "replies": [
+      {
+        "meaning": "Me too!",
+        "question": false,
+        "line": "อยาก=yàak:l ไป=bpai:m เหมือนกัน=mʉ̌an:r-gan:m *"
+      },
+      {
+        "meaning": "When shall we go?",
+        "question": true,
+        "line": "ไป=bpai:m เมื่อไหร่=mʉ̂a:f-rài:l ดี=dii:m *"
+      }
+    ]
+  },
+  "what-are-you-doing": {
+    "meaning": "What are you doing?",
+    "tip": "Put your friend's nickname in front to make it warmer.",
+    "line": "ทำ=tam:m=do อะไร=à:l-rai:m=what อยู่=yùu:l=right_now *",
+    "replies": [
+      {
+        "meaning": "Nothing much.",
+        "question": false,
+        "line": "ไม่=mâi:f ได้=dâai:f ทำ=tam:m อะไร=à:l-rai:m *"
+      },
+      {
+        "meaning": "I'm working.",
+        "question": false,
+        "line": "ทำงาน=tam:m-ngaan:m อยู่=yùu:l *"
+      }
+    ]
+  },
+  "what-did-you-do-yesterday": {
+    "meaning": "What did you do yesterday?",
+    "tip": "To ask about tonight instead, say kʉʉn-níi (tonight) in place of mʉ̂a-waan.",
+    "line": "เมื่อวาน=mʉ̂a:f-waan:m=yesterday ทำ=tam:m=do อะไร=à:l-rai:m=what *",
+    "replies": [
+      {
+        "meaning": "I stayed at home.",
+        "question": false,
+        "line": "อยู่=yùu:l บ้าน=bâan:f *"
+      },
+      {
+        "meaning": "I went to the sea.",
+        "question": false,
+        "line": "ไป=bpai:m ทะเล=tá:h-lee:m มา=maa:m *"
+      }
+    ]
+  },
+  "what-time": {
+    "meaning": "What time?",
+    "tip": "If a friend asks you this, you can answer gìi-moong gɔ̂ɔ dâai (any time is fine).",
+    "line": "กี่โมง=gìi:l-moong:m=what_time *",
+    "replies": [
+      {
+        "meaning": "Half past eight.",
+        "question": false,
+        "line": "สอง=sɔ̌ɔng:r ทุ่ม=tûm:f ครึ่ง=krʉ̂ng:f *"
+      },
+      {
+        "meaning": "Whenever you like.",
+        "question": false,
+        "line": "กี่โมง=gìi:l-moong:m ก็=gɔ̂ɔ:f ได้=dâai:f *"
+      }
+    ]
+  },
+  "where-are-you-now": {
+    "meaning": "Where are you now?",
+    "tip": "On the phone with a close friend, yùu nǎi alone is enough.",
+    "line": "ตอนนี้=dtɔɔn:m-níi:h=now อยู่=yùu:l=is_at ไหน=nǎi:r=where *",
+    "replies": [
+      {
+        "meaning": "I'm almost there.",
+        "question": false,
+        "line": "ใกล้=glâi:f ถึง=tʉ̌ng:r แล้ว=lɛ́ɛo:h *"
+      },
+      {
+        "meaning": "I'm in front of the market.",
+        "question": false,
+        "line": "อยู่=yùu:l หน้า=nâa:f ตลาด=dtà:l-làat:l *"
+      }
+    ]
+  },
+  "where-shall-we-meet": {
+    "meaning": "Where shall we meet?",
+    "tip": "Ending on dii, good, asks \"where would be good?\" and leaves your friend free to suggest a place.",
+    "line": "เจอ=jəə:m=meet กัน=gan:m=each_other ที่ไหน=tîi:f-nǎi:r=where ดี=dii:m=good *",
+    "replies": [
+      {
+        "meaning": "In front of the market.",
+        "question": false,
+        "line": "เจอ=jəə:m กัน=gan:m หน้า=nâa:f ตลาด=dtà:l-làat:l นะ=ná:h *"
+      },
+      {
+        "meaning": "I'll come and get you.",
+        "question": false,
+        "line": "เดี๋ยว=dǐao:r ไป=bpai:m รับ=ráp:h นะ=ná:h *"
+      }
+    ]
+  }
+}

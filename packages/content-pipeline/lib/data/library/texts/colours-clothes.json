@@ -1,0 +1,172 @@
+{
+  "dont-like-this-colour": {
+    "meaning": "I don't like this colour.",
+    "tip": "Keep this for a friend; to a seller, ask mii sǐi ʉ̀ʉn mái (do you have other colours?) instead.",
+    "line": "ไม่=mâi:f=not ชอบ=chɔ̂ɔp:f=like สี=sǐi:r=colour นี้=níi:h=this *",
+    "replies": [
+      {
+        "meaning": "How about blue?",
+        "question": true,
+        "line": "สี=sǐi:r น้ำเงิน=nám:h-ngən:m ล่ะ=lâ:f *"
+      },
+      {
+        "meaning": "I like it!",
+        "question": false,
+        "line": "เรา=rao:m ชอบ=chɔ̂ɔp:f นะ=ná:h *"
+      }
+    ]
+  },
+  "have-a-bigger-one": {
+    "meaning": "Do you have a bigger one?",
+    "tip": "Hold up the one you tried, and swap yài for lék if you need a smaller one.",
+    "line": "มี=mii:m=have ใหญ่=yài:l=big กว่า=gwàa:l=more นี้=níi:h=this ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "Yes, just a moment.",
+        "question": false,
+        "line": "มี=mii:m _ รอ=rɔɔ:m แป๊บ=bpɛ́p:h นะ=ná:h *"
+      },
+      {
+        "meaning": "This is the biggest.",
+        "question": false,
+        "line": "นี่=nîi:f ใหญ่=yài:l สุด=sùt:l แล้ว=lɛ́ɛo:h *"
+      }
+    ]
+  },
+  "have-it-in-black": {
+    "meaning": "Do you have it in black?",
+    "tip": "Point at the thing first, and swap dam for any colour you want.",
+    "line": "มี=mii:m=have สี=sǐi:r=colour ดำ=dam:m=black ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "Yes, what size?",
+        "question": true,
+        "line": "มี=mii:m _ เอา=ao:m ไซส์=sái:h ไหน=nǎi:r *"
+      },
+      {
+        "meaning": "Black is sold out.",
+        "question": false,
+        "line": "สี=sǐi:r ดำ=dam:m หมด=mòt:l แล้ว=lɛ́ɛo:h *"
+      }
+    ]
+  },
+  "like-the-blue-one": {
+    "meaning": "I like the blue one.",
+    "tip": "Swap in any colour after sǐi; nám-ngən is only dark blue, so for light blue say fáa.",
+    "line": "ชอบ=chɔ̂ɔp:f=like อัน=an:m=thing สี=sǐi:r=colour น้ำเงิน=nám:h-ngən:m=dark_blue *",
+    "replies": [
+      {
+        "meaning": "This one?",
+        "question": true,
+        "line": "อัน=an:m นี้=níi:h เหรอ=rə̌ə:r *"
+      },
+      {
+        "meaning": "It's pretty!",
+        "question": false,
+        "line": "สวย=sǔai:r ดี=dii:m นะ=ná:h *"
+      }
+    ]
+  },
+  "other-colours": {
+    "meaning": "Do you have other colours?",
+    "tip": "Point at the thing as you ask, and the same line works for clothes, bags or phone cases.",
+    "line": "มี=mii:m=have สี=sǐi:r=colour อื่น=ʉ̀ʉn:l=other ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "There's black and white.",
+        "question": false,
+        "line": "มี=mii:m สี=sǐi:r ดำ=dam:m กับ=gàp:l สี=sǐi:r ขาว=kǎao:r *"
+      },
+      {
+        "meaning": "Just this one.",
+        "question": false,
+        "line": "มี=mii:m แค่=kɛ̂ɛ:f สี=sǐi:r นี้=níi:h *"
+      }
+    ]
+  },
+  "suits-you": {
+    "meaning": "It suits you!",
+    "tip": "Say it about clothes when someone tries them on or wears them, also to people you do not know well.",
+    "line": "เหมาะ=mɔ̀:l=suits มาก=mâak:f=very เลย=ləəi:m=really *",
+    "replies": [
+      {
+        "meaning": "Really?",
+        "question": true,
+        "line": "จริง=jing:m เหรอ=rə̌ə:r *"
+      },
+      {
+        "meaning": "Then I'll take it!",
+        "question": false,
+        "line": "งั้น=ngán:h เอา=ao:m ตัว=dtua:m นี้=níi:h เลย=ləəi:m *"
+      }
+    ]
+  },
+  "the-red-one": {
+    "meaning": "The red one, please.",
+    "tip": "Swap in any colour, but use this only to buy, because ao means you are taking it.",
+    "line": "เอา=ao:m=take สี=sǐi:r=colour แดง=dɛɛng:m=red *",
+    "replies": [
+      {
+        "meaning": "Just one?",
+        "question": true,
+        "line": "ตัว=dtua:m เดียว=diao:m ใช่=châi:f ไหม=mái:h *"
+      },
+      {
+        "meaning": "Two hundred baht.",
+        "question": false,
+        "line": "สอง=sɔ̌ɔng:r ร้อย=rɔ́ɔi:h บาท=bàat:l *"
+      }
+    ]
+  },
+  "too-tight": {
+    "meaning": "It's too tight.",
+    "tip": "Here bpai means too much, not go. If it is too loose instead, say lǔam (loose) in place of káp.",
+    "line": "คับ=káp:h=tight ไป=bpai:m=too_much *",
+    "replies": [
+      {
+        "meaning": "Try a bigger one.",
+        "question": false,
+        "line": "ลอง=lɔɔng:m ไซส์=sái:h ใหญ่=yài:l กว่า=gwàa:l นี้=níi:h ดู=duu:m *"
+      },
+      {
+        "meaning": "It stretches.",
+        "question": false,
+        "line": "ผ้า=pâa:f ยืด=yʉ̂ʉt:f ได้=dâai:f นะ=ná:h *"
+      }
+    ]
+  },
+  "try-it-on": {
+    "meaning": "Can I try it on?",
+    "tip": "Hold up the clothes as you ask; lɔɔng alone is enough, so you need no word for \"on\".",
+    "line": "ลอง=lɔɔng:m=try ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "The mirror is over there.",
+        "question": false,
+        "line": "กระจก=grà:l-jòk:l อยู่=yùu:l ตรงนั้น=dtrong:m-nán:h *"
+      },
+      {
+        "meaning": "Sorry, you can't try it on.",
+        "question": false,
+        "line": "ขอโทษ=kɔ̌ɔ:r-tôot:f ด้วย=dûai:f _ ลอง=lɔɔng:m ไม่=mâi:f ได้=dâai:f *"
+      }
+    ]
+  },
+  "which-looks-better": {
+    "meaning": "Which one looks better?",
+    "tip": "Hold up both things as you ask. For clothes you can also say dtua nǎi, which piece, instead of an nǎi.",
+    "line": "อัน=an:m=thing ไหน=nǎi:r=which สวย=sǔai:r=beautiful กว่า=gwàa:l=more *",
+    "replies": [
+      {
+        "meaning": "The blue one.",
+        "question": false,
+        "line": "สี=sǐi:r น้ำเงิน=nám:h-ngən:m *"
+      },
+      {
+        "meaning": "They're both nice!",
+        "question": false,
+        "line": "สวย=sǔai:r ทั้งคู่=táng:h-kûu:f เลย=ləəi:m *"
+      }
+    ]
+  }
+}

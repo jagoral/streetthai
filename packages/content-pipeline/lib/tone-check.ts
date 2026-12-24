@@ -109,7 +109,7 @@ function wordsOf({ thai, syllables }: ToneLine): readonly CheckedWord[] {
     };
     if (syllables[index - 1]?.joinsNext === true) words.at(-1)?.push(said);
     else words.push([said]);
-    before = joinsNext ? letters : undefined;
+    before = joinsNext && isUnwrittenA.test(soundSpelling.normalize("NFD")) ? letters : undefined;
   }
   return words.map((said) => {
     const word = thai.slice(said[0]?.from, said.at(-1)?.to);
@@ -139,8 +139,9 @@ function derivedTone(letters: string, soundSpelling: string, before: string | un
 
 function classOf(letters: string, before: string | undefined): ConsonantClass {
   const opening = letters.replace(leadingVowel, "").charAt(0);
-  if (before !== undefined && aConsonant.test(before) && followingConsonants.includes(opening)) {
-    return classOfConsonant(before);
+  const consonantBefore = before?.replace(leadingVowel, "") ?? "";
+  if (aConsonant.test(consonantBefore) && followingConsonants.includes(opening)) {
+    return classOfConsonant(consonantBefore);
   }
   return classOfConsonant(opening);
 }
@@ -150,5 +151,7 @@ function classOfConsonant(consonant: string): ConsonantClass {
   return consonantClasses.high.includes(consonant) ? "high" : "low";
 }
 
+/** The sound of a consonant said with an unwritten `a`, such as the first syllable of ตลาด. */
+const isUnwrittenA = /^[^aiʉueɛoɔə]*a\p{M}?$/u;
 const isStopped = /(?:[ptk]|(?:^|[^aiʉueɛoɔə])[aiʉueɛoɔə])$/u;
 const hasLongVowel = /([aiʉueɛoɔə])\1|ia|ʉa|ua/u;

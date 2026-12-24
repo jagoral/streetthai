@@ -41,6 +41,7 @@ export const coloursClothes: MapTopic = {
           meaning: "I like the blue one.",
           intent:
             "Point out one item by its colour. Thai has separate words for dark blue and sky blue; use the dark one.",
+          hint: 'Say "the blue one" with an before the colour, so that it means this thing and not a favourite colour. The first word after like is an, thing.',
           sentence: "statement",
           to: "friend",
           verbs: ["like"],
@@ -89,6 +90,7 @@ export const coloursClothes: MapTopic = {
           id: "too-tight",
           meaning: "It's too tight.",
           intent: "Say a piece of clothing does not fit because it is too small.",
+          hint: "The Word Meaning of bpai is too_much. The tip says that bpai here means too much, not go, and gives lǔam, loose, to swap in.",
           sentence: "statement",
           to: "seller",
           verbs: [],
