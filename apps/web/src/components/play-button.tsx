@@ -11,7 +11,8 @@ export interface PlayButtonProps {
   ride?: BallRide;
   /**
    * `compact` is for a screen where hearing the clip again is no longer the main action. `fitted` is
-   * `full` that turns compact in an `@container` too narrow for it, as at 200% text.
+   * `full` that turns compact in an `@container` too narrow for it, as at 200% text. `stage` is the
+   * one on a desktop stage.
    */
   size?: PlayButtonSize;
 }
@@ -78,6 +79,7 @@ export function ClipError({ playback, className }: ClipErrorProps) {
 
 const sizes = {
   full: { button: "size-23", icon: "size-11" },
+  stage: { button: "size-21 grand:size-25", icon: "size-10 grand:size-12" },
   compact: { button: "size-15", icon: "size-7" },
   fitted: { button: "size-15 @min-[320px]:size-23", icon: "size-7 @min-[320px]:size-11" },
 } as const;

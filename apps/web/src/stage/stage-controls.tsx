@@ -1,0 +1,121 @@
+import type { ReactNode } from "react";
+import { slowerRate } from "../components/slower-toggle.tsx";
+import { Toggle } from "../components/ui/toggle.tsx";
+import { ToggleGroup, ToggleGroupItem } from "../components/ui/toggle-group.tsx";
+import { cn } from "../lib/utils.ts";
+import { keepFocus } from "./stage-keys.ts";
+
+export interface KeyHintProps {
+  children: string;
+}
+
+/** The name of a key beside what it does. Screen readers skip it. */
+export function KeyHint({ children }: KeyHintProps) {
+  return (
+    <kbd
+      aria-hidden="true"
+      className="flex h-6 min-w-6 shrink-0 items-center justify-center rounded-[0.4375rem] bg-muted px-1.75 font-interface text-ui-xs font-medium text-muted-foreground dark:text-foreground"
+    >
+      {children}
+    </kbd>
+  );
+}
+
+export interface StageChoiceProps<Option extends string> {
+  label: string;
+  options: readonly StageOption<Option>[];
+  chosen: Option;
+  onChoose: (option: Option) => void;
+  /** Sets the options as Sound Spelling. */
+  sound?: boolean;
+}
+
+export interface StageOption<Option extends string> {
+  readonly value: Option;
+  readonly text: string;
+}
+
+/** Two choices on a stage; the chosen one is a soft pill. One is always chosen. */
+export function StageChoice<Option extends string>({
+  label,
+  options,
+  chosen,
+  onChoose,
+  sound = false,
+}: StageChoiceProps<Option>) {
+  return (
+    <ToggleGroup
+      aria-label={label}
+      value={[chosen]}
+      onValueChange={(next) => {
+        const picked = options.find(({ value }) => next.includes(value));
+        if (picked !== undefined) onChoose(picked.value);
+      }}
+      className="shrink-0 gap-0.5"
+    >
+      {options.map(({ value, text }) => (
+        <ToggleGroupItem
+          key={value}
+          value={value}
+          onMouseDown={keepFocus}
+          className={cn(
+            "h-11 min-w-17.5 rounded-full px-3.5 text-ui-md font-medium text-muted-foreground transition-colors duration-120 aria-pressed:bg-secondary aria-pressed:font-semibold aria-pressed:text-foreground forced-colors:aria-pressed:outline-2",
+            sound && "font-sound",
+          )}
+        >
+          {text}
+        </ToggleGroupItem>
+      ))}
+    </ToggleGroup>
+  );
+}
+
+export interface StageSlowerProps {
+  slower: boolean;
+  onSlowerChange: (slower: boolean) => void;
+}
+
+/** Slower beside Play on a stage. It fills with ink while it is on. */
+export function StageSlower({ slower, onSlowerChange }: StageSlowerProps) {
+  return (
+    <Toggle
+      pressed={slower}
+      onPressedChange={onSlowerChange}
+      onMouseDown={keepFocus}
+      title={`${slowerRate}x`}
+      className="h-13 shrink-0 gap-2 rounded-full bg-card pr-4.5 pl-3.5 text-ui-md font-medium text-card-foreground transition-[scale,background-color,color] duration-120 ease-settle active:scale-96 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-primary aria-pressed:hover:text-primary-foreground motion-reduce:active:scale-100"
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        className="size-5.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M12 6v6l3.5 2" />
+      </svg>
+      Slower
+    </Toggle>
+  );
+}
+
+export interface StagePlayerProps {
+  /** Play, which is the ball. */
+  play: ReactNode;
+  children?: ReactNode;
+}
+
+/** The bottom left of every stage: Play, the key that plays, and what stands beside them. */
+export function StagePlayer({ play, children }: StagePlayerProps) {
+  return (
+    <section aria-label="Player" className="flex shrink-0 items-center gap-3 snug:gap-4">
+      {play}
+      <KeyHint>Space</KeyHint>
+      {children}
+    </section>
+  );
+}

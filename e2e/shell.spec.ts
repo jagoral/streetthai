@@ -1,25 +1,19 @@
 import type { APIRequestContext } from "@playwright/test";
 import { designTokens } from "@streetthai/ui";
 import { z } from "zod";
+import { collectConsoleProblems } from "./console-problems.ts";
 import { expect, test } from "./network-guard.ts";
 
 test("the index route renders the installable app shell in the stored theme after hydration", async ({
   page,
 }) => {
-  const consoleMessages: string[] = [];
-  page.on("console", (message) => {
-    if (message.type() === "error" || message.type() === "warning") {
-      consoleMessages.push(message.text());
-    }
-  });
-  page.on("pageerror", (error) => consoleMessages.push(error.message));
+  const consoleProblems = collectConsoleProblems(page);
   await page.emulateMedia({ colorScheme: "light" });
   await page.addInitScript(() => {
     localStorage.setItem("theme", "dark");
     const observer = new MutationObserver(() => {
-      const main = document.querySelector("main");
-      if (main === null) return;
-      main.dataset["themeAtParse"] = document.documentElement.className;
+      if (document.querySelector("main") === null) return;
+      Object.assign(window, { themeAtParse: document.documentElement.className });
       observer.disconnect();
     });
     observer.observe(document, { childList: true, subtree: true });
@@ -29,7 +23,7 @@ test("the index route renders the installable app shell in the stored theme afte
 
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
   await expect(page.locator("html")).toHaveClass("dark");
-  await expect(page.locator("main")).toHaveAttribute("data-theme-at-parse", "dark");
+  expect(await page.evaluate(() => Reflect.get(window, "themeAtParse"))).toBe("dark");
   expect(
     await page.evaluate(() => ({
       colorScheme: getComputedStyle(document.documentElement).colorScheme,
@@ -74,7 +68,7 @@ test("the index route renders the installable app shell in the stored theme afte
   for (const icon of manifest.icons) {
     await expectSquarePng(page.request, icon.src, Number(icon.sizes.split("x")[0]));
   }
-  expect(consoleMessages).toEqual([]);
+  expect(consoleProblems).toEqual([]);
 });
 
 const webManifest = z.object({

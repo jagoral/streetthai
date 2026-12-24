@@ -35,7 +35,10 @@ test("a learner goes from Home to Phrases, hears a row, opens its card and Play 
   await page.goto("/");
 
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
-  await page.getByRole("main").getByRole("link", { name: "Phrases" }).click();
+  await page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("link", { name: "Phrases" })
+    .click();
   await expect(page.getByRole("heading", { level: 1, name: "Phrases" })).toBeVisible();
   await page.getByRole("button", { name: `Play: ${card.meaning}` }).click();
   await expect.poll(startedClips).toEqual([{ src: clipUrl, outcome: "playing" }]);

@@ -1,5 +1,13 @@
 import { expect } from "vitest";
 
+/**
+ * Loads every font of the page. A browser asks for a font only when text needs it, so
+ * `document.fonts.ready` can answer before that, and a test would measure the fallback font.
+ */
+export async function loadFonts(): Promise<void> {
+  await Promise.all([...document.fonts].map((face) => face.load()));
+}
+
 export function expectNoHorizontalOverflow(container: Element): void {
   expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
   for (const element of [container, ...container.querySelectorAll("*")]) {

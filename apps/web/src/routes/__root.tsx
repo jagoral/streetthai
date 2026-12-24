@@ -14,8 +14,10 @@ import type { AccessStore } from "../billing/access-store.ts";
 import type { BillingApiClient } from "../billing/api-client.ts";
 import type { Clock } from "../billing/clock.ts";
 import type { PaddleCheckoutAdapter } from "../billing/paddle-adapter.ts";
+import { AppFrame } from "../components/app-shell.tsx";
 import { ThemeProvider } from "../components/theme-provider.tsx";
 import type { DbConnection } from "../db/use-street-thai-db.ts";
+import { RailAccount } from "../features/account/rail-account.tsx";
 import type { FocusReturn } from "../lib/focus-return.ts";
 import stylesHref from "../styles.css?url";
 
@@ -83,7 +85,11 @@ function RootDocument({ children }: RootDocumentProps) {
 }
 
 function RootComponent() {
-  const { registerServiceWorker } = Route.useRouteContext();
+  const { registerServiceWorker, db, billingApi, clock } = Route.useRouteContext();
   useEffect(registerServiceWorker, [registerServiceWorker]);
-  return <Outlet />;
+  return (
+    <AppFrame foot={<RailAccount connection={db} billingApi={billingApi} clock={clock} />}>
+      <Outlet />
+    </AppFrame>
+  );
 }

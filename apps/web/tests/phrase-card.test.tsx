@@ -27,6 +27,7 @@ import {
   focusIsInside,
   rgb,
   settle,
+  loadFonts,
 } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
 
@@ -35,10 +36,11 @@ const thaiScript = /[฀-๿]/;
 
 const mounted: MountedRoutes[] = [];
 
-beforeAll(() => {
+beforeAll(async () => {
   const style = document.createElement("style");
   style.textContent = `${designTokensCss}${globalCss}`;
   document.head.append(style);
+  await loadFonts();
 });
 
 afterEach(async () => {

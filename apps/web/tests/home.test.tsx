@@ -5,6 +5,7 @@ import { AppShell } from "../src/components/app-shell.tsx";
 import { HomeScreen } from "../src/features/home/home-screen.tsx";
 import globalCss from "../src/styles.css?inline";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
+import { loadFonts } from "./screen-checks.ts";
 
 const actions = [
   { name: "Phrases", path: "/phrases" },
@@ -14,10 +15,11 @@ const actions = [
 
 const mounted: MountedRoutes[] = [];
 
-beforeAll(() => {
+beforeAll(async () => {
   const style = document.createElement("style");
   style.textContent = `${designTokensCss}${globalCss}`;
   document.head.append(style);
+  await loadFonts();
 });
 
 afterEach(async () => {
