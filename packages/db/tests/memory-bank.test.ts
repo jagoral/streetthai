@@ -1,0 +1,88 @@
+import { array, assert, asyncProperty, constantFrom, integer, record } from "fast-check";
+import { getRxStorageMemory } from "rxdb/plugins/storage-memory";
+import { expect, test } from "vitest";
+import { createDb } from "../index.ts";
+
+const NOON = new Date("2026-12-24T12:00:00.000Z");
+const seed = 115;
+
+test("the last saved phrase stands first, also after the device's clock went back", async () => {
+  await withMemoryBank("clock", async (db) => {
+    await db.memoryBank.save("how-much", NOON);
+    await db.memoryBank.save("pay-cash", new Date("2020-01-01T00:00:00.000Z"));
+    await db.memoryBank.save("check-bill", NOON);
+    expect(savedIds(db)).toEqual(["check-bill", "pay-cash", "how-much"]);
+  });
+});
+
+test("saving a saved phrase again changes nothing", async () => {
+  await withMemoryBank("twice", async (db) => {
+    const first = await db.memoryBank.save("how-much", NOON);
+    await db.memoryBank.save("pay-cash", NOON);
+    const again = await db.memoryBank.save("how-much", new Date("2026-12-25T12:00:00.000Z"));
+    expect(again).toEqual(first);
+    expect(savedIds(db)).toEqual(["pay-cash", "how-much"]);
+  });
+});
+
+test("removing a phrase that is not saved does nothing", async () => {
+  await withMemoryBank("unknown", async (db) => {
+    await db.memoryBank.save("how-much", NOON);
+    await db.memoryBank.remove(["pay-cash"]);
+    expect(savedIds(db)).toEqual(["how-much"]);
+  });
+});
+
+const phraseId = constantFrom("how-much", "pay-cash", "check-bill");
+const step = record({
+  kind: constantFrom("save", "remove", "remove and put back"),
+  id: phraseId,
+  minutes: integer({ min: -60, max: 60 }),
+});
+
+test("any run of quick saves, removals and restores ends as if each had waited for the last", async () => {
+  let run = 0;
+  await assert(
+    asyncProperty(array(step, { maxLength: 12 }), async (steps) => {
+      run += 1;
+      await withMemoryBank(`property-${run}`, async (db) => {
+        let expected: string[] = [];
+        const writes: Promise<unknown>[] = [];
+        for (const { kind, id, minutes } of steps) {
+          if (kind === "save") {
+            writes.push(db.memoryBank.save(id, new Date(NOON.getTime() + minutes * 60_000)));
+            if (!expected.includes(id)) expected = [id, ...expected];
+          } else if (kind === "remove") {
+            writes.push(db.memoryBank.remove([id]));
+            expected = expected.filter((other) => other !== id);
+          } else {
+            await Promise.all(writes);
+            const [last] = db.memoryBank.phrases() ?? [];
+            if (last !== undefined) {
+              writes.push(db.memoryBank.remove([last.id]), db.memoryBank.restore([last]));
+            }
+          }
+        }
+        await Promise.all(writes);
+        expect(savedIds(db)).toEqual(expected);
+      });
+    }),
+    { seed, numRuns: 40 },
+  );
+});
+
+type Db = Awaited<ReturnType<typeof createDb>>;
+
+function savedIds(db: Db): string[] {
+  return (db.memoryBank.phrases() ?? []).map(({ id }) => id);
+}
+
+async function withMemoryBank(name: string, use: (db: Db) => Promise<void>): Promise<void> {
+  const db = await createDb({ storage: getRxStorageMemory(), name: `memory-bank-${name}` });
+  try {
+    await db.memoryBank.preload();
+    await use(db);
+  } finally {
+    await db.close();
+  }
+}

@@ -50,6 +50,15 @@ All three require `{ auth: true }` and scope every query to the session's learne
 
 A learner without an account writes only to local RxDB, and nothing replicates. On first sign-in, replication starts. Local documents the server has never seen are pushed without an `assumedMasterState` and applied. A document that already exists on the server, because the learner used the app on another device first, conflicts and the server version wins. Anonymous server accounts are not created, so the API never holds data for someone who has not signed in.
 
+## The Memory Bank is one document per saved phrase, on the device only
+
+A saved phrase is one document, `{ id, savedAt }`, in the RxDB collection `memory_bank` ([`memory-bank.ts`](../../packages/db/lib/memory-bank.ts)). It has no replication routes yet, so it never leaves the device. The shape is ready for them: two devices that save different phrases touch different documents, so nothing has to be merged, and removing a phrase leaves RxDB's deleted document as a tombstone, so a later push can tell the server about the removal instead of the server's copy bringing the phrase back.
+
+- **A new collection leaves the old data alone.** Dexie storage keeps each collection in an IndexedDB database of its own, so adding one runs no migration on a Learner's settings or Pass. `memory-bank.browser.test.ts` proves it in real IndexedDB, from a copy of the schemas that shipped before.
+- **The Memory Bank may fail alone.** On a phone without room for the new collection, settings and the Pass still open and saving reports an error, because a full disk must not lock out a **Learner** who paid.
+- **`savedAt` only moves forward.** A save counts as at least 1 ms later than the newest one, so the newest phrase stands first also after the device's clock went back.
+- **Ids are never rewritten.** A document keeps the id of the **Phrase Card** that was saved. [`retired-phrases.ts`](../../packages/content/lib/data/retired-phrases.ts) maps a retired id to its replacement when the app reads it, so an old version of the app and a wrong row in the table can both be corrected without touching what the Learner saved.
+
 ## Consequences
 
 - **Content equality cannot catch ABA.** A server value that changes and changes back looks unchanged to an offline client, so its stale edit is accepted. That is fine for `learner_settings`. Collections where last-writer detection matters, such as review logs, must replicate a server revision field, and the `verify:sync` TLA+ model must cover it.

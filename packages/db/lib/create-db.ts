@@ -27,6 +27,7 @@ import {
   type LearnerSettings,
   type PoliteParticle,
 } from "./learner-settings.ts";
+import { openMemoryBank, type MemoryBank } from "./memory-bank.ts";
 
 /** TanStack DB collection exposing the single Learner-settings document. */
 export type LearnerSettingsCollection = Collection<
@@ -60,6 +61,8 @@ export interface StreetThaiDb {
   readonly learnerSettings: LearnerSettingsCollection;
   /** TanStack DB collection for the single on-device Entitlement cache document. */
   readonly entitlement: EntitlementCacheCollection;
+  /** The phrases the Learner saved. It may fail to open without taking the rest down. */
+  readonly memoryBank: MemoryBank;
   /** The Learner's saved polite particle, or `undefined` before the first save. */
   politeParticle(): PoliteParticle | undefined;
   /**
@@ -104,12 +107,12 @@ export async function createDb<TInternals, TInstanceCreationOptions>(
 ): Promise<StreetThaiDb> {
   addRxPlugin(RxDBMigrationSchemaPlugin);
   const name = options.name ?? DEFAULT_DB_NAME;
-  const rxDatabase = await createRxDatabase<StreetThaiRxCollections>({
+  const rxDatabase = await createRxDatabase({
     name,
     storage: options.storage,
   });
 
-  const collections = await rxDatabase.addCollections({
+  const collections = await rxDatabase.addCollections<StreetThaiRxCollections>({
     learner_settings: {
       schema: learnerSettingsRxSchema,
     },
@@ -135,6 +138,8 @@ export async function createDb<TInternals, TInstanceCreationOptions>(
     }),
   );
 
+  const memoryBank = await openMemoryBank(rxDatabase, name);
+
   async function readStoredEntitlement(): Promise<OfflineEntitlementCache | undefined> {
     const doc = await collections.entitlement.findOne(ENTITLEMENT_CACHE_ID).exec();
     if (doc === null) {
@@ -153,6 +158,7 @@ export async function createDb<TInternals, TInstanceCreationOptions>(
   return {
     learnerSettings,
     entitlement,
+    memoryBank,
     politeParticle() {
       return learnerSettings.get(LEARNER_SETTINGS_ID)?.politeParticle;
     },
@@ -207,7 +213,7 @@ export async function createDb<TInternals, TInstanceCreationOptions>(
     },
     async close() {
       try {
-        await Promise.all([learnerSettings.cleanup(), entitlement.cleanup()]);
+        await Promise.all([learnerSettings.cleanup(), entitlement.cleanup(), memoryBank.close()]);
       } finally {
         await rxDatabase.close();
       }
