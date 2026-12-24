@@ -39,5 +39,5 @@ function bodyOf(route: string): string {
 function learnersWords(html: string): string {
   const drop = { element: (element: HTMLRewriterTypes.Element) => void element.remove() };
   const unmarked = new HTMLRewriter().on("[data-voiced]", drop).transform(html);
-  return new HTMLRewriter().on('[data-slot="stage-row"]', drop).transform(unmarked);
+  return new HTMLRewriter().on('[data-speaker="local"]', drop).transform(unmarked);
 }
