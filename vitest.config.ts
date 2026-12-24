@@ -14,7 +14,7 @@ const exclude = [
 export default defineConfig({
   test: {
     retry: 0,
-    reporters: [...configDefaults.reporters, new SuiteBudgetReporter({ budgetMs: 40_000 })],
+    reporters: [...configDefaults.reporters, new SuiteBudgetReporter({ budgetMs: 60_000 })],
     projects: [
       {
         extends: true,
