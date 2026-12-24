@@ -3,21 +3,24 @@ import { committedLibrary } from "@streetthai/content/committed";
 import { signInWithPass } from "./fake-pass.ts";
 import { expect, test } from "./network-guard.ts";
 
-test.use({ serviceWorkers: "block", viewport: { width: 390, height: 844 } });
+test.use({ serviceWorkers: "block", viewport: { width: 390, height: 640 } });
 
-const { phrases } = createContentCatalog("internal", committedLibrary);
-const phrase = phrases.slice(25).find(({ access }) => access === "pass");
-if (phrase === undefined) throw new Error("the library lacks a Pass phrase far down");
+const topic = createContentCatalog("internal", committedLibrary).topics.findLast(
+  ({ access }) => access === "pass",
+);
+const phrase = topic?.scenes.at(-1)?.phrases.at(-1);
+if (topic === undefined || phrase === undefined) throw new Error("the library lacks a paid Topic");
 
-test("a Learner with the Pass who reloads a card and goes back finds their place in the list", async ({
+test("a Learner with the Pass finds a phrase in two taps, and after a reload of its card goes back to their place", async ({
   page,
 }) => {
   await signInWithPass(page);
   await page.goto("/phrases");
-  const rows = page.locator('[data-slot="phrase-row"]');
-  await expect.poll(() => rows.count()).toBeGreaterThan(30);
+  await page.getByRole("link", { name: new RegExp(`^${topic.title}, \\d+ phrases$`) }).click();
+  await expect(page.getByRole("heading", { level: 1, name: topic.title })).toBeVisible();
 
   const link = page.getByRole("link", { name: `Open: ${phrase.meaning}` });
+  await expect(page.getByRole("button", { name: `Play: ${phrase.meaning}` })).toBeAttached();
   await expect.poll(() => page.evaluate(() => document.fonts.status)).toBe("loaded");
   await link.evaluate(scrollThere);
   const place = await link.evaluate((element: HTMLElement) => {
@@ -25,11 +28,12 @@ test("a Learner with the Pass who reloads a card and goes back finds their place
     element.click();
     return Math.round(top);
   });
-  await expect(page.getByRole("heading", { level: 1, name: phrase.meaning })).toBeVisible();
+  const card = page.getByRole("heading", { level: 1, name: phrase.meaning.replace(/\.$/, "") });
+  await expect(card).toBeVisible();
 
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
-  await expect(page.getByRole("heading", { level: 1, name: phrase.meaning })).toBeVisible();
+  await expect(card).toBeVisible();
   await expect.poll(() => page.evaluate(() => document.fonts.status)).toBe("loaded");
   await page.goBack();
   await expect

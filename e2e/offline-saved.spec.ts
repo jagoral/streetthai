@@ -12,6 +12,7 @@ test("a phrase saved without signal is in Saved after the app opens again, still
   await page.getByRole("button", { name: "Save phrase" }).click();
   await expect(page.getByRole("status").getByText("Saved on this device")).toBeVisible();
   await page.reload();
+  await page.getByRole("link", { name: "Back to First days" }).click();
   await page.getByRole("link", { name: "Saved, 1 phrase" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Saved" })).toBeVisible();
 

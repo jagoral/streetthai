@@ -12,12 +12,13 @@ test("a locked phrase opens the Paywall, and buying the Thailand Pass opens the 
   const title = locked.meaning.replace(/\.$/, "");
   const openedPayloads = await fakeCheckout(page);
 
-  await page.goto("/phrases");
+  await page.goto(`/phrases/${locked.id}`);
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
-  await page.getByRole("link", { name: `${title}, locked` }).click();
 
   await expect(page.getByRole("heading", { level: 2, name: "90-Day Thailand Pass" })).toBeVisible();
-  await expect(page.getByRole("link", { name: `${title}, locked, open` })).toBeFocused();
+  await expect(
+    page.getByRole("link", { name: /^Paying and shopping, .*, locked, open$/ }),
+  ).toBeVisible();
   await expect(page.getByText("PADDLE.NET* STREETTHAI")).toBeVisible();
 
   const buyButton = page.getByRole("button", { name: "Get the Pass - $19.99" });

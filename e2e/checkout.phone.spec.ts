@@ -11,9 +11,8 @@ test("on a phone a locked phrase opens the Paywall, and buying the Thailand Pass
   if (locked === undefined) throw new Error("the committed pack has no phrase");
   const openedPayloads = await fakeCheckout(page);
 
-  await page.goto("/phrases");
+  await page.goto(`/phrases/${locked.id}`);
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
-  await page.getByRole("link", { name: `${locked.meaning} Locked.` }).click();
 
   await expect(page.getByRole("heading", { level: 1, name: "90-Day Thailand Pass" })).toBeVisible();
   await expect(page.getByText(locked.meaning, { exact: true })).toBeFocused();
@@ -45,7 +44,11 @@ test("on a phone a locked phrase opens the Paywall, and buying the Thailand Pass
     page.getByRole("heading", { level: 1, name: locked.meaning.replace(/\.$/, "") }),
   ).toBeVisible();
   expect(new URL(page.url()).pathname).toBe(`/phrases/${locked.id}`);
-  await page.getByRole("link", { name: "Back to Phrases" }).click();
+  await page.getByRole("link", { name: "Back to Paying and shopping" }).click();
   await expect(page.getByRole("link", { name: `Open: ${locked.meaning}` })).toBeAttached();
+  await page.getByRole("link", { name: "Back to Phrases" }).click();
+  await expect(
+    page.getByRole("link", { name: /^Paying and shopping, \d+ phrases$/ }),
+  ).toBeVisible();
   await expect(page.getByText("With the Thailand Pass")).toHaveCount(0);
 });

@@ -8,22 +8,30 @@ import { expect, test } from "vitest";
 const publicDir = join(import.meta.dirname, "../.output/public");
 
 /**
- * What one install may download, in bytes. Each phrase may add its two pages and its part of a pack, and
- * everything else is fixed, so the ceiling does not move when the library grows. The numbers are 5% over
- * the build of 24 December 2026, with 49 phrases and with all 223 of the library map. The whole map may
- * take 37 MB, or 6.6 MB compressed. A new kind of page gets an allowance of its own, such as one per
- * Topic; `fixed` stays.
+ * What one install may download, in bytes. Each phrase may add its two pages and its part of a pack, each
+ * Topic its page, and everything else is fixed, so the ceiling does not move when the library grows. The
+ * numbers are up to 5% over the build of 24 December 2026 with all 223 phrases and 14 Topics of the
+ * library map, which may take 36 MB, or 6.7 MB compressed. A new kind of page gets an allowance of its
+ * own; `fixed` stays.
  */
 const ceiling = {
-  raw: { fixed: 6_800_000, free: 205_000, pass: 120_000 },
-  compressed: { fixed: 1_600_000, free: 28_000, pass: 21_000 },
+  raw: {
+    fixed: 6_800_000,
+    phrase: { free: 185_000, pass: 113_000 },
+    topic: { free: 216_000, pass: 75_000 },
+  },
+  compressed: {
+    fixed: 1_600_000,
+    phrase: { free: 28_000, pass: 21_000 },
+    topic: { free: 21_200, pass: 11_000 },
+  },
 } as const;
 
 /** The largest page of a phrase, in bytes. The page of a free phrase also holds its phone layout. */
-const largestPage: Readonly<Record<PhraseAccess, number>> = { free: 103_000, pass: 60_500 };
-
-/** The largest page of a Topic, in bytes. That of a free Topic holds the strokes of all its phrases. */
-const largestTopicPage: Readonly<Record<PhraseAccess, number>> = { free: 1, pass: 1 };
+const largestPage: Readonly<Record<PhraseAccess, number>> = {
+  free: 101_300.0,
+  pass: 60_100.0,
+};
 
 /** An id in an address, or in the data that the page hands to the app. */
 const idInPage = /(?:phrases\/|phrase=|\bid:")([a-z0-9-]+)/g;
@@ -55,7 +63,7 @@ test("the page of a paid Topic has its text and no Sound Spelling, and no Topic 
     const html = builtFile(`topics/${id}`).toString("utf8");
     const size = Buffer.byteLength(html);
     const tells = access === "pass" && /soundSpelling|data-slot="tone-syllable/.test(html);
-    return html.includes(title) && !tells && size <= largestTopicPage[access]
+    return html.includes(title) && !tells && size <= ceiling.raw.topic[access]
       ? []
       : [`${id}: ${size} bytes`];
   });
@@ -71,10 +79,10 @@ test("no phrase page is larger than its ceiling, however many phrases there are"
 
 test("the app a Learner installs stays under its ceiling", () => {
   const files = precachedUrls().map(builtFile);
-  const free = phrases.filter(({ access }) => access === "free").length;
-  const pass = phrases.length - free;
-  const allowed = ({ fixed, free: perFree, pass: perPass }: Allowance) =>
-    fixed + free * perFree + pass * perPass;
+  const allowed = ({ fixed, phrase, topic }: Allowance) =>
+    fixed +
+    total(phrases.map(({ access }) => phrase[access])) +
+    total(topics.map(({ access }) => topic[access]));
   const size = {
     raw: total(files.map((file) => file.length)),
     compressed: total(files.map((file) => gzipSync(file).length)),
@@ -88,8 +96,8 @@ test("the app a Learner installs stays under its ceiling", () => {
 
 interface Allowance {
   readonly fixed: number;
-  readonly free: number;
-  readonly pass: number;
+  readonly phrase: Readonly<Record<PhraseAccess, number>>;
+  readonly topic: Readonly<Record<PhraseAccess, number>>;
 }
 
 function precachedUrls(): readonly string[] {

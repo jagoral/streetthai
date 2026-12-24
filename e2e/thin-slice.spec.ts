@@ -4,7 +4,7 @@ import { expect, test } from "./network-guard.ts";
 
 test.use({ serviceWorkers: "block" });
 
-test("a learner goes from Home to Phrases, hears the open phrase with Space, stops it on its row and Play starts it again", async ({
+test("a learner goes from Home to Phrases, hears a phrase of the open Topic with a click, stops it on its row and Play starts it again", async ({
   page,
 }) => {
   const card = firstDays.phrases.find(({ id }) => id === "pay-by-scan");
@@ -41,8 +41,8 @@ test("a learner goes from Home to Phrases, hears the open phrase with Space, sto
     .getByRole("link", { name: "Phrases" })
     .click();
   await expect(page.getByRole("heading", { level: 1, name: "Phrases" })).toBeVisible();
+  await page.getByRole("link", { name: title, exact: true }).click();
   await expect(page.getByRole("heading", { level: 2, name: card.meaning })).toBeVisible();
-  await page.keyboard.press("Space");
   await expect.poll(startedClips).toEqual([{ src: clipUrl, outcome: "playing" }]);
   await page.getByRole("link", { name: `${title}, open` }).click();
   await page.getByRole("button", { name: `Play: ${card.meaning}`, pressed: false }).click();
