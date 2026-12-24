@@ -15,3 +15,8 @@ export function pageChanged(): Promise<void> {
     }
   });
 }
+
+/** Waits for the page to change until `isReady`, without the sleeps of a poll. Gives up after some changes, so check after it. */
+export async function pageReady(isReady: () => boolean): Promise<void> {
+  for (let changes = 0; changes < 20 && !isReady(); changes += 1) await pageChanged();
+}

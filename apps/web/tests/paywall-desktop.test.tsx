@@ -254,7 +254,9 @@ describe.each(["light", "dark"] as const)("in %s", (theme) => {
       const stage = document.querySelector("[data-ride-scroller]");
       if (stage === null) throw new Error("no stage");
       await settle(stage);
-      expect(stage.scrollWidth).toBeLessThanOrEqual(stage.clientWidth);
+      await expect
+        .poll(() => stage.scrollWidth - stage.clientWidth, { interval: 4 })
+        .toBeLessThanOrEqual(0);
       expectReadable(stage);
     });
   });

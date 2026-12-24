@@ -99,9 +99,12 @@ test("the first click and Down from the bare address keep the focus on the open 
 
 test("the voice picked for a reply stays for the next phrase", async () => {
   mount(undefined);
+  const [first] = items;
+  await expect.element(heading(first?.meaning ?? "")).toBeVisible();
   await userEvent.keyboard("1");
   await page.getByRole("button", { name: "Female" }).click();
   await row("How much is this?").click();
+  await expect.element(heading(howMuch.meaning)).toBeVisible();
   await userEvent.keyboard("1");
   await expect.element(page.getByRole("button", { name: "Female", pressed: true })).toBeVisible();
 });

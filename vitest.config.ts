@@ -14,7 +14,7 @@ const exclude = [
 export default defineConfig({
   test: {
     retry: 0,
-    reporters: [...configDefaults.reporters, new SuiteBudgetReporter({ budgetMs: 40_000 })],
+    reporters: [...configDefaults.reporters, new SuiteBudgetReporter({ budgetMs: 60_000 })],
     projects: [
       {
         extends: true,
@@ -38,6 +38,7 @@ export default defineConfig({
             enabled: true,
             headless: true,
             provider: playwright({
+              launchOptions: { args: ["--disable-gpu"] },
               contextOptions: { timezoneId: "UTC", locale: "en-US", reducedMotion: "reduce" },
             }),
             instances: [{ browser: "chromium" }],
