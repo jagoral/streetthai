@@ -327,6 +327,30 @@ describe("on a desktop", () => {
     }
   });
 
+  test.each(["Escape", "the arrow"])(
+    "%s leads back to the place in the Topic where the phrase was opened, and a new visit starts at the top",
+    async (way) => {
+      await page.viewport(1024, 500);
+      const app = await open("/topics/greetings");
+      await expect.element(link("Start: How much is this?")).toBeVisible();
+      openStage().scrollTo({ top: 40, behavior: "instant" });
+      await framesPassed();
+      expect(openStage().scrollTop).toBe(40);
+      await app.router.navigate({ to: "/phrases/$id", params: { id: "delicious" } });
+      await expect.element(link("Back to The Topic greetings")).toBeVisible();
+      if (way === "Escape") await userEvent.keyboard("{Escape}");
+      else await link("Back to The Topic greetings").click();
+      await expect.poll(app.address).toBe("/topics/greetings");
+      await framesPassed();
+      expect(openStage().scrollTop).toBe(40);
+      await link("The Topic first-days, 1 phrase").click();
+      await link("The Topic greetings, 3 phrases").click();
+      await expect.element(heading("The Topic greetings")).toBeVisible();
+      await framesPassed();
+      expect(openStage().scrollTop).toBe(0);
+    },
+  );
+
   test("Back from a phrase far down its list shows the open Topic in the list of Topics", async () => {
     await page.viewport(1280, 380);
     const app = await mountApp("/topics/first-days");
@@ -495,6 +519,10 @@ function rowNames(): readonly (string | null)[] {
 
 function headings(level: number): readonly (string | null)[] {
   return [...document.querySelectorAll(`main h${level}`)].map(({ textContent }) => textContent);
+}
+
+function openStage(): Element {
+  return document.querySelector("[data-ride-scroller]") ?? document.body;
 }
 
 /** The list that holds the open row. */

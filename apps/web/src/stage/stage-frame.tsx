@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, Ref } from "react";
 import { cn } from "../lib/utils.ts";
 import type { StageWindow } from "./stage-window.ts";
 
@@ -9,6 +9,8 @@ export interface StageFrameProps {
   foot?: ReactNode;
   /** Whether what scrolls fades out above the foot. */
   fades?: boolean;
+  /** The element that scrolls. */
+  scroller?: Ref<HTMLDivElement>;
   className?: string;
   children: ReactNode;
 }
@@ -18,11 +20,13 @@ export function StageFrame({
   controls,
   foot,
   fades = false,
+  scroller,
   className,
   children,
 }: StageFrameProps) {
   return (
     <div
+      ref={scroller}
       data-ride-scroller=""
       className="flex min-w-0 flex-1 scroll-pb-36 flex-col overflow-y-auto px-10 pt-5 snug:px-14 grand:px-22"
     >

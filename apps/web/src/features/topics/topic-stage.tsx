@@ -1,6 +1,6 @@
 import { phraseGate, type PhraseSummary, type TopicSummary, type Voice } from "@streetthai/content";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useId, type ReactNode } from "react";
+import { useId, useLayoutEffect, useRef, type ReactNode, type RefObject } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ListAccess } from "../../billing/last-access.ts";
 import { asTitle } from "../../lib/as-title.ts";
@@ -103,6 +103,7 @@ export function TopicStage({
   return (
     <StageFrame
       fades
+      scroller={useStageScroll(topic, memory)}
       controls={
         gate === "open" && <VoiceSwitch of="learner" voice={voice} onChange={onVoiceChange} />
       }
@@ -182,6 +183,27 @@ const linkClassName =
   "transition-colors duration-120 ease-settle select-none -outline-offset-2 hover:bg-muted active:bg-tab-pill dark:hover:bg-card";
 
 const stageStrokes: StrokeLook = { gap: 28, line: 14, ring: { width: 32, line: 6 } };
+
+/** Opens the stage where the Learner left it when they go back to the Topic from one of its phrases. */
+function useStageScroll(
+  { id }: TopicSummary,
+  memory: StageMemory,
+): RefObject<HTMLDivElement | null> {
+  const scroller = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const { current: stage } = scroller;
+    if (stage === null) return;
+    const name = `stage/${id}`;
+    if (memory.backToTopic === id) stage.scrollTop = memory.scrolled.get(name) ?? 0;
+    queueMicrotask(() => {
+      memory.backToTopic = undefined;
+    });
+    const remember = () => memory.scrolled.set(name, stage.scrollTop);
+    stage.addEventListener("scroll", remember, { passive: true });
+    return () => stage.removeEventListener("scroll", remember);
+  }, [id, memory]);
+  return scroller;
+}
 
 interface SceneColumnProps {
   title: string;

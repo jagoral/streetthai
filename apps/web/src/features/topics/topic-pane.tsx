@@ -5,7 +5,7 @@ import type { ListAccess } from "../../billing/last-access.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import { cn } from "../../lib/utils.ts";
-import { ListPane, ListRow, useRowSteps } from "../../stage/list-stage.tsx";
+import { ListPane, ListRow, isPlainClick, useRowSteps } from "../../stage/list-stage.tsx";
 import { KeyHint } from "../../stage/stage-controls.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
@@ -40,6 +40,9 @@ export function TopicPane({
   const phrases = topic.scenes.flatMap((scene) => scene.phrases);
   const locked = phraseGate(topic, access) === "locked";
   const back = { to: "/topics/$id", params: { id: topic.id }, resetScroll: false } as const;
+  const goBack = () => {
+    memory.backToTopic = topic.id;
+  };
   const step = useRowSteps(
     phrases,
     phrases.findIndex(({ id }) => id === openId),
@@ -51,7 +54,10 @@ export function TopicPane({
   useStageKeys({
     ArrowDown: () => step(1),
     ArrowUp: () => step(-1),
-    Escape: () => void navigate(back),
+    Escape: () => {
+      goBack();
+      void navigate(back);
+    },
   });
 
   return (
@@ -61,6 +67,9 @@ export function TopicPane({
       back={
         <Link
           {...back}
+          onClick={(event) => {
+            if (isPlainClick(event)) goBack();
+          }}
           activeOptions={{ exact: true }}
           aria-label={`Back to ${topic.title}`}
           aria-keyshortcuts="Escape"

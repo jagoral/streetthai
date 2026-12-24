@@ -12,6 +12,8 @@ export interface StageMemory {
   replyVoice: Voice | undefined;
   /** The id of the row that was open last in each list, by its name. */
   readonly lastOpen: Map<string, string>;
+  /** The id of the Topic the Learner has just gone back to, for the moment in which its stage opens. */
+  backToTopic: string | undefined;
   /** How the Learner has just gone from Saved back to Phrases, for the moment in which Phrases opens. */
   leftSaved: "key" | "click" | undefined;
   /** What Home showed last, so that the ball rides on from there. */
@@ -39,6 +41,7 @@ export function createStageMemory(): StageMemory {
     scrolled: new Map(),
     replyVoice: undefined,
     lastOpen: new Map(),
+    backToTopic: undefined,
     leftSaved: undefined,
     home: undefined,
   };
