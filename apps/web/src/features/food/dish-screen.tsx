@@ -6,6 +6,7 @@ import { Chevron } from "../../components/chevron.tsx";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
+import { fadeChange } from "../../lib/screen-change.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { StageChoice } from "../../stage/stage-controls.tsx";
@@ -38,6 +39,7 @@ export function DishScreen({ dish, audio, voice, onVoiceChange, motion }: DishSc
       header={
         <Link
           to="/food"
+          viewTransition={fadeChange}
           aria-label="Back to Food"
           className="flex size-11 items-center justify-center rounded-full"
         >
