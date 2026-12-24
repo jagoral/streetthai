@@ -312,7 +312,12 @@ function Chosen({ landing, voice, phrase, onStart }: ChosenProps) {
             </div>
           )}
         </div>
-        <ReadLine phrase={phrase} line={line} isSounding={landing.isSounding} />
+        <ReadLine
+          phrase={phrase}
+          line={line}
+          isSounding={landing.isSounding}
+          hasFailed={playback.status === "failed"}
+        />
         <PhraseWords
           phrase={phrase}
           voice={voice}
@@ -519,15 +524,17 @@ interface ReadLineProps {
   line: PhraseLine;
   /** Whether the clip plays or is about to. */
   isSounding: boolean;
+  /** Whether the clip did not play, which the page announces instead of the line. */
+  hasFailed: boolean;
 }
 
 /** The whole line for a screen reader. It is announced after the clip and not over it. */
-function ReadLine({ phrase, line, isSounding }: ReadLineProps) {
+function ReadLine({ phrase, line, isSounding, hasFailed }: ReadLineProps) {
   const [last, setLast] = useState({ line, isSounding });
   const [isAnnounced, setIsAnnounced] = useState(false);
   if (last.line !== line || last.isSounding !== isSounding) {
     setLast({ line, isSounding });
-    setIsAnnounced(last.line === line && !isSounding);
+    setIsAnnounced(last.line === line && !isSounding && !hasFailed);
   }
   const { words, polite } = wordsOf(line);
   const said = `${phrase.meaning} ${spelled([...words, polite])}.`;

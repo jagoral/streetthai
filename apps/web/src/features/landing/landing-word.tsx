@@ -76,10 +76,17 @@ export function LandingWord({
           </svg>
           {hasRing && index === 0 && (
             <span
-              data-slot="ring"
-              className="absolute left-0 size-[0.7em] -translate-1/2 rounded-full border-[0.118em] border-foreground bg-background"
+              className="absolute left-0 size-[0.7em] -translate-1/2"
               style={{ top: `calc(1.35em + 9px + ${toneStrokePoint(tone, 0).y * strokeHeight}em)` }}
-            />
+            >
+              {ride?.phase === "waiting" && (
+                <span className="absolute inset-0 rounded-full border-2 border-muted-foreground opacity-0 motion-safe:animate-ring-pulse" />
+              )}
+              <span
+                data-slot="ring"
+                className="absolute inset-0 rounded-full border-[0.118em] border-foreground bg-background"
+              />
+            </span>
           )}
         </span>
       ))}

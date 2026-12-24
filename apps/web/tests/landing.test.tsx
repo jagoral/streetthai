@@ -243,6 +243,7 @@ test("when the clip does not load, the page says so and Start works", async () =
   await time.pass(1000);
   audio.fail(new ClipPlaybackError("clip"));
   await expect.element(page.getByRole("alert")).toBeVisible();
+  expect(page.getByRole("status").element().textContent).toBe("");
   await start.click();
   expect(started).toHaveLength(1);
 });
@@ -415,8 +416,7 @@ test("a change in the middle of a glide goes on from the places things have", as
   await kráp.click();
   await time.pass(0);
   const after = seenAt("word-1");
-  expect(after.x).toBeCloseTo(before.x, 0);
-  expect(after.width).toBeCloseTo(before.width, 0);
+  expectSamePlace(after, before);
   await time.pass(20);
   expect(seenAt("word-1").width).toBeGreaterThanOrEqual(after.width - 0.5);
 });
@@ -431,9 +431,24 @@ test("a word that is replaced while it moves fades where it is", async () => {
   pressAt(other.nth(1).element(), { x: 0, y: 0 });
   await time.pass(0);
   const after = seenAt("polite-male");
-  expect(Math.abs(after.x - before.x)).toBeLessThan(1);
-  expect(Math.abs(after.y - before.y)).toBeLessThan(1);
-  expect(Math.abs(after.width - before.width)).toBeLessThan(1);
+  expectSamePlace(after, before);
+});
+
+test("a second choice while the first page still fades does not bring that page back", async () => {
+  await page.viewport(1280, 800);
+  const { time } = mountLanding();
+  await userEvent.keyboard("1");
+  await time.pass(70);
+  await userEvent.keyboard("2");
+  await time.pass(0);
+  const headlines = [...landing().querySelectorAll<HTMLElement>("h1")].filter(
+    ({ textContent }) => textContent === "Speak everyday Thai",
+  );
+  expect(headlines).toHaveLength(1);
+  for (const headline of headlines) {
+    const copy = headline.closest("[data-leaves]");
+    expect(copy && Number(getComputedStyle(copy).opacity)).toBeLessThan(0.5);
+  }
 });
 
 test("a word that is replaced while it appears does not flash", async () => {
@@ -492,6 +507,13 @@ test("the content's own meanings stand under the words, in both states", async (
 
 function seenAt(name: string): DOMRect {
   return boxOf(partInSight(name));
+}
+
+/** Within 1 px, because letters of another size are not wider by exactly the same share. */
+function expectSamePlace(after: DOMRect, before: DOMRect): void {
+  expect(Math.abs(after.x - before.x)).toBeLessThan(1);
+  expect(Math.abs(after.y - before.y)).toBeLessThan(1);
+  expect(Math.abs(after.width - before.width)).toBeLessThan(1);
 }
 
 function strengthOf(name: string): number {

@@ -45,7 +45,7 @@ export function createGlide(motion: LandingMotion): Glide {
       const places = new Map(
         gliding(page).map((element) => [element.dataset["glide"] ?? "", placeOf(element)]),
       );
-      const leaving = [...page.querySelectorAll<HTMLElement>("[data-leaves]")];
+      const leaving = [...page.querySelectorAll<HTMLElement>(`[data-leaves]${notCopied}`)];
       return { places, copies: leaving.flatMap(copyOf) };
     },
     arrive(page, { places, copies }, { layer, duration, fade, sideFirst }) {
@@ -106,10 +106,13 @@ interface Run {
 
 const still: Speed = { x: 0, y: 0, scale: 0 };
 const liftAfter = 100;
+
+/** Leaves out the copies that still fade in the layer. */
+const notCopied = ":not([inert] *)";
 const frames = 32;
 
 function gliding(page: HTMLElement): HTMLElement[] {
-  return [...page.querySelectorAll<HTMLElement>("[data-glide]")].filter(
+  return [...page.querySelectorAll<HTMLElement>(`[data-glide]${notCopied}`)].filter(
     ({ offsetWidth }) => offsetWidth > 0,
   );
 }
