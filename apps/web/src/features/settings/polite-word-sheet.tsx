@@ -9,10 +9,15 @@ import type { StreetThaiDb } from "@streetthai/db";
 import { useId, useOptimistic, useTransition } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
-import { BottomSheetContent, BottomSheetHeader } from "../../components/bottom-sheet.tsx";
 import { ClipError } from "../../components/play-button.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
-import { Sheet, SheetDescription, SheetTrigger } from "../../components/ui/sheet.tsx";
+import {
+  BottomSheet,
+  BottomSheetContent,
+  BottomSheetDescription,
+  BottomSheetHeader,
+  BottomSheetTrigger,
+} from "../../components/ui/bottom-sheet.tsx";
 import { Chevron } from "../../components/chevron.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
@@ -47,8 +52,8 @@ export function PoliteWordRow({ db, audio, saved, sample, motion }: PoliteWordRo
   }
 
   return (
-    <Sheet>
-      <SheetTrigger
+    <BottomSheet>
+      <BottomSheetTrigger
         className={cn(settingsRowClassName, word !== undefined && "min-h-19 items-start py-1.5")}
       >
         <span
@@ -75,13 +80,13 @@ export function PoliteWordRow({ db, audio, saved, sample, motion }: PoliteWordRo
           direction="forward"
           className={cn("size-4.5 shrink-0 text-muted-foreground", word !== undefined && "mt-2.5")}
         />
-      </SheetTrigger>
+      </BottomSheetTrigger>
       <BottomSheetContent>
         <BottomSheetHeader title="Polite word" />
-        <SheetDescription className="px-6 pb-5 text-ui-md">
+        <BottomSheetDescription className="px-6 pb-5 text-ui-md">
           Men usually say <PoliteSound voice="male" />, women usually say{" "}
           <PoliteSound voice="female" />.
-        </SheetDescription>
+        </BottomSheetDescription>
         {sample !== undefined && (
           <div className="flex flex-col gap-0.5 px-6 pb-2.5">
             <p className="text-ui-md">{sample.meaning}</p>
@@ -110,7 +115,7 @@ export function PoliteWordRow({ db, audio, saved, sample, motion }: PoliteWordRo
           ))}
         </div>
       </BottomSheetContent>
-    </Sheet>
+    </BottomSheet>
   );
 }
 
