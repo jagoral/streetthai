@@ -59,10 +59,11 @@ function liveProblems(packs: readonly StudioPack[], waiting: readonly string[]):
   return [
     ...freeTopics
       .filter((id) => !packs.some((pack) => pack.id === id))
-      .map((id) => `The free Topic ${id} is missing.`),
+      .map((id) => `The free Topic ${id} is missing from packages/content/lib/packs.ts.`),
     ...packs
-      .filter((pack) => freeTopics.includes(pack.id) && !showsPhrases(pack))
-      .map(({ id }) => `The free Topic ${id} has no phrase to show.`),
+      .filter((pack) => !waiting.includes(pack.id) && !showsPhrases(pack))
+      .filter(({ id, topic }) => topic !== undefined || freeTopics.includes(id))
+      .map(({ id }) => `The Topic ${id} has no phrase to show.`),
     ...freeTopics
       .filter((id) => waiting.includes(id))
       .map((id) => `The free Topic ${id} cannot wait.`),

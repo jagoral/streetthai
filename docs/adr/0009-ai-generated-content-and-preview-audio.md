@@ -46,7 +46,7 @@ One **Topic** is one **Studio Pack**: its title, access, story, confirmed cultur
 - **A cut phrase** leaves. One that the map replaced stays until its replacement is published or cut too, so nobody who paid has fewer phrases in between. A wrong line is marked `leavesAtOnce` in the map and does not wait.
 - **A pack is whole** once every item that is not held or cut is published, an approved one in its approved text. It stays whole when an item is added or rewritten later, because the older, checked card is still good.
 - **A culture note** is a claim until a native speaker confirms it. It enters the pack only with a confirmation of its exact words; `content:manifest` prints the hash to record and refuses one of other words.
-- **A new field of a Topic** starts optional, because `content:manifest` and `content:topics` read the old files before they write new ones. Run both, then make it required and add it to `src/content/fixtures/frozen-library.json` and the test builders of `packages/content`.
+- **A new field of a Topic** starts optional, because `content:manifest` and `content:topics` read the old files before they write new ones. Run both, then make it required and add it to the two fixtures with a Topic, `frozen-library.json` and `placeholder-thin-slice.json`, and to the test builders of `packages/content` and `packages/content-pipeline`.
 
 ## The recording gate refuses the whole library for one unsettled item
 

@@ -256,7 +256,7 @@ test("a failed spot-check of an older pack does not turn into a pass", () => {
   expect(refreshed({ ...library(), spotChecks }, "taxi").spotCheck).toBeNull();
 });
 
-test("a Build-up leaves with a step that is cut", () => {
+test("a Build-up comes with its publishing and leaves with a step that is cut", () => {
   const [word] = parseStudioPack(textPack()).words;
   if (word === undefined) throw new TypeError("the fixture has no word");
   const buildUp = {
@@ -270,7 +270,14 @@ test("a Build-up leaves with a step that is cut", () => {
   });
   const start = library([withBuildUp, market]);
   expect(refreshed(start, "taxi").buildUps).toEqual([buildUp]);
+  const unpublished = { ...start, published: [{ ...withBuildUp, buildUps: [] }, market] };
+  expect(refreshed(unpublished, "taxi").buildUps).toEqual([]);
   expect(refreshed(decided(start, "cut", ["go"]), "taxi").buildUps).toEqual([]);
+});
+
+test("a pack whose automated checks failed does not pass them by a refresh", () => {
+  const failed = { ...taxi, automatedChecksPassed: false };
+  expect(refreshed(library([failed, market]), "taxi").automatedChecksPassed).toBe(false);
 });
 
 test("a published card without an item stops the refresh, because nobody knows its Topic", () => {

@@ -26,7 +26,7 @@ export const beforeTheMap = "thin-slice";
  */
 export function manifestOfMap(
   current: Manifest,
-  decided: readonly ExistingPhraseVerdict[] = verdicts,
+  phraseVerdicts: readonly ExistingPhraseVerdict[] = verdicts,
 ): Manifest {
   const briefs = new Map(
     current.topics.flatMap(({ items }) => items.map((item) => [item.id, item] as const)),
@@ -34,7 +34,7 @@ export function manifestOfMap(
   const replacedIn = ({ phrases }: MapScene) =>
     new Map(
       phrases.flatMap(({ id }) => {
-        const old = decided.flatMap((verdict) => {
+        const old = phraseVerdicts.flatMap((verdict) => {
           if (verdict.verdict !== "replace" || verdict.replacedBy !== id) return [];
           const brief = briefs.get(verdict.id);
           if (brief?.kind !== "phrase") return [];

@@ -80,7 +80,7 @@ test("the service worker build fails loudly when Nitro has not set its public ou
 });
 
 test("a live build stops while a free Topic is missing, and other builds load the committed packs", async () => {
-  await expect(loadBuildContent("live")).rejects.toThrow("The free Topic greetings is missing.");
+  await expect(loadBuildContent("live")).rejects.toThrow("The free Topic greetings is missing");
   for (const mode of ["internal", "user-testing"] as const) {
     const content = await loadBuildContent(mode);
     expect((await content.listPhrases()).length).toBeGreaterThan(0);

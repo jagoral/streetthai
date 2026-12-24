@@ -40,9 +40,9 @@ test("the counts follow the loaded content", async () => {
   });
 });
 
-function withPhrases(pack: StudioPack, phrases: PhraseCard[]): StudioPack {
-  if (pack.topic === undefined) throw new Error("the pack has no Topic");
+function withPhrases(from: StudioPack, phrases: PhraseCard[]): StudioPack {
+  if (from.topic === undefined) throw new Error("the pack has no Topic");
   const ids = phrases.map(({ id }) => id);
   const scenes = [{ id: "only", title: "Only", phrases: ids }];
-  return { ...pack, phrases, topic: { ...pack.topic, scenes, bestKnown: ids[0] ?? "" } };
+  return { ...from, phrases, topic: { ...from.topic, scenes, bestKnown: ids[0] ?? "" } };
 }

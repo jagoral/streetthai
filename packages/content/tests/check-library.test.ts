@@ -130,14 +130,16 @@ describe("every build refuses", () => {
 describe("a live build refuses", () => {
   test("a missing free Topic, which other builds may lack", () => {
     const without = [firstDays, shopping, priceAndDish];
-    expect(problems("live", without)).toEqual(["The free Topic greetings is missing."]);
+    expect(problems("live", without)).toEqual([
+      "The free Topic greetings is missing from packages/content/lib/packs.ts.",
+    ]);
     expect(problems("user-testing", without)).toEqual([]);
   });
 
   test.each([
     ["no native speaker has checked its sound", { spotCheck: null }],
     ["it failed the native spot-check", { spotCheck: { ...passed, passed: false } }],
-    ["some of its items are not published", { isWhole: false }],
+    ["some of its items are not published in their approved text", { isWhole: false }],
     ["its automated checks did not pass", { automatedChecksPassed: false }],
   ])("a free or a paid Topic when %s, and the catalog hides it", async (reason, overrides) => {
     for (const [id, access] of [
@@ -162,7 +164,7 @@ describe("a live build refuses", () => {
   ])("a free Topic with %s", (_name, overrides) => {
     const empty = topicPack("greetings", "free", overrides);
     expect(problems("live", [empty, firstDays, shopping])).toEqual([
-      "The free Topic greetings has no phrase to show.",
+      "The Topic greetings has no phrase to show.",
     ]);
   });
 
@@ -179,6 +181,7 @@ describe("a live build refuses", () => {
       phrases: [phraseCard({ id: "shopping-phrase", status: "placeholder" })],
     });
     expect(problems("live", [greetings, firstDays, hidden])).toEqual([
+      "The Topic shopping has no phrase to show.",
       "There is no phrase for the Thailand Pass to open.",
     ]);
     expect(problems("live", library, ["shopping"])).toEqual([

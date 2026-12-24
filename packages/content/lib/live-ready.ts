@@ -12,7 +12,7 @@ export function missingForLive({
   spotCheck,
 }: CheckedPack): readonly string[] {
   return [
-    ...(isWhole ? [] : ["some of its items are not published"]),
+    ...(isWhole ? [] : ["some of its items are not published in their approved text"]),
     ...(automatedChecksPassed ? [] : ["its automated checks did not pass"]),
     ...(spotCheck === null ? ["no native speaker has checked its sound"] : []),
     ...(spotCheck?.passed === false ? ["it failed the native spot-check"] : []),
