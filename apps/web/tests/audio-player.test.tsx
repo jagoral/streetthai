@@ -235,6 +235,85 @@ test.concurrent("there is no clip time after a clip fails, whether or not it had
   expect(player.clipTime()).toBeUndefined();
 });
 
+test.concurrent("a prepared clip runs without sound, and play turns the sound on from the beginning", async () => {
+  const { player, elements } = recordingPlayer();
+  const soundOn: number[] = [];
+
+  await tap(async () => {
+    player.prepare(clipUrl);
+    const [audio] = elements;
+    await nextEvent(audio, "playing");
+    expect(audio?.muted).toBe(true);
+    expect(audio?.loop).toBe(true);
+    expect(player.clipTime()).toBeUndefined();
+    await expect.poll(() => audio?.currentTime, { interval: 4 }).toBeGreaterThan(0.1);
+    audio?.addEventListener("volumechange", () => soundOn.push(audio.currentTime));
+    const playing = player.play(clipUrl);
+    expect(player.clipTime()).toBeUndefined();
+    await playing;
+  });
+
+  expect(elements).toHaveLength(1);
+  expect(elements[0]?.ended).toBe(true);
+  expect(elements[0]?.muted).toBe(false);
+  expect(soundOn).toHaveLength(1);
+  expect(soundOn[0]).toBeLessThan(0.1);
+});
+
+test.concurrent("a prepared clip that is not loaded yet plays as soon as it can", async () => {
+  const { player, elements } = recordingPlayer();
+
+  await tap(() => {
+    player.prepare(clipUrl, { playbackRate: 0.75 });
+    return player.play(clipUrl, { playbackRate: 0.75 });
+  });
+
+  expect(elements[0]?.ended).toBe(true);
+  expect(elements[0]?.muted).toBe(false);
+  expect(elements[0]?.playbackRate).toBe(0.75);
+});
+
+test.concurrent("stop ends a prepared clip, and another clip that plays after it has its sound", async () => {
+  const { player, elements } = recordingPlayer();
+
+  await tap(async () => {
+    player.prepare(clipUrl);
+    player.stop();
+    expect(elements[0]?.paused).toBe(true);
+    player.prepare("/missing-clip.mp3");
+    await player.play(clipUrl);
+  });
+
+  expect(elements[0]?.src).toContain(clipUrl);
+  expect(elements[0]?.ended).toBe(true);
+  expect(elements[0]?.muted).toBe(false);
+  expect(elements[0]?.loop).toBe(false);
+});
+
+test.concurrent("a prepared clip that cannot load is silent about it until play, which rejects", async () => {
+  const { player, elements } = recordingPlayer();
+
+  await tap(async () => {
+    player.prepare("/missing-clip.mp3");
+    await nextEvent(elements[0], "error");
+  });
+
+  await expect(tap(() => player.play("/missing-clip.mp3"))).rejects.toBeInstanceOf(
+    ClipPlaybackError,
+  );
+});
+
+test("a browser that refuses the sound rejects a prepared clip with its own error", async () => {
+  const refused = new DOMException("no tap", "NotAllowedError");
+  const audio = new Audio();
+  audio.play = () => Promise.reject(refused);
+  const player = createHtmlAudioPlayer(() => audio);
+
+  player.prepare(clipUrl);
+
+  await expect(player.play(clipUrl)).rejects.toBe(refused);
+});
+
 test("the fake player reports the clip time a test sets, until its clip is over", async () => {
   const audio = new FakeAudioPlayer();
   expect(() => audio.setClipTime({ position: 0, length: 2 })).toThrow("no clip is playing");
