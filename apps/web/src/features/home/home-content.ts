@@ -1,7 +1,7 @@
 import type { ContentCatalog } from "@streetthai/content";
 import type { HomeContent } from "./home-stage.tsx";
 
-/** What Home shows on a desktop: the free phrases from "How much is this?" on, a dish and a price. */
+/** What Home shows: the free phrases from "How much is this?" on, a dish and a price. */
 export async function loadHomeContent(catalog: ContentCatalog): Promise<HomeContent> {
   const [phrases, dishes, prices] = await Promise.all([
     catalog.listPhrases(),

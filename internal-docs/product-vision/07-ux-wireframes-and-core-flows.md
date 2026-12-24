@@ -92,6 +92,8 @@ Every Home label says what happens when you tap it, in words a first-time learne
 
 **Desktop words stand on one baseline and fill the window.** The Sound Spelling takes the largest size that fits its stage on one row, in width and in height. A line too long for the smallest size takes two rows, each with its strokes right under its own words (`fitLine` in [`packages/ui/lib/word-line.ts`](../../packages/ui/lib/word-line.ts)). The words, Play and its Space key keep their places from phrase to phrase. Phones keep words that stand on their strokes.
 
+**Phone Home counts the free phrases.** A large number says how many there are, and under it each phrase is one grey stroke in the tone of its first syllable, three in a row and joined by thin links. The ball waits at the first phrase, which is named above it. Start opens that phrase. Two round shortcuts open Food and Prices. Strokes take their colour only once review can tell which phrases are solid.
+
 **Desktop Home opens with one phrase.** "How much is this?" stands ready and silent. Next phrase plays the next free phrase, in list order, and starts again after the last. The polite word switch saves the choice for the whole app.
 
 **Desktop Phrases is a list beside a stage.** The list keeps its own scroll, puts free phrases first and holds the rest under "With the Thailand Pass". A row opens its phrase at `/phrases/<id>` and plays it. Up and Down open the next or previous row in silence. The replies stand as cards under the phrase: 1 and 2 trade a card with the large words and play it, and the switch at the top then changes their voice instead of the polite word. Show to Local covers the whole window until Esc. Going back to Phrases opens the first phrase in silence.

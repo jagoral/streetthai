@@ -36,12 +36,17 @@ export function AppFrame({ foot, children }: AppFrameProps) {
 
 /**
  * The learner shell around the four root tabs: the current tab screen renders through its
- * `<Outlet />`, above the floating tab bar on phones and tablets.
+ * `<Outlet />`, above the floating tab bar on phones and tablets. The screen fades out behind the bar.
  */
 export function LearnerShell() {
   return (
     <div data-learner-shell="" className="group/shell lg:[--tab-clear:--spacing(8)]">
       <Outlet />
+      <div
+        aria-hidden="true"
+        data-slot="tab-fade"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-[calc(var(--tab-clear)+16px)] bg-linear-to-b from-transparent to-background to-88% lg:hidden"
+      />
       <TabBar />
     </div>
   );
