@@ -50,8 +50,8 @@ const replySchema = z.object({
 const lineOnlySchema = z.object({ line: lineSchema });
 
 /**
- * What the model returns for one item of each kind (ADR-0009): the bare minimum, because output
- * tokens cost the most. Code adds the particles and the second voice.
+ * What a writer answers for one item of each kind (ADR-0009). Code adds the particles and the second
+ * voice.
  */
 export const generatedSchemas = {
   phrase: z.object({
@@ -70,15 +70,6 @@ export type ItemKind = keyof typeof generatedSchemas;
 export type ParseResult<Value> =
   | { readonly ok: true; readonly value: Value }
   | { readonly ok: false; readonly problems: readonly string[] };
-
-/** Splits the answer to a batch into one raw text per item; an item the model skipped is empty. */
-export function splitBatch(text: string, size: number): readonly string[] {
-  const result = parseGenerated(z.object({ items: z.array(z.unknown()) }), text);
-  const items = result.ok ? result.value.items : [];
-  return Array.from({ length: size }, (_, index) =>
-    items[index] === undefined || items.length !== size ? "" : JSON.stringify(items[index]),
-  );
-}
 
 export function parseGenerated<Value>(schema: z.ZodType<Value>, text: string): ParseResult<Value> {
   let body: unknown;

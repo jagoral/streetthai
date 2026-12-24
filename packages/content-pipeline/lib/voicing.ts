@@ -1,8 +1,8 @@
-import { voices, type Clip, type Voice } from "@streetthai/content";
-import type { ClipAttempt, PipelineAdapters, Speech } from "./adapters.ts";
+import type { Clip, Voice } from "@streetthai/content";
+import type { ClipAttempt, RecordingAdapters, Speech } from "./adapters.ts";
+import type { LinePlace, VoicedLine } from "./map-lines.ts";
 import type { EarlierReport } from "./parse/item-report.ts";
 import { LoudnessReportError } from "./parse/loudness.ts";
-import { settleAll } from "./settle.ts";
 import { saysTheSame } from "./transcript.ts";
 
 /** Clips are mastered to this integrated loudness, in LUFS. */
@@ -12,7 +12,7 @@ export const targetLufs = -16;
 export const lufsTolerance = 0.5;
 
 export interface Voicing {
-  readonly adapters: PipelineAdapters;
+  readonly adapters: RecordingAdapters;
   readonly maxAttempts: number;
   /** Collects every take, earlier ones included, by clip name. */
   readonly takes: Record<string, readonly ClipAttempt[]>;
@@ -28,23 +28,14 @@ export class ClipRejectedError extends Error {
   }
 }
 
-/** Gives each voice's line a passing clip. A line that already has one keeps it. */
-export async function voiceLines<Line extends VoicedLine>(
-  name: string,
-  lines: Partial<Record<Voice, Line>>,
+/** Gives a line a passing clip. A line that already has one keeps it. */
+export async function voiceLine<Line extends VoicedLine>(
+  line: Line,
+  { name, voice }: LinePlace,
   voicing: Voicing,
-): Promise<Record<Voice, Line>> {
-  const [male, female] = await settleAll(
-    voices.map(async (voice) => {
-      const line = lines[voice];
-      if (line === undefined) throw new ClipRejectedError(`${name}-${voice}`);
-      return line.clip === undefined
-        ? { ...line, clip: await makeClip(`${name}-${voice}`, line.thai, voice, voicing) }
-        : line;
-    }),
-  );
-  if (male === undefined || female === undefined) throw new ClipRejectedError(name);
-  return { male, female };
+): Promise<Line> {
+  if (line.clip !== undefined) return line;
+  return { ...line, clip: await makeClip(name, line.thai, voice, voicing) };
 }
 
 async function makeClip(
@@ -75,7 +66,7 @@ async function makeClip(
 async function judgeTake(
   thai: string,
   spoken: Uint8Array,
-  adapters: PipelineAdapters,
+  adapters: RecordingAdapters,
 ): Promise<JudgedTake> {
   try {
     const { mp3, lufs, durationMs } = await adapters.master(spoken);
@@ -93,8 +84,3 @@ async function judgeTake(
 }
 
 type JudgedTake = Omit<ClipAttempt, "seed" | "thai" | "credits"> & Pick<Speech, "mp3">;
-
-interface VoicedLine {
-  readonly thai: string;
-  readonly clip?: Clip | undefined;
-}

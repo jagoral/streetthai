@@ -8,7 +8,6 @@
       "tests"
     ],
     "catalog": {
-      "@ai-sdk/google": "4.0.148",
       "@base-ui/react": "1.9.0",
       "@fontsource/noto-sans": "5.3.0",
       "@fontsource/noto-sans-thai-looped": "5.3.0",
@@ -25,7 +24,6 @@
       "@types/react-dom": "19.3.0",
       "@vitejs/plugin-react": "6.3.0",
       "@vitest/browser-playwright": "5.1.2",
-      "ai": "7.1.18",
       "better-auth": "1.7.28",
       "class-variance-authority": "0.7.1",
       "clsx": "2.1.1",
@@ -74,8 +72,8 @@
     "test:e2e": "playwright test",
     "verify:entitlements": "bun tools/tla/run-tlc.ts specs/tla/Entitlements.tla && vitest run --project verify entitlements.verify.test.ts",
     "verify:g2p": "vitest run --project verify g2p.verify.test.ts",
-    "content:generate": "bun packages/content-pipeline/generate.ts",
-    "content:time": "bun packages/content-pipeline/time.ts",
+    "content:brief": "bun packages/content-pipeline/brief.ts",
+    "content:check": "bun packages/content-pipeline/check.ts",
     "content:publish": "bun packages/content-pipeline/publish.ts",
     "product:pull": "bun tools/product-docs/pull.ts"
   },

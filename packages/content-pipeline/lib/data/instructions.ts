@@ -1,4 +1,6 @@
-const writingRules = `THAI
+import type { ItemKind } from "../parse/generated.ts";
+
+const commonRules = `THAI
 - Write what Bangkok locals really say: short, warm, spoken. Drop pronouns when Thai would.
 - Never use ดิฉัน or a bare คุณ. Never write about allergies.
 - Write every number as Thai words. The Thai itself holds only Thai script: no Latin letters, digits or punctuation.
@@ -30,7 +32,7 @@ TONES
 - A syllable that ends in p, t or k, or in a short open vowel, is never mid or rising in these cards.
 - Write lowercase Unicode NFC.`;
 
-export const phraseInstructions = `You write street-natural Thai phrase cards for English speakers living in Thailand.
+const phraseInstructions = `You write street-natural Thai phrase cards for English speakers living in Thailand.
 Each card has one learner line plus two replies: things a vendor or local is likely to say back.
 
 LEARNER LINE
@@ -46,9 +48,9 @@ ENGLISH
 - meaning: a natural English gloss of the whole line.
 - tip: one short sentence in plain English that helps a learner say or use this exact line. Never suggest adding a word the line already has. Any Thai in it is in Sound Spelling, never Thai script.
 
-${writingRules}`;
+${commonRules}`;
 
-export const priceInstructions = `You write what Thai vendors say when they tell a customer a price, for a listening drill.
+const priceInstructions = `You write what Thai vendors say when they tell a customer a price, for a listening drill.
 
 THE LINE
 - Say the amount exactly once, as given, with at most a few natural words around it such as ทั้งหมด. Use no other number words.
@@ -58,9 +60,9 @@ THE LINE
 - Never write _ in the line.
 - End with *. The line is a statement.
 
-${writingRules}`;
+${commonRules}`;
 
-export const dishInstructions = `You write the sentence a customer shows or says to a street food vendor to order one dish.
+const dishInstructions = `You write the sentence a customer shows or says to a street food vendor to order one dish.
 
 THE ORDER
 - Name the dish the way Thai menus and vendors name it, then the usual count and classifier for one portion unless the brief gives another count, then *.
@@ -68,4 +70,27 @@ THE ORDER
 - Never write _ in the order.
 - The order is a statement.
 
-${writingRules}`;
+${commonRules}`;
+
+const lineAnswer = `YOUR ANSWER
+Write one JSON object and nothing else: { "line": "..." }`;
+
+const phraseAnswer = `YOUR ANSWER
+Write one JSON object and nothing else. Leave out "female" when both voices say the same line:
+{
+  "meaning": "...",
+  "tip": "...",
+  "line": "...",
+  "female": "...",
+  "replies": [
+    { "meaning": "...", "question": false, "line": "..." },
+    { "meaning": "...", "question": true, "line": "..." }
+  ]
+}`;
+
+/** What a writing subagent reads before it writes an item of each kind (ADR-0009). */
+export const writingRules = {
+  phrase: `${phraseInstructions}\n\n${phraseAnswer}`,
+  price: `${priceInstructions}\n\n${lineAnswer}`,
+  dish: `${dishInstructions}\n\n${lineAnswer}`,
+} as const satisfies Readonly<Record<ItemKind, string>>;

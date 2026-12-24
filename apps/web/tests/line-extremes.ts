@@ -32,7 +32,7 @@ export function lineExtremes(lines: readonly NamedLine[]): readonly NamedLine[] 
   ];
 }
 
-export function wordsOf(syllables: readonly Syllable[]): readonly (readonly Syllable[])[] {
+function wordsOf(syllables: readonly Syllable[]): readonly (readonly Syllable[])[] {
   const words: Syllable[][] = [];
   for (const [index, syllable] of syllables.entries()) {
     if (index > 0 && syllables[index - 1]?.joinsNext === true) words.at(-1)?.push(syllable);

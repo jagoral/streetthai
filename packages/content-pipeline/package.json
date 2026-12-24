@@ -12,10 +12,8 @@
     "fmt:check": "bun fmt --check"
   },
   "dependencies": {
-    "@ai-sdk/google": "catalog:",
     "@streetthai/content": "workspace:*",
     "@streetthai/ui": "workspace:*",
-    "ai": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {

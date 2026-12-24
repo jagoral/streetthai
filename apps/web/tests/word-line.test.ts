@@ -1,32 +1,25 @@
 import { createContentCatalog, voices, type Syllable } from "@streetthai/content";
-import { fitLine, lineJoinGap, lineWordGap, soundWidth, soundWidths } from "@streetthai/ui";
+import { fitLine, lineFaults, stageFaults, stageWindows, type StageWindow } from "@streetthai/ui";
 import { describe, expect, test } from "vitest";
 import { frozenPack } from "./frozen-pack.ts";
 
 const catalog = createContentCatalog("internal");
-const [phrases, dishes] = await Promise.all([catalog.listPhrases(), catalog.listDishes()]);
-
-/** Each window with its stage for one-line titles: `low` when the two cards are low strips. */
-const windows = [
-  { name: "1024x768", width: 568, room: 230, low: 320, largest: 60, largestInTwoRows: 46 },
-  { name: "1200x800", width: 670, room: 299, low: 386, largest: 72, largestInTwoRows: 46 },
-  { name: "1280x660", width: 750, room: 177, low: 264, largest: 72, largestInTwoRows: 46 },
-  { name: "1280x800", width: 750, room: 299, low: 386, largest: 72, largestInTwoRows: 46 },
-  { name: "1400x900", width: 856, room: 367, low: 454, largest: 84, largestInTwoRows: 60 },
-  { name: "1440x900", width: 896, room: 367, low: 454, largest: 84, largestInTwoRows: 60 },
-  { name: "1920x1080", width: 1240, room: 462, low: 568, largest: 112, largestInTwoRows: 88 },
-] as const;
+const [phrases, prices, dishes] = await Promise.all([
+  catalog.listPhrases(),
+  catalog.listPrices(),
+  catalog.listDishes(),
+]);
 
 const secondTitleLine = 36;
 
-describe.each(windows)("on the stage of a $name window", (stage) => {
+describe.each(stageWindows)("on the stage of a $name window", (stage) => {
   test("every committed phrase fits in both polite words, in one row or two, and stays readable", () => {
     const lines = phrases.flatMap(({ id, lines: spoken }) =>
       voices.map((voice) => ({ name: `${id} ${voice}`, syllables: spoken[voice].syllables })),
     );
     expect(lines.length).toBeGreaterThan(0);
     const wrong = lines.flatMap(({ name, syllables }) =>
-      faultsOf(stage, syllables).map((fault) => `${name}: ${fault}`),
+      stageFaults(syllables, stage).map((fault) => `${name}: ${fault}`),
     );
     expect(wrong).toEqual([]);
   });
@@ -72,38 +65,38 @@ test.each([
 });
 
 test("a line that is too tall for its room keeps its smallest size, so the stage scrolls", () => {
-  const { rows, height } = fitLine({ ...windows[3], room: 0, syllables: line("how-much") });
+  const { rows, height } = fitLine({ ...stageWindows[3], room: 0, syllables: line("how-much") });
   expect(rows[0]?.size.word).toBe(28);
   expect(height).toBeGreaterThan(0);
 });
 
 test("the words of a row share one line, and its strokes start under them", () => {
-  const { rows } = fitLine({ ...windows[3], syllables: line("order-holy-basil"), firstRow: 5 });
+  const { rows } = fitLine({
+    ...stageWindows[3],
+    syllables: line("order-holy-basil"),
+    firstRow: 5,
+  });
   for (const { size } of rows) {
     expect(size.wordsTop).toBe(rows[0]?.size.wordsTop);
     expect(size.strokesTop + size.high).toBeLessThan(size.rowHeight);
   }
 });
 
-test("every letter of every line has its real width", () => {
-  const spelled = [
-    ...phrases.flatMap(({ lines, replyVariants }) => [
-      ...Object.values(lines),
+test("every line has only letters of a known width, and no word wider than a phone row", () => {
+  const lines = [
+    ...phrases.flatMap(({ lines: spoken, replyVariants }) => [
+      ...Object.values(spoken),
       ...replyVariants.flatMap((reply) => Object.values(reply.lines)),
     ]),
+    ...prices.flatMap(({ lines: spoken }) => Object.values(spoken)),
     ...dishes.flatMap(({ sentences }) => Object.values(sentences)),
-  ].flatMap(({ syllables }) => syllables.map(({ soundSpelling }) => soundSpelling));
-  const letters = new Set(
-    spelled
-      .join("")
-      .normalize("NFC")
-      .match(/\P{M}\p{M}*/gu),
-  );
-  expect([...letters].filter((letter) => !soundWidths.has(letter))).toEqual([]);
+  ];
+  expect(lines.length).toBeGreaterThan(0);
+  expect(lines.flatMap(({ syllables }) => lineFaults(syllables))).toEqual([]);
 });
 
-function stageOf(name: string): (typeof windows)[number] {
-  const stage = windows.find((candidate) => candidate.name === name);
+function stageOf(name: string): StageWindow {
+  const stage = stageWindows.find((candidate) => candidate.name === name);
   if (stage === undefined) throw new Error(`no window ${name}`);
   return stage;
 }
@@ -112,28 +105,4 @@ function line(id: string): readonly Syllable[] {
   const card = frozenPack.phrases.find((phrase) => phrase.id === id);
   if (card === undefined) throw new Error(`the pack has no ${id}`);
   return card.lines.male.syllables;
-}
-
-function rowWidth(row: readonly Syllable[], word: number): number {
-  const gaps = row.slice(0, -1).map(({ joinsNext }) => (joinsNext ? lineJoinGap : lineWordGap));
-  const words = row.map(({ soundSpelling }) => soundWidth(soundSpelling));
-  return [...gaps, ...words].reduce((total, part) => total + part, 0) * word;
-}
-
-function faultsOf(stage: (typeof windows)[number], syllables: readonly Syllable[]): string[] {
-  const one = fitLine({ ...stage, syllables });
-  const isOneRow = one.rows.length === 1;
-  const { rows, height } = isOneRow ? one : fitLine({ ...stage, syllables, room: stage.low });
-  const starts = rows.map(({ from }) => from);
-  const ends = rows.map(({ to }) => to);
-  return [
-    rows.length > 2 && "more than two rows",
-    height > (isOneRow ? stage.room : stage.low) && "too tall",
-    String([...starts, syllables.length]) !== String([0, ...ends]) && "a syllable is missing",
-    rows.some(({ size }) => size.word < 28) && "too small",
-    rows.some(({ to }) => syllables[to - 1]?.joinsNext) && "a word is broken",
-    rows.some(
-      ({ from, to, size }) => rowWidth(syllables.slice(from, to), size.word) > stage.width,
-    ) && "too wide",
-  ].filter((fault) => typeof fault === "string");
 }

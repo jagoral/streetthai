@@ -18,6 +18,7 @@ export {
   type ToneStrokePoint,
 } from "./lib/tone-strokes.ts";
 export { soundWidth, soundWidths } from "./lib/sound-widths.ts";
+export { lineFaults, stageFaults, stageWindows, type StageWindow } from "./lib/stage-fit.ts";
 export {
   fitLine,
   largestFitting,

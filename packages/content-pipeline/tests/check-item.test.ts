@@ -172,6 +172,19 @@ describe("checkPhrase", () => {
     ["an unsound female line", generated({ female: withWord("เผ็ด=phèt:l") })],
     ["allergy copy", generated({ line: withWord("แพ้กุ้ง=pɛ́ɛ:h-gûng:f") })],
     ["Thai script in the tip", generated({ tip: "Say ครับ last." })],
+    [
+      "Thai that does not divide into its Sound Spelling, before any audio is bought",
+      generated({ line: withWord("หน้า=nâa:f-nâa:f") }),
+    ],
+    ["a line too long for the stage", generated({ line: `${"จอด=jɔ̀ɔt:l ".repeat(24)}*` })],
+    [
+      "a word wider than a phone row",
+      generated({ line: withWord(`${"จอด".repeat(9)}=${Array(9).fill("jɔ̀ɔt:l").join("-")}`) }),
+    ],
+    [
+      "a reply that does not divide",
+      generated({ replies: [{ ...vendorReply, line: "หน้า=nâa:f-nâa:f" }, questionReply] }),
+    ],
     ["one reply", generated({ replies: [vendorReply] })],
     [
       "a reply with a wrong tone",
@@ -258,6 +271,11 @@ describe("checkDish", () => {
         sentences: { male: { particle: "kráp" }, female: { particle: "kâ" } },
       },
     });
+  });
+
+  test("rejects an order that does not divide into its Sound Spelling", () => {
+    const check = checkDish(marketDish, generatedDish({ line: "หน้า=nâa:f-nâa:f *" }));
+    expect(check).toMatchObject({ ok: false, problems: [expect.any(String), expect.any(String)] });
   });
 
   test("rejects spaces between the words of an order", () => {

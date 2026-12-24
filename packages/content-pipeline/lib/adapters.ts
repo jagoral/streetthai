@@ -1,18 +1,4 @@
 import type { Voice } from "@streetthai/content";
-import type { ItemKind } from "./parse/generated.ts";
-
-export interface Generation {
-  readonly text: string;
-  readonly inputTokens: number;
-  readonly outputTokens: number;
-}
-
-/** Writes one item. `problems` holds what failed in the previous attempt, if any. */
-export type WriteItem = (
-  kind: ItemKind,
-  prompt: string,
-  problems: readonly string[],
-) => Promise<Generation>;
 
 export interface Speech {
   readonly mp3: Uint8Array;
@@ -48,8 +34,7 @@ export type Align = (thai: string, mp3: Uint8Array) => Promise<Alignment>;
 /** Saves one draft file; paths are relative to the pack's draft folder. */
 export type SaveDraft = (path: string, content: string | Uint8Array) => Promise<void>;
 
-export interface PipelineAdapters {
-  readonly write: WriteItem;
+export interface RecordingAdapters {
   readonly speak: Speak;
   readonly master: Master;
   readonly transcribe: Transcribe;
