@@ -10,14 +10,17 @@ export async function loadFonts(): Promise<void> {
 
 export function expectNoHorizontalOverflow(container: Element): void {
   expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
+  const tooWide: string[] = [];
   for (const element of [container, ...container.querySelectorAll("*")]) {
     if (element instanceof SVGElement && !(element instanceof SVGSVGElement)) continue;
     if (element.classList.contains("sr-only")) continue;
-    expect(element.scrollWidth, `${element.tagName} ${element.className}`).toBeLessThanOrEqual(
-      element.clientWidth || element.scrollWidth,
-    );
-    expect(element.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth);
+    const { scrollWidth, clientWidth, tagName, className } = element;
+    const { right } = element.getBoundingClientRect();
+    if (scrollWidth > (clientWidth || scrollWidth) || right > window.innerWidth) {
+      tooWide.push(`${tagName} ${className}: ${scrollWidth} in ${clientWidth}, ends at ${right}`);
+    }
   }
+  expect(tooWide).toEqual([]);
 }
 
 export function boxOf(element: Element): DOMRect {
@@ -94,20 +97,28 @@ export function rgb(hex: string): string {
 }
 
 const starting = "[data-starting-style]";
+const transparent = "rgba(0, 0, 0, 0)";
+const painted = new Map<string, readonly number[]>();
 
 function surfacesUnder(element: Element | null): string[] {
   if (element === null) return [];
   return [...surfacesUnder(element.parentElement), getComputedStyle(element).backgroundColor];
 }
 
+/** Each set of layers is painted once: reading a canvas back is slow, and a screen has few colours. */
 function paint(layers: readonly string[]): readonly number[] {
-  const context = document.createElement("canvas").getContext("2d");
+  const key = layers.filter((layer) => layer !== transparent).join("|");
+  const known = painted.get(key);
+  if (known !== undefined) return known;
+  const context = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
   if (context === null) throw new Error("no canvas");
   for (const layer of layers) {
     context.fillStyle = layer;
     context.fillRect(0, 0, 1, 1);
   }
-  return Array.from(context.getImageData(0, 0, 1, 1).data.slice(0, 3));
+  const colour = Array.from(context.getImageData(0, 0, 1, 1).data.slice(0, 3));
+  painted.set(key, colour);
+  return colour;
 }
 
 function luminance(channels: readonly number[]): number {

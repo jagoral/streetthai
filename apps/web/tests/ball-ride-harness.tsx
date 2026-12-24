@@ -21,7 +21,7 @@ import globalCss from "../src/styles.css?inline";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { packDishes } from "./dish-content.ts";
-import { pageChanged } from "./page-changed.ts";
+import { pageReady } from "./page-changed.ts";
 import { PhraseCardPage } from "./phrase-card-page.tsx";
 import { mountRoutes, type MountedRoutes, type MountRoutesOptions } from "./router-harness.tsx";
 
@@ -96,10 +96,8 @@ export async function mountCard(
     ],
   });
   mounted.push(routes);
-  await pageChanged();
-  await expect
-    .poll(() => document.querySelector('[data-slot="tone-syllables"]'), { interval: 4 })
-    .not.toBeNull();
+  await pageReady(() => document.querySelector('[data-slot="tone-syllables"]') !== null);
+  slot("tone-syllables");
   return { audio, motion, line: card.lines.male, unmount: routes.unmount };
 }
 
@@ -205,7 +203,9 @@ function filledWidth(index: number): number {
 }
 
 export async function expectPhase(phase: string): Promise<void> {
-  if (onlyPhraseWithBall()?.dataset["ride"] !== phase) await pageChanged();
+  const isPhase = () => onlyPhraseWithBall()?.dataset["ride"] === phase;
+  await pageReady(isPhase);
+  if (isPhase()) return;
   await expect.poll(() => onlyPhraseWithBall()?.dataset["ride"], { interval: 4 }).toBe(phase);
 }
 
@@ -303,15 +303,7 @@ export interface Place {
 }
 
 export function strokePoint(index: number, progress: number): Place {
-  const syllable = syllableElements()[index];
-  const stroke = syllable?.querySelector("svg");
-  const tone = tones.find((candidate) => candidate === syllable?.dataset["tone"]);
-  if (stroke === undefined || stroke === null || tone === undefined) {
-    throw new Error(`no stroke ${index}`);
-  }
-  const box = stroke.getBoundingClientRect();
-  const { x, y } = toneStrokePoint(tone, progress);
-  return { x: box.left + x * box.width, y: box.top + y * box.height };
+  return strokeAt(index)(progress);
 }
 
 export function centreOf(element: Element): Place {
@@ -331,18 +323,34 @@ export function expectNear(place: Place, expected: Place, within = 1): void {
   expect(distance(place, expected)).toBeLessThan(within);
 }
 
-export function expectOffWords(words: readonly DOMRect[], moment: string): void {
-  const { x, y } = centreOf(slot("ball"));
-  const radius = widthOf(slot("ball")) / 2;
-  for (const { left, right, top, bottom } of words) {
+/** Names the words that the ball covers right now. */
+export function wordsUnderBall(words: readonly DOMRect[], ball: HTMLElement): number[] {
+  const { left, top, width, height } = ball.getBoundingClientRect();
+  const centre = { x: left + width / 2, y: top + height / 2 };
+  return words.flatMap((word, index) => {
     const nearest = {
-      x: Math.min(right, Math.max(left, x)),
-      y: Math.min(bottom, Math.max(top, y)),
+      x: Math.min(word.right, Math.max(word.left, centre.x)),
+      y: Math.min(word.bottom, Math.max(word.top, centre.y)),
     };
-    expect(distance({ x, y }, nearest), `${moment}`).toBeGreaterThan(radius * 0.8);
-  }
+    return distance(centre, nearest) > (width / 2) * 0.8 ? [] : [index];
+  });
 }
 
 export function strokePoints(index: number): Place[] {
-  return Array.from({ length: 51 }, (_, step) => strokePoint(index, step / 50));
+  const place = strokeAt(index);
+  return Array.from({ length: 51 }, (_, step) => place(step / 50));
+}
+
+function strokeAt(index: number): (progress: number) => Place {
+  const syllable = syllableElements()[index];
+  const stroke = syllable?.querySelector("svg");
+  const tone = tones.find((candidate) => candidate === syllable?.dataset["tone"]);
+  if (stroke === undefined || stroke === null || tone === undefined) {
+    throw new Error(`no stroke ${index}`);
+  }
+  const box = stroke.getBoundingClientRect();
+  return (progress) => {
+    const { x, y } = toneStrokePoint(tone, progress);
+    return { x: box.left + x * box.width, y: box.top + y * box.height };
+  };
 }
