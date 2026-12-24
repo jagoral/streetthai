@@ -17,20 +17,17 @@ export function homeSource(
   return { content, places, hasPaidAccess: false, clock: new FakeClock() };
 }
 
-/** Opens a phrase as its own screen does. */
-export function openPhrase(
-  { content, places }: Pick<HomeSource, "content" | "places">,
-  id: string,
-) {
-  const phrase = content.phrases.find((candidate) => candidate.id === id);
-  if (phrase === undefined) throw new Error(`the library has no ${id}`);
-  places.open(phrase);
-}
-
 /** A device that has kept no place yet, unless `device` holds one. */
 export function placeStore(device = new Map<string, string>()): PlaceStore {
   return createPlaceStore(() => ({
     getItem: (key) => device.get(key) ?? null,
     setItem: (key, value) => void device.set(key, value),
   }));
+}
+
+/** Opens a phrase as its own screen does. */
+function openPhrase({ content, places }: Pick<HomeSource, "content" | "places">, id: string) {
+  const phrase = content.phrases.find((candidate) => candidate.id === id);
+  if (phrase === undefined) throw new Error(`the library has no ${id}`);
+  places.open(phrase);
 }
