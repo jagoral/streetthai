@@ -416,7 +416,7 @@ test("a change in the middle of a glide goes on from the places things have", as
   await kráp.click();
   await time.pass(0);
   const after = seenAt("word-1");
-  expectSamePlace(after, before);
+  expect(jumpBetween(before, after)).toBeLessThan(1);
   await time.pass(20);
   expect(seenAt("word-1").width).toBeGreaterThanOrEqual(after.width - 0.5);
 });
@@ -431,7 +431,7 @@ test("a word that is replaced while it moves fades where it is", async () => {
   pressAt(other.nth(1).element(), { x: 0, y: 0 });
   await time.pass(0);
   const after = seenAt("polite-male");
-  expectSamePlace(after, before);
+  expect(jumpBetween(before, after)).toBeLessThan(1);
 });
 
 test("a second choice while the first page still fades does not bring that page back", async () => {
@@ -509,11 +509,13 @@ function seenAt(name: string): DOMRect {
   return boxOf(partInSight(name));
 }
 
-/** Within 1 px, because letters of another size are not wider by exactly the same share. */
-function expectSamePlace(after: DOMRect, before: DOMRect): void {
-  expect(Math.abs(after.x - before.x)).toBeLessThan(1);
-  expect(Math.abs(after.y - before.y)).toBeLessThan(1);
-  expect(Math.abs(after.width - before.width)).toBeLessThan(1);
+/** In px. Letters of another size are not wider by exactly the same share, so it is seldom 0. */
+function jumpBetween(before: DOMRect, after: DOMRect): number {
+  return Math.max(
+    Math.abs(after.x - before.x),
+    Math.abs(after.y - before.y),
+    Math.abs(after.width - before.width),
+  );
 }
 
 function strengthOf(name: string): number {
