@@ -25,7 +25,7 @@ test("Save is as wide on as off, left of Show to Local, and its message stands u
   expect(boxOf(save.element())).toEqual(off);
   expect(boxOf(heading("How much is this?").element())).toEqual(title);
   const message = boxOf(status.element());
-  expect(Math.round(message.left - off.left)).toBe(18);
+  expect(Math.abs(message.left - off.left - frameInset)).toBeLessThanOrEqual(textWidthGive);
   expect(message.top).toBeGreaterThan(off.bottom);
 });
 
@@ -368,3 +368,8 @@ async function scrollList(inside: Element, to: number): Promise<void> {
   list?.scrollTo(0, to);
   await promise;
 }
+
+/** How far, in px, the message stands in from the left edge of Save in the frame. */
+const frameInset = 18;
+/** The words beside Save are up to this many px wider or narrower on another system. */
+const textWidthGive = 1.5;
