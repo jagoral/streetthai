@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { ClipPlayback } from "../audio/use-clip-playback.ts";
 import { cn } from "../lib/utils.ts";
+import { iconButtonClassName } from "./action-class.ts";
 import { CloseIcon } from "./close-icon.tsx";
 import { ClipError } from "./play-button.tsx";
 import { SheetClose, SheetContent, SheetTitle, type SheetContentProps } from "./ui/sheet.tsx";
@@ -38,10 +39,7 @@ export function ShowThaiSheet({
       <SheetTitle className="sr-only">{title}</SheetTitle>
       <div className="@container flex min-h-0 flex-1 flex-col">
         <div className="flex min-h-13 shrink-0 items-center @min-[384px]:px-3">
-          <SheetClose
-            aria-label="Close"
-            className="flex size-11 items-center justify-center rounded-full"
-          >
+          <SheetClose aria-label="Close" className={iconButtonClassName}>
             <CloseIcon className="size-5.5" />
           </SheetClose>
         </div>

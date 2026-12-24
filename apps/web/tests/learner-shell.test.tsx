@@ -72,7 +72,7 @@ test("tapping a tab navigates to its screen and moves the fill to that tab", asy
   expectUnfilledTab(nav.getByRole("link", { name: "Home" }).element());
 });
 
-test("the lens lifts while it travels, then settles and plays the icon it lands on", async () => {
+test("a tap on a tab starts the ball and its icon at once, while the lens lifts and travels there", async () => {
   await allowMotion();
   mountShell("/");
   const nav = page.getByRole("navigation", { name: "Main" });
@@ -88,15 +88,15 @@ test("the lens lifts while it travels, then settles and plays the icon it lands 
       if (phases.at(-1) === "resting") resolve();
     }).observe(lens, { attributeFilter: ["data-tab-lens"] });
   });
-  lens.addEventListener("animationstart", (event) => {
+  nav.element().addEventListener("animationstart", (event) => {
     if (event instanceof AnimationEvent) played.push(event.animationName);
   });
 
   await nav.getByRole("link", { name: "Settings" }).click();
 
   await settled;
-  expect(phases).toEqual(["lifted", "landed", "resting"]);
-  expect(played).toEqual(["tab-gear"]);
+  expect(phases).toEqual(["lifted", "resting"]);
+  expect(new Set(played)).toEqual(new Set(["act-turn", "ball-hop"]));
   await expectLensOver(nav.getByRole("link", { name: "Settings" }).element());
 
   await page.viewport(1280, 800);
@@ -124,6 +124,25 @@ test("hiding a nav mid-animation never replays its icon when it shows again", as
   expect(playingIcons(lens)).toEqual([]);
 });
 
+test("a tap on the open tab starts its act again, and a tab opened without a tap has none", async () => {
+  await allowMotion();
+  const { router } = mountShell("/");
+  const nav = page.getByRole("navigation", { name: "Main" });
+  await expect.element(nav).toBeVisible();
+
+  await nav.getByRole("link", { name: "Home" }).click();
+  await expect.poll(ball).not.toBeNull();
+  const first = ball();
+  await nav.getByRole("link", { name: "Home" }).click();
+  await expect.poll(() => ball() !== null && ball() !== first).toBe(true);
+  for (const animation of nav.element().getAnimations({ subtree: true })) animation.finish();
+  await expect.poll(ball).toBeNull();
+
+  router.history.push("/food");
+  await expectLensOver(nav.getByRole("link", { name: "Food" }).element());
+  expect(playingIcons(nav.element())).toEqual([]);
+});
+
 test("tapping away and back before the first frame keeps the lens on the current tab", async () => {
   await allowMotion();
   const { router } = mountShell("/");
@@ -141,7 +160,11 @@ test("tapping away and back before the first frame keeps the lens on the current
   await expectLensOver(nav.getByRole("link", { name: "Home" }).element());
 });
 
-test("pressing a tab shrinks that tab only", async () => {
+test.each([
+  { motion: "full", pressed: "0.96" },
+  { motion: "reduced", pressed: "1" },
+])("with $motion motion a pressed tab has scale $pressed", async ({ motion, pressed }) => {
+  if (motion === "full") await allowMotion();
   mountShell("/");
   const nav = page.getByRole("navigation", { name: "Main" });
   const food = nav.getByRole("link", { name: "Food" });
@@ -166,7 +189,7 @@ test("pressing a tab shrinks that tab only", async () => {
     ...point,
   });
   try {
-    await expect.poll(scales).toEqual(["none", "none", "0.96", "none"]);
+    await expect.poll(scales).toEqual(["none", "none", pressed, "none"]);
   } finally {
     await cdp().send("Input.dispatchMouseEvent", {
       type: "mouseReleased",
@@ -201,7 +224,8 @@ test("reduced motion moves the lens without playing any icon", async () => {
 
   await expectLensOver(nav.getByRole("link", { name: "Food" }).element());
   expect(lensElement().getAttribute("data-tab-lens")).toBe("resting");
-  expect(playingIcons(lensElement())).toEqual([]);
+  expect(playingIcons(nav.element())).toEqual([]);
+  expect(ball()).toBeNull();
 });
 
 test("from 64rem the rail replaces the tab bar, fills the current tab and plays its icon", async () => {
@@ -347,6 +371,10 @@ function lensElement(): Element {
     throw new Error("The tab bar shows no lens");
   }
   return lens;
+}
+
+function ball(): Element | null {
+  return document.querySelector('[data-slot="tab-ball"]');
 }
 
 function playingIcons(lens: Element): string[] {

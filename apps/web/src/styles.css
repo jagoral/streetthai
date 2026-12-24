@@ -178,6 +178,60 @@
   --animate-ring-pulse: ring-pulse 1s var(--ease-settle) infinite;
   --animate-ball-to-pill: ball-to-pill 260ms var(--ease-settle);
 
+  --animate-act-tilt: act-tilt 500ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  --animate-act-turn: act-turn 500ms cubic-bezier(0.3, 1.5, 0.5, 1);
+  --animate-act-coin: act-coin 600ms cubic-bezier(0.3, 1.4, 0.5, 1);
+  --animate-act-steam: act-steam 700ms ease-out;
+  --animate-ball-hop: ball-hop 500ms cubic-bezier(0.3, 0.6, 0.4, 1) both;
+
+  @keyframes act-tilt {
+    30% {
+      transform: rotate(-14deg) translateY(2px);
+    }
+    65% {
+      transform: rotate(10deg);
+    }
+  }
+
+  @keyframes act-turn {
+    to {
+      transform: rotate(180deg);
+    }
+  }
+
+  @keyframes act-coin {
+    50% {
+      transform: scaleX(-0.1);
+    }
+  }
+
+  @keyframes act-steam {
+    0% {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+    60% {
+      opacity: 1;
+      transform: translateY(-3px);
+    }
+  }
+
+  @keyframes ball-hop {
+    0% {
+      transform: translate(-26px, 14px);
+    }
+    50% {
+      transform: translate(0, -10px);
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(26px, 14px);
+    }
+  }
+
   @keyframes ball-to-pill {
     from {
       clip-path: inset(0 calc(50% - 66px) 0 calc(50% + 6px) round 99px);
@@ -316,8 +370,58 @@
   }
 }
 
+/**
+ * The copy of a round button that `playOnTop` puts over the screens: the ball rolls once around its rim.
+ * It has a name of its own in a screen change, so that it moves on while the screens behind it fade. It
+ * leaves as the new screen comes, so that it does not stand on its words.
+ */
+@utility round-act {
+  &[data-act] {
+    position: fixed;
+    z-index: 60;
+    pointer-events: none;
+    view-transition-name: round-act;
+    animation: act-leave 700ms linear both;
+
+    &::after {
+      @apply absolute -top-1.25 left-1/2 -ml-1.25 size-2.5 rounded-full bg-foreground content-[""];
+      transform-origin: 50% calc(--spacing(7) + 5px);
+      animation: ball-roll 700ms cubic-bezier(0.45, 0.05, 0.3, 1) both;
+    }
+  }
+}
+
+@keyframes ball-roll {
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes act-leave {
+  45% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+  }
+}
+
 ::view-transition {
   pointer-events: none;
+}
+
+::view-transition-group(round-act),
+::view-transition-new(round-act) {
+  animation: none;
+}
+
+::view-transition-old(round-act) {
+  display: none;
 }
 
 ::view-transition-old(root) {
@@ -368,6 +472,12 @@
   ::view-transition-new(*) {
     animation: none !important;
   }
+}
+
+/** A link or a row that acts as a control: holding it selects no text and opens no link preview. */
+@utility touch-control {
+  -webkit-touch-callout: none;
+  user-select: none;
 }
 
 @utility scroll-fade-top {
@@ -443,6 +553,14 @@
   textarea,
   [role="button"] {
     touch-action: manipulation;
+  }
+
+  @media (width < 64rem) {
+    button,
+    [role="button"] {
+      -webkit-touch-callout: none;
+      user-select: none;
+    }
   }
 
   h1,

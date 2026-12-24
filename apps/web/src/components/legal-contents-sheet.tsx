@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import type { LegalSection } from "../legal/legal-document.ts";
 import { cn } from "../lib/utils.ts";
+import { iconButtonClassName } from "./action-class.ts";
 import {
   BottomSheet,
   BottomSheetContent,
@@ -33,10 +34,7 @@ export function LegalContentsSheet({ sections, current }: LegalContentsSheetProp
 
   return (
     <BottomSheet open={open} onOpenChange={changeOpen} onOpenChangeComplete={moveToPicked}>
-      <BottomSheetTrigger
-        aria-label="On this page"
-        className="flex size-11 items-center justify-center rounded-full active:bg-muted"
-      >
+      <BottomSheetTrigger aria-label="On this page" className={iconButtonClassName}>
         <svg
           aria-hidden="true"
           viewBox="0 0 24 24"
@@ -68,7 +66,7 @@ export function LegalContentsSheet({ sections, current }: LegalContentsSheetProp
                   setOpen(false);
                 }}
                 className={cn(
-                  "flex min-h-12 items-center gap-3 rounded-3xl px-3 py-2.5 text-ui-md select-none active:bg-muted",
+                  "flex min-h-12 items-center gap-3 rounded-3xl px-3 py-2.5 text-ui-md touch-control transition-colors duration-120 ease-settle active:bg-muted",
                   id === current && "font-medium",
                 )}
               >

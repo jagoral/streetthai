@@ -1,10 +1,12 @@
 import type { PhraseCard, Voice } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import { LogoMark } from "../../components/logo-mark.tsx";
 import { NavGlyph } from "../../components/nav-items.tsx";
 import { asTitle } from "../../lib/as-title.ts";
+import { playOnTop } from "../../lib/play-on-top.ts";
 import { carryChange, fadeChange } from "../../lib/screen-change.ts";
+import { cn } from "../../lib/utils.ts";
 import { PhrasePath } from "./phrase-path.tsx";
 
 export interface HomeScreenProps {
@@ -44,22 +46,26 @@ export function HomeScreen({ phrases, voice }: HomeScreenProps) {
             params={{ id: next.id }}
             viewTransition={carryChange}
             aria-label={`Start: ${asTitle(next.meaning)}`}
-            className="screen-act mt-6 flex min-h-16 tall:mt-auto shrink-0 items-center justify-center rounded-full bg-primary px-5 text-ui-lead font-medium text-primary-foreground transition-[scale] duration-120 ease-settle select-none active:scale-96 motion-reduce:active:scale-100"
+            className="screen-act mt-6 flex min-h-16 tall:mt-auto shrink-0 items-center justify-center rounded-full bg-primary px-5 text-ui-lead font-medium text-primary-foreground transition-[scale] duration-120 ease-settle touch-control active:scale-96 motion-reduce:active:scale-100"
           >
             Start
           </Link>
         </>
       )}
       <nav aria-label="Practise" className="flex shrink-0 flex-wrap justify-around gap-y-4 py-6">
-        {shortcuts.map(({ label, to, icon }) => (
+        {shortcuts.map(({ label, to, icon, act }) => (
           <Link
             key={to}
             to={to}
             viewTransition={fadeChange}
-            className="group/shortcut flex min-w-19 flex-col items-center gap-2 text-ui-xs text-muted-foreground select-none"
+            onClick={playShortcut}
+            className="group/shortcut flex min-w-19 flex-col items-center gap-2 text-ui-xs text-muted-foreground touch-control"
           >
-            <span className="flex size-14 items-center justify-center rounded-full bg-card text-card-foreground transition-[scale] duration-120 ease-settle group-active/shortcut:scale-96 motion-reduce:group-active/shortcut:scale-100">
-              <NavGlyph strokeWidth={2} className="size-5.5">
+            <span
+              data-slot="round-button"
+              className="round-act flex size-14 items-center justify-center rounded-full bg-card text-card-foreground transition-[scale] duration-120 ease-settle group-active/shortcut:scale-96 motion-reduce:group-active/shortcut:scale-100"
+            >
+              <NavGlyph strokeWidth={2} className={cn("size-5.5 overflow-visible", act)}>
                 {icon}
               </NavGlyph>
             </span>
@@ -75,6 +81,13 @@ interface Shortcut {
   readonly label: string;
   readonly to: string;
   readonly icon: ReactNode;
+  /** The classes that move the icon in the copy that `playOnTop` makes. */
+  readonly act: string;
+}
+
+function playShortcut({ currentTarget }: MouseEvent<HTMLElement>): void {
+  const button = currentTarget.querySelector("[data-slot=round-button]");
+  if (button instanceof HTMLElement) playOnTop(button);
 }
 
 const shortcuts = [
@@ -84,9 +97,10 @@ const shortcuts = [
     icon: (
       <>
         <path d="M3 11h18a9 9 0 0 1-18 0z" />
-        <path d="M9 3v4M13 2v5M17 4l-3 4" />
+        <path data-steam="" d="M9 3v4M13 2v5M17 4l-3 4" />
       </>
     ),
+    act: "in-data-act:**:data-steam:animate-act-steam",
   },
   {
     label: "Prices",
@@ -97,5 +111,6 @@ const shortcuts = [
         <path strokeWidth={1.8} d="M12 5.5v13M9.5 8h3.5a2 2 0 0 1 0 4H9.5h4a2 2 0 0 1 0 4H9.5z" />
       </>
     ),
+    act: "in-data-act:animate-act-coin",
   },
 ] as const satisfies readonly Shortcut[];

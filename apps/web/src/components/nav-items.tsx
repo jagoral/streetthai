@@ -110,7 +110,7 @@ export const navItems = [
     outline: (
       <>
         <path d="M3 11h18a9 9 0 0 1-18 0z" />
-        <path d="M9 3v4M13 2v5M17 4l-3 4" />
+        <path data-steam="" d="M9 3v4M13 2v5M17 4l-3 4" />
       </>
     ),
     filled: (playing: boolean): ReactNode => (
@@ -123,6 +123,7 @@ export const navItems = [
         {["M9 3v4", "M13 2v5", "M17 4l-3 4"].map((d, index) => (
           <path
             key={d}
+            data-steam=""
             d={d}
             pathLength={1}
             strokeDasharray="1 0.9"

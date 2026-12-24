@@ -4,7 +4,11 @@ import type { BillingApiClient } from "../../billing/api-client.ts";
 import type { Clock } from "../../billing/clock.ts";
 import type { EntitlementRefreshResult } from "../../billing/entitlement-sync.ts";
 import type { LearnerSession } from "../../billing/session-store.ts";
-import { actionClassName } from "../../components/action-class.ts";
+import {
+  actionClassName,
+  iconButtonClassName,
+  textPressClassName,
+} from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import {
   BottomSheet,
@@ -153,7 +157,7 @@ function CodeStep({ signIn }: CodeStepProps) {
           aria-label="Back to email"
           disabled={busy}
           onClick={signIn.backToEmail}
-          className="flex size-11 items-center justify-center rounded-full active:bg-muted disabled:text-muted-foreground"
+          className={cn(iconButtonClassName, "disabled:text-muted-foreground")}
         >
           <Chevron direction="back" className="size-5.5" />
         </button>
@@ -170,7 +174,10 @@ function CodeStep({ signIn }: CodeStepProps) {
             type="button"
             disabled={busy}
             onClick={signIn.backToEmail}
-            className="min-h-11 min-w-11 shrink-0 text-ui-md font-medium disabled:text-muted-foreground"
+            className={cn(
+              textPressClassName,
+              "min-h-11 min-w-11 shrink-0 text-ui-md font-medium disabled:text-muted-foreground",
+            )}
           >
             Change
           </button>
