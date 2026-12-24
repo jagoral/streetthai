@@ -1,6 +1,7 @@
 import { getRxStorageDexie } from "rxdb/plugins/storage-dexie";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { createDb, LEARNER_SETTINGS_ID, learnerSettingsSchema } from "../index.ts";
+import { clearTestDatabases } from "./clear-test-databases.ts";
 
 const TEST_DB_NAME = "streetthai-learner-settings-reopen-test";
 
@@ -44,35 +45,3 @@ test("persists Learner settings across DB close and reopen", async () => {
     await reopened.close();
   }
 });
-
-async function clearTestDatabases(nameFragment: string): Promise<void> {
-  const databases = await indexedDB.databases();
-  const matching = databases
-    .map((entry) => entry.name)
-    .filter((name): name is string => typeof name === "string" && name.includes(nameFragment));
-
-  await Promise.all(
-    matching.map(
-      (name) =>
-        new Promise<void>((resolve, reject) => {
-          const request = indexedDB.deleteDatabase(name);
-          request.addEventListener("success", () => resolve(), { once: true });
-          request.addEventListener(
-            "error",
-            () => reject(request.error ?? new Error(`Failed to delete ${name}`)),
-            { once: true },
-          );
-          request.addEventListener(
-            "blocked",
-            () =>
-              reject(
-                new Error(
-                  `Deletion of IndexedDB database "${name}" was blocked by an open connection`,
-                ),
-              ),
-            { once: true },
-          );
-        }),
-    ),
-  );
-}

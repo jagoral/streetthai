@@ -22,6 +22,7 @@
   "devDependencies": {
     "@streetthai/config": "workspace:*",
     "dexie": "catalog:",
+    "fast-check": "catalog:",
     "oxlint": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
