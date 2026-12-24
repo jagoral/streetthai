@@ -32,3 +32,8 @@ test("every retired phrase is out of the packs, and its replacement is in one", 
     expect(published.has(currentPhraseId(id)), `${id} leads to no phrase`).toBe(true);
   }
 });
+
+test("every phrase id fits the 128 characters that the Memory Bank stores", async () => {
+  const phrases = await createContentCatalog("internal").listPhrases();
+  expect(phrases.filter(({ id }) => id.length > 128)).toEqual([]);
+});

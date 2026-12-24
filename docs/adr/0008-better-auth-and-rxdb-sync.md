@@ -56,11 +56,11 @@ A saved phrase is one document, `{ id, savedAt }`, in the RxDB collection `memor
 
 - **A new collection leaves the old data alone.** Dexie storage keeps each collection in an IndexedDB database of its own, so adding one runs no migration on a Learner's settings or Pass. `memory-bank.browser.test.ts` proves it in real IndexedDB, from a copy of the schemas that shipped before.
 - **The Memory Bank may fail alone.** On a phone without room for the new collection, settings and the Pass still open and saving reports an error, because a full disk must not lock out a **Learner** who paid.
-- **`savedAt` only moves forward.** A save counts as at least 1 ms later than the newest one, and removed phrases count, so the last saved phrase stands first also after an undo or after the device's clock went back.
+- **`savedAt` only moves forward.** A save counts as at least 1 ms later than the newest one, and removed phrases count, so the last saved phrase stands first, even after an undo or when the device's clock went back.
 - **Ids are never rewritten.** A document keeps the id of the **Phrase Card** that was saved. `currentPhraseId` in `@streetthai/content` maps a retired id to its replacement at the moment of reading, so a wrong row in [`retired-phrases.ts`](../../packages/content/lib/data/retired-phrases.ts) can be corrected without touching what the Learner saved. The app hides an id it does not know and never deletes it.
 - **One refused write never blocks the next.** RxDB's cached queries and `incrementalUpsert` keep a rejected promise until the app reloads. Settings, the Pass and the Memory Bank therefore read and write through [`documents.ts`](../../packages/db/lib/documents.ts) or the storage itself, in a queue per collection. Only a collection that IndexedDB refused to open stays closed until the app reloads.
 - **Clearing browser data loses the phrases.** Until replication exists there is no second copy, and a browser may also evict the data of a site that is rarely opened. The Saved screen says that saves live on this device only.
-- **Replication needs a conflict rule of its own.** With RxDB's default handler the server wins, so a phrase a guest saves again would be lost at first sign-in when the server holds its tombstone. Settle that rule, and model it in `verify:sync`, together with the routes.
+- **Replication needs a conflict rule of its own.** With RxDB's default handler the server wins, so a phrase a guest saves again would be lost at first sign-in when the server holds its tombstone. Settle that rule, and model it in `verify:sync`, together with the routes. `savedAt` orders the phrases of one device and is not a trustworthy time: one save under a clock that runs ahead moves every later save after it.
 
 ## Consequences
 
