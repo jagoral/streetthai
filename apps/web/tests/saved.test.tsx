@@ -41,7 +41,7 @@ test("Save keeps the phrase on the device, and the first one says where, once pe
   await expect.element(save).toHaveAttribute("aria-pressed", "true");
   await expect.poll(app.stored).toEqual(["pay-cash", "how-much"]);
   await expect.element(status).toHaveTextContent("");
-  expect(local.size).toBe(1);
+  expect(local.get("streetthai.first-save.v1")).toBe("told");
 });
 
 test("a second tap takes the message and the phrase away at once", async () => {

@@ -9,6 +9,10 @@ test("the index route hydrates in the stored theme, signed in, without a hydrati
   await page.addInitScript(() => {
     localStorage.setItem("theme", "dark");
     localStorage.setItem(
+      "streetthai.places.v1",
+      JSON.stringify({ opened: { "first-days": "how-much" }, freeTopicId: "first-days" }),
+    );
+    localStorage.setItem(
       "streetthai.session.v1",
       JSON.stringify({ learnerId: "learner-1", email: "learner@example.com", token: "token-1" }),
     );
