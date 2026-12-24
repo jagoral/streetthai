@@ -2,6 +2,7 @@ import { phraseGate } from "@streetthai/content";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { formatCalendarDate } from "../../billing/use-entitlement.ts";
+import { asTitle } from "../../lib/as-title.ts";
 import { ListPane, ListRow, useRowSteps } from "../../stage/list-stage.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
@@ -62,7 +63,7 @@ export function PhrasesPane({
       <ListRow
         key={item.id}
         link={linkTo(item, locked)}
-        title={item.meaning.replace(/\.$/, "")}
+        title={asTitle(item.meaning)}
         open={open}
         locked={locked}
         playing={open && playing}

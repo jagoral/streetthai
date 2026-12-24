@@ -35,6 +35,7 @@ describe("designTokens", () => {
       tabLensWarm: "#ff9a5c66",
       brandRed: "#e8273c",
       strokeLocked: "#a3b2ca",
+      strokeLink: "#b9c5d8",
     });
   });
 
@@ -67,6 +68,7 @@ describe("designTokens", () => {
       tabLensWarm: "#ff9a5c66",
       brandRed: "#e8273c",
       strokeLocked: "#4c4c50",
+      strokeLink: "#5a5a5f",
     });
   });
 
@@ -222,6 +224,7 @@ describe("designTokensCss", () => {
       "--tab-lens-warm": "var(--st-color-tab-lens-warm)",
       "--brand-red": "var(--st-color-brand-red)",
       "--stroke-locked": "var(--st-color-stroke-locked)",
+      "--stroke-link": "var(--st-color-stroke-link)",
       "--radius": "var(--st-radius-base)",
       ...Object.fromEntries(tones.map((tone) => [`--tone-${tone}`, `var(--st-tone-${tone})`])),
     };

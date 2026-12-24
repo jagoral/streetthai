@@ -53,6 +53,7 @@
   --color-tab-pill: var(--tab-pill);
   --color-tab-inactive: var(--tab-inactive);
   --color-stroke-locked: var(--stroke-locked);
+  --color-stroke-link: var(--stroke-link);
   --color-tone-mid: var(--tone-mid);
   --color-tone-low: var(--tone-low);
   --color-tone-falling: var(--tone-falling);
