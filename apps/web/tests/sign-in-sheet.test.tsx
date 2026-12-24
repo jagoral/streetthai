@@ -7,6 +7,8 @@ import { createSessionStore, type LearnerSession } from "../src/billing/session-
 import { SignInSheet } from "../src/features/account/sign-in-sheet.tsx";
 import globalCss from "../src/styles.css?inline";
 import { FakeClock, clearTestDatabases, openTestConnection } from "./billing-harness.ts";
+import { expectNoHorizontalOverflow, expectTargets, settle } from "./screen-checks.ts";
+import { zoomText } from "./zoom-text.ts";
 
 const TEST_DB_NAME = "streetthai-sign-in-test";
 const connection = openTestConnection(TEST_DB_NAME);
@@ -75,7 +77,9 @@ test("email-code Sign-In sheet validates input, rejects a wrong code, and verifi
   await expect.element(page.getByText("Sign in to continue")).toBeVisible();
   await page.getByLabelText("Email").fill("not-an-email");
   await page.getByRole("button", { name: "Send 6-digit code" }).click();
-  await expect.element(page.getByRole("alert")).toHaveTextContent("Enter a valid email address.");
+  await expect
+    .element(page.getByRole("alert"))
+    .toHaveTextContent("Enter a valid email address, like name@example.com.");
 
   await page.getByLabelText("Email").fill("maya@example.com");
   await page.getByRole("button", { name: "Send 6-digit code" }).click();
@@ -84,13 +88,24 @@ test("email-code Sign-In sheet validates input, rejects a wrong code, and verifi
   await expect.element(page.getByText("Check your inbox")).toBeVisible();
   await expect.element(page.getByText("maya@example.com")).toBeVisible();
 
-  await page.getByLabelText("6-digit code").fill("000000");
+  const code = page.getByLabelText("6-digit code");
+  await expect.element(code).toHaveFocus();
+  await code.fill("00000");
+  await expect.element(page.getByRole("button", { name: "Continue" })).toBeDisabled();
+  await code.fill("000000");
   await page.getByRole("button", { name: "Continue" }).click();
   await expect
     .element(page.getByRole("alert"))
     .toHaveTextContent("That code isn't right. Check the newest email.");
 
-  await page.getByLabelText("6-digit code").fill("482913");
+  await zoomText(2);
+  const sheet = page.getByRole("dialog").element();
+  await settle(sheet);
+  expectNoHorizontalOverflow(sheet);
+  expectTargets(sheet);
+  await zoomText(1);
+
+  await code.fill("482913");
   await page.getByRole("button", { name: "Continue" }).click();
 
   expect(signedIn).toEqual([
