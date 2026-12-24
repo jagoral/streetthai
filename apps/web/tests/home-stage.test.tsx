@@ -1,3 +1,4 @@
+import type { PhraseSummary } from "@streetthai/content";
 import { useState } from "react";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
@@ -5,6 +6,7 @@ import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { loadHomeContent } from "../src/features/home/home-content.ts";
 import { HomeStage } from "../src/features/home/home-stage.tsx";
+import type { PlaceStore } from "../src/features/topics/places.ts";
 import { StageWords } from "../src/stage/stage-words.tsx";
 import {
   centreOf,
@@ -20,6 +22,7 @@ import {
 } from "./ball-ride-harness.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
+import { homeSource } from "./home-source.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import { expectReadable, settle } from "./screen-checks.ts";
 
@@ -35,21 +38,22 @@ afterEach(() => {
   document.documentElement.style.removeProperty("font-size");
 });
 
-test("Home opens with How much is this, silent, and the words on one line", async () => {
+test("Home opens with the first phrase of the Scene, silent, and the words on one line", async () => {
   const { audio } = mountHome();
-  await expect.element(phrase("How much is this?")).toBeVisible();
+  await expect.element(phrase("Not spicy, please.")).toBeVisible();
   expect(audio.started).toEqual([]);
   const tops = [...document.querySelectorAll('[data-slot="tone-syllable-text"]')].map(
     (word) => word.getBoundingClientRect().top,
   );
-  expect(tops).toHaveLength(5);
+  expect(tops).toHaveLength(firstPhrase().lines.male.syllables.length);
   expect(new Set(tops.map(Math.round)).size).toBe(1);
-  expect(content.phrases).toHaveLength(15);
+  await expect.element(page.getByText("Breakfast at Lek's")).toBeVisible();
+  await expect.element(page.getByText("1 of 5")).toBeInTheDocument();
 });
 
 test("Space plays and stops, and the ball rides the strokes at the large size", async () => {
   const { audio, motion } = mountHome();
-  await expect.element(phrase("How much is this?")).toBeVisible();
+  await expect.element(phrase("Not spicy, please.")).toBeVisible();
   const line = firstPhrase().lines.male;
   await userEvent.keyboard(" ");
   await expectPhase("waiting");
@@ -60,19 +64,50 @@ test("Space plays and stops, and the ball rides the strokes at the large size", 
   expectNear(centreOf(slot("ball")), pointAt(line, 0.8), 2);
 
   await userEvent.keyboard(" ");
-  await expect.element(play("How much is this?")).toHaveAttribute("aria-pressed", "false");
+  await expect.element(play("Not spicy, please.")).toHaveAttribute("aria-pressed", "false");
   expect(audio.started).toHaveLength(1);
 });
 
-test("Next phrase opens and plays the next free phrase, and goes round after the last", async () => {
-  const { audio } = mountHome();
+test("Next phrase opens and plays the next one, through every free Scene, and starts again after the last", async () => {
+  const { audio, places } = mountHome();
+  const free = frozenCatalog.phrases.filter(({ access }) => access === "free");
+  const inOrder = freeTopicPhrases();
+  expect(inOrder).toHaveLength(free.length);
   const next = page.getByRole("button", { name: "Next phrase" });
-  for (const { meaning, lines } of [...content.phrases.slice(1), firstPhrase()]) {
+  for (const { id, meaning } of [...inOrder.slice(1), ...inOrder.slice(0, 1)]) {
     await next.click();
     await expect.element(phrase(meaning)).toBeVisible();
-    expect(audio.started.at(-1)).toBe(lines.male.clip?.url);
+    await expect.poll(() => audio.started.at(-1)).toBe(phraseCard(id).lines.male.clip?.url);
+    expect(places.read().opened["first-days"]).toBe(id);
   }
-  expect(audio.started).toHaveLength(content.phrases.length);
+  expect(audio.started).toHaveLength(inOrder.length);
+});
+
+test("a phrase counts as opened once it plays, and the ball stays with it", async () => {
+  const { places } = mountHome();
+  await expect.element(phrase("Not spicy, please.")).toBeVisible();
+  expect(places.read().opened).toEqual({});
+
+  await userEvent.keyboard(" ");
+  expect(places.read().opened).toEqual({ "first-days": "not-spicy" });
+  await expect.element(phrase("Not spicy, please.")).toBeVisible();
+  await expect.element(page.getByText("1 of 5")).toBeInTheDocument();
+});
+
+test("Home goes on where the Learner was, with the strokes before it in colour", async () => {
+  mountHome({ opened: ["how-much", "takeaway"] });
+  await expect.element(phrase("Less sweet, please.")).toBeVisible();
+  const strokes = [...document.querySelectorAll('[data-slot="scene-mark-stroke"]')];
+  expect(strokes.map((stroke) => !stroke.classList.contains("stroke-stroke-locked"))).toEqual([
+    true,
+    true,
+    false,
+    false,
+    false,
+  ]);
+  await expect
+    .poll(() => document.querySelectorAll('[data-slot="tone-syllable-text"]').length)
+    .toBe(phraseCard("less-sweet").lines.male.syllables.length);
 });
 
 test("the polite word changes the words without playing, and a click on it keeps Space for Play", async () => {
@@ -86,7 +121,7 @@ test("the polite word changes the words without playing, and a click on it keeps
 
 test("a clip that cannot load says so beside Play, and Space tries again", async () => {
   const { audio } = mountHome();
-  await expect.element(phrase("How much is this?")).toBeVisible();
+  await expect.element(phrase("Not spicy, please.")).toBeVisible();
   await userEvent.keyboard(" ");
   audio.fail(new ClipPlaybackError("clip"));
   await expect
@@ -140,11 +175,14 @@ test.each([
   [1920, 1080],
 ])("at %ix%i the longest free phrase fits without scrolling", async (width, height) => {
   await page.viewport(width, height);
-  const longest = content.phrases.toSorted(
-    (a, b) => b.lines.male.syllables.length - a.lines.male.syllables.length,
-  );
-  mountHome(longest);
-  await expect.element(page.getByRole("button", { name: "Next phrase" })).toBeVisible();
+  const inOrder = freeTopicPhrases();
+  const [longest] = inOrder.slice(1).toSorted((a, b) => syllablesOf(b) - syllablesOf(a));
+  if (longest === undefined) throw new Error("the free Topics have one phrase");
+  mountHome({ opened: [inOrder[inOrder.indexOf(longest) - 1]?.id ?? ""] });
+  await expect.element(phrase(longest.meaning)).toBeVisible();
+  await expect
+    .poll(() => document.querySelectorAll('[data-slot="tone-syllable-text"]').length)
+    .toBe(syllablesOf(longest));
   const main = page.getByRole("main").element();
   await settle(main);
   expect(main.scrollHeight).toBeLessThanOrEqual(main.clientHeight);
@@ -155,9 +193,16 @@ test.each([
 interface MountedHome {
   audio: FakeAudioPlayer;
   motion: FakeRideMotion;
+  places: PlaceStore;
 }
 
-function mountHome(phrases = content.phrases): MountedHome {
+interface HomeSetup {
+  /** The phrases the Learner has opened, the last one last. */
+  opened?: readonly string[];
+}
+
+function mountHome({ opened = [] }: HomeSetup = {}): MountedHome {
+  const source = homeSource(frozenCatalog, opened);
   const audio = new FakeAudioPlayer();
   const motion = new FakeRideMotion();
   const slower = createSlowerStore();
@@ -170,8 +215,8 @@ function mountHome(phrases = content.phrases): MountedHome {
           const [voice, setVoice] = useState<"male" | "female">("male");
           return (
             <HomeStage
+              {...source}
               {...content}
-              phrases={phrases}
               audio={audio}
               slower={slower}
               voice={voice}
@@ -183,13 +228,22 @@ function mountHome(phrases = content.phrases): MountedHome {
       },
     ],
   });
-  return { audio, motion };
+  return { audio, motion, places: source.places };
 }
 
 function firstPhrase() {
-  const [first] = content.phrases;
-  if (first === undefined) throw new Error("Home has no phrases");
-  return first;
+  if (content.first === undefined) throw new Error("Home has no phrases");
+  return content.first;
+}
+
+function syllablesOf({ id }: PhraseSummary): number {
+  return phraseCard(id).lines.male.syllables.length;
+}
+
+function freeTopicPhrases(): readonly PhraseSummary[] {
+  return frozenCatalog.topics
+    .filter(({ access }) => access === "free")
+    .flatMap(({ scenes }) => scenes.flatMap(({ phrases }) => phrases));
 }
 
 function phrase(meaning: string) {

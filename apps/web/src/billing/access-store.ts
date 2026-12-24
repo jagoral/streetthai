@@ -27,7 +27,10 @@ export interface AccessStore {
    */
   read(): EntitlementView | undefined;
   subscribe(listener: () => void): () => void;
-  /** Opens the phone's cache, then brings it up to date with the server. */
+  /**
+   * Opens the phone's cache, then brings it up to date with the server. Several calls at once share one
+   * request, because every part of a screen that needs the access makes one.
+   */
   refresh(): Promise<void>;
 }
 
@@ -42,6 +45,7 @@ export function createAccessStore({
   let db: StreetThaiDb | undefined;
   let storageFailed = false;
   let answered = false;
+  let checking: AccessCheck | undefined;
   let shown: EntitlementView | undefined;
 
   function notify() {
@@ -64,7 +68,18 @@ export function createAccessStore({
     void refresh();
   });
 
-  async function refresh() {
+  function refresh(): Promise<void> {
+    const token = billingApi.session.read()?.token;
+    if (checking !== undefined && checking.token === token) return checking.done;
+    const check = { token, done: checkAccess() };
+    checking = check;
+    void check.done.finally(() => {
+      if (checking === check) checking = undefined;
+    });
+    return check.done;
+  }
+
+  async function checkAccess() {
     opening ??= open();
     await opening;
     const token = billingApi.session.read()?.token;
@@ -125,4 +140,10 @@ const freeAccess: EntitlementView = {
 
 function unknownAccess(): undefined {
   return undefined;
+}
+
+interface AccessCheck {
+  /** Whose access is asked for, or `undefined` for nobody. */
+  readonly token: string | undefined;
+  readonly done: Promise<void>;
 }

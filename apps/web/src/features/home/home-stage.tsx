@@ -1,37 +1,36 @@
 import {
   politeWords,
   voices,
-  type Dish,
-  type PhraseCard,
-  type PriceItem,
   type SpokenLine,
   type Syllable,
   type Voice,
 } from "@streetthai/content";
-import { Link } from "@tanstack/react-router";
+import { Link, useHydrated } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
+import type { Clock } from "../../billing/clock.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
+import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { StageChoice, StagePlayer, StageSlower } from "../../stage/stage-controls.tsx";
-import { useStageKeys } from "../../stage/stage-keys.ts";
+import { keepFocus, useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
 import { TuneStrokes } from "../../stage/tune-strokes.tsx";
+import { useCardPlayback } from "../phrases/use-card-playback.ts";
+import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
+import type { HomeContent } from "./home-content.ts";
+import { hiddenUntilSettled } from "./home-screen.tsx";
+import { SceneMark } from "./scene-mark.tsx";
+import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
 
-export interface HomeContent {
-  /** The free phrases in list order, the one that Home opens with first. */
-  readonly phrases: readonly PhraseCard[];
-  readonly dish: Dish | undefined;
-  readonly price: PriceItem | undefined;
-}
-
-export interface HomeStageProps extends HomeContent {
+export interface HomeStageProps extends HomeSource, HomeContent {
+  clock: Pick<Clock, "sleep">;
   audio: AudioPlayer;
   slower: SlowerStore;
   voice: Voice;
@@ -40,12 +39,17 @@ export interface HomeStageProps extends HomeContent {
 }
 
 /**
- * Home on a desktop: one free phrase as large as the window allows, ready to play. Next phrase goes
- * through the free phrases in list order, plays each, and starts again after the last. The polite word
- * is the learner's saved one. Beside the player stand the two other ways in: food and prices.
+ * Home on a desktop: the next phrase of the Learner's Scene as large as the window allows, ready to play.
+ * It counts as opened once it plays. Next phrase opens the one after it and plays it, on into the next
+ * Scene and Topic. The polite word is the learner's saved one. Beside the player stand the two other ways
+ * in: food and prices.
  */
 export function HomeStage({
-  phrases,
+  content,
+  places,
+  hasPaidAccess,
+  clock,
+  first,
   dish,
   price,
   audio,
@@ -54,26 +58,49 @@ export function HomeStage({
   onVoiceChange,
   motion,
 }: HomeStageProps) {
-  const [index, setIndex] = useState(0);
-  const [startUrl, setStartUrl] = useState<string | undefined>(undefined);
+  const { next, following, open, goOn } = useNextOnHome({ content, places, hasPaidAccess });
+  const phrase = next?.phrase;
+  const [startId, setStartId] = useState<string | undefined>(undefined);
   const isSlower = useSlower(slower);
   const window = useStageWindow();
-  const card = phrases[index];
+  const ids = [phrase?.id, following?.phrase.id].filter((id) => id !== undefined);
+  const cards = usePhraseCards(content, ids, clock);
+  const loaded = phrase && cards.cardOf(phrase.id);
+  const card = loaded ?? (first?.id === phrase?.id ? first : undefined);
   const line: SpokenLine = card?.lines[voice] ?? noLine;
   const url = line.clip?.url;
   const playback = useClipPlayback({
     audio,
     url,
-    autoPlay: url !== undefined && url === startUrl,
+    autoPlay: url !== undefined && phrase?.id === startId,
     playbackRate: isSlower ? slowerRate : 1,
   });
   const ride = useBallRide({ playback, line, motion });
-  useStageKeys({ " ": url === undefined ? undefined : playback.toggle });
+  const openAndPlay = useCardPlayback({
+    playback: {
+      ...playback,
+      toggle() {
+        open();
+        playback.toggle();
+      },
+    },
+    id: phrase?.id,
+    isMissing: card === undefined,
+    cards: {
+      isWaiting: cards.isWaiting,
+      retry() {
+        setStartId(undefined);
+        cards.retry();
+      },
+    },
+  });
+  const isSilent = card !== undefined && url === undefined;
+  useStageKeys({ " ": isSilent ? undefined : openAndPlay.toggle });
+  const settled = useHydrated();
 
   function openNext() {
-    const next = (index + 1) % phrases.length;
-    setIndex(next);
-    setStartUrl(phrases[next]?.lines[voice].clip?.url);
+    goOn();
+    setStartId(following?.phrase.id);
   }
 
   return (
@@ -94,31 +121,45 @@ export function HomeStage({
           label="Polite word"
           options={politeOptions}
           chosen={voice}
-          onChoose={(next) => {
-            setStartUrl(undefined);
-            onVoiceChange(next);
+          onChoose={(chosen) => {
+            setStartId(undefined);
+            onVoiceChange(chosen);
           }}
           sound
         />
       </header>
-      {card !== undefined && (
+      {next !== undefined && (
         <>
-          <div className="mt-[7.5vh] mb-5 flex shrink-0 flex-col gap-1">
-            {line.clip?.source === "preview" && (
-              <p className="text-ui-sm text-muted-foreground grand:text-ui-md">Preview Audio</p>
-            )}
-            <h2 className="text-ui-title grand:text-ui-title-wide">{card.meaning}</h2>
+          <div
+            data-settled={settled}
+            className={cn("mt-[7.5vh] mb-5 flex shrink-0 flex-col gap-1", hiddenUntilSettled)}
+          >
+            <p className="flex flex-wrap items-center gap-x-3.5 text-ui-sm grand:text-ui-md">
+              <span className="text-muted-foreground">{next.topic.title}</span>
+              <span>{next.scene.title}</span>
+              <SceneMark scene={next.scene} voice={voice} next={next.index} />
+              <span className="sr-only">{`${next.index + 1} of ${next.scene.phrases.length}`}</span>
+              {line.clip?.source === "preview" && (
+                <span className="ml-auto text-muted-foreground">Preview Audio</span>
+              )}
+            </p>
+            <h2 className="text-ui-title grand:text-ui-title-wide">{next.phrase.meaning}</h2>
           </div>
-          <div className="flex w-full max-w-375 shrink-0 grow flex-col">
-            <StageWords
-              key={card.id}
-              syllables={line.syllables}
-              thai={card.lines[voice].thai}
-              largest={Math.min(170, Math.floor(window.height * 0.17))}
-              largestInTwoRows={window.height > 800 ? 60 : 46}
-              look="home"
-              ride={line.clip === undefined ? undefined : ride}
-            />
+          <div
+            data-settled={settled}
+            className={cn("flex w-full max-w-375 shrink-0 grow flex-col", hiddenUntilSettled)}
+          >
+            {card !== undefined && (
+              <StageWords
+                key={card.id}
+                syllables={line.syllables}
+                thai={card.lines[voice].thai}
+                largest={Math.min(170, Math.floor(window.height * 0.17))}
+                largestInTwoRows={window.height > 800 ? 60 : 46}
+                look="home"
+                ride={line.clip === undefined ? undefined : ride}
+              />
+            )}
           </div>
         </>
       )}
@@ -126,12 +167,12 @@ export function HomeStage({
         Each line shows how your voice moves. Each colour is one of the five tones.
       </p>
       <div className="flex shrink-0 items-end justify-between">
-        {card !== undefined && (
+        {next !== undefined && (
           <StagePlayer
             play={
               <PlayButton
-                playback={playback}
-                label={`Play: ${card.meaning}`}
+                playback={openAndPlay}
+                label={`Play: ${next.phrase.meaning}`}
                 ride={ride}
                 size="stage"
               />
@@ -141,13 +182,14 @@ export function HomeStage({
             <button
               type="button"
               data-practice=""
+              onMouseDown={keepFocus}
               onClick={openNext}
               className="flex h-13 shrink-0 items-center gap-2 rounded-full bg-card pr-4 pl-5 text-ui-md font-medium text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 motion-reduce:active:scale-100"
             >
               Next phrase
               <Chevron direction="forward" className="size-4.5" />
             </button>
-            <ClipError playback={playback} className="max-w-60 text-left" />
+            <ClipError playback={openAndPlay} className="max-w-60 text-left" />
           </StagePlayer>
         )}
         <div className="ml-auto flex shrink-0 items-center gap-6 snug:gap-10">

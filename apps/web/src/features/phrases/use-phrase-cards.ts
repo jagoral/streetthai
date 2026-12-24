@@ -9,6 +9,8 @@ export interface PhraseCards {
   readonly cardOf: (id: string) => TopicPhrase | undefined;
   /** Whether a card may still come soon. After a failed load, or 5 seconds, a screen shows what it has. */
   readonly isWaiting: boolean;
+  /** Asks for the missing cards again. */
+  readonly retry: () => void;
 }
 
 /**
@@ -22,6 +24,7 @@ export function usePhraseCards(
 ): PhraseCards {
   const hydrated = useHydrated();
   const wanted = ids.join(" ");
+  const [tries, setTries] = useState(0);
   const [settled, setSettled] = useState<string | undefined>(undefined);
   const [late, setLate] = useState<string | undefined>(undefined);
 
@@ -40,12 +43,13 @@ export function usePhraseCards(
       setSettled(undefined);
       setLate(undefined);
     };
-  }, [clock, content, wanted]);
+  }, [clock, content, wanted, tries]);
 
   const cardOf = (id: string) => (hydrated ? content.peekPhrase(id) : undefined);
   const isMissing = ids.some((id) => cardOf(id) === undefined);
   return {
     cardOf,
     isWaiting: isMissing && settled !== wanted && late !== wanted,
+    retry: () => setTries((count) => count + 1),
   };
 }

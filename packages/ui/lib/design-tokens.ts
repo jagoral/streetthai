@@ -169,6 +169,7 @@ function sharedTokens() {
       uiXlWide: { size: "34px", lineHeight: "40px", tracking: "-0.02em", weight: "500" },
       uiTitle: { size: "40px", lineHeight: "44px", tracking: "-0.03em", weight: "500" },
       uiTitleWide: { size: "48px", lineHeight: "56px", tracking: "-0.03em", weight: "500" },
+      uiScene: { size: "32px", lineHeight: "38px", tracking: "-0.02em", weight: "400" },
       uiNumber: { size: "72px", lineHeight: "76px", tracking: "-0.05em", weight: "400" },
       soundSm: { size: "17px", lineHeight: "22px", tracking: "0em", weight: "600" },
       soundMd: { size: "26px", lineHeight: "34px", tracking: "0em", weight: "600" },

@@ -20,6 +20,8 @@ const indexedPhraseSchema = z.strictObject({
   id,
   status,
   meaning: z.string().min(1),
+  /** The tone of the first syllable, so a path of phrases is drawn without a pack. */
+  tones: z.record(z.enum(voices), syllableSchema.shape.tone),
   replies: z.number().int().min(0).max(mostReplies),
   cue: z.string().min(1).optional(),
 });
@@ -75,6 +77,10 @@ export function indexOf(packs: readonly StudioPack[]): LibraryIndex {
         id: card.id,
         status: card.status,
         meaning: card.meaning,
+        tones: {
+          male: firstTone(card.lines.male.syllables),
+          female: firstTone(card.lines.female.syllables),
+        },
         replies: card.replyVariants.length,
         ...(card.cue === undefined ? {} : { cue: card.cue }),
       })),
@@ -83,6 +89,10 @@ export function indexOf(packs: readonly StudioPack[]): LibraryIndex {
       dishes: dishes.map((dish) => ({ slug: dish.slug, status: dish.status })),
     };
   });
+}
+
+function firstTone([first]: readonly Syllable[]): Syllable["tone"] {
+  return first?.tone ?? "mid";
 }
 
 function strokesOf(syllables: readonly Syllable[]): Stroke[] {

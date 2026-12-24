@@ -112,6 +112,24 @@ test("a phone that cannot open its storage gets the free phrases", async () => {
   expect(store.read()).toMatchObject({ hasPaidAccess: false });
 });
 
+test("checks that run at the same time share one request, and the next one asks again", async () => {
+  const { store, server } = createStore(learner);
+  await Promise.all([store.refresh(), store.refresh(), store.refresh()]);
+  expect(server.asked).toBe(1);
+  await store.refresh();
+  expect(server.asked).toBe(2);
+});
+
+test("a Learner who signs in during a check gets a check of their own", async () => {
+  const { store, server } = createStore(learner);
+  await store.refresh();
+  server.answer = () => new Promise(() => {});
+  void store.refresh();
+  server.passUntil(daysAfter(40));
+  server.api.session.write({ ...learner, learnerId: "learner-2", token: "tok-2" });
+  await expect.poll(() => store.read()?.hasPaidAccess).toBe(true);
+});
+
 interface CreatedStore {
   store: AccessStore;
   server: FakeBillingServer;

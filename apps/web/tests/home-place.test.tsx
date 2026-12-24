@@ -1,0 +1,101 @@
+import { expect, test } from "vitest";
+import { page, userEvent } from "vitest/browser";
+import { mountApp, useAppPage } from "./app-harness.tsx";
+import { daysAfter, learner } from "./billing-harness.ts";
+import { placesKey, type Places } from "../src/features/topics/places.ts";
+
+useAppPage("streetthai-home-place-test");
+
+const inTaxi: Places = {
+  opened: { "first-days": "how-much", "getting-around": "use-meter" },
+  topicId: "getting-around",
+  freeTopicId: "first-days",
+};
+
+test("Start, a phrase and Back: Home stands at the phrase after it, also on the next visit", async () => {
+  const local = new Map<string, string>();
+  const { router } = await mountApp("/", { local });
+  await page.getByRole("link", { name: "Start: Not spicy, please" }).click();
+  await expect.element(page.getByRole("heading", { name: "Not spicy, please" })).toBeVisible();
+  await router.navigate({ to: "/" });
+  await expect.element(page.getByRole("link", { name: "Start: No chili, please" })).toBeVisible();
+  expect(JSON.parse(local.get(placesKey) ?? "")).toEqual({
+    opened: { "first-days": "not-spicy" },
+    topicId: "first-days",
+    freeTopicId: "first-days",
+  });
+});
+
+test("a phrase opened from Saved, and a locked one, leave the place alone", async () => {
+  const local = new Map<string, string>();
+  const { address, router } = await mountApp("/phrases/how-much?list=saved", {
+    local,
+    saved: ["how-much"],
+  });
+  await expect.element(page.getByRole("heading", { name: "How much is this?" })).toBeVisible();
+  await router.navigate({ to: "/phrases/$id", params: { id: "use-meter" } });
+  await expect.poll(address).toContain("/plans");
+  expect(local.has(placesKey)).toBe(false);
+});
+
+test("with the Pass, Home goes on in a paid Topic", async () => {
+  await mountApp("/", {
+    local: new Map([[placesKey, JSON.stringify(inTaxi)]]),
+    signedInAs: learner,
+    serve: (server) => server.passUntil(daysAfter(40)),
+  });
+  await expect.element(page.getByRole("heading", { name: "In the taxi" })).toBeVisible();
+});
+
+test("when the Pass has ended or access is not known, Home goes on in the last free Topic", async () => {
+  await mountApp("/", {
+    local: new Map([[placesKey, JSON.stringify(inTaxi)]]),
+    signedInAs: learner,
+    neverAnswers: true,
+  });
+  await expect
+    .element(page.getByRole("heading", { level: 2, name: "Iced tea and a snack" }))
+    .toBeVisible();
+});
+
+test("an answer about access that comes after a touch does not change Home", async () => {
+  const held = Promise.withResolvers<void>();
+  await mountApp("/", {
+    local: new Map([[placesKey, JSON.stringify(inTaxi)]]),
+    signedInAs: learner,
+    serve: (server) => {
+      server.passUntil(daysAfter(40));
+      const pass = server.answer;
+      server.answer = () => held.promise.then(pass);
+    },
+  });
+  const free = page.getByRole("heading", { level: 2, name: "Iced tea and a snack" });
+  await expect.element(free).toBeVisible();
+  await userEvent.keyboard("{Tab}");
+  held.resolve();
+  await page.getByRole("link", { name: "Order food" }).hover();
+  await expect.element(free).toBeVisible();
+});
+
+test("when the Pass ends while Home is open, a paid phrase leaves it, also after a touch", async () => {
+  const { server } = await mountApp("/", {
+    local: new Map([[placesKey, JSON.stringify(inTaxi)]]),
+    signedInAs: learner,
+    serve: (fake) => fake.passUntil(daysAfter(40)),
+  });
+  await expect.element(page.getByRole("heading", { name: "In the taxi" })).toBeVisible();
+  await userEvent.keyboard("{Tab}");
+  server.free(daysAfter(-1));
+  document.dispatchEvent(new Event("visibilitychange"));
+  await expect
+    .element(page.getByRole("heading", { level: 2, name: "Iced tea and a snack" }))
+    .toBeVisible();
+});
+
+test("Back on Home from the phrase that Start opened, Start has the focus", async () => {
+  const { router } = await mountApp("/");
+  await page.getByRole("link", { name: "Start: Not spicy, please" }).click();
+  await expect.element(page.getByRole("heading", { name: "Not spicy, please" })).toBeVisible();
+  router.history.back();
+  await expect.element(page.getByRole("link", { name: "Start: No chili, please" })).toHaveFocus();
+});

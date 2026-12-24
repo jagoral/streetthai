@@ -9,6 +9,7 @@ import {
   expectNoHorizontalOverflow,
   expectReadable,
   expectTargets,
+  framesPassed,
   rgb,
   settle,
 } from "./screen-checks.ts";
@@ -41,7 +42,7 @@ test("Save keeps the phrase on the device, and the first one says where, once pe
   await expect.element(save).toHaveAttribute("aria-pressed", "true");
   await expect.poll(app.stored).toEqual(["pay-cash", "how-much"]);
   await expect.element(status).toHaveTextContent("");
-  expect(local.size).toBe(1);
+  expect(local.get("streetthai.first-save.v1")).toBe("told");
 });
 
 test("a second tap takes the message and the phrase away at once", async () => {
@@ -520,11 +521,6 @@ async function openWithoutSaves(own: DbConnection) {
   const { db, politeParticles } = await own.open();
   const memoryBank = { ...db.memoryBank, preload: async () => {}, phrases: () => undefined };
   return { politeParticles, db: { ...db, memoryBank } };
-}
-
-/** Long enough for a scroll event that is already due to reach its listeners. */
-async function framesPassed(): Promise<void> {
-  for (const _ of [1, 2]) await new Promise((resolve) => requestAnimationFrame(resolve));
 }
 
 function swipeToNext(): void {

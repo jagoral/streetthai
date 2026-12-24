@@ -1,25 +1,28 @@
-import type { ContentCatalog } from "@streetthai/content";
-import { loadFreeCards } from "../phrases/phrase-cards.ts";
-import type { HomeContent } from "./home-stage.tsx";
+import type { ContentCatalog, Dish, PriceItem, TopicPhrase } from "@streetthai/content";
+import { nextOnHome } from "../topics/next-phrase.ts";
+import { noPlaces } from "../topics/places.ts";
 
-/** What Home shows: the free phrases from "How much is this?" on, a dish and a price. */
+/** What Home needs beyond the summaries of the Topics. */
+export interface HomeContent {
+  /** The card of the phrase a first visit starts with, which is in the page's HTML. */
+  readonly first: TopicPhrase | undefined;
+  readonly dish: Dish | undefined;
+  readonly price: PriceItem | undefined;
+}
+
 export async function loadHomeContent(catalog: ContentCatalog): Promise<HomeContent> {
-  const [free, dishes, prices] = await Promise.all([
-    loadFreeCards(catalog),
+  const start = nextOnHome(catalog.topics, noPlaces, false);
+  const [first, dishes, prices] = await Promise.all([
+    start === undefined ? undefined : catalog.getPhrase(start.phrase.id),
     catalog.listDishes(),
     catalog.listPrices(),
   ]);
-  const first = Math.max(
-    0,
-    free.findIndex(({ id }) => id === firstPhrase),
-  );
   return {
-    phrases: [...free.slice(first), ...free.slice(0, first)],
+    first,
     dish: dishes.find(({ slug }) => slug === sampleDish) ?? dishes[0],
     price: prices.find(({ amount }) => amount === sampleAmount) ?? prices[0],
   };
 }
 
-const firstPhrase = "how-much";
 const sampleDish = "som-tam";
 const sampleAmount = 105;
