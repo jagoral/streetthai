@@ -17,7 +17,7 @@ const phrase = getRouteApi("/phrases/$id");
 
 function ExchangePage() {
   const { card } = phrase.useLoaderData();
-  const { audio, slower } = Route.useRouteContext();
+  const { audio, slower, stage } = Route.useRouteContext();
   const voices = usePhraseVoices();
   const { list } = useSavedHere();
   return (
@@ -27,6 +27,7 @@ function ExchangePage() {
       audio={audio}
       slower={slower}
       voices={voices}
+      memory={stage}
       list={list}
     />
   );

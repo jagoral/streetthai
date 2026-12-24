@@ -212,9 +212,11 @@ function Home({ audio, motion }: ScreenProps) {
 function Phrase({ audio, motion }: ScreenProps) {
   const [voice, onVoiceChange] = useState<Voice>("male");
   const [replyVoice, onReplyVoiceChange] = useState<Voice>("male");
+  const [memory] = useState(createStageMemory);
   const [slower] = useState(createSlowerStore);
   return (
     <PhraseStage
+      memory={memory}
       card={howMuch}
       audio={audio}
       slower={slower}

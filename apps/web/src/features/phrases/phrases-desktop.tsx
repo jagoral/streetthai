@@ -84,7 +84,7 @@ interface OpenPhraseProps extends Omit<PhrasesDesktopProps, "topic" | "access" |
 
 function OpenPhrase({ memory, ...stage }: OpenPhraseProps) {
   const [playAtOnce] = useState(() => memory.takePlay(stage.card.id));
-  return <PhraseStage playAtOnce={playAtOnce} {...stage} />;
+  return <PhraseStage playAtOnce={playAtOnce} memory={memory} {...stage} />;
 }
 
 interface WaitingStageProps {

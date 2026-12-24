@@ -26,9 +26,19 @@ export {
   lineSize,
   lineWidth,
   lineWordGap,
+  spokenWords,
+  widthWithMeanings,
+  wordAdvances,
   type FitLineOptions,
   type FittedLine,
   type FittedRow,
   type LineLook,
   type LineSyllable,
+  type MeaningsBelow,
 } from "./lib/word-line.ts";
+export {
+  wordByWordGap,
+  wordByWordLengths,
+  wordByWordSize,
+  type WordByWordOptions,
+} from "./lib/word-by-word-size.ts";

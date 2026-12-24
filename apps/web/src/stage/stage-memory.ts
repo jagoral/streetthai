@@ -16,6 +16,8 @@ export interface StageMemory {
   backToTopic: string | undefined;
   /** How the Learner has just gone from Saved back to Phrases, for the moment in which Phrases opens. */
   leftSaved: "key" | "click" | undefined;
+  /** Whether the words of a phrase stand over their meanings. Off when the app opens. */
+  wordByWord: boolean;
   /** What Home showed last, so that the ball rides on from there. */
   home: SceneSeen | undefined;
 }
@@ -43,6 +45,7 @@ export function createStageMemory(): StageMemory {
     lastOpen: new Map(),
     backToTopic: undefined,
     leftSaved: undefined,
+    wordByWord: false,
     home: undefined,
   };
 }

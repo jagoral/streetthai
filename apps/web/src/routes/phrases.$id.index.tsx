@@ -16,7 +16,7 @@ const phrase = getRouteApi("/phrases/$id");
 
 function PhraseCardPage() {
   const { card } = phrase.useLoaderData();
-  const { audio, content, slower, listScroll } = Route.useRouteContext();
+  const { audio, content, slower, stage, listScroll } = Route.useRouteContext();
   const voices = usePhraseVoices();
   const saved = useSavedHere();
   const { list } = saved;
@@ -31,6 +31,7 @@ function PhraseCardPage() {
       audio={audio}
       slower={slower}
       voices={voices}
+      memory={stage}
       neighbours={useNeighbours()}
       onOpen={({ id }) =>
         void navigate({

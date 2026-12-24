@@ -1,8 +1,18 @@
 import type { Syllable } from "@streetthai/content";
-import { fitLine, lineJoinGap, lineWordGap, type LineLook, type PhraseSize } from "@streetthai/ui";
+import {
+  fitLine,
+  lineJoinGap,
+  lineWordGap,
+  spokenWords,
+  wordAdvances,
+  type LineLook,
+  type PhraseSize,
+} from "@streetthai/ui";
 import { useLayoutEffect, useRef, useState } from "react";
 import { useVoiced } from "../components/device-marks.tsx";
+import { TextRuler } from "../components/text-ruler.tsx";
 import { RidingBall, ToneSyllable, type OpeningPart } from "../components/tone-syllables.tsx";
+import { cn } from "../lib/utils.ts";
 import type { BallRide } from "../ride/use-ball-ride.ts";
 import { useStageWindow } from "./stage-window.ts";
 
@@ -18,6 +28,8 @@ export interface StageWordsProps {
   /** How many syllables the first of two rows holds. */
   firstRow?: number | undefined;
   look?: LineLook;
+  /** The meaning of each word, on one line under the strokes of its row. */
+  meanings?: readonly string[] | undefined;
   /** The ball that rides these strokes. Leave it out for a line that has no clip. */
   ride?: BallRide | undefined;
   /** Stands the line in the middle of its space instead of at the top. */
@@ -40,6 +52,7 @@ export function StageWords({
   smallest = 40,
   firstRow,
   look = "stage",
+  meanings,
   ride,
   centred = false,
   restsAtEnd = false,
@@ -48,6 +61,7 @@ export function StageWords({
   const voiced = useVoiced();
   const space = useRef<HTMLDivElement>(null);
   const [measured, setMeasured] = useState<MeasuredSpace | undefined>(undefined);
+  const [meaningWidths, setMeaningWidths] = useState<readonly number[]>([]);
   const [shown, setShown] = useState<readonly Syllable[]>([]);
 
   useLayoutEffect(() => {
@@ -74,6 +88,11 @@ export function StageWords({
       smallest: smallest * scale,
       firstRow,
       look,
+      meanings: meanings && {
+        widths: meaningWidths,
+        gap: meaningGap,
+        height: meaningHeight * scale,
+      },
     });
   const line = measured && fitted(measured.room, measured.width);
   const isShown = line !== undefined;
@@ -100,6 +119,9 @@ export function StageWords({
       <p lang="th" className="sr-only">
         {thai}
       </p>
+      {meanings !== undefined && (
+        <TextRuler texts={meanings} className={meaningType} onWidths={setMeaningWidths} />
+      )}
       {line !== undefined && (
         <div
           ref={ride?.phrase}
@@ -118,6 +140,12 @@ export function StageWords({
               isFirst={from === 0 && !ballRests}
               restsAtEnd={ballRests && to === syllables.length}
               openings={openings.slice(from, to)}
+              meanings={
+                meanings && {
+                  ...meaningsOf(syllables, { from, to }, meanings, meaningWidths),
+                  scale,
+                }
+              }
             />
           ))}
           {ride !== undefined && line.rows[0] !== undefined && (
@@ -139,6 +167,15 @@ export interface WordRowProps {
   restsAtEnd?: boolean;
   /** For each syllable, its part in the opening. A syllable without one stands there at once. */
   openings?: readonly (OpeningPart | undefined)[];
+  meanings?: RowMeanings | undefined;
+}
+
+export interface RowMeanings {
+  readonly texts: readonly string[];
+  /** The width of each text in px. A wide one moves the next word on. */
+  readonly widths: readonly number[];
+  /** How much larger than usual the learner reads text. */
+  readonly scale: number;
 }
 
 /** One row of words on one baseline over their strokes. It never wraps. */
@@ -149,20 +186,30 @@ export function WordRow({
   isFirst = true,
   restsAtEnd = false,
   openings,
+  meanings,
 }: WordRowProps) {
+  const starts = wordStarts(syllables);
+  const extra = meanings === undefined ? [] : extraSpace(syllables, size.word, meanings.widths);
   return (
     <div
       data-slot="stage-row"
       className="flex items-start font-sound font-semibold whitespace-nowrap"
-      style={{ fontSize: size.word, lineHeight: `${size.wordLineHeight}px` }}
+      style={{
+        fontSize: size.word,
+        lineHeight: `${size.wordLineHeight}px`,
+        paddingBottom: meanings && meaningHeight * meanings.scale,
+      }}
     >
       {syllables.map((syllable, index) => (
         <span
           key={`${index} ${syllable.tone} ${syllable.soundSpelling}`}
-          className="block shrink-0"
+          data-slot="stage-syllable"
+          className="relative block shrink-0"
           style={{
             marginRight:
-              syllable.joinsNext || index === syllables.length - 1 ? undefined : `${gaps.word}em`,
+              syllable.joinsNext || index === syllables.length - 1
+                ? undefined
+                : `calc(${gaps.word}em + ${extra[starts.filter((start) => start <= index).length - 1] ?? 0}px)`,
           }}
         >
           <ToneSyllable
@@ -175,6 +222,18 @@ export function WordRow({
             isRest={restsAtEnd && index === syllables.length - 1}
             opening={openings?.[index]}
           />
+          {meanings !== undefined && starts.includes(index) && (
+            <span
+              data-slot="word-meaning"
+              className={cn(
+                "absolute left-0 font-interface text-muted-foreground motion-safe:animate-meaning-in",
+                meaningType,
+              )}
+              style={{ top: size.rowHeight + meaningTop * meanings.scale }}
+            >
+              {meanings.texts[starts.indexOf(index)]}
+            </span>
+          )}
         </span>
       ))}
     </div>
@@ -182,6 +241,46 @@ export function WordRow({
 }
 
 const gaps = { word: lineWordGap, join: lineJoinGap } as const;
+const meaningType = "text-ui-md font-normal";
+const meaningGap = 14;
+const meaningTop = 10;
+const meaningHeight = 32;
+
+/** Where each word starts among the syllables. */
+function wordStarts(syllables: readonly Syllable[]): readonly number[] {
+  return syllables.flatMap((_syllable, index) =>
+    syllables[index - 1]?.joinsNext === true ? [] : [index],
+  );
+}
+
+/** How much farther than usual the next word stands from each word, because its meaning is wide. */
+function extraSpace(
+  syllables: readonly Syllable[],
+  word: number,
+  widths: readonly number[],
+): readonly number[] {
+  const usual = wordAdvances(syllables, word, { widths: [], gap: 0 });
+  return wordAdvances(syllables, word, { widths, gap: meaningGap }).map(
+    (advance, index) => advance - (usual[index] ?? advance),
+  );
+}
+
+/** The meanings of the words in one row. */
+function meaningsOf(
+  syllables: readonly Syllable[],
+  { from, to }: RowPart,
+  texts: readonly string[],
+  widths: readonly number[],
+): Pick<RowMeanings, "texts" | "widths"> {
+  const first = spokenWords(syllables.slice(0, from)).length;
+  const last = first + spokenWords(syllables.slice(from, to)).length;
+  return { texts: texts.slice(first, last), widths: widths.slice(first, last) };
+}
+
+interface RowPart {
+  readonly from: number;
+  readonly to: number;
+}
 
 interface MeasuredSpace {
   readonly width: number;

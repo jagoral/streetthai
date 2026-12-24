@@ -1,0 +1,99 @@
+import { describe, expect, test } from "vitest";
+import {
+  fitLine,
+  stageWindows,
+  widthWithMeanings,
+  wordAdvances,
+  wordByWordGap,
+  wordByWordSize,
+  type LineSyllable,
+} from "../index.ts";
+
+const scan = line("sà-gɛɛn jàai dâai mái kráp");
+const short = [26, 22, 22, 43, 69];
+const wide = [30, 24, 26, 200, 72];
+const [stage] = stageWindows;
+
+describe("a word under which a meaning stands", () => {
+  test("moves the next word on only when its meaning is wider than the word", () => {
+    const plain = wordAdvances(scan, 50, { widths: [], gap: 14 });
+    expect(plain).toHaveLength(5);
+    expect(wordAdvances(scan, 50, { widths: short, gap: 14 })).toEqual(plain);
+    const moved = wordAdvances(scan, 50, { widths: wide, gap: 14 });
+    expect(moved.map((advance, index) => advance === plain[index])).toEqual([
+      true,
+      true,
+      true,
+      false,
+      true,
+    ]);
+    expect(moved[3]).toBe(214);
+  });
+
+  test("makes all words of the line smaller when the line would be too long", () => {
+    const without = fitLine({ ...stage, syllables: scan });
+    const meanings = { widths: wide, gap: 14, height: 32 };
+    const small = fitLine({ ...stage, syllables: scan, meanings });
+    const word = small.rows[0]?.size.word ?? 0;
+    expect(small.rows).toHaveLength(1);
+    expect(word).toBeLessThan(without.rows[0]?.size.word ?? 0);
+    expect(widthWithMeanings(scan, word, meanings)).toBeLessThanOrEqual(stage.width);
+    const fitting = { ...meanings, widths: short };
+    expect(fitLine({ ...stage, syllables: scan, meanings: fitting }).rows).toEqual(without.rows);
+  });
+
+  test("counts its height in a low window", () => {
+    const { size, height } = lowLine();
+    expect(height).toBeLessThanOrEqual(150);
+    expect(size).toBeLessThan(43);
+  });
+
+  test("keeps the rows of a line in two rows", () => {
+    const syllables = line("kɔ̌ɔ kâao pàt gà-prao gài kài daao nʉ̀ng jaan kráp");
+    const widths = [30, 26, 40, 110, 60, 30, 34, 30, 40, 72];
+    const options = { ...stage, room: 320, syllables, firstRow: 4 };
+    const without = fitLine(options);
+    const small = fitLine({ ...options, meanings: { widths, gap: 14, height: 32 } });
+    const ends = ({ rows }: typeof small) => rows.map(({ to }) => to);
+    expect(ends(small)).toEqual(ends(without));
+    expect(small.height).toBeLessThanOrEqual(options.room);
+  });
+});
+
+describe("the line in More", () => {
+  test("is as large as one row allows, from 25 down to 17", () => {
+    const at = (width: number) => wordByWordSize({ syllables: scan, meanings: short, width });
+    expect(at(342)).toBe(25);
+    const small = at(290);
+    expect(small).toBeLessThan(25);
+    expect(small).toBeGreaterThanOrEqual(17);
+    const used = widthWithMeanings(
+      scan,
+      small,
+      { widths: short, gap: wordByWordGap },
+      wordByWordGap,
+    );
+    expect(used).toBeLessThanOrEqual(290);
+  });
+
+  test("keeps 25 and takes more rows when even 17 is too long for one", () => {
+    expect(wordByWordSize({ syllables: scan, meanings: wide, width: 312 })).toBe(25);
+  });
+});
+
+function lowLine() {
+  const meanings = { widths: short, gap: 14, height: 32 };
+  const { rows, height } = fitLine({ ...stage, room: 150, syllables: scan, meanings });
+  return { size: rows[0]?.size.word, height };
+}
+
+function line(spelling: string): readonly LineSyllable[] {
+  return spelling.split(" ").flatMap((word) => {
+    const parts = word.split("-");
+    return parts.map((soundSpelling, index) => ({
+      soundSpelling,
+      tone: "mid" as const,
+      joinsNext: index < parts.length - 1,
+    }));
+  });
+}

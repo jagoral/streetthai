@@ -21,6 +21,7 @@ import type { SavedHere } from "../saved/use-saved.tsx";
 import { PhraseMoreSheet } from "./phrase-more-sheet.tsx";
 import { PhrasePlayer } from "./phrase-player.tsx";
 import { PhraseSwipe, type PhraseNeighbours } from "./phrase-swipe.tsx";
+import type { StageMemory } from "../../stage/stage-memory.ts";
 import type { PhraseVoices } from "./phrase-voices.tsx";
 
 export interface PhraseCardScreenProps {
@@ -29,6 +30,7 @@ export interface PhraseCardScreenProps {
   /** Shared by every card, so Slower stays on when the learner opens another one. */
   slower: SlowerStore;
   voices: PhraseVoices;
+  memory: StageMemory;
   motion?: RideMotion | undefined;
   /** The phrases that a swipe opens. */
   neighbours?: PhraseNeighbours;
@@ -56,6 +58,7 @@ export function PhraseCardScreen({
   audio,
   slower,
   voices,
+  memory,
   motion,
   neighbours = noNeighbours,
   onOpen = () => {},
@@ -111,6 +114,8 @@ export function PhraseCardScreen({
             )}
             <PhraseMoreSheet
               card={card}
+              audio={audio}
+              memory={memory}
               playback={playback}
               voice={voices.voice}
               onVoiceChange={voices.onVoiceChange}

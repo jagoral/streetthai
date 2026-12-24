@@ -1,6 +1,6 @@
 import type { PhraseCard, SpokenLine, Voice } from "@streetthai/content";
 import { fitLine, largestFitting, lineSize } from "@streetthai/ui";
-import { useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { useClipPlayback, type ClipPlayback } from "../../audio/use-clip-playback.ts";
@@ -14,6 +14,8 @@ import {
   PopoverTrigger,
 } from "../../components/ui/popover.tsx";
 import { WarningIcon } from "../../components/warning-icon.tsx";
+import { Toggle } from "../../components/ui/toggle.tsx";
+import { useGlide } from "../../lib/glide.ts";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
@@ -26,6 +28,7 @@ import {
   stageWidth,
 } from "../../stage/stage-frame.tsx";
 import { keepFocus, useStageKeys } from "../../stage/stage-keys.ts";
+import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useStageWindow, type StageWindow } from "../../stage/stage-window.ts";
 import { StageWords, WordRow } from "../../stage/stage-words.tsx";
 import { ThaiWindow } from "../../stage/thai-window.tsx";
@@ -33,12 +36,15 @@ import { SaveMessage, StageSave } from "../saved/save-button.tsx";
 import type { PhraseSave } from "../saved/use-saved.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
 import { VoiceSwitch } from "./voice-switch.tsx";
+import { meantWords } from "./word-meanings.ts";
 
 export interface PhraseStageProps {
   card: PhraseCard;
   audio: AudioPlayer;
   slower: SlowerStore;
   voices: PhraseVoices;
+  /** Keeps whether the meanings of the words show, for every phrase while the app is open. */
+  memory: StageMemory;
   /** Plays the learner's line as soon as the stage opens. */
   playAtOnce?: boolean;
   /** Which Reply Variant stands in the large place first, instead of the learner's line. */
@@ -66,6 +72,7 @@ export function PhraseStage({
   audio,
   slower,
   voices: chosen,
+  memory,
   playAtOnce = false,
   startWithReply,
   onPlayback,
@@ -90,6 +97,13 @@ export function PhraseStage({
   const stage = useRef<HTMLDivElement>(null);
   const foot = useRef<HTMLDivElement>(null);
   const trade = useTrade(stage);
+  const [showsMeanings, setShowsMeanings] = useState(memory.wordByWord);
+  const glideWords = useGlide(stage, '[data-slot="stage-syllable"]');
+  const meanings = useMemo(
+    () => meantWords(card.lines[chosen.voice]).map(({ meaning }) => meaning),
+    [card, chosen.voice],
+  );
+  const hasMeanings = meanings.length > 0;
   const { playing, toggle } = { playing: playback.status === "playing", toggle: playback.toggle };
 
   useLayoutEffect(() => onPlayback?.({ playing, toggle }), [onPlayback, playing, toggle]);
@@ -103,7 +117,15 @@ export function PhraseStage({
     setStartUrl(picked.line.clip?.url);
   }
 
+  function switchMeanings() {
+    glideWords();
+    memory.wordByWord = !showsMeanings;
+    setShowsMeanings(!showsMeanings);
+  }
+
   useStageKeys({
+    w: hasMeanings ? switchMeanings : undefined,
+    W: hasMeanings ? switchMeanings : undefined,
     " ": url === undefined ? undefined : playback.toggle,
     "1": cards[0] && (() => choose(0)),
     "2": cards[1] && (() => choose(1)),
@@ -127,6 +149,19 @@ export function PhraseStage({
             <div className="mr-2 flex">
               <StageSave save={save} />
             </div>
+          )}
+          {hasMeanings && (
+            <Toggle
+              data-option=""
+              aria-keyshortcuts="w"
+              title="W"
+              pressed={showsMeanings}
+              onPressedChange={switchMeanings}
+              onMouseDown={keepFocus}
+              className="h-11 shrink-0 rounded-full bg-card px-4.5 text-ui-md font-medium text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 aria-pressed:bg-secondary aria-pressed:hover:bg-secondary motion-reduce:active:scale-100"
+            >
+              Word by word
+            </Toggle>
           )}
           <ThaiWindow
             trigger={
@@ -228,6 +263,7 @@ export function PhraseStage({
             thai={large.line.thai}
             {...largestWords(window)}
             firstRow={firstRow}
+            meanings={showsMeanings && hasMeanings && reply === undefined ? meanings : undefined}
             ride={url === undefined ? undefined : ride}
           />
         </div>
