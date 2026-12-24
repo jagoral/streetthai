@@ -23,6 +23,5 @@ const takeSchema = z.object({
 const earlierReportSchema = z.object({
   id: z.string(),
   failure: z.string().nullable(),
-  texts: z.array(z.object({ text: z.string(), problems })).readonly(),
   takes: z.record(z.string(), z.array(takeSchema).readonly()).readonly(),
 });

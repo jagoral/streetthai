@@ -1,16 +1,13 @@
 import { expect, test } from "vitest";
 import {
   aiVoiceTags,
-  batched,
   createElevenLabsAligner,
   createElevenLabsSpeaker,
   createElevenLabsTranscriber,
-  createGeminiWriter,
   createMaster,
   ElevenLabsError,
   LoudnessReportError,
 } from "../index.ts";
-import { generatedPrice } from "./builders.ts";
 
 function answering(respond: () => Response) {
   const requests: Request[] = [];
@@ -78,61 +75,6 @@ test("surfaces a refused ElevenLabs request with its status", async () => {
   expect(error).toMatchObject({ status: 402 });
 });
 
-test("asks Gemini Helium for a batch in one call with the rules of its kind and minimal reasoning", async () => {
-  const { fetch, requests } = answering(() => geminiAnswer([generatedPrice(), generatedPrice()]));
-  const write = createGeminiWriter({ apiKey: "key", fetch });
-  const generations = await write("price", [
-    { prompt: "Amount: 40 baht", problems: ["male: too long."] },
-    { prompt: "Amount: 14 baht", problems: [] },
-  ]);
-  expect(generations).toEqual([
-    { text: generatedPrice(), inputTokens: 5, outputTokens: 7 },
-    { text: generatedPrice(), inputTokens: 5, outputTokens: 7 },
-  ]);
-  expect(requests).toHaveLength(1);
-  expect(requests[0]?.url).toContain("/models/gemini-helium:generateContent");
-  const body = (await requests[0]?.text()) ?? "";
-  for (const part of ["Amount: 40 baht", "Amount: 14 baht", "male: too long.", "listening drill"]) {
-    expect(body).toContain(part);
-  }
-  expect(JSON.parse(body).generationConfig.thinkingConfig).toEqual({ thinkingLevel: "minimal" });
-});
-
-test("keeps the sound items of a batch when another breaks the schema", async () => {
-  const { fetch } = answering(() => geminiAnswer(['{"line":"nonsense"}', generatedPrice()]));
-  const write = createGeminiWriter({ apiKey: "key", fetch });
-  const request = { prompt: "Dish: Joke", problems: [] };
-  const texts = (await write("dish", [request, request])).map(({ text }) => text);
-  expect(texts).toEqual(['{"line":"nonsense"}', generatedPrice()]);
-});
-
-test("trusts no item of a batch that came back with the wrong number of items", async () => {
-  const { fetch } = answering(() => geminiAnswer([generatedPrice()]));
-  const write = createGeminiWriter({ apiKey: "key", fetch });
-  const request = { prompt: "Dish: Joke", problems: [] };
-  const texts = (await write("dish", [request, request])).map(({ text }) => text);
-  expect(texts).toEqual(["", ""]);
-});
-
-test("batched sends items asked for together in one call per kind, split by size", async () => {
-  const calls: string[] = [];
-  const write = batched(2, async (kind, requests) => {
-    calls.push(`${kind} ${requests.map(({ prompt }) => prompt).join(",")}`);
-    if (kind === "dish") throw new TypeError("refused");
-    return requests.map(({ prompt }) => ({ text: prompt, inputTokens: 1, outputTokens: 1 }));
-  });
-  const results = await Promise.allSettled([
-    write("price", "a", []),
-    write("dish", "d", []),
-    write("price", "b", []),
-    write("price", "c", []),
-  ]);
-  expect(calls).toEqual(["price a,b", "price c", "dish d"]);
-  expect(results.map((result) => (result.status === "fulfilled" ? result.value.text : ""))).toEqual(
-    ["a", "", "b", "c"],
-  );
-});
-
 test("raises the gain until the limited clip measures -16 LUFS, and tags it as AI voice", async () => {
   const encodes: string[] = [];
   const limiterLoss = 0.8;
@@ -165,11 +107,3 @@ test("refuses a silent clip, which has no finite loudness", async () => {
   }));
   await expect(master(new Uint8Array([1]))).rejects.toBeInstanceOf(LoudnessReportError);
 });
-
-function geminiAnswer(items: readonly string[]): Response {
-  const text = `{"items":[${items.join(",")}]}`;
-  return Response.json({
-    candidates: [{ content: { role: "model", parts: [{ text }] }, finishReason: "STOP" }],
-    usageMetadata: { promptTokenCount: 10, candidatesTokenCount: 14, totalTokenCount: 24 },
-  });
-}

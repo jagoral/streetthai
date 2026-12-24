@@ -1,13 +1,11 @@
 import {
   clipTimingSchema,
   thaiSyllables,
-  type Clip,
   type ClipTiming,
   type StudioPack,
-  type Syllable,
-  type Voice,
 } from "@streetthai/content";
 import type { Align, Alignment } from "./adapters.ts";
+import { mapPackLines } from "./map-lines.ts";
 import { clipSeconds } from "./mastering.ts";
 import { writeOutRepeats, type WrittenOut } from "./write-out-repeats.ts";
 
@@ -36,9 +34,9 @@ export class ClipTimingError extends Error {
 export async function timeClips(pack: StudioPack, adapters: TimingAdapters): Promise<StudioPack> {
   const problems: string[] = [];
 
-  async function time<Line extends SpokenLine>(line: Line): Promise<Line> {
+  const timed = await mapPackLines(pack, async (line, { rides }) => {
     const { clip } = line;
-    if (clip === undefined || clip.timing !== undefined) return line;
+    if (!rides || clip === undefined || clip.timing !== undefined) return line;
     try {
       const mp3 = await adapters.readClip(clip.url);
       const spoken = writeOutRepeats(line.thai, thaiSyllables(line.thai, line.syllables));
@@ -48,40 +46,9 @@ export async function timeClips(pack: StudioPack, adapters: TimingAdapters): Pro
       problems.push(`${clip.url}: ${error instanceof Error ? error.message : String(error)}`);
       return line;
     }
-  }
-
-  async function timeBoth<Line extends SpokenLine>(
-    lines: Record<Voice, Line>,
-  ): Promise<Record<Voice, Line>> {
-    const [male, female] = await Promise.all([time(lines.male), time(lines.female)]);
-    return { male, female };
-  }
-
-  const [phrases, dishes] = await Promise.all([
-    Promise.all(
-      pack.phrases.map(async (card) => ({
-        ...card,
-        lines: await timeBoth(card.lines),
-        replyVariants: await Promise.all(
-          card.replyVariants.map(async (reply) => ({
-            ...reply,
-            lines: await timeBoth(reply.lines),
-          })),
-        ),
-      })),
-    ),
-    Promise.all(
-      pack.dishes.map(async (dish) => ({ ...dish, sentences: await timeBoth(dish.sentences) })),
-    ),
-  ]);
+  });
   if (problems.length > 0) throw new ClipTimingError(problems);
-  return { ...pack, phrases, dishes };
-}
-
-interface SpokenLine {
-  readonly thai: string;
-  readonly syllables: readonly Syllable[];
-  readonly clip?: Clip | undefined;
+  return timed;
 }
 
 /**

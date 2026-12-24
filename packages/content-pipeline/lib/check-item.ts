@@ -2,6 +2,7 @@ import {
   dishSchema,
   phraseCardSchema,
   priceItemSchema,
+  voices,
   type Dish,
   type PhraseCard,
   type PriceItem,
@@ -17,6 +18,7 @@ import {
   spokenBy,
   type SpokenLine,
 } from "./check-line.ts";
+import { fitProblems, stageFitProblems } from "./fit-problems.ts";
 import { generatedSchemas, parseGenerated, type GeneratedLine } from "./parse/generated.ts";
 import { isNumeral, numberReadings } from "./thai-number.ts";
 
@@ -40,21 +42,33 @@ export function checkPhrase(brief: PhraseBrief, text: string): Check<PhraseCard>
     ]),
     ...(thaiScript.test(tip) ? ["tip: Thai script is not allowed here."] : []),
   ];
-  return judge(problems, phraseCardSchema, {
-    id: brief.id,
-    status: "generated",
-    access: brief.access,
-    meaning,
-    tip,
-    lines: {
-      male: spokenBy("male", brief.sentence, line),
-      female: spokenBy("female", brief.sentence, female),
+  return judge(
+    problems,
+    phraseCardSchema,
+    {
+      id: brief.id,
+      status: "generated",
+      access: brief.access,
+      meaning,
+      tip,
+      lines: {
+        male: spokenBy("male", brief.sentence, line),
+        female: spokenBy("female", brief.sentence, female),
+      },
+      replyVariants: replies.map((reply) => ({
+        meaning: reply.meaning,
+        lines: bothVoices(reply.question ? "question" : "statement", reply.line),
+      })),
     },
-    replyVariants: replies.map((reply) => ({
-      meaning: reply.meaning,
-      lines: bothVoices(reply.question ? "question" : "statement", reply.line),
-    })),
-  });
+    ({ lines, replyVariants }) => [
+      ...voices.flatMap((voice) => stageFitProblems(`${voice} line`, lines[voice])),
+      ...replyVariants.flatMap((reply, index) =>
+        voices.flatMap((voice) =>
+          stageFitProblems(`replies.${index} ${voice}`, reply.lines[voice]),
+        ),
+      ),
+    ],
+  );
 }
 
 export function checkPrice(brief: PriceBrief, text: string): Check<PriceItem> {
@@ -66,24 +80,39 @@ export function checkPrice(brief: PriceBrief, text: string): Check<PriceItem> {
     ...spacingProblems("line", line),
     ...amountProblems("line", brief, line),
   ];
-  return judge(problems, priceItemSchema, {
-    id: priceId(brief),
-    status: "generated",
-    amount: brief.amount,
-    lines: bothVoices("statement", line),
-  });
+  return judge(
+    problems,
+    priceItemSchema,
+    {
+      id: priceId(brief),
+      status: "generated",
+      amount: brief.amount,
+      lines: bothVoices("statement", line),
+    },
+    ({ lines }) =>
+      voices.flatMap((voice) => {
+        const spoken = lines[voice];
+        return spoken === undefined ? [] : fitProblems(`${voice} line`, spoken);
+      }),
+  );
 }
 
 export function checkDish(brief: DishBrief, text: string): Check<Dish> {
   const parsed = parseGenerated(generatedSchemas.dish, text);
   if (!parsed.ok) return parsed;
   const { line } = parsed.value;
-  return judge([...lineProblems("line", line), ...spacingProblems("line", line)], dishSchema, {
-    slug: brief.slug,
-    status: "generated",
-    name: brief.name,
-    sentences: bothVoices("statement", line),
-  });
+  return judge(
+    [...lineProblems("line", line), ...spacingProblems("line", line)],
+    dishSchema,
+    {
+      slug: brief.slug,
+      status: "generated",
+      name: brief.name,
+      sentences: bothVoices("statement", line),
+    },
+    ({ sentences }) =>
+      voices.flatMap((voice) => stageFitProblems(`${voice} line`, sentences[voice])),
+  );
 }
 
 export function priceId(brief: PriceBrief): string {
@@ -104,10 +133,13 @@ function judge<Item>(
   problems: readonly string[],
   schema: z.ZodType<Item>,
   item: object,
+  misfits: (item: Item) => readonly string[],
 ): Check<Item> {
   if (problems.length > 0) return { ok: false, problems };
   const parsed = parseGenerated(schema, JSON.stringify(item));
-  return parsed.ok ? { ok: true, item: parsed.value } : parsed;
+  if (!parsed.ok) return parsed;
+  const unfit = misfits(parsed.value);
+  return unfit.length > 0 ? { ok: false, problems: unfit } : { ok: true, item: parsed.value };
 }
 
 function amountProblems(where: string, brief: PriceBrief, line: GeneratedLine): string[] {

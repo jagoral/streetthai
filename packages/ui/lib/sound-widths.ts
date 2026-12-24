@@ -114,7 +114,9 @@ export const soundWidths: ReadonlyMap<string, number> = new Map([
 
 /** The width of a Sound Spelling syllable in em. */
 export function soundWidth(soundSpelling: string): number {
-  return letters(soundSpelling).reduce(
+  const known = measured.get(soundSpelling);
+  if (known !== undefined) return known;
+  const width = letters(soundSpelling).reduce(
     (total, letter) =>
       total +
       (soundWidths.get(letter) ??
@@ -122,7 +124,11 @@ export function soundWidth(soundSpelling: string): number {
         unknownWidth),
     0,
   );
+  measured.set(soundSpelling, width);
+  return width;
 }
+
+const measured = new Map<string, number>();
 
 const unknownWidth = 0.58;
 

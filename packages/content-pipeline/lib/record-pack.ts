@@ -1,0 +1,74 @@
+import type { StudioPack } from "@streetthai/content";
+import type { ClipAttempt, RecordingAdapters } from "./adapters.ts";
+import { mapDishLines, mapPhraseLines, mapPriceLines, type ChangeLine } from "./map-lines.ts";
+import type { EarlierReport } from "./parse/item-report.ts";
+import { voiceLine } from "./voicing.ts";
+
+export interface RecordingRequest {
+  /** The checked text. A line that already has a clip keeps it. */
+  readonly pack: StudioPack;
+  readonly maxAttempts: number;
+  /** Reports of items that did not finish; their good clips are used again. */
+  readonly earlierReports?: readonly EarlierReport[];
+}
+
+/** What it took to record one item. `failure` is null when every clip passed. */
+export interface ItemReport {
+  readonly id: string;
+  readonly failure: string | null;
+  readonly takes: Readonly<Record<string, readonly ClipAttempt[]>>;
+}
+
+export interface RecordedPack {
+  readonly pack: StudioPack;
+  readonly reports: readonly ItemReport[];
+}
+
+/**
+ * Gives every line of a text pack its Preview Audio and stages the result as a draft. A clip that
+ * fails is made again, up to `maxAttempts` times. The recorded pack holds only items with every clip,
+ * in the order of the text, and one failing item never loses the others.
+ */
+export async function recordPack(
+  { pack, maxAttempts, earlierReports = [] }: RecordingRequest,
+  adapters: RecordingAdapters,
+): Promise<RecordedPack> {
+  const reports: ItemReport[] = [];
+
+  async function record<Item>(
+    id: string,
+    item: Item,
+    mapLines: (item: Item, change: ChangeLine) => Promise<Item>,
+  ): Promise<Item | undefined> {
+    const takes: Record<string, readonly ClipAttempt[]> = {};
+    const earlierTakes = earlierReports.find((report) => report.id === id)?.takes ?? {};
+    let recorded: Item | undefined;
+    let failure: string | null = null;
+    try {
+      recorded = await mapLines(item, (line, place) =>
+        voiceLine(line, place, { adapters, maxAttempts, takes, earlierTakes }),
+      );
+    } catch (error) {
+      failure = error instanceof Error ? error.message : String(error);
+    }
+    const report = { id, failure, takes };
+    reports.push(report);
+    await adapters.save(`reports/${id}.json`, `${JSON.stringify(report, null, 2)}\n`);
+    return recorded;
+  }
+
+  const [phrases, prices, dishes] = await Promise.all([
+    Promise.all(pack.phrases.map((card) => record(card.id, card, mapPhraseLines))),
+    Promise.all(pack.prices.map((item) => record(item.id, item, mapPriceLines))),
+    Promise.all(pack.dishes.map((dish) => record(dish.slug, dish, mapDishLines))),
+  ]);
+  const recorded: StudioPack = {
+    ...pack,
+    automatedChecksPassed: reports.every(({ failure }) => failure === null),
+    phrases: phrases.filter((item) => item !== undefined),
+    prices: prices.filter((item) => item !== undefined),
+    dishes: dishes.filter((item) => item !== undefined),
+  };
+  await adapters.save("pack.json", `${JSON.stringify(recorded, null, 2)}\n`);
+  return { pack: recorded, reports };
+}

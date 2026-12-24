@@ -78,14 +78,24 @@ function isLinker(spelling: string | undefined): boolean {
   return spelling !== undefined && /^[^aeiouɔəɛʉ]+a$/u.test(withoutMarks(spelling));
 }
 
-/** A pattern for every way Thai can write one Sound Spelling syllable. Tone marks are not compared. */
+const patterns = new Map<string, RegExp>();
+
 function writtenAs(spelling: string): RegExp {
+  const known = patterns.get(spelling);
+  if (known !== undefined) return known;
+  const pattern = patternFor(spelling);
+  patterns.set(spelling, pattern);
+  return pattern;
+}
+
+/** A pattern for every way Thai can write one Sound Spelling syllable. Tone marks are not compared. */
+function patternFor(spelling: string): RegExp {
   const letters = withoutMarks(spelling);
   const [, onset = "", rhyme = ""] = /^([^aeiouɔəɛʉ]*)(.*)$/u.exec(letters) ?? [];
   const ways = Object.entries(finalLetters).flatMap(([final, closing]) => {
     if (!rhyme.endsWith(final)) return [];
-    const patterns = vowelPatterns[rhyme.slice(0, rhyme.length - final.length)] ?? [];
-    return patterns
+    const vowels = vowelPatterns[rhyme.slice(0, rhyme.length - final.length)] ?? [];
+    return vowels
       .filter((pattern) => pattern.includes("F") === (final !== ""))
       .map((pattern) =>
         pattern

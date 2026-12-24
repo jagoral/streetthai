@@ -42,6 +42,19 @@ export function generated(overrides: Record<string, unknown> = {}): string {
 
 /** A draft pack as the pipeline stages it: one item of each kind, every line with a local clip. */
 export function generatedPack(overrides: Record<string, unknown> = {}) {
+  return packOf(withClip, overrides);
+}
+
+/** The same pack as checked text, before it has any clip. */
+export function textPack(overrides: Record<string, unknown> = {}) {
+  return packOf((_name, line) => line, overrides);
+}
+
+function packOf(finish: FinishLine, overrides: Record<string, unknown>) {
+  const voiced = (name: string, male: BuiltLine, female: BuiltLine) => ({
+    male: finish(`${name}-male`, male),
+    female: finish(`${name}-female`, female),
+  });
   return {
     id: "draft",
     automatedChecksPassed: true,
@@ -80,9 +93,7 @@ export function generatedPack(overrides: Record<string, unknown> = {}) {
   };
 }
 
-function voiced(name: string, male: BuiltLine, female: BuiltLine) {
-  return { male: withClip(`${name}-male`, male), female: withClip(`${name}-female`, female) };
-}
+type FinishLine = (name: string, line: BuiltLine) => object;
 
 function withClip(name: string, line: BuiltLine) {
   return { ...line, clip: { url: `clips/${name}.mp3`, source: "preview" } };
