@@ -66,6 +66,7 @@ export function PhrasesPane({
         title={asTitle(item.meaning)}
         open={open}
         locked={locked}
+        playsThai={!locked && !waiting}
         playing={open && playing}
         onOpen={(event) => {
           if (waiting || (open && onReplay !== undefined)) {

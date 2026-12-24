@@ -28,7 +28,8 @@ export interface StageWordsProps {
 /**
  * The large line of a desktop stage. Its words stand on one baseline, as large as the space it is
  * given allows (`fitLine`). It fills what is left of its flex column, and never less than the line needs
- * at its smallest. Key it by the line, so that a new line opens: words rise, strokes draw themselves.
+ * at its smallest. Key it by the phrase, so that another phrase opens: words rise, strokes draw
+ * themselves. When a part of the line changes, only the syllables that differ open, and the rest stand.
  */
 export function StageWords({
   syllables,
@@ -45,6 +46,7 @@ export function StageWords({
   const { scale } = useStageWindow();
   const space = useRef<HTMLDivElement>(null);
   const [measured, setMeasured] = useState<MeasuredSpace | undefined>(undefined);
+  const [shown, setShown] = useState<readonly Syllable[]>([]);
 
   useLayoutEffect(() => {
     const element = space.current;
@@ -72,6 +74,13 @@ export function StageWords({
       look,
     });
   const line = measured && fitted(measured.room, measured.width);
+  const isShown = line !== undefined;
+  const openings = openingParts(shown, syllables);
+
+  useLayoutEffect(() => {
+    if (isShown) setShown(syllables);
+  }, [isShown, syllables]);
+
   const spare =
     centred && measured !== undefined && line !== undefined
       ? Math.max(0, measured.room - line.height)
@@ -105,7 +114,7 @@ export function StageWords({
               ride={ride}
               isFirst={from === 0 && !ballRests}
               restsAtEnd={ballRests && to === syllables.length}
-              opening={{ index: from, of: syllables.length }}
+              openings={openings.slice(from, to)}
             />
           ))}
           {ride !== undefined && line.rows[0] !== undefined && (
@@ -125,8 +134,8 @@ export interface WordRowProps {
   isFirst?: boolean;
   /** Whether the ball rests at the end of this row. */
   restsAtEnd?: boolean;
-  /** Where this row starts in the line, when the line draws itself as it opens. */
-  opening?: OpeningPart;
+  /** For each syllable, its part in the opening. A syllable without one stands there at once. */
+  openings?: readonly (OpeningPart | undefined)[];
 }
 
 /** One row of words on one baseline over their strokes. It never wraps. */
@@ -136,7 +145,7 @@ export function WordRow({
   ride,
   isFirst = true,
   restsAtEnd = false,
-  opening,
+  openings,
 }: WordRowProps) {
   return (
     <div
@@ -146,7 +155,7 @@ export function WordRow({
     >
       {syllables.map((syllable, index) => (
         <span
-          key={index}
+          key={`${index} ${syllable.tone} ${syllable.soundSpelling}`}
           className="block shrink-0"
           style={{
             marginRight:
@@ -161,7 +170,7 @@ export function WordRow({
             ride={ride}
             isFirst={isFirst && index === 0}
             isRest={restsAtEnd && index === syllables.length - 1}
-            opening={opening && { index: opening.index + index, of: opening.of }}
+            opening={openings?.[index]}
           />
         </span>
       ))}
@@ -174,6 +183,21 @@ const gaps = { word: lineWordGap, join: lineJoinGap } as const;
 interface MeasuredSpace {
   readonly width: number;
   readonly room: number;
+}
+
+/** The syllables that are not in `shown` at the same place, as a line of their own that opens. */
+function openingParts(
+  shown: readonly Syllable[],
+  syllables: readonly Syllable[],
+): readonly (OpeningPart | undefined)[] {
+  const isNew = syllables.map(
+    ({ soundSpelling, tone }, index) =>
+      shown[index]?.soundSpelling !== soundSpelling || shown[index].tone !== tone,
+  );
+  const of = isNew.filter(Boolean).length;
+  return isNew.map((opens, index) =>
+    opens ? { index: isNew.slice(0, index).filter(Boolean).length, of } : undefined,
+  );
 }
 
 function sameSpace(last: MeasuredSpace | undefined, next: MeasuredSpace): boolean {

@@ -1,5 +1,6 @@
 import { useHydrated } from "@tanstack/react-router";
 import { Suspense, type ReactNode } from "react";
+import type { ClickSoundsSetting } from "../../audio/click-sounds-setting.ts";
 import type { BillingApiClient } from "../../billing/api-client.ts";
 import type { Clock } from "../../billing/clock.ts";
 import { ErrorFallback } from "../../components/error-fallback.tsx";
@@ -15,6 +16,7 @@ export interface SettingsListProps {
   billingApi: BillingApiClient;
   clock: Clock;
   memory: StageMemory;
+  clickSoundsSetting: ClickSoundsSetting;
 }
 
 export interface SettingsDesktopProps extends SettingsListProps {

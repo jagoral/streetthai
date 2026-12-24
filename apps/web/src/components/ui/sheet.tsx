@@ -3,6 +3,7 @@ import type { ComponentProps } from "react";
 import { cn } from "../../lib/utils.ts";
 import { CloseIcon } from "../close-icon.tsx";
 import { Button } from "./button.tsx";
+import { ModalBackdrop } from "./modal-backdrop.tsx";
 
 export type SheetSide = "top" | "right" | "bottom" | "left";
 
@@ -32,10 +33,7 @@ export function SheetContent({
 }: SheetContentProps) {
   return (
     <SheetPrimitive.Portal data-slot="sheet-portal">
-      <SheetPrimitive.Backdrop
-        data-slot="sheet-overlay"
-        className="fixed inset-0 z-50 bg-overlay transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 supports-backdrop-filter:backdrop-blur-xs"
-      />
+      <ModalBackdrop />
       <SheetPrimitive.Popup
         data-slot="sheet-content"
         data-side={side}

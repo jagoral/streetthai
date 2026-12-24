@@ -5,7 +5,12 @@ import type { Clock } from "../../billing/clock.ts";
 import { useLearnerSession } from "../../billing/use-entitlement.ts";
 import { ErrorFallback } from "../../components/error-fallback.tsx";
 import { NavGlyph } from "../../components/nav-items.tsx";
-import { RailPill, railItemClassName } from "../../components/side-rail.tsx";
+import {
+  RailPill,
+  followPointer,
+  railGlyphClassName,
+  railItemClassName,
+} from "../../components/side-rail.tsx";
 import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.ts";
 import { cn } from "../../lib/utils.ts";
 import { SignInFailedDialog } from "./sign-in-dialog.tsx";
@@ -37,6 +42,7 @@ export function RailAccount({ connection, billingApi, clock }: RailAccountProps)
           ref={holdItem}
           type="button"
           onClick={() => setSignIn("open")}
+          onPointerMove={followPointer}
           className={railItemClassName}
         >
           <PersonIcon />
@@ -47,6 +53,7 @@ export function RailAccount({ connection, billingApi, clock }: RailAccountProps)
           ref={holdItem}
           to="/settings/account"
           activeProps={{}}
+          onPointerMove={followPointer}
           className={cn(railItemClassName, quietWhenCurrentClassName)}
         >
           <PersonIcon />
@@ -72,7 +79,7 @@ export function RailAccount({ connection, billingApi, clock }: RailAccountProps)
 
 /** While the account is open, Settings alone is marked in the rail. */
 const quietWhenCurrentClassName =
-  "aria-[current=page]:font-medium aria-[current=page]:text-muted-foreground aria-[current=page]:[&_[data-rail-pill]]:bg-transparent aria-[current=page]:[&_[data-rail-pill]]:outline-0";
+  "aria-[current=page]:font-medium aria-[current=page]:text-muted-foreground aria-[current=page]:not-hover:[&_[data-rail-pill]]:bg-transparent aria-[current=page]:[&_[data-rail-pill]]:outline-0";
 
 interface RailSignInProps extends RailAccountProps {
   readonly open: boolean;
@@ -99,11 +106,12 @@ function RailSignIn({ connection, billingApi, clock, open, onOpenChange, item }:
 
 function PersonIcon() {
   return (
-    <RailPill>
-      <NavGlyph strokeWidth={2} className="size-6">
+    <>
+      <RailPill />
+      <NavGlyph strokeWidth={2} className={railGlyphClassName}>
         <circle cx="12" cy="8" r="3.75" />
         <path d="M5 20c.8-3.6 3.6-6 7-6s6.2 2.4 7 6" />
       </NavGlyph>
-    </RailPill>
+    </>
   );
 }

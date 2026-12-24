@@ -242,14 +242,16 @@ describe.each(["light", "dark"] as const)("in %s", (theme) => {
       { what: "the longest extension", phrase: undefined, days: 275 },
     ])("$what fits and reads", async ({ phrase, days }) => {
       document.documentElement.classList.toggle("dark", theme === "dark");
-      await mountDesktopPaywall({
-        phrase,
-        signedInAs: learner,
-        serve: (billing) => {
-          if (days > 0) billing.passUntil(daysAfter(days));
+      await mountDesktopPaywall(
+        {
+          phrase,
+          signedInAs: learner,
+          serve: (billing) => {
+            if (days > 0) billing.passUntil(daysAfter(days));
+          },
         },
-      });
-      await page.viewport(width, height);
+        { width, height },
+      );
       await expect.element(consent).toBeVisible();
       const stage = document.querySelector("[data-ride-scroller]");
       if (stage === null) throw new Error("no stage");

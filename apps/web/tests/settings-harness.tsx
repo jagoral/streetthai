@@ -20,6 +20,7 @@ import {
   openTestConnection,
 } from "./billing-harness.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
+import { clickSoundsSetting } from "./fake-click-sounds.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 
 export const sample = phraseCard("not-spicy");
@@ -107,6 +108,7 @@ export function mountRoutesFor(
           <TestErrorBoundary>
             <SettingsHome
               memory={memory}
+              clickSoundsSetting={clickSoundsSetting()}
               connection={connection}
               billingApi={server.api}
               clock={clock}

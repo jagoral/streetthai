@@ -3,8 +3,13 @@ import { designTokensCss } from "@streetthai/ui";
 import { createRouter } from "@tanstack/react-router";
 import { createClientOnlyFn } from "@tanstack/react-start";
 import { createHtmlAudioPlayer } from "./audio/audio-player.ts";
+import { createClickSoundsSetting } from "./audio/click-sounds-setting.ts";
+import { createWebClickSounds } from "./audio/click-sounds.ts";
+import optionSoundUrl from "./audio/click-sounds/low-thumps.mp3";
+import keySoundUrl from "./audio/click-sounds/uhk-soft.mp3";
 import { createPartPlayer, unlockOnFirstTap } from "./audio/part-player.ts";
 import { createSlowerStore } from "./audio/slower-store.ts";
+import { putThaiFirst } from "./audio/thai-first.ts";
 import { createAccessStore } from "./billing/access-store.ts";
 import { createHttpBillingApiClient } from "./billing/api-client.ts";
 import { createSystemClock } from "./billing/clock.ts";
@@ -37,7 +42,14 @@ export function getRouter() {
     db,
     registerServiceWorker,
     content: createContentCatalog(BUILD_MODE),
-    audio: createHtmlAudioPlayer(undefined, parts),
+    ...putThaiFirst(
+      createHtmlAudioPlayer(undefined, parts),
+      createWebClickSounds({
+        urls: { key: keySoundUrl, option: optionSoundUrl },
+        random: () => Math.random(),
+      }),
+    ),
+    clickSoundsSetting: createClickSoundsSetting(() => window.localStorage),
     slower: createSlowerStore(),
     clock,
     billingApi,

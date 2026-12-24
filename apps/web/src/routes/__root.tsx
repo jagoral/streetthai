@@ -9,6 +9,9 @@ import {
 import { useEffect, type ReactNode } from "react";
 import type { ContentCatalog } from "@streetthai/content";
 import type { AudioPlayer } from "../audio/audio-player.ts";
+import { watchPresses } from "../audio/presses.ts";
+import type { ClickSoundsSetting } from "../audio/click-sounds-setting.ts";
+import type { ClickSounds } from "../audio/click-sounds.ts";
 import type { SlowerStore } from "../audio/slower-store.ts";
 import type { AccessStore } from "../billing/access-store.ts";
 import type { BillingApiClient } from "../billing/api-client.ts";
@@ -28,6 +31,8 @@ export interface RouterContext {
   registerServiceWorker: () => void;
   content: ContentCatalog;
   audio: AudioPlayer;
+  clickSounds: ClickSounds;
+  clickSoundsSetting: ClickSoundsSetting;
   slower: SlowerStore;
   clock: Clock;
   billingApi: BillingApiClient;
@@ -87,8 +92,13 @@ function RootDocument({ children }: RootDocumentProps) {
 }
 
 function RootComponent() {
-  const { registerServiceWorker, db, billingApi, clock } = Route.useRouteContext();
+  const { registerServiceWorker, db, billingApi, clock, clickSounds, clickSoundsSetting } =
+    Route.useRouteContext();
   useEffect(registerServiceWorker, [registerServiceWorker]);
+  useEffect(
+    () => watchPresses(window, { sounds: clickSounds, setting: clickSoundsSetting }),
+    [clickSounds, clickSoundsSetting],
+  );
   return (
     <AppFrame foot={<RailAccount connection={db} billingApi={billingApi} clock={clock} />}>
       <Outlet />

@@ -28,6 +28,7 @@ export function HelpScreen() {
       <ul className="flex flex-col gap-2 text-ui-sm text-muted-foreground">
         <li>Schibsted Grotesk · SIL Open Font License 1.1</li>
         <li>Noto Sans, Noto Sans Thai Looped · SIL Open Font License 1.1</li>
+        <li>Click sounds by Josh W. Comeau · MIT License</li>
       </ul>
     </SettingsScreen>
   );

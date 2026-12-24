@@ -42,6 +42,13 @@ test("the built service worker precaches the self-hosted Schibsted Grotesk, Noto
   assert.doesNotMatch(css, /fonts\.(googleapis|gstatic)\.com/, "fonts never load from a CDN");
 });
 
+test("the built service worker precaches the click sounds, and no Audio Clip", () => {
+  const recordings = precacheUrls()
+    .filter((url) => url.endsWith(".mp3"))
+    .map((url) => url.replace(/^assets\/(low-thumps|uhk-soft)-.+$/, "$1"));
+  assert.deepEqual(recordings.toSorted(), ["low-thumps", "uhk-soft"]);
+});
+
 test("the built service worker precaches no /api URL", () => {
   assert.deepEqual(
     precacheUrls().filter((url) => /^\/?api(\/|$)/.test(url)),

@@ -38,7 +38,7 @@ const defaultFontSize = 16;
  * `--st-color-card-foreground`, `space["0.5"]` becomes `--st-space-0_5`; `.dark` repeats only values
  * that differ), then points every semantic variable at one of them: the shadcn/ui `--background`,
  * `--primary`, ..., `--overlay`, the `--tab-glass`, `--tab-pill`, `--tab-inactive`, `--tab-lens-cool`,
- * `--tab-lens-warm`, `--brand-red`, `--stroke-locked` and `--stroke-link` colors, `--radius`, and per tone `--tone-<tone>` (syllable text
+ * `--tab-lens-warm`, `--brand-red`, `--rail-glow`, `--stroke-locked` and `--stroke-link` colors, `--radius`, and per tone `--tone-<tone>` (syllable text
  * and tone stroke). Semantic variables never hold a raw value, so a Paper change is one edit in
  * `designTokens`.
  *
@@ -81,13 +81,14 @@ function lightTheme() {
       border: "#dbe2ef",
       input: "#808da2",
       ring: "#3f72af",
-      overlay: "#112d4e6b",
+      overlay: "#112d4e4d",
       tabGlass: "#ffffffd6",
       tabPill: "#dbe2ef",
       tabInactive: "#4a5d78",
       tabLensCool: "#5fa8ff66",
       tabLensWarm: "#ff9a5c66",
       brandRed: "#e8273c",
+      railGlow: "#5fa8ff",
       strokeLocked: "#a3b2ca",
       strokeLink: "#b9c5d8",
     },
@@ -124,13 +125,14 @@ function darkTheme() {
       border: "#38383a",
       input: "#808086",
       ring: "#b6b6b9",
-      overlay: "#000000a6",
+      overlay: "#00000080",
       tabGlass: "#3a3a3ba3",
       tabPill: "#ffffff24",
       tabInactive: "#d2d2d5",
       tabLensCool: "#5fa8ff66",
       tabLensWarm: "#ff9a5c66",
       brandRed: "#e8273c",
+      railGlow: "#3f72af",
       strokeLocked: "#4c4c50",
       strokeLink: "#5a5a5f",
     },

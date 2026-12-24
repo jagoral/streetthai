@@ -19,7 +19,7 @@ Navy, not a hue, is `primary`. The Phrase Card draws Play and active fills in in
 | `border` | `#dbe2ef` | `#38383a` | Hairlines | - |
 | `input` | `#808da2` | `#808086` | Form field borders | 3.15, 3.36 / 5.16, 4.33 on page, card |
 | `ring` | `#3f72af` | `#b6b6b9` | Focus ring | 4.64 / 10.01 on page |
-| `overlay` | `#112d4e6b` | `#000000a6` | Sheet and dialog scrim | - |
+| `overlay` | `#112d4e4d` (30%) | `#00000080` (50%) | Sheet and dialog scrim, over a 12px backdrop blur | - |
 
 `designTokensCss` writes camelCase keys in kebab-case, so `color.mutedForeground` becomes `--st-color-muted-foreground`. It declares the light values on `:root` and overrides the ones that differ on `.dark`, and each semantic variable (`--muted-foreground`) points at its `--st-color-*` property in both themes.
 
@@ -45,7 +45,7 @@ The logo is ท, the first consonant of ไทย ("Thai"), drawn with a large o
 - **In one color,** the ball is left out and the ring stays open, because a filled ring no longer reads as Thai. No screen uses this version yet.
 - **At 16 px,** the favicon has its own pixel drawing, because the ring and ball blur when the full drawing is scaled that far down.
 
-The red is the `brandRed` token, `#e8273c` in both themes, and only the logo uses it. [`apps/web/src/lib/logo-paths.ts`](../../apps/web/src/lib/logo-paths.ts) holds the letter, ball and wave as SVG paths, which [`LogoMark`](../../apps/web/src/components/logo-mark.tsx) draws directly and [`apps/web/scripts/pwa-icons.ts`](../../apps/web/scripts/pwa-icons.ts) renders into every icon except the 16 px favicon, whose pixel drawing lives in that script.
+The red is the `brandRed` token, `#e8273c` in both themes, and only the logo uses it. [`apps/web/src/lib/logo-paths.ts`](../../apps/web/src/lib/logo-paths.ts) holds the letter, ball and wave as SVG paths, which [`LogoMark`](../../apps/web/src/components/logo-mark.tsx) and [`RailLogo`](../../apps/web/src/components/rail-logo.tsx) draw directly and [`apps/web/scripts/pwa-icons.ts`](../../apps/web/scripts/pwa-icons.ts) renders into every icon except the 16 px favicon, whose pixel drawing lives in that script.
 
 ## Tone colors mean spoken tone only, and mid is ink
 

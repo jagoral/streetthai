@@ -9,7 +9,7 @@ export const Route = createFileRoute("/settings/pass")({
 });
 
 function PassPage() {
-  const { db, billingApi, clock, focusReturn, stage } = Route.useRouteContext();
+  const { db, billingApi, clock, focusReturn, stage, clickSoundsSetting } = Route.useRouteContext();
   return (
     <ByWidth
       phone={<PassScreen connection={db} clock={clock} focusReturn={focusReturn} />}
@@ -19,6 +19,7 @@ function PassPage() {
           billingApi={billingApi}
           clock={clock}
           memory={stage}
+          clickSoundsSetting={clickSoundsSetting}
           focusReturn={focusReturn}
         />
       }

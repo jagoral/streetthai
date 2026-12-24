@@ -58,6 +58,7 @@ export function HelpStage(list: SettingsListProps) {
         <ul className="flex flex-col gap-1 leading-5.5">
           <li>Schibsted Grotesk · SIL Open Font License 1.1</li>
           <li>Noto Sans, Noto Sans Thai Looped · SIL Open Font License 1.1</li>
+          <li>Click sounds by Josh W. Comeau · MIT License</li>
         </ul>
       </div>
     </SettingsDesktop>

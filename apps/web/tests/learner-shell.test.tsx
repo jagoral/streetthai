@@ -249,9 +249,44 @@ test("from 64rem the rail replaces the tab bar, fills the current tab and plays 
   await expect
     .poll(() => pillColor(nav.getByRole("link", { name: "Home" }).element()))
     .toBe("rgba(0, 0, 0, 0)");
-  await expect.poll(() => new Set(played)).toEqual(new Set(["tab-bowl", "tab-steam"]));
+  await expect
+    .poll(() => new Set(played))
+    .toEqual(new Set(["rail-swell", "tab-bowl", "tab-steam"]));
   expect(nav.element().getBoundingClientRect().width).toBe(96);
   expect(page.getByRole("main").element().getBoundingClientRect().left).toBeGreaterThanOrEqual(96);
+});
+
+test("a rail item grows under the pointer with a light that follows it, never scrolls the rail sideways, and a press blooms", async () => {
+  await page.viewport(1280, 800);
+  mountShell("/");
+  const nav = page.getByRole("navigation", { name: "Main" });
+  const food = nav.getByRole("link", { name: "Food" });
+  await expect.element(food).toBeVisible();
+  await allowMotion();
+  const part = (name: string) => {
+    const element = food.element().querySelector(`[${name}]`);
+    if (element === null) throw new Error(`The rail item has no ${name}`);
+    return getComputedStyle(element);
+  };
+  await nav.getByRole("link", { name: "Settings" }).hover();
+  await expect.poll(() => part("data-rail-light").opacity).toBe("0");
+
+  await food.hover({ position: { x: 12, y: 20 } });
+
+  await expect.poll(() => part("data-rail-pill").scale).toBe("1.04");
+  await expect.poll(() => part("data-rail-light").opacity).toBe("1");
+  expect(part("data-rail-light").backgroundImage).toContain("at 12px 20px");
+  expect(part("data-rail-bloom").opacity).toBe("0");
+  const { scrollWidth, clientWidth } = nav.element();
+  expect(scrollWidth).toBe(clientWidth);
+
+  const bloomed: string[] = [];
+  food.element().addEventListener("transitionstart", ({ target }) => {
+    if (target instanceof HTMLElement && target.matches("[data-rail-bloom]")) bloomed.push("bloom");
+  });
+  await food.click();
+  await expect.poll(() => bloomed.length).toBeGreaterThan(0);
+  await expect.poll(() => part("data-rail-bloom").opacity).toBe("0");
 });
 
 test("the rail stays on pushed screens and marks the tab that owns them", async () => {

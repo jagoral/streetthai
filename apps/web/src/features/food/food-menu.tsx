@@ -154,6 +154,7 @@ function MenuItem({ dish, voice, window, isStop, onFocus, onOpen }: MenuItemProp
         to="/food/$slug"
         params={{ slug: dish.slug }}
         aria-label={dish.name}
+        data-practice=""
         tabIndex={isStop ? 0 : -1}
         onFocus={onFocus}
         onClick={(event) => {

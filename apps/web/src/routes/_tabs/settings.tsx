@@ -10,7 +10,8 @@ export const Route = createFileRoute("/_tabs/settings")({
 
 function SettingsPage() {
   const sample = Route.useLoaderData();
-  const { db, billingApi, clock, audio, focusReturn, stage } = Route.useRouteContext();
+  const { db, billingApi, clock, audio, focusReturn, stage, clickSoundsSetting } =
+    Route.useRouteContext();
   return (
     <SettingsHome
       connection={db}
@@ -19,6 +20,7 @@ function SettingsPage() {
       audio={audio}
       focusReturn={focusReturn}
       memory={stage}
+      clickSoundsSetting={clickSoundsSetting}
       sample={sample}
     />
   );

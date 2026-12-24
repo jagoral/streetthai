@@ -36,7 +36,7 @@ import {
   largestWords,
   stageWidth,
 } from "../../stage/stage-frame.tsx";
-import { useStageKeys } from "../../stage/stage-keys.ts";
+import { keepFocus, useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow, type StageWindow } from "../../stage/stage-window.ts";
 import { StageWords, WordRow } from "../../stage/stage-words.tsx";
 import { ThaiWindow } from "../../stage/thai-window.tsx";
@@ -207,7 +207,7 @@ export function PhraseStage({
       <div ref={stage} className="flex min-h-0 flex-1 shrink-0 flex-col gap-5.5">
         <div data-trade="large" className="flex flex-1 origin-top-left flex-col">
           <StageWords
-            key={`${reply ?? "yours"} ${large.voice}`}
+            key={reply ?? "yours"}
             syllables={large.line.syllables}
             thai={large.line.thai}
             {...largestWords(window)}
@@ -373,8 +373,11 @@ function LineCard({ line: { who, meaning, line }, number, word, onChoose }: Line
     <button
       type="button"
       data-trade="card"
+      data-option=""
+      data-practice=""
       aria-label={`${who}: ${meaning}`}
       aria-keyshortcuts={String(number)}
+      onMouseDown={keepFocus}
       onClick={onChoose}
       className={
         isStrip

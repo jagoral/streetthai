@@ -111,7 +111,7 @@ export function HomeStage({
           </div>
           <div className="flex w-full max-w-375 shrink-0 grow flex-col">
             <StageWords
-              key={`${card.id} ${voice}`}
+              key={card.id}
               syllables={line.syllables}
               thai={card.lines[voice].thai}
               largest={Math.min(170, Math.floor(window.height * 0.17))}
@@ -140,6 +140,7 @@ export function HomeStage({
             <StageSlower slower={isSlower} onSlowerChange={slower.set} />
             <button
               type="button"
+              data-practice=""
               onClick={openNext}
               className="flex h-13 shrink-0 items-center gap-2 rounded-full bg-card pr-4 pl-5 text-ui-md font-medium text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 motion-reduce:active:scale-100"
             >

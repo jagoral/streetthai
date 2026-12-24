@@ -88,6 +88,7 @@ export function DishDesktop({ dishes, dish, memory, ...stage }: DishDesktopProps
                 link={linkTo(candidate)}
                 title={candidate.name}
                 open={open}
+                playsThai
                 playing={open && playback?.playing === true}
                 onOpen={(event) => {
                   if (!open) return memory.playNext(candidate.slug);
@@ -230,7 +231,6 @@ function DishStage({
       <StageHeading label="You say" note={note} title={dish.name} />
       <div className="flex flex-1 shrink-0 flex-col pb-5.25 grand:pb-13.5">
         <StageWords
-          key={voice}
           syllables={sentence.syllables}
           thai={sentence.thai}
           {...largestWords(window)}

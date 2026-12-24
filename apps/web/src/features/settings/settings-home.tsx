@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { ClickSoundsSetting } from "../../audio/click-sounds-setting.ts";
 import { ByWidth } from "../../stage/by-width.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useSignIn } from "../account/use-sign-in.ts";
@@ -10,13 +11,14 @@ export interface SettingsHomeProps extends Omit<
   "signIn" | "isSignInOpen" | "onSignInOpenChange"
 > {
   memory: StageMemory;
+  clickSoundsSetting: ClickSoundsSetting;
 }
 
 /**
  * Settings itself: the list of rows on a phone, and the account beside the list on a desktop. Both show
  * the same sign-in, so a window that changes its width keeps the email and the code step.
  */
-export function SettingsHome({ memory, ...view }: SettingsHomeProps) {
+export function SettingsHome({ memory, clickSoundsSetting, ...view }: SettingsHomeProps) {
   const { connection, billingApi, clock } = view;
   const [isSignInOpen, setIsSignInOpen] = useState(false);
   const signIn = useSignIn({
@@ -42,6 +44,7 @@ export function SettingsHome({ memory, ...view }: SettingsHomeProps) {
           billingApi={billingApi}
           clock={clock}
           memory={memory}
+          clickSoundsSetting={clickSoundsSetting}
           signIn={signIn}
         />
       }

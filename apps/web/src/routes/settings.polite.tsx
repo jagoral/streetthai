@@ -12,7 +12,7 @@ export const Route = createFileRoute("/settings/polite")({
 /** A desktop address. The phone changes the polite word in a sheet over Settings. */
 function PolitePage() {
   const sample = Route.useLoaderData();
-  const { db, billingApi, clock, audio, stage } = Route.useRouteContext();
+  const { db, billingApi, clock, audio, stage, clickSoundsSetting } = Route.useRouteContext();
   return (
     <ByWidth
       phone={<Navigate to="/settings" replace />}
@@ -22,6 +22,7 @@ function PolitePage() {
           billingApi={billingApi}
           clock={clock}
           memory={stage}
+          clickSoundsSetting={clickSoundsSetting}
           audio={audio}
           sample={sample}
         />

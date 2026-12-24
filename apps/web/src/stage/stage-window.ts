@@ -16,11 +16,12 @@ export function useStageWindow(): StageWindow {
 
 /** Whether the window is wide enough for the desktop layout. `false` on the server. */
 export function useIsDesktop(): boolean {
-  return useSyncExternalStore(
-    subscribe,
-    () => matchMedia(desktopQuery).matches,
-    () => false,
-  );
+  return useSyncExternalStore(subscribe, isDesktopWindow, () => false);
+}
+
+/** Whether the window is wide enough for the desktop layout right now. */
+export function isDesktopWindow(): boolean {
+  return matchMedia(desktopQuery).matches;
 }
 
 const desktopQuery = "(width >= 64rem)";

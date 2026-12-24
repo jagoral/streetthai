@@ -163,6 +163,7 @@
 
   --ease-settle: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   --animate-tab-hop: tab-hop 620ms var(--ease-settle);
   --animate-tab-door: tab-door 700ms cubic-bezier(0.77, 0, 0.175, 1);
@@ -172,6 +173,7 @@
   --animate-tab-bowl: tab-bowl 640ms cubic-bezier(0.645, 0.045, 0.355, 1);
   --animate-tab-steam: tab-steam 680ms cubic-bezier(0.645, 0.045, 0.355, 1);
   --animate-tab-gear: tab-gear 760ms cubic-bezier(0.645, 0.045, 0.355, 1);
+  --animate-rail-swell: rail-swell 520ms var(--ease-settle);
   --animate-row-hop: row-hop 480ms cubic-bezier(0.645, 0.045, 0.355, 1) infinite alternate;
   --animate-words-rise: words-rise 180ms var(--ease-settle);
   --animate-line-draw: line-draw 300ms linear backwards;
@@ -224,6 +226,15 @@
     to {
       opacity: 0;
       scale: 1.7;
+    }
+  }
+
+  @keyframes rail-swell {
+    0% {
+      scale: 0.94;
+    }
+    40% {
+      scale: 1.08;
     }
   }
 
@@ -487,6 +498,10 @@
       -webkit-touch-callout: none;
       user-select: none;
     }
+  }
+
+  :is(button, summary, select, [role="button"]):not(:disabled, [aria-disabled="true"]) {
+    cursor: pointer;
   }
 
   h1,

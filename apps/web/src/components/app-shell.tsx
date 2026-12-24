@@ -1,5 +1,6 @@
 import { Outlet } from "@tanstack/react-router";
-import type { AriaRole, ReactNode } from "react";
+import { useEffect, type AriaRole, type ReactNode } from "react";
+import { watchPointerFocus } from "../lib/pointer-focus.ts";
 import { cn } from "../lib/utils.ts";
 import { SideRail } from "./side-rail.tsx";
 import { TabBar } from "./tab-bar.tsx";
@@ -26,6 +27,7 @@ export interface AppFrameProps {
 
 /** The frame of the whole app: from 64rem every screen stands right of the rail. */
 export function AppFrame({ foot, children }: AppFrameProps) {
+  useEffect(() => watchPointerFocus(document), []);
   return (
     <>
       <SideRail foot={foot} />

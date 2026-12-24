@@ -1,6 +1,7 @@
+import { designTokens } from "@streetthai/ui";
 import { useParams } from "@tanstack/react-router";
 import { useState, type PropsWithChildren } from "react";
-import { beforeEach, expect, test } from "vitest";
+import { beforeEach, expect, onTestFinished, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import type { Voice } from "@streetthai/content";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
@@ -9,12 +10,13 @@ import type { ListAccess } from "../src/features/phrases/phrase-list.tsx";
 import { phraseListItems } from "../src/features/phrases/phrase-rows.ts";
 import { PhraseVoicesProvider, usePhraseVoices } from "../src/features/phrases/phrase-voices.tsx";
 import { PhrasesDesktop } from "../src/features/phrases/phrases-desktop.tsx";
+import { watchPointerFocus } from "../src/lib/pointer-focus.ts";
 import { createStageMemory, type StageMemory } from "../src/stage/stage-memory.ts";
 import { mountPaths, phraseCard, phrases, useRidePage } from "./ball-ride-harness.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import type { MountedRoutes } from "./router-harness.tsx";
-import { expectReadable, settle } from "./screen-checks.ts";
+import { expectReadable, rgb, settle } from "./screen-checks.ts";
 
 const free: ListAccess = { hasPaidAccess: false, passEndedAt: null };
 const paid: ListAccess = { hasPaidAccess: true, passEndedAt: null };
@@ -95,6 +97,24 @@ test("the first click and Down from the bare address keep the focus on the open 
   await expect.element(row("I'll pay in cash, open")).toHaveFocus();
   await userEvent.keyboard("{ArrowDown}");
   await expect.element(row("Please pull over right here, open")).toHaveFocus();
+});
+
+test("a row shows its focus ring inside its own edge, and only when a key moved the focus there", async () => {
+  onTestFinished(watchPointerFocus(document));
+  mount("how-much");
+  await row("Less sweet, please").click();
+  await userEvent.keyboard("{Shift}");
+  const clicked = row("Less sweet, please, open");
+  await expect.element(clicked).toHaveFocus();
+  expect(clicked.element().matches(":focus-visible")).toBe(true);
+  expect(getComputedStyle(clicked.element()).outlineColor).toBe("rgba(0, 0, 0, 0)");
+
+  await userEvent.keyboard("{ArrowDown}");
+  const reached = row("Could I get the bill, please?, open");
+  await expect.element(reached).toHaveFocus();
+  const { outlineColor, outlineOffset, outlineStyle } = getComputedStyle(reached.element());
+  expect(outlineColor).toBe(rgb(designTokens.light.color.foreground));
+  expect([outlineStyle, outlineOffset]).toEqual(["solid", "-2px"]);
 });
 
 test("the voice picked for a reply stays for the next phrase", async () => {
