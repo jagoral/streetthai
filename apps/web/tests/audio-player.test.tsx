@@ -40,6 +40,23 @@ test.concurrent("stop resolves the clip it interrupts, and the next clip reuses 
   expect(audio?.ended).toBe(true);
 });
 
+test.concurrent("a part ends the clip that plays, and a whole clip still plays after it", async () => {
+  const { player, elements } = recordingPlayer();
+
+  await tap(async () => {
+    const playing = player.play(clipUrl);
+    await nextEvent(elements[0], "playing");
+    player.playPart(clipUrl, { from: 0.1, to: 0.2 });
+    await playing;
+  });
+  expect(elements[0]?.paused).toBe(true);
+  expect(elements[0]?.ended).toBe(false);
+  expect(player.clipTime()).toBeUndefined();
+
+  await tap(() => player.play(clipUrl));
+  expect(elements[0]?.ended).toBe(true);
+});
+
 test.concurrent("a clip that cannot load rejects, and the next clip still plays", async () => {
   const { player, elements } = recordingPlayer();
 

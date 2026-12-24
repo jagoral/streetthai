@@ -3,6 +3,7 @@ import { designTokensCss } from "@streetthai/ui";
 import { createRouter } from "@tanstack/react-router";
 import { createClientOnlyFn } from "@tanstack/react-start";
 import { createHtmlAudioPlayer } from "./audio/audio-player.ts";
+import { createPartPlayer, unlockOnFirstTap } from "./audio/part-player.ts";
 import { createSlowerStore } from "./audio/slower-store.ts";
 import { createAccessStore } from "./billing/access-store.ts";
 import { createHttpBillingApiClient } from "./billing/api-client.ts";
@@ -29,12 +30,14 @@ export function getRouter() {
     fetch: (input, init) => fetch(input, init),
     session,
   });
+  const parts = createPartPlayer();
+  if (typeof window !== "undefined") unlockOnFirstTap(parts, window);
   const context: RouterContext = {
     designTokensCss,
     db,
     registerServiceWorker,
     content: createContentCatalog(BUILD_MODE),
-    audio: createHtmlAudioPlayer(),
+    audio: createHtmlAudioPlayer(undefined, parts),
     slower: createSlowerStore(),
     clock,
     billingApi,
