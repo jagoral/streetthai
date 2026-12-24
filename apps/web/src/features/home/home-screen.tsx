@@ -1,6 +1,7 @@
 import type { Voice } from "@streetthai/content";
-import { Link, ScriptOnce, useHydrated } from "@tanstack/react-router";
+import { Link, useHydrated } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
+import { DeviceMarks, hiddenForPlace } from "../../components/device-marks.tsx";
 import { LogoMark } from "../../components/logo-mark.tsx";
 import { NavGlyph } from "../../components/nav-items.tsx";
 import { asTitle } from "../../lib/as-title.ts";
@@ -9,7 +10,6 @@ import { carryChange, fadeChange } from "../../lib/screen-change.ts";
 import { cn } from "../../lib/utils.ts";
 import type { SceneSeen, StageMemory } from "../../stage/stage-memory.ts";
 import type { NextPhrase } from "../topics/next-phrase.ts";
-import { placesKey } from "../topics/places.ts";
 import { ScenePath } from "./scene-path.tsx";
 import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
 
@@ -28,7 +28,7 @@ export function HomeScreen({ voice, memory, focusReturn, ...source }: HomeScreen
   const { next } = useNextOnHome(source);
   return (
     <main className="mx-auto flex min-h-dvh max-w-120 flex-col sideways:max-w-180 bg-background pt-[env(safe-area-inset-top,0px)] pr-[max(24px,env(safe-area-inset-right,0px))] pb-(--tab-clear) pl-[max(24px,env(safe-area-inset-left,0px))] text-foreground">
-      <HidesChangingScene />
+      <DeviceMarks />
       <header className="flex min-h-13 shrink-0 items-center">
         <h1>
           <LogoMark className="h-7 w-auto" />
@@ -65,19 +65,6 @@ export function HomeScreen({ voice, memory, focusReturn, ...source }: HomeScreen
   );
 }
 
-/**
- * The page's HTML shows the first Scene, because only the browser knows the Learner's place. This marks
- * the page before it is painted, so that a Learner who has a place never sees that Scene first.
- */
-export function HidesChangingScene() {
-  return (
-    <ScriptOnce>{`try{if(localStorage.getItem(${JSON.stringify(placesKey)}))document.documentElement.dataset.place=""}catch(e){}`}</ScriptOnce>
-  );
-}
-
-/** The classes of what `HidesChangingScene` hides, on an element with `data-settled`. */
-export const hiddenUntilSettled = "in-data-[place]:data-[settled=false]:invisible";
-
 interface SceneOnHomeProps {
   next: NextPhrase;
   voice: Voice;
@@ -101,7 +88,7 @@ function SceneOnHome({ next, voice, memory, focusReturn }: SceneOnHomeProps) {
       data-settled={useHydrated()}
       className={cn(
         "flex flex-1 flex-col",
-        hiddenUntilSettled,
+        hiddenForPlace,
         seen !== undefined && seen.scene !== name && "motion-safe:animate-home-scene",
       )}
     >

@@ -1,0 +1,202 @@
+import type { TopicSummary, Voice } from "@streetthai/content";
+import { Link, useHydrated, useNavigate } from "@tanstack/react-router";
+import { Fragment, useLayoutEffect, useRef, type RefObject } from "react";
+import type { ListAccess } from "../../billing/last-access.ts";
+import { formatCalendarDate } from "../../billing/use-entitlement.ts";
+import { Chevron } from "../../components/chevron.tsx";
+import { DeviceMarks, hiddenForAccess } from "../../components/device-marks.tsx";
+import { cn } from "../../lib/utils.ts";
+import {
+  ListPane,
+  ListRow,
+  RowNumber,
+  listStageRowClassName,
+  useRowSteps,
+} from "../../stage/list-stage.tsx";
+import { useStageKeys } from "../../stage/stage-keys.ts";
+import type { StageMemory } from "../../stage/stage-memory.ts";
+import { Bookmark } from "../saved/bookmark.tsx";
+import { savedLabel } from "../saved/saved-link.tsx";
+import { savedTitle } from "../saved/saved-words.ts";
+import { LineStrokes, type StrokeLook } from "./line-strokes.tsx";
+import { topicSections } from "./topic-sections.ts";
+import { countWords, phrasesIn } from "./topic-words.ts";
+
+export interface TopicsPaneProps {
+  topics: readonly TopicSummary[];
+  openId: string | undefined;
+  voice: Voice;
+  /** The last access this device knew, or `undefined` when it knows nothing: then no Topic has a lock. */
+  access: ListAccess | undefined;
+  memory: StageMemory;
+  /** How many phrases are saved. The row that opens Saved shows from the first one on. */
+  savedCount?: number | undefined;
+  /** What a click on the open row does. Without it nothing happens. */
+  onReopen?: (() => void) | undefined;
+  /** Keeps every row still, as while a payment runs. */
+  waiting?: boolean;
+}
+
+/**
+ * The Topics left of the stage. A click opens a Topic and adds a step to Back. Up and Down open the next
+ * one and replace the address, locked ones too. The row that opens Saved stands first, and the arrow keys
+ * pass it by.
+ */
+export function TopicsPane({
+  topics,
+  openId,
+  voice,
+  access,
+  memory,
+  savedCount = 0,
+  onReopen,
+  waiting = false,
+}: TopicsPaneProps) {
+  const navigate = useNavigate();
+  const scroller = useRef<HTMLDivElement>(null);
+  const savedRow = useSavedRowPlace(scroller, savedCount > 0, memory);
+  const sections = topicSections(topics, access);
+  const rows = sections.flatMap((section) => section.topics);
+  const endedAt = access?.passEndedAt ?? null;
+  const settled = useHydrated();
+
+  const step = useRowSteps(
+    rows,
+    rows.findIndex(({ id }) => id === openId),
+    ({ id }) =>
+      void navigate({ to: "/topics/$id", params: { id }, replace: true, resetScroll: false }),
+  );
+  useStageKeys(waiting ? {} : { ArrowDown: () => step(1), ArrowUp: () => step(-1) });
+
+  return (
+    <ListPane
+      title="Phrases"
+      openId={openId}
+      memory={memory}
+      scroller={scroller}
+      notice={
+        endedAt === null ? undefined : (
+          <div className="flex min-h-11 items-center justify-between gap-2">
+            <p className="max-w-46 text-ui-sm snug:text-ui-note grand:max-w-none">
+              Your Thailand Pass ended on {formatCalendarDate(endedAt)}
+            </p>
+            <Link
+              to="/plans"
+              className="flex min-h-11 items-center text-ui-note font-medium underline underline-offset-4"
+            >
+              Extend
+            </Link>
+          </div>
+        )
+      }
+    >
+      <DeviceMarks />
+      {savedCount > 0 && (
+        <div ref={savedRow} className="shrink-0">
+          <Link
+            to="/saved"
+            resetScroll={false}
+            activeProps={{}}
+            aria-label={savedLabel(savedCount)}
+            aria-disabled={waiting}
+            data-stage-keys=""
+            onClick={(event) => {
+              if (waiting) event.preventDefault();
+            }}
+            className={cn(
+              listStageRowClassName,
+              "gap-2 text-ui-note leading-5.5 grand:text-ui-lead",
+            )}
+          >
+            <Bookmark saved className="-mr-0.5 -ml-0.75 size-4.5" />
+            <span className="min-w-0 flex-1 font-medium">{savedTitle}</span>
+            <RowNumber>{savedCount}</RowNumber>
+            <Chevron
+              direction="forward"
+              className="-mr-0.5 size-4.5 shrink-0 text-muted-foreground"
+            />
+          </Link>
+        </div>
+      )}
+      <div data-settled={settled} className={cn("flex shrink-0 flex-col", hiddenForAccess)}>
+        {topics.length === 0 && (
+          <p className="px-3.5 text-ui-md text-muted-foreground">No phrases yet.</p>
+        )}
+        {sections.map(({ heading, topics: inSection, isPaid }, index) => (
+          <Fragment key={heading ?? "all"}>
+            {heading !== undefined && (
+              <h2
+                className={cn(
+                  "shrink-0 px-3.5 pb-1.5 text-ui-sm font-medium text-muted-foreground grand:text-ui-md",
+                  index > 0 ? "pt-3.5" : savedCount > 0 ? "pt-3" : "pt-1",
+                )}
+              >
+                {heading}
+              </h2>
+            )}
+            {inSection.map((topic) => (
+              <ListRow
+                key={topic.id}
+                link={{ to: "/topics/$id", params: { id: topic.id } }}
+                title={topic.title}
+                count={{ number: phrasesIn(topic), words: countWords(topic) }}
+                tune={
+                  isPaid ? undefined : (
+                    <span className="block pt-1.75">
+                      <LineStrokes strokes={topic.bestKnown.strokes[voice]} look={rowStrokes} />
+                    </span>
+                  )
+                }
+                open={topic.id === openId}
+                locked={isPaid && access !== undefined}
+                quiet={isPaid}
+                onOpen={(event) => {
+                  if (!waiting && topic.id !== openId) return;
+                  event.preventDefault();
+                  if (!waiting) onReopen?.();
+                }}
+              />
+            ))}
+          </Fragment>
+        ))}
+      </div>
+    </ListPane>
+  );
+}
+
+const rowStrokes: StrokeLook = { length: 19, gap: 11, line: 5, high: 11 };
+
+/**
+ * Keeps the list in its place when the row of Saved comes or goes, and gives that row the focus when the
+ * Learner comes back from Saved, or the open row when nothing is saved any more. After a key it also
+ * scrolls into sight, with its focus ring.
+ */
+function useSavedRowPlace(
+  scroller: RefObject<HTMLElement | null>,
+  isThere: boolean,
+  memory: StageMemory,
+): RefObject<HTMLDivElement | null> {
+  const row = useRef<HTMLDivElement>(null);
+  const height = useRef<number | undefined>(undefined);
+
+  useLayoutEffect(() => {
+    const { current: list } = scroller;
+    const before = height.current;
+    height.current = row.current?.offsetHeight ?? 0;
+    if (list === null || before === undefined || list.scrollTop === 0) return;
+    list.scrollTop += height.current - before;
+  }, [isThere, scroller]);
+
+  useLayoutEffect(() => {
+    const { leftSaved } = memory;
+    if (leftSaved === undefined) return;
+    queueMicrotask(() => {
+      memory.leftSaved = undefined;
+    });
+    const savedLink = row.current?.querySelector("a");
+    const target = savedLink ?? scroller.current?.querySelector<HTMLElement>("[data-open]");
+    target?.focus({ preventScroll: leftSaved === "click" });
+  }, [memory, scroller]);
+
+  return row;
+}

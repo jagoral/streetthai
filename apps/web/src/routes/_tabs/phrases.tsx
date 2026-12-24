@@ -1,85 +1,86 @@
+import { phraseGate } from "@streetthai/content";
 import { createFileRoute } from "@tanstack/react-router";
-import { useLayoutEffect, useMemo } from "react";
+import { useLayoutEffect } from "react";
 import { useAccess } from "../../billing/access-store.ts";
+import { useListAccess } from "../../billing/last-access.ts";
 import {
   useLearnerVoice,
   useLearnerVoiceChoice,
 } from "../../features/learner/use-learner-voice.ts";
-import { loadPhrasesTab } from "../../features/phrases/phrase-cards.ts";
-import { phraseListItems, type PhraseListItem } from "../../features/phrases/phrase-rows.ts";
-import { PhraseVoicesProvider, usePhraseVoices } from "../../features/phrases/phrase-voices.tsx";
-import { PhrasesTab } from "../../features/phrases/phrases-tab.tsx";
-import { PhrasesDesktop } from "../../features/phrases/phrases-desktop.tsx";
-import { SavedProvider, useSavedHere, useSavedRows } from "../../features/saved/use-saved.tsx";
+import { usePhraseCards } from "../../features/phrases/use-phrase-cards.ts";
+import { useSavedRows } from "../../features/saved/use-saved.tsx";
+import { usePlaces } from "../../features/topics/places.ts";
+import { loadRowCards } from "../../features/topics/topic-cards.ts";
+import { topicsList } from "../../features/topics/topic-words.ts";
+import { TopicsDesktop } from "../../features/topics/topics-desktop.tsx";
+import { TopicsTab } from "../../features/topics/topics-tab.tsx";
 import { ByWidth } from "../../stage/by-width.tsx";
 
 export const Route = createFileRoute("/_tabs/phrases")({
-  loader: ({ context }) => loadPhrasesTab(context),
+  loader: ({ context: { content } }) =>
+    loadRowCards(
+      content,
+      content.topics.slice(0, 1).map(({ bestKnown }) => bestKnown.id),
+    ),
   component: PhrasesPage,
 });
 
 function PhrasesPage() {
-  const { content, db, stage, saved, firstSave, clock } = Route.useRouteContext();
-  const items = useMemo(() => phraseListItems(content.phrases), [content]);
-  return (
-    <ByWidth
-      phone={<PhrasesOnPhone items={items} />}
-      desktop={
-        <PhraseVoicesProvider learner={useLearnerVoiceChoice(db)} memory={stage}>
-          <SavedProvider
-            store={saved}
-            firstSave={firstSave}
-            clock={clock}
-            items={items}
-            list={undefined}
-            phraseId={items[0]?.id}
-          >
-            <PhrasesOnDesktop items={items} />
-          </SavedProvider>
-        </PhraseVoicesProvider>
-      }
-    />
-  );
+  return <ByWidth phone={<PhrasesOnPhone />} desktop={<PhrasesOnDesktop />} />;
 }
 
-interface PhrasesProps {
-  items: readonly PhraseListItem[];
-}
-
-function PhrasesOnPhone({ items }: PhrasesProps) {
-  const free = Route.useLoaderData();
-  const { access, audio, clock, content, db, focusReturn, listScroll, saved } =
+function PhrasesOnPhone() {
+  const { access, content, db, focusReturn, lastAccess, listScroll, saved } =
     Route.useRouteContext();
-  const rows = useSavedRows(saved, items);
   useLayoutEffect(() => listScroll.follow("phrases"), [listScroll]);
   return (
-    <PhrasesTab
-      content={content}
-      free={free}
-      clock={clock}
-      audio={audio}
+    <TopicsTab
+      topics={content.topics}
       voice={useLearnerVoice(db)}
-      access={useAccess(access)}
+      access={useListAccess(access, lastAccess)}
       focusReturn={focusReturn}
-      savedCount={rows?.length}
+      savedCount={useSavedRows(saved, content.phrases)?.length}
     />
   );
 }
 
-/** The first free phrase is open and silent. */
-function PhrasesOnDesktop({ items }: PhrasesProps) {
+/** Opens the Topic that was open last, or the one the Learner is in, or the first. */
+function PhrasesOnDesktop() {
   const cards = Route.useLoaderData();
-  const { access, audio, slower, stage } = Route.useRouteContext();
+  const {
+    access: store,
+    audio,
+    clock,
+    content,
+    db,
+    lastAccess,
+    places,
+    saved,
+    stage,
+  } = Route.useRouteContext();
+  const access = useAccess(store);
+  const { voice, choose } = useLearnerVoiceChoice(db);
+  const here = usePlaces(places);
+  const topicOf = (id: string | undefined) => content.topics.find((topic) => topic.id === id);
+  const topic =
+    topicOf(stage.lastOpen.get(topicsList)) ?? topicOf(here.topicId) ?? content.topics[0];
+  const best = topic?.bestKnown.id;
+  const loads = topic !== undefined && phraseGate(topic, access) === "open";
+  const { cardOf } = usePhraseCards(content, loads ? [topic.bestKnown.id] : [], clock);
   return (
-    <PhrasesDesktop
-      items={items}
-      card={cards.find(({ id }) => id === items[0]?.id)}
-      access={useAccess(access)}
+    <TopicsDesktop
+      topics={content.topics}
+      topic={topic}
+      opensLast
+      savedCount={useSavedRows(saved, content.phrases)?.length}
+      listAccess={useListAccess(store, lastAccess)}
+      access={access}
+      best={cards.find(({ id }) => id === best) ?? (best === undefined ? undefined : cardOf(best))}
+      places={here}
       audio={audio}
-      slower={slower}
-      voices={usePhraseVoices()}
+      voice={voice}
+      onVoiceChange={choose}
       memory={stage}
-      saved={useSavedHere()}
     />
   );
 }

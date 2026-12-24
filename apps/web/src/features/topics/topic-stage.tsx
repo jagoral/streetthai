@@ -1,0 +1,195 @@
+import { phraseGate, type PhraseSummary, type TopicSummary, type Voice } from "@streetthai/content";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { useId, type ReactNode } from "react";
+import type { AudioPlayer } from "../../audio/audio-player.ts";
+import type { ListAccess } from "../../billing/last-access.ts";
+import { asTitle } from "../../lib/as-title.ts";
+import { cn } from "../../lib/utils.ts";
+import type { RideMotion } from "../../ride/ride-motion.ts";
+import { isPlainClick } from "../../stage/list-stage.tsx";
+import { KeyHint } from "../../stage/stage-controls.tsx";
+import { StageFrame, headingTop } from "../../stage/stage-frame.tsx";
+import { useStageKeys } from "../../stage/stage-keys.ts";
+import type { StageMemory } from "../../stage/stage-memory.ts";
+import { useStageWindow } from "../../stage/stage-window.ts";
+import { lockedLabel, type RowCard } from "../phrases/phrase-row.tsx";
+import { VoiceSwitch } from "../phrases/voice-switch.tsx";
+import { BestLine, useBestLine } from "./best-line.tsx";
+import { CultureNotes } from "./culture-notes.tsx";
+import type { StrokeLook } from "./line-strokes.tsx";
+import { startOfTopic } from "./next-phrase.ts";
+import type { Places } from "./places.ts";
+import { TopicSize } from "./topic-screen.tsx";
+import { seePass } from "./topic-words.ts";
+
+export interface TopicStageProps {
+  topic: TopicSummary;
+  /** The card of the best-known phrase, once it is loaded. */
+  best: RowCard | undefined;
+  access: ListAccess | undefined;
+  places: Places;
+  audio: AudioPlayer;
+  voice: Voice;
+  onVoiceChange: (voice: Voice) => void;
+  memory: StageMemory;
+  motion?: RideMotion | undefined;
+}
+
+/**
+ * A Topic on a desktop stage: its story beside the line it is best known by, its culture notes, and its
+ * Scenes side by side. Space plays the best-known line, Enter opens the next phrase in silence, and a
+ * click on a phrase opens it and plays it. In a locked Topic nothing plays, and every way on leads to the
+ * Thailand Pass. Key it by the Topic.
+ */
+export function TopicStage({
+  topic,
+  best: card,
+  access,
+  places,
+  audio,
+  voice,
+  onVoiceChange,
+  memory,
+  motion,
+}: TopicStageProps) {
+  const window = useStageWindow();
+  const navigate = useNavigate();
+  const gate = phraseGate(topic, access);
+  const line = gate === "open" ? card?.lines[voice] : undefined;
+  const best = useBestLine({ audio, line, motion });
+  const next = startOfTopic(topic, places)?.phrase;
+  const act =
+    gate === "locked"
+      ? ({ to: "/plans", search: { topic: topic.id } } as const)
+      : gate === "open" && next !== undefined
+        ? ({ to: "/phrases/$id", params: { id: next.id } } as const)
+        : undefined;
+  useStageKeys({
+    " ": line?.clip && best.playback.toggle,
+    Enter: act && (() => void navigate(act)),
+  });
+
+  const row = ({ id, meaning }: PhraseSummary) => {
+    if (gate === "unknown") {
+      return <span className={cn(rowClassName, "text-muted-foreground")}>{asTitle(meaning)}</span>;
+    }
+    return gate === "locked" ? (
+      <Link
+        to="/plans"
+        search={{ topic: topic.id }}
+        aria-label={lockedLabel(meaning)}
+        className={cn(rowClassName, linkClassName, "text-muted-foreground")}
+      >
+        {asTitle(meaning)}
+      </Link>
+    ) : (
+      <Link
+        to="/phrases/$id"
+        params={{ id }}
+        data-practice=""
+        onClick={(event) => {
+          if (isPlainClick(event)) memory.playNext(id);
+        }}
+        className={cn(rowClassName, linkClassName)}
+      >
+        {asTitle(meaning)}
+      </Link>
+    );
+  };
+
+  return (
+    <StageFrame
+      fades
+      controls={
+        gate === "open" && <VoiceSwitch of="learner" voice={voice} onChange={onVoiceChange} />
+      }
+      foot={
+        <div className="flex h-16 items-center gap-3.5">
+          {act !== undefined && (
+            <>
+              <Link
+                {...act}
+                aria-label={
+                  gate === "open" && next !== undefined
+                    ? `Start: ${asTitle(next.meaning)}`
+                    : undefined
+                }
+                aria-keyshortcuts="Enter"
+                className="flex h-16 items-center rounded-full bg-primary px-10 text-ui-lead-lg font-medium text-primary-foreground transition-[scale] duration-120 ease-settle active:scale-98 motion-reduce:active:scale-100"
+              >
+                {gate === "locked" ? seePass : "Start"}
+              </Link>
+              <KeyHint>Enter</KeyHint>
+            </>
+          )}
+        </div>
+      }
+    >
+      <div style={{ height: `${headingTop(window) / 16}rem` }} className="shrink-0" />
+      <div className="grid shrink-0 gap-x-7 gap-y-6 snug:grid-cols-2">
+        <div>
+          <p className="flex flex-wrap items-center gap-x-3.5 text-ui-sm text-muted-foreground grand:text-ui-md">
+            <TopicSize topic={topic} gate={gate} />
+          </p>
+          <h2 className="pt-1 text-ui-xl font-medium text-balance grand:text-ui-xl-wide">
+            {topic.title}
+          </h2>
+          <p className="pt-2.5 text-ui-lead text-pretty grand:text-ui-lead-lg">{topic.story}</p>
+        </div>
+        <BestLine
+          topic={topic}
+          voice={voice}
+          look={stageStrokes}
+          best={gate === "open" ? best : undefined}
+          locked={gate !== "open"}
+          className="gap-4 self-start pt-1 snug:pt-3.25"
+          wordsClassName="min-h-6 text-ui-note leading-5.5 grand:text-ui-lead"
+          hint={
+            <span className="ml-1.5">
+              <KeyHint>Space</KeyHint>
+            </span>
+          }
+        />
+      </div>
+      <CultureNotes notes={topic.cultureNotes} className="-mx-4 shrink-0 pt-6.5 snug:grid-cols-2" />
+      <div
+        className={cn(
+          "grid shrink-0 grid-cols-2 gap-x-7 gap-y-5.5 pt-7.5 pb-6",
+          topic.scenes.length === 3 && "snug:grid-cols-3",
+        )}
+      >
+        {topic.scenes.map(({ id, title, phrases }) => (
+          <SceneColumn key={id} title={title}>
+            {phrases.map((phrase) => (
+              <li key={phrase.id}>{row(phrase)}</li>
+            ))}
+          </SceneColumn>
+        ))}
+      </div>
+    </StageFrame>
+  );
+}
+
+const rowClassName =
+  "-mx-3.5 flex min-h-9 items-center rounded-xl px-3.5 py-1 text-ui-note leading-5.5 wrap-anywhere pointer-coarse:min-h-11 grand:min-h-10 grand:text-ui-lead";
+const linkClassName =
+  "transition-colors duration-120 ease-settle select-none -outline-offset-2 hover:bg-muted active:bg-tab-pill dark:hover:bg-card";
+
+const stageStrokes: StrokeLook = { gap: 28, line: 14, ring: { width: 32, line: 6 } };
+
+interface SceneColumnProps {
+  title: string;
+  children: ReactNode;
+}
+
+function SceneColumn({ title, children }: SceneColumnProps) {
+  const headingId = useId();
+  return (
+    <section aria-labelledby={headingId}>
+      <h3 id={headingId} className="pb-1 text-ui-lead font-medium grand:text-ui-lead-lg">
+        {title}
+      </h3>
+      <ul className="flex flex-col">{children}</ul>
+    </section>
+  );
+}

@@ -1,6 +1,6 @@
 import { currentPhraseId, phraseGate } from "@streetthai/content";
 import type { SavedPhrase } from "@streetthai/db";
-import type { ListAccess } from "../phrases/phrase-list.tsx";
+import type { ListAccess } from "../../billing/last-access.ts";
 import type { PhraseListItem } from "../phrases/phrase-rows.ts";
 
 /** A saved phrase as Saved lists it. */

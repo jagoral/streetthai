@@ -30,16 +30,14 @@ export function ListStage({ list, children }: ListStageProps) {
 export interface ListPaneProps {
   /** Names the list, and what its scroll position is remembered under. */
   title: string;
+  /** Sets the title smaller, for the name of one Topic. */
+  smallTitle?: boolean;
   /** What stands left of the title, such as a way back. */
   back?: ReactNode;
   /** What stands right of the title, such as the key that goes back. */
   hint?: ReactNode;
   /** One quiet line under the title. */
   notice?: ReactNode;
-  /** What stands over the bottom edge of the list. */
-  foot?: ReactNode;
-  /** Whether rows go on under the bottom edge and fade out there. */
-  fades?: boolean;
   /** The id of the open row. It scrolls into view and takes the focus from a row, the rail or nowhere. */
   openId: string | undefined;
   memory: StageMemory;
@@ -54,11 +52,10 @@ export interface ListPaneProps {
  */
 export function ListPane({
   title,
+  smallTitle = false,
   back,
   hint,
   notice,
-  foot,
-  fades = true,
   openId,
   memory,
   scroller,
@@ -96,7 +93,13 @@ export function ListPane({
       <div className="flex min-h-20 shrink-0 items-start px-3.5 pt-5">
         <div className={cn("flex min-h-11 items-center gap-1", back !== undefined && "-ml-3.5")}>
           {back}
-          <h1 className="text-ui-xl font-medium">{title}</h1>
+          <h1
+            className={
+              smallTitle ? "text-ui-lead-lg font-medium text-balance" : "text-ui-xl font-medium"
+            }
+          >
+            {title}
+          </h1>
           {hint !== undefined && <span className="ml-2.5">{hint}</span>}
         </div>
       </div>
@@ -107,16 +110,12 @@ export function ListPane({
       >
         {children}
       </div>
-      {fades && !(isAtEnd && foot === undefined) && (
+      {!isAtEnd && (
         <div
           aria-hidden="true"
-          className={cn(
-            "pointer-events-none absolute right-0 left-5 bg-linear-to-b from-transparent to-background",
-            foot === undefined ? "bottom-0 h-16" : "bottom-11 h-11 snug:bottom-14",
-          )}
+          className="pointer-events-none absolute right-0 bottom-0 left-5 h-16 bg-linear-to-b from-transparent to-background"
         />
       )}
-      {foot}
     </div>
   );
 }
@@ -138,18 +137,29 @@ export interface ListRowProps {
   title: string;
   /** A quiet second line. */
   detail?: string | undefined;
+  /** The strokes under the title of a Topic. */
+  tune?: ReactNode;
+  /** How many phrases a Topic has, and how a screen reader says it. */
+  count?: RowCount;
   open: boolean;
   /** Whether Tab stops at the row, which is the open one unless said otherwise. */
   tabStop?: boolean;
   /** Ends a title that does not fit in an ellipsis, as for an email address. */
   oneLine?: boolean;
   locked?: boolean;
+  /** Sets the words of a Topic as quiet as those of a locked one. */
+  quiet?: boolean;
   /** The open row's ball hops while its line plays. */
   playing?: boolean;
   /** Whether opening the row plays Thai. */
   playsThai?: boolean;
   /** Hears a plain click. One with Cmd, Ctrl, Shift or Alt belongs to the browser. */
   onOpen?: (event: MouseEvent<HTMLAnchorElement>) => void;
+}
+
+export interface RowCount {
+  readonly number: number;
+  readonly words: string;
 }
 
 /** The size, words, hover and focus ring of a row in a `ListPane`. */
@@ -161,21 +171,27 @@ export function ListRow({
   link,
   title,
   detail,
+  tune,
+  count,
   open,
   tabStop = open,
   oneLine = false,
   locked = false,
+  quiet = false,
   playing = false,
   playsThai = false,
   onOpen,
 }: ListRowProps) {
   const state = [locked && "locked", open && "open"].filter((word) => word !== false);
+  const isTopic = count !== undefined;
   return (
     <Link
       {...link}
       resetScroll={false}
       activeProps={{}}
-      aria-label={[title, detail, ...state].filter((part) => part !== undefined).join(", ")}
+      aria-label={[title, count?.words, detail, ...state]
+        .filter((part) => part !== undefined)
+        .join(", ")}
       aria-current={open ? "true" : undefined}
       aria-keyshortcuts="ArrowUp ArrowDown"
       tabIndex={tabStop ? 0 : -1}
@@ -187,19 +203,23 @@ export function ListRow({
       }}
       className={cn(
         listStageRowClassName,
-        open &&
-          "bg-tab-pill font-medium hover:bg-tab-pill dark:hover:bg-tab-pill forced-colors:outline-1",
-        locked && !open && "text-muted-foreground",
+        open && "bg-tab-pill hover:bg-tab-pill dark:hover:bg-tab-pill forced-colors:outline-1",
+        open && !isTopic && "font-medium",
+        (quiet || (locked && !open)) && "text-muted-foreground",
+        isTopic && "gap-2 text-ui-note leading-5.5 grand:text-ui-lead",
+        tune !== undefined && "min-h-17",
       )}
     >
       <span className="flex min-w-0 flex-1 flex-col wrap-anywhere">
         {oneLine ? <span className="truncate">{title}</span> : title}
+        {tune}
         {detail !== undefined && (
           <span className="text-ui-sm text-muted-foreground grand:text-ui-md grand:leading-5">
             {detail}
           </span>
         )}
       </span>
+      {count !== undefined && <RowNumber>{count.number}</RowNumber>}
       <span className="flex w-4 shrink-0 items-center justify-end">
         {locked ? (
           <LockIcon className="size-4 text-muted-foreground" />
@@ -216,6 +236,19 @@ export function ListRow({
         )}
       </span>
     </Link>
+  );
+}
+
+export interface RowNumberProps {
+  children: number;
+}
+
+/** The count at the end of a row. The counts of a list end on one line. */
+export function RowNumber({ children }: RowNumberProps) {
+  return (
+    <span className="min-w-6 shrink-0 text-right text-ui-sm font-normal text-muted-foreground tabular-nums grand:text-ui-md">
+      {children}
+    </span>
   );
 }
 

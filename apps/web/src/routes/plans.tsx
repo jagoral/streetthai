@@ -1,8 +1,6 @@
 import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
-import { useMemo } from "react";
 import { countOffer } from "../features/paywall/offer.ts";
 import { PaywallScreen } from "../features/paywall/paywall-screen.tsx";
-import { phraseListItems, type PhraseListItem } from "../features/phrases/phrase-rows.ts";
 import { readListSearch } from "../features/saved/list-search.parse.ts";
 import { listSearch, type ListSearch } from "../features/saved/list-search.ts";
 import { SavedProvider, useSavedHere } from "../features/saved/use-saved.tsx";
@@ -10,13 +8,16 @@ import { SavedProvider, useSavedHere } from "../features/saved/use-saved.tsx";
 export interface PaywallSearch extends ListSearch {
   /** The id of the locked phrase that led here. */
   phrase?: string;
+  /** The id of the locked Topic that led here. */
+  topic?: string;
 }
 
 export const Route = createFileRoute("/plans")({
   ssr: false,
   validateSearch: (search): PaywallSearch => {
-    const { phrase } = search;
-    return typeof phrase === "string" ? { phrase, ...readListSearch(search) } : {};
+    const { phrase, topic } = search;
+    if (typeof phrase === "string") return { phrase, ...readListSearch(search) };
+    return typeof topic === "string" ? { topic } : {};
   },
   loaderDeps: ({ search: { phrase } }) => ({ phrase }),
   loader: async ({ deps, context: { content } }) => ({
@@ -29,51 +30,54 @@ function PaywallPage() {
   const { phrase } = Route.useLoaderData();
   const { list } = Route.useSearch();
   const { content, saved, firstSave, clock } = Route.useRouteContext();
-  const items = useMemo(() => phraseListItems(content.phrases), [content]);
   return (
     <SavedProvider
       store={saved}
       firstSave={firstSave}
       clock={clock}
-      items={items}
+      items={content.phrases}
       list={list}
       phraseId={phrase?.id}
     >
-      <Paywall items={items} />
+      <Paywall />
     </SavedProvider>
   );
 }
 
-interface PaywallProps {
-  items: readonly PhraseListItem[];
-}
-
-function Paywall({ items }: PaywallProps) {
+function Paywall() {
   const { phrase } = Route.useLoaderData();
+  const { topic: topicId = phrase?.topicId } = Route.useSearch();
   const { content, db, billingApi, paddle, clock, access, stage, clickSoundsSetting } =
     Route.useRouteContext();
   const { history } = useRouter();
   const navigate = useNavigate();
   const saved = useSavedHere();
-  const list = saved.list === "saved" ? "/saved" : "/phrases";
+  const topic = content.topics.find(({ id }) => id === topicId);
+  const origin =
+    saved.list === "saved"
+      ? ({ to: "/saved" } as const)
+      : topic === undefined
+        ? ({ to: "/settings" } as const)
+        : ({ to: "/topics/$id", params: { id: topic.id } } as const);
 
   return (
     <PaywallScreen
-      key={phrase?.id ?? "settings"}
+      key={phrase?.id ?? topic?.id ?? "settings"}
       connection={db}
       billingApi={billingApi}
       paddle={paddle}
       clock={clock}
       counts={countOffer(content)}
       phrase={phrase}
-      items={items}
+      topics={content.topics}
+      topic={topic}
       accessStore={access}
       memory={stage}
       clickSoundsSetting={clickSoundsSetting}
       saved={saved}
       onClose={() => {
         if (history.canGoBack()) history.back();
-        else void navigate({ to: phrase === undefined ? "/settings" : list, replace: true });
+        else void navigate({ ...origin, replace: true });
       }}
       onOpenPhrase={() => {
         if (phrase === undefined) return;

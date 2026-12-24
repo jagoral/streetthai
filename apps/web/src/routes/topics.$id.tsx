@@ -1,0 +1,102 @@
+import { phraseGate } from "@streetthai/content";
+import { createFileRoute, notFound } from "@tanstack/react-router";
+import { useLayoutEffect } from "react";
+import { useAccess } from "../billing/access-store.ts";
+import { useListAccess } from "../billing/last-access.ts";
+import { useLearnerVoice, useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
+import { usePhraseCards } from "../features/phrases/use-phrase-cards.ts";
+import { useSavedRows } from "../features/saved/use-saved.tsx";
+import { usePlaces } from "../features/topics/places.ts";
+import { loadTopicCards, phraseIds } from "../features/topics/topic-cards.ts";
+import { TopicScreen } from "../features/topics/topic-screen.tsx";
+import { TopicsDesktop } from "../features/topics/topics-desktop.tsx";
+import { ByWidth } from "../stage/by-width.tsx";
+
+export const Route = createFileRoute("/topics/$id")({
+  loader: async ({ params, context }) => {
+    const topic = context.content.topics.find(({ id }) => id === params.id);
+    if (topic === undefined) throw notFound();
+    return { cards: await loadTopicCards(context, topic) };
+  },
+  component: TopicPage,
+});
+
+function TopicPage() {
+  return <ByWidth phone={<TopicOnPhone />} desktop={<TopicOnDesktop />} />;
+}
+
+function useTopic() {
+  const { content } = Route.useRouteContext();
+  const { id } = Route.useParams();
+  const topic = content.topics.find((one) => one.id === id);
+  if (topic === undefined) throw notFound();
+  return topic;
+}
+
+function TopicOnPhone() {
+  const topic = useTopic();
+  const { cards } = Route.useLoaderData();
+  const {
+    access: store,
+    audio,
+    clock,
+    content,
+    db,
+    focusReturn,
+    listScroll,
+    places,
+  } = Route.useRouteContext();
+  const access = useAccess(store);
+  const loads = topic.access === "pass" && phraseGate(topic, access) === "open";
+  const { cardOf } = usePhraseCards(content, loads ? phraseIds(topic) : [], clock);
+  useLayoutEffect(() => listScroll.follow(`topic/${topic.id}`), [listScroll, topic.id]);
+  return (
+    <TopicScreen
+      key={topic.id}
+      topic={topic}
+      cardOf={(id) => cards.find((card) => card.id === id) ?? cardOf(id)}
+      access={access}
+      places={usePlaces(places)}
+      audio={audio}
+      voice={useLearnerVoice(db)}
+      focusReturn={focusReturn}
+      onBack={() => listScroll.returnTo("phrases")}
+    />
+  );
+}
+
+function TopicOnDesktop() {
+  const topic = useTopic();
+  const { cards } = Route.useLoaderData();
+  const {
+    access: store,
+    audio,
+    clock,
+    content,
+    db,
+    lastAccess,
+    places,
+    saved,
+    stage,
+  } = Route.useRouteContext();
+  const access = useAccess(store);
+  const { voice, choose } = useLearnerVoiceChoice(db);
+  const best = topic.bestKnown.id;
+  const loads = topic.access === "pass" && phraseGate(topic, access) === "open";
+  const { cardOf } = usePhraseCards(content, loads ? [best] : [], clock);
+  return (
+    <TopicsDesktop
+      topics={content.topics}
+      topic={topic}
+      savedCount={useSavedRows(saved, content.phrases)?.length}
+      listAccess={useListAccess(store, lastAccess)}
+      access={access}
+      best={cards.find(({ id }) => id === best) ?? cardOf(best)}
+      places={usePlaces(places)}
+      audio={audio}
+      voice={voice}
+      onVoiceChange={choose}
+      memory={stage}
+    />
+  );
+}

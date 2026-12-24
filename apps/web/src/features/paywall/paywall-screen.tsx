@@ -1,3 +1,4 @@
+import type { TopicSummary } from "@streetthai/content";
 import { Suspense } from "react";
 import type { ClickSoundsSetting } from "../../audio/click-sounds-setting.ts";
 import type { AccessStore } from "../../billing/access-store.ts";
@@ -5,7 +6,6 @@ import type { RideMotion } from "../../ride/ride-motion.ts";
 import { ByWidth } from "../../stage/by-width.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { SignInSheet } from "../account/sign-in-sheet.tsx";
-import type { PhraseListItem } from "../phrases/phrase-rows.ts";
 import type { PhraseSave, SavedHere } from "../saved/use-saved.tsx";
 import type { OfferCounts } from "./offer.ts";
 import { PaywallDesktop, PaywallDesktopFrame } from "./paywall-desktop.tsx";
@@ -14,8 +14,10 @@ import { usePaywall, type PaywallOptions } from "./use-paywall.ts";
 
 export interface PaywallScreenProps extends PaywallOptions {
   readonly counts: OfferCounts;
-  /** The Phrases list that stands beside the offer of a locked phrase on a desktop. */
-  readonly items: readonly PhraseListItem[];
+  /** The Topics that stand beside the offer on a desktop, unless Settings led there. */
+  readonly topics: readonly TopicSummary[];
+  /** The locked Topic that led here, or the one of the locked phrase. */
+  readonly topic?: TopicSummary | undefined;
   readonly accessStore: AccessStore;
   readonly memory: StageMemory;
   readonly clickSoundsSetting: ClickSoundsSetting;

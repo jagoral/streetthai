@@ -1,10 +1,9 @@
 import { phraseGate, type TopicPhrase } from "@streetthai/content";
 import { Navigate, Outlet, createFileRoute, notFound, useLocation } from "@tanstack/react-router";
-import { useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import { useAccess } from "../billing/access-store.ts";
 import { ScreenFrame } from "../components/screen-frame.tsx";
 import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
-import { phraseListItems } from "../features/phrases/phrase-rows.ts";
 import { PhraseVoicesProvider, usePhraseVoices } from "../features/phrases/phrase-voices.tsx";
 import { PhrasesDesktop } from "../features/phrases/phrases-desktop.tsx";
 import { readListSearch } from "../features/saved/list-search.parse.ts";
@@ -26,7 +25,6 @@ export const Route = createFileRoute("/phrases/$id")({
 function PhrasePages() {
   const { card } = Route.useLoaderData();
   const { content, db, stage, saved, firstSave, clock, listScroll } = Route.useRouteContext();
-  const items = useMemo(() => phraseListItems(content.phrases), [content]);
   const list = useListName();
   useRememberPlace(card, Route.useSearch().list);
   return (
@@ -35,7 +33,7 @@ function PhrasePages() {
         store={saved}
         firstSave={firstSave}
         clock={clock}
-        items={items}
+        items={content.phrases}
         list={list}
         phraseId={card.id}
         onFirstSave={() => listScroll.forget("phrases")}
@@ -71,16 +69,17 @@ function PhraseOnDesktop() {
   const { card } = Route.useLoaderData();
   const { access: store, content, audio, slower, stage } = Route.useRouteContext();
   const access = useAccess(store);
-  const items = useMemo(() => phraseListItems(content.phrases), [content]);
+  const topic = content.topics.find(({ id }) => id === card.topicId);
   const voices = usePhraseVoices();
   const saved = useSavedHere();
   const opensReplies = useLocation({ select: ({ pathname }) => pathname.endsWith("/replies") });
   if (phraseGate(card, access) === "locked") {
     return <Navigate to="/plans" search={{ phrase: card.id, ...listSearch(saved.list) }} replace />;
   }
+  if (topic === undefined) return null;
   return (
     <PhrasesDesktop
-      items={items}
+      topic={topic}
       card={card}
       access={access}
       audio={audio}

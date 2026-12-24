@@ -1,5 +1,4 @@
 import type { BuildMode } from "./build-mode.ts";
-import { listOrder } from "./data/list-order.ts";
 import { notYetLive } from "./data/not-yet-live.ts";
 import { indexOf, type IndexedPack, type Stroke } from "./library-index.ts";
 import { isLiveReady } from "./live-ready.ts";
@@ -43,6 +42,8 @@ export interface TopicSummary {
   readonly scenes: readonly SceneSummary[];
   /** The phrase that stands for the Topic, with its strokes and no Sound Spelling. */
   readonly bestKnown: BestKnownLine;
+  /** Whether a line of the Topic is Preview Audio. */
+  readonly hasPreviewAudio: boolean;
 }
 
 export interface SceneSummary {
@@ -83,7 +84,7 @@ export interface LoadedTopic {
 export interface ContentCatalog {
   /** Every Topic in the order of the library map. */
   readonly topics: readonly TopicSummary[];
-  /** Every phrase in the order of the Phrases tab, free and locked ones mixed. */
+  /** Every phrase in the order of the Topics and their Scenes. */
   readonly phrases: readonly PhraseSummary[];
   readonly dishCount: number;
   /** Loads one Topic, or `undefined` when this build has no such Topic. */
@@ -172,7 +173,7 @@ export function createContentCatalog(
 
   return {
     topics,
-    phrases: inListOrder([...phrases.values()]),
+    phrases: [...phrases.values()],
     dishCount: admitted.flatMap(({ dishes }) => dishes.filter(shows)).length,
     loadTopic,
     async getPhrase(id) {
@@ -255,13 +256,6 @@ function summaryOf({ id, topic, phrases }: IndexedPack, shows: ShowsItem): reado
   const best = visible.get(bestKnown);
   if (scenes.length === 0 || best === undefined) return [];
   return [{ ...rest, id, scenes, bestKnown: { id: best.id, meaning: best.meaning, strokes } }];
-}
-
-/** Phrases the list does not know stand last, in the order of their Topics. */
-function inListOrder(phrases: readonly PhraseSummary[]): readonly PhraseSummary[] {
-  const place = new Map(listOrder.map((id, index) => [id, index]));
-  const placeOf = ({ id }: PhraseSummary) => place.get(id) ?? listOrder.length;
-  return phrases.toSorted((one, other) => placeOf(one) - placeOf(other));
 }
 
 function admitsPack(pack: IndexedPack, mode: BuildMode, waiting: readonly string[]): boolean {

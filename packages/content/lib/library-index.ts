@@ -35,6 +35,8 @@ const indexedPackSchema = z.strictObject({
     .extend({
       /** The strokes of the best-known phrase, so a list of Topics loads no pack. */
       strokes: z.record(z.enum(voices), z.array(strokeSchema)),
+      /** Whether a line of the Topic is Preview Audio, which its screens say. */
+      hasPreviewAudio: z.boolean(),
     })
     .optional(),
   phrases: z.array(indexedPhraseSchema),
@@ -71,6 +73,9 @@ export function indexOf(packs: readonly StudioPack[]): LibraryIndex {
                 male: strokesOf(best.lines.male.syllables),
                 female: strokesOf(best.lines.female.syllables),
               },
+              hasPreviewAudio: phrases.some(({ lines }) =>
+                voices.some((voice) => lines[voice].clip?.source === "preview"),
+              ),
             },
           }),
       phrases: phrases.map((card) => ({
