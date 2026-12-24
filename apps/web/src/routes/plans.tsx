@@ -22,7 +22,8 @@ export const Route = createFileRoute("/plans")({
 
 function PaywallPage() {
   const { counts, phrase, items } = Route.useLoaderData();
-  const { db, billingApi, paddle, clock, access, stage } = Route.useRouteContext();
+  const { db, billingApi, paddle, clock, access, stage, clickSoundsSetting } =
+    Route.useRouteContext();
   const { history } = useRouter();
   const navigate = useNavigate();
 
@@ -38,6 +39,7 @@ function PaywallPage() {
       items={items}
       accessStore={access}
       memory={stage}
+      clickSoundsSetting={clickSoundsSetting}
       onClose={() => {
         if (history.canGoBack()) history.back();
         else void navigate({ to: phrase === undefined ? "/settings" : "/phrases", replace: true });

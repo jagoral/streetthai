@@ -9,12 +9,18 @@ export const Route = createFileRoute("/settings/account")({
 });
 
 function AccountPage() {
-  const { db, billingApi, clock, stage } = Route.useRouteContext();
+  const { db, billingApi, clock, stage, clickSoundsSetting } = Route.useRouteContext();
   return (
     <ByWidth
       phone={<AccountScreen connection={db} billingApi={billingApi} clock={clock} />}
       desktop={
-        <AccountStage connection={db} billingApi={billingApi} clock={clock} memory={stage} />
+        <AccountStage
+          connection={db}
+          billingApi={billingApi}
+          clock={clock}
+          memory={stage}
+          clickSoundsSetting={clickSoundsSetting}
+        />
       }
     />
   );

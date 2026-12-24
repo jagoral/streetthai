@@ -25,6 +25,7 @@ import {
   openTestConnection,
 } from "./billing-harness.ts";
 import { contentShown } from "./content-shown.ts";
+import { clickSoundsSetting } from "./fake-click-sounds.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
 
 export const buyWords = "Get the Pass - $19.99";
@@ -105,8 +106,9 @@ export interface MountedDesktopPaywall extends Omit<MountedPaywall, "leave"> {
 /** The Paywall in a 1280x800 window, at its own address, so that its list can lead to other pages. */
 export async function mountDesktopPaywall(
   setup: PaywallSetup = {},
+  { width, height } = { width: 1280, height: 800 },
 ): Promise<MountedDesktopPaywall> {
-  await page.viewport(1280, 800);
+  await page.viewport(width, height);
   const { screen, unmounted, ...mounted } = await preparePaywall(setup);
   const { router, unmount } = mountRoutes({
     initialPath: setup.phrase === undefined ? "/plans" : `/plans?phrase=${setup.phrase.id}`,
@@ -170,6 +172,7 @@ async function preparePaywall({
         items={phraseListItems(phrases)}
         accessStore={accessStore}
         memory={memory}
+        clickSoundsSetting={clickSoundsSetting()}
         motion={motion}
         onClose={() => calls.push("close")}
         onOpenPhrase={() => calls.push("phrase")}

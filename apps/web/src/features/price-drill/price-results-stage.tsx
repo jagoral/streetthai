@@ -192,6 +192,7 @@ export function PriceResultsStage({
           </Link>
           <button
             type="button"
+            data-practice=""
             onClick={({ detail }) => {
               if (detail < 2) onAgain();
             }}
@@ -275,6 +276,7 @@ function MissedCard({
   return (
     <button
       type="button"
+      data-practice=""
       aria-label={`Play: It was ${question.amount} baht. You picked ${picked} baht.`}
       aria-pressed={isPlaying}
       onClick={onToggle}

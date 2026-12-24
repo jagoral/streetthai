@@ -92,6 +92,7 @@ export function ThaiWindow({
                 <button
                   ref={play}
                   type="button"
+                  data-practice=""
                   onClick={playback.toggle}
                   className="flex h-16 shrink-0 items-center gap-3 rounded-full bg-primary px-8.5 text-ui-lead-lg font-medium text-primary-foreground transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100"
                 >

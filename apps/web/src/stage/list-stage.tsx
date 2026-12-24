@@ -135,9 +135,15 @@ export interface ListRowProps {
   locked?: boolean;
   /** The open row's ball hops while its line plays. */
   playing?: boolean;
+  /** Whether opening the row plays Thai. */
+  playsThai?: boolean;
   /** Hears a plain click. One with Cmd, Ctrl, Shift or Alt belongs to the browser. */
   onOpen?: (event: MouseEvent<HTMLAnchorElement>) => void;
 }
+
+/** The size, words, hover and focus ring of a row in a `ListPane`. */
+export const listStageRowClassName =
+  "flex min-h-11 shrink-0 items-center gap-1 rounded-[1.125rem] py-2.5 pr-3 pl-3.5 text-ui-md transition-[background-color,color] duration-120 ease-settle select-none hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground in-data-pointer:focus-visible:outline-transparent grand:min-h-12.5 grand:text-ui-lead-lg dark:hover:bg-card";
 
 /** One row of a `ListPane`. */
 export function ListRow({
@@ -148,6 +154,7 @@ export function ListRow({
   oneLine = false,
   locked = false,
   playing = false,
+  playsThai = false,
   onOpen,
 }: ListRowProps) {
   const state = [locked && "locked", open && "open"].filter((word) => word !== false);
@@ -161,11 +168,12 @@ export function ListRow({
       tabIndex={open ? 0 : -1}
       data-stage-keys=""
       data-open={open ? "" : undefined}
+      data-practice={playsThai ? "" : undefined}
       onClick={(event) => {
         if (isPlainClick(event)) onOpen?.(event);
       }}
       className={cn(
-        "flex min-h-11 shrink-0 items-center gap-1 rounded-[1.125rem] py-2.5 pr-3 pl-3.5 text-ui-md transition-colors duration-120 ease-settle select-none hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-foreground grand:min-h-12.5 grand:text-ui-lead-lg dark:hover:bg-card",
+        listStageRowClassName,
         open &&
           "bg-tab-pill font-medium hover:bg-tab-pill dark:hover:bg-tab-pill forced-colors:outline-1",
         locked && !open && "text-muted-foreground",

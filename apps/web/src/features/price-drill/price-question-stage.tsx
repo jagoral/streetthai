@@ -91,10 +91,6 @@ export function PriceQuestionStage({
     });
   }
 
-  function chooseByKey(place: number) {
-    if (area.current?.contains(document.activeElement)) choose(question.options[place]);
-  }
-
   function changeVoice(next: Voice) {
     bend.current?.();
     setPlays(!isAnswered);
@@ -104,14 +100,17 @@ export function PriceQuestionStage({
   const pickKeys = isAnswered
     ? {}
     : Object.fromEntries(
-        question.options.map((_, place) => [`${place + 1}`, () => chooseByKey(place)]),
+        question.options.map((_, place) => [`${place + 1}`, () => choose(question.options[place])]),
       );
-  useStageKeys({
-    ...pickKeys,
-    " ": playback.toggle,
-    Enter: isAnswered ? onNext : undefined,
-    Escape: onClose,
-  });
+  useStageKeys(
+    {
+      ...pickKeys,
+      " ": playback.toggle,
+      Enter: isAnswered ? onNext : undefined,
+      Escape: onClose,
+    },
+    (key) => !(key in pickKeys) || area.current?.contains(document.activeElement) === true,
+  );
 
   return (
     <main className="flex h-dvh scroll-pb-36 flex-col overflow-y-auto bg-background px-10 pt-5 text-foreground snug:px-14 grand:px-22">
@@ -184,7 +183,6 @@ export function PriceQuestionStage({
         >
           {isAnswered ? (
             <StageWords
-              key={voice}
               syllables={line.syllables}
               thai={line.thai}
               largest={byWindow(window, [80, 92, 104, 104])}
@@ -231,6 +229,7 @@ export function PriceQuestionStage({
             {isAnswered && (
               <button
                 type="button"
+                data-practice=""
                 onClick={onNext}
                 aria-keyshortcuts="Enter"
                 className="flex h-17 w-50 shrink-0 items-center justify-center gap-2.5 rounded-full bg-primary text-ui-lead font-medium text-primary-foreground transition-[scale] duration-120 ease-settle active:scale-96 snug:w-60 roomy:w-64 grand:w-70 motion-reduce:active:scale-100"
@@ -284,6 +283,7 @@ function AmountTile({ amount, place, state, pops, onPick }: AmountTileProps) {
   return (
     <button
       type="button"
+      data-option={isLive ? "over-clip" : undefined}
       data-result={state}
       aria-label={`${amount} baht${spoken}`}
       aria-disabled={!isLive}

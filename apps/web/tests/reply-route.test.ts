@@ -20,6 +20,7 @@ import { createStageMemory } from "../src/stage/stage-memory.ts";
 import { routeTree } from "../src/routeTree.gen.ts";
 import type { RouterContext } from "../src/routes/__root.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
+import { FakeClickSounds, clickSoundsSetting } from "./fake-click-sounds.ts";
 
 const pack = parseStudioPack(thinSlicePack);
 const [card] = pack.phrases;
@@ -54,6 +55,8 @@ function contextWith(phrase: PhraseCard): RouterContext {
     registerServiceWorker: () => {},
     content: createContentCatalog("internal", packEntriesFrom([{ ...pack, phrases: [phrase] }])),
     audio: new FakeAudioPlayer(),
+    clickSounds: new FakeClickSounds(),
+    clickSoundsSetting: clickSoundsSetting(),
     slower: createSlowerStore(),
     clock,
     billingApi,

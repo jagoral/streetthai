@@ -6,11 +6,19 @@ import { ByWidth } from "../stage/by-width.tsx";
 export const Route = createFileRoute("/settings/help")({ component: HelpPage });
 
 function HelpPage() {
-  const { db, billingApi, clock, stage } = Route.useRouteContext();
+  const { db, billingApi, clock, stage, clickSoundsSetting } = Route.useRouteContext();
   return (
     <ByWidth
       phone={<HelpScreen />}
-      desktop={<HelpStage connection={db} billingApi={billingApi} clock={clock} memory={stage} />}
+      desktop={
+        <HelpStage
+          connection={db}
+          billingApi={billingApi}
+          clock={clock}
+          memory={stage}
+          clickSoundsSetting={clickSoundsSetting}
+        />
+      }
     />
   );
 }

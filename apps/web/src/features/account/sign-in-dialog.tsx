@@ -3,6 +3,7 @@ import { useEffect, useId, useRef, type ReactNode, type RefObject } from "react"
 import { appErrorCopy } from "../../components/app-error-view.tsx";
 import { Chevron } from "../../components/chevron.tsx";
 import { CloseIcon } from "../../components/close-icon.tsx";
+import { ModalBackdrop } from "../../components/ui/modal-backdrop.tsx";
 import { cn } from "../../lib/utils.ts";
 import { desktopSignInCopy, type SignInReason } from "./sign-in-copy.ts";
 import {
@@ -77,12 +78,12 @@ function DialogFrame({ open, onOpenChange, finalFocus, children }: DialogFramePr
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Backdrop className="fixed inset-0 z-50 bg-overlay transition-opacity duration-200 ease-settle data-ending-style:opacity-0 data-starting-style:opacity-0" />
+        <ModalBackdrop />
         <Dialog.Popup
           ref={popup}
           initialFocus={() => popup.current?.querySelector("input") ?? true}
           {...(finalFocus === undefined ? {} : { finalFocus })}
-          className="fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-2rem)] w-124 flex-col overflow-y-auto overscroll-contain rounded-[1.9375rem] bg-popover pt-5 pb-7 text-popover-foreground shadow-[0_-16px_48px_#112d4e29] transition-[opacity,scale] duration-200 ease-settle data-ending-style:scale-97 data-ending-style:opacity-0 data-starting-style:scale-97 data-starting-style:opacity-0 dark:shadow-[inset_0_1px_0_#ffffff24,0_-20px_60px_#000000a6] forced-colors:border"
+          className="fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-2rem)] w-124 flex-col overflow-y-auto overscroll-contain rounded-[1.9375rem] bg-popover pt-5 pb-7 text-popover-foreground shadow-[0_-16px_48px_#112d4e29] transition-[opacity,scale] duration-200 ease-settle data-ending-style:scale-97 data-ending-style:opacity-0 data-starting-style:scale-97 data-starting-style:opacity-0 starting:scale-97 starting:opacity-0 dark:shadow-[inset_0_1px_0_#ffffff24,0_-20px_60px_#000000a6] forced-colors:border"
         >
           {children}
         </Dialog.Popup>

@@ -41,6 +41,20 @@ Theme switching follows the [shadcn/ui TanStack Start dark mode guide](https://u
 
 A spike in `apps/web` (dev server and a production build serving the prerendered `/`) found that both work. With a stored `dark` on a light OS, nothing stored on a dark OS, and a stored `light` on a dark OS, both set the right class before hydration, kept it after, and logged no hydration or console warnings. Both inline scripts land first in `<body>`, so they run before any content paints, including from the prerendered offline shell. The shadcn/ui provider wins on fit rather than behaviour: it adds no dependency, `ScriptOnce` removes its script after running, and it is owned source like every other shadcn/ui component.
 
+## Desktop options and practice keys sound through our own small Web Audio adapter
+
+From 64rem, three rules decide what sounds, and the first that fits wins:
+
+1. Picking an option (`data-option`) gives a low thump, by mouse or key: lines 1 and 2, a price, the polite word, a voice, Slower.
+2. A key that plays, stops or moves the practice on (Space on the stage, or a key on a control with `data-practice`) gives a soft key click.
+3. Everything else is silent: the rail, links, dialogs, moving through a list, other mouse clicks and touch.
+
+A right and a wrong answer sound the same, and no sound has a melody, because pitch is what the learner listens for.
+
+Hearing Thai comes first. A sound starts just before its action runs and is over within 60 ms, inside the silence that opens a clip. A price answer and Slower let a clip that plays go on (`data-option="over-clip"`), so `putThaiFirst` halves their volume then. The "Click sounds" switch in the desktop Settings is saved in `localStorage`, not synced, because it belongs to the device. `presses.test.tsx` tries the keys and controls of the main desktop screens.
+
+The sounds are two recordings from Josh W. Comeau's [`button-sounds`](https://github.com/joshwcomeau/button-sounds) (MIT), kept in `apps/web/src/audio/click-sounds/` as small mono files that the service worker precaches. We do not install the package: it brings howler and loads from a CDN by default, while we need two files, a random take and a volume.
+
 ## What this choice gives up
 
 Tailwind puts styling in long class strings, which are harder to scan than a stylesheet, and owned component source means more code in the repo to review. Base UI is younger than Radix, so fewer third-party shadcn/ui blocks target it.

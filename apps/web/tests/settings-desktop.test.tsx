@@ -1,6 +1,7 @@
 import { politeWords } from "@streetthai/content";
-import { afterEach, beforeEach, expect, test } from "vitest";
+import { afterEach, beforeEach, expect, onTestFinished, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { watchPresses } from "../src/audio/presses.ts";
 import { BillingApiError } from "../src/billing/api-client.ts";
 import type { LearnerSession } from "../src/billing/session-store.ts";
 import { createDbConnection, type DbConnection } from "../src/db/use-street-thai-db.ts";
@@ -25,6 +26,7 @@ import {
   signInCode,
 } from "./billing-harness.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
+import { FakeClickSounds, clickSoundsSetting } from "./fake-click-sounds.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { renderOnServer } from "./router-harness.tsx";
 import { expectNoHorizontalOverflow, expectReadable, settle } from "./screen-checks.ts";
@@ -155,6 +157,7 @@ test("Help can be read before the app runs", async () => {
     billingApi: new FakeBillingServer(null).api,
     clock: new FakeClock(),
     memory: createStageMemory(),
+    clickSoundsSetting: clickSoundsSetting(),
   };
   const html = await renderOnServer({ path: "/help", component: () => <HelpStage {...list} /> });
   expect(html).toContain(supportEmail);
@@ -235,6 +238,44 @@ test("Down and Up go from page to page and replace the address", async () => {
   await userEvent.keyboard("{ArrowUp}");
   await expect.element(title("Polite word")).toBeVisible();
   expect(router.history.length).toBe(1);
+});
+
+test("Click sounds is a switch under the pages, on at first, and it works with the mouse and the keyboard", async () => {
+  const { setting, router } = await mount("/settings/help");
+  const sounds = page.getByRole("switch", { name: "Click sounds", exact: true });
+  await expect.element(sounds).toBeChecked();
+  await sounds.click();
+  await expect.element(sounds).not.toBeChecked();
+  expect(setting.isOn()).toBe(false);
+  await expect.element(sounds).not.toHaveFocus();
+
+  const element = sounds.element();
+  if (element instanceof HTMLElement) element.focus();
+  await userEvent.keyboard(" ");
+  await expect.element(sounds).toBeChecked();
+  expect(setting.isOn()).toBe(true);
+  expect(router.state.location.pathname).toBe("/settings/help");
+});
+
+test("a polite word thumps under the mouse and an arrow, and Space then plays the chosen one", async () => {
+  const { setting, audio } = await mount("/settings/polite");
+  const sounds = new FakeClickSounds();
+  onTestFinished(watchPresses(window, { sounds, setting }));
+  await expect.element(row("Polite word, kráp, open")).toBeVisible();
+  await choice("female").click();
+  await expect.element(row("Polite word, kâ, open")).toBeVisible();
+  expect(sounds.heard.splice(0)).toEqual(["option"]);
+  await userEvent.keyboard("{ArrowUp}");
+  await expect.element(row("Polite word, kráp, open")).toBeVisible();
+  expect(sounds.heard.splice(0)).toEqual(["option"]);
+  const { length } = audio.started;
+  audio.finish();
+  await expect
+    .element(page.getByRole("button", { name: /^Play/ }))
+    .toHaveAttribute("aria-pressed", "false");
+  await userEvent.keyboard(" ");
+  expect(sounds.heard).toEqual(["key"]);
+  await expect.poll(() => audio.started.length).toBe(length + 1);
 });
 
 test("a click on a polite word plays it and saves it for the whole app", async () => {
@@ -335,7 +376,14 @@ async function mount(
   if (signedInAs !== null) server.passUntil(daysAfter(62));
   const audio = new FakeAudioPlayer();
   const clock = new FakeClock();
-  const list = { connection, billingApi: server.api, clock, memory: createStageMemory() };
+  const setting = clickSoundsSetting();
+  const list = {
+    connection,
+    billingApi: server.api,
+    clock,
+    memory: createStageMemory(),
+    clickSoundsSetting: setting,
+  };
   const focusReturn = createFocusReturn();
   const { router, unmount } = mountPaths({
     initialPath: path,
@@ -369,7 +417,7 @@ async function mount(
       },
     ],
   });
-  return { server, audio, connection, router, unmount };
+  return { server, audio, connection, router, setting, unmount };
 }
 
 function testConnection(): DbConnection {

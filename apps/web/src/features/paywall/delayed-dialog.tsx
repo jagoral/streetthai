@@ -1,5 +1,6 @@
 import { Dialog } from "@base-ui/react/dialog";
 import { CloseIcon } from "../../components/close-icon.tsx";
+import { ModalBackdrop } from "../../components/ui/modal-backdrop.tsx";
 import { delayedWords } from "./paywall-words.tsx";
 
 export interface DelayedDialogProps {
@@ -19,7 +20,7 @@ export function DelayedDialog({ open, isExtending, onDone }: DelayedDialogProps)
       }}
     >
       <Dialog.Portal>
-        <Dialog.Backdrop className="fixed inset-0 z-50 bg-overlay transition-opacity duration-200 ease-settle data-ending-style:opacity-0 data-starting-style:opacity-0" />
+        <ModalBackdrop />
         <Dialog.Popup className="fixed top-1/2 left-1/2 z-50 flex max-h-dvh w-125 max-w-[calc(100vw-2rem)] -translate-1/2 flex-col overflow-y-auto rounded-4xl bg-popover pt-5 pb-7 text-popover-foreground shadow-[0_-16px_48px_#112d4e29] transition-[opacity,scale] duration-200 ease-settle data-ending-style:opacity-0 data-starting-style:scale-97 data-starting-style:opacity-0 motion-reduce:data-starting-style:scale-100 dark:shadow-[inset_0_1px_0_#ffffff24,0_-20px_60px_#000000a6]">
           <div className="flex min-h-12 items-center gap-1 pr-3.5 pb-1 pl-8">
             <Dialog.Title className="flex-1 text-ui-heading">{title}</Dialog.Title>

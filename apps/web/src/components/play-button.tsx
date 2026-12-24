@@ -41,6 +41,7 @@ export function PlayButton({
       type="button"
       aria-label={label}
       aria-pressed={playing}
+      data-practice=""
       data-ball={away ? "away" : "home"}
       onClick={playback.toggle}
       className={cn(

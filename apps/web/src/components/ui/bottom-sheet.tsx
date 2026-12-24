@@ -2,6 +2,7 @@ import { Drawer } from "@base-ui/react/drawer";
 import type { ReactNode } from "react";
 import { cn } from "../../lib/utils.ts";
 import { iconButtonClassName } from "../action-class.ts";
+import { backdropClassName } from "../backdrop-class.ts";
 import { CloseIcon } from "../close-icon.tsx";
 
 export type BottomSheetProps = Omit<Drawer.Root.Props, "swipeDirection">;
@@ -23,7 +24,12 @@ export function BottomSheetTrigger(props: Drawer.Trigger.Props) {
 export function BottomSheetContent({ children, finalFocus }: BottomSheetContentProps) {
   return (
     <Drawer.Portal>
-      <Drawer.Backdrop className="fixed inset-0 z-50 min-h-dvh bg-overlay opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity duration-500 ease-sheet supports-backdrop-filter:backdrop-blur-xs data-ending-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-starting-style:opacity-0 data-swiping:duration-0" />
+      <Drawer.Backdrop
+        className={cn(
+          backdropClassName,
+          "min-h-dvh opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity duration-500 ease-sheet data-ending-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-starting-style:opacity-0 data-swiping:duration-0",
+        )}
+      />
       <Drawer.Viewport className="fixed inset-0 z-50 flex items-end justify-center">
         <Drawer.Popup
           finalFocus={finalFocus}

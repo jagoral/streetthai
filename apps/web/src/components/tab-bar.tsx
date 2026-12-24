@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode, type Ref } fr
 import { isRendered } from "../lib/is-rendered.ts";
 import { useOneShotEnd } from "../lib/one-shot.ts";
 import { prefersReducedMotion } from "../lib/reduced-motion.ts";
+import { travelSpring, travelStretch } from "../lib/travel.ts";
 import { useLiveStyle } from "../lib/use-live-style.ts";
 import { cn } from "../lib/utils.ts";
 import { NavGlyph, navItems, useCurrentNavIndex } from "./nav-items.tsx";
@@ -81,7 +82,7 @@ function TabLens({ current, act }: TabLensProps) {
   const position = useSpring(start, travelSpring);
   const lift = useSpring(0, liftSpring);
   const speed = useVelocity(position);
-  const stretch = useTransform(speed, (slots) => 0.12 * (1 - Math.exp(-Math.abs(slots) / 12)));
+  const stretch = useTransform(speed, travelStretch);
   const refraction = useTransform(() => lift.get() * Math.min(Math.abs(speed.get()) / 4, 1));
 
   useLiveStyle(slider, position, slide);
@@ -215,8 +216,6 @@ function actOf(act: TabAct | undefined, tab: number): TabAct | undefined {
 const lensLift = 0.18;
 
 const landingZone = 0.06;
-
-const travelSpring = { visualDuration: 0.24, bounce: 0.2 };
 
 const liftSpring = { visualDuration: 0.14, bounce: 0 };
 

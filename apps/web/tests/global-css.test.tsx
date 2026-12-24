@@ -81,6 +81,13 @@ describe("Tailwind theme", () => {
     ]);
   });
 
+  test("the pointer is a hand over every button that works, and not over one that does not", () => {
+    expect(cursor("<button>x</button>")).toBe("pointer");
+    expect(cursor('<div role="button">x</div>')).toBe("pointer");
+    expect(cursor("<button disabled>x</button>")).toBe("default");
+    expect(cursor('<button aria-disabled="true">x</button>')).toBe("default");
+  });
+
   test("the body uses the interface font", () => {
     expect(fontStack(getComputedStyle(document.body).fontFamily)).toBe(
       fontStack(designTokens.light.font.interface),
@@ -194,6 +201,13 @@ function mount(className: string): HTMLElement {
   document.body.append(element);
   mounted.push(element);
   return element;
+}
+
+function cursor(html: string): string | undefined {
+  const box = mount("");
+  box.innerHTML = html;
+  const [control] = box.children;
+  return control === undefined ? undefined : getComputedStyle(control).cursor;
 }
 
 function fontStack(fontFamily: string): string {

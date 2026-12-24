@@ -143,6 +143,7 @@ function PoliteCard({ voice, line, word, checked, ride, onPick, onReplay }: Poli
   const size = lineSize(word);
   return (
     <label
+      data-option=""
       className={cn(
         "relative flex shrink-0 cursor-pointer gap-4 rounded-[1.625rem] bg-card pt-3.5 pr-6 pb-2.5 pl-8 text-card-foreground transition-colors duration-120 ease-settle select-none has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-foreground grand:pl-10",
         checked

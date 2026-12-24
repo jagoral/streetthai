@@ -72,7 +72,7 @@ export const pwaOptions = {
     ],
   },
   workbox: {
-    globPatterns: ["**/*.{js,css,html,png,woff2}"],
+    globPatterns: ["**/*.{js,css,html,png,woff2,mp3}"],
     navigateFallback: null,
     clientsClaim: true,
     skipWaiting: true,

@@ -3,23 +3,29 @@ import { useEffect, useRef, type MouseEvent } from "react";
 /** What each key does on the stage, by `KeyboardEvent.key`. */
 export type StageKeys = Readonly<Record<string, (() => void) | undefined>>;
 
+/** The event on the window just before a key acts on the stage. Its `detail` is the key. */
+export const stageKeyEvent = "stagekey";
+
 /**
  * The keys of a list and its stage. They are off in the rail, in fields and in dialogs, with Ctrl, Alt
  * or Cmd held, and while a key is held down. Space and Enter belong to the button or link that has the
  * focus, unless it is inside `[data-stage-keys]`, as a list row is. A dialog with that mark leaves the
- * keys on.
+ * keys on. Space on a radio button that is already chosen would do nothing, so the stage takes it. `takes` can leave a key alone at the moment it is pressed.
  */
-export function useStageKeys(keys: StageKeys): void {
-  const current = useRef(keys);
+export function useStageKeys(keys: StageKeys, takes: (key: string) => boolean = () => true): void {
+  const current = useRef({ keys, takes });
   useEffect(() => {
-    current.current = keys;
+    current.current = { keys, takes };
   });
   useEffect(() => {
     const press = (event: KeyboardEvent) => {
-      const action = current.current[event.key];
-      if (action === undefined || !isForStage(event)) return;
+      const { key } = event;
+      const action = current.current.keys[key];
+      if (action === undefined || !isForStage(event) || !current.current.takes(key)) return;
       event.preventDefault();
-      if (!event.repeat) action();
+      if (event.repeat) return;
+      window.dispatchEvent(new CustomEvent(stageKeyEvent, { detail: key }));
+      action();
     };
     document.addEventListener("keydown", press);
     return () => document.removeEventListener("keydown", press);
@@ -41,6 +47,7 @@ function isForStage(event: KeyboardEvent): boolean {
   if (document.querySelector('[role="dialog"]:not([data-stage-keys])') !== null) return false;
   const { target } = event;
   if (!(target instanceof Element)) return true;
+  if (target.matches('input[type="radio"]')) return event.key === " " && target.matches(":checked");
   if (target.closest("nav, input, textarea, select, [contenteditable]") !== null) return false;
   if (!pressesControls.has(event.key)) return true;
   return target.closest("[data-stage-keys]") !== null || target.closest("a, button") === null;

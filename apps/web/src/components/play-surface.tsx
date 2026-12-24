@@ -20,6 +20,7 @@ export function PlaySurface({ playback, meaning, onPlay, describedBy, current }:
   return (
     <button
       type="button"
+      data-practice=""
       aria-label={`Play: ${meaning}`}
       aria-pressed={playback.status === "playing"}
       aria-describedby={describedBy}

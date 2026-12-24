@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { ClickSoundsSetting } from "../../audio/click-sounds-setting.ts";
 import type { AccessStore } from "../../billing/access-store.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { ByWidth } from "../../stage/by-width.tsx";
@@ -16,6 +17,7 @@ export interface PaywallScreenProps extends PaywallOptions {
   readonly items: readonly PhraseListItem[];
   readonly accessStore: AccessStore;
   readonly memory: StageMemory;
+  readonly clickSoundsSetting: ClickSoundsSetting;
   readonly motion?: RideMotion | undefined;
 }
 

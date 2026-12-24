@@ -1,5 +1,6 @@
 import type { PhraseCard } from "@streetthai/content";
 import { Suspense, useState } from "react";
+import type { ClickSoundsSetting } from "../../audio/click-sounds-setting.ts";
 import { useAccess, type AccessStore } from "../../billing/access-store.ts";
 import type { BillingApiClient } from "../../billing/api-client.ts";
 import type { Clock } from "../../billing/clock.ts";
@@ -30,6 +31,7 @@ export interface PaywallDesktopFrameProps {
   clock: Clock;
   accessStore: AccessStore;
   memory: StageMemory;
+  clickSoundsSetting: ClickSoundsSetting;
   items: readonly PhraseListItem[];
   phrase?: PhraseCard | undefined;
 }
@@ -154,6 +156,7 @@ function OfferPane({
   billingApi,
   clock,
   memory,
+  clickSoundsSetting,
   items,
   phrase,
   access,
@@ -183,6 +186,7 @@ function OfferPane({
         billingApi={billingApi}
         clock={clock}
         memory={memory}
+        clickSoundsSetting={clickSoundsSetting}
         open="pass"
         waiting={waiting}
       />

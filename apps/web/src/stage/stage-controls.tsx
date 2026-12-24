@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { slowerRate } from "../components/slower-toggle.tsx";
+import { SelectionPill } from "../components/selection-pill.tsx";
 import { Toggle } from "../components/ui/toggle.tsx";
 import { ToggleGroup, ToggleGroupItem } from "../components/ui/toggle-group.tsx";
 import { cn } from "../lib/utils.ts";
@@ -51,15 +52,21 @@ export function StageChoice<Option extends string>({
         const picked = options.find(({ value }) => next.includes(value));
         if (picked !== undefined) onChoose(picked.value);
       }}
-      className="shrink-0 gap-0.5"
+      className="relative grid shrink-0 auto-cols-fr grid-flow-col gap-0"
     >
+      <SelectionPill
+        current={options.findIndex(({ value }) => value === chosen)}
+        count={options.length}
+        className="bg-secondary"
+      />
       {options.map(({ value, text }) => (
         <ToggleGroupItem
           key={value}
           value={value}
+          data-option={value === chosen ? undefined : ""}
           onMouseDown={keepFocus}
           className={cn(
-            "h-11 min-w-17.5 @max-[200px]:min-w-14 rounded-full px-3.5 text-ui-md font-medium text-muted-foreground transition-colors duration-120 max-lg:transition-[scale,background-color,color] max-lg:ease-settle max-lg:active:scale-96 max-lg:motion-reduce:active:scale-100 aria-pressed:bg-secondary aria-pressed:font-semibold aria-pressed:text-foreground forced-colors:aria-pressed:outline-2",
+            "relative h-11 min-w-17.5 @max-[200px]:min-w-14 rounded-full px-3.5 text-ui-md font-medium text-muted-foreground transition-colors duration-120 max-lg:transition-[scale,background-color,color] max-lg:ease-settle max-lg:active:scale-96 max-lg:motion-reduce:active:scale-100 hover:bg-transparent aria-pressed:bg-transparent aria-pressed:font-semibold aria-pressed:text-foreground",
             sound && "font-sound",
           )}
         >
@@ -85,6 +92,7 @@ export interface StageSlowerProps {
 export function StageSlower({ slower, onSlowerChange }: StageSlowerProps) {
   return (
     <Toggle
+      data-option="over-clip"
       pressed={slower}
       onPressedChange={onSlowerChange}
       onMouseDown={keepFocus}

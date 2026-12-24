@@ -101,7 +101,10 @@ export interface ToneSyllableProps {
   isFirst: boolean;
   /** Whether the ball rests at the end of this stroke, as after a price that was heard right. */
   isRest?: boolean;
-  /** Which part of the line this syllable is, when its stroke draws itself as the line opens. */
+  /**
+   * Which part of the line this syllable is, when its stroke draws itself as the line opens. Only its
+   * first value counts, so a syllable opens once.
+   */
   opening?: OpeningPart | undefined;
 }
 
@@ -119,8 +122,9 @@ export function ToneSyllable({
   ride,
   isFirst,
   isRest = false,
-  opening,
+  opening: firstOpening,
 }: ToneSyllableProps) {
+  const [opening] = useState(firstOpening);
   const { tone, soundSpelling, joinsNext } = syllable;
   const startInset = strokeInset(joinsPrevious ? gaps.join : gaps.word, size);
   const endInset = strokeInset(joinsNext ? gaps.join : gaps.word, size);
