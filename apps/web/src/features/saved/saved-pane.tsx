@@ -35,6 +35,7 @@ interface SavedPaneProps extends PhrasesPaneProps {
 
 /**
  * Saved on a desktop. The open phrase stays on the stage, also when it is not saved or was just removed.
+ * Then Tab stops at the row in its old place, or at the first one.
  * Up and Down go through locked phrases too. Escape and the arrow go back to Phrases.
  */
 function SavedPane({
@@ -57,9 +58,10 @@ function SavedPane({
     opened === undefined
       ? ({ to: "/phrases" } as const)
       : phraseLink(opened.id, phraseGate(opened, access) === "locked");
+  const at = walk.findIndex(({ id }) => id === openId);
   const step = useRowSteps(
     walk,
-    walk.findIndex(({ id }) => id === openId),
+    at,
     (item) => void navigate({ ...linkTo(item), replace: true, resetScroll: false }),
   );
   useStageKeys(
@@ -76,9 +78,11 @@ function SavedPane({
   );
 
   const hasOpenRow = rows?.some(({ id }) => id === openId) === true;
+  const tabStop = hasOpenRow ? openId : (walk[at + 1] ?? walk[at - 1])?.id;
   const hasRows = rows !== undefined && rows.length > 0;
   useLayoutEffect(() => {
     const { current: list } = scroller;
+    list?.querySelector("[data-open]")?.scrollIntoView({ block: "nearest" });
     if (list === null || !takesFocus(document.activeElement, list)) return;
     const row = list.querySelector<HTMLElement>('a[tabindex="0"]');
     (row ?? back.current)?.focus({ preventScroll: true });
@@ -121,7 +125,7 @@ function SavedPane({
           {nothingSavedHelp}
         </p>
       )}
-      {rows?.map((item, index) => {
+      {rows?.map((item) => {
         const open = item.id === openId;
         const locked = isLocked(item);
         return (
@@ -131,7 +135,7 @@ function SavedPane({
             title={asTitle(item.meaning)}
             detail={locked ? passHeading : undefined}
             open={open}
-            tabStop={open || (index === 0 && !hasOpenRow)}
+            tabStop={item.id === tabStop}
             locked={locked}
             playsThai={!locked && !waiting}
             playing={open && playing}

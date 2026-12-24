@@ -248,6 +248,18 @@ test.each([
   await expect.element(row(`${last}, open`)).toBeInViewport({ ratio: 1 });
 });
 
+test("a row removed deep in a long Saved leaves the focus at its place, and comes back whole", async () => {
+  await page.viewport(1280, 500);
+  await mountApp("/phrases/pay-by-scan?list=saved", { saved: ["pay-by-scan", ...free] });
+  await expect.element(row("Can I pay by scanning a QR code?, open")).toBeInViewport({ ratio: 1 });
+  row("Can I pay by scanning a QR code?, open").element().focus();
+  await save.click();
+  await expect.element(row("I'll pay in cash")).toHaveFocus();
+  await expect.element(row("I'll pay in cash")).toBeInViewport({ ratio: 1 });
+  await save.click();
+  await expect.element(row("Can I pay by scanning a QR code?, open")).toBeInViewport({ ratio: 1 });
+});
+
 test("removing the only row that has the focus moves it to the arrow back", async () => {
   await mountApp("/phrases/how-much", { saved: ["how-much"] });
   await row("Saved, 1 phrase").click();
