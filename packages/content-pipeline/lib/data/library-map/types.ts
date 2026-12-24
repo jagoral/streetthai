@@ -1,0 +1,114 @@
+import type { PhraseAccess } from "@streetthai/content";
+import type { Tone } from "@streetthai/ui";
+import type { PhraseBrief } from "../../briefs.ts";
+import type { people } from "./people.ts";
+import type { verbFamilies } from "./verb-families.ts";
+
+/** One phrase to record, described in English only. */
+export interface MapPhrase {
+  readonly id: string;
+  readonly meaning: string;
+  /** The brief for the Thai writer, in the role `PhraseBrief.intent` plays for the thin slice. */
+  readonly intent: string;
+  /** Decides `kâ` or `ká` on the female line. */
+  readonly sentence: PhraseBrief["sentence"];
+  readonly to: PersonId;
+  readonly verbs: readonly VerbFamily[];
+  /** `word-for-word`: a literal translation goes wrong. `register`: it can offend or mislead. */
+  readonly warnings: readonly ("word-for-word" | "register")[];
+  /** At most two, and none for a reaction. */
+  readonly replies: readonly string[];
+  /** Reactions only: the moment to say it. */
+  readonly cue?: string;
+  /** How locals use the line, for the tip. A native speaker confirms it first. */
+  readonly localUse?: string;
+  /** What a Learner swaps in for a fixed example. */
+  readonly swapIn?: string;
+}
+
+export interface MapScene {
+  readonly id: string;
+  readonly title: string;
+  readonly phrases: readonly MapPhrase[];
+}
+
+export interface CultureNote {
+  readonly title: string;
+  readonly text: string;
+}
+
+export interface MapTopic {
+  readonly id: string;
+  readonly title: string;
+  readonly access: PhraseAccess;
+  /** When it happens in the one day the library tells. */
+  readonly time: string;
+  /** Completes "After this you can". */
+  readonly promise: string;
+  readonly story: string;
+  /** Claims until a native speaker confirms them. */
+  readonly cultureNotes: readonly CultureNote[];
+  readonly scenes: readonly MapScene[];
+}
+
+export type ExistingPhraseVerdict = KeptPhrase | ChangedPhrase | ReplacedPhrase;
+
+/** From one verb to a full phrase. The last step is always a phrase of the map. */
+export interface MapBuildUp {
+  readonly verb: VerbFamily;
+  readonly steps: readonly (MapWord | PhraseStep)[];
+}
+
+export interface MapWord {
+  readonly id: string;
+  readonly meaning: string;
+}
+
+export interface PhraseStep {
+  readonly phraseId: string;
+}
+
+export interface MapWordSet {
+  readonly id: string;
+  readonly title: string;
+  readonly endsOnPhraseId: string;
+  readonly note?: string;
+  readonly words: readonly MapWord[];
+}
+
+export interface IntroWord extends MapWord {
+  readonly screen: string;
+  readonly soundSpelling: string;
+}
+
+export interface ToneItem extends MapWord {
+  readonly group: number;
+  readonly tone: Tone;
+  /** Set only where the repo already spells the word. */
+  readonly soundSpelling?: string;
+}
+
+export type PersonId = keyof typeof people;
+
+export type VerbFamily = keyof typeof verbFamilies;
+
+interface KeptPhrase {
+  readonly id: string;
+  readonly verdict: "keep";
+  readonly reason: string;
+}
+
+interface ChangedPhrase {
+  readonly id: string;
+  readonly verdict: "change";
+  readonly before: string;
+  readonly reason: string;
+}
+
+interface ReplacedPhrase {
+  readonly id: string;
+  readonly verdict: "replace";
+  readonly before: string;
+  readonly replacedBy: string;
+  readonly reason: string;
+}

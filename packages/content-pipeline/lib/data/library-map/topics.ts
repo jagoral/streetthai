@@ -1,0 +1,33 @@
+import { greetings } from "./topics/greetings.ts";
+import { firstDays } from "./topics/first-days.ts";
+import { reactions } from "./topics/reactions.ts";
+import { aboutMe } from "./topics/about-me.ts";
+import { streetFood } from "./topics/street-food.ts";
+import { shopping } from "./topics/shopping.ts";
+import { fruit } from "./topics/fruit.ts";
+import { coloursClothes } from "./topics/colours-clothes.ts";
+import { gettingAround } from "./topics/getting-around.ts";
+import { outAndAbout } from "./topics/out-and-about.ts";
+import { home } from "./topics/home.ts";
+import { plans } from "./topics/plans.ts";
+import { health } from "./topics/health.ts";
+import { muayThai } from "./topics/muay-thai.ts";
+import type { MapTopic } from "./types.ts";
+
+/** The Topics in the order Learners see them (TOM-109 R10). */
+export const topics: readonly MapTopic[] = [
+  greetings,
+  firstDays,
+  reactions,
+  aboutMe,
+  streetFood,
+  shopping,
+  fruit,
+  coloursClothes,
+  gettingAround,
+  outAndAbout,
+  home,
+  plans,
+  health,
+  muayThai,
+];

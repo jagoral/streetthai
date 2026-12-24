@@ -1,0 +1,234 @@
+import { expect, test } from "vitest";
+import { thinSliceBriefs } from "../index.ts";
+import {
+  buildUps,
+  introWords,
+  people,
+  toneItems,
+  topics,
+  verbFamilies,
+  verdicts,
+  wordSets,
+} from "../library-map.ts";
+
+const scenes = topics.flatMap((topic) => topic.scenes);
+const phrases = scenes.flatMap((scene) => scene.phrases);
+const phraseIds = new Set(phrases.map(({ id }) => id));
+
+test("every recordable item has its own id", () => {
+  const ids = [
+    ...phrases,
+    ...buildUps.flatMap(({ steps }) => steps.filter((step) => "id" in step)),
+    ...wordSets.flatMap(({ words }) => words),
+    ...introWords,
+    ...toneItems,
+  ].map(({ id }) => id);
+  expect(repeated(ids)).toEqual([]);
+  expect(repeated(phrases.map(({ meaning }) => meaning))).toEqual([]);
+  expect(repeated([...topics, ...scenes].map(({ id }) => id))).toEqual([]);
+});
+
+test("the library has the agreed size", () => {
+  expect(topics).toHaveLength(14);
+  expect(phrases.length).toBeGreaterThanOrEqual(190);
+  expect(phrases.length).toBeLessThanOrEqual(230);
+  expect(buildUps).toHaveLength(8);
+  expect(introWords).toHaveLength(13);
+  expect(toneItems).toHaveLength(40);
+  const words = wordSets.flatMap((set) => set.words);
+  expect(words.length).toBeGreaterThanOrEqual(75);
+  expect(words.length).toBeLessThanOrEqual(100);
+});
+
+test("Topics hold 10-20 phrases in Scenes of 4-7", () => {
+  const sizes = topics.map((topic) => ({
+    id: topic.id,
+    size: topic.scenes.reduce((sum, scene) => sum + scene.phrases.length, 0),
+  }));
+  expect(sizes.filter(({ size }) => size < 10 || size > 20)).toEqual([]);
+  const wrongScenes = scenes.filter(({ phrases: { length } }) => length < 4 || length > 7);
+  expect(wrongScenes.map(({ id }) => id)).toEqual([]);
+});
+
+test("stories stay within 35 words and culture notes within 60", () => {
+  expect(topics.filter(({ story }) => wordCount(story) > 35).map(({ id }) => id)).toEqual([]);
+  const notes = topics.flatMap(({ cultureNotes }) => cultureNotes);
+  expect(notes.filter(({ text }) => wordCount(text) > 60).map(({ title }) => title)).toEqual([]);
+});
+
+test("only the first two Topics are free", () => {
+  expect(topics.slice(0, 2).map(({ id }) => id)).toEqual(["greetings", "first-days"]);
+  expect(topics.map(({ access }) => access)).toEqual([
+    "free",
+    "free",
+    ...topics.slice(2).map(() => "pass"),
+  ]);
+});
+
+test("Greetings and small talk holds the 20 agreed phrases", () => {
+  expect(idsIn("greetings").toSorted()).toEqual(
+    [
+      "hello",
+      "eaten-yet",
+      "eaten-already",
+      "not-yet-hungry",
+      "where-off-to",
+      "out-for-walk",
+      "hows-it-going",
+      "im-good",
+      "and-you",
+      "slept-well",
+      "long-time-no-see",
+      "whats-your-name",
+      "my-name-sam",
+      "thank-you-so-much",
+      "sorry",
+      "so-hot-today",
+      "really-really-delicious",
+      "awesome",
+      "im-off-see-you",
+      "take-care",
+    ].toSorted(),
+  );
+  expect(topics[0]?.cultureNotes).toHaveLength(2);
+});
+
+test("First days holds today's free phrases and the emergency lines the owner made free", () => {
+  const freeToday = thinSliceBriefs.phrases.filter(({ access }) => access === "free");
+  expect(idsIn("first-days").toSorted()).toEqual(
+    [
+      ...freeToday.map(({ id }) => id),
+      "help-me",
+      "to-hospital",
+      "im-lost",
+      "say-that-again",
+      "call-an-ambulance",
+    ].toSorted(),
+  );
+});
+
+test("everything the friends asked for is in", () => {
+  const askedFor = [
+    "hello",
+    "hows-it-going",
+    "im-off-see-you",
+    "slept-well",
+    "eaten-yet",
+    "really-really-delicious",
+    "awesome",
+    "from-uk",
+    "im-thirty",
+    "on-holiday",
+    "work-online",
+    "learning-thai",
+    "the-red-one",
+    "like-mango-best",
+  ];
+  expect(askedFor.filter((id) => !phraseIds.has(id))).toEqual([]);
+  const setIds = wordSets.map(({ id }) => id);
+  expect(["colours", "fruits"].filter((id) => !setIds.includes(id))).toEqual([]);
+});
+
+test("every existing phrase has one verdict, and the map follows it", () => {
+  expect(verdicts.map(({ id }) => id).toSorted()).toEqual(
+    thinSliceBriefs.phrases.map(({ id }) => id).toSorted(),
+  );
+  const ignored = verdicts.filter((verdict) =>
+    verdict.verdict === "replace"
+      ? phraseIds.has(verdict.id) || !phraseIds.has(verdict.replacedBy)
+      : !phraseIds.has(verdict.id),
+  );
+  expect(ignored).toEqual([]);
+});
+
+test("every verb family is in at least three phrases", () => {
+  const rare = Object.keys(verbFamilies).filter(
+    (family) => phrases.filter(({ verbs }) => verbs.some((verb) => verb === family)).length < 3,
+  );
+  expect(rare).toEqual([]);
+});
+
+test("every person is spoken to", () => {
+  const spokenTo = new Set<string>(phrases.map(({ to }) => to));
+  expect(Object.keys(people).filter((person) => !spokenTo.has(person))).toEqual([]);
+});
+
+test("a reaction has a cue and no replies, every other phrase one or two different replies", () => {
+  const wrong = phrases.filter(({ cue, replies }) =>
+    cue === undefined
+      ? replies.length < 1 || replies.length > 2 || repeated(replies).length > 0
+      : replies.length > 0,
+  );
+  expect(wrong.map(({ id }) => id)).toEqual([]);
+});
+
+test("a register warning says how locals use the line", () => {
+  const silent = phrases.filter(
+    ({ warnings, localUse }) => warnings.includes("register") && localUse === undefined,
+  );
+  expect(silent.map(({ id }) => id)).toEqual([]);
+});
+
+test("a Build-up has 3-5 steps of one Topic and ends on a phrase with its verb", () => {
+  const wrong = buildUps.filter(({ verb, steps }) => {
+    const stepIds = steps.flatMap((step) => ("phraseId" in step ? [step.phraseId] : []));
+    const last = steps.at(-1);
+    const ending = phrases.find(({ id }) => last && "phraseId" in last && id === last.phraseId);
+    return (
+      steps.length < 3 ||
+      steps.length > 5 ||
+      ending?.verbs.includes(verb) !== true ||
+      !topics.some(({ id }) => stepIds.every((stepId) => idsIn(id).includes(stepId)))
+    );
+  });
+  expect(wrong).toEqual([]);
+});
+
+test("every Word Set ends on a phrase of the map", () => {
+  expect(wordSets.filter(({ endsOnPhraseId }) => !phraseIds.has(endsOnPhraseId))).toEqual([]);
+});
+
+test("the words of a tone group have different tones and one bare spelling", () => {
+  const groups = Map.groupBy(toneItems, ({ group }) => group);
+  const wrong = [...groups.values()].filter((items) => {
+    const spellings = items.flatMap(({ soundSpelling }) => soundSpelling ?? []).map(withoutTone);
+    return (
+      items.length < 2 ||
+      repeated(items.map(({ tone }) => tone)).length > 0 ||
+      new Set(spellings).size > 1
+    );
+  });
+  expect(wrong).toEqual([]);
+});
+
+test("the map holds no Thai script and no allergy wording", () => {
+  const text = JSON.stringify([
+    topics,
+    people,
+    verbFamilies,
+    verdicts,
+    buildUps,
+    wordSets,
+    introWords,
+    toneItems,
+  ]);
+  expect(text).not.toMatch(/\p{Script=Thai}/u);
+  expect(text).not.toMatch(/allerg/i);
+});
+
+function idsIn(topicId: string): string[] {
+  const topic = topics.find(({ id }) => id === topicId);
+  return topic?.scenes.flatMap((scene) => scene.phrases.map(({ id }) => id)) ?? [];
+}
+
+function repeated(values: readonly string[]): string[] {
+  return values.filter((value, index) => values.indexOf(value) !== index);
+}
+
+function wordCount(text: string): number {
+  return text.split(/\s+/).length;
+}
+
+function withoutTone(spelling: string): string {
+  return spelling.normalize("NFD").replaceAll(/[\u0300\u0301\u0302\u030C]/g, "");
+}
