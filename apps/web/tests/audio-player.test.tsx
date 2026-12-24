@@ -237,7 +237,6 @@ test.concurrent("there is no clip time after a clip fails, whether or not it had
 
 test.concurrent("a prepared clip runs without sound, and play turns the sound on from the beginning", async () => {
   const { player, elements } = recordingPlayer();
-  const soundOn: number[] = [];
 
   await tap(async () => {
     player.prepare(clipUrl);
@@ -246,8 +245,6 @@ test.concurrent("a prepared clip runs without sound, and play turns the sound on
     expect(audio?.muted).toBe(true);
     expect(audio?.loop).toBe(true);
     expect(player.clipTime()).toBeUndefined();
-    await expect.poll(() => audio?.currentTime, { interval: 4 }).toBeGreaterThan(0.1);
-    audio?.addEventListener("volumechange", () => soundOn.push(audio.currentTime));
     const playing = player.play(clipUrl);
     expect(player.clipTime()).toBeUndefined();
     await playing;
@@ -256,8 +253,34 @@ test.concurrent("a prepared clip runs without sound, and play turns the sound on
   expect(elements).toHaveLength(1);
   expect(elements[0]?.ended).toBe(true);
   expect(elements[0]?.muted).toBe(false);
-  expect(soundOn).toHaveLength(1);
-  expect(soundOn[0]).toBeLessThan(0.1);
+});
+
+test("the sound of a prepared clip comes on only once the clip is back at its beginning", async () => {
+  const audio = new StillAudio();
+  const player = createHtmlAudioPlayer(() => audio);
+  player.prepare(clipUrl);
+  audio.position = 0.2;
+
+  const playing = player.play(clipUrl);
+  expect(audio.position).toBe(0);
+  expect(audio.muted).toBe(true);
+  audio.arrive();
+  expect(audio.muted).toBe(false);
+
+  player.stop();
+  await playing;
+});
+
+test("a browser that pauses a prepared clip as its sound comes on has refused it", async () => {
+  const audio = new StillAudio();
+  const player = createHtmlAudioPlayer(() => audio);
+  player.prepare(clipUrl);
+  const playing = player.play(clipUrl);
+  audio.arrive();
+  audio.pause();
+
+  await expect(playing).rejects.toHaveProperty("name", "NotAllowedError");
+  expect(player.clipTime()).toBeUndefined();
 });
 
 test.concurrent("a prepared clip that is not loaded yet plays as soon as it can", async () => {
@@ -344,6 +367,45 @@ test("the fake player reports the clip time a test sets, until its clip is over"
 });
 
 const fixtureClipSeconds = 0.37;
+
+/** An audio element whose time stands still, and whose seek ends when the test says so. */
+class StillAudio extends Audio {
+  position = 0;
+  #isPaused = true;
+  #isSeeking = false;
+
+  override get paused(): boolean {
+    return this.#isPaused;
+  }
+
+  override get seeking(): boolean {
+    return this.#isSeeking;
+  }
+
+  override get currentTime(): number {
+    return this.position;
+  }
+
+  override set currentTime(position: number) {
+    this.position = position;
+    this.#isSeeking = true;
+  }
+
+  override async play(): Promise<void> {
+    this.#isPaused = false;
+  }
+
+  override pause(): void {
+    if (this.#isPaused) return;
+    this.#isPaused = true;
+    this.dispatchEvent(new Event("pause"));
+  }
+
+  arrive(): void {
+    this.#isSeeking = false;
+    this.dispatchEvent(new Event("seeked"));
+  }
+}
 
 interface RecordingPlayer {
   player: AudioPlayer;

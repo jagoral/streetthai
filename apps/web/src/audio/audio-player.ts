@@ -17,7 +17,8 @@ export interface AudioPlayer {
    * Starts the clip at `url` without sound, for a `play` of the same clip a moment later, which then turns
    * the sound on from the beginning. Call it in the tap: phones let sound start only there. It stops what
    * plays and reports nothing, not even a clip that cannot load. Anything else the player is asked to do
-   * ends it.
+   * ends it. A browser that pauses the clip as the sound comes on has refused it: that `play` rejects with
+   * a `NotAllowedError`.
    */
   prepare(url: string, options?: PlayOptions): void;
   /**
@@ -92,6 +93,7 @@ export function createHtmlAudioPlayer(
     parts.stop();
     prepared = undefined;
     currentClip = undefined;
+    finishCurrent?.();
     element?.pause();
   }
 
@@ -109,7 +111,11 @@ export function createHtmlAudioPlayer(
           if (!audio.muted) resolve();
         };
         audio.addEventListener("ended", end, { signal });
-        audio.addEventListener("pause", () => resolve(), { signal });
+        const pause = () => {
+          if (waiting === undefined || audio.ended) resolve();
+          else reject(new DOMException("The browser paused the clip.", "NotAllowedError"));
+        };
+        audio.addEventListener("pause", pause, { signal });
         audio.addEventListener("error", () => reject(new ClipPlaybackError(url)), { signal });
       });
       if (waiting !== undefined) {
@@ -139,6 +145,7 @@ export function createHtmlAudioPlayer(
     playPart(url, part) {
       prepared = undefined;
       currentClip = undefined;
+      finishCurrent?.();
       element?.pause();
       parts.play(url, part);
     },
