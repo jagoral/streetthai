@@ -1,5 +1,6 @@
 import type { PhraseCard, PhraseLine } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
+import { useRef } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
@@ -44,7 +45,8 @@ export interface PhraseCardScreenProps {
  * no Thai script (ADR-0006). Play is the ball that rides the strokes with the voice. Slower slows both,
  * also mid-phrase, and stays on in every card until tapped again. A card with Reply Variants has a row
  * that opens the exchange. It fades out while the phrase plays, but keeps its place and the focus.
- * A swipe across the phrase opens the one beside it in the list. Save stands beside More. Everything else is in the More sheet.
+ * A swipe across the phrase opens the one beside it in the list. Save stands beside More, and does nothing
+ * while a swipe takes this phrase away. Everything else is in the More sheet.
  */
 export function PhraseCardScreen({
   card,
@@ -58,6 +60,7 @@ export function PhraseCardScreen({
   onBack,
 }: PhraseCardScreenProps) {
   const isSlower = useSlower(slower);
+  const isLeaving = useRef(false);
   const list = saved?.list;
   const line = card.lines[voices.voice];
   const playback = useClipPlayback({
@@ -90,7 +93,14 @@ export function PhraseCardScreen({
             {saved !== undefined && (
               <>
                 <SaveMessage save={saved.save} className="mr-0.5 min-w-0 text-right text-ui-sm" />
-                <SaveButton save={saved.save} />
+                <SaveButton
+                  save={{
+                    ...saved.save,
+                    toggle: () => {
+                      if (!isLeaving.current) saved.save.toggle();
+                    },
+                  }}
+                />
               </>
             )}
             <PhraseMoreSheet
@@ -113,6 +123,9 @@ export function PhraseCardScreen({
         neighbours={neighbours}
         list={list}
         onOpen={onOpen}
+        onLeave={() => {
+          isLeaving.current = true;
+        }}
         drawn={(other) => <PhraseBody card={other} line={other.lines[voices.voice]} list={list} />}
       >
         <PhraseBody

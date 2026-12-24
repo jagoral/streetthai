@@ -351,19 +351,21 @@ test("a swipe in Saved opens the next open phrase, still inside Saved", async ()
     saved: ["how-much", "less-spicy", "pay-cash"],
   });
   await expect.element(neighbour("Next phrase: How much is this?")).toBeInTheDocument();
-  const track = document.querySelector('[data-slot="phrase-swipe"]');
-  if (track === null) throw new Error("no phrase to swipe");
-  for (const [type, clientX] of [
-    ["pointerdown", 320],
-    ["pointermove", 290],
-    ["pointermove", 60],
-    ["pointerup", 60],
-  ] as const) {
-    const at = { bubbles: true, isPrimary: true, pointerId: 1, clientX, clientY: 300 };
-    track.dispatchEvent(new PointerEvent(type, at));
-  }
+  swipeToNext();
   await expect.element(heading("How much is this?")).toBeVisible();
   expect(app.address()).toBe("/phrases/how-much?list=saved");
+});
+
+test("a press on Save while a swipe takes the phrase away leaves that phrase saved", async () => {
+  await mountApp("/phrases/pay-cash?list=saved", { saved: ["how-much", "pay-cash"] });
+  await expect.element(neighbour("Next phrase: How much is this?")).toBeInTheDocument();
+  const bookmark = save.element();
+  swipeToNext();
+  bookmark.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+  await expect.element(heading("How much is this?")).toBeVisible();
+  await page.getByRole("link", { name: "Back to Saved" }).click();
+  await expect.element(page.getByRole("link", { name: "Open: How much is this?" })).toBeVisible();
+  await expect.element(page.getByRole("link", { name: "Open: I'll pay in cash." })).toBeVisible();
 });
 
 test("the address of a locked phrase leads to the Pass page, still inside Saved", async () => {
@@ -523,4 +525,18 @@ async function openWithoutSaves(own: DbConnection) {
 /** Long enough for a scroll event that is already due to reach its listeners. */
 async function framesPassed(): Promise<void> {
   for (const _ of [1, 2]) await new Promise((resolve) => requestAnimationFrame(resolve));
+}
+
+function swipeToNext(): void {
+  const track = document.querySelector('[data-slot="phrase-swipe"]');
+  if (track === null) throw new Error("no phrase to swipe");
+  for (const [type, clientX] of [
+    ["pointerdown", 320],
+    ["pointermove", 290],
+    ["pointermove", 60],
+    ["pointerup", 60],
+  ] as const) {
+    const at = { bubbles: true, isPrimary: true, pointerId: 1, clientX, clientY: 300 };
+    track.dispatchEvent(new PointerEvent(type, at));
+  }
 }

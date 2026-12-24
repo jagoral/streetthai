@@ -16,6 +16,8 @@ export interface PhraseSwipeProps {
   /** The list that the neighbours stand in, unless it is Phrases. */
   list?: PhraseListName | undefined;
   onOpen: (card: PhraseCard) => void;
+  /** Hears that a swipe goes on to a neighbour, before that one opens. */
+  onLeave?: () => void;
   /** Draws a neighbour while it slides in. */
   drawn: (card: PhraseCard) => ReactNode;
   children: ReactNode;
@@ -26,7 +28,14 @@ export interface PhraseSwipeProps {
  * far drag or a quick flick opens the neighbour, anything less springs back, and at an end the phrase
  * gives way only a little. The ball keeps its own drag. A keyboard and a screen reader have two links.
  */
-export function PhraseSwipe({ neighbours, list, onOpen, drawn, children }: PhraseSwipeProps) {
+export function PhraseSwipe({
+  neighbours,
+  list,
+  onOpen,
+  onLeave,
+  drawn,
+  children,
+}: PhraseSwipeProps) {
   const { previous, next } = neighbours;
   const track = useRef<HTMLDivElement>(null);
   const swipe = useRef<Swipe | undefined>(undefined);
@@ -75,6 +84,7 @@ export function PhraseSwipe({ neighbours, list, onOpen, drawn, children }: Phras
       return;
     }
     opening.current = true;
+    onLeave?.();
     void slide(element, Math.sign(by) * element.clientWidth).then(() => {
       if (track.current !== null) onOpen(card);
     });
