@@ -76,8 +76,9 @@ export function viewOf(stage: RideStage): RideView | undefined {
       for (const [index, syllable] of syllables.entries()) {
         const path = syllable.querySelector(fillSelector);
         const drawn = pathOf(index);
-        if (drawn === undefined) path?.removeAttribute("d");
-        else path?.setAttribute("d", drawn);
+        if (path === null || path.getAttribute("d") === (drawn ?? null)) continue;
+        if (drawn === undefined) path.removeAttribute("d");
+        else path.setAttribute("d", drawn);
       }
     },
     showRow(index, glide) {

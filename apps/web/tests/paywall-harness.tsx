@@ -1,3 +1,4 @@
+import { loadFonts } from "./screen-checks.ts";
 import { resetZoom } from "./zoom-text.ts";
 import type { PhraseCard } from "@streetthai/content";
 import { designTokensCss } from "@streetthai/ui";
@@ -42,9 +43,7 @@ export function usePaywallPage(name: string): void {
     const style = document.createElement("style");
     style.textContent = `${designTokensCss}${globalCss}`;
     document.head.append(style);
-    await Promise.all(
-      [400, 500].map((weight) => document.fonts.load(`${weight} 16px "Schibsted Grotesk"`)),
-    );
+    await loadFonts();
   });
 
   beforeEach(async () => {
