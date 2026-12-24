@@ -6,6 +6,7 @@ export const greetings: MapTopic = {
   access: "free",
   time: "7 am",
   promise: "Chat with a neighbour before breakfast.",
+  bestKnown: "hello",
   story:
     "You step out for a walk, and Lek calls from the food stall in your lane. Nat, a friend from a short trip last year, gets off the night bus. A new neighbour joins you.",
   cultureNotes: [

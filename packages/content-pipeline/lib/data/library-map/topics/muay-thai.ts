@@ -6,6 +6,7 @@ export const muayThai: MapTopic = {
   access: "pass",
   time: "A few days later, 7 am",
   promise: "Train, rest and talk to your trainer.",
+  bestKnown: "one-more-round",
   story:
     "You are well again, and Lek calls out as you walk to your first class. The trainer lends you gloves, shows you a kick, holds the pads, and does not believe you are tired.",
   cultureNotes: [],

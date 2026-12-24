@@ -10,6 +10,7 @@ import {
   ownerPage,
   type Library,
   type ManifestItem,
+  type Topic,
 } from "../index.ts";
 
 export const day = "2027-01-05";
@@ -17,7 +18,7 @@ export const day = "2027-01-05";
 /** A library of one Topic whose items are the cards of `pack`, all published and none settled. */
 export function libraryOf(pack: StudioPack, overrides: Partial<Library> = {}): Library {
   return {
-    manifest: { topics: [{ ...topicBase, id: pack.id, items: briefsOf(pack), buildUps: [] }] },
+    manifest: { topics: [topicOf(pack)] },
     texts: new Map(),
     published: [pack],
     reviews: {},
@@ -26,6 +27,19 @@ export function libraryOf(pack: StudioPack, overrides: Partial<Library> = {}): L
     decisions: {},
     spotChecks: {},
     ...overrides,
+  };
+}
+
+/** The Topic of the manifest that a pack was made from. */
+export function topicOf({ id, topic, ...pack }: StudioPack): Topic {
+  const { title = "Draft", ...about } = topic ?? {};
+  return {
+    ...topicBase,
+    id,
+    title,
+    ...("access" in about ? { about } : {}),
+    items: briefsOf({ id, ...pack }),
+    buildUps: pack.buildUps,
   };
 }
 
@@ -143,12 +157,11 @@ function briefsOf(pack: StudioPack): ManifestItem[] {
     if ("amount" in card) {
       return { kind: "price", id, amount: card.amount, reading: "full", situation: "At a stall" };
     }
-    if (!("access" in card)) return { kind: "word", id, ...spoken };
+    if (!("replyVariants" in card)) return { kind: "word", id, ...spoken };
     return {
       kind: "phrase",
       id,
       ...spoken,
-      access: card.access,
       replies: card.replyVariants.length,
     };
   });

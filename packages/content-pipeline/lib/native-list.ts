@@ -70,7 +70,7 @@ function reasonsOf(
   steps: ReadonlySet<string>,
 ): readonly string[] {
   return [
-    ...(brief.kind === "phrase" && brief.access === "free" ? ["free"] : []),
+    ...(brief.kind === "phrase" && topic.about?.access === "free" ? ["free"] : []),
     ...(brief.kind === "phrase" && brief.cue !== undefined ? ["reaction"] : []),
     ...(brief.kind === "word" ? ["single word"] : []),
     ...(steps.has(id) ? ["Build-up"] : []),

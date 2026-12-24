@@ -66,6 +66,7 @@ e2e/                  # Playwright Test flow specs and the `network-guard.ts` fi
 specs/tla/            # TLA+ models
 scripts/g2p/          # [backlog: scripts/g2p/] Build-time Python/TLTK G2P Trie compiler
 tools/oxlint/         # Custom repo-local lint plugins
+tools/library-size/   # Fills a checkout with the whole library map, to measure size and CI time (`library-size.yml`)
 ```
 
 - **Deep-module boundaries (`[enforced-by: .dependency-cruiser.cjs rule deep-module-boundaries]` + `[enforced-by: .dependency-cruiser.cjs rule fixtures-test-only]` + `[enforced-by: .dependency-cruiser.cjs rule no-circular]`):** `lib/` imports freely within its package; external code and `tests/` import only root entry files; package tests live only in `packages/<name>/tests/`; only tests import `src/content/fixtures/`; zero cycles.

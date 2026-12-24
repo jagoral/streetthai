@@ -7,11 +7,13 @@ import {
   createR2Uploader,
   draftDir,
   limited,
+  missingFromApp,
   packFile,
   PipelineSetupError,
   publishPack,
   repoRoot,
   requiredEnv,
+  writeIndex,
   writeJson,
 } from "./index.ts";
 
@@ -42,4 +44,6 @@ const pack = await publishPack(
   },
 );
 await writeJson(packFile(pack.id), pack);
+await writeIndex();
 console.log(`Published ${pack.id} to ${packFile(pack.id)}. Run bun fmt before committing.`);
+for (const line of await missingFromApp([pack.id])) console.log(line);

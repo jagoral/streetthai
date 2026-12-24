@@ -163,7 +163,9 @@ function currentText(
 
 /** Where the first of two rows ends is set once a phrase is drawn, and holds while its Thai does. */
 function withRowBreak(card: LibraryCard, published: LibraryCard | undefined): LibraryCard {
-  if (!("access" in card) || published === undefined || !("access" in published)) return card;
+  if (!("replyVariants" in card) || published === undefined || !("replyVariants" in published)) {
+    return card;
+  }
   const { firstRow } = published;
   const isSame = card.lines.male.thai === published.lines.male.thai;
   return isSame && firstRow !== undefined ? { ...card, firstRow } : card;

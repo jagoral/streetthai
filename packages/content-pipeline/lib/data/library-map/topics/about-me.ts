@@ -6,6 +6,7 @@ export const aboutMe: MapTopic = {
   access: "pass",
   time: "12 noon",
   promise: "Answer the questions everyone asks.",
+  bestKnown: "where-from",
   story:
     "Two of Nat's friends join you. They want to know where you are from, how long you are staying, who you came with and what you do. You ask them back.",
   cultureNotes: [],

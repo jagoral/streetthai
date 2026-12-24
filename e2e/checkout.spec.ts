@@ -1,4 +1,4 @@
-import thinSlice from "../src/content/packs/thin-slice.json" with { type: "json" };
+import shopping from "../src/content/packs/shopping.json" with { type: "json" };
 import { fakeCheckout, issuedCode, passPayload } from "./fake-checkout.ts";
 import { expect, test } from "./network-guard.ts";
 
@@ -7,8 +7,8 @@ test.use({ serviceWorkers: "block" });
 test("a locked phrase opens the Paywall, and buying the Thailand Pass opens the phrase", async ({
   page,
 }) => {
-  const locked = thinSlice.phrases.find(({ access }) => access === "pass");
-  if (locked === undefined) throw new Error("the committed pack has no locked phrase");
+  const [locked] = shopping.phrases;
+  if (locked === undefined) throw new Error("the committed pack has no phrase");
   const title = locked.meaning.replace(/\.$/, "");
   const openedPayloads = await fakeCheckout(page);
 

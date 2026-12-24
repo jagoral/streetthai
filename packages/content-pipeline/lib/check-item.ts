@@ -52,7 +52,6 @@ export function checkPhrase(brief: PhraseBrief, text: string): Check<PhraseCard>
     {
       id: brief.id,
       status: "generated",
-      access: brief.access,
       meaning,
       tip,
       ...(brief.cue === undefined ? {} : { cue: brief.cue }),

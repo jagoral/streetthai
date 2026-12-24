@@ -1,4 +1,5 @@
-import { phraseGate, type PhraseCard, type Voice } from "@streetthai/content";
+import { phraseGate, type PhraseSummary, type TopicPhrase, type Voice } from "@streetthai/content";
+import { phraseSizes } from "@streetthai/ui";
 import { Link } from "@tanstack/react-router";
 import { memo, useId, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -23,7 +24,8 @@ import { SavedLink } from "../saved/saved-link.tsx";
 import { passHeading } from "./pass-heading.ts";
 
 export interface PhraseListProps {
-  phrases: readonly PhraseCard[];
+  /** A phrase whose card is not loaded shows its meaning, and an open one leads to its page. */
+  phrases: readonly (TopicPhrase | PhraseSummary)[];
   audio: AudioPlayer;
   voice?: Voice;
   motion?: RideMotion | undefined;
@@ -61,9 +63,10 @@ export function PhraseList({
   const [lastPlayed, setLastPlayed] = useState<string | undefined>(undefined);
   const open = phrases.filter((card) => phraseGate(card, access) === "open");
   const locked = phrases.filter((card) => phraseGate(card, access) === "locked");
-  const activeId = lastPlayed ?? open[0]?.id;
+  const cards = open.filter(isCard);
+  const activeId = lastPlayed ?? cards[0]?.id;
   const endedAt = access?.passEndedAt ?? null;
-  const isPreview = open.some((card) => card.lines[voice].clip?.source === "preview");
+  const isPreview = cards.some((card) => card.lines[voice].clip?.source === "preview");
 
   return (
     <AppShell title="Phrases" gutter="close" note={isPreview ? "Preview Audio" : undefined}>
@@ -94,17 +97,21 @@ export function PhraseList({
         <BodyText>No phrases yet.</BodyText>
       ) : (
         <ul className="-mx-3 flex flex-col gap-1 pt-2">
-          {open.map((card) => (
-            <PhraseRow
-              key={card.id}
-              card={card}
-              voice={voice}
-              audio={audio}
-              motion={motion}
-              active={card.id === activeId}
-              onPlay={setLastPlayed}
-            />
-          ))}
+          {open.map((phrase) =>
+            isCard(phrase) ? (
+              <PhraseRow
+                key={phrase.id}
+                card={phrase}
+                voice={voice}
+                audio={audio}
+                motion={motion}
+                active={phrase.id === activeId}
+                onPlay={setLastPlayed}
+              />
+            ) : (
+              <PlainRow key={phrase.id} phrase={phrase} />
+            ),
+          )}
         </ul>
       )}
       {locked.length > 0 && (
@@ -136,7 +143,7 @@ export function PhraseList({
 }
 
 export interface LockedPhraseLinkProps {
-  phrase: Pick<PhraseCard, "id" | "meaning">;
+  phrase: Pick<PhraseSummary, "id" | "meaning">;
   focusReturn: FocusReturn;
   /** The list that the row stands in, and that closing the Paywall returns to. */
   list: PhraseListName;
@@ -166,8 +173,39 @@ export function LockedPhraseLink({ phrase, focusReturn, list }: LockedPhraseLink
   );
 }
 
+function isCard(phrase: TopicPhrase | PhraseSummary): phrase is TopicPhrase {
+  return "lines" in phrase;
+}
+
+/** A phrase whose card did not load. It is as tall as a card with one row of strokes, so
+ * little moves when the card comes. */
+export function PlainRow({ phrase: { id, meaning }, list }: PlainRowProps) {
+  return (
+    <li data-slot="plain-row" className="relative flex gap-1 pt-2.5 pb-1.5 pl-3 wrap-anywhere">
+      <Link
+        to="/phrases/$id"
+        params={{ id }}
+        search={listSearch(list)}
+        viewTransition={fadeChange}
+        aria-label={`Open: ${meaning}`}
+        className="touch-control flex min-w-0 flex-1 flex-col gap-1.5 text-ui-lead"
+      >
+        {asTitle(meaning)}
+        <span aria-hidden="true" style={{ height: phraseSizes.list.rowHeight }} />
+      </Link>
+      <span className="size-11 shrink-0" />
+    </li>
+  );
+}
+
+export interface PlainRowProps {
+  phrase: Pick<PhraseSummary, "id" | "meaning">;
+  /** The list that the row stands in, unless it is Phrases. */
+  list?: PhraseListName;
+}
+
 export interface PhraseRowProps {
-  card: PhraseCard;
+  card: TopicPhrase;
   voice: Voice;
   audio: AudioPlayer;
   motion: RideMotion | undefined;

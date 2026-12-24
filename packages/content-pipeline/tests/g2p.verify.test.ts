@@ -1,5 +1,5 @@
 import * as fc from "fast-check";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { z } from "zod";
@@ -260,7 +260,6 @@ describe("polite particles", () => {
               situation: "At a stall",
               intent: "Ask.",
               sentence: question ? "question" : "statement",
-              access: "free",
               replies: 2,
             },
             JSON.stringify({
@@ -408,19 +407,18 @@ interface ToneForm {
 /** Loanwords whose spoken tone no letter shows and no chapter or corpus entry fixes. */
 const awaitingNativeVerdict = ["แบงก์", "มิเตอร์", "สลิป"];
 
-const committed = parseStudioPack(
-  JSON.parse(
-    readFileSync(join(import.meta.dirname, "../../../src/content/packs/thin-slice.json"), "utf8"),
-  ),
-);
-const committedLines: readonly ToneLine[] = [
-  ...committed.phrases.flatMap((card) => [
-    card.lines,
-    ...card.replyVariants.map((reply) => reply.lines),
-  ]),
-  ...committed.prices.map((item) => item.lines),
-  ...committed.dishes.map((dish) => dish.sentences),
-].flatMap((said) => Object.values(said));
+const packsDir = join(import.meta.dirname, "../../../src/content/packs");
+const committedLines: readonly ToneLine[] = readdirSync(packsDir)
+  .map((file) => parseStudioPack(JSON.parse(readFileSync(join(packsDir, file), "utf8"))))
+  .flatMap((pack) => [
+    ...pack.phrases.flatMap((card) => [
+      card.lines,
+      ...card.replyVariants.map((reply) => reply.lines),
+    ]),
+    ...pack.prices.map((item) => item.lines),
+    ...pack.dishes.map((dish) => dish.sentences),
+  ])
+  .flatMap((said) => Object.values(said));
 
 /** Corpus Thai is often chat slang or digits, which no spelling can be divided into. */
 function mismatchesIfReadable(line: ToneLine): readonly (readonly string[])[] {

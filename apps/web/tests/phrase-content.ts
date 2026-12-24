@@ -1,7 +1,7 @@
 import {
   type Clip,
   type Particle,
-  type PhraseCard,
+  type TopicPhrase,
   type PhraseLine,
   type Syllable,
   type Voice,
@@ -9,19 +9,20 @@ import {
 import { tones, type Tone } from "@streetthai/ui";
 import clipUrl from "../../../src/content/fixtures/fixture-clip.mp3?url";
 import goldenCorpus from "../../../src/content/fixtures/g2p-golden-corpus.json";
+import { allPhrases } from "./all-phrases.ts";
 import { placeholderCatalog } from "./placeholder-catalog.ts";
 
 export const fixtureClipUrl = clipUrl;
 
-const seededPhrases = await placeholderCatalog.listPhrases();
+const seededPhrases = await allPhrases(placeholderCatalog);
 
 /** The placeholder fixture Phrase Cards. */
-export function seedPhrases(): readonly PhraseCard[] {
+export function seedPhrases(): readonly TopicPhrase[] {
   return seededPhrases;
 }
 
 /** A seeded card with the fixture clip on one voice's line. */
-export function cardWithClip(voice: Voice, source: Clip["source"] = "preview"): PhraseCard {
+export function cardWithClip(voice: Voice, source: Clip["source"] = "preview"): TopicPhrase {
   const [card] = seedPhrases();
   if (card === undefined) throw new Error("the seed has no phrase cards");
   return {
@@ -35,12 +36,13 @@ export function cardWithClip(voice: Voice, source: Clip["source"] = "preview"): 
  * sentences, long Thai with stacked tone marks, and their long glosses and notes as the meaning
  * and Tip.
  */
-export function worstCaseCard(): PhraseCard {
+export function worstCaseCard(): TopicPhrase {
   const male = corpusEntry("SS-10");
   const female = corpusEntry("SS-13");
   return {
     id: "worst-case",
     status: "placeholder",
+    topicId: "placeholder",
     access: "free",
     meaning: `${male.gloss} ${female.gloss}`,
     tip: `${male.notes} ${female.notes}`,

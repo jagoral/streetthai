@@ -1,5 +1,8 @@
 import { expect, test } from "vitest";
+import { committedLibrary } from "../committed.ts";
 import { createContentCatalog, currentPhraseId, retiredPhrases } from "../index.ts";
+
+const { phrases } = createContentCatalog("internal", committedLibrary);
 
 const retired = new Map([
   ["pay-with-card", "pay-by-card"],
@@ -24,8 +27,7 @@ test("a mistake that sends two phrases to each other still ends", () => {
   expect(["loop-a", "loop-b"]).toContain(currentPhraseId("loop-a", retired));
 });
 
-test("every retired phrase is out of the packs, and its replacement is in one", async () => {
-  const phrases = await createContentCatalog("internal").listPhrases();
+test("every retired phrase is out of the packs, and its replacement is in one", () => {
   const published = new Set(phrases.map(({ id }) => id));
   for (const id of retiredPhrases.keys()) {
     expect(published.has(id), `${id} is retired and still in a pack`).toBe(false);
@@ -33,7 +35,6 @@ test("every retired phrase is out of the packs, and its replacement is in one", 
   }
 });
 
-test("every phrase id fits the 128 characters that the Memory Bank stores", async () => {
-  const phrases = await createContentCatalog("internal").listPhrases();
+test("every phrase id fits the 128 characters that the Memory Bank stores", () => {
   expect(phrases.filter(({ id }) => id.length > 128)).toEqual([]);
 });

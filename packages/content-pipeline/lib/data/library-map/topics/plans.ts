@@ -6,6 +6,7 @@ export const plans: MapTopic = {
   access: "pass",
   time: "7:30 pm",
   promise: "Invite, agree, run late and say sorry.",
+  bestKnown: "lets-go-eat",
   story:
     "Nat texts: dinner tonight? You agree on a place and still arrive late. Nat's friends are there too. After two plates and one beer you are all planning a trip to the sea.",
   cultureNotes: [],

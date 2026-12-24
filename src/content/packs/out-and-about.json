@@ -1,0 +1,851 @@
+{
+  "id": "out-and-about",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": false,
+  "topic": {
+    "title": "Out and about",
+    "access": "pass",
+    "story": "You and Nat see the temple and its small museum. Then you find a cafe, charge your phone, and end the afternoon with a massage. Between cities is for travel days.",
+    "cultureNotes": [],
+    "scenes": [
+      {
+        "id": "temple-and-museum",
+        "title": "Temple and museum",
+        "phrases": ["admission-fee", "take-photo"]
+      },
+      {
+        "id": "cafe-and-massage",
+        "title": "Cafe and massage",
+        "phrases": ["wifi-password"]
+      }
+    ],
+    "bestKnown": "take-photo"
+  },
+  "phrases": [
+    {
+      "id": "admission-fee",
+      "status": "generated",
+      "meaning": "How much is the admission fee?",
+      "tip": "Kâa-kâo is the fee to go in, and both parts have a falling tone.",
+      "lines": {
+        "male": {
+          "thai": "ค่าเข้าเท่าไหร่ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kâa",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kâo",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tâo",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/admission-fee-male-8f54cee32e6e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.56, 1.2, 1.48, 1.76],
+              "ends": [0.56, 1.2, 1.48, 1.76, 2.02],
+              "length": 2.19
+            }
+          }
+        },
+        "female": {
+          "thai": "ค่าเข้าเท่าไหร่คะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "kâa",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kâo",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tâo",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/admission-fee-female-bdde562e0781.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.48, 1.34, 1.64, 2.02],
+              "ends": [0.46, 1.1, 1.64, 2.02, 2.26],
+              "length": 2.48
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "The admission fee is 95 baht.",
+          "lines": {
+            "male": {
+              "thai": "ค่าเข้าเก้าสิบห้าบาทครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kâa",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kâo",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gâao",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sìp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/admission-fee-reply-1-male-3e8f41b8de50.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.48, 1.04, 1.32, 1.58, 1.88, 2.16],
+                  "ends": [0.48, 0.84, 1.32, 1.58, 1.88, 2.16, 2.44],
+                  "length": 2.61
+                }
+              }
+            },
+            "female": {
+              "thai": "ค่าเข้าเก้าสิบห้าบาทค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "kâa",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kâo",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gâao",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sìp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/admission-fee-reply-1-female-09eab6fd4dc7.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.5, 0.88, 1.42, 1.68, 1.98, 2.32],
+                  "ends": [0.5, 0.88, 1.4, 1.66, 1.96, 2.32, 2.56],
+                  "length": 2.72
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "How many people?",
+          "lines": {
+            "male": {
+              "thai": "มากี่คนครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kon",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/admission-fee-reply-2-male-a00eb852bf81.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.38, 0.6, 0.92, 1.24],
+                  "ends": [0.52, 0.9, 1.22, 1.54],
+                  "length": 1.75
+                }
+              }
+            },
+            "female": {
+              "thai": "มากี่คนคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kon",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/admission-fee-reply-2-female-0b0b5a68a270.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.5, 0.76, 1.1],
+                  "ends": [0.48, 0.74, 1.1, 1.36],
+                  "length": 1.62
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "take-photo",
+      "status": "generated",
+      "meaning": "Can I take a photo here?",
+      "tip": "Gesture to the spot as you say dtrong níi so they know exactly where you mean.",
+      "lines": {
+        "male": {
+          "thai": "ถ่ายรูปตรงนี้ได้ไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "tàai",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rûup",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtrong",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/take-photo-male-f905f9498318.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.5, 0.8, 1.06, 1.36, 1.6, 1.76],
+              "ends": [0.5, 0.8, 1.06, 1.36, 1.6, 1.76, 2.06],
+              "length": 2.25
+            }
+          }
+        },
+        "female": {
+          "thai": "ถ่ายรูปตรงนี้ได้ไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "tàai",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rûup",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtrong",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/take-photo-female-a5ac17d9ef78.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.52, 0.82, 1.04, 1.3, 1.52, 1.72],
+              "ends": [0.52, 0.8, 1.04, 1.3, 1.52, 1.72, 1.96],
+              "length": 2.19
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Yes, go right ahead.",
+          "lines": {
+            "male": {
+              "thai": "ได้เลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/take-photo-reply-1-male-04e4c0700dc4.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.54, 0.82],
+                  "ends": [0.54, 0.82, 1.22],
+                  "length": 1.49
+                }
+              }
+            },
+            "female": {
+              "thai": "ได้เลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/take-photo-reply-1-female-0e1761e4b559.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.5, 0.82],
+                  "ends": [0.5, 0.8, 1.2],
+                  "length": 1.49
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "You can't take photos here.",
+          "lines": {
+            "male": {
+              "thai": "ตรงนี้ถ่ายไม่ได้ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tàai",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/take-photo-reply-2-male-a50535805a3e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.5, 1.18, 1.46, 1.62, 1.96],
+                  "ends": [0.46, 1.16, 1.46, 1.62, 1.96, 2.26],
+                  "length": 2.46
+                }
+              }
+            },
+            "female": {
+              "thai": "ตรงนี้ถ่ายไม่ได้ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tàai",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/take-photo-reply-2-female-bd8e14f156d0.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.42, 1.06, 1.38, 1.54, 1.94],
+                  "ends": [0.38, 1.04, 1.36, 1.54, 1.92, 2.16],
+                  "length": 2.35
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wifi-password",
+      "status": "generated",
+      "meaning": "What is the Wi-Fi password?",
+      "tip": "Keep both syllables of wai-fai on a flat mid tone so staff catch it right away.",
+      "lines": {
+        "male": {
+          "thai": "รหัสไวไฟอะไรครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "rá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "hàt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wai",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "fai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "à",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/wifi-password-male-9c0320e8e6d7.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.28, 0.64, 0.96, 1.32, 1.4, 1.68],
+              "ends": [0.28, 0.64, 0.96, 1.32, 1.4, 1.66, 1.98],
+              "length": 2.14
+            }
+          }
+        },
+        "female": {
+          "thai": "รหัสไวไฟอะไรคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "rá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "hàt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wai",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "fai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "à",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/wifi-password-female-55d8603096aa.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.28, 0.6, 0.88, 1.2, 1.28, 1.54],
+              "ends": [0.24, 0.6, 0.84, 1.2, 1.28, 1.54, 1.78],
+              "length": 1.99
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "It's on the receipt.",
+          "lines": {
+            "male": {
+              "thai": "อยู่ที่ใบเสร็จครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "yùu",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bai",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sèt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/wifi-password-reply-1-male-b123d1595596.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.5, 0.78, 1.08, 1.5],
+                  "ends": [0.5, 0.78, 1.02, 1.5, 1.78],
+                  "length": 1.99
+                }
+              }
+            },
+            "female": {
+              "thai": "อยู่ที่ใบเสร็จค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "yùu",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bai",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sèt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/wifi-password-reply-1-female-068c22c4f466.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.48, 0.66, 0.92, 1.32],
+                  "ends": [0.48, 0.66, 0.92, 1.32, 1.6],
+                  "length": 1.83
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "I'll write it down for you.",
+          "lines": {
+            "male": {
+              "thai": "เดี๋ยวเขียนให้นะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kǐan",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/wifi-password-reply-2-male-33bf525db869.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.48, 1, 1.24, 1.38],
+                  "ends": [0.48, 1, 1.24, 1.38, 1.78],
+                  "length": 2.01
+                }
+              }
+            },
+            "female": {
+              "thai": "เดี๋ยวเขียนให้นะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kǐan",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/wifi-password-reply-2-female-5d91754ae0ce.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.44, 0.92, 1.16, 1.34],
+                  "ends": [0.44, 0.92, 1.16, 1.32, 1.62],
+                  "length": 1.93
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "prices": [],
+  "dishes": [],
+  "words": [],
+  "buildUps": []
+}

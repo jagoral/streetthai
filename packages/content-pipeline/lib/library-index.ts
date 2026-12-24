@@ -1,0 +1,39 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { indexOf, type LibraryIndex } from "@streetthai/content";
+import { repoRoot, writeJson } from "./draft.ts";
+import { workingCopy } from "./library-source.ts";
+import { readLibrary, type Library } from "./library.ts";
+
+/** The index the app reads before it loads a pack, relative to the repository root. */
+export const indexFile = "src/content/index.json";
+
+/** The index of the published packs, in the order of the library map. */
+export function publishedIndex({ manifest, published }: Library): LibraryIndex {
+  const packs = new Map(published.map((pack) => [pack.id, pack]));
+  const inMapOrder = manifest.topics.map(({ id }) => packs.get(id));
+  return indexOf(inMapOrder.filter((pack) => pack !== undefined));
+}
+
+/** Writes the index of the packs on disk. Every command that writes a pack ends with it. */
+export async function writeIndex(): Promise<void> {
+  await writeJson(indexFile, publishedIndex(await readLibrary(workingCopy(repoRoot))));
+}
+
+/**
+ * What to do for each pack that the app does not load yet. It reads the list as text, because the list
+ * imports the index, which may be broken while a command repairs it.
+ */
+export async function missingFromApp(ids: readonly string[]): Promise<readonly string[]> {
+  const list = await readFile(join(repoRoot, registryFile), "utf8");
+  return unlisted(ids, list).map(
+    (id) => `The app does not load ${id} yet: add it to ${registryFile}, in the order of the map.`,
+  );
+}
+
+/** The packs that the source of the list does not import. */
+export function unlisted(ids: readonly string[], list: string): readonly string[] {
+  return ids.filter((id) => !list.includes(`/packs/${id}.json`));
+}
+
+const registryFile = "packages/content/lib/packs.ts";

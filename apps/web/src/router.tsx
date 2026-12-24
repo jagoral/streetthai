@@ -1,4 +1,5 @@
 import { createContentCatalog } from "@streetthai/content";
+import { committedLibrary } from "@streetthai/content/committed";
 import { designTokensCss } from "@streetthai/ui";
 import { createRouter } from "@tanstack/react-router";
 import { createClientOnlyFn } from "@tanstack/react-start";
@@ -44,7 +45,7 @@ export function getRouter() {
     designTokensCss,
     db,
     registerServiceWorker,
-    content: createContentCatalog(BUILD_MODE),
+    content: createContentCatalog(BUILD_MODE, committedLibrary),
     ...putThaiFirst(
       createHtmlAudioPlayer(undefined, parts),
       createWebClickSounds({

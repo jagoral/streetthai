@@ -49,6 +49,14 @@ export class LibraryFileError extends Error {
   }
 }
 
+/** Thrown when two files hold a text for one item, so nobody knows which one was reviewed. */
+export class DoubleTextError extends Error {
+  constructor(ids: readonly string[]) {
+    super(`More than one file in ${textsFolder} has a text for ${ids.join(", ")}. Keep the newer.`);
+    this.name = "DoubleTextError";
+  }
+}
+
 export async function readLibrary(source: LibrarySource): Promise<Library> {
   const read = async (path: string): Promise<string> => {
     const text = await source.read(path);
@@ -72,7 +80,7 @@ export async function readLibrary(source: LibrarySource): Promise<Library> {
     ]);
   return {
     manifest: parseManifest(manifest),
-    texts: new Map(texts.flatMap((topic) => [...parseLibraryTexts(topic)])),
+    texts: oneTextEach(texts.flatMap((topic) => [...parseLibraryTexts(topic)])),
     published: packs.map((pack) => parseStudioPack(JSON.parse(pack))),
     reviews: reviewsSchema.parse(JSON.parse(reviews)),
     nativeList: nativeListSchema.parse(JSON.parse(nativeList)),
@@ -80,4 +88,11 @@ export async function readLibrary(source: LibrarySource): Promise<Library> {
     decisions: decisionsSchema.parse(JSON.parse(decisions)),
     spotChecks: spotChecksSchema.parse(JSON.parse(spotChecks)),
   };
+}
+
+function oneTextEach(texts: readonly (readonly [string, string])[]): LibraryTexts {
+  const ids = texts.map(([id]) => id);
+  const twice = ids.filter((id, index) => ids.indexOf(id) !== index);
+  if (twice.length > 0) throw new DoubleTextError(twice);
+  return new Map(texts);
 }

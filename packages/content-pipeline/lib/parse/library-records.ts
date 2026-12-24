@@ -175,7 +175,8 @@ function hasEachOnce(answers: readonly Identified[]): boolean {
 }
 
 const spotCheckRecordSchema = z.strictObject({
-  packHash: hash,
+  /** The hash of the text and clips of every card the pack had, by id. */
+  cards: z.record(id, hash),
   passed: z.boolean(),
   reviewer: text,
   date,

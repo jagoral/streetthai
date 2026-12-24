@@ -1,5 +1,5 @@
 import { Navigate, createFileRoute } from "@tanstack/react-router";
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, useMemo } from "react";
 import { useAccess } from "../billing/access-store.ts";
 import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
 import { phraseListItems } from "../features/phrases/phrase-rows.ts";
@@ -10,13 +10,7 @@ import { ByWidth } from "../stage/by-width.tsx";
 import { ListPane, ListStage } from "../stage/list-stage.tsx";
 import { StageFrame } from "../stage/stage-frame.tsx";
 
-export const Route = createFileRoute("/saved")({
-  loader: async ({ context }) => {
-    const cards = await context.content.listPhrases();
-    return { cards, items: phraseListItems(cards) };
-  },
-  component: SavedPage,
-});
+export const Route = createFileRoute("/saved")({ component: SavedPage });
 
 /** When the device cannot read its saves there is nothing to show here, so Phrases opens instead. */
 function SavedPage() {
@@ -26,13 +20,15 @@ function SavedPage() {
 }
 
 function SavedOnPhone() {
-  const { cards, items } = Route.useLoaderData();
-  const { access, audio, db, focusReturn, listScroll, saved } = Route.useRouteContext();
+  const { access, audio, clock, content, db, focusReturn, listScroll, saved } =
+    Route.useRouteContext();
+  const items = useMemo(() => phraseListItems(content.phrases), [content]);
   useLayoutEffect(() => listScroll.follow("saved"), [listScroll]);
   return (
     <SavedScreen
       rows={useSavedRows(saved, items)}
-      cards={cards}
+      content={content}
+      clock={clock}
       audio={audio}
       voice={useLearnerVoice(db)}
       access={useAccess(access)}
@@ -44,8 +40,8 @@ function SavedOnPhone() {
 
 /** A desktop shows Saved beside an open phrase: the last saved one, or the first of Phrases. */
 function SavedOnDesktop() {
-  const { items } = Route.useLoaderData();
-  const { saved, stage } = Route.useRouteContext();
+  const { content, saved, stage } = Route.useRouteContext();
+  const items = useMemo(() => phraseListItems(content.phrases), [content]);
   const rows = useSavedRows(saved, items);
   const first = rows?.[0] ?? items[0];
   if (rows !== undefined && first !== undefined) {

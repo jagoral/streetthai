@@ -12,6 +12,7 @@ import type { LibraryCard } from "./map-lines.ts";
 import { missingFromNativeList } from "./native-list.ts";
 import type { Topic } from "./parse/manifest.ts";
 import { textHash } from "./text-hash.ts";
+import { packTopic, refreshedPacks } from "./topic-packs.ts";
 
 /** Thrown when anything in the library is unsettled. It names every item, and nothing is recorded. */
 export class RecordingRefusedError extends Error {
@@ -76,7 +77,7 @@ export class ApprovedLibrary {
     );
     const own = topic.items.flatMap(({ id, kind }) => {
       const card = cards.get(id)?.card;
-      return card === undefined ? [] : [{ kind, card }];
+      return card === undefined ? [] : [{ id, kind, card }];
     });
     const ofKind = (wanted: string) =>
       own.filter(({ kind }) => kind === wanted).map(({ card }) => card);
@@ -84,6 +85,11 @@ export class ApprovedLibrary {
       id: topic.id,
       automatedChecksPassed: true,
       spotCheck: null,
+      isWhole: true,
+      topic: packTopic(
+        topic,
+        new Set(own.flatMap(({ kind, id }) => (kind === "phrase" ? [id] : []))),
+      ),
       phrases: ofKind("phrase"),
       prices: ofKind("price"),
       dishes: ofKind("dish"),
@@ -95,8 +101,8 @@ export class ApprovedLibrary {
   }
 
   /**
-   * What stops a draft from being published: a text or an access label that is not the settled one, and
-   * an item that is missing, because publishing would take it away from Learners.
+   * What stops a draft from being published: a text that is not the settled one, and an item that is
+   * missing, because publishing would take it away from Learners.
    */
   draftProblems(draft: StudioPack): readonly string[] {
     const settled = new Map(cardsOf(this.packOf(draft.id)));
@@ -104,12 +110,8 @@ export class ApprovedLibrary {
     return [
       ...[...drafted].flatMap(([id, card]) => {
         const approved = settled.get(id);
-        if (approved === undefined || textHash(approved) !== textHash(card)) {
-          return [`${id} has a text nobody approved.`];
-        }
-        return accessOf(approved) === accessOf(card)
-          ? []
-          : [`${id} is ${accessOf(card)} in the draft and ${accessOf(approved)} in the library.`];
+        const isApproved = approved !== undefined && textHash(approved) === textHash(card);
+        return isApproved ? [] : [`${id} has a text nobody approved.`];
       }),
       ...[...settled.keys()]
         .filter((id) => !drafted.has(id))
@@ -122,10 +124,25 @@ export class ApprovedLibrary {
     ];
   }
 
+  /**
+   * The pack Learners get once `recorded` joins what is published: its cards replace theirs, and a cut
+   * phrase that still waits for its replacement stays.
+   */
+  packWith(recorded: StudioPack): StudioPack {
+    const published = [...this.published, recorded];
+    const pack = refreshedPacks({ ...this.#library, published }).find(
+      ({ id }) => id === recorded.id,
+    );
+    if (pack === undefined) throw new UnknownTopicError(recorded.id);
+    return pack;
+  }
+
+  readonly #library: Library;
   readonly #items: readonly LibraryItem[];
   readonly #topics: readonly Topic[];
 
   private constructor(library: Library, items: readonly LibraryItem[]) {
+    this.#library = library;
     this.published = library.published;
     this.spotChecks = library.spotChecks;
     this.#items = items;
@@ -142,16 +159,11 @@ export async function approvedOnMain(root: string): Promise<ApprovedLibrary> {
   return ApprovedLibrary.open(await readLibrary(await mergedMain(root)));
 }
 
-function accessOf(card: LibraryCard): string | undefined {
-  return "access" in card ? card.access : undefined;
-}
-
-function cardFor({ state, card, brief, hash, published }: LibraryItem): LibraryCard | undefined {
+function cardFor({ state, card, hash, published }: LibraryItem): LibraryCard | undefined {
   if (state === "held") return published;
   if (state !== "approved" || card === undefined) return undefined;
   const isUnchanged = published !== undefined && textHash(published) === hash;
-  const current = isUnchanged ? published : card;
-  return brief.kind === "phrase" ? { ...current, access: brief.access } : current;
+  return isUnchanged ? published : card;
 }
 
 function itemProblems(item: LibraryItem, { nativeList }: Library): readonly string[] {

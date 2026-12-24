@@ -11,6 +11,8 @@
     "lint": {},
     "build": {
       "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/src/content/**"],
+      "env": ["VITE_CONTENT_BUILD_MODE"],
       "outputs": [".output/**"]
     },
     "fmt:check": {},

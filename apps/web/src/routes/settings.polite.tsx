@@ -1,11 +1,11 @@
 import { Navigate, createFileRoute } from "@tanstack/react-router";
+import { loadSampleCard } from "../features/phrases/phrase-cards.ts";
 import { PoliteStage } from "../features/settings/polite-stage.tsx";
 import { ByWidth } from "../stage/by-width.tsx";
 
 export const Route = createFileRoute("/settings/polite")({
   ssr: false,
-  loader: async ({ context: { content } }) =>
-    (await content.getPhrase("takeaway")) ?? (await content.listPhrases())[0],
+  loader: ({ context }) => loadSampleCard(context.content, "takeaway"),
   component: PolitePage,
 });
 

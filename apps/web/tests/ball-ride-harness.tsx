@@ -1,8 +1,9 @@
+import { allPhrases } from "./all-phrases.ts";
 import { resetZoom } from "./zoom-text.ts";
 import {
   syllableAt,
   type ClipTiming,
-  type PhraseCard,
+  type TopicPhrase,
   type PhraseLine,
   type SpokenLine,
   type SyllableMoment,
@@ -22,7 +23,7 @@ import { pageReady } from "./page-changed.ts";
 import { PhraseCardPage } from "./phrase-card-page.tsx";
 import { mountRoutes, type MountedRoutes, type MountRoutesOptions } from "./router-harness.tsx";
 
-export const phrases = await frozenCatalog.listPhrases();
+export const phrases = await allPhrases(frozenCatalog);
 export const firstSound = 0.01;
 export const running = 0.05;
 export const flight = 340;
@@ -70,7 +71,7 @@ export interface MountedCard {
 }
 
 export async function mountCard(
-  card: PhraseCard,
+  card: TopicPhrase,
   motion: FakeRideMotion | undefined = new FakeRideMotion(),
   audio = new FakeAudioPlayer(),
 ): Promise<MountedCard> {
@@ -108,13 +109,13 @@ export function mountPaths(options: MountRoutesOptions): MountedRoutes {
   return routes;
 }
 
-export function phraseCard(id: string): PhraseCard {
+export function phraseCard(id: string): TopicPhrase {
   const card = phrases.find((phrase) => phrase.id === id);
   if (card === undefined) throw new Error(`the pack has no ${id}`);
   return card;
 }
 
-export function shortCard(): PhraseCard {
+export function shortCard(): TopicPhrase {
   return phraseCard("less-spicy");
 }
 

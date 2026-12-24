@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createContentCatalog } from "@streetthai/content";
+import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import { BUILD_MODE } from "../src/build-mode.ts";
+import { loadBuildContent } from "../src/build-content.ts";
 import viteConfig, {
   nitroOptions,
   prerenderedRoutes,
@@ -81,11 +83,40 @@ test("the service worker build fails loudly when Nitro has not set its public ou
   ).toThrow(expect.objectContaining({ name: "ServiceWorkerBuildError" }));
 });
 
+test("a live build stops while a free Topic is missing, and other builds load the committed packs", async () => {
+  await expect(loadBuildContent("live")).rejects.toThrow("The free Topic greetings is missing");
+  for (const mode of ["internal", "user-testing"] as const) {
+    const content = await loadBuildContent(mode);
+    expect(content.phrases.length).toBeGreaterThan(0);
+  }
+});
+
+test("a build stops when the index and the packs differ, and names the command that writes it", async () => {
+  const [first, ...rest] = committedLibrary.index;
+  if (first === undefined) throw new Error("the index is empty");
+  const stale = { ...committedLibrary, index: [{ ...first, isWhole: !first.isWhole }, ...rest] };
+  await expect(loadBuildContent("internal", stale)).rejects.toThrow("Run bun run content:topics.");
+});
+
+test("a build stops when a published pack is not in packs.ts, and says where to add it", async () => {
+  const lacking = { ...committedLibrary, entries: committedLibrary.entries.slice(1) };
+  const all = committedLibrary.index.map(({ id }) => id).join(", ");
+  await expect(loadBuildContent("internal", lacking)).rejects.toThrow(
+    `packages/content/lib/packs.ts must list these packs in this order: ${all}. It lists `,
+  );
+});
+
+test("the app runs in the build mode whose content was checked, whatever an env file says", () => {
+  expect(viteConfig.define).toEqual({
+    "import.meta.env.VITE_CONTENT_BUILD_MODE": `"${BUILD_MODE}"`,
+  });
+});
+
 test("the four root tabs, the Settings screens, every loaded Phrase Card, exchange and dish page, the price drill and the legal pages are prerendered through both Nitro routeRules and tanstackStart pages", async () => {
-  const catalog = createContentCatalog(BUILD_MODE);
-  const phraseCards = (await catalog.listPhrases()).map(({ id }) => `/phrases/${id}`);
-  const exchanges = (await catalog.listPhrases())
-    .filter(({ replyVariants }) => replyVariants.length > 0)
+  const catalog = createContentCatalog(BUILD_MODE, committedLibrary);
+  const phraseCards = catalog.phrases.map(({ id }) => `/phrases/${id}`);
+  const exchanges = catalog.phrases
+    .filter(({ replies }) => replies > 0)
     .map(({ id }) => `/phrases/${id}/replies`);
   const dishPages = (await catalog.listDishes()).map(({ slug }) => `/food/${slug}`);
   for (const pages of [phraseCards, exchanges, dishPages]) expect(pages.length).toBeGreaterThan(0);

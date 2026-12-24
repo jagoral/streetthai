@@ -1,6 +1,6 @@
 import { array, assert, constantFrom, double, property } from "fast-check";
 import { describe, expect, test } from "vitest";
-import frozenThinSlice from "../../../src/content/fixtures/frozen-thin-slice.json";
+import frozenLibrary from "../../../src/content/fixtures/frozen-library.json";
 import {
   parseStudioPack,
   syllableAt,
@@ -9,7 +9,10 @@ import {
   type SyllableMoment,
 } from "../index.ts";
 
-const { phrases, prices, dishes } = parseStudioPack(frozenThinSlice);
+const frozen = frozenLibrary.map(parseStudioPack);
+const phrases = frozen.flatMap((pack) => pack.phrases);
+const prices = frozen.flatMap((pack) => pack.prices);
+const dishes = frozen.flatMap((pack) => pack.dishes);
 const packLines = voices
   .flatMap((voice) => [
     ...phrases.flatMap((card) => [

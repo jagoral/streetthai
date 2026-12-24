@@ -19,9 +19,17 @@ Each **Thailand Pass** purchase adds 90 days to `max(now, currentExpiresAt)`, ca
 
 **An extension is sold only while all 90 days fit under the 365-day total**, so with 275 days left or fewer (`canExtendThailandPass` in `packages/entitlements`). Above that the button is off, because the cap would cut off days the **Learner** paid for. The limit holds in the app and not on the server: Paddle takes the money before the webhook arrives, so a server that refused the grant would leave a **Learner** charged and without a pass. The app instead reads the **Entitlement** from the server right before it opens Paddle, and opens it only when the answer matches what the screen shows. Two phones that pay at the same moment can still pass the limit; the server then grants up to 365 days, and the webhook's wide event shows the short grant in `previousExpiresAt` and `newExpiresAt`.
 
-## The Thailand Pass unlocks the phrases labelled `pass`, and everything else stays free
+## The Thailand Pass unlocks the Topics labelled `pass`, and everything else stays free
 
-Every **Phrase Card** in a **Studio Pack** carries an access label, `free` or `pass`, and one shared function combines that label with the **Learner**'s **Entitlement** to decide whether the phrase is open. The label lives in the content, so changing how many phrases are free is a content edit, and a phrase without a label fails the pack schema, so nothing becomes free or locked by accident. A free phrase includes its **Reply Variants**; dishes and the price drill have no label because they are always free.
+Every **Topic** carries one access label, `free` or `pass`, so a **Learner** can tell what is free by its name. The loader stamps the label on each **Phrase Card** of the **Topic**, and one shared function combines it with the **Learner**'s **Entitlement** to decide whether the phrase is open. The owner sets the label in the library map, and a phrase becomes free or paid only by moving to another **Topic**. A free phrase includes its **Reply Variants**; dishes and the price drill have no **Topic** because they are always free.
+
+**No build shows a wrong label or an incomplete offer.** The web build refuses phrases without a labelled **Topic**, an id used twice, and any label that differs from the list of free **Topics**, "Greetings and small talk" and "First days". A live build also refuses to start when:
+
+- a free **Topic** is missing or has no phrase to show;
+- any pack with a phrase, price or dish is not whole, failed its automated checks or has no passed native spot-check, unless it is on the short list of packs that wait, `packages/content/lib/data/not-yet-live.ts`. A free **Topic** cannot wait. A paid one that was live must not, because buyers would lose it; no code knows what was live, so the owner checks that when merging a change to the list;
+- nothing is left that the **Thailand Pass** opens.
+
+The Paywall and the lock follow these rules:
 
 - **Only what exists is sold.** The Paywall counts phrases and **Reply Variants** from the loaded content and lists nothing planned, because a **Learner** would treat a "coming soon" line as a promise.
 - **Only the Thailand Pass is offered.** A **Subscription** needs a one-tap cancel, which the app does not have, so no screen offers one. Its server and state-machine paths stay, with their tests.

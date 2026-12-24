@@ -1,4 +1,3 @@
-import { createContentCatalog } from "@streetthai/content";
 import { designTokens } from "@streetthai/ui";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
@@ -8,10 +7,12 @@ import { nitro } from "nitro/vite";
 import { defineConfig, type Plugin } from "vite";
 import { VitePWA, type VitePWAOptions, type VitePluginPWAAPI } from "vite-plugin-pwa";
 import { APP_TAGLINE } from "./src/app-tagline.ts";
+import { loadBuildContent } from "./src/build-content.ts";
 import { BUILD_MODE } from "./src/build-mode.ts";
 
-const catalog = createContentCatalog(BUILD_MODE);
-const [phrases, dishes] = await Promise.all([catalog.listPhrases(), catalog.listDishes()]);
+const catalog = await loadBuildContent(BUILD_MODE);
+const { phrases } = catalog;
+const dishes = await catalog.listDishes();
 
 /**
  * Routes prerendered to static HTML so the service worker can precache them as the offline shell:
@@ -22,9 +23,7 @@ export const prerenderedRoutes: readonly string[] = [
   "/",
   "/phrases",
   ...phrases.map(({ id }) => `/phrases/${id}`),
-  ...phrases
-    .filter(({ replyVariants }) => replyVariants.length > 0)
-    .map(({ id }) => `/phrases/${id}/replies`),
+  ...phrases.filter(({ replies }) => replies > 0).map(({ id }) => `/phrases/${id}/replies`),
   "/saved",
   "/food",
   ...dishes.map(({ slug }) => `/food/${slug}`),
@@ -38,6 +37,14 @@ export const prerenderedRoutes: readonly string[] = [
   "/terms",
   "/refund",
 ];
+
+/**
+ * Gives the app the mode whose content was checked above. Vite also reads env files, which this config
+ * does not, so without this the bundle could run in another mode.
+ */
+const buildModeDefine = {
+  "import.meta.env.VITE_CONTENT_BUILD_MODE": JSON.stringify(BUILD_MODE),
+};
 
 /**
  * TanStack Start options: prerenders exactly the declared routes, without crawling links.
@@ -137,6 +144,7 @@ const pwaPlugins = VitePWA(pwaOptions).map(withoutCloseBundleServiceWorker);
 const pwaApi = findPwaApi(pwaPlugins);
 
 export default defineConfig({
+  define: buildModeDefine,
   resolve: { tsconfigPaths: true },
   plugins: [
     tailwindcss(),

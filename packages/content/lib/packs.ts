@@ -1,11 +1,69 @@
+import committedIndex from "../../../src/content/index.json" with { type: "json" };
+import { parseLibraryIndex, type LibraryIndex } from "./library-index.ts";
+
 /** Lazy loader for one committed Studio Pack JSON file. */
 export interface PackEntry {
   readonly id: string;
   load(): Promise<unknown>;
 }
 
-/** Committed Studio Packs, loaded on demand so routes and builds parse only the packs they need. */
-export const committedPackEntries: readonly PackEntry[] = [
+/** Packs that load on demand, and an index that is there at once. */
+export interface PackLibrary {
+  readonly index: LibraryIndex;
+  readonly entries: readonly PackEntry[];
+}
+
+/** The committed Studio Packs, in the order of the library map, which is the order of the Topics. */
+const committedPackEntries: readonly PackEntry[] = [
+  {
+    id: "first-days",
+    async load() {
+      const module = await import("../../../src/content/packs/first-days.json");
+      return module.default;
+    },
+  },
+  {
+    id: "street-food",
+    async load() {
+      const module = await import("../../../src/content/packs/street-food.json");
+      return module.default;
+    },
+  },
+  {
+    id: "shopping",
+    async load() {
+      const module = await import("../../../src/content/packs/shopping.json");
+      return module.default;
+    },
+  },
+  {
+    id: "getting-around",
+    async load() {
+      const module = await import("../../../src/content/packs/getting-around.json");
+      return module.default;
+    },
+  },
+  {
+    id: "out-and-about",
+    async load() {
+      const module = await import("../../../src/content/packs/out-and-about.json");
+      return module.default;
+    },
+  },
+  {
+    id: "home",
+    async load() {
+      const module = await import("../../../src/content/packs/home.json");
+      return module.default;
+    },
+  },
+  {
+    id: "muay-thai",
+    async load() {
+      const module = await import("../../../src/content/packs/muay-thai.json");
+      return module.default;
+    },
+  },
   {
     id: "thin-slice",
     async load() {
@@ -14,3 +72,9 @@ export const committedPackEntries: readonly PackEntry[] = [
     },
   },
 ];
+
+/** What the app shows. `content:topics` writes the index, and the web build refuses a stale one. */
+export const committedLibrary: PackLibrary = {
+  index: parseLibraryIndex(committedIndex),
+  entries: committedPackEntries,
+};

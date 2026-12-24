@@ -6,6 +6,7 @@ export const reactions: MapTopic = {
   access: "pass",
   time: "11 am",
   promise: "React out loud, not just with a smile.",
+  bestKnown: "so-cute",
   story:
     "Nat is awake and comes over for coffee. First the photos: a puppy, a beach, a bad haircut. Then the news: lost sunglasses, a driving test, a new baby. Then your plans for today.",
   cultureNotes: [],

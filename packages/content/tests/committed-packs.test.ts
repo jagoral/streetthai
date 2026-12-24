@@ -1,9 +1,11 @@
 import { expect, test } from "vitest";
-import { createContentCatalog, voices } from "../index.ts";
+import { createContentCatalog, indexOf, parseStudioPack, voices } from "../index.ts";
+import { committedLibrary } from "../committed.ts";
+import { cardsOf } from "./builders.ts";
 
-const catalog = createContentCatalog("user-testing");
+const catalog = createContentCatalog("user-testing", committedLibrary);
 const [phrases, prices, dishes] = await Promise.all([
-  catalog.listPhrases(),
+  cardsOf(catalog),
   catalog.listPrices(),
   catalog.listDishes(),
 ]);
@@ -14,6 +16,12 @@ test("invited testers get phrases, prices and dishes, each generated and under i
   expect(new Set(ids).size).toBe(ids.length);
   const statuses = [...phrases, ...prices, ...dishes].map((item) => item.status);
   expect(new Set(statuses)).toEqual(new Set(["generated"]));
+});
+
+test("the index is made from the packs, so run content:topics after a change to one", async () => {
+  const { index, entries } = committedLibrary;
+  const packs = await Promise.all(entries.map(async ({ load }) => parseStudioPack(await load())));
+  expect(index).toEqual(indexOf(packs));
 });
 
 test("exactly these everyday phrases are free, and the Thailand Pass opens more than it gives away", () => {
@@ -42,7 +50,9 @@ test("exactly these everyday phrases are free, and the Thailand Pass opens more 
 });
 
 test("a live build loads nothing until a native spot-check passes", async () => {
-  expect(await createContentCatalog("live").listPacks()).toEqual([]);
+  const live = createContentCatalog("live", committedLibrary);
+  expect([live.topics, live.phrases, live.dishCount]).toEqual([[], [], 0]);
+  expect(await live.listPrices()).toEqual([]);
 });
 
 test("every line, replies included, has its own Preview Audio clip on R2 in both voices", () => {

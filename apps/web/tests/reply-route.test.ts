@@ -1,4 +1,9 @@
-import { createContentCatalog, packEntriesFrom, type PhraseCard } from "@streetthai/content";
+import {
+  createContentCatalog,
+  libraryFrom,
+  type PhraseCard,
+  type StudioPack,
+} from "@streetthai/content";
 import { createRouter } from "@tanstack/react-router";
 import { createRequestHandler } from "@tanstack/react-router/ssr/server";
 import { expect, test } from "vitest";
@@ -18,9 +23,10 @@ import { routeTree } from "../src/routeTree.gen.ts";
 import type { RouterContext } from "../src/routes/__root.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeClickSounds, clickSoundsSetting } from "./fake-click-sounds.ts";
-import { frozenPack as pack } from "./frozen-pack.ts";
+import { frozenPacks } from "./frozen-pack.ts";
 
-const [card] = pack.phrases;
+const [pack] = frozenPacks;
+const [card] = pack?.phrases ?? [];
 if (card === undefined) throw new Error("the pack has no phrases");
 
 test("the exchange of a card without Reply Variants sends the learner to the card", async () => {
@@ -50,7 +56,7 @@ function contextWith(phrase: PhraseCard): RouterContext {
     designTokensCss: "",
     db,
     registerServiceWorker: () => {},
-    content: createContentCatalog("internal", packEntriesFrom([{ ...pack, phrases: [phrase] }])),
+    content: createContentCatalog("internal", libraryFrom([packWith(phrase)])),
     audio: new FakeAudioPlayer(),
     clickSounds: new FakeClickSounds(),
     clickSoundsSetting: clickSoundsSetting(),
@@ -69,4 +75,10 @@ function contextWith(phrase: PhraseCard): RouterContext {
 
 function offline(): Promise<never> {
   return Promise.reject(new Error("a loader test has no network or storage"));
+}
+
+function packWith(phrase: PhraseCard): StudioPack {
+  if (pack?.topic === undefined) throw new Error("the frozen library has no Topic");
+  const scenes = [{ id: "only", title: "Only", phrases: [phrase.id] }];
+  return { ...pack, phrases: [phrase], topic: { ...pack.topic, scenes, bestKnown: phrase.id } };
 }

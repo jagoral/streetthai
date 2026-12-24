@@ -1,21 +1,27 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
-import { parseStudioPack, voices } from "@streetthai/content";
+import { freeTopics, parseStudioPack, voices } from "@streetthai/content";
+import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
+import frozenLibrary from "../../../src/content/fixtures/frozen-library.json";
 import {
   cardsOf,
   numberReadings,
-  packFile,
+  publishedIndex,
   readLibrary,
+  refreshedPacks,
   repoRoot,
   soundSpellingProblems,
+  unlisted,
   workingCopy,
+  type Library,
 } from "../index.ts";
+import { topics } from "../library-map.ts";
 
-const pack = parseStudioPack(
-  JSON.parse(await readFile(join(repoRoot, packFile("thin-slice")), "utf8")),
-);
 const library = await readLibrary(workingCopy(repoRoot));
+const pack = {
+  phrases: library.published.flatMap(({ phrases }) => phrases),
+  prices: library.published.flatMap(({ prices }) => prices),
+  dishes: library.published.flatMap(({ dishes }) => dishes),
+};
 const spoken = voices.flatMap((voice) =>
   [
     ...pack.phrases.flatMap((card) => [
@@ -40,23 +46,38 @@ test("kept items still pass today's Sound Spelling rules", () => {
   expect(problems).toEqual([]);
 });
 
-test("each phrase is free or locked as its brief says", () => {
-  const briefed = new Map(
-    library.manifest.topics
-      .flatMap(({ items }) => items)
-      .flatMap((item) => (item.kind === "phrase" ? [[item.id, item.access] as const] : [])),
-  );
-  const wrong = pack.phrases.filter(({ id, access }) => briefed.get(id) !== access);
-  expect(wrong.map(({ id }) => id)).toEqual([]);
+test("each pack is what the manifest and the decisions make of it; if not, run content:topics", () => {
+  expect(byId(library.published)).toEqual(byId(refreshedPacks(library)));
 });
 
-test("the pack holds every item from before the map that nobody cut", () => {
-  const kept = new Set(cardsOf(pack).map(([id]) => id));
-  const missing = library.manifest.topics
-    .filter(({ id }) => id === pack.id)
-    .flatMap(({ items }) => items.map(({ id }) => id))
-    .filter((id) => !kept.has(id) && library.decisions[id]?.decision !== "cut");
-  expect(missing).toEqual([]);
+test("the index says what the packs say, in the order of the map; if not, run content:topics", () => {
+  expect(committedLibrary.index).toEqual(publishedIndex(library));
+});
+
+test("a pack that packs.ts does not import is named", () => {
+  const list = 'await import("../../../src/content/packs/first-days.json")';
+  expect(unlisted(["first-days", "greetings"], list)).toEqual(["greetings"]);
+});
+
+test("Learners have every item from before the map that nobody cut", () => {
+  const published = new Set(library.published.flatMap(cardsOf).map(([id]) => id));
+  const lost = frozenLibrary
+    .map(parseStudioPack)
+    .flatMap(cardsOf)
+    .map(([id]) => id)
+    .filter((id) => !published.has(id) && library.decisions[id]?.decision !== "cut");
+  expect(lost).toEqual([]);
+});
+
+test("packages/content/lib/packs.ts has every published pack, in the order of the library map", () => {
+  const published = new Set(library.published.map(({ id }) => id));
+  const inMapOrder = library.manifest.topics.map(({ id }) => id).filter((id) => published.has(id));
+  expect(committedLibrary.entries.map(({ id }) => id)).toEqual(inMapOrder);
+});
+
+test("exactly the Topics the map gives away are free", () => {
+  const free = topics.filter(({ access }) => access === "free").map(({ id }) => id);
+  expect(freeTopics).toEqual(free);
 });
 
 test("kept lines end with the particle of their voice, high after a softener or a question word that ว่า does not embed", () => {
@@ -86,3 +107,7 @@ test("kept prices still say their amount", () => {
   });
   expect(wrong.map(({ id }) => id)).toEqual([]);
 });
+
+function byId(packs: Library["published"]) {
+  return new Map(packs.map((one) => [one.id, one]));
+}

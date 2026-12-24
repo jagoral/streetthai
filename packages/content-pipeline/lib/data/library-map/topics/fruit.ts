@@ -6,6 +6,7 @@ export const fruit: MapTopic = {
   access: "pass",
   time: "2:30 pm",
   promise: "Buy ripe fruit by the kilo.",
+  bestKnown: "price-per-kilo",
   story:
     "The fruit seller waves you over. You taste, you ask, and you finally meet a durian. You pick your own mangoes and leave with a kilo and a cold shake.",
   cultureNotes: [],

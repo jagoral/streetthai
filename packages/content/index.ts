@@ -2,17 +2,26 @@ export { currentPhraseId } from "./lib/current-phrase-id.ts";
 export { retiredPhrases } from "./lib/data/retired-phrases.ts";
 export {
   buildModes,
-  createContentCatalog,
   InvalidBuildModeError,
-  packEntriesFrom,
   parseBuildMode,
   type BuildMode,
+} from "./lib/build-mode.ts";
+export { checkLibrary, LibraryError } from "./lib/check-library.ts";
+export { freeTopics } from "./lib/data/free-topics.ts";
+export {
+  createContentCatalog,
+  libraryFrom,
+  type BestKnownLine,
   type ContentCatalog,
-  type PackCounts,
-  type PackSummary,
+  type LoadedTopic,
+  type PhraseSummary,
+  type SceneSummary,
+  type TopicPhrase,
+  type TopicSummary,
 } from "./lib/loader.ts";
 export { particleScript } from "./lib/data/particles.ts";
-export type { PackEntry } from "./lib/packs.ts";
+export type { PackEntry, PackLibrary } from "./lib/packs.ts";
+export { indexOf, type LibraryIndex, type Stroke } from "./lib/library-index.ts";
 export { parseStudioPack, StudioPackError } from "./lib/parse/studio-pack.ts";
 export { phraseGate, type PaidAccess, type PhraseGate } from "./lib/phrase-gate.ts";
 export { politeWords, type PoliteWord } from "./lib/data/polite-words.ts";
@@ -25,6 +34,7 @@ export {
   dishSchema,
   dishSentenceSchema,
   mostReplies,
+  packTopicSchema,
   particles,
   particlesByVoice,
   phraseAccesses,
@@ -45,8 +55,10 @@ export {
   type Clip,
   type ClipSource,
   type ClipTiming,
+  type CultureNote,
   type Dish,
   type DishSentence,
+  type PackTopic,
   type Particle,
   type PhraseAccess,
   type PhraseCard,
@@ -54,6 +66,7 @@ export {
   type PriceItem,
   type ReplyVariant,
   type ReviewStatus,
+  type Scene,
   type SpotCheck,
   type StudioPack,
   type Syllable,

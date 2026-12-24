@@ -6,6 +6,7 @@ export const streetFood: MapTopic = {
   access: "pass",
   time: "1 pm",
   promise: "Order it your way and fix what goes wrong.",
+  bestKnown: "less-spicy",
   story:
     "Nat's friends leave, and you two go to Lek's for lunch. It is full, but there is space for two. You call Lek over, order your way, and find out how spicy \"a little\" is.",
   cultureNotes: [],
