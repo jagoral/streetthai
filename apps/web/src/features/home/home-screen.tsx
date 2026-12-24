@@ -31,7 +31,7 @@ export function HomeScreen({ voice, memory, focusReturn, ...source }: HomeScreen
     <main className="mx-auto flex min-h-dvh max-w-120 flex-col sideways:max-w-180 bg-background pt-[env(safe-area-inset-top,0px)] pr-[max(24px,env(safe-area-inset-right,0px))] pb-(--tab-clear) pl-[max(24px,env(safe-area-inset-left,0px))] text-foreground">
       <DeviceMarks />
       <header className="flex min-h-13 shrink-0 items-center">
-        <h1>
+        <h1 tabIndex={-1} className="outline-none">
           <LogoMark className="h-7 w-auto" />
           <span className="sr-only">StreetThai</span>
         </h1>

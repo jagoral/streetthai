@@ -7,11 +7,35 @@ export interface NetworkGuard {
   assertNoBlockedRequests: () => void;
 }
 
+interface SpecFixtures {
+  networkGuard: NetworkGuard;
+  /** Whether nobody has pressed Start on the device, so that `/` is the landing page. */
+  isNew: boolean;
+  started: void;
+}
+
 /**
  * Playwright `test` whose every browser context aborts requests to non-localhost origins and
- * fails the test when any was attempted. Specs import `test` and `expect` from here.
+ * fails the test when any was attempted. Its device has been started, unless `isNew` is set. Specs
+ * import `test` and `expect` from here.
  */
-export const test = base.extend<{ networkGuard: NetworkGuard }>({
+export const test = base.extend<SpecFixtures>({
+  isNew: [false, { option: true }],
+  started: [
+    async ({ context, isNew }, use) => {
+      if (!isNew) {
+        await context.addInitScript(() => {
+          try {
+            localStorage.setItem("streetthai.started.v1", "1");
+          } catch {
+            return;
+          }
+        });
+      }
+      await use();
+    },
+    { auto: true },
+  ],
   networkGuard: [
     async ({ context }, use) => {
       const guard = await guardNetwork(context);

@@ -253,7 +253,8 @@ const typicalRowWidth = 312;
 const typicalLetterWidth = 0.6;
 const maxPhraseRows = 2;
 
-const toneText = {
+/** The colour of a tone in words and strokes. */
+export const toneText = {
   mid: "text-tone-mid",
   low: "text-tone-low",
   falling: "text-tone-falling",
