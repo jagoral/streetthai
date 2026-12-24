@@ -7,7 +7,7 @@ export const outAndAbout: MapTopic = {
   time: "4:30 pm",
   promise: "Visit a temple and settle in at a cafe.",
   story:
-    "You and Nat see the temple and its small museum. Then you find a cafe, charge your phone, and end the afternoon with a massage. The last Scene is for travel days.",
+    "You and Nat see the temple and its small museum. Then you find a cafe, charge your phone, and end the afternoon with a massage. Between cities is for travel days.",
   cultureNotes: [
     {
       title: "At a temple",

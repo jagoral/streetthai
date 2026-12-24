@@ -7,7 +7,7 @@ export const health: MapTopic = {
   time: "10 pm",
   promise: "Say what is wrong and get help.",
   story:
-    "Too much sun, too much chili. A pharmacy is still open, and you say where it hurts. The second Scene is not part of the day: learn it before you need it.",
+    "Too much sun, too much chili. A pharmacy is still open, and you say where it hurts. When it goes wrong is not part of the day: learn it before you need it.",
   cultureNotes: [],
   scenes: [
     {
