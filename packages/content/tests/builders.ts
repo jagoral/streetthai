@@ -1,4 +1,4 @@
-import type { Particle } from "../index.ts";
+import type { ContentCatalog, Particle, TopicPhrase } from "../index.ts";
 
 export const maleLine = {
   thai: "จอดตรงหน้าตลาดข้างซ้ายนะครับ",
@@ -82,12 +82,15 @@ interface PackOverrides extends Record<string, unknown> {
 /** A pack whose Topic holds all its phrases in one Scene, unless `topic` says otherwise. */
 export function pack({ phrases = [phraseCard()], ...overrides }: PackOverrides = {}) {
   const ids = phrases.map(({ id }) => id);
+  const best = phrases.find(({ status }) => status !== "placeholder") ?? phrases[0];
   return {
     id: "pack",
     automatedChecksPassed: true,
     spotCheck: null,
     isWhole: true,
-    ...(ids.length === 0 ? {} : { topic: topic({ scenes: [scene({ phrases: ids })] }) }),
+    ...(ids.length === 0
+      ? {}
+      : { topic: topic({ scenes: [scene({ phrases: ids })], bestKnown: best?.id }) }),
     phrases,
     prices: [priceItem()],
     dishes: [dish()],
@@ -120,6 +123,12 @@ interface BuiltScene {
 
 export function scene(overrides: Partial<BuiltScene> = {}): BuiltScene {
   return { id: "in-the-taxi", title: "In the taxi", phrases: ["pull-over"], ...overrides };
+}
+
+/** Every card of the catalog, in the order of its list. */
+export async function cardsOf(catalog: ContentCatalog): Promise<readonly TopicPhrase[]> {
+  const cards = await Promise.all(catalog.phrases.map(({ id }) => catalog.getPhrase(id)));
+  return cards.filter((card) => card !== undefined);
 }
 
 export function withParticle(line: object, particle: Particle) {

@@ -6,10 +6,12 @@ import {
   thaiWords,
   type Syllable,
 } from "../index.ts";
+import { committedLibrary } from "../committed.ts";
+import { cardsOf } from "./builders.ts";
 
-const catalog = createContentCatalog("internal");
+const catalog = createContentCatalog("internal", committedLibrary);
 const [phrases, prices, dishes] = await Promise.all([
-  catalog.listPhrases(),
+  cardsOf(catalog),
   catalog.listPrices(),
   catalog.listDishes(),
 ]);

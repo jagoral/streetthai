@@ -1,33 +1,58 @@
 import type { BuildMode } from "./build-mode.ts";
-import { notYetLive } from "./data/not-yet-live.ts";
-import { isLiveReady } from "./live-ready.ts";
-import { committedPackEntries, type PackEntry } from "./packs.ts";
-import { parseStudioPack } from "./parse/studio-pack.ts";
 import { listOrder } from "./data/list-order.ts";
+import { notYetLive } from "./data/not-yet-live.ts";
+import { indexOf, type IndexedPack, type Stroke } from "./library-index.ts";
+import { isLiveReady } from "./live-ready.ts";
+import type { PackEntry, PackLibrary } from "./packs.ts";
+import { parseStudioPack } from "./parse/studio-pack.ts";
 import type {
+  BuildUp,
+  CultureNote,
   Dish,
-  PackTopic,
   PhraseAccess,
   PhraseCard,
   PriceItem,
   ReviewStatus,
-  SpotCheck,
   StudioPack,
+  Voice,
+  WordCard,
 } from "./schema.ts";
 
-/** Item counts visible inside an admitted Studio Pack. */
-export interface PackCounts {
-  readonly phrases: number;
-  readonly prices: number;
-  readonly dishes: number;
+/** What the app knows about a phrase without loading its pack. */
+export interface PhraseSummary {
+  readonly id: string;
+  readonly meaning: string;
+  readonly topicId: string;
+  readonly access: PhraseAccess;
+  /** How many Reply Variants the card has. */
+  readonly replies: number;
+  /** When to say a reaction. */
+  readonly cue?: string;
 }
 
-/** Metadata for one admitted Studio Pack without exposing filtered-out items. */
-export interface PackSummary {
+/** What the app knows about a Topic without loading its pack. */
+export interface TopicSummary {
   readonly id: string;
-  readonly automatedChecksPassed: boolean;
-  readonly spotCheck: SpotCheck | null;
-  readonly counts: PackCounts;
+  readonly title: string;
+  readonly access: PhraseAccess;
+  readonly story: string;
+  /** Only notes that a native speaker confirmed. */
+  readonly cultureNotes: readonly CultureNote[];
+  readonly scenes: readonly SceneSummary[];
+  /** The phrase that stands for the Topic, with its strokes and no Sound Spelling. */
+  readonly bestKnown: BestKnownLine;
+}
+
+export interface SceneSummary {
+  readonly id: string;
+  readonly title: string;
+  readonly phrases: readonly PhraseSummary[];
+}
+
+export interface BestKnownLine {
+  readonly id: string;
+  readonly meaning: string;
+  readonly strokes: Readonly<Record<Voice, readonly Stroke[]>>;
 }
 
 /** A Phrase Card as the app uses it, with what its Topic decides. */
@@ -36,173 +61,208 @@ export interface TopicPhrase extends PhraseCard {
   readonly access: PhraseAccess;
 }
 
+/** Everything in the pack of one Topic. */
+export interface LoadedTopic {
+  readonly summary: TopicSummary;
+  /** The cards in the order of the Scenes. */
+  readonly phrases: readonly TopicPhrase[];
+  readonly words: readonly WordCard[];
+  readonly buildUps: readonly BuildUp[];
+}
+
 /**
- * Async, pack-scoped content contract consumed by routes and builds. Swapping bundled JSON packs
- * for lazy chunks, RxDB or R2 stays behind this interface.
+ * The content this build shows. Summaries of the whole library are there at once; cards load with the
+ * pack that holds them. A screen reads `topics` and `phrases` from the route context while it renders.
+ * A route loader returns only the cards of its page, such as `(await loadTopic(id))?.phrases`: what it
+ * returns is written into the page's HTML, and the summaries of the library in every page would make the
+ * app grow with its square. The page of a Topic that needs the Thailand Pass has no cards in its loader,
+ * because it shows a locked Topic from its summary, and loads them once the Learner has access.
  */
 export interface ContentCatalog {
-  /** Lists every admitted Studio Pack and its visible item counts. */
-  listPacks(): Promise<readonly PackSummary[]>;
-  /** Loads one admitted Studio Pack by id with its visible items, or `undefined` if not admitted. */
-  loadPack(packId: string): Promise<StudioPack | undefined>;
-  /** Lists admitted Phrase Cards of all admitted packs, or of one `packId`, in the order of the list. */
-  listPhrases(packId?: string): Promise<readonly TopicPhrase[]>;
-  /** Finds one admitted Phrase Card by id. */
+  /** Every Topic in the order of the library map. */
+  readonly topics: readonly TopicSummary[];
+  /** Every phrase in the order of the Phrases tab, free and locked ones mixed. */
+  readonly phrases: readonly PhraseSummary[];
+  readonly dishCount: number;
+  /** Loads one Topic, or `undefined` when this build has no such Topic. */
+  loadTopic(id: string): Promise<LoadedTopic | undefined>;
+  /** Loads one Phrase Card, or `undefined` when this build has no such phrase. */
   getPhrase(id: string): Promise<TopicPhrase | undefined>;
-  /** Lists admitted price items across all admitted packs, or within one `packId`. */
-  listPrices(packId?: string): Promise<readonly PriceItem[]>;
-  /** Lists admitted dishes across all admitted packs, or within one `packId`. */
-  listDishes(packId?: string): Promise<readonly Dish[]>;
-  /** Finds one admitted dish by slug. */
+  /** The card when its pack is loaded already, so a screen the Learner comes back to is whole at once. */
+  peekPhrase(this: void, id: string): TopicPhrase | undefined;
+  listPrices(): Promise<readonly PriceItem[]>;
+  listDishes(): Promise<readonly Dish[]>;
+  /** Loads one dish by its slug. */
   getDish(slug: string): Promise<Dish | undefined>;
 }
 
 /**
- * Builds an async, pack-scoped catalog governed by ADR-0009 build modes. Each Studio Pack is
- * loaded and validated lazily on first request, then cached for the life of the catalog. A pack that
- * did not load is asked for again by the next call.
+ * Builds the catalog of one ADR-0009 build mode. Each pack is loaded and validated on the first request
+ * for something in it, then kept. A pack that did not load is asked for again by the next call.
  */
 export function createContentCatalog(
   mode: BuildMode,
-  entries: readonly PackEntry[] = committedPackEntries,
+  { index, entries }: PackLibrary,
   waiting: readonly string[] = notYetLive,
 ): ContentCatalog {
-  const cache = new Map<string, Promise<StudioPack>>();
+  const admitted = index.filter((pack) => admitsPack(pack, mode, waiting));
+  const shows = ({ status }: Reviewed): boolean => mode === "internal" || status !== "placeholder";
+  const topics = admitted.flatMap((pack) => summaryOf(pack, shows));
+  const phrases = new Map(
+    topics.flatMap(({ scenes }) =>
+      scenes.flatMap((scene) => scene.phrases.map((phrase) => [phrase.id, phrase] as const)),
+    ),
+  );
+  const steps = new Set([
+    ...phrases.keys(),
+    ...admitted.flatMap(({ words }) => words.filter(shows).map(({ id }) => id)),
+  ]);
+  const load = packLoader(entries);
+  const opened = new Map<string, LoadedTopic>();
 
-  function loadEntry(entry: PackEntry): Promise<StudioPack> {
-    const existing = cache.get(entry.id);
-    if (existing !== undefined) return existing;
-    const loading = entry.load().then(parseStudioPack);
-    cache.set(entry.id, loading);
-    loading.catch(() => cache.delete(entry.id));
-    return loading;
+  async function loadTopic(id: string): Promise<LoadedTopic | undefined> {
+    const summary = topics.find((topic) => topic.id === id);
+    if (summary === undefined) return undefined;
+    const pack = await load(id);
+    const topic = opened.get(id) ?? topicOf(summary, pack);
+    opened.set(id, topic);
+    return topic;
   }
 
-  async function admittedPack(entry: PackEntry): Promise<StudioPack | undefined> {
-    const pack = await loadEntry(entry);
-    if (!admitsPack(pack, mode, waiting)) return undefined;
-    const visible = <T extends Reviewed>(item: T): boolean => admitsStatus(mode, item.status);
-    const phrases = pack.phrases.filter(visible);
-    const words = pack.words.filter(visible);
-    const known = new Set([...phrases, ...words].map(({ id }) => id));
-    const { topic: _topic, ...rest } = pack;
-    const topic = pack.topic && visibleTopic(pack.topic, phrases);
+  function topicOf(summary: TopicSummary, pack: StudioPack): LoadedTopic {
+    const cards = new Map(pack.phrases.map((card) => [card.id, card]));
     return {
-      ...rest,
-      ...(topic === undefined ? {} : { topic }),
-      phrases,
-      prices: pack.prices.filter(visible),
-      dishes: pack.dishes.filter(visible),
-      words,
-      buildUps: pack.buildUps.filter(({ steps }) =>
-        steps.every((step) => known.has("word" in step ? step.word : step.phrase)),
+      summary,
+      phrases: summary.scenes.flatMap((scene) =>
+        scene.phrases.flatMap((phrase) => {
+          const card = cards.get(phrase.id);
+          return card === undefined
+            ? []
+            : [{ ...card, topicId: summary.id, access: summary.access }];
+        }),
+      ),
+      words: pack.words.filter(shows),
+      buildUps: pack.buildUps.filter((buildUp) =>
+        buildUp.steps.every((step) => steps.has("word" in step ? step.word : step.phrase)),
       ),
     };
   }
 
-  async function admittedPacks(packId?: string): Promise<readonly StudioPack[]> {
-    const targets = packId === undefined ? entries : entries.filter((entry) => entry.id === packId);
-    const loaded = await Promise.all(targets.map(admittedPack));
-    return loaded.filter((pack): pack is StudioPack => pack !== undefined);
+  function peekPhrase(id: string): TopicPhrase | undefined {
+    const topic = opened.get(phrases.get(id)?.topicId ?? "");
+    return topic?.phrases.find((card) => card.id === id);
   }
 
+  async function loadAll<Item extends Reviewed>(
+    holds: (pack: IndexedPack) => readonly Reviewed[],
+    itemsOf: (pack: StudioPack) => readonly Item[],
+  ): Promise<readonly Item[]> {
+    const packs = admitted.filter((pack) => holds(pack).some(shows));
+    const loaded = await Promise.all(packs.map(({ id }) => load(id)));
+    return loaded.flatMap(itemsOf).filter(shows);
+  }
+
+  const listDishes = () =>
+    loadAll(
+      ({ dishes }) => dishes,
+      ({ dishes }) => dishes,
+    );
+
   return {
-    async listPacks() {
-      const packs = await admittedPacks();
-      return packs.map((pack) => ({
-        id: pack.id,
-        automatedChecksPassed: pack.automatedChecksPassed,
-        spotCheck: pack.spotCheck,
-        counts: {
-          phrases: pack.phrases.length,
-          prices: pack.prices.length,
-          dishes: pack.dishes.length,
-        },
-      }));
-    },
-    async loadPack(packId) {
-      const [pack] = await admittedPacks(packId);
-      return pack;
-    },
-    async listPhrases(packId) {
-      const packs = await admittedPacks(packId);
-      return inListOrder(packs.flatMap(stampedPhrases));
-    },
+    topics,
+    phrases: inListOrder([...phrases.values()]),
+    dishCount: admitted.flatMap(({ dishes }) => dishes.filter(shows)).length,
+    loadTopic,
     async getPhrase(id) {
-      for (const entry of entries) {
-        const pack = await admittedPack(entry);
-        const found = pack && stampedPhrases(pack).find((card) => card.id === id);
-        if (found !== undefined) return found;
-      }
-      return undefined;
+      const topicId = phrases.get(id)?.topicId;
+      if (topicId !== undefined) await loadTopic(topicId);
+      return peekPhrase(id);
     },
-    async listPrices(packId) {
-      const packs = await admittedPacks(packId);
-      return packs.flatMap((pack) => pack.prices);
-    },
-    async listDishes(packId) {
-      const packs = await admittedPacks(packId);
-      return packs.flatMap((pack) => pack.dishes);
-    },
+    peekPhrase,
+    listPrices: () =>
+      loadAll(
+        ({ prices }) => prices,
+        ({ prices }) => prices,
+      ),
+    listDishes,
     async getDish(slug) {
-      for (const entry of entries) {
-        const pack = await admittedPack(entry);
-        const found = pack?.dishes.find((dish) => dish.slug === slug);
-        if (found !== undefined) return found;
-      }
-      return undefined;
+      return (await listDishes()).find((dish) => dish.slug === slug);
     },
   };
 }
 
-/** Wraps already-parsed packs as lazy `PackEntry` loaders (useful for tests and tools). */
-export function packEntriesFrom(packs: readonly StudioPack[]): readonly PackEntry[] {
-  return packs.map((pack) => ({
-    id: pack.id,
-    async load() {
-      return pack;
-    },
-  }));
-}
-
-/** The phrases of a pack in Scene order, each with the access and the id of its Topic. */
-function stampedPhrases({ id, topic, phrases }: StudioPack): readonly TopicPhrase[] {
-  if (topic === undefined) return [];
-  const cards = new Map(phrases.map((card) => [card.id, card]));
-  return topic.scenes
-    .flatMap((scene) => scene.phrases)
-    .flatMap((phraseId) => {
-      const card = cards.get(phraseId);
-      return card === undefined ? [] : [{ ...card, topicId: id, access: topic.access }];
-    });
-}
-
-/** A Topic without the phrases a build hides, or `undefined` when none is left. */
-function visibleTopic(
-  topic: PackTopic,
-  phrases: readonly Pick<PhraseCard, "id">[],
-): PackTopic | undefined {
-  const visible = new Set(phrases.map(({ id }) => id));
-  const scenes = topic.scenes
-    .map((scene) => ({ ...scene, phrases: scene.phrases.filter((id) => visible.has(id)) }))
-    .filter((scene) => scene.phrases.length > 0);
-  const [first] = scenes.flatMap((scene) => scene.phrases);
-  if (first === undefined) return undefined;
-  return { ...topic, scenes, bestKnown: visible.has(topic.bestKnown) ? topic.bestKnown : first };
-}
-
-/** Phrases the list does not know stand last, in the order of their Topics. */
-function inListOrder(phrases: readonly TopicPhrase[]): readonly TopicPhrase[] {
-  const place = new Map(listOrder.map((id, index) => [id, index]));
-  const placeOf = ({ id }: TopicPhrase) => place.get(id) ?? listOrder.length;
-  return phrases.toSorted((one, other) => placeOf(one) - placeOf(other));
+/** Wraps already parsed packs as a library with its index, for tests and tools. */
+export function libraryFrom(packs: readonly StudioPack[]): PackLibrary {
+  return {
+    index: indexOf(packs),
+    entries: packs.map((pack) => ({ id: pack.id, load: async () => pack })),
+  };
 }
 
 interface Reviewed {
   readonly status: ReviewStatus;
 }
 
-function admitsPack(pack: StudioPack, mode: BuildMode, waiting: readonly string[]): boolean {
+/** Thrown when the index names a pack that the app does not have. */
+class UnknownPackError extends Error {
+  constructor(id: string) {
+    super(`The index has the pack ${id}, and packs.ts has no entry for it.`);
+    this.name = "UnknownPackError";
+  }
+}
+
+function packLoader(entries: readonly PackEntry[]): (id: string) => Promise<StudioPack> {
+  const cache = new Map<string, Promise<StudioPack>>();
+  return (id) => {
+    const existing = cache.get(id);
+    if (existing !== undefined) return existing;
+    const entry = entries.find((candidate) => candidate.id === id);
+    if (entry === undefined) return Promise.reject(new UnknownPackError(id));
+    const loading = entry.load().then(parseStudioPack);
+    cache.set(id, loading);
+    loading.catch(() => cache.delete(id));
+    return loading;
+  };
+}
+
+type ShowsItem = (item: Reviewed) => boolean;
+
+/** The Topic of a pack without the phrases this build hides, or nothing when none is left. */
+function summaryOf({ id, topic, phrases }: IndexedPack, shows: ShowsItem): readonly TopicSummary[] {
+  if (topic === undefined) return [];
+  const { strokes, bestKnown, ...rest } = topic;
+  const visible = new Map(phrases.filter(shows).map((phrase) => [phrase.id, phrase]));
+  const scenes = topic.scenes
+    .map((scene) => ({
+      ...scene,
+      phrases: scene.phrases.flatMap((phraseId) => {
+        const phrase = visible.get(phraseId);
+        if (phrase === undefined) return [];
+        const { status: _status, cue, ...known } = phrase;
+        return [
+          {
+            ...known,
+            topicId: id,
+            access: topic.access,
+            ...(cue === undefined ? {} : { cue }),
+          },
+        ];
+      }),
+    }))
+    .filter((scene) => scene.phrases.length > 0);
+  const best = visible.get(bestKnown);
+  if (scenes.length === 0 || best === undefined) return [];
+  return [{ ...rest, id, scenes, bestKnown: { id: best.id, meaning: best.meaning, strokes } }];
+}
+
+/** Phrases the list does not know stand last, in the order of their Topics. */
+function inListOrder(phrases: readonly PhraseSummary[]): readonly PhraseSummary[] {
+  const place = new Map(listOrder.map((id, index) => [id, index]));
+  const placeOf = ({ id }: PhraseSummary) => place.get(id) ?? listOrder.length;
+  return phrases.toSorted((one, other) => placeOf(one) - placeOf(other));
+}
+
+function admitsPack(pack: IndexedPack, mode: BuildMode, waiting: readonly string[]): boolean {
   switch (mode) {
     case "internal":
       return true;
@@ -211,8 +271,4 @@ function admitsPack(pack: StudioPack, mode: BuildMode, waiting: readonly string[
     case "live":
       return isLiveReady(pack, waiting);
   }
-}
-
-function admitsStatus(mode: BuildMode, status: ReviewStatus): boolean {
-  return mode === "internal" || status !== "placeholder";
 }

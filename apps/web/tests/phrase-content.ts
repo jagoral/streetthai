@@ -9,11 +9,12 @@ import {
 import { tones, type Tone } from "@streetthai/ui";
 import clipUrl from "../../../src/content/fixtures/fixture-clip.mp3?url";
 import goldenCorpus from "../../../src/content/fixtures/g2p-golden-corpus.json";
+import { allPhrases } from "./all-phrases.ts";
 import { placeholderCatalog } from "./placeholder-catalog.ts";
 
 export const fixtureClipUrl = clipUrl;
 
-const seededPhrases = await placeholderCatalog.listPhrases();
+const seededPhrases = await allPhrases(placeholderCatalog);
 
 /** The placeholder fixture Phrase Cards. */
 export function seedPhrases(): readonly TopicPhrase[] {

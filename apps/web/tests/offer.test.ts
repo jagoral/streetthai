@@ -1,15 +1,10 @@
-import {
-  createContentCatalog,
-  packEntriesFrom,
-  type PhraseCard,
-  type StudioPack,
-} from "@streetthai/content";
 import { expect, test } from "vitest";
 import { countOffer } from "../src/features/paywall/offer.ts";
-import { frozenCatalog, frozenPack as pack, frozenPacks } from "./frozen-pack.ts";
+import { frozenCatalog, frozenPack as pack } from "./frozen-pack.ts";
+import { topicCatalog, topicLibrary } from "./topic-library.ts";
 
-test("the frozen pack offers 34 phrases and 68 replies beside 15 free phrases", async () => {
-  expect(await countOffer(frozenCatalog)).toEqual({
+test("the frozen pack offers 34 phrases and 68 replies beside 15 free phrases", () => {
+  expect(countOffer(frozenCatalog)).toEqual({
     passPhrases: 34,
     passReplies: 68,
     freePhrases: 15,
@@ -17,32 +12,14 @@ test("the frozen pack offers 34 phrases and 68 replies beside 15 free phrases", 
   });
 });
 
-test("the counts follow the loaded content", async () => {
-  const free = frozenPacks.find(({ topic }) => topic?.access === "free");
-  const pass = frozenPacks.find(({ topic }) => topic?.access === "pass");
-  if (free === undefined || pass === undefined) throw new Error("the frozen library lacks a Topic");
-  const [one] = free.phrases;
-  const [second, third] = pass.phrases;
-  if (one === undefined || second === undefined || third === undefined) {
-    throw new Error("the frozen Topics lack phrases");
-  }
-  const counts = await countOffer(
-    createContentCatalog(
-      "internal",
-      packEntriesFrom([withPhrases(free, [one]), withPhrases(pass, [second, third])]),
-    ),
-  );
-  expect(counts).toEqual({
+test("the counts follow the content of the build", () => {
+  const pass = topicLibrary.filter(({ topic }) => topic?.access === "pass");
+  const replies = pass.flatMap(({ phrases }) => phrases.flatMap((card) => card.replyVariants));
+  expect(replies.length).toBeGreaterThan(0);
+  expect(countOffer(topicCatalog)).toEqual({
     passPhrases: 2,
-    passReplies: second.replyVariants.length + third.replyVariants.length,
-    freePhrases: 1,
+    passReplies: replies.length,
+    freePhrases: 4,
     dishes: 0,
   });
 });
-
-function withPhrases(from: StudioPack, phrases: PhraseCard[]): StudioPack {
-  if (from.topic === undefined) throw new Error("the pack has no Topic");
-  const ids = phrases.map(({ id }) => id);
-  const scenes = [{ id: "only", title: "Only", phrases: ids }];
-  return { ...from, phrases, topic: { ...from.topic, scenes, bestKnown: ids[0] ?? "" } };
-}

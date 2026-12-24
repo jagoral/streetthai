@@ -1,17 +1,19 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { committedPackEntries, parseStudioPack } from "@streetthai/content";
+import { parseStudioPack } from "@streetthai/content";
 import {
   approvedOnMain,
   createR2Uploader,
   draftDir,
   limited,
+  missingFromApp,
   packFile,
   PipelineSetupError,
   publishPack,
   repoRoot,
   requiredEnv,
+  writeIndex,
   writeJson,
 } from "./index.ts";
 
@@ -42,7 +44,6 @@ const pack = await publishPack(
   },
 );
 await writeJson(packFile(pack.id), pack);
+await writeIndex();
 console.log(`Published ${pack.id} to ${packFile(pack.id)}. Run bun fmt before committing.`);
-if (!committedPackEntries.some(({ id }) => id === pack.id)) {
-  console.log("The app does not load it yet: add it to packages/content/lib/packs.ts.");
-}
+for (const line of await missingFromApp([pack.id])) console.log(line);

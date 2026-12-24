@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { loadSampleCard } from "../../features/phrases/phrase-cards.ts";
 import { SettingsHome } from "../../features/settings/settings-home.tsx";
 
 export const Route = createFileRoute("/_tabs/settings")({
   ssr: false,
-  loader: async ({ context: { content } }) =>
-    (await content.getPhrase("not-spicy")) ?? (await content.listPhrases())[0],
+  loader: ({ context }) => loadSampleCard(context.content, "not-spicy"),
   component: SettingsPage,
 });
 

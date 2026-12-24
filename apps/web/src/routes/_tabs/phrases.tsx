@@ -5,22 +5,22 @@ import {
   useLearnerVoice,
   useLearnerVoiceChoice,
 } from "../../features/learner/use-learner-voice.ts";
-import { PhraseList } from "../../features/phrases/phrase-list.tsx";
+import { loadPhrasesTab } from "../../features/phrases/phrase-cards.ts";
 import { phraseListItems, type PhraseListItem } from "../../features/phrases/phrase-rows.ts";
 import { PhraseVoicesProvider, usePhraseVoices } from "../../features/phrases/phrase-voices.tsx";
+import { PhrasesTab } from "../../features/phrases/phrases-tab.tsx";
 import { PhrasesDesktop } from "../../features/phrases/phrases-desktop.tsx";
 import { SavedProvider, useSavedHere, useSavedRows } from "../../features/saved/use-saved.tsx";
 import { ByWidth } from "../../stage/by-width.tsx";
 
 export const Route = createFileRoute("/_tabs/phrases")({
-  loader: ({ context }) => context.content.listPhrases(),
+  loader: ({ context }) => loadPhrasesTab(context),
   component: PhrasesPage,
 });
 
 function PhrasesPage() {
-  const phrases = Route.useLoaderData();
-  const { db, stage, saved, firstSave, clock } = Route.useRouteContext();
-  const items = useMemo(() => phraseListItems(phrases), [phrases]);
+  const { content, db, stage, saved, firstSave, clock } = Route.useRouteContext();
+  const items = useMemo(() => phraseListItems(content.phrases), [content]);
   return (
     <ByWidth
       phone={<PhrasesOnPhone items={items} />}
@@ -47,16 +47,18 @@ interface PhrasesProps {
 }
 
 function PhrasesOnPhone({ items }: PhrasesProps) {
-  const phrases = Route.useLoaderData();
-  const { access, audio, db, focusReturn, listScroll, saved } = Route.useRouteContext();
-  const voice = useLearnerVoice(db);
+  const free = Route.useLoaderData();
+  const { access, audio, clock, content, db, focusReturn, listScroll, saved } =
+    Route.useRouteContext();
   const rows = useSavedRows(saved, items);
   useLayoutEffect(() => listScroll.follow("phrases"), [listScroll]);
   return (
-    <PhraseList
-      phrases={phrases}
+    <PhrasesTab
+      content={content}
+      free={free}
+      clock={clock}
       audio={audio}
-      voice={voice}
+      voice={useLearnerVoice(db)}
       access={useAccess(access)}
       focusReturn={focusReturn}
       savedCount={rows?.length}
@@ -66,12 +68,12 @@ function PhrasesOnPhone({ items }: PhrasesProps) {
 
 /** The first free phrase is open and silent. */
 function PhrasesOnDesktop({ items }: PhrasesProps) {
-  const phrases = Route.useLoaderData();
+  const cards = Route.useLoaderData();
   const { access, audio, slower, stage } = Route.useRouteContext();
   return (
     <PhrasesDesktop
       items={items}
-      card={phrases.find(({ id }) => id === items[0]?.id)}
+      card={cards.find(({ id }) => id === items[0]?.id)}
       access={useAccess(access)}
       audio={audio}
       slower={slower}

@@ -1,14 +1,14 @@
 import type { ContentCatalog } from "@streetthai/content";
+import { loadFreeCards } from "../phrases/phrase-cards.ts";
 import type { HomeContent } from "./home-stage.tsx";
 
 /** What Home shows: the free phrases from "How much is this?" on, a dish and a price. */
 export async function loadHomeContent(catalog: ContentCatalog): Promise<HomeContent> {
-  const [phrases, dishes, prices] = await Promise.all([
-    catalog.listPhrases(),
+  const [free, dishes, prices] = await Promise.all([
+    loadFreeCards(catalog),
     catalog.listDishes(),
     catalog.listPrices(),
   ]);
-  const free = phrases.filter(({ access }) => access === "free");
   const first = Math.max(
     0,
     free.findIndex(({ id }) => id === firstPhrase),

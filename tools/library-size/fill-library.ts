@@ -1,0 +1,122 @@
+import { readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { join, resolve } from "node:path";
+import {
+  indexOf,
+  parseStudioPack,
+  type PhraseCard,
+  type PhraseLine,
+  type StudioPack,
+  type Voice,
+} from "../../packages/content/index.ts";
+import { topics, type MapPhrase } from "../../packages/content-pipeline/library-map.ts";
+
+/** Thrown when the command would overwrite the packs of the working copy it runs in. */
+class WorkingCopyError extends Error {
+  constructor() {
+    super(
+      "Name another checkout: bun tools/library-size/fill-library.ts <folder>. Only CI fills its own.",
+    );
+    this.name = "WorkingCopyError";
+  }
+}
+
+/**
+ * Fills a checkout with a pack for every Topic of the library map, so its build has the size the app
+ * will have. Each phrase of the map gets its own id, meaning and clip addresses and the lines of a
+ * published card, so nothing here is new Thai. The result is measured and never committed.
+ */
+const repoRoot = resolve(import.meta.dirname, "../..");
+const root = resolve(process.argv[2] ?? repoRoot);
+if (root === repoRoot && process.env["CI"] !== "true") throw new WorkingCopyError();
+
+const packsFolder = join(root, "src/content/packs");
+const names = (await readdir(packsFolder)).toSorted();
+const published = await Promise.all(
+  names.map(async (name) =>
+    parseStudioPack(JSON.parse(await readFile(join(packsFolder, name), "utf8"))),
+  ),
+);
+const cards = published.flatMap(({ phrases }) => phrases);
+const withoutTopic = published.filter(({ topic }) => topic === undefined);
+const filled = [...topics.map(packOf), ...withoutTopic];
+
+for (const name of names) await rm(join(packsFolder, name));
+for (const pack of filled) {
+  await writeFile(join(packsFolder, `${pack.id}.json`), JSON.stringify(pack));
+}
+await writeFile(join(root, "src/content/index.json"), JSON.stringify(indexOf(filled)));
+await fillRegistry(filled.map(({ id }) => id));
+console.log(
+  `Filled ${root} with ${filled.length} packs and ${topics.flatMap(({ scenes }) => scenes.flatMap(({ phrases }) => phrases)).length} phrases.`,
+);
+
+function packOf({ id, title, access, story, scenes, bestKnown }: (typeof topics)[number]) {
+  return parseStudioPack({
+    id,
+    automatedChecksPassed: true,
+    spotCheck: null,
+    isWhole: true,
+    topic: {
+      title,
+      access,
+      story,
+      cultureNotes: [],
+      scenes: scenes.map((scene) => ({
+        id: scene.id,
+        title: scene.title,
+        phrases: scene.phrases.map((phrase) => phrase.id),
+      })),
+      bestKnown,
+    },
+    phrases: scenes.flatMap(({ phrases }) => phrases).map(cardOf),
+    prices: [],
+    dishes: [],
+  });
+}
+
+function cardOf(phrase: MapPhrase, index: number): PhraseCard {
+  const model = cards[(phrase.id.length * 7 + index) % cards.length];
+  if (model === undefined) throw new TypeError("the packs have no phrase");
+  return {
+    ...model,
+    id: phrase.id,
+    meaning: phrase.meaning,
+    lines: linesOf(model.lines, phrase.id),
+    replyVariants: model.replyVariants.map((reply, at) => ({
+      ...reply,
+      lines: linesOf(reply.lines, `${phrase.id}-reply-${at + 1}`),
+    })),
+  };
+}
+
+function linesOf<Line extends ClippedLine>(
+  lines: Readonly<Record<Voice, Line>>,
+  name: string,
+): Record<Voice, Line> {
+  return {
+    male: lineOf(lines.male, `${name}-male`),
+    female: lineOf(lines.female, `${name}-female`),
+  };
+}
+
+function lineOf<Line extends ClippedLine>(line: Line, name: string): Line {
+  if (line.clip === undefined) return line;
+  const url = `https://audio.streetthai.app/preview/library-size/${name}.mp3`;
+  return { ...line, clip: { ...line.clip, url } };
+}
+
+type ClippedLine = Pick<PhraseLine, "clip">;
+
+/** Lists the packs in packages/content/lib/packs.ts, each still behind its own import. */
+async function fillRegistry(ids: readonly StudioPack["id"][]): Promise<void> {
+  const file = join(root, "packages/content/lib/packs.ts");
+  const source = await readFile(file, "utf8");
+  const start = source.indexOf("const committedPackEntries");
+  const end = source.indexOf("];", start) + 2;
+  const entries = ids.map(
+    (id) =>
+      `{ id: "${id}", async load() { const module = await import("../../../src/content/packs/${id}.json"); return module.default; } },`,
+  );
+  const list = `const committedPackEntries: readonly PackEntry[] = [\n${entries.join("\n")}\n];`;
+  await writeFile(file, source.slice(0, start) + list + source.slice(end));
+}

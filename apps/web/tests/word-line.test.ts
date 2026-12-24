@@ -1,11 +1,13 @@
 import { createContentCatalog, voices, type Syllable } from "@streetthai/content";
+import { committedLibrary } from "@streetthai/content/committed";
 import { fitLine, lineFaults, stageFaults, stageWindows, type StageWindow } from "@streetthai/ui";
 import { describe, expect, test } from "vitest";
+import { allPhrases } from "./all-phrases.ts";
 import { frozenPack } from "./frozen-pack.ts";
 
-const catalog = createContentCatalog("internal");
+const catalog = createContentCatalog("internal", committedLibrary);
 const [phrases, prices, dishes] = await Promise.all([
-  catalog.listPhrases(),
+  allPhrases(catalog),
   catalog.listPrices(),
   catalog.listDishes(),
 ]);

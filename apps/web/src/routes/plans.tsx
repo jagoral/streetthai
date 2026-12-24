@@ -1,7 +1,8 @@
 import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
+import { useMemo } from "react";
 import { countOffer } from "../features/paywall/offer.ts";
 import { PaywallScreen } from "../features/paywall/paywall-screen.tsx";
-import { phraseListItems } from "../features/phrases/phrase-rows.ts";
+import { phraseListItems, type PhraseListItem } from "../features/phrases/phrase-rows.ts";
 import { readListSearch } from "../features/saved/list-search.parse.ts";
 import { listSearch, type ListSearch } from "../features/saved/list-search.ts";
 import { SavedProvider, useSavedHere } from "../features/saved/use-saved.tsx";
@@ -19,17 +20,16 @@ export const Route = createFileRoute("/plans")({
   },
   loaderDeps: ({ search: { phrase } }) => ({ phrase }),
   loader: async ({ deps, context: { content } }) => ({
-    counts: await countOffer(content),
     phrase: deps.phrase === undefined ? undefined : await content.getPhrase(deps.phrase),
-    items: phraseListItems(await content.listPhrases()),
   }),
   component: PaywallPage,
 });
 
 function PaywallPage() {
-  const { phrase, items } = Route.useLoaderData();
+  const { phrase } = Route.useLoaderData();
   const { list } = Route.useSearch();
-  const { saved, firstSave, clock } = Route.useRouteContext();
+  const { content, saved, firstSave, clock } = Route.useRouteContext();
+  const items = useMemo(() => phraseListItems(content.phrases), [content]);
   return (
     <SavedProvider
       store={saved}
@@ -39,14 +39,18 @@ function PaywallPage() {
       list={list}
       phraseId={phrase?.id}
     >
-      <Paywall />
+      <Paywall items={items} />
     </SavedProvider>
   );
 }
 
-function Paywall() {
-  const { counts, phrase, items } = Route.useLoaderData();
-  const { db, billingApi, paddle, clock, access, stage, clickSoundsSetting } =
+interface PaywallProps {
+  items: readonly PhraseListItem[];
+}
+
+function Paywall({ items }: PaywallProps) {
+  const { phrase } = Route.useLoaderData();
+  const { content, db, billingApi, paddle, clock, access, stage, clickSoundsSetting } =
     Route.useRouteContext();
   const { history } = useRouter();
   const navigate = useNavigate();
@@ -60,7 +64,7 @@ function Paywall() {
       billingApi={billingApi}
       paddle={paddle}
       clock={clock}
-      counts={counts}
+      counts={countOffer(content)}
       phrase={phrase}
       items={items}
       accessStore={access}
