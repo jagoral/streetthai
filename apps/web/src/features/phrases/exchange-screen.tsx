@@ -10,6 +10,7 @@ import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import { asTitle } from "../../lib/as-title.ts";
+import { carryChange } from "../../lib/screen-change.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide, type BallRide } from "../../ride/use-ball-ride.ts";
@@ -52,6 +53,7 @@ export function ExchangeScreen({ card, audio, slower, voices, motion }: Exchange
           <Link
             to="/phrases/$id"
             params={{ id: card.id }}
+            viewTransition={carryChange}
             aria-label="Back to the phrase"
             className="flex size-11 items-center justify-center rounded-full"
           >
