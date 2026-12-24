@@ -1,13 +1,7 @@
-import {
-  createContentCatalog,
-  packEntriesFrom,
-  parseStudioPack,
-  type PhraseCard,
-} from "@streetthai/content";
+import { createContentCatalog, packEntriesFrom, type PhraseCard } from "@streetthai/content";
 import { createRouter } from "@tanstack/react-router";
 import { createRequestHandler } from "@tanstack/react-router/ssr/server";
 import { expect, test } from "vitest";
-import thinSlicePack from "../../../src/content/packs/thin-slice.json";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { createAccessStore } from "../src/billing/access-store.ts";
 import { createHttpBillingApiClient } from "../src/billing/api-client.ts";
@@ -21,8 +15,8 @@ import { routeTree } from "../src/routeTree.gen.ts";
 import type { RouterContext } from "../src/routes/__root.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeClickSounds, clickSoundsSetting } from "./fake-click-sounds.ts";
+import { frozenPack as pack } from "./frozen-pack.ts";
 
-const pack = parseStudioPack(thinSlicePack);
 const [card] = pack.phrases;
 if (card === undefined) throw new Error("the pack has no phrases");
 

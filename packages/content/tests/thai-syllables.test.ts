@@ -7,7 +7,12 @@ import {
   type Syllable,
 } from "../index.ts";
 
-const dishes = await createContentCatalog("user-testing").listDishes();
+const catalog = createContentCatalog("internal");
+const [phrases, prices, dishes] = await Promise.all([
+  catalog.listPhrases(),
+  catalog.listPrices(),
+  catalog.listDishes(),
+]);
 
 test.each([
   ["leading vowels and clusters", "กะเพราไก่", "gà prao gài", "กะ|เพรา|ไก่"],
@@ -49,9 +54,20 @@ test.each([
   },
 );
 
-test("every dish sentence divides into its words and stays the same text", () => {
-  expect(dishes.length).toBeGreaterThan(0);
-  for (const sentence of dishes.flatMap(({ sentences }) => Object.values(sentences))) {
+test("every committed line divides into its words in one way and stays the same text", () => {
+  const committed = [
+    ...phrases.flatMap(({ lines, replyVariants }) => [
+      ...Object.values(lines),
+      ...replyVariants.flatMap((reply) => Object.values(reply.lines)),
+    ]),
+    ...prices.flatMap(({ lines }) => Object.values(lines)),
+    ...dishes.flatMap(({ sentences }) => Object.values(sentences)),
+  ];
+  expect(committed.length).toBeGreaterThan(0);
+  for (const sentence of committed) {
+    expect(thaiSyllables(sentence.thai, sentence.syllables)).toHaveLength(
+      sentence.syllables.length,
+    );
     const words = thaiWords(sentence);
     expect(words.flat().join("")).toBe(sentence.thai);
     expect(words).toHaveLength(sentence.syllables.filter(({ joinsNext }) => !joinsNext).length);

@@ -1,31 +1,21 @@
-import {
-  createContentCatalog,
-  packEntriesFrom,
-  parseStudioPack,
-  type Dish,
-  type DishSentence,
-  type PhraseLine,
-} from "@streetthai/content";
-import thinSlicePack from "../../../src/content/packs/thin-slice.json";
+import type { Dish, DishSentence, PhraseLine } from "@streetthai/content";
+import { frozenPack } from "./frozen-pack.ts";
 import { worstCaseCard } from "./phrase-content.ts";
 
-const catalog = createContentCatalog("internal", packEntriesFrom([parseStudioPack(thinSlicePack)]));
-const committedDishes = await catalog.listDishes();
-
-/** Every dish of the committed pack. */
+/** Every dish of the frozen pack. */
 export function packDishes(): readonly Dish[] {
-  return committedDishes;
+  return frozenPack.dishes;
 }
 
 export function packDish(slug: string): Dish {
-  const dish = committedDishes.find((candidate) => candidate.slug === slug);
+  const dish = frozenPack.dishes.find((candidate) => candidate.slug === slug);
   if (dish === undefined) throw new Error(`the pack has no ${slug}`);
   return dish;
 }
 
 /** The dish with the longest Thai sentence in the pack. */
 export function longestDish(): Dish {
-  const [longest] = committedDishes.toSorted(
+  const [longest] = frozenPack.dishes.toSorted(
     (dish, other) => other.sentences.male.thai.length - dish.sentences.male.thai.length,
   );
   if (longest === undefined) throw new Error("the pack has no dishes");

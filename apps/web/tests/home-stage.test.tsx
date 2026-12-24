@@ -1,4 +1,3 @@
-import { createContentCatalog } from "@streetthai/content";
 import { useState } from "react";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
@@ -21,9 +20,10 @@ import {
 } from "./ball-ride-harness.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
+import { frozenCatalog } from "./frozen-pack.ts";
 import { expectReadable, settle } from "./screen-checks.ts";
 
-const content = await loadHomeContent(createContentCatalog("internal"));
+const content = await loadHomeContent(frozenCatalog);
 
 useRidePage();
 

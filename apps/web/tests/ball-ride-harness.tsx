@@ -1,8 +1,5 @@
 import { resetZoom } from "./zoom-text.ts";
 import {
-  createContentCatalog,
-  packEntriesFrom,
-  parseStudioPack,
   syllableAt,
   type ClipTiming,
   type PhraseCard,
@@ -14,19 +11,18 @@ import { designTokensCss, toneStrokePoint, tones } from "@streetthai/ui";
 import { useParams } from "@tanstack/react-router";
 import { afterEach, beforeAll, beforeEach, expect } from "vitest";
 import { page } from "vitest/browser";
-import thinSlicePack from "../../../src/content/packs/thin-slice.json";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import type { RideMotion } from "../src/ride/ride-motion.ts";
 import globalCss from "../src/styles.css?inline";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
+import { frozenCatalog } from "./frozen-pack.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { packDishes } from "./dish-content.ts";
 import { pageReady } from "./page-changed.ts";
 import { PhraseCardPage } from "./phrase-card-page.tsx";
 import { mountRoutes, type MountedRoutes, type MountRoutesOptions } from "./router-harness.tsx";
 
-const catalog = createContentCatalog("internal", packEntriesFrom([parseStudioPack(thinSlicePack)]));
-export const phrases = await catalog.listPhrases();
+export const phrases = await frozenCatalog.listPhrases();
 export const firstSound = 0.01;
 export const running = 0.05;
 export const flight = 340;

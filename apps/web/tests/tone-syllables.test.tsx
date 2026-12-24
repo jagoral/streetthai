@@ -1,9 +1,4 @@
-import {
-  createContentCatalog,
-  packEntriesFrom,
-  parseStudioPack,
-  type Syllable,
-} from "@streetthai/content";
+import { createContentCatalog, type Syllable } from "@streetthai/content";
 import {
   designTokens,
   designTokensCss,
@@ -15,12 +10,13 @@ import {
 } from "@streetthai/ui";
 import { afterEach, beforeAll, beforeEach, describe, expect, test } from "vitest";
 import { page } from "vitest/browser";
-import thinSlicePack from "../../../src/content/packs/thin-slice.json";
 import { ToneSyllables } from "../src/components/tone-syllables.tsx";
 import { DishScreen } from "../src/features/food/dish-screen.tsx";
 import globalCss from "../src/styles.css?inline";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
+import { frozenCatalog } from "./frozen-pack.ts";
+import { lineExtremes } from "./line-extremes.ts";
 import { PhraseCardPage } from "./phrase-card-page.tsx";
 import { worstCaseCard } from "./phrase-content.ts";
 import { pageReady } from "./page-changed.ts";
@@ -28,10 +24,10 @@ import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
 import { rgb } from "./screen-checks.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
 
-const catalog = createContentCatalog("internal", packEntriesFrom([parseStudioPack(thinSlicePack)]));
-const dishes = await catalog.listDishes();
-const phrases = await catalog.listPhrases();
-const prices = await catalog.listPrices();
+const dishes = await frozenCatalog.listDishes();
+const phrases = await frozenCatalog.listPhrases();
+const prices = await frozenCatalog.listPrices();
+const extremes = await newExtremes();
 const steps = Array.from({ length: 21 }, (_, index) => index / 20);
 const mounted: MountedRoutes[] = [];
 
@@ -43,6 +39,7 @@ beforeAll(async () => {
     ...dishes.flatMap(({ sentences }) => Object.values(sentences)),
     ...[...phrases, worstCaseCard()].flatMap(({ lines }) => Object.values(lines)),
     ...prices.flatMap(({ lines }) => Object.values(lines)),
+    ...extremes,
   ].flatMap(({ syllables }) => syllables.map(({ soundSpelling }) => soundSpelling));
   await document.fonts.load('600 48px "Noto Sans"', `${spellings.join(" ")} -`);
 });
@@ -127,7 +124,7 @@ test("the mango sticky rice word steps down a size on a narrow phone instead of 
   expectNothingCut();
 });
 
-describe("every line of the pack at 360px", () => {
+describe("every line of the frozen pack, and the extremes of newer content, at 360px", () => {
   const screens = [
     ...dishes.map((dish) => ({
       name: dish.slug,
@@ -156,6 +153,14 @@ describe("every line of the pack at 360px", () => {
         ),
       })),
     ),
+    ...extremes.map(({ name, syllables }) => ({
+      name,
+      screen: (
+        <main className="px-6">
+          <ToneSyllables syllables={syllables} />
+        </main>
+      ),
+    })),
   ];
 
   test("at 100% text no row breaks inside a word, and no strokes touch", async () => {
@@ -186,6 +191,35 @@ describe("every line of the pack at 360px", () => {
     }
   });
 });
+
+/** The extreme lines of the committed packs that the frozen pack does not already hold. */
+async function newExtremes() {
+  const committed = createContentCatalog("internal");
+  const frozen = new Set(
+    [
+      ...phrases.flatMap(({ lines }) => Object.values(lines)),
+      ...dishes.flatMap(({ sentences }) => Object.values(sentences)),
+      ...prices.flatMap(({ lines }) => Object.values(lines)),
+    ].map(({ syllables }) => spelled(syllables)),
+  );
+  const lines = [
+    ...(await committed.listPhrases()).flatMap(({ id, lines: { male, female } }) => [
+      { name: `${id} male`, syllables: male.syllables },
+      { name: `${id} female`, syllables: female.syllables },
+    ]),
+    ...(await committed.listDishes()).map(({ slug, sentences }) => ({
+      name: slug,
+      syllables: sentences.male.syllables,
+    })),
+  ];
+  return lineExtremes(lines).filter(({ syllables }) => !frozen.has(spelled(syllables)));
+}
+
+function spelled(syllables: readonly Syllable[]): string {
+  return syllables
+    .map(({ soundSpelling, joinsNext }) => `${soundSpelling}${joinsNext ? "-" : " "}`)
+    .join("");
+}
 
 async function mountPhrase(syllables: readonly Syllable[]): Promise<void> {
   await mountScreen(

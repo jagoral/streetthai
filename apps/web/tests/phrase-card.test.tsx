@@ -1,21 +1,16 @@
-import {
-  createContentCatalog,
-  packEntriesFrom,
-  parseStudioPack,
-  type PhraseCard,
-} from "@streetthai/content";
+import { type PhraseCard } from "@streetthai/content";
 import { passList } from "./list-access.ts";
 import { designTokens, designTokensCss, tones, type Tone } from "@streetthai/ui";
 import { useParams } from "@tanstack/react-router";
 import { afterEach, beforeAll, describe, expect, test } from "vitest";
 import { cdp, page, userEvent } from "vitest/browser";
-import thinSlicePack from "../../../src/content/packs/thin-slice.json";
 import { PhraseList } from "../src/features/phrases/phrase-list.tsx";
 import globalCss from "../src/styles.css?inline";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { asTitle } from "../src/lib/as-title.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
+import { frozenCatalog } from "./frozen-pack.ts";
 import { PhraseCardPage } from "./phrase-card-page.tsx";
 import { cardWithClip, fixtureClipUrl, seedPhrases, worstCaseCard } from "./phrase-content.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
@@ -32,7 +27,6 @@ import {
 } from "./screen-checks.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
 
-const catalog = createContentCatalog("internal", packEntriesFrom([parseStudioPack(thinSlicePack)]));
 const thaiScript = /[฀-๿]/;
 
 const mounted: MountedRoutes[] = [];
@@ -193,7 +187,7 @@ test("Slower stays on until tapped again and fills instead of drawing an outline
 
 test("Slower stays on in the next card, and off once it is tapped off there", async () => {
   const audio = new FakeAudioPlayer();
-  const [first, second] = await catalog.listPhrases();
+  const [first, second] = await frozenCatalog.listPhrases();
   if (first === undefined || second === undefined) throw new Error("the pack has too few phrases");
   mountPhrases([first, second], audio, `/phrases/${first.id}`);
   const slower = page.getByRole("button", { name: "Slower" });
@@ -487,7 +481,7 @@ function mountCard(card: PhraseCard, audio: FakeAudioPlayer): MountedRoutes {
 }
 
 async function longestCard(): Promise<PhraseCard> {
-  const card = await catalog.getPhrase("order-holy-basil");
+  const card = await frozenCatalog.getPhrase("order-holy-basil");
   if (card === undefined) throw new Error("the pack has no order-holy-basil");
   return card;
 }

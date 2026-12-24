@@ -1,12 +1,10 @@
-import { createContentCatalog, packEntriesFrom, parseStudioPack } from "@streetthai/content";
+import { createContentCatalog, packEntriesFrom } from "@streetthai/content";
 import { expect, test } from "vitest";
-import thinSlicePack from "../../../src/content/packs/thin-slice.json";
 import { countOffer } from "../src/features/paywall/offer.ts";
+import { frozenCatalog, frozenPack as pack } from "./frozen-pack.ts";
 
-const pack = parseStudioPack(thinSlicePack);
-
-test("the committed pack offers 34 phrases and 68 replies beside 15 free phrases", async () => {
-  expect(await countOffer(createContentCatalog("internal", packEntriesFrom([pack])))).toEqual({
+test("the frozen pack offers 34 phrases and 68 replies beside 15 free phrases", async () => {
+  expect(await countOffer(frozenCatalog)).toEqual({
     passPhrases: 34,
     passReplies: 68,
     freePhrases: 15,
