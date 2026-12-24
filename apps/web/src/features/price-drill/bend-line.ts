@@ -1,19 +1,33 @@
 import { tones, toneStrokePath, toneStrokePoint, type Tone } from "@streetthai/ui";
 import { between, mix, slowFastSlow, type Point } from "../../ride/ball-route.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
-import type { HopLineSize } from "./hop-line.tsx";
+
+/** The straight line that bends, in frame px. It lies in the middle of its stage. */
+export interface StraightLine {
+  /** How far from the left edge of the stage it starts. */
+  readonly left?: number;
+  readonly width: number;
+  readonly height: number;
+  readonly stroke: number;
+  /** From the start of one dash to the next, and the straight part of a dash. Equal when it has no gaps. */
+  readonly each: number;
+  readonly dash: number;
+  /** Where the line lies. */
+  readonly y: number;
+  readonly color?: string;
+}
 
 export interface BendOptions {
-  /** What holds the `StageWords`, in the same place and height as the `HopLine` had. */
+  /** What holds the words, in the same place as the line had. */
   readonly stage: HTMLElement;
-  readonly from: HopLineSize;
+  readonly from: StraightLine;
   /** How many CSS px one frame px is. */
   readonly scale: number;
   readonly motion: RideMotion;
 }
 
 /**
- * The grey dashes bend into the strokes of the words that just opened, and a ball that rests at the end
+ * The straight line bends into the strokes of the words that just opened, and a ball that rests at the end
  * of the line rides there over them. A ring that waits stays on the start of the first. Returns how to end it at once.
  */
 export function bendLine({ stage, from, scale, motion }: BendOptions): () => void {
@@ -73,7 +87,7 @@ interface Curve {
 
 function bendingStrokes(
   stage: HTMLElement,
-  from: HopLineSize,
+  from: StraightLine,
   scale: number,
 ): readonly BendingStroke[] {
   const area = stage.getBoundingClientRect();
@@ -86,12 +100,13 @@ function bendingStrokes(
     const path = svg?.querySelector("path");
     const tone = tones.find((name) => name === syllable.dataset["tone"]);
     if (svg === null || path === null || path === undefined || tone === undefined) return [];
-    const left = area.left + (index * each + from.stroke / 2) * scale;
+    const left = area.left + ((from.left ?? 0) + index * each + from.stroke / 2) * scale;
     return bendingStroke(svg, path, tone, {
       left,
       right: left + (each - gap) * scale,
       y: lineTop + from.y * scale,
       stroke: from.stroke * scale,
+      color: from.color ?? "var(--stroke-locked)",
     });
   });
 }
@@ -101,6 +116,7 @@ interface Dash {
   readonly right: number;
   readonly y: number;
   readonly stroke: number;
+  readonly color: string;
 }
 
 function bendingStroke(
@@ -133,7 +149,7 @@ function bendingStroke(
       const { start, control, end } = now;
       path.setAttribute("d", `M${start.x} ${start.y}Q${control.x} ${control.y} ${end.x} ${end.y}`);
       path.style.strokeWidth = `${mix(dash.stroke, width, share)}px`;
-      path.style.stroke = `color-mix(in oklab, currentColor ${share * 100}%, var(--stroke-locked))`;
+      path.style.stroke = `color-mix(in oklab, currentColor ${share * 100}%, ${dash.color})`;
     },
     restore() {
       path.setAttribute("d", toneStrokePath(tone));

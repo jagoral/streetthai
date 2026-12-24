@@ -176,6 +176,16 @@
   --animate-words-rise: words-rise 180ms var(--ease-settle);
   --animate-line-draw: line-draw 300ms linear backwards;
   --animate-ring-pulse: ring-pulse 1s var(--ease-settle) infinite;
+  --animate-ball-to-pill: ball-to-pill 260ms var(--ease-settle);
+
+  @keyframes ball-to-pill {
+    from {
+      clip-path: inset(0 calc(50% - 66px) 0 calc(50% + 6px) round 99px);
+    }
+    to {
+      clip-path: inset(0 round 99px);
+    }
+  }
 
   @keyframes ring-pulse {
     15% {

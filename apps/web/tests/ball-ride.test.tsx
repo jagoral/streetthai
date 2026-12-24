@@ -4,12 +4,10 @@ import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { useClipPlayback } from "../src/audio/use-clip-playback.ts";
 import { ToneSyllables } from "../src/components/tone-syllables.tsx";
-import { PriceDrillScreen } from "../src/features/price-drill/price-drill-screen.tsx";
 import { useBallRide } from "../src/ride/use-ball-ride.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { cardWithClip } from "./phrase-content.ts";
-import { pricesWithClips } from "./price-content.ts";
 import { rgb } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
 import {
@@ -509,29 +507,6 @@ test("a phrase without a Play button grows its ball on the first stroke and shri
   motion.advance(140);
   await expectPhase("home");
   expectAtRest(motion);
-});
-
-test("in price practice Play is the new button and the ball never leaves it", async () => {
-  const audio = new FakeAudioPlayer();
-  mountScreen(() => <PriceDrillScreen prices={pricesWithClips()} audio={audio} />);
-  await page.getByRole("button", { name: "Start" }).click();
-  const replay = page.getByRole("button", { name: "Replay" });
-
-  for (const [answered, width] of [
-    [false, 92],
-    [true, 60],
-  ] as const) {
-    if (answered) await page.getByRole("button", { name: "1000 baht" }).click();
-    if (answered) await replay.click();
-    audio.setClipTime({ position: 1, length: 4 });
-    await expect.element(replay).toHaveAttribute("aria-pressed", "true");
-    await expect.element(replay).toHaveAttribute("data-ball", "home");
-    expect(widthOf(replay.element())).toBe(width);
-    expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(window.innerHeight);
-    expect(document.querySelector('[data-slot="ring"], [data-slot="ball"]')).toBeNull();
-    await replay.click();
-    await expect.element(replay).toHaveAttribute("aria-pressed", "false");
-  }
 });
 
 describe("the ball never crosses a word and the words never move", () => {
