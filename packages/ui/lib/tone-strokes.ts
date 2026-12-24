@@ -10,13 +10,11 @@ export interface PhraseSize {
   readonly stroke: number;
   readonly rowHeight: number;
   readonly strokesTop: number;
-  readonly wordToStroke: number;
+  readonly wordsTop: number;
   readonly ring: number;
   readonly ringLine: number;
   readonly ball: number;
   readonly ballEdge: number;
-  /** Where every word's line box starts when the words stand on one line instead of on their strokes. */
-  readonly wordsTop?: number;
 }
 
 /**
@@ -31,10 +29,10 @@ export interface ToneStrokePoint {
 /**
  * The sizes a phrase is drawn at, largest first, in px. `word` and `wordLineHeight` set the Sound
  * Spelling, `high` is the height between the highest and the lowest tone, and `stroke` is the stroke
- * width. A row is `rowHeight` tall and `y` 0 of its strokes lies `strokesTop` below the row's top. A
- * word's line box starts `wordToStroke` above the highest point of its stroke. The waiting ring is
- * `ring` wide with a line of `ringLine`; the riding ball is `ball` wide with an edge of `ballEdge` in
- * the page colour around it.
+ * width. A row is `rowHeight` tall and `y` 0 of its strokes lies `strokesTop` below the row's top. Every
+ * word's line box starts `wordsTop` below the row's top, so the words stand on one baseline and only the
+ * strokes rise and fall. The waiting ring is `ring` wide with a line of `ringLine`; the riding ball is
+ * `ball` wide with an edge of `ballEdge` in the page colour around it.
  */
 export const phraseSizes = {
   phrase: {
@@ -44,7 +42,7 @@ export const phraseSizes = {
     stroke: 14,
     rowHeight: 179.5,
     strokesTop: 73.8,
-    wordToStroke: 81.8,
+    wordsTop: -7.8,
     ring: 34,
     ringLine: 6,
     ball: 34,
@@ -57,7 +55,7 @@ export const phraseSizes = {
     stroke: 10,
     rowHeight: 108,
     strokesTop: 50.3,
-    wordToStroke: 52.7,
+    wordsTop: -2.3,
     ring: 19.4,
     ringLine: 3.4,
     ball: 21,
@@ -70,7 +68,7 @@ export const phraseSizes = {
     stroke: 8,
     rowHeight: 75,
     strokesTop: 41,
-    wordToStroke: 41.1,
+    wordsTop: 0,
     ring: 15.7,
     ringLine: 2.7,
     ball: 18,
@@ -101,7 +99,7 @@ export function toneStrokePoint(tone: Tone, progress: number): ToneStrokePoint {
   };
 }
 
-/** The `y` of the highest point of a tone's stroke, which its word stands above. */
+/** The `y` of the highest point of a tone's stroke, where the voice is highest. */
 export function toneStrokeTop(tone: Tone): number {
   const { start, control, end } = strokes[tone];
   const turn = (start - control) / (start - 2 * control + end);

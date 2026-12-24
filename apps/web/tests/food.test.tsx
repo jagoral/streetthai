@@ -411,7 +411,11 @@ function expectStrokes({ syllables }: DishSentence): void {
   expect(shown.map((syllable) => syllable.dataset["tone"])).toEqual(
     syllables.map(({ tone }) => tone),
   );
-  expect(shown.map((syllable) => syllable.firstElementChild?.textContent)).toEqual(
-    syllables.map(({ soundSpelling, joinsNext }) => `${soundSpelling}${joinsNext ? "-" : ""}`),
+  const texts = shown.map((syllable) => syllable.firstElementChild);
+  expect(texts.map((text) => text?.textContent)).toEqual(
+    syllables.map(({ soundSpelling }) => soundSpelling),
+  );
+  expect(texts.map((text) => text?.childElementCount === 1)).toEqual(
+    syllables.map(({ joinsNext }) => joinsNext),
   );
 }

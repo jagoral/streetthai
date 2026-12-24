@@ -3,7 +3,6 @@ import {
   phraseSizes,
   toneStrokePath,
   toneStrokePoint,
-  toneStrokeTop,
   type PhraseSize,
   type PhraseSizeName,
   type Tone,
@@ -22,7 +21,7 @@ export interface ToneSyllablesProps {
 
 /**
  * A phrase as ch.06 tone syllables: each Sound Spelling syllable in its tone colour (mid is ink)
- * stands above its tone stroke, as high as the voice. Syllables that join the next one form one
+ * stands above its tone stroke. The words share one baseline; the strokes are as high as the voice. Syllables that join the next one form one
  * hyphenated word. Rows break between words; a word breaks after a hyphen only when it is wider than
  * a row at every size. With a `ride`, a ring waits on the first stroke until the clip sounds, then the
  * ball rides: strokes ahead dim and fill as it passes, and the words never move.
@@ -75,7 +74,7 @@ export function ToneSyllables({ syllables, size: largest = "phrase", ride }: Ton
               syllable={syllable}
               joinsPrevious={syllableIndex > 0}
               size={size}
-              gaps={steppingGaps}
+              gaps={phraseGaps}
               ride={ride}
               isFirst={wordIndex === 0 && syllableIndex === 0}
             />
@@ -137,21 +136,12 @@ export function ToneSyllable({
       <span
         data-slot="tone-syllable-text"
         className={cn("relative block", opening !== undefined && "motion-safe:animate-words-rise")}
-        style={{ top: size.wordsTop ?? wordOnStroke(tone, size) }}
+        style={{ top: size.wordsTop }}
       >
         {soundSpelling}
-        {joinsNext && size.wordsTop !== undefined && (
+        {joinsNext && (
           <span aria-hidden="true" className="relative inline-block" style={{ width: hyphenWidth }}>
-            <span className="absolute bottom-[0.23em] left-[0.03em] h-[0.085em] w-[0.194em] rounded-full bg-muted-foreground" />
-          </span>
-        )}
-        {joinsNext && size.wordsTop === undefined && (
-          <span
-            aria-hidden="true"
-            className="relative -top-[0.1em] inline-block text-center text-tone-mid"
-            style={{ width: hyphenWidth }}
-          >
-            <span className="text-[0.6em]">-</span>
+            <span className="absolute bottom-[0.23em] left-1/2 -ml-[0.097em] h-[0.085em] w-[0.194em] rounded-full bg-muted-foreground" />
           </span>
         )}
       </span>
@@ -247,7 +237,7 @@ export function RidingBall({ ride, size }: RidingBallProps) {
 
 const wordGap = 0.36;
 const joinGap = 0.215;
-const steppingGaps: ToneGaps = { word: wordGap, join: joinGap };
+const phraseGaps: ToneGaps = { word: wordGap, join: joinGap };
 const strokeClearance = 2;
 const lineDrawTime = 300;
 const syllableText = '[data-slot="tone-syllable-text"]';
@@ -302,10 +292,6 @@ function WaitingRing({ ride, size, left, top }: WaitingRingProps) {
       )}
     </>
   );
-}
-
-function wordOnStroke(tone: Tone, size: PhraseSize): number {
-  return size.strokesTop + toneStrokeTop(tone) * size.high - size.wordToStroke;
 }
 
 function drawingTime({ index, of }: OpeningPart): CSSProperties {

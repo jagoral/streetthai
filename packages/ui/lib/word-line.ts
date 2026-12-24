@@ -135,7 +135,6 @@ function sized(word: number, { high, stroke, ball, ring }: DrawnSize, unused = 0
     stroke,
     rowHeight: Math.round(word * 0.82 + lift + high + 12),
     strokesTop: word * 0.82 + lift + topSpace - strokeOffset * high,
-    wordToStroke: 0,
     wordsTop: topSpace - word * 0.218,
     ring: ring * 2.42,
     ringLine: ring * 0.42,
