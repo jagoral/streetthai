@@ -1,0 +1,46 @@
+{
+  "word-banana": {
+    "meaning": "banana",
+    "line": "กล้วย=glûai:f=banana"
+  },
+  "word-coconut": {
+    "meaning": "coconut",
+    "line": "มะพร้าว=má:h-práao:h=coconut"
+  },
+  "word-durian": {
+    "meaning": "durian",
+    "line": "ทุเรียน=tú:h-rian:m=durian"
+  },
+  "word-guava": {
+    "meaning": "guava",
+    "line": "ฝรั่ง=fà:l-ràng:l=guava"
+  },
+  "word-mango": {
+    "meaning": "mango",
+    "line": "มะม่วง=má:h-mûang:f=mango"
+  },
+  "word-mangosteen": {
+    "meaning": "mangosteen",
+    "line": "มังคุด=mang:m-kút:h=mangosteen"
+  },
+  "word-orange-fruit": {
+    "meaning": "orange (fruit)",
+    "line": "ส้ม=sôm:f=orange"
+  },
+  "word-papaya": {
+    "meaning": "papaya",
+    "line": "มะละกอ=má:h-lá:h-gɔɔ:m=papaya"
+  },
+  "word-pineapple": {
+    "meaning": "pineapple",
+    "line": "สับปะรด=sàp:l-bpà:l-rót:h=pineapple"
+  },
+  "word-rambutan": {
+    "meaning": "rambutan",
+    "line": "เงาะ=ngɔ́:h=rambutan"
+  },
+  "word-watermelon": {
+    "meaning": "watermelon",
+    "line": "แตงโม=dtɛɛng:m-moo:m=watermelon"
+  }
+}

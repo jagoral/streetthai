@@ -23,6 +23,23 @@ test.each([
   ["spaces belong to no syllable", "ได้เลย รอนะ", "dâai ləəi rɔɔ ná", "ได้|เลย|รอ|นะ"],
   ["a letter that closes one syllable and opens the next", "มัสมั่น", "mát sà màn", "มัส|ส|มั่น"],
   ["vowels of two letters around the consonant", "เหนื่อยเดี๋ยว", "nʉ̀ai dǐao", "เหนื่อย|เดี๋ยว"],
+  ["a vowel written before a consonant that is said first", "เสมอ", "sà mə̌ə", "เส|มอ"],
+  ["the same with a closing consonant", "แสดงแผนก", "sà dɛɛng pà nɛ̀ɛk", "แส|ดง|แผ|นก"],
+  ["the same with a bare opening vowel", "เอร็ด", "à rèt", "เอ|ร็ด"],
+  ["an unwritten long vowel before ร", "บริการ", "bɔɔ rí gaan", "บ|ริ|การ"],
+  ["the letter ฤ", "อังกฤษพฤหัส", "ang grìt pá rʉ́ hàt", "อัง|กฤษ|พ|ฤ|หัส"],
+  [
+    "a silent ร์ before the closing consonant",
+    "ชาร์จพาสปอร์ต",
+    "cháat páat sà bpɔ̀ɔt",
+    "ชาร์จ|พาส|ส|ปอร์ต",
+  ],
+  ["a silent ร์ in a syllable without a stop", "วอร์ม", "wɔɔm", "วอร์ม"],
+  ["a long vowel said short", "ช่างกลาง", "châng glaang", "ช่าง|กลาง"],
+  ["two silent letters", "จันทร์", "jan", "จันทร์"],
+  ["ร that is not said", "โทรสามารถ", "too sǎa mâat", "โทร|สา|มารถ"],
+  ["รร said as an, with ร said again", "ภรรยา", "pan rá yaa", "ภรร|ร|ยา"],
+  ["a silent ร in one word and a spoken ร in the next", "โทรศัพท์", "too rá sàp", "โท|ร|ศัพท์"],
 ])("finds the Thai of each syllable: %s", (_rule, thai, spelled, expected) => {
   const spans = thaiSyllables(thai, syllablesOf(spelled));
   expect(spans.map(({ from, to }) => thai.slice(from, to)).join("|")).toBe(expected);

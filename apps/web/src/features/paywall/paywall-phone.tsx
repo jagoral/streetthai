@@ -21,6 +21,8 @@ import type { DbConnection } from "../../db/use-street-thai-db.ts";
 import { paywallRefundLine } from "../../legal/refund.ts";
 import { cn } from "../../lib/utils.ts";
 import { useLearnerVoice } from "../learner/use-learner-voice.ts";
+import { SaveButton, SaveMessage } from "../saved/save-button.tsx";
+import type { PhraseSave } from "../saved/use-saved.tsx";
 import { ConsentBox } from "./consent-box.tsx";
 import { DaysAhead } from "./days-ahead.tsx";
 import { LockedTune } from "./locked-tune.tsx";
@@ -54,6 +56,8 @@ export interface PaywallPhoneProps {
   connection: DbConnection;
   counts: OfferCounts;
   phrase: PhraseCard | undefined;
+  /** Removes a locked phrase from Saved. It rests while a payment runs. */
+  save: PhraseSave | undefined;
   onClose: () => void;
   onGoToSettings: () => void;
 }
@@ -64,6 +68,7 @@ export function PaywallPhone({
   connection,
   counts,
   phrase,
+  save,
   onClose,
   onGoToSettings,
 }: PaywallPhoneProps) {
@@ -97,15 +102,23 @@ export function PaywallPhone({
   const header = (
     <>
       <CloseButton onClose={onClose} />
-      {session === null && subscribedUntil === null && (
-        <button
-          type="button"
-          onClick={paywall.restore}
-          className={cn(textPressClassName, "min-h-11 text-right text-ui-sm font-medium")}
-        >
-          Already have a pass?
-        </button>
-      )}
+      <div className="flex min-w-0 items-center gap-1">
+        {session === null && subscribedUntil === null && save?.message === undefined && (
+          <button
+            type="button"
+            onClick={paywall.restore}
+            className={cn(textPressClassName, "min-h-11 text-right text-ui-sm font-medium")}
+          >
+            Already have a pass?
+          </button>
+        )}
+        {save !== undefined && (
+          <>
+            <SaveMessage save={save} className="min-w-0 text-right text-ui-sm" />
+            <SaveButton save={save} waiting={isBusy} />
+          </>
+        )}
+      </div>
     </>
   );
 
@@ -113,7 +126,7 @@ export function PaywallPhone({
     <>
       <ScreenFrame
         slot="paywall"
-        headerClassName={headerClassName}
+        headerClassName={cn(headerClassName, save !== undefined && "pr-3")}
         header={header}
         footerClassName={cn(
           "bg-background pb-[max(34px,env(safe-area-inset-bottom,0px))]",

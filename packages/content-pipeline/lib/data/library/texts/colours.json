@@ -1,0 +1,42 @@
+{
+  "word-black": {
+    "meaning": "black",
+    "line": "สี=sǐi:r=colour ดำ=dam:m=black"
+  },
+  "word-dark-blue": {
+    "meaning": "dark blue",
+    "line": "สี=sǐi:r=colour น้ำเงิน=nám:h-ngən:m=dark_blue"
+  },
+  "word-green": {
+    "meaning": "green",
+    "line": "สี=sǐi:r=colour เขียว=kǐao:r=green"
+  },
+  "word-orange-colour": {
+    "meaning": "orange (colour)",
+    "line": "สี=sǐi:r=colour ส้ม=sôm:f=orange"
+  },
+  "word-pink": {
+    "meaning": "pink",
+    "line": "สี=sǐi:r=colour ชมพู=chom:m-puu:m=pink"
+  },
+  "word-purple": {
+    "meaning": "purple",
+    "line": "สี=sǐi:r=colour ม่วง=mûang:f=purple"
+  },
+  "word-red": {
+    "meaning": "red",
+    "line": "สี=sǐi:r=colour แดง=dɛɛng:m=red"
+  },
+  "word-sky-blue": {
+    "meaning": "sky blue",
+    "line": "สี=sǐi:r=colour ฟ้า=fáa:h=sky_blue"
+  },
+  "word-white": {
+    "meaning": "white",
+    "line": "สี=sǐi:r=colour ขาว=kǎao:r=white"
+  },
+  "word-yellow": {
+    "meaning": "yellow",
+    "line": "สี=sǐi:r=colour เหลือง=lʉ̌ang:r=yellow"
+  }
+}

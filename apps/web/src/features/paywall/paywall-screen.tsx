@@ -6,6 +6,7 @@ import { ByWidth } from "../../stage/by-width.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { SignInSheet } from "../account/sign-in-sheet.tsx";
 import type { PhraseListItem } from "../phrases/phrase-rows.ts";
+import type { PhraseSave, SavedHere } from "../saved/use-saved.tsx";
 import type { OfferCounts } from "./offer.ts";
 import { PaywallDesktop, PaywallDesktopFrame } from "./paywall-desktop.tsx";
 import { PaywallPhone, PaywallPhoneFrame } from "./paywall-phone.tsx";
@@ -19,6 +20,8 @@ export interface PaywallScreenProps extends PaywallOptions {
   readonly memory: StageMemory;
   readonly clickSoundsSetting: ClickSoundsSetting;
   readonly motion?: RideMotion | undefined;
+  /** What Save shows and does, and the list that led here. Without it there is no Save. */
+  readonly saved?: SavedHere | undefined;
 }
 
 /**
@@ -44,7 +47,7 @@ export function PaywallScreen(props: PaywallScreenProps) {
 
 function PaywallContent(props: PaywallScreenProps) {
   const paywall = usePaywall(props);
-  const { connection, billingApi, clock, counts, phrase, onClose, onGoToSettings } = props;
+  const { connection, billingApi, clock, counts, phrase, onClose, onGoToSettings, saved } = props;
 
   return (
     <>
@@ -57,9 +60,10 @@ function PaywallContent(props: PaywallScreenProps) {
             phrase={phrase}
             onClose={onClose}
             onGoToSettings={onGoToSettings}
+            save={offeredSave(saved)}
           />
         }
-        desktop={<PaywallDesktop paywall={paywall} {...props} />}
+        desktop={<PaywallDesktop paywall={paywall} save={offeredSave(saved)} {...props} />}
       />
       <SignInSheet
         open={paywall.signIn !== null}
@@ -74,4 +78,9 @@ function PaywallContent(props: PaywallScreenProps) {
       />
     </>
   );
+}
+
+/** Save stands on the Paywall only for a phrase that was opened from Saved, so that it can be removed. */
+function offeredSave(saved: SavedHere | undefined): PhraseSave | undefined {
+  return saved?.list === "saved" && saved.isInWalk ? saved.save : undefined;
 }

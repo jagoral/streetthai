@@ -1,0 +1,336 @@
+{
+  "and-you": {
+    "meaning": "And you?",
+    "tip": "Here pîi, older brother or sister, is a friendly \"you\" for someone a little older. With a friend, use the nickname instead.",
+    "line": "แล้ว=lɛ́ɛo:h=and พี่=pîi:f=you ล่ะ=lâ:f=what_about *",
+    "replies": [
+      {
+        "meaning": "I'm good too.",
+        "question": false,
+        "line": "สบาย=sà:l-baai:m ดี=dii:m เหมือนกัน=mʉ̌an:r-gan:m *"
+      },
+      {
+        "meaning": "A bit tired.",
+        "question": false,
+        "line": "เหนื่อย=nʉ̀ai:l นิดหน่อย=nít:h-nɔ̀i:l *"
+      }
+    ]
+  },
+  "awesome": {
+    "meaning": "Awesome!",
+    "tip": "Say it when a friend shares good news, and choose something calmer for an official or a much older person.",
+    "line": "สุดยอด=sùt:l-yɔ̂ɔt:f=awesome เลย=ləəi:m=really *",
+    "replies": []
+  },
+  "build-eat": {
+    "meaning": "eat",
+    "line": "กิน=gin:m=eat"
+  },
+  "build-eat-a-meal": {
+    "meaning": "eat (a meal)",
+    "line": "กิน=gin:m=eat ข้าว=kâao:f=meal"
+  },
+  "build-go": {
+    "meaning": "go",
+    "line": "ไป=bpai:m=go"
+  },
+  "build-go-walking": {
+    "meaning": "go walking",
+    "line": "ไป=bpai:m=go เดิน=dəən:m=walk"
+  },
+  "eaten-already": {
+    "meaning": "I've eaten already.",
+    "tip": "Drop rʉ̌ʉ yang from the end of the question and you have this answer.",
+    "line": "กิน=gin:m=eat ข้าว=kâao:f=meal แล้ว=lɛ́ɛo:h=already *",
+    "replies": [
+      {
+        "meaning": "What did you have?",
+        "question": true,
+        "line": "กิน=gin:m อะไร=à:l-rai:m มา=maa:m *"
+      },
+      {
+        "meaning": "Good! Where are you off to?",
+        "question": true,
+        "line": "ดี=dii:m แล้ว=lɛ́ɛo:h _ ไป=bpai:m ไหน=nǎi:r *"
+      }
+    ]
+  },
+  "eaten-yet": {
+    "meaning": "Have you eaten yet?",
+    "tip": "The word kâao is rice, but gin kâao means to eat any meal. People say this as a hello, not to invite you.",
+    "line": "กิน=gin:m=eat ข้าว=kâao:f=meal แล้ว=lɛ́ɛo:h=already หรือ=rʉ̌ʉ:r=or ยัง=yang:m=not_yet *",
+    "replies": [
+      {
+        "meaning": "I've eaten already.",
+        "question": false,
+        "line": "กิน=gin:m ข้าว=kâao:f แล้ว=lɛ́ɛo:h *"
+      },
+      {
+        "meaning": "Not yet. Have you?",
+        "question": true,
+        "line": "ยัง=yang:m เลย=ləəi:m _ แล้ว=lɛ́ɛo:h พี่=pîi:f ล่ะ=lâ:f *"
+      }
+    ]
+  },
+  "hello": {
+    "meaning": "Hello!",
+    "tip": "It works at any time of day. To be polite, men end a line with kráp and women with kâ, or ká in a question.",
+    "line": "สวัสดี=sà:l-wàt:l-dii:m=hello *",
+    "replies": [
+      {
+        "meaning": "Hello! Where are you off to?",
+        "question": true,
+        "line": "สวัสดี=sà:l-wàt:l-dii:m _ ไป=bpai:m ไหน=nǎi:r *"
+      },
+      {
+        "meaning": "Hello! Have you eaten yet?",
+        "question": true,
+        "line": "สวัสดี=sà:l-wàt:l-dii:m _ กิน=gin:m ข้าว=kâao:f แล้ว=lɛ́ɛo:h หรือ=rʉ̌ʉ:r ยัง=yang:m *"
+      }
+    ]
+  },
+  "hows-it-going": {
+    "meaning": "How's it going?",
+    "tip": "Keep it for friends you have not seen for some days, and learn it as one piece, because the words do not match the English.",
+    "line": "เป็น=bpen:m=be ไง=ngai:m=how บ้าง=bâang:f=some *",
+    "replies": [
+      {
+        "meaning": "I'm good.",
+        "question": false,
+        "line": "สบาย=sà:l-baai:m ดี=dii:m *"
+      },
+      {
+        "meaning": "Busy with work.",
+        "question": false,
+        "line": "งาน=ngaan:m ยุ่ง=yûng:f *"
+      }
+    ]
+  },
+  "im-good": {
+    "meaning": "I'm good.",
+    "tip": "Use it to answer bpen ngai bâang (How's it going?), then ask how your friend is.",
+    "line": "สบาย=sà:l-baai:m=well ดี=dii:m=good *",
+    "replies": [
+      {
+        "meaning": "Good to hear!",
+        "question": false,
+        "line": "ดี=dii:m แล้ว=lɛ́ɛo:h *"
+      },
+      {
+        "meaning": "You look tired, though.",
+        "question": false,
+        "line": "แต่=dtɛ̀ɛ:l ดู=duu:m เหนื่อย=nʉ̀ai:l นะ=ná:h *"
+      }
+    ]
+  },
+  "im-off-see-you": {
+    "meaning": "I'm off, see you!",
+    "tip": "Say it to friends just as you leave, and use bpai gɔ̀ɔn ná alone if you do not need the \"see you\".",
+    "line": "ไป=bpai:m=go ก่อน=gɔ̀ɔn:l=first นะ=ná:h=softens _ แล้ว=lɛ́ɛo:h=then เจอ=jəə:m=meet กัน=gan:m=each_other *",
+    "replies": [
+      {
+        "meaning": "See you!",
+        "question": false,
+        "line": "แล้ว=lɛ́ɛo:h เจอ=jəə:m กัน=gan:m *"
+      },
+      {
+        "meaning": "Where are you off to?",
+        "question": true,
+        "line": "ไป=bpai:m ไหน=nǎi:r *"
+      }
+    ]
+  },
+  "long-time-no-see": {
+    "meaning": "Long time no see!",
+    "tip": "Use it after weeks or months apart, not for someone you saw a few days ago.",
+    "line": "ไม่=mâi:f=not เจอ=jəə:m=meet กัน=gan:m=each_other นาน=naan:m=long_time เลย=ləəi:m=really *",
+    "replies": [
+      {
+        "meaning": "It really has been a long time!",
+        "question": false,
+        "line": "นั่น=nân:f สิ=sì:l _ นาน=naan:m มาก=mâak:f เลย=ləəi:m *"
+      },
+      {
+        "meaning": "I've been up north.",
+        "question": false,
+        "line": "ไป=bpai:m อยู่=yùu:l ทาง=taang:m เหนือ=nʉ̌a:r มา=maa:m *"
+      }
+    ]
+  },
+  "my-name-sam": {
+    "meaning": "My name's Sam.",
+    "tip": "Put your own first name or nickname in place of sɛɛm.",
+    "line": "ชื่อ=chʉ̂ʉ:f=name แซม=sɛɛm:m=Sam *",
+    "replies": [
+      {
+        "meaning": "Sam? Nice to meet you.",
+        "question": false,
+        "line": "แซม=sɛɛm:m เหรอ=rə̌ə:r _ ยินดี=yin:m-dii:m ที่=tîi:f ได้=dâai:f รู้จัก=rúu:h-jàk:l *"
+      },
+      {
+        "meaning": "Where are you from?",
+        "question": true,
+        "line": "มา=maa:m จาก=jàak:l ไหน=nǎi:r *"
+      }
+    ]
+  },
+  "not-yet-hungry": {
+    "meaning": "Not yet. I'm hungry!",
+    "tip": "Here lɛ́ɛo shows a change: you were not hungry before, and now you are. If you are not hungry, stop after yang ləəi.",
+    "line": "ยัง=yang:m=not_yet เลย=ləəi:m=at_all _ หิว=hǐu:r=hungry แล้ว=lɛ́ɛo:h=now *",
+    "replies": [
+      {
+        "meaning": "Come and eat!",
+        "question": false,
+        "line": "มา=maa:m กิน=gin:m ข้าว=kâao:f เลย=ləəi:m *"
+      },
+      {
+        "meaning": "What would you like?",
+        "question": true,
+        "line": "เอา=ao:m อะไร=à:l-rai:m ดี=dii:m *"
+      }
+    ]
+  },
+  "out-for-walk": {
+    "meaning": "Just out for a walk.",
+    "tip": "A vague answer like this is normal, so you do not have to say where you are going.",
+    "line": "ไป=bpai:m=go เดิน=dəən:m=walk เล่น=lên:f=for_fun *",
+    "replies": [
+      {
+        "meaning": "It's hot, take some water!",
+        "question": false,
+        "line": "ร้อน=rɔ́ɔn:h นะ=ná:h _ เอา=ao:m น้ำ=náam:h ไป=bpai:m ด้วย=dûai:f *"
+      },
+      {
+        "meaning": "Have you eaten yet?",
+        "question": true,
+        "line": "กิน=gin:m ข้าว=kâao:f แล้ว=lɛ́ɛo:h หรือ=rʉ̌ʉ:r ยัง=yang:m *"
+      }
+    ]
+  },
+  "really-really-delicious": {
+    "meaning": "Really, really delicious!",
+    "tip": "Keep it for people you already chat with, and put all your energy into sùt sùt.",
+    "line": "อร่อย=à:l-rɔ̀i:l=delicious สุด=sùt:l=extremely ๆ=sùt:l=extremely _ เลย=ləəi:m=really *",
+    "replies": []
+  },
+  "slept-well": {
+    "meaning": "Did you sleep well?",
+    "tip": "Ask people you know well or stay with, not a shopkeeper.",
+    "line": "หลับ=làp:l=sleep สบาย=sà:l-baai:m=comfortable ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "Yes, really well.",
+        "question": false,
+        "line": "หลับ=làp:l สบาย=sà:l-baai:m มาก=mâak:f *"
+      },
+      {
+        "meaning": "Not so well.",
+        "question": false,
+        "line": "หลับ=làp:l ไม่ค่อย=mâi:f-kɔ̂i:f สนิท=sà:l-nìt:l *"
+      }
+    ]
+  },
+  "so-hot-today": {
+    "meaning": "It's so hot today!",
+    "tip": "Put your feeling into jang. It is an easy way to start a chat with anyone.",
+    "line": "วันนี้=wan:m-níi:h=today ร้อน=rɔ́ɔn:h=hot จัง=jang:m=so *",
+    "replies": [
+      {
+        "meaning": "It really is!",
+        "question": false,
+        "line": "นั่น=nân:f สิ=sì:l _ ร้อน=rɔ́ɔn:h มาก=mâak:f *"
+      },
+      {
+        "meaning": "I think it'll rain later.",
+        "question": false,
+        "line": "เดี๋ยว=dǐao:r ฝน=fǒn:r น่าจะ=nâa:f-jà:l ตก=dtòk:l *"
+      }
+    ]
+  },
+  "sorry": {
+    "meaning": "Sorry!",
+    "tip": "It also works as \"excuse me\", to get past someone or before a question.",
+    "line": "ขอโทษ=kɔ̌ɔ:r-tôot:f=sorry *",
+    "replies": [
+      {
+        "meaning": "It's all right.",
+        "question": false,
+        "line": "ไม่เป็นไร=mâi:f-bpen:m-rai:m *"
+      },
+      {
+        "meaning": "It's OK, it was nothing.",
+        "question": false,
+        "line": "ไม่เป็นไร=mâi:f-bpen:m-rai:m _ นิดเดียว=nít:h-diao:m เอง=eeng:m *"
+      }
+    ]
+  },
+  "take-care": {
+    "meaning": "Have a safe trip!",
+    "tip": "Say this to someone leaving on a journey. After ná, women say ká, even when it is not a question.",
+    "line": "เดินทาง=dəən:m-taang:m=travel ปลอดภัย=bplɔ̀ɔt:l-pai:m=safely นะ=ná:h=softens *",
+    "replies": [
+      {
+        "meaning": "Thank you, you take care too!",
+        "question": false,
+        "line": "ขอบคุณ=kɔ̀ɔp:l-kun:m _ ดูแล=duu:m-lɛɛ:m ตัวเอง=dtua:m-eeng:m ด้วย=dûai:f นะ=ná:h *"
+      },
+      {
+        "meaning": "See you when I'm back!",
+        "question": false,
+        "line": "กลับ=glàp:l มา=maa:m แล้ว=lɛ́ɛo:h เจอ=jəə:m กัน=gan:m นะ=ná:h *"
+      }
+    ]
+  },
+  "thank-you-so-much": {
+    "meaning": "Thank you so much.",
+    "tip": "For something small, kɔ̀ɔp-kun is enough without mâak ləəi.",
+    "line": "ขอบคุณ=kɔ̀ɔp:l-kun:m=thank_you มาก=mâak:f=very_much เลย=ləəi:m=really *",
+    "replies": [
+      {
+        "meaning": "It's nothing.",
+        "question": false,
+        "line": "ไม่เป็นไร=mâi:f-bpen:m-rai:m *"
+      },
+      {
+        "meaning": "If you need anything, just ask any time.",
+        "question": false,
+        "line": "มี=mii:m อะไร=à:l-rai:m ก็=gɔ̂ɔ:f บอก=bɔ̀ɔk:l ได้=dâai:f ตลอด=dtà:l-lɔ̀ɔt:l นะ=ná:h *"
+      }
+    ]
+  },
+  "whats-your-name": {
+    "meaning": "What's your name?",
+    "tip": "With someone older, say your own name first and then ask.",
+    "line": "ชื่อ=chʉ̂ʉ:f=name อะไร=à:l-rai:m=what *",
+    "replies": [
+      {
+        "meaning": "My name's Mint.",
+        "question": false,
+        "line": "ชื่อ=chʉ̂ʉ:f มิ้นท์=mín:h *"
+      },
+      {
+        "meaning": "I'm Mint. And you?",
+        "question": true,
+        "line": "ชื่อ=chʉ̂ʉ:f มิ้นท์=mín:h _ แล้ว=lɛ́ɛo:h พี่=pîi:f ล่ะ=lâ:f *"
+      }
+    ]
+  },
+  "where-off-to": {
+    "meaning": "Where are you off to?",
+    "tip": "Keep it for people you know, because from a stranger it can sound nosy.",
+    "line": "ไป=bpai:m=go ไหน=nǎi:r=where *",
+    "replies": [
+      {
+        "meaning": "Just out for a walk.",
+        "question": false,
+        "line": "ไป=bpai:m เดิน=dəən:m เล่น=lên:f *"
+      },
+      {
+        "meaning": "I'm going to the market.",
+        "question": false,
+        "line": "ไป=bpai:m ตลาด=dtà:l-làat:l *"
+      }
+    ]
+  }
+}

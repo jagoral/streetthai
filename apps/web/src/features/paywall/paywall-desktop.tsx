@@ -13,7 +13,8 @@ import { useStageWindow } from "../../stage/stage-window.ts";
 import { useLearnerVoice } from "../learner/use-learner-voice.ts";
 import type { ListAccess } from "../phrases/phrase-list.tsx";
 import type { PhraseListItem } from "../phrases/phrase-rows.ts";
-import { PhrasesPane } from "../phrases/phrases-pane.tsx";
+import { PhraseListPane } from "../saved/saved-pane.tsx";
+import type { PhraseSave, SavedHere } from "../saved/use-saved.tsx";
 import { SettingsPane } from "../settings/settings-pane.tsx";
 import { DelayedDialog } from "./delayed-dialog.tsx";
 import { ExtendStage } from "./extend-stage.tsx";
@@ -34,6 +35,7 @@ export interface PaywallDesktopFrameProps {
   clickSoundsSetting: ClickSoundsSetting;
   items: readonly PhraseListItem[];
   phrase?: PhraseCard | undefined;
+  saved?: SavedHere | undefined;
 }
 
 export interface PaywallDesktopProps extends PaywallDesktopFrameProps {
@@ -41,6 +43,7 @@ export interface PaywallDesktopProps extends PaywallDesktopFrameProps {
   counts: OfferCounts;
   onGoToSettings: () => void;
   motion?: RideMotion | undefined;
+  save?: PhraseSave | undefined;
 }
 
 /**
@@ -53,6 +56,7 @@ export function PaywallDesktop({
   counts,
   onGoToSettings,
   motion,
+  save,
   ...frame
 }: PaywallDesktopProps) {
   const { connection, phrase } = frame;
@@ -97,6 +101,7 @@ export function PaywallDesktop({
           counts={counts}
           phrase={phrase}
           syllables={phrase?.lines[voice].syllables ?? []}
+          save={save}
         />
       );
     }
@@ -159,12 +164,14 @@ function OfferPane({
   clickSoundsSetting,
   items,
   phrase,
+  saved,
   access,
   waiting,
 }: OfferPaneProps) {
   if (phrase !== undefined) {
     return (
-      <PhrasesPane
+      <PhraseListPane
+        saved={saved}
         items={items}
         openId={phrase.id}
         access={access}

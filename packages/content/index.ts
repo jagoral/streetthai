@@ -1,3 +1,5 @@
+export { currentPhraseId } from "./lib/current-phrase-id.ts";
+export { retiredPhrases } from "./lib/data/retired-phrases.ts";
 export {
   buildModes,
   InvalidBuildModeError,

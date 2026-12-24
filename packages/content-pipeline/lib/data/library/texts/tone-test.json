@@ -1,0 +1,154 @@
+{
+  "tone-aunt-older-than-a-parent": {
+    "meaning": "aunt (older than a parent)",
+    "line": "ป้า=bpâa:f=aunt"
+  },
+  "tone-aunt-or-uncle-younger-than-a-parent": {
+    "meaning": "mother's younger sister or brother",
+    "line": "น้า=náa:h=aunt_or_uncle"
+  },
+  "tone-colour": {
+    "meaning": "colour",
+    "line": "สี=sǐi:r=colour"
+  },
+  "tone-come": {
+    "meaning": "come",
+    "line": "มา=maa:m=come"
+  },
+  "tone-cost": {
+    "meaning": "cost",
+    "line": "ค่า=kâa:f=cost"
+  },
+  "tone-debt": {
+    "meaning": "debt",
+    "line": "หนี้=nîi:f=debt"
+  },
+  "tone-dog": {
+    "meaning": "dog",
+    "line": "หมา=mǎa:r=dog"
+  },
+  "tone-egg": {
+    "meaning": "egg",
+    "line": "ไข่=kài:l=egg"
+  },
+  "tone-face": {
+    "meaning": "face",
+    "line": "หน้า=nâa:f=face"
+  },
+  "tone-far": {
+    "meaning": "far",
+    "line": "ไกล=glai:m=far"
+  },
+  "tone-fever": {
+    "meaning": "fever",
+    "line": "ไข้=kâi:f=fever"
+  },
+  "tone-fishy-smell": {
+    "meaning": "fishy smell",
+    "line": "คาว=kaao:m=fishy"
+  },
+  "tone-forest": {
+    "meaning": "forest",
+    "line": "ป่า=bpàa:l=forest"
+  },
+  "tone-four": {
+    "meaning": "four",
+    "line": "สี่=sìi:l=four"
+  },
+  "tone-horse": {
+    "meaning": "horse",
+    "line": "ม้า=máa:h=horse"
+  },
+  "tone-knee": {
+    "meaning": "knee",
+    "line": "เข่า=kào:l=knee"
+  },
+  "tone-mat": {
+    "meaning": "mat",
+    "line": "เสื่อ=sʉ̀a:l=mat"
+  },
+  "tone-mountain": {
+    "meaning": "mountain",
+    "line": "เขา=kǎo:r=mountain"
+  },
+  "tone-near": {
+    "meaning": "near",
+    "line": "ใกล้=glâi:f=near"
+  },
+  "tone-new": {
+    "meaning": "new",
+    "line": "ใหม่=mài:l=new"
+  },
+  "tone-news": {
+    "meaning": "news",
+    "line": "ข่าว=kàao:l=news"
+  },
+  "tone-not": {
+    "meaning": "not",
+    "line": "ไม่=mâi:f=not"
+  },
+  "tone-old-things": {
+    "meaning": "old (things)",
+    "line": "เก่า=gào:l=old"
+  },
+  "tone-place-at": {
+    "meaning": "place, at",
+    "line": "ที่=tîi:f=at"
+  },
+  "tone-question-word": {
+    "meaning": "question word",
+    "line": "ไหม=mái:h=question_word"
+  },
+  "tone-rice": {
+    "meaning": "rice",
+    "line": "ข้าว=kâao:f=rice"
+  },
+  "tone-rice-field": {
+    "meaning": "rice field",
+    "line": "นา=naa:m=rice_field"
+  },
+  "tone-run-away": {
+    "meaning": "run away",
+    "line": "หนี=nǐi:r=run_away"
+  },
+  "tone-scratch": {
+    "meaning": "scratch",
+    "line": "เกา=gao:m=scratch"
+  },
+  "tone-shirt": {
+    "meaning": "shirt",
+    "line": "เสื้อ=sʉ̂a:f=shirt"
+  },
+  "tone-slow": {
+    "meaning": "slow",
+    "line": "ช้า=cháa:h=slow"
+  },
+  "tone-tea": {
+    "meaning": "tea",
+    "line": "ชา=chaa:m=tea"
+  },
+  "tone-thick": {
+    "meaning": "thick",
+    "line": "หนา=nǎa:r=thick"
+  },
+  "tone-this": {
+    "meaning": "this",
+    "line": "นี้=níi:h=this"
+  },
+  "tone-tiger": {
+    "meaning": "tiger",
+    "line": "เสือ=sʉ̌a:r=tiger"
+  },
+  "tone-time-turn": {
+    "meaning": "time, as in \"one more time\"",
+    "line": "ที=tii:m=time"
+  },
+  "tone-trade": {
+    "meaning": "trade",
+    "line": "ค้า=káa:h=trade"
+  },
+  "tone-white": {
+    "meaning": "white",
+    "line": "ขาว=kǎao:r=white"
+  }
+}

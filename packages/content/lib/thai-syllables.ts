@@ -1,9 +1,12 @@
 import {
+  aLeadingVowel,
   clusterLetters,
   finalLetters,
+  irregularSyllables,
   onsetLetters,
   repeatMark,
   silentLetters,
+  silentR,
   toneMark,
   vowelPatterns,
 } from "./data/thai-spelling.ts";
@@ -29,29 +32,54 @@ export class SyllableSplitError extends Error {
  * Finds the characters that write each syllable of a line. Thai marks no syllable breaks, so each
  * syllable's Sound Spelling decides which letters can write it, and only one division may fit the
  * whole line. Two neighbours overlap by one letter when it both closes the first and opens the next.
+ * A vowel written before a consonant that is a syllable of its own, as in `เสมอ`, lies in the span of
+ * that consonant, although it is said in the next one.
  */
 export function thaiSyllables(thai: string, syllables: readonly Syllable[]): readonly ThaiSpan[] {
   const spellings = syllables.map(({ soundSpelling }) => soundSpelling);
   const written = spellings.map(writtenAs);
 
-  function divide(index: number, after: number): readonly (readonly ThaiSpan[])[] {
-    const from = skipSpaces(thai, after);
+  function divide(index: number, after: number, vowel = ""): readonly (readonly ThaiSpan[])[] {
+    const from = vowel === "" ? skipSpaces(thai, after) : after;
     const pattern = written[index];
-    if (pattern === undefined) return from === thai.length ? [[]] : [];
-    return spansFrom(index, from, pattern).flatMap((span) =>
+    if (pattern === undefined) return from === thai.length && vowel === "" ? [[]] : [];
+    const spans = vowel === "" ? spansFrom(index, from, pattern) : spansAfter(vowel, from, pattern);
+    const whole = spans.flatMap((span) =>
       divide(index + 1, span.to).map((rest) => [span, ...rest]),
     );
+    const leading = thai.charAt(from);
+    const isInside =
+      vowel === "" &&
+      aLeadingVowel.test(leading) &&
+      isShortOpenA(spellings[index]) &&
+      pattern.test(thai.charAt(from + 1));
+    if (!isInside) return whole;
+    const span = { from, to: from + 2 };
+    return [...whole, ...divide(index + 1, span.to, leading).map((rest) => [span, ...rest])];
+  }
+
+  /** The spans that write a syllable whose vowel stands before the consonant at `from`. */
+  function spansAfter(vowel: string, from: number, pattern: RegExp): readonly ThaiSpan[] {
+    return spansOf(from).filter(({ to }) => pattern.test(`${vowel}${thai.slice(from, to)}`));
+  }
+
+  function spansOf(from: number): ThaiSpan[] {
+    return Array.from({ length: longestSyllable }, (_, extra) => ({
+      from,
+      to: from + extra + 1,
+    })).filter(({ to }) => to <= thai.length);
   }
 
   function spansFrom(index: number, from: number, pattern: RegExp): readonly ThaiSpan[] {
-    const spans = Array.from({ length: longestSyllable }, (_, extra) => ({
-      from,
-      to: from + extra + 1,
-    })).filter(({ to }) => to <= thai.length && pattern.test(thai.slice(from, to)));
+    const spans = spansOf(from).filter(({ to }) => pattern.test(thai.slice(from, to)));
     if (thai[from] === repeatMark && spellings[index] === spellings[index - 1]) {
       spans.push({ from, to: from + 1 });
     }
-    if (index > 0 && isLinker(spellings[index]) && pattern.test(thai.slice(from - 1, from))) {
+    if (
+      isClosed(spellings[index - 1]) &&
+      isLinker(spellings[index]) &&
+      pattern.test(thai.slice(from - 1, from))
+    ) {
       spans.push({ from: from - 1, to: from });
     }
     return spans;
@@ -73,9 +101,18 @@ function skipSpaces(thai: string, from: number): number {
   return next;
 }
 
+function isClosed(spelling: string | undefined): boolean {
+  return spelling !== undefined && /[ptkmng]$/u.test(spelling);
+}
+
 /** A syllable such as `sà` that can be said on a letter the syllable before it ends with. */
 function isLinker(spelling: string | undefined): boolean {
-  return spelling !== undefined && /^[^aeiouɔəɛʉ]+a$/u.test(withoutMarks(spelling));
+  return isShortOpenA(spelling) && !withoutMarks(spelling ?? "").startsWith("a");
+}
+
+/** A syllable such as `sà` or `à`, which one consonant without a vowel can write. */
+function isShortOpenA(spelling: string | undefined): boolean {
+  return spelling !== undefined && /^[^aeiouɔəɛʉ]*a$/u.test(withoutMarks(spelling));
 }
 
 const patterns = new Map<string, RegExp>();
@@ -101,9 +138,10 @@ function patternFor(spelling: string): RegExp {
         pattern
           .replace("O", `(?:${onsetsOf(onset).join("|")})`)
           .replace("T", toneMark)
-          .replace("F", `(?:${closing.join("|")})`),
+          .replace("F", `${silentR}(?:${closing.join("|")})`),
       );
   });
+  ways.push(...(irregularSyllables[letters] ?? []));
   return new RegExp(ways.length === 0 ? "^(?!)" : `^(?:${ways.join("|")})${silentLetters}$`, "u");
 }
 

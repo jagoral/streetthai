@@ -8,6 +8,8 @@ import {
   reviewPasses,
   type LibraryItem,
 } from "./library-item.ts";
+import { proposals } from "./data/library-map/proposals.ts";
+import { verdicts } from "./data/library-map/verdicts.ts";
 import type { Library } from "./library.ts";
 import type { LibraryCard } from "./map-lines.ts";
 import { reviewCriteria } from "./parse/library-records.ts";
@@ -64,6 +66,8 @@ export interface ReviewEntry {
   readonly review: string | null;
   readonly tones: readonly string[];
   readonly native: string | null;
+  /** What the library map proposes instead of recording this item. Only the owner decides. */
+  readonly proposal: string | null;
   readonly mustBeRead: readonly string[];
   readonly old: SaidText | null;
   /** Why the owner cannot approve this item yet. Empty when they can. */
@@ -153,6 +157,7 @@ function entryOf(item: LibraryItem, { nativeList }: Library): ReviewEntry {
         `"${word}" is written ${written}, its letters say ${derived}.`,
     ),
     native: native === undefined ? null : nativeText(native),
+    proposal: proposalOf(id),
     mustBeRead: nativeList.required[id] ?? [],
     old: oldTextOf(item),
     blockers: approvalBlockers(item),
@@ -165,6 +170,15 @@ function oldTextOf({ card, hash, decision, published }: LibraryItem): SaidText |
   const decided = decision?.textHash === hash ? null : (decision?.said ?? null);
   const live = published === undefined ? null : saidText(published);
   return [decided, live].find((old) => old !== null && JSON.stringify(old) !== now) ?? null;
+}
+
+function proposalOf(id: string): string | null {
+  const verdict = verdicts.find((each) => each.id === id);
+  if (verdict?.verdict === "replace") {
+    return `Cut. The map replaced it with ${verdict.replacedBy}. ${verdict.reason}`;
+  }
+  const proposal = proposals.find((each) => each.id === id);
+  return proposal === undefined ? null : `${proposal.decision}. ${proposal.reason}`;
 }
 
 function meaningOf(card: LibraryCard): string {

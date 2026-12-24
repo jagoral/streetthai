@@ -39,15 +39,18 @@ export interface StageHeadingProps {
   label: ReactNode;
   note?: string | undefined;
   title: string;
+  /** What stands right of the label for a moment, such as where a phrase was saved. */
+  message?: ReactNode;
 }
 
 /** The label and the title over the large words. Its place depends on the window alone. */
-export function StageHeading({ label, note, title }: StageHeadingProps) {
+export function StageHeading({ label, note, title, message }: StageHeadingProps) {
   return (
     <div className="mb-4.5 flex shrink-0 flex-col gap-1">
       <p className="flex items-center gap-3.5 text-ui-sm text-muted-foreground grand:text-ui-md">
-        <span className="flex items-center gap-2.5">{label}</span>
-        {note !== undefined && <span>{note}</span>}
+        <span className="flex shrink-0 items-center gap-2.5 whitespace-nowrap">{label}</span>
+        {note !== undefined && <span className="shrink-0">{note}</span>}
+        {message}
       </p>
       <h2 className="text-ui-xl font-medium grand:text-ui-xl-wide">{title}</h2>
     </div>

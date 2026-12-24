@@ -34,7 +34,7 @@ export async function askReviewer(folder: string, library: Library): Promise<Rev
       await save(folder, `${name}.translate.md`, translateRequest(name, entry));
       toTranslate.push(item.id);
     } else {
-      await save(folder, `${name}.score.md`, scoreRequest(name, entry, translation));
+      await save(folder, `${name}.score.md`, scoreRequest(name, item, entry, translation));
       toScore.push(item.id);
     }
   }
@@ -141,9 +141,15 @@ function translateRequest(name: string, { line, replies }: ReviewEntry): string 
   ].join("\n\n")}\n`;
 }
 
-function scoreRequest(name: string, entry: ReviewEntry, translation: BackTranslation): string {
+function scoreRequest(
+  name: string,
+  { brief }: LibraryItem,
+  entry: ReviewEntry,
+  translation: BackTranslation,
+): string {
   const { intent, meaning, tip, cue, line, female, replies } = entry;
   const facts = [
+    ["Where it is said", situationOf(brief)],
     ["The learner wants to", intent],
     ["Meaning on the card", meaning],
     ["Said when", cue],
@@ -163,6 +169,19 @@ function scoreRequest(name: string, entry: ReviewEntry, translation: BackTransla
     ),
     `Write your answer to ${name}.score.json.`,
   ].join("\n\n")}\n`;
+}
+
+/** Without this a reviewer cannot know why a line holds more than its meaning, or a single word. */
+function situationOf(brief: LibraryItem["brief"]): string {
+  switch (brief.kind) {
+    case "price":
+      return `${brief.situation}. A listening drill: a few natural words may stand around the amount.`;
+    case "dish":
+      return "A customer orders one portion at a food stall. The card shows only the name of the dish.";
+    case "phrase":
+    case "word":
+      return brief.situation;
+  }
 }
 
 async function save(folder: string, path: string, content: string): Promise<void> {

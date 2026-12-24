@@ -138,7 +138,8 @@ function wordTopic(topic: Pick<Topic, "id" | "title">, items: ManifestItem[]): T
 }
 
 function phraseItem(phrase: MapPhrase, scene: MapScene, { title }: MapTopic): ManifestItem {
-  const { id, meaning, intent, sentence, to, warnings, replies, cue, localUse, swapIn } = phrase;
+  const { id, meaning, intent, hint, sentence, to, warnings, replies, cue, localUse, swapIn } =
+    phrase;
   const { who, address } = people[to];
   return {
     kind: "phrase",
@@ -155,6 +156,7 @@ function phraseItem(phrase: MapPhrase, scene: MapScene, { title }: MapTopic): Ma
       ...warnings.map((warning) => warningNotes[warning]),
       ...(localUse === undefined ? [] : [`How locals use it: ${localUse}`]),
       ...(swapIn === undefined ? [] : [`What a Learner swaps in: ${swapIn}`]),
+      ...(hint === undefined ? [] : [`From an earlier review: ${hint}`]),
     ],
   };
 }

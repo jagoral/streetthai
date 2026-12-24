@@ -1,0 +1,189 @@
+{
+  "call-the-police": {
+    "meaning": "Please call the police!",
+    "tip": "You can also call yourself: the tourist police on 1155, who speak English, or the police on 191.",
+    "line": "ช่วย=chûai:f=help เรียก=rîak:f=call ตำรวจ=dtam:m-rùat:l=police ด้วย=dûai:f=please *",
+    "replies": [
+      {
+        "meaning": "What happened?",
+        "question": true,
+        "line": "เกิด=gə̀ət:l อะไร=à:l-rai:m ขึ้น=kʉ̂n:f *"
+      },
+      {
+        "meaning": "I'm calling them now.",
+        "question": false,
+        "line": "กำลัง=gam:m-lang:m โทร=too:m อยู่=yùu:l *"
+      }
+    ]
+  },
+  "dont-feel-well": {
+    "meaning": "I don't feel well.",
+    "tip": "This means ill, not injured. After a fall or a cut, point at the spot and say jèp dtrong-níi (it hurts here).",
+    "line": "ไม่=mâi:f=not สบาย=sà:l-baai:m=well *",
+    "replies": [
+      {
+        "meaning": "What's wrong?",
+        "question": true,
+        "line": "เป็น=bpen:m อะไร=à:l-rai:m *"
+      },
+      {
+        "meaning": "Do you have a fever?",
+        "question": true,
+        "line": "มี=mii:m ไข้=kâi:f ไหม=mái:h *"
+      }
+    ]
+  },
+  "fell-off-scooter": {
+    "meaning": "I fell off my scooter.",
+    "tip": "This is for a bike that fell over; if there was a crash with another vehicle, say rót chon.",
+    "line": "รถ=rót:h=scooter ล้ม=lóm:h=fell_over *",
+    "replies": [
+      {
+        "meaning": "Where does it hurt?",
+        "question": true,
+        "line": "เจ็บ=jèp:l ตรงไหน=dtrong:m-nǎi:r *"
+      },
+      {
+        "meaning": "Did you hit your head?",
+        "question": true,
+        "line": "หัว=hǔa:r กระแทก=grà:l-tɛ̂ɛk:f ไหม=mái:h *"
+      }
+    ]
+  },
+  "have-a-fever": {
+    "meaning": "I have a fever.",
+    "tip": "If they ask for how many days, hold up fingers, or say, for example, sɔ̌ɔng wan (two days).",
+    "line": "มี=mii:m=have ไข้=kâi:f=fever *",
+    "replies": [
+      {
+        "meaning": "Let me check your temperature.",
+        "question": false,
+        "line": "ขอ=kɔ̌ɔ:r วัด=wát:h ไข้=kâi:f หน่อย=nɔ̀i:l *"
+      },
+      {
+        "meaning": "For how many days?",
+        "question": true,
+        "line": "เป็น=bpen:m มา=maa:m กี่=gìi:l วัน=wan:m แล้ว=lɛ́ɛo:h *"
+      }
+    ]
+  },
+  "headache": {
+    "meaning": "I have a headache.",
+    "tip": "Bpùat is pain from inside, dull or strong, also in a leg or a tooth; for a cut or a knock, the word is jèp.",
+    "line": "ปวด=bpùat:l=ache หัว=hǔa:r=head *",
+    "replies": [
+      {
+        "meaning": "Since when?",
+        "question": true,
+        "line": "ตั้งแต่=dtâng:f-dtɛ̀ɛ:l เมื่อไหร่=mʉ̂a:f-rài:l *"
+      },
+      {
+        "meaning": "Have you had enough water?",
+        "question": true,
+        "line": "ดื่ม=dʉ̀ʉm:l น้ำ=náam:h พอ=pɔɔ:m ไหม=mái:h *"
+      }
+    ]
+  },
+  "how-many-times-a-day": {
+    "meaning": "How many times a day?",
+    "tip": "In the answer, listen for gɔ̀ɔn, which means before, and lǎng, which means after.",
+    "line": "วัน=wan:m=day ละ=lá:h=per กี่=gìi:l=how_many ครั้ง=kráng:h=times *",
+    "replies": [
+      {
+        "meaning": "Three times, after food.",
+        "question": false,
+        "line": "สาม=sǎam:r ครั้ง=kráng:h _ หลัง=lǎng:r อาหาร=aa:m-hǎan:r *"
+      },
+      {
+        "meaning": "Once, before bed.",
+        "question": false,
+        "line": "ครั้ง=kráng:h เดียว=diao:m _ ก่อน=gɔ̀ɔn:l นอน=nɔɔn:m *"
+      }
+    ]
+  },
+  "it-hurts-here": {
+    "meaning": "It hurts here.",
+    "tip": "Put a finger on the spot as you say it, and you need no word for the part of the body.",
+    "line": "เจ็บ=jèp:l=hurts ตรงนี้=dtrong:m-níi:h=here *",
+    "replies": [
+      {
+        "meaning": "Does it hurt a lot?",
+        "question": true,
+        "line": "เจ็บ=jèp:l มาก=mâak:f ไหม=mái:h *"
+      },
+      {
+        "meaning": "Did you fall?",
+        "question": true,
+        "line": "ล้ม=lóm:h มา=maa:m เหรอ=rə̌ə:r *"
+      }
+    ]
+  },
+  "leave-me-alone": {
+    "meaning": "Please leave me alone!",
+    "tip": "The Thai is blunter than the English \"please\", so use it only when a polite no did not work, then walk towards other people.",
+    "line": "อย่า=yàa:l=do_not มา=maa:m=come ยุ่ง=yûng:f=bother_me *",
+    "replies": [
+      {
+        "meaning": "OK, OK, sorry.",
+        "question": false,
+        "line": "โอเค=oo:m-kee:m _ โอเค=oo:m-kee:m _ ขอโทษ=kɔ̌ɔ:r-tôot:f *"
+      },
+      {
+        "meaning": "Is everything all right here?",
+        "question": true,
+        "line": "มี=mii:m อะไร=à:l-rai:m หรือ=rʉ̌ʉ:r เปล่า=bplàao:l *"
+      }
+    ]
+  },
+  "lost-my-phone": {
+    "meaning": "I've lost my phone.",
+    "tip": "This only says the phone is gone; for theft, say doon kà-mooi (it was stolen). For a bag, say grà-bpǎo in place of mʉʉ-tʉ̌ʉ.",
+    "line": "มือถือ=mʉʉ:m-tʉ̌ʉ:r=phone หาย=hǎai:r=lost *",
+    "replies": [
+      {
+        "meaning": "Where did you last see it?",
+        "question": true,
+        "line": "ล่าสุด=lâa:f-sùt:l เห็น=hěn:r ที่ไหน=tîi:f-nǎi:r *"
+      },
+      {
+        "meaning": "I'll help you look.",
+        "question": false,
+        "line": "เดี๋ยว=dǐao:r ช่วย=chûai:f หา=hǎa:r *"
+      }
+    ]
+  },
+  "medicine-for-this": {
+    "meaning": "Do you have medicine for this?",
+    "tip": "Show the sore spot while you say it, or name the problem first and then ask mii yaa mái.",
+    "line": "เป็น=bpen:m=is แบบนี้=bɛ̀ɛp:l-níi:h=like_this _ มี=mii:m=have ยา=yaa:m=medicine ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "Yes, take this one.",
+        "question": false,
+        "line": "มี=mii:m _ กิน=gin:m ตัว=dtua:m นี้=níi:h นะ=ná:h *"
+      },
+      {
+        "meaning": "You should see a doctor.",
+        "question": false,
+        "line": "ควร=kuan:m ไป=bpai:m หา=hǎa:r หมอ=mɔ̌ɔ:r นะ=ná:h *"
+      }
+    ]
+  },
+  "stomach-hurts": {
+    "meaning": "My stomach hurts.",
+    "tip": "Tɔ́ɔng is the whole belly, so point to where it aches as you say it.",
+    "line": "ปวด=bpùat:l=ache ท้อง=tɔ́ɔng:h=stomach *",
+    "replies": [
+      {
+        "meaning": "What did you eat?",
+        "question": true,
+        "line": "กิน=gin:m อะไร=à:l-rai:m มา=maa:m *"
+      },
+      {
+        "meaning": "Do you have diarrhoea?",
+        "question": true,
+        "line": "ท้องเสีย=tɔ́ɔng:h-sǐa:r ไหม=mái:h *"
+      }
+    ]
+  }
+}

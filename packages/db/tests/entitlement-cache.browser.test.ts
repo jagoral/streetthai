@@ -3,6 +3,7 @@ import { createRxDatabase } from "rxdb";
 import { getRxStorageDexie } from "rxdb/plugins/storage-dexie";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { createDb, ENTITLEMENT_CACHE_ID, entitlementCacheSchema } from "../index.ts";
+import { clearTestDatabases } from "./clear-test-databases.ts";
 
 const TEST_DB_NAME = "streetthai-entitlement-cache-test";
 const DAY_0 = new Date("2026-01-01T00:00:00.000Z");
@@ -182,35 +183,3 @@ test("online refresh immediately reconciles local cache to server truth while ke
     await db.close();
   }
 });
-
-async function clearTestDatabases(nameFragment: string): Promise<void> {
-  const databases = await indexedDB.databases();
-  const matching = databases
-    .map((entry) => entry.name)
-    .filter((name): name is string => typeof name === "string" && name.includes(nameFragment));
-
-  await Promise.all(
-    matching.map(
-      (name) =>
-        new Promise<void>((resolve, reject) => {
-          const request = indexedDB.deleteDatabase(name);
-          request.addEventListener("success", () => resolve(), { once: true });
-          request.addEventListener(
-            "error",
-            () => reject(request.error ?? new Error(`Failed to delete ${name}`)),
-            { once: true },
-          );
-          request.addEventListener(
-            "blocked",
-            () =>
-              reject(
-                new Error(
-                  `Deletion of IndexedDB database "${name}" was blocked by an open connection`,
-                ),
-              ),
-            { once: true },
-          );
-        }),
-    ),
-  );
-}

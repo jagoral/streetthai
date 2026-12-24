@@ -1,0 +1,54 @@
+{
+  "intro-baht": {
+    "meaning": "baht",
+    "line": "บาท=bàat:l=baht"
+  },
+  "intro-card": {
+    "meaning": "card",
+    "line": "บัตร=bàt:l=card"
+  },
+  "intro-chicken": {
+    "meaning": "chicken",
+    "line": "ไก่=gài:l=chicken"
+  },
+  "intro-cut-as-in-surgery": {
+    "meaning": "cut, as in surgery",
+    "line": "ผ่า=pàa:l=cut_open"
+  },
+  "intro-egg": {
+    "meaning": "egg",
+    "line": "ไข่=kài:l=egg"
+  },
+  "intro-exchange": {
+    "meaning": "exchange",
+    "line": "แลก=lɛ̂ɛk:f=exchange"
+  },
+  "intro-forest": {
+    "meaning": "forest",
+    "line": "ป่า=bpàa:l=forest"
+  },
+  "intro-return": {
+    "meaning": "give back",
+    "line": "คืน=kʉʉn:m=give_back"
+  },
+  "intro-rice": {
+    "meaning": "rice",
+    "line": "ข้าว=kâao:f=rice"
+  },
+  "intro-shoulder": {
+    "meaning": "shoulder",
+    "line": "บ่า=bàa:l=shoulder"
+  },
+  "intro-tell": {
+    "meaning": "tell",
+    "line": "บอก=bɔ̀ɔk:l=tell"
+  },
+  "intro-white": {
+    "meaning": "white",
+    "line": "ขาว=kǎao:r=white"
+  },
+  "intro-you-to-a-close-friend": {
+    "meaning": "you, to a close friend",
+    "line": "เธอ=təə:m=you"
+  }
+}

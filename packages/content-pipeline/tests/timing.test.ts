@@ -91,6 +91,35 @@ test("a clip and text are aligned once, however often the command runs", async (
   expect(asked).toEqual(["นะ", "คะ", "นะ"]);
 });
 
+test("two clips with the same sound and text at one moment are aligned once", async () => {
+  const folder = await mkdtemp(join(tmpdir(), "alignments-"));
+  folders.push(folder);
+  const asked: string[] = [];
+  const answer = Promise.withResolvers<void>();
+  const align = createDraftAligner(folder, async (thai) => {
+    asked.push(thai);
+    await answer.promise;
+    return evenly(thai);
+  });
+  const both = [align("นะ", new Uint8Array([1])), align("นะ", new Uint8Array([1]))];
+  answer.resolve();
+  expect(await Promise.all(both)).toEqual([evenly("นะ"), evenly("นะ")]);
+  expect(asked).toEqual(["นะ"]);
+});
+
+test("a refused alignment is asked for again", async () => {
+  const folder = await mkdtemp(join(tmpdir(), "alignments-"));
+  folders.push(folder);
+  let isRefused = true;
+  const align = createDraftAligner(folder, async (thai) => {
+    if (isRefused) throw new Error("refused");
+    return evenly(thai);
+  });
+  await expect(align("นะ", new Uint8Array([1]))).rejects.toThrow("refused");
+  isRefused = false;
+  expect(await align("นะ", new Uint8Array([1]))).toEqual(evenly("นะ"));
+});
+
 test("commands that time clips share one folder of paid alignments", async () => {
   const folder = await mkdtemp(join(tmpdir(), "draft-"));
   folders.push(folder);

@@ -23,6 +23,7 @@ const stop: Entry = {
   review: "Passed with 14 of 14.",
   tones: [],
   native: "Good (AB, 2027-01-05)",
+  proposal: null,
   mustBeRead: ["free"],
   old: ["Meaning: Halt", "He says: หยุด"],
   blockers: [],
@@ -59,6 +60,18 @@ describe("the owner's page", () => {
       expect(article?.textContent).toContain(shown);
     }
     expect(article?.querySelector("b")).toBeNull();
+  });
+
+  test("shows a proposal to hold or cut, and decides nothing itself", async () => {
+    const page = await open([{ ...stop, proposal: "Cut. Another card replaces it." }]);
+    expect(page.querySelector("article")?.textContent).toContain("Cut. Another card replaces it.");
+    expect(page.querySelector("#progress")?.textContent).toBe("0 of 1 marked");
+  });
+
+  test("keeps a proposal from the native speaker, who must judge the text alone", async () => {
+    const proposed = { ...stop, proposal: "Cut. Another card replaces it." };
+    const page = await open([proposed], { reader: "native" });
+    expect(page.querySelector("article")?.textContent).not.toMatch(/Cut\.|Proposal/u);
   });
 
   test("exports only new decisions, with the page and the text they are about", async () => {
@@ -128,6 +141,17 @@ test("the native speaker marks each part and signs with initials", async () => {
     kind: "native-verdicts",
     reader: "AB",
     verdicts: [{ id: "stop", marks: { thai: "ok", soundSpelling: "no", tip: "ok" } }],
+  });
+});
+
+test("one tap marks a whole card as good, and one part can still be changed", async () => {
+  const page = await open([stop], { reader: "native" });
+  page.querySelector<HTMLButtonElement>("[data-all-good]")?.click();
+  expect(page.querySelector("#progress")?.textContent).toBe("1 of 1 marked");
+  page.querySelector<HTMLInputElement>("[data-part=tip][value=no]")?.click();
+  write(page, "#reader", "AB");
+  expect(exported(page)).toMatchObject({
+    verdicts: [{ id: "stop", marks: { thai: "ok", soundSpelling: "ok", tip: "no" } }],
   });
 });
 

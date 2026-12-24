@@ -15,7 +15,7 @@ const [phrases, dishes] = await Promise.all([catalog.listPhrases(), catalog.list
 
 /**
  * Routes prerendered to static HTML so the service worker can precache them as the offline shell:
- * the root tabs, the Settings screens, one Phrase Card per phrase, with its exchange, and one dish page per dish this build loads, the price
+ * the root tabs, the Settings screens, one Phrase Card per phrase, with its exchange, Saved, and one dish page per dish this build loads, the price
  * drill, and the legal pages.
  */
 export const prerenderedRoutes: readonly string[] = [
@@ -25,6 +25,7 @@ export const prerenderedRoutes: readonly string[] = [
   ...phrases
     .filter(({ replyVariants }) => replyVariants.length > 0)
     .map(({ id }) => `/phrases/${id}/replies`),
+  "/saved",
   "/food",
   ...dishes.map(({ slug }) => `/food/${slug}`),
   "/settings",
@@ -82,6 +83,7 @@ export const pwaOptions = {
   workbox: {
     globPatterns: ["**/*.{js,css,html,png,woff2,mp3}"],
     navigateFallback: null,
+    ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^list$/],
     clientsClaim: true,
     skipWaiting: true,
     // PLATFORM: workbox-build@7.4.1 precaches a/b/index.html as `a/b/index.html` and only resolves

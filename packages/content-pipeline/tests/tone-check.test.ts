@@ -34,14 +34,16 @@ test.each([
   ["ตลาด", "dtà-làat", ["low", "low"]],
   ["ขนม", "kà-nǒm", ["low", "rising"]],
   ["อร่อย", "à-rɔ̀i", ["low", "low"]],
+  ["เสมอ", "sà-mə̌ə", ["low", "rising"]],
   ["แกงมัสมั่น", "gɛɛng mát-sà-màn", ["mid", "high", "low", "low"]],
 ] as const)("%s takes the class of the single consonant before it", (thai, spelled, said) => {
   expect(mismatches(thai, spelled, said)).toEqual([]);
 });
 
-test("a consonant in the word before does not lend its class", () => {
+test("a consonant in the word before, or one said with its own long vowel, does not lend its class", () => {
   expect(mismatches("จะมา", "jà maa", ["low", "mid"])).toEqual([]);
   expect(mismatches("จะมา", "jà-maa", ["low", "mid"])).toEqual([]);
+  expect(mismatches("บริการ", "bɔɔ-rí-gaan", ["mid", "high", "mid"])).toEqual([]);
   expect(mismatches("สบาย", "sà-baai", ["low", "mid"])).toEqual([]);
 });
 
@@ -57,8 +59,13 @@ test("a repeat keeps a tone whose class was lent", () => {
   expect(mismatches("ตลาดๆ", "dtà-làat làat", said)).toEqual([]);
 });
 
-test("the only fixed exception is ไหม said high, as its own word", () => {
-  expect(fixedToneExceptions).toEqual([{ word: "ไหม", tones: ["high"] }]);
+test("the only fixed exceptions are ไหม said high and ก็ said falling, each as its own word", () => {
+  expect(fixedToneExceptions).toEqual([
+    { word: "ไหม", tones: ["high"] },
+    { word: "ก็", tones: ["falling"] },
+  ]);
+  expect(mismatches("ก็ได้", "gɔ̂ɔ dâai", ["falling", "falling"])).toEqual([]);
+  expect(mismatches("ก็", "gɔ̂ɔ", ["falling"], [])).toHaveLength(1);
   expect(mismatches("ไหม", "mái", ["high"])).toEqual([]);
   expect(mismatches("ผ้าไหม", "pâa-mái", ["falling", "high"])).toHaveLength(1);
   expect(mismatches("ไหม", "mái", ["high"], [])).toHaveLength(1);

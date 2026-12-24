@@ -1,5 +1,6 @@
 import type { PhraseCard, PhraseLine } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
+import { useRef } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
@@ -13,6 +14,10 @@ import { carryChange, fadeChange } from "../../lib/screen-change.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide, type BallRide } from "../../ride/use-ball-ride.ts";
+import { isPlainClick } from "../../stage/list-stage.tsx";
+import { listSearch, type PhraseListName } from "../saved/list-search.ts";
+import { SaveButton, SaveMessage } from "../saved/save-button.tsx";
+import type { SavedHere } from "../saved/use-saved.tsx";
 import { PhraseMoreSheet } from "./phrase-more-sheet.tsx";
 import { PhrasePlayer } from "./phrase-player.tsx";
 import { PhraseSwipe, type PhraseNeighbours } from "./phrase-swipe.tsx";
@@ -28,6 +33,10 @@ export interface PhraseCardScreenProps {
   /** The phrases that a swipe opens. */
   neighbours?: PhraseNeighbours;
   onOpen?: (card: PhraseCard) => void;
+  /** What Save shows and does, and the list to go back to. Without it there is no Save. */
+  saved?: SavedHere | undefined;
+  /** Hears a tap on the arrow back to the list. */
+  onBack?: () => void;
 }
 
 /**
@@ -36,7 +45,8 @@ export interface PhraseCardScreenProps {
  * no Thai script (ADR-0006). Play is the ball that rides the strokes with the voice. Slower slows both,
  * also mid-phrase, and stays on in every card until tapped again. A card with Reply Variants has a row
  * that opens the exchange. It fades out while the phrase plays, but keeps its place and the focus.
- * A swipe across the phrase opens the one beside it in the list. Everything else is in the More sheet.
+ * A swipe across the phrase opens the one beside it in the list. Save stands beside More, and does nothing
+ * while a swipe takes this phrase away. Everything else is in the More sheet.
  */
 export function PhraseCardScreen({
   card,
@@ -46,8 +56,12 @@ export function PhraseCardScreen({
   motion,
   neighbours = noNeighbours,
   onOpen = () => {},
+  saved,
+  onBack,
 }: PhraseCardScreenProps) {
   const isSlower = useSlower(slower);
+  const isLeaving = useRef(false);
+  const list = saved?.list;
   const line = card.lines[voices.voice];
   const playback = useClipPlayback({
     audio,
@@ -64,19 +78,38 @@ export function PhraseCardScreen({
       header={
         <>
           <Link
-            to="/phrases"
+            to={list === "saved" ? "/saved" : "/phrases"}
             viewTransition={fadeChange}
-            aria-label="Back to Phrases"
+            resetScroll={false}
+            onClick={(event) => {
+              if (isPlainClick(event)) onBack?.();
+            }}
+            aria-label={list === "saved" ? "Back to Saved" : "Back to Phrases"}
             className={iconButtonClassName}
           >
             <Chevron direction="back" className="size-5.5" />
           </Link>
-          <PhraseMoreSheet
-            card={card}
-            playback={playback}
-            voice={voices.voice}
-            onVoiceChange={voices.onVoiceChange}
-          />
+          <div className="flex min-w-0 items-center">
+            {saved !== undefined && (
+              <>
+                <SaveMessage save={saved.save} className="mr-0.5 min-w-0 text-right text-ui-sm" />
+                <SaveButton
+                  save={{
+                    ...saved.save,
+                    toggle: () => {
+                      if (!isLeaving.current) saved.save.toggle();
+                    },
+                  }}
+                />
+              </>
+            )}
+            <PhraseMoreSheet
+              card={card}
+              playback={playback}
+              voice={voices.voice}
+              onVoiceChange={voices.onVoiceChange}
+            />
+          </div>
         </>
       }
       footerClassName="bg-background pt-3.5 pb-[max(34px,env(safe-area-inset-bottom,0px))]"
@@ -88,14 +121,19 @@ export function PhraseCardScreen({
     >
       <PhraseSwipe
         neighbours={neighbours}
+        list={list}
         onOpen={onOpen}
-        drawn={(other) => <PhraseBody card={other} line={other.lines[voices.voice]} />}
+        onLeave={() => {
+          isLeaving.current = true;
+        }}
+        drawn={(other) => <PhraseBody card={other} line={other.lines[voices.voice]} list={list} />}
       >
         <PhraseBody
           card={card}
           line={line}
           ride={line.clip === undefined ? undefined : ride}
           quiet={quiet}
+          list={list}
         />
       </PhraseSwipe>
     </ScreenFrame>
@@ -110,9 +148,10 @@ interface PhraseBodyProps {
   ride?: BallRide | undefined;
   /** Whether the way to the replies shows. */
   quiet?: boolean;
+  list: PhraseListName | undefined;
 }
 
-function PhraseBody({ card, line, ride, quiet = true }: PhraseBodyProps) {
+function PhraseBody({ card, line, ride, quiet = true, list }: PhraseBodyProps) {
   const [reply] = card.replyVariants;
   return (
     <div className="flex flex-1 flex-col px-6">
@@ -129,6 +168,7 @@ function PhraseBody({ card, line, ride, quiet = true }: PhraseBodyProps) {
         <Link
           to="/phrases/$id/replies"
           params={{ id: card.id }}
+          search={listSearch(list)}
           viewTransition={carryChange}
           className={cn(
             "-mx-3 flex min-h-13 items-center gap-3 rounded-3xl px-3 py-2 transition-[opacity,background-color] duration-120 ease-settle touch-control active:bg-muted",

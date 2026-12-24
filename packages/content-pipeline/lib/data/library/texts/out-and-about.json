@@ -1,0 +1,291 @@
+{
+  "admission-fee": {
+    "meaning": "How much is the admission fee?",
+    "tip": "Listen for maa gìi kon (how many people?), and hold up your fingers to answer.",
+    "line": "ค่าเข้า=kâa:f-kâo:f=admission_fee เท่าไหร่=tâo:f-rài:l=how_much *",
+    "replies": [
+      {
+        "meaning": "The admission fee is 95 baht.",
+        "question": false,
+        "line": "ค่าเข้า=kâa:f-kâo:f เก้าสิบ=gâao:f-sìp:l ห้า=hâa:f บาท=bàat:l *"
+      },
+      {
+        "meaning": "How many people?",
+        "question": true,
+        "line": "มา=maa:m กี่=gìi:l คน=kon:m *"
+      }
+    ]
+  },
+  "can-i-go-in": {
+    "meaning": "Can I go in?",
+    "tip": "Say it at the door or gate, before you step inside.",
+    "line": "เข้า=kâo:f=go_in ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "Yes, please do.",
+        "question": false,
+        "line": "ได้=dâai:f _ เชิญ=chəən:m เลย=ləəi:m *"
+      },
+      {
+        "meaning": "It's closed today.",
+        "question": false,
+        "line": "วันนี้=wan:m-níi:h ปิด=bpìt:l *"
+      }
+    ]
+  },
+  "can-i-sit-here": {
+    "meaning": "Can I sit here?",
+    "tip": "Point to the seat and wait for the answer before you sit down.",
+    "line": "นั่ง=nâng:f=sit ตรงนี้=dtrong:m-níi:h=here ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "Yes, go ahead.",
+        "question": false,
+        "line": "นั่ง=nâng:f ได้=dâai:f เลย=ləəi:m *"
+      },
+      {
+        "meaning": "Someone's sitting here.",
+        "question": false,
+        "line": "ตรงนี้=dtrong:m-níi:h มี=mii:m คน=kon:m นั่ง=nâng:f แล้ว=lɛ́ɛo:h *"
+      }
+    ]
+  },
+  "charge-my-phone": {
+    "meaning": "Can I charge my phone?",
+    "tip": "Hold up your phone or cable as you ask, and staff will see that you need a socket.",
+    "line": "ขอ=kɔ̌ɔ:r=may_I ชาร์จ=cháat:h=charge มือถือ=mʉʉ:m-tʉ̌ʉ:r=phone หน่อย=nɔ̀i:l=softens ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "The socket is by the window.",
+        "question": false,
+        "line": "ปลั๊ก=bplák:h อยู่=yùu:l ริม=rim:m หน้าต่าง=nâa:f-dtàang:l *"
+      },
+      {
+        "meaning": "Do you have a cable?",
+        "question": true,
+        "line": "มี=mii:m สาย=sǎai:r ไหม=mái:h *"
+      }
+    ]
+  },
+  "have-a-booking": {
+    "meaning": "I have a booking.",
+    "tip": "Have your booking open on your phone, because the next question is often about the name.",
+    "line": "จอง=jɔɔng:m=booked ไว้=wái:h=in_advance แล้ว=lɛ́ɛo:h=already *",
+    "replies": [
+      {
+        "meaning": "What name is it under?",
+        "question": true,
+        "line": "จอง=jɔɔng:m ชื่อ=chʉ̂ʉ:f อะไร=à:l-rai:m *"
+      },
+      {
+        "meaning": "Can I see your passport?",
+        "question": true,
+        "line": "ขอ=kɔ̌ɔ:r ดู=duu:m พาสปอร์ต=páat:h-sà:l-bpɔ̀ɔt:l หน่อย=nɔ̀i:l ได้=dâai:f ไหม=mái:h *"
+      }
+    ]
+  },
+  "is-the-internet-fast": {
+    "meaning": "Is the internet fast here?",
+    "tip": "When you look at a room to rent, swap tîi-nîi for nai hɔ̂ng, in the room.",
+    "line": "เน็ต=nét:h=internet ที่นี่=tîi:f-nîi:f=here เร็ว=reo:m=fast ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "Very fast.",
+        "question": false,
+        "line": "เร็ว=reo:m มาก=mâak:f *"
+      },
+      {
+        "meaning": "Not in the evening.",
+        "question": false,
+        "line": "ตอนเย็น=dtɔɔn:m-yen:m ไม่ค่อย=mâi:f-kɔ̂i:f เร็ว=reo:m *"
+      }
+    ]
+  },
+  "one-hour-massage": {
+    "meaning": "A one-hour Thai massage, please.",
+    "tip": "When they ask how strong you want it, answer nàk (strong) or bao (gentle).",
+    "line": "นวด=nûat:f=massage ไทย=tai:m=Thai หนึ่ง=nʉ̀ng:l=one ชั่วโมง=chûa:f-moong:m=hour *",
+    "replies": [
+      {
+        "meaning": "Strong or gentle?",
+        "question": true,
+        "line": "เอา=ao:m หนัก=nàk:l หรือ=rʉ̌ʉ:r เบา=bao:m *"
+      },
+      {
+        "meaning": "Can you wait ten minutes?",
+        "question": true,
+        "line": "รอ=rɔɔ:m สิบ=sìp:l นาที=naa:m-tii:m ได้=dâai:f ไหม=mái:h *"
+      }
+    ]
+  },
+  "photo-of-us": {
+    "meaning": "Can you take a photo of us?",
+    "tip": "Hold out your phone with the camera already open as you ask.",
+    "line": "ถ่าย=tàai:l=take รูป=rûup:f=photo ให้=hâi:f=for_us หน่อย=nɔ̀i:l=softens ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "Sure. One, two, three!",
+        "question": false,
+        "line": "ได้=dâai:f เลย=ləəi:m _ หนึ่ง=nʉ̀ng:l _ สอง=sɔ̌ɔng:r _ สาม=sǎam:r"
+      },
+      {
+        "meaning": "One more?",
+        "question": true,
+        "line": "เอา=ao:m อีก=ìik:l รูป=rûup:f ไหม=mái:h *"
+      }
+    ]
+  },
+  "shoes-off-here": {
+    "meaning": "Do I take my shoes off here?",
+    "tip": "Point at the floor as you say dtrong-níi, so they know which spot you mean.",
+    "line": "ต้อง=dtɔ̂ng:f=have_to ถอด=tɔ̀ɔt:l=take_off รองเท้า=rɔɔng:m-táao:h=shoes ตรงนี้=dtrong:m-níi:h=here ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "Yes, right here.",
+        "question": false,
+        "line": "ถอด=tɔ̀ɔt:l ตรงนี้=dtrong:m-níi:h เลย=ləəi:m *"
+      },
+      {
+        "meaning": "No need.",
+        "question": false,
+        "line": "ไม่=mâi:f ต้อง=dtɔ̂ng:f ถอด=tɔ̀ɔt:l *"
+      }
+    ]
+  },
+  "take-photo": {
+    "meaning": "Can I take a photo here?",
+    "tip": "Point to the spot as you say dtrong-níi, so that staff know exactly where you mean.",
+    "line": "ถ่าย=tàai:l=take รูป=rûup:f=photo ตรงนี้=dtrong:m-níi:h=here ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "replies": [
+      {
+        "meaning": "Yes, go right ahead.",
+        "question": false,
+        "line": "ได้=dâai:f เลย=ləəi:m *"
+      },
+      {
+        "meaning": "You can't take photos here.",
+        "question": false,
+        "line": "ตรงนี้=dtrong:m-níi:h ถ่าย=tàai:l ไม่=mâi:f ได้=dâai:f *"
+      }
+    ]
+  },
+  "ticket-to-chiang-mai": {
+    "meaning": "One ticket to Chiang Mai, please.",
+    "tip": "Swap chiang-mài for the place you are going to.",
+    "line": "ตั๋ว=dtǔa:r=ticket ไป=bpai:m=go เชียงใหม่=chiang:m-mài:l=Chiang_Mai หนึ่ง=nʉ̀ng:l=one ใบ=bai:m=piece *",
+    "replies": [
+      {
+        "meaning": "For today or tomorrow?",
+        "question": true,
+        "line": "วันนี้=wan:m-níi:h หรือ=rʉ̌ʉ:r พรุ่งนี้=prûng:f-níi:h *"
+      },
+      {
+        "meaning": "Sorry, it's sold out.",
+        "question": false,
+        "line": "ขอโทษ=kɔ̌ɔ:r-tôot:f ด้วย=dûai:f _ ตั๋ว=dtǔa:r หมด=mòt:l แล้ว=lɛ́ɛo:h *"
+      }
+    ]
+  },
+  "two-tickets": {
+    "meaning": "Two tickets, please.",
+    "tip": "Swap sɔ̌ɔng for the number you need, such as sǎam (three).",
+    "line": "ตั๋ว=dtǔa:r=ticket สอง=sɔ̌ɔng:r=two ใบ=bai:m=piece *",
+    "replies": [
+      {
+        "meaning": "Two hundred baht.",
+        "question": false,
+        "line": "สอง=sɔ̌ɔng:r ร้อย=rɔ́ɔi:h บาท=bàat:l *"
+      },
+      {
+        "meaning": "Two adults?",
+        "question": true,
+        "line": "ผู้ใหญ่=pûu:f-yài:l สอง=sɔ̌ɔng:r คน=kon:m ใช่=châi:f ไหม=mái:h *"
+      }
+    ]
+  },
+  "what-time-close": {
+    "meaning": "What time do you close?",
+    "tip": "To ask when they open, swap bpìt for bpə̀ət.",
+    "line": "ปิด=bpìt:l=close กี่โมง=gìi:l-moong:m=what_time *",
+    "replies": [
+      {
+        "meaning": "Six in the evening.",
+        "question": false,
+        "line": "หก=hòk:l โมง=moong:m เย็น=yen:m *"
+      },
+      {
+        "meaning": "We never close!",
+        "question": false,
+        "line": "เปิด=bpə̀ət:l ตลอด=dtà:l-lɔ̀ɔt:l เลย=ləəi:m *"
+      }
+    ]
+  },
+  "what-time-leave": {
+    "meaning": "What time does it leave?",
+    "tip": "From 7 p.m., the hours are counted again from one with the word tûm. So sɔ̌ɔng tûm is 8 p.m., not two o'clock.",
+    "line": "ออก=ɔ̀ɔk:l=leave กี่โมง=gìi:l-moong:m=what_time *",
+    "replies": [
+      {
+        "meaning": "At eight in the evening.",
+        "question": false,
+        "line": "สอง=sɔ̌ɔng:r ทุ่ม=tûm:f *"
+      },
+      {
+        "meaning": "In ten minutes!",
+        "question": false,
+        "line": "อีก=ìik:l สิบ=sìp:l นาที=naa:m-tii:m *"
+      }
+    ]
+  },
+  "whats-this-in-thai": {
+    "meaning": "What's this called in Thai?",
+    "tip": "Point at the thing as you say an níi, then repeat the name you hear.",
+    "line": "อัน=an:m=thing นี้=níi:h=this ภาษา=paa:m-sǎa:r=language ไทย=tai:m=Thai เรียก=rîak:f=called ว่า=wâa:f=as อะไร=à:l-rai:m=what *",
+    "replies": [
+      {
+        "meaning": "It's called a fan.",
+        "question": false,
+        "line": "เรียก=rîak:f ว่า=wâa:f พัดลม=pát:h-lom:m *"
+      },
+      {
+        "meaning": "What do you call it in English?",
+        "question": true,
+        "line": "ภาษา=paa:m-sǎa:r อังกฤษ=ang:m-grìt:l เรียก=rîak:f ว่า=wâa:f อะไร=à:l-rai:m *"
+      }
+    ]
+  },
+  "which-platform": {
+    "meaning": "Which platform?",
+    "tip": "Show your ticket as you ask, and listen for a number in the answer.",
+    "line": "ชานชาลา=chaan:m-chaa:m-laa:m=platform ไหน=nǎi:r=which *",
+    "replies": [
+      {
+        "meaning": "Platform five.",
+        "question": false,
+        "line": "ชานชาลา=chaan:m-chaa:m-laa:m ห้า=hâa:f *"
+      },
+      {
+        "meaning": "Over there, on the left.",
+        "question": false,
+        "line": "อยู่=yùu:l ตรงโน้น=dtrong:m-nóon:h _ ทาง=taang:m ซ้าย=sáai:h มือ=mʉʉ:m *"
+      }
+    ]
+  },
+  "wifi-password": {
+    "meaning": "What is the Wi-Fi password?",
+    "tip": "Hold out your phone as you ask, so that staff can type the password in or show it to you.",
+    "line": "รหัส=rá:h-hàt:l=password ไวไฟ=wai:m-fai:m=Wi-Fi อะไร=à:l-rai:m=what *",
+    "replies": [
+      {
+        "meaning": "It's on the receipt.",
+        "question": false,
+        "line": "อยู่=yùu:l ที่=tîi:f ใบเสร็จ=bai:m-sèt:l *"
+      },
+      {
+        "meaning": "I'll write it down for you.",
+        "question": false,
+        "line": "เดี๋ยว=dǐao:r เขียน=kǐan:r ให้=hâi:f นะ=ná:h *"
+      }
+    ]
+  }
+}

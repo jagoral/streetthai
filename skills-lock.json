@@ -63,6 +63,13 @@
       "skillPath": "skills/gestures/SKILL.md",
       "computedHash": "f17aa90d244bed37d09a608f9b8f58cd7a8dd6b9ff1a06fe2217f6f242c624f7"
     },
+    "gh-stack": {
+      "source": "github/gh-stack",
+      "commit": "2a49e6751238633db504655d8a8eba3e433e827d",
+      "sourceType": "github",
+      "skillPath": "skills/gh-stack/SKILL.md",
+      "computedHash": "83c1b8adac9beaaaa8647df0b83c6e45eb9096cf79fffe28542d6eea4b8455de"
+    },
     "grill-with-docs": {
       "source": "mattpocock/skills",
       "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e",

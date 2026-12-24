@@ -16,8 +16,11 @@ import { fadeChange } from "../../lib/screen-change.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
-import type { FocusReturn } from "../../lib/focus-return.ts";
+import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
 import { DEFAULT_LEARNER_VOICE } from "../learner/use-learner-voice.ts";
+import { listSearch, type PhraseListName } from "../saved/list-search.ts";
+import { SavedLink } from "../saved/saved-link.tsx";
+import { passHeading } from "./pass-heading.ts";
 
 export interface PhraseListProps {
   phrases: readonly TopicPhrase[];
@@ -27,6 +30,8 @@ export interface PhraseListProps {
   /** The Learner's access, or `undefined` while the app does not know it. */
   access: ListAccess | undefined;
   focusReturn: FocusReturn;
+  /** How many phrases are saved. The row that opens Saved shows from the first one on. */
+  savedCount?: number | undefined;
 }
 
 /** The part of the Learner's access that the list shows. */
@@ -40,7 +45,8 @@ export type ListAccess = Pick<EntitlementView, "hasPaidAccess" | "passEndedAt">;
  *
  * Phrases that need the Thailand Pass stand after the free ones with their meaning and a lock, and each
  * opens the Paywall. After a Pass ended, a line under the title says when. While the app does not know
- * the Learner's access, only the free phrases show (ADR-0012).
+ * the Learner's access, only the free phrases show (ADR-0012). Once a phrase is saved, the row that opens
+ * Saved stands first.
  */
 export function PhraseList({
   phrases,
@@ -49,6 +55,7 @@ export function PhraseList({
   motion,
   access,
   focusReturn,
+  savedCount = 0,
 }: PhraseListProps) {
   const lockedId = useId();
   const [lastPlayed, setLastPlayed] = useState<string | undefined>(undefined);
@@ -78,6 +85,11 @@ export function PhraseList({
           </Link>
         </div>
       )}
+      {savedCount > 0 && (
+        <div className="-mx-3">
+          <SavedLink count={savedCount} />
+        </div>
+      )}
       {phrases.length === 0 ? (
         <BodyText>No phrases yet.</BodyText>
       ) : (
@@ -98,7 +110,7 @@ export function PhraseList({
       {locked.length > 0 && (
         <section aria-labelledby={lockedId} className="-mx-3 pt-6">
           <h2 id={lockedId} className="px-3 pb-1 text-ui-sm font-medium text-muted-foreground">
-            With the Thailand Pass
+            {passHeading}
           </h2>
           <ul className="flex flex-col">
             {locked.map(({ id, meaning }) => (
@@ -123,26 +135,58 @@ export function PhraseList({
   );
 }
 
-function asSentence(meaning: string): string {
-  return /[.!?]$/.test(meaning) ? meaning : `${meaning}.`;
+export interface LockedPhraseLinkProps {
+  phrase: Pick<PhraseCard, "id" | "meaning">;
+  focusReturn: FocusReturn;
+  /** The list that the row stands in, and that closing the Paywall returns to. */
+  list: PhraseListName;
 }
 
-interface PhraseRowProps {
+/** A locked phrase among open ones: it says itself what opens it, and leads to the Paywall. */
+export function LockedPhraseLink({ phrase, focusReturn, list }: LockedPhraseLinkProps) {
+  const { id, meaning } = phrase;
+  const opener = openerIn(list, id);
+  return (
+    <Link
+      to="/plans"
+      search={{ phrase: id, ...listSearch(list) }}
+      ref={(element) => focusReturn.returnFocus(opener, element)}
+      onClick={() => focusReturn.opened(opener)}
+      aria-label={`${asSentence(meaning)} Locked. Opens the Thailand Pass.`}
+      className="flex min-h-16 items-center gap-1 rounded-3xl py-2 pl-3 text-muted-foreground transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-muted"
+    >
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span className="text-ui-lead">{asTitle(meaning)}</span>
+        <span className="text-ui-sm">{passHeading}</span>
+      </span>
+      <span className="flex size-11 shrink-0 items-center justify-center">
+        <LockIcon className="size-4.5" />
+      </span>
+    </Link>
+  );
+}
+
+export interface PhraseRowProps {
   card: TopicPhrase;
   voice: Voice;
   audio: AudioPlayer;
   motion: RideMotion | undefined;
+  /** Whether the row shows the ring and the arrow. */
   active: boolean;
   onPlay: (id: string) => void;
+  /** The list that the row stands in, unless it is Phrases. */
+  list?: PhraseListName;
 }
 
-const PhraseRow = memo(function PhraseRow({
+/** One open phrase of a phone list. A tap plays it, and the arrow opens its card. */
+export const PhraseRow = memo(function PhraseRow({
   card,
   voice,
   audio,
   motion,
   active,
   onPlay,
+  list,
 }: PhraseRowProps) {
   const soundId = useId();
   const line = card.lines[voice];
@@ -182,6 +226,7 @@ const PhraseRow = memo(function PhraseRow({
       <Link
         to="/phrases/$id"
         params={{ id: card.id }}
+        search={listSearch(list)}
         viewTransition={fadeChange}
         aria-label={`Open: ${card.meaning}`}
         className={cn(
@@ -197,3 +242,7 @@ const PhraseRow = memo(function PhraseRow({
     </li>
   );
 });
+
+function asSentence(meaning: string): string {
+  return /[.!?]$/.test(meaning) ? meaning : `${meaning}.`;
+}

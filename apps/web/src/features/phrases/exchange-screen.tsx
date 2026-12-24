@@ -15,6 +15,7 @@ import { carryChange } from "../../lib/screen-change.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide, type BallRide } from "../../ride/use-ball-ride.ts";
+import { listSearch, type PhraseListName } from "../saved/list-search.ts";
 import { PhraseMoreSheet } from "./phrase-more-sheet.tsx";
 import { PhrasePlayer } from "./phrase-player.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
@@ -26,6 +27,8 @@ export interface ExchangeScreenProps {
   slower: SlowerStore;
   voices: PhraseVoices;
   motion?: RideMotion | undefined;
+  /** The list that the phrase was opened from, unless it is Phrases. */
+  list?: PhraseListName | undefined;
 }
 
 /**
@@ -33,7 +36,7 @@ export interface ExchangeScreenProps {
  * Reply Variant. A tap on a line chooses it, which makes it the large one, and plays it. Play at the
  * bottom repeats the chosen line. Next goes round the Reply Variants. No Thai script.
  */
-export function ExchangeScreen({ card, audio, slower, voices, motion }: ExchangeScreenProps) {
+export function ExchangeScreen({ card, audio, slower, voices, motion, list }: ExchangeScreenProps) {
   const [chosen, setChosen] = useState<Side>("theirs");
   const [replyIndex, setReplyIndex] = useState(0);
   const isSlower = useSlower(slower);
@@ -54,6 +57,7 @@ export function ExchangeScreen({ card, audio, slower, voices, motion }: Exchange
           <Link
             to="/phrases/$id"
             params={{ id: card.id }}
+            search={listSearch(list)}
             viewTransition={carryChange}
             aria-label="Back to the phrase"
             className={iconButtonClassName}
