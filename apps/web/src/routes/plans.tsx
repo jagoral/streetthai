@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
+import { createFileRoute, redirect, useNavigate, useRouter } from "@tanstack/react-router";
 import { countOffer } from "../features/paywall/offer.ts";
 import { PaywallScreen } from "../features/paywall/paywall-screen.tsx";
 import { readListSearch } from "../features/saved/list-search.parse.ts";
@@ -19,10 +19,21 @@ export const Route = createFileRoute("/plans")({
     if (typeof phrase === "string") return { phrase, ...readListSearch(search) };
     return typeof topic === "string" ? { topic } : {};
   },
-  loaderDeps: ({ search: { phrase } }) => ({ phrase }),
-  loader: async ({ deps, context: { content } }) => ({
-    phrase: deps.phrase === undefined ? undefined : await content.getPhrase(deps.phrase),
-  }),
+  loaderDeps: ({ search: { phrase, topic, list } }) => ({ phrase, topic, list }),
+  loader: async ({ deps: { phrase, topic, list }, context: { content } }) => {
+    if (content.phrases.find(({ id }) => id === phrase)?.access === "free") {
+      throw redirect({
+        to: "/phrases/$id",
+        params: { id: phrase ?? "" },
+        search: listSearch(list),
+        replace: true,
+      });
+    }
+    if (content.topics.find(({ id }) => id === topic)?.access === "free") {
+      throw redirect({ to: "/topics/$id", params: { id: topic ?? "" }, replace: true });
+    }
+    return { phrase: phrase === undefined ? undefined : await content.getPhrase(phrase) };
+  },
   component: PaywallPage,
 });
 
@@ -82,6 +93,10 @@ function Paywall() {
       onOpenLead={() => {
         if (phrase === undefined) {
           if (topic === undefined) return;
+          if (history.canGoBack()) {
+            history.back();
+            return;
+          }
           void navigate({ to: "/topics/$id", params: { id: topic.id }, replace: true });
           return;
         }

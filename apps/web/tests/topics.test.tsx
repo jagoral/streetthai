@@ -178,6 +178,33 @@ describe("a Topic on a phone", () => {
     await expect.poll(() => app.audio.started).toHaveLength(1);
   });
 
+  test("after buying from the page of a Topic, Back does not lead to the same Topic again", async () => {
+    const app = await open("/phrases", {
+      signedInAs: learner,
+      serve: (server) => server.free(),
+    });
+    await link("The Topic shopping, 2 phrases, locked").click();
+    await link("See the Thailand Pass").click();
+    await page.getByRole("checkbox").click();
+    await page.getByRole("button", { name: /^Get the Pass/ }).click();
+    await expect.poll(() => app.paddle.opened).toHaveLength(1);
+    app.server.passUntil(daysAfter(90));
+    app.paddle.emit("checkout.completed", "checkout.closed");
+    await button("Open The Topic shopping").click();
+    await expect.poll(app.address).toBe("/topics/shopping");
+    app.router.history.back();
+    await expect.poll(app.address).toBe("/phrases");
+  });
+
+  test.each([
+    ["/plans?topic=greetings", "/topics/greetings"],
+    ["/plans?phrase=how-much&list=saved", "/phrases/how-much?list=saved"],
+  ])("the address %s, which needs no Pass, leads to what is free", async (path, target) => {
+    const app = await open(path);
+    await expect.poll(app.address).toBe(target);
+    expect(app.router.history.canGoBack()).toBe(false);
+  });
+
   test("while the access is unknown a paid one is text alone", async () => {
     await open("/topics/shopping", unknown);
     await expect.element(page.getByText("Do you take cards?").first()).toBeVisible();
