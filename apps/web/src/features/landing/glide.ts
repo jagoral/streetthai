@@ -145,6 +145,19 @@ function framesOf(path: Run["path"], duration: number): Keyframe[] {
   });
 }
 
+const moving = '[data-glide], [data-slot="tone-stroke"]';
+
+/** Gives what moves inside the copy the place, size and strength that it has at this moment. */
+function standAsSeen(element: HTMLElement, copy: HTMLElement): void {
+  const parts = copy.querySelectorAll<HTMLElement | SVGElement>(moving);
+  for (const [index, seen] of element.querySelectorAll(moving).entries()) {
+    const { transform, transformOrigin, opacity, clipPath } = getComputedStyle(seen);
+    const part = parts[index];
+    if (part !== undefined)
+      Object.assign(part.style, { transform, transformOrigin, opacity, clipPath });
+  }
+}
+
 /** The element as it is seen, without a place in the page. */
 function copyOf(element: HTMLElement): readonly HTMLElement[] {
   const { left, top, width } = element.getBoundingClientRect();
@@ -152,6 +165,7 @@ function copyOf(element: HTMLElement): readonly HTMLElement[] {
   const { font, color, letterSpacing } = getComputedStyle(element);
   const copy = element.cloneNode(true);
   if (!(copy instanceof HTMLElement)) return [];
+  standAsSeen(element, copy);
   copy.removeAttribute("id");
   for (const named of copy.querySelectorAll("[id]")) named.removeAttribute("id");
   Object.assign(copy.style, {

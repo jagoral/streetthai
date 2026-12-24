@@ -46,8 +46,13 @@ test("before the app runs, the HTML already shows the right page, and remembers 
     localStorage.setItem("streetthai.click-sounds.v1", "on");
   });
   const releaseOld = await holdTheApp(page);
+  await page.clock.install({ time: 0 });
+  await page.clock.pauseAt(1000);
   await page.reload({ waitUntil: "commit" });
-  await expect(page.locator("html")).toHaveAttribute("data-landing", /^(wait)?$/);
+  await expect(page.locator("html")).toHaveAttribute("data-landing", "wait");
+  await page.clock.runFor(1000);
+  await expect(page.locator("html")).toHaveAttribute("data-landing", "");
+  await page.clock.resume();
   await releaseOld();
   await expect(rail).toBeVisible();
   await expect.poll(() => markOf(page, "streetthai.started.v1")).toBe("1");

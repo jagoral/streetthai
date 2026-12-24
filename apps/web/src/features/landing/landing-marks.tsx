@@ -1,3 +1,4 @@
+import { voices } from "@streetthai/content";
 import { ScriptOnce } from "@tanstack/react-router";
 import { politeWordKey, startedKey } from "../../db/learner-voice-store.ts";
 import type { EarlyPress } from "./landing-page.tsx";
@@ -30,7 +31,7 @@ export function takeEarlyPress(): EarlyPress | undefined {
   return earlyPresses.find((press) => press === pressed.dataset["early"]);
 }
 
-const earlyPresses = ["male", "female", "start"] as const satisfies readonly EarlyPress[];
+const earlyPresses = [...voices, "start"] as const satisfies readonly EarlyPress[];
 
 const startedMark = `var d=document.documentElement.dataset,l;try{l=localStorage;if(l.getItem(${JSON.stringify(startedKey)}))delete d.landing}catch(e){}`;
 

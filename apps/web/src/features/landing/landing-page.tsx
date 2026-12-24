@@ -21,6 +21,7 @@ import { soundStarts as soundStartsHere, type SoundStart } from "../../audio/sou
 import type { Clock } from "../../billing/clock.ts";
 import { LogoMark } from "../../components/logo-mark.tsx";
 import { ClipError } from "../../components/play-button.tsx";
+import { wordsOfLine } from "../../components/tone-syllables.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
@@ -128,11 +129,11 @@ function LandingBar() {
     <header className="flex h-13 shrink-0 items-center justify-between lg:h-22">
       <div data-glide="logo" className="flex items-center gap-2.5 lg:gap-3">
         <LogoMark className="h-7 w-auto" />
-        <p className="text-[1.0625rem] leading-6 font-medium lg:text-[1.25rem] lg:leading-7">
+        <p className="text-[1.0625rem] leading-[1.5rem] font-medium lg:text-[1.25rem] lg:leading-[1.75rem]">
           StreetThai
         </p>
       </div>
-      <LegalLinks className="hidden gap-6 text-[0.9375rem] leading-5.5 lg:flex" />
+      <LegalLinks className="hidden gap-6 text-[0.9375rem] leading-[1.375rem] lg:flex" />
     </header>
   );
 }
@@ -165,16 +166,15 @@ interface UnchosenProps {
 
 function Unchosen({ landing, phrase, freePhrases }: UnchosenProps) {
   const { words } = wordsOf(phrase.lines.male);
-  const said = words.map((word) => word.map(({ soundSpelling }) => soundSpelling).join("-"));
   return (
     <>
       <div data-leaves="" className="@container shrink-0 pt-3.5 lg:pt-4">
-        <h1 className="text-[min(2.3125rem,10.8cqi)] leading-[1.135] tracking-[-0.03em] lg:text-[4rem] lg:leading-17.5 lg:tracking-[-0.035em]">
+        <h1 className="text-[min(2.3125rem,10.8cqi)] leading-[1.135] tracking-[-0.03em] lg:text-[4rem] lg:leading-[4.375rem] lg:tracking-[-0.035em]">
           Speak everyday Thai
         </h1>
-        <p className="pt-2 text-ui-lead leading-6 text-muted-foreground lg:text-[1.25rem] lg:leading-7">
-          Listen to short phrases and repeat them.
-          {freePhrases > 0 && ` The first ${freePhrases} are free.`}
+        <p className="pt-2 text-ui-lead leading-6 text-muted-foreground lg:text-[1.25rem] lg:leading-[1.75rem]">
+          Listen to short phrases and repeat them.{" "}
+          <span className="inline-block">{`The first ${freePhrases} are free.`}</span>
         </p>
       </div>
       <span className="hidden min-h-10 flex-1 lg:block" />
@@ -182,7 +182,7 @@ function Unchosen({ landing, phrase, freePhrases }: UnchosenProps) {
         <section className="flex flex-1 flex-col lg:min-w-0">
           <span className="min-h-3 flex-1 lg:hidden" />
           <PhraseTitle phrase={phrase} as="h2" />
-          <p className="sr-only">{`${said.join(" ")}, then your polite word.`}</p>
+          <p className="sr-only">{`${spelled(words)}, then your polite word.`}</p>
           <PhraseWords
             phrase={phrase}
             className="mt-3.25 [--largest:72px] max-lg:[@media(height<50rem)]:[--largest:44px] lg:mt-11 lg:[--largest:108px] lg:[@media(height<50rem)]:mt-7"
@@ -196,7 +196,7 @@ function Unchosen({ landing, phrase, freePhrases }: UnchosenProps) {
           <div data-leaves="">
             <h2
               id="polite-word"
-              className="text-[1.375rem] leading-7 font-medium lg:text-[1.5rem] lg:leading-8"
+              className="text-[1.375rem] leading-[1.75rem] font-medium lg:text-[1.5rem] lg:leading-[2rem]"
             >
               Choose your polite word
             </h2>
@@ -312,7 +312,7 @@ function Chosen({ landing, voice, phrase, onStart }: ChosenProps) {
             </div>
           )}
         </div>
-        <ReadLine phrase={phrase} line={line} isPlaying={isPlaying} />
+        <ReadLine phrase={phrase} line={line} isSounding={landing.isSounding} />
         <PhraseWords
           phrase={phrase}
           voice={voice}
@@ -385,7 +385,7 @@ function LandingStart({ state, onStart }: LandingStartProps) {
           type="button"
           data-early="start"
           onClick={onStart}
-          className="flex min-h-16 w-full items-center justify-center rounded-full bg-primary px-5 text-[1.125rem] leading-6.5 font-medium text-primary-foreground transition-[scale] duration-120 ease-settle active:scale-97 data-pressed:scale-97 motion-reduce:scale-100! lg:min-h-17 lg:w-45"
+          className="flex min-h-16 w-full items-center justify-center rounded-full bg-primary px-5 text-[1.125rem] leading-[1.625rem] font-medium text-primary-foreground transition-[scale] duration-120 ease-settle active:scale-97 data-pressed:scale-97 motion-reduce:scale-100! lg:min-h-17 lg:w-45"
         >
           Start
         </button>
@@ -409,7 +409,7 @@ function PhraseTitle({ phrase, as: Heading }: PhraseTitleProps) {
     <div className="min-w-0">
       <Heading
         data-glide="title"
-        className="w-fit text-[1.125rem] leading-6.5 font-medium wrap-anywhere lg:text-[1.5rem] lg:leading-8"
+        className="w-fit text-[1.125rem] leading-[1.625rem] font-medium wrap-anywhere lg:text-[1.5rem] lg:leading-[2rem]"
       >
         {asTitle(phrase.meaning)}
       </Heading>
@@ -467,8 +467,8 @@ function PhraseWords({ phrase, voice, landing, className, children }: PhraseWord
         {voice === undefined ? (
           <WaitingStroke width={politeWidth} />
         ) : (
-          <WordWithMeaning key={voice} name="meaning-polite" meaning="polite word" isNew>
-            <span data-leaves="" className="block">
+          <WordWithMeaning name="meaning-polite" meaning="polite word" isNew>
+            <span key={voice} data-leaves="" className="block">
               <LandingWord
                 syllables={polite}
                 name={politeName(voice)}
@@ -502,7 +502,7 @@ function WordWithMeaning({ name, meaning, isNew = false, children }: WordWithMea
             data-glide={name}
             data-enters={isNew ? "late" : undefined}
             className={cn(
-              "block w-max font-interface text-[min(0.9375rem,4.81cqi)] leading-5 lg:text-[1.25rem] lg:leading-6.75",
+              "block w-max font-interface text-[min(0.9375rem,4.81cqi)] leading-[1.25rem] lg:text-[1.25rem] lg:leading-[1.6875rem]",
               isNew ? "font-medium" : "font-normal text-muted-foreground",
             )}
           >
@@ -517,25 +517,27 @@ function WordWithMeaning({ name, meaning, isNew = false, children }: WordWithMea
 interface ReadLineProps {
   phrase: TopicPhrase;
   line: PhraseLine;
-  isPlaying: boolean;
+  /** Whether the clip plays or is about to. */
+  isSounding: boolean;
 }
 
-/** Reads the whole line to a screen reader, after the clip and not over it. */
-function ReadLine({ phrase, line, isPlaying }: ReadLineProps) {
-  const [wasPlaying, setWasPlaying] = useState(isPlaying);
-  const [isRead, setIsRead] = useState(false);
-  if (wasPlaying !== isPlaying) {
-    setWasPlaying(isPlaying);
-    setIsRead(!isPlaying);
+/** The whole line for a screen reader. It is announced after the clip and not over it. */
+function ReadLine({ phrase, line, isSounding }: ReadLineProps) {
+  const [last, setLast] = useState({ line, isSounding });
+  const [isAnnounced, setIsAnnounced] = useState(false);
+  if (last.line !== line || last.isSounding !== isSounding) {
+    setLast({ line, isSounding });
+    setIsAnnounced(last.line === line && !isSounding);
   }
   const { words, polite } = wordsOf(line);
-  const said = [...words, polite].map((word) =>
-    word.map(({ soundSpelling }) => soundSpelling).join("-"),
-  );
+  const said = `${phrase.meaning} ${spelled([...words, polite])}.`;
   return (
-    <p role="status" className="sr-only">
-      {isRead && `${phrase.meaning} ${said.join(" ")}.`}
-    </p>
+    <>
+      <p role="status" className="sr-only">
+        {isAnnounced && said}
+      </p>
+      {!isAnnounced && <p className="sr-only">{said}</p>}
+    </>
   );
 }
 
@@ -595,14 +597,12 @@ interface LineWords {
   readonly polite: readonly Syllable[];
 }
 
+function spelled(words: LineWords["words"]): string {
+  return words.map((word) => word.map(({ soundSpelling }) => soundSpelling).join("-")).join(" ");
+}
+
 /** The words of a line, and its polite word, which is the last one. */
 function wordsOf({ syllables }: Pick<PhraseLine, "syllables">): LineWords {
-  const words: Syllable[][] = [];
-  let startsWord = true;
-  for (const syllable of syllables) {
-    if (startsWord) words.push([]);
-    words.at(-1)?.push(syllable);
-    startsWord = !syllable.joinsNext;
-  }
+  const words = wordsOfLine(syllables);
   return { words: words.slice(0, -1), polite: words.at(-1) ?? [] };
 }

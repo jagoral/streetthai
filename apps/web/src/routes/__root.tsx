@@ -24,6 +24,7 @@ import { politeMark } from "../components/device-marks.tsx";
 import { ThemeProvider } from "../components/theme-provider.tsx";
 import type { DbConnection } from "../db/use-street-thai-db.ts";
 import { RailAccount } from "../features/account/rail-account.tsx";
+import { landingPhrases } from "../features/landing/landing-content.ts";
 import { landingPaths } from "../features/landing/landing-marks.tsx";
 import { useLearner } from "../features/learner/use-learner-voice.ts";
 import type { FirstSave } from "../features/saved/first-save.ts";
@@ -88,10 +89,12 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 
 /** Whether this page stands without the rail and the tab bar, because nobody has pressed Start here. */
 function useIsBeforeStart(): boolean {
-  const { db } = Route.useRouteContext();
+  const { db, content } = Route.useRouteContext();
   const { hasStarted } = useLearner(db);
-  const path = useRouterState({ select: ({ location }) => location.pathname });
-  return !hasStarted && landingPaths.has(path);
+  const path = useRouterState({
+    select: ({ location }) => location.pathname.replace(/(?<=.)\/$/, ""),
+  });
+  return !hasStarted && landingPaths.has(path) && landingPhrases(content).first !== undefined;
 }
 
 /** Reads the marks of the device again when another tab changes them, or the browser's Back shows this page. */

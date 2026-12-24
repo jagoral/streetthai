@@ -27,6 +27,7 @@ const { male, female } = landingContent.phrase.lines;
 const windows = [
   { size: [390, 844], before: 51, kráp: 51, kâ: 60 },
   { size: [360, 740], before: 44, kráp: 46.5, kâ: 55 },
+  { size: [700, 900], before: 64.3, kráp: 64.3, kâ: 72 },
   { size: [1024, 720], before: 68, kráp: 106, kâ: 106 },
   { size: [1280, 720], before: 88, kráp: 106, kâ: 106 },
   { size: [1280, 800], before: 88, kráp: 126, kâ: 126 },
@@ -255,6 +256,20 @@ test("the line is read aloud after the clip, not over it", async () => {
   expect(status.element().textContent).toBe("");
   audio.finish();
   await expect.element(status).toHaveTextContent("Not spicy, please. mâi pèt kráp.");
+  await kâ.click();
+  await time.pass(399);
+  expect(status.element().textContent).toBe("");
+  await time.pass(1);
+  expect(audio.started).toEqual([male.clip?.url, female.clip?.url]);
+  expect(status.element().textContent).toBe("");
+  audio.finish();
+  await expect.element(status).toHaveTextContent("Not spicy, please. mâi pèt kâ.");
+});
+
+test("a page that opens with a chosen word gives its line to a screen reader without announcing it", async () => {
+  mountLanding({ voice: "female" });
+  await expect.element(page.getByText("Not spicy, please. mâi pèt kâ.")).toBeInTheDocument();
+  expect(page.getByRole("status").element().textContent).toBe("");
 });
 
 test("1 and 2 choose, Space plays, and Enter does not start", async () => {
@@ -309,9 +324,8 @@ test("in-the-tap: the clip sounds at once, and the ball waits until the words st
   await page.viewport(390, 844);
   const { audio, time } = mountLanding({ soundStarts: "in-the-tap" });
   await kráp.click();
-  await time.pass(0);
-  expect(audio.started).toEqual([male.clip?.url]);
   await expect.element(play).toHaveAttribute("aria-pressed", "true");
+  expect(audio.started).toEqual([male.clip?.url]);
   audio.setClipTime({ position: 0.2, length: 2 });
   await time.pass(519);
   expect(ball()).toBe(false);
@@ -407,6 +421,46 @@ test("a change in the middle of a glide goes on from the places things have", as
   expect(seenAt("word-1").width).toBeGreaterThanOrEqual(after.width - 0.5);
 });
 
+test("a word that is replaced while it moves fades where it is", async () => {
+  await page.viewport(390, 844);
+  const { time } = mountLanding();
+  await kráp.click();
+  await time.pass(190);
+  const before = seenAt("polite-male");
+  const other = page.getByRole("group", { name: "Your polite word" }).getByRole("button");
+  pressAt(other.nth(1).element(), { x: 0, y: 0 });
+  await time.pass(0);
+  const after = seenAt("polite-male");
+  expect(Math.abs(after.x - before.x)).toBeLessThan(1);
+  expect(Math.abs(after.y - before.y)).toBeLessThan(1);
+  expect(Math.abs(after.width - before.width)).toBeLessThan(1);
+});
+
+test("a word that is replaced while it appears does not flash", async () => {
+  await page.viewport(390, 844);
+  const { time } = mountLanding({ voice: "male" });
+  await kâ.click();
+  await time.pass(170);
+  const before = strengthOf("polite-female");
+  expect(before).toBeLessThan(0.5);
+  await kráp.click();
+  await time.pass(0);
+  expect(strengthOf("polite-female")).toBeCloseTo(before, 2);
+});
+
+test("a change before 400 ms does not move the fade of polite word", async () => {
+  await page.viewport(390, 844);
+  const { time } = mountLanding();
+  await kráp.click();
+  await time.pass(300);
+  expect(strengthOf("meaning-polite")).toBe(0);
+  await page.getByRole("group", { name: "Your polite word" }).getByRole("button").nth(1).click();
+  await time.pass(50);
+  expect(strengthOf("meaning-polite")).toBe(0);
+  await time.pass(200);
+  expect(strengthOf("meaning-polite")).toBe(1);
+});
+
 test("a page that was scrolled returns to the top, and nothing jumps", async () => {
   await page.viewport(390, 600);
   const { time } = mountLanding();
@@ -437,10 +491,18 @@ test("the content's own meanings stand under the words, in both states", async (
 });
 
 function seenAt(name: string): DOMRect {
+  return boxOf(partInSight(name));
+}
+
+function strengthOf(name: string): number {
+  return Number(getComputedStyle(partInSight(name)).opacity);
+}
+
+function partInSight(name: string): HTMLElement {
   const parts = [...landing().querySelectorAll<HTMLElement>(`[data-glide="${name}"]`)];
   const part = parts.find((each) => getComputedStyle(each).visibility === "visible");
   if (part === undefined) throw new Error(`${name} is not in sight`);
-  return boxOf(part);
+  return part;
 }
 
 function landing(): HTMLElement {
@@ -459,6 +521,8 @@ function expectInsideWindow(): void {
     expect(left).toBeGreaterThanOrEqual(0);
     expect(right).toBeLessThanOrEqual(window.innerWidth);
     expect(part.scrollWidth).toBeLessThanOrEqual(part.clientWidth + 1);
+    const { fontSize, lineHeight } = getComputedStyle(part);
+    expect(Number.parseFloat(lineHeight)).toBeGreaterThan(Number.parseFloat(fontSize));
   }
 }
 

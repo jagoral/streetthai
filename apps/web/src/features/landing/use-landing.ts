@@ -1,5 +1,13 @@
 import type { SpokenLine, Voice } from "@streetthai/content";
-import { useCallback, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type RefObject,
+} from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { SoundStart } from "../../audio/sound-start.ts";
 import { useClipPlayback, type ClipPlayback } from "../../audio/use-clip-playback.ts";
@@ -38,6 +46,8 @@ export interface Landing {
   readonly playback: ClipPlayback;
   /** Whether Play shows Stop: the clip plays, or was asked for and will play. */
   readonly isPlaying: boolean;
+  /** Whether the clip plays, or will play by itself. */
+  readonly isSounding: boolean;
   readonly togglePlay: () => void;
   readonly ride: BallRide;
   readonly hasRing: boolean;
@@ -48,12 +58,6 @@ export interface Landing {
 }
 
 export type StartState = "hidden" | "closed" | "open";
-
-/**
- * Whether the clip will play by itself once the words stand still. `asked`: somebody pressed Play before
- * that, and sees Stop.
- */
-type Cue = "none" | "due" | "asked";
 
 export function useLanding({
   voice,
@@ -73,6 +77,7 @@ export function useLanding({
   const firstPress = useRef<Point | undefined>(undefined);
   const isStillNow = useRef(true);
   const isClipToCome = useRef(false);
+  const playInTap = useRef<(() => void) | undefined>(undefined);
   const change = useRef(0);
   const cueNow = useRef<Cue>("none");
   const [glide] = useState(() => createGlide(motion));
@@ -120,7 +125,6 @@ export function useLanding({
     const isReduced = motion.reduced();
     const times = isFirst ? firstChoice : laterChoice;
     const stillAt = isReduced ? 0 : times.still;
-    const clipAt = soundStarts === "in-the-tap" ? 0 : stillAt;
     change.current += 1;
     const mine = change.current;
     const at = (ms: number, act: () => void) =>
@@ -142,11 +146,13 @@ export function useLanding({
       if (isFirst) fadeIn(page.current, motion);
       else drawWord(page.current, politeName(shown), motion);
     }
-    at(clipAt, () => {
+    const playClip = () => {
       isClipToCome.current = false;
       if (cueNow.current !== "none") latest.current.toggle();
       setCue("none");
-    });
+    };
+    if (isReduced || soundStarts === "in-the-tap") playInTap.current = playClip;
+    else at(stillAt, playClip);
     at(stillAt, () => {
       isStillNow.current = true;
       setIsStill(true);
@@ -157,6 +163,11 @@ export function useLanding({
     void clock.sleep(isReduced ? startSeenAt : 0).then(() => setStart("closed"));
     void clock.sleep(startOpensAt).then(() => setStart("open"));
   }, [clock, glide, motion, shown, soundStarts]);
+
+  useEffect(() => {
+    playInTap.current?.();
+    playInTap.current = undefined;
+  }, [shown]);
 
   return {
     page,
@@ -176,6 +187,7 @@ export function useLanding({
     },
     playback,
     isPlaying: status === "playing" || cue === "asked",
+    isSounding: status === "playing" || cue !== "none",
     togglePlay() {
       if (status === "playing" || !isClipToCome.current) playback.toggle();
       else if (cue === "asked") {
@@ -196,14 +208,20 @@ export function useLanding({
   };
 }
 
-interface LastState {
-  readonly isFirst: boolean;
-  readonly seen: Departure;
-}
-
 /** The name under which the polite word glides from its card into the line. */
 export function politeName(voice: Voice): string {
   return `polite-${voice}`;
+}
+
+/**
+ * Whether the clip will play by itself once the words stand still. `asked`: somebody pressed Play before
+ * that, and sees Stop.
+ */
+type Cue = "none" | "due" | "asked";
+
+interface LastState {
+  readonly isFirst: boolean;
+  readonly seen: Departure;
 }
 
 const noLine: SpokenLine = { syllables: [] };
