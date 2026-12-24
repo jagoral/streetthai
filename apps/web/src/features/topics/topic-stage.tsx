@@ -195,6 +195,7 @@ function useStageScroll(
     if (stage === null) return;
     const name = `stage/${id}`;
     if (memory.backToTopic === id) stage.scrollTop = memory.scrolled.get(name) ?? 0;
+    else memory.scrolled.delete(name);
     queueMicrotask(() => {
       memory.backToTopic = undefined;
     });

@@ -348,6 +348,12 @@ describe("on a desktop", () => {
       await expect.element(heading("The Topic greetings")).toBeVisible();
       await framesPassed();
       expect(openStage().scrollTop).toBe(0);
+      await app.router.navigate({ to: "/phrases/$id", params: { id: "how-much" } });
+      await expect.element(link("Back to The Topic greetings")).toBeVisible();
+      await userEvent.keyboard("{Escape}");
+      await expect.poll(app.address).toBe("/topics/greetings");
+      await framesPassed();
+      expect(openStage().scrollTop).toBe(0);
     },
   );
 
