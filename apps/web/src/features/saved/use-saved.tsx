@@ -1,0 +1,190 @@
+import type { SavedPhrase } from "@streetthai/db";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
+import type { Clock } from "../../billing/clock.ts";
+import type { PhraseListItem } from "../phrases/phrase-rows.ts";
+import type { FirstSave } from "./first-save.ts";
+import type { PhraseListName } from "./list-search.ts";
+import { savedRows, type SavedRow } from "./saved-rows.ts";
+import { newVisit } from "./saved-visit.ts";
+import { nothingLoaded, withPhrases, type SavedStore, type SavedView } from "./saved-store.ts";
+
+/** How long a line about a save stands, unless a tap or another phrase ends it. */
+export const SAVE_MESSAGE_MS = 4_000;
+
+/** What the Save button of one phrase shows and does. */
+export interface PhraseSave {
+  readonly isSaved: boolean;
+  /** Whether the Learner has tapped it here. Until then its state shows without motion. */
+  readonly moves: boolean;
+  /** One line about the last tap, or `undefined`. */
+  readonly message: string | undefined;
+  toggle(): void;
+}
+
+/** Saved around one open phrase. */
+export interface SavedHere {
+  /** The list that the phrase was opened from, or `undefined` for Phrases. */
+  readonly list: PhraseListName | undefined;
+  /** The rows of Saved, or `undefined` while the device's saves are not loaded. */
+  readonly rows: readonly SavedRow[] | undefined;
+  /**
+   * The rows that Back, swipes and arrow keys walk. A phrase that was removed while it is open keeps its
+   * place in them until another one opens.
+   */
+  readonly walk: readonly SavedRow[];
+  readonly save: PhraseSave;
+  /** Whether the open phrase is in Saved, or was until the Learner removed it here. */
+  readonly isInWalk: boolean;
+}
+
+export interface SavedProviderProps {
+  store: SavedStore;
+  firstSave: FirstSave;
+  clock: Clock;
+  items: readonly PhraseListItem[];
+  /** The list that the phrase was opened from, or `undefined` for Phrases. */
+  list: PhraseListName | undefined;
+  /** The phrase that is open. */
+  phraseId: string | undefined;
+  /** Hears a tap on Save while nothing has been saved on this device yet. */
+  onFirstSave?: () => void;
+  children: ReactNode;
+}
+
+/** Owns what a visit to one phrase remembers: a removal that can be undone, and the line about it. */
+export function SavedProvider({ children, ...options }: SavedProviderProps) {
+  return <SavedContext value={useSaved(options)}>{children}</SavedContext>;
+}
+
+export function useSavedHere(): SavedHere {
+  const saved = useContext(SavedContext);
+  if (saved === undefined) throw new MissingSavedProviderError();
+  return saved;
+}
+
+/** The rows of Saved, or `undefined` while the device's saves are not loaded. */
+export function useSavedRows(
+  store: SavedStore,
+  items: readonly PhraseListItem[],
+): readonly SavedRow[] | undefined {
+  const { isLoaded, phrases } = useSavedView(store);
+  return useMemo(
+    () => (isLoaded ? savedRows(phrases, items) : undefined),
+    [isLoaded, phrases, items],
+  );
+}
+
+function useSaved({
+  store,
+  firstSave,
+  clock,
+  items,
+  list,
+  phraseId,
+  onFirstSave,
+}: Omit<SavedProviderProps, "children">): SavedHere {
+  const { phrases, isLoaded } = useSavedView(store);
+  const { visit } = store;
+  const { read, subscribe } = visit;
+  const last = useSyncExternalStore(subscribe, read, read);
+  const { removed, tap, message } = last.phraseId === phraseId ? last : newVisit(phraseId);
+
+  useLayoutEffect(() => visit.enter(), [visit]);
+  useLayoutEffect(() => {
+    if (visit.read().phraseId !== phraseId) visit.set(newVisit(phraseId));
+  }, [visit, phraseId]);
+
+  const rows = useMemo(() => savedRows(phrases, items), [phrases, items]);
+  const walk = useMemo(
+    () => savedRows(withPhrases(phrases, removed), items),
+    [phrases, removed, items],
+  );
+  const row = rows.find(({ id }) => id === phraseId);
+
+  useEffect(() => {
+    if (message === undefined) return;
+    let isShown = true;
+    void clock.sleep(SAVE_MESSAGE_MS).then(() => {
+      if (isShown) visit.set({ ...visit.read(), message: undefined });
+    });
+    return () => {
+      isShown = false;
+    };
+  }, [clock, visit, message]);
+
+  function begin(id: string, before: readonly SavedPhrase[]): symbol {
+    const next = Symbol(id);
+    visit.set({ phraseId: id, removed: before, tap: next, message: undefined });
+    return next;
+  }
+
+  function say(words: string) {
+    visit.set({ ...visit.read(), message: words });
+  }
+
+  async function keep(id: string) {
+    const own = begin(id, removed);
+    if (!firstSave.isTold()) onFirstSave?.();
+    try {
+      await (removed.length > 0 ? store.restore(removed) : store.save(id));
+      if (visit.read().tap === own && firstSave.take()) say("Saved on this device");
+    } catch {
+      if (visit.read().tap === own) say("Couldn't save. Try again.");
+    }
+  }
+
+  async function drop({ id, stored }: SavedRow) {
+    const own = begin(id, stored);
+    try {
+      await store.remove(stored);
+    } catch {
+      if (visit.read().tap === own) say("Couldn't remove. Try again.");
+    }
+  }
+
+  return {
+    list,
+    rows: isLoaded ? rows : undefined,
+    walk,
+    isInWalk: walk.some(({ id }) => id === phraseId),
+    save: {
+      isSaved: row !== undefined,
+      moves: tap !== undefined,
+      message,
+      toggle() {
+        if (row !== undefined) void drop(row);
+        else if (phraseId !== undefined) void keep(phraseId);
+      },
+    },
+  };
+}
+
+/** Follows the store, and asks the device for its saves. */
+export function useSavedView(store: SavedStore): SavedView {
+  const subscribe = useCallback((onChange: () => void) => store.subscribe(onChange), [store]);
+  const read = useCallback(() => store.read(), [store]);
+  useEffect(() => void store.load(), [store]);
+  return useSyncExternalStore(subscribe, read, readOnServer);
+}
+
+function readOnServer(): SavedView {
+  return nothingLoaded;
+}
+
+const SavedContext = createContext<SavedHere | undefined>(undefined);
+
+class MissingSavedProviderError extends Error {
+  constructor() {
+    super("useSavedHere needs a SavedProvider above it.");
+    this.name = "MissingSavedProviderError";
+  }
+}

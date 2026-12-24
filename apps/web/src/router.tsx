@@ -19,7 +19,10 @@ import { BUILD_MODE } from "./build-mode.ts";
 import { AppErrorView } from "./components/app-error-view.tsx";
 import { PageNotFound } from "./components/page-problem.tsx";
 import { createDbConnection } from "./db/use-street-thai-db.ts";
+import { createFirstSave } from "./features/saved/first-save.ts";
+import { createSavedStore } from "./features/saved/saved-store.ts";
 import { createFocusReturn } from "./lib/focus-return.ts";
+import { createListScroll } from "./lib/list-scroll.ts";
 import { routeTree } from "./routeTree.gen.ts";
 import { createStageMemory } from "./stage/stage-memory.ts";
 import type { RouterContext } from "./routes/__root.tsx";
@@ -55,7 +58,10 @@ export function getRouter() {
     billingApi,
     paddle: createBrowserPaddleAdapter(),
     access: createAccessStore({ connection: db, billingApi, clock }),
+    saved: createSavedStore({ connection: db, clock }),
+    firstSave: createFirstSave(() => window.localStorage),
     focusReturn: createFocusReturn(),
+    listScroll: createListScroll(),
     stage: createStageMemory(),
   };
   return createRouter({

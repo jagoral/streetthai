@@ -7,19 +7,36 @@ export interface FocusReturn {
    * the controls of the screens that were opened from there.
    */
   returnFocus(name: string, element: HTMLElement | null): void;
+  /**
+   * Focuses `element` when the last control of `list` that opened a screen is gone, as a phrase that was
+   * removed there. Call it after the controls that are still in the list could take the focus.
+   */
+  returnElsewhere(list: string, element: HTMLElement | null): void;
+}
+
+/** The name of a control of `list`, which is its own also when another list shows the same phrase. */
+export function openerIn(list: string, id: string): string {
+  return `${list}:${id}`;
 }
 
 export function createFocusReturn(): FocusReturn {
   let openers: readonly string[] = [];
+  function focusAt(index: number, element: HTMLElement | null) {
+    if (element === null || index < 0) return;
+    openers = openers.slice(0, index);
+    element.focus({ preventScroll: true });
+  }
+
   return {
     opened(name) {
       openers = [...openers, name];
     },
     returnFocus(name, element) {
-      const index = openers.lastIndexOf(name);
-      if (element === null || index < 0) return;
-      openers = openers.slice(0, index);
-      element.focus({ preventScroll: true });
+      focusAt(openers.lastIndexOf(name), element);
+    },
+    returnElsewhere(list, element) {
+      const index = openers.findLastIndex((name) => name.startsWith(openerIn(list, "")));
+      focusAt(index, element);
     },
   };
 }

@@ -21,7 +21,10 @@ import { AppFrame } from "../components/app-shell.tsx";
 import { ThemeProvider } from "../components/theme-provider.tsx";
 import type { DbConnection } from "../db/use-street-thai-db.ts";
 import { RailAccount } from "../features/account/rail-account.tsx";
+import type { FirstSave } from "../features/saved/first-save.ts";
+import type { SavedStore } from "../features/saved/saved-store.ts";
 import type { FocusReturn } from "../lib/focus-return.ts";
+import type { ListScroll } from "../lib/list-scroll.ts";
 import type { StageMemory } from "../stage/stage-memory.ts";
 import stylesHref from "../styles.css?url";
 
@@ -38,7 +41,10 @@ export interface RouterContext {
   billingApi: BillingApiClient;
   paddle: PaddleCheckoutAdapter;
   access: AccessStore;
+  saved: SavedStore;
+  firstSave: FirstSave;
   focusReturn: FocusReturn;
+  listScroll: ListScroll;
   stage: StageMemory;
 }
 
@@ -92,9 +98,10 @@ function RootDocument({ children }: RootDocumentProps) {
 }
 
 function RootComponent() {
-  const { registerServiceWorker, db, billingApi, clock, clickSounds, clickSoundsSetting } =
+  const { registerServiceWorker, db, billingApi, clock, clickSounds, clickSoundsSetting, saved } =
     Route.useRouteContext();
   useEffect(registerServiceWorker, [registerServiceWorker]);
+  useEffect(() => void saved.load(), [saved]);
   useEffect(
     () => watchPresses(window, { sounds: clickSounds, setting: clickSoundsSetting }),
     [clickSounds, clickSoundsSetting],
