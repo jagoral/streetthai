@@ -496,6 +496,34 @@ describe("on a desktop", () => {
     },
   );
 
+  test("after a reload of the offer, buying still leads back to the Topic that led there", async () => {
+    const app = await open("/plans?topic=shopping", {
+      before: ["/phrases"],
+      signedInAs: learner,
+      serve: (server) => server.free(),
+    });
+    await page.getByRole("checkbox").click();
+    await page.getByRole("button", { name: /^Get the Pass/ }).click();
+    await expect.poll(() => app.paddle.opened).toHaveLength(1);
+    app.server.passUntil(daysAfter(90));
+    app.paddle.emit("checkout.completed", "checkout.closed");
+    await button("Open The Topic shopping").click();
+    await expect.poll(app.address).toBe("/phrases");
+    await expect.element(heading("The Topic shopping")).toBeVisible();
+  });
+
+  test("a double click on Back leaves the Pass page once", async () => {
+    const app = await open("/phrases");
+    await link("The Topic shopping, 2 phrases, locked").click();
+    await link("See the Thailand Pass").click();
+    await expect.poll(app.address).toBe("/plans?topic=shopping");
+    const back = button("Back").element();
+    for (const _ of [1, 2]) back.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    await expect.poll(app.address).toBe("/topics/shopping");
+    await framesPassed();
+    expect(app.address()).toBe("/topics/shopping");
+  });
+
   test("while the access is unknown a paid Topic is text without a way on", async () => {
     await open("/topics/shopping", unknown);
     await expect.element(heading("The Topic shopping")).toBeVisible();

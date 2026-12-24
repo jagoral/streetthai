@@ -79,6 +79,8 @@ export interface AppSetup {
   neverAnswers?: boolean;
   /** What the browser keeps for the app besides its database. */
   local?: Map<string, string>;
+  /** The addresses that were open before the first one, for a page that was loaded again. */
+  before?: readonly string[];
   /** The library, unless it is the frozen one. */
   content?: ContentCatalog;
 }
@@ -104,6 +106,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     signedInAs = null,
     serve,
     device,
+    before = [],
     content = frozenCatalog,
     local = new Map<string, string>(),
   } = setup;
@@ -155,7 +158,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
   const router = createRouter({
     routeTree,
     context,
-    history: createMemoryHistory({ initialEntries: [path] }),
+    history: createMemoryHistory({ initialEntries: [...before, path] }),
     scrollRestoration: true,
   });
   const container = document.createElement("div");
