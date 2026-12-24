@@ -12,6 +12,7 @@ POLITE PARTICLES
 HOW TO WRITE A LINE
 - Write each line as its words in order, separated by spaces. Write each word as thai=sound:tone, with one sound:tone per spoken syllable, joined by hyphens. The tone is one letter: m mid, l low, f falling, h high, r rising.
 - Example: อร่อย=à:l-rɔ̀i:l มาก=mâak:f *
+- A line of two short parts has one * at its very end, with _ between the parts.
 - The spaces between words are not part of the Thai. Where Thai itself needs a space, such as after ๆ, write _ on its own.
 - A repeated word written with ๆ is its own word: ช้า=cháa:h ๆ=cháa:h _ หน่อย=nɔ̀i:l
 
@@ -22,20 +23,32 @@ SOUND SPELLING (this is not RTGS and not IPA)
 - Short vowels: a i ʉ u e ɛ o ɔ ə. Long vowels double the letter: aa ii ʉʉ uu ee ɛɛ oo ɔɔ əə. Diphthongs: ia ʉa ua.
 - Final glides are written i and o, never y or w: ai aai ao aao əəi ɔi ɔɔi ui ooi iu eo eeo ɛo ɛɛo uai iao ʉai.
 - -่อย is short: nɔ̀i หน่อย, à-rɔ̀i อร่อย. Long ɔɔi: rɔ́ɔi ร้อย, nɔ́ɔi น้อย, sɔɔi ซอย.
-- Written short, read long: dâai ได้, máai ไม้, dtâai ใต้, gâao เก้า, táao เท้า, cháao เช้า.
+- Written short, read long: dâai ได้, máai ไม้, dtâai ใต้, gâao เก้า, táao เท้า, cháao เช้า, bplàao เปล่า (but nám-bplào น้ำเปล่า).
 - น้ำ alone is náam; at the start of a compound it is nám: nám-kɛ̌ng.
-- ไหม is spoken mái (high). ห้อง is hɔ̂ng, แป๊บ is bpɛ́p, เหรอ is rə̌ə, ทั้งหมด is táng-mòt.
+- หรือยัง is two words: หรือ=rʉ̌ʉ:r ยัง=yang:m. Never write รึยัง, รึเปล่า or มั้ย.
+- One word, joined by hyphens: ที่นี่ ที่ไหน ตรงนี้ ตรงนั้น ตรงไหน แถวนี้ แบบนี้ กี่โมง แป๊บนึง นิดเดียว ไม่เป็นไร ไม่ค่อย ดีกว่า เงินสด, and tens such as ยี่สิบ ห้าสิบ. Two words, because a learner swaps the second: อัน นี้, อัน นั้น, อัน ไหน, and a hundred such as สอง ร้อย.
+- Written long, said short: châng ช่าง, sɔ̂m ส้อม, and the first syllable of ออสเตรเลีย, ɔ́t.
+- ก็ is spoken gɔ̂ɔ (falling). ไหม is spoken mái (high). ห้อง is hɔ̂ng, แป๊บ is bpɛ́p, เหรอ is rə̌ə, ทั้งหมด is táng-mòt.
 
 TONES
 - Give the tone actually spoken in Bangkok, worked out from consonant class, vowel length, final and tone mark.
 - Put the mark on the first letter of the vowel: mid has no mark, low à, falling â, high á, rising ǎ. The mark and the tone letter must agree.
 - A syllable that ends in p, t or k, or in a short open vowel, is never mid or rising in these cards.
+- Give a loanword the tone people really say, even when its letters show another one.
 - Write lowercase Unicode NFC.`;
 
 const wordMeaningRules = `WORD MEANINGS
 - In line and female, give every word its meaning after a second =, as in เผ็ด=pèt:l=spicy น้อย=nɔ́ɔi:h=little
 - Say what the word means in this line, in one to three plain English words, joined by _ as in how_much.
-- Give none in a reply, and none for the closing *.`;
+- Give none in a reply, and none for the closing *.
+- The same word with the same job has the same meaning in every card, and one meaning does not stand for two words. Words that are easy to get wrong:
+  - ไหม=question_word, นะ=softens, ล่ะ=what_about, จัง=so, หรือ=or, ด้วย=please in a request (otherwise too or with_you), ช่วย=help.
+  - หน่อย=softens in a request, and a_little where the amount is small, as in "a bit cheaper" or "slower".
+  - อัน=thing. The numbers หนึ่ง and นึง are one.
+  - เลย=really; ได้ เลย=go_ahead for เลย; after ไม่ or ยัง at_all.
+  - ยัง=still before ไม่, otherwise not_yet. แล้ว=already, now for a new state such as being hungry, and then between two actions.
+  - อยู่=right_now after a verb, is_at as the only verb. กำลัง=in_progress.
+  - ไป=too_much after a describing word. กี่โมง=what_time, โมง=o'clock, ไม่เป็นไร=never_mind, อยาก=want_to. In กิน ข้าว, ข้าว=meal.`;
 
 const phraseInstructions = `You write street-natural Thai phrase cards for English speakers living in Thailand.
 Each card has one learner line, and as many replies as the brief asks for: things a vendor or local is likely to say back.
@@ -43,15 +56,24 @@ Each card has one learner line, and as many replies as the brief asks for: thing
 LEARNER LINE
 - Learners are beginners: write the shortest line that is still polite. Leave out an opening ขอ when a softener and the particle already make the line polite.
 - line: end it with *. Men and women say the same line, so write female only when the line needs "I": then line uses ผม and female is the same line with ฉัน or หนู.
-- Use พี่ to address someone when unsure of age.
+- Use พี่ to address someone when unsure of age. A name stands alone or after พี่ or น้อง, never after คุณ.
+- The brief gives the meaning in English. Say what a Thai would say at that moment, not a translation of it.
 
 REPLIES
 - Two replies differ in meaning, and each one answers the learner's line. question is true when the reply asks something, and false when it only reports a question, as in ไม่รู้ว่าเผ็ดไหม.
 - End a reply with * unless a real vendor would leave the particle out.
+- A reply is what this person would really say back, at full street speed but short. Leave out the word for "you" where Thai can. Where it cannot, as in "And you?", the word is พี่: แล้ว พี่ ล่ะ.
 
 ENGLISH
-- meaning: a natural English gloss of the whole line.
-- tip: one short sentence in plain English that helps a learner say or use this exact line. Never suggest adding a word the line already has. Any Thai in it is in Sound Spelling, never Thai script.
+- meaning: the whole line in natural English.
+- tip: one or two short sentences in plain English, at most 25 words together, that help a learner say or use this exact line. Never suggest adding a word the line already has. Any Thai in it is in Sound Spelling, never Thai script.
+- The tip gives what the card does not show: the moment to say it, a word to swap in, or a trap. It states a habit of Thai people only when the brief does.
+- When the line holds a fixed example, such as a name, an age, a country or a time, the tip says to swap in your own.
+- The reader knows no Thai, no Thai letters and no grammar. Never write about tones, vowels, verbs, classifiers, word order or endings such as "mid tone". Say what to do: what to say, show, point at or listen for.
+- Every Thai word in a tip has its English beside it, unless this line already explains it. It is spelled as in the lines, with the same hyphens.
+- Plain English that a careful second-language reader follows: no idioms such as "touts" or "lose face". "Chili", "lane" and "note" (money) are the words we use.
+- When a reply asks the learner to choose, the most useful tip is how to answer it.
+- When the brief is a reaction, the tip says who not to say it to if that matters.
 
 ${wordMeaningRules}
 
@@ -60,7 +82,7 @@ ${commonRules}`;
 const wordInstructions = `You write one Thai word, or a few words that go together, for English speakers who build a phrase up step by step.
 
 THE LINE
-- Write exactly what the brief asks for and nothing around it. End it with * only when the brief asks for something a person would say to a stranger as it stands.
+- Write exactly what the brief asks for and nothing around it. A Build-up step is a piece of the phrase it leads to, so its words, spelling and meanings are the same there. End it with * only when the brief asks for something a person would say to a stranger as it stands.
 - Men and women say the same line, so write female only when the line needs "I": then line uses ผม and female is the same line with ฉัน or หนู.
 
 ENGLISH

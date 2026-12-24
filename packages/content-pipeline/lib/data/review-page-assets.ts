@@ -6,10 +6,12 @@ h1{font-size:18px;font-weight:600;margin:0}
 h2{font-size:24px;font-weight:500;letter-spacing:-.02em;margin:0}
 h3{font-size:18px;font-weight:500;margin:0}
 p{margin:0}
-main,#exported,#export-problem{max-width:872px;margin:0 auto;padding:0 16px}
+main,#how,#exported,#export-problem{max-width:872px;margin:0 auto;padding:0 16px}
 #progress{margin-right:auto;color:var(--st-color-muted-foreground);font-variant-numeric:tabular-nums}
 #export-problem{color:var(--st-color-destructive)}
+#how{padding-top:16px;color:var(--st-color-muted-foreground)}
 #exported{padding-top:16px}
+[data-all-good]{justify-self:start}
 textarea{display:block;width:100%;margin-top:4px;font:13px/1.4 ui-monospace,monospace}
 input:not([type]),textarea{border:1px solid var(--st-color-input);border-radius:10px;padding:8px 10px;background:var(--st-color-card);color:inherit;font-size:16px}
 button{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--st-color-secondary);color:var(--st-color-secondary-foreground);font:inherit;cursor:pointer}
@@ -107,6 +109,15 @@ for (const button of document.querySelectorAll("[data-rest]")) {
         article.dataset.touched = "";
       }
     }
+    keepDraft();
+    refresh();
+  });
+}
+for (const button of document.querySelectorAll("[data-all-good]")) {
+  button.addEventListener("click", () => {
+    const article = button.closest("article");
+    for (const input of article.querySelectorAll("input[value=ok]")) input.checked = true;
+    article.dataset.touched = "";
     keepDraft();
     refresh();
   });

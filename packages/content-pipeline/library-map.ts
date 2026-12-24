@@ -1,6 +1,7 @@
 export { buildUps } from "./lib/data/library-map/build-ups.ts";
 export { introWords } from "./lib/data/library-map/intro-words.ts";
 export { people } from "./lib/data/library-map/people.ts";
+export { proposals } from "./lib/data/library-map/proposals.ts";
 export { toneItems } from "./lib/data/library-map/tone-items.ts";
 export { topics } from "./lib/data/library-map/topics.ts";
 export type * from "./lib/data/library-map/types.ts";

@@ -54,7 +54,7 @@ export const wordSets: readonly MapWordSet[] = [
       { id: "word-husband", meaning: "husband" },
       { id: "word-wife", meaning: "wife" },
       { id: "word-partner", meaning: "partner" },
-      { id: "word-child", meaning: "child" },
+      { id: "word-child", meaning: "child (son or daughter)" },
     ],
   },
   {
