@@ -32,12 +32,14 @@ test("Play on Home says when the card of a paid phrase does not load, and plays 
 });
 
 const lastFree = { opened: { "first-days": "stop-here" }, topicId: "first-days" };
+const firstPaid = page.getByRole("heading", { level: 2, name: "A bit less spicy, please." });
 const play = page.getByRole("button", { name: /^Play: / });
 const next = page.getByRole("button", { name: "Next phrase" });
 
 test("Next phrase, then Space while its card is missing, plays it once it loads and does not stop it", async () => {
   const network = { isOffline: true };
   const { audio } = await mountOnHome(network, lastFree);
+  await expect.element(firstPaid).toBeVisible();
   await next.click();
   await userEvent.keyboard(" ");
   await expect.element(page.getByRole("alert")).toBeVisible();
@@ -52,7 +54,7 @@ test("Next phrase, then Space while its card is missing, plays it once it loads 
 test("Next phrase after a Play that failed plays, and does not stop at once", async () => {
   const network = { isOffline: true };
   const { audio } = await mountOnHome(network, lastFree);
-  await expect.element(play).toBeVisible();
+  await expect.element(firstPaid).toBeVisible();
   await userEvent.keyboard(" ");
   await expect.element(page.getByRole("alert")).toBeVisible();
   network.isOffline = false;
