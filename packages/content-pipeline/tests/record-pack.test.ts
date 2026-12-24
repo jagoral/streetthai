@@ -1,4 +1,4 @@
-import { parseStudioPack, type StudioPack } from "@streetthai/content";
+import { parseStudioPack, type StudioPack, type Syllable } from "@streetthai/content";
 import { describe, expect, test } from "vitest";
 import {
   limited,
@@ -7,11 +7,15 @@ import {
   recordPack,
   reuseClips,
   saysTheSame,
-  thinSliceBriefs,
   type RecordingAdapters,
   type RecordingRequest,
 } from "../index.ts";
 import { generatedPack, textPack } from "./builders.ts";
+import { approvedOf } from "./library-builders.ts";
+
+interface Run extends Pick<RecordingRequest, "earlierReports"> {
+  readonly pack?: StudioPack;
+}
 
 interface Script {
   readonly hear?: (thai: string, seed: number) => string;
@@ -21,6 +25,11 @@ interface Script {
 }
 
 const phraseOnly = parseStudioPack(textPack({ prices: [], dishes: [], words: [] }));
+const softened: readonly Syllable[] = ["ná", "kráp"].map((soundSpelling) => ({
+  soundSpelling,
+  tone: "high",
+  joinsNext: false,
+}));
 const oneOfEach = parseStudioPack(textPack());
 
 function recorder(script: Script = {}) {
@@ -48,8 +57,11 @@ function recorder(script: Script = {}) {
   return {
     drafts,
     spoken,
-    run: (request: Partial<RecordingRequest> = {}) =>
-      recordPack({ pack: phraseOnly, maxAttempts: 3, ...request }, adapters),
+    run: ({ pack = phraseOnly, earlierReports = [] }: Run = {}) =>
+      recordPack(
+        { library: approvedOf(pack), topicId: pack.id, maxAttempts: 3, earlierReports },
+        adapters,
+      ),
   };
 }
 
@@ -125,12 +137,8 @@ describe("recordPack", () => {
   test("a good take of other words is not used for the new ones", async () => {
     const first = recorder({ hear: (thai) => (thai === "ค่ะ" ? "wrong" : thai) });
     await first.run();
-    const [card] = phraseOnly.phrases;
-    if (card === undefined) throw new TypeError("the fixture has no phrase");
-    const male = { ...card.lines.male, thai: "นะครับ" };
-    const changed = { ...phraseOnly, phrases: [{ ...card, lines: { ...card.lines, male } }] };
     const second = recorder();
-    await second.run({ pack: changed, earlierReports: [savedReport(first)] });
+    await second.run({ pack: saying("นะครับ", softened), earlierReports: [savedReport(first)] });
     expect(second.spoken.toSorted()).toEqual(["ค่ะ 4", "นะครับ 2"].toSorted());
   });
 
@@ -166,7 +174,7 @@ describe("reuseClips", () => {
   });
 
   test("an item that keeps its id but not its Thai is recorded again", async () => {
-    const reused = await reuseClips(saying("นะครับ"), [published]);
+    const reused = await reuseClips(saying("นะครับ", softened), [published]);
     const { run, spoken } = recorder();
     await run({ pack: reused });
     expect(spoken).toEqual(["นะครับ 1"]);
@@ -200,28 +208,17 @@ describe("reuseClips", () => {
   });
 });
 
-function saying(thai: string): StudioPack {
+function saying(thai: string, syllables?: readonly Syllable[]): StudioPack {
   const [card] = phraseOnly.phrases;
   if (card === undefined) throw new TypeError("the fixture has no phrase");
-  const male = { ...card.lines.male, thai };
+  const { male: before } = card.lines;
+  const male = { ...before, thai, syllables: [...(syllables ?? before.syllables)] };
   return { ...phraseOnly, phrases: [{ ...card, lines: { ...card.lines, male } }] };
 }
 
 function savedReport({ drafts }: Pick<ReturnType<typeof recorder>, "drafts">) {
   return parseItemReport(String(drafts.get("reports/stop-here.json")));
 }
-describe("thinSliceBriefs", () => {
-  test("asks for each phrase, price and dish once", () => {
-    const { phrases, prices, dishes } = thinSliceBriefs;
-    for (const briefs of [phrases, prices, dishes]) expect(briefs.length).toBeGreaterThan(0);
-    const names = [
-      ...phrases.map(({ id }) => id),
-      ...prices.map(({ amount }) => `baht-${amount}`),
-      ...dishes.map(({ slug }) => slug),
-    ];
-    expect(new Set(names).size).toBe(names.length);
-  });
-});
 
 test("limited runs no more than its limit at once and still finishes every call", async () => {
   let running = 0;

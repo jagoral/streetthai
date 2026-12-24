@@ -11,7 +11,7 @@ import {
   type WordCard,
 } from "@streetthai/content";
 import type { z } from "zod";
-import type { DishBrief, PhraseBrief, PriceBrief, WordBrief } from "./briefs.ts";
+import type { DishBrief, PhraseBrief, PriceBrief, WordBrief } from "./parse/manifest.ts";
 import {
   femaleLineProblems,
   lineProblems,
@@ -110,7 +110,7 @@ export function checkPrice(brief: PriceBrief, text: string): Check<PriceItem> {
     problems,
     priceItemSchema,
     {
-      id: priceId(brief),
+      id: brief.id,
       status: "generated",
       amount: brief.amount,
       lines: bothVoices("statement", line),
@@ -131,7 +131,7 @@ export function checkDish(brief: DishBrief, text: string): Check<Dish> {
     [...lineProblems("line", line), ...spacingProblems("line", line)],
     dishSchema,
     {
-      slug: brief.slug,
+      slug: brief.id,
       status: "generated",
       name: brief.name,
       sentences: bothVoices("statement", line),
@@ -139,10 +139,6 @@ export function checkDish(brief: DishBrief, text: string): Check<Dish> {
     ({ sentences }) =>
       voices.flatMap((voice) => stageFitProblems(`${voice} line`, sentences[voice])),
   );
-}
-
-export function priceId(brief: PriceBrief): string {
-  return `baht-${brief.amount}`;
 }
 
 function learnerLineProblems(

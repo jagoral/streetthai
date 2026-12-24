@@ -1,9 +1,21 @@
 import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { parseStudioPack, voices } from "@streetthai/content";
 import { expect, test } from "vitest";
-import { committedPack, numberReadings, soundSpellingProblems, thinSliceBriefs } from "../index.ts";
+import {
+  cardsOf,
+  numberReadings,
+  packFile,
+  readLibrary,
+  repoRoot,
+  soundSpellingProblems,
+  workingCopy,
+} from "../index.ts";
 
-const pack = parseStudioPack(JSON.parse(await readFile(committedPack, "utf8")));
+const pack = parseStudioPack(
+  JSON.parse(await readFile(join(repoRoot, packFile("thin-slice")), "utf8")),
+);
+const library = await readLibrary(workingCopy(repoRoot));
 const spoken = voices.flatMap((voice) =>
   [
     ...pack.phrases.flatMap((card) => [
@@ -28,10 +40,23 @@ test("kept items still pass today's Sound Spelling rules", () => {
   expect(problems).toEqual([]);
 });
 
-test("kept phrases are free or locked as their brief says, so a new take keeps the split", () => {
-  const kept = pack.phrases.map(({ id, access }) => `${id}: ${access}`);
-  const briefed = thinSliceBriefs.phrases.map(({ id, access }) => `${id}: ${access}`);
-  expect(new Set(kept)).toEqual(new Set(briefed));
+test("each phrase is free or locked as its brief says", () => {
+  const briefed = new Map(
+    library.manifest.topics
+      .flatMap(({ items }) => items)
+      .flatMap((item) => (item.kind === "phrase" ? [[item.id, item.access] as const] : [])),
+  );
+  const wrong = pack.phrases.filter(({ id, access }) => briefed.get(id) !== access);
+  expect(wrong.map(({ id }) => id)).toEqual([]);
+});
+
+test("the pack holds every item from before the map that nobody cut", () => {
+  const kept = new Set(cardsOf(pack).map(([id]) => id));
+  const missing = library.manifest.topics
+    .filter(({ id }) => id === pack.id)
+    .flatMap(({ items }) => items.map(({ id }) => id))
+    .filter((id) => !kept.has(id) && library.decisions[id]?.decision !== "cut");
+  expect(missing).toEqual([]);
 });
 
 test("kept lines end with the particle of their voice, high after a softener or a question word that ว่า does not embed", () => {

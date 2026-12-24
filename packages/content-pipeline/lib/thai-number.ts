@@ -1,4 +1,4 @@
-import type { PriceBrief } from "./briefs.ts";
+import type { PriceBrief } from "./parse/manifest.ts";
 import {
   digitWords,
   finalOneWord,

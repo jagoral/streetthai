@@ -5,31 +5,27 @@ import { join } from "node:path";
 import { afterEach, describe, expect, test } from "vitest";
 import {
   askWriters,
-  briefedItems,
+  briefedItem,
   clearAnswered,
-  missingTexts,
-  readLibraryTexts,
+  parseLibraryTexts,
   storeLibraryTexts,
   takeAnswers,
-  UnknownItemError,
 } from "../index.ts";
 import {
   explain,
   fortyBaht,
   generated,
-  generatedDish,
   marketDish,
   statementBrief,
   vendorReply,
 } from "./builders.ts";
 
 const folders: string[] = [];
-const items = briefedItems({
-  phrases: [statementBrief],
-  prices: [fortyBaht],
-  dishes: [marketDish],
-  words: [],
-});
+const items = [
+  briefedItem({ kind: "phrase", ...statementBrief }),
+  briefedItem({ kind: "price", ...fortyBaht }),
+  briefedItem({ kind: "dish", ...marketDish }),
+];
 const all = new Map(items.map(({ id }) => [id, []]));
 const bad = generated({ line: explain(vendorReply.line) });
 const missingParticle = "line: the line must end with *.";
@@ -102,12 +98,9 @@ describe("the writer desk", () => {
       stuck: ["stop-here"],
     });
 
-    const changed = briefedItems({
-      phrases: [{ ...statementBrief, intent: "Ask the driver to stop." }],
-      prices: [],
-      dishes: [],
-      words: [],
-    });
+    const changed = [
+      briefedItem({ kind: "phrase", ...statementBrief, intent: "Ask the driver to stop." }),
+    ];
     expect(await askWriters({ folder, items: changed }, wanted)).toEqual({
       asked: ["stop-here"],
       stuck: [],
@@ -117,12 +110,9 @@ describe("the writer desk", () => {
   test("an answer to an earlier brief is never taken for the new one", async () => {
     const folder = await emptyFolder();
     const wanted = new Map([["stop-here", []]]);
-    const changed = briefedItems({
-      phrases: [{ ...statementBrief, intent: "Ask the driver to stop." }],
-      prices: [],
-      dishes: [],
-      words: [],
-    });
+    const changed = [
+      briefedItem({ kind: "phrase", ...statementBrief, intent: "Ask the driver to stop." }),
+    ];
     await askWriters({ folder, items }, wanted);
     await answer(folder, "stop-here", generated());
     const taken = await takeAnswers({ folder, items: changed });
@@ -142,39 +132,13 @@ describe("the writer desk", () => {
   });
 });
 
-describe("the texts still to write", () => {
-  const none = { texts: new Map<string, string>(), published: [], rewrite: [] };
-
-  test("are the items without a text, and not those already published", () => {
-    expect([...missingTexts(items, none).keys()]).toEqual(["stop-here", "baht-40", "joke"]);
-    expect([...missingTexts(items, { ...none, published: ["baht-40"] }).keys()]).toEqual([
-      "stop-here",
-      "joke",
-    ]);
-    const texts = new Map([["joke", generatedDish()]]);
-    expect([...missingTexts(items, { ...none, texts }).keys()]).toEqual(["stop-here", "baht-40"]);
-  });
-
-  test("include a stored text that fails today's checks, with its problems", () => {
-    const texts = new Map([["stop-here", bad]]);
-    expect(missingTexts(items, { ...none, texts }).get("stop-here")).toEqual([missingParticle]);
-  });
-
-  test("include an item somebody wants rewritten, and refuse one the library does not have", () => {
-    const known = { ...none, published: ["stop-here", "baht-40", "joke"] };
-    expect([...missingTexts(items, { ...known, rewrite: ["joke"] }).keys()]).toEqual(["joke"]);
-    expect(() => missingTexts(items, { ...known, rewrite: ["jok"] })).toThrow(UnknownItemError);
-  });
-});
-
 test("stored texts read back as they were written, beside the texts already there", async () => {
   const folder = await emptyFolder();
   await storeLibraryTexts(folder, "taxi", new Map([["stop-here", generated()]]));
   await storeLibraryTexts(folder, "taxi", new Map([["go", generated({ meaning: "Go." })]]));
-  await storeLibraryTexts(folder, "food", new Map([["joke", generatedDish()]]));
-  expect(await readLibraryTexts(folder)).toEqual(
+  const file = "packages/content-pipeline/lib/data/library/texts/taxi.json";
+  expect(parseLibraryTexts(await read(folder, file))).toEqual(
     new Map([
-      ["joke", generatedDish()],
       ["go", generated({ meaning: "Go." })],
       ["stop-here", generated()],
     ]),

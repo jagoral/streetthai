@@ -1,4 +1,4 @@
-import type { ItemKind } from "../parse/generated.ts";
+import type { ItemKind } from "../parse/manifest.ts";
 
 const commonRules = `THAI
 - Write what Bangkok locals really say: short, warm, spoken. Drop pronouns when Thai would.

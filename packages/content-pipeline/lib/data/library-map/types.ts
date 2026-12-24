@@ -1,6 +1,6 @@
 import type { PhraseAccess } from "@streetthai/content";
 import type { Tone } from "@streetthai/ui";
-import type { PhraseBrief } from "../../briefs.ts";
+import type { PhraseBrief } from "../../parse/manifest.ts";
 import type { people } from "./people.ts";
 import type { verbFamilies } from "./verb-families.ts";
 

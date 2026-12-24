@@ -74,7 +74,13 @@
     "verify:g2p": "vitest run --project verify g2p.verify.test.ts",
     "content:brief": "bun packages/content-pipeline/brief.ts",
     "content:check": "bun packages/content-pipeline/check.ts",
+    "content:decide": "bun packages/content-pipeline/decide.ts",
+    "content:manifest": "bun packages/content-pipeline/manifest.ts",
+    "content:native": "bun packages/content-pipeline/native.ts",
     "content:publish": "bun packages/content-pipeline/publish.ts",
+    "content:review": "bun packages/content-pipeline/review.ts",
+    "content:spot-check": "bun packages/content-pipeline/spot-check.ts",
+    "content:voice": "bun packages/content-pipeline/voice.ts",
     "product:pull": "bun tools/product-docs/pull.ts"
   },
   "devDependencies": {

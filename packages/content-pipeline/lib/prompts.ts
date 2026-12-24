@@ -1,4 +1,4 @@
-import type { DishBrief, PhraseBrief, PriceBrief, WordBrief } from "./briefs.ts";
+import type { DishBrief, PhraseBrief, PriceBrief, WordBrief } from "./parse/manifest.ts";
 
 export function phrasePrompt(brief: PhraseBrief): string {
   return [
@@ -17,6 +17,7 @@ function spokenPrompt(brief: WordBrief): readonly string[] {
     `Situation: ${brief.situation}`,
     `The learner wants to: ${brief.intent}`,
     `Sentence type: ${brief.sentence === "question" ? "direct question" : "statement or polite request"}`,
+    ...(brief.notes ?? []),
   ];
 }
 

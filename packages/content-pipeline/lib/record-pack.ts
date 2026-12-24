@@ -8,13 +8,15 @@ import {
   type ChangeLine,
 } from "./map-lines.ts";
 import type { EarlierReport } from "./parse/item-report.ts";
+import type { ApprovedLibrary } from "./recording-gate.ts";
+import { reuseClips } from "./reuse-clips.ts";
 import { voiceLine } from "./voicing.ts";
 
 export interface RecordingRequest {
-  /** The checked text. A line that already has a clip keeps it. */
-  readonly pack: StudioPack;
+  readonly library: ApprovedLibrary;
+  readonly topicId: string;
   readonly maxAttempts: number;
-  /** Reports of items that did not finish; their good clips are used again. */
+  /** Reports of earlier runs that are not published yet; their good clips are used again. */
   readonly earlierReports?: readonly EarlierReport[];
 }
 
@@ -31,14 +33,16 @@ export interface RecordedPack {
 }
 
 /**
- * Gives every line of a text pack its Preview Audio and stages the result as a draft. A clip that
- * fails is made again, up to `maxAttempts` times. The recorded pack holds only items with every clip,
- * in the order of the text, and one failing item never loses the others.
+ * Gives every approved line of a Topic its Preview Audio, using a published clip again where the same
+ * voice says the same Thai, and stages the result as a draft. A clip that fails is made again, up to
+ * `maxAttempts` times. The recorded pack holds only items with every clip, in the order of the text,
+ * and one failing item never loses the others.
  */
 export async function recordPack(
-  { pack, maxAttempts, earlierReports = [] }: RecordingRequest,
+  { library, topicId, maxAttempts, earlierReports = [] }: RecordingRequest,
   adapters: RecordingAdapters,
 ): Promise<RecordedPack> {
+  const pack = await reuseClips(library.packOf(topicId), library.published);
   const reports: ItemReport[] = [];
 
   async function record<Item>(

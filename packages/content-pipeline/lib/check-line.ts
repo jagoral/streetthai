@@ -1,5 +1,5 @@
 import { particleScript, type Particle, type Syllable, type Voice } from "@streetthai/content";
-import type { PhraseBrief } from "./briefs.ts";
+import type { PhraseBrief } from "./parse/manifest.ts";
 import { knownSpellings } from "./data/known-spellings.ts";
 import {
   allergyWord,
