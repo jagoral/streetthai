@@ -1,4 +1,4 @@
-import { parseStudioPack, type StudioPack } from "@streetthai/content";
+import { parseStudioPack, type PhraseAccess, type StudioPack } from "@streetthai/content";
 import { describe, expect, test } from "vitest";
 import {
   accessChanges,
@@ -9,10 +9,12 @@ import {
   publishPack,
   recordSpotCheck,
   refreshedPacks,
+  StaleConfirmationError,
+  waitingCuts,
   type Library,
   type Topic,
 } from "../index.ts";
-import { generated, generatedPack } from "./builders.ts";
+import { generated, generatedPack, textPack } from "./builders.ts";
 import { decided, libraryOf, listed, read, reviewed, topicBase } from "./library-builders.ts";
 
 const [card] = parseStudioPack(generatedPack()).phrases;
@@ -28,7 +30,7 @@ function phrase(id: string) {
 
 function topicPack(
   id: string,
-  access: "free" | "pass",
+  access: PhraseAccess,
   scenes: Readonly<Record<string, readonly string[]>>,
 ): StudioPack {
   const ids = Object.values(scenes).flat();
@@ -166,12 +168,19 @@ describe("a phrase the owner decided on", () => {
   test("stays although it is cut until Learners have its replacement", () => {
     const cut = decided(withReplacement(library()), "cut", ["turn"]);
     expect(idsIn(refreshed(cut, "taxi"))).toEqual({ start: ["go", "turn"], end: ["stop"] });
+    expect(waitingCuts(cut)).toEqual([{ id: "turn", waitsFor: "turn-left" }]);
     const newer = { ...taxi, phrases: [...taxi.phrases, { ...card, id: "turn-left" }] };
     const replaced = { ...cut, published: [newer, market] };
     expect(idsIn(refreshed(replaced, "taxi"))).toEqual({
       start: ["go", "turn-left"],
       end: ["stop"],
     });
+  });
+
+  test("goes when its replacement is cut as well", () => {
+    const cut = decided(withReplacement(library()), "cut", ["turn", "turn-left"]);
+    expect(waitingCuts(cut)).toEqual([]);
+    expect(idsIn(refreshed(cut, "taxi"))).toEqual({ start: ["go"], end: ["stop"] });
   });
 
   test("stays through publishing while its replacement is held", async () => {
@@ -240,6 +249,30 @@ describe("a spot-check", () => {
   });
 });
 
+test("a failed spot-check of an older pack does not turn into a pass", () => {
+  const heardElsewhere = recordSpotCheck(taxi, passed);
+  const failedBefore = recordSpotCheck(market, { ...passed, passed: false });
+  const spotChecks = { taxi: failedBefore, fruit: heardElsewhere };
+  expect(refreshed({ ...library(), spotChecks }, "taxi").spotCheck).toBeNull();
+});
+
+test("a Build-up leaves with a step that is cut", () => {
+  const [word] = parseStudioPack(textPack()).words;
+  if (word === undefined) throw new TypeError("the fixture has no word");
+  const buildUp = {
+    id: "build-up-go",
+    steps: [{ word: word.id }, { phrase: "go" }, { phrase: "stop" }],
+  };
+  const withBuildUp = parseStudioPack({
+    ...taxi,
+    words: [word],
+    buildUps: [buildUp],
+  });
+  const start = library([withBuildUp, market]);
+  expect(refreshed(start, "taxi").buildUps).toEqual([buildUp]);
+  expect(refreshed(decided(start, "cut", ["go"]), "taxi").buildUps).toEqual([]);
+});
+
 test("a published card without an item stops the refresh, because nobody knows its Topic", () => {
   const start = library();
   const topics = start.manifest.topics.filter(({ id }) => id !== "market");
@@ -265,5 +298,7 @@ test("only a culture note confirmed word for word leaves the map", () => {
   const confirmed = { reviewer: "AB", date: "2027-01-08", textHash: cultureNoteHash(note) };
   expect(confirmedNotes([note])).toEqual([]);
   expect(confirmedNotes([{ ...note, confirmed }])).toEqual([note]);
-  expect(confirmedNotes([{ ...note, text: "Nobody smiles.", confirmed }])).toEqual([]);
+  const changed = { ...note, text: "Nobody smiles.", confirmed };
+  expect(() => confirmedNotes([changed])).toThrow(StaleConfirmationError);
+  expect(() => confirmedNotes([changed])).toThrow(cultureNoteHash(changed));
 });

@@ -1,7 +1,7 @@
 import type { BuildMode } from "./build-mode.ts";
 import { freeTopics } from "./data/free-topics.ts";
 import { notYetLive } from "./data/not-yet-live.ts";
-import { isLiveReady } from "./live-ready.ts";
+import { isLiveReady, missingForLive } from "./live-ready.ts";
 import type { StudioPack } from "./schema.ts";
 
 /** Thrown when the packs do not make one library this build may show. It names every problem. */
@@ -17,7 +17,7 @@ export class LibraryError extends Error {
 
 /**
  * Refuses to build a library that breaks a rule. In every build each id is used once and exactly the
- * `freeTopics` are free. A live build also has both free Topics, sells something, and leaves out no pack
+ * `freeTopics` are free. A live build also shows phrases in both free Topics, sells some, and leaves out no pack
  * that is not on the `waiting` list, so a Topic somebody paid for never disappears unnoticed.
  */
 export function checkLibrary(
@@ -55,20 +55,28 @@ function accessProblems({ id, topic }: StudioPack): readonly string[] {
 
 function liveProblems(packs: readonly StudioPack[], waiting: readonly string[]): readonly string[] {
   const live = packs.filter((pack) => isLiveReady(pack, waiting));
-  const sells = live.some(({ topic, phrases }) => topic?.access === "pass" && phrases.length > 0);
+  const sells = live.some((pack) => pack.topic?.access === "pass" && showsPhrases(pack));
   return [
     ...freeTopics
       .filter((id) => !packs.some((pack) => pack.id === id))
       .map((id) => `The free Topic ${id} is missing.`),
+    ...packs
+      .filter((pack) => freeTopics.includes(pack.id) && !showsPhrases(pack))
+      .map(({ id }) => `The free Topic ${id} has no phrase to show.`),
     ...freeTopics
       .filter((id) => waiting.includes(id))
       .map((id) => `The free Topic ${id} cannot wait.`),
     ...packs
       .filter(hasSomethingToShow)
       .filter((pack) => !live.includes(pack) && !waiting.includes(pack.id))
-      .map(({ id }) => `The pack ${id} is not ready to go live.`),
+      .map((pack) => `The pack ${pack.id} cannot go live: ${missingForLive(pack).join(", ")}.`),
     ...(sells ? [] : ["There is no phrase for the Thailand Pass to open."]),
   ];
+}
+
+/** A live build hides placeholders, so a Topic of placeholders is an empty one. */
+function showsPhrases({ topic, phrases }: StudioPack): boolean {
+  return topic !== undefined && phrases.some(({ status }) => status !== "placeholder");
 }
 
 /** No screen shows a pack that holds only single words yet. */

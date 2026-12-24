@@ -1,5 +1,6 @@
 /**
- * The phrases of the Phrases tab from top to bottom, free and locked ones mixed. The order is older
+ * The phrases of the Phrases tab from top to bottom as a Learner with the Pass sees them; without it the free
+ * ones stand first. The order is older
  * than the Topics and jumps between them, so it is stored. A phrase it lacks stands last. It goes when
  * the tab shows Topics (TOM-112).
  */

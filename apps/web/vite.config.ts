@@ -42,7 +42,7 @@ export const prerenderedRoutes: readonly string[] = [
  * Gives the app the mode whose content was checked above. Vite also reads env files, which this config
  * does not, so without this the bundle could run in another mode.
  */
-export const buildModeDefine = {
+const buildModeDefine = {
   "import.meta.env.VITE_CONTENT_BUILD_MODE": JSON.stringify(BUILD_MODE),
 };
 

@@ -6,6 +6,7 @@ import {
   readLibrary,
   refreshedPacks,
   repoRoot,
+  waitingCuts,
   workingCopy,
   writeJson,
 } from "./index.ts";
@@ -17,6 +18,9 @@ const kept = new Set(packs.map(({ id }) => id));
 for (const { id } of library.published.filter((pack) => !kept.has(pack.id))) {
   await rm(join(repoRoot, packFile(id)));
   console.log(`${id} has no published item left, so its pack is gone.`);
+}
+for (const { id, waitsFor } of waitingCuts(library)) {
+  console.log(`${id} is cut and stays until ${waitsFor} is published.`);
 }
 for (const line of accessChanges(library.published, packs)) console.log(line);
 console.log(`Refreshed ${packs.length} packs. Run bun fmt before committing.`);

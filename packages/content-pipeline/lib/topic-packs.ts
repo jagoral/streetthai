@@ -17,7 +17,7 @@ export class LostCardError extends Error {
 /**
  * The published packs as the manifest and the owner's decisions have them now. It moves each card to its
  * Topic with its clips and leaves held ones as Learners have them. A cut card goes, but one with a
- * replacement stays until Learners have the replacement. It writes no text and records nothing, so a new
+ * replacement stays until Learners have the replacement, or until that is cut too. It writes no text and records nothing, so a new
  * label, story or place needs no audio. A Topic without a published card has no pack.
  */
 export function refreshedPacks(library: Library): readonly StudioPack[] {
@@ -25,15 +25,27 @@ export function refreshedPacks(library: Library): readonly StudioPack[] {
   const items = library.manifest.topics.flatMap((topic) => topic.items);
   const inManifest = new Set(items.map(({ id }) => id));
   for (const id of cards.keys()) if (!inManifest.has(id)) throw new LostCardError(id);
-  for (const item of items) {
-    const waitsFor = item.kind === "phrase" ? item.replacedBy : undefined;
-    const isWaiting = waitsFor !== undefined && !cards.has(waitsFor);
-    if (library.decisions[item.id]?.decision === "cut" && !isWaiting) cards.delete(item.id);
+  const waiting = new Set(waitingCuts(library).map(({ id }) => id));
+  for (const { id } of items) {
+    if (library.decisions[id]?.decision === "cut" && !waiting.has(id)) cards.delete(id);
   }
   return library.manifest.topics.flatMap((topic) => {
     const pack = refreshedPack(topic, { library, cards });
     return pack === undefined ? [] : [pack];
   });
+}
+
+/** The cut phrases that Learners keep for now, each with the replacement it waits for. */
+export function waitingCuts({ manifest, published, decisions }: Library): readonly WaitingCut[] {
+  const cards = new Map(published.flatMap(cardsOf));
+  const isCut = (id: string) => decisions[id]?.decision === "cut";
+  return manifest.topics
+    .flatMap(({ items }) => items)
+    .flatMap((item) => {
+      const waitsFor = item.kind === "phrase" ? item.replacedBy : undefined;
+      if (waitsFor === undefined || cards.has(waitsFor) || isCut(waitsFor)) return [];
+      return isCut(item.id) && cards.has(item.id) ? [{ id: item.id, waitsFor }] : [];
+    });
 }
 
 /** What a Topic says about itself in a pack that holds only the phrases in `held`. */
@@ -68,6 +80,11 @@ function accessIn(packs: readonly StudioPack[]): ReadonlyMap<string, string> {
       topic === undefined ? [] : phrases.map(({ id }) => [id, topic.access] as const),
     ),
   );
+}
+
+interface WaitingCut {
+  readonly id: string;
+  readonly waitsFor: string;
 }
 
 interface Published {

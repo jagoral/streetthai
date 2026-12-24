@@ -74,6 +74,15 @@ describe("the committed library", async () => {
     }
   });
 
+  test("a replaced phrase the owner sees as wrong does not wait for its replacement", () => {
+    const [first] = verdicts.filter(({ verdict }) => verdict === "replace");
+    if (first?.verdict !== "replace") throw new TypeError("the map replaces no phrase");
+    const manifest = manifestOfMap(library.manifest, [{ ...first, leavesAtOnce: true }]);
+    const item = manifest.topics.flatMap(({ items: all }) => all).find(({ id }) => id === first.id);
+    expect(item).toBeDefined();
+    expect(item).not.toHaveProperty("replacedBy");
+  });
+
   test("has a complete list for the native speaker", () => {
     expect(missingFromNativeList(library)).toEqual([]);
   });

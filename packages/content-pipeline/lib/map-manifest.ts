@@ -4,6 +4,7 @@ import { people } from "./data/library-map/people.ts";
 import { toneItems } from "./data/library-map/tone-items.ts";
 import { topics } from "./data/library-map/topics.ts";
 import type {
+  ExistingPhraseVerdict,
   MapBuildUp,
   MapPhrase,
   MapScene,
@@ -23,14 +24,17 @@ export const beforeTheMap = "thin-slice";
  * map replaced keeps its brief from `current` and stands right before its replacement, until the owner
  * cuts it. The prices and dishes stay in their own Topic.
  */
-export function manifestOfMap(current: Manifest): Manifest {
+export function manifestOfMap(
+  current: Manifest,
+  decided: readonly ExistingPhraseVerdict[] = verdicts,
+): Manifest {
   const briefs = new Map(
     current.topics.flatMap(({ items }) => items.map((item) => [item.id, item] as const)),
   );
   const replacedIn = ({ phrases }: MapScene) =>
     new Map(
       phrases.flatMap(({ id }) => {
-        const old = verdicts.flatMap((verdict) => {
+        const old = decided.flatMap((verdict) => {
           if (verdict.verdict !== "replace" || verdict.replacedBy !== id) return [];
           const brief = briefs.get(verdict.id);
           if (brief?.kind !== "phrase") return [];

@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { parseStudioPack } from "@streetthai/content";
+import { committedPackEntries, parseStudioPack } from "@streetthai/content";
 import {
   approvedOnMain,
   createR2Uploader,
@@ -43,3 +43,6 @@ const pack = await publishPack(
 );
 await writeJson(packFile(pack.id), pack);
 console.log(`Published ${pack.id} to ${packFile(pack.id)}. Run bun fmt before committing.`);
+if (!committedPackEntries.some(({ id }) => id === pack.id)) {
+  console.log("The app does not load it yet: add it to packages/content/lib/packs.ts.");
+}

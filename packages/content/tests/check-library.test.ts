@@ -2,15 +2,27 @@ import { describe, expect, test } from "vitest";
 import {
   buildModes,
   checkLibrary,
+  createContentCatalog,
   LibraryError,
+  packEntriesFrom,
   parseStudioPack,
   type BuildMode,
+  type PhraseAccess,
 } from "../index.ts";
-import { dish, pack, phraseCard, priceItem, scene, topic } from "./builders.ts";
+import {
+  dish,
+  femaleLine,
+  maleLine,
+  pack,
+  phraseCard,
+  priceItem,
+  scene,
+  topic,
+} from "./builders.ts";
 
 const passed = { passed: true, reviewer: "AB", date: "2027-01-20" };
 
-function topicPack(id: string, access: "free" | "pass", overrides: Record<string, unknown> = {}) {
+function topicPack(id: string, access: PhraseAccess, overrides: Record<string, unknown> = {}) {
   const phrases = [phraseCard({ id: `${id}-phrase` })];
   return parseStudioPack(
     pack({
@@ -62,7 +74,7 @@ describe("every build refuses", () => {
     }
   });
 
-  test("a price, a dish or a Scene that takes the id of a phrase or of another Scene", () => {
+  test("a price, a dish, a word or a Build-up with the id of a phrase, and a Scene with the id of a Scene", () => {
     const clash = parseStudioPack(
       pack({
         id: "more",
@@ -70,6 +82,15 @@ describe("every build refuses", () => {
         phrases: [],
         prices: [priceItem({ id: "shopping-phrase" })],
         dishes: [dish({ slug: "greetings-phrase" })],
+        words: [
+          {
+            id: "first-days-phrase",
+            status: "generated",
+            meaning: "Eat",
+            lines: { male: maleLine, female: femaleLine },
+          },
+        ],
+        buildUps: [{ id: "fruit-phrase", steps: [{ word: "a" }, { word: "b" }, { phrase: "c" }] }],
       }),
     );
     const scenes = topicPack("fruit", "pass", {
@@ -79,6 +100,8 @@ describe("every build refuses", () => {
       }),
     });
     expect(problems("internal", [...library, clash, scenes])).toEqual([
+      "The id first-days-phrase is used twice.",
+      "The id fruit-phrase is used twice.",
       "The id greetings-phrase is used twice.",
       "The id shopping-phrase is used twice.",
       "The Scene shopping-scene is there twice.",
@@ -112,19 +135,35 @@ describe("a live build refuses", () => {
   });
 
   test.each([
-    ["no spot-check", { spotCheck: null }],
-    ["a failed spot-check", { spotCheck: { ...passed, passed: false } }],
-    ["an item missing", { isWhole: false }],
-    ["failed automated checks", { automatedChecksPassed: false }],
-  ])("a free or a paid Topic with %s", (_name, overrides) => {
+    ["no native speaker has checked its sound", { spotCheck: null }],
+    ["it failed the native spot-check", { spotCheck: { ...passed, passed: false } }],
+    ["some of its items are not published", { isWhole: false }],
+    ["its automated checks did not pass", { automatedChecksPassed: false }],
+  ])("a free or a paid Topic when %s, and the catalog hides it", async (reason, overrides) => {
     for (const [id, access] of [
       ["first-days", "free"],
       ["shopping", "pass"],
     ] as const) {
       const packs = [...library.filter((one) => one.id !== id), topicPack(id, access, overrides)];
-      expect(problems("live", packs)).toContain(`The pack ${id} is not ready to go live.`);
+      expect(problems("live", packs)).toContain(`The pack ${id} cannot go live: ${reason}.`);
       expect(problems("internal", packs)).toEqual([]);
+      const shown = await createContentCatalog("live", packEntriesFrom(packs)).listPhrases();
+      expect(shown.map(({ topicId }) => topicId)).not.toContain(id);
+      expect(shown.length).toBeGreaterThan(0);
     }
+  });
+
+  test.each([
+    ["only words", { phrases: [], topic: undefined }],
+    [
+      "only placeholders",
+      { phrases: [phraseCard({ id: "greetings-phrase", status: "placeholder" })] },
+    ],
+  ])("a free Topic with %s", (_name, overrides) => {
+    const empty = topicPack("greetings", "free", overrides);
+    expect(problems("live", [empty, firstDays, shopping])).toEqual([
+      "The free Topic greetings has no phrase to show.",
+    ]);
   });
 
   test("no pack of single words, because no screen shows one", () => {
@@ -134,6 +173,15 @@ describe("a live build refuses", () => {
 
   test("a library with nothing to sell", () => {
     expect(problems("live", [greetings, firstDays, priceAndDish])).toEqual([
+      "There is no phrase for the Thailand Pass to open.",
+    ]);
+    const hidden = topicPack("shopping", "pass", {
+      phrases: [phraseCard({ id: "shopping-phrase", status: "placeholder" })],
+    });
+    expect(problems("live", [greetings, firstDays, hidden])).toEqual([
+      "There is no phrase for the Thailand Pass to open.",
+    ]);
+    expect(problems("live", library, ["shopping"])).toEqual([
       "There is no phrase for the Thailand Pass to open.",
     ]);
   });

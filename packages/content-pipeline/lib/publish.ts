@@ -31,8 +31,8 @@ export interface PublishAdapters {
  * Checks that every text of a draft was approved, uploads its clips and returns the pack with public
  * clip URLs. A clip's address holds a hash of its bytes, so a new take never replaces one a shipped
  * build plays. What the Topic says about itself comes from the library, never from the draft, so an old
- * draft cannot bring back an old label. The pack keeps its spot-check only when neither its text nor its
- * audio changed.
+ * draft cannot bring back an old label. The pack keeps its spot-check while a native speaker has heard every
+ * card in it as it is now.
  */
 export async function publishPack(
   { library, draft: pack, publicBaseUrl }: PublishRequest,

@@ -25,10 +25,11 @@ Every **Topic** carries one access label, `free` or `pass`, so a **Learner** can
 
 **No build shows a wrong label or an incomplete offer.** The web build refuses phrases without a labelled **Topic**, an id used twice, and any label that differs from the list of free **Topics**, "Greetings and small talk" and "First days". A live build also refuses to start when:
 
-- a free **Topic** is missing;
-- any pack is not whole or has no passed native spot-check, unless it is on the short committed list of packs that wait. A free **Topic** cannot wait, and a paid one that was live must not, because buyers would lose it;
+- a free **Topic** is missing or has no phrase to show;
+- any pack is not whole or has no passed native spot-check, unless it is on the short committed list of packs that wait. A free **Topic** cannot wait. A paid one that was live must not, because buyers would lose it; no code knows what was live, so the owner checks that when merging a change to the list;
 - nothing is left that the **Thailand Pass** opens.
 
+The Paywall and the lock follow these rules:
 
 - **Only what exists is sold.** The Paywall counts phrases and **Reply Variants** from the loaded content and lists nothing planned, because a **Learner** would treat a "coming soon" line as a promise.
 - **Only the Thailand Pass is offered.** A **Subscription** needs a one-tap cancel, which the app does not have, so no screen offers one. Its server and state-machine paths stay, with their tests.

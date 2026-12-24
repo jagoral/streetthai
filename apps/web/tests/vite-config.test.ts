@@ -5,7 +5,6 @@ import { expect, test } from "vitest";
 import { BUILD_MODE } from "../src/build-mode.ts";
 import { loadBuildContent } from "../src/build-content.ts";
 import viteConfig, {
-  buildModeDefine,
   nitroOptions,
   prerenderedRoutes,
   pwaOptions,
@@ -89,8 +88,9 @@ test("a live build stops while a free Topic is missing, and other builds load th
 });
 
 test("the app runs in the build mode whose content was checked, whatever an env file says", () => {
-  expect(viteConfig.define).toBe(buildModeDefine);
-  expect(Object.values(buildModeDefine)).toEqual([JSON.stringify(BUILD_MODE)]);
+  expect(viteConfig.define).toEqual({
+    "import.meta.env.VITE_CONTENT_BUILD_MODE": `"${BUILD_MODE}"`,
+  });
 });
 
 test("the four root tabs, the Settings screens, every loaded Phrase Card, exchange and dish page, the price drill and the legal pages are prerendered through both Nitro routeRules and tanstackStart pages", async () => {

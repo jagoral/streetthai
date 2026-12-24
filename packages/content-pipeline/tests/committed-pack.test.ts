@@ -57,7 +57,7 @@ test("Learners have every item from before the map that nobody cut", () => {
   expect(lost).toEqual([]);
 });
 
-test("the app has every pack that is published, in the order of the library map", () => {
+test("packages/content/lib/packs.ts has every published pack, in the order of the library map", () => {
   const published = new Set(library.published.map(({ id }) => id));
   const inMapOrder = library.manifest.topics.map(({ id }) => id).filter((id) => published.has(id));
   expect(committedPackEntries.map(({ id }) => id)).toEqual(inMapOrder);
