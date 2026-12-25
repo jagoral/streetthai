@@ -1442,7 +1442,7 @@
               { "soundSpelling": "mái", "tone": "high", "joinsNext": false },
               { "soundSpelling": "kráp", "tone": "high", "joinsNext": false }
             ],
-            "wordMeanings": ["scan", "pay", "can", "question word"],
+            "wordMeanings": ["scan", "pay", "can", "or not?"],
             "clip": {
               "url": "/fixture-clip.mp3",
               "source": "preview",
@@ -1464,7 +1464,7 @@
               { "soundSpelling": "mái", "tone": "high", "joinsNext": false },
               { "soundSpelling": "ká", "tone": "high", "joinsNext": false }
             ],
-            "wordMeanings": ["scan", "pay", "can", "question word"],
+            "wordMeanings": ["scan", "pay", "can", "or not?"],
             "clip": {
               "url": "/fixture-clip.mp3",
               "source": "preview",
@@ -1741,7 +1741,7 @@
               { "soundSpelling": "dâai", "tone": "falling", "joinsNext": false },
               { "soundSpelling": "mái", "tone": "high", "joinsNext": false }
             ],
-            "wordMeanings": ["can", "question word"],
+            "wordMeanings": ["can", "or not?"],
             "clip": {
               "url": "/fixture-clip.mp3",
               "source": "preview",
@@ -1754,7 +1754,7 @@
               { "soundSpelling": "dâai", "tone": "falling", "joinsNext": false },
               { "soundSpelling": "mái", "tone": "high", "joinsNext": false }
             ],
-            "wordMeanings": ["can", "question word"],
+            "wordMeanings": ["can", "or not?"],
             "clip": {
               "url": "/fixture-clip.mp3",
               "source": "preview",
@@ -1775,7 +1775,7 @@
               { "soundSpelling": "dâai", "tone": "falling", "joinsNext": false },
               { "soundSpelling": "mái", "tone": "high", "joinsNext": false }
             ],
-            "wordMeanings": ["pay", "can", "question word"],
+            "wordMeanings": ["pay", "can", "or not?"],
             "clip": {
               "url": "/fixture-clip.mp3",
               "source": "preview",
@@ -1789,7 +1789,7 @@
               { "soundSpelling": "dâai", "tone": "falling", "joinsNext": false },
               { "soundSpelling": "mái", "tone": "high", "joinsNext": false }
             ],
-            "wordMeanings": ["pay", "can", "question word"],
+            "wordMeanings": ["pay", "can", "or not?"],
             "clip": {
               "url": "/fixture-clip.mp3",
               "source": "preview",
@@ -2566,7 +2566,7 @@
               { "soundSpelling": "mái", "tone": "high", "joinsNext": false },
               { "soundSpelling": "kráp", "tone": "high", "joinsNext": false }
             ],
-            "wordMeanings": ["speak", "correct", "question word"],
+            "wordMeanings": ["speak", "correct", "or not?"],
             "clip": {
               "url": "/fixture-clip.mp3",
               "source": "preview",
@@ -2586,7 +2586,7 @@
               { "soundSpelling": "mái", "tone": "high", "joinsNext": false },
               { "soundSpelling": "ká", "tone": "high", "joinsNext": false }
             ],
-            "wordMeanings": ["speak", "correct", "question word"],
+            "wordMeanings": ["speak", "correct", "or not?"],
             "clip": {
               "url": "/fixture-clip.mp3",
               "source": "preview",
@@ -4082,7 +4082,7 @@
               { "soundSpelling": "mái", "tone": "high", "joinsNext": false },
               { "soundSpelling": "kráp", "tone": "high", "joinsNext": false }
             ],
-            "wordMeanings": ["have", "sunscreen", "question word"],
+            "wordMeanings": ["have", "sunscreen", "or not?"],
             "clip": {
               "url": "/fixture-clip.mp3",
               "source": "preview",
@@ -4104,7 +4104,7 @@
               { "soundSpelling": "mái", "tone": "high", "joinsNext": false },
               { "soundSpelling": "ká", "tone": "high", "joinsNext": false }
             ],
-            "wordMeanings": ["have", "sunscreen", "question word"],
+            "wordMeanings": ["have", "sunscreen", "or not?"],
             "clip": {
               "url": "/fixture-clip.mp3",
               "source": "preview",
@@ -4853,7 +4853,7 @@
               { "soundSpelling": "mái", "tone": "high", "joinsNext": false },
               { "soundSpelling": "kráp", "tone": "high", "joinsNext": false }
             ],
-            "wordMeanings": ["sweet", "question word"],
+            "wordMeanings": ["sweet", "or not?"],
             "clip": {
               "url": "/fixture-clip.mp3",
               "source": "preview",
@@ -4868,7 +4868,7 @@
               { "soundSpelling": "mái", "tone": "high", "joinsNext": false },
               { "soundSpelling": "ká", "tone": "high", "joinsNext": false }
             ],
-            "wordMeanings": ["sweet", "question word"],
+            "wordMeanings": ["sweet", "or not?"],
             "clip": {
               "url": "/fixture-clip.mp3",
               "source": "preview",
@@ -4970,7 +4970,7 @@
               { "soundSpelling": "mái", "tone": "high", "joinsNext": false },
               { "soundSpelling": "kráp", "tone": "high", "joinsNext": false }
             ],
-            "wordMeanings": ["taste", "can", "question word"],
+            "wordMeanings": ["taste", "can", "or not?"],
             "clip": {
               "url": "/fixture-clip.mp3",
               "source": "preview",
@@ -4990,7 +4990,7 @@
               { "soundSpelling": "mái", "tone": "high", "joinsNext": false },
               { "soundSpelling": "ká", "tone": "high", "joinsNext": false }
             ],
-            "wordMeanings": ["taste", "can", "question word"],
+            "wordMeanings": ["taste", "can", "or not?"],
             "clip": {
               "url": "/fixture-clip.mp3",
               "source": "preview",
@@ -5646,7 +5646,7 @@
               { "soundSpelling": "mái", "tone": "high", "joinsNext": false },
               { "soundSpelling": "kráp", "tone": "high", "joinsNext": false }
             ],
-            "wordMeanings": ["tonight", "free", "question word"],
+            "wordMeanings": ["tonight", "free", "or not?"],
             "clip": {
               "url": "/fixture-clip.mp3",
               "source": "preview",
@@ -5667,7 +5667,7 @@
               { "soundSpelling": "mái", "tone": "high", "joinsNext": false },
               { "soundSpelling": "ká", "tone": "high", "joinsNext": false }
             ],
-            "wordMeanings": ["tonight", "free", "question word"],
+            "wordMeanings": ["tonight", "free", "or not?"],
             "clip": {
               "url": "/fixture-clip.mp3",
               "source": "preview",

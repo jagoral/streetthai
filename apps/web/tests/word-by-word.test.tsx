@@ -27,7 +27,7 @@ test("on a phone the row opens in place, a tap on a word plays it, and the next 
     "scan",
     "pay",
     "can",
-    "question word",
+    "or not?",
     "polite word",
   ]);
   await said.first().click();
@@ -66,7 +66,7 @@ test("on a desktop W puts the meanings under the strokes, moves nothing up or do
   const before = tops();
   await userEvent.keyboard("w");
   await expect.element(row).toHaveAttribute("aria-pressed", "true");
-  await expect.poll(meanings).toEqual(["scan", "pay", "can", "question word", "polite word"]);
+  await expect.poll(meanings).toEqual(["scan", "pay", "can", "or not?", "polite word"]);
   expect(tops()).toEqual(before);
 
   await userEvent.keyboard("1");
