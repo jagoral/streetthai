@@ -5,6 +5,23 @@
     "line": "ยินดี=yin:m-dii:m=happy ด้วย=dûai:f=with_you นะ=ná:h=softens *",
     "replies": []
   },
+  "didnt-mean-to": {
+    "meaning": "Sorry, I didn't mean to.",
+    "tip": "Say it right away, for a small accident such as a spilled drink or a step on someone's foot.",
+    "line": "ขอโทษ=kɔ̌ɔ:r-tôot:f=sorry _ ไม่=mâi:f=not ได้=dâai:f=did ตั้งใจ=dtâng:f-jai:m=on_purpose *",
+    "replies": [
+      {
+        "meaning": "Never mind.",
+        "question": false,
+        "line": "ไม่เป็นไร=mâi:f-bpen:m-rai:m *"
+      },
+      {
+        "meaning": "Are you OK?",
+        "question": true,
+        "line": "เป็น=bpen:m อะไร=à:l-rai:m ไหม=mái:h *"
+      }
+    ]
+  },
   "dont-know": {
     "meaning": "I don't know.",
     "tip": "Mʉ̌an-gan means also, but here it only makes the line sound softer.",
@@ -19,6 +36,23 @@
         "meaning": "Let's ask someone else.",
         "question": false,
         "line": "ไป=bpai:m ถาม=tǎam:r คน=kon:m อื่น=ʉ̀ʉn:l กัน=gan:m *"
+      }
+    ]
+  },
+  "it-isnt": {
+    "meaning": "No, it isn't.",
+    "tip": "Use it for a wrong name, a wrong order or a wrong place. With an older person, say kɔ̌ɔ-tôot, sorry, first.",
+    "line": "ไม่=mâi:f=not ใช่=châi:f=right *",
+    "replies": [
+      {
+        "meaning": "Oh, sorry!",
+        "question": false,
+        "line": "อ้าว=âao:f _ ขอโทษ=kɔ̌ɔ:r-tôot:f *"
+      },
+      {
+        "meaning": "Which one, then?",
+        "question": true,
+        "line": "แล้ว=lɛ́ɛo:h อัน=an:m ไหน=nǎi:r ล่ะ=lâ:f *"
       }
     ]
   },
