@@ -77,6 +77,7 @@ export const WordRow = memo(function WordRow({
   const hasFailed =
     (isLast || isPassedOver) &&
     playback.status === "failed" &&
+    step !== "opening" &&
     step !== "arriving" &&
     step !== "aiming";
 

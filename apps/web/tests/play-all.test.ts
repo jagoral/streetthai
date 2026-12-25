@@ -102,16 +102,17 @@ test("a held key aims in silence, and the word it chooses then sounds", () => {
 
 test("a word that is named first waits before its clip, at the start and after a key", () => {
   const named = after([{ type: "start", isNamed: true }]);
-  expect(named).toMatchObject({ at: { index: 0, step: "arriving" }, turn: 0 });
-  expect(after(["arrived"], spoken, named)).toMatchObject({ at: { step: "sounding" }, turn: 1 });
+  expect(named).toMatchObject({ at: { index: 0, step: "opening" }, turn: 0 });
+  const said = after(["arrived"], spoken, named);
+  expect(said).toMatchObject({ at: { index: 0, step: "arriving" }, turn: 0 });
+  expect(after(["arrived"], spoken, said)).toMatchObject({ at: { step: "sounding" }, turn: 1 });
   const chosen = after(["start", "heard", { type: "choose", index: 2, isNamed: true }]);
   expect(chosen).toMatchObject({ at: { index: 2, step: "arriving", slides: false }, turn: 1 });
 });
 
-test("a longer English word gets more time, and the first one waits behind Stop", () => {
-  expect(timeToSay("quarter past seven", false)).toBe(2140);
-  expect(timeToSay("one", false)).toBe(940);
-  expect(timeToSay("one", true)).toBe(1640);
+test("a longer English word gets more time", () => {
+  expect(timeToSay("quarter past seven")).toBe(2140);
+  expect(timeToSay("one")).toBe(940);
 });
 
 test("the pause is as long as the word and one second more, and at least two seconds", () => {

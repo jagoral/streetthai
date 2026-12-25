@@ -7,11 +7,12 @@ export interface PlayAllWord {
 
 /**
  * Where Play all stands: at a word that the fill is on its way to, that sounds, or that is the Learner's
- * turn to say. While a key is held down it aims at a word in silence.
+ * turn to say. While a key is held down it aims at a word in silence. When a screen reader names the words,
+ * it opens at the first one with the time to say "Stop", the new name of the button.
  */
 export interface PlayAllPlace {
   readonly index: number;
-  readonly step: "arriving" | "sounding" | "turn" | "aiming";
+  readonly step: "opening" | "arriving" | "sounding" | "turn" | "aiming";
   /** Whether the fill slides here from the row above, instead of fading in. */
   readonly slides: boolean;
 }
@@ -50,7 +51,7 @@ export function playAllAfter(
     const first = wordAfter(words, -1);
     if (first === undefined) return state;
     return event.isNamed
-      ? { ...noPlayAll, at: arriving(first), turn }
+      ? { ...noPlayAll, at: { ...arriving(first), step: "opening" }, turn }
       : { ...noPlayAll, at: sounding(first), turn: turn + 1 };
   }
   if (event.type === "forget") return { ...noPlayAll, turn };
@@ -64,6 +65,7 @@ export function playAllAfter(
     case "aim":
       return { ...state, at: { index: event.index, step: "aiming", slides: false } };
     case "arrived":
+      if (at.step === "opening") return { ...state, at: arriving(at.index) };
       return at.step === "arriving"
         ? { ...withAnotherTry(state, at.index, words), at: { ...at, step: "sounding" } }
         : state;
@@ -90,12 +92,9 @@ export function pauseAfter(length: number): number {
   return Math.max(2000, length * 1000 + 1000);
 }
 
-/**
- * How long a screen reader needs to say an English word, in ms. The first word of Play all waits behind
- * "Stop", the new name of the button.
- */
-export function timeToSay(meaning: string, isFirst: boolean): number {
-  return 700 + meaning.length * 80 + (isFirst ? 700 : 0);
+/** How long a screen reader needs to say an English word, or the name of a button, in ms. */
+export function timeToSay(text: string): number {
+  return 700 + text.length * 80;
 }
 
 /** The line under the words once Play all is through, when it passed over some of them. */

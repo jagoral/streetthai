@@ -32,10 +32,13 @@ test.each(sizes)("on %s the English comes before each Thai word", async (_name, 
   await page.viewport(width, height);
   const { audio, clock } = await openFruit();
   await turnOn();
-  const release = clock.hold();
+  const stopIsRead = clock.hold();
   await button("Play all").click();
-  await expect.poll(said).toBe("mango");
   await expect.element(button("Stop")).toHaveFocus();
+  expect(said()).toBe("");
+  const release = clock.hold();
+  stopIsRead();
+  await expect.poll(said).toBe("mango");
   expect(marked()).toEqual(["mango, high tone, falling tone"]);
   expect(audio.started).toEqual([]);
   expect(audio.silent).toBe(clipOf("word-mango"));
@@ -58,7 +61,7 @@ test("the gap is as long as the word needs, after the full turn of the Learner",
   await button("Play all").click();
   await expect.poll(() => audio.started.length).toBe(1);
   const first = clock.now().getTime();
-  expect(first - start).toBe(700 + 5 * 80 + 700);
+  expect(first - start).toBe(700 + 4 * 80 + 700 + 5 * 80);
   audio.finish();
   await expect.poll(() => audio.started.length).toBe(2);
   expect(clock.now().getTime() - first).toBe(2200 + 700 + 6 * 80);
@@ -89,6 +92,22 @@ test("Stop, or leaving the screen, ends the silent clip while the first word is 
   release();
   await expect.element(page.getByRole("heading", { level: 1, name: "Words" })).toBeVisible();
   expect(audio.started).toEqual([]);
+});
+
+test("Play all over the first word, which sounds after a tap, keeps its silent clip", async () => {
+  const { audio, clock } = await openFruit();
+  await turnOn();
+  await button("Play all").click();
+  await expect.poll(() => audio.started.length).toBe(1);
+  await button("Stop").click();
+  await page.getByRole("button", { name: /^mango,/ }).click();
+  expect(audio.started).toHaveLength(2);
+  const release = clock.hold();
+  await button("Play all").click();
+  await expect.poll(marked).toEqual(["mango, high tone, falling tone"]);
+  expect(audio.silent).toBe(clipOf("word-mango"));
+  release();
+  await expect.poll(() => audio.started.length).toBe(3);
 });
 
 test("a tap on a row plays it at once, because the screen reader has just read it", async () => {

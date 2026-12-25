@@ -41,7 +41,7 @@ export function EnglishFirstSwitch({ setting, className }: EnglishFirstSwitchPro
       onKeyDown={ignoreHeldKey}
       onClick={() => setting.set(!isOn)}
       className={cn(
-        "pointer-events-auto sr-only touch-control focus:not-sr-only focus:absolute focus:bottom-full focus:left-0 focus:z-20 focus:mb-2 focus:flex focus:min-h-14 focus:w-max focus:max-w-full focus:scroll-my-4 focus:flex-wrap focus:items-center focus:gap-x-4 focus:gap-y-2 focus:rounded-3xl focus:border focus:bg-card focus:px-4 focus:py-2 focus:text-left focus:text-card-foreground",
+        "pointer-events-auto sr-only touch-control focus:not-sr-only focus:absolute focus:bottom-full focus:left-0 focus:z-20 focus:mb-3 focus:flex focus:min-h-14 focus:w-max focus:max-w-full focus:scroll-my-4 focus:flex-wrap focus:items-center focus:gap-x-4 focus:gap-y-2 focus:rounded-3xl focus:bg-card focus:ring-4 focus:ring-background focus:px-4 focus:py-2 focus:text-left focus:text-card-foreground",
         className,
       )}
     >
