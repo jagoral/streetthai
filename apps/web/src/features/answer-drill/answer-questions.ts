@@ -1,13 +1,24 @@
-import { voices, type TopicPhrase, type VendorLine, type Voice } from "@streetthai/content";
+import {
+  voices,
+  type PhraseLine,
+  type TopicPhrase,
+  type VendorLine,
+  type Voice,
+} from "@streetthai/content";
 
 /** A Phrase Card as this exercise needs it. */
-export type AskedPhrase = Pick<TopicPhrase, "id" | "topicId" | "meaning" | "replyVariants">;
+export type AskedPhrase = Pick<
+  TopicPhrase,
+  "id" | "topicId" | "meaning" | "lines" | "replyVariants"
+>;
 
 export interface AnswerQuestion {
   /** The id of the phrase, which is asked at most once in a run. */
   readonly id: string;
   /** What the Learner says first, in English. */
   readonly said: string;
+  /** The same in Thai, in the voice of the Learner. */
+  readonly own: Readonly<Record<Voice, PhraseLine>>;
   /** What the answer means, which is the right choice. */
   readonly meaning: string;
   readonly lines: Readonly<Record<Voice, VendorLine>>;
@@ -185,6 +196,7 @@ function questionFor({
   return {
     id: phrase.id,
     said: phrase.meaning,
+    own: phrase.lines,
     meaning: answer.meaning,
     lines: answer.lines,
     choices: shuffled(

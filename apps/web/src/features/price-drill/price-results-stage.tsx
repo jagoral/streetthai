@@ -14,12 +14,16 @@ import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { TextRuler } from "../../components/text-ruler.tsx";
 import { RidingBall } from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
-import type { RideMotion } from "../../ride/ride-motion.ts";
+import { browserMotion, type RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
+import { KeyHint } from "../../stage/stage-controls.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { markedType, WordRow } from "../../stage/stage-words.tsx";
 import { StageClipError } from "../phrases/phrase-stage.tsx";
+import { doublePress, stagePill, stageQuiet } from "../answer-drill/answer-end-stage.tsx";
+import { keepOnDoubleTap, unlessDoubleTap } from "../answer-drill/missed-answers.tsx";
+import { afterTime } from "./after-time.ts";
 import { ExitLink } from "./exit-link.tsx";
 import type { PricesExit } from "./prices-search.ts";
 import { numberSum, type NumberSum } from "./number-sum.ts";
@@ -35,6 +39,9 @@ export interface PriceResultsStageProps {
   run: PriceRun;
   prices: readonly PriceItem[];
   audio: AudioPlayer;
+  /** Asks the missed prices again. */
+  onRetry: () => void;
+  /** Starts a new run. */
   onAgain: () => void;
   exit: PricesExit;
   /** Leaves as `exit` does, for Escape. */
@@ -51,12 +58,14 @@ export function PriceResultsStage({
   run,
   prices,
   audio,
+  onRetry,
   onAgain,
   exit,
   onClose,
-  motion,
+  motion = browserMotion,
 }: PriceResultsStageProps) {
   const window = useStageWindow();
+  const [takesEnter, setTakesEnter] = useState(false);
   const missedId = useId();
   const title = useRef<HTMLHeadingElement>(null);
   const list = useRef<HTMLUListElement>(null);
@@ -75,7 +84,9 @@ export function PriceResultsStage({
   const shared = Math.min(...words.filter((word) => word >= 20 * window.scale));
 
   useEffect(() => title.current?.focus({ preventScroll: true }), []);
-  useStageKeys({ Escape: onClose });
+  useEffect(() => afterTime(motion, doublePress, () => setTakesEnter(true)), [motion]);
+  const enter = isPerfect ? onClose : onRetry;
+  useStageKeys({ Escape: onClose, Enter: takesEnter ? enter : undefined });
 
   function scrollList(event: KeyboardEvent) {
     const { current } = list;
@@ -200,22 +211,37 @@ export function PriceResultsStage({
           />
         )}
         <div className="flex h-21 shrink-0 items-center gap-2">
+          {!isPerfect && (
+            <button
+              type="button"
+              data-practice=""
+              onClick={unlessDoubleTap(onRetry)}
+              aria-keyshortcuts="Enter"
+              className={stagePill}
+            >
+              Try {missed.length} again
+              <KeyHint>Enter</KeyHint>
+            </button>
+          )}
           <ExitLink
             exit={exit}
-            className="flex h-17 w-50 items-center justify-center rounded-full bg-primary text-ui-lead font-medium text-primary-foreground transition-[scale] duration-120 ease-settle active:scale-96 snug:w-60 roomy:w-64 grand:w-70 motion-reduce:active:scale-100"
+            onClick={keepOnDoubleTap}
+            className={isPerfect ? stagePill : stageQuiet}
+            {...(isPerfect && { "aria-keyshortcuts": "Enter" })}
           >
             Done
+            {isPerfect && <KeyHint>Enter</KeyHint>}
           </ExitLink>
-          <button
-            type="button"
-            data-practice=""
-            onClick={({ detail }) => {
-              if (detail < 2) onAgain();
-            }}
-            className="h-13 rounded-full px-6 text-ui-lead font-medium transition-colors duration-120 hover:bg-muted"
-          >
-            Go again
-          </button>
+          {isPerfect && (
+            <button
+              type="button"
+              data-practice=""
+              onClick={unlessDoubleTap(onAgain)}
+              className={stageQuiet}
+            >
+              Go again
+            </button>
+          )}
         </div>
         <StageClipError playback={playback} />
       </div>

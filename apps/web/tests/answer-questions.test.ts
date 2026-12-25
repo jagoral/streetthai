@@ -157,6 +157,7 @@ test("an answer is left out when it is long, has no clip in one voice, or repeat
       id: "bus",
       topicId: "taxi",
       meaning: "Where is the bus?",
+      lines: said,
       replyVariants: [
         { meaning: "Turn left.", lines: { male: line, female: line } },
         { meaning: "Turn right.", lines: { male: line, female: spoken("a b c d e f") } },
@@ -233,6 +234,12 @@ test("without enough phrases the run is shorter, and without any it is empty", (
   expect(answerQuestions({ met: [], starters: [] }, randomFrom(1))).toEqual([]);
 });
 
+const ownLine = { thai: "", particle: "kráp", syllables: [] } as const;
+const said: AskedPhrase["lines"] = {
+  male: { ...ownLine, syllables: [] },
+  female: { ...ownLine, syllables: [], particle: "kâ" },
+};
+
 const library: readonly AskedPhrase[] = Array.from({ length: 16 }, (_, index) =>
   phrase(`phrase-${index}`, twoAnswers(index)),
 );
@@ -249,6 +256,7 @@ function phrase(id: string, answers: readonly (readonly [string, string])[]): As
     id,
     topicId: "taxi",
     meaning: `Said ${id}.`,
+    lines: said,
     replyVariants: answers.map(([meaning, sound]) => {
       const line = spoken(sound);
       return { meaning, lines: { male: line, female: line } };

@@ -138,6 +138,7 @@ function question(id: string, meaning: string): AnswerQuestion {
     id,
     said: `Said ${id}`,
     meaning,
+    own: { male: { ...line, particle: "kráp" }, female: { ...line, particle: "kâ" } },
     lines: { male: line, female: line },
     choices: ["wrong", meaning],
   };

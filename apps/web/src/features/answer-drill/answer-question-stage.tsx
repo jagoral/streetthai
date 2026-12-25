@@ -1,4 +1,4 @@
-import type { Voice } from "@streetthai/content";
+import type { PhraseLine, Voice } from "@streetthai/content";
 import { useEffect, useId, useRef, useState } from "react";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -30,11 +30,14 @@ import { choiceState, choiceWords, PickNow, type ChoiceState } from "./answer-ch
 import { stagePill, stageQuiet, stageTitle } from "./answer-end-stage.tsx";
 import { lineOf, type AskedAnswer } from "./answer-run.ts";
 import { asks, choicesName, howItWorks, leadIn, spokenResult } from "./answers-words.ts";
+import { OwnLine } from "./own-line.tsx";
 import { useSlowerEnd, useSlowReplay } from "./use-slow-replay.ts";
 import { CheckIcon } from "./check-icon.tsx";
 
 export interface AnswerQuestionStageProps {
   question: AskedAnswer;
+  /** What the Learner says first, which shows after the pick. */
+  own: PhraseLine;
   index: number;
   total: number;
   onVoiceChange: (voice: Voice) => void;
@@ -58,6 +61,7 @@ export interface AnswerQuestionStageProps {
  */
 export function AnswerQuestionStage({
   question,
+  own,
   index,
   total,
   onVoiceChange,
@@ -197,6 +201,7 @@ export function AnswerQuestionStage({
         <h1 id={titleId} className={cn("mt-1", stageTitle)}>
           {said}
         </h1>
+        {isAnswered && <OwnLine line={own} said={said} audio={audio} onStage />}
         <div
           ref={answered}
           className="flex flex-1 shrink-0 flex-col justify-center py-4"

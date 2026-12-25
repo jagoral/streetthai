@@ -103,6 +103,39 @@ test("a wrong pick says what they answered and what was picked", async () => {
   expect(mounted.missed.read()).toEqual([["where-toilet", meaning]]);
 });
 
+test("after the pick the own line of the Learner shows in Thai sounds, and plays in their voice", async () => {
+  const mounted = mountAnswers();
+  const { audio } = mounted;
+  const own = page.getByRole("button", { name: /^Play your line: / });
+  await page.viewport(390, 844);
+  await expect.element(play()).toBeVisible();
+  await expect.element(own).not.toBeInTheDocument();
+  await answer(mounted);
+  await expect.element(own).toBeVisible();
+  const said = page.getByRole("heading", { level: 1 }).element().textContent;
+  const card = cardsOf(askedIds).find(({ meaning }) => meaning === said);
+  const sounds = card?.lines.male.syllables.map(({ soundSpelling }) => soundSpelling).join("");
+  expect(own.element().textContent?.replaceAll("-", "")).toBe(sounds);
+  await own.click();
+  await expect.element(own).toHaveAttribute("aria-pressed", "true");
+  expect(audio.started.at(-1)).toBe(card?.lines.male.clip?.url);
+  audio.finish();
+  await expect.element(own).toHaveAttribute("aria-pressed", "false");
+});
+
+test.each([
+  [320, 568],
+  [390, 664],
+])("on a low %i x %i screen the own line stands under the choices", async (width, height) => {
+  await page.viewport(width, height);
+  await answer(mountAnswers());
+  const own = page.getByRole("button", { name: /^Play your line: / });
+  await expect.poll(() => own.element().textContent).toMatch(/^You (ask|say)/);
+  await expect
+    .poll(() => choices().every((one) => boxOf(one).bottom <= boxOf(own.element()).top))
+    .toBe(true);
+});
+
 test("Slower comes after the pick, plays the answer slowly at once, and goes off when it ends", async () => {
   const mounted = mountAnswers();
   const { audio } = mounted;
@@ -165,7 +198,7 @@ test("the end lists the missed answers, plays them, and asks only them again in 
   await next().click();
   await answer(mounted);
   await next().click();
-  await expect.element(heading("You got all six, two after another try")).toHaveFocus();
+  await expect.element(heading("You got all six. Two of them needed another try.")).toHaveFocus();
   await expect.element(page.getByText("You will hear these two again later.")).toBeVisible();
   expect(answerStates()).toEqual(statesWith("later"));
   expect(missed.read().length).toBe(2);

@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef } from "react";
+import type { PhraseLine } from "@streetthai/content";
+import { useEffect, useId, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { PlayButton } from "../../components/play-button.tsx";
 import { SlowerToggle } from "../../components/slower-toggle.tsx";
@@ -21,10 +22,13 @@ import { AnswerChoices, PickNow } from "./answer-choices.tsx";
 import { lineOf, type AskedAnswer } from "./answer-run.ts";
 import { AnswerWords } from "./answer-words.tsx";
 import { asks, couldNotPlay, howItWorks, leadIn, spokenResult } from "./answers-words.ts";
+import { OwnLine } from "./own-line.tsx";
 import { useSlowerEnd, useSlowReplay } from "./use-slow-replay.ts";
 
 export interface AnswerQuestionScreenProps {
   question: AskedAnswer;
+  /** What the Learner says first, which shows after the pick. */
+  own: PhraseLine;
   position: number;
   total: number;
   audio: AudioPlayer;
@@ -43,11 +47,12 @@ export interface AnswerQuestionScreenProps {
  * One answer on a phone. The phrase that the Learner says stays the title all the time. Before the pick the
  * answer is a thin straight line, and nothing of its words is in the page. The choices wait until the clip was heard
  * once, and then come into sight where large text had pushed them down. After the pick the line bends into the strokes, each word gets its meaning, and Play opens into
- * Next with a small Play beside it. A failed clip changes the buttons, and the one in their place takes the
+ * Next with a small Play beside it, and the own line of the Learner shows under the title. A failed clip changes the buttons, and the one in their place takes the
  * focus. Key it by the question.
  */
 export function AnswerQuestionScreen({
   question,
+  own,
   position,
   total,
   audio,
@@ -73,6 +78,7 @@ export function AnswerQuestionScreen({
   });
   useSlowerEnd(slow, playback.status);
   const ride = useBallRide({ playback, line, motion });
+  const [isCrowded, setIsCrowded] = useState(false);
   const area = useRef<HTMLElement>(null);
   const result = useRef<HTMLParagraphElement>(null);
   const foot = useRef<HTMLDivElement>(null);
@@ -96,7 +102,7 @@ export function AnswerQuestionScreen({
     const observer = new ResizeObserver(showResult);
     observer.observe(words);
     return () => observer.disconnect();
-  }, [isAnswered]);
+  }, [isAnswered, isCrowded]);
 
   useEffect(() => {
     if (!isHeard || isAnswered) return;
@@ -121,8 +127,14 @@ export function AnswerQuestionScreen({
 
   useEffect(() => () => bend.current?.(), []);
 
-  /** Runs again when the words get their size, because they move the choices down. */
+  /**
+   * Runs again when the words get their size, because they move the choices down. On a low screen, and where the page
+   * does not fit, the line of the Learner goes under the choices, so that the words of the answer stay in sight.
+   */
   function showResult() {
+    const { documentElement: screen } = document;
+    const isLow = window.matchMedia("(height < 43.5rem)").matches;
+    if (isLow || screen.scrollHeight > screen.clientHeight) setIsCrowded(true);
     const { current: large } = largeResult;
     if (large !== null && large.offsetParent !== null) large.scrollIntoView({ block: "start" });
     else area.current?.querySelector('[data-result="right"]')?.scrollIntoView({ block: "nearest" });
@@ -212,6 +224,7 @@ export function AnswerQuestionScreen({
         >
           {said}
         </h1>
+        {isAnswered && <OwnLine line={own} said={said} audio={audio} isLast={isCrowded} />}
         {isAnswered && (
           <p
             ref={largeResult}
