@@ -1,0 +1,131 @@
+import { createContentCatalog } from "@streetthai/content";
+import { committedLibrary } from "@streetthai/content/committed";
+import { expect, test } from "vitest";
+import { extraWords } from "../src/features/words/extra-words.ts";
+import { findWords, isNothing } from "../src/features/words/find-words.ts";
+
+const { wordSets: sets, phrases, topics } = createContentCatalog("internal", committedLibrary);
+
+/** What beginners type, most of it from the learner tests, and the phrase that has to come first. */
+const searches: readonly (readonly [typed: string, phraseId: string])[] = [
+  ["toilet", "where-toilet"],
+  ["where is the toilet", "where-toilet"],
+  ["Where's the bathroom?", "where-toilet"],
+  ["taxi", "stop-here"],
+  ["taxi driver", "stop-here"],
+  ["driver", "stop-here"],
+  ["stop", "stop-here"],
+  ["pull over", "stop-here"],
+  ["petrol station", "fill-it-up"],
+  ["where is the gas station", "fill-it-up"],
+  ["less sugar", "less-sweet"],
+  ["no spice", "not-spicy"],
+  ["spicy no", "not-spicy"],
+  ["not too spicy", "less-spicy"],
+  ["can i pay by card", "pay-by-card"],
+  ["too expensive", "bit-expensive"],
+  ["slow down", "drive-slower"],
+  ["how do i get there", "how-to-get-there"],
+  ["free", "free-tonight"],
+  ["no sugar", "no-sugar"],
+  ["no spicy", "not-spicy"],
+  ["without chili", "no-chili"],
+  ["can i have water", "bottle-of-water"],
+  ["bill", "check-bill"],
+  ["how much", "how-much"],
+  ["how much is this", "how-much"],
+  ["pay", "pay-by-scan"],
+  ["credit card", "pay-by-card"],
+  ["doctor", "to-hospital"],
+  ["i need a doctor", "to-hospital"],
+  ["emergency", "help-me"],
+  ["i am sick", "dont-feel-well"],
+  ["i'm lost", "im-lost"],
+  ["i cannot", "i-cant"],
+  ["i do not understand", "dont-understand"],
+  ["what is your name", "whats-your-name"],
+  ["my name is", "my-name-sam"],
+  ["how are you", "hows-it-going"],
+  ["good morning", "hello"],
+  ["thank you very much", "thank-you-so-much"],
+  ["what is this", "whats-this"],
+  ["bus station", "where-bus-stop"],
+  ["booking", "have-a-booking"],
+  ["where can i buy a sim card", "sim-card"],
+];
+
+test.each(searches)("“%s” finds %s first", (typed, id) => {
+  expect(phraseIds(typed)[0]).toBe(id);
+});
+
+test("every phrase is the first result for its own meaning", () => {
+  const missed = phrases.filter(
+    ({ meaning }) => find(meaning).phrases[0]?.phrase.meaning !== meaning,
+  );
+  expect(missed.map(({ meaning }) => meaning)).toEqual([]);
+});
+
+test("every extra word finds its phrase", () => {
+  const missed = Object.entries(extraWords).flatMap(([id, words]) =>
+    words.filter((word) => !phraseIds(word).includes(id)).map((word) => `${word}: ${id}`),
+  );
+  expect(missed).toEqual([]);
+});
+
+test("a search about an allergy finds nothing, because no result is an answer to it", () => {
+  const typed = [
+    "allergy",
+    "allergic",
+    "allergies",
+    "i am allergic to shrimp",
+    "allergic to egg",
+    "peanut allergy",
+    "fish allergy",
+    "medicine for allergy",
+    "gluten free",
+  ];
+  expect(typed.filter((text) => !isEmpty(text))).toEqual([]);
+  expect(Object.values(extraWords).flat().join(" ")).not.toMatch(/allerg|intoleran/);
+});
+
+test("what somebody does not want is found only where the app says no to it", () => {
+  expect(phraseIds("no pork")).toEqual(["dont-eat-pork"]);
+  expect(phraseIds("pork no")).toEqual(["dont-eat-pork"]);
+  expect(phraseIds("without meat")).toEqual(["dont-eat-meat"]);
+  const typed = ["no egg", "egg no", "egg i can't eat", "eggs i dont eat", "without shrimp"];
+  expect(typed.filter((text) => !isEmpty(text))).toEqual([]);
+});
+
+test("what somebody wants is not found behind a no", () => {
+  expect(phraseIds("i want pork")).not.toContain("dont-eat-pork");
+  expect(phraseIds("with chili")).not.toContain("no-chili");
+  expect(phraseIds("i need a bag")).not.toContain("no-bag");
+  expect(phraseIds("i am married")).toEqual([]);
+});
+
+test("a question about what is in the food finds words, and no phrase that looks like an answer", () => {
+  const typed = [
+    "is there pork in this",
+    "does this have egg",
+    "does it contain shrimp",
+    "is it safe to eat",
+    "is this pork",
+    "is there egg",
+  ];
+  expect(typed.flatMap(phraseIds)).toEqual([]);
+  expect(find("does this have egg").words.map(({ word }) => word.meaning)).toContain("egg");
+});
+
+function find(text: string) {
+  const found = findWords({ sets, phrases, topics }, text);
+  if (found === undefined) throw new Error(`"${text}" is too short to look for`);
+  return found;
+}
+
+function phraseIds(text: string): readonly string[] {
+  return find(text).phrases.map(({ phrase }) => phrase.id);
+}
+
+function isEmpty(text: string): boolean {
+  return isNothing(find(text));
+}
