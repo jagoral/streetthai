@@ -28,10 +28,10 @@ export interface FindIn {
 
 /**
  * What stands under `text` in the English words, in the names of the sets and in the meanings of the phrases,
- * at the start of any word, or `undefined` before the second letter. Words and phrases that begin with `text`
- * come first, then those that have it later, then those that fit only in their explanation, such as "person
- * (for counting)", and last those that say the same with another English word, such as "restroom" for "toilet".
- * Otherwise all keep their order. The free phrases stand before all others, for everybody, as the free Topics do.
+ * at the start of any word, or `undefined` before the second letter. What is free comes first, for everybody, as
+ * the free Topics do. Then `text` as a whole word goes before the start of a longer one, and at the beginning
+ * before later on. After them come those that fit only in their explanation, such as "person (for counting)",
+ * and last those that say the same with another English word, such as "restroom" for "toilet".
  */
 export function findWords({ sets, phrases, topics }: FindIn, text: string): Found | undefined {
   const wanted = plain(text);
@@ -39,24 +39,25 @@ export function findWords({ sets, phrases, topics }: FindIn, text: string): Foun
   const others = otherWordsFor(wanted);
   const has = (english: string, part: string) => ` ${plain(english)}`.includes(` ${part}`);
   const fits = (english: string) => [wanted, ...others].some((part) => has(english, part));
-  const words = sets.flatMap((set) =>
-    set.words.filter(({ meaning }) => fits(meaning)).map((word) => ({ set, word })),
-  );
   const rank = (meaning: string) => {
-    if (plain(meaning).startsWith(wanted)) return 0;
-    if (has(meaning.replaceAll(/\(.*?\)/g, ""), wanted)) return 1;
-    return has(meaning, wanted) ? 2 : 3;
+    const said = meaning.replaceAll(/\(.*?\)/g, "");
+    if (!has(meaning, wanted)) return 5;
+    if (!has(said, wanted)) return 4;
+    const isWhole = ` ${plain(said)} `.includes(` ${wanted} `);
+    return (isWhole ? 0 : 2) + (plain(said).startsWith(wanted) ? 0 : 1);
   };
+  const order = (one: Ranked, other: Ranked) =>
+    Number(one.access !== "free") - Number(other.access !== "free") ||
+    rank(one.meaning) - rank(other.meaning);
   return {
-    words: words.toSorted((one, other) => rank(one.word.meaning) - rank(other.word.meaning)),
+    words: sets
+      .flatMap((set) => set.words.map((word) => ({ set, word })))
+      .filter(({ word }) => fits(word.meaning))
+      .toSorted((one, other) => order(rankedWord(one), rankedWord(other))),
     sets: sets.filter(({ title }) => fits(title)),
     phrases: phrases
       .filter(({ meaning }) => fits(meaning))
-      .toSorted(
-        (one, other) =>
-          Number(one.access !== "free") - Number(other.access !== "free") ||
-          rank(one.meaning) - rank(other.meaning),
-      )
+      .toSorted(order)
       .flatMap((phrase) => {
         const topic = topics.find(({ id }) => id === phrase.topicId);
         return topic === undefined ? [] : [{ phrase, topic }];
@@ -67,6 +68,12 @@ export function findWords({ sets, phrases, topics }: FindIn, text: string): Foun
 /** "1 word, 4 sets, 2 phrases", and nothing for a part without a result. */
 export function countFound({ words, sets, phrases }: Found): string {
   return [...count(words, "word"), ...count(sets, "set"), ...count(phrases, "phrase")].join(", ");
+}
+
+type Ranked = Pick<PhraseSummary, "access" | "meaning">;
+
+function rankedWord({ set: { access }, word: { meaning } }: FoundWord): Ranked {
+  return { access, meaning };
 }
 
 function count(items: readonly unknown[], one: string): readonly string[] {

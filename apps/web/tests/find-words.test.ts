@@ -59,6 +59,12 @@ test("it finds phrases too, each with its Topic, the ones that begin with the le
   expect(look("book")?.phrases.map(({ phrase }) => phrase.id)).toEqual(["book", "booking"]);
   expect(look("booking")?.phrases).toEqual([{ phrase: some[0], topic }]);
   expect(look("shake")?.phrases.map(({ phrase }) => phrase.id)).toEqual(["shake"]);
+  const water = ["Watermelon", "plain water", "Water"].map((meaning) => ({ ...first, meaning }));
+  expect(
+    findWords({ sets: [], phrases: water, topics }, "water")?.phrases.map(
+      (one) => one.phrase.meaning,
+    ),
+  ).toEqual(["Water", "plain water", "Watermelon"]);
   expect(look("b")).toBeUndefined();
   expect(["shake", "book"].map((text) => countFound(look(text) ?? nothing))).toEqual([
     "1 phrase",

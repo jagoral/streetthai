@@ -45,8 +45,9 @@ export interface FoundWordsProps {
 
 /**
  * The result of the field "Find a word": the words, which play in place and say which set they are from, then
- * the sets, and then the phrases, which open and say which Topic they are from. What is locked shows no Thai and
- * leads to the Thailand Pass.
+ * the sets, and then the phrases, which open and say which Topic they are from. The phrases go first when one of
+ * them is open and no word is. What is locked shows no Thai and leads to the Thailand Pass, and a line at the end
+ * says so.
  */
 export function FoundWords({ found, source, children }: FoundWordsProps) {
   const { content, memory, focusReturn, clock, access, ...row } = source;
@@ -67,8 +68,32 @@ export function FoundWords({ found, source, children }: FoundWordsProps) {
     return false;
   }, []);
 
+  const phraseGates = found.phrases.map(({ phrase }) => phraseGate(phrase, access));
+  const phrasesFirst = phraseGates.includes("open") && openSets.size === 0;
+  const hasLock = [
+    ...phraseGates,
+    ...[...found.words.map(({ set }) => set), ...found.sets].map((set) => phraseGate(set, access)),
+  ].includes("locked");
+  const phrases = found.phrases.length > 0 && (
+    <FoundPart heading="Phrases">
+      <ul>
+        {found.phrases.map(({ phrase, topic }) => (
+          <PhraseFound
+            key={phrase.id}
+            phrase={phrase}
+            topic={topic}
+            isLocked={phraseGate(phrase, access) === "locked"}
+            memory={memory}
+            focusReturn={focusReturn}
+          />
+        ))}
+      </ul>
+    </FoundPart>
+  );
+
   return (
     <>
+      {phrasesFirst && phrases}
       {found.words.length > 0 && (
         <FoundPart heading="Words" ref={heading}>
           {failed.size > 0 && (
@@ -128,21 +153,11 @@ export function FoundWords({ found, source, children }: FoundWordsProps) {
         </FoundPart>
       )}
       {found.sets.length > 0 && <FoundPart heading="Sets">{children}</FoundPart>}
-      {found.phrases.length > 0 && (
-        <FoundPart heading="Phrases">
-          <ul>
-            {found.phrases.map(({ phrase, topic }) => (
-              <PhraseFound
-                key={phrase.id}
-                phrase={phrase}
-                topic={topic}
-                isLocked={phraseGate(phrase, access) === "locked"}
-                memory={memory}
-                focusReturn={focusReturn}
-              />
-            ))}
-          </ul>
-        </FoundPart>
+      {!phrasesFirst && phrases}
+      {hasLock && (
+        <p className="shrink-0 px-4 pt-4.5 text-ui-sm text-pretty text-muted-foreground">
+          What has a lock needs the paid Thailand Pass.
+        </p>
       )}
     </>
   );
@@ -151,14 +166,18 @@ export function FoundWords({ found, source, children }: FoundWordsProps) {
 export interface FoundStatusProps {
   /** `undefined` while the Learner looks for nothing. */
   found: Found | undefined;
+  /** What the Learner looks for. */
+  text: string;
 }
 
 /** Says what was found. It stands under the field all the time, because a new line is often not read. */
-export function FoundStatus({ found }: FoundStatusProps) {
+export function FoundStatus({ found, text }: FoundStatusProps) {
   const isNothing = found !== undefined && countFound(found) === "";
   return (
     <p role="status" className={isNothing ? "pt-3.5 text-ui-lead text-pretty" : "sr-only"}>
-      {isNothing ? "Nothing found. Try another English word." : found && countFound(found)}
+      {isNothing
+        ? `The app does not have “${text.trim()}”. Try a simpler English word.`
+        : found && countFound(found)}
     </p>
   );
 }

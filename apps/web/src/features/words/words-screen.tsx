@@ -92,7 +92,7 @@ export function WordsScreen({
               }}
               onEnter={(field) => field.blur()}
             />
-            <FoundStatus found={found} />
+            <FoundStatus found={found} text={text} />
           </div>
         )}
         {found === undefined ? (

@@ -187,7 +187,7 @@ export function WordsPane({
               }}
             />
             <div className="px-3.5">
-              <FoundStatus found={found} />
+              <FoundStatus found={found} text={text} />
             </div>
           </>
         )

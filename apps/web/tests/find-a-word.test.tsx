@@ -69,7 +69,7 @@ test("nothing found says so, and Clear and Escape bring the list back", async ()
   await field().fill("elephant");
   await expect
     .element(page.getByRole("status"))
-    .toHaveTextContent("Nothing found. Try another English word.");
+    .toHaveTextContent("The app does not have “elephant”. Try a simpler English word.");
   expect(headings()).toEqual([]);
   await page.getByRole("button", { name: "Clear" }).click();
   await expect.element(field()).toHaveFocus();
@@ -241,6 +241,23 @@ test("a locked phrase says so, opens the Thailand Pass page, and Back gives the 
   await expect.poll(app.address).toBe("/plans?phrase=like-mango-best&list=words");
   app.router.history.back();
   await expect.element(mango).toHaveFocus();
+});
+
+test("an open phrase stands over locked words, and one line says what the lock means", async () => {
+  const content: ContentCatalog = {
+    ...manySetsCatalog,
+    phrases: manySetsCatalog.phrases.map((phrase) =>
+      phrase.id === "table-for-two" ? { ...phrase, meaning: "A mango for us." } : phrase,
+    ),
+  };
+  await open({ content });
+  const lock = page.getByText("What has a lock needs the paid Thailand Pass.");
+  await field().fill("for us");
+  await expect.element(page.getByRole("link", { name: /^A mango for us/ })).toBeVisible();
+  await expect.element(lock).not.toBeInTheDocument();
+  await field().fill("mango");
+  await expect.element(lock).toBeVisible();
+  expect(headings()).toEqual(["Phrases", "Words"]);
 });
 
 test("words stand first, then sets, then phrases", async () => {
