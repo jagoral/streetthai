@@ -95,15 +95,11 @@ export function hiddenLine({ key, words }: ConversationStep): string {
   ].join(" ");
 }
 
-/**
- * The note under the line, or `undefined` when nothing has to be said. Without `isSlower` it holds whether
- * Slower is on or off.
- */
+/** The note under the line, or `undefined` when nothing has to be said. */
 export function noteOf(
   run: ConversationRun,
   step: ConversationStep,
   voice: Voice,
-  isSlower?: boolean,
 ): Note | undefined {
   const { key, words } = step;
   if (run.hasFailed) return { text: failedText };
@@ -158,7 +154,7 @@ export function noteOf(
       if (isNow)
         return {
           now: "Now say all of it.",
-          text: slowerText(isSlower),
+          text: "To hear it slowly, press Slower.",
         };
       return run.hasPaused
         ? listenFirst
@@ -224,14 +220,6 @@ function talkNote(
   if (isPlaying && gapAt(key, choices) !== undefined)
     return { text: `${countryName(card.meaning)} is an example.` };
   return { text: isHeard ? "Say it once more, or go on." : (tasks[key] ?? "") };
-}
-
-/** How to hear the line slowly. Slower itself plays nothing, so the text names Play. */
-function slowerText(isSlower: boolean | undefined): string {
-  if (isSlower === undefined) return "While Slower is on, Play says it slowly.";
-  return isSlower
-    ? "Slower is on. Press Play to hear it slowly."
-    : "To hear it slowly, turn on Slower and press Play.";
 }
 
 /** The polite word that ends the line, which a woman says in another tone in a question. */

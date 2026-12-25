@@ -12,10 +12,6 @@ useRidePage([390, 844]);
 
 const landing = 600;
 
-function note(): string | null | undefined {
-  return document.querySelector("#conversation-note")?.textContent;
-}
-
 test("the whole way through: ten lines, the Learner's own lines, and Talk with Bee", async () => {
   const opened = await openConversation({ part: "learn", key: "hello" });
   const titles = [title()];
@@ -170,17 +166,25 @@ describe("the ball and the voice", () => {
     expect(audio.isHeld, "after that it plays in one go").toBe(false);
   });
 
-  test("the longest line says how Slower works, before and after the tap", async () => {
+  test("every tap on Slower says the line slowly, and Play keeps the real speed", async () => {
     const { audio, motion } = await openConversation({ part: "learn", key: "nice" });
-    await press("Play");
-    await glide(motion, 260);
-    await act(() => audio.finish());
-    const said = voice();
-    expect(note()).toBe("Now say all of it. To hear it slowly, turn on Slower and press Play.");
-    await press("Slower");
-    expect(note()).toBe("Now say all of it. Slower is on. Press Play to hear it slowly.");
-    expect(audio.started, "Slower itself plays nothing").toHaveLength(1);
-    expect(voice(), "a screen reader does not hear the whole line again").toBe(said);
+    const slower = page.getByRole("button", { name: "Slower" });
+    const hear = async (name: string) => {
+      await press(name);
+      await glide(motion, 260);
+      const { speed } = audio;
+      await act(() => audio.finish());
+      return speed;
+    };
+    expect(await hear("Play")).toBe(1);
+    expect(document.querySelector("#conversation-note")?.textContent).toBe(
+      "Now say all of it. To hear it slowly, press Slower.",
+    );
+    expect(await hear("Slower")).toBe(0.75);
+    await expect.element(slower).toHaveAttribute("aria-pressed", "false");
+    expect(await hear("Slower"), "the second tap is slow too").toBe(0.75);
+    expect(await hear("Play")).toBe(1);
+    expect(audio.started).toHaveLength(4);
   });
 
   test("with less motion the ball is there at once, and Bee speaks a moment later", async () => {

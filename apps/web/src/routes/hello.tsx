@@ -32,7 +32,7 @@ interface ConversationProps {
 
 function Conversation({ isWide }: ConversationProps) {
   const { conversation } = Route.useLoaderData();
-  const { audio, db, slower } = Route.useRouteContext();
+  const { audio, db } = Route.useRouteContext();
   const {
     key,
     visit,
@@ -54,7 +54,6 @@ function Conversation({ isWide }: ConversationProps) {
       conversation={conversation}
       voice={voice}
       audio={audio}
-      slower={slower}
       isWide={isWide}
       isSettled={opensAt !== undefined}
       {...(opensAt === undefined
