@@ -49,7 +49,10 @@
         ]
       }
     ],
-    "bestKnown": "use-meter"
+    "bestKnown": "use-meter",
+    "fullerVersions": {
+      "turn-left-up-ahead": "turn-left-here"
+    }
   },
   "phrases": [
     {

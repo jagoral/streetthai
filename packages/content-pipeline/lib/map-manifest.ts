@@ -104,6 +104,13 @@ function phraseTopic(topic: MapTopic, replacedIn: ReplacedIn): Topic {
     return { id: scene.id, title: scene.title, items };
   });
   const ids = new Set(topic.scenes.flatMap(({ phrases }) => phrases.map(({ id }) => id)));
+  const fullerVersions = Object.fromEntries(
+    topic.scenes.flatMap(({ phrases }) =>
+      phrases.flatMap(({ id, fullerVersionOf }) =>
+        fullerVersionOf === undefined ? [] : [[id, fullerVersionOf] as const],
+      ),
+    ),
+  );
   const own = buildUps.filter(({ steps }) =>
     steps.some((step) => "phraseId" in step && ids.has(step.phraseId)),
   );
@@ -119,6 +126,7 @@ function phraseTopic(topic: MapTopic, replacedIn: ReplacedIn): Topic {
         phrases: items.map(({ id }) => id),
       })),
       bestKnown: topic.bestKnown,
+      ...(Object.keys(fullerVersions).length === 0 ? {} : { fullerVersions }),
     },
     nativeReads: "sample",
     isTestOnly: false,

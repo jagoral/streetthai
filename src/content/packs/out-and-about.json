@@ -38,7 +38,11 @@
         "phrases": ["have-a-booking", "ticket-to-chiang-mai", "what-time-leave", "which-platform"]
       }
     ],
-    "bestKnown": "take-photo"
+    "bestKnown": "take-photo",
+    "fullerVersions": {
+      "photo-of-us": "photo-please",
+      "whats-this-in-thai": "whats-this"
+    }
   },
   "phrases": [
     {

@@ -37,7 +37,10 @@
         "phrases": ["really-really-delicious", "awesome", "im-off-see-you", "take-care"]
       }
     ],
-    "bestKnown": "hello"
+    "bestKnown": "hello",
+    "fullerVersions": {
+      "thank-you-so-much": "thank-you"
+    }
   },
   "phrases": [
     {

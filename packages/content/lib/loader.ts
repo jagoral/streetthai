@@ -166,6 +166,11 @@ export interface ContentCatalog {
   readonly hasSoundIntro: boolean;
   /** Whether this build has every line that the first conversation needs, each with both clips. */
   readonly hasFirstConversation: boolean;
+  /**
+   * The longer or more polite version of a simple phrase. Nothing when it has none, or when this build does
+   * not show it.
+   */
+  fullerVersion(this: void, id: string): PhraseSummary | undefined;
   /** Loads one Topic, or `undefined` when this build has no such Topic. */
   loadTopic(id: string): Promise<LoadedTopic | undefined>;
   /** Loads the words that a Word Set shows, or `undefined` when this build has no such set. */
@@ -209,6 +214,11 @@ export function createContentCatalog(
   const phrases = new Map(
     topics.flatMap(({ scenes }) =>
       scenes.flatMap((scene) => scene.phrases.map((phrase) => [phrase.id, phrase] as const)),
+    ),
+  );
+  const fullerIds = new Map(
+    admitted.flatMap(({ topic }) =>
+      Object.entries(topic?.fullerVersions ?? {}).map(([fuller, simple]) => [simple, fuller]),
     ),
   );
   const topicIds = topics.map(({ id }) => id);
@@ -338,6 +348,7 @@ export function createContentCatalog(
     wordSets,
     dishCount: admitted.flatMap(({ dishes }) => dishes.filter(shows)).length,
     priceCount: admitted.flatMap(({ prices }) => prices.filter(shows)).length,
+    fullerVersion: (id) => phrases.get(fullerIds.get(id) ?? ""),
     loadTopic,
     loadWordSet,
     currentId: (id) => currentPhraseId(id, retired),
@@ -403,7 +414,7 @@ function summaryOf(
   sayable: ReadonlySet<string>,
 ): readonly TopicSummary[] {
   if (topic === undefined) return [];
-  const { strokes, bestKnown, ...rest } = topic;
+  const { strokes, bestKnown, fullerVersions: _fullerVersions, ...rest } = topic;
   const visible = new Map(phrases.filter(shows).map((phrase) => [phrase.id, phrase]));
   const scenes = topic.scenes
     .map((scene) => ({

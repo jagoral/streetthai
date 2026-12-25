@@ -33,7 +33,10 @@
         ]
       }
     ],
-    "bestKnown": "have-a-bigger-one"
+    "bestKnown": "have-a-bigger-one",
+    "fullerVersions": {
+      "try-this-shirt": "try-it-on"
+    }
   },
   "phrases": [
     {

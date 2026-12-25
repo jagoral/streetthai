@@ -195,6 +195,12 @@ export const packTopicSchema = z.strictObject({
   scenes: z.array(sceneSchema).min(1),
   /** The id of the phrase that stands for the Topic in a list. */
   bestKnown: z.string().trim().min(1),
+  /**
+   * The phrases of the Topic that are the longer or more polite version of a simple phrase, each with the id
+   * of the simple one, which may be in another Topic. It stands here and not on the card, because it changes
+   * no text that somebody approved.
+   */
+  fullerVersions: z.record(z.string().trim().min(1), z.string().trim().min(1)).optional(),
 });
 
 /** The longest note of a Word Set, which is two lines on a phone. */

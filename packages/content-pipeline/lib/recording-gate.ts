@@ -110,6 +110,7 @@ export class ApprovedLibrary {
       topic: packTopic(
         topic,
         new Set(own.flatMap(({ kind, id }) => (kind === "phrase" ? [id] : []))),
+        cards,
       ),
       wordSet: packWordSet(topic),
       phrases: ofKind("phrase"),

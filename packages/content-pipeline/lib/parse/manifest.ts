@@ -51,6 +51,16 @@ function libraryProblems({ topics }: Manifest): readonly string[] {
   const buildUps = topics.flatMap((topic) => topic.buildUps);
   const kinds = new Map(items.map(({ id, kind }) => [id, kind]));
   return [
+    ...topics.flatMap(({ id: topicId, about, items: own }) =>
+      Object.entries(about?.fullerVersions ?? {}).flatMap(([fuller, simple]) => [
+        ...(own.some(({ id }) => id === fuller)
+          ? []
+          : [`The Topic ${topicId} has no phrase ${fuller}, which it calls a fuller version.`]),
+        ...(kinds.get(simple) === "phrase"
+          ? []
+          : [`${fuller} is a fuller version of ${simple}, which is no phrase.`]),
+      ]),
+    ),
     ...repeated([...items, ...buildUps].map(({ id }) => id)).map(
       (id) => `The id ${id} is used twice.`,
     ),

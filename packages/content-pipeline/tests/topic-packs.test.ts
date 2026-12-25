@@ -140,6 +140,29 @@ test("a new label, story, title or Scene order reaches a pack without a draft", 
   ]);
 });
 
+function withFullerVersion(start: Library, topicId: string, fuller: string, simple: string) {
+  return withTopic(start, topicId, (topic) => ({
+    ...topic,
+    ...(topic.about && { about: { ...topic.about, fullerVersions: { [fuller]: simple } } }),
+  }));
+}
+
+test("a fuller version reaches the pack of its Topic and changes no card, so every approval stays", () => {
+  const named = withFullerVersion(library(), "market", "how-much", "go");
+  const pack = refreshed(named, "market");
+  expect(pack.topic?.fullerVersions).toEqual({ "how-much": "go" });
+  expect(refreshed(named, "taxi")).toEqual(taxi);
+  expect(pack.phrases).toEqual(market.phrases);
+});
+
+test.each([
+  ["simple phrase", "how-much", "not-recorded"],
+  ["fuller phrase", "not-recorded", "how-much"],
+])("a pair whose %s Learners do not have is not named", (_name, fuller, simple) => {
+  const pack = refreshed(withFullerVersion(library(), "market", fuller, simple), "market");
+  expect(pack).toEqual(market);
+});
+
 test("a phrase the map moves takes its clips along and gets the access of its new Topic", () => {
   const moved = library([
     topicPack("taxi", "free", { start: ["go", "turn"], end: ["stop", "how-much"] }),

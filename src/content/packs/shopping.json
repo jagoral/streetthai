@@ -48,7 +48,11 @@
         ]
       }
     ],
-    "bestKnown": "lower-the-price"
+    "bestKnown": "lower-the-price",
+    "fullerVersions": {
+      "see-that-one": "have-a-look",
+      "bill-in-a-restaurant": "check-bill"
+    }
   },
   "phrases": [
     {

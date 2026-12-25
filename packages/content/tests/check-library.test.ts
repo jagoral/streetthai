@@ -66,6 +66,81 @@ test("a whole, spot-checked library with all free Topics passes in every build",
   for (const mode of buildModes) expect(problems(mode, library)).toEqual([]);
 });
 
+/** The library with these fuller versions in the Topic of the Pass phrases. */
+function withFullerVersions(fullerVersions: Readonly<Record<string, string>>) {
+  const scenes = [scene({ id: "shopping-scene", phrases: sold })];
+  const pairs = topicPack("shopping", "pass", {
+    phrases: sold.map((id) => phraseCard({ id })),
+    topic: topic({ access: "pass", scenes, fullerVersions }),
+  });
+  return [greetings, introducingYourself, firstDays, pairs, priceAndDish];
+}
+
+describe("a fuller version", () => {
+  test("may belong to a simple phrase of its own Topic or of another", () => {
+    const packs = withFullerVersions({ "sold-2": "sold-3", "sold-4": "greetings-phrase" });
+    for (const mode of buildModes) expect(problems(mode, packs)).toEqual([]);
+  });
+
+  test.each([
+    [
+      "of a phrase that no pack has",
+      { "sold-2": "gone" },
+      "sold-2 is a fuller version of gone, which no pack has.",
+    ],
+    [
+      "that is not in its own Topic",
+      { "greetings-phrase": "sold-2" },
+      "The Topic shopping has no phrase greetings-phrase, which it calls a fuller version.",
+    ],
+    [
+      "of another fuller version",
+      { "sold-2": "sold-3", "sold-3": "sold-4" },
+      "sold-2 is a fuller version of sold-3, which is a fuller version itself.",
+    ],
+    [
+      "of itself",
+      { "sold-2": "sold-2" },
+      "sold-2 is a fuller version of sold-2, which is a fuller version itself.",
+    ],
+    [
+      "beside a second one",
+      { "sold-2": "sold-4", "sold-3": "sold-4" },
+      "The phrase sold-4 has more than one fuller version.",
+    ],
+  ])("%s is refused", (_name, fullerVersions, problem) => {
+    for (const mode of buildModes) {
+      expect(problems(mode, withFullerVersions(fullerVersions))).toEqual([problem]);
+    }
+  });
+
+  test("is found from its simple phrase, with its own access, and not the other way round", () => {
+    const packs = withFullerVersions({ "sold-4": "greetings-phrase" });
+    const catalog = createContentCatalog("live", libraryFrom(packs));
+    expect(catalog.fullerVersion("greetings-phrase")).toMatchObject({
+      id: "sold-4",
+      access: "pass",
+      topicId: "shopping",
+    });
+    expect(catalog.fullerVersion("sold-4")).toBeUndefined();
+    expect(catalog.fullerVersion("nobody")).toBeUndefined();
+    expect(catalog.topics.filter((summary) => "fullerVersions" in summary)).toEqual([]);
+  });
+
+  test("that a build does not show is not named", () => {
+    const packs = withFullerVersions({ "sold-4": "greetings-phrase" });
+    const more = topicPack("fruit", "pass", {
+      phrases: sold.map((id) => phraseCard({ id: `fruit-${id}` })),
+      topic: topic({
+        access: "pass",
+        scenes: [scene({ id: "fruit-scene", phrases: sold.map((id) => `fruit-${id}`) })],
+      }),
+    });
+    const catalog = createContentCatalog("live", libraryFrom([...packs, more]), ["shopping"]);
+    expect(catalog.fullerVersion("greetings-phrase")).toBeUndefined();
+  });
+});
+
 describe("every build refuses", () => {
   test("a phrase in two Topics", () => {
     const again = topicPack("fruit", "pass", {

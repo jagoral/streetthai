@@ -60,10 +60,14 @@ export function waitingCuts({ manifest, published, decisions }: Library): readon
     });
 }
 
-/** What a Topic says about itself in a pack that holds only the phrases in `held`. */
+/**
+ * What a Topic says about itself in a pack that holds only the phrases in `held`, when Learners have the
+ * items in `known`. A fuller version is named only together with its simple phrase.
+ */
 export function packTopic(
   { title, about }: Topic,
   held: ReadonlySet<string>,
+  known: ReadonlySet<string> | ReadonlyMap<string, unknown>,
 ): PackTopic | undefined {
   if (about === undefined) return undefined;
   const scenes = about.scenes
@@ -72,7 +76,17 @@ export function packTopic(
   const [first] = scenes.flatMap(({ phrases }) => phrases);
   if (first === undefined) return undefined;
   const bestKnown = held.has(about.bestKnown) ? about.bestKnown : first;
-  return { title, ...about, scenes, bestKnown };
+  const { fullerVersions = {}, ...rest } = about;
+  const pairs = Object.entries(fullerVersions).filter(
+    ([fuller, simple]) => held.has(fuller) && known.has(simple),
+  );
+  return {
+    title,
+    ...rest,
+    scenes,
+    bestKnown,
+    ...(pairs.length === 0 ? {} : { fullerVersions: Object.fromEntries(pairs) }),
+  };
 }
 
 /** What a Word Set says about itself in its pack. */
@@ -135,7 +149,7 @@ function refreshedPack(topic: Topic, { library, cards }: Published): StudioPack 
     automatedChecksPassed: sources.every(({ automatedChecksPassed }) => automatedChecksPassed),
     spotCheck: null,
     isWhole: isWhole || published.some(({ id, isWhole: was }) => id === topic.id && was),
-    topic: packTopic(topic, held),
+    topic: packTopic(topic, held, cards),
     wordSet: packWordSet(topic),
     phrases: ofKind("phrase"),
     prices: ofKind("price"),
