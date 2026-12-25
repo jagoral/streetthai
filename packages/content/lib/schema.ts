@@ -163,10 +163,16 @@ export const priceItemSchema = z.strictObject({
     .superRefine(eachMatchesItsVoice),
 });
 
+/** What comes on the plate, in English: the main things of the dish and never everything in it. */
+export const dishDescriptionSchema = english
+  .max(160, "A dish is described in at most 160 characters.")
+  .regex(/^\p{Lu}/u, "It starts with a capital letter.");
+
 export const dishSchema = z.strictObject({
   slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
   status: z.enum(reviewStatuses),
   name: z.string().trim().min(1),
+  description: dishDescriptionSchema,
   sentences: z.record(z.enum(voices), dishSentenceSchema).superRefine(eachMatchesItsVoice),
 });
 

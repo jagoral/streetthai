@@ -55,7 +55,7 @@ export function generatedWord(overrides: Record<string, unknown> = {}): string {
   });
 }
 
-export const marketDish: DishBrief = { id: "joke", name: "Joke", description: "rice porridge" };
+export const marketDish: DishBrief = { id: "joke", name: "Joke", description: "Rice porridge" };
 
 export function generatedDish(overrides: Record<string, unknown> = {}): string {
   return JSON.stringify({ line: politeLine, ...overrides });
@@ -116,6 +116,7 @@ function packOf(finish: FinishLine, overrides: Record<string, unknown>) {
         slug: "joke",
         status: "generated",
         name: "Joke",
+        description: "Rice porridge with minced pork",
         sentences: voiced("joke", krápLine, kâLine),
       },
     ],

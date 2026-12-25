@@ -254,6 +254,13 @@ describe("dishSchema", () => {
   test("rejects a slug that is not lowercase kebab case", () => {
     expect(dishSchema.safeParse(dish({ slug: "Pad Kra Pao" })).success).toBe(false);
   });
+
+  test.each([undefined, "", "grilled chicken", "G".repeat(161)])(
+    "rejects a dish described as %j",
+    (description) => {
+      expect(dishSchema.safeParse(dish({ description })).success).toBe(false);
+    },
+  );
 });
 
 test.each([
