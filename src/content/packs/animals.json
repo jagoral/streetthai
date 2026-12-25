@@ -1,0 +1,470 @@
+{
+  "id": "animals",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": false,
+  "wordSet": {
+    "title": "Animals",
+    "note": "To count animals, say the animal, the number, then dtua. Two dogs are mǎa sɔ̌ɔng dtua.",
+    "endsOn": "so-cute"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-dog",
+      "status": "generated",
+      "meaning": "dog",
+      "lines": {
+        "male": {
+          "thai": "หมา",
+          "syllables": [
+            {
+              "soundSpelling": "mǎa",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["dog"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/animals/word-dog-male-7238d0eaaa05.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.6],
+              "length": 0.89
+            }
+          }
+        },
+        "female": {
+          "thai": "หมา",
+          "syllables": [
+            {
+              "soundSpelling": "mǎa",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["dog"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/animals/word-dog-female-9d3027fb8a1f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.7],
+              "length": 0.94
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-cat",
+      "status": "generated",
+      "meaning": "cat",
+      "lines": {
+        "male": {
+          "thai": "แมว",
+          "syllables": [
+            {
+              "soundSpelling": "mɛɛo",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["cat"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/animals/word-cat-male-bb763b392126.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.66],
+              "length": 0.94
+            }
+          }
+        },
+        "female": {
+          "thai": "แมว",
+          "syllables": [
+            {
+              "soundSpelling": "mɛɛo",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["cat"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/animals/word-cat-female-c6649aac702d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.74],
+              "length": 0.89
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-mosquito",
+      "status": "generated",
+      "meaning": "mosquito",
+      "lines": {
+        "male": {
+          "thai": "ยุง",
+          "syllables": [
+            {
+              "soundSpelling": "yung",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["mosquito"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/animals/word-mosquito-male-fbd775138ebb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.58],
+              "length": 0.86
+            }
+          }
+        },
+        "female": {
+          "thai": "ยุง",
+          "syllables": [
+            {
+              "soundSpelling": "yung",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["mosquito"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/animals/word-mosquito-female-9dbef536782f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.66],
+              "length": 0.84
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-ant",
+      "status": "generated",
+      "meaning": "ant",
+      "lines": {
+        "male": {
+          "thai": "มด",
+          "syllables": [
+            {
+              "soundSpelling": "mót",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ant"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/animals/word-ant-male-1f09e44d2efc.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.5],
+              "length": 0.71
+            }
+          }
+        },
+        "female": {
+          "thai": "มด",
+          "syllables": [
+            {
+              "soundSpelling": "mót",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ant"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/animals/word-ant-female-a8e2f8c1c953.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.58],
+              "length": 0.76
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-cockroach",
+      "status": "generated",
+      "meaning": "cockroach",
+      "lines": {
+        "male": {
+          "thai": "แมลงสาบ",
+          "syllables": [
+            {
+              "soundSpelling": "má",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lɛɛng",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sàap",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["cockroach"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/animals/word-cockroach-male-18d456c0d4f8.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.34, 0.74],
+              "ends": [0.34, 0.74, 1.2],
+              "length": 1.31
+            }
+          }
+        },
+        "female": {
+          "thai": "แมลงสาบ",
+          "syllables": [
+            {
+              "soundSpelling": "má",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lɛɛng",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sàap",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["cockroach"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/animals/word-cockroach-female-8cb3b053dbd1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.34, 0.76],
+              "ends": [0.3, 0.74, 1.28],
+              "length": 1.38
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-gecko",
+      "status": "generated",
+      "meaning": "gecko (a small one on the wall)",
+      "lines": {
+        "male": {
+          "thai": "จิ้งจก",
+          "syllables": [
+            {
+              "soundSpelling": "jîng",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "jòk",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["gecko"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/animals/word-gecko-male-101563f3f757.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.56],
+              "ends": [0.54, 0.86],
+              "length": 1.07
+            }
+          }
+        },
+        "female": {
+          "thai": "จิ้งจก",
+          "syllables": [
+            {
+              "soundSpelling": "jîng",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "jòk",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["gecko"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/animals/word-gecko-female-cf947b3d11f4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.48],
+              "ends": [0.48, 0.86],
+              "length": 1.02
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-snake",
+      "status": "generated",
+      "meaning": "snake",
+      "lines": {
+        "male": {
+          "thai": "งู",
+          "syllables": [
+            {
+              "soundSpelling": "nguu",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["snake"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/animals/word-snake-male-034051539960.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12],
+              "ends": [0.62],
+              "length": 0.91
+            }
+          }
+        },
+        "female": {
+          "thai": "งู",
+          "syllables": [
+            {
+              "soundSpelling": "nguu",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["snake"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/animals/word-snake-female-91f46b4c8a24.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14],
+              "ends": [0.4],
+              "length": 0.86
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-monkey",
+      "status": "generated",
+      "meaning": "monkey",
+      "lines": {
+        "male": {
+          "thai": "ลิง",
+          "syllables": [
+            {
+              "soundSpelling": "ling",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["monkey"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/animals/word-monkey-male-32e6bdae3545.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.54],
+              "length": 0.78
+            }
+          }
+        },
+        "female": {
+          "thai": "ลิง",
+          "syllables": [
+            {
+              "soundSpelling": "ling",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["monkey"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/animals/word-monkey-female-8fd2fea30ca5.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2],
+              "ends": [0.64],
+              "length": 0.84
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-elephant",
+      "status": "generated",
+      "meaning": "elephant",
+      "lines": {
+        "male": {
+          "thai": "ช้าง",
+          "syllables": [
+            {
+              "soundSpelling": "cháang",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["elephant"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/animals/word-elephant-male-ed7154af8b39.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.76],
+              "length": 0.99
+            }
+          }
+        },
+        "female": {
+          "thai": "ช้าง",
+          "syllables": [
+            {
+              "soundSpelling": "cháang",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["elephant"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/animals/word-elephant-female-e02a26bf8948.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.8],
+              "length": 1.02
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

@@ -9055,6 +9055,79 @@
     "buildUps": []
   },
   {
+    "id": "animals",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": false,
+    "wordSet": {
+      "title": "Animals",
+      "note": "To count animals, say the animal, the number, then dtua. Two dogs are mǎa sɔ̌ɔng dtua.",
+      "endsOn": "so-cute",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɛ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-dog",
+        "status": "generated",
+        "meaning": "dog",
+        "isVoiced": true
+      },
+      {
+        "id": "word-cat",
+        "status": "generated",
+        "meaning": "cat",
+        "isVoiced": true
+      },
+      {
+        "id": "word-mosquito",
+        "status": "generated",
+        "meaning": "mosquito",
+        "isVoiced": true
+      },
+      {
+        "id": "word-ant",
+        "status": "generated",
+        "meaning": "ant",
+        "isVoiced": true
+      },
+      {
+        "id": "word-cockroach",
+        "status": "generated",
+        "meaning": "cockroach",
+        "isVoiced": true
+      },
+      {
+        "id": "word-gecko",
+        "status": "generated",
+        "meaning": "gecko (a small one on the wall)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-snake",
+        "status": "generated",
+        "meaning": "snake",
+        "isVoiced": true
+      },
+      {
+        "id": "word-monkey",
+        "status": "generated",
+        "meaning": "monkey",
+        "isVoiced": true
+      },
+      {
+        "id": "word-elephant",
+        "status": "generated",
+        "meaning": "elephant",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "weather-and-nature",
     "automatedChecksPassed": true,
     "spotCheck": null,
