@@ -47,8 +47,10 @@ export function boxOf(element: Element): DOMRect {
   return element.getBoundingClientRect();
 }
 
+/** Every link and button that the layout shows is large enough for a finger. */
 export function expectTargets(container: Element): void {
   for (const target of container.querySelectorAll("a, button")) {
+    if (!target.checkVisibility()) continue;
     const { width, height } = boxOf(target);
     const name = target.getAttribute("aria-label") ?? target.textContent;
     expect(Math.min(width, height), `${name}`).toBeGreaterThanOrEqual(44);

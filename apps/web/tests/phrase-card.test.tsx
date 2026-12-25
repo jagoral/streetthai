@@ -3,7 +3,7 @@ import { allPhrases } from "./all-phrases.ts";
 import { designTokens, designTokensCss, tones, type Tone } from "@streetthai/ui";
 import { useParams } from "@tanstack/react-router";
 import { afterEach, beforeAll, describe, expect, test } from "vitest";
-import { cdp, page, userEvent } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import globalCss from "../src/styles.css?inline";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
@@ -26,6 +26,7 @@ import {
 } from "./screen-checks.ts";
 import { TopicPage } from "./topic-page.tsx";
 import { resetZoom, zoomText } from "./zoom-text.ts";
+import { touch } from "./touch.ts";
 
 const thaiScript = /[฀-๿]/;
 
@@ -502,24 +503,6 @@ async function longestCard(): Promise<TopicPhrase> {
 /** Lets the page draw `count` frames, in which a closed sheet could still take the focus back. */
 async function nextFrames(count: number): Promise<void> {
   for (let frame = 0; frame < count; frame += 1) await new Promise(requestAnimationFrame);
-}
-
-interface Finger {
-  x: number;
-  y: number;
-}
-
-type TouchType = "touchStart" | "touchMove" | "touchEnd";
-
-async function touch(type: TouchType, touchPoints: readonly Finger[]): Promise<void> {
-  const frame = window.frameElement?.getBoundingClientRect();
-  await cdp().send("Input.dispatchTouchEvent", {
-    type,
-    touchPoints: touchPoints.map(({ x, y }) => ({
-      x: x + (frame?.left ?? 0),
-      y: y + (frame?.top ?? 0),
-    })),
-  });
 }
 
 /** A sheet stays inside the screen and scrolls to its end, with targets and text as on the card. */

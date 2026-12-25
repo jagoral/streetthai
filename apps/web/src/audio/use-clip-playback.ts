@@ -13,6 +13,11 @@ export interface ClipPlaybackOptions {
   playbackRate?: number;
   /** Called when a clip sounded to its end, not when it was stopped, replaced or refused. */
   onEnd?: (() => void) | undefined;
+  /**
+   * Called when a clip did not come to its end: it could not load, or the browser refused or stopped it, as
+   * a call does. Not when this screen stopped it.
+   */
+  onBroken?: ((reason: "failed" | "stopped") => void) | undefined;
 }
 
 export type ClipPlaybackStatus = "idle" | "playing" | "failed";
@@ -46,11 +51,13 @@ export function useClipPlayback({
   turn = 0,
   playbackRate = 1,
   onEnd,
+  onBroken,
 }: ClipPlaybackOptions): ClipPlayback {
   const current = useRef<Run | undefined>(undefined);
   const prepared = useRef<Run | undefined>(undefined);
   const rate = useRef(playbackRate);
   const ended = useRef(onEnd);
+  const broken = useRef(onBroken);
   const [shown, setShown] = useState<ShownStatus>({ url, status: "idle" });
 
   const stop = useCallback(() => {
@@ -63,7 +70,7 @@ export function useClipPlayback({
   const toggle = useCallback(() => {
     if (url === undefined) return;
     if (ownsPlayer(audio, current)) stop();
-    else start({ audio, url, playbackRate: rate.current, current, show: setShown, ended });
+    else start({ audio, url, playbackRate: rate.current, current, show: setShown, ended, broken });
   }, [audio, url, stop]);
 
   const prepare = useCallback(
@@ -87,7 +94,8 @@ export function useClipPlayback({
 
   useEffect(() => {
     ended.current = onEnd;
-  }, [onEnd]);
+    broken.current = onBroken;
+  }, [onBroken, onEnd]);
 
   useEffect(() => {
     rate.current = playbackRate;
@@ -100,7 +108,7 @@ export function useClipPlayback({
 
   useEffect(() => {
     if (autoPlay && url !== undefined) {
-      start({ audio, url, playbackRate: rate.current, current, show: setShown, ended });
+      start({ audio, url, playbackRate: rate.current, current, show: setShown, ended, broken });
     } else {
       setShown((last) => (last.status === "playing" ? { url, status: "idle" } : last));
     }
@@ -130,9 +138,10 @@ interface StartOptions {
   readonly current: RefObject<Run | undefined>;
   readonly show: (shown: ShownStatus) => void;
   readonly ended: RefObject<(() => void) | undefined>;
+  readonly broken: RefObject<ClipPlaybackOptions["onBroken"]>;
 }
 
-function start({ audio, url, playbackRate, current, show, ended }: StartOptions): void {
+function start({ audio, url, playbackRate, current, show, ended, broken }: StartOptions): void {
   const run = { url };
   current.current = run;
   lastStartedRuns.set(audio, run);
@@ -148,7 +157,8 @@ function start({ audio, url, playbackRate, current, show, ended }: StartOptions)
       if (settle("idle")) ended.current?.();
     },
     (error) => {
-      settle(error instanceof ClipPlaybackError ? "failed" : "idle");
+      const hasFailed = error instanceof ClipPlaybackError;
+      if (settle(hasFailed ? "failed" : "idle")) broken.current?.(hasFailed ? "failed" : "stopped");
     },
   );
 }

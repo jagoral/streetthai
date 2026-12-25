@@ -5,8 +5,16 @@ import {
   type WordSetSummary,
 } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
-import { useCallback, useRef, useState, type RefObject } from "react";
+import {
+  useCallback,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type RefObject,
+} from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
+import type { Clock } from "../../billing/clock.ts";
 import type { ListAccess } from "../../billing/last-access.ts";
 import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
@@ -22,6 +30,7 @@ import { listSearch, originSearch, type SetOrigin } from "../saved/list-search.t
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import { hasPicture, TopicPicture } from "../topics/topic-picture.tsx";
 import { seePass } from "../topics/topic-words.ts";
+import { PlayAllButton } from "./play-all-button.tsx";
 import {
   closingTitle,
   countSetWords,
@@ -31,6 +40,8 @@ import {
   wordsOf,
   wordsTitle,
 } from "./set-words.ts";
+import { GLIDE_MS } from "./glide-scroll.ts";
+import { closingRowOf, FADE_MS, rowsOf, usePlayAll, type PlayAllHere } from "./use-play-all.ts";
 import type { SetWords } from "./use-set-words.ts";
 import { WaitingWordRow, WordRow } from "./word-row.tsx";
 
@@ -44,6 +55,7 @@ export interface WordSetScreenProps {
   /** The Learner's access, or `undefined` while the app does not know it. */
   access: ListAccess | undefined;
   audio: AudioPlayer;
+  clock: Pick<Clock, "sleep">;
   voice: Voice;
   motion?: RideMotion | undefined;
   focusReturn: FocusReturn;
@@ -62,6 +74,7 @@ export function WordSetScreen({
   topic,
   access,
   audio,
+  clock,
   voice,
   motion,
   focusReturn,
@@ -72,11 +85,18 @@ export function WordSetScreen({
   const topicBehind = from === "topic" ? topic : undefined;
   const passButton = useOpener(focusReturn, openerIn(wordsOf(set.id), "pass"));
   const hint = useRef<HTMLParagraphElement>(null);
-  const hasSound = words.cards.some(({ lines }) => lines[voice].clip !== undefined);
+  const page = useRef<HTMLDivElement>(null);
+  const smallStop = useRef<HTMLButtonElement>(null);
+  const playAll = usePlayAll({ cards: words.cards, voice, clock, motion, page });
+  const isOn = playAll.state.at !== undefined;
+  const isWaiting = state === "loading";
+  const hasPlayAll = isWaiting || (state === "ready" && playAll.canPlay);
+  useStopFocus(smallStop, page, playAll);
 
   return (
     <ScreenFrame
       slot="word-set"
+      className="lg:mx-auto lg:w-full lg:max-w-120"
       headerClassName="px-3"
       header={
         <Link
@@ -95,8 +115,10 @@ export function WordSetScreen({
       }
       {...(state === "locked" || state === "failed"
         ? {
-            footerClassName:
-              "bg-linear-to-b from-transparent to-background to-30% pt-11 pr-[max(24px,env(safe-area-inset-right,0px))] pb-[max(24px,env(safe-area-inset-bottom,0px))] pl-[max(24px,env(safe-area-inset-left,0px))]",
+            footerClassName: cn(
+              actBarClassName,
+              "bg-linear-to-b from-transparent to-background to-30%",
+            ),
             footer:
               state === "locked" ? (
                 <Link to="/plans" search={{ set: set.id }} {...passButton} className={actClassName}>
@@ -115,9 +137,37 @@ export function WordSetScreen({
                 </button>
               ),
           }
-        : {})}
+        : hasPlayAll
+          ? {
+              footerClassName: cn(actBarClassName, "@container pointer-events-none isolate"),
+              footer: (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "absolute inset-0 -z-10 bg-linear-to-b from-transparent to-background to-30% transition-opacity duration-140 ease-settle",
+                      !isOn && "@max-[264px]:opacity-0",
+                    )}
+                  />
+                  <PlayAllButton
+                    isOn={isOn}
+                    isWaiting={isWaiting}
+                    onToggle={playAll.toggle}
+                    className="min-h-16 w-full gap-2 px-5 py-2 text-ui-lead-lg @max-[264px]:hidden"
+                  />
+                  <PlayAllButton
+                    ref={smallStop}
+                    isOn
+                    isWaiting={!isOn}
+                    onToggle={playAll.toggle}
+                    className="mx-auto min-h-12 gap-1.5 pr-5 pl-3.5 text-ui-lead @min-[264px]:hidden"
+                  />
+                </>
+              ),
+            }
+          : {})}
     >
-      <div className="@container flex flex-1 flex-col px-6">
+      <div ref={page} className="@container flex flex-1 flex-col px-6">
         <div className="flex min-h-31.5 items-start justify-between gap-4 pb-3.5">
           <div className="flex min-w-0 flex-1 flex-col items-start pt-2.5">
             <h1 className="text-ui-xl font-medium text-balance">{set.title}</h1>
@@ -147,14 +197,30 @@ export function WordSetScreen({
             />
           )}
         </div>
+        {hasPlayAll && (
+          <PlayAllButton
+            isOn={false}
+            isWaiting={isWaiting}
+            isAway={isOn}
+            onToggle={playAll.toggle}
+            className="mb-4 min-h-16 w-full gap-2 px-5 py-2 text-ui-lead-lg @min-[264px]:hidden"
+          />
+        )}
         {state === "ready" || state === "loading" || state === "failed" ? (
-          <Hint line={hint} set={set} state={state} cards={words.cards} hasSound={hasSound} />
+          <Hint
+            line={hint}
+            set={set}
+            state={state}
+            cards={words.cards}
+            hasSound={playAll.canPlay}
+          />
         ) : null}
         {state === "ready" ? (
           <WordRows
             set={set}
             cards={words.cards}
             isLate={words.isLate}
+            playAll={playAll}
             audio={audio}
             voice={voice}
             motion={motion}
@@ -189,6 +255,8 @@ export function WordSetScreen({
   );
 }
 
+const actBarClassName =
+  "pt-11 pr-[max(24px,env(safe-area-inset-right,0px))] pb-[max(24px,env(safe-area-inset-bottom,0px))] pl-[max(24px,env(safe-area-inset-left,0px))]";
 const actClassName =
   "screen-act flex min-h-16 w-full items-center justify-center rounded-full bg-primary px-5 py-2 text-center text-ui-lead-lg font-medium text-primary-foreground transition-[scale] duration-120 ease-settle touch-control active:scale-97 motion-reduce:active:scale-100";
 
@@ -279,35 +347,99 @@ function Hint({ line, set, state, cards, hasSound }: HintProps) {
 
 interface WordRowsProps extends SetProps {
   cards: readonly RowCard[];
+  playAll: PlayAllHere;
   isLate: boolean;
   audio: AudioPlayer;
   voice: Voice;
   motion: RideMotion | undefined;
 }
 
-function WordRows({ set, cards, ...row }: WordRowsProps) {
+function WordRows({ set, cards, playAll, ...row }: WordRowsProps) {
   const [last, setLast] = useState<string | undefined>(undefined);
-  const playIn = useCallback((id: string) => setLast(id), []);
+  const { state, message, tapRow, onHeard, onBroken } = playAll;
+  const { at, turn, failed } = state;
+  if (at !== undefined && last !== undefined) setLast(undefined);
+  const tap = useCallback(
+    (index: number, id: string, isPointer: boolean) => {
+      const isDealtWith = tapRow(index, isPointer);
+      if (!isDealtWith) setLast(id);
+      return isDealtWith;
+    },
+    [tapRow],
+  );
   const lanes = hasLanes(cards);
   return (
-    <ul aria-label={set.title} className="-mx-4 pt-3">
-      {cards.map((card) => (
-        <WordRow
-          key={card.id}
-          card={card}
-          isLast={card.id === last}
-          onPlay={playIn}
-          lanes={lanes}
-          {...row}
-        />
-      ))}
-    </ul>
+    <>
+      <ul
+        aria-label={set.title}
+        data-ride-still={at === undefined ? undefined : ""}
+        data-slides={at?.slides === true ? "" : undefined}
+        className="word-rows -mx-4 pt-3"
+        style={fillTimes}
+      >
+        {cards.map((card, index) => (
+          <WordRow
+            key={card.id}
+            card={card}
+            index={index}
+            isLast={at === undefined ? card.id === last : index === at.index}
+            onTap={tap}
+            step={index === at?.index ? at.step : undefined}
+            turn={index === at?.index ? turn : 0}
+            isPassedOver={failed.includes(card.id)}
+            onHeard={onHeard}
+            onBroken={onBroken}
+            lanes={lanes}
+            {...row}
+          />
+        ))}
+      </ul>
+      <p aria-live="polite" className="pt-2 text-ui-sm text-muted-foreground empty:pt-0">
+        {message}
+      </p>
+    </>
   );
 }
+
+const fillTimes: FillTimes = { "--fill-slide": `${GLIDE_MS}ms`, "--fill-fade": `${FADE_MS}ms` };
+
+type FillTimes = CSSProperties & Readonly<Record<`--fill-${string}`, string>>;
 
 interface ClosingRowProps extends SetProps {
   from: SetOrigin | undefined;
   focusReturn: FocusReturn;
+}
+
+/**
+ * With large text Play all scrolls with the page and a small Stop at the bottom has the focus meanwhile. It
+ * gives the focus to the row that opens the phrase at the end, and to the row that played after Stop.
+ */
+function useStopFocus(
+  stop: RefObject<HTMLButtonElement | null>,
+  page: RefObject<HTMLElement | null>,
+  { state: { at, hasEnded } }: PlayAllHere,
+): void {
+  const isOn = at !== undefined;
+  const place = useRef<number>(undefined);
+  useLayoutEffect(() => {
+    if (at !== undefined) place.current = at.index;
+  }, [at]);
+  useLayoutEffect(() => {
+    if (isOn) {
+      if (
+        document.activeElement === document.body ||
+        page.current?.contains(document.activeElement)
+      )
+        stop.current?.focus({ preventScroll: true });
+      return;
+    }
+    const played = place.current;
+    if (played === undefined || document.activeElement !== stop.current) return;
+    const next = hasEnded
+      ? closingRowOf(page.current)
+      : rowsOf(page.current)[played]?.querySelector("button");
+    next?.focus({ preventScroll: true });
+  }, [hasEnded, isOn, page, stop]);
 }
 
 /** The phrase that uses a word of the set. */
@@ -320,7 +452,7 @@ function ClosingRow({ set, from, focusReturn }: ClosingRowProps) {
       search={listSearch(undefined, { id: set.id, ...originSearch(from) })}
       {...opener}
       data-slot="closing-row"
-      className="-mx-4 mt-4 flex min-h-18.5 items-center gap-3 rounded-3xl bg-card py-3.5 pr-2 pl-4 text-card-foreground transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-muted"
+      className="-mx-4 mt-4 flex min-h-18.5 scroll-mt-20 scroll-mb-32 items-center gap-3 rounded-3xl bg-card py-3.5 pr-2 pl-4 text-card-foreground transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-muted"
     >
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="text-ui-lead font-medium">{closingTitle(set)}</span>{" "}

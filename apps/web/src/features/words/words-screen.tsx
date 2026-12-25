@@ -34,6 +34,7 @@ export function WordsScreen({ sets, access, from, focusReturn, onBack }: WordsSc
   return (
     <ScreenFrame
       slot="words"
+      className="lg:mx-auto lg:w-full lg:max-w-120"
       headerClassName="px-3"
       header={
         <Link
