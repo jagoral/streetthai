@@ -9,15 +9,15 @@ export interface SceneMarkProps {
   voice: Voice;
   /** The place of the phrase that stands on Home, where the ball is. */
   next: number;
-  /** The ids of the phrases that were opened. Only their strokes and the one with the ball have their colour. */
-  opened: ReadonlySet<string>;
+  /** The ids of the phrases that were opened or stood on Home. Only their strokes have their colour. */
+  seen: ReadonlySet<string>;
 }
 
 /** The phrases of a Scene as one small row of joined strokes, beside the name of the Scene. */
-export function SceneMark({ scene, voice, next, opened }: SceneMarkProps) {
+export function SceneMark({ scene, voice, next, seen }: SceneMarkProps) {
   const tones = scene.phrases.map((phrase) => phrase.tones[voice]);
   const width = tones.length * step - gap;
-  const isOpened = (index: number) => index === next || opened.has(scene.phrases[index]?.id ?? "");
+  const isSeen = (index: number) => seen.has(scene.phrases[index]?.id ?? "");
   const place = (index: number, y: number) => ({ x: index * step, y: y * high });
   const ball = place(next, toneStrokePoint(tones[next] ?? "mid", 0).y);
 
@@ -41,7 +41,7 @@ export function SceneMark({ scene, voice, next, opened }: SceneMarkProps) {
             {after !== undefined && (
               <path
                 d={`M${end} ${from}C${end + gap * 0.7} ${from} ${end + gap * 0.3} ${to} ${end + gap} ${to}`}
-                strokeWidth={3}
+                strokeWidth={1.5}
                 className="stroke-stroke-link"
               />
             )}
@@ -53,7 +53,7 @@ export function SceneMark({ scene, voice, next, opened }: SceneMarkProps) {
               strokeWidth={4}
               className={cn(
                 "transition-[stroke] duration-200 ease-settle motion-reduce:transition-none",
-                isOpened(index) ? toneStroke[tone] : "stroke-stroke-locked",
+                isSeen(index) ? toneStroke[tone] : "stroke-stroke-locked",
               )}
             />
           </Fragment>

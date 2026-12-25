@@ -20,14 +20,17 @@ export interface HomeSource {
 
 export interface NextOnHome {
   readonly next: NextPhrase | undefined;
-  /** Whether nothing new is left with the access of now. `next` can be a repeat from before it changed. */
+  /**
+   * Whether nothing new is left with the access of now. `next` can be a repeat from before it changed. The way
+   * back does not end it.
+   */
   readonly isFinished: boolean;
   /** What Next phrase leads to, so that its card can load ahead. After a way back it was there before. */
   readonly following: NextPhrase | undefined;
   /** What stood here before it in this visit, or else the phrase directly before it, if it was opened. */
   readonly previous: NextPhrase | undefined;
-  /** The ids of all phrases that were opened. */
-  readonly opened: ReadonlySet<string>;
+  /** The ids of all phrases that were opened, and of those that stood here in this visit. */
+  readonly seen: ReadonlySet<string>;
   /** Remembers that the next phrase was opened here, and keeps it on the screen. */
   open(): void;
   /** Goes on to the following phrase and opens it. The one it leaves counts as opened too, played or not. */
@@ -95,8 +98,11 @@ export function useNextOnHome({
 
   function goBack() {
     if (next === undefined || previous === undefined || isWaiting) return;
-    setVisit({ before: before.slice(0, -1), held: previous, after: [next, ...after] });
+    const back = { ...previous, isRepeat: previous.isRepeat || isFinished };
+    setVisit({ before: before.slice(0, -1), held: back, after: [next, ...after] });
   }
 
-  return { next, isFinished, following, previous, opened: openedIds(known), open, goOn, goBack };
+  const stoodHere = [...before, ...after, ...(next === undefined ? [] : [next])];
+  const seen = new Set([...openedIds(known), ...stoodHere.map(({ phrase }) => phrase.id)]);
+  return { next, isFinished, following, previous, seen, open, goOn, goBack };
 }

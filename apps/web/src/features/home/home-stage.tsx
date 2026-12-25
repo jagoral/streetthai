@@ -1,6 +1,6 @@
 import { politeWords, type SpokenLine, type Voice } from "@streetthai/content";
 import { useHydrated } from "@tanstack/react-router";
-import { useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
@@ -67,7 +67,7 @@ export function HomeStage({
   hasSkipped = false,
   motion,
 }: HomeStageProps) {
-  const { next, isFinished, following, previous, opened, open, goOn, goBack } = useNextOnHome({
+  const { next, isFinished, following, previous, seen, open, goOn, goBack } = useNextOnHome({
     content,
     places,
     hasPaidAccess,
@@ -111,8 +111,7 @@ export function HomeStage({
       },
     },
   });
-  const openedHere =
-    next?.scene.phrases.filter(({ id }) => id === phrase?.id || opened.has(id)).length ?? 0;
+  const openedHere = next?.scene.phrases.filter(({ id }) => seen.has(id)).length ?? 0;
   const player = isWaiting ? { ...openAndPlay, toggle() {} } : openAndPlay;
   const isSilent = card !== undefined && url === undefined;
   useStageKeys({
@@ -193,7 +192,7 @@ export function HomeStage({
               <p className="flex flex-wrap items-center gap-x-3.5 text-ui-sm grand:text-ui-md">
                 <span className="text-muted-foreground">{next.topic.title}</span>
                 <span>{next.scene.title}</span>
-                <SceneMark scene={next.scene} voice={voice} next={next.index} opened={opened} />
+                <SceneMark scene={next.scene} voice={voice} next={next.index} seen={seen} />
                 <span className="sr-only">{`${next.index + 1} of ${next.scene.phrases.length}`}</span>
                 {!isFinished && (
                   <span className="text-muted-foreground">
@@ -253,23 +252,10 @@ export function HomeStage({
           </StagePlayer>
           <div className="flex shrink-0 gap-2">
             {previous !== undefined && (
-              <button
-                type="button"
-                data-practice=""
-                aria-label="Previous phrase"
-                aria-keyshortcuts="ArrowLeft"
-                onMouseDown={keepFocus}
-                onClick={({ currentTarget }) => {
-                  if (document.activeElement === currentTarget) {
-                    nextKey.current?.focus({ preventScroll: true });
-                  }
-                  openPrevious();
-                }}
-                className={cn(wayClassName, "gap-2 pr-5 pl-4")}
-              >
-                <Chevron direction="back" className="size-4.5" />
-                Previous
-              </button>
+              <PreviousKey
+                onPress={openPrevious}
+                onLeave={() => nextKey.current?.focus({ preventScroll: true })}
+              />
             )}
             <button
               ref={nextKey}
@@ -278,7 +264,7 @@ export function HomeStage({
               aria-keyshortcuts="ArrowRight"
               onMouseDown={keepFocus}
               onClick={openNext}
-              className={cn(wayClassName, "gap-2 pr-4 pl-5")}
+              className={cn(wayClassName, "bg-card pr-4 pl-5 text-card-foreground")}
             >
               Next phrase
               <Chevron direction="forward" className="size-4.5" />
@@ -291,10 +277,46 @@ export function HomeStage({
 }
 
 const wayClassName =
-  "flex h-13 shrink-0 items-center rounded-full bg-card text-ui-md font-medium text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 motion-reduce:active:scale-100";
+  "flex h-13 shrink-0 items-center gap-2 rounded-full text-ui-md font-medium transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 motion-reduce:active:scale-100";
 const soundsClassName =
   "group/way ml-2 inline-flex min-h-6 items-center gap-1 rounded-full font-medium whitespace-nowrap text-foreground hover:underline underline-offset-4";
 const noLine: SpokenLine = { syllables: [] };
+
+interface PreviousKeyProps {
+  onPress: () => void;
+  /** Takes the focus when the button goes away with it. */
+  onLeave: () => void;
+}
+
+/** The way back, quieter than Next phrase beside it. */
+function PreviousKey({ onPress, onLeave }: PreviousKeyProps) {
+  const button = useRef<HTMLButtonElement>(null);
+  const leave = useRef(onLeave);
+  useLayoutEffect(() => {
+    leave.current = onLeave;
+  });
+  useLayoutEffect(() => {
+    const key = button.current;
+    return () => {
+      if (key !== null && document.activeElement === key) leave.current();
+    };
+  }, []);
+  return (
+    <button
+      ref={button}
+      type="button"
+      data-practice=""
+      aria-label="Previous phrase"
+      aria-keyshortcuts="ArrowLeft"
+      onMouseDown={keepFocus}
+      onClick={onPress}
+      className={cn(wayClassName, "pr-5 pl-4 text-muted-foreground hover:text-foreground")}
+    >
+      <Chevron direction="back" className="size-4.5" />
+      Previous
+    </button>
+  );
+}
 
 interface PoliteSoundProps {
   voice: Voice;

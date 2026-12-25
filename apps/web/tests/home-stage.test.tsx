@@ -125,12 +125,30 @@ test("the arrow keys go back and on, and the focus never gets lost with the way 
 
   await userEvent.keyboard("{ArrowRight}");
   await expect.element(phrase(second.meaning)).toBeVisible();
-  const back = previousPhrase().element();
-  if (back instanceof HTMLElement) back.focus();
+  previousPhrase().element().focus();
   await userEvent.keyboard("{Enter}");
   await expect.element(phrase(first.meaning)).toBeVisible();
   await expect.element(nextPhrase()).toHaveFocus();
 });
+
+test.each(["{Enter}", "{ArrowLeft}"])(
+  "with the focus on Previous, %s goes back twice and then the focus goes to Next phrase",
+  async (key) => {
+    mountHome();
+    const [first, second, third] = freeTopicPhrases();
+    if (!first || !second || !third) throw new Error("the free Topics are too short");
+    await nextPhrase().click();
+    await nextPhrase().click();
+    await expect.element(phrase(third.meaning)).toBeVisible();
+    previousPhrase().element().focus();
+    await userEvent.keyboard(key);
+    await expect.element(phrase(second.meaning)).toBeVisible();
+    await expect.element(previousPhrase()).toHaveFocus();
+    await userEvent.keyboard(key);
+    await expect.element(phrase(first.meaning)).toBeVisible();
+    await expect.element(nextPhrase()).toHaveFocus();
+  },
+);
 
 test("a phrase counts as opened once it plays, and the ball stays with it", async () => {
   const { places } = mountHome();
@@ -152,6 +170,8 @@ test("in a new visit Previous leads to the opened phrase directly before, and st
   await expect.poll(() => audio.started).toHaveLength(1);
   expect(places.read().opened).toEqual(opened);
   await expect.element(previousPhrase()).not.toBeInTheDocument();
+  await expect.element(page.getByText("2 of 5 opened", { exact: true })).toBeVisible();
+  expect(coloured()).toEqual([false, true, true, false, false]);
   await nextPhrase().click();
   await expect.element(phrase("Less sweet, please.")).toBeVisible();
 });

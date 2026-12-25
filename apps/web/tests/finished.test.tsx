@@ -296,6 +296,11 @@ describe("on a desktop", () => {
     expect(count.elements()).toEqual([]);
     expect(seen.at(0)).toBe("How much is this?");
     expect(new Set(seen).size).toBe(everyFree.length);
+    for (const _ of everyFree) {
+      await page.getByRole("button", { name: "Previous phrase" }).click();
+      await expect.element(heading(allFree)).toBeVisible();
+    }
+    expect(count.elements()).toEqual([]);
   });
 
   test("a finished Topic says so and leads on to the next one", async () => {
