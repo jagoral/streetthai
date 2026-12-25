@@ -7,7 +7,13 @@ import { PlayButton } from "../../components/play-button.tsx";
 import { cn } from "../../lib/utils.ts";
 import { browserMotion, type RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
-import { KeyHint, StageChoice, StagePlayer, voiceOptions } from "../../stage/stage-controls.tsx";
+import {
+  KeyHint,
+  StageChoice,
+  StagePlayer,
+  StageSlower,
+  voiceOptions,
+} from "../../stage/stage-controls.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
@@ -24,6 +30,7 @@ import { choiceState, choiceWords, PickNow, type ChoiceState } from "./answer-ch
 import { stagePill, stageQuiet, stageTitle } from "./answer-end-stage.tsx";
 import { lineOf, type AskedAnswer } from "./answer-run.ts";
 import { asks, choicesName, howItWorks, leadIn, spokenResult } from "./answers-words.ts";
+import { useSlowReplay } from "./use-slow-replay.ts";
 import { CheckIcon } from "./check-icon.tsx";
 
 export interface AnswerQuestionStageProps {
@@ -69,10 +76,13 @@ export function AnswerQuestionStage({
   const window = useStageWindow();
   const [plays, setPlays] = useState(playAtOnce);
   const heard = useHeard();
+  const isAnswered = pick !== undefined;
+  const slow = useSlowReplay();
   const playback = useClipPlayback({
     audio,
     url: line.clip?.url,
-    autoPlay: plays,
+    ...slow.options,
+    autoPlay: plays || slow.options.autoPlay,
     onEnd: heard.hear,
   });
   const hops = useHops({ playback, window, motion });
@@ -84,7 +94,6 @@ export function AnswerQuestionStage({
   const bend = useRef<(() => void) | undefined>(undefined);
   const titleId = useId();
   const taskId = useId();
-  const isAnswered = pick !== undefined;
   const isFailed = playback.status === "failed";
   const mayPick = heard.isHeard && !isAnswered;
 
@@ -116,6 +125,7 @@ export function AnswerQuestionStage({
   function changeVoice(next: Voice) {
     bend.current?.();
     setPlays(!isAnswered);
+    slow.rest();
     onVoiceChange(next);
   }
 
@@ -258,6 +268,9 @@ export function AnswerQuestionStage({
               />
             }
           >
+            {isAnswered && (
+              <StageSlower slower={slow.isSlower} onSlowerChange={slow.onSlowerChange} />
+            )}
             {isAnswered && (
               <button
                 type="button"

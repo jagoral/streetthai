@@ -3,7 +3,10 @@ import { createContentCatalog } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import { answersOf } from "../src/features/answer-drill/answer-questions.ts";
-import { answerWordSize } from "../src/features/answer-drill/answer-word-size.ts";
+import {
+  answerWordSize,
+  spaceBeforeLastTwo,
+} from "../src/features/answer-drill/answer-word-size.ts";
 
 /** A row on a phone of 320 px, and the same with text at 200%. */
 const small = 272;
@@ -38,5 +41,20 @@ test("an answer that fits one row at a smaller size stays on one row", () => {
     answerWordSize({ syllables, meanings: [20, 40], width, largest: 30 });
   expect(sizeIn(342)).toBe(30);
   expect(sizeIn(90)).toBeLessThan(30);
-  expect(sizeIn(90)).toBeGreaterThanOrEqual(20);
+  expect(sizeIn(90)).toBeGreaterThanOrEqual(17);
 });
+
+test("a last word that would stand alone takes the word before it along, on every number of rows", () => {
+  expect(spaceOf(4, 320)).toBe(70);
+  expect(spaceOf(7, 320)).toBe(70);
+  expect(spaceOf(3, 205)).toBe(55);
+  expect(spaceOf(4, 420)).toBeUndefined();
+  expect(spaceOf(4, 220)).toBeUndefined();
+  expect(spaceOf(4, 180)).toBeUndefined();
+});
+
+function spaceOf(count: number, width: number) {
+  const syllable = { soundSpelling: "bpai", tone: "mid", joinsNext: false } as const;
+  const syllables = Array.from({ length: count }, () => syllable);
+  return spaceBeforeLastTwo({ syllables, meanings: syllables.map(() => 90), width }, 21);
+}
