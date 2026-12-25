@@ -302,6 +302,11 @@ test("a dish that somebody refuses, or asks about, is not found", () => {
   expect(refused.filter(findsDish)).toEqual([]);
 });
 
+test("every food and diet finds no dish beside its words and phrases, so the page says how dishes are found", () => {
+  const typed = [...foods, "vegetarian", "vegan", "fried egg", "nom", "halal", "kosher"];
+  expect(typed.filter((text) => find(text).dishes.length > 0)).toEqual([]);
+});
+
 test("a food still finds its word, and the phrases that say it", () => {
   expect(wordsFor("shrimp")).toContain("shrimp");
   expect(wordsFor("egg")).toContain("egg");

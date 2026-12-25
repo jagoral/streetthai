@@ -203,7 +203,7 @@ export function FoundWords({ found, source, playsPhrases = false, children }: Fo
       {!setsFirst && sets}
       {!phrasesFirst && phrases}
       {!isLockedAbove && dishes}
-      {found.dishes.length === 0 && namesFood(found) && (
+      {found.dishes.length === 0 && (
         <p className="shrink-0 px-4 pt-4.5 text-ui-sm text-pretty text-muted-foreground">
           {howDishesAreFound}
         </p>
@@ -236,27 +236,11 @@ export function FoundStatus({ found, text }: FoundStatusProps) {
   );
 }
 
-/** Without it, a food that finds no dish looks as if no dish had it. */
+/**
+ * It stands wherever a search finds no dish, whatever else it finds: "pla" is fish and finds "plane". Without
+ * it, a Learner who avoids a food could think that no dish has it.
+ */
 const howDishesAreFound = "Dishes are found by their name, not by what is in them.";
-
-/** The Word Sets with what can be in a dish. */
-const foodSets: ReadonlySet<string> = new Set([
-  "foods",
-  "fruits",
-  "coffee",
-  "drinks",
-  "on-the-table",
-]);
-
-/** The phrases on a food that somebody does not eat. */
-const foodPhrases: ReadonlySet<string> = new Set(["no-chili", "dont-eat-pork", "dont-eat-meat"]);
-
-function namesFood({ words, phrases }: Found): boolean {
-  return (
-    words.some(({ set }) => foodSets.has(set.id)) ||
-    phrases.some(({ phrase }) => foodPhrases.has(phrase.id))
-  );
-}
 
 const listFormat = new Intl.ListFormat("en-GB");
 
