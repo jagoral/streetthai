@@ -143,6 +143,21 @@ test("a phrase counts as opened once it plays, and the ball stays with it", asyn
   await expect.element(page.getByText("1 of 5")).toBeInTheDocument();
 });
 
+test("the number of opened phrases has the one that stands on Home, and goes up by one", async () => {
+  const { places } = mountHome();
+  const count = page.getByText(/^\d of 5 opened$/);
+  await expect.element(count).toHaveTextContent("1 of 5 opened");
+  expect(places.read().opened).toEqual([]);
+  await userEvent.keyboard(" ");
+  await expect.element(count).toHaveTextContent("1 of 5 opened");
+  await nextPhrase().click();
+  await expect.element(count).toHaveTextContent("2 of 5 opened");
+  await nextPhrase().click();
+  await expect.element(count).toHaveTextContent("3 of 5 opened");
+  await previousPhrase().click();
+  await expect.element(count).toHaveTextContent("3 of 5 opened");
+});
+
 test("Next phrase counts the phrase it leaves, also one that never played", async () => {
   const { places } = mountHome({ opened: ["how-much"] });
   const [, left, shown] = freeTopicPhrases().slice(
@@ -169,7 +184,7 @@ test("a phrase that was passed over has a grey stroke, also before the one that 
   mountHome({ opened: ["takeaway"] });
   await expect.element(phrase("Less sweet, please.")).toBeVisible();
   expect(coloured()).toEqual([false, true, false, false, false]);
-  await expect.element(page.getByText("1 of 5 opened", { exact: true })).toBeVisible();
+  await expect.element(page.getByText("2 of 5 opened", { exact: true })).toBeVisible();
 });
 
 test("the polite word changes the words without playing, and a click on it keeps Space for Play", async () => {

@@ -48,8 +48,9 @@ export interface HomeStageProps extends HomeSource, HomeContent {
  * Home on a desktop: the next phrase of the Learner's Scene as large as the window allows, ready to play.
  * It counts as opened once it plays, or once the Learner goes on from it. Next phrase opens the one after it
  * and plays it, on into the next Scene and Topic. Previous phrase goes back through the phrases of this visit and
- * plays them, and the way on then leads through the same ones. The polite word is the learner's saved one. Play and Slower stand on the left, and
- * Next phrase keeps its place on the right margin, also while a sound error shows.
+ * plays them, and the way on then leads through the same ones. The line over the phrase says how many of the
+ * Scene were opened, with the one that stands here, so the number never jumps. The polite word is the learner's
+ * saved one. Play and Slower stand on the left, and Next phrase keeps its place on the right margin, also while a sound error shows.
  */
 export function HomeStage({
   content,
@@ -110,7 +111,8 @@ export function HomeStage({
       },
     },
   });
-  const openedHere = next?.scene.phrases.filter(({ id }) => opened.has(id)).length ?? 0;
+  const openedHere =
+    next?.scene.phrases.filter(({ id }) => id === phrase?.id || opened.has(id)).length ?? 0;
   const player = isWaiting ? { ...openAndPlay, toggle() {} } : openAndPlay;
   const isSilent = card !== undefined && url === undefined;
   useStageKeys({
