@@ -1210,6 +1210,263 @@
     "buildUps": []
   },
   {
+    "id": "opinions",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "topic": {
+      "title": "What do you think?",
+      "access": "pass",
+      "story": "You and Nat talk about a film you have both seen. Nat asks what you think, and why. Then a Thai word comes up that you had forgotten.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "yes-no-or-maybe",
+          "title": "Yes, no or maybe",
+          "phrases": [
+            "why",
+            "because-its-fun",
+            "think-so-too",
+            "dont-think-so",
+            "maybe",
+            "not-sure"
+          ]
+        },
+        {
+          "id": "good-or-bad",
+          "title": "Good or bad",
+          "phrases": [
+            "its-good",
+            "not-very-good",
+            "its-easy",
+            "its-difficult",
+            "not-the-same",
+            "which-do-you-like"
+          ]
+        },
+        {
+          "id": "words-and-meanings",
+          "title": "Words and meanings",
+          "phrases": [
+            "what-does-this-mean",
+            "i-remember",
+            "ive-forgotten",
+            "just-joking",
+            "let-me-think"
+          ]
+        }
+      ],
+      "bestKnown": "maybe",
+      "strokes": {
+        "male": [
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ]
+      },
+      "hasPreviewAudio": true
+    },
+    "phrases": [
+      {
+        "id": "why",
+        "status": "generated",
+        "meaning": "Why?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "because-its-fun",
+        "status": "generated",
+        "meaning": "Because it's fun.",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "think-so-too",
+        "status": "generated",
+        "meaning": "I think so too.",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "dont-think-so",
+        "status": "generated",
+        "meaning": "I don't think so.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "maybe",
+        "status": "generated",
+        "meaning": "Maybe.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "not-sure",
+        "status": "generated",
+        "meaning": "I'm not sure.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "its-good",
+        "status": "generated",
+        "meaning": "It's good.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "not-very-good",
+        "status": "generated",
+        "meaning": "It's not very good.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "its-easy",
+        "status": "generated",
+        "meaning": "It's easy.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "its-difficult",
+        "status": "generated",
+        "meaning": "It's difficult.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "not-the-same",
+        "status": "generated",
+        "meaning": "It's not the same.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "which-do-you-like",
+        "status": "generated",
+        "meaning": "Which one do you like?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "what-does-this-mean",
+        "status": "generated",
+        "meaning": "What does this mean?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "i-remember",
+        "status": "generated",
+        "meaning": "I remember.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "ive-forgotten",
+        "status": "generated",
+        "meaning": "I've forgotten.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "just-joking",
+        "status": "generated",
+        "meaning": "I'm just joking.",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "let-me-think",
+        "status": "generated",
+        "meaning": "Let me think for a moment.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      }
+    ],
+    "words": [],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "about-me",
     "automatedChecksPassed": true,
     "spotCheck": null,
