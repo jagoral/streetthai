@@ -15,9 +15,9 @@ const pictureDir = join(import.meta.dirname, "../src/features/topics/pictures");
  * not move when the library grows. The numbers are up to 7% over the builds of 25 December 2026 with 49,
  * 265 and 624 phrases, which take 7.7, 14.3 and 17.1 MB, or 1.9, 3.1 and 3.5 MB compressed. A new kind of
  * page gets an allowance of its own, as a Build-up has for its two pages and its row in the lists of its
- * Topic; `fixed` stays. The Sound Spelling intro has one for its page and its code. Each picture of a
- * Topic has one too, because Topics get their pictures one batch at a time, and no picture may be larger
- * than it.
+ * Topic; `fixed` stays. The Sound Spelling intro has one for its page and its code. A Word Set has one for
+ * its page, its pack and its row, and `wordList` is for their list and their code. Each picture of a Topic
+ * has one too, because Topics get their pictures one batch at a time, and no picture may be larger than it.
  */
 const ceiling = {
   raw: {
@@ -25,6 +25,8 @@ const ceiling = {
     phrase: { free: 122_000, pass: 4_700 },
     topic: { free: 62_000, pass: 57_000 },
     buildUp: { free: 168_000, pass: 6_000 },
+    wordSet: { free: 72_000, pass: 17_000 },
+    wordList: 52_000,
     soundIntro: 170_000,
     picture: 12_500,
   },
@@ -33,6 +35,8 @@ const ceiling = {
     phrase: { free: 24_200, pass: 700 },
     topic: { free: 11_000, pass: 9_000 },
     buildUp: { free: 31_000, pass: 900 },
+    wordSet: { free: 10_800, pass: 2_500 },
+    wordList: 12_000,
     soundIntro: 19_000,
     picture: 2_600,
   },
@@ -59,7 +63,10 @@ const phraseInTopicPage = /<li data-slot="phrase-row".*?<\/li>|<li><a data-pract
 /** The cards that the page hands to the app. */
 const cardsInTopicPage = /cards:\$R\[.*?(?=<\/script>)/gs;
 
-const { phrases, topics, hasSoundIntro } = createContentCatalog("internal", committedLibrary);
+const { phrases, topics, wordSets, hasSoundIntro } = createContentCatalog(
+  "internal",
+  committedLibrary,
+);
 const buildUps = topics.flatMap(({ scenes }) => scenes.flatMap((scene) => scene.buildUps));
 const pages = phrases.flatMap(({ id, access, replies }) =>
   [`phrases/${id}`, ...(replies > 0 ? [`phrases/${id}/replies`] : [])].map((route) => ({
@@ -94,6 +101,17 @@ test("the page of a paid Topic has its text and no Sound Spelling, and no Topic 
     ];
   });
   expect(problems).toEqual([]);
+});
+
+test("the page of a paid Word Set has its English words and no Sound Spelling", () => {
+  const problems = wordSets
+    .filter(({ access }) => access === "pass")
+    .filter(({ id, words }) => {
+      const html = builtFile(`phrases/words/${id}`).toString("utf8").replaceAll("&#x27;", "'");
+      const tells = /soundSpelling|data-slot="tone-syllable|\.mp3/.test(html);
+      return tells || !words.every(({ meaning }) => html.includes(meaning));
+    });
+  expect(problems.map(({ id }) => id)).toEqual([]);
 });
 
 test("the page of a free Topic stays under its ceiling with 40 phrases", () => {
@@ -148,13 +166,24 @@ test("the app a Learner installs stays under its ceiling", () => {
   const urls = precachedUrls();
   const files = urls.map(builtFile);
   const pictures = urls.filter(isPicture).length;
-  const allowed = ({ fixed, phrase, topic, buildUp, soundIntro, picture }: Allowance) =>
+  const allowed = ({
+    fixed,
+    phrase,
+    topic,
+    buildUp,
+    wordSet,
+    wordList,
+    soundIntro,
+    picture,
+  }: Allowance) =>
     fixed +
     (hasSoundIntro ? soundIntro : 0) +
     pictures * picture +
     total(phrases.map(({ access }) => phrase[access])) +
     total(topics.map(({ access }) => topic[access])) +
-    total(buildUps.map(({ access }) => buildUp[access]));
+    total(buildUps.map(({ access }) => buildUp[access])) +
+    (wordSets.length > 0 ? wordList : 0) +
+    total(wordSets.map(({ access }) => wordSet[access]));
   const size = {
     raw: total(files.map((file) => file.length)),
     compressed: total(files.map((file) => gzipSync(file).length)),
@@ -171,6 +200,8 @@ interface Allowance {
   readonly phrase: Readonly<Record<PhraseAccess, number>>;
   readonly topic: Readonly<Record<PhraseAccess, number>>;
   readonly buildUp: Readonly<Record<PhraseAccess, number>>;
+  readonly wordSet: Readonly<Record<PhraseAccess, number>>;
+  readonly wordList: number;
   readonly soundIntro: number;
   readonly picture: number;
 }
