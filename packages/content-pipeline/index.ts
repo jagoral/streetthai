@@ -86,6 +86,7 @@ export {
   UnknownTopicError,
 } from "./lib/recording-gate.ts";
 export { recordTopic, type RecordedTopic, type Recorder } from "./lib/record-library.ts";
+export { readLines } from "./lib/read-lines.ts";
 export { gatherEvidence, type EvidenceSources } from "./lib/gather-evidence.ts";
 export { secondReaders, secondReadRules } from "./lib/data/second-readers.ts";
 export {

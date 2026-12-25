@@ -1,12 +1,10 @@
-import { createReadStream } from "node:fs";
-import { createInterface } from "node:readline";
 import { parseArgs } from "node:util";
-import { createGunzip } from "node:zlib";
 import {
   gatherEvidence,
   libraryFiles,
   PipelineSetupError,
   readLibrary,
+  readLines,
   repoRoot,
   workingCopy,
   writeJson,
@@ -28,8 +26,8 @@ if (dictionary === undefined || subtitles === undefined) {
 }
 const library = await readLibrary(workingCopy(repoRoot));
 const evidence = await gatherEvidence(library, {
-  dictionary: createInterface({ input: createReadStream(dictionary) }),
-  subtitles: createInterface({ input: createReadStream(subtitles).pipe(createGunzip()) }),
+  dictionary: readLines(dictionary),
+  subtitles: readLines(subtitles),
 });
 await writeJson(libraryFiles.evidence, evidence);
 const words = Object.values(evidence.words);

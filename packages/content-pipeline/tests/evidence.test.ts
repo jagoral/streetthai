@@ -1,3 +1,8 @@
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { setImmediate } from "node:timers/promises";
+import { gzipSync } from "node:zlib";
 import { parseStudioPack } from "@streetthai/content";
 import { describe, expect, test } from "vitest";
 import {
@@ -6,6 +11,7 @@ import {
   gatherEvidence,
   libraryItems,
   linesToRead,
+  readLines,
   saidWords,
   secondReadsSchema,
   takeSecondReads,
@@ -89,6 +95,21 @@ describe("gathering the evidence", () => {
     expect(Object.keys(words)).not.toContain("ปลา");
     expect(words["จอด"]).toEqual([]);
   });
+
+  test.each(["th.txt", "th.txt.gz"])(
+    "reads every line of %s, however long it waits",
+    async (name) => {
+      const folder = await mkdtemp(join(tmpdir(), "subtitles-"));
+      const text = Array.from({ length: 50_000 }, (_, index) => `line ${index}\n`).join("");
+      await writeFile(join(folder, name), name.endsWith(".gz") ? gzipSync(text) : text);
+      const lines = readLines(join(folder, name));
+      for (let turn = 0; turn < 200; turn += 1) await setImmediate();
+      let count = 0;
+      for await (const line of lines) count += line.startsWith("line ") ? 1 : 0;
+      await rm(folder, { recursive: true });
+      expect(count).toBe(50_000);
+    },
+  );
 
   test("counts a line without spaces and particle, whole and inside another", async () => {
     const { lines } = await gatherEvidence(market, {
