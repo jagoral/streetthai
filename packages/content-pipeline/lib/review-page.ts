@@ -56,7 +56,7 @@ ${items.map((entry) => entryHtml(entry, isOwner)).join("\n")}
 
 function entryHtml(entry: ReviewEntry, isOwner: boolean): string {
   const { id, textHash, line, female, replies, meaning, intent, old } = entry;
-  return `<article data-id="${escaped(id)}" data-hash="${textHash ?? ""}" data-state="${entry.state}">
+  return `<article data-id="${escaped(id)}" data-hash="${textHash ?? ""}" data-replies="${entry.replyMeaningsHash ?? ""}" data-state="${entry.state}">
 <h3>${escaped(meaning ?? intent)}</h3>
 <p class="tags">${tags(isOwner ? entry : { ...entry, proposal: null })
     .map((tag) => `<span>${escaped(tag)}</span>`)
@@ -78,7 +78,7 @@ ${isOwner ? fact("Proposed", entry.proposal) : ""}
 ${isOwner ? fact("Blind reviewer", entry.review ?? "Not read yet.") : ""}
 ${fact("Tone check", entry.tones.length === 0 ? "Every tone follows from the letters." : entry.tones.join(" "))}
 ${fact("Native speaker", entry.native ?? (entry.mustBeRead.length === 0 ? "Not on the list." : `Must read it (${entry.mustBeRead.join(", ")}).`))}
-${isOwner ? ownerControls(entry) : nativeControls(id)}
+${isOwner ? ownerControls(entry) : nativeControls(entry)}
 </article>`;
 }
 
@@ -138,10 +138,11 @@ ${blockers.length === 0 ? "" : `<p class="blocked">Cannot be approved yet: ${esc
 <label class="note">Note <input data-note autocomplete="off" value="${escaped(note ?? "")}"></label></fieldset>`;
 }
 
-function nativeControls(id: string): string {
+function nativeControls({ id, replyMeaningsHash }: ReviewEntry): string {
+  const parts = replyMeaningsHash === null ? nativeParts : ([...nativeParts, replyPart] as const);
   return `<fieldset><legend>Is it right?</legend>
 <button type="button" data-all-good>All good</button>
-${nativeParts
+${parts
   .map(
     (part) =>
       `<div class="choices"><span>${partLabels[part]}</span>${nativeMarkKinds
@@ -167,7 +168,7 @@ const ownerHelp =
   "Every item needs one decision. Hold and Cut are not recorded, and Change needs a note that says what to write. Look at the items with a Proposal first. Your marks stay in this browser until you export them.";
 
 const nativeHelp =
-  'Read each card as if a visitor said it to you today. "All good" marks the three parts at once. The Thai: would people say it here? The Sound Spelling: is every tone and every long or short vowel as you say it? The tip: is it true? If something is wrong, choose No and write what you would say. Your marks stay in this browser until you export them.';
+  'Read each card as if a visitor said it to you today. "All good" marks the three parts at once. The Thai: would people say it here? The Sound Spelling: is every tone and every long or short vowel as you say it? The tip: is it true? The Word Meanings under the answers: does each word mean this here? If something is wrong, choose No and write what you would say. Your marks stay in this browser until you export them.';
 
 const decisionLabels: Readonly<Record<(typeof decisionKinds)[number], string>> = {
   approve: "Approve",
@@ -176,8 +177,12 @@ const decisionLabels: Readonly<Record<(typeof decisionKinds)[number], string>> =
   cut: "Cut",
 };
 
-const partLabels: Readonly<Record<(typeof nativeParts)[number], string>> = {
+/** Marked apart from the others, because a "no" to it refuses no line. */
+const replyPart = "replyMeanings";
+
+const partLabels: Readonly<Record<(typeof nativeParts)[number] | typeof replyPart, string>> = {
   thai: "The Thai",
   soundSpelling: "The Sound Spelling",
   tip: "The tip",
+  replyMeanings: "The Word Meanings under the answers",
 };

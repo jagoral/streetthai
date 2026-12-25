@@ -1,4 +1,4 @@
-import { approvalBlockers, libraryItems } from "./library-item.ts";
+import { approvalBlockers, libraryItems, nativeRefuses } from "./library-item.ts";
 import type { Library } from "./library.ts";
 import type { LibraryCard } from "./map-lines.ts";
 import {
@@ -8,6 +8,8 @@ import {
   type Decision,
   type NativeVerdict,
 } from "./parse/library-records.ts";
+import { withReplyMeanings } from "./reply-meanings.ts";
+import { replyMeaningsHash, replyReadOf } from "./reply-reads.ts";
 import { ownerPage, saidText } from "./review-page-data.ts";
 import { spokenHash } from "./text-hash.ts";
 import { wordsWithOtherTones } from "./tone-check.ts";
@@ -48,17 +50,25 @@ export function ownerDecisions(library: Library, file: string): Library["decisio
 /**
  * Turns the file the native speaker exported into verdicts on exactly the texts they read. A "yes" to
  * the Sound Spelling of a word whose letters say another tone makes that word an exception. A text is
- * read once, so an old file can never turn a "no" into a "yes".
+ * read once, so an old file can never turn a "no" into a "yes". One that was good is read again only
+ * when its replies have Word Meanings nobody has read.
  */
 export function nativeVerdicts(library: Library, file: string): readonly NativeVerdict[] {
   const { reader, date, verdicts } = parseNativeExport(file);
   const items = new Map(libraryItems(library).map((item) => [item.id, item]));
-  const problems = verdicts.flatMap(({ id, textHash }) => {
+  const problems = verdicts.flatMap(({ id, textHash, replyMeanings }) => {
     const item = items.get(id);
     if (item?.card === undefined || item.hash !== textHash) {
       return [`${id} changed after it was read.`];
     }
-    return item.native === undefined ? [] : [`${id} already has a verdict on this text.`];
+    const card = withReplyMeanings(item.card, library.replyMeanings);
+    if ((replyMeanings?.hash ?? null) !== replyMeaningsHash(card)) {
+      return [`${id} has other Word Meanings in its replies than the ones that were read.`];
+    }
+    const isOpen =
+      item.native === undefined ||
+      (!nativeRefuses(item.native) && replyReadOf(id, card, library.nativeVerdicts) === "unread");
+    return isOpen ? [] : [`${id} already has a verdict on this text.`];
   });
   if (problems.length > 0) throw new ExportRefusedError(problems);
   return [

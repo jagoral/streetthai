@@ -65,9 +65,10 @@ function answerOf(article) {
     const isOld = choice === undefined || ("current" in choice.dataset && !("touched" in article.dataset));
     return isOld ? null : { ...answer, decision: choice.value, note: noteOf(article) };
   }
-  if (chosen.length < 3) return null;
-  const marks = Object.fromEntries(chosen.map((input) => [input.dataset.part, input.value]));
-  return { ...answer, marks, note: noteOf(article) };
+  if (chosen.length < article.querySelectorAll(".choices").length) return null;
+  const { replyMeanings, ...marks } = Object.fromEntries(chosen.map((input) => [input.dataset.part, input.value]));
+  const { replies: hash } = article.dataset;
+  return { ...answer, marks, replyMeanings: hash ? { hash, mark: replyMeanings } : null, note: noteOf(article) };
 }
 const isDone = (article) => article.querySelector("input[data-current]:checked") !== null || answerOf(article) !== null;
 
@@ -83,12 +84,12 @@ function keepDraft() {
 function restoreDraft() {
   let draft = [];
   try { draft = JSON.parse(localStorage.getItem(draftKey) ?? "[]"); } catch {}
-  for (const { id, decision, marks, note } of draft) {
+  for (const { id, decision, marks, replyMeanings, note } of draft) {
     const article = articles.find((candidate) => candidate.dataset.id === id);
     if (article === undefined) continue;
     article.dataset.touched = "";
     for (const input of article.querySelectorAll("input[type=radio]")) {
-      if (!input.disabled) input.checked = input.value === (isOwner ? decision : marks[input.dataset.part]);
+      if (!input.disabled) input.checked = input.value === (isOwner ? decision : { ...marks, replyMeanings: replyMeanings?.mark }[input.dataset.part]);
     }
     article.querySelector("[data-note]").value = note ?? "";
   }

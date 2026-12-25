@@ -119,7 +119,13 @@ describe("the native speaker's verdicts", () => {
   test("an old file cannot turn a no into a yes", () => {
     const { nativeVerdicts: yes } = read(ready, { only: ["joke"] });
     const refused = read(ready, { refused: ["joke"], only: ["joke"] });
-    const verdicts = yes.map(({ id, textHash, marks, note }) => ({ id, textHash, marks, note }));
+    const verdicts = yes.map(({ id, textHash, marks, replyMeanings, note }) => ({
+      id,
+      textHash,
+      marks,
+      replyMeanings,
+      note,
+    }));
     const old = JSON.stringify({ kind: "native-verdicts", reader: "AB", date: day, verdicts });
     expect(() => nativeVerdicts(refused, old)).toThrow(/joke already has a verdict/);
   });
@@ -129,7 +135,9 @@ describe("the native speaker's verdicts", () => {
       .topics.flatMap(({ items }) => items)
       .filter(({ id }) => id === "joke");
     const marks = { thai: "ok", soundSpelling: "ok", tip: "ok" };
-    const verdicts = [{ id: "joke", textHash: joke?.textHash, marks, note: null }];
+    const verdicts = [
+      { id: "joke", textHash: joke?.textHash, marks, replyMeanings: null, note: null },
+    ];
     const file = JSON.stringify({ kind: "native-verdicts", reader: "AB", date: day, verdicts });
     expect(nativeVerdicts(ready, file)).toHaveLength(1);
     const changed = { ...ready, texts: new Map([["joke", generatedDish()]]) };
