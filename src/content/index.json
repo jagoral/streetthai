@@ -2569,7 +2569,7 @@
     "id": "shopping",
     "automatedChecksPassed": true,
     "spotCheck": null,
-    "isWhole": false,
+    "isWhole": true,
     "topic": {
       "title": "Paying and shopping",
       "access": "pass",
@@ -2607,6 +2607,7 @@
           "phrases": [
             "where-atm",
             "change-for-thousand",
+            "write-it-down",
             "pay-by-card",
             "bill-in-a-restaurant",
             "split-bill",
@@ -2803,6 +2804,16 @@
         "tones": {
           "male": "mid",
           "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "write-it-down",
+        "status": "generated",
+        "meaning": "Please write it down for me.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
         },
         "replies": 2
       },
