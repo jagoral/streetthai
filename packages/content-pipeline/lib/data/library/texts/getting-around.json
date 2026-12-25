@@ -25,7 +25,7 @@
   "drive-slower": {
     "meaning": "Please drive a bit slower.",
     "tip": "Say it with a smile and a calm voice, so that the driver does not feel ashamed.",
-    "line": "ขับ=kàp:l=drive ช้า=cháa:h=slowly ๆ=cháa:h=slowly _ หน่อย=nɔ̀i:l=a_little นะ=ná:h=softens *",
+    "line": "ขับ=kàp:l=drive ช้า=cháa:h=slowly ๆ=cháa:h=slowly _ หน่อย=nɔ̀i:l=a_little นะ=ná:h=okay? *",
     "replies": [
       {
         "meaning": "OK, sorry.",
@@ -229,7 +229,7 @@
   "show-me-on-the-map": {
     "meaning": "Can you show me on the map?",
     "tip": "If the spoken answer is too fast, hold out an open map. Nɔ̀i means a little, but here it only softens the request.",
-    "line": "ชี้=chíi:h=point ใน=nai:m=on แผนที่=pɛ̌ɛn:r-tîi:f=map ให้=hâi:f=for_me หน่อย=nɔ̀i:l=a_little ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "line": "ชี้=chíi:h=point ใน=nai:m=in แผนที่=pɛ̌ɛn:r-tîi:f=map ให้=hâi:f=for_me หน่อย=nɔ̀i:l=a_little ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Here it is.",
@@ -280,7 +280,7 @@
   "turn-left-here": {
     "meaning": "Turn left up ahead, please.",
     "tip": "Say this a little before the corner, so that the driver has time to turn safely.",
-    "line": "ข้างหน้า=kâang:f-nâa:f=up_ahead เลี้ยว=líao:h=turn ซ้าย=sáai:h=left นะ=ná:h=softens *",
+    "line": "ข้างหน้า=kâang:f-nâa:f=up_ahead เลี้ยว=líao:h=turn ซ้าย=sáai:h=left นะ=ná:h=okay? *",
     "replies": [
       {
         "meaning": "Sure.",
@@ -297,7 +297,7 @@
   "turn-right-ahead": {
     "meaning": "Turn right up ahead.",
     "tip": "To go the other way, swap kwǎa, right, for sáai, left.",
-    "line": "ข้างหน้า=kâang:f-nâa:f=up_ahead เลี้ยว=líao:h=turn ขวา=kwǎa:r=right นะ=ná:h=softens *",
+    "line": "ข้างหน้า=kâang:f-nâa:f=up_ahead เลี้ยว=líao:h=turn ขวา=kwǎa:r=right นะ=ná:h=okay? *",
     "replies": [
       {
         "meaning": "At this lane?",

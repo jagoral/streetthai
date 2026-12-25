@@ -167,7 +167,7 @@
   "less-sweet": {
     "meaning": "Less sweet, please.",
     "tip": "If they ask how many percent, say hâa-sìp, fifty. That is half sweet.",
-    "line": "หวาน=wǎan:r=sweet น้อย=nɔ́ɔi:h=little นะ=ná:h=softens *",
+    "line": "หวาน=wǎan:r=sweet น้อย=nɔ́ɔi:h=not_much นะ=ná:h=okay? *",
     "replies": [
       {
         "meaning": "Sure, got it.",
@@ -320,7 +320,7 @@
   "to-hospital": {
     "meaning": "Please take me to hospital.",
     "tip": "If they ask which hospital, say tîi glâi tîi-sùt, the nearest. Nɔ̀i means a little, but here it only softens the request.",
-    "line": "พา=paa:m=take ไป=bpai:m=to โรงพยาบาล=roong:m-pá:h-yaa:m-baan:m=hospital หน่อย=nɔ̀i:l=a_little *",
+    "line": "พา=paa:m=take ไป=bpai:m=go โรงพยาบาล=roong:m-pá:h-yaa:m-baan:m=hospital หน่อย=nɔ̀i:l=a_little *",
     "replies": [
       {
         "meaning": "Which hospital?",

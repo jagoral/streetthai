@@ -36,7 +36,7 @@
   "coming-down": {
     "meaning": "I'm coming down now.",
     "tip": "Say it as soon as the rider calls, so that they wait for you.",
-    "line": "กำลัง=gam:m-lang:m=in_progress ลง=long:m=down ไป=bpai:m=go *",
+    "line": "กำลัง=gam:m-lang:m=in_the_middle_of ลง=long:m=down ไป=bpai:m=go *",
     "replies": [
       {
         "meaning": "I'm waiting in front of the building.",
@@ -121,7 +121,7 @@
   "lost-my-key": {
     "meaning": "I've lost my key.",
     "tip": "Swap gun-jɛɛ for what you lost: mʉʉ-tʉ̌ʉ (phone), bàt (card) or grà-bpǎo (bag).",
-    "line": "ทำ=tam:m=caused กุญแจ=gun:m-jɛɛ:m=key หาย=hǎai:r=lost *",
+    "line": "ทำ=tam:m=caused กุญแจ=gun:m-jɛɛ:m=key หาย=hǎai:r=missing *",
     "replies": [
       {
         "meaning": "A new one is two hundred baht.",
@@ -172,7 +172,7 @@
   "rent-transferred": {
     "meaning": "I've transferred it already.",
     "tip": "Say it right after you pay by bank app; oon means to transfer, so it does not work for cash.",
-    "line": "โอน=oon:m=transfer แล้ว=lɛ́ɛo:h=already นะ=ná:h=softens *",
+    "line": "โอน=oon:m=transfer แล้ว=lɛ́ɛo:h=already นะ=ná:h=okay? *",
     "replies": [
       {
         "meaning": "Send me the slip too, please.",
@@ -206,7 +206,7 @@
   "send-me-a-message": {
     "meaning": "Please send me a message instead.",
     "tip": "Say it when a phone call is too fast for you, then let your phone translate the message.",
-    "line": "ช่วย=chûai:f=help พิมพ์=pim:m=type มา=maa:m=to_me แทน=tɛɛn:m=instead นะ=ná:h=softens *",
+    "line": "ช่วย=chûai:f=help พิมพ์=pim:m=type มา=maa:m=to_me แทน=tɛɛn:m=instead นะ=ná:h=okay? *",
     "replies": [
       {
         "meaning": "OK, I'll text you.",
@@ -257,7 +257,7 @@
   "wait-a-moment": {
     "meaning": "Please wait a moment.",
     "tip": "Use it for a wait of a minute or two, such as when the rider calls and you are not ready.",
-    "line": "รอ=rɔɔ:m=wait แป๊บนึง=bpɛ́p:h-nʉng:m=a_moment นะ=ná:h=softens *",
+    "line": "รอ=rɔɔ:m=wait แป๊บนึง=bpɛ́p:h-nʉng:m=a_moment นะ=ná:h=okay? *",
     "replies": [
       {
         "meaning": "Sure, no problem.",
@@ -274,7 +274,7 @@
   "wash-these": {
     "meaning": "Can you wash these for me?",
     "tip": "Fàak means leaving something with someone, so hand over the bag as you ask. Nɔ̀i means a little, but here it only softens the request.",
-    "line": "ฝาก=fàak:l=leave_with_you ซัก=sák:h=wash ผ้า=pâa:f=clothes หน่อย=nɔ̀i:l=a_little ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "line": "ฝาก=fàak:l=leave_with_you ซัก=sák:h=wash ผ้า=pâa:f=laundry หน่อย=nɔ̀i:l=a_little ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Forty baht a kilo.",

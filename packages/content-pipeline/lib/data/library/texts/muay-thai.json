@@ -19,7 +19,7 @@
   "come-again-on-thursday": {
     "meaning": "I'll come again on Thursday.",
     "tip": "Swap in the day you will really come, such as wan jan for Monday.",
-    "line": "วัน=wan:m=day พฤหัส=pá:h-rʉ́:h-hàt:l=Thursday จะ=jà:l=will มา=maa:m=come ใหม่=mài:l=again นะ=ná:h=softens *",
+    "line": "วัน=wan:m=day พฤหัส=pá:h-rʉ́:h-hàt:l=Thursday จะ=jà:l=will มา=maa:m=come ใหม่=mài:l=again นะ=ná:h=okay? *",
     "replies": [
       {
         "meaning": "See you on Thursday!",
@@ -53,7 +53,7 @@
   "get-some-water": {
     "meaning": "I'm going to get some water.",
     "tip": "Gin means eat, but in everyday Thai it also means drink.",
-    "line": "ครู=kruu:m=teacher _ ไป=bpai:m=go กิน=gin:m=drink น้ำ=náam:h=water ก่อน=gɔ̀ɔn:l=first นะ=ná:h=softens *",
+    "line": "ครู=kruu:m=teacher _ ไป=bpai:m=go กิน=gin:m=drink น้ำ=náam:h=water ก่อน=gɔ̀ɔn:l=first นะ=ná:h=okay? *",
     "replies": [
       {
         "meaning": "Go ahead.",
@@ -172,7 +172,7 @@
   "see-you-tomorrow": {
     "meaning": "See you tomorrow.",
     "tip": "Swap prûng-níi for another day, such as wan jan (Monday).",
-    "line": "เจอ=jəə:m=meet กัน=gan:m=each_other พรุ่งนี้=prûng:f-níi:h=tomorrow นะ=ná:h=softens *",
+    "line": "เจอ=jəə:m=meet กัน=gan:m=each_other พรุ่งนี้=prûng:f-níi:h=tomorrow นะ=ná:h=okay? *",
     "replies": [
       {
         "meaning": "See you!",

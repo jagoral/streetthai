@@ -90,7 +90,7 @@ export const streetFood: MapTopic = {
           meaning: "A bit less spicy, please.",
           intent:
             "Ordering a dish at a street food stall. Ask for the dish a bit less spicy, in the shortest polite form: start with the spice level, with no opening request word.",
-          hint: "The tip has nothing about sounds. It says that the dish still has some chili, and that mâi sài prík asks for none at all. The Word Meaning of nɔ̀i is softens. The second reply asks whether the learner wants it not spicy at all.",
+          hint: "Keep the line, the Word Meanings and the replies. The second reply asks whether the learner wants it not spicy at all. The tip, in exactly these words: Nɔ̀i means a little, but here it only softens the request. For no chili at all, say mâi sài prík.",
           sentence: "statement",
           to: "vendor",
           verbs: [],

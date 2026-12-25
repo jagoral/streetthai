@@ -101,7 +101,7 @@
   "on-my-way": {
     "meaning": "I'm on my way.",
     "tip": "Say it only once you have left. Before that, say dǐao bpai (I will go soon).",
-    "line": "กำลัง=gam:m-lang:m=in_progress ไป=bpai:m=go *",
+    "line": "กำลัง=gam:m-lang:m=in_the_middle_of ไป=bpai:m=go *",
     "replies": [
       {
         "meaning": "OK, see you soon.",
