@@ -67,7 +67,13 @@ export function PhrasesDesktop({
         saved?.list === "saved" ? (
           <SavedPane saved={saved} {...list} />
         ) : (
-          <TopicPane topic={topic} set={set} simple={simple} {...list} />
+          <TopicPane
+            topic={topic}
+            set={set}
+            simple={simple}
+            wasFound={saved?.list === "words"}
+            {...list}
+          />
         )
       }
     >

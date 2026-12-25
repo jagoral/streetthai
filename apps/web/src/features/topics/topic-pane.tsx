@@ -11,7 +11,7 @@ import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { phraseLink } from "../phrases/phrase-link.ts";
 import { originSearch, type SetBehind, type SimpleBehind } from "../saved/list-search.ts";
-import { wordsOf } from "../words/set-words.ts";
+import { wordsOf, wordsTitle } from "../words/set-words.ts";
 import { buildUpKey, buildUpLink, buildUpName, phrasesOf, topicsList } from "./topic-words.ts";
 
 export interface TopicPaneProps {
@@ -26,6 +26,8 @@ export interface TopicPaneProps {
   onReplay?: (() => void) | undefined;
   /** The Word Set whose last row opened the phrase. Back leads there, until another phrase opens. */
   set?: (SetBehind & { readonly title: string }) | undefined;
+  /** Whether "Find a word" led to the phrase. Back leads there, until another phrase opens. */
+  wasFound?: boolean;
   /** The simple phrase that led to its Fuller Version. Back leads there, until another phrase opens. */
   simple?: SimpleBehind | undefined;
 }
@@ -44,6 +46,7 @@ export function TopicPane({
   playing = false,
   onReplay,
   set,
+  wasFound = false,
   simple,
 }: TopicPaneProps) {
   const navigate = useNavigate();
@@ -55,12 +58,15 @@ export function TopicPane({
     })),
     ...phrases.map(({ id }) => ({ key: id, link: phraseLink(id, locked) })),
   ]);
-  const back = wayBack(topic, set, simple);
+  const back = wayBack({ topic, set, simple, wasFound });
+  const placeBehind = wasFound ? wordsTitle : (set ?? topic).title;
+  const behind = simple === undefined ? placeBehind : asTitle(simple.meaning);
   const goBack = () => {
     if (simple !== undefined) {
       memory.returnsTo = { id: simple.id, step: undefined };
       return;
     }
+    if (wasFound) return;
     memory.backTo = set === undefined ? phrasesOf(topic.id) : wordsOf(set.id);
   };
   const step = useRowSteps(
@@ -91,7 +97,7 @@ export function TopicPane({
             if (isPlainClick(event)) goBack();
           }}
           activeOptions={{ exact: true }}
-          aria-label={`Back to ${simple === undefined ? (set ?? topic).title : asTitle(simple.meaning)}`}
+          aria-label={`Back to ${behind}`}
           aria-keyshortcuts="Escape"
           className="flex size-11 shrink-0 items-center justify-center rounded-full transition-colors duration-120 ease-settle hover:bg-muted active:bg-tab-pill"
         >
@@ -156,15 +162,17 @@ export function TopicPane({
   );
 }
 
-function wayBack(
-  topic: TopicSummary,
-  set: TopicPaneProps["set"],
-  simple: TopicPaneProps["simple"],
-) {
+function wayBack({
+  topic,
+  set,
+  simple,
+  wasFound,
+}: Pick<TopicPaneProps, "topic" | "set" | "simple" | "wasFound">) {
   if (simple !== undefined) {
     const { id, search } = simple;
     return { to: "/phrases/$id", params: { id }, search, resetScroll: false } as const;
   }
+  if (wasFound === true) return { to: "/phrases/words", resetScroll: false } as const;
   return set === undefined
     ? ({ to: "/topics/$id", params: { id: topic.id }, resetScroll: false } as const)
     : ({

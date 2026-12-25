@@ -11,7 +11,7 @@ import { cn } from "../../lib/utils.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { ListSection } from "../topics/topics-tab.tsx";
-import { findWords } from "./find-words.ts";
+import { findWords, isNothing } from "./find-words.ts";
 import { FoundStatus, FoundWords, type FoundWordsSource } from "./found-words.tsx";
 import { SetRow } from "./set-row.tsx";
 import { wordsList, wordsTitle } from "./set-words.ts";
@@ -34,7 +34,7 @@ export interface WordsScreenProps {
 
 /**
  * Every Word Set on a phone. Sets that need the Thailand Pass have a lock, and open too. When there are many,
- * they stand under their Topics, and a field finds a word in all of them.
+ * they stand under their Topics, and a field finds a word in all of them, and in the phrases.
  */
 export function WordsScreen({
   sets,
@@ -47,7 +47,7 @@ export function WordsScreen({
 }: WordsScreenProps) {
   const [text, setText] = useState(() => memory.findText);
   const hasField = sets.length >= manySets;
-  const found = hasField ? findWords(sets, text) : undefined;
+  const found = hasField ? findWords({ sets, ...source.content }, text) : undefined;
   const row = (set: WordSetSummary) => (
     <SetRow
       key={set.id}
@@ -92,10 +92,10 @@ export function WordsScreen({
               }}
               onEnter={(field) => field.blur()}
             />
-            <FoundStatus found={found} />
+            <FoundStatus found={found} text={text} />
           </div>
         )}
-        {found === undefined ? (
+        {found === undefined || isNothing(found) ? (
           wordSections(sets, topics, access).map(({ key, heading, sets: items }) => (
             <ListSection key={key} heading={heading} hasGaps={false}>
               {items.map(row)}

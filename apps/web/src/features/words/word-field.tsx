@@ -80,7 +80,7 @@ export function WordField({ text, onChange, onKeyDown, onEnter, ref }: WordField
   );
 }
 
-const fieldName = "Find a word";
+const fieldName = "Find a word or phrase";
 
 /** What stands in the field of the page from the server, before the app takes it over. */
 function typedBefore(id: string): string {

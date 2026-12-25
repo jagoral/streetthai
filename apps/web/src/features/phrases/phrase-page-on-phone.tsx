@@ -56,7 +56,7 @@ export function PhrasePageOnPhone() {
       slower={slower}
       voices={voices}
       memory={stage}
-      {...useWalk(set !== undefined || simple !== undefined)}
+      {...useWalk(list === "words" || set !== undefined || simple !== undefined)}
       onOpen={({ id }) =>
         void navigate({
           to: "/phrases/$id",
@@ -83,7 +83,7 @@ export function PhrasePageOnPhone() {
           toRow();
           return;
         }
-        if (list === undefined && set !== undefined) {
+        if (list === "words" || (list === undefined && set !== undefined)) {
           listScroll.returnTo(listName);
           return;
         }
@@ -96,7 +96,7 @@ export function PhrasePageOnPhone() {
 
 /**
  * The phrases beside this one in its Topic, or in Saved, as far as the learner may open them. A phrase that a
- * Word Set or its simple phrase opened stands alone, because the way on leads back there.
+ * Word Set, "Find a word" or its simple phrase opened stands alone, because the way on leads back there.
  */
 function useWalk(
   standsAlone: boolean,
