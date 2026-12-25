@@ -43,6 +43,16 @@ export function missedPrices({ questions, picks }: PriceRound): readonly MissedP
   });
 }
 
+/** Asks only the missed prices again, in the other voice. */
+export function retryRun(run: PriceRun): PriceRun {
+  return {
+    questions: missedPrices(run).map(({ question }) => question),
+    voice: run.voice === "female" ? "male" : "female",
+    index: 0,
+    picks: [],
+  };
+}
+
 /** Keeps an unfinished run for this visit. A finished one is forgotten, so the next starts at 1. */
 export function keepRun(memory: StageMemory, run: PriceRun): void {
   if (run.index < run.questions.length) keptRuns.set(memory, run);

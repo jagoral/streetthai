@@ -178,7 +178,7 @@ test("Escape closes, and Prices opens again at the same answered price, silently
   expect(audio.started).toHaveLength(started);
 });
 
-test("the results count the prices, a card plays and stops its price, and Go again starts at 1", async () => {
+test("the results count the prices, a card plays and stops its price, and Try again asks only the missed ones", async () => {
   const { audio } = mountDrill();
   await expect.element(asks()).toBeVisible();
   await finishRun(new Set([4, 9]));
@@ -194,10 +194,38 @@ test("the results count the prices, a card plays and stops its price, and Go aga
   await settle(main);
   expect(main.scrollHeight).toBeLessThanOrEqual(main.clientHeight);
 
+  await expect.element(page.getByRole("button", { name: "Go again" })).not.toBeInTheDocument();
+  await page.getByRole("button", { name: "Try 2 again" }).click();
+  await expect.element(page.getByText("1 of 2")).toBeVisible();
+  await expect.poll(() => audio.started.at(-1)).toBe(clipOf(4, "female"));
+  for (const index of [4, 9]) {
+    const name = `${priceAt(index).amount} baht`;
+    await page.getByRole("button", { name, exact: true }).click();
+    await userEvent.keyboard("{Enter}");
+  }
+  await expect.element(heading("2 of 2 heard right")).toHaveFocus();
+
   const started = audio.started.length;
   await page.getByRole("button", { name: "Go again" }).click();
   await expect.element(page.getByText("1 of 15")).toBeVisible();
   expect(audio.started).toHaveLength(started);
+});
+
+test("Enter tries the missed price again, but not in the first moment of the end", async () => {
+  const { motion } = mountDrill();
+  await expect.element(asks()).toBeVisible();
+  await finishRun(new Set([4]));
+  await expect.element(heading("14 of 15 heard right")).toHaveFocus();
+  await userEvent.keyboard("{Enter}");
+  await expect.element(heading("14 of 15 heard right")).toBeVisible();
+  motion.advance();
+  motion.advance(500);
+  await expect
+    .poll(async () => {
+      await userEvent.keyboard("{Enter}");
+      return page.getByText("1 of 1").query();
+    })
+    .not.toBeNull();
 });
 
 test("a double click on the last Next stays on the results", async () => {

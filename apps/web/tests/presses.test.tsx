@@ -320,13 +320,13 @@ test.each(screens)(
   },
 );
 
-test("a run of prices by keys thumps on each answer and sounds on each Next, the last one and Go again too", async () => {
+test("a run of prices by keys thumps on each answer and sounds on each Next, the last one and Try again too", async () => {
   const { sounds } = watch();
   const drill = screens.find(({ name }) => name === "Prices");
   if (drill === undefined) throw new Error("no Prices");
   mountOne(drill);
   await expect.element(page.getByRole("button", { name: /baht$/ }).first()).toBeVisible();
-  const done = page.getByRole("button", { name: "Go again" });
+  const done = page.getByRole("button", { name: /^(Go|Try \d+) again/ });
   let answers = 0;
   while (done.query() === null) {
     await userEvent.keyboard("1");

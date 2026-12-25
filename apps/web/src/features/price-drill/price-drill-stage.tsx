@@ -8,7 +8,7 @@ import type { PricesExit } from "./prices-search.ts";
 import { pricesTitle } from "./prices-words.ts";
 import { PriceQuestionStage } from "./price-question-stage.tsx";
 import { PriceResultsStage } from "./price-results-stage.tsx";
-import { keepRun, keptRun, startRun, vendorLine, type PriceRun } from "./price-run.ts";
+import { keepRun, keptRun, retryRun, startRun, vendorLine, type PriceRun } from "./price-run.ts";
 
 export interface PriceDrillStageProps {
   prices: readonly PriceItem[];
@@ -44,6 +44,10 @@ export function PriceDrillStage({ prices, audio, memory, exit, motion }: PriceDr
         run={run}
         prices={prices}
         audio={audio}
+        onRetry={() => {
+          setPlaysNext(true);
+          setRun(retryRun(run));
+        }}
         onAgain={() => {
           setPlaysNext(false);
           setRun(startRun(prices, run.voice));

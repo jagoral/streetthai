@@ -114,8 +114,8 @@ export function AnswerEndStage({
   );
 }
 
-/** In ms. */
-const doublePress = 500;
+/** How long after the last Next another Enter still belongs to it, in ms. */
+export const doublePress = 500;
 
 /** The type of the title on a desktop. */
 export const stageTitle =

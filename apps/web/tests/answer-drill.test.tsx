@@ -123,13 +123,14 @@ test("after the pick the own line of the Learner shows in Thai sounds, and plays
   await expect.element(own).toHaveAttribute("aria-pressed", "false");
 });
 
-test("a low phone leaves out the own line of the Learner, for the words of the answer", async () => {
+test("on a crowded page the own line of the Learner stands under the choices", async () => {
   await page.viewport(320, 568);
   await answer(mountAnswers());
-  await expect.element(page.getByRole("list", { name: "Word by word" })).toBeInTheDocument();
+  const own = page.getByRole("button", { name: /^Play your line: / });
+  await expect.poll(() => own.element().textContent).toMatch(/^You (ask|say)/);
   await expect
-    .element(page.getByRole("button", { name: /^Play your line: / }))
-    .not.toBeInTheDocument();
+    .poll(() => choices().every((one) => boxOf(one).bottom <= boxOf(own.element()).top))
+    .toBe(true);
 });
 
 test("Slower comes after the pick, plays the answer slowly at once, and goes off when it ends", async () => {
