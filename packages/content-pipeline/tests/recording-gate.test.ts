@@ -340,13 +340,15 @@ describe("recording reads only what the owner merged", () => {
     await writeFile(spending, "{}");
     const credits = creditLimit - 10;
     const first = await recordTopic(root, runOf("draft"), async (meter) => {
-      const spoken = async () => ({ value: "spoken", credits: null });
-      await meter.pay("speech", { characters: credits, credits }, spoken);
+      await meter.pay("speech", { characters: credits, credits }, async () => ({
+        value: "spoken",
+        credits: null,
+      }));
       return fakeRecorder().create();
     });
     expect(first.credits.spent).toBe(creditLimit - 5);
     const counted = parseSpending(await readFile(spending, "utf8"));
-    expect(Object.keys(counted)).toEqual(["draft 2027-01-05T09:00:00Z", "earlier"]);
+    expect(Object.keys(counted).toSorted()).toEqual(["draft 2027-01-05T09:00:00Z", "earlier"]);
     await writeFile(spending, "{}");
     const recorder = fakeRecorder();
     await expect(recordTopic(root, runOf("draft"), recorder.create)).rejects.toBeInstanceOf(
