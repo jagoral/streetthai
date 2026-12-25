@@ -38,7 +38,7 @@ export function FinishedNote({
         {hasLocked ? "You have finished all the free phrases" : "You have finished all the phrases"}
       </h2>
       <p className={cn("text-pretty text-muted-foreground", textClassName)}>
-        You can repeat them at any time.
+        You can repeat them, and they stay finished.
         {hasLocked && (
           <>
             {" For "}

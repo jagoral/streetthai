@@ -36,7 +36,7 @@ describe("Home on a phone, once every phrase was opened", () => {
     await expect.element(heading(allFree)).toBeVisible();
     const main = page.getByRole("main").element();
     expect(main.textContent).toContain(
-      "You can repeat them at any time. For the other Topics, you need the paid Thailand Pass.",
+      "You can repeat them, and they stay finished. For the other Topics, you need the paid Thailand Pass.",
     );
     expect(slots("path-stroke-done")).toBe(slots("path-stroke"));
     await expect.element(link("Repeat: How much is this?")).toBeVisible();
@@ -135,7 +135,7 @@ describe("a finished Topic on a phone", () => {
 
   test("says that all is finished once no Topic has anything new, and repeats", async () => {
     const app = await open("/topics/greetings", everyFree);
-    await expect.element(link("Repeat: How much is this?")).toBeVisible();
+    await expect.element(link("Repeat this Topic: How much is this?")).toBeVisible();
     await expect.element(heading(allFree)).toBeVisible();
     await link("the other Topics").click();
     await expect.element(link("The Topic shopping, 2 phrases, locked")).toBeVisible();
@@ -166,13 +166,32 @@ describe("on a desktop", () => {
     await page.viewport(width, height);
     await open("/", everyFree);
     await expect.element(heading(allFree)).toBeVisible();
-    await expect.element(heading("How much is this?")).toBeVisible();
+    await expect.element(heading("Repeat from How much is this?")).toBeVisible();
     await expect.element(page.getByRole("button", { name: "Next phrase" })).toBeVisible();
     const main = page.getByRole("main").element();
     await settle(main);
     expect(main.scrollHeight).toBeLessThanOrEqual(main.clientHeight);
     expectNoHorizontalOverflow(main);
     expectReadable(main, '[data-slot="tone-syllable-text"], h2');
+  });
+
+  test.each([
+    [1024, 768],
+    [1280, 660],
+    [1280, 800],
+  ])("at %i x %i the longest free phrase fits on the finished Home", async (width, height) => {
+    await page.viewport(width, height);
+    const ids = freeIds(frozenCatalog);
+    const long = frozenCatalog.phrases
+      .filter(({ access }) => access === "free")
+      .toSorted((a, b) => b.meaning.length - a.meaning.length)[0];
+    const before = ids[ids.indexOf(long?.id ?? "") - 1] ?? "";
+    await open("/", [...ids.filter((id) => id !== before), before], { content: frozenCatalog });
+    await expect.element(heading(`Repeat from ${long?.meaning}`)).toBeVisible();
+    const main = page.getByRole("main").element();
+    await settle(main);
+    expect(main.scrollHeight).toBeLessThanOrEqual(main.clientHeight);
+    expectNoHorizontalOverflow(main);
   });
 
   test("a finished Topic says so and leads on to the next one", async () => {
@@ -189,7 +208,7 @@ describe("on a desktop", () => {
     await page.viewport(1280, 800);
     await open("/topics/first-days", everyFree);
     await expect.element(heading(allFree)).toBeVisible();
-    await expect.element(page.getByRole("link", { name: /^Repeat: / })).toBeVisible();
+    await expect.element(page.getByRole("link", { name: /^Repeat this Topic: / })).toBeVisible();
   });
 });
 

@@ -41,7 +41,7 @@ export function topicAct({
   if (!isFinished) return { ...act(phrase, "Start"), isFinished, isAllFinished: false };
   const onward = nextOnHome(topics, places, access?.hasPaidAccess === true);
   if (onward === undefined || onward.isRepeat) {
-    return { ...act(phrase, "Repeat"), isFinished, isAllFinished: access !== undefined };
+    return { ...act(phrase, "Repeat this Topic"), isFinished, isAllFinished: access !== undefined };
   }
   const text = `Next: ${onward.topic.title}`;
   return { phrase: onward.phrase, text, name: text, isFinished, isAllFinished: false };

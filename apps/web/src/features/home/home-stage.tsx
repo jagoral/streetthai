@@ -173,7 +173,6 @@ export function HomeStage({
             />
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <p className="flex flex-wrap items-center gap-x-3.5 text-ui-sm grand:text-ui-md">
-                {next.isRepeat && <span className="font-medium">Repeat</span>}
                 <span className="text-muted-foreground">{next.topic.title}</span>
                 <span>{next.scene.title}</span>
                 <SceneMark
@@ -187,7 +186,10 @@ export function HomeStage({
                   <span className="ml-auto text-muted-foreground">Preview Audio</span>
                 )}
               </p>
-              <h2 className="text-ui-title grand:text-ui-title-wide">{next.phrase.meaning}</h2>
+              <h2 className="text-ui-title grand:text-ui-title-wide">
+                {next.isRepeat && <span className="text-muted-foreground">Repeat from </span>}
+                {next.phrase.meaning}
+              </h2>
             </div>
           </div>
           <div

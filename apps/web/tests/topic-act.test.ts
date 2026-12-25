@@ -39,8 +39,8 @@ test("a finished Topic leads on to where Home goes on, by the name of that Topic
 
 test("a finished Topic repeats when nothing new is left that the Learner may open", () => {
   const repeat = {
-    text: "Repeat",
-    name: "Repeat: How much is this?",
+    text: "Repeat this Topic",
+    name: "Repeat this Topic: How much is this?",
     opens: "how-much",
     isFinished: true,
   };
