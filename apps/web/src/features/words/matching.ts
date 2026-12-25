@@ -6,6 +6,10 @@ export interface Matching {
   fits(english: string, extra?: readonly string[]): boolean;
   /** Whether the text has what is looked for as whole words. */
   isNamed(english: string): boolean;
+  /** Whether a phrase may be a result, which it may not when it would look like an answer. */
+  readonly hasPhrases: boolean;
+  /** Whether the text fits only in its explanation, or through another English word. */
+  isAside(english: string): boolean;
   /** The lower, the better. `exact` is the best. */
   rank(english: string): number;
 }
@@ -14,7 +18,7 @@ export interface Matching {
 export const exact = -1;
 
 /** The rank of a meaning that has the text only in its explanation. */
-export const onlyExplained = 6;
+const onlyExplained = 6;
 
 /** `text` as it stands, at the start of any word, or `undefined` before the second letter. */
 export function matchText(text: string): Matching | undefined {
@@ -27,38 +31,46 @@ export function matchText(text: string): Matching | undefined {
     (inFull !== undefined && has(fullText(english), inFull)) ||
     [wanted, ...others].some((part) => has(english, part)) ||
     forms.some((form) => hasWhole(english, form));
+  const rank = (english: string) => {
+    const said = english.replaceAll(/\(.*?\)/g, "");
+    const isFirst = (parts: readonly string[]) =>
+      parts.some((part) => plain(said).startsWith(part)) ? 0 : 1;
+    if (forms.includes(plain(said)) || fullText(said) === inFull) return exact;
+    if (hasWhole(said, wanted)) return isFirst([wanted]);
+    if (forms.some((form) => hasWhole(said, form))) return 2 + isFirst(forms);
+    if (has(said, wanted)) return 4 + isFirst([wanted]);
+    return has(english, wanted) ? onlyExplained : onlyExplained + 1;
+  };
   return {
     fits: (english, extra = []) =>
       fits(english) ||
-      extra.some((word) => forms.includes(word) || (wanted.length >= 4 && word.startsWith(wanted))),
+      extra.some((word) => forms.includes(word) || (wanted.length >= 5 && word.startsWith(wanted))),
     isNamed: (english) =>
       [...forms, ...others.flatMap(withPlurals)].some((form) => hasWhole(english, form)),
-    rank(english) {
-      const said = english.replaceAll(/\(.*?\)/g, "");
-      const isFirst = (parts: readonly string[]) =>
-        parts.some((part) => plain(said).startsWith(part)) ? 0 : 1;
-      if (forms.includes(plain(said)) || fullText(said) === inFull) return exact;
-      if (hasWhole(said, wanted)) return isFirst([wanted]);
-      if (forms.some((form) => hasWhole(said, form))) return 2 + isFirst(forms);
-      if (has(said, wanted)) return 4 + isFirst([wanted]);
-      return has(english, wanted) ? onlyExplained : onlyExplained + 1;
-    },
+    hasPhrases: true,
+    isAside: (english) => rank(english) >= onlyExplained,
+    rank,
   };
 }
 
 /**
  * Every word of `text` that carries its meaning, in any order, as in "where is the toilet". It is for a text
  * that nothing has as it stands. No word that carries meaning is left out: a result for a part of "allergic
- * to shrimp" would look like an answer. What stands behind a "no" fits only behind a "no".
+ * to shrimp" would look like an answer. What somebody does not want fits only behind a "no", and all else only
+ * where no "no" stands before it, so that "egg no" finds no order with an egg.
  */
 export function matchWords(text: string): Matching | undefined {
   const typed = wordsOf(text);
   const meant = typed.filter((word) => !smallWords.has(word));
-  const looked = meant.some((word) => word !== no) ? meant : typed;
+  const hasMeaning = meant.some((word) => word !== no);
+  const looked = hasMeaning ? meant : typed;
   if (looked.length === 0) return undefined;
   const whole = looked.join(" ");
   const last = typed.at(-1);
-  const refused = new Set(looked.includes(no) ? looked.slice(looked.indexOf(no) + 1) : []);
+  const behind = looked.includes(no) ? looked.slice(looked.indexOf(no) + 1) : [];
+  const refused = new Set(
+    hasMeaning && looked.includes(no) && behind.length === 0 ? looked : behind,
+  );
   const isIn = (english: string, word: string) =>
     [...formsOf(word), ...otherWordsFor(word).flatMap(withPlurals)].some((form) =>
       hasWhole(english, form),
@@ -69,16 +81,30 @@ export function matchWords(text: string): Matching | undefined {
     const clauses = clausesOf(english);
     return looked.every((word) => {
       if (word === no) return clauses.some((clause) => hasWhole(clause, no));
-      if (!refused.has(word)) return [...clauses, ...extra].some((part) => isIn(part, word));
-      return clauses.some((clause) => isIn(clause.split(` ${no} `).slice(1).join(" "), word));
+      const isRefused = refused.has(word);
+      return (
+        clauses.some((clause) => {
+          const [before = "", ...after] = clause.split(` ${no} `);
+          return isIn(isRefused ? after.join(" ") : before, word);
+        }) ||
+        (!isRefused && extra.some((part) => isIn(part, word)))
+      );
     });
   };
   return {
     fits,
     isNamed: (english) => fits(english),
+    hasPhrases: !asksWhatIsInside.test(typed.join(" ")),
+    isAside: (english) => !fits(english.replaceAll(/\(.*?\)/g, "")),
     rank: (english) =>
       typed.filter((word) => !clausesOf(english).some((clause) => isIn(clause, word))).length,
   };
+}
+
+/** Whether the "no" stands after what it refuses, as in "pork no". "Pork, no chili" is no result for it. */
+export function endsInNo(text: string): boolean {
+  const typed = wordsOf(text);
+  return typed.length > 1 && typed.at(-1) === no;
 }
 
 /** The parts of a sentence between its signs, in single words, with a space at both ends. */
@@ -95,6 +121,10 @@ function wordsOf(text: string): readonly string[] {
 }
 
 const no = "no";
+
+/** "Is there pork in this", "does it have egg" and "is it safe": only a person who knows the food can say. */
+const asksWhatIsInside =
+  /\bin (?:this|it|that|these|here)\b|\b(?:this|it|that|these|dish|food) (?:have|has|contain|contains)\b|\bsafe\b/;
 
 const fullForms: ReadonlyMap<string, readonly string[]> = new Map([
   ["not", [no]],
@@ -129,7 +159,7 @@ const smallWords: ReadonlySet<string> = new Set(
     "i you he she it we they me us my your our this that these those there here",
     "is are am was were be do does did have has had can could will would shall should may must",
     "what where when who which how much many",
-    "want need like get find go look looking take bring give show buy eat drink",
+    "want need like get find go look looking take bring give show make buy eat drink",
     "nearest closest near nearby please",
   ].flatMap((line) => line.split(" ")),
 );

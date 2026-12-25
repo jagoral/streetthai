@@ -1,6 +1,6 @@
 import type { PhraseSummary, TopicSummary, WordSetSummary, WordSummary } from "@streetthai/content";
 import { extraWords } from "./extra-words.ts";
-import { exact, matchText, matchWords, onlyExplained, type Matching } from "./matching.ts";
+import { endsInNo, exact, matchText, matchWords, type Matching } from "./matching.ts";
 
 export interface FoundWord {
   readonly set: WordSetSummary;
@@ -41,9 +41,10 @@ export interface FindIn {
 export function findWords(where: FindIn, text: string): Found | undefined {
   const asTyped = matchText(text);
   if (asTyped === undefined) return undefined;
+  const wordByWord = matchWords(text);
+  if (wordByWord !== undefined && endsInNo(text)) return look(where, wordByWord);
   const found = look(where, asTyped);
-  const wordByWord = isNothing(found) ? matchWords(text) : undefined;
-  return wordByWord === undefined ? found : look(where, wordByWord);
+  return wordByWord !== undefined && isNothing(found) ? look(where, wordByWord) : found;
 }
 
 export function isNothing(found: Found): boolean {
@@ -55,7 +56,10 @@ export function countFound({ words, sets, phrases }: Omit<Found, "setsFirst">): 
   return [...count(words, "word"), ...count(sets, "set"), ...count(phrases, "phrase")].join(", ");
 }
 
-function look({ sets, phrases, topics }: FindIn, { fits, isNamed, rank }: Matching): Found {
+function look(
+  { sets, phrases, topics }: FindIn,
+  { fits, isNamed, isAside, rank, hasPhrases }: Matching,
+): Found {
   const order = (one: Ranked, other: Ranked) =>
     Number(rank(one.meaning) !== exact) - Number(rank(other.meaning) !== exact) ||
     Number(one.access !== "free") - Number(other.access !== "free") ||
@@ -67,11 +71,10 @@ function look({ sets, phrases, topics }: FindIn, { fits, isNamed, rank }: Matchi
   return {
     words,
     setsFirst:
-      sets.some(({ title }) => isNamed(title)) &&
-      words.every(({ word }) => rank(word.meaning) >= onlyExplained),
+      sets.some(({ title }) => isNamed(title)) && words.every(({ word }) => isAside(word.meaning)),
     sets: sets.filter(({ title }) => fits(title)),
     phrases: phrases
-      .filter(({ id, meaning }) => fits(meaning, extraWords[id]))
+      .filter(({ id, meaning }) => hasPhrases && fits(meaning, extraWords[id]))
       .toSorted(order)
       .flatMap((phrase) => {
         const topic = topics.find(({ id }) => id === phrase.topicId);

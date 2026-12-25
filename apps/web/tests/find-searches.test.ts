@@ -19,6 +19,14 @@ const searches: readonly (readonly [typed: string, phraseId: string])[] = [
   ["petrol station", "fill-it-up"],
   ["where is the gas station", "fill-it-up"],
   ["less sugar", "less-sweet"],
+  ["no spice", "not-spicy"],
+  ["spicy no", "not-spicy"],
+  ["not too spicy", "less-spicy"],
+  ["can i pay by card", "pay-by-card"],
+  ["too expensive", "bit-expensive"],
+  ["slow down", "drive-slower"],
+  ["how do i get there", "how-to-get-there"],
+  ["free", "free-tonight"],
   ["no sugar", "no-sugar"],
   ["no spicy", "not-spicy"],
   ["without chili", "no-chili"],
@@ -32,6 +40,7 @@ const searches: readonly (readonly [typed: string, phraseId: string])[] = [
   ["i need a doctor", "to-hospital"],
   ["emergency", "help-me"],
   ["i'm lost", "im-lost"],
+  ["i cannot", "i-cant"],
   ["i do not understand", "dont-understand"],
   ["what is your name", "whats-your-name"],
   ["my name is", "my-name-sam"],
@@ -73,8 +82,28 @@ test("a search about an allergy finds nothing, because no result is an answer to
 
 test("what somebody does not want is found only where the app says no to it", () => {
   expect(phraseIds("no pork")).toEqual(["dont-eat-pork"]);
+  expect(phraseIds("pork no")).toEqual(["dont-eat-pork"]);
   expect(phraseIds("without meat")).toEqual(["dont-eat-meat"]);
-  expect(["no egg", "without shrimp", "no chicken"].filter((text) => !isEmpty(text))).toEqual([]);
+  const typed = ["no egg", "egg no", "egg i can't eat", "eggs i dont eat", "without shrimp"];
+  expect(typed.filter((text) => !isEmpty(text))).toEqual([]);
+});
+
+test("what somebody wants is not found behind a no", () => {
+  expect(phraseIds("i want pork")).not.toContain("dont-eat-pork");
+  expect(phraseIds("with chili")).not.toContain("no-chili");
+  expect(phraseIds("i need a bag")).not.toContain("no-bag");
+  expect(phraseIds("i am married")).toEqual([]);
+});
+
+test("a question about what is in the food finds words, and no phrase that looks like an answer", () => {
+  const typed = [
+    "is there pork in this",
+    "does this have egg",
+    "does it contain shrimp",
+    "is it safe to eat",
+  ];
+  expect(typed.flatMap(phraseIds)).toEqual([]);
+  expect(find("does this have egg").words.map(({ word }) => word.meaning)).toContain("egg");
 });
 
 function find(text: string) {
