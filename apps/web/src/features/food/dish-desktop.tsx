@@ -1,5 +1,5 @@
 import { voices, type Dish, type Voice } from "@streetthai/content";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, linkOptions, useNavigate } from "@tanstack/react-router";
 import { useEffect, useLayoutEffect, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
@@ -26,6 +26,7 @@ import { useStageWindow, type StageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
 import { ThaiWindow, thaiRowSize } from "../../stage/thai-window.tsx";
 import { StageClipError, type StagePlayback } from "../phrases/phrase-stage.tsx";
+import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import { orderParts } from "./order-parts.ts";
 
 export interface DishDesktopProps {
@@ -37,6 +38,8 @@ export interface DishDesktopProps {
   onVoiceChange: (voice: Voice) => void;
   memory: StageMemory;
   motion?: RideMotion | undefined;
+  /** Where the dish was opened. Back leads there, also from the next dish. */
+  search?: DishSearch;
 }
 
 /** What the scroll and the open row of the dishes are remembered under. */
@@ -44,9 +47,11 @@ export const dishListName = "Food";
 
 /**
  * An open dish on a desktop: the dishes, and the order on the stage. A click on a dish opens it and
- * plays it, Up and Down open the next one silently, and Escape goes back to the menu.
+ * plays it, Up and Down open the next one silently, and Escape goes back to the menu, or to the search that
+ * found the dish.
  */
-export function DishDesktop({ dishes, dish, memory, ...stage }: DishDesktopProps) {
+export function DishDesktop({ dishes, dish, memory, search = {}, ...stage }: DishDesktopProps) {
+  const back = dishWayBack(search);
   const navigate = useNavigate();
   const [playback, setPlayback] = useState<StagePlayback | undefined>(undefined);
   const { slug } = dish;
@@ -54,12 +59,12 @@ export function DishDesktop({ dishes, dish, memory, ...stage }: DishDesktopProps
   const step = useRowSteps(
     dishes,
     dishes.findIndex((candidate) => candidate.slug === slug),
-    (next) => void navigate({ ...linkTo(next), replace: true, resetScroll: false }),
+    (next) => void navigate({ ...linkTo(next, search), replace: true, resetScroll: false }),
   );
   useStageKeys({
     ArrowDown: () => step(1),
     ArrowUp: () => step(-1),
-    Escape: () => void navigate({ to: "/food" }),
+    Escape: () => void navigate(back.link),
   });
 
   return (
@@ -69,8 +74,8 @@ export function DishDesktop({ dishes, dish, memory, ...stage }: DishDesktopProps
           title={dishListName}
           back={
             <Link
-              to="/food"
-              aria-label="Back to Food"
+              {...back.link}
+              aria-label={`Back to ${back.name}`}
               aria-keyshortcuts="Escape"
               className="flex size-11 items-center justify-center rounded-full transition-colors duration-120 hover:bg-muted"
             >
@@ -86,7 +91,7 @@ export function DishDesktop({ dishes, dish, memory, ...stage }: DishDesktopProps
             return (
               <ListRow
                 key={candidate.slug}
-                link={linkTo(candidate)}
+                link={linkTo(candidate, search)}
                 title={candidate.name}
                 open={open}
                 playsThai
@@ -107,11 +112,11 @@ export function DishDesktop({ dishes, dish, memory, ...stage }: DishDesktopProps
   );
 }
 
-function linkTo({ slug }: Dish) {
-  return { to: "/food/$slug", params: { slug } } as const;
+function linkTo({ slug }: Dish, search: DishSearch) {
+  return linkOptions({ to: "/food/$slug", params: { slug }, search });
 }
 
-interface DishStageProps extends Omit<DishDesktopProps, "dishes"> {
+interface DishStageProps extends Omit<DishDesktopProps, "dishes" | "search"> {
   /** Hears whether the order plays, and how to play or stop it. */
   onPlayback: (playback: StagePlayback) => void;
 }
