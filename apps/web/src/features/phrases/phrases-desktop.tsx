@@ -7,7 +7,7 @@ import { StageFrame, StageHeading, headingTop } from "../../stage/stage-frame.ts
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
-import type { FullerVersion } from "./also-say.tsx";
+import { useReturnToRow, type FullerLink } from "./also-say.tsx";
 import { PhraseStage, type StagePlayback } from "./phrase-stage.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
 import type { ListAccess } from "../../billing/last-access.ts";
@@ -30,10 +30,10 @@ export interface PhrasesDesktopProps {
   saved?: SavedHere | undefined;
   /** The Word Set that opened the phrase, where Back leads. */
   set?: TopicPaneProps["set"];
-  /** The simple phrase that opened its longer version, where Back leads. */
+  /** The simple phrase that opened its Fuller Version, where Back leads. */
   simple?: TopicPaneProps["simple"];
-  /** The longer version that this phrase leads to. */
-  fuller?: FullerVersion | undefined;
+  /** The Fuller Version that this phrase leads to. */
+  fuller?: FullerLink | undefined;
 }
 
 /**
@@ -51,6 +51,7 @@ export function PhrasesDesktop({
   ...stage
 }: PhrasesDesktopProps) {
   const [playback, setPlayback] = useState<StagePlayback | undefined>(undefined);
+  useReturnToRow(simple, memory);
   const isOpen = phraseGate(card, access) === "open";
   const list = {
     openId: card.id,

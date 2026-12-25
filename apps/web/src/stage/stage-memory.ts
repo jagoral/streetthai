@@ -37,7 +37,7 @@ export interface ReturnPlace {
   /** The id of the simple phrase. */
   readonly id: string;
   /** Its step in the history, which the browser's Back opens again, or `undefined` for the next step. */
-  readonly step: string | undefined;
+  readonly step: number | undefined;
 }
 
 export interface SceneSeen {

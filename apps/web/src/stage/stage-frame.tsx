@@ -72,6 +72,8 @@ export interface StageHeadingProps {
 export interface HeadingRow {
   /** The title that the row belongs to. */
   readonly of: string;
+  /** Whether that title shows now. */
+  readonly isShown: boolean;
   readonly content: ReactNode;
   /** Whether it stands beside the title when both fit, instead of under it. */
   readonly isBeside: boolean;
@@ -80,7 +82,9 @@ export interface HeadingRow {
 /** The label and the title over the large words. Its place depends on the window alone. */
 export function StageHeading({ label, note, title, message, row }: StageHeadingProps) {
   return (
-    <div className="mb-4.5 flex shrink-0 flex-col gap-1">
+    <div
+      className={cn("flex shrink-0 flex-col gap-1", row?.isBeside === true ? "mb-3.25" : "mb-4.5")}
+    >
       <p className="flex items-center gap-3.5 text-ui-sm text-muted-foreground grand:text-ui-md">
         <span className="flex shrink-0 items-center gap-2.5 whitespace-nowrap">{label}</span>
         {note !== undefined && <span className="shrink-0">{note}</span>}
@@ -130,13 +134,14 @@ interface TitleWithRowProps {
 
 /** The title that has the row decides how much space both take, also while another title shows. */
 function TitleWithRow({ title, row }: TitleWithRowProps) {
-  const isShown = row.of === title;
+  const { isShown } = row;
   return (
     <div className="grid grid-cols-1">
       <div
         aria-hidden={isShown ? undefined : true}
         className={cn(
-          "col-start-1 row-start-1 flex flex-wrap items-baseline gap-x-7 gap-y-1.5",
+          "col-start-1 row-start-1 flex flex-wrap items-baseline gap-x-7",
+          row.isBeside ? "gap-y-0" : "gap-y-1.5",
           !isShown && "invisible",
         )}
       >
@@ -145,7 +150,7 @@ function TitleWithRow({ title, row }: TitleWithRowProps) {
         ) : (
           <p className={titleClassName}>{row.of}</p>
         )}
-        <div className={row.isBeside ? "-my-0.75 max-w-full" : "-mt-0.25 mb-1.25 basis-full"}>
+        <div className={row.isBeside ? "-mt-1 -mb-0.75 max-w-full" : "-mt-0.25 mb-1.25 basis-full"}>
           {row.content}
         </div>
       </div>

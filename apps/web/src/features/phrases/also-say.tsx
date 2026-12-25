@@ -1,22 +1,22 @@
 import type { PhraseGate, PhraseSummary } from "@streetthai/content";
-import { Link, useLocation } from "@tanstack/react-router";
-import { useLayoutEffect, useRef } from "react";
+import { Link, useRouter, type AnyRouter } from "@tanstack/react-router";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { Chevron } from "../../components/chevron.tsx";
 import { LockIcon } from "../../components/lock-icon.tsx";
 import { cn } from "../../lib/utils.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
-import { simpleSearch, type ListSearch } from "../saved/list-search.ts";
+import { simpleSearch, type ListSearch, type SimpleBehind } from "../saved/list-search.ts";
 
 export interface AlsoSayProps {
-  fuller: FullerVersion;
+  fuller: FullerLink;
   /** The id of the simple phrase. */
   simple: string;
   memory: StageMemory;
 }
 
-/** The longer or more polite version of a simple phrase, and the list that Back shows again. */
-export interface FullerVersion extends Pick<PhraseSummary, "id" | "meaning"> {
+/** The Fuller Version of a simple phrase, and the list that Back shows again. */
+export interface FullerLink extends Pick<PhraseSummary, "id" | "meaning"> {
   readonly gate: PhraseGate;
   readonly search: ListSearch;
 }
@@ -25,12 +25,12 @@ export interface FullerVersion extends Pick<PhraseSummary, "id" | "meaning"> {
 export const alsoSaySlot = "also-say";
 
 /**
- * The row under the title of a simple phrase. A click opens its fuller version and plays it, or the offer
+ * The row under the title of a simple phrase. A click opens its Fuller Version and plays it, or the offer
  * when it is locked. Each way back puts the focus on the row. A row or an arrow key of the list does not.
  */
 export function AlsoSay({ fuller, simple, memory }: AlsoSayProps) {
   const { id, meaning, gate, search } = fuller;
-  const step = useLocation({ select: ({ state }) => state.key });
+  const router = useRouter();
   const row = useRef<HTMLAnchorElement>(null);
   const isLocked = gate === "locked";
   const words = meaning.split(" ");
@@ -38,22 +38,21 @@ export function AlsoSay({ fuller, simple, memory }: AlsoSayProps) {
 
   useLayoutEffect(() => {
     const place = memory.returnsTo;
-    if (place?.id !== simple || (place.step ?? step) !== step) return;
     memory.returnsTo = undefined;
-    row.current?.focus();
-  }, [memory, simple, step]);
+    const step = stepOf(router);
+    if (place?.id === simple && (place.step ?? step) === step) row.current?.focus();
+  }, [memory, router, simple]);
 
   return (
     <Link
       ref={row}
       {...fullerLink(id, isLocked, simpleSearch({ id: simple, search }))}
+      resetScroll={false}
       data-slot={alsoSaySlot}
       data-stage-keys=""
       aria-label={`You can also say: ${meaning}${isLocked ? " Needs the Thailand Pass." : ""}`}
       onClick={(event) => {
-        if (!isPlainClick(event)) return;
-        memory.returnsTo = { id: simple, step };
-        if (gate === "open") memory.playNext(id);
+        if (isPlainClick(event) && gate === "open") memory.playNext(id);
       }}
       className="-mx-3.5 flex min-h-10 w-fit max-w-[calc(100%+1.75rem)] items-baseline gap-3.5 rounded-[1.25rem] px-3.5 py-2.25 hover:bg-muted dark:hover:bg-card"
     >
@@ -78,10 +77,28 @@ export function AlsoSay({ fuller, simple, memory }: AlsoSayProps) {
   );
 }
 
+/**
+ * For the page of a Fuller Version, or its offer: the browser's Back to the step before it, where the simple
+ * phrase is, puts the focus on the row. Another way to the simple phrase does not.
+ */
+export function useReturnToRow(simple: SimpleBehind | undefined, memory: StageMemory): void {
+  const router = useRouter();
+  const id = simple?.id;
+  useEffect(() => {
+    if (id !== undefined) memory.returnsTo = { id, step: stepOf(router) - 1 };
+  }, [id, memory, router]);
+}
+
+function stepOf({ state }: AnyRouter): number {
+  const { __TSR_index: step } = state.location.state;
+  return step;
+}
+
 function fullerLink(id: string, isLocked: boolean, search: ListSearch) {
   return isLocked
     ? ({ to: "/plans", search: { phrase: id, ...search } } as const)
     : ({ to: "/phrases/$id", params: { id }, search } as const);
 }
 
-const signClassName = "inline-block size-4.5 align-[-0.2em] text-muted-foreground";
+const signClassName =
+  "inline-block size-4.5 align-[-0.2em] text-muted-foreground forced-colors:text-inherit";

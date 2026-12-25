@@ -28,7 +28,7 @@ import { StageWords } from "../../stage/stage-words.tsx";
 import { ThaiWindow } from "../../stage/thai-window.tsx";
 import { SaveMessage, StageSave } from "../saved/save-button.tsx";
 import type { PhraseSave } from "../saved/use-saved.tsx";
-import { AlsoSay, alsoSaySlot, type FullerVersion } from "./also-say.tsx";
+import { AlsoSay, alsoSaySlot, type FullerLink } from "./also-say.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
 import { LineCard, cardWordSize, previewNote, stageLines, useTrade } from "./stage-cards.tsx";
 import { VoiceSwitch } from "./voice-switch.tsx";
@@ -50,8 +50,8 @@ export interface PhraseStageProps {
   motion?: RideMotion | undefined;
   /** Always about the phrase, also while a reply stands large. Without it there is no Save. */
   save?: PhraseSave | undefined;
-  /** The longer or more polite version of the phrase, which a row under the title leads to. */
-  fuller?: FullerVersion | undefined;
+  /** The Fuller Version of the phrase, which a row under the title leads to. */
+  fuller?: FullerLink | undefined;
 }
 
 export interface StagePlayback {
@@ -272,6 +272,7 @@ export function PhraseStage({
         row={
           fuller && {
             of: card.meaning,
+            isShown: reply === undefined,
             content: <AlsoSay fuller={fuller} simple={card.id} memory={memory} />,
             isBeside: window.height < 780,
           }
