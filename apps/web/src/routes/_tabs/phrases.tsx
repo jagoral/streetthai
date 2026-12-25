@@ -40,6 +40,7 @@ function PhrasesOnPhone() {
       access={useListAccess(useAccess(access), lastAccess)}
       focusReturn={focusReturn}
       savedCount={useSavedRows(saved, content.phrases)?.length}
+      setCount={content.wordSets.length}
     />
   );
 }

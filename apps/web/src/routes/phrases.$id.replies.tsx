@@ -30,7 +30,7 @@ function ExchangePage() {
       voices={voices}
       memory={stage}
       list={list}
-      set={useSetBehind(content.wordSets)?.id}
+      set={useSetBehind(content.wordSets)}
     />
   );
 }

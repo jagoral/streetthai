@@ -20,16 +20,16 @@ export function SoundsRow({ mark, start, onHide }: SoundsRowProps) {
   return (
     <div
       data-slot="sounds-row"
-      className={`mb-3.5 flex min-h-12 shrink-0 items-stretch rounded-3xl bg-card text-card-foreground ${hiddenForSounds}`}
+      className={`@container mb-3.5 flex min-h-12 shrink-0 items-stretch rounded-3xl bg-card text-card-foreground ${hiddenForSounds}`}
     >
       <SoundsLink
         name={openerIn("home", "sounds")}
-        className="flex min-w-0 flex-1 items-center gap-2 rounded-3xl py-2 pl-4 min-[390px]:gap-2.5 touch-control active:bg-muted"
+        className="flex min-w-0 flex-1 items-center gap-2 rounded-3xl py-2 pl-4 @max-[9rem]:pl-2 min-[390px]:gap-2.5 touch-control active:bg-muted"
       >
         <svg
           aria-hidden="true"
           viewBox="0 0 24 24"
-          className="size-5.5 shrink-0 text-tone-falling"
+          className="size-5.5 shrink-0 text-tone-falling @max-[12rem]:hidden"
           fill="none"
           stroke="currentColor"
           strokeWidth={3}

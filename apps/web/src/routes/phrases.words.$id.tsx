@@ -4,12 +4,16 @@ import { useLayoutEffect, useMemo } from "react";
 import { useAccess } from "../billing/access-store.ts";
 import { useTopicAccess } from "../billing/last-access.ts";
 import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
+import { readSetSearch } from "../features/saved/list-search.parse.ts";
+import { useSetOrigin } from "../features/saved/use-list-name.ts";
 import { unpackCard } from "../features/topics/packed-cards.ts";
+import { phrasesOf } from "../features/topics/topic-words.ts";
 import { wordsList, wordsOf } from "../features/words/set-words.ts";
 import { loadFirstWords, useSetWords } from "../features/words/use-set-words.ts";
 import { WordSetScreen } from "../features/words/word-set-screen.tsx";
 
 export const Route = createFileRoute("/phrases/words/$id")({
+  validateSearch: readSetSearch,
   loader: async ({ params, context }) => {
     const set = context.content.wordSets.find(({ id }) => id === params.id);
     if (set === undefined) throw notFound();
@@ -42,11 +46,14 @@ function OpenWordSet({ set }: OpenWordSetProps) {
     listScroll,
   } = Route.useRouteContext();
   const access = useAccess(store);
+  const from = useSetOrigin();
   const first = useMemo(() => words.map(unpackCard), [words]);
   useLayoutEffect(() => listScroll.follow(wordsOf(set.id)), [listScroll, set.id]);
   return (
     <WordSetScreen
       set={set}
+      from={from}
+      topic={content.topics.find(({ id }) => id === set.topicId)}
       words={useSetWords({
         content,
         clock,
@@ -58,7 +65,7 @@ function OpenWordSet({ set }: OpenWordSetProps) {
       audio={audio}
       voice={useLearnerVoice(db)}
       focusReturn={focusReturn}
-      onBack={() => listScroll.returnTo(wordsList)}
+      onBack={() => listScroll.returnTo(from === "topic" ? phrasesOf(set.topicId) : wordsList)}
     />
   );
 }

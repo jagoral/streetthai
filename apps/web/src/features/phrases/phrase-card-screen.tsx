@@ -14,7 +14,12 @@ import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide, type BallRide } from "../../ride/use-ball-ride.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
-import { listSearch, type PhraseListName } from "../saved/list-search.ts";
+import {
+  listSearch,
+  originSearch,
+  type PhraseListName,
+  type SetBehind,
+} from "../saved/list-search.ts";
 import { SaveButton, SaveMessage } from "../saved/save-button.tsx";
 import type { SavedHere } from "../saved/use-saved.tsx";
 import { PhraseMoreSheet } from "./phrase-more-sheet.tsx";
@@ -39,7 +44,7 @@ export interface PhraseCardScreenProps {
   /** The Topic of the phrase, where Back leads unless the phrase was opened from Saved. */
   topic: Pick<TopicSummary, "id" | "title">;
   /** The Word Set that opened the phrase, where Back leads then. */
-  set?: Pick<WordSetSummary, "id" | "title"> | undefined;
+  set?: (SetBehind & Pick<WordSetSummary, "title">) | undefined;
   /** Hears a tap on the arrow back to the list. */
   onBack?: () => void;
 }
@@ -91,7 +96,11 @@ export function PhraseCardScreen({
               ? ({ to: "/saved" } as const)
               : set === undefined
                 ? ({ to: "/topics/$id", params: { id: topic.id } } as const)
-                : ({ to: "/phrases/words/$id", params: { id: set.id } } as const))}
+                : ({
+                    to: "/phrases/words/$id",
+                    params: { id: set.id },
+                    search: originSearch(set.from),
+                  } as const))}
             resetScroll={false}
             onClick={(event) => {
               if (isPlainClick(event)) onBack?.();
@@ -148,7 +157,7 @@ export function PhraseCardScreen({
           ride={line.clip === undefined ? undefined : ride}
           quiet={quiet}
           list={list}
-          set={set?.id}
+          set={set}
         />
       </PhraseSwipe>
     </ScreenFrame>
@@ -164,7 +173,7 @@ interface PhraseBodyProps {
   /** Whether the way to the replies shows. */
   quiet?: boolean;
   list: PhraseListName | undefined;
-  set?: string | undefined;
+  set?: SetBehind | undefined;
 }
 
 function PhraseBody({ card, line, ride, quiet = true, list, set }: PhraseBodyProps) {

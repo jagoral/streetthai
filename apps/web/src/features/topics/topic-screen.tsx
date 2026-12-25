@@ -2,9 +2,9 @@ import {
   phraseGate,
   type PhraseGate,
   type PhraseSummary,
-  type SceneSummary,
   type TopicSummary,
   type Voice,
+  type WordSetSummary,
 } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import { Fragment, useId, useState, type ReactNode } from "react";
@@ -21,6 +21,8 @@ import { isPlainClick } from "../../stage/list-stage.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { BuildUpRow } from "../build-up/build-up-row.tsx";
 import { PhraseRow, PlainRow, lockedLabel, type RowCard } from "../phrases/phrase-row.tsx";
+import { SetRow } from "../words/set-row.tsx";
+import { wordsTitle } from "../words/set-words.ts";
 import { BestLine, useBestLine, type BestLineSource } from "./best-line.tsx";
 import { CultureNotes } from "./culture-notes.tsx";
 import type { StrokeLook } from "./line-strokes.tsx";
@@ -32,6 +34,8 @@ import { buildUpKey, phrasesOf, seePass } from "./topic-words.ts";
 
 export interface TopicScreenProps {
   topic: TopicSummary;
+  /** The Word Sets of the Topic. */
+  sets?: readonly WordSetSummary[];
   /** The card of a phrase, once it is loaded. */
   cardOf: (id: string) => RowCard | undefined;
   /** Whether more cards may come soon, and how to ask for the missing ones again. */
@@ -57,6 +61,7 @@ export interface TopicScreenProps {
  */
 export function TopicScreen({
   topic,
+  sets = [],
   cardOf,
   cards,
   access,
@@ -151,6 +156,21 @@ export function TopicScreen({
         </div>
         <p className="pt-3.5 text-ui-lead">{topic.story}</p>
         <CultureNotes notes={topic.cultureNotes} className="-mx-4 pt-5" />
+        {sets.length > 0 && (
+          <Section title={wordsTitle} rowGap={false}>
+            {sets.map((set) => (
+              <SetRow
+                key={set.id}
+                set={set}
+                isPaid={gate !== "open"}
+                isLocked={gate === "locked"}
+                list={list}
+                from="topic"
+                focusReturn={focusReturn}
+              />
+            ))}
+          </Section>
+        )}
         {topic.scenes.map((scene) => (
           <Fragment key={scene.id}>
             {scene.buildUps.length > 0 && (
@@ -166,9 +186,9 @@ export function TopicScreen({
                 ))}
               </ul>
             )}
-            <SceneSection scene={scene} rowGap={gate === "open"}>
+            <Section title={scene.title} rowGap={gate === "open"}>
               {scene.phrases.map(row)}
-            </SceneSection>
+            </Section>
           </Fragment>
         ))}
       </div>
@@ -213,13 +233,13 @@ function TopicAct({ topic, gate, places, focusReturn }: TopicActProps) {
 const actClassName =
   "screen-act flex flex-1 items-center justify-center rounded-full bg-primary px-5 py-2 text-center text-ui-lead-lg font-medium text-primary-foreground transition-[scale] duration-120 ease-settle touch-control active:scale-96 motion-reduce:active:scale-100";
 
-interface SceneSectionProps {
-  scene: SceneSummary;
+interface SectionProps {
+  title: string;
   rowGap: boolean;
   children: ReactNode;
 }
 
-function SceneSection({ scene, rowGap, children }: SceneSectionProps) {
+function Section({ title, rowGap, children }: SectionProps) {
   const headingId = useId();
   return (
     <section aria-labelledby={headingId} className="-mx-3 pt-7">
@@ -227,9 +247,13 @@ function SceneSection({ scene, rowGap, children }: SceneSectionProps) {
         id={headingId}
         className="px-3 text-[20px] leading-[28px] font-medium tracking-[-0.01em] wrap-anywhere"
       >
-        {scene.title}
+        {title}
       </h2>
-      <ul className={rowGap ? "flex flex-col gap-1 pt-1" : "flex flex-col pt-1"}>{children}</ul>
+      <ul
+        className={rowGap ? "@container flex flex-col gap-1 pt-1" : "@container flex flex-col pt-1"}
+      >
+        {children}
+      </ul>
     </section>
   );
 }

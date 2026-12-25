@@ -65,6 +65,7 @@ function TopicOnPhone() {
     <TopicScreen
       key={topic.id}
       topic={topic}
+      sets={content.wordSets.filter(({ topicId }) => topicId === topic.id)}
       cardOf={(id) => cards.find((card) => card.id === id) ?? loaded.cardOf(id)}
       cards={loaded}
       access={useTopicAccess(access, lastAccess)}
