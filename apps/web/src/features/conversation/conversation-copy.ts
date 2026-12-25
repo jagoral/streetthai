@@ -1,0 +1,238 @@
+import { politeWords, type Voice } from "@streetthai/content";
+import {
+  hidesWords,
+  isAsking,
+  isListening,
+  keyOf,
+  type ConversationRun,
+  type Place,
+} from "./conversation-run.ts";
+import {
+  gapAt,
+  keysOf,
+  spelled,
+  type Choices,
+  type ConversationStep,
+  type Speaker,
+  type StepKey,
+} from "./conversation-steps.ts";
+
+/** A note under the line. The part in `now` is what the Learner does now, and stands out. */
+export interface Note {
+  readonly now?: string;
+  readonly text: string;
+  /** A word in Sound Spelling between `text` and `after`. */
+  readonly sound?: string;
+  readonly after?: string;
+}
+
+/** The id of the note, which describes the name field. */
+export const noteId = "conversation-note";
+
+/** What the page says about a clip that did not load. */
+export const failedText = "This recording did not load. You can read the line and go on.";
+
+/** English as the screens write it, with a curly apostrophe. */
+export function asCopy(text: string): string {
+  return text.replaceAll("'", "’");
+}
+
+/** Who has the turn, in words. */
+export function turnLabel(place: Place, speaker: Speaker): string {
+  if (speaker === "you") return "Your turn";
+  return knowsBee(place) ? "Bee says" : "Your neighbour says";
+}
+
+/** The English of a line, with the Learner's own word when it stands there. */
+export function meaningOfStep({ key, card }: ConversationStep, choices: Choices): string {
+  if (key === "own-name") return choices.name === "" ? "My name’s …" : `My name’s ${choices.name}.`;
+  if (key === "own-country" && choices.country === "another") return "I’m from …";
+  return asCopy(card.meaning);
+}
+
+/** The title of the open line. */
+export function titleOfStep(run: ConversationRun, step: ConversationStep): string {
+  if (isListening(run)) return "Listen to Bee.";
+  return run.isOpen ? meaningOfStep(step, run.choices) : asCopy(step.card.meaning);
+}
+
+/** What stands over the small line, such as "Bee: What do you do?". */
+export function labelBefore(run: ConversationRun, before: ConversationStep): string {
+  const neighbour = before.key === "hello" && run.place.part === "learn" ? "Your neighbour" : "Bee";
+  const who = before.speaker === "you" ? "You" : neighbour;
+  return `${who}: ${meaningOfStep(before, run.choices)}`;
+}
+
+/** What the Learner puts into the gap, or what belongs there. */
+export function gapWord(key: StepKey, { name }: Pick<Choices, "name">): string {
+  if (key !== "own-name") return "your country";
+  return name === "" ? "your name" : name;
+}
+
+/** The line as it is read out: its Sound Spelling, with the Learner's own word in the gap. */
+export function spokenLine({ isOpen, choices }: SpokenLook, { key, words }: ConversationStep) {
+  return words
+    .map((word) => (isOpen && word.isGap ? gapWord(key, choices) : spelled(word.syllables)))
+    .join(" ");
+}
+
+export type SpokenLook = Pick<ConversationRun, "isOpen" | "choices">;
+
+/** How many words of a long line stay while the Learner remembers the rest. */
+export function hintsOf(key: StepKey): number {
+  if (key === "own-country") return 2;
+  return key === "own-work" || key === "nice" ? 1 : 0;
+}
+
+/** What stands for the hidden words for a screen reader. */
+export function hiddenLine({ key, words }: ConversationStep): string {
+  const start = words.slice(0, hintsOf(key)).map(({ syllables }) => spelled(syllables));
+  return [
+    "The words are hidden.",
+    ...(start.length > 0 ? [`It starts with ${start.join(" ")}.`] : []),
+  ].join(" ");
+}
+
+/** The note under the line, or `undefined` when nothing has to be said. */
+export function noteOf(
+  run: ConversationRun,
+  step: ConversationStep,
+  voice: Voice,
+): Note | undefined {
+  const { key, words } = step;
+  if (run.hasFailed) return { text: failedText };
+  if (run.isWriting)
+    return { text: "Your name stays on this device. The recording does not say it." };
+  const isPlaying = run.saying?.what === "line";
+  if (run.place.part === "talk") return talkNote(run, step, isPlaying);
+  const isNow = run.isHeard && !isPlaying;
+  const listenFirst: Note = isNow ? { now: "Now say it.", text: "" } : { text: "Listen first." };
+  switch (key) {
+    case "hello":
+      return {
+        text: `You meet your neighbour. ${
+          voice === "male"
+            ? `Women usually say ${female}, and men say ${male}.`
+            : `Men usually say ${male}, and women say ${female}.`
+        } The lines show how the voice moves.`,
+      };
+    case "own-name":
+      return run.isOpen
+        ? { now: "Now say it with your own name.", text: "" }
+        : {
+            text: "Sam is an example. Listen first, then say it aloud or in your head. The microphone is off.",
+          };
+    case "ask-name":
+      return isNow
+        ? {
+            now: "Now say it.",
+            text: voice === "female" ? `In a question, ${female} becomes ${lastSound(step)}.` : "",
+          }
+        : { text: "Listen first. With the polite word, you can ask anyone you have just met." };
+    case "name":
+      return {
+        text: "Thai often leaves out “I” and “my”. This line says: name, Bee, polite word.",
+      };
+    case "ask-country":
+      return voice === "male"
+        ? { text: `In a question, women say ${lastSound(step)}.` }
+        : undefined;
+    case "own-country":
+      if (run.isOpen)
+        return {
+          now: "Now say it with your own country.",
+          text: "You can use its English name for now.",
+        };
+      return run.choices.country === "another"
+        ? { text: "This is an example. Listen first. Then say your own country." }
+        : listenFirst;
+    case "own-work":
+      return listenFirst;
+    case "nice":
+      if (isNow)
+        return {
+          now: "Now say all of it.",
+          text: "Play it again, and use Slower if you like.",
+        };
+      return run.hasPaused
+        ? listenFirst
+        : {
+            text: "The recording waits after",
+            sound: spelled(words[0]?.syllables ?? []),
+            after: ". Say this word there.",
+          };
+    case "nice-too":
+      return {
+        text: "Say this when you meet someone for the first time. It is rather formal.",
+      };
+    case "ask-work":
+    case "own-hello":
+      return undefined;
+  }
+}
+
+/** A note as one text, for a screen reader. */
+export function plainNote({ now, text, sound, after = "" }: Note): string {
+  return [now, sound === undefined ? text : `${text} ${sound}${after}`].filter(Boolean).join(" ");
+}
+
+/** What a screen reader hears once a line has settled: who, English, Sound Spelling and the note. */
+export function statusOf(run: ConversationRun, step: ConversationStep, voice: Voice): string {
+  if (run.isWriting) return "";
+  const note = noteOf(run, step, voice);
+  const label = turnLabel(run.place, step.speaker);
+  return [
+    `${label}: ${titleOfStep(run, step)}`,
+    ...(hidesWords(run) ? [] : [`${spokenLine(run, step)}.`]),
+    ...(note === undefined ? [] : [plainNote(note)]),
+    ...(isAsking(run) ? [questionOf(run)] : []),
+  ].join(" ");
+}
+
+/** What the Learner chooses under a question of Bee. */
+export function questionOf(run: Pick<ConversationRun, "place">): string {
+  return keyOf(run) === "ask-country" ? "Choose your country." : "Choose your answer.";
+}
+
+/** The name of a country on its button, from the line "I'm from the UK." */
+export function countryName(meaning: string): string {
+  const name = asCopy(meaning)
+    .replace(/^I’m from /u, "")
+    .replace(/\.$/u, "");
+  return name.replace(/^the /u, "The ");
+}
+
+function knowsBee(place: Place): boolean {
+  if (place.part !== "learn") return true;
+  const keys = keysOf("learn", { occupation: undefined });
+  return keys.indexOf(place.key) >= keys.indexOf("name");
+}
+
+function talkNote(
+  { isHeard, place, choices }: ConversationRun,
+  { key, speaker, card }: ConversationStep,
+  isPlaying: boolean,
+): Note | undefined {
+  if (speaker === "neighbour" || place.part !== "talk") return undefined;
+  if (isPlaying && key === "own-name") return { text: "Sam is an example." };
+  if (isPlaying && gapAt(key, choices) !== undefined)
+    return { text: `${countryName(card.meaning)} is an example.` };
+  return { text: isHeard ? "Say it once more, or go on." : (tasks[key] ?? "") };
+}
+
+/** The polite word that ends the line, which a woman says in another tone in a question. */
+function lastSound({ words }: ConversationStep): string {
+  return spelled(words.at(-1)?.syllables ?? []);
+}
+
+const male = politeWords.male.syllable.soundSpelling;
+const female = politeWords.female.syllable.soundSpelling;
+
+const tasks: Partial<Record<StepKey, string>> = {
+  "own-hello": "Say hello. Then press Play to check yourself.",
+  "own-name": "Say your name.",
+  "ask-name": "Ask for Bee’s name.",
+  "own-country": "Say where you are from.",
+  "own-work": "Say what you do.",
+  nice: "Say that it is nice to meet Bee.",
+};

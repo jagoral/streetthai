@@ -17,6 +17,7 @@ export class FakeAudioPlayer implements AudioPlayer {
   silent: string | undefined;
   stops = 0;
   speed = 1;
+  isHeld = false;
 
   load(url: string): Promise<void> {
     this.loaded.push(url);
@@ -52,12 +53,20 @@ export class FakeAudioPlayer implements AudioPlayer {
     this.#end();
   }
 
+  hold(): void {
+    if (this.#resolveCurrent !== undefined) this.isHeld = true;
+  }
+
+  goOn(): void {
+    this.isHeld = false;
+  }
+
   setPlaybackRate(playbackRate: number): void {
     if (this.#resolveCurrent !== undefined) this.speed = playbackRate;
   }
 
   clipTime(): ClipReading | undefined {
-    return this.#clipTime && { ...this.#clipTime, speed: this.speed };
+    return this.#clipTime && { ...this.#clipTime, speed: this.isHeld ? 0 : this.speed };
   }
 
   setClipTime(time: ClipTime): void {
@@ -85,6 +94,7 @@ export class FakeAudioPlayer implements AudioPlayer {
   }
 
   #clear(): void {
+    this.isHeld = false;
     this.#resolveCurrent = undefined;
     this.#rejectCurrent = undefined;
     this.#clipTime = undefined;

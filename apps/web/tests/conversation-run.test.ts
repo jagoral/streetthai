@@ -1,0 +1,259 @@
+import { describe, expect, test } from "vitest";
+import { noteOf, plainNote, statusOf } from "../src/features/conversation/conversation-copy.ts";
+import {
+  conversationButtons,
+  conversationRun,
+  hidesWords,
+  isAsking,
+  isListening,
+  keyBefore,
+  keyOf,
+  openConversation,
+  places,
+  type ConversationEvent,
+  type ConversationRun,
+  type Place,
+} from "../src/features/conversation/conversation-run.ts";
+import {
+  knownChoices,
+  noChoices,
+  ownKeys,
+  spelled,
+  stepOf,
+  type Choices,
+} from "../src/features/conversation/conversation-steps.ts";
+import { conversation } from "./conversation-library.ts";
+
+const polish: Choices = { name: "Jo", country: "from-poland", occupation: "studying" };
+
+describe("line by line", () => {
+  test("the neighbour speaks once the ball has landed, and the Learner's line waits for Play", () => {
+    const own = after(first(), "next");
+    expect(conversationButtons(own)).toEqual({ main: "play", side: "next" });
+    const question = after(own, "next", "next", "next");
+    expect([keyOf(question), question.saying]).toEqual(["name", { what: "line", part: "waits" }]);
+    expect(conversationButtons(question).main).toBe("stop");
+    const sounds = after(question, "landed");
+    expect(sounds.saying?.part).toBe("sounds");
+    expect(conversationButtons(said(sounds)).main).toBe("next");
+  });
+
+  test("the name of the recording gives way to the Learner's own, with a sound or without", () => {
+    const own = after(first(), "next");
+    const heard = said(after(own, "pressed", "landed"));
+    const silent = after(own, "next");
+    for (const run of [heard, silent]) {
+      expect([keyOf(run), run.isOpen]).toEqual(["own-name", true]);
+      expect(keyOf(after(run, "next"))).toBe("ask-name");
+    }
+    const again = after(heard, "pressed");
+    expect(again.isOpen, "the recording says Sam").toBe(false);
+  });
+
+  test("a question goes on only with an answer", () => {
+    const asks = at({ part: "learn", key: "ask-country" });
+    expect(isAsking(asks)).toBe(true);
+    expect(after(asks, "next")).toBe(asks);
+    const answered = conversationRun(asks, { type: "chose-country", country: "from-poland" });
+    expect(keyOf(answered)).toBe("own-country");
+    expect(plain(answered)).toBe("Listen first.");
+    expect(after(answered, "next").place).toEqual({ part: "learn", key: "ask-work" });
+  });
+
+  test("another country is said with an example first", () => {
+    const asks = at({ part: "learn", key: "ask-country" });
+    const answered = conversationRun(asks, { type: "chose-country", country: "another" });
+    expect(step(answered).card.meaning).toBe("I'm from the UK.");
+    expect(plain(answered)).toContain("This is an example.");
+    expect(after(answered, "next").isOpen).toBe(true);
+  });
+
+  test("“None of these” takes the question back, and Back shows it again", () => {
+    const asks = at({ part: "learn", key: "ask-work" }, polish);
+    const none = conversationRun(asks, { type: "chose-occupation", occupation: "none" });
+    expect([keyOf(none), keyBefore(none)]).toEqual(["nice", "own-country"]);
+    const back = after(none, "back");
+    expect([keyOf(back), back.choices.occupation]).toEqual(["ask-work", undefined]);
+  });
+
+  test("Back is silent and shows the line as heard", () => {
+    const back = after(at({ part: "learn", key: "ask-name" }, polish), "back");
+    expect([keyOf(back), back.saying, back.isHeard, back.isOpen]).toEqual([
+      "own-name",
+      undefined,
+      true,
+      true,
+    ]);
+    expect(after(first(), "back").place).toEqual(first().place);
+  });
+
+  test("the pause belongs to the first time that the longest line is said", () => {
+    const nice = at({ part: "learn", key: "nice" });
+    expect(plain(nice)).toBe("The recording waits after yin-dii. Say this word there.");
+    expect(said(after(nice, "pressed", "landed")).hasPaused).toBe(false);
+    const heard = said(after(nice, "pressed", "landed", "paused"));
+    expect([heard.hasPaused, plain(heard)]).toEqual([
+      true,
+      "Now say all of it. Play it again, and use Slower if you like.",
+    ]);
+  });
+
+  test("the last line leads to the page with the Learner's lines", () => {
+    const end = after(at({ part: "learn", key: "nice-too" }), "next");
+    expect(end.place).toEqual({ part: "lines" });
+    expect(keyOf(after(end, "back"))).toBe("nice-too");
+    expect(ownKeys({ occupation: "none" })).toEqual([
+      "own-hello",
+      "own-name",
+      "ask-name",
+      "own-country",
+      "nice",
+    ]);
+  });
+
+  test("a clip that the browser refused does not count as heard", () => {
+    const refused = after(first(), "next", "pressed", "landed", "stopped");
+    expect([refused.isHeard, refused.isOpen, conversationButtons(refused).main]).toEqual([
+      false,
+      false,
+      "play",
+    ]);
+  });
+
+  test("a recording that does not load leaves the line to read, and Next works", () => {
+    const failed = conversationRun(after(first(), "next", "pressed", "landed"), {
+      type: "said",
+      failed: true,
+    });
+    expect(plain(failed)).toBe("This recording did not load. You can read the line and go on.");
+    expect(keyOf(after(failed, "next", "next"))).toBe("ask-name");
+  });
+});
+
+describe("Talk with Bee", () => {
+  const talk = after(at({ part: "lines" }, polish), "talks");
+
+  test("starts with the Learner's own hello, and hides its words until they are asked for", () => {
+    expect([keyOf(talk), hidesWords(talk)]).toEqual(["own-hello", true]);
+    expect(hidesWords(after(talk, "showed-words"))).toBe(false);
+    expect(hidesWords(after(talk, "pressed"))).toBe(false);
+    expect(conversationButtons(talk)).toEqual({ main: "next", side: "play" });
+  });
+
+  test("Bee's English comes after the clip, and Next works while Bee speaks", () => {
+    const bee = after(talk, "next");
+    expect(isListening(bee)).toBe(true);
+    expect(isListening(said(after(bee, "landed")))).toBe(false);
+    expect(conversationButtons(bee)).toEqual({ main: "stop", side: "next" });
+    expect(keyOf(after(bee, "next"))).toBe("own-name");
+  });
+
+  test("the example of another country is called one while it sounds", () => {
+    const own = at({ part: "talk", key: "own-country" }, { ...polish, country: "another" });
+    expect(plain(after(own, "pressed"))).toBe("The UK is an example.");
+  });
+
+  test("Bee's line that opens in silence shows its English", () => {
+    expect(isListening(at({ part: "talk", key: "name" }, polish))).toBe(false);
+  });
+
+  test("does not ask for the work after “None of these”, and ends on the last page", () => {
+    const keys: (string | undefined)[] = [];
+    let run = after(at({ part: "lines" }, { ...polish, occupation: "none" }), "talks");
+    while (keyOf(run) !== undefined) {
+      keys.push(keyOf(run));
+      run = after(run, "next");
+    }
+    expect(keys).toHaveLength(9);
+    expect(keys).not.toContain("ask-work");
+    expect(run.place).toEqual({ part: "done" });
+  });
+
+  test("a screen reader hears the task and never the hidden words", () => {
+    const work = at({ part: "talk", key: "own-work" }, polish);
+    expect(status(work)).toBe("Your turn: I’m studying. Say what you do.");
+    expect(status(after(work, "showed-words"))).toContain(
+      spelled(step(work).words[0]?.syllables ?? []),
+    );
+  });
+});
+
+test("the status says who, the English, the Sound Spelling and what to do", () => {
+  const asks = said(
+    after(at({ part: "learn", key: "own-name" }), "next", "next", "next", "next", "landed"),
+  );
+  expect(status(asks)).toBe(
+    "Bee says: Where are you from? maa jàak nǎi ká. In a question, women say ká. Choose your country.",
+  );
+});
+
+test("a written name stands in the line and is never empty space", () => {
+  const writes = after(at({ part: "learn", key: "own-name" }), "next", "writes");
+  expect(plain(writes)).toBe("Your name stays on this device. The recording does not say it.");
+  const wrote = conversationRun(writes, { type: "wrote", name: "  Jo " });
+  expect([wrote.choices.name, status(wrote)]).toEqual([
+    "Jo",
+    "Your turn: My name’s Jo. chʉ̂ʉ Jo kráp. Now say it with your own name.",
+  ]);
+  expect(after(writes, "cancelled").choices.name).toBe("");
+});
+
+test("a kept country or occupation that is not there any more counts as another one, or none", () => {
+  const kept = { name: "Jo", country: "from-atlantis", occupation: "pirate" };
+  expect(knownChoices(conversation, kept)).toEqual({
+    name: "Jo",
+    country: "another",
+    occupation: "none",
+  });
+  expect(knownChoices(conversation, polish)).toEqual(polish);
+});
+
+test("every place has its own address, also one that the choices leave out", () => {
+  expect(places).toHaveLength(23);
+  const none: Choices = { ...polish, occupation: "none" };
+  expect(keyOf(at({ part: "talk", key: "own-work" }, none))).toBe("nice");
+  const asks = at({ part: "learn", key: "ask-work" }, none);
+  expect([keyOf(asks), asks.choices.occupation]).toEqual(["ask-work", undefined]);
+});
+
+type Simple = Extract<ConversationEvent, { type: PlainType }>["type"];
+type PlainType =
+  | "next"
+  | "back"
+  | "pressed"
+  | "landed"
+  | "paused"
+  | "stopped"
+  | "showed-words"
+  | "writes"
+  | "cancelled"
+  | "talks";
+
+function after(run: ConversationRun, ...types: readonly Simple[]): ConversationRun {
+  return types.reduce((now, type) => conversationRun(now, { type }), run);
+}
+
+function said(run: ConversationRun): ConversationRun {
+  return conversationRun(run, { type: "said", failed: false });
+}
+
+function at(place: Place, choices = noChoices): ConversationRun {
+  return openConversation(place, choices);
+}
+
+function first(): ConversationRun {
+  return at({ part: "learn", key: "hello" });
+}
+
+function step(run: ConversationRun) {
+  return stepOf(conversation, keyOf(run) ?? "hello", { voice: "male", choices: run.choices });
+}
+
+function plain(run: ConversationRun): string {
+  const note = noteOf(run, step(run), "male");
+  return note === undefined ? "" : plainNote(note);
+}
+
+function status(run: ConversationRun): string {
+  return statusOf(run, step(run), "male");
+}

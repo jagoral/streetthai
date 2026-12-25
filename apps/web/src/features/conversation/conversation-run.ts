@@ -1,0 +1,298 @@
+import type { StepButtons } from "../steps/step-buttons.ts";
+import {
+  gapAt,
+  keysOf,
+  speakerOf,
+  type Choices,
+  type Part,
+  type StepKey,
+} from "./conversation-steps.ts";
+
+/** What the page shows: a line, the Learner's own lines, or the same page after Talk with Bee. */
+export type Place =
+  | { readonly part: Part; readonly key: StepKey }
+  | { readonly part: "lines" | "done" };
+
+/** Where the Learner is in the first conversation, and what is said. */
+export interface ConversationRun {
+  readonly place: Place;
+  readonly choices: Choices;
+  /** Whether the line was heard, or passed on the way back. */
+  readonly isHeard: boolean;
+  /** Whether the word of the recording gave way to the Learner's own. */
+  readonly isOpen: boolean;
+  /** Whether the hidden words of a line in Talk with Bee were asked for. */
+  readonly showsWords: boolean;
+  readonly isWriting: boolean;
+  readonly saying: Saying | undefined;
+  /** Counts the times that something was asked for, so that a line can be said again while it sounds. */
+  readonly turn: number;
+  readonly hasFailed: boolean;
+  /** Whether "Nice to meet you" was once said with its pause. */
+  readonly hasPaused: boolean;
+  /** How the page changes. A new object asks for a new change. */
+  readonly change: Change;
+}
+
+export interface Saying {
+  /** `line`: the large line. `before`: the small one over it. A number: a row of the Learner's lines. */
+  readonly what: "line" | "before" | number;
+  /** `waits` until the ball is at the start of the line. The small line has no ball and sounds at once. */
+  readonly part: "waits" | "sounds";
+}
+
+export interface Change {
+  /** `stay` changes nothing about where the Learner is, `back` leads to an earlier line. */
+  readonly way: "at-once" | "next" | "back" | "stay";
+}
+
+export type ConversationEvent =
+  | { readonly type: "next" | "back" }
+  /** Play, or Stop while the line is said. */
+  | { readonly type: "pressed" }
+  /** A tap on the small line or on one of the Learner's lines. */
+  | { readonly type: "tapped"; readonly what: "before" | number }
+  /** The ball is at the start of the line that waits. */
+  | { readonly type: "landed" }
+  | { readonly type: "said"; readonly failed: boolean }
+  | { readonly type: "stopped" }
+  | { readonly type: "chose-country"; readonly country: string }
+  | { readonly type: "chose-occupation"; readonly occupation: string }
+  /** The clip has waited after the first word of the longest line. */
+  | { readonly type: "paused" }
+  | { readonly type: "showed-words" }
+  | { readonly type: "writes" | "cancelled" }
+  | { readonly type: "wrote"; readonly name: string }
+  | { readonly type: "talks" };
+
+export function openConversation(place: Place, choices: Choices): ConversationRun {
+  const isTakenBack = "key" in place && !keysOf(place.part, choices).includes(place.key);
+  return arrived({
+    place: isTakenBack && place.part === "talk" ? { part: "talk", key: "nice" } : place,
+    choices,
+    isHeard: false,
+    isOpen: false,
+    showsWords: false,
+    isWriting: false,
+    saying: undefined,
+    turn: 0,
+    hasFailed: false,
+    hasPaused: false,
+    change: { way: "at-once" },
+  });
+}
+
+export function conversationRun(run: ConversationRun, event: ConversationEvent): ConversationRun {
+  const { choices, saying } = run;
+  switch (event.type) {
+    case "next": {
+      if (isAsking(run) || run.isWriting) return run;
+      if (opensFirst(run)) return opened(run);
+      return went(run, nextPlace(run), "next");
+    }
+    case "back": {
+      if (run.isWriting) return stayed({ ...run, isWriting: false });
+      if (choices.occupation === "none" && run.place.part === "learn" && keyOf(run) === "nice")
+        return went(run, { part: "learn", key: "ask-work" }, "back");
+      return went(run, placeBefore(run), "back");
+    }
+    case "pressed":
+      if (saying?.what === "line") return stopped(run);
+      return stayed({
+        ...run,
+        isHeard: false,
+        isOpen: false,
+        hasFailed: false,
+        turn: run.turn + 1,
+        saying: { what: "line", part: "waits" },
+      });
+    case "tapped":
+      if (saying?.what === event.what) return stopped(run);
+      return {
+        ...run,
+        hasFailed: false,
+        turn: run.turn + 1,
+        saying: { what: event.what, part: event.what === "before" ? "sounds" : "waits" },
+      };
+    case "landed":
+      return saying?.part === "waits" ? { ...run, saying: { ...saying, part: "sounds" } } : run;
+    case "said":
+      if (saying === undefined) return run;
+      if (saying.what !== "line")
+        return { ...run, saying: undefined, hasFailed: run.hasFailed || event.failed };
+      if (event.failed) return stayed({ ...run, saying: undefined, hasFailed: true });
+      return ended(run);
+    case "stopped":
+      if (saying === undefined) return run;
+      if (saying.what !== "line") return { ...run, saying: undefined };
+      return stayed({ ...run, saying: undefined });
+    case "paused":
+      return { ...run, hasPaused: true };
+    case "chose-country":
+      return chose(run, "ask-country", { ...choices, country: event.country });
+    case "chose-occupation":
+      return chose(run, "ask-work", { ...choices, occupation: event.occupation });
+    case "showed-words":
+      return stayed({ ...run, showsWords: true });
+    case "writes":
+      return stayed({ ...run, saying: undefined, isWriting: true });
+    case "cancelled":
+      return stayed({ ...run, isWriting: false });
+    case "wrote":
+      return stayed({ ...run, isWriting: false, choices: { ...choices, name: event.name.trim() } });
+    case "talks":
+      return went(run, { part: "talk", key: "own-hello" }, "next");
+  }
+}
+
+/** What the two buttons do. In Talk with Bee the Learner goes on when they like, also without a sound. */
+export function conversationButtons(run: ConversationRun): StepButtons {
+  if (run.saying?.what === "line") return { main: "stop", side: "next" };
+  if (run.isHeard || run.isOpen || run.place.part === "talk") return { main: "next", side: "play" };
+  return { main: "play", side: "next" };
+}
+
+/** Whether the neighbour waits for the Learner to choose an answer. */
+export function isAsking({ place }: Pick<ConversationRun, "place">): boolean {
+  return place.part === "learn" && (place.key === "ask-country" || place.key === "ask-work");
+}
+
+/** Whether the Learner has to remember the words of the line. */
+export function hidesWords(run: ConversationRun): boolean {
+  const key = keyOf(run);
+  return (
+    run.place.part === "talk" &&
+    key !== undefined &&
+    speakerOf(key) === "you" &&
+    !run.showsWords &&
+    !run.isHeard &&
+    run.saying?.what !== "line"
+  );
+}
+
+/** Whether the meaning of what Bee says still waits for the end of the clip, in Talk with Bee. */
+export function isListening(run: ConversationRun): boolean {
+  const key = keyOf(run);
+  return (
+    run.place.part === "talk" &&
+    key !== undefined &&
+    speakerOf(key) === "neighbour" &&
+    run.saying?.what === "line"
+  );
+}
+
+export function keyOf({ place }: Pick<ConversationRun, "place">): StepKey | undefined {
+  return "key" in place ? place.key : undefined;
+}
+
+/** The line that was said before this one, also the last one of the part before. */
+export function keyBefore({
+  place,
+  choices,
+}: Pick<ConversationRun, "place" | "choices">): StepKey | undefined {
+  if (!("key" in place)) return undefined;
+  const keys = keysOf(place.part, choices);
+  const before = keys[keys.indexOf(place.key) - 1];
+  return before ?? (place.part === "learn" ? "own-hello" : undefined);
+}
+
+/** Every place in the order of the addresses, whatever the Learner chose. */
+export const places: readonly Place[] = [
+  ...placesOf("learn", { occupation: undefined }),
+  { part: "lines" },
+  ...placesOf("talk", { occupation: undefined }),
+  { part: "done" },
+];
+
+export function isSamePlace(one: Place, other: Place): boolean {
+  if (one.part !== other.part) return false;
+  return !("key" in one) || !("key" in other) || one.key === other.key;
+}
+
+function placesOf(part: Part, choices: Pick<Choices, "occupation">): readonly Place[] {
+  return keysOf(part, choices).map((key) => ({ part, key }));
+}
+
+/** Whether the line of the recording has not yet given way to the Learner's own word. */
+function opensFirst(run: ConversationRun): boolean {
+  const key = keyOf(run);
+  if (key === undefined || run.place.part === "talk" || run.isOpen) return false;
+  return gapAt(key, run.choices) !== undefined;
+}
+
+function opened(run: ConversationRun): ConversationRun {
+  return stayed({ ...run, saying: undefined, isOpen: true, isHeard: true, hasFailed: false });
+}
+
+function ended(run: ConversationRun): ConversationRun {
+  const key = keyOf(run);
+  if (key !== undefined && gapAt(key, run.choices) !== undefined) return opened(run);
+  return stayed({ ...run, saying: undefined, isHeard: true });
+}
+
+function stopped(run: ConversationRun): ConversationRun {
+  if (run.saying?.what !== "line") return { ...run, saying: undefined };
+  return ended(run);
+}
+
+function stayed(run: ConversationRun): ConversationRun {
+  return { ...run, change: { way: "stay" } };
+}
+
+function chose(run: ConversationRun, key: StepKey, choices: Choices): ConversationRun {
+  if (!isAsking(run) || keyOf(run) !== key) return run;
+  const next = { ...run, choices };
+  if (choices.occupation === "none" && key === "ask-work")
+    return went(next, { part: "learn", key: "nice" }, "next");
+  return went(next, nextPlace(next), "next");
+}
+
+function nextPlace({ place, choices }: ConversationRun): Place | undefined {
+  if (!("key" in place)) return undefined;
+  const { part, key } = place;
+  const next = keysOf(part, choices)[keysOf(part, choices).indexOf(key) + 1];
+  if (next !== undefined) return { part, key: next };
+  return { part: part === "learn" ? "lines" : "done" };
+}
+
+function placeBefore({ place, choices }: ConversationRun): Place | undefined {
+  if (!("key" in place)) {
+    const part = place.part === "lines" ? "learn" : "talk";
+    return placesOf(part, choices).at(-1);
+  }
+  const { part, key } = place;
+  const before = keysOf(part, choices)[keysOf(part, choices).indexOf(key) - 1];
+  if (before !== undefined) return { part, key: before };
+  return part === "talk" ? { part: "lines" } : undefined;
+}
+
+function went(run: ConversationRun, to: Place | undefined, way: "next" | "back"): ConversationRun {
+  if (to === undefined) return run;
+  return arrived({
+    ...run,
+    place: to,
+    isHeard: way === "back",
+    isOpen: false,
+    showsWords: false,
+    isWriting: false,
+    hasFailed: false,
+    turn: run.turn + 1,
+    saying: undefined,
+    change: { way },
+  });
+}
+
+/** What a line does as it comes: the neighbour speaks, and a line from memory has its gap open. */
+function arrived(run: ConversationRun): ConversationRun {
+  const key = keyOf(run);
+  if (key === undefined) return run;
+  if (isAsking(run) && key === "ask-work" && run.choices.occupation === "none")
+    return arrived({ ...run, choices: { ...run.choices, occupation: undefined } });
+  const speaks = run.change.way === "next" && speakerOf(key) === "neighbour";
+  const hasGap = gapAt(key, run.choices) !== undefined;
+  return {
+    ...run,
+    isOpen: hasGap && (run.place.part === "talk" || run.change.way === "back"),
+    ...(speaks && { saying: { what: "line", part: "waits" } }),
+  };
+}
