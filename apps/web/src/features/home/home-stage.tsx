@@ -77,6 +77,8 @@ export function HomeStage({
   });
   const phrase = next?.phrase;
   const [startId, setStartId] = useState<string | undefined>(undefined);
+  /** The phrase that Next or Previous brought. */
+  const [arrivedId, setArrivedId] = useState<string | undefined>(undefined);
   const isSlower = useSlower(slower);
   const window = useStageWindow();
   const nextKey = useRef<HTMLButtonElement>(null);
@@ -127,16 +129,18 @@ export function HomeStage({
     if (isWaiting) return;
     goOn();
     setStartId(following?.phrase.id);
+    setArrivedId(following?.phrase.id);
   }
 
   function openPrevious() {
     if (isWaiting) return;
     goBack();
     setStartId(previous?.phrase.id);
+    setArrivedId(previous?.phrase.id);
   }
 
   const arrived =
-    next !== undefined && next.phrase.id === startId
+    next !== undefined && next.phrase.id === arrivedId
       ? `Phrase ${next.index + 1} of ${next.scene.phrases.length}: ${asTitle(next.phrase.meaning)}`
       : undefined;
 
@@ -282,7 +286,7 @@ export function HomeStage({
       )}
       <SaidAfterSound
         text={arrived}
-        hasSound={!isSilent}
+        hasSound={card === undefined ? cards.isWaiting : !isSilent}
         isSounding={playback.status === "playing"}
       />
     </main>

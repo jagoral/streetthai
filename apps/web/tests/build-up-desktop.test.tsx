@@ -205,6 +205,7 @@ test("a screen reader hears which reply is large, after its Thai", async () => {
   expect(saidAfterSound()).toBe("");
   await act(() => audio.finish());
   await expect.poll(saidAfterSound).toBe("They may say: I only take cash");
+  expect(spoken(), "no second voice").toBe("");
 });
 
 test("a reply chosen while the sentence is still arriving is not talked over", async () => {

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 export interface SaidAfterSoundProps {
   /** What changed on the screen, or `undefined` while there is nothing to say. */
   text: string | undefined;
-  /** Whether the change plays a clip. Without one the text is said at once. */
+  /** Whether the change plays a clip, or may still get one. Without one the text is said at once. */
   hasSound: boolean;
   /** Whether that clip plays, or is about to. */
   isSounding: boolean;
@@ -20,10 +20,12 @@ export function SaidAfterSound({ text, hasSound, isSounding }: SaidAfterSoundPro
   if (last.text !== text) {
     setLast({ text, isSounding });
     setNews(text);
-    setIsDue(!hasSound);
+    setIsDue(false);
   } else if (last.isSounding !== isSounding) {
     setLast({ text, isSounding });
     if (!isSounding) setIsDue(true);
+  } else if (!hasSound && !isDue) {
+    setIsDue(true);
   }
   return (
     <p aria-live="polite" data-slot="said-after-sound" className="sr-only">

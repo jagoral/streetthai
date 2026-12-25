@@ -5,7 +5,7 @@ import { placesKey, type Places } from "../src/features/topics/places.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
 import { frozenPacks } from "./frozen-pack.ts";
-import { framesPassed } from "./screen-checks.ts";
+import { framesPassed, saidAfterSound } from "./screen-checks.ts";
 
 useAppPage("streetthai-missing-card-test", [1280, 800]);
 
@@ -45,6 +45,19 @@ test("Next phrase, then Space while its card is missing, plays it once it loads 
   await framesPassed();
   await expect.element(play).toHaveAttribute("aria-pressed", "true");
   expect(audio.started).toHaveLength(1);
+});
+
+test("a screen reader hears the name of a phrase whose card does not load, and keeps it while Play loads it", async () => {
+  const network = { isOffline: true };
+  const { audio } = await mountOnHome(network, lastFree);
+  await expect.element(firstPaid).toBeVisible();
+  await next.click();
+  await expect.poll(saidAfterSound).toMatch(/^Phrase 2 of \d+: /);
+  const said = saidAfterSound();
+  network.isOffline = false;
+  await userEvent.keyboard(" ");
+  await expect.poll(() => audio.started).toHaveLength(1);
+  expect(saidAfterSound()).toBe(said);
 });
 
 test("Next phrase after a Play that failed plays, and does not stop at once", async () => {

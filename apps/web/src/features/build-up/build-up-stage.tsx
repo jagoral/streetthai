@@ -360,7 +360,9 @@ export function BuildUpStage({
       <StepVoice
         text={`${spokenStep(words, step)} ${buttonNames(buttons, isLast).main}.`}
         step={step}
-        isSilent={!sounds && run.waits === undefined && run.words === "still"}
+        isSilent={
+          reply === undefined && !sounds && run.waits === undefined && run.words === "still"
+        }
         hasFailed={playback.status === "failed"}
         isHeard={run.heard.has(step)}
       />

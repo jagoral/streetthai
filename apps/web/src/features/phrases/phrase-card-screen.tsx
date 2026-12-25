@@ -117,6 +117,8 @@ export function PhraseCardScreen({
   const [firstId] = useState(card.id);
   const [hasMoved, setHasMoved] = useState(false);
   if (!hasMoved && card.id !== firstId) setHasMoved(true);
+  const [leftId, setLeftId] = useState<string | undefined>(undefined);
+  if (leftId !== undefined && leftId !== card.id) setLeftId(undefined);
   const list = saved?.list;
   const { reply, line, playback, ride, choose } = useLargeLine({
     card,
@@ -223,6 +225,7 @@ export function PhraseCardScreen({
         onOpen={onOpen}
         onLeave={() => {
           leavingId.current = card.id;
+          setLeftId(card.id);
           playback.stop();
           ride.endNow();
         }}
@@ -242,7 +245,11 @@ export function PhraseCardScreen({
         />
       </PhraseSwipe>
       <SaidAfterSound
-        text={large && saidLine({ who: "They may say", meaning: large.meaning })}
+        text={
+          large && leftId === undefined
+            ? saidLine({ who: "They may say", meaning: large.meaning })
+            : undefined
+        }
         hasSound={line.clip !== undefined}
         isSounding={playback.status === "playing"}
       />
