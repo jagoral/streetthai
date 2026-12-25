@@ -1,3 +1,4 @@
+import type { PhraseLine } from "@streetthai/content";
 import { useEffect, useId, useRef } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { PlayButton } from "../../components/play-button.tsx";
@@ -21,10 +22,13 @@ import { AnswerChoices, PickNow } from "./answer-choices.tsx";
 import { lineOf, type AskedAnswer } from "./answer-run.ts";
 import { AnswerWords } from "./answer-words.tsx";
 import { asks, couldNotPlay, howItWorks, leadIn, spokenResult } from "./answers-words.ts";
+import { OwnLine } from "./own-line.tsx";
 import { useSlowerEnd, useSlowReplay } from "./use-slow-replay.ts";
 
 export interface AnswerQuestionScreenProps {
   question: AskedAnswer;
+  /** What the Learner says first, which shows after the pick. */
+  own: PhraseLine;
   position: number;
   total: number;
   audio: AudioPlayer;
@@ -48,6 +52,7 @@ export interface AnswerQuestionScreenProps {
  */
 export function AnswerQuestionScreen({
   question,
+  own,
   position,
   total,
   audio,
@@ -212,6 +217,7 @@ export function AnswerQuestionScreen({
         >
           {said}
         </h1>
+        {isAnswered && <OwnLine line={own} said={said} audio={audio} />}
         {isAnswered && (
           <p
             ref={largeResult}

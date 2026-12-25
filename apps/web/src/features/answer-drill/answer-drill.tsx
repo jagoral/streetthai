@@ -32,6 +32,8 @@ import type { MissedStore } from "./missed-store.ts";
 export interface AnswerDrillProps {
   /** The phrases to ask about, or `undefined` while they load. */
   source: Pick<AnswerSource, "met" | "starters"> | undefined;
+  /** The voice of the Learner, which says their own line. */
+  ownVoice: Voice;
   random: Random;
   audio: AudioPlayer;
   exit: PricesExit;
@@ -60,6 +62,7 @@ interface LoadedDrillProps extends AnswerDrillProps {
 
 function Drill({
   source,
+  ownVoice,
   random,
   audio,
   exit,
@@ -138,6 +141,7 @@ function Drill({
   if (question !== undefined) {
     const shared = {
       question,
+      own: question.own[ownVoice],
       total: round.ids.length,
       audio,
       exit,
