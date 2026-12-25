@@ -33,7 +33,20 @@ interface ConversationProps {
 function Conversation({ isWide }: ConversationProps) {
   const { conversation } = Route.useLoaderData();
   const { audio, db, slower } = Route.useRouteContext();
-  const { key, opensAt, choices, keepPlace, keepChoices, leave, goHome } = useConversationPage();
+  const {
+    key,
+    visit,
+    opensAt,
+    isGreeted,
+    leavesFromLines,
+    choices,
+    keepPlace,
+    stepBack,
+    keepChoices,
+    leave,
+    finish,
+    skip,
+  } = useConversationPage();
   const voice = useLearnerVoice(db);
   return (
     <ConversationScreen
@@ -47,14 +60,18 @@ function Conversation({ isWide }: ConversationProps) {
       {...(opensAt === undefined
         ? {}
         : {
+            isGreeted,
+            leavesFromLines,
+            visit,
             firstPlace: opensAt,
             firstChoices: choices,
             onPlace: keepPlace,
+            onStepBack: stepBack,
             onChoices: keepChoices,
           })}
       onLeave={leave}
-      onSkip={goHome}
-      onDone={goHome}
+      onSkip={skip}
+      onDone={finish}
     />
   );
 }

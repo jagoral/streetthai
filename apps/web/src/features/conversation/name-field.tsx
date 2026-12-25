@@ -35,7 +35,7 @@ export function NameField({ name, onDone, onCancel }: NameFieldProps) {
           autoComplete="given-name"
           autoCapitalize="words"
           enterKeyHint="done"
-          maxLength={40}
+          maxLength={100}
           defaultValue={name}
           onKeyDown={(event) => {
             if (event.key !== "Escape") return;

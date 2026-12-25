@@ -32,6 +32,7 @@ test("before the app runs, the HTML already shows the right page, and remembers 
   await expect(word("kâ")).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Start" }).click();
   await releaseChosen();
+  await page.getByRole("button", { name: "Skip" }).click();
   await expect(rail).toBeVisible();
 
   const releaseHome = await holdTheApp(page);

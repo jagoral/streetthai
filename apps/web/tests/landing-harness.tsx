@@ -128,11 +128,12 @@ export function mountLanding({
 const phrase = frozenPack.phrases.find(({ id }) => id === "not-spicy");
 if (phrase === undefined) throw new Error("the frozen pack has no first phrase");
 
-export const landingContent: LandingContent = { phrase, freePhrases: 15 };
+export const landingContent: LandingContent = { phrase, freePhrases: 15, hasConversation: false };
 
 /** The first phrase with the meanings of its words, which the content does not have yet. */
 export const explainedContent: LandingContent = {
   freePhrases: 15,
+  hasConversation: false,
   phrase: {
     ...phrase,
     lines: {

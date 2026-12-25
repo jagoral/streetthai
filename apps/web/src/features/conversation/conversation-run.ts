@@ -44,6 +44,8 @@ export interface Saying {
 export interface Change {
   /** `stay` changes nothing about where the Learner is, `back` leads to an earlier line. */
   readonly way: "at-once" | "next" | "back" | "stay";
+  /** Whether Next took the word of the recording away, and not the end of the clip. */
+  readonly isPassed?: boolean;
 }
 
 export type ConversationEvent =
@@ -63,11 +65,18 @@ export type ConversationEvent =
   | { readonly type: "showed-words" }
   | { readonly type: "writes" | "cancelled" }
   | { readonly type: "wrote"; readonly name: string }
-  | { readonly type: "talks" };
+  | { readonly type: "talks" }
+  /** The browser went to another line, as with the Back button of a phone. */
+  | { readonly type: "returned"; readonly place: Place; readonly isShown: boolean };
 
-export function openConversation(place: Place, choices: Choices): ConversationRun {
+/** Opens the conversation in silence, or with the voice of the neighbour when Start has just been pressed. */
+export function openConversation(
+  place: Place,
+  choices: Choices,
+  isGreeted = false,
+): ConversationRun {
   const isTakenBack = "key" in place && !keysOf(place.part, choices).includes(place.key);
-  return arrived({
+  const run = arrived({
     place: isTakenBack && place.part === "talk" ? { part: "talk", key: "nice" } : place,
     choices,
     isHeard: false,
@@ -80,6 +89,9 @@ export function openConversation(place: Place, choices: Choices): ConversationRu
     hasPaused: false,
     change: { way: "at-once" },
   });
+  const key = keyOf(run);
+  if (!isGreeted || key === undefined || speakerOf(key) !== "neighbour") return run;
+  return { ...run, turn: 1, saying: { what: "line", part: "waits" } };
 }
 
 export function conversationRun(run: ConversationRun, event: ConversationEvent): ConversationRun {
@@ -87,7 +99,7 @@ export function conversationRun(run: ConversationRun, event: ConversationEvent):
   switch (event.type) {
     case "next": {
       if (isAsking(run) || run.isWriting) return run;
-      if (opensFirst(run)) return opened(run);
+      if (opensFirst(run)) return { ...opened(run), change: { way: "stay", isPassed: true } };
       return went(run, nextPlace(run), "next");
     }
     case "back": {
@@ -96,6 +108,8 @@ export function conversationRun(run: ConversationRun, event: ConversationEvent):
         return went(run, { part: "learn", key: "ask-work" }, "back");
       return went(run, placeBefore(run), "back");
     }
+    case "returned":
+      return isSamePlace(event.place, run.place) ? run : went(run, event.place, "back");
     case "pressed":
       if (saying?.what === "line") return stopped(run);
       return stayed({

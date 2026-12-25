@@ -55,6 +55,40 @@ test.for(cases)(
   },
 );
 
+test.for([
+  { width: 390, height: 664 },
+  { width: 375, height: 553 },
+  { width: 320, height: 568 },
+])("Play is in sight under a long line at $width x $height", async ({ width, height }) => {
+  await page.viewport(width, height);
+  await openConversation({ part: "learn", key: "nice" });
+  const { bottom } =
+    document.querySelector('[aria-label="Play"]')?.getBoundingClientRect() ?? new DOMRect();
+  expect(bottom).toBeGreaterThan(0);
+  expect(bottom).toBeLessThanOrEqual(height);
+});
+
+const usualPhones = [
+  { width: 390, height: 740 },
+  { width: 375, height: 667 },
+  { width: 390, height: 664 },
+].flatMap((phone) =>
+  (["own-country", "own-work", "nice"] as const).flatMap((key) =>
+    (["learn", "talk"] as const).map((part) => ({ ...phone, place: { part, key } })),
+  ),
+);
+
+test.for(usualPhones)(
+  "the player covers nothing at $width x $height: $place.part $place.key",
+  async ({ width, height, place }) => {
+    await page.viewport(width, height);
+    await openConversation(place, { choices: { country: "from-uk", occupation: "work-online" } });
+    const bottom = document.querySelector("main section")?.getBoundingClientRect().bottom;
+    const player = document.querySelector('[data-slot="conversation-player"]');
+    expect(bottom).toBeLessThanOrEqual(player?.getBoundingClientRect().top ?? 0);
+  },
+);
+
 test("on the smallest desktop the countries stand in one row", async () => {
   await page.viewport(1024, 768);
   await openConversation({ part: "learn", key: "ask-country" }, { isWide: true });

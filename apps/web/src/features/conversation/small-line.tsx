@@ -63,17 +63,22 @@ export function SmallLine({ run, before, names, isWide, clipTime, motion, onSay 
         {before.words.map(({ syllables }, index) => {
           const isOwn = index === gap && !isPlaying;
           const { name } = run.choices;
+          const isEmpty = isOwn && (before.key !== "own-name" || name === "");
           return (
             <span
               key={index}
-              data-glide={`${names[index] ?? index}${isOwn ? `-${gapWord(before.key, run.choices)}` : ""}-letters`}
+              data-glide={
+                isEmpty
+                  ? `gap-${before.key}`
+                  : `${names[index] ?? index}${isOwn ? `-${gapWord(before.key, run.choices)}` : ""}-letters`
+              }
               className={cn(
                 "block max-w-full wrap-anywhere transition-colors duration-160",
                 index === sounding && "text-foreground",
               )}
             >
               {isOwn ? (
-                <span dir="auto">{before.key === "own-name" && name !== "" ? name : "…"}</span>
+                <span dir="auto">{isEmpty ? "…" : name}</span>
               ) : (
                 syllables.map(({ tone }, at) => (
                   <span key={at} data-tone={tone}>
@@ -85,7 +90,9 @@ export function SmallLine({ run, before, names, isWide, clipTime, motion, onSay 
             </span>
           );
         })}
-        <PlayGlyph sounds={isPlaying} className="ml-0.5 size-3.5" />
+        <span data-glide={`play-${before.key}`} data-enters="" className="ml-0.5 block shrink-0">
+          <PlayGlyph sounds={isPlaying} className="size-3.5" />
+        </span>
       </span>
     </button>
   );

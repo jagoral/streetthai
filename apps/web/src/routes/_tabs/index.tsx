@@ -1,8 +1,9 @@
 import type { Voice } from "@streetthai/content";
-import { createFileRoute, useHydrated } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { createFileRoute, useHydrated, useRouter } from "@tanstack/react-router";
+import { useEffect, useRef, useState, type Ref } from "react";
 import { useAccess } from "../../billing/access-store.ts";
 import { useAwaitsPaidAccess } from "../../billing/last-access.ts";
+import { otherVoice } from "../../features/conversation/conversation-steps.ts";
 import { loadHomeContent } from "../../features/home/home-content.ts";
 import { HomeScreen } from "../../features/home/home-screen.tsx";
 import { HomeStage } from "../../features/home/home-stage.tsx";
@@ -10,6 +11,7 @@ import { loadLandingContent, type LandingContent } from "../../features/landing/
 import { LandingMarks, takeEarlyPress } from "../../features/landing/landing-marks.tsx";
 import { LandingPage } from "../../features/landing/landing-page.tsx";
 import { useLearner, useLearnerVoiceChoice } from "../../features/learner/use-learner-voice.ts";
+import { useOpener } from "../../lib/focus-return.ts";
 import { ByWidth } from "../../stage/by-width.tsx";
 
 export const Route = createFileRoute("/_tabs/")({
@@ -29,11 +31,13 @@ export const Route = createFileRoute("/_tabs/")({
  * browser knows who opens it (`LandingMarks`). Once the app runs, only the right one is left.
  */
 function FirstPage() {
-  const { db } = Route.useRouteContext();
+  const { audio, db, conversationStore, focusReturn } = Route.useRouteContext();
+  const router = useRouter();
+  const opener = useOpener(focusReturn, "landing-start");
   const { landing } = Route.useLoaderData();
   const hydrated = useHydrated();
   const { hasStarted } = useLearner(db);
-  const startedHere = useRef(false);
+  const startedHere = useRef(conversationStore.left() !== undefined);
   const isHome = hasStarted || landing === undefined;
 
   useEffect(() => {
@@ -42,6 +46,32 @@ function FirstPage() {
     window.scrollTo({ top: 0, behavior: "instant" });
     document.querySelector<HTMLElement>("main h1")?.focus({ preventScroll: true });
   }, [isHome]);
+
+  const leadsOn = hydrated && !isHome && landing.hasConversation;
+  useEffect(() => {
+    if (leadsOn) void router.preloadRoute({ to: "/hello" });
+  }, [leadsOn, router]);
+
+  function startHere(): void {
+    startedHere.current = true;
+    db.learner.start();
+  }
+
+  /** The neighbour's clip starts without sound inside the tap. Without a network Start opens Home. */
+  async function openConversation({ phrase }: LandingContent): Promise<void> {
+    const { voice } = db.learner.read();
+    const url = voice && phrase.lines[otherVoice(voice)].clip?.url;
+    if (url !== undefined) audio.prepare(url);
+    const matches = await router.preloadRoute({ to: "/hello" });
+    if (matches === undefined || matches.some(({ status }) => status === "error")) {
+      audio.stop();
+      startHere();
+      return;
+    }
+    conversationStore.noteWayIn("start");
+    focusReturn.opened("landing-start");
+    void router.navigate({ to: "/hello" });
+  }
 
   return (
     <>
@@ -55,9 +85,10 @@ function FirstPage() {
         <LandingStates
           key="landing"
           content={landing}
+          startRef={opener.ref}
           onStart={() => {
-            startedHere.current = true;
-            db.learner.start();
+            if (landing.hasConversation) void openConversation(landing);
+            else startHere();
           }}
         />
       )}
@@ -67,11 +98,12 @@ function FirstPage() {
 
 interface LandingStatesProps {
   content: LandingContent;
+  startRef: Ref<HTMLButtonElement>;
   onStart: () => void;
 }
 
 /** The three states that the HTML holds. The one that was painted goes on as the live page. */
-function LandingStates({ content, onStart }: LandingStatesProps) {
+function LandingStates({ content, startRef, onStart }: LandingStatesProps) {
   const { audio, db, clock } = Route.useRouteContext();
   const hydrated = useHydrated();
   const { voice, isKnown } = useLearner(db);
@@ -93,6 +125,7 @@ function LandingStates({ content, onStart }: LandingStatesProps) {
           clock={clock}
           onChoose={db.learner.chooseFirst}
           onStart={onStart}
+          startRef={startRef}
           isLive={hydrated}
           takeEarly={takeEarlyPress}
         />
@@ -103,10 +136,23 @@ function LandingStates({ content, onStart }: LandingStatesProps) {
 const states: readonly (Voice | undefined)[] = [undefined, "male", "female"];
 
 function HomePage() {
-  const { audio, slower, db, content, places, clock, focusReturn, stage, soundsMark, ...context } =
-    Route.useRouteContext();
+  const {
+    audio,
+    slower,
+    db,
+    content,
+    places,
+    clock,
+    focusReturn,
+    stage,
+    soundsMark,
+    conversationStore,
+    ...context
+  } = Route.useRouteContext();
   const access = useAccess(context.access);
   const { voice, choose } = useLearnerVoiceChoice(db);
+  const [hasSkipped] = useState(() => conversationStore.left() === "skipped");
+  useEffect(() => conversationStore.forgetLeft(), [conversationStore]);
   const source = {
     content,
     places,
@@ -118,6 +164,7 @@ function HomePage() {
       phone={
         <HomeScreen
           {...source}
+          hasSkipped={hasSkipped}
           voice={voice}
           memory={stage}
           focusReturn={focusReturn}
@@ -127,6 +174,7 @@ function HomePage() {
       desktop={
         <HomeStage
           {...source}
+          hasSkipped={hasSkipped}
           {...Route.useLoaderData().home}
           clock={clock}
           audio={audio}

@@ -15,8 +15,10 @@ export interface ConversationLayout {
   readonly meaningSize: number;
   /** `undefined` where the page is too narrow for the strokes. */
   readonly trail: TrailSize | undefined;
-  /** Whether the buttons under the Learner's lines stay at the bottom while the lines scroll. */
+  /** Whether the player, and the buttons under the Learner's lines, stay at the bottom while the page scrolls. */
   readonly hasFixedButtons: boolean;
+  /** Whether the page has to save room, and what helps the Learner remember stands over the line. */
+  readonly isLow: boolean;
 }
 
 export interface Space {
@@ -43,7 +45,15 @@ export function conversationLayout(
   if (isWide) return wideLayout({ width, height, scale, asks, run, step });
   const pad = width < 360 ? 20 : 24;
   const column = width - 2 * pad;
-  const largest = height < 700 ? 44 : 60;
+  const isLow = height < 640;
+  const lineRoom =
+    height -
+    (isLow ? besidesLine - 34 : besidesLine) -
+    noteHeight(step) -
+    (hasTextButton(run, step) ? 44 : 0);
+  const inRows = (rows: number) =>
+    (lineRoom - rows * meaningRow - (rows - 1) * 14) / (rows * rowShare);
+  const largest = Math.min(height < 700 ? 44 : 60, Math.max(34, Math.floor(inRows(1))));
   return {
     pad,
     spaceAround(line) {
@@ -57,17 +67,35 @@ export function conversationLayout(
     },
     line: {
       width: column,
-      largest,
-      largestInTwoRows: 46,
-      smallest: asks ? 20 : 34,
+      largest: asks ? (height < 700 ? 44 : 60) : largest,
+      largestInTwoRows: Math.min(46, Math.max(22, Math.floor(inRows(2)))),
+      smallest: step?.key === "ask-country" || step?.key === "ask-work" ? 20 : 34,
       least: 19,
-      meaningHeight: 26,
+      meaningHeight: meaningRow,
     },
-    ownLine: ownRoom(column, 20),
+    ownLine: ownRoom(column, 19),
     meaningSize: 15,
     trail: trailFor(column + 24 - 2 * 58 - 24),
     hasFixedButtons: height >= 540,
+    isLow,
   };
+}
+
+/** How high a row of a line is on a phone without its meanings, for each px of its letters. */
+const rowShare = 2.84;
+const meaningRow = 26;
+/** What stands over and under a line on a phone: the top, the small line, the titles, the gaps and the player. */
+const besidesLine = 382;
+
+/** The room for the note under a line on a phone. */
+function noteHeight(step: ConversationStep | undefined): number {
+  if (step?.key === "hello") return 84;
+  return step?.key === "nice" ? 62 : 40;
+}
+
+/** Whether "Show the words" or "Write your name" can stand with the line. */
+function hasTextButton({ place }: ConversationRun, step: ConversationStep | undefined): boolean {
+  return place.part === "talk" ? step?.speaker === "you" : step?.key === "own-name";
 }
 
 interface WideOptions extends Pick<LayoutOptions, "run" | "step"> {
@@ -81,7 +109,10 @@ function wideLayout({ width, height, scale, asks, run, step }: WideOptions): Con
   const pad = width < 1200 ? 48 : 88;
   const column = width - 2 * pad;
   const room = height - 88 - 84 - 120;
-  const besides = 268 + (step?.key === "own-name" || run.place.part === "talk" ? 46 : 0);
+  const besides =
+    268 +
+    (step?.key === "hello" ? 30 : 0) +
+    (step?.key === "own-name" || run.place.part === "talk" ? 46 : 0);
   const tall = Math.min(126, Math.max(56, (room - besides) / 2.95));
   return {
     pad,
@@ -107,6 +138,7 @@ function wideLayout({ width, height, scale, asks, run, step }: WideOptions): Con
     meaningSize: 20 * scale,
     trail: wideTrail,
     hasFixedButtons: false,
+    isLow: false,
   };
 }
 

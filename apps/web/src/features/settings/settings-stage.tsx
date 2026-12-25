@@ -1,3 +1,4 @@
+import { ConversationLink, conversationTitle } from "../conversation/conversation-link.tsx";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import type { ReactNode, RefObject } from "react";
 import { Chevron } from "../../components/chevron.tsx";
@@ -83,6 +84,16 @@ export function SoundsCard() {
       <CardWords title={soundsTitle} detail={undefined} />
       <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
     </SoundsLink>
+  );
+}
+
+/** A card that opens the first conversation. It is not there while the conversation is not complete. */
+export function ConversationCard() {
+  return (
+    <ConversationLink name="help-conversation" className={wayOnClassName}>
+      <CardWords title={conversationTitle} detail={undefined} />
+      <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
+    </ConversationLink>
   );
 }
 

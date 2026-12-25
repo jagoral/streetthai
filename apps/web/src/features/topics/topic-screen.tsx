@@ -19,6 +19,8 @@ import { carryChange } from "../../lib/screen-change.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
+import { conversationTopic } from "@streetthai/content";
+import { ConversationRow } from "../conversation/conversation-row.tsx";
 import { BuildUpRow } from "../build-up/build-up-row.tsx";
 import { PhraseRow, PlainRow, lockedLabel, type RowCard } from "../phrases/phrase-row.tsx";
 import { PricesRow } from "../price-drill/prices-row.tsx";
@@ -162,6 +164,9 @@ export function TopicScreen({
         </div>
         <p className="pt-3.5 text-ui-lead">{topic.story}</p>
         <CultureNotes notes={topic.cultureNotes} className="-mx-4 pt-5" />
+        {topic.id === conversationTopic && (
+          <ConversationRow name={openerIn(phrasesOf(topic.id), "conversation")} />
+        )}
         {sets.length > 0 && (
           <Section title={wordsTitle} rowGap={false}>
             {sets.map((set) => (

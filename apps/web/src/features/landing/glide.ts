@@ -181,7 +181,7 @@ function copyOf(element: HTMLElement): readonly HTMLElement[] {
     position: "absolute",
     left: `${left}px`,
     top: `${top}px`,
-    width: `${element.offsetWidth}px`,
+    width: `${element.offsetWidth + 1}px`,
     height: `${element.offsetHeight}px`,
     margin: "0",
     transformOrigin: "0 0",

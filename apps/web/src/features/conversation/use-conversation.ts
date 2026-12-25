@@ -1,5 +1,5 @@
 import type { FirstConversation, SpokenLine, Voice } from "@streetthai/content";
-import { useEffect, useLayoutEffect, useMemo, useReducer, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import type { SoundStart } from "../../audio/sound-start.ts";
@@ -39,9 +39,15 @@ export interface ConversationOptions {
   soundStarts: SoundStart;
   firstPlace: Place;
   firstChoices: Choices;
+  /** Whether the neighbour says the first line at once. */
+  isGreeted: boolean;
+  /** Whether Back leaves from the page with the lines. */
+  leavesFromLines: boolean;
   /** Hears what the Learner said about themselves, to keep it on the device. */
   onChoices: (choices: Choices) => void;
-  /** Hears Back on the first line. */
+  /** Goes to the line before in the history of the browser, and returns whether there is one. */
+  onStepBack: () => boolean;
+  /** Hears Back on the first line, or on the page with the lines. */
   onLeave: () => void;
   /** Hears every tap and every end of a clip, just before the page changes. */
   onBefore: () => void;
@@ -60,6 +66,8 @@ export interface Conversation {
   readonly all: readonly ConversationStep[];
   readonly buttons: StepButtons;
   readonly names: ButtonNames;
+  /** Whether the line or Next has just appeared and the player takes no tap yet. */
+  readonly isGuarded: boolean;
   readonly clipTime: ClipPlayback["clipTime"];
   readonly pressMain: () => void;
   readonly pressSide: () => void;
@@ -77,12 +85,15 @@ export function useConversation({
   soundStarts,
   firstPlace,
   firstChoices,
+  isGreeted,
+  leavesFromLines,
   onChoices,
+  onStepBack,
   onLeave,
   onBefore,
 }: ConversationOptions): Conversation {
   const [run, dispatch] = useReducer(conversationRun, undefined, () =>
-    openConversation(firstPlace, knownChoices(conversation, firstChoices)),
+    openConversation(firstPlace, knownChoices(conversation, firstChoices), isGreeted),
   );
   const { choices, saying, place } = run;
   const key = keyOf(run);
@@ -152,14 +163,21 @@ export function useConversation({
     [audio, clipTime, motion, pauseAt, run.turn],
   );
 
-  useEffect(() => onChoices(choices), [choices, onChoices]);
+  const told = useRef(choices);
+  useEffect(() => {
+    if (told.current === choices) return;
+    told.current = choices;
+    onChoices(choices);
+  }, [choices, onChoices]);
 
   const buttons = conversationButtons(run);
   const isGuarded = useButtonGuard(buttons.main === "next" ? "next" : "stop", motion);
+  const isNewLine = useLineGuard(place, motion);
 
   function send(event: ConversationEvent): void {
     const next = conversationRun(run, event);
-    if (next.change !== run.change) onBefore();
+    const isShown = event.type === "returned" && event.isShown;
+    if (next.change !== run.change && !isShown) onBefore();
     const startsSoon = next.saying?.part === "waits" && next.turn !== run.turn;
     if (startsSoon) {
       const url = lineAfter(next, { conversation, voice })?.clip?.url;
@@ -180,24 +198,51 @@ export function useConversation({
     all,
     buttons,
     names: namesOf(buttons),
+    isGuarded: isNewLine || (isGuarded && buttons.main === "next"),
     clipTime,
     pressMain() {
+      if (isNewLine) return;
       if (!isGuarded || buttons.main === "play") press(buttons.main);
     },
-    pressSide: () => press(buttons.side),
+    pressSide() {
+      if (!isNewLine) press(buttons.side);
+    },
     toggle: () => send({ type: "pressed" }),
     goOn() {
-      if (isAsking(run) || (isGuarded && buttons.main === "next")) return;
+      if (isNewLine || isAsking(run) || (isGuarded && buttons.main === "next")) return;
       send({ type: "next" });
     },
     send(event) {
-      if (event.type === "back" && !run.isWriting && place.part === "learn" && key === "hello") {
+      const isFirst =
+        (place.part === "learn" && key === "hello") || (place.part === "lines" && leavesFromLines);
+      const leavesLine = event.type === "back" && !run.isWriting;
+      if (leavesLine && onStepBack()) return;
+      if (leavesLine && isFirst) {
         stop();
         onLeave();
       } else send(event);
     },
   };
 }
+
+/**
+ * Whether the page has just gone to another line. The second half of a double tap would skip that line, or
+ * play it before the Learner has seen it.
+ */
+function useLineGuard(place: Place, motion: RideMotion): boolean {
+  const last = useRef(place);
+  const [isNew, setNew] = useState(false);
+  useLayoutEffect(() => {
+    if (last.current === place) return;
+    last.current = place;
+    setNew(true);
+    return afterTime(motion, lineGuardTime, () => setNew(false));
+  }, [motion, place]);
+  return isNew;
+}
+
+/** In ms. */
+const lineGuardTime = 400;
 
 interface Lines {
   readonly step: ConversationStep | undefined;
@@ -243,7 +288,7 @@ function pauseClip({ audio, motion, clipTime, pauseAt, onPaused }: PauseOptions)
   let cancel: () => void;
   let hasWaited = false;
   const look = () => {
-    if ((clipTime()?.position ?? 0) < pauseAt) {
+    if ((clipTime()?.position ?? 0) < pauseAt - pauseLead) {
       cancel = motion.nextFrame(look);
       return;
     }
@@ -259,6 +304,8 @@ function pauseClip({ audio, motion, clipTime, pauseAt, onPaused }: PauseOptions)
 }
 
 const pauseTime = 1400;
+/** How long before the end of the word the clip stops, in seconds, because a player is a little late. */
+const pauseLead = 0.05;
 
 function namesOf({ main, side }: StepButtons): ButtonNames {
   const names = { play: "Play", stop: "Stop", next: "Next" } as const;

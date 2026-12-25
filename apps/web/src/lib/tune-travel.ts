@@ -1,7 +1,7 @@
 /**
  * The tune that a screen change carries along. The words, the tone strokes and the ring of the row that was
  * tapped fly to their place on the next screen, syllable by syllable, and Back brings them home. Both places
- * name what they show in `data-tune`. Every part flies by itself, so its two pictures keep one shape. A part
+ * name what they show in `data-tune`, and a ball that stands outside of it has the same name in `data-tune-ball`. Every part flies by itself, so its two pictures keep one shape. A part
  * that stands in another row of the line there stays with its own screen, because it would cross the others.
  */
 let carried: Carried | undefined;
@@ -12,6 +12,7 @@ let carried: Carried | undefined;
  * @returns whether a tune travels.
  */
 export function leaveWithTune(from: string, to: string, isDeeper: boolean): boolean {
+  if (from === "/hello") return false;
   const tune = tuneOf(isDeeper ? to : from);
   if (tune === undefined) return false;
   const line = partsOf(placeInSight(tune));
@@ -54,6 +55,7 @@ export function settleTune(): void {
 
 /** What a screen is about, as `data-tune` names it. A Build-up has no tune, because its row shows no words. */
 export function tuneOf(path: string): string | undefined {
+  if (path === "/hello") return "hello";
   const [, kind, id] = /^\/(phrases|topics|food)\/(?!build\/)([^/]+)/.exec(path) ?? [];
   return kind === undefined || id === undefined ? undefined : `${kind}/${id}`;
 }
@@ -126,10 +128,14 @@ function edgeOf(bar: string, side: "top" | "bottom"): number | undefined {
 
 function partsOf(place: HTMLElement | undefined): readonly Part[] {
   if (place === undefined) return [];
+  const ball = document.querySelector<HTMLElement>(`[data-tune-ball="${place.dataset["tune"]}"]`);
   const tops = [...place.querySelectorAll("[data-tone]")].map(topOf);
   const rows = [...new Set(tops)];
   return Object.entries(slots).flatMap(([slot, selector]) =>
-    [...place.querySelectorAll<HTMLElement>(selector)]
+    (slot === "tune-ball" && ball !== null
+      ? [ball]
+      : [...place.querySelectorAll<HTMLElement>(selector)]
+    )
       .filter((element) => element.getClientRects().length > 0)
       .map((element, index) => ({
         name: `${slot}-${index}`,

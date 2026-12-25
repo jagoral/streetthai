@@ -15,6 +15,8 @@ export interface FocusReturn {
    * removed there. Call it after the controls that are still in the list could take the focus.
    */
   returnElsewhere(list: string, element: HTMLElement | null): void;
+  /** Forgets every control, when the Learner goes to Home instead of back. */
+  forget(): void;
 }
 
 /** The name of a control of `list`, which is its own also when another list shows the same phrase. */
@@ -40,6 +42,9 @@ export function createFocusReturn(): FocusReturn {
     returnElsewhere(list, element) {
       const index = openers.findLastIndex((name) => name.startsWith(openerIn(list, "")));
       focusAt(index, element);
+    },
+    forget() {
+      openers = [];
     },
   };
 }

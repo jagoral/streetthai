@@ -35,7 +35,7 @@ export function useConversationFocus({ root, main, run, isSettled }: FocusOption
     const { activeElement, body } = document;
     const isLost = activeElement === null || activeElement === body || before.place !== run.place;
     const isAsked = run.turn !== before.turn && run.saying?.what === "line";
-    const isPassed = run.isOpen && !before.isOpen && before.saying === undefined;
+    const isPassed = run.change !== before.change && run.change.isPassed === true;
     const small = root.current?.querySelector<HTMLElement>('[data-slot="small-play"]') ?? null;
     const focus = (element: HTMLElement | null | undefined) =>
       element?.focus({ preventScroll: true });

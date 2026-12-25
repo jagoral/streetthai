@@ -42,7 +42,10 @@ export function LandingWord({
           className={cn("relative block", toneText[tone])}
           style={wordBox}
         >
-          <span className="relative -top-[0.168em] block leading-[1.3]">
+          <span
+            data-slot="tone-syllable-text"
+            className="relative -top-[0.168em] block leading-[1.3]"
+          >
             {soundSpelling}
             {joinsNext && (
               <span

@@ -1,5 +1,6 @@
 import type { FirstConversation, Voice } from "@streetthai/content";
 import { useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
+import { browserHasShown } from "../../lib/screen-change.ts";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { soundStarts as appSoundStarts, type SoundStart } from "../../audio/sound-start.ts";
@@ -45,7 +46,7 @@ import {
 import { noChoices, type Choices } from "./conversation-steps.ts";
 import { fitConversationLine } from "./line-fit.ts";
 import { NameButtons, NameField } from "./name-field.tsx";
-import { OwnLines } from "./own-lines.tsx";
+import { footerClassName, OwnLines } from "./own-lines.tsx";
 import { SmallLine } from "./small-line.tsx";
 import { SmallPlayer } from "./small-player.tsx";
 import { useConversationFocus } from "./use-conversation-focus.ts";
@@ -65,12 +66,21 @@ export interface ConversationScreenProps {
   soundStarts?: SoundStart;
   firstPlace?: Place;
   firstChoices?: Choices;
+  /** Whether the neighbour says the first line at once, because Start has just been pressed. */
+  isGreeted?: boolean;
+  /** Whether Back leaves from the page with the lines, because a row opened that page. */
+  leavesFromLines?: boolean;
+  /** Changes when the browser itself has gone to `firstPlace`. */
+  visit?: string;
   /** Whether the app knows which line the address asks for. The page from the server does not. */
   isSettled?: boolean;
   /** Whether it stands in a window of 64rem or more. */
   isWide?: boolean;
-  onPlace?: ((place: Place) => void) | undefined;
+  /** Hears the open place, and whether the Learner went on to it from another one. */
+  onPlace?: ((place: Place, isNext: boolean) => void) | undefined;
   onChoices?: ((choices: Choices) => void) | undefined;
+  /** Goes one line back in the history of the browser, and returns whether there is one. */
+  onStepBack?: () => boolean;
   /** Hears Back on the first line. */
   onLeave: () => void;
   onSkip: () => void;
@@ -92,10 +102,14 @@ export function ConversationScreen({
   soundStarts = appSoundStarts,
   firstPlace = theStart,
   firstChoices = noChoices,
+  isGreeted = false,
+  leavesFromLines = false,
+  visit = "",
   isSettled = true,
   isWide = false,
   onPlace,
   onChoices = ignore,
+  onStepBack = hasNoLine,
   onLeave,
   onSkip,
   onDone,
@@ -114,7 +128,10 @@ export function ConversationScreen({
     soundStarts,
     firstPlace,
     firstChoices,
+    isGreeted,
+    leavesFromLines,
     onChoices,
+    onStepBack,
     onLeave,
     onBefore: () => noteBefore.current(),
   });
@@ -136,9 +153,9 @@ export function ConversationScreen({
     [look.line, ruler, run, step],
   );
   const wordNames = useMemo(() => {
-    const isFirst = before !== undefined && openAt === 0;
-    return nameWords(isFirst ? [before, ...all] : all)[isFirst ? 1 : openAt];
-  }, [all, before, openAt]);
+    const greeting = place.part === "learn" ? own.slice(0, 1) : [];
+    return nameWords([...greeting, ...all])[greeting.length + openAt];
+  }, [all, openAt, own, place.part]);
   const saidRow = typeof saying?.what === "number" ? saying.what : undefined;
   const ownFits = useMemo(
     () =>
@@ -153,15 +170,13 @@ export function ConversationScreen({
   const space = look.spaceAround(fitted);
 
   const goal = goalOf({ run, step, fitted, own, ownFits });
-  useLayoutEffect(() => {
-    globalThis.window.scrollTo({ top: 0, behavior: "instant" });
-  }, [place]);
   noteBefore.current = useConversationMotion({
     root,
     layer,
     ball,
     goal,
     clipTime: talk.clipTime,
+    place,
     change: run.change,
     motion,
     wordMotion,
@@ -172,9 +187,17 @@ export function ConversationScreen({
   const told = useRef<Place | undefined>(undefined);
   useEffect(() => {
     if (told.current !== undefined && isSamePlace(told.current, place)) return;
+    const isNext = told.current !== undefined && run.change.way === "next";
     told.current = place;
-    onPlace?.(place);
-  }, [onPlace, place]);
+    onPlace?.(place, isNext);
+  }, [onPlace, place, run.change.way]);
+
+  const visited = useRef(visit);
+  useLayoutEffect(() => {
+    if (visited.current === visit) return;
+    visited.current = visit;
+    send({ type: "returned", place: firstPlace, isShown: browserHasShown() });
+  }, [firstPlace, send, visit]);
 
   const asks = isAsking(run);
   useStageKeys(
@@ -199,7 +222,18 @@ export function ConversationScreen({
   );
 
   const status = saying === undefined ? statusNow({ run, step, voice }) : "";
+  const tune = place.part === "learn" && place.key === "hello" ? "hello" : undefined;
   const placeName = "key" in place ? `${place.part}-${place.key}` : place.part;
+
+  const isHelpOver = look.isLow && hidesWords(run);
+  const note = step && (
+    <NoteText run={run} note={noteOf(run, step, voice)} name={placeName} isWide={isWide} />
+  );
+  const showWords = hidesWords(run) && (
+    <TextButton name={`${placeName}-show`} onClick={() => send({ type: "showed-words" })}>
+      Show the words
+    </TextButton>
+  );
 
   return (
     <div
@@ -293,8 +327,12 @@ export function ConversationScreen({
               }
             >
               <Text
-                name={`${placeName}-who`}
-                className={isWide ? "text-ui-lead-lg font-medium" : "text-ui-md font-medium"}
+                name={`${placeName}-who${isListening(run) ? "-waits" : ""}`}
+                className={cn(
+                  "font-medium",
+                  isWide ? "text-ui-lead-lg" : "text-ui-md",
+                  isListening(run) && "invisible",
+                )}
               >
                 {turnLabel(place, step.speaker)}
               </Text>
@@ -340,6 +378,8 @@ export function ConversationScreen({
                   Preview Audio
                 </Text>
               )}
+              {isHelpOver && note}
+              {isHelpOver && showWords}
               {run.isWriting ? (
                 <NameField
                   name={choices.name}
@@ -353,9 +393,13 @@ export function ConversationScreen({
                   </p>
                   <div
                     onClick={talk.toggle}
-                    className={cn("cursor-pointer", isWide ? "mt-3" : "mt-5.5")}
+                    className={cn(
+                      "cursor-pointer",
+                      isWide ? "mt-3" : look.isLow ? "mt-2" : "mt-5.5",
+                    )}
                   >
                     <ConversationLine
+                      tune={tune}
                       line={fitted}
                       name={placeName}
                       names={(wordNames?.line ?? []).map((name, index) =>
@@ -371,20 +415,8 @@ export function ConversationScreen({
                   </div>
                 </>
               )}
-              <NoteText
-                run={run}
-                note={noteOf(run, step, voice)}
-                name={placeName}
-                isWide={isWide}
-              />
-              {hidesWords(run) && (
-                <TextButton
-                  name={`${placeName}-show`}
-                  onClick={() => send({ type: "showed-words" })}
-                >
-                  Show the words
-                </TextButton>
-              )}
+              {!isHelpOver && note}
+              {!isHelpOver && showWords}
               {step.key === "own-name" &&
                 run.isOpen &&
                 !run.isWriting &&
@@ -404,6 +436,7 @@ export function ConversationScreen({
                 asksCountry={step.key === "ask-country"}
                 conversation={conversation}
                 isWide={isWide}
+                motion={motion}
                 onCountry={(country) => send({ type: "chose-country", country })}
                 onOccupation={(occupation) => send({ type: "chose-occupation", occupation })}
               />
@@ -417,9 +450,12 @@ export function ConversationScreen({
             ) : (
               <div
                 data-slot="conversation-player"
+                data-guarded={talk.isGuarded}
                 className={cn(
-                  "relative z-2 grid min-h-30 shrink-0 items-center",
-                  isWide && "justify-center",
+                  "relative grid shrink-0 items-center",
+                  look.isLow ? "min-h-25" : "min-h-30",
+                  isWide ? "z-2 justify-center" : cn("z-3", footerClassName),
+                  look.hasFixedButtons && "sticky bottom-0",
                 )}
                 style={isWide ? undefined : { marginInline: -look.pad }}
               >
@@ -452,7 +488,7 @@ export function ConversationScreen({
           </>
         )}
       </main>
-      <Ball ball={ball} />
+      <Ball ball={ball} tune={tune} />
       <div
         ref={layer}
         aria-hidden="true"
@@ -468,6 +504,7 @@ export function ConversationScreen({
 
 const theStart: Place = { part: "learn", key: "hello" };
 const ignore = () => {};
+const hasNoLine = () => false;
 
 interface StatusOptions extends Pick<ReturnType<typeof useConversation>, "run" | "step"> {
   readonly voice: Voice;
@@ -627,15 +664,18 @@ function TextButton({ name, slot, onClick, children }: TextButtonProps) {
 
 interface BallProps {
   ball: React.Ref<HTMLSpanElement>;
+  /** The tune with which it comes from the landing page. */
+  tune: string | undefined;
 }
 
 /** The one ball. Its hole opens into the ring on the Learner's turn. */
-function Ball({ ball }: BallProps) {
+function Ball({ ball, tune }: BallProps) {
   return (
     <span
       ref={ball}
       aria-hidden="true"
       data-slot="ball"
+      data-tune-ball={tune}
       className="conversation-ball pointer-events-none absolute top-0 left-0 z-1 rounded-full bg-foreground forced-colors:bg-[CanvasText]"
       style={{ width: ballBox, height: ballBox, visibility: "hidden" }}
     />
