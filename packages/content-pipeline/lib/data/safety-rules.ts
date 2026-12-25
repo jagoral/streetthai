@@ -56,4 +56,37 @@ export const factChecks: readonly FactCheck[] = [
     facts: [{ claim: "The tip gives the words for the jobs doctor and nurse.", source: null }],
     date: "2026-12-25",
   },
+  {
+    id: "help-me",
+    textHash: "1d522fb3bf4135fcb334b832342e891bb161a9ba9617a6bd3a6aba1e50358717",
+    facts: [
+      {
+        claim: "The tip says how to call for help, and names no number, place or treatment.",
+        source: null,
+      },
+    ],
+    date: "2026-12-25",
+  },
+  {
+    id: "to-hospital",
+    textHash: "99e678196c3aca03a378f95b1ebb52f4ee6880d1124b0e403707c384320df967",
+    facts: [
+      {
+        claim: "The tip gives the words for the nearest hospital and the sense of one word.",
+        source: null,
+      },
+    ],
+    date: "2026-12-25",
+  },
+  {
+    id: "call-an-ambulance",
+    textHash: "0ec067b781ddbb8b87f0bebfa9789df1a5b604b54e1d6c1de746a7ec7f1a5810",
+    facts: [
+      {
+        claim: "The ambulance number in Thailand is 1669.",
+        source: "https://www.gov.uk/foreign-travel-advice/thailand/getting-help",
+      },
+    ],
+    date: "2026-12-25",
+  },
 ];

@@ -214,10 +214,9 @@
   },
   "call-an-ambulance": {
     "textHash": "0ec067b781ddbb8b87f0bebfa9789df1a5b604b54e1d6c1de746a7ec7f1a5810",
-    "verdict": "hold",
-    "risk": "high",
+    "verdict": "approve",
+    "risk": "medium",
     "reasons": [
-      "It is about health, medicine or danger, and nobody checked its facts against an official source.",
       "Street reader (Claude Sonnet 5.6) would say \"ช่วยเรียกรถพยาบาลหน่อยครับ\".",
       "Blind reader (Gemini 4 Neon), reply 1: Combining กำลัง and แล้ว is slightly awkward; รถกำลังมา or รถมาแล้ว is cleaner."
     ],
@@ -417,10 +416,9 @@
   },
   "help-me": {
     "textHash": "1d522fb3bf4135fcb334b832342e891bb161a9ba9617a6bd3a6aba1e50358717",
-    "verdict": "hold",
-    "risk": "high",
+    "verdict": "approve",
+    "risk": "medium",
     "reasons": [
-      "It is about health, medicine or danger, and nobody checked its facts against an official source.",
       "Street reader (Claude Sonnet 5.6), reply 2: Someone nearby who hears a cry for help shouts that they are here (มาแล้ว), while กำลังไป sounds like telling someone on the phone that you are on your way."
     ],
     "scores": {
@@ -1605,12 +1603,9 @@
   },
   "to-hospital": {
     "textHash": "99e678196c3aca03a378f95b1ebb52f4ee6880d1124b0e403707c384320df967",
-    "verdict": "hold",
-    "risk": "high",
-    "reasons": [
-      "It is about health, medicine or danger, and nobody checked its facts against an official source.",
-      "Street reader (Claude Sonnet 5.6) would say \"ไปโรงพยาบาลด่วนเลยครับ\"."
-    ],
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ไปโรงพยาบาลด่วนเลยครับ\"."],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
