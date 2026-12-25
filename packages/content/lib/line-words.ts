@@ -58,6 +58,13 @@ export function matchWords(
   });
 }
 
+/** Whether `line` says all words of `part`, one after another. */
+export function saysWords(line: WordedLine, part: WordedLine): boolean {
+  const wanted = lineWords(part).map(sameWordKey);
+  const said = lineWords(line).map(sameWordKey);
+  return said.some((_, start) => wanted.every((key, index) => said[start + index] === key));
+}
+
 interface SyllableGroup {
   readonly from: number;
   readonly syllables: Syllable[];

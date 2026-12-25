@@ -5218,7 +5218,11 @@
           ]
         }
       ],
-      "buildUps": []
+      "buildUps": [],
+      "wordSet": {
+        "note": "Bigger numbers are built from these: 52 is “five ten two”, but 20 has its own word.",
+        "endsOn": "table-for-two"
+      }
     },
     {
       "id": "countries",
@@ -5297,7 +5301,10 @@
           "sentence": "statement"
         }
       ],
-      "buildUps": []
+      "buildUps": [],
+      "wordSet": {
+        "endsOn": "from-uk"
+      }
     },
     {
       "id": "family",
@@ -5376,7 +5383,10 @@
           "sentence": "statement"
         }
       ],
-      "buildUps": []
+      "buildUps": [],
+      "wordSet": {
+        "endsOn": "younger-brother"
+      }
     },
     {
       "id": "foods",
@@ -5455,7 +5465,10 @@
           "sentence": "statement"
         }
       ],
-      "buildUps": []
+      "buildUps": [],
+      "wordSet": {
+        "endsOn": "holy-basil-and-egg"
+      }
     },
     {
       "id": "coffee",
@@ -5534,7 +5547,10 @@
           "sentence": "statement"
         }
       ],
-      "buildUps": []
+      "buildUps": [],
+      "wordSet": {
+        "endsOn": "iced-coffee"
+      }
     },
     {
       "id": "fruits",
@@ -5620,7 +5636,10 @@
           "sentence": "statement"
         }
       ],
-      "buildUps": []
+      "buildUps": [],
+      "wordSet": {
+        "endsOn": "like-mango-best"
+      }
     },
     {
       "id": "colours",
@@ -5729,7 +5748,11 @@
           ]
         }
       ],
-      "buildUps": []
+      "buildUps": [],
+      "wordSet": {
+        "note": "The colours show how your voice moves, not the meaning. Every name starts with sǐi, colour.",
+        "endsOn": "the-red-one"
+      }
     },
     {
       "id": "times",
@@ -5810,7 +5833,11 @@
           "notes": ["Thais count the hours in their own way, so learn each time as one phrase."]
         }
       ],
-      "buildUps": []
+      "buildUps": [],
+      "wordSet": {
+        "note": "Thais count the hours in their own way, so learn each time as one phrase.",
+        "endsOn": "see-you-at-seven"
+      }
     },
     {
       "id": "days",
@@ -5896,7 +5923,10 @@
           "sentence": "statement"
         }
       ],
-      "buildUps": []
+      "buildUps": [],
+      "wordSet": {
+        "endsOn": "come-again-on-thursday"
+      }
     },
     {
       "id": "question-words",
@@ -5995,7 +6025,11 @@
           ]
         }
       ],
-      "buildUps": []
+      "buildUps": [],
+      "wordSet": {
+        "note": "The question word often stands at the end. After “how many”, add a counting word.",
+        "endsOn": "where-toilet"
+      }
     },
     {
       "id": "joining-words",
@@ -6052,7 +6086,11 @@
           "notes": ["Between two things, such as rice and egg, people usually say gàp."]
         }
       ],
-      "buildUps": []
+      "buildUps": [],
+      "wordSet": {
+        "note": "Between two things, such as rice and egg, people usually say gàp.",
+        "endsOn": "because-its-fun"
+      }
     },
     {
       "id": "everyday-actions",
@@ -6149,7 +6187,11 @@
           "notes": ["A Thai verb never changes. For drinks, people often say gin too."]
         }
       ],
-      "buildUps": []
+      "buildUps": [],
+      "wordSet": {
+        "note": "A Thai verb never changes. For drinks, people often say gin too.",
+        "endsOn": "out-for-walk"
+      }
     },
     {
       "id": "speaking-and-thinking",
@@ -6235,7 +6277,10 @@
           "sentence": "statement"
         }
       ],
-      "buildUps": []
+      "buildUps": [],
+      "wordSet": {
+        "endsOn": "ive-forgotten"
+      }
     },
     {
       "id": "sound-spelling-intro",

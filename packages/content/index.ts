@@ -22,6 +22,8 @@ export {
   type StepCard,
   type TopicPhrase,
   type TopicSummary,
+  type WordSetSummary,
+  type WordSummary,
 } from "./lib/loader.ts";
 export { particleScript } from "./lib/data/particles.ts";
 export type { PackEntry, PackLibrary } from "./lib/packs.ts";
@@ -40,6 +42,7 @@ export {
   dishSentenceSchema,
   mostReplies,
   packTopicSchema,
+  packWordSetSchema,
   particles,
   particlesByVoice,
   phraseAccesses,
@@ -64,6 +67,7 @@ export {
   type Dish,
   type DishSentence,
   type PackTopic,
+  type PackWordSet,
   type Particle,
   type PhraseAccess,
   type PhraseCard,

@@ -203,7 +203,20 @@ export const packTopicSchema = z.strictObject({
   bestKnown: z.string().trim().min(1),
 });
 
-/** One Topic with its phrases, or the prices and dishes, which belong to none and are free. */
+/** The longest note of a Word Set, which is two lines on a phone. */
+const longestNote = 95;
+
+/** What a Word Set says about itself. Its words are the words of its pack, in the order they are said. */
+export const packWordSetSchema = z.strictObject({
+  title: english,
+  note: english
+    .refine((note) => note.length <= longestNote, `A note has at most ${longestNote} characters.`)
+    .optional(),
+  /** The id of the phrase it ends on. The set belongs to the Topic of that phrase. */
+  endsOn: z.string().trim().min(1),
+});
+
+/** One Topic with its phrases, one Word Set, or the prices and dishes, which belong to none and are free. */
 export const studioPackSchema = z
   .strictObject({
     id: z.string().trim().min(1),
@@ -215,13 +228,20 @@ export const studioPackSchema = z
      */
     isWhole: z.boolean(),
     topic: packTopicSchema.optional(),
+    wordSet: packWordSetSchema.optional(),
     phrases: z.array(phraseCardSchema),
     prices: z.array(priceItemSchema),
     dishes: z.array(dishSchema),
     words: z.array(wordCardSchema).default([]),
     buildUps: z.array(buildUpSchema).default([]),
   })
-  .superRefine(scenesHoldEveryPhrase);
+  .superRefine(scenesHoldEveryPhrase)
+  .refine(
+    ({ wordSet, phrases, prices, dishes, buildUps }) =>
+      wordSet === undefined ||
+      phrases.length + prices.length + dishes.length + buildUps.length === 0,
+    { path: ["wordSet"], message: "A Word Set holds only words." },
+  );
 
 export type Syllable = z.infer<typeof syllableSchema>;
 
@@ -256,6 +276,8 @@ export type SpotCheck = z.infer<typeof spotCheckSchema>;
 export type StudioPack = z.infer<typeof studioPackSchema>;
 
 export type PackTopic = z.infer<typeof packTopicSchema>;
+
+export type PackWordSet = z.infer<typeof packWordSetSchema>;
 
 export type Scene = z.infer<typeof sceneSchema>;
 
