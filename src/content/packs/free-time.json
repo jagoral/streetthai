@@ -164,6 +164,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["like", "make", "food"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/what-do-you-like-doing-reply-1-male-daac8bbe2d69.mp3",
                 "source": "preview",
@@ -204,6 +205,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["like", "make", "food"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/what-do-you-like-doing-reply-1-female-d2829aa8388a.mp3",
                 "source": "preview",
@@ -244,6 +246,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["like", "go", "have fun"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/what-do-you-like-doing-reply-2-male-b93123b66bf7.mp3",
                 "source": "preview",
@@ -279,6 +282,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["like", "go", "have fun"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/what-do-you-like-doing-reply-2-female-9c3a92d7d266.mp3",
                 "source": "preview",
@@ -421,6 +425,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["make", "what", "know how", "some"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/like-cooking-reply-1-male-cee6efd09736.mp3",
                 "source": "preview",
@@ -466,6 +471,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["make", "what", "know how", "some"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/like-cooking-reply-1-female-8aa3ae4cb994.mp3",
                 "source": "preview",
@@ -506,6 +512,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["like", "also"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/like-cooking-reply-2-male-3b89caf7fe62.mp3",
                 "source": "preview",
@@ -541,6 +548,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["like", "also"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/like-cooking-reply-2-female-c2af8048f290.mp3",
                 "source": "preview",
@@ -663,6 +671,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["song", "kind", "which"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/like-music-reply-1-male-9e3d1e7c32bb.mp3",
                 "source": "preview",
@@ -698,6 +707,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["song", "kind", "which"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/like-music-reply-1-female-dc16ddd3d2be.mp3",
                 "source": "preview",
@@ -743,6 +753,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["like", "song", "Thai", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/like-music-reply-2-male-b495b516639f.mp3",
                 "source": "preview",
@@ -783,6 +794,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["like", "song", "Thai", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/like-music-reply-2-female-b2dfff549ea6.mp3",
                 "source": "preview",
@@ -910,6 +922,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["not", "like", "also"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/dont-like-running-reply-1-male-fd63106f7c5e.mp3",
                 "source": "preview",
@@ -950,6 +963,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["not", "like", "also"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/dont-like-running-reply-1-female-340636a2bcec.mp3",
                 "source": "preview",
@@ -1154,6 +1168,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["like", "very much"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/do-you-like-films-reply-1-male-184b5031ff7f.mp3",
                 "source": "preview",
@@ -1184,6 +1199,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["like", "very much"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/do-you-like-films-reply-1-female-6ed99868522c.mp3",
                 "source": "preview",
@@ -1224,6 +1240,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["not very", "like"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/do-you-like-films-reply-2-male-b2aa5b9c8e2a.mp3",
                 "source": "preview",
@@ -1259,6 +1276,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["not very", "like"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/do-you-like-films-reply-2-female-8001d1e492b1.mp3",
                 "source": "preview",
@@ -1371,6 +1389,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["like", "also"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/like-it-a-lot-reply-1-male-18cf7e3f88b4.mp3",
                 "source": "preview",
@@ -1406,6 +1425,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["like", "also"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/like-it-a-lot-reply-1-female-dad6541114c5.mp3",
                 "source": "preview",
@@ -1456,6 +1476,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["like", "what", "the most"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/like-thailand-reply-1-male-ab31922872e5.mp3",
                 "source": "preview",
@@ -1501,6 +1522,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["like", "what", "the most"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/like-thailand-reply-1-female-fa28a584583f.mp3",
                 "source": "preview",
@@ -1633,6 +1655,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["have before"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/ever-been-to-chiang-mai-reply-1-male-edcbc0f7153b.mp3",
                 "source": "preview",
@@ -1658,6 +1681,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["have before"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/ever-been-to-chiang-mai-reply-1-female-16f504551676.mp3",
                 "source": "preview",
@@ -1698,6 +1722,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["still", "not", "ever"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/ever-been-to-chiang-mai-reply-2-male-d3053dba8362.mp3",
                 "source": "preview",
@@ -1733,6 +1758,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["still", "not", "ever"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/ever-been-to-chiang-mai-reply-2-female-adf4f4819a63.mp3",
                 "source": "preview",
@@ -1830,6 +1856,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["like", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/yes-i-have-reply-1-male-6a358a54d0db.mp3",
                 "source": "preview",
@@ -1860,6 +1887,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["like", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/yes-i-have-reply-1-female-6a52a30c257d.mp3",
                 "source": "preview",
@@ -1900,6 +1928,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["how many", "times", "already"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/yes-i-have-reply-2-male-d86fc4741b39.mp3",
                 "source": "preview",
@@ -1935,6 +1964,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["how many", "times", "already"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/yes-i-have-reply-2-female-396329cd8c66.mp3",
                 "source": "preview",
@@ -2057,6 +2087,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["should", "try", "go", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/never-been-reply-1-male-84f5a2794dea.mp3",
                 "source": "preview",
@@ -2102,6 +2133,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["should", "try", "go", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/never-been-reply-1-female-1c9c9bf5e880.mp3",
                 "source": "preview",
@@ -2142,6 +2174,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["want to", "go", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/never-been-reply-2-male-7db70269ee31.mp3",
                 "source": "preview",
@@ -2177,6 +2210,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["want to", "go", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/never-been-reply-2-female-006c35bc9965.mp3",
                 "source": "preview",
@@ -2294,6 +2328,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["go", "together", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/id-like-to-go-reply-1-male-6e4958327e48.mp3",
                 "source": "preview",
@@ -2334,6 +2369,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["go", "together", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/id-like-to-go-reply-1-female-39e4445b8c70.mp3",
                 "source": "preview",
@@ -2379,6 +2415,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["go", "season", "cold", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/id-like-to-go-reply-2-male-70f5ac8ac8b3.mp3",
                 "source": "preview",
@@ -2419,6 +2456,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["go", "season", "cold", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/id-like-to-go-reply-2-female-55dbcfd3c9cb.mp3",
                 "source": "preview",
@@ -2546,6 +2584,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["fun", "very", "really"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/is-it-fun-reply-1-male-f5a4bb261378.mp3",
                 "source": "preview",
@@ -2586,6 +2625,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["fun", "very", "really"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/is-it-fun-reply-1-female-2967f18ef0b6.mp3",
                 "source": "preview",
@@ -2631,6 +2671,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["not very", "fun"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/is-it-fun-reply-2-male-a65f52381d40.mp3",
                 "source": "preview",
@@ -2671,6 +2712,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["not very", "fun"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/is-it-fun-reply-2-female-b4f6c4ab9a0f.mp3",
                 "source": "preview",
@@ -2798,6 +2840,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["glad", "also"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/im-happy-reply-1-male-0de482eca3f1.mp3",
                 "source": "preview",
@@ -2838,6 +2881,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["glad", "also"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/im-happy-reply-1-female-8f6a8d436df6.mp3",
                 "source": "preview",
@@ -2883,6 +2927,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["there is", "what", "softens"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/im-happy-reply-2-male-31316ed0fa66.mp3",
                 "source": "preview",
@@ -2923,6 +2968,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["there is", "what", "softens"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/im-happy-reply-2-female-002c968ee55c.mp3",
                 "source": "preview",
@@ -3035,6 +3081,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["out", "go", "have fun", "together", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/im-bored-reply-1-male-4c94fd1427a7.mp3",
                 "source": "preview",
@@ -3080,6 +3127,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["out", "go", "have fun", "together", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/im-bored-reply-1-female-e8e7c9694f70.mp3",
                 "source": "preview",
@@ -3120,6 +3168,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["bored", "also"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/im-bored-reply-2-male-a115d01574ce.mp3",
                 "source": "preview",
@@ -3155,6 +3204,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["bored", "also"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/im-bored-reply-2-female-70437fc962e1.mp3",
                 "source": "preview",
@@ -3267,6 +3317,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["go back", "home", "go", "rest", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/im-sleepy-reply-1-male-7eed0bef9e9a.mp3",
                 "source": "preview",
@@ -3312,6 +3363,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["go back", "home", "go", "rest", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/im-sleepy-reply-1-female-69f7d91a07b4.mp3",
                 "source": "preview",
@@ -3357,6 +3409,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["take", "coffee", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/im-sleepy-reply-2-male-a1c75aca900c.mp3",
                 "source": "preview",
@@ -3397,6 +3450,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["take", "coffee", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/im-sleepy-reply-2-female-d6568972efef.mp3",
                 "source": "preview",
@@ -3524,6 +3578,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["be", "what", "softens"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/a-little-sad-reply-1-male-433e9760cd39.mp3",
                 "source": "preview",
@@ -3564,6 +3619,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["be", "what", "softens"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/a-little-sad-reply-1-female-7a4c1ba23e77.mp3",
                 "source": "preview",
@@ -3609,6 +3665,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["never mind", "softens"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/a-little-sad-reply-2-male-6895f875010f.mp3",
                 "source": "preview",
@@ -3649,6 +3706,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["never mind", "softens"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/a-little-sad-reply-2-female-2ce6ff3a01f1.mp3",
                 "source": "preview",
@@ -3828,6 +3886,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["not", "tired", "at all"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/are-you-tired-reply-2-male-b31fd09ca23c.mp3",
                 "source": "preview",
@@ -3863,6 +3922,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["not", "tired", "at all"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/are-you-tired-reply-2-female-0876ddc17d4d.mp3",
                 "source": "preview",
