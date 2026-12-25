@@ -1,7 +1,12 @@
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { mountApp, useAppPage } from "./app-harness.tsx";
-import { buildUpCatalog, meantCard } from "./build-up-library.ts";
+import {
+  buildUpCatalog,
+  meantCard,
+  meantReplyCatalog,
+  silentReplyCatalog,
+} from "./build-up-library.ts";
 import { boxOf } from "./screen-checks.ts";
 
 useAppPage("streetthai-word-by-word-test");
@@ -23,13 +28,7 @@ test("on a phone the row opens in place, a tap on a word plays it, and the next 
   const said = words.getByRole("button");
   await expect.element(said.first()).toBeVisible();
   expect(isClosed()).toBe(false);
-  expect(said.elements().map((word) => word.lastElementChild?.textContent)).toEqual([
-    "scan",
-    "pay",
-    "can",
-    "or not?",
-    "polite word",
-  ]);
+  expect(meaningsIn(words.element())).toEqual(["scan", "pay", "can", "or not?", "polite word"]);
   await said.first().click();
   const { timing } = meantCard("pay-by-scan").lines.male.clip ?? {};
   expect(audio.parts).toEqual([{ from: 0, to: timing?.ends[1] }]);
@@ -40,6 +39,33 @@ test("on a phone the row opens in place, a tap on a word plays it, and the next 
   await expect.element(page.getByRole("heading", { name: "How much is this?" })).toBeVisible();
   await more.click();
   await expect.element(row).toHaveAttribute("aria-expanded", "true");
+});
+
+test("on the replies More explains the large line, says whose it is, and has no row for a line without meanings", async () => {
+  await page.viewport(390, 844);
+  const { audio } = await mountApp(`${scan}/replies`, { content: meantReplyCatalog });
+  await more.click();
+  await row.click();
+  const theirs = page.getByRole("list", { name: "They may say: You can scan right here" });
+  await expect.element(theirs).toBeVisible();
+  expect(meaningsIn(theirs.element())).toEqual(["scan", "here", "can", "go ahead", "polite word"]);
+  await theirs.getByRole("button").nth(1).click();
+  const [reply] = meantCard("pay-by-scan").replyVariants;
+  const { starts, ends } = reply?.lines.male.clip?.timing ?? {};
+  expect(audio.parts).toEqual([{ from: starts?.[2], to: ends?.[3] }]);
+
+  await userEvent.keyboard("{Escape}");
+  await page.getByRole("button", { name: "Next reply" }).click();
+  await more.click();
+  await expect.element(page.getByRole("button", { name: "Show to Local" })).toBeVisible();
+  await expect.element(row).not.toBeInTheDocument();
+
+  await userEvent.keyboard("{Escape}");
+  await page.getByRole("button", { name: /^Play: Can I pay by scanning/ }).click();
+  await more.click();
+  await expect.element(row).toHaveAttribute("aria-expanded", "true");
+  const yours = page.getByRole("list", { name: "You say: Can I pay by scanning a QR code?" });
+  expect(meaningsIn(yours.element())).toEqual(["scan", "pay", "can", "or not?", "polite word"]);
 });
 
 test("a phrase without Word Meanings has no row, no switch, and W does nothing", async () => {
@@ -77,8 +103,106 @@ test("on a desktop W puts the meanings under the strokes, moves nothing up or do
   await expect.poll(meanings).toEqual([]);
 });
 
+test("on a desktop a large reply shows its meanings, its card never does, and a line without them has no switch", async () => {
+  await page.viewport(1280, 800);
+  await mountApp(scan, { content: meantReplyCatalog });
+  await row.click();
+  await expect.poll(meanings).toEqual(["scan", "pay", "can", "or not?", "polite word"]);
+  const spoken = page.getByRole("list", { name: "Word by word" });
+  await expect.element(spoken.getByRole("listitem").first()).toHaveTextContent("sà-gɛɛn: scan");
+
+  await userEvent.keyboard("1");
+  await expect.poll(meanings).toEqual(["scan", "here", "can", "go ahead", "polite word"]);
+  await expect.element(row).toHaveAttribute("aria-pressed", "true");
+  await expect.element(spoken.getByRole("listitem").nth(1)).toHaveTextContent("dtrong-níi: here");
+
+  const before = leftOfShow();
+  await userEvent.keyboard("{Tab}");
+  await expect.element(row).toHaveFocus();
+  await userEvent.keyboard("2");
+  await expect.element(row).not.toBeInTheDocument();
+  await expect.poll(meanings).toEqual([]);
+  expect(leftOfShow()).toBe(before);
+  await expect.element(page.getByRole("button", { name: "Play: I only take cash." })).toHaveFocus();
+  await userEvent.keyboard("w");
+  expect(meanings()).toEqual([]);
+
+  await userEvent.keyboard("1");
+  await expect.poll(meanings).toEqual(["scan", "here", "can", "go ahead", "polite word"]);
+});
+
+test("the card gets the focus of the switch when the line that becomes large has no clip", async () => {
+  await page.viewport(1280, 800);
+  await mountApp(scan, { content: silentReplyCatalog });
+  await expect.element(row).toBeVisible();
+  await userEvent.keyboard("{Tab}");
+  await expect.element(row).toHaveFocus();
+  await userEvent.keyboard("2");
+  await expect.element(row).not.toBeInTheDocument();
+  await expect.element(page.getByRole("button", { name: /^You say/ })).toHaveFocus();
+});
+
+test("a large reply on the last step of a Build-up shows its meanings without a switch", async () => {
+  await page.viewport(1280, 800);
+  await mountApp("/phrases/build/can#4", { content: meantReplyCatalog });
+  const reply = page.getByRole("button", { name: "They may say: You can scan right here." });
+  await expect.element(reply).toBeVisible();
+  await userEvent.keyboard("1");
+  const spoken = page.getByRole("list", { name: "Word by word" });
+  await expect.element(spoken.getByRole("listitem").nth(1)).toHaveTextContent("dtrong-níi: here");
+  await expect.element(row).not.toBeInTheDocument();
+});
+
+test.each([1024, 1280, 1920])(
+  "in a window %i wide the switch stands first, and nothing touches or moves when a reply is large",
+  async (width) => {
+    await page.viewport(width, 800);
+    await mountApp(scan, { content: meantReplyCatalog });
+    const show = page.getByRole("button", { name: "Show to Local" });
+    const save = page.getByRole("button", { name: "Save phrase" });
+    await expect.element(row).toBeVisible();
+    const lefts = () => [row, save, show].map((one) => boxOf(one.element()).left);
+    const before = lefts();
+    expect(before).toEqual(before.toSorted((one, other) => one - other));
+
+    await userEvent.keyboard("1");
+    const label = page.getByText("Their voice", { exact: true });
+    await expect.element(label).toBeVisible();
+    expect(lefts()).toEqual(before);
+    expect(boxOf(label.element()).left - boxOf(show.element()).right).toBeGreaterThanOrEqual(16);
+  },
+);
+
+test("on a phone a meaning is nearer to its own stroke than to the row of words below it", async () => {
+  await page.viewport(320, 640);
+  await mountApp("/phrases/eaten-yet", { content: buildUpCatalog });
+  await more.click();
+  await row.click();
+  await expect.element(words.getByRole("button").first()).toBeVisible();
+  const boxes = words
+    .getByRole("listitem")
+    .elements()
+    .map((one) => boxOf(one));
+  const tops = [...new Set(boxes.map(({ top }) => Math.round(top)))];
+  expect(tops.length).toBeGreaterThan(1);
+  const meaning = words.getByRole("button").first().element().lastElementChild;
+  const stroke = words.element().querySelector("svg");
+  if (meaning === null || stroke === null) throw new Error("no word stands in the sheet");
+  const toStroke = boxOf(meaning).top - boxOf(stroke).bottom;
+  const toNextRow = (tops[1] ?? 0) - boxOf(meaning).bottom;
+  expect(toNextRow).toBeGreaterThan(toStroke);
+});
+
+function meaningsIn(list: Element): readonly (string | null | undefined)[] {
+  return [...list.querySelectorAll("button")].map((word) => word.lastElementChild?.textContent);
+}
+
 function meanings(): readonly (string | null)[] {
   return [...document.querySelectorAll('[data-slot="word-meaning"]')].map((one) => one.textContent);
+}
+
+function leftOfShow(): number {
+  return boxOf(page.getByRole("button", { name: "Show to Local" }).element()).left;
 }
 
 function firstWord(): Element {

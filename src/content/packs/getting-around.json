@@ -180,6 +180,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["can", "a little"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/speak-english-reply-1-male-7425424be7b6.mp3",
                 "source": "preview",
@@ -215,6 +216,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["can", "a little"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/speak-english-reply-1-female-db9d95cb542e.mp3",
                 "source": "preview",
@@ -265,6 +267,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["not", "can", "sorry", "softens"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/speak-english-reply-2-male-ea0b5697ea06.mp3",
                 "source": "preview",
@@ -310,6 +313,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["not", "can", "sorry", "softens"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/speak-english-reply-2-female-16da4e2aec71.mp3",
                 "source": "preview",
@@ -462,6 +466,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["ride", "bus", "go", "can"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/how-to-get-there-reply-1-male-c34cbc03c993.mp3",
                 "source": "preview",
@@ -507,6 +512,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["ride", "bus", "go", "can"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/how-to-get-there-reply-1-female-ab5dc26c3ae1.mp3",
                 "source": "preview",
@@ -562,6 +568,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["walk", "from", "here", "can", "go ahead"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/how-to-get-there-reply-2-male-89ae8ef5c27f.mp3",
                 "source": "preview",
@@ -612,6 +619,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["walk", "from", "here", "can", "go ahead"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/how-to-get-there-reply-2-female-53ff5cab7602.mp3",
                 "source": "preview",
@@ -764,6 +772,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["is at", "here"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/show-me-on-the-map-reply-1-male-db35ee0c6989.mp3",
                 "source": "preview",
@@ -799,6 +808,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["is at", "here"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/show-me-on-the-map-reply-1-female-376f4c9a3498.mp3",
                 "source": "preview",
@@ -849,6 +859,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["not", "know", "this place"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/show-me-on-the-map-reply-2-male-0d1ca61a29e0.mp3",
                 "source": "preview",
@@ -894,6 +905,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["not", "know", "this place"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/show-me-on-the-map-reply-2-female-2da394ba6314.mp3",
                 "source": "preview",
@@ -1001,6 +1013,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["not", "far"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/is-it-far-reply-1-male-12b9af368ae9.mp3",
                 "source": "preview",
@@ -1031,6 +1044,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["not", "far"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/is-it-far-reply-1-female-5ef31e147ee3.mp3",
                 "source": "preview",
@@ -1096,6 +1110,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["far", "quite", "okay?", "ride", "taxi", "better"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/is-it-far-reply-2-male-de920bb7365f.mp3",
                 "source": "preview",
@@ -1156,6 +1171,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["far", "quite", "okay?", "ride", "taxi", "better"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/is-it-far-reply-2-female-cb2a27e8cdb7.mp3",
                 "source": "preview",
@@ -1308,6 +1324,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["about", "ten", "minute"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/how-long-to-get-there-reply-1-male-5c3bec86e28b.mp3",
                 "source": "preview",
@@ -1353,6 +1370,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["about", "ten", "minute"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/how-long-to-get-there-reply-1-female-0e69210d4bc4.mp3",
                 "source": "preview",
@@ -1413,6 +1431,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["if", "vehicle", "stuck", "then", "hour", "one"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/how-long-to-get-there-reply-2-male-1174bdc8c04d.mp3",
                 "source": "preview",
@@ -1468,6 +1487,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["if", "vehicle", "stuck", "then", "hour", "one"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/how-long-to-get-there-reply-2-female-cea02217bebc.mp3",
                 "source": "preview",
@@ -1605,6 +1625,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["go", "get on", "come", "right away"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/going-to-old-town-reply-1-male-ba1024d8b44d.mp3",
                 "source": "preview",
@@ -1645,6 +1666,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["go", "get on", "come", "right away"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/going-to-old-town-reply-1-female-c5f66d8b1805.mp3",
                 "source": "preview",
@@ -1700,6 +1722,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["not", "go", "have to", "get on", "vehicle", "that"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/going-to-old-town-reply-2-male-6b522a1dd343.mp3",
                 "source": "preview",
@@ -1750,6 +1773,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["not", "go", "have to", "get on", "vehicle", "that"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/going-to-old-town-reply-2-female-c9704099f964.mp3",
                 "source": "preview",
@@ -1887,6 +1911,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["hundred", "baht"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/how-much-reply-1-male-7727e54a2d3a.mp3",
                 "source": "preview",
@@ -1917,6 +1942,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["hundred", "baht"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/how-much-reply-1-female-c352f5b614ec.mp3",
                 "source": "preview",
@@ -1957,6 +1983,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["go", "how many", "people"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/how-much-to-this-place-reply-2-male-6e7e4fc2d1bf.mp3",
                 "source": "preview",
@@ -1992,6 +2019,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["go", "how many", "people"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/how-much-to-this-place-reply-2-female-a265a5477018.mp3",
                 "source": "preview",
@@ -2114,6 +2142,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["is at", "lane", "which"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/to-this-place-reply-1-male-e46febcc1226.mp3",
                 "source": "preview",
@@ -2149,6 +2178,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["is at", "lane", "which"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/to-this-place-reply-1-female-202260a4d75e.mp3",
                 "source": "preview",
@@ -2194,6 +2224,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["can", "get on", "come", "right away"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/to-this-place-reply-2-male-c7d712789196.mp3",
                 "source": "preview",
@@ -2234,6 +2265,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["can", "get on", "come", "right away"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/to-this-place-reply-2-female-ced12e90006a.mp3",
                 "source": "preview",
@@ -2356,6 +2388,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["press"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/use-meter-reply-1-male-7698016a48d4.mp3",
                 "source": "preview",
@@ -2381,6 +2414,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["press"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/use-meter-reply-1-female-c6876dab2c45.mp3",
                 "source": "preview",
@@ -2421,6 +2455,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["flat rate", "can", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/use-meter-reply-2-male-40422a5789e4.mp3",
                 "source": "preview",
@@ -2456,6 +2491,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["flat rate", "can", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/use-meter-reply-2-female-f0f0d64e98bf.mp3",
                 "source": "preview",
@@ -2558,6 +2594,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["can"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/turn-left-here-reply-1-male-0b006adf0a67.mp3",
                 "source": "preview",
@@ -2583,6 +2620,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["can"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/turn-left-here-reply-1-female-1f6883a32e2d.mp3",
                 "source": "preview",
@@ -2633,6 +2671,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["reach", "red light", "right", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/go-straight-reply-2-male-6faa0435c1d4.mp3",
                 "source": "preview",
@@ -2678,6 +2717,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["reach", "red light", "right", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/go-straight-reply-2-female-54f6b287e370.mp3",
                 "source": "preview",
@@ -2780,6 +2820,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["can"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/turn-left-here-reply-1-male-0b006adf0a67.mp3",
                 "source": "preview",
@@ -2805,6 +2846,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["can"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/turn-left-here-reply-1-female-1f6883a32e2d.mp3",
                 "source": "preview",
@@ -2850,6 +2892,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["lane", "this", "right", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/turn-left-here-reply-2-male-c75330926487.mp3",
                 "source": "preview",
@@ -2890,6 +2933,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["lane", "this", "right", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/turn-left-here-reply-2-female-42649ebac165.mp3",
                 "source": "preview",
@@ -3022,6 +3066,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["can"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/turn-left-here-reply-1-male-0b006adf0a67.mp3",
                 "source": "preview",
@@ -3047,6 +3092,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["can"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/turn-left-here-reply-1-female-1f6883a32e2d.mp3",
                 "source": "preview",
@@ -3092,6 +3138,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["lane", "next", "right", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/turn-left-here-reply-2-male-56f0a13ab797.mp3",
                 "source": "preview",
@@ -3132,6 +3179,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["lane", "next", "right", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/turn-left-here-reply-2-female-fd631e3fa79d.mp3",
                 "source": "preview",
@@ -3249,6 +3297,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["lane", "this", "right", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/turn-right-ahead-reply-1-male-09a4d84058d1.mp3",
                 "source": "preview",
@@ -3289,6 +3338,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["lane", "this", "right", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/turn-right-ahead-reply-1-female-cad7539982b3.mp3",
                 "source": "preview",
@@ -3324,6 +3374,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["OK"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/turn-right-ahead-reply-2-male-ab79fe65fdde.mp3",
                 "source": "preview",
@@ -3354,6 +3405,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["OK"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/turn-right-ahead-reply-2-female-04b6f44481cd.mp3",
                 "source": "preview",
@@ -3501,6 +3553,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["can", "sorry", "softens"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/drive-slower-reply-1-male-f65b1c453e0e.mp3",
                 "source": "preview",
@@ -3541,6 +3594,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["can", "sorry", "softens"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/drive-slower-reply-1-female-f4490d77712b.mp3",
                 "source": "preview",
@@ -3601,6 +3655,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["not", "have to", "worry", "used to", "way", "this", "already"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/drive-slower-reply-2-male-ca83382f21c1.mp3",
                 "source": "preview",
@@ -3656,6 +3711,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["not", "have to", "worry", "used to", "way", "this", "already"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/drive-slower-reply-2-female-718ee391da60.mp3",
                 "source": "preview",
@@ -3798,6 +3854,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["rent", "how many", "day"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/rent-a-scooter-reply-1-male-cf96a5bc6da4.mp3",
                 "source": "preview",
@@ -3833,6 +3890,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["rent", "how many", "day"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/rent-a-scooter-reply-1-female-13e705c3cc03.mp3",
                 "source": "preview",
@@ -3883,6 +3941,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["have", "driving licence", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/rent-a-scooter-reply-2-male-7bcf48f4beae.mp3",
                 "source": "preview",
@@ -3928,6 +3987,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["have", "driving licence", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/rent-a-scooter-reply-2-female-cbfc8b2c0879.mp3",
                 "source": "preview",
@@ -4070,6 +4130,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["two", "hundred", "fifty", "baht"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/how-much-per-day-reply-1-male-3e4e4fa96cd2.mp3",
                 "source": "preview",
@@ -4115,6 +4176,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["two", "hundred", "fifty", "baht"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/how-much-per-day-reply-1-female-68188d8090df.mp3",
                 "source": "preview",
@@ -4170,6 +4232,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["rent", "by the", "week", "cheap", "more"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/how-much-per-day-reply-2-male-1294b3088bf2.mp3",
                 "source": "preview",
@@ -4220,6 +4283,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["rent", "by the", "week", "cheap", "more"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/how-much-per-day-reply-2-female-a0959c473cee.mp3",
                 "source": "preview",
@@ -4357,6 +4421,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["ask to", "look at", "passport", "a little", "can", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/for-three-days-reply-1-male-d6183169831e.mp3",
                 "source": "preview",
@@ -4417,6 +4482,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["ask to", "look at", "passport", "a little", "can", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/for-three-days-reply-1-female-b2a902edecef.mp3",
                 "source": "preview",
@@ -4482,6 +4548,16 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": [
+                "take",
+                "come",
+                "give back",
+                "before",
+                "six",
+                "o'clock",
+                "late afternoon",
+                "okay?"
+              ],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/for-three-days-reply-2-male-902101c15772.mp3",
                 "source": "preview",
@@ -4541,6 +4617,16 @@
                   "tone": "high",
                   "joinsNext": false
                 }
+              ],
+              "wordMeanings": [
+                "take",
+                "come",
+                "give back",
+                "before",
+                "six",
+                "o'clock",
+                "late afternoon",
+                "okay?"
               ],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/for-three-days-reply-2-female-b36229c68b2d.mp3",
@@ -4694,6 +4780,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["have", "try", "piece", "this", "see"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/have-a-helmet-reply-1-male-4dc727bbee6b.mp3",
                 "source": "preview",
@@ -4739,6 +4826,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["have", "try", "piece", "this", "see"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/have-a-helmet-reply-1-female-2b530c11f257.mp3",
                 "source": "preview",
@@ -4794,6 +4882,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["take", "piece", "single", "or", "two", "piece"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/have-a-helmet-reply-2-male-aa3c7a686410.mp3",
                 "source": "preview",
@@ -4844,6 +4933,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["take", "piece", "single", "or", "two", "piece"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/have-a-helmet-reply-2-female-191e95fc3c5d.mp3",
                 "source": "preview",
@@ -4976,6 +5066,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["ask to", "look", "a little"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/brakes-not-right-reply-1-male-d84995a36daf.mp3",
                 "source": "preview",
@@ -5011,6 +5102,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["ask to", "look", "a little"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/brakes-not-right-reply-1-female-4104afdc80d7.mp3",
                 "source": "preview",
@@ -5056,6 +5148,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["in a moment", "switch", "vehicle", "for you"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/brakes-not-right-reply-2-male-e497505106a0.mp3",
                 "source": "preview",
@@ -5096,6 +5189,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["in a moment", "switch", "vehicle", "for you"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/brakes-not-right-reply-2-female-708c7a7078a8.mp3",
                 "source": "preview",
@@ -5233,6 +5327,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["nine", "five", "right", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/fill-it-up-reply-1-male-da260108d896.mp3",
                 "source": "preview",
@@ -5273,6 +5368,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["nine", "five", "right", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/fill-it-up-reply-1-female-e88905fc4636.mp3",
                 "source": "preview",
@@ -5318,6 +5414,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["hundred", "twenty", "baht"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/fill-it-up-reply-2-male-ed8875c1143a.mp3",
                 "source": "preview",
@@ -5358,6 +5455,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["hundred", "twenty", "baht"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/fill-it-up-reply-2-female-7c4642c80444.mp3",
                 "source": "preview",

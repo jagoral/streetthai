@@ -1,5 +1,5 @@
 import { useVoiced } from "../../components/device-marks.tsx";
-import type { PhraseCard, SpokenLine, Voice } from "@streetthai/content";
+import type { PhraseCard, PhraseLine, SpokenLine, VendorLine, Voice } from "@streetthai/content";
 import { fitLine, largestFitting, lineSize } from "@streetthai/ui";
 import { useLayoutEffect, useRef, type RefObject } from "react";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
@@ -14,14 +14,10 @@ import type { PhraseVoices } from "./phrase-voices.tsx";
 export interface StageLine {
   readonly who: "You say" | "They may say";
   readonly meaning: string;
-  readonly line: ThaiLine;
+  readonly line: PhraseLine | VendorLine;
   readonly voice: Voice;
   /** The index of the Reply Variant, or `undefined` for the learner's line. */
   readonly reply: number | undefined;
-}
-
-export interface ThaiLine extends SpokenLine {
-  readonly thai: string;
 }
 
 /** The line that stands large, and the others as cards. */

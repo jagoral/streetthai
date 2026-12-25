@@ -41,6 +41,8 @@ Where shadcn/ui already wraps a library on the list, add it through shadcn/ui so
 
 Theme switching follows the [shadcn/ui TanStack Start dark mode guide](https://ui.shadcn.com/docs/dark-mode/tanstack-start): a small `ThemeProvider` we own, which reads `localStorage` and sets the `dark` or `light` class on `<html>` through TanStack Router's `ScriptOnce` before hydration. `<html>` carries `suppressHydrationWarning` because that script changes its `class` and `style` before React hydrates. This replaces next-themes from the `pick-ui-library` list.
 
+The Learner picks light, dark or the setting of the device in Settings, and the device is the default. The choice is saved in `localStorage`, not synced, because it belongs to the device and works signed out. The provider also writes the `theme-color` of the painted theme, so the browser bar matches the page.
+
 A spike in `apps/web` (dev server and a production build serving the prerendered `/`) found that both work. With a stored `dark` on a light OS, nothing stored on a dark OS, and a stored `light` on a dark OS, both set the right class before hydration, kept it after, and logged no hydration or console warnings. Both inline scripts land first in `<body>`, so they run before any content paints, including from the prerendered offline shell. The shadcn/ui provider wins on fit rather than behaviour: it adds no dependency, `ScriptOnce` removes its script after running, and it is owned source like every other shadcn/ui component.
 
 ## Desktop options and practice keys sound through our own small Web Audio adapter

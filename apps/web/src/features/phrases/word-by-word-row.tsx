@@ -1,4 +1,4 @@
-import type { Clip, PhraseLine } from "@streetthai/content";
+import type { Clip, PhraseLine, VendorLine } from "@streetthai/content";
 import { wordByWordGap, wordByWordLengths, wordByWordSize } from "@streetthai/ui";
 import { useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -7,10 +7,13 @@ import { TextRuler } from "../../components/text-ruler.tsx";
 import { ToneSyllable, toneLineStyle, type ToneGaps } from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
+import type { StageLine } from "./stage-cards.tsx";
 import { meantWords, type MeantWord } from "./word-meanings.ts";
 
 export interface WordByWordRowProps {
-  line: PhraseLine;
+  line: PhraseLine | VendorLine;
+  /** Whose line it is and what it means, where a screen has more than one. It names the words. */
+  label?: LineLabel | undefined;
   /** Plays the part of the clip that says the tapped word. */
   audio: AudioPlayer;
   /** Keeps whether the row is open, while the app is. */
@@ -20,11 +23,16 @@ export interface WordByWordRowProps {
   icon: ReactNode;
 }
 
+export interface LineLabel {
+  readonly who: StageLine["who"];
+  readonly meaning: string;
+}
+
 /**
- * The first row of More: it opens in place and shows each word of the phrase over its meaning. A tap on
+ * The first row of More: it opens in place and shows each word of the line over its meaning. A tap on
  * a word plays it when the clip has been timed. A line without Word Meanings has no row.
  */
-export function WordByWordRow({ line, audio, memory, className, icon }: WordByWordRowProps) {
+export function WordByWordRow({ line, label, audio, memory, className, icon }: WordByWordRowProps) {
   const [isOpen, setIsOpen] = useState(memory.wordByWord);
   const words = useMemo(() => meantWords(line), [line]);
   const id = useId();
@@ -69,7 +77,21 @@ export function WordByWordRow({ line, audio, memory, className, icon }: WordByWo
         )}
       >
         <div className="min-h-0 overflow-hidden">
-          <Words words={words} clip={line.clip} audio={audio} />
+          {label !== undefined && (
+            <p
+              aria-hidden="true"
+              className="flex flex-wrap items-baseline gap-x-3 px-4 pt-0.5 pb-3.5 @min-[320px]:px-6"
+            >
+              <span className="text-ui-sm text-muted-foreground">{label.who}</span>
+              <span className="text-ui-md">{label.meaning}</span>
+            </p>
+          )}
+          <Words
+            words={words}
+            clip={line.clip}
+            audio={audio}
+            name={label === undefined ? "Word by word" : `${label.who}: ${label.meaning}`}
+          />
         </div>
       </div>
     </div>
@@ -80,9 +102,11 @@ interface WordsProps {
   words: readonly MeantWord[];
   clip: Clip | undefined;
   audio: AudioPlayer;
+  /** What a screen reader calls the list of words. */
+  name: string;
 }
 
-function Words({ words, clip, audio }: WordsProps) {
+function Words({ words, clip, audio, name }: WordsProps) {
   const space = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [meanings, setMeanings] = useState<readonly number[]>([]);
@@ -102,12 +126,12 @@ function Words({ words, clip, audio }: WordsProps) {
   }, []);
 
   return (
-    <div className="px-4 pt-1.5 pb-2 @min-[320px]:px-6">
+    <div className="px-4 pt-1.5 pb-5 @min-[320px]:px-6">
       <div ref={space} className="relative">
         <TextRuler texts={texts} className={meaningType} onWidths={setMeanings} />
         <ul
-          aria-label="Word by word"
-          className="flex flex-wrap items-start gap-y-3 font-sound font-semibold"
+          aria-label={name}
+          className="flex flex-wrap items-start gap-y-7 font-sound font-semibold"
           style={{ ...toneLineStyle(size, gaps), columnGap: wordByWordGap }}
         >
           {words.map((word) => {

@@ -15,7 +15,7 @@ import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide, type BallRide } from "../../ride/use-ball-ride.ts";
 import { listSearch, type PhraseListName, type SetBehind } from "../saved/list-search.ts";
-import { PhraseMoreSheet } from "./phrase-more-sheet.tsx";
+import { PhraseMoreSheet, type ExplainedLine } from "./phrase-more-sheet.tsx";
 import { PhrasePlayer } from "./phrase-player.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import type { PhraseVoices } from "./phrase-voices.tsx";
@@ -39,7 +39,8 @@ export interface ExchangeScreenProps {
 /**
  * What they may say back (ch.07 §1C), a pushed screen over the Phrase Card: the learner's line and one
  * Reply Variant. A tap on a line chooses it, which makes it the large one, and plays it. Play at the
- * bottom repeats the chosen line. Next goes round the Reply Variants. No Thai script.
+ * bottom repeats the chosen line. Next goes round the Reply Variants. More explains the chosen line word
+ * by word. No Thai script.
  */
 export function ExchangeScreen({
   card,
@@ -57,11 +58,16 @@ export function ExchangeScreen({
   const isSlower = useSlower(slower);
   const reply = card.replyVariants[replyIndex];
   const yourLine = card.lines[voices.voice];
-  const theirLine = reply?.lines[voices.replyVoice] ?? noLine;
+  const theirLine = reply?.lines[voices.replyVoice];
   const shared = { audio, playbackRate: isSlower ? slowerRate : 1, motion };
   const yours = useRiddenLine({ ...shared, line: yourLine });
-  const theirs = useRiddenLine({ ...shared, line: theirLine });
+  const theirs = useRiddenLine({ ...shared, line: theirLine ?? noLine });
   const { line, playback, ride } = chosen === "yours" ? yours : theirs;
+
+  const explained: ExplainedLine =
+    chosen === "theirs" && reply !== undefined && theirLine !== undefined
+      ? { line: theirLine, who: theySay, meaning: asTitle(reply.meaning) }
+      : { line: yourLine, who: youSay, meaning: asTitle(card.meaning) };
 
   return (
     <ScreenFrame
@@ -88,6 +94,7 @@ export function ExchangeScreen({
             voice={voices.voice}
             onVoiceChange={voices.onVoiceChange}
             reply={{ voice: voices.replyVoice, onVoiceChange: voices.onReplyVoiceChange }}
+            explained={explained}
           />
         </>
       }
@@ -107,7 +114,7 @@ export function ExchangeScreen({
       <div className="flex flex-1 flex-col px-3 pt-2">
         <ExchangeLine
           {...yours}
-          who="You say"
+          who={youSay}
           tune={`phrases/${card.id}`}
           meaning={card.meaning}
           chosen={chosen === "yours"}
@@ -117,7 +124,7 @@ export function ExchangeScreen({
           <div className="flex flex-1 flex-col justify-center py-4">
             <ExchangeLine
               {...theirs}
-              who="They may say"
+              who={theySay}
               meaning={reply.meaning}
               chosen={chosen === "theirs"}
               onChoose={() => setChosen("theirs")}
@@ -147,6 +154,8 @@ export function ExchangeScreen({
 
 type Side = "yours" | "theirs";
 
+const youSay = "You say";
+const theySay = "They may say";
 const noLine: SpokenLine = { syllables: [] };
 
 interface RiddenLineOptions {

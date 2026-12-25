@@ -4,9 +4,49 @@
     "wordMeanings": ["work", "kind", "which"],
     "date": "2026-12-25"
   },
+  "00a76376d2a4c99a56ccf25f8c00453685330c9194fb9ab561b3a9d32b3a8942": {
+    "thai": "อะไรเหรอครับ",
+    "wordMeanings": ["what", "is it"],
+    "date": "2026-12-25"
+  },
   "01aa89e5810c906ec8b1309b6270aaefabc46b3f057125a8e79f5a7d96095bd5": {
     "thai": "ไม่เป็นไร นิดเดียวเองครับ",
     "wordMeanings": ["never mind", "just a little", "only"],
+    "date": "2026-12-25"
+  },
+  "029301c0c05209a4af5823dea50f9a0b3d84a9b60e0e2d50c60dd436c13cfd42": {
+    "thai": "ไม่มีอะไรครับ",
+    "wordMeanings": ["not", "there is", "anything"],
+    "date": "2026-12-25"
+  },
+  "034dda702da59bbb61c54bb605c71caa6126d7d88e69996e03f2a253a2d2f468": {
+    "thai": "มีแฟนหรือยังครับ",
+    "wordMeanings": ["have", "partner", "or", "not yet"],
+    "date": "2026-12-25"
+  },
+  "0403ad708d03551b45399133774065fdbdfe5f2ee522b8cd268c7810602db529": {
+    "thai": "ได้เลยครับ",
+    "wordMeanings": ["can", "go ahead"],
+    "date": "2026-12-25"
+  },
+  "04aa03a0b4b7f6a5eb74eb087d3f1fdc071e10109dd1facb78d0d604f2853ac6": {
+    "thai": "มี ลองใบนี้ดูครับ",
+    "wordMeanings": ["have", "try", "piece", "this", "see"],
+    "date": "2026-12-25"
+  },
+  "0654813fe7ae6f9c5bc6d58f190cba57d51c6e8f5a8f6a5d6315157f68451386": {
+    "thai": "น่าจะอยู่นานกว่านี้นะครับ",
+    "wordMeanings": ["should", "stay", "long time", "more than", "this", "okay?"],
+    "date": "2026-12-25"
+  },
+  "06b23ced36ab84fc3dd9ae197fd7fa91a02688c49124eeb04c7aa44aa1ddd85b": {
+    "thai": "แล้วอันไหนล่ะครับ",
+    "wordMeanings": ["and", "thing", "which", "then"],
+    "date": "2026-12-25"
+  },
+  "07532ae7a3dd026bfb9ebfcf4f31303eff1c8974deb4ff2b8140211de125b4ca": {
+    "thai": "นี่ครับ",
+    "wordMeanings": ["this"],
     "date": "2026-12-25"
   },
   "07b6cb053866b759fa4ccaacdc93b4554c6fbce14f2e4f7be397099073b80c3c": {
@@ -14,9 +54,19 @@
     "wordMeanings": ["wait", "a moment", "okay?"],
     "date": "2026-12-25"
   },
+  "07bac91378caa53c742c535857c1e265fbbe17ac5720aee7687c0796f34bd039": {
+    "thai": "ได้เลย รอแป๊บนะครับ",
+    "wordMeanings": ["can", "go ahead", "wait", "a moment", "okay?"],
+    "date": "2026-12-25"
+  },
   "08343f4fbf2ac6cc34563f1ccd4149a9f5695fc1a4e72b107cb716fc488653ed": {
     "thai": "รอหน่อยได้ไหมครับ",
     "wordMeanings": ["wait", "a little", "can", "or not?"],
+    "date": "2026-12-25"
+  },
+  "09f4b542660462e608427419bf1ce525fd5276b6ec7eb65ce88e1bcf7a4ce644": {
+    "thai": "แยกกี่บิลครับ",
+    "wordMeanings": ["split", "how many", "bill"],
     "date": "2026-12-25"
   },
   "0af6bfab480687435fcf9f9451c7a9a8890a0343b926b5f280d7f1df33162695": {
@@ -27,6 +77,16 @@
   "0bfa6e10acc31d619df8acd649793a3a4529ce5a6deb93560eda2b42f715fe6b": {
     "thai": "เกิดอะไรขึ้นครับ",
     "wordMeanings": ["happen", "what", "up"],
+    "date": "2026-12-25"
+  },
+  "0e1b378f3f1d531461b3796b637b1b9c2a7c61c750a5e90ded5244b180ec0c98": {
+    "thai": "ซอยไหนครับ",
+    "wordMeanings": ["lane", "which"],
+    "date": "2026-12-25"
+  },
+  "10a3e72faf2b85f5ecb7a4aae3156c6a30555f28d6ac72c523a9016364c6d1d8": {
+    "thai": "ตามสบายเลยครับ",
+    "wordMeanings": ["as you like", "really"],
     "date": "2026-12-25"
   },
   "145cd267e3acc1b68dfe51202ddb000876e2679fe2e8ee973ded19a6e4f7e31a": {
@@ -44,9 +104,39 @@
     "wordMeanings": ["go", "market"],
     "date": "2026-12-25"
   },
+  "161b7d951f0b49f58990ff3fed2b601b53709cbba91f92472b5f32e36383a0f8": {
+    "thai": "เรียกบีก็พอครับ",
+    "wordMeanings": ["call", "Bee", "then", "enough"],
+    "date": "2026-12-25"
+  },
   "16d3a41df5ae2bd24a043411ed4fb4395cb911551606d09f2dd58d642df50eca": {
     "thai": "มีอะไรก็บอกได้ตลอดนะครับ",
     "wordMeanings": ["have", "anything", "then", "tell", "can", "always", "okay?"],
+    "date": "2026-12-25"
+  },
+  "199c47afe1ef9983585587078ac8e4401ede61f3056a16d616330960be9a17e6": {
+    "thai": "แน่ใจไหมครับ",
+    "wordMeanings": ["sure", "or not?"],
+    "date": "2026-12-25"
+  },
+  "19d0e4eb6224f73261c189efef4ba757e06ac1dca43ba06dbdd7b6a66719f3eb": {
+    "thai": "แน่ใจเหรอครับ",
+    "wordMeanings": ["sure", "is it"],
+    "date": "2026-12-25"
+  },
+  "1b882ddac80e5f5c29ae23ded8672a575c02ed1fdcaddbd3920ae24b3853f7d3": {
+    "thai": "ใช่ครับ",
+    "wordMeanings": ["right"],
+    "date": "2026-12-25"
+  },
+  "210ed404e85cb9b974c6e02d5fbc1f0ea3d183efa313ad31289691d6947f4656": {
+    "thai": "ต้องขอโทษด้วย รอสักครู่นะครับ",
+    "wordMeanings": ["have to", "sorry", "softens", "wait", "a short while", "okay?"],
+    "date": "2026-12-25"
+  },
+  "21f48a70b164b8a78443add28db69c222f931bc5a5bf2f752e5b58cfc89803cb": {
+    "thai": "อยู่แถวนี้เหมือนกันครับ",
+    "wordMeanings": ["live", "near here", "also"],
     "date": "2026-12-25"
   },
   "22166b7eb7793945554c06924382fb92f07d1812623ccbd47d58e60891e2ccc5": {
@@ -54,9 +144,29 @@
     "wordMeanings": ["and then", "meet", "each other"],
     "date": "2026-12-25"
   },
+  "22d45ed0c3c9bf169248969e5d37f30b10009a41a7404fd99154bc049ac424ea": {
+    "thai": "ไม่มีอาหารเจครับ",
+    "wordMeanings": ["not", "have", "food", "strict vegan"],
+    "date": "2026-12-25"
+  },
+  "25610a73822c89f046f57e3ef6e8c93807c42983659eea095e5f30de40c56647": {
+    "thai": "เช่ากี่วันครับ",
+    "wordMeanings": ["rent", "how many", "day"],
+    "date": "2026-12-25"
+  },
   "2625d9fac001f7bb89f23c5823a858626832cbeddd10a2cf91869cf038d932c2": {
     "thai": "ร้อยบาทครับ",
     "wordMeanings": ["hundred", "baht"],
+    "date": "2026-12-25"
+  },
+  "264667afb1d5a29a7c9b2b0ffd1e5c977bedf759c9df07e7912ecc1465387634": {
+    "thai": "แก้วนี้น้ำแข็งน้อยครับ",
+    "wordMeanings": ["glass", "this", "ice", "not much"],
+    "date": "2026-12-25"
+  },
+  "26c99427aadf562698ec8bf1e591621c44c282ea622676319d835acab79a3441": {
+    "thai": "รอสักครู่นะครับ",
+    "wordMeanings": ["wait", "a short while", "okay?"],
     "date": "2026-12-25"
   },
   "26ff3e27f163a351edf371e8bb78a377ecb50944b4510de86db8c4dd43717f90": {
@@ -69,6 +179,41 @@
     "wordMeanings": ["company", "is at", "which area"],
     "date": "2026-12-25"
   },
+  "295a7bcd4bec4981feddc6328d8de8cd9a34700d007db3f69bc00a1bdd618938": {
+    "thai": "ทำไมล่ะครับ",
+    "wordMeanings": ["why", "then"],
+    "date": "2026-12-25"
+  },
+  "2b33cbd5cd50d20948338aa6b86de8ed65fcf3124433f9b5734966eb034be611": {
+    "thai": "เก่งมากครับ",
+    "wordMeanings": ["skilled", "very"],
+    "date": "2026-12-25"
+  },
+  "2bc70d3125fc0d4f6283a38613785d36f20f372849bc90053dea809161cb5966": {
+    "thai": "ร้านเจอยู่ตรงโน้นครับ",
+    "wordMeanings": ["shop", "strict vegan", "is at", "over there"],
+    "date": "2026-12-25"
+  },
+  "2c8497edd860b8188c55c1c6b5b41a001d7a011d0fd200b28915824225390551": {
+    "thai": "สีเดียวกันไหมครับ",
+    "wordMeanings": ["colour", "the same", "or not?"],
+    "date": "2026-12-25"
+  },
+  "2d768f84fb2f090f84a0477efa1cad838aa334fdd2de45ebfd8a423afed328a3": {
+    "thai": "ไม่เป็นไรครับ",
+    "wordMeanings": ["never mind"],
+    "date": "2026-12-25"
+  },
+  "2d84525df5fbe6d9cc5cfc566b30696017522eee92358a239c37f6b969b75465": {
+    "thai": "ได้เลยครับ",
+    "wordMeanings": ["can", "go ahead"],
+    "date": "2026-12-25"
+  },
+  "2dc82c340baffa91946a477fe38feb17f5182d925eb7cc9b79001a2b7fe78165": {
+    "thai": "ไม่เป็นไรครับ",
+    "wordMeanings": ["never mind"],
+    "date": "2026-12-25"
+  },
   "2e3e5a78a57b27c0774971b0a02a9b59d0fac0c4f2227ea9195bea2b329a30b1": {
     "thai": "มาอยู่นานหรือยังครับ",
     "wordMeanings": ["come", "stay", "long time", "or", "not yet"],
@@ -79,9 +224,34 @@
     "wordMeanings": ["up ahead", "can", "or not?"],
     "date": "2026-12-25"
   },
+  "33f7110445586d8df33887774cbfd019c071ce483d9469ccf8f5545db1161e88": {
+    "thai": "เราว่ายากนะครับ",
+    "wordMeanings": ["I", "think", "difficult", "okay?"],
+    "date": "2026-12-25"
+  },
   "3451199ec095f376055ccece3538f37564c2c63ac7128321b392a1b9e2973620": {
     "thai": "จะไปไหนครับ",
     "wordMeanings": ["will", "go", "where"],
+    "date": "2026-12-25"
+  },
+  "36b74ea816e791e76e2c79c3c307af0084511899616e0abe1dd5f4379335ef35": {
+    "thai": "งั้นก็อายุมากกว่าเราครับ",
+    "wordMeanings": ["in that case", "then", "age", "much", "more than", "me"],
+    "date": "2026-12-25"
+  },
+  "378b1fac424234e6da6892b9d18bb74bb35d325ec056e9ce532c26ba1ae8864b": {
+    "thai": "ไม่มีปัญหาครับ",
+    "wordMeanings": ["not", "there is", "problem"],
+    "date": "2026-12-25"
+  },
+  "391201565598ba5bfd1cffe64c08ad65515b40b7f181c4b643d7ef6402308535": {
+    "thai": "มาให้ได้นะครับ",
+    "wordMeanings": ["come", "so that", "can", "okay?"],
+    "date": "2026-12-25"
+  },
+  "393f460b7d1b92cba81b877b5bdcee6cb5c821049ddb09224f7effb184593345": {
+    "thai": "แล้วไข่ล่ะครับ",
+    "wordMeanings": ["and", "egg", "what about"],
     "date": "2026-12-25"
   },
   "3afd438344781e2d8b06f9f829963fbbdb08754c8e8499d3731dd5d107f7eb42": {
@@ -94,9 +264,29 @@
     "wordMeanings": ["go", "where"],
     "date": "2026-12-25"
   },
+  "3d2f13f9470c0cc959a2485e8c031dbec31fc61994f96a270076f9fce1f8b200": {
+    "thai": "เอาเผ็ดไหมครับ",
+    "wordMeanings": ["take", "spicy", "or not?"],
+    "date": "2026-12-25"
+  },
+  "3d7546c49653360623d741a3c569b75e5e90aa3a679c9563880bcf10eb82697f": {
+    "thai": "ลดให้ยี่สิบบาทครับ",
+    "wordMeanings": ["lower price", "for you", "twenty", "baht"],
+    "date": "2026-12-25"
+  },
+  "3e4d327d9aa44a8db0222073f4011b1115e8fb94c24a5b1f48f0d005aa6c8171": {
+    "thai": "เมนูอยู่บนผนังครับ",
+    "wordMeanings": ["menu", "is at", "on", "wall"],
+    "date": "2026-12-25"
+  },
   "3f9a60570ed725217e6ee94f36a16374764d3171afccf769671fdbba1b8b3a47": {
     "thai": "เรียนปีไหนครับ",
     "wordMeanings": ["learn", "year", "which"],
+    "date": "2026-12-25"
+  },
+  "3fe535df287f4cee780cc420ec7a8d6ab4dd037723639aa041e612827c95a1a4": {
+    "thai": "ใส่ต้นหอมได้ไหมครับ",
+    "wordMeanings": ["put in", "spring onion", "can", "or not?"],
     "date": "2026-12-25"
   },
   "3fe5aa60662e195a5dbd12851adb9b79baae90e3b057f547596a0ad809c98cec": {
@@ -104,14 +294,44 @@
     "wordMeanings": ["come", "country", "Thai", "time", "first", "is it"],
     "date": "2026-12-25"
   },
+  "409f33c566fd9342ebc782c87fa2c0d26e47a5d11b1f3f947b431d0a19195f28": {
+    "thai": "งั้นกินก๋วยเตี๋ยวกันครับ",
+    "wordMeanings": ["in that case", "eat", "noodles", "together"],
+    "date": "2026-12-25"
+  },
   "4153744ad97465b75c51b25c775b26c14262288ab5c6f29bf3eb488feebf2389": {
     "thai": "ชื่อบี แล้วพี่ล่ะครับ",
     "wordMeanings": ["name", "Bee", "and", "you", "what about"],
     "date": "2026-12-25"
   },
+  "41a6f23785406f4c4877796466fcfe479eab5a2ad4eff8748a3d9e5f6331ed25": {
+    "thai": "มาแล้วครับ",
+    "wordMeanings": ["come", "now"],
+    "date": "2026-12-25"
+  },
+  "43c19146ab3cbe8899995230da586d1591047d34adc3e0474061751c22a2a08a": {
+    "thai": "อันนี้ครับ",
+    "wordMeanings": ["thing", "this"],
+    "date": "2026-12-25"
+  },
+  "4480680845901dd8fd4b0051583a37b0765e1e37ca0787f15ab1370b41bee21e": {
+    "thai": "ขอโทษด้วย หมดแล้วครับ",
+    "wordMeanings": ["sorry", "softens", "used up", "already"],
+    "date": "2026-12-25"
+  },
   "44f2d8f2f8c995fc62f4cfbe4d3014e8a79f39eb8e6e17f539151f9ef1506abe": {
     "thai": "อย่าขยับนะครับ",
     "wordMeanings": ["do not", "move", "okay?"],
+    "date": "2026-12-25"
+  },
+  "450b2e61d2101a1d76a03e8b9f914d7c20e43c3bb689cfec56c10e6ea7511217": {
+    "thai": "ประมาณสิบนาทีครับ",
+    "wordMeanings": ["about", "ten", "minute"],
+    "date": "2026-12-25"
+  },
+  "46d7a1eb5b369d4483bffdc35660d427fc291647e3eca952ece7329218b8c6da": {
+    "thai": "กดครับ",
+    "wordMeanings": ["press"],
     "date": "2026-12-25"
   },
   "4709a9c4a1d961834a7ef5bc212d60f16ff675735a6e1fa359c4f76434d74960": {
@@ -124,9 +344,34 @@
     "wordMeanings": ["good", "already"],
     "date": "2026-12-25"
   },
+  "4865282fcc4c87c56164e5147bfb5fdeabf04b20738f442e548e5252db197912": {
+    "thai": "ตลกมากครับ",
+    "wordMeanings": ["funny", "very"],
+    "date": "2026-12-25"
+  },
   "48af5f71e40e10872e2297bf6986847247013e583581bcc9b22524b86b5de924": {
     "thai": "รีบขึ้นรถเลยครับ",
     "wordMeanings": ["hurry", "get on", "vehicle", "right away"],
+    "date": "2026-12-25"
+  },
+  "48d68eb106e5aeeba9a993e5338a7e2717e59234c9874d093169e5909c0f4c20": {
+    "thai": "อ๋อ ขอบคุณครับ",
+    "wordMeanings": ["oh", "thank you"],
+    "date": "2026-12-25"
+  },
+  "4909f03b8a146bb98883c981f6690e1d20376261f9a62d25f49944f3b0522335": {
+    "thai": "ซอยหน้าใช่ไหมครับ",
+    "wordMeanings": ["lane", "next", "right", "or not?"],
+    "date": "2026-12-25"
+  },
+  "49137987bb709e2de3e8f6e81a0fa9835972fb20152ccef09e5574c47e081346": {
+    "thai": "ขอดูพาสปอร์ตหน่อยได้ไหมครับ",
+    "wordMeanings": ["ask to", "look at", "passport", "a little", "can", "or not?"],
+    "date": "2026-12-25"
+  },
+  "49368004225e2f8a4ed6ff9d48ab16a0cd0a48d62e6b40cddc6fdd9901a04fd8": {
+    "thai": "สแกนหรือเงินสดครับ",
+    "wordMeanings": ["scan", "or", "cash"],
     "date": "2026-12-25"
   },
   "49640bc2478b8b047c1f67cd370620829c896c1410097fc1e12265015e7e2a09": {
@@ -134,14 +379,59 @@
     "wordMeanings": ["sleep", "well", "very"],
     "date": "2026-12-25"
   },
+  "4af2f5c2c9ae1e00c86ee68f92f974dabb2b97814e2291a8ffb9f958ef973e74": {
+    "thai": "มีใบร้อยไหมครับ",
+    "wordMeanings": ["have", "note", "hundred", "or not?"],
+    "date": "2026-12-25"
+  },
   "4b97377a0ef6a2dc3dc6199a6a2fbb2d0b6cb685eb7b7d709036af0ff8eac83c": {
     "thai": "ดีจัง ทำที่ไหนก็ได้ครับ",
     "wordMeanings": ["good", "so", "do", "where", "any", "can"],
     "date": "2026-12-25"
   },
+  "4bcd0f410ddc028add44e91c47e5e4dfbf38d889afff04a8a2503a43ceafc303": {
+    "thai": "เอาไก่ไหมครับ",
+    "wordMeanings": ["take", "chicken", "or not?"],
+    "date": "2026-12-25"
+  },
+  "4cc83be5fff6214e2d2e14ae06619906c1c25900c95e23810ecc715105a8ad53": {
+    "thai": "อร่อยไหม",
+    "wordMeanings": ["delicious", "or not?"],
+    "date": "2026-12-25"
+  },
+  "4d7cfd3d0637ee4e57bdd3bedc50019d86e3cde69db27952e74c35a89a7785e3": {
+    "thai": "ดูก่อนได้นะครับ",
+    "wordMeanings": ["look", "first", "can", "okay?"],
+    "date": "2026-12-25"
+  },
+  "4de734b04f5ca7e9629ffeb121123b7b2622dc37416e33be9a41cd8d02ab7462": {
+    "thai": "เดี๋ยวบอกอีกทีนะครับ",
+    "wordMeanings": ["in a moment", "tell", "one more", "time", "okay?"],
+    "date": "2026-12-25"
+  },
+  "4e4068375904d19745e95adba4b6ca9413038917eaf2ee7ceb9c507a26d41538": {
+    "thai": "เที่ยวคนเดียวสนุกไหมครับ",
+    "wordMeanings": ["sightsee", "alone", "fun", "or not?"],
+    "date": "2026-12-25"
+  },
+  "4e6aecc11049cfc73223cdd2d4405363d8c0062446b8642550a6f3d7411518ee": {
+    "thai": "สองร้อยบาทครับ",
+    "wordMeanings": ["two", "hundred", "baht"],
+    "date": "2026-12-25"
+  },
+  "52052ceac9005aecb29162eaab51598e2db2ab996340d5a9a825d7c879c4eca1": {
+    "thai": "แถวนี้ไม่มีครับ",
+    "wordMeanings": ["near here", "not", "there is"],
+    "date": "2026-12-25"
+  },
   "522af8f290a443251241f04036d230c31273ceac9090f7a36bf62a90f9abf2a8": {
     "thai": "ได้เลยครับ",
     "wordMeanings": ["can", "go ahead"],
+    "date": "2026-12-25"
+  },
+  "55fb493149e1702a9f0fe21e0035b98b24b1b03206220f3227ab3c65c3a3fb00": {
+    "thai": "เช่าเป็นอาทิตย์ถูกกว่าครับ",
+    "wordMeanings": ["rent", "by the", "week", "cheap", "more"],
     "date": "2026-12-25"
   },
   "58e09a75d976328cd26306af54dbfaba85e3a24ab9e7bb7ad93e2c98292d0783": {
@@ -154,6 +444,26 @@
     "wordMeanings": ["come", "in a moment", "take", "go"],
     "date": "2026-12-25"
   },
+  "5b485565567a87f7c13c3e80765b8f1897c9bd65367d0070f5336b5983545b87": {
+    "thai": "อ้าว ขอโทษครับ",
+    "wordMeanings": ["oh", "sorry"],
+    "date": "2026-12-25"
+  },
+  "5b4e718af73c6f494648f541f280b38ad1659825728952f25da897dd9bd4faee": {
+    "thai": "ได้ ขอโทษทีครับ",
+    "wordMeanings": ["can", "sorry", "softens"],
+    "date": "2026-12-25"
+  },
+  "5bab51adcadbbd21e36a2bb771af0bbb37a87a95f0fdc85fe37c94c5fe197ed0": {
+    "thai": "เอาไม่เผ็ดเลยไหมครับ",
+    "wordMeanings": ["take", "not", "spicy", "at all", "or not?"],
+    "date": "2026-12-25"
+  },
+  "5c77632f54418424baf76e1dfc7bae3fe91e51daa4875835d4eb599b033f7975": {
+    "thai": "นั่งได้เลยครับ",
+    "wordMeanings": ["sit", "can", "go ahead"],
+    "date": "2026-12-25"
+  },
   "5f128200eb8bcff2def690001d98c8cc60d1f910b13ca52b479c3cf2f5673293": {
     "thai": "งานยุ่งครับ",
     "wordMeanings": ["work", "busy"],
@@ -164,9 +474,19 @@
     "wordMeanings": ["learn", "where"],
     "date": "2026-12-25"
   },
+  "60936ca59782d06e66e60a7bd78b63aca933a74b9aa2956ca3fc262c24c969d7": {
+    "thai": "เพราะสนุกครับ",
+    "wordMeanings": ["because", "fun"],
+    "date": "2026-12-25"
+  },
   "610aabeb8e580fb8dd08e54a3711f814d8523ccc31af7b72ddbe16ded39ef704": {
     "thai": "แต่ดูเหนื่อยนะครับ",
     "wordMeanings": ["but", "look", "tired", "okay?"],
+    "date": "2026-12-25"
+  },
+  "61fb96014c60faa89aae70966786b7669e038497fae3f76827f55ffb6dc6b370": {
+    "thai": "จานเดียวใช่ไหมครับ",
+    "wordMeanings": ["plate", "single", "right", "or not?"],
     "date": "2026-12-25"
   },
   "621d73cca0952a67198e5a1e402e862c411622e5fc305f02ae00ff246d36488c": {
@@ -177,6 +497,11 @@
   "63406b2eef39a3c86c7904f5cd2497b38a12653413f5f415b0a71dea53347729": {
     "thai": "ดีแล้ว ไปไหนครับ",
     "wordMeanings": ["good", "already", "go", "where"],
+    "date": "2026-12-25"
+  },
+  "638c514b58c0027e20c2b0ab7a81c988896c3da306598a4bb4e8fffa251508f1": {
+    "thai": "แล้วไปไหนต่อครับ",
+    "wordMeanings": ["and", "go", "where", "next"],
     "date": "2026-12-25"
   },
   "650d74b814076259e476733829c704b67a0bf0df88af8a31f15f0c5106e0f9d1": {
@@ -194,9 +519,24 @@
     "wordMeanings": ["return", "come", "and then", "meet", "each other", "okay?"],
     "date": "2026-12-25"
   },
+  "6778e26c6ec224ebbe77c0461b2852149f81915f4c36a981886e0a1b933e3f0c": {
+    "thai": "เหมาได้ไหมครับ",
+    "wordMeanings": ["flat rate", "can", "or not?"],
+    "date": "2026-12-25"
+  },
+  "686d519a9e07e2f8e799b7023761b117ea6a835020eebdc73ea2383aad801506": {
+    "thai": "ไปเรียนที่ไหนมาครับ",
+    "wordMeanings": ["go", "learn", "where", "before now"],
+    "date": "2026-12-25"
+  },
   "697e248a3383caf0b00d86ee54274dcae0cf90fbbfd411b9ed8fb9bdb16ee3c2": {
     "thai": "ยินดีครับ",
     "wordMeanings": ["happy"],
+    "date": "2026-12-25"
+  },
+  "6a2c299e77263aae4d6190f873ab628326f6ee84bee5c1ce2166234fdfe833c4": {
+    "thai": "น้องอยู่เมืองไทยด้วยไหมครับ",
+    "wordMeanings": ["younger sibling", "live", "country", "Thai", "too", "or not?"],
     "date": "2026-12-25"
   },
   "6b82c1c73aea4bc97058aedcb80d7fed46b3a4850a48cd7850ce926ebdb6bbbf": {
@@ -209,9 +549,34 @@
     "wordMeanings": ["come", "eat", "meal", "right away"],
     "date": "2026-12-25"
   },
+  "6c74c0133e926182adad5414d9b457f658b33161be737afce1f3705c41f078d9": {
+    "thai": "แล้วแฟนอยู่ไหนครับ",
+    "wordMeanings": ["and", "partner", "is at", "where"],
+    "date": "2026-12-25"
+  },
+  "6cdc2393ef929c99a03a44181e755f62957b03f870ab0cd93303007107c1a080": {
+    "thai": "สองร้อยห้าสิบบาทครับ",
+    "wordMeanings": ["two", "hundred", "fifty", "baht"],
+    "date": "2026-12-25"
+  },
   "6d2e45e6d49cf5095b8445f20bd34081aed2fe8aa40c2bca3c3c1279e4d7166c": {
     "thai": "ร้อยบาทครับ",
     "wordMeanings": ["hundred", "baht"],
+    "date": "2026-12-25"
+  },
+  "6de8d8d3c7c5b7b030d341c2a9e4395739ffbd8e38aa2504fea33c76bda0700f": {
+    "thai": "แถวนี้มีร้านมังสวิรัตินะครับ",
+    "wordMeanings": ["near here", "there is", "shop", "vegetarian", "okay?"],
+    "date": "2026-12-25"
+  },
+  "6edad8debc395c34d2b37b73c2aca34a593eb5cac3fff00a8b345fedba8a01b6": {
+    "thai": "ได้เลย รอแป๊บนะครับ",
+    "wordMeanings": ["can", "go ahead", "wait", "a moment", "okay?"],
+    "date": "2026-12-25"
+  },
+  "70868c94fc33a6d91110a1679f370f544f609868e248bdb2a1b9880ca9509295": {
+    "thai": "อร่อยทุกอย่างครับ",
+    "wordMeanings": ["delicious", "everything"],
     "date": "2026-12-25"
   },
   "7164253d11919a7f52c0df60f8eadc1c6a1b80135ef4fb00dadad1701d8525a7": {
@@ -219,9 +584,39 @@
     "wordMeanings": ["hello", "eat", "meal", "already", "or", "not yet"],
     "date": "2026-12-25"
   },
+  "7240823d6097ef9dfd40e7bee642f9ac27b37e4a70b65d5f44e9eab0831725af": {
+    "thai": "แปลว่าทางออกครับ",
+    "wordMeanings": ["mean", "that", "exit"],
+    "date": "2026-12-25"
+  },
+  "72488abac90753151cbe393ebb38e7b600120708e926f0c06ccea0cc7372d6d9": {
+    "thai": "เก่งจังครับ",
+    "wordMeanings": ["skilled", "so"],
+    "date": "2026-12-25"
+  },
+  "7249d1c19842359d1eca835202d6b9203e34615845c90c314dcae50b68013aa3": {
+    "thai": "เรื่องเล็กครับ",
+    "wordMeanings": ["matter", "small"],
+    "date": "2026-12-25"
+  },
   "72dcb2d32fdd2fb3a62c128bfd1c43ef625bd12fadb6192cdeb4dc8b3cfc9dde": {
     "thai": "เช่นกันครับ",
     "wordMeanings": ["likewise"],
+    "date": "2026-12-25"
+  },
+  "73b74d6f409708e958ab15c3cd101f9d042d7dcee9b97850eebb741d1747ee07": {
+    "thai": "ไปถามคนอื่นกันครับ",
+    "wordMeanings": ["go", "ask", "person", "other", "together"],
+    "date": "2026-12-25"
+  },
+  "742bfb80e0f33c5decb68bc9aab89eb080fa2d6f6c726ed24bd5935ee25d7a9f": {
+    "thai": "เลือกถูกแล้วครับ",
+    "wordMeanings": ["choose", "correct", "already"],
+    "date": "2026-12-25"
+  },
+  "7544cf5a3631b78417abcf279f378ef620532c2006891c7676f5258488baf9cd": {
+    "thai": "รอแป๊บนึงนะครับ",
+    "wordMeanings": ["wait", "a moment", "okay?"],
     "date": "2026-12-25"
   },
   "75c6200da016d622c498869fde8f3563f92afb20c0e7cac544fe0094de40ebe1": {
@@ -229,9 +624,44 @@
     "wordMeanings": ["wait", "a short while", "okay?"],
     "date": "2026-12-25"
   },
+  "75e1a72ba7ed7e056d0157b2189fd4104f993a4eb35aaec79407871fa901c8ea": {
+    "thai": "นี่ถูกสุดแล้วครับ",
+    "wordMeanings": ["this", "cheap", "the most", "already"],
+    "date": "2026-12-25"
+  },
+  "77a0528297acda9c4302a8fa7d145b6d8ba10af4f03174c43bdc248d4e191915": {
+    "thai": "พูดเก่งมากเลยครับ",
+    "wordMeanings": ["speak", "skilled", "very", "really"],
+    "date": "2026-12-25"
+  },
+  "77f2f208700a8fbc864653f684ecc6cf831ba8fe568df0449286e8a5ff02a238": {
+    "thai": "กล้าจังครับ",
+    "wordMeanings": ["brave", "so"],
+    "date": "2026-12-25"
+  },
   "7aa94168fadcc1c145539cdd115cd3d305fc8734e43a7044abd1cda01fb94a53": {
     "thai": "เป็นพยาบาลครับ",
     "wordMeanings": ["be", "nurse"],
+    "date": "2026-12-25"
+  },
+  "7bce23c5277405247076d0fef03fa788ba9880940d022343ebeae21da130845e": {
+    "thai": "เดี๋ยวเปลี่ยนคันให้ครับ",
+    "wordMeanings": ["in a moment", "switch", "vehicle", "for you"],
+    "date": "2026-12-25"
+  },
+  "7c2c332487378118f69038f1c1a8e157e5995b70fcb659c0aec7bd0da0654b35": {
+    "thai": "ไม่ไป ต้องขึ้นคันนั้นครับ",
+    "wordMeanings": ["not", "go", "have to", "get on", "vehicle", "that"],
+    "date": "2026-12-25"
+  },
+  "7c764b47690e0fa1a9f18558521c670909230b9da223d12f9c222db57e5b331a": {
+    "thai": "ใส่ไปแล้วครับ",
+    "wordMeanings": ["put in", "go", "already"],
+    "date": "2026-12-25"
+  },
+  "7e077c7f10a060078ed8596a5ef5f48d4d33e19d30813373ec4c80e6961b3c24": {
+    "thai": "รับครับ",
+    "wordMeanings": ["take"],
     "date": "2026-12-25"
   },
   "7e6c7f46e2a84455308e5260272cb8ecdc8b4316b1f11447b16e2c5550bb388f": {
@@ -249,6 +679,21 @@
     "wordMeanings": ["happy", "that", "get to", "know"],
     "date": "2026-12-25"
   },
+  "81745d6e2e9b8ee611d80e105d8f131204729f6a7e7c3e2efef99a8331892bb7": {
+    "thai": "จ่ายเงินสดหรือสแกนครับ",
+    "wordMeanings": ["pay", "cash", "or", "scan"],
+    "date": "2026-12-25"
+  },
+  "836b7971ab38534fad038b827b2764744cd1019dd79f5831029a8a939888d5ad": {
+    "thai": "แค่นี้พอไหมครับ",
+    "wordMeanings": ["only", "this", "enough", "or not?"],
+    "date": "2026-12-25"
+  },
+  "84ea0ffa7f8386c66b1b73dd66f562c97497a5522c2c03902e05062cbffddab8": {
+    "thai": "น้องอายุเท่าไหร่ครับ",
+    "wordMeanings": ["younger sibling", "age", "how much"],
+    "date": "2026-12-25"
+  },
   "85696375dbef4a3697900691ea42be0eed9d763a70efa21199032151af8f43fd": {
     "thai": "กินข้าวแล้วหรือยังครับ",
     "wordMeanings": ["eat", "meal", "already", "or", "not yet"],
@@ -259,14 +704,98 @@
     "wordMeanings": ["hot", "okay?", "take", "water", "go", "with you"],
     "date": "2026-12-25"
   },
+  "876bd987947f99b2fbf5732149604bba9607fc4aada0c16ad6e1eebd8aac7d84": {
+    "thai": "โอเค บอกด้วยนะครับ",
+    "wordMeanings": ["OK", "tell", "please", "okay?"],
+    "date": "2026-12-25"
+  },
+  "878adc5442b6190459f8c689a550522021b167bd2a297cceb99fe7d1e00fcde6": {
+    "thai": "แป๊บเดียวเองครับ",
+    "wordMeanings": ["a moment", "single", "only"],
+    "date": "2026-12-25"
+  },
+  "87b9ceab29b5db3f1bd2085800cccc09fddfa530ccdc36cf371f5278b1304196": {
+    "thai": "รับใบเสร็จไหมครับ",
+    "wordMeanings": ["take", "receipt", "or not?"],
+    "date": "2026-12-25"
+  },
+  "89d6196f126ddeff8102b573d121379036b5edd330340b83e36041018223ffe7": {
+    "thai": "นิดหน่อยครับ",
+    "wordMeanings": ["a little"],
+    "date": "2026-12-25"
+  },
   "8ba921c3a6e5f1bebf2a452fdb122f059188b385ca9e273883bea884b5e22f44": {
     "thai": "กินอะไรมาครับ",
     "wordMeanings": ["eat", "what", "before now"],
     "date": "2026-12-25"
   },
+  "8c26661c38d8d22c3fcbb0e1007f829c125fcd6c933125f4b6013008263490fb": {
+    "thai": "เก่งจริงๆ นะครับ",
+    "wordMeanings": ["skilled", "truly", "truly", "okay?"],
+    "date": "2026-12-25"
+  },
+  "8c3566c42a2f1c9881049c6f49c963e3fd7825137598ac437fedc78901c26718": {
+    "thai": "เกือบเชื่อแล้วครับ",
+    "wordMeanings": ["almost", "believe", "already"],
+    "date": "2026-12-25"
+  },
+  "8c431092db01830f85a93e79ad76f07568a5c14ac02d7922ca16d94b74dd1c82": {
+    "thai": "ได้ครับ",
+    "wordMeanings": ["can"],
+    "date": "2026-12-25"
+  },
+  "8cb4fa6268cdc0861eb90d2f87d920b42d9d294c1a1ffbb9c45cd225227cb7c8": {
+    "thai": "ถึงไฟแดงใช่ไหมครับ",
+    "wordMeanings": ["reach", "red light", "right", "or not?"],
+    "date": "2026-12-25"
+  },
+  "8ce03c3930dc0ea3175fcb0b5e510eb71ae5942187bc0b420a4f7b8854fdbc22": {
+    "thai": "ได้ครับ",
+    "wordMeanings": ["can"],
+    "date": "2026-12-25"
+  },
+  "8d65d97e26d9e18b4977aa565383abc34f38baae24487eacc225cb3be4319181": {
+    "thai": "เอามาคืนก่อนหกโมงเย็นนะครับ",
+    "wordMeanings": [
+      "take",
+      "come",
+      "give back",
+      "before",
+      "six",
+      "o'clock",
+      "late afternoon",
+      "okay?"
+    ],
+    "date": "2026-12-25"
+  },
+  "8e541270f45219396cca4cd264774a6d6a606dff8a4d654f6635d354acc82cdf": {
+    "thai": "อยากไปดูครับ",
+    "wordMeanings": ["want to", "go", "see"],
+    "date": "2026-12-25"
+  },
+  "8ec111368266774e5f45a83274f9938cfb045175564c98ca112158be71789429": {
+    "thai": "ขอดูสลิปได้ไหมครับ",
+    "wordMeanings": ["ask to", "look at", "payment slip", "can", "or not?"],
+    "date": "2026-12-25"
+  },
+  "8ff799b997c28e09a224658c6b90ce636c4f50e84d125248523581945b989e5d": {
+    "thai": "ร้อยยี่สิบบาทครับ",
+    "wordMeanings": ["hundred", "twenty", "baht"],
+    "date": "2026-12-25"
+  },
   "90c0c132ba0267264d2ed3228dea71e69b064506d4064d6a88bde09c4a92b145": {
     "thai": "ไม่เข้าใจตรงไหนครับ",
     "wordMeanings": ["not", "understand", "where"],
+    "date": "2026-12-25"
+  },
+  "915d56575ddc991b34417fc4f76da2f7266aadc84e66a8d0677119b5e0a21868": {
+    "thai": "ไกลอยู่นะ นั่งแท็กซี่ดีกว่าครับ",
+    "wordMeanings": ["far", "quite", "okay?", "ride", "taxi", "better"],
+    "date": "2026-12-25"
+  },
+  "9213639a6f4d761e62b275381001e93f59f1ccfd7ebe52d23327f1ebd88a89fa": {
+    "thai": "รับอะไรดีครับ",
+    "wordMeanings": ["take", "what", "good"],
     "date": "2026-12-25"
   },
   "923ca8a618c8cc641c2a5581b67b150f2683d17792311be315e9b639bff70d3e": {
@@ -279,14 +808,39 @@
     "wordMeanings": ["in a moment", "rain", "probably", "fall"],
     "date": "2026-12-25"
   },
+  "9341e5592bb2383dbfac3dab315209a5b7df10b7c62152071791754313387415": {
+    "thai": "อันนี้หวานอยู่แล้วครับ",
+    "wordMeanings": ["thing", "this", "sweet", "right now", "already"],
+    "date": "2026-12-25"
+  },
+  "936077bfd6b0219b8bdd3112210cf17a56be36828c2096143cc2b603ca2282d5": {
+    "thai": "มีใบขับขี่ไหมครับ",
+    "wordMeanings": ["have", "driving licence", "or not?"],
+    "date": "2026-12-25"
+  },
+  "93a7f5df8dedbe9dcd004af0acefc4a98a64c2d6c71fd84f699b3b6e6cbec582": {
+    "thai": "อยากลองดูครับ",
+    "wordMeanings": ["want to", "try", "see"],
+    "date": "2026-12-25"
+  },
   "93f7cf677b87e9d05c5ff6e0edaf53158fe5c9340561bc26e67243d43f48310f": {
     "thai": "จานนี้ไม่เผ็ดครับ",
     "wordMeanings": ["dish", "this", "not", "spicy"],
     "date": "2026-12-25"
   },
+  "941aa2dccfe6e688a9b77742c1213269fbaa1e9ebe1b0fc71de03007e9e3e3b5": {
+    "thai": "เอาน้ำด้วยไหมครับ",
+    "wordMeanings": ["take", "water", "too", "or not?"],
+    "date": "2026-12-25"
+  },
   "94361c4b29b52dcd5444d2cb594e7416fdaad4b8feeaa36c9a8313fab8b4fe3f": {
     "thai": "ชื่อบีครับ",
     "wordMeanings": ["name", "Bee"],
+    "date": "2026-12-25"
+  },
+  "950f7461c6ac698938ba514e69ab9d64bd9cbdde190fc51cd7b55cca0f900575": {
+    "thai": "อ้าว ขอโทษทีครับ",
+    "wordMeanings": ["oh", "sorry", "softens"],
     "date": "2026-12-25"
   },
   "9742863228b9ac6331efbccf60a94bc9a2032b5dcd9970ec6dad84d249008ed6": {
@@ -299,9 +853,24 @@
     "wordMeanings": ["company", "do", "about", "what"],
     "date": "2026-12-25"
   },
+  "98c6434642562bd3246ff6a21567344ea21a20d39c9b3b7fd328e7bf111b5e7c": {
+    "thai": "ได้ครับ",
+    "wordMeanings": ["can"],
+    "date": "2026-12-25"
+  },
   "98d1bfc7c34d2fce20339338f08ca9ac0e065119cf8be8b53bdb0c2b71f7e3ac": {
     "thai": "เอาอะไรดีครับ",
     "wordMeanings": ["take", "what", "good"],
+    "date": "2026-12-25"
+  },
+  "9a0d015da2a3bfc70d491089e63a7df389048824d129638dba283e5f44421595": {
+    "thai": "ได้ ขึ้นมาเลยครับ",
+    "wordMeanings": ["can", "get on", "come", "right away"],
+    "date": "2026-12-25"
+  },
+  "9ac75833bc26fd73417b0aac556357d71ca21816c6aa738e91421952db07bbcb": {
+    "thai": "อ้าว ขอโทษที สั่งอะไรไปครับ",
+    "wordMeanings": ["oh", "sorry", "softens", "order", "what", "go"],
     "date": "2026-12-25"
   },
   "9b3444be26fb617bbd5b8ace1213b4ad8e11538ec988ee04e50da2ebb1be60fa": {
@@ -309,14 +878,34 @@
     "wordMeanings": ["can", "go ahead"],
     "date": "2026-12-25"
   },
+  "9b5477718d8094c2ea0ca9c4f7517d7bc4d7a414ef945e495b4bf191a2711319": {
+    "thai": "ฝึกไปเรื่อยๆ นะครับ",
+    "wordMeanings": ["practise", "go", "steadily", "steadily", "okay?"],
+    "date": "2026-12-25"
+  },
   "9d1a8d8f9b84cb6932ea3bd2b75bb1e9986ca7b702b68c6d60d94e325321cd00": {
     "thai": "รับแต่เงินสดครับ",
     "wordMeanings": ["take", "only", "cash"],
     "date": "2026-12-25"
   },
+  "9e3e33841e83dc16e35d79eea4de56be4b64994f6f03e62bcd04a043632deff8": {
+    "thai": "ไม่รู้จักที่นี่ครับ",
+    "wordMeanings": ["not", "know", "this place"],
+    "date": "2026-12-25"
+  },
   "9fe38a63b682caa73bc380e864789e08c6b29434919708ec3ee86fb84a615be6": {
     "thai": "ไปเดินเล่นครับ",
     "wordMeanings": ["go", "walk", "for fun"],
+    "date": "2026-12-25"
+  },
+  "a0e6f92134c868162567dfbafe5f82f9d9e306fac82efcc3c7c2e441133e3c05": {
+    "thai": "เผ็ดหน่อย กินได้ไหมครับ",
+    "wordMeanings": ["spicy", "a little", "eat", "can", "or not?"],
+    "date": "2026-12-25"
+  },
+  "a1b8fd8d32d5201767ca3cfd8fdfbec28090b8d38d652d73f75a283bdaff6175": {
+    "thai": "ผัดกะเพราอร่อยมากครับ",
+    "wordMeanings": ["stir fry", "holy basil", "delicious", "very"],
     "date": "2026-12-25"
   },
   "a3350bf04ea7a9d70c3f549f1c2ffe1401bc212a1a0eb20ffe417ced2c9cf6ec": {
@@ -329,9 +918,24 @@
     "wordMeanings": ["thing", "which"],
     "date": "2026-12-25"
   },
+  "a48de1e2cae133020fe5ff5141a0f1fecedc728854a650a3a2251a8120c8ce45": {
+    "thai": "กินอีกนิดนึงสิ",
+    "wordMeanings": ["eat", "some more", "bit", "one", "go on"],
+    "date": "2026-12-25"
+  },
   "a76e1a80189a9b70d97f6865aa9468ace3c18c2654470fa7c9e65beac7189366": {
     "thai": "ขายเสื้อผ้าที่ตลาดครับ",
     "wordMeanings": ["sell", "clothes", "at", "market"],
+    "date": "2026-12-25"
+  },
+  "a92d14a11878d2cf6f98b9e62e8a6830f6fe575a72f9e5db8f1c192d730f762d": {
+    "thai": "เอาถุงไหมครับ",
+    "wordMeanings": ["take", "bag", "or not?"],
+    "date": "2026-12-25"
+  },
+  "a961848c6235d6b29378048118d12a24db92252bd0a46a496108b8fee589b303": {
+    "thai": "เอาหมูไหมครับ",
+    "wordMeanings": ["take", "pork", "or not?"],
     "date": "2026-12-25"
   },
   "aa45b25e73284cc14acbd5bf3754d19b9568e3cc1cada146a76607352aa0e2e2": {
@@ -339,9 +943,24 @@
     "wordMeanings": ["in a moment", "speak", "slowly", "slowly", "okay?"],
     "date": "2026-12-25"
   },
+  "aa4645a2bd369be8e44e31d3abacd87a4afe518036487caf488f9006ecb7f409": {
+    "thai": "มีทอนครับ",
+    "wordMeanings": ["have", "change"],
+    "date": "2026-12-25"
+  },
+  "aaf32028f22cc45e5a315f0ef0ed8e922a9c5b5a10ae06755043a377d85183b5": {
+    "thai": "หวานน้อยใช่ไหมครับ",
+    "wordMeanings": ["sweet", "not much", "right", "or not?"],
+    "date": "2026-12-25"
+  },
   "abc40cb342567a2acb9393e928479823f483b266b7df8604d8ad5f1af7d846b5": {
     "thai": "วันหลังมาใหม่นะครับ",
     "wordMeanings": ["another day", "come", "again", "okay?"],
+    "date": "2026-12-25"
+  },
+  "ace27625f2187a368b339ca156864ca9630d5c2b022671683fe889a861a262aa": {
+    "thai": "พี่บีก็ได้ครับ",
+    "wordMeanings": ["older sibling", "Bee", "then", "can"],
     "date": "2026-12-25"
   },
   "ad755efd1d535d8c7bd3e4af512770527bcafc03fecfe5f67aeb75b13c01ca3f": {
@@ -359,6 +978,11 @@
     "wordMeanings": ["never mind"],
     "date": "2026-12-25"
   },
+  "b0447fc694f09e0094e6406e354ea3b433ad54f5ef1ecd1b238bf221b53d71f6": {
+    "thai": "อยู่ซอยไหนครับ",
+    "wordMeanings": ["is at", "lane", "which"],
+    "date": "2026-12-25"
+  },
   "b1bfdfb775e2ffaaf7a315f937bf6c189ccb482ca8a4f36ef19592037c03a97f": {
     "thai": "ยังเลย แล้วพี่ล่ะครับ",
     "wordMeanings": ["not yet", "at all", "and", "you", "what about"],
@@ -367,6 +991,36 @@
   "b1cea9230782b2b61a279d7fd632438dc1fdf4cddbca4372f360bb31be87d2ab": {
     "thai": "ดูไม่ถึงวัยเกษียณเลยครับ",
     "wordMeanings": ["look", "not", "reach", "age", "retired", "at all"],
+    "date": "2026-12-25"
+  },
+  "b1d97fab207d8fc652c2b82645981843b2b47107c383acb960d0e92551969b63": {
+    "thai": "ไปกันอีกไหมครับ",
+    "wordMeanings": ["go", "together", "again", "or not?"],
+    "date": "2026-12-25"
+  },
+  "b228d98c95a7785924ec327fa312ecff75527306d7b7db55be11b92b36173eab": {
+    "thai": "ถ้ารถติดก็ชั่วโมงนึงครับ",
+    "wordMeanings": ["if", "vehicle", "stuck", "then", "hour", "one"],
+    "date": "2026-12-25"
+  },
+  "b2c8bde49d077c358edcca5e06d4f9813205559bce2ebc2e0f584265094ffa03": {
+    "thai": "สั่งอะไรไปครับ",
+    "wordMeanings": ["order", "what", "go"],
+    "date": "2026-12-25"
+  },
+  "b5666a18d142ed13f11e0401e23356a734dac5d587f207e96fe66b9b1806506b": {
+    "thai": "ไม่ต้องรีบนะครับ",
+    "wordMeanings": ["not", "have to", "hurry", "okay?"],
+    "date": "2026-12-25"
+  },
+  "b81866a3b1d1349ffa284ab1e4167026158af34071ad458c761d4a7daeb5f1e3": {
+    "thai": "ได้ครับ",
+    "wordMeanings": ["can"],
+    "date": "2026-12-25"
+  },
+  "b8e5d155495ca80e8345ad0966e396cd7a6048f1d7a914f0962a85b71e466a42": {
+    "thai": "เอาน้ำไหมครับ",
+    "wordMeanings": ["take", "water", "or not?"],
     "date": "2026-12-25"
   },
   "b91c7b786ec10c4d8f975ce1b0b5782a237ba555e5a7cf511becb1cb298c91f1": {
@@ -384,6 +1038,21 @@
     "wordMeanings": ["thank you", "take care of", "yourself", "too", "okay?"],
     "date": "2026-12-25"
   },
+  "ba5d28f81ea7be10b827c15394898101b8dd435fabc5cfa3575d808b27022005": {
+    "thai": "อยู่ตรงนี้ครับ",
+    "wordMeanings": ["is at", "here"],
+    "date": "2026-12-25"
+  },
+  "bae3128a8e14ee250443e2e6af95fdff667eeb01eb8fdb928a1ce8811ff76ebe": {
+    "thai": "นั่งรถเมล์ไปได้ครับ",
+    "wordMeanings": ["ride", "bus", "go", "can"],
+    "date": "2026-12-25"
+  },
+  "bb73e159d86471585df76b6f6c5788022dd27e85592d082cfeabebbd78da8092": {
+    "thai": "ขอดูหน่อยครับ",
+    "wordMeanings": ["ask to", "look", "a little"],
+    "date": "2026-12-25"
+  },
   "bd460424841a5bbff80059b5a1013b34441e2780ebd4c6269f829de0d9e3ae90": {
     "thai": "มีเศษไหมครับ",
     "wordMeanings": ["have", "small change", "or not?"],
@@ -399,6 +1068,16 @@
     "wordMeanings": ["go", "where"],
     "date": "2026-12-25"
   },
+  "c0f7011ef5998a0582c5522b3d0feb3d821fe7558c5d542b2f024aac8dfbe45e": {
+    "thai": "แปลว่าห้ามเข้าครับ",
+    "wordMeanings": ["mean", "that", "forbidden", "go in"],
+    "date": "2026-12-25"
+  },
+  "c24b40a09e1e6bb039704f14ba12da3831a8e79f9eea91950ae8e6dd03b5500d": {
+    "thai": "อยู่ตรงนั้นครับ",
+    "wordMeanings": ["is at", "there"],
+    "date": "2026-12-25"
+  },
   "c2fb86fba200837e19e8279d4e21079e2bbbce7b62122b2fd6e88bdc72a627e9": {
     "thai": "ไม่เป็นไรครับ",
     "wordMeanings": ["never mind"],
@@ -409,14 +1088,74 @@
     "wordMeanings": ["that", "surely", "hot", "very"],
     "date": "2026-12-25"
   },
+  "c40c10526f615ab7ebd1c5e9576dada1f5d9afc5857d88b7fe3537a67de2a3bd": {
+    "thai": "เราชอบนะครับ",
+    "wordMeanings": ["I", "like", "okay?"],
+    "date": "2026-12-25"
+  },
+  "c412713637b55699173bedc6ab7564dd609aa4cfdd04201fa1b34f4eff1e9c71": {
+    "thai": "เอาใบเดียวหรือสองใบครับ",
+    "wordMeanings": ["take", "piece", "single", "or", "two", "piece"],
+    "date": "2026-12-25"
+  },
+  "c6854897131d01bae8410f2f21c7365345181e10545ab620000caf3f4b62c973": {
+    "thai": "ได้ครับ",
+    "wordMeanings": ["can"],
+    "date": "2026-12-25"
+  },
   "c6b5667e8d21edadfca7941e381a1a360fe6aa4fe35f25a1b33dfc70bf64c52a": {
     "thai": "ทานอะไรบ้างครับ",
     "wordMeanings": ["eat", "what", "some"],
     "date": "2026-12-25"
   },
+  "c740f89e6182c571b0f82988d0394d7542d8d59d173cd4f5b600712b062be948": {
+    "thai": "ทำไมเหรอครับ",
+    "wordMeanings": ["why", "softens"],
+    "date": "2026-12-25"
+  },
+  "c7ea18eab18f715e86b9c4531b879aa3e18f426b37df62220312c294a7eb1a72": {
+    "thai": "หวานแค่ไหนครับ",
+    "wordMeanings": ["sweet", "how much"],
+    "date": "2026-12-25"
+  },
+  "c985643e7d139d40d57ef90429e76f2299626a2fafd32725abfe1e8e744f3df8": {
+    "thai": "ไป ขึ้นมาเลยครับ",
+    "wordMeanings": ["go", "get on", "come", "right away"],
+    "date": "2026-12-25"
+  },
+  "cb9b3e82cbd12cc9e3dff51cd43bc66bb2834458e2ce9e78db84df3575313bc7": {
+    "thai": "เผ็ดแบบคนไทยเลยไหมครับ",
+    "wordMeanings": ["spicy", "style", "people", "Thai", "really", "or not?"],
+    "date": "2026-12-25"
+  },
+  "cc2a6b3198149fc103d97bac2c61f826b41617c931365902ca7a611785ee8d2c": {
+    "thai": "เกือบแล้ว พูดแบบนี้นะครับ",
+    "wordMeanings": ["almost", "already", "speak", "like this", "okay?"],
+    "date": "2026-12-25"
+  },
+  "cd1fb1f2caeb13049c2a645b5369f5d81be405ced1c3459c16343dca2a0cba81": {
+    "thai": "เดินจากตรงนี้ได้เลยครับ",
+    "wordMeanings": ["walk", "from", "here", "can", "go ahead"],
+    "date": "2026-12-25"
+  },
+  "ce1b031995352a5636a3c41dfb9f971bf5f0c7acacf98ff13e0cb80e60f5e3a7": {
+    "thai": "เก้าห้าใช่ไหมครับ",
+    "wordMeanings": ["nine", "five", "right", "or not?"],
+    "date": "2026-12-25"
+  },
+  "ce7feaf28b941ef0560f77a928df718f219d64647410458f6316c92b5f5183e3": {
+    "thai": "ไปกี่คนครับ",
+    "wordMeanings": ["go", "how many", "people"],
+    "date": "2026-12-25"
+  },
   "d0ce4c30106146539fcd7a99cb180377b2c0931f0a90f16f421f42fece1fbbf0": {
     "thai": "กำลังไปครับ",
     "wordMeanings": ["in the middle of", "go"],
+    "date": "2026-12-25"
+  },
+  "d0fae642cd217ae50e13975f6e70df341cdc42b7febfce32ef68e6467b836ea3": {
+    "thai": "ไปถามพี่เล็กกันครับ",
+    "wordMeanings": ["go", "ask", "older sibling", "Lek", "together"],
     "date": "2026-12-25"
   },
   "d29e5c1b1563aa5b1f384236982ac2ac46d4a9d2e511ae05737eb7f13d38dc41": {
@@ -429,6 +1168,26 @@
     "wordMeanings": ["sweet", "how many", "percent"],
     "date": "2026-12-25"
   },
+  "d3aad21074e1dfb8506a1c5290f4bde9949bc784a528e37fc6fea26faed4477a": {
+    "thai": "ใส่นมไหมครับ",
+    "wordMeanings": ["put in", "milk", "or not?"],
+    "date": "2026-12-25"
+  },
+  "d58cfbc2512a7d5aba68b94cda253390d07481fabf6a31d102721e2f37b81e99": {
+    "thai": "ไม่ไกลครับ",
+    "wordMeanings": ["not", "far"],
+    "date": "2026-12-25"
+  },
+  "d6267de1ce0097c465f048d78db83903b9e05f8ce7a68a48db6a57f9729d95b2": {
+    "thai": "กินที่นี่หรือกลับบ้านครับ",
+    "wordMeanings": ["eat", "here", "or", "go back", "home"],
+    "date": "2026-12-25"
+  },
+  "d83c2fdbbb81447399ce73c6fd7233abc6a095fa7e34379c3c773ad97467bdfb": {
+    "thai": "ไม่เป็นไรครับ",
+    "wordMeanings": ["never mind"],
+    "date": "2026-12-25"
+  },
   "d878578a6b296a3eb3054c206a92b65c9373f330790678e8e5a5098c06f9f704": {
     "thai": "นั่งตรงไหนก็ได้เลยครับ",
     "wordMeanings": ["sit", "where", "any", "can", "go ahead"],
@@ -439,9 +1198,24 @@
     "wordMeanings": ["go", "stay", "way", "north", "before now"],
     "date": "2026-12-25"
   },
+  "dad53c328fb2cf7b871d935848f298bc593f8ce4afe822072176c02df5ffdaf6": {
+    "thai": "ชอบทั้งคู่เลยครับ",
+    "wordMeanings": ["like", "both", "really"],
+    "date": "2026-12-25"
+  },
   "dc628d8f3406fbcb4d47411403df8bde0606c845c6e988c859eaba5a481ec1e4": {
     "thai": "อ๋อ อยู่มานานแค่ไหนแล้วครับ",
     "wordMeanings": ["oh", "live", "until now", "long time", "how much", "already"],
+    "date": "2026-12-25"
+  },
+  "dc8729444cb031f34b6c1e5c23c0094e28a0f91cc0515b7a2332ce4a12415801": {
+    "thai": "ใส่พริกเม็ดเดียวเองครับ",
+    "wordMeanings": ["put in", "chili", "pod", "single", "only"],
+    "date": "2026-12-25"
+  },
+  "dcec2019995691870109dd025ba6c307e5bac5690cb2195892332cbb9fc4bac1": {
+    "thai": "ต่างกันยังไงครับ",
+    "wordMeanings": ["different", "each other", "how"],
     "date": "2026-12-25"
   },
   "dd52ba42d03a763b5f7009a4eced63f75f99eb9a4dd8133384b5f7985ec4c137": {
@@ -449,9 +1223,44 @@
     "wordMeanings": ["take", "spoon", "fork", "or not?"],
     "date": "2026-12-25"
   },
+  "deb90379ac3cbf7236aff8a9712b29bcb6cdba282feb1e0098fbb4737ab995d6": {
+    "thai": "โอเคครับ",
+    "wordMeanings": ["OK"],
+    "date": "2026-12-25"
+  },
+  "dfc1577ad330b3e5c85d652ba01ed279cd24166a6e425fd5dd4ff0a83b1d24ec": {
+    "thai": "ยังเหมือนกันครับ",
+    "wordMeanings": ["not yet", "also"],
+    "date": "2026-12-25"
+  },
+  "dfda130fe7d46a0d585641a83848a5b4a19d4fd416e7971315c16e5844d032a6": {
+    "thai": "คิดเหมือนกันครับ",
+    "wordMeanings": ["think", "also"],
+    "date": "2026-12-25"
+  },
   "e0a3cf763917441cfec88f7348fa08c65d86139cc7620b9798701d37bf3e288b": {
     "thai": "งั้นก็มีเวลาว่างเยอะเลยสิครับ",
     "wordMeanings": ["in that case", "then", "have", "time", "free", "a lot", "really", "surely"],
+    "date": "2026-12-25"
+  },
+  "e0a53be6dcea484c0801197153468c697e1b72483d39676c4b63e7b3d1d3ed17": {
+    "thai": "กินไข่ไหมครับ",
+    "wordMeanings": ["eat", "egg", "or not?"],
+    "date": "2026-12-25"
+  },
+  "e11d4953cbc2061779090b365595830985f0ea8da04b5ac95a8b1b2348a7e7cd": {
+    "thai": "สู้ๆ นะครับ",
+    "wordMeanings": ["fight", "fight", "softens"],
+    "date": "2026-12-25"
+  },
+  "e3e8e5d766fb7c29e1e5ba01c717127fbf14c647fb244e7be1c4789a2783ad7a": {
+    "thai": "หน้าเด็กจังครับ",
+    "wordMeanings": ["face", "kid", "so"],
+    "date": "2026-12-25"
+  },
+  "e4b7c835080445d25ff5867ac00ad3883528e735106f42bff4803afc2e9f58ed": {
+    "thai": "ชอบเมืองไทยไหมครับ",
+    "wordMeanings": ["like", "country", "Thai", "or not?"],
     "date": "2026-12-25"
   },
   "e80a65e9871c39c7436d5c4fc36b629fbe9a8206e88deedd6ae8eb47bf675127": {
@@ -459,9 +1268,34 @@
     "wordMeanings": ["say", "that", "turn", "left"],
     "date": "2026-12-25"
   },
+  "e80eb248a2b81a7cb5e24449a71abe9679a2a7b40c30f419c2ce0e9f4f94d44e": {
+    "thai": "ถูกแล้ว เป๊ะเลยครับ",
+    "wordMeanings": ["correct", "already", "spot on", "really"],
+    "date": "2026-12-25"
+  },
+  "e882e6c8fee77a2c0e0c978c164f8608b3837eaa6c085cf3eca4c5bb973fd57d": {
+    "thai": "เอาสุกหรือไม่สุกครับ",
+    "wordMeanings": ["take", "cooked", "or", "not", "cooked"],
+    "date": "2026-12-25"
+  },
+  "e89ff5780b193d62f124ae92f5e824308848294db22c7a58bf8162510f008f79": {
+    "thai": "ได้นิดหน่อยครับ",
+    "wordMeanings": ["can", "a little"],
+    "date": "2026-12-25"
+  },
   "e8a8bbaf020e32c94b60d32d4a14519798db0c83a1be2c3ff457f151cba82ca7": {
     "thai": "นั่นสิ นานมากเลยครับ",
     "wordMeanings": ["that", "surely", "long time", "very", "really"],
+    "date": "2026-12-25"
+  },
+  "e913590312e8c7db086bd098b529ade57df1b411ddc3c2894b131c74a6f40f34": {
+    "thai": "ใส่นมไหมครับ",
+    "wordMeanings": ["put in", "milk", "or not?"],
+    "date": "2026-12-25"
+  },
+  "e924b611ae30327f8a2701718bb6c4b5702144bb3bf841c4853e56e4beeba13b": {
+    "thai": "ของดีนะครับ",
+    "wordMeanings": ["goods", "good", "okay?"],
     "date": "2026-12-25"
   },
   "ea4ec285f030379e304dc12039a7562c8c6e0122ecbb505b2d868ebb00c6bb66": {
@@ -474,9 +1308,29 @@
     "wordMeanings": ["teach", "what"],
     "date": "2026-12-25"
   },
+  "eb9ade780446bedbfd13992666c1d54a3e756646069e4981a31b675dd36914ea": {
+    "thai": "ชอบอะไรที่สุดครับ",
+    "wordMeanings": ["like", "what", "the most"],
+    "date": "2026-12-25"
+  },
+  "ec31ed7c053e27652f538d29f319399f2523d5bfc1ca5ebce74f03784e868244": {
+    "thai": "รอแป๊บนะครับ",
+    "wordMeanings": ["wait", "a moment", "okay?"],
+    "date": "2026-12-25"
+  },
   "edae5356c54b4bceb59b252d232b6f8391f1e17729f39939a09a679c9f008b71": {
     "thai": "ชอบที่นี่ไหมครับ",
     "wordMeanings": ["like", "here", "or not?"],
+    "date": "2026-12-25"
+  },
+  "ee43753b30acd5301e057ac0b43e244e936591716389b9017b08b7449453811d": {
+    "thai": "โอเคครับ",
+    "wordMeanings": ["OK"],
+    "date": "2026-12-25"
+  },
+  "eebb773d76e70edd0800e1dada526840f5f919fd5268ef9a521ba8d39d01315a": {
+    "thai": "แต่งงานกันหรือยังครับ",
+    "wordMeanings": ["marry", "each other", "or", "not yet"],
     "date": "2026-12-25"
   },
   "eeedd1c2b5cf43b1823cf0a0f90ba48a433db8f4385f44ab6302330618bef676": {
@@ -484,9 +1338,34 @@
     "wordMeanings": ["take", "another", "plate", "or not?"],
     "date": "2026-12-25"
   },
+  "f01a6c1d4c4e3d730c918b2f471d875485bf8b621ed374dffffc2c65cb26eaa0": {
+    "thai": "ซอยนี้ใช่ไหมครับ",
+    "wordMeanings": ["lane", "this", "right", "or not?"],
+    "date": "2026-12-25"
+  },
   "f0e074587a3f048031d848913b474fe9685a4c53d2bd3301bfbd87169627e542": {
     "thai": "เดี๋ยวเขียนให้นะครับ",
     "wordMeanings": ["in a moment", "write", "for you", "okay?"],
+    "date": "2026-12-25"
+  },
+  "f1334cd5c59d09769aaaf6e0c1c09200241273db3d7ee7e87800e1aa6539da0a": {
+    "thai": "พูดไทยเก่งแล้วนะครับ",
+    "wordMeanings": ["speak", "Thai", "skilled", "already", "okay?"],
+    "date": "2026-12-25"
+  },
+  "f18fe9955fc17f8acd2609edf2fb8bd3cd85c05876c8c8e1dd44ad4e87a3436e": {
+    "thai": "อยากได้เท่าไหร่ครับ",
+    "wordMeanings": ["want to", "get", "how much"],
+    "date": "2026-12-25"
+  },
+  "f4503930f13837d2a80b71d613af97aa06b9337b06210c86065e6cd7a2a571e1": {
+    "thai": "ร้อยบาทครับ",
+    "wordMeanings": ["hundred", "baht"],
+    "date": "2026-12-25"
+  },
+  "f476f650fe4d41b55c5f68a1f817d5a57a3a175ab20268cb64d86c95acd89bc3": {
+    "thai": "อ๋อ เข้าใจแล้วครับ",
+    "wordMeanings": ["oh", "understand", "now"],
     "date": "2026-12-25"
   },
   "f5cd6a66327de573b33010052bdeda7f6e6082a10d2b3fbee31515efc7793524": {
@@ -494,14 +1373,69 @@
     "wordMeanings": ["be", "person", "Bangkok", "and", "you", "what about"],
     "date": "2026-12-25"
   },
+  "f7048146bfd0143ce85722d75dc9a55211cf5d380b005eef7ddbb2cb9bdc6d1e": {
+    "thai": "อันนี้เหรอครับ",
+    "wordMeanings": ["thing", "this", "is it"],
+    "date": "2026-12-25"
+  },
+  "f7ac349ab0216e4cc97d7e5099fd67a4e30d95e27876ffac4e652af05dd52608": {
+    "thai": "เผ็ดแค่ไหนครับ",
+    "wordMeanings": ["spicy", "how much"],
+    "date": "2026-12-25"
+  },
+  "f8f66068b357eb3a4fbc7f8c1824c9a9bb55d4b06a4ea0f1d1535a5fcc483d39": {
+    "thai": "รับช้อนไหมครับ",
+    "wordMeanings": ["take", "spoon", "or not?"],
+    "date": "2026-12-25"
+  },
+  "f96127c45bff9639f806b0034f7fe3fcfcbcfbcb56f9279e049da63fcc6f8fbd": {
+    "thai": "มี อยู่ตรงนั้นครับ",
+    "wordMeanings": ["have", "is at", "there"],
+    "date": "2026-12-25"
+  },
   "f96b13bdf52b198e86217d041787c51958db14cbe3307f9849b8add1d9f1a17b": {
     "thai": "เดี๋ยวพูดช้าลงนะครับ",
     "wordMeanings": ["in a moment", "speak", "slow", "down", "okay?"],
     "date": "2026-12-25"
   },
+  "f9bd4f75b07fd196d5cea7d8d40e1ef5cdfa238ebd8ed37e135f6b47c0edf781": {
+    "thai": "ของโต๊ะข้างๆ ครับ",
+    "wordMeanings": ["belongs to", "table", "next to", "next to"],
+    "date": "2026-12-25"
+  },
   "fa750ec6308a0fd007ee5906ebbbab9e028023bd7a551f493f8c64d005a2789d": {
     "thai": "ไปไหนมาบ้างแล้วครับ",
     "wordMeanings": ["go", "where", "before now", "some", "already"],
+    "date": "2026-12-25"
+  },
+  "fadb9077b1a51759092292a7948446ac622e04aef84ce18014ff04658bc8b1c1": {
+    "thai": "ไม่มีครับ",
+    "wordMeanings": ["not", "have"],
+    "date": "2026-12-25"
+  },
+  "faf61350a9a465b5f8fbc0f18c573fcfe516b436f7aec66620f3ab1afb0a9628": {
+    "thai": "หาอะไรอยู่หรือเปล่าครับ",
+    "wordMeanings": ["look for", "anything", "right now", "or", "not"],
+    "date": "2026-12-25"
+  },
+  "fc998b8ea1816136d0fcc511a0db6bce62e1a244535d6239e15b9e4a653bbc67": {
+    "thai": "ดีเลยครับ",
+    "wordMeanings": ["good", "really"],
+    "date": "2026-12-25"
+  },
+  "fced1a3f84c5c86ac2f53ee96ee6b2ee403a1766338281b68f8d664bce6dc4a9": {
+    "thai": "ไม่ต้องห่วง ชินทางนี้แล้วครับ",
+    "wordMeanings": ["not", "have to", "worry", "used to", "way", "this", "already"],
+    "date": "2026-12-25"
+  },
+  "fcf7602ba4abde898d1365e8f89f3129733d54abfd69616a91debd7ae4f40a30": {
+    "thai": "ไม่รับบัตรครับ",
+    "wordMeanings": ["not", "take", "card"],
+    "date": "2026-12-25"
+  },
+  "fecf52e4fb7c12d0e1fd5d7e1a6a04b293fc6d5b317b9864e400b0344c38bb0a": {
+    "thai": "ไม่ได้ ขอโทษด้วยครับ",
+    "wordMeanings": ["not", "can", "sorry", "softens"],
     "date": "2026-12-25"
   }
 }

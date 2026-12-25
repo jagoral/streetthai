@@ -522,6 +522,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["wait", "a moment", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/takeaway-reply-1-male-94bf554cd1cc.mp3",
                 "source": "preview",
@@ -562,6 +563,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["wait", "a moment", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/takeaway-reply-1-female-c4a09d552aef.mp3",
                 "source": "preview",
@@ -3014,6 +3016,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["sure", "is it"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/reactions/up-to-you-reply-2-male-5d28ab7cdfa4.mp3",
                 "source": "preview",
@@ -3049,6 +3052,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["sure", "is it"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/reactions/up-to-you-reply-2-female-4f13cdb951f6.mp3",
                 "source": "preview",

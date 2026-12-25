@@ -3,6 +3,7 @@ import {
   libraryFrom,
   parseStudioPack,
   type PhraseCard,
+  type SpokenLine,
   type TopicPhrase,
 } from "@streetthai/content";
 import fixture from "../../../src/content/fixtures/build-ups.json";
@@ -26,10 +27,57 @@ export function meantCard(id: string): TopicPhrase {
   return card;
 }
 
+/** The library in which the first reply to "Can I pay by scanning a QR code?" has Word Meanings, and no other. */
+export const meantReplyCatalog = createContentCatalog(
+  "internal",
+  libraryFrom(
+    buildUpPacks.map((pack) => ({
+      ...pack,
+      phrases: pack.phrases.map((card) =>
+        card.id === "pay-by-scan" ? withMeantReply(card) : card,
+      ),
+    })),
+  ),
+);
+
+/** The same library, where nobody has recorded the second reply of `pay-by-scan`. */
+export const silentReplyCatalog = createContentCatalog(
+  "internal",
+  libraryFrom(
+    buildUpPacks.map((pack) => ({
+      ...pack,
+      phrases: pack.phrases.map((card) =>
+        card.id === "pay-by-scan" ? withSilentReply(card) : card,
+      ),
+    })),
+  ),
+);
+
 /** The same phrase with a clip that nobody has timed. */
 export function withoutTimes<Card extends PhraseCard>(card: Card): Card {
   const { male, female } = card.lines;
   return { ...card, lines: { male: untimed(male), female: untimed(female) } };
+}
+
+function withMeantReply<Card extends PhraseCard>(card: Card): Card {
+  const [first, ...others] = card.replyVariants;
+  if (first === undefined) throw new Error(`${card.id} has no reply`);
+  const wordMeanings = ["scan", "here", "can", "go ahead"];
+  const { male, female } = first.lines;
+  const lines = { male: { ...male, wordMeanings }, female: { ...female, wordMeanings } };
+  return { ...card, replyVariants: [{ ...first, lines }, ...others] };
+}
+
+function withSilentReply<Card extends PhraseCard>(card: Card): Card {
+  const [first, second] = card.replyVariants;
+  if (first === undefined || second === undefined) throw new Error(`${card.id} has no two replies`);
+  const { male, female } = second.lines;
+  const lines = { male: silent(male), female: silent(female) };
+  return { ...card, replyVariants: [first, { ...second, lines }] };
+}
+
+function silent<Line extends SpokenLine>({ clip: _clip, ...line }: Line): Omit<Line, "clip"> {
+  return line;
 }
 
 function untimed(line: PhraseCard["lines"]["male"]): PhraseCard["lines"]["male"] {

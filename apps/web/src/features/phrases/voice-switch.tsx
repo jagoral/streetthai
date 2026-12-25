@@ -13,7 +13,7 @@ export function VoiceSwitch({ of, voice, onChange }: VoiceSwitchProps) {
   const isYours = of === "learner";
   const label = isYours ? "Polite word" : "Their voice";
   return (
-    <div className="flex w-61.5 shrink-0 items-center justify-end gap-2.5 grand:w-64">
+    <div className="flex w-64.5 snug:w-66 shrink-0 items-center justify-end gap-2.5 grand:w-72">
       <span
         aria-hidden="true"
         className="text-ui-sm whitespace-nowrap text-muted-foreground grand:text-ui-md"
