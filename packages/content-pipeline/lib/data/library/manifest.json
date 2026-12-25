@@ -2299,11 +2299,11 @@
           "notes": [
             "The line means: I eat strict vegan food (jee).",
             "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
-            "They may reply: The jee shop is over there.",
+            "They may reply: There's a jee shop over there.",
             "They may reply: We don't have jee food.",
             "The wrong register can offend or mislead here.",
             "How locals use it: Jee follows a Chinese Buddhist custom. Food stalls with jee food show a yellow flag or sign.",
-            "From an earlier review: This is about what people choose to eat. Say nothing about health, illness or safety, give no personal reason, and never say what a dish contains or is free of. The Word Meaning of the second word is: strict_vegan. The tip, in exactly these words: Jee is a Buddhist way of eating. People who eat jee avoid meat, egg and milk, and also garlic and onion."
+            "From an earlier review: This is about what people choose to eat. Say nothing about health, illness or safety, give no personal reason, and never say what a dish contains or is free of. The Word Meaning of the second word is: strict_vegan. The tip, in exactly these words: Jee is a Buddhist way of eating. People who eat jee avoid meat, egg and milk, and also garlic and onion. Keep the line, the Word Meanings, the tip and the second reply. The first reply puts the place first and ends on the words for jee shop: over there, have, shop, jee. No word that begins with a vowel sound may follow the word for jee, because the recorded voice then says another word."
           ]
         },
         {
@@ -8148,103 +8148,146 @@
           "id": "word-monday",
           "situation": "The Word Set \"Days\"",
           "intent": "Say \"Monday\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt."
+          ]
         },
         {
           "kind": "word",
           "id": "word-tuesday",
           "situation": "The Word Set \"Days\"",
           "intent": "Say \"Tuesday\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt."
+          ]
         },
         {
           "kind": "word",
           "id": "word-wednesday",
           "situation": "The Word Set \"Days\"",
           "intent": "Say \"Wednesday\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt."
+          ]
         },
         {
           "kind": "word",
           "id": "word-thursday",
           "situation": "The Word Set \"Days\"",
           "intent": "Say \"Thursday\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt."
+          ]
         },
         {
           "kind": "word",
           "id": "word-friday",
           "situation": "The Word Set \"Days\"",
           "intent": "Say \"Friday\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt."
+          ]
         },
         {
           "kind": "word",
           "id": "word-saturday",
           "situation": "The Word Set \"Days\"",
           "intent": "Say \"Saturday\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt."
+          ]
         },
         {
           "kind": "word",
           "id": "word-sunday",
           "situation": "The Word Set \"Days\"",
           "intent": "Say \"Sunday\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt."
+          ]
         },
         {
           "kind": "word",
           "id": "word-today",
           "situation": "The Word Set \"Days\"",
           "intent": "Say \"today\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt."
+          ]
         },
         {
           "kind": "word",
           "id": "word-tomorrow",
           "situation": "The Word Set \"Days\"",
           "intent": "Say \"tomorrow\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt."
+          ]
         },
         {
           "kind": "word",
           "id": "word-yesterday",
           "situation": "The Word Set \"Days\"",
           "intent": "Say \"yesterday\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt."
+          ]
         },
         {
           "kind": "word",
           "id": "word-weekend",
           "situation": "The Word Set \"Days\"",
           "intent": "Say \"weekend\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt."
+          ]
         },
         {
           "kind": "word",
           "id": "word-this-week",
           "situation": "The Word Set \"Days\"",
           "intent": "Say \"this week\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt."
+          ]
         },
         {
           "kind": "word",
           "id": "word-next-week",
           "situation": "The Word Set \"Days\"",
           "intent": "Say \"next week\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt."
+          ]
         },
         {
           "kind": "word",
           "id": "word-next-month",
           "situation": "The Word Set \"Days\"",
           "intent": "Say \"next month\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt."
+          ]
         }
       ],
       "buildUps": [],
       "wordSet": {
-        "endsOn": "come-again-on-thursday"
+        "note": "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt.",
+        "endsOn": "see-you-tomorrow"
       }
     },
     {
