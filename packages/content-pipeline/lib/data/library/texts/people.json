@@ -1,0 +1,34 @@
+{
+  "word-boss": {
+    "meaning": "boss",
+    "line": "หัวหน้า=hǔa:r-nâa:f=boss"
+  },
+  "word-child-young-person": {
+    "meaning": "child",
+    "line": "เด็ก=dèk:l=kid"
+  },
+  "word-everyone": {
+    "meaning": "everyone",
+    "line": "ทุกคน=túk:h-kon:m=everyone"
+  },
+  "word-foreigner": {
+    "meaning": "foreigner",
+    "line": "คน=kon:m=person ต่างชาติ=dtàang:l-châat:f=foreign"
+  },
+  "word-friend": {
+    "meaning": "friend",
+    "line": "เพื่อน=pʉ̂an:f=friend"
+  },
+  "word-man": {
+    "meaning": "man",
+    "line": "ผู้ชาย=pûu:f-chaai:m=man"
+  },
+  "word-neighbour": {
+    "meaning": "neighbour",
+    "line": "เพื่อนบ้าน=pʉ̂an:f-bâan:f=neighbour"
+  },
+  "word-woman": {
+    "meaning": "woman",
+    "line": "ผู้หญิง=pûu:f-yǐng:r=woman"
+  }
+}

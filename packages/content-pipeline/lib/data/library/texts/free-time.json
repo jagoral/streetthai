@@ -1,0 +1,274 @@
+{
+  "a-little-sad": {
+    "meaning": "I'm a little sad.",
+    "tip": "To say why, add prɔ́, because, and a short reason.",
+    "line": "เศร้า=sâo:f=sad นิดหน่อย=nít:h-nɔ̀i:l=a_little *",
+    "replies": [
+      {
+        "meaning": "What's the matter?",
+        "question": true,
+        "line": "เป็น=bpen:m อะไร=à:l-rai:m เหรอ=rə̌ə:r *"
+      },
+      {
+        "meaning": "It's all right.",
+        "question": false,
+        "line": "ไม่เป็นไร=mâi:f-bpen:m-rai:m นะ=ná:h *"
+      }
+    ]
+  },
+  "are-you-tired": {
+    "meaning": "Are you tired?",
+    "tip": "Nʉ̀ai is tired after work or sport. If you need sleep, the word is ngûang, sleepy.",
+    "line": "เหนื่อย=nʉ̀ai:l=tired ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "A little.",
+        "question": false,
+        "line": "นิดหน่อย=nít:h-nɔ̀i:l *"
+      },
+      {
+        "meaning": "Not at all!",
+        "question": false,
+        "line": "ไม่=mâi:f เหนื่อย=nʉ̀ai:l เลย=ləəi:m *"
+      }
+    ]
+  },
+  "do-you-like-films": {
+    "meaning": "Do you like watching films?",
+    "tip": "People will often ask you chɔ̂ɔp aa-hǎan tai mái, do you like Thai food? Answer both with chɔ̂ɔp mâak, I like it a lot.",
+    "line": "ชอบ=chɔ̂ɔp:f=like ดู=duu:m=watch หนัง=nǎng:r=film ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "I like it a lot.",
+        "question": false,
+        "line": "ชอบ=chɔ̂ɔp:f มาก=mâak:f *"
+      },
+      {
+        "meaning": "Not much.",
+        "question": false,
+        "line": "ไม่ค่อย=mâi:f-kɔ̂i:f ชอบ=chɔ̂ɔp:f *"
+      }
+    ]
+  },
+  "dont-like-running": {
+    "meaning": "I don't like running.",
+    "tip": "If a friend has just suggested it, say mâi-kɔ̂i chɔ̂ɔp, don't like much. It is softer.",
+    "line": "ไม่=mâi:f=not ชอบ=chɔ̂ɔp:f=like วิ่ง=wîng:f=run *",
+    "replies": [
+      {
+        "meaning": "Me neither!",
+        "question": false,
+        "line": "ไม่=mâi:f ชอบ=chɔ̂ɔp:f เหมือนกัน=mʉ̌an:r-gan:m *"
+      },
+      {
+        "meaning": "Why not?",
+        "question": true,
+        "line": "ทำไม=tam:m-mai:m ล่ะ=lâ:f *"
+      }
+    ]
+  },
+  "ever-been-to-chiang-mai": {
+    "meaning": "Have you ever been to Chiang Mai?",
+    "tip": "Swap in any other place.",
+    "line": "เคย=kəəi:m=ever ไป=bpai:m=go เชียงใหม่=chiang:m-mài:l=Chiang_Mai ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "Yes, I have.",
+        "question": false,
+        "line": "เคย=kəəi:m *"
+      },
+      {
+        "meaning": "Not yet.",
+        "question": false,
+        "line": "ยัง=yang:m ไม่=mâi:f เคย=kəəi:m *"
+      }
+    ]
+  },
+  "id-like-to-go": {
+    "meaning": "I'd like to go.",
+    "tip": "If you have been there and want to go back, say yàak bpai ìik, want to go again.",
+    "line": "อยาก=yàak:l=want_to ไป=bpai:m=go *",
+    "replies": [
+      {
+        "meaning": "Let's go together!",
+        "question": false,
+        "line": "ไป=bpai:m ด้วยกัน=dûai:f-gan:m นะ=ná:h *"
+      },
+      {
+        "meaning": "Go in winter.",
+        "question": false,
+        "line": "ไป=bpai:m หน้า=nâa:f หนาว=nǎao:r นะ=ná:h *"
+      }
+    ]
+  },
+  "im-bored": {
+    "meaning": "I'm bored.",
+    "tip": "Say it to a close friend, not to your host.",
+    "line": "เบื่อ=bʉ̀a:l=bored *",
+    "replies": [
+      {
+        "meaning": "Shall we go out?",
+        "question": true,
+        "line": "ออก=ɔ̀ɔk:l ไป=bpai:m เที่ยว=tîao:f กัน=gan:m ไหม=mái:h *"
+      },
+      {
+        "meaning": "Me too.",
+        "question": false,
+        "line": "เบื่อ=bʉ̀a:l เหมือนกัน=mʉ̌an:r-gan:m *"
+      }
+    ]
+  },
+  "im-happy": {
+    "meaning": "I'm so glad!",
+    "tip": "Say it for good news or a nice surprise. It is not about being happy in life.",
+    "line": "ดีใจ=dii:m-jai:m=glad มาก=mâak:f=very *",
+    "replies": [
+      {
+        "meaning": "Me too!",
+        "question": false,
+        "line": "ดีใจ=dii:m-jai:m เหมือนกัน=mʉ̌an:r-gan:m *"
+      },
+      {
+        "meaning": "What happened?",
+        "question": true,
+        "line": "มี=mii:m อะไร=à:l-rai:m เหรอ=rə̌ə:r *"
+      }
+    ]
+  },
+  "im-sleepy": {
+    "meaning": "I'm sleepy.",
+    "tip": "As a guest, add nít-nɔ̀i, a little, so that your host does not feel boring.",
+    "line": "ง่วง=ngûang:f=sleepy *",
+    "replies": [
+      {
+        "meaning": "Go home and rest.",
+        "question": false,
+        "line": "กลับ=glàp:l บ้าน=bâan:f ไป=bpai:m พัก=pák:h นะ=ná:h *"
+      },
+      {
+        "meaning": "Would you like some coffee?",
+        "question": true,
+        "line": "เอา=ao:m กาแฟ=gaa:m-fɛɛ:m ไหม=mái:h *"
+      }
+    ]
+  },
+  "is-it-fun": {
+    "meaning": "Is it fun?",
+    "tip": "Ask it about a place, a class or a film. For food, ask à-rɔ̀i mái, is it delicious?",
+    "line": "สนุก=sà:l-nùk:l=fun ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "It's really fun.",
+        "question": false,
+        "line": "สนุก=sà:l-nùk:l มาก=mâak:f เลย=ləəi:m *"
+      },
+      {
+        "meaning": "Not so much.",
+        "question": false,
+        "line": "ไม่ค่อย=mâi:f-kɔ̂i:f สนุก=sà:l-nùk:l *"
+      }
+    ]
+  },
+  "like-cooking": {
+    "meaning": "I like cooking.",
+    "tip": "Put any activity after chɔ̂ɔp, like.",
+    "line": "ชอบ=chɔ̂ɔp:f=like ทำ=tam:m=make อาหาร=aa:m-hǎan:r=food *",
+    "replies": [
+      {
+        "meaning": "What can you cook?",
+        "question": true,
+        "line": "ทำ=tam:m อะไร=à:l-rai:m เป็น=bpen:m บ้าง=bâang:f *"
+      },
+      {
+        "meaning": "Me too!",
+        "question": false,
+        "line": "ชอบ=chɔ̂ɔp:f เหมือนกัน=mʉ̌an:r-gan:m *"
+      }
+    ]
+  },
+  "like-it-a-lot": {
+    "meaning": "I like it a lot.",
+    "tip": "To make it even stronger, add ləəi, really, at the end.",
+    "line": "ชอบ=chɔ̂ɔp:f=like มาก=mâak:f=very_much *",
+    "replies": [
+      {
+        "meaning": "Really?",
+        "question": true,
+        "line": "จริง=jing:m เหรอ=rə̌ə:r *"
+      },
+      {
+        "meaning": "What do you like best?",
+        "question": true,
+        "line": "ชอบ=chɔ̂ɔp:f อะไร=à:l-rai:m ที่สุด=tîi:f-sùt:l *"
+      }
+    ]
+  },
+  "like-music": {
+    "meaning": "I like listening to music.",
+    "tip": "You can name the kind at the end: pleeng tai is Thai songs.",
+    "line": "ชอบ=chɔ̂ɔp:f=like ฟัง=fang:m=listen เพลง=pleeng:m=song *",
+    "replies": [
+      {
+        "meaning": "What kind of music?",
+        "question": true,
+        "line": "เพลง=pleeng:m แบบ=bɛ̀ɛp:l ไหน=nǎi:r *"
+      },
+      {
+        "meaning": "Do you like Thai songs?",
+        "question": true,
+        "line": "ชอบ=chɔ̂ɔp:f เพลง=pleeng:m ไทย=tai:m ไหม=mái:h *"
+      }
+    ]
+  },
+  "never-been": {
+    "meaning": "No, never.",
+    "tip": "If you still plan to do it, say yang mâi kəəi, not yet.",
+    "line": "ไม่=mâi:f=not เคย=kəəi:m=ever *",
+    "replies": [
+      {
+        "meaning": "You should go!",
+        "question": false,
+        "line": "น่าจะ=nâa:f-jà:l ลอง=lɔɔng:m ไป=bpai:m นะ=ná:h *"
+      },
+      {
+        "meaning": "Do you want to go?",
+        "question": true,
+        "line": "อยาก=yàak:l ไป=bpai:m ไหม=mái:h *"
+      }
+    ]
+  },
+  "what-do-you-like-doing": {
+    "meaning": "What do you like to do?",
+    "tip": "To ask about days off, say wan yùt chɔ̂ɔp tam à-rai, what do you like to do on days off.",
+    "line": "ชอบ=chɔ̂ɔp:f=like ทำ=tam:m=do อะไร=à:l-rai:m=what *",
+    "replies": [
+      {
+        "meaning": "I like cooking.",
+        "question": false,
+        "line": "ชอบ=chɔ̂ɔp:f ทำ=tam:m อาหาร=aa:m-hǎan:r *"
+      },
+      {
+        "meaning": "I like going out.",
+        "question": false,
+        "line": "ชอบ=chɔ̂ɔp:f ไป=bpai:m เที่ยว=tîao:f *"
+      }
+    ]
+  },
+  "yes-i-have": {
+    "meaning": "Yes, I have.",
+    "tip": "Thai has no single word for yes here. You repeat kəəi, have done before, from the question.",
+    "line": "เคย=kəəi:m=have_before *",
+    "replies": [
+      {
+        "meaning": "Did you like it?",
+        "question": true,
+        "line": "ชอบ=chɔ̂ɔp:f ไหม=mái:h *"
+      },
+      {
+        "meaning": "How many times?",
+        "question": true,
+        "line": "กี่=gìi:l ครั้ง=kráng:h แล้ว=lɛ́ɛo:h *"
+      }
+    ]
+  }
+}

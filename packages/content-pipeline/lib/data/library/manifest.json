@@ -2118,6 +2118,291 @@
       ]
     },
     {
+      "id": "free-time",
+      "title": "Free time",
+      "about": {
+        "access": "pass",
+        "story": "Bee sits down with you while Nat orders. Bee asks what you like, whether you know Chiang Mai, and whether you are tired. You ask back, and make plans for the north.",
+        "cultureNotes": [],
+        "scenes": [
+          {
+            "id": "what-do-you-like",
+            "title": "What do you like?",
+            "phrases": [
+              "what-do-you-like-doing",
+              "like-cooking",
+              "like-music",
+              "dont-like-running",
+              "do-you-like-films",
+              "like-it-a-lot"
+            ]
+          },
+          {
+            "id": "have-you-ever",
+            "title": "Have you ever ...?",
+            "phrases": [
+              "ever-been-to-chiang-mai",
+              "yes-i-have",
+              "never-been",
+              "id-like-to-go",
+              "is-it-fun"
+            ]
+          },
+          {
+            "id": "how-do-you-feel",
+            "title": "How do you feel?",
+            "phrases": ["im-happy", "im-bored", "im-sleepy", "a-little-sad", "are-you-tired"]
+          }
+        ],
+        "bestKnown": "like-it-a-lot"
+      },
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "what-do-you-like-doing",
+          "situation": "Free time, What do you like?",
+          "intent": "Ask a new friend about their free time: like, do, what.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: What do you like to do?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: I like cooking.",
+            "They may reply: I like going out.",
+            "From an earlier review: The tip, in exactly these words: To ask about days off, say wan yùt chɔ̂ɔp tam à-rai, what do you like to do on days off."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "like-cooking",
+          "situation": "Free time, What do you like?",
+          "intent": "Say what you like to do: like, make food.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I like cooking.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: What can you cook?",
+            "They may reply: Me too!",
+            "What a Learner swaps in: any activity from the Word Set Free-time activities",
+            "From an earlier review: In the first reply, can means to know how to do something, which is another word than being allowed to. The tip, in exactly these words: Put any activity after chɔ̂ɔp, like."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "like-music",
+          "situation": "Free time, What do you like?",
+          "intent": "Say what you like to do: like, listen, song.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I like listening to music.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: What kind of music?",
+            "They may reply: Do you like Thai songs?"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "dont-like-running",
+          "situation": "Free time, What do you like?",
+          "intent": "Say what you do not like to do: not, like, run.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I don't like running.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Me neither!",
+            "They may reply: Why not?",
+            "From an earlier review: The tip, in exactly these words: If a friend has just suggested it, say mâi-kɔ̂i chɔ̂ɔp, don't like much. It is softer."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "do-you-like-films",
+          "situation": "Free time, What do you like?",
+          "intent": "Ask a new friend about something they may like: like, watch, film, or not.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Do you like watching films?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: I like it a lot.",
+            "They may reply: Not much.",
+            "From an earlier review: The tip, in exactly these words: People will often ask you chɔ̂ɔp aa-hǎan tai mái, do you like Thai food? Answer both with chɔ̂ɔp mâak, I like it a lot."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "like-it-a-lot",
+          "situation": "Free time, What do you like?",
+          "intent": "Answer with enthusiasm: like, very.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I like it a lot.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Really?",
+            "They may reply: What do you like best?"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "ever-been-to-chiang-mai",
+          "situation": "Free time, Have you ever ...?",
+          "intent": "Ask whether someone has been to a place: ever, go, Chiang Mai, or not.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Have you ever been to Chiang Mai?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Yes, I have.",
+            "They may reply: Not yet.",
+            "What a Learner swaps in: any place",
+            "From an earlier review: The tip, in exactly these words: Swap in any other place."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "yes-i-have",
+          "situation": "Free time, Have you ever ...?",
+          "intent": "Answer that you have done it before. One word: the verb-like word ever is repeated.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Yes, I have.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Did you like it?",
+            "They may reply: How many times?",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: The Word Meaning of the word is: have_before. The tip, in exactly these words: Thai has no single word for yes here. You repeat kəəi, have done before, from the question."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "never-been",
+          "situation": "Free time, Have you ever ...?",
+          "intent": "Answer that you have not done it before: not, ever.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: No, never.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: You should go!",
+            "They may reply: Do you want to go?",
+            "From an earlier review: The tip, in exactly these words: If you still plan to do it, say yang mâi kəəi, not yet."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "id-like-to-go",
+          "situation": "Free time, Have you ever ...?",
+          "intent": "Say that you would like to see a place somebody has just named: want to, go.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'd like to go.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Let's go together!",
+            "They may reply: Go in winter."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "is-it-fun",
+          "situation": "Free time, Have you ever ...?",
+          "intent": "Ask what a place or an activity is like, in two words: fun, or not.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Is it fun?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: It's really fun.",
+            "They may reply: Not so much."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "im-happy",
+          "situation": "Free time, How do you feel?",
+          "intent": "Say that you are glad about something that has just happened: glad, very.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'm so glad!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Me too!",
+            "They may reply: What happened?",
+            "From an earlier review: The tip, in exactly these words: Say it for good news or a nice surprise. It is not about being happy in life."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "im-bored",
+          "situation": "Free time, How do you feel?",
+          "intent": "Say that you are bored: bored.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'm bored.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Shall we go out?",
+            "They may reply: Me too.",
+            "The wrong register can offend or mislead here.",
+            "How locals use it: Said to a host, it can sound like a complaint about them.",
+            "From an earlier review: The tip, in exactly these words: Say it to a close friend, not to your host."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "im-sleepy",
+          "situation": "Free time, How do you feel?",
+          "intent": "Say that you are sleepy, in one short word.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'm sleepy.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Go home and rest.",
+            "They may reply: Would you like some coffee?",
+            "From an earlier review: The tip, in exactly these words: As a guest, add nít-nɔ̀i, a little, so that your host does not feel boring."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "a-little-sad",
+          "situation": "Free time, How do you feel?",
+          "intent": "Say that you are sad, softly: sad, a little.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'm a little sad.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: What's the matter?",
+            "They may reply: It's all right.",
+            "From an earlier review: The tip, in exactly these words: To say why, add prɔ́, because, and a short reason."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "are-you-tired",
+          "situation": "Free time, How do you feel?",
+          "intent": "Ask a friend after a long day: tired, or not.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Are you tired?",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: A little.",
+            "They may reply: Not at all!"
+          ]
+        }
+      ],
+      "buildUps": []
+    },
+    {
       "id": "street-food",
       "title": "Street food and drinks",
       "about": {
@@ -8156,6 +8441,284 @@
       "buildUps": [],
       "wordSet": {
         "endsOn": "not-yet-hungry"
+      }
+    },
+    {
+      "id": "feelings",
+      "title": "Feelings",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-happy",
+          "situation": "The Word Set \"Feelings\"",
+          "intent": "Say \"happy, glad\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-sad",
+          "situation": "The Word Set \"Feelings\"",
+          "intent": "Say \"sad\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-tired",
+          "situation": "The Word Set \"Feelings\"",
+          "intent": "Say \"tired\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-sleepy",
+          "situation": "The Word Set \"Feelings\"",
+          "intent": "Say \"sleepy\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-bored",
+          "situation": "The Word Set \"Feelings\"",
+          "intent": "Say \"bored\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-angry",
+          "situation": "The Word Set \"Feelings\"",
+          "intent": "Say \"angry\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-afraid",
+          "situation": "The Word Set \"Feelings\"",
+          "intent": "Say \"afraid\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-worried",
+          "situation": "The Word Set \"Feelings\"",
+          "intent": "Say \"worried (about a problem)\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-excited",
+          "situation": "The Word Set \"Feelings\"",
+          "intent": "Say \"excited, nervous\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-hungry",
+          "situation": "The Word Set \"Feelings\"",
+          "intent": "Say \"hungry\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-thirsty",
+          "situation": "The Word Set \"Feelings\"",
+          "intent": "Say \"thirsty\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-full",
+          "situation": "The Word Set \"Feelings\"",
+          "intent": "Say \"full (after eating)\" on its own.",
+          "sentence": "statement"
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "endsOn": "im-sleepy"
+      }
+    },
+    {
+      "id": "free-time-activities",
+      "title": "Free-time activities",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-cooking",
+          "situation": "The Word Set \"Free-time activities\"",
+          "intent": "Say \"cook\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-reading",
+          "situation": "The Word Set \"Free-time activities\"",
+          "intent": "Say \"read\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-swim",
+          "situation": "The Word Set \"Free-time activities\"",
+          "intent": "Say \"swim\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-run",
+          "situation": "The Word Set \"Free-time activities\"",
+          "intent": "Say \"run\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-football",
+          "situation": "The Word Set \"Free-time activities\"",
+          "intent": "Say \"play football\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-watching-films",
+          "situation": "The Word Set \"Free-time activities\"",
+          "intent": "Say \"watch a film\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-listening-to-music",
+          "situation": "The Word Set \"Free-time activities\"",
+          "intent": "Say \"listen to music\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-taking-photos",
+          "situation": "The Word Set \"Free-time activities\"",
+          "intent": "Say \"take photos\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-travel",
+          "situation": "The Word Set \"Free-time activities\"",
+          "intent": "Say \"go out, go on a trip\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-sing",
+          "situation": "The Word Set \"Free-time activities\"",
+          "intent": "Say \"sing\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-yoga",
+          "situation": "The Word Set \"Free-time activities\"",
+          "intent": "Say \"do yoga\" on its own.",
+          "sentence": "statement"
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "endsOn": "like-cooking"
+      }
+    },
+    {
+      "id": "people",
+      "title": "People",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-friend",
+          "situation": "The Word Set \"People\"",
+          "intent": "Say \"friend\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "You will often hear fà-ràng for a Westerner. It is casual, and usually not meant to be rude."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-man",
+          "situation": "The Word Set \"People\"",
+          "intent": "Say \"man\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "You will often hear fà-ràng for a Westerner. It is casual, and usually not meant to be rude."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-woman",
+          "situation": "The Word Set \"People\"",
+          "intent": "Say \"woman\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "You will often hear fà-ràng for a Westerner. It is casual, and usually not meant to be rude."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-child-young-person",
+          "situation": "The Word Set \"People\"",
+          "intent": "Say \"child\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "You will often hear fà-ràng for a Westerner. It is casual, and usually not meant to be rude."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-foreigner",
+          "situation": "The Word Set \"People\"",
+          "intent": "Say \"foreigner\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "You will often hear fà-ràng for a Westerner. It is casual, and usually not meant to be rude."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-neighbour",
+          "situation": "The Word Set \"People\"",
+          "intent": "Say \"neighbour\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "You will often hear fà-ràng for a Westerner. It is casual, and usually not meant to be rude."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-boss",
+          "situation": "The Word Set \"People\"",
+          "intent": "Say \"boss\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "You will often hear fà-ràng for a Westerner. It is casual, and usually not meant to be rude."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-everyone",
+          "situation": "The Word Set \"People\"",
+          "intent": "Say \"everyone\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "You will often hear fà-ràng for a Westerner. It is casual, and usually not meant to be rude."
+          ]
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "note": "You will often hear fà-ràng for a Westerner. It is casual, and usually not meant to be rude.",
+        "endsOn": "came-alone"
       }
     },
     {

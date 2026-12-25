@@ -1,0 +1,46 @@
+{
+  "word-cooking": {
+    "meaning": "cook",
+    "line": "ทำ=tam:m=make อาหาร=aa:m-hǎan:r=food"
+  },
+  "word-football": {
+    "meaning": "play football",
+    "line": "เตะ=dtè:l=kick บอล=bɔɔn:m=ball"
+  },
+  "word-listening-to-music": {
+    "meaning": "listen to music",
+    "line": "ฟัง=fang:m=listen เพลง=pleeng:m=song"
+  },
+  "word-reading": {
+    "meaning": "read",
+    "line": "อ่าน=àan:l=read หนังสือ=nǎng:r-sʉ̌ʉ:r=book"
+  },
+  "word-run": {
+    "meaning": "run",
+    "line": "วิ่ง=wîng:f=run"
+  },
+  "word-sing": {
+    "meaning": "sing",
+    "line": "ร้อง=rɔ́ɔng:h=sing เพลง=pleeng:m=song"
+  },
+  "word-swim": {
+    "meaning": "swim",
+    "line": "ว่ายน้ำ=wâai:f-náam:h=swim"
+  },
+  "word-taking-photos": {
+    "meaning": "take photos",
+    "line": "ถ่าย=tàai:l=take รูป=rûup:f=photo"
+  },
+  "word-travel": {
+    "meaning": "go out, go on a trip",
+    "line": "ไป=bpai:m=go เที่ยว=tîao:f=sightsee"
+  },
+  "word-watching-films": {
+    "meaning": "watch a film",
+    "line": "ดู=duu:m=watch หนัง=nǎng:r=film"
+  },
+  "word-yoga": {
+    "meaning": "do yoga",
+    "line": "เล่น=lên:f=play โยคะ=yoo:m-ká:h=yoga"
+  }
+}

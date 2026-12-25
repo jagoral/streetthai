@@ -1,0 +1,50 @@
+{
+  "word-afraid": {
+    "meaning": "afraid",
+    "line": "กลัว=glua:m=afraid"
+  },
+  "word-angry": {
+    "meaning": "angry",
+    "line": "โกรธ=gròot:l=angry"
+  },
+  "word-bored": {
+    "meaning": "bored",
+    "line": "เบื่อ=bʉ̀a:l=bored"
+  },
+  "word-excited": {
+    "meaning": "excited, nervous",
+    "line": "ตื่นเต้น=dtʉ̀ʉn:l-dtên:f=excited"
+  },
+  "word-full": {
+    "meaning": "full (after eating)",
+    "line": "อิ่ม=ìm:l=full"
+  },
+  "word-happy": {
+    "meaning": "happy, glad",
+    "line": "ดีใจ=dii:m-jai:m=glad"
+  },
+  "word-hungry": {
+    "meaning": "hungry",
+    "line": "หิว=hǐu:r=hungry"
+  },
+  "word-sad": {
+    "meaning": "sad",
+    "line": "เศร้า=sâo:f=sad"
+  },
+  "word-sleepy": {
+    "meaning": "sleepy",
+    "line": "ง่วง=ngûang:f=sleepy"
+  },
+  "word-thirsty": {
+    "meaning": "thirsty",
+    "line": "หิว=hǐu:r=hungry น้ำ=náam:h=water"
+  },
+  "word-tired": {
+    "meaning": "tired",
+    "line": "เหนื่อย=nʉ̀ai:l=tired"
+  },
+  "word-worried": {
+    "meaning": "worried (about a problem)",
+    "line": "กังวล=gang:m-won:m=worried"
+  }
+}
