@@ -1,8 +1,10 @@
 import type { BuildMode } from "./build-mode.ts";
 import { currentPhraseId } from "./current-phrase-id.ts";
+import { conversationTopic, helloTopic } from "./data/first-conversation.ts";
 import { notYetLive } from "./data/not-yet-live.ts";
 import { soundIntroPack, soundIntroScreens } from "./data/sound-intro.ts";
 import { retiredPhrases } from "./data/retired-phrases.ts";
+import { firstConversationFrom, type FirstConversation } from "./first-conversation.ts";
 import { indexOf, stepId, type IndexedPack, type Stroke } from "./library-index.ts";
 import { isLiveReady } from "./live-ready.ts";
 import type { PackEntry, PackLibrary } from "./packs.ts";
@@ -153,6 +155,8 @@ export interface ContentCatalog {
   readonly dishCount: number;
   /** Whether this build has every word of the Sound Spelling intro, each with both clips. */
   readonly hasSoundIntro: boolean;
+  /** Whether this build has every line that the first conversation needs, each with both clips. */
+  readonly hasFirstConversation: boolean;
   /** Loads one Topic, or `undefined` when this build has no such Topic. */
   loadTopic(id: string): Promise<LoadedTopic | undefined>;
   /** Loads the words that a Word Set shows, or `undefined` when this build has no such set. */
@@ -167,6 +171,8 @@ export interface ContentCatalog {
   getBuildUp(id: string): Promise<LoadedBuildUp | undefined>;
   /** Loads the words of each screen of the Sound Spelling intro, or `undefined` while one is missing. */
   getSoundIntro(): Promise<SoundIntro | undefined>;
+  /** Loads the first conversation, or `undefined` while a line that it needs is missing. */
+  getFirstConversation(): Promise<FirstConversation | undefined>;
   listPrices(): Promise<readonly PriceItem[]>;
   listDishes(): Promise<readonly Dish[]>;
   /** Loads one dish by its slug. */
@@ -205,6 +211,9 @@ export function createContentCatalog(
   const hasSoundIntro = soundIntroScreens
     .flat()
     .every((id) => introWords.some((word) => word.id === id && word.isVoiced));
+  const hasFirstConversation =
+    admitted.some(({ holdsFirstConversation }) => holdsFirstConversation === true) &&
+    admitted.some(({ id }) => id === helloTopic);
   const opened = new Map<string, LoadedTopic>();
 
   async function loadTopic(id: string): Promise<LoadedTopic | undefined> {
@@ -299,6 +308,15 @@ export function createContentCatalog(
     );
   }
 
+  async function getFirstConversation(): Promise<FirstConversation | undefined> {
+    if (!hasFirstConversation) return undefined;
+    const packs = await Promise.all([load(helloTopic), load(conversationTopic)]);
+    return firstConversationFrom({
+      phrases: packs.flatMap(({ phrases: said }) => said),
+      words: packs.flatMap(({ words }) => words),
+    });
+  }
+
   const listDishes = () =>
     loadAll(
       ({ dishes }) => dishes,
@@ -318,6 +336,8 @@ export function createContentCatalog(
     getBuildUp,
     hasSoundIntro,
     getSoundIntro,
+    hasFirstConversation,
+    getFirstConversation,
     listPrices: () =>
       loadAll(
         ({ prices }) => prices,

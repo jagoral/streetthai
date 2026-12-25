@@ -7,6 +7,17 @@ export {
   type BuildMode,
 } from "./lib/build-mode.ts";
 export { checkLibrary, LibraryError } from "./lib/check-library.ts";
+export {
+  conversationOccupations,
+  conversationPhrases,
+  conversationReplies,
+  conversationTopic,
+} from "./lib/data/first-conversation.ts";
+export {
+  type ConversationCard,
+  type ConversationSource,
+  type FirstConversation,
+} from "./lib/first-conversation.ts";
 export { freeTopics } from "./lib/data/free-topics.ts";
 export {
   createContentCatalog,
