@@ -1,6 +1,13 @@
 import { expect, test } from "vitest";
-import { parseStudioPack, soundIntroScreens } from "@streetthai/content";
+import {
+  conversationOccupations,
+  conversationPhrases,
+  conversationReplies,
+  parseStudioPack,
+  soundIntroScreens,
+} from "@streetthai/content";
 import frozenLibrary from "../../../src/content/fixtures/frozen-library.json";
+import introducingYourself from "../lib/data/library/texts/introducing-yourself.json";
 import {
   buildUps,
   introWords,
@@ -47,6 +54,32 @@ test("the Sound Spelling intro has the words of its screens, and those that left
   const cut = new Set(proposals.filter(({ decision }) => decision === "Cut").map(({ id }) => id));
   const ids = introWords.map(({ id }) => id).filter((id) => !cut.has(id));
   expect(ids).toEqual(soundIntroScreens.flat());
+});
+
+test("the first conversation finds its phrases and occupations in the library", () => {
+  const ids = [...Object.values(conversationPhrases), ...conversationOccupations];
+  expect(ids.filter((id) => !phraseIds.has(id))).toEqual([]);
+});
+
+test("the neighbour's lines still say the words that the first conversation explains", () => {
+  const { beeName, askCountry, niceToMeetYouToo } = conversationReplies;
+  const said = [beeName, askCountry, niceToMeetYouToo].map(({ to, place, wordMeanings }) => {
+    const words = introducingYourself[to].replies[place]?.line.split(" ") ?? [];
+    const spelled = words.flatMap((word) => word.split("=")[1]?.replaceAll(/:[a-z]/gu, "") ?? []);
+    return spelled.map((word, at) => [word, wordMeanings[at]]);
+  });
+  expect(said).toEqual([
+    [
+      ["chʉ̂ʉ", "name"],
+      ["bii", "Bee"],
+    ],
+    [
+      ["maa", "come"],
+      ["jàak", "from"],
+      ["nǎi", "where"],
+    ],
+    [["chên-gan", "likewise"]],
+  ]);
 });
 
 test("Topics hold 10-22 phrases in Scenes of 4-7", () => {

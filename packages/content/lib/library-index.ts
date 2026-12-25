@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { conversationTopic, helloTopic } from "./data/first-conversation.ts";
+import { firstConversationFrom } from "./first-conversation.ts";
 import { lineWords, matchWords, saysWords, type LineWord } from "./line-words.ts";
 import {
   buildUpSchema,
@@ -67,6 +69,8 @@ const indexedPackSchema = z.strictObject({
   words: z.array(z.strictObject({ id, status, meaning: z.string().min(1), isVoiced: z.boolean() })),
   prices: z.array(z.strictObject({ id, status })),
   dishes: z.array(z.strictObject({ slug: id, status })),
+  /** Whether both voices have a clip of every line that the first conversation needs. */
+  holdsFirstConversation: z.literal(true).optional(),
   /** Only those whose every step is published with a clip in both voices. */
   buildUps: z.array(indexedBuildUpSchema),
 });
@@ -87,6 +91,7 @@ export function parseLibraryIndex(input: unknown): LibraryIndex {
 /** Makes the index of `packs`. The pipeline writes it to `src/content/index.json`. */
 export function indexOf(packs: readonly StudioPack[]): LibraryIndex {
   const said = new Map(packs.flatMap(({ words, phrases }) => [...words, ...phrases].map(spoken)));
+  const isWholeConversation = holdsConversation(packs);
   return packs.map(({ topic, wordSet, phrases, words, prices, dishes, buildUps, ...pack }) => {
     const best = phrases.find((card) => card.id === topic?.bestKnown);
     return {
@@ -123,9 +128,22 @@ export function indexOf(packs: readonly StudioPack[]): LibraryIndex {
       })),
       prices: prices.map((price) => ({ id: price.id, status: price.status })),
       dishes: dishes.map((dish) => ({ slug: dish.slug, status: dish.status })),
+      ...(pack.id === conversationTopic && isWholeConversation
+        ? { holdsFirstConversation: true as const }
+        : {}),
       buildUps: buildUps.flatMap((buildUp) => indexedBuildUp(buildUp, said)),
     };
   });
+}
+
+function holdsConversation(packs: readonly StudioPack[]): boolean {
+  const holders = packs.filter((pack) => pack.id === conversationTopic || pack.id === helloTopic);
+  return (
+    firstConversationFrom({
+      phrases: holders.flatMap(({ phrases }) => phrases),
+      words: [],
+    }) !== undefined
+  );
 }
 
 /** The id of the card that a step says. */
