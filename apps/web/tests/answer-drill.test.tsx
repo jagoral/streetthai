@@ -123,8 +123,11 @@ test("after the pick the own line of the Learner shows in Thai sounds, and plays
   await expect.element(own).toHaveAttribute("aria-pressed", "false");
 });
 
-test("on a crowded page the own line of the Learner stands under the choices", async () => {
-  await page.viewport(320, 568);
+test.each([
+  [320, 568],
+  [390, 664],
+])("on a low %i x %i screen the own line stands under the choices", async (width, height) => {
+  await page.viewport(width, height);
   await answer(mountAnswers());
   const own = page.getByRole("button", { name: /^Play your line: / });
   await expect.poll(() => own.element().textContent).toMatch(/^You (ask|say)/);

@@ -31,7 +31,7 @@ export function OwnLine({ line, said, audio, onStage = false, isLast = false }: 
       data-slot="own-line"
       className={cn(
         "shrink-0 motion-safe:animate-in motion-safe:duration-260 motion-safe:ease-settle motion-safe:fade-in-0",
-        isLast && "order-last pb-3",
+        isLast && "order-last -mt-4 pb-1",
         onStage && "[@media(height>=45rem)]:pb-2",
       )}
     >

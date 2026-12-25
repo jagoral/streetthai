@@ -128,12 +128,13 @@ export function AnswerQuestionScreen({
   useEffect(() => () => bend.current?.(), []);
 
   /**
-   * Runs again when the words get their size, because they move the choices down. When the page does not fit, the
-   * line of the Learner goes under the choices, so that the words of the answer stay in sight.
+   * Runs again when the words get their size, because they move the choices down. On a low screen, and where the page
+   * does not fit, the line of the Learner goes under the choices, so that the words of the answer stay in sight.
    */
   function showResult() {
     const { documentElement: screen } = document;
-    if (screen.scrollHeight > screen.clientHeight) setIsCrowded(true);
+    const isLow = window.matchMedia("(height < 43.5rem)").matches;
+    if (isLow || screen.scrollHeight > screen.clientHeight) setIsCrowded(true);
     const { current: large } = largeResult;
     if (large !== null && large.offsetParent !== null) large.scrollIntoView({ block: "start" });
     else area.current?.querySelector('[data-result="right"]')?.scrollIntoView({ block: "nearest" });
