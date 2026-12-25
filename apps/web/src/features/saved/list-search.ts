@@ -4,12 +4,12 @@ export const phraseListNames = ["saved"] as const;
 /** Where a phrase was opened: Back, swipes and the arrow keys stay inside that list. */
 export type PhraseListName = (typeof phraseListNames)[number];
 
-/** Where a Word Set was opened, when Back does not lead to Phrases: from Home, or in its Topic. */
-export const setOrigins = ["home", "topic"] as const;
+/** Where a Word Set was opened, when Back does not lead to the list of them: in its Topic. */
+export const setOrigins = ["topic"] as const;
 
 export type SetOrigin = (typeof setOrigins)[number];
 
-/** The part of the address of a Word Set, and of their list, that keeps where the Learner came from. */
+/** The part of the address of a Word Set that keeps where the Learner came from. */
 export interface SetSearch {
   from?: SetOrigin;
 }

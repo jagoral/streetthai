@@ -86,7 +86,7 @@ export function WordSetScreen({
       header={
         <Link
           {...(topicBehind === undefined
-            ? ({ to: "/phrases/words", search: originSearch(from) } as const)
+            ? ({ to: "/phrases/words" } as const)
             : ({ to: "/topics/$id", params: { id: topicBehind.id } } as const))}
           resetScroll={false}
           onClick={(event) => {

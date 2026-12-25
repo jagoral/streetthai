@@ -20,11 +20,7 @@ import {
 } from "./screen-checks.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
 
-const actions = [
-  { name: "Start: Not spicy, please", path: "/phrases/not-spicy" },
-  { name: "Order food", path: "/food" },
-  { name: "Prices", path: "/prices" },
-] as const;
+const wayOn = { name: "Start: Not spicy, please", path: "/phrases/not-spicy" };
 
 const mounted: MountedRoutes[] = [];
 
@@ -44,7 +40,7 @@ afterEach(async () => {
   await page.viewport(414, 896);
 });
 
-test("a first visit shows the first Scene in grey, names its first phrase and links to three things", async () => {
+test("a first visit shows the first Scene in grey, names its first phrase and has one way on", async () => {
   mountHome();
 
   await expect.element(page.getByRole("heading", { level: 1, name: "StreetThai" })).toBeVisible();
@@ -56,7 +52,7 @@ test("a first visit shows the first Scene in grey, names its first phrase and li
   expectBallAt(0);
   expect(page.getByRole("main").element().textContent).not.toMatch(/offline/i);
   const links = page.getByRole("main").getByRole("link").elements();
-  expect(links.map((link) => link.getAttribute("href"))).toEqual(actions.map(({ path }) => path));
+  expect(links.map((link) => link.getAttribute("href"))).toEqual([wayOn.path]);
 });
 
 test("the phrases done in the Scene have their colour, and the ball waits at the next one", async () => {
@@ -134,14 +130,46 @@ test.each([
   },
 );
 
-test("on a small phone Home shows its shortcuts above the tab bar without scrolling", async () => {
-  await page.viewport(360, 640);
+test.each([
+  [390, 844],
+  [360, 640],
+  [320, 568],
+])("at %i x %i Start stands 32 px above the tab bar, without scrolling", async (width, height) => {
+  await page.viewport(width, height);
   mountHome();
-  await expect.element(page.getByText("Prices")).toBeVisible();
-  expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(640);
+  const button = page.getByRole("link", { name: wayOn.name });
+  await expect.element(button).toBeVisible();
+  expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(height);
+  const [bar, gap] = [12 + 60, 32];
+  expect(boxOf(button.element()).bottom).toBeCloseTo(height - bar - gap, 0);
 });
 
-test.each(actions)("the $name action opens $path", async ({ name, path }) => {
+test("the strokes take the room up to 112 px, with as much space above them as below", async () => {
+  await page.viewport(390, 844);
+  mountHome();
+  await expect.element(page.getByRole("link", { name: wayOn.name })).toBeVisible();
+  const strokes = all("path-stroke").map(boxOf);
+  const [first, last] = [strokes[0], strokes.at(-1)];
+  const path = document.querySelector('[data-slot="scene-path"]');
+  if (first === undefined || last === undefined || path === null) throw new Error("no path");
+  expect(first.height).toBeCloseTo(112, 0);
+  expect(last.top - first.bottom).toBeCloseTo(36, 0);
+  expect(first.top - boxOf(path).top).toBeCloseTo(boxOf(path).bottom - last.bottom, 0);
+});
+
+test("on a small phone the rows come closer before the strokes get lower", async () => {
+  await page.viewport(320, 568);
+  mountHome();
+  await expect.element(page.getByRole("link", { name: wayOn.name })).toBeVisible();
+  const strokes = all("path-stroke").map(boxOf);
+  const [first, last] = [strokes[0], strokes.at(-1)];
+  if (first === undefined || last === undefined) throw new Error("no path");
+  expect(first.height).toBeLessThan(112);
+  expect(last.top - first.bottom).toBeCloseTo(12, 0);
+});
+
+test("Start opens the next phrase", async () => {
+  const { name, path } = wayOn;
   const { router } = mountHome();
 
   await page.getByRole("link", { name, exact: true }).click();
@@ -211,7 +239,7 @@ function mountHome({ opened = [], memory = createStageMemory() }: HomeSetup = {}
           />
         ),
       },
-      ...actions.map(({ path }) => ({ path, component: () => <AppShell title={path} /> })),
+      { path: wayOn.path, component: () => <AppShell title={wayOn.path} /> },
     ],
   });
   mounted.push(routes);

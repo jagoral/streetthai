@@ -15,8 +15,8 @@ export interface SetRowProps {
   isLocked: boolean;
   /** The list the row stands in, for the way back to it. */
   list: string;
-  /** Where the Learner came from, unless it is Phrases. */
-  from: SetOrigin | undefined;
+  /** Where the Learner came from, unless it is the list of sets. */
+  from?: SetOrigin | undefined;
   focusReturn: FocusReturn;
 }
 
