@@ -3,7 +3,6 @@ import { Link } from "@tanstack/react-router";
 import { AppShell, BodyText } from "../../components/app-shell.tsx";
 import { Chevron } from "../../components/chevron.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
-import { fadeChange } from "../../lib/screen-change.ts";
 import { DEFAULT_LEARNER_VOICE } from "../learner/use-learner-voice.ts";
 import { orderParts } from "./order-parts.ts";
 
@@ -28,7 +27,6 @@ export function FoodList({ dishes, voice = DEFAULT_LEARNER_VOICE }: FoodListProp
               <Link
                 to="/food/$slug"
                 params={{ slug }}
-                viewTransition={fadeChange}
                 aria-label={name}
                 className="flex items-center gap-4 rounded-3xl px-3 pt-2.5 pb-1.5 transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-muted"
               >
@@ -40,6 +38,7 @@ export function FoodList({ dishes, voice = DEFAULT_LEARNER_VOICE }: FoodListProp
                       orderParts(sentences[voice]).firstRow,
                     )}
                     size="list"
+                    tune={`food/${slug}`}
                   />
                 </span>
                 <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />

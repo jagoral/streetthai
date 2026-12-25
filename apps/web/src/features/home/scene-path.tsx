@@ -43,7 +43,10 @@ export function ScenePath({ scene, voice, next, rides }: ScenePathProps) {
               const after = row[column + 1];
               return (
                 <Fragment key={column}>
-                  <span className="relative z-1 min-w-0 flex-1">
+                  <span
+                    data-tune={tone && `phrases/${scene.phrases[index]?.id}`}
+                    className="relative z-1 min-w-0 flex-1"
+                  >
                     {tone !== undefined && (
                       <>
                         <PathStroke tone={tone} done={index < next} />
@@ -207,6 +210,7 @@ function useRide(tones: readonly Tone[], next: number, rides: boolean) {
         ],
         ride,
       ),
+      stroke.animate({ opacity: [0, 0] }, { duration: ride.delay }),
     );
     return () => {
       for (const animation of riding) animation.cancel();
@@ -224,10 +228,10 @@ function gapBetween(stroke: Element, ball: Element): number {
 
 const perRow = 3;
 
-/** The ride starts once the screen before it has faded. */
+/** The ride starts once the ball has landed from the screen before (`leaveWithTune`). */
 const ride = {
   duration: 400,
-  delay: 160,
+  delay: 260,
   easing: "cubic-bezier(0.645, 0.045, 0.355, 1)",
   fill: "backwards",
 } as const satisfies KeyframeAnimationOptions;

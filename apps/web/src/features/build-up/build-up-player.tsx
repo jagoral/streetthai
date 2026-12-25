@@ -51,7 +51,7 @@ export function BuildUpPlayer({ buildUp, slower }: BuildUpPlayerProps) {
             onKeyDown={ignoreHeldKey}
             onClick={pressMain}
             className={cn(
-              "relative shrink-0 rounded-full forced-colors:outline-1 forced-colors:focus-visible:outline-3 transition-[width,height,scale,background-color] duration-260 ease-settle touch-control active:scale-96 motion-reduce:transition-none motion-reduce:active:scale-100",
+              "screen-act relative shrink-0 rounded-full forced-colors:outline-1 forced-colors:focus-visible:outline-3 transition-[width,height,scale,background-color] duration-260 ease-settle touch-control active:scale-96 motion-reduce:transition-none motion-reduce:active:scale-100",
               isNext ? "h-16 w-[calc(100%-112px)] @min-[320px]:w-[calc(100%-144px)]" : "size-23",
               isAway && isHome && !isNext
                 ? "text-foreground inset-ring-[2.5px] inset-ring-secondary"

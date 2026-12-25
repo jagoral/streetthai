@@ -4,7 +4,6 @@ import { iconButtonClassName } from "../components/action-class.ts";
 import { Chevron } from "../components/chevron.tsx";
 import { ExchangeScreen } from "../features/phrases/exchange-screen.tsx";
 import { usePhraseVoices } from "../features/phrases/phrase-voices.tsx";
-import { carryChange } from "../lib/screen-change.ts";
 import { isPlainClick } from "../stage/list-stage.tsx";
 
 export const Route = createFileRoute("/phrases/build/$id/replies")({
@@ -46,7 +45,6 @@ function BuildUpReplies() {
           hash={`${steps.length}`}
           hashScrollIntoView={false}
           replace
-          viewTransition={carryChange}
           onClick={(event) => {
             if (!history.canGoBack() || !isPlainClick(event)) return;
             event.preventDefault();

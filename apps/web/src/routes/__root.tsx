@@ -31,6 +31,7 @@ import type { FirstSave } from "../features/saved/first-save.ts";
 import type { SavedStore } from "../features/saved/saved-store.ts";
 import type { PlaceStore } from "../features/topics/places.ts";
 import type { FocusReturn } from "../lib/focus-return.ts";
+import { offerLaunchImages } from "../lib/launch-image.ts";
 import type { ListScroll } from "../lib/list-scroll.ts";
 import type { StageMemory } from "../stage/stage-memory.ts";
 import stylesHref from "../styles.css?url";
@@ -72,6 +73,8 @@ export const Route = createRootRouteWithContext<RouterContext>()({
         media: "(prefers-color-scheme: dark)",
         content: designTokens.dark.color.background,
       },
+      // PLATFORM: iOS shows `apple-touch-startup-image` only on a page with this tag.
+      { name: "apple-mobile-web-app-capable", content: "yes" },
       { title: "StreetThai" },
     ],
     links: [
@@ -135,6 +138,7 @@ function RootComponent() {
   const { registerServiceWorker, db, billingApi, clock, clickSounds, clickSoundsSetting, saved } =
     Route.useRouteContext();
   useEffect(registerServiceWorker, [registerServiceWorker]);
+  useEffect(() => offerLaunchImages(window), []);
   useEffect(() => void saved.load(), [saved]);
   useEffect(() => refreshWhenBack(window, db.learner.refresh), [db]);
   useEffect(

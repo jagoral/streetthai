@@ -10,7 +10,6 @@ import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import { asTitle } from "../../lib/as-title.ts";
-import { carryChange, fadeChange } from "../../lib/screen-change.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide, type BallRide } from "../../ride/use-ball-ride.ts";
@@ -88,7 +87,6 @@ export function PhraseCardScreen({
             {...(list === "saved"
               ? ({ to: "/saved" } as const)
               : ({ to: "/topics/$id", params: { id: topic.id } } as const))}
-            viewTransition={fadeChange}
             resetScroll={false}
             onClick={(event) => {
               if (isPlainClick(event)) onBack?.();
@@ -173,14 +171,13 @@ function PhraseBody({ card, line, ride, quiet = true, list }: PhraseBodyProps) {
         )}
       </div>
       <div className="flex flex-1 flex-col justify-center py-6">
-        <ToneSyllables syllables={line.syllables} ride={ride} />
+        <ToneSyllables syllables={line.syllables} ride={ride} tune={`phrases/${card.id}`} />
       </div>
       {reply !== undefined && (
         <Link
           to="/phrases/$id/replies"
           params={{ id: card.id }}
           search={listSearch(list)}
-          viewTransition={carryChange}
           className={cn(
             "-mx-3 flex min-h-13 items-center gap-3 rounded-3xl px-3 py-2 transition-[opacity,background-color] duration-120 ease-settle touch-control active:bg-muted",
             !quiet && "pointer-events-none opacity-0 focus-visible:opacity-100",

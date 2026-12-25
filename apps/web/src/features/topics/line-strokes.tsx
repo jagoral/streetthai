@@ -25,10 +25,12 @@ export interface LineStrokesProps {
   locked?: boolean;
   /** The ball that rides these strokes. */
   ride?: BallRide | undefined;
+  /** What the line belongs to, by which it travels to the next screen (`tuneOf`). */
+  tune?: string | undefined;
 }
 
 /** A line as its tone strokes alone, without words, every syllable equally long. */
-export function LineStrokes({ strokes, look, locked = false, ride }: LineStrokesProps) {
+export function LineStrokes({ strokes, look, locked = false, ride, tune }: LineStrokesProps) {
   const voiced = useVoiced();
   const { length, line, ring } = look;
   const count = strokes.length;
@@ -44,6 +46,7 @@ export function LineStrokes({ strokes, look, locked = false, ride }: LineStrokes
       {...voiced}
       aria-hidden="true"
       data-slot="line-strokes"
+      data-tune={tune}
       className="@container block w-full"
     >
       <span

@@ -15,7 +15,7 @@ import { Chevron } from "../../components/chevron.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
-import { carryChange, fadeChange } from "../../lib/screen-change.ts";
+import { carryChange } from "../../lib/screen-change.ts";
 import { useOpener } from "../../lib/use-opener.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
@@ -113,7 +113,6 @@ export function TopicScreen({
       header={
         <Link
           to="/phrases"
-          viewTransition={fadeChange}
           resetScroll={false}
           onClick={(event) => {
             if (isPlainClick(event)) onBack?.();
@@ -200,13 +199,7 @@ function TopicAct({ topic, gate, places, focusReturn }: TopicActProps) {
   }
   if (gate !== "locked") return null;
   return (
-    <Link
-      to="/plans"
-      search={{ topic: topic.id }}
-      viewTransition={fadeChange}
-      {...opener}
-      className={actClassName}
-    >
+    <Link to="/plans" search={{ topic: topic.id }} {...opener} className={actClassName}>
       {seePass}
     </Link>
   );
@@ -252,7 +245,6 @@ function LockedRow({ topic, phrase: { id, meaning }, focusReturn }: LockedRowPro
       <Link
         to="/plans"
         search={{ topic: topic.id }}
-        viewTransition={fadeChange}
         ref={(element) => focusReturn.returnFocus(opener, element)}
         onClick={() => focusReturn.opened(opener)}
         aria-label={lockedLabel(meaning)}

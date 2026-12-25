@@ -56,7 +56,7 @@ export interface BestLineProps {
  * and the words are one button that plays it.
  */
 export function BestLine({
-  topic: { bestKnown },
+  topic: { id, bestKnown },
   voice,
   look,
   best,
@@ -66,7 +66,13 @@ export function BestLine({
   hint,
 }: BestLineProps) {
   const strokes = (
-    <LineStrokes strokes={bestKnown.strokes[voice]} look={look} locked={locked} ride={best?.ride} />
+    <LineStrokes
+      strokes={bestKnown.strokes[voice]}
+      look={look}
+      locked={locked}
+      ride={best?.ride}
+      tune={`topics/${id}`}
+    />
   );
   const meaning = asTitle(bestKnown.meaning);
   if (best === undefined) {

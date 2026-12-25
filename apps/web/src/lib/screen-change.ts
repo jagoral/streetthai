@@ -1,18 +1,127 @@
-import type { LinkProps } from "@tanstack/react-router";
+import { navItems } from "../components/nav-items.tsx";
+import { prefersReducedMotion } from "./reduced-motion.ts";
+import { landWithTune, leaveWithTune, settleTune } from "./tune-travel.ts";
 
-/** The `viewTransition` of a phone link whose screens only fade. None starts with reduced motion. */
-export const fadeChange: NonNullable<LinkProps["viewTransition"]> = {
-  types: () => unlessReduced([]),
-};
+/** What the router says about a navigation, as far as a screen change needs it. */
+export interface Navigation {
+  readonly fromLocation?: Pick<Location, "pathname">;
+  readonly toLocation: Pick<Location, "pathname">;
+}
+
+/** A `viewTransition` of the router. */
+export interface ScreenChange {
+  readonly types: (navigation: Navigation) => string[] | false;
+}
+
+/** Whether the browser has just animated the change itself, after a swipe from the edge of the screen. */
+let isShown = false;
+let isShownNext = false;
 
 /**
- * The `viewTransition` of a phone link whose main button becomes the one on the next screen, such as
- * Start that becomes Play. Both buttons have the `screen-act` class. None starts with reduced motion.
+ * The screen change of every phone navigation, for the router's `defaultViewTransition`. A deeper screen
+ * slides in over the last one and the way back slides it out. The tabs change in `useTabChange`.
+ * A swipe from the edge of the screen has shown its own slide already, so nothing follows it. A browser
+ * without view transition types gets no screen change.
  */
-export const carryChange: NonNullable<LinkProps["viewTransition"]> = {
-  types: () => unlessReduced(["carry"]),
+export function createScreenChange(page: Window): ScreenChange | undefined {
+  if (!CSS.supports("selector(:active-view-transition-type(push))")) return undefined;
+  page.addEventListener("popstate", (event) => {
+    isShownNext = event.hasUAVisualTransition;
+  });
+  page.addEventListener("pointerdown", finishScreenChange, { capture: true });
+  return { types: phoneTypes };
+}
+
+/** Prepares a new screen for its picture. Call it on the router's `onRendered`. */
+export function landScreen(): void {
+  landWithTune();
+  document.documentElement.toggleAttribute("data-act-alone", !hasAct());
+}
+
+/** Whether the browser itself has shown the latest screen change. */
+export function browserHasShown(): boolean {
+  return isShown;
+}
+
+/**
+ * The `viewTransition` of Start, which becomes Play on the next screen. Both have the `screen-act` class.
+ * The way back, where Play becomes Start, and Play between a phrase and its replies need no link to ask.
+ */
+export const carryChange: ScreenChange = {
+  types: (navigation) => {
+    const types = phoneTypes(navigation);
+    return types === false || !hasAct() ? types : [...types, "carry"];
+  },
 };
 
-function unlessReduced(types: string[]) {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? false : types;
+/** Whether screens move here: on a phone or a tablet, unless the Learner asks for reduced motion. */
+export function movesOnPhone(): boolean {
+  return !prefersReducedMotion() && window.matchMedia("(width < 64rem)").matches;
+}
+
+/** The view transition types between two paths, or `false` where the screen changes at once. */
+export function screenChangeTypes(from: string, to: string): string[] | false {
+  const step = depthOf(to) - depthOf(from);
+  if (step === 0) return false;
+  const staysPlay = isReplies(from) || isReplies(to);
+  const becomesStart = step < 0 && isPhrase(from) && (to === "/" || to.startsWith("/topics/"));
+  return [
+    step > 0 ? "push" : "pop",
+    ...(staysPlay ? ["carry", "same-act"] : []),
+    ...(becomesStart ? ["carry"] : []),
+  ];
+}
+
+/** Whether the page shows the main button that a screen change carries. */
+function hasAct(): boolean {
+  return [...document.querySelectorAll(".screen-act")].some(
+    (button) => button.getClientRects().length > 0,
+  );
+}
+
+/** Whether the path is a phrase or a Build-up, which ends in one. */
+function isPhrase(path: string): boolean {
+  return /^\/phrases\/(build\/)?[^/]+$/.test(path);
+}
+
+function isReplies(path: string): boolean {
+  return /^\/phrases\/(build\/)?[^/]+\/replies$/.test(path);
+}
+
+/**
+ * Ends a running screen change at once. A touch does, because browsers give every tap during a view
+ * transition to the page and not to the button under the finger.
+ */
+function finishScreenChange(): void {
+  document.activeViewTransition?.skipTransition();
+}
+
+const tabs: readonly string[] = navItems.map(({ to }) => to);
+
+function phoneTypes({ fromLocation, toLocation }: Navigation): string[] | false {
+  settleTune();
+  isShown = isShownNext;
+  isShownNext = false;
+  if (fromLocation === undefined || isShown || !movesOnPhone()) return false;
+  const [from, to] = [trimmed(fromLocation.pathname), trimmed(toLocation.pathname)];
+  const all = screenChangeTypes(from, to);
+  if (all === false) return false;
+  const types = hasAct() ? all : all.filter((type) => type !== "carry" && type !== "same-act");
+  if (!leaveWithTune(from, to, types.includes("push"))) return types;
+  return [...types, "tune", ...(to === "/" ? ["home"] : [])];
+}
+
+/** How many screens lie under this one. The Paywall and the legal pages open from any of the others. */
+function depthOf(path: string): number {
+  const at = trimmed(path);
+  if (tabs.includes(at)) return 0;
+  if (isPhrase(at)) return 2;
+  if (isReplies(at)) return 3;
+  if (at === "/plans") return 4;
+  if (/^\/(privacy|terms|refund)$/.test(at)) return 5;
+  return 1;
+}
+
+function trimmed(path: string): string {
+  return path.replace(/(?<=.)\/$/, "");
 }

@@ -9,7 +9,6 @@ import { Chevron } from "../../components/chevron.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
 import { asTitle } from "../../lib/as-title.ts";
-import { fadeChange } from "../../lib/screen-change.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
@@ -52,7 +51,6 @@ export function SavedScreen({ rows, onBack, ...list }: SavedScreenProps) {
         <Link
           to="/phrases"
           ref={back}
-          viewTransition={fadeChange}
           resetScroll={false}
           onClick={(event) => {
             if (isPlainClick(event)) onBack?.();
