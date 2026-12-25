@@ -51,7 +51,7 @@ export interface HomeStageProps extends HomeSource, HomeContent {
  * It counts as opened once it plays, or once the Learner goes on from it. Next phrase opens the one after it
  * and plays it, on into the next Scene and Topic. Previous phrase goes back through the phrases of this visit and
  * plays them, and the way on then leads through the same ones. The line over the phrase says how many of the
- * Scene were opened, with the one that stands here, so the number never jumps. The polite word is the learner's
+ * Scene were opened, as Phrases does. One that only stands here is not opened yet. The polite word is the learner's
  * saved one. Play and Slower stand on the left, and Next phrase keeps its place on the right margin, also while a sound error shows.
  */
 export function HomeStage({
@@ -69,7 +69,7 @@ export function HomeStage({
   hasSkipped = false,
   motion,
 }: HomeStageProps) {
-  const { next, isFinished, following, previous, seen, open, goOn, goBack } = useNextOnHome({
+  const { next, isFinished, following, previous, opened, open, goOn, goBack } = useNextOnHome({
     content,
     places,
     hasPaidAccess,
@@ -115,7 +115,7 @@ export function HomeStage({
       },
     },
   });
-  const openedHere = next?.scene.phrases.filter(({ id }) => seen.has(id)).length ?? 0;
+  const openedHere = next?.scene.phrases.filter(({ id }) => opened.has(id)).length ?? 0;
   const player = isWaiting ? { ...openAndPlay, toggle() {} } : openAndPlay;
   const isSilent = card !== undefined && url === undefined;
   useStageKeys({
@@ -203,9 +203,9 @@ export function HomeStage({
               <p className="flex flex-wrap items-center gap-x-3.5 text-ui-sm grand:text-ui-md">
                 <span className="text-muted-foreground">{next.topic.title}</span>
                 <span>{next.scene.title}</span>
-                <SceneMark scene={next.scene} voice={voice} next={next.index} seen={seen} />
+                <SceneMark scene={next.scene} voice={voice} next={next.index} opened={opened} />
                 <span className="sr-only">{`${next.index + 1} of ${next.scene.phrases.length}`}</span>
-                {!isFinished && (
+                {openedHere > 0 && !isFinished && (
                   <span className="text-muted-foreground">
                     {`${openedHere} of ${next.scene.phrases.length} opened`}
                   </span>

@@ -286,7 +286,6 @@ describe("on a desktop", () => {
     await expect.element(heading("I'll pay in cash.")).toBeVisible();
     expect(page.getByText(allFree).elements()).toEqual([]);
     const count = page.getByText(/^\d+ of \d+ opened$/);
-    await expect.element(count).toBeVisible();
     const seen: (string | undefined)[] = [];
     for (const _ of everyFree) {
       await page.getByRole("button", { name: "Next phrase" }).click();
