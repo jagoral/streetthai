@@ -21,6 +21,8 @@ export interface PaywallScreenProps extends PaywallOptions {
   readonly sets: readonly WordSetSummary[];
   /** Whether the list of Topics leads to Listen to prices. */
   readonly hasPrices: boolean;
+  /** Whether it leads to Listen to answers. */
+  readonly hasAnswers: boolean;
   readonly set?: WordSetSummary | undefined;
   readonly accessStore: AccessStore;
   readonly memory: StageMemory;

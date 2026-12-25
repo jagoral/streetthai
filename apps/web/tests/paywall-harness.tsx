@@ -41,6 +41,7 @@ const counts = {
   free: { phrases: 15, wordSets: 7, buildUps: 3 },
   dishes: 6,
   hasPrices: true,
+  hasAnswers: true,
   hasSoundIntro: true,
   hasFirstConversation: true,
 };
@@ -185,6 +186,7 @@ async function preparePaywall({
         topics={frozenCatalog.topics}
         sets={[]}
         hasPrices={false}
+        hasAnswers={false}
         topic={frozenCatalog.topics.find(({ id }) => id === topic) ?? topicWith(phrase?.id)}
         accessStore={accessStore}
         memory={memory}

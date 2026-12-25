@@ -41,6 +41,8 @@ export function bendLine({ stage, from, scale, motion }: BendOptions): () => voi
       strokes = bendingStrokes(stage, from, scale);
       if (strokes.length === 0) return;
       start = time;
+    } else if (strokes.some((stroke) => stroke.hasMoved())) {
+      strokes = bendingStrokes(stage, from, scale);
     }
     const passed = time - start;
     const share = slowFastSlow(Math.min(1, passed / bendTime));
@@ -73,6 +75,8 @@ const homeTime = 500;
 const crossing = 0.2;
 
 interface BendingStroke {
+  /** Whether it stands elsewhere than when it was measured, as when the words get another size. */
+  hasMoved(): boolean;
   bend(share: number): void;
   restore(): void;
   /** A point on the stroke as it is bent now, in px of the page. */
@@ -140,6 +144,10 @@ function bendingStroke(
   let now = straight;
   svg.style.animation = "none";
   return {
+    hasMoved() {
+      const { left, top } = svg.getBoundingClientRect();
+      return left !== box.left || top !== box.top;
+    },
     bend(share) {
       now = {
         start: between(straight.start, bent.start, share),

@@ -1,3 +1,4 @@
+import { answersTitle } from "../answer-drill/answers-words.ts";
 import { pricesTitle } from "../price-drill/prices-words.ts";
 import { soundsTitle } from "../sounds/sounds-link.tsx";
 import type { OfferCounts } from "./offer.ts";
@@ -26,13 +27,14 @@ export function passLines({ pass, passReplies }: OfferCounts): readonly PassLine
 
 /** Everything that needs no Pass, as one sentence. */
 export function alwaysFree(counts: OfferCounts): string {
-  const { free, dishes, hasPrices, hasSoundIntro, hasFirstConversation } = counts;
+  const { free, dishes, hasPrices, hasAnswers, hasSoundIntro, hasFirstConversation } = counts;
   const parts = [
     counted(free.phrases, "phrase with its replies", "phrases with their replies"),
     counted(free.wordSets, "set of words", "sets of words"),
     counted(free.buildUps, "sentence to build", "sentences to build"),
     counted(dishes, "dish", "dishes"),
     hasPrices ? `“${pricesTitle}”` : undefined,
+    hasAnswers ? `“${answersTitle}” with the free phrases` : undefined,
     hasSoundIntro ? `“${soundsTitle}”` : undefined,
     hasFirstConversation ? "the first conversation" : undefined,
   ].filter((part) => part !== undefined);

@@ -18,10 +18,10 @@ const content = createContentCatalog(
 
 useAppPage("topic-pictures-test", [390, 844]);
 
-test("on a phone every Topic in the list has its small picture, a locked one too", async () => {
+test("on a phone every row of the list has its small picture, a locked one too", async () => {
   await open("/phrases");
-  expect(pictures().map(sizeOf)).toEqual([56, 56, 56]);
-  expect(pictures().map(drawingOf)).toEqual(["small", undefined, "small"]);
+  expect(pictures().map(sizeOf)).toEqual([56, 56, 56, 56]);
+  expect(pictures().map(drawingOf)).toEqual(["small", "small", undefined, "small"]);
 });
 
 test("a Topic whose picture is not drawn yet has a plain coloured square", async () => {
@@ -45,7 +45,7 @@ test("a Topic and Home show the large drawing on a phone", async () => {
 test("on a desktop the list has small pictures and the open Topic a large one", async () => {
   await page.viewport(1440, 900);
   await open("/topics/greetings");
-  expect(pictures().map(sizeOf).toSorted()).toEqual([160, 44, 44, 44]);
+  expect(pictures().map(sizeOf).toSorted()).toEqual([160, 44, 44, 44, 44]);
   expect(
     pictures()
       .filter((picture) => drawingOf(picture) === "large")
@@ -77,7 +77,7 @@ test("with very large text the title takes the place of the picture in the list"
   await page.viewport(360, 640);
   await zoomText(2);
   await open("/phrases");
-  expect(pictures().map(sizeOf)).toEqual([0, 0, 0]);
+  expect(pictures().map(sizeOf)).toEqual([0, 0, 0, 0]);
 });
 
 async function open(path: string) {

@@ -6,6 +6,7 @@ import {
   useRouter,
 } from "@tanstack/react-router";
 import { useRef } from "react";
+import { hasAnswers } from "../features/answer-drill/met-phrases.ts";
 import { countOffer } from "../features/paywall/offer.ts";
 import { PaywallScreen } from "../features/paywall/paywall-screen.tsx";
 import { readListSearch } from "../features/saved/list-search.parse.ts";
@@ -119,6 +120,7 @@ function Paywall() {
       topics={content.topics}
       sets={content.wordSets}
       hasPrices={content.priceCount > 0}
+      hasAnswers={hasAnswers(content.phrases)}
       set={set}
       topic={topic}
       accessStore={access}

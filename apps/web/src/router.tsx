@@ -20,6 +20,7 @@ import { BUILD_MODE } from "./build-mode.ts";
 import { AppErrorView } from "./components/app-error-view.tsx";
 import { PageNotFound } from "./components/page-problem.tsx";
 import { createDbConnection } from "./db/use-street-thai-db.ts";
+import { createMissedStore } from "./features/answer-drill/missed-store.ts";
 import { createConversationStore } from "./features/conversation/conversation-store.ts";
 import { createFirstSave } from "./features/saved/first-save.ts";
 import { createSavedStore } from "./features/saved/saved-store.ts";
@@ -78,6 +79,7 @@ export function getRouter() {
     saved: createSavedStore({ connection: db, clock }),
     firstSave: createFirstSave(() => window.localStorage),
     places: createPlaceStore(() => window.localStorage),
+    missedAnswers: createMissedStore(() => window.localStorage),
     focusReturn: createFocusReturn(),
     listScroll: createListScroll(),
     stage: createStageMemory(),

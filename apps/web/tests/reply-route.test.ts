@@ -17,6 +17,7 @@ import { createDbConnection } from "../src/db/use-street-thai-db.ts";
 import { createConversationStore } from "../src/features/conversation/conversation-store.ts";
 import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createFirstSave } from "../src/features/saved/first-save.ts";
+import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
 import { createSavedStore } from "../src/features/saved/saved-store.ts";
 import { createEnglishFirst } from "../src/features/words/english-first.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
@@ -72,6 +73,7 @@ function contextWith(phrase: PhraseCard): RouterContext {
     lastAccess: { read: () => undefined },
     saved: createSavedStore({ connection: db, clock }),
     places: placeStore(),
+    missedAnswers: createMissedStore(() => window.localStorage),
     firstSave: createFirstSave(() => window.localStorage),
     focusReturn: createFocusReturn(),
     listScroll: createListScroll(),

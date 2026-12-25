@@ -1,0 +1,192 @@
+import type { Voice } from "@streetthai/content";
+import { useNavigate } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import type { AudioPlayer } from "../../audio/audio-player.ts";
+import type { RideMotion } from "../../ride/ride-motion.ts";
+import type { StageMemory } from "../../stage/stage-memory.ts";
+import { PriceScreenFrame } from "../price-drill/price-question-screen.tsx";
+import type { PricesExit } from "../price-drill/prices-search.ts";
+import { AnswerEndScreen } from "./answer-end-screen.tsx";
+import { AnswerEndStage } from "./answer-end-stage.tsx";
+import { AnswerQuestionScreen } from "./answer-question-screen.tsx";
+import { AnswerQuestionStage } from "./answer-question-stage.tsx";
+import { answerQuestions, type AnswerSource, type Random } from "./answer-questions.ts";
+import {
+  heardBefore,
+  inVoice,
+  keepAsked,
+  keepRun,
+  keptRun,
+  nextAnswer,
+  openAnswer,
+  pickMeaning,
+  retryMissed,
+  skipAnswer,
+  startRun,
+  type AnswerRun,
+} from "./answer-run.ts";
+import { answersTitle } from "./answers-words.ts";
+import type { MissedStore } from "./missed-store.ts";
+
+export interface AnswerDrillProps {
+  /** The phrases to ask about, or `undefined` while they load. */
+  source: Pick<AnswerSource, "met" | "starters"> | undefined;
+  random: Random;
+  audio: AudioPlayer;
+  exit: PricesExit;
+  /** Keeps what was asked in this visit, and on a desktop an unfinished run. */
+  memory: StageMemory;
+  /** Keeps the missed answers on the device for a later run. */
+  missed: MissedStore;
+  /** Whether it stands on a desktop stage. */
+  onStage?: boolean;
+  motion?: RideMotion | undefined;
+}
+
+/**
+ * Listen to answers: the Learner sees a phrase, hears a short answer and picks what it means. It opens at the
+ * first answer and waits silently for the first tap on Play; every later one plays by itself. At the end the
+ * missed ones can be asked again.
+ */
+export function AnswerDrill({ source, ...drill }: AnswerDrillProps) {
+  if (source === undefined) return <Waiting {...drill} />;
+  return <Drill source={source} {...drill} />;
+}
+
+interface LoadedDrillProps extends AnswerDrillProps {
+  source: NonNullable<AnswerDrillProps["source"]>;
+}
+
+function Drill({
+  source,
+  random,
+  audio,
+  exit,
+  memory,
+  missed,
+  onStage = false,
+  motion,
+}: LoadedDrillProps) {
+  const navigate = useNavigate();
+  const [run, setRun] = useState<AnswerRun>(() => (onStage && openRun()) || newRun("female"));
+  const [voice, setVoice] = useState<Voice>(run.questions[0]?.voice ?? "female");
+  const [playsNext, setPlaysNext] = useState(false);
+  const question = openAnswer(run);
+  const { round, questions } = run;
+
+  useEffect(() => {
+    if (onStage) keepRun(memory, run);
+  }, [memory, onStage, run]);
+
+  /** The unfinished run of this visit, unless a phrase of it is closed by now, as after the Pass ended. */
+  function openRun(): AnswerRun | undefined {
+    const kept = keptRun(memory);
+    const open = new Set([...source.met, ...source.starters].map(({ id }) => id));
+    return kept?.questions.every(({ id }) => open.has(id)) === true ? kept : undefined;
+  }
+
+  function newRun(stageVoice: Voice): AnswerRun {
+    const asked = startRun(
+      answerQuestions({ ...source, heard: heardBefore(memory, missed.read()) }, random),
+    );
+    return onStage ? inVoice(asked, stageVoice) : asked;
+  }
+
+  function goOn(next: AnswerRun) {
+    setPlaysNext(true);
+    setRun(next);
+  }
+
+  function leave(by: "click" | "key") {
+    exit.onLeave(by);
+    void navigate(exit.link);
+  }
+
+  function pick(meaning: string) {
+    if (question === undefined) return;
+    if (!run.lastPicks.has(question.id)) {
+      keepAsked(memory, question);
+      missed.record(question.id, question.meaning, meaning === question.meaning);
+    }
+    setRun(pickMeaning(run, meaning));
+  }
+
+  function skip() {
+    const next = skipAnswer(run);
+    if (next.questions.length > 0) {
+      goOn(next);
+      return;
+    }
+    keepRun(memory, next);
+    leave("click");
+  }
+
+  function retry() {
+    goOn(retryMissed(run, random));
+  }
+
+  function startAgain() {
+    setPlaysNext(false);
+    setRun(newRun(voice));
+  }
+
+  if (question !== undefined) {
+    const shared = {
+      question,
+      total: round.ids.length,
+      audio,
+      exit,
+      pick: round.pick,
+      onPick: pick,
+      onNext: () => goOn(nextAnswer(run)),
+      onSkip: skip,
+      motion,
+    };
+    return onStage ? (
+      <AnswerQuestionStage
+        key={question.id}
+        {...shared}
+        index={round.index}
+        onVoiceChange={(chosen) => {
+          setVoice(chosen);
+          setRun(inVoice(run, chosen));
+        }}
+        onClose={() => leave("key")}
+        playAtOnce={playsNext}
+      />
+    ) : (
+      <AnswerQuestionScreen
+        key={question.id}
+        {...shared}
+        position={round.index + 1}
+        playsByItself={playsNext}
+      />
+    );
+  }
+  if (questions.length === 0) return <Waiting exit={exit} onStage={onStage} text={nothingToAsk} />;
+  const end = { run, audio, exit, onRetry: retry, onAgain: startAgain, motion };
+  return onStage ? (
+    <AnswerEndStage {...end} onClose={() => leave("key")} />
+  ) : (
+    <AnswerEndScreen {...end} />
+  );
+}
+
+interface WaitingProps extends Pick<AnswerDrillProps, "exit" | "onStage"> {
+  /** What to say when there is nothing to wait for. */
+  text?: string;
+}
+
+/** Stands while the phrases load, and when this build has none to ask about. */
+function Waiting({ exit, onStage = false, text }: WaitingProps) {
+  const words = (
+    <div aria-busy={text === undefined} className="flex flex-col gap-2 px-6 pt-4">
+      <h1 className={text === undefined ? "sr-only" : "text-ui-xl font-medium"}>{answersTitle}</h1>
+      {text !== undefined && <p className="text-ui-md text-muted-foreground">{text}</p>}
+    </div>
+  );
+  if (onStage) return <main className="h-dvh bg-background pt-5 text-foreground">{words}</main>;
+  return <PriceScreenFrame exit={exit}>{words}</PriceScreenFrame>;
+}
+
+const nothingToAsk = "No answers to practise yet.";

@@ -39,6 +39,8 @@ export interface PaywallDesktopFrameProps {
   sets: readonly WordSetSummary[];
   /** Whether the list of Topics leads to Listen to prices. */
   hasPrices: boolean;
+  /** Whether it leads to Listen to answers. */
+  hasAnswers: boolean;
   /** The locked Word Set that led here. */
   set?: WordSetSummary | undefined;
   topic?: TopicSummary | undefined;
@@ -173,6 +175,7 @@ function OfferPane({
   topics,
   sets,
   hasPrices,
+  hasAnswers,
   set,
   topic,
   phrase,
@@ -217,6 +220,7 @@ function OfferPane({
         savedCount={saved?.rows?.length}
         sets={sets}
         hasPrices={hasPrices}
+        hasAnswers={hasAnswers}
         onReopen={onClose}
         waiting={waiting}
       />

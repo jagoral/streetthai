@@ -3,6 +3,7 @@ import { createFileRoute, useLocation } from "@tanstack/react-router";
 import { useEffect, useLayoutEffect } from "react";
 import { useAccess } from "../../billing/access-store.ts";
 import { useListAccess, useTopicAccess } from "../../billing/last-access.ts";
+import { hasAnswers } from "../../features/answer-drill/met-phrases.ts";
 import {
   useLearnerVoice,
   useLearnerVoiceChoice,
@@ -47,6 +48,7 @@ function PhrasesOnPhone() {
       savedCount={useSavedRows(saved, content.phrases)?.length}
       sets={content.wordSets}
       hasPrices={content.priceCount > 0}
+      hasAnswers={hasAnswers(content.phrases)}
     />
   );
 }
@@ -93,6 +95,7 @@ function PhrasesOnDesktop() {
       opensLast
       sets={content.wordSets}
       hasPrices={content.priceCount > 0}
+      hasAnswers={hasAnswers(content.phrases)}
       savedCount={useSavedRows(saved, content.phrases)?.length}
       listAccess={useListAccess(access, lastAccess)}
       access={useTopicAccess(access, lastAccess)}

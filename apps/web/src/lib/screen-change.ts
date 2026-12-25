@@ -105,12 +105,12 @@ function phoneTypes({ fromLocation, toLocation }: Navigation): string[] | false 
   return [...types, "tune", ...(to === "/" ? ["home"] : [])];
 }
 
-/** How many screens lie under this one. A Word Set lies between its list and the phrase it ends on, and Listen to prices over the set that leads there. The Paywall, the intro, the first conversation and the legal pages open from any other. */
+/** How many screens lie under this one. A Word Set lies between its list and the phrase it ends on, and Listen to prices over the set that leads there, with Listen to answers beside it. The Paywall, the intro, the first conversation and the legal pages open from any other. */
 function depthOf(path: string): number {
   const at = trimmed(path);
   if (tabs.includes(at)) return 0;
   if (at.startsWith("/phrases/words/")) return 1.5;
-  if (at === "/prices") return 1.75;
+  if (at === "/prices" || at === "/answers") return 1.75;
   if (isPhrase(at)) return 2;
   if (at === "/plans" || at === "/sounds" || at === "/hello") return 4;
   if (/^\/(privacy|terms|refund)$/.test(at)) return 5;
