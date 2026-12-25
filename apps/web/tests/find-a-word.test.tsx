@@ -69,7 +69,7 @@ test("nothing found says so, and Clear and Escape bring the list back", async ()
   await field().fill("elephant");
   await expect
     .element(page.getByRole("status"))
-    .toHaveTextContent("The app does not have “elephant”. Try another word.");
+    .toHaveTextContent("No word or phrase for “elephant” here. Try another word.");
   expect(headings().length).toBeGreaterThan(1);
   await page.getByRole("button", { name: "Clear" }).click();
   await expect.element(field()).toHaveFocus();
@@ -80,6 +80,14 @@ test("nothing found says so, and Clear and Escape bring the list back", async ()
   await expect.element(field()).toHaveValue("");
   await userEvent.keyboard("ma{Enter}");
   await expect.element(field()).not.toHaveFocus();
+});
+
+test("the name of a dish, which stands in Food, is not called missing from the app", async () => {
+  await open(withPass);
+  await field().fill("som tam");
+  await expect
+    .element(page.getByRole("status"))
+    .toHaveTextContent("No word or phrase for “som tam” here. Try another word.");
 });
 
 test("what was looked for is still there on the way back from a set, and gone after Phrases", async () => {
@@ -271,6 +279,10 @@ test("on a desktop the open set steps back while it is not a result, and is clea
   await expect.poll(stageOpacity).toBe(0.5);
   await page.getByRole("link", { name: /^Colours, 10 words/ }).click();
   await expect.element(page.getByRole("heading", { name: "Colours" }).first()).toBeVisible();
+  await expect.poll(stageOpacity).toBe(1);
+  await field().fill("mango");
+  await expect.poll(stageOpacity).toBe(0.5);
+  await field().fill("sky blue");
   await expect.poll(stageOpacity).toBe(1);
 });
 

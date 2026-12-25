@@ -198,7 +198,7 @@ export function FoundStatus({ found, text }: FoundStatusProps) {
     <p role="status" className={hasNothing ? "pt-3.5 pb-2 text-ui-lead text-pretty" : "sr-only"}>
       {hasNothing ? (
         <>
-          The app does not have “{text.trim()}”.{" "}
+          No word or phrase for “{text.trim()}” here.{" "}
           <span className="inline-block">Try another word.</span>
         </>
       ) : (

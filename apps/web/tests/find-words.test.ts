@@ -38,6 +38,13 @@ test("a word that begins with the letters comes first, and one that fits only in
 test("a set with the text in its name goes first when no word has the text itself", () => {
   expect(["colour", "color", "colors", "fruits"].map(isSetFirst)).toEqual([true, true, true, true]);
   expect(["co", "mango"].map(isSetFirst)).toEqual([false, false]);
+  const [fruits] = sets.filter(({ id }) => id === "fruits");
+  if (fruits === undefined) throw new Error("the library has no fruits");
+  const words = [{ id: "cool", meaning: "air conditioner" }];
+  const named = (title: string, text: string) =>
+    findWords({ sets: [{ ...fruits, title, words }], phrases: [], topics }, text)?.setsFirst;
+  expect(named("Everyday actions", "ac")).toBe(false);
+  expect(["country", "countries"].map((text) => named("Countries", text))).toEqual([true, true]);
 });
 
 test("the count leaves out a part without a result", () => {
@@ -91,12 +98,17 @@ test("another English word for the same thing finds it too, after what has the w
   const free = { ...first, meaning: "Where is the restroom?", access: "free" as const };
   const found = findWords({ sets: [], phrases: [paid, free], topics }, "toilet");
   expect(found?.phrases.map(({ phrase }) => phrase)).toEqual([free, paid]);
+  const business = { ...first, meaning: "business owner", access: "free" as const };
+  const bus = { ...first, meaning: "bus", access: "pass" as const };
+  const exact = findWords({ sets: [], phrases: [business, bus], topics }, "bus");
+  expect(exact?.phrases.map(({ phrase }) => phrase)).toEqual([bus, business]);
   expect(look("bathr", rooms)).toEqual(["Where is the restroom?"]);
   expect(look("bat", rooms)).toEqual([]);
   expect(look("toilets", rooms)).toHaveLength(2);
   expect(look("bookings", ["I have a booking."])).toHaveLength(1);
   expect(look("his", ["Hello!"])).toEqual([]);
   expect(look("press", ["This is a present."])).toEqual([]);
+  expect(look("does", ["Do you have a menu?"])).toEqual([]);
   expect(look("classes", ["A cooking class, please."])).toHaveLength(1);
   expect(look("mangos", ["A mangosteen", "I like mango", "Two mangoes"])).toEqual([
     "I like mango",

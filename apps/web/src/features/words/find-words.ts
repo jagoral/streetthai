@@ -15,7 +15,7 @@ export interface Found {
   readonly words: readonly FoundWord[];
   /** The sets with a name that fits. */
   readonly sets: readonly WordSetSummary[];
-  /** Whether no word has the text itself, so that a set with it in its name is the better answer. */
+  /** Whether a set has the text as a whole word in its name and no word has it, so that the set is the answer. */
   readonly setsFirst: boolean;
   readonly phrases: readonly FoundPhrase[];
 }
@@ -30,9 +30,9 @@ export interface FindIn {
 
 /**
  * What stands under `text` in the English words, in the names of the sets and in the meanings of the phrases,
- * at the start of any word, or `undefined` before the second letter. What is free comes first, for everybody, as
- * the free Topics do. Then `text` as a whole word goes before the single thing of a plural, such as "mango" for
- * "mangos", and that before the start of a longer word. At the beginning goes before later on. After them come
+ * at the start of any word, or `undefined` before the second letter. What is exactly `text` comes first, then
+ * what is free, for everybody, as the free Topics do. Then `text` as a whole word goes before its singular or
+ * plural, such as "mango" for "mangos", and that before the start of a longer word. At the beginning goes before later on. After them come
  * those that fit only in their explanation, such as "person (for counting)", and last those that say the same
  * with another English word, such as "restroom" for "toilet".
  */
@@ -40,22 +40,26 @@ export function findWords({ sets, phrases, topics }: FindIn, text: string): Foun
   const wanted = plain(text);
   if (wanted.length < 2) return undefined;
   const others = otherWordsFor(wanted);
-  const singles = singlesOf(wanted).flatMap((single) => [single, `${single}s`, `${single}es`]);
+  const forms = [wanted, ...singlesOf(wanted)].flatMap(withPlurals);
   const has = (english: string, part: string) => ` ${plain(english)}`.includes(` ${part}`);
   const hasWhole = (english: string, part: string) => ` ${plain(english)} `.includes(` ${part} `);
   const fits = (english: string) =>
     [wanted, ...others].some((part) => has(english, part)) ||
-    singles.some((single) => hasWhole(english, single));
+    forms.some((form) => hasWhole(english, form));
+  const isNamed = (title: string) =>
+    [...forms, ...others.flatMap(withPlurals)].some((form) => hasWhole(title, form));
   const rank = (meaning: string) => {
     const said = meaning.replaceAll(/\(.*?\)/g, "");
     const isFirst = (parts: readonly string[]) =>
       parts.some((part) => plain(said).startsWith(part)) ? 0 : 1;
+    if (forms.includes(plain(said))) return exact;
     if (hasWhole(said, wanted)) return isFirst([wanted]);
-    if (singles.some((single) => hasWhole(said, single))) return 2 + isFirst(singles);
+    if (forms.some((form) => hasWhole(said, form))) return 2 + isFirst(forms);
     if (has(said, wanted)) return 4 + isFirst([wanted]);
     return has(meaning, wanted) ? onlyExplained : onlyExplained + 1;
   };
   const order = (one: Ranked, other: Ranked) =>
+    Number(rank(one.meaning) !== exact) - Number(rank(other.meaning) !== exact) ||
     Number(one.access !== "free") - Number(other.access !== "free") ||
     rank(one.meaning) - rank(other.meaning);
   const words = sets
@@ -64,7 +68,9 @@ export function findWords({ sets, phrases, topics }: FindIn, text: string): Foun
     .toSorted((one, other) => order(rankedWord(one), rankedWord(other)));
   return {
     words,
-    setsFirst: words.every(({ word }) => rank(word.meaning) >= onlyExplained),
+    setsFirst:
+      sets.some(({ title }) => isNamed(title)) &&
+      words.every(({ word }) => rank(word.meaning) >= onlyExplained),
     sets: sets.filter(({ title }) => fits(title)),
     phrases: phrases
       .filter(({ meaning }) => fits(meaning))
@@ -85,6 +91,9 @@ export function countFound({ words, sets, phrases }: Omit<Found, "setsFirst">): 
   return [...count(words, "word"), ...count(sets, "set"), ...count(phrases, "phrase")].join(", ");
 }
 
+/** The rank of a meaning that is the text and nothing more. */
+const exact = -1;
+
 /** The rank of a meaning that has the text only in its explanation. */
 const onlyExplained = 6;
 
@@ -103,8 +112,13 @@ function singlesOf(wanted: string): readonly string[] {
   if (wanted.length < 4 || !wanted.endsWith("s")) return [];
   return [
     wanted.slice(0, -1),
-    ...(/(?:s|x|z|o|ch|sh)es$/.test(wanted) ? [wanted.slice(0, -2)] : []),
+    ...(/.{2}(?:s|x|z|o|ch|sh)es$/.test(wanted) ? [wanted.slice(0, -2)] : []),
+    ...(wanted.endsWith("ies") ? [`${wanted.slice(0, -3)}y`] : []),
   ];
+}
+
+function withPlurals(single: string): readonly string[] {
+  return [single, `${single}s`, `${single}es`, single.replace(/y$/, "ies")];
 }
 
 /**
