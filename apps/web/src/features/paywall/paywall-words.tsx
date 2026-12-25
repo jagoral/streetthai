@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import type { CheckoutTotals } from "../../billing/checkout-totals.ts";
 import { formatCalendarDate, remainingCalendarDays } from "../../billing/use-entitlement.ts";
 import { supportEmail } from "../../legal/refund.ts";
+import { afterThePass, alwaysFree, type PassLine } from "./offer-words.ts";
 import { PASS_PRICE, STATEMENT_DESCRIPTOR, type OfferCounts } from "./offer.ts";
 
 export const passName = "90-Day Thailand Pass";
@@ -122,28 +123,14 @@ export function subscribedWords(activeUntil: Date): ResultWords {
   };
 }
 
-export interface CountedWordsProps {
+export interface AlwaysFreeProps {
   counts: OfferCounts;
 }
 
-export function MorePhrases({ counts }: CountedWordsProps) {
+export function AlwaysFree({ counts }: AlwaysFreeProps) {
   return (
     <>
-      {counts.passPhrases} more phrases,{" "}
-      <span className="lg:inline-block">in a male and a female voice</span>
-    </>
-  );
-}
-
-export function MoreReplies({ counts }: CountedWordsProps) {
-  return <>{counts.passReplies} replies you may hear back</>;
-}
-
-export function AlwaysFree({ counts }: CountedWordsProps) {
-  return (
-    <>
-      <span className="font-medium text-foreground">Always free:</span> {counts.freePhrases}{" "}
-      phrases, {counts.dishes} dishes and the price drill.
+      <span className="font-medium text-foreground">Always free:</span> {alwaysFree(counts)}
     </>
   );
 }
@@ -151,8 +138,8 @@ export function AlwaysFree({ counts }: CountedWordsProps) {
 export function AfterThePass() {
   return (
     <>
-      <span className="font-medium text-foreground">After {THAILAND_PASS_DAYS} days:</span> the
-      extra phrases lock. Nothing else changes, and you can extend at any time.
+      <span className="font-medium text-foreground">After {THAILAND_PASS_DAYS} days:</span>{" "}
+      {afterThePass}
     </>
   );
 }
@@ -197,7 +184,14 @@ export const offerIcons = {
   replies: (
     <path d="M6 4.5h12a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1-2.5 2.5h-6.5L7 20.5v-4H6a2.5 2.5 0 0 1-2.5-2.5V7A2.5 2.5 0 0 1 6 4.5z" />
   ),
-} as const satisfies Record<string, ReactNode>;
+  words: (
+    <>
+      <path d="M3.9 17.5L8.1 7l4.2 10.5M5.5 14h5.2" />
+      <circle cx="17" cy="14.3" r="3.2" />
+      <path d="M20.2 11.1V17.5" />
+    </>
+  ),
+} as const satisfies Record<PassLine["icon"], ReactNode>;
 
 const longDate = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",

@@ -35,7 +35,15 @@ export const alert = page.getByRole("alert");
 export const checkout = page.getByRole("dialog", { name: "90-Day Thailand Pass" });
 export const paysByCard = { type: "checkout.payment_started", inOwnWindow: false } as const;
 
-const counts = { passPhrases: 34, passReplies: 68, freePhrases: 15, dishes: 6 };
+const counts = {
+  pass: { phrases: 34, wordSets: 20, buildUps: 5 },
+  passReplies: 68,
+  free: { phrases: 15, wordSets: 7, buildUps: 3 },
+  dishes: 6,
+  hasPrices: true,
+  hasSoundIntro: true,
+  hasFirstConversation: true,
+};
 const unmounts: (() => Promise<void>)[] = [];
 let dbName = "";
 

@@ -1,0 +1,50 @@
+import { pricesTitle } from "../price-drill/prices-words.ts";
+import { soundsTitle } from "../sounds/sounds-link.tsx";
+import type { OfferCounts } from "./offer.ts";
+
+/** One line under "You get". */
+export interface PassLine {
+  readonly icon: "phrases" | "replies" | "words";
+  readonly text: string;
+}
+
+/** Everything the Thailand Pass opens. A kind that this build does not sell is left out. */
+export function passLines({ pass, passReplies }: OfferCounts): readonly PassLine[] {
+  const practice = [
+    counted(pass.wordSets, "more set of words", "more sets of words"),
+    counted(pass.buildUps, "more sentence to build", "more sentences to build"),
+  ].filter((part) => part !== undefined);
+  return [
+    {
+      icon: "phrases",
+      text: `${pass.phrases} more ${pass.phrases === 1 ? "phrase" : "phrases"}, in a male and a female voice`,
+    },
+    { icon: "replies", text: `${passReplies} replies you may hear back` },
+    ...(practice.length === 0 ? [] : [{ icon: "words", text: practice.join(", and ") } as const]),
+  ];
+}
+
+/** Everything that needs no Pass, as one sentence. */
+export function alwaysFree(counts: OfferCounts): string {
+  const { free, dishes, hasPrices, hasSoundIntro, hasFirstConversation } = counts;
+  const parts = [
+    counted(free.phrases, "phrase with its replies", "phrases with their replies"),
+    counted(free.wordSets, "set of words", "sets of words"),
+    counted(free.buildUps, "sentence to build", "sentences to build"),
+    counted(dishes, "dish", "dishes"),
+    hasPrices ? `“${pricesTitle}”` : undefined,
+    hasSoundIntro ? `“${soundsTitle}”` : undefined,
+    hasFirstConversation ? "the first conversation" : undefined,
+  ].filter((part) => part !== undefined);
+  return `${inOneLine.format(parts)}.`;
+}
+
+/** What ends with the Pass. It points at the list, so that the two never differ. */
+export const afterThePass =
+  "everything under “You get” locks. Nothing else changes, and you can extend at any time.";
+
+function counted(count: number, one: string, more: string): string | undefined {
+  return count === 0 ? undefined : `${count} ${count === 1 ? one : more}`;
+}
+
+const inOneLine = new Intl.ListFormat("en-GB", { type: "conjunction" });

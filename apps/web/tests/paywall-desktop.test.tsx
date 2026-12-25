@@ -32,8 +32,9 @@ describe("the offer of a locked phrase", () => {
       "$19.99 once, tax included. Never renews.",
       "34 more phrases, in a male and a female voice",
       "68 replies you may hear back",
-      "Always free: 15 phrases, 6 dishes and the price drill.",
-      "After 90 days: the extra phrases lock. Nothing else changes, and you can extend at any time.",
+      "20 more sets of words, and 5 more sentences to build",
+      "Always free: 15 phrases with their replies, 7 sets of words, 3 sentences to build, 6 dishes, “Listen to prices”, “How to read the sounds” and the first conversation.",
+      "After 90 days: everything under “You get” locks. Nothing else changes, and you can extend at any time.",
       "Audio is a machine voice for now.",
       "Charged once by Paddle. Shows on your statement as PADDLE.NET* STREETTHAI.",
     ]) {
