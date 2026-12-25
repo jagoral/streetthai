@@ -7,12 +7,13 @@ export type StageKeys = Readonly<Record<string, (() => void) | undefined>>;
 export const stageKeyEvent = "stagekey";
 
 /**
- * The keys of a list and its stage. They are off in the rail, in fields and in dialogs, with Ctrl, Alt
- * or Cmd held, and while a key is held down unless `held` has it. Space and Enter belong to the button or link that has the
- * focus, unless it is inside `[data-stage-keys]`, as a list row is. A dialog with that mark leaves the
- * keys on. Space on a radio button or a polite word that is already chosen would do nothing, so
- * the stage takes it. `takes` can leave a key alone at the moment it is pressed, and `held` says what a key
- * does again and again while it is held down.
+ * The keys of a list and its stage. They are off in fields and in dialogs, with Ctrl, Alt or Cmd held, and
+ * while a key is held down unless `held` has it. A control that has the focus keeps the keys that it uses
+ * itself: a button Space and Enter, a link Enter, a tick box and a radio button Space, Enter and the
+ * arrows. The rail keeps Enter and the arrows. Inside `[data-stage-keys]`, as on the open row of a list,
+ * Space and Enter belong to the stage, and a dialog with that mark leaves the keys on. Space on a radio button or a
+ * polite word that is already chosen would do nothing, so the stage takes it. `takes` can leave a key alone
+ * at the moment it is pressed, and `held` says what a key does again and again while it is held down.
  */
 export function useStageKeys(
   keys: StageKeys,
@@ -62,11 +63,15 @@ export function keepFocus(event: MouseEvent): void {
   event.preventDefault();
 }
 
-/** Where a key belongs to something else. The strokes at the top of a page of steps leave the keys on. */
-const otherKeys = 'nav:not([data-slot="trail"]), input, textarea, select, [contenteditable]';
+/** Where every key belongs to something else. */
+const fields = 'input:not([type="radio"], [type="checkbox"]), textarea, select, [contenteditable]';
+const ticks = 'input[type="radio"], input[type="checkbox"]';
+/** The strokes at the top of a page of steps are no such menu: they leave the keys on. */
+const menus = 'nav:not([data-slot="trail"])';
 /** The stroke of the open step, a button that does nothing. It keeps the focus after a step back. */
 const openStroke = '[data-slot="trail"] [aria-current="step"]';
 const pressesControls = new Set([" ", "Enter"]);
+const movesInControls = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]);
 
 /** Give it to a button that must not work again and again while Enter or Space is held, as `onKeyDown`. */
 export function ignoreHeldKey(
@@ -80,9 +85,16 @@ function isForStage(event: KeyboardEvent): boolean {
   if (document.querySelector('[role="dialog"]:not([data-stage-keys])') !== null) return false;
   const { target } = event;
   if (!(target instanceof Element)) return true;
-  if (target.matches('input[type="radio"]')) return event.key === " " && target.matches(":checked");
-  if (target.closest(otherKeys) !== null) return false;
-  if (!pressesControls.has(event.key)) return true;
+  if (target.closest(fields) !== null) return false;
+  if (event.key === " " && target.matches('input[type="radio"]:checked')) return true;
+  const presses = pressesControls.has(event.key);
+  const moves = movesInControls.has(event.key);
+  if (target.matches(ticks)) return !presses && !moves;
+  if (moves) return target.closest(menus) === null;
+  if (!presses) return true;
   if (target.closest(openStroke) !== null) return true;
-  return target.closest("[data-stage-keys]") !== null || target.closest("a, button") === null;
+  return (
+    target.closest("[data-stage-keys]") !== null ||
+    target.closest(event.key === " " ? "button" : "a, button") === null
+  );
 }

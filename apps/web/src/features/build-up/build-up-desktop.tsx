@@ -14,10 +14,18 @@ export interface BuildUpDesktopProps extends Omit<BuildUpStageProps, "onPlayback
   access: ListAccess | undefined;
   places: TopicPaneProps["places"];
   memory: StageMemory;
+  focusReturn: TopicPaneProps["focusReturn"];
 }
 
 /** A Build-up on a desktop: on the stage, beside the phrases of its Topic. Key it by the Build-up. */
-export function BuildUpDesktop({ topic, access, places, memory, ...stage }: BuildUpDesktopProps) {
+export function BuildUpDesktop({
+  topic,
+  access,
+  places,
+  memory,
+  focusReturn,
+  ...stage
+}: BuildUpDesktopProps) {
   const { summary } = stage.buildUp;
   const [playback, setPlayback] = useState<StagePlayback | undefined>(undefined);
   const isOpen = phraseGate(summary, access) === "open";
@@ -30,6 +38,7 @@ export function BuildUpDesktop({ topic, access, places, memory, ...stage }: Buil
           access={access}
           places={places}
           memory={memory}
+          focusReturn={focusReturn}
           playing={playback?.playing === true}
           onReplay={playback?.toggle}
         />

@@ -10,7 +10,8 @@ import { AnswerEndScreen } from "./answer-end-screen.tsx";
 import { AnswerEndStage } from "./answer-end-stage.tsx";
 import { AnswerQuestionScreen } from "./answer-question-screen.tsx";
 import { AnswerQuestionStage } from "./answer-question-stage.tsx";
-import { answerQuestions, type AnswerSource, type Random } from "./answer-questions.ts";
+import type { Random } from "../../lib/shuffled.ts";
+import { answerQuestions, type AnswerSource } from "./answer-questions.ts";
 import {
   heardBefore,
   inVoice,
@@ -32,6 +33,8 @@ import type { MissedStore } from "./missed-store.ts";
 export interface AnswerDrillProps {
   /** The phrases to ask about, or `undefined` while they load. */
   source: Pick<AnswerSource, "met" | "starters"> | undefined;
+  /** The voice of the Learner, which says their own line. */
+  ownVoice: Voice;
   random: Random;
   audio: AudioPlayer;
   exit: PricesExit;
@@ -60,6 +63,7 @@ interface LoadedDrillProps extends AnswerDrillProps {
 
 function Drill({
   source,
+  ownVoice,
   random,
   audio,
   exit,
@@ -138,6 +142,7 @@ function Drill({
   if (question !== undefined) {
     const shared = {
       question,
+      own: question.own[ownVoice],
       total: round.ids.length,
       audio,
       exit,

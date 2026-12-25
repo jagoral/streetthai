@@ -37,13 +37,7 @@
     @slot;
   }
 }
-/* A phone on which the last step of a Build-up is taller than the screen. */
-@custom-variant low {
-  @media (height < 46rem) and (width < 30rem) {
-    @slot;
-  }
-}
-/* A low phone on which that step has room for one sentence about what comes next. */
+/* A low phone, on which the last step of a Build-up needs every row. */
 @custom-variant brief {
   @media (height < 40rem) and (width < 30rem) {
     @slot;
@@ -1072,6 +1066,18 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
 
   .stage-list-row {
     @apply flex min-h-11 shrink-0 items-center gap-1 rounded-[1.125rem] py-2.5 pr-3 pl-3.5 text-ui-md transition-[background-color,color] duration-120 ease-settle select-none hover:bg-muted active:bg-tab-pill focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground in-data-pointer:focus-visible:outline-transparent grand:min-h-12.5 grand:text-ui-lead-lg dark:hover:bg-card dark:active:bg-tab-pill;
+  }
+
+  .topic-list-row {
+    @apply gap-1.5 py-1.75 text-ui-note leading-5.5 grand:text-ui-lead;
+  }
+
+  .topic-text-row {
+    @apply flex min-h-11 items-center px-3 py-2 text-ui-lead text-muted-foreground wrap-anywhere;
+  }
+
+  .stage-list-row-number {
+    @apply min-w-6 shrink-0 text-right text-ui-sm font-normal text-muted-foreground tabular-nums grand:text-ui-md;
   }
 
   .stage-list-row-words {

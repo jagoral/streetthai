@@ -168,11 +168,17 @@ export const dishDescriptionSchema = english
   .max(160, "A dish is described in at most 160 characters.")
   .regex(/^\p{Lu}/u, "It starts with a capital letter.");
 
+/** One English sentence about an order that its picture alone would get wrong. Only the Learner reads it. */
+export const dishNoteSchema = english
+  .max(120, "A dish has a note of at most 120 characters.")
+  .regex(/^\p{Lu}.*\.$/u, "It is a sentence.");
+
 export const dishSchema = z.strictObject({
   slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
   status: z.enum(reviewStatuses),
   name: z.string().trim().min(1),
   description: dishDescriptionSchema,
+  note: dishNoteSchema.optional(),
   sentences: z.record(z.enum(voices), dishSentenceSchema).superRefine(eachMatchesItsVoice),
 });
 

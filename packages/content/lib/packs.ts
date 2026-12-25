@@ -226,6 +226,13 @@ const committedPackEntries: readonly PackEntry[] = [
     },
   },
   {
+    id: "drinks",
+    async load() {
+      const module = await import("../../../src/content/packs/drinks.json");
+      return module.default;
+    },
+  },
+  {
     id: "fruits",
     async load() {
       const module = await import("../../../src/content/packs/fruits.json");
@@ -359,9 +366,23 @@ const committedPackEntries: readonly PackEntry[] = [
     },
   },
   {
+    id: "i-you-we",
+    async load() {
+      const module = await import("../../../src/content/packs/i-you-we.json");
+      return module.default;
+    },
+  },
+  {
     id: "people",
     async load() {
       const module = await import("../../../src/content/packs/people.json");
+      return module.default;
+    },
+  },
+  {
+    id: "animals",
+    async load() {
+      const module = await import("../../../src/content/packs/animals.json");
       return module.default;
     },
   },

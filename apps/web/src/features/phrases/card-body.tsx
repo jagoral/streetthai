@@ -48,8 +48,6 @@ export interface StepsInCard {
   /** The step that the replies belong to, and whether it is open. */
   readonly last: number;
   readonly isLast: boolean;
-  /** Whether a clip failed. The line about it needs room over the player, so the replies stand first then. */
-  readonly hasFailed: boolean;
 }
 
 /**
@@ -184,6 +182,7 @@ export function CardBody({
         isPlaying={isPlaying}
         onChoose={choose}
         steps={steps}
+        isAfterFoot={isInSteps && fit.isTall}
       />
       {card.cue !== undefined && (
         <div className={cn(lineRowsClassName, afterFootClassName)}>
@@ -198,7 +197,7 @@ export function CardBody({
           data-arrives={steps?.last}
           className={cn(
             "pt-5 text-center empty:hidden short:pt-1 short:pb-3",
-            steps !== undefined && "low:pb-3 brief:pt-1",
+            steps !== undefined && "brief:pt-1 brief:pb-3",
             steps !== undefined &&
               !steps.isLast &&
               "pointer-events-none invisible absolute inset-x-6 bottom-0",
@@ -230,11 +229,21 @@ interface ReplyRowsProps {
   reply?: number | undefined;
   isPlaying: boolean;
   onChoose: (reply: number, at: number) => void;
-  steps?: Omit<StepsInCard, "content"> | undefined;
+  steps?: Pick<StepsInCard, "last" | "isLast"> | undefined;
+  /** Whether they stand under the foot, because the page of steps is taller than the screen. */
+  isAfterFoot: boolean;
 }
 
 /** What they may say back, one row for each Reply Variant. The row of the large one is filled. */
-function ReplyRows({ card, voice, reply, isPlaying, onChoose, steps }: ReplyRowsProps) {
+function ReplyRows({
+  card,
+  voice,
+  reply,
+  isPlaying,
+  onChoose,
+  steps,
+  isAfterFoot,
+}: ReplyRowsProps) {
   if (card.replyVariants.length === 0) return null;
   const isAway = steps !== undefined && !steps.isLast;
   return (
@@ -246,7 +255,8 @@ function ReplyRows({ card, voice, reply, isPlaying, onChoose, steps }: ReplyRows
       inert={isAway}
       className={cn(
         lineRowsClassName,
-        steps === undefined ? afterFootClassName : !steps.hasFailed && "low:order-1",
+        afterFootClassName,
+        isAfterFoot && "order-1",
         isAway && "pointer-events-none invisible absolute inset-x-6 bottom-0",
       )}
     >

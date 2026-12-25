@@ -32,19 +32,32 @@ test("the open place is there after the app was closed, until the conversation i
   const store = createConversationStore(() => local);
   const reopened = () => createConversationStore(() => local).readPlace();
   expect(reopened()).toBeUndefined();
-  for (const place of places.slice(1)) {
+  for (const place of places.slice(1, -1)) {
     store.keepPlace(place);
     expect(reopened()).toEqual(place);
   }
+  store.keepPlace({ part: "done" });
+  expect(reopened(), "the end is no place to go on from").toBeUndefined();
+  store.keepPlace({ part: "lines" });
   store.forgetPlace();
   expect(reopened()).toBeUndefined();
 });
 
 test("the first line is no place to go on from, because Start opens it", () => {
   const store = createConversationStore(() => storage());
-  store.keepPlace({ part: "learn", key: "name" });
   store.keepPlace({ part: "learn", key: "hello" });
   expect(store.readPlace()).toBeUndefined();
+});
+
+test("who starts again keeps the farthest place, until they come farther", () => {
+  const local = storage();
+  const store = createConversationStore(() => local);
+  store.keepPlace({ part: "talk", key: "hello" });
+  store.keepPlace({ part: "learn", key: "hello" });
+  store.keepPlace({ part: "learn", key: "own-name" });
+  expect(store.readPlace()).toEqual({ part: "talk", key: "hello" });
+  store.keepPlace({ part: "talk", key: "own-name" });
+  expect(store.readPlace()).toEqual({ part: "talk", key: "own-name" });
 });
 
 test("without storage the place lasts until the app is closed, and an unknown one counts as nothing", () => {

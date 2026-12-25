@@ -2,10 +2,11 @@ import type { PhraseAccess, PhraseSummary, TopicSummary } from "@streetthai/cont
 import { expect, test } from "vitest";
 import {
   nextOnHome,
-  startOfScene,
+  phraseAfterBuildUp,
   startOfTopic,
   type NextPhrase,
 } from "../src/features/topics/next-phrase.ts";
+import { openedIds, progressIn } from "../src/features/topics/opened-phrases.ts";
 import { parsePlaces } from "../src/features/topics/places.parse.ts";
 import {
   createPlaceStore,
@@ -129,14 +130,22 @@ test("a Topic that is gone through again keeps its place there, also after a phr
   expect(shown(startOfTopic(taxi, store.read()))).toBe("taxi/ride/meter 1");
 });
 
-test("a Build-up opens its Scene after the place in it, or from the start", () => {
-  const { scenes } = topicOf("market", "free", { fruit: ["ripe", "sweet", "cut"] });
-  const [scene] = scenes;
-  if (scene === undefined) throw new Error("the Topic has no Scene");
-  const opens = [[], ["ripe"], ["ripe", "sweet"], ["ripe", "sweet", "cut"], ["elsewhere"]].map(
-    (opened) => startOfScene(scene, { opened, recent: opened })?.id,
-  );
-  expect(opens).toEqual(["ripe", "sweet", "cut", "ripe", "ripe"]);
+test("after a Build-up comes a phrase that was not opened, first in its Scene and then in its Topic", () => {
+  const stalls = topicOf("market", "free", {
+    greet: ["hello", "bye"],
+    fruit: ["ripe", "sweet", "cut"],
+    pay: ["cash", "card"],
+  });
+  const after = (...opened: readonly string[]) =>
+    phraseAfterBuildUp(stalls, { id: "sweet" }, { opened, recent: opened })?.id;
+  expect(after()).toBe("ripe");
+  expect(after("ripe"), "not the sentence that was just built").toBe("cut");
+  expect(after("elsewhere")).toBe("ripe");
+  expect(after("ripe", "sweet", "cut")).toBe("cash");
+  expect(after("cash", "ripe", "cut")).toBe("card");
+  expect(after("ripe", "sweet", "cut", "cash", "card")).toBe("hello");
+  expect(after("hello", "bye", "ripe", "cut", "cash", "card")).toBeUndefined();
+  expect(after("hello", "bye", "ripe", "sweet", "cut", "cash", "card")).toBeUndefined();
 });
 
 test("a phrase that this build does not have counts for nothing", () => {
@@ -283,3 +292,32 @@ function topicOf(
     bestKnown: { id, meaning: id, strokes: { male: [], female: [] } },
   };
 }
+
+test("a sentence that was only built counts as opened, and moves the place of nobody", () => {
+  const store = placeStore();
+  open(store, "stop");
+  const home = shown(nextOnHome(topics, store.read(), true));
+  const start = shown(startOfTopic(taxi, store.read()));
+  store.build({ id: "meter" });
+  store.build({ id: "hi" });
+  expect(openedIds(store.read())).toEqual(new Set(["stop", "meter", "hi"]));
+  expect(progressIn(taxi, store.read()).isFinished).toBe(true);
+  expect(shown(nextOnHome(topics, store.read(), true))).toBe(home);
+  expect(shown(startOfTopic(taxi, store.read()))).toBe(start);
+  expect(startOfTopic(taxi, store.read())?.isRepeat, "the Topic is finished everywhere").toBe(true);
+  expect(phraseAfterBuildUp(taxi, { id: "meter" }, store.read())).toBeUndefined();
+  open(store, "meter");
+  expect(store.read().built, "opening a phrase keeps what was built").toEqual(["meter", "hi"]);
+});
+
+test("places that were kept before a Build-up could count are still read", () => {
+  const device = new Map([[placesKey, JSON.stringify({ opened: ["stop"], recent: ["stop"] })]]);
+  const store = placeStore(device);
+  store.build({ id: "meter" });
+  store.build({ id: "meter" });
+  expect(placeStore(device).read()).toEqual({
+    opened: ["stop"],
+    recent: ["stop"],
+    built: ["meter"],
+  });
+});

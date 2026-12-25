@@ -101,6 +101,23 @@
       }
     ]
   },
+  "not-going-if-it-rains": {
+    "meaning": "If it rains, I'm not going.",
+    "tip": "Name your own plan after bpai, go: tâa fǒn dtòk, mâi bpai tá-lee ná, if it rains, I'm not going to the sea.",
+    "line": "ถ้า=tâa:f=if ฝน=fǒn:r=rain ตก=dtòk:l=fall _ ไม่=mâi:f=not ไป=bpai:m=go นะ=ná:h=okay? *",
+    "replies": [
+      {
+        "meaning": "OK, let's go another day.",
+        "question": false,
+        "line": "โอเค=oo:m-kee:m _ ไป=bpai:m วัน=wan:m อื่น=ʉ̀ʉn:l กัน=gan:m *"
+      },
+      {
+        "meaning": "Take an umbrella, then!",
+        "question": false,
+        "line": "ก็=gɔ̂ɔ:f เอา=ao:m ร่ม=rôm:f ไป=bpai:m สิ=sì:l *"
+      }
+    ]
+  },
   "rain-has-stopped": {
     "meaning": "The rain has stopped.",
     "tip": "If the rain only gets lighter, say fǒn saa lɛ́ɛo, it's raining less now.",

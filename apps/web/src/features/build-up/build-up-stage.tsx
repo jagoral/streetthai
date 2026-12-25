@@ -53,7 +53,7 @@ export interface BuildUpStageProps extends Omit<BuildUpScreenProps, "topic" | "o
 export function BuildUpStage({
   buildUp: loaded,
   audio,
-  sceneTitle,
+  following,
   slower,
   voices,
   save,
@@ -178,6 +178,7 @@ export function BuildUpStage({
     "2": isLast && cards[1] ? () => choose(1) : undefined,
   });
 
+  const onwardTo = !isLast ? "step" : following === undefined ? "topic" : "phrase";
   const arrives = {
     "data-arrives": last,
     inert: !isLast,
@@ -187,7 +188,8 @@ export function BuildUpStage({
   const hasEndsRoom = hasRoom || save.message === undefined;
   const ends = isLast && hasEndsRoom && playback.status !== "failed" && (
     <SentenceEnds
-      sceneTitle={hasRoom ? sceneTitle : undefined}
+      following={following}
+      hasRoom={hasRoom}
       className={
         hasRoom ? "ml-2 min-w-0" : "-my-2.5 ml-auto min-w-0 text-right text-ui-sm text-foreground"
       }
@@ -237,7 +239,8 @@ export function BuildUpStage({
           <div className="flex h-21 items-center gap-4 grand:h-25">
             <StepStagePlayer
               buttons={shownButtons}
-              names={buttonNames(shownButtons, isLast)}
+              names={buttonNames(shownButtons, onwardTo)}
+              isEnd={onwardTo === "topic"}
               ride={reply === undefined ? buildUp.ride : replyRide}
               home={reply === undefined ? run.player : "side"}
               onMain={reply === undefined ? buildUp.pressMain : leaveReply}
@@ -364,7 +367,7 @@ export function BuildUpStage({
         </div>
       </StageFrame>
       <StepVoice
-        text={`${spokenStep(words, step)} ${buttonNames(buttons, isLast).main}.`}
+        text={`${spokenStep(words, step)} ${buttonNames(buttons, onwardTo).main}.`}
         step={step}
         isSilent={!sounds && run.waits === undefined && run.words === "still"}
         hasFailed={playback.status === "failed"}

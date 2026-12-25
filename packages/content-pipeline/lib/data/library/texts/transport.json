@@ -33,6 +33,23 @@
       }
     ]
   },
+  "help-you-carry": {
+    "meaning": "Can I help you carry that?",
+    "tip": "Point at the bag as you ask, and wait for the answer before you touch it.",
+    "line": "ให้=hâi:f=let_me ช่วย=chûai:f=help ถือ=tʉ̌ʉ:r=carry ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "Thank you so much.",
+        "question": false,
+        "line": "ขอบคุณ=kɔ̀ɔp:l-kun:m มาก=mâak:f *"
+      },
+      {
+        "meaning": "It's all right, it's not heavy.",
+        "question": false,
+        "line": "ไม่เป็นไร=mâi:f-bpen:m-rai:m _ ไม่=mâi:f หนัก=nàk:l *"
+      }
+    ]
+  },
   "how-long-stop": {
     "meaning": "How long do we stop here?",
     "tip": "Take a photo of your bus and its number before you walk away.",

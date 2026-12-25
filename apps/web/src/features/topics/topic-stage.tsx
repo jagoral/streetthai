@@ -5,12 +5,12 @@ import {
   type Voice,
   type WordSetSummary,
 } from "@streetthai/content";
-import { Link, useHydrated, useNavigate } from "@tanstack/react-router";
-import { useId, type ReactNode } from "react";
+import { Link, useHydrated, useNavigate, useRouter } from "@tanstack/react-router";
+import { useId, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ListAccess } from "../../billing/last-access.ts";
 import { asTitle } from "../../lib/as-title.ts";
-import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
+import { openerIn, useOpener, type FocusReturn } from "../../lib/focus-return.ts";
 import { hiddenForPlace } from "../../components/device-marks.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
@@ -69,7 +69,8 @@ export interface TopicStageProps {
  * A Topic on a desktop stage: its story beside the line it is best known by, its culture notes, and its
  * Scenes side by side. Space plays the best-known line, Enter opens the next phrase in silence, and a
  * click on a phrase opens it and plays it. In a locked Topic nothing plays, and every way on leads to the
- * Thailand Pass. Key it by the Topic.
+ * Thailand Pass. On the way back the focus is on what led away, and on any other way here nowhere on the
+ * stage. Key it by the Topic.
  */
 export function TopicStage({
   topic,
@@ -101,18 +102,28 @@ export function TopicStage({
         ? ({ to: "/phrases/$id", params: { id: open.phrase.id } } as const)
         : undefined;
   const opened = openedIds(places);
-  const passOpener = openerIn(phrasesOf(topic.id), "pass");
+  const list = phrasesOf(topic.id);
+  const router = useRouter();
+  useState(() => {
+    const visit = router.latestLocation.state.key;
+    if (memory.backTo !== list && memory.visits.get(list) !== visit) focusReturn.forget(list);
+    memory.visits.set(list, visit);
+  });
+  const actName = openerIn(list, gate === "locked" ? "pass" : "start");
+  const leadsTo =
+    gate === "open" && open !== undefined ? openerIn(list, open.phrase.id) : undefined;
+  const actOpener = useOpener(focusReturn, actName, leadsTo);
   useStageKeys({
     " ": gate === "open" ? best?.playback.toggle : undefined,
     Enter:
       act &&
       (() => {
-        if (gate === "locked") focusReturn.opened(passOpener);
+        focusReturn.opened(actName, leadsTo);
         void navigate(act);
       }),
   });
 
-  const row = ({ id, meaning }: PhraseSummary) => {
+  const row = ({ id, meaning }: RowPhrase) => {
     if (gate === "unknown") {
       return <span className={cn(rowClassName, "text-muted-foreground")}>{asTitle(meaning)}</span>;
     }
@@ -129,20 +140,13 @@ export function TopicStage({
         {asTitle(meaning)}
       </Link>
     ) : (
-      <Link
-        to="/phrases/$id"
-        params={{ id }}
-        data-practice=""
-        aria-label={opened.has(id) ? openedName(meaning, true) : undefined}
-        onClick={(event) => {
-          if (isPlainClick(event)) memory.playNext(id);
-        }}
-        className={cn(rowClassName, linkClassName)}
-      >
-        <span>
-          <OpenedTitle meaning={meaning} isOpened={opened.has(id)} />
-        </span>
-      </Link>
+      <OpenRow
+        phrase={{ id, meaning }}
+        isOpened={opened.has(id)}
+        list={list}
+        focusReturn={focusReturn}
+        memory={memory}
+      />
     );
   };
 
@@ -162,10 +166,7 @@ export function TopicStage({
             <>
               <Link
                 {...act}
-                {...(gate === "locked" && {
-                  ref: (element) => focusReturn.returnFocus(passOpener, element),
-                  onClick: () => focusReturn.opened(passOpener),
-                })}
+                {...actOpener}
                 aria-label={open?.name}
                 aria-keyshortcuts="Enter"
                 className="flex min-h-16 items-center rounded-full bg-primary px-10 text-ui-lead-lg font-medium text-primary-foreground transition-[scale] duration-120 ease-settle active:scale-98 motion-reduce:active:scale-100"
@@ -190,7 +191,13 @@ export function TopicStage({
               {topic.title}
             </h2>
             <p className="pt-2.5 text-ui-lead text-pretty grand:text-ui-lead-lg">{topic.story}</p>
-            <NotOpenedLine notOpened={open?.notOpened ?? []} onOpen={(id) => memory.playNext(id)} />
+            <NotOpenedLine
+              notOpened={open?.notOpened ?? []}
+              onOpen={(id) => {
+                focusReturn.opened(openerIn(list, "not-opened"));
+                memory.playNext(id);
+              }}
+            />
             {open?.isAllFinished === true && (
               <FinishedNote
                 topics={topics}
@@ -287,6 +294,41 @@ export function TopicStage({
         ))}
       </div>
     </StageFrame>
+  );
+}
+
+type RowPhrase = Pick<PhraseSummary, "id" | "meaning">;
+
+interface OpenRowProps {
+  phrase: RowPhrase;
+  /** Whether the Learner has opened it before. */
+  isOpened: boolean;
+  /** The list of the Topic, which the way back leads to. */
+  list: string;
+  focusReturn: FocusReturn;
+  memory: StageMemory;
+}
+
+/** A phrase that a click opens and plays. */
+function OpenRow({ phrase: { id, meaning }, isOpened, list, focusReturn, memory }: OpenRowProps) {
+  const opener = useOpener(focusReturn, openerIn(list, id));
+  return (
+    <Link
+      to="/phrases/$id"
+      params={{ id }}
+      ref={opener.ref}
+      data-practice=""
+      aria-label={isOpened ? openedName(meaning, true) : undefined}
+      onClick={(event) => {
+        opener.onClick(event);
+        if (isPlainClick(event)) memory.playNext(id);
+      }}
+      className={cn(rowClassName, linkClassName)}
+    >
+      <span>
+        <OpenedTitle meaning={meaning} isOpened={isOpened} />
+      </span>
+    </Link>
   );
 }
 

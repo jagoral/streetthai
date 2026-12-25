@@ -1,14 +1,18 @@
 import type { PriceItem } from "@streetthai/content";
 import { useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
+import type { Random } from "../../lib/shuffled.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
+import type { StageMemory } from "../../stage/stage-memory.ts";
 import type { PricesExit } from "./prices-search.ts";
 import { pricesTitle } from "./prices-words.ts";
 import { PriceQuestionScreen, PriceScreenFrame } from "./price-question-screen.tsx";
 import { PriceResultsScreen } from "./price-results-screen.tsx";
 import {
   answerPrice,
+  keepTurns,
+  keptTurns,
   nextPrice,
   retryMissed,
   skipPrice,
@@ -20,20 +24,36 @@ export interface PriceDrillScreenProps {
   prices: readonly PriceItem[];
   audio: AudioPlayer;
   exit: PricesExit;
+  /** Keeps an unfinished run while the Learner is on another screen. */
+  memory: StageMemory;
+  /** Mixes the prices and the amounts beside them. */
+  random: Random;
   motion?: RideMotion | undefined;
 }
 
 /**
  * The free ch.07 §3B price ear drill on a phone, a pushed screen. It opens at the first price and
  * waits silently for the first tap on Play; every later price plays by itself, in the other voice.
- * After the results the missed prices can be asked again. Leaving forgets an unfinished run.
+ * After the results the missed prices can be asked again. An unfinished run goes on at the same price until the
+ * app reloads.
  */
-export function PriceDrillScreen({ prices, audio, exit, motion }: PriceDrillScreenProps) {
+export function PriceDrillScreen({
+  prices,
+  audio,
+  exit,
+  memory,
+  random,
+  motion,
+}: PriceDrillScreenProps) {
   const navigate = useNavigate();
-  const [turns, setTurns] = useState<PriceTurns>(() => startTurns(prices));
+  const [turns, setTurns] = useState<PriceTurns>(
+    () => keptTurns(memory, prices) ?? startTurns(prices, random),
+  );
   const [playsNext, setPlaysNext] = useState(false);
   const { questions, index, picks } = turns.round;
   const question = questions[index];
+
+  useEffect(() => keepTurns(memory, turns), [memory, turns]);
 
   function goOn(next: PriceTurns) {
     setPlaysNext(true);
@@ -45,6 +65,7 @@ export function PriceDrillScreen({ prices, audio, exit, motion }: PriceDrillScre
       <PriceQuestionScreen
         key={question.id}
         question={question}
+        prices={prices}
         position={index + 1}
         total={questions.length}
         audio={audio}
@@ -58,6 +79,7 @@ export function PriceDrillScreen({ prices, audio, exit, motion }: PriceDrillScre
             goOn(next);
             return;
           }
+          keepTurns(memory, next);
           exit.onLeave("click");
           void navigate(exit.link);
         }}
@@ -70,12 +92,13 @@ export function PriceDrillScreen({ prices, audio, exit, motion }: PriceDrillScre
   return (
     <PriceResultsScreen
       turns={turns}
+      prices={prices}
       audio={audio}
       exit={exit}
-      onRetry={() => goOn(retryMissed(turns, prices))}
+      onRetry={() => goOn(retryMissed(turns, prices, random))}
       onAgain={() => {
         setPlaysNext(false);
-        setTurns(startTurns(prices));
+        setTurns(startTurns(prices, random));
       }}
       motion={motion}
     />

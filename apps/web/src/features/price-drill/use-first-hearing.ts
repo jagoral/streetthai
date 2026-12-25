@@ -25,7 +25,10 @@ export interface FirstHearing {
   readonly sound: LineSound;
   /** Whether the clip came to its end once, so that the Learner may pick. */
   readonly isHeard: boolean;
-  /** Plays or stops the clip on a tap, which also calls off the start by itself. */
+  /**
+   * Plays or stops the clip on a tap, which also calls off the start by itself. A tap right after that start was
+   * meant to play, so it does not stop the clip.
+   */
   readonly play: () => void;
 }
 
@@ -39,6 +42,7 @@ export function useFirstHearing({
 }: FirstHearingOptions): FirstHearing {
   const heard = useHeard();
   const [waitsToPlay, setWaitsToPlay] = useState(playsByItself);
+  const [justStarted, setJustStarted] = useState(false);
   const playback = useClipPlayback({ audio, url, ...replay, onEnd: heard.hear });
   const sound = useLineSound(playback, motion);
   const { toggle, clipTime } = playback;
@@ -47,9 +51,15 @@ export function useFirstHearing({
     if (!waitsToPlay) return;
     return afterTime(motion, pauseBeforeClip, () => {
       setWaitsToPlay(false);
+      setJustStarted(true);
       toggle();
     });
   }, [motion, toggle, waitsToPlay]);
+
+  useEffect(() => {
+    if (!justStarted) return;
+    return afterTime(motion, lateTap, () => setJustStarted(false));
+  }, [justStarted, motion]);
 
   useLostEnd({ ...heard, isSounding: sound.isSounding, clipTime, motion });
 
@@ -58,6 +68,7 @@ export function useFirstHearing({
     sound,
     isHeard: heard.isHeard,
     play() {
+      if (justStarted) return;
       setWaitsToPlay(false);
       toggle();
     },
@@ -65,3 +76,5 @@ export function useFirstHearing({
 }
 
 const pauseBeforeClip = 700;
+/** How long after the start by itself a tap still means Play, in ms. */
+const lateTap = 600;

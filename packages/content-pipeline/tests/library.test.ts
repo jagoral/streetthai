@@ -17,6 +17,7 @@ import {
   ManifestError,
   maxFailedReviews,
   missingFromNativeList,
+  nativeDoubts,
   missingTexts,
   parseManifest,
   readLibrary,
@@ -176,6 +177,12 @@ describe("the committed library", async () => {
     expect(missingFromNativeList(library)).toEqual([]);
   });
 
+  test("the native speaker reads every line that a reader still doubts", () => {
+    const { required } = library.nativeList;
+    const onTheList = nativeDoubts.filter(({ id }) => required[id]?.includes("a reader's doubt"));
+    expect(onTheList).toEqual(nativeDoubts);
+  });
+
   test("splits and says one Thai word in one way on every card of the map", () => {
     const replaced = new Set(
       verdicts.filter(({ verdict }) => verdict === "replace").map(({ id }) => id),
@@ -192,7 +199,9 @@ describe("the committed library", async () => {
       (pair) => pair.split(" ").at(0),
     );
     said.delete("ๆ");
-    expect([...said.values()].filter((ways) => ways.length > 1)).toEqual([]);
+    const heOrMountain = ["เขา kǎo", "เขา káo"];
+    const severalWays = [...said.values()].filter((ways) => ways.length > 1);
+    expect(severalWays.map((ways) => ways.toSorted())).toEqual([heOrMountain.toSorted()]);
     const neighbours = lines.flatMap((line) =>
       line.flatMap((_, from) => [2, 3].map((length) => line.slice(from, from + length))),
     );

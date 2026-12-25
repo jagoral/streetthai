@@ -120,6 +120,7 @@ export { countedLine, evidenceDoubts } from "./lib/word-evidence.ts";
 export type { Evidence } from "./lib/parse/evidence.ts";
 export { aiApprovals } from "./lib/ai-approvals.ts";
 export { toneEvidence } from "./lib/data/tone-evidence.ts";
+export { nativeDoubts } from "./lib/data/native-doubts.ts";
 export { safetyDoubts } from "./lib/safety.ts";
 export { nativePage, ownerPage } from "./lib/review-page-data.ts";
 export {

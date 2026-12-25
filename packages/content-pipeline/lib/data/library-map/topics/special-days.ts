@@ -136,6 +136,17 @@ export const specialDays: MapTopic = {
           replies: ["I love it!", "It's beautiful!"],
         },
         {
+          id: "my-treat",
+          meaning: "This one's on me.",
+          intent: "Tell friends at the end of a meal that you pay for everybody this time.",
+          hint: "The everyday word for treating people to a meal, not the word for pay. The tip says when people say it, for example that in Thailand the person whose birthday it is often pays for the friends, but only if that is true; if you are not sure, leave it out.",
+          sentence: "statement",
+          to: "friend",
+          verbs: [],
+          warnings: ["word-for-word"],
+          replies: ["Thank you!", "No, it's my treat this time."],
+        },
+        {
           id: "photo-together",
           meaning: "Let's take a photo together!",
           intent: "Invite friends to be in one photo with you: take a photo, together.",

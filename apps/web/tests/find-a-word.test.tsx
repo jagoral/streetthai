@@ -8,6 +8,7 @@ import { placesKey } from "../src/features/topics/places.ts";
 import { WordField } from "../src/features/words/word-field.tsx";
 import { mountApp, useAppPage, type AppSetup, type MountedApp } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
+import { frozenCatalog } from "./frozen-pack.ts";
 import {
   boxOf,
   expectNoHorizontalOverflow,
@@ -22,6 +23,13 @@ const withPass: AppSetup = {
   content: manySetsCatalog,
   signedInAs: learner,
   serve: (server) => server.passUntil(daysAfter(30)),
+};
+
+const withDishes: ContentCatalog = {
+  ...manySetsCatalog,
+  dishes: frozenCatalog.dishes,
+  getDish: frozenCatalog.getDish,
+  listDishes: frozenCatalog.listDishes,
 };
 
 useAppPage("find-a-word-test", [390, 844]);
@@ -69,7 +77,9 @@ test("nothing found says so, and Clear and Escape bring the list back", async ()
   await field().fill("elephant");
   await expect
     .element(page.getByRole("status"))
-    .toHaveTextContent("No word or phrase for “elephant” here. Try another word.");
+    .toHaveTextContent(
+      "Nothing found for “elephant”. Try another word. Dishes are found by their name, not by what is in them.",
+    );
   expect(headings().length).toBeGreaterThan(1);
   await page.getByRole("button", { name: "Clear" }).click();
   await expect.element(field()).toHaveFocus();
@@ -82,12 +92,49 @@ test("nothing found says so, and Clear and Escape bring the list back", async ()
   await expect.element(field()).not.toHaveFocus();
 });
 
-test("the name of a dish, which stands in Food, is not called missing from the app", async () => {
-  await open(withPass);
-  await field().fill("som tam");
+test.each([390, 1280])(
+  "at %i px a dish opens from the search, and Back leads to what was looked for",
+  async (width) => {
+    await page.viewport(width, 844);
+    const app = await open({ content: withDishes });
+    await field().fill("khao soi");
+    const dish = page.getByRole("link", { name: /^Khao soi, Northern coconut curry soup/ });
+    await dish.click();
+    await expect.poll(app.address).toBe("/food/khao-soi?list=words");
+    await page.getByRole("link", { name: "Back to Words", exact: true }).click();
+    await expect.element(field()).toHaveValue("khao soi");
+    await expect.element(dish).toHaveFocus();
+  },
+);
+
+test.each([
+  ["over locked words", {}, ["How to order", "Words"]],
+  ["under words that are open", withPass, ["Words", "How to order"]],
+])("dishes stand %s", async (_where, setup, order) => {
+  const dishes = withDishes.dishes.slice(0, 1).map((dish) => ({ ...dish, name: "Coconut" }));
+  await open({ ...setup, content: { ...withDishes, dishes } });
+  await field().fill("coconut");
+  await expect.poll(headings).toEqual(order);
+});
+
+test("a food finds its word, and no dish that has it in its description", async () => {
+  await open({ ...withPass, content: withDishes });
+  await field().fill("coconut");
+  await expect.poll(headings).toEqual(["Words"]);
+  const howFound = page.getByText("Dishes are found by their name, not by what is in them.");
+  await expect.element(howFound).toBeVisible();
+  await field().fill("coconut curry");
   await expect
     .element(page.getByRole("status"))
-    .toHaveTextContent("No word or phrase for “som tam” here. Try another word.");
+    .toHaveTextContent(
+      "Nothing found for “coconut curry”. Try another word. Dishes are found by their name, not by what is in them.",
+    );
+  await field().fill("curry");
+  await expect.poll(headings).toEqual(["How to order"]);
+  await expect.element(howFound).not.toBeInTheDocument();
+  await field().fill("numbers");
+  await expect.poll(headings).toEqual(["Sets"]);
+  await expect.element(howFound).not.toBeInTheDocument();
 });
 
 test("what was looked for is still there on the way back from a set, and gone after Phrases", async () => {
@@ -469,7 +516,7 @@ async function open(setup: AppSetup): Promise<MountedApp> {
 }
 
 function field() {
-  return page.getByRole("searchbox", { name: "Find a word or phrase" });
+  return page.getByRole("searchbox", { name: "Find a word, phrase or dish" });
 }
 
 function stageOpacity(): number {

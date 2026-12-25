@@ -1,4 +1,11 @@
-import type { PhraseSummary, TopicSummary, WordSetSummary, WordSummary } from "@streetthai/content";
+import type {
+  DishSummary,
+  PhraseSummary,
+  TopicSummary,
+  WordSetSummary,
+  WordSummary,
+} from "@streetthai/content";
+import { findDishes } from "./dish-search.ts";
 import { extraWords } from "./extra-words.ts";
 import { endsInNo, exact, matchText, matchWords, type Matching } from "./matching.ts";
 
@@ -19,6 +26,7 @@ export interface Found {
   /** Whether a set has the text as a whole word in its name and no word has it, so that the set is the answer. */
   readonly setsFirst: boolean;
   readonly phrases: readonly FoundPhrase[];
+  readonly dishes: readonly DishSummary[];
 }
 
 /** Where the field "Find a word" looks. */
@@ -27,6 +35,7 @@ export interface FindIn {
   readonly phrases: readonly PhraseSummary[];
   /** The Topics of the phrases. A phrase without its Topic here is not found. */
   readonly topics: readonly Pick<TopicSummary, "id" | "title">[];
+  readonly dishes: readonly DishSummary[];
 }
 
 /**
@@ -37,30 +46,38 @@ export interface FindIn {
  * After them come those that fit only in their explanation, such as "person (for counting)", and last those
  * that fit through another English word, such as "restroom" for "toilet" and a phrase for the driver for
  * "taxi". When nothing has `text` as it stands, its words are looked for one by one.
+ * A dish is found by what it is, never by what is in it.
  */
 export function findWords(where: FindIn, text: string): Found | undefined {
   const asTyped = matchText(text);
   if (asTyped === undefined) return undefined;
   const wordByWord = matchWords(text);
-  const found = look(where, asTyped);
+  const dishes = findDishes(where.dishes, text);
+  const found = { ...look(where, asTyped), dishes };
   const isExact = found.phrases.some(({ phrase }) => asTyped.rank(phrase.meaning) === exact);
-  if (wordByWord !== undefined && endsInNo(text) && !isExact) return look(where, wordByWord);
-  return wordByWord !== undefined && isNothing(found) ? look(where, wordByWord) : found;
+  if (wordByWord === undefined) return found;
+  const isRefused = endsInNo(text) && !isExact;
+  return isRefused || isNothing({ ...found, dishes: [] })
+    ? { ...look(where, wordByWord), dishes }
+    : found;
 }
 
 export function isNothing(found: Found): boolean {
   return countFound(found) === "";
 }
 
-/** "1 word, 4 sets, 2 phrases", and nothing for a part without a result. */
-export function countFound({ words, sets, phrases }: Omit<Found, "setsFirst">): string {
-  return [...count(words, "word"), ...count(sets, "set"), ...count(phrases, "phrase")].join(", ");
+/** "1 word, 4 sets, 2 phrases, 1 dish", and nothing for a part without a result. */
+export function countFound({ words, sets, phrases, dishes }: Omit<Found, "setsFirst">): string {
+  return [
+    ...count(words, "word"),
+    ...count(sets, "set"),
+    ...count(phrases, "phrase"),
+    ...count(dishes, "dish", "dishes"),
+  ].join(", ");
 }
 
-function look(
-  { sets, phrases, topics }: FindIn,
-  { fits, isNamed, isAside, rank, hasPhrases }: Matching,
-): Found {
+function look({ sets, phrases, topics }: FindIn, matching: Matching): Omit<Found, "dishes"> {
+  const { fits, isNamed, isAside, rank, hasPhrases } = matching;
   const order = (one: Ranked, other: Ranked) =>
     Number(rank(one.meaning) !== exact) - Number(rank(other.meaning) !== exact) ||
     Number(one.access !== "free") - Number(other.access !== "free") ||
@@ -90,6 +107,6 @@ function rankedWord({ set: { access }, word: { meaning } }: FoundWord): Ranked {
   return { access, meaning };
 }
 
-function count(items: readonly unknown[], one: string): readonly string[] {
-  return items.length === 0 ? [] : [`${items.length} ${items.length === 1 ? one : `${one}s`}`];
+function count(items: readonly unknown[], one: string, many = `${one}s`): readonly string[] {
+  return items.length === 0 ? [] : [`${items.length} ${items.length === 1 ? one : many}`];
 }

@@ -1526,6 +1526,7 @@
       "status": "generated",
       "name": "Pad kra pao",
       "description": "Minced pork stir-fried with chili and holy basil, over rice",
+      "note": "A fried egg is usually not included, so ask for one and pay a little more.",
       "sentences": {
         "male": {
           "thai": "กะเพราหมูสับราดข้าวหนึ่งจานครับ",
@@ -1751,7 +1752,7 @@
       "slug": "som-tam",
       "status": "generated",
       "name": "Som tam",
-      "description": "Sweet, sour and spicy green papaya salad",
+      "description": "Sweet, sour and spicy green papaya salad with dried shrimp",
       "sentences": {
         "male": {
           "thai": "ส้มตำไทยหนึ่งจานครับ",
@@ -3359,7 +3360,7 @@
       "slug": "boat-noodles",
       "status": "generated",
       "name": "Boat noodles",
-      "description": "Noodle soup with pork in a dark, spiced broth, usually thickened with blood",
+      "description": "Noodle soup with pork in a dark, spiced broth, usually with pork balls and thickened with blood",
       "sentences": {
         "male": {
           "thai": "ก๋วยเตี๋ยวเรือหมูหนึ่งชามครับ",
@@ -3565,7 +3566,7 @@
       "slug": "khao-kai-jiao",
       "status": "generated",
       "name": "Khao kai jiao",
-      "description": "Thai omelette on rice",
+      "description": "Crispy Thai omelette of beaten egg, on rice",
       "sentences": {
         "male": {
           "thai": "ข้าวไข่เจียวหนึ่งจานครับ",
@@ -3663,7 +3664,7 @@
       "slug": "pad-pak-boong",
       "status": "generated",
       "name": "Pad pak boong",
-      "description": "Morning glory stir-fried with garlic and chili in a savoury sauce",
+      "description": "Morning glory, a leafy green vegetable, stir-fried with garlic and chili in a savoury sauce",
       "sentences": {
         "male": {
           "thai": "ผัดผักบุ้งหนึ่งจานครับ",
@@ -4477,7 +4478,7 @@
       "slug": "thai-iced-tea",
       "status": "generated",
       "name": "Thai iced tea",
-      "description": "Iced milk tea, sweet and orange",
+      "description": "Iced milk tea, sweet and orange in colour",
       "sentences": {
         "male": {
           "thai": "ชาเย็นหนึ่งแก้วครับ",

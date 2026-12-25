@@ -1,13 +1,25 @@
-import { voices, type TopicPhrase, type VendorLine, type Voice } from "@streetthai/content";
+import {
+  voices,
+  type PhraseLine,
+  type TopicPhrase,
+  type VendorLine,
+  type Voice,
+} from "@streetthai/content";
+import { shuffled, type Random } from "../../lib/shuffled.ts";
 
 /** A Phrase Card as this exercise needs it. */
-export type AskedPhrase = Pick<TopicPhrase, "id" | "topicId" | "meaning" | "replyVariants">;
+export type AskedPhrase = Pick<
+  TopicPhrase,
+  "id" | "topicId" | "meaning" | "lines" | "replyVariants"
+>;
 
 export interface AnswerQuestion {
   /** The id of the phrase, which is asked at most once in a run. */
   readonly id: string;
   /** What the Learner says first, in English. */
   readonly said: string;
+  /** The same in Thai, in the voice of the Learner. */
+  readonly own: Readonly<Record<Voice, PhraseLine>>;
   /** What the answer means, which is the right choice. */
   readonly meaning: string;
   readonly lines: Readonly<Record<Voice, VendorLine>>;
@@ -21,9 +33,6 @@ export const choiceCount = 3;
 
 /** The longest answer, in syllables without its polite particle. */
 const longestAnswer = 5;
-
-/** A number from 0 up to 1, as `Math.random` gives it. */
-export type Random = () => number;
 
 export interface AnswerSource {
   /** The phrases the Learner met. */
@@ -135,14 +144,6 @@ export function answersOf({ id, topicId, meaning: said, replyVariants }: AskedPh
   });
 }
 
-/** The same items in another order. */
-export function shuffled<Item>(items: readonly Item[], random: Random): Item[] {
-  return items
-    .map((item) => ({ item, place: random() }))
-    .toSorted((one, other) => one.place - other.place)
-    .map(({ item }) => item);
-}
-
 interface NextQuestion {
   readonly phrase: AskedPhrase;
   readonly pool: readonly Answer[];
@@ -185,6 +186,7 @@ function questionFor({
   return {
     id: phrase.id,
     said: phrase.meaning,
+    own: phrase.lines,
     meaning: answer.meaning,
     lines: answer.lines,
     choices: shuffled(

@@ -14,6 +14,8 @@ export interface StageMemory {
   readonly lastOpen: Map<string, string>;
   /** The Topic or Word Set the Learner has just gone back to, by its list, for the moment in which its stage opens. */
   backTo: string | undefined;
+  /** The step in the history at which each Topic stood on the stage last, by the list of its phrases. */
+  readonly visits: Map<string, string | undefined>;
   /** The simple phrase whose row "You can also say" takes the focus on the way back to it. */
   returnsTo: ReturnPlace | undefined;
   /** Which list the Learner has just left for Phrases, and how, for the moment in which Phrases opens. */
@@ -62,6 +64,7 @@ export function createStageMemory(): StageMemory {
     replyVoice: undefined,
     lastOpen: new Map(),
     backTo: undefined,
+    visits: new Map(),
     returnsTo: undefined,
     leftList: undefined,
     findText: "",

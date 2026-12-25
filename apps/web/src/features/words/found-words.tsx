@@ -17,6 +17,7 @@ import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
+import { DishPicture } from "../food/dish-picture.tsx";
 import { phraseLink } from "../phrases/phrase-link.ts";
 import { countFound, isNothing, type Found, type FoundPhrase } from "./find-words.ts";
 import { hasLanes, wordsList } from "./set-words.ts";
@@ -25,7 +26,7 @@ import { WaitingWordRow, WordRow } from "./word-row.tsx";
 
 /** What the words that were found need to show their Thai and to play. */
 export interface FoundWordsSource {
-  readonly content: Pick<ContentCatalog, "loadWordSet" | "phrases" | "topics">;
+  readonly content: Pick<ContentCatalog, "loadWordSet" | "phrases" | "topics" | "dishes">;
   readonly memory: StageMemory;
   readonly focusReturn: FocusReturn;
   readonly clock: Pick<Clock, "sleep">;
@@ -47,9 +48,10 @@ export interface FoundWordsProps {
 
 /**
  * The result of the field "Find a word": the words, which play in place and say which set they are from, then
- * the sets, and then the phrases, which open and say which Topic they are from. The sets go before the words
- * when no word has the text itself. The phrases go first when one of them is open and nothing over them is. What is locked shows no Thai and leads to the Thailand Pass, and a line under the
- * first part with a lock says so.
+ * the sets, the phrases, which open and say which Topic they are from, and the dishes of Food. The sets go
+ * before the words when no word has the text itself. When nothing over them is open, the open phrases go
+ * first and then the dishes, which are all free. What is locked shows no Thai and leads to the Thailand Pass,
+ * and a line under the first part with a lock says so.
  */
 export function FoundWords({ found, source, playsPhrases = false, children }: FoundWordsProps) {
   const { content, memory, focusReturn, clock, access, ...row } = source;
@@ -72,8 +74,8 @@ export function FoundWords({ found, source, playsPhrases = false, children }: Fo
 
   const phraseGates = found.phrases.map(({ phrase }) => phraseGate(phrase, access));
   const setsFirst = found.setsFirst && found.sets.length > 0;
-  const phrasesFirst =
-    phraseGates.includes("open") && openSets.size === 0 && !(setsFirst && found.sets.some(isOpen));
+  const isLockedAbove = openSets.size === 0 && !(setsFirst && found.sets.some(isOpen));
+  const phrasesFirst = phraseGates.includes("open") && isLockedAbove;
   const isAnyLocked = (sets: readonly WordSetSummary[]) =>
     sets.some((set) => phraseGate(set, access) === "locked");
   const locked = [
@@ -106,6 +108,25 @@ export function FoundWords({ found, source, playsPhrases = false, children }: Fo
       </ul>
     </FoundPart>
   );
+  const dishes = found.dishes.length > 0 && (
+    <FoundPart heading="How to order" before="A description does not name everything in a dish.">
+      <ul className="@container">
+        {found.dishes.map(({ slug, name, description }) => (
+          <SilentRow
+            key={slug}
+            way={{ to: "/food/$slug", params: { slug }, search: { list: wordsList } }}
+            name={`dish/${slug}`}
+            title={name}
+            from={description}
+            picture={<DishPicture slug={slug} />}
+            isLocked={false}
+            focusReturn={focusReturn}
+            hasArrow
+          />
+        ))}
+      </ul>
+    </FoundPart>
+  );
   const sets = found.sets.length > 0 && (
     <FoundPart heading="Sets" note={firstLocked === "sets" ? lockLine : undefined}>
       {children}
@@ -115,6 +136,7 @@ export function FoundWords({ found, source, playsPhrases = false, children }: Fo
   return (
     <>
       {phrasesFirst && phrases}
+      {isLockedAbove && dishes}
       {setsFirst && sets}
       {found.words.length > 0 && (
         <FoundPart
@@ -180,6 +202,12 @@ export function FoundWords({ found, source, playsPhrases = false, children }: Fo
       )}
       {!setsFirst && sets}
       {!phrasesFirst && phrases}
+      {!isLockedAbove && dishes}
+      {found.dishes.length === 0 && namesFood(found) && (
+        <p className="shrink-0 px-4 pt-4.5 text-ui-sm text-pretty text-muted-foreground">
+          {howDishesAreFound}
+        </p>
+      )}
     </>
   );
 }
@@ -198,13 +226,35 @@ export function FoundStatus({ found, text }: FoundStatusProps) {
     <p role="status" className={hasNothing ? "pt-3.5 pb-2 text-ui-lead text-pretty" : "sr-only"}>
       {hasNothing ? (
         <>
-          No word or phrase for “{text.trim()}” here.{" "}
-          <span className="inline-block">Try another word.</span>
+          Nothing found for “{text.trim()}”. <span className="inline-block">Try another word.</span>{" "}
+          <span className="block pt-1.5 text-ui-sm text-muted-foreground">{howDishesAreFound}</span>
         </>
       ) : (
         found && countFound(found)
       )}
     </p>
+  );
+}
+
+/** Without it, a food that finds no dish looks as if no dish had it. */
+const howDishesAreFound = "Dishes are found by their name, not by what is in them.";
+
+/** The Word Sets with what can be in a dish. */
+const foodSets: ReadonlySet<string> = new Set([
+  "foods",
+  "fruits",
+  "coffee",
+  "drinks",
+  "on-the-table",
+]);
+
+/** The phrases on a food that somebody does not eat. */
+const foodPhrases: ReadonlySet<string> = new Set(["no-chili", "dont-eat-pork", "dont-eat-meat"]);
+
+function namesFood({ words, phrases }: Found): boolean {
+  return (
+    words.some(({ set }) => foodSets.has(set.id)) ||
+    phrases.some(({ phrase }) => foodPhrases.has(phrase.id))
   );
 }
 
@@ -223,12 +273,14 @@ interface FoundPartProps {
   heading: string;
   /** The heading, which takes the focus from a button that goes. */
   ref?: Ref<HTMLHeadingElement>;
+  /** A line between the heading and the rows, which has to be read before them. */
+  before?: string;
   /** A line under the rows, which says what a lock means. */
-  note: string | undefined;
+  note?: string | undefined;
   children: ReactNode;
 }
 
-function FoundPart({ heading, ref, note, children }: FoundPartProps) {
+function FoundPart({ heading, ref, before, note, children }: FoundPartProps) {
   const headingId = useId();
   return (
     <section
@@ -243,6 +295,9 @@ function FoundPart({ heading, ref, note, children }: FoundPartProps) {
       >
         {heading}
       </h2>
+      {before !== undefined && (
+        <p className="px-4 pb-1.5 text-ui-sm text-pretty text-muted-foreground">{before}</p>
+      )}
       {children}
       {note !== undefined && (
         <p className="px-4 pt-1.5 pb-1 text-ui-sm text-pretty text-muted-foreground">{note}</p>
@@ -281,21 +336,24 @@ interface SilentRowProps {
   title: string;
   /** The set or the Topic it is from. */
   from: string;
+  /** Its picture, which a dish may lack. The names stay under each other then. */
+  picture?: ReactNode;
   isLocked: boolean;
   focusReturn: FocusReturn;
-  /** Whether it opens a phrase. */
+  /** Whether it opens a phrase or a dish. */
   hasArrow?: boolean;
   onOpen?: () => void;
 }
 
 type SilentWay = Pick<LinkProps, "to" | "params" | "search">;
 
-/** A row without Thai: a word whose Thai is not here, or a phrase. A locked one leads to the Thailand Pass. */
+/** A row without Thai: a word whose Thai is not here, a phrase or a dish. A locked one leads to the Thailand Pass. */
 function SilentRow({
   way,
   name,
   title,
   from,
+  picture,
   isLocked,
   focusReturn,
   hasArrow = false,
@@ -314,6 +372,11 @@ function SilentRow({
         aria-label={[title, from, ...(isLocked ? ["locked"] : [])].join(", ")}
         className="flex min-h-16 items-center rounded-[20px] py-2 pl-4 transition-colors duration-120 ease-settle wrap-anywhere touch-control hover:bg-muted active:bg-tab-pill"
       >
+        {picture !== undefined && (
+          <span className="mr-3 flex w-14 shrink-0 @max-[16rem]:hidden [&>svg]:size-14">
+            {picture}
+          </span>
+        )}
         <span className="flex min-w-0 flex-1 flex-col">
           <span className={cn("text-ui-lead", !hasArrow && "text-muted-foreground")}>{title}</span>
           <span className="text-ui-sm text-muted-foreground">{from}</span>

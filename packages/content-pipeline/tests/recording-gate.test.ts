@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
-import { appendFile, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { parseStudioPack } from "@streetthai/content";
 import { afterEach, describe, expect, test } from "vitest";
 import {
@@ -259,18 +259,18 @@ describe("recording reads only what the owner merged", () => {
   test("an approval that is not on main at the origin records nothing", async () => {
     const { root, commit, push } = await repository();
     await writeLibrary(root, ready);
-    commit();
-    push();
+    await commit();
+    await push();
     await writeLibrary(root, complete);
     const recorder = fakeRecorder();
     const refused = { name: "RecordingRefusedError" };
 
     await expect(recordTopic(root, runOf("draft"), recorder.create)).rejects.toMatchObject(refused);
-    commit();
+    await commit();
     await expect(recordTopic(root, runOf("draft"), recorder.create)).rejects.toMatchObject(refused);
     expect(recorder.built).toEqual([]);
 
-    push();
+    await push();
     const { pack: recorded, held } = await recordTopic(root, runOf("draft"), recorder.create);
     expect(held).toEqual([]);
     expect(recorder.built).toEqual(["recorder"]);
@@ -280,8 +280,8 @@ describe("recording reads only what the owner merged", () => {
   test("an approval somebody deleted in the working copy still counts, as main has it", async () => {
     const { root, commit, push } = await repository();
     await writeLibrary(root, complete);
-    commit();
-    push();
+    await commit();
+    await push();
     await rm(join(root, libraryFiles.decisions));
     const recorder = fakeRecorder();
     await expect(readLibrary(workingCopy(root))).rejects.toBeInstanceOf(LibraryFileError);
@@ -304,8 +304,8 @@ describe("recording reads only what the owner merged", () => {
     const { root, commit, push } = await repository();
     await writeLibrary(root, complete);
     await rm(join(root, libraryFiles.decisions));
-    commit();
-    push();
+    await commit();
+    await push();
     const recorder = fakeRecorder();
     await expect(recordTopic(root, runOf("draft"), recorder.create)).rejects.toBeInstanceOf(
       LibraryFileError,
@@ -317,8 +317,8 @@ describe("recording reads only what the owner merged", () => {
     const { root, commit, push } = await repository();
     const approved = aiApproved({ ...start, published: [{ ...pack, dishes: [] }] });
     await writeLibrary(root, decided(approved, "hold", ["stop-here"]));
-    commit();
-    push();
+    await commit();
+    await push();
     const { reports, held } = await recordTopic(root, runOf("draft"), fakeRecorder().create);
     expect(held).toContainEqual({
       id: "stop-here",
@@ -333,8 +333,8 @@ describe("recording reads only what the owner merged", () => {
     await writeLibrary(root, complete);
     const earlier = { characters: creditLimit - 10, credits: creditLimit - 10 };
     await writeFile(join(root, libraryFiles.spending), JSON.stringify({ earlier }));
-    commit();
-    push();
+    await commit();
+    await push();
     const recorder = fakeRecorder();
     await expect(recordTopic(root, runOf("draft"), recorder.create)).rejects.toBeInstanceOf(
       CreditLimitError,
@@ -345,13 +345,13 @@ describe("recording reads only what the owner merged", () => {
   test("near the limit a Topic still starts when the draft has its clips", async () => {
     const { root, commit, push } = await repository();
     await writeLibrary(root, complete);
-    commit();
-    push();
+    await commit();
+    await push();
     const { reports } = await recordTopic(root, runOf("draft"), fakeRecorder().create);
     const earlier = { characters: creditLimit - 40, credits: creditLimit - 40 };
     await writeFile(join(root, libraryFiles.spending), JSON.stringify({ earlier }));
-    commit();
-    push();
+    await commit();
+    await push();
     const recorder = fakeRecorder();
     await expect(recordTopic(root, runOf("draft"), recorder.create)).rejects.toBeInstanceOf(
       CreditLimitError,
@@ -367,8 +367,8 @@ describe("recording reads only what the owner merged", () => {
     await writeLibrary(root, settled(libraryOf(parseStudioPack(generatedPack()))));
     const earlier = { characters: creditLimit - 14, credits: creditLimit - 14 };
     await writeFile(join(root, libraryFiles.spending), JSON.stringify({ earlier }));
-    commit();
-    push();
+    await commit();
+    await push();
     const clip = "stop-here-female";
     const good = { seed: 1, thai: "ค่ะ", credits: 9, transcript: "ค่ะ", lufs: -16 };
     const takes = { [clip]: [{ ...good, durationMs: 900, problems: [] }] };
@@ -387,8 +387,8 @@ describe("recording reads only what the owner merged", () => {
   test("an unknown Topic builds no recorder", async () => {
     const { root, commit, push } = await repository();
     await writeLibrary(root, complete);
-    commit();
-    push();
+    await commit();
+    await push();
     const recorder = fakeRecorder();
     await expect(recordTopic(root, runOf("taxi"), recorder.create)).rejects.toBeInstanceOf(
       UnknownTopicError,
@@ -396,29 +396,48 @@ describe("recording reads only what the owner merged", () => {
     expect(recorder.built).toEqual([]);
   });
 
-  /** A repository that is its own origin, so that a push is one moved branch and no second repository. */
+  /**
+   * A repository that is its own origin, so that a push is one moved branch and no second repository. It is
+   * laid out by hand, and one git process makes a commit, because each process costs time in every test.
+   */
   async function repository() {
     const root = await mkdtemp(join(tmpdir(), "library-"));
     folders.push(root);
-    const git = (...args: string[]) =>
-      execFileSync("git", ["-C", root, "-c", "user.name=t", "-c", "user.email=t@t.test", ...args], {
-        stdio: "pipe",
-      });
-    git("init", "--quiet", "--initial-branch=work");
-    await appendFile(
-      join(root, ".git/config"),
-      `[remote "origin"]\n\turl = ${root}\n[maintenance]\n\tauto = false\n`,
+    const inGit = (...path: string[]) => join(root, ".git", ...path);
+    await mkdir(inGit("objects"), { recursive: true });
+    await mkdir(inGit("refs/heads"), { recursive: true });
+    await writeFile(inGit("HEAD"), "ref: refs/heads/work\n");
+    await writeFile(
+      inGit("config"),
+      `[core]\n\trepositoryformatversion = 0\n[remote "origin"]\n\turl = ${root}\n[maintenance]\n\tauto = false\n`,
     );
     return {
       root,
-      commit: () => {
-        git("add", "--all");
-        git("commit", "--quiet", "--no-verify", "--no-gpg-sign", "--message", "library");
+      commit: async () => {
+        const input = await commitOf(root);
+        execFileSync("git", ["-C", root, "fast-import", "--quiet", "--force"], { input });
       },
-      push: () => git("branch", "--force", "main"),
+      push: () => copyFile(inGit("refs/heads/work"), inGit("refs/heads/main")),
     };
   }
 });
+
+/** Every file of the folder as one commit on the branch `work`, as `git fast-import` reads it. */
+async function commitOf(root: string): Promise<string> {
+  const entries = await readdir(root, { recursive: true, withFileTypes: true });
+  const paths = entries
+    .filter((entry) => entry.isFile())
+    .map(({ parentPath, name }) => relative(root, join(parentPath, name)))
+    .filter((path) => !path.startsWith(".git"));
+  const files = await Promise.all(
+    paths.map(async (path) => {
+      const content = await readFile(join(root, path), "utf8");
+      return `M 100644 inline ${path}\ndata ${Buffer.byteLength(content)}\n${content}\n`;
+    }),
+  );
+  const author = "committer t <t@t.test> 1767225600 +0000";
+  return `commit refs/heads/work\n${author}\ndata 7\nlibrary\ndeleteall\n${files.join("")}`;
+}
 
 async function writeLibrary(root: string, library: Library): Promise<void> {
   const files: Record<string, unknown> = {

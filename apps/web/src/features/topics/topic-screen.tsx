@@ -385,10 +385,7 @@ interface TextRowProps {
 
 function TextRow({ phrase }: TextRowProps) {
   return (
-    <li
-      data-slot="text-row"
-      className="flex min-h-11 items-center px-3 py-2 text-ui-lead text-muted-foreground wrap-anywhere"
-    >
+    <li data-slot="text-row" className="topic-text-row">
       {asTitle(phrase.meaning)}
     </li>
   );

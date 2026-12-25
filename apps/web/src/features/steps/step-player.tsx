@@ -13,6 +13,8 @@ export interface StepControls {
   names: ButtonNames;
   /** Whether Next ends the page and is called Done. */
   isEnd?: boolean;
+  /** What the large button says while it goes on. */
+  onward?: string;
   /** The button that the ball rides from and comes home to. */
   home: "main" | "side";
   ride: Pick<BallRide, "ballIsOut" | "home">;
@@ -34,6 +36,7 @@ export function StepPlayer({
   buttons,
   names,
   isEnd = false,
+  onward = "Next",
   home,
   ride,
   onMain,
@@ -80,7 +83,7 @@ export function StepPlayer({
               aria-hidden="true"
               className={cn(faceClassName, "text-ui-lead-lg font-medium", !isNext && awayClassName)}
             >
-              {isEnd ? "Done" : "Next"}
+              {isEnd ? "Done" : onward}
             </span>
           </button>
           <div className="relative flex shrink-0">

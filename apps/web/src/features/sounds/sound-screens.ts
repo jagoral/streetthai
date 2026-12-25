@@ -36,7 +36,7 @@ export const soundScreens: readonly SoundScreen[] = [
     title: "Tone changes meaning",
     text: [
       {
-        text: "The line and its colour show one of five tones. A rising tone dips first.",
+        text: "The line and its colour show the tone. Only a rising tone dips first.",
       },
     ],
     tone: "falling",
@@ -59,11 +59,9 @@ export const soundScreens: readonly SoundScreen[] = [
   {
     title: "Similar consonants",
     text: [
-      { text: "Listen and repeat. Say bp, dt and g with no puff of air, as in s" },
+      { text: "Listen and repeat. Say bp and g with no puff of air, as in s" },
       { text: "p", look: "under" },
-      { text: "ot, s" },
-      { text: "t", look: "under" },
-      { text: "op and s" },
+      { text: "ot and s" },
       { text: "k", look: "under" },
       { text: "y." },
     ],
@@ -93,10 +91,13 @@ export const soundScreens: readonly SoundScreen[] = [
     tone: "mid",
     isRepeated: true,
     labels: {
-      "intro-return": { parts: [{ text: "give back" }] },
-      "intro-already": { parts: [{ text: "already" }] },
-      "intro-tell": { parts: [{ text: "tell" }] },
-      "intro-you-to-a-close-friend": { parts: [{ text: "you (to a close friend)" }] },
+      "intro-return": { parts: [{ text: "give back" }], after: "mid tone" },
+      "intro-already": { parts: [{ text: "already" }], after: "high tone" },
+      "intro-tell": { parts: [{ text: "tell" }], after: "low tone" },
+      "intro-you-to-a-close-friend": {
+        parts: [{ text: "you (to a close friend)" }],
+        after: "mid tone",
+      },
     },
   },
 ];

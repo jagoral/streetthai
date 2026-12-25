@@ -8,9 +8,9 @@ export interface TopicProgress {
   readonly isFinished: boolean;
 }
 
-/** The phrases the Learner has opened, by the ids that they have now. */
-export function openedIds({ opened }: Places): ReadonlySet<string> {
-  return new Set(opened.map((id) => currentPhraseId(id)));
+/** The phrases the Learner has opened, also at the end of a Build-up, by the ids that they have now. */
+export function openedIds({ opened, built = [] }: Places): ReadonlySet<string> {
+  return new Set([...opened, ...built].map((id) => currentPhraseId(id)));
 }
 
 /** How many phrases of a Topic the Learner has opened. A Topic is finished once all of them were. */

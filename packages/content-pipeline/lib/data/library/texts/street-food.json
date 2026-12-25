@@ -81,14 +81,14 @@
     "line": "อาหาร=aa:m-hǎan:r=food ยัง=yang:m=still ไม่=mâi:f=not มา=maa:m=come *",
     "replies": [
       {
-        "meaning": "We're very sorry, just a moment.",
-        "question": false,
-        "line": "ต้อง=dtɔ̂ng:f ขอโทษ=kɔ̌ɔ:r-tôot:f ด้วย=dûai:f _ รอ=rɔɔ:m สักครู่=sàk:l-krûu:f นะ=ná:h *"
-      },
-      {
         "meaning": "What did you order?",
         "question": true,
         "line": "สั่ง=sàng:l อะไร=à:l-rai:m ไป=bpai:m *"
+      },
+      {
+        "meaning": "We're very sorry, just a moment.",
+        "question": false,
+        "line": "ต้อง=dtɔ̂ng:f ขอโทษ=kɔ̌ɔ:r-tôot:f ด้วย=dûai:f _ รอ=rɔɔ:m สักครู่=sàk:l-krûu:f นะ=ná:h *"
       }
     ]
   },
@@ -268,14 +268,14 @@
     "line": "ผัด=pàt:l=stir_fry กะเพรา=gà:l-prao:m=holy_basil หมูสับ=mǔu:r-sàp:l=minced_pork _ ไม่=mâi:f=not ใส่=sài:l=put_in พริก=prík:h=chili _ เพิ่ม=pə̂əm:f=add ไข่ดาว=kài:l-daao:m=fried_egg *",
     "replies": [
       {
-        "meaning": "No chili at all, right?",
-        "question": true,
-        "line": "ไม่=mâi:f ใส่=sài:l พริก=prík:h เลย=ləəi:m ใช่=châi:f ไหม=mái:h *"
-      },
-      {
         "meaning": "Sure, just a moment.",
         "question": false,
         "line": "ได้=dâai:f เลย=ləəi:m _ รอ=rɔɔ:m แป๊บ=bpɛ́p:h นะ=ná:h *"
+      },
+      {
+        "meaning": "No chili at all, right?",
+        "question": true,
+        "line": "ไม่=mâi:f ใส่=sài:l พริก=prík:h เลย=ləəi:m ใช่=châi:f ไหม=mái:h *"
       }
     ]
   },
