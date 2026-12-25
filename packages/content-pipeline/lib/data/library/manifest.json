@@ -3237,6 +3237,7 @@
               "no-bag",
               "pay-with-qr",
               "paid-already",
+              "receipt-please",
               "heat-it-up"
             ]
           },
@@ -3434,6 +3435,21 @@
             "Said to: Shop or rental staff. Address: Usually no word for \"you\". Older sibling when you need one.",
             "They may reply: Can I see the payment slip?",
             "They may reply: Right, thank you."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "receipt-please",
+          "situation": "Paying and shopping, At the 7-Eleven",
+          "intent": "After paying, ask for the paper that shows what you paid.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Can I have a receipt, please?",
+            "Said to: Shop or rental staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Here you are.",
+            "They may reply: One moment, please.",
+            "From an earlier review: The short everyday way to ask for something."
           ]
         },
         {
@@ -7128,7 +7144,8 @@
               "leave-me-alone",
               "fell-off-scooter",
               "call-the-police",
-              "that-hurts"
+              "that-hurts",
+              "my-friend-is-ill"
             ]
           }
         ],
@@ -7322,6 +7339,22 @@
             "They may reply: Sorry! I will be gentler.",
             "They may reply: Where does it hurt?",
             "From an earlier review: It is a cry and still polite. The tip says only when to say it."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "my-friend-is-ill",
+          "situation": "Health and help, When it goes wrong",
+          "intent": "Tell a pharmacist, a nurse or hotel staff that the person with you is not well, not you.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: My friend is ill.",
+            "Said to: A pharmacist or a nurse. Address: No word for \"you\" is needed. Keep every polite particle.",
+            "They may reply: What's wrong?",
+            "They may reply: Since when?",
+            "What a Learner swaps in: Another person, such as my child or my partner.",
+            "From an earlier review: Built like \"I don't feel well.\", with the word for friend in front. The tip says only how to swap the person. Claim nothing about any illness and give no advice."
           ]
         }
       ],
@@ -8196,6 +8229,13 @@
           "situation": "The Word Set \"Common foods\"",
           "intent": "Say \"bread\" on its own.",
           "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-breakfast",
+          "situation": "The Word Set \"Common foods\"",
+          "intent": "Say \"breakfast\" on its own.",
+          "sentence": "statement"
         }
       ],
       "buildUps": [],
@@ -8283,6 +8323,99 @@
       "buildUps": [],
       "wordSet": {
         "endsOn": "iced-coffee"
+      }
+    },
+    {
+      "id": "drinks",
+      "title": "Drinks",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-water",
+          "situation": "The Word Set \"Drinks\"",
+          "intent": "Say \"water\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Nám and a fruit make a drink: nám-sôm, orange juice, and nám-má-práao, coconut water."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-coconut-water",
+          "situation": "The Word Set \"Drinks\"",
+          "intent": "Say \"coconut water\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Nám and a fruit make a drink: nám-sôm, orange juice, and nám-má-práao, coconut water."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-orange-juice",
+          "situation": "The Word Set \"Drinks\"",
+          "intent": "Say \"orange juice\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Nám and a fruit make a drink: nám-sôm, orange juice, and nám-má-práao, coconut water."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-lime-juice",
+          "situation": "The Word Set \"Drinks\"",
+          "intent": "Say \"lime juice\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Nám and a fruit make a drink: nám-sôm, orange juice, and nám-má-práao, coconut water."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-soft-drink",
+          "situation": "The Word Set \"Drinks\"",
+          "intent": "Say \"soft drink, such as cola\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Nám and a fruit make a drink: nám-sôm, orange juice, and nám-má-práao, coconut water."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-soda-water",
+          "situation": "The Word Set \"Drinks\"",
+          "intent": "Say \"soda water\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Nám and a fruit make a drink: nám-sôm, orange juice, and nám-má-práao, coconut water."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-beer",
+          "situation": "The Word Set \"Drinks\"",
+          "intent": "Say \"beer\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Nám and a fruit make a drink: nám-sôm, orange juice, and nám-má-práao, coconut water."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-wine",
+          "situation": "The Word Set \"Drinks\"",
+          "intent": "Say \"wine\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Nám and a fruit make a drink: nám-sôm, orange juice, and nám-má-práao, coconut water."
+          ]
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "note": "Nám and a fruit make a drink: nám-sôm, orange juice, and nám-má-práao, coconut water.",
+        "endsOn": "get-some-water"
       }
     },
     {
@@ -9529,6 +9662,34 @@
           "id": "word-beach",
           "situation": "The Word Set \"Places in town\"",
           "intent": "Say \"beach\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-pharmacy",
+          "situation": "The Word Set \"Places in town\"",
+          "intent": "Say \"pharmacy\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-hospital",
+          "situation": "The Word Set \"Places in town\"",
+          "intent": "Say \"hospital\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-police-station",
+          "situation": "The Word Set \"Places in town\"",
+          "intent": "Say \"police station\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-park",
+          "situation": "The Word Set \"Places in town\"",
+          "intent": "Say \"park\" on its own.",
           "sentence": "statement"
         }
       ],

@@ -10,6 +10,7 @@ import coloursClothes from "./colours-clothes.svg?url&no-inline";
 import countingWords from "./counting-words.svg?url&no-inline";
 import countries from "./countries.svg?url&no-inline";
 import days from "./days.svg?url&no-inline";
+import drinks from "./drinks.svg?url&no-inline";
 import errands from "./errands.svg?url&no-inline";
 import everydayActions from "./everyday-actions.svg?url&no-inline";
 import family from "./family.svg?url&no-inline";
@@ -75,6 +76,7 @@ export const pictureFiles: Readonly<Record<string, string>> = {
   "counting-words": countingWords,
   countries,
   days,
+  drinks,
   errands,
   "everyday-actions": everydayActions,
   family,

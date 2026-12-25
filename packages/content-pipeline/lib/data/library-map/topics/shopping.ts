@@ -138,6 +138,17 @@ export const shopping: MapTopic = {
           replies: ["Can I see the payment slip?", "Right, thank you."],
         },
         {
+          id: "receipt-please",
+          meaning: "Can I have a receipt, please?",
+          intent: "After paying, ask for the paper that shows what you paid.",
+          hint: "The short everyday way to ask for something.",
+          sentence: "statement",
+          to: "shop",
+          verbs: ["ask-for"],
+          warnings: [],
+          replies: ["Here you are.", "One moment, please."],
+        },
+        {
           id: "heat-it-up",
           meaning: "Yes, heat it up, please.",
           intent:

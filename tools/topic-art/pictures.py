@@ -6,6 +6,8 @@ YEL,YEL2,YEL3='#ffd83d','#e0c42c','#fff0a3'
 BLU,BLU2,BLU3='#6b8bb5','#506e98','#a9c0dd'
 GRN,GRN2,GRN3='#6f8f35','#4f621a','#a6bf5f'
 TEA='#d9774a'
+JUICE,JUICE2='#f08c36','#d06f22'
+LEAF2='#587427'
 floor=lambda y:R(0,y,160,160-y,V('g2'))
 def wheel(x,y,r,lo):
     return C(x,y,r,V('k'))+C(x,y,r*.6,V('rim'))+C(x,y,r*.6-3.2,V('b2'))+('' if lo else ''.join(R(-1.6,-r*.5,3.2,r,V('rim'),1.6,f' transform="translate({x} {y}) rotate({a})"') for a in(20,80,140)))+C(x,y,r*.2,V('w2'))
@@ -578,6 +580,22 @@ def coffee_set(lo=False):
     steam=P('M0 0C-8 -10 8 -16 0 -30C12 -18 -2 -12 4 0Z',V('w'))
     o+=T('translate(2 6) scale(.960)',c)+T('translate(42 64) scale(1.100)',steam)+T('translate(66 62) scale(1)',steam)
     return o,'lilac'
+def drinks_set(lo=False):
+    "a young green coconut, opened, with a bent straw, and a glass of orange juice with ice and a slice of orange"
+    o=floor(122)+E(81,142,67,5,V('sh'))
+    # the cut-off top leans behind the opening
+    c=T('translate(35 52) rotate(-34)',E(0,0,22,17,LEAF2),E(2.500,2.500,18,12.500,'#f3f0d8'),'' if lo else E(3.500,3.500,10.500,6.500,'#ddd9b4'))
+    c+=P('M23 74C15 82 13 92 14 102C16 126 34 142 56 142S96 126 98 102C99 92 97 82 89 74Z',GRN)+P('M80 74H89C97 82 99 92 98 102C96 126 78 142 56 142C80 130 88 100 80 74Z',LEAF2)+S('M25 94C24 106 28 116 35 123',GRN3,5 if not lo else 7)
+    c+=E(56,75,35,14.500,'#f3f0d8')+E(56,75.500,24,9,'#c9c49a')+E(56,77.500,21,6.500,'#e6f3f6')
+    c+=S('M58 77L69 31L88 22',RED,7 if not lo else 9)
+    # the glass
+    g=P('M106 62H147L143 136C142.700 140 140 142 136 142H117C113 142 110.300 140 110 136Z','#879fc3')+P('M109.300 79H143.900L141 132C140.800 135 139 136.500 136 136.500H117C114 136.500 112.200 135 112 132Z',JUICE)+P('M133.700 79H143.900L141 132C140.800 135 139 136.500 136 136.500H126C131 132 133.700 102 133.700 79Z',JUICE2)
+    ice=lambda x,y,a,s:R(-s/2,-s/2,s,s,'#ffdcb8',3.500,f' transform="translate({x} {y}) rotate({a})"')
+    g+=ice(124.500,91,-14,13)+ice(130.500,109,16,13)+S('M111.500 71L114.500 126','#ffffff',3 if not lo else 3.500)
+    n=6 if not lo else 5
+    s=C(0,0,17,JUICE2)+C(0,0,14.500,'#fff0d6')+''.join(P('M0 -2.200L-5.300 -9.200C-5.800 -10.500 -4.600 -12.700 0 -12.900C4.600 -12.700 5.800 -10.500 5.300 -9.200Z' if n==6 else 'M0 -2.200L-6.300 -8.800C-6.900 -10.300 -5.200 -12.800 0 -13C5.200 -12.800 6.900 -10.300 6.300 -8.800Z',JUICE,f' transform="rotate({360/n*i:g})"') for i in range(n))
+    g+=R(104,59.500,45,5,BLU,2.500)+T('translate(130 58) scale(.970)',s)
+    return o+T('translate(-.800 5.700) scale(.960)',c)+T('translate(-11.400 -11.400) scale(1.080)',g),'blue'
 def colours_set(lo=False):
     "a painter's palette with six colours and a brush"
     o=T('translate(3 5)',P('M78 22C116 18 146 40 146 74C146 98 128 104 112 102C98 100 92 110 98 120C104 132 94 142 78 142C40 142 12 116 12 82C12 48 42 26 78 22Z','#b07c4c'))+P('M78 20C116 16 146 38 146 72C146 96 128 102 112 100C98 98 92 108 98 118C104 130 94 140 78 140C40 140 12 114 12 80C12 46 42 24 78 20Z','#efcf9c')
@@ -916,5 +934,5 @@ def words_way(lo=False):
     flower=''.join(E(0,-9,6,8,YEL).replace('/>',f' transform="rotate({a})"/>') for a in range(0,360,72))+C(0,0,5.500,'#ffffff')
     return c(-15,44,72,'#e9836b','#cf6650',T('translate(-11 -22) scale(1.050)',flower))+c(15,116,72,BLU,BLU2,T('translate(8 -25) scale(.450)',duck(False,lo)))+c(0,80,92,V('w'),V('w2'),T('translate(1.500 2) rotate(-14) scale(.960)',m)),'blue'
 TOPICS={'weather':weather,'about-me':about_me,'special-days':special_days,'sea':sea,'transport':transport,'hotel':hotel,'free-time':free_time,'visiting':visiting,'errands':errands,'opinions':opinions,'greetings':greetings,'getting-around':getting_around,'shopping':shopping,'first-days':first_days,'introducing-yourself':introducing,'street-food':street_food,'out-and-about':out_and_about,'home':home,'muay-thai':muay_thai,'reactions':reactions,'fruit':fruit_topic,'colours-clothes':clothes,'plans':plans,'health':health}
-WORD_SETS={'fruits':fruit_set,'numbers':numbers_set,'building-numbers':building_set,'countries':countries_set,'family':family_set,'foods':foods_set,'coffee':coffee_set,'colours':colours_set,'times':times_set,'days':days_set,'question-words':question_set,'joining-words':joining_set,'useful-verbs':useful_set,'everyday-actions':actions_set,'speaking-and-thinking':speaking_set,'counting-words':counting_set,'transport-words':tuk_set,'places-in-town':places_set,'where-things-are':where_set,'toiletries':toiletries_set,'size-weight-age-speed':size_set,'good-bad-easy-difficult':good_bad_set,'in-your-room':room_set,'when-and-how-often':when_set,'feelings':feelings_set,'free-time-activities':activities_set,'people':people_set,'weather-and-nature':weather_set,'clothes':clothes_set,'head-and-face':head_set,'arms-legs-back':body_set,'tastes':tastes_set,'thai-dishes':dishes_set,'on-the-table':table_set,'months':months_set,'jobs':jobs_set}
+WORD_SETS={'fruits':fruit_set,'numbers':numbers_set,'building-numbers':building_set,'countries':countries_set,'family':family_set,'foods':foods_set,'coffee':coffee_set,'drinks':drinks_set,'colours':colours_set,'times':times_set,'days':days_set,'question-words':question_set,'joining-words':joining_set,'useful-verbs':useful_set,'everyday-actions':actions_set,'speaking-and-thinking':speaking_set,'counting-words':counting_set,'transport-words':tuk_set,'places-in-town':places_set,'where-things-are':where_set,'toiletries':toiletries_set,'size-weight-age-speed':size_set,'good-bad-easy-difficult':good_bad_set,'in-your-room':room_set,'when-and-how-often':when_set,'feelings':feelings_set,'free-time-activities':activities_set,'people':people_set,'weather-and-nature':weather_set,'clothes':clothes_set,'head-and-face':head_set,'arms-legs-back':body_set,'tastes':tastes_set,'thai-dishes':dishes_set,'on-the-table':table_set,'months':months_set,'jobs':jobs_set}
 WAYS_IN={'prices-by-ear':prices_by_ear,'answers-by-ear':answers_by_ear,'words':words_way}

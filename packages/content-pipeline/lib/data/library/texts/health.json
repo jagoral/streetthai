@@ -169,6 +169,23 @@
       }
     ]
   },
+  "my-friend-is-ill": {
+    "meaning": "My friend is ill.",
+    "tip": "For another person, change the first word: lûuk mâi sà-baai, my child is ill, or fɛɛn mâi sà-baai, my partner is ill.",
+    "line": "เพื่อน=pʉ̂an:f=friend ไม่=mâi:f=not สบาย=sà:l-baai:m=well *",
+    "replies": [
+      {
+        "meaning": "What's wrong?",
+        "question": true,
+        "line": "เป็น=bpen:m อะไร=à:l-rai:m *"
+      },
+      {
+        "meaning": "Since when?",
+        "question": true,
+        "line": "ตั้งแต่=dtâng:f-dtɛ̀ɛ:l เมื่อไหร่=mʉ̂a:f-rài:l *"
+      }
+    ]
+  },
   "stomach-hurts": {
     "meaning": "My stomach hurts.",
     "tip": "Tɔ́ɔng is the whole belly, so point to where it aches as you say it.",

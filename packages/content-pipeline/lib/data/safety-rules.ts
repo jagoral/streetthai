@@ -370,4 +370,47 @@ export const factChecks: readonly FactCheck[] = [
     ],
     date: "2026-12-26",
   },
+  {
+    id: "my-friend-is-ill",
+    textHash: "4abc96b6a205093d597022f2d73644041d3cca26ff3ebda5cc11a08f477f167b",
+    facts: [
+      {
+        claim:
+          "The line says that a friend is not well, the tip how to say it of a child or a partner, and the replies only ask what is wrong and since when. Nothing names an illness, a cause or a medicine, and nothing says what to do.",
+        source: null,
+      },
+    ],
+    date: "2026-12-26",
+  },
+  {
+    id: "word-pharmacy",
+    textHash: "256f33553f72e12bc3195584f40f12414c79a0f3cf0e4d52791f3006250a93a1",
+    facts: [
+      {
+        claim: "The word names a place, a pharmacy. It says nothing about medicine.",
+        source: null,
+      },
+    ],
+    date: "2026-12-26",
+  },
+  {
+    id: "word-hospital",
+    textHash: "1c83ebeddb82d957bbbc88596b458cd2f29bf8546ddb7acf56bcd66a5596be97",
+    facts: [
+      { claim: "The word names a place, a hospital. It says nothing about health.", source: null },
+    ],
+    date: "2026-12-26",
+  },
+  {
+    id: "word-police-station",
+    textHash: "f5cdbb21ab79f4d3662a70b8caf5296526818b936627fa5a8409ce141a4a78c7",
+    facts: [
+      {
+        claim:
+          "The word names a place, a police station. It says nothing about danger or what to do.",
+        source: null,
+      },
+    ],
+    date: "2026-12-26",
+  },
 ];

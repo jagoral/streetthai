@@ -305,6 +305,7 @@
     "ธนาคาร": ["tá-naa-kaan"],
     "ธันวา": ["tan-waa"],
     "ธันวาคม": ["tan-waa-kom"],
+    "ธาร": ["taan"],
     "ธุร": ["tú-rá"],
     "ธุรกิจ": ["tú-rá-gìt"],
     "นม": ["nom", "ná-má-", "nɔɔ-mɔɔ"],
@@ -345,7 +346,11 @@
     "น้ำตก": ["náam-dtòk", "nám-dtòk"],
     "น้ำตาล": ["nám-dtaan", "náam-dtaan"],
     "น้ำปลา": ["náam-bplaa"],
+    "น้ำมะนาว": ["nám-má-naao"],
+    "น้ำมะพร้าว": ["náam-má-práao"],
     "น้ำมัน": ["nám-man"],
+    "น้ำส้ม": ["náam-sôm", "nám-sôm"],
+    "น้ำอัดลม": ["náam-àt-lom"],
     "น้ำเงิน": ["nám-ngən"],
     "น้ำเชื่อม": ["nám-chʉ̂ʉam"],
     "น้ำเปล่า": ["náam-bplào", "nám-bplào"],
@@ -470,6 +475,7 @@
     "มอเตอร์": ["mɔɔ-dtə̂ə"],
     "มอเตอร์ไซค์": ["mɔɔ-dtəə-sai", "mɔɔ-dtə̂ə-sai"],
     "มะ": ["má"],
+    "มะนาว": ["má-naao"],
     "มะพร้าว": ["má-práao"],
     "มะม่วง": ["má-mûuang"],
     "มะละกอ": ["má-lá-gɔɔ"],
@@ -622,6 +628,8 @@
     "สปอร์ต": ["sà-bpɔ̀ɔt"],
     "สระ": ["sà", "sà-rà", "sà-rá"],
     "สลิป": ["sà-líp"],
+    "สวน": ["sǔuan", "sà-wá-ná-"],
+    "สวนสาธารณะ": ["sǔuan-sǎa-taa-rá-ná"],
     "สวย": ["sǔai"],
     "สวัสดี": ["sà-wàt-dii"],
     "สอง": ["sɔ̌ɔng"],
@@ -640,6 +648,7 @@
     "สั้น": ["sân"],
     "สา": ["sǎa"],
     "สาด": ["sàat"],
+    "สาธารณะ": ["sǎa-taa-rá-ná"],
     "สาน": ["sǎan"],
     "สาม": ["sǎam"],
     "สามสิบ": ["sǎam-sìp"],
@@ -740,6 +749,7 @@
     "อัง": ["ang"],
     "อังกฤษ": ["ang-grìt"],
     "อังคาร": ["ang-kaan", "ang-kaa-rá-"],
+    "อัด": ["àt"],
     "อัน": ["an"],
     "อา": ["aa"],
     "อากาศ": ["aa-gàat", "aa-gàat-sà-"],
@@ -844,6 +854,7 @@
     "เบรก": ["brèek"],
     "เบอร์": ["bəə"],
     "เบา": ["bao"],
+    "เบียร์": ["biia"],
     "เบื่อ": ["bʉ̀ʉa"],
     "เปรี้ยว": ["bprîao"],
     "เปลี่ยน": ["bplìian"],
@@ -975,6 +986,7 @@
     "โกรธ": ["gròot"],
     "โจ๊ก": ["jóok"],
     "โชค": ["chôok"],
+    "โซดา": ["soo-daa"],
     "โต๊ะ": ["dtó"],
     "โทร": ["too-rá-", "too"],
     "โทษ": ["tôot", "tôot-sà-"],
@@ -989,6 +1001,7 @@
     "โยคะ": ["yoo-ká"],
     "โรง": ["roong"],
     "โรงพยาบาล": ["roong-pá-yaa-baan"],
+    "โรงพัก": ["roong-pák"],
     "โรงเรียน": ["roong-riian"],
     "โรงแรม": ["roong-rɛɛm"],
     "โล": ["loo"],
@@ -1032,6 +1045,7 @@
     "ไร": ["rai"],
     "ไลน์": [],
     "ไว": ["wai"],
+    "ไวน์": ["waai"],
     "ไวไฟ": ["wai-fai", "waai-faai"],
     "ไว้": ["wái"],
     "ไส้": ["sâi"],
@@ -1607,6 +1621,11 @@
       "within": 1,
       "commonerOrder": null
     },
+    "ขอใบเสร็จ": {
+      "whole": 0,
+      "within": 23,
+      "commonerOrder": null
+    },
     "ขอไปกินน้ำนะ": {
       "whole": 0,
       "within": 0,
@@ -1735,6 +1754,11 @@
     "ข้าวหมกไก่หนึ่งจาน": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "ข้าวเช้า": {
+      "whole": 2,
+      "within": 469,
       "commonerOrder": null
     },
     "ข้าวเหนียว": {
@@ -3197,6 +3221,11 @@
       "within": 135077,
       "commonerOrder": null
     },
+    "น้ำ": {
+      "whole": 297,
+      "within": 54660,
+      "commonerOrder": null
+    },
     "น้ำตก": {
       "whole": 4,
       "within": 199,
@@ -3217,6 +3246,16 @@
       "within": 20,
       "commonerOrder": null
     },
+    "น้ำมะนาว": {
+      "whole": 4,
+      "within": 147,
+      "commonerOrder": null
+    },
+    "น้ำมะพร้าว": {
+      "whole": 1,
+      "within": 5,
+      "commonerOrder": null
+    },
     "น้ำมันนวด": {
       "whole": 0,
       "within": 0,
@@ -3225,6 +3264,16 @@
     "น้ำรั่ว": {
       "whole": 0,
       "within": 33,
+      "commonerOrder": null
+    },
+    "น้ำส้ม": {
+      "whole": 9,
+      "within": 371,
+      "commonerOrder": null
+    },
+    "น้ำอัดลม": {
+      "whole": 2,
+      "within": 97,
       "commonerOrder": null
     },
     "น้ำเย็นจัง": {
@@ -4507,6 +4556,11 @@
       "within": 19809,
       "commonerOrder": null
     },
+    "ร้านขายยา": {
+      "whole": 3,
+      "within": 280,
+      "commonerOrder": null
+    },
     "ร้านนี้อะไรอร่อย": {
       "whole": 0,
       "within": 0,
@@ -4820,6 +4874,11 @@
     "สระด้วยไหม": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "สวนสาธารณะ": {
+      "whole": 6,
+      "within": 519,
       "commonerOrder": null
     },
     "สวยจริงๆ": {
@@ -6527,6 +6586,11 @@
       "within": 301,
       "commonerOrder": null
     },
+    "เบียร์": {
+      "whole": 53,
+      "within": 2865,
+      "commonerOrder": null
+    },
     "เบื่อ": {
       "whole": 13,
       "within": 6248,
@@ -6700,6 +6764,11 @@
     "เพื่อนบ้าน": {
       "whole": 21,
       "within": 1964,
+      "commonerOrder": null
+    },
+    "เพื่อนไม่สบาย": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "เมนูอยู่บนผนัง": {
@@ -7437,6 +7506,11 @@
       "within": 2073,
       "commonerOrder": null
     },
+    "โซดา": {
+      "whole": 6,
+      "within": 356,
+      "commonerOrder": null
+    },
     "โต๊ะ": {
       "whole": 50,
       "within": 5305,
@@ -7457,9 +7531,19 @@
       "within": 156,
       "commonerOrder": null
     },
+    "โรงพยาบาล": {
+      "whole": 127,
+      "within": 10799,
+      "commonerOrder": null
+    },
     "โรงพยาบาลไหน": {
       "whole": 20,
       "within": 97,
+      "commonerOrder": null
+    },
+    "โรงพัก": {
+      "whole": 0,
+      "within": 198,
       "commonerOrder": null
     },
     "โรงเรียน": {
@@ -8365,6 +8449,11 @@
     "ไม่ไปต้องขึ้นคันนั้น": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "ไวน์": {
+      "whole": 56,
+      "within": 3518,
       "commonerOrder": null
     },
     "ไส้กรอกอีสานหนึ่งไม้": {

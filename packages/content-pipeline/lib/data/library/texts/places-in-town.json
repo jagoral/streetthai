@@ -15,6 +15,10 @@
     "meaning": "bus stop",
     "line": "ป้าย=bpâai:f=stop รถเมล์=rót:h-mee:m=bus"
   },
+  "word-hospital": {
+    "meaning": "hospital",
+    "line": "โรงพยาบาล=roong:m-pá:h-yaa:m-baan:m=hospital"
+  },
   "word-hotel": {
     "meaning": "hotel",
     "line": "โรงแรม=roong:m-rɛɛm:m=hotel"
@@ -22,6 +26,18 @@
   "word-market": {
     "meaning": "market",
     "line": "ตลาด=dtà:l-làat:l=market"
+  },
+  "word-park": {
+    "meaning": "park",
+    "line": "สวนสาธารณะ=sǔan:r-sǎa:r-taa:m-rá:h-ná:h=park"
+  },
+  "word-pharmacy": {
+    "meaning": "pharmacy",
+    "line": "ร้าน=ráan:h=shop ขาย=kǎai:r=sell ยา=yaa:m=medicine"
+  },
+  "word-police-station": {
+    "meaning": "police station",
+    "line": "โรงพัก=roong:m-pák:h=police_station"
   },
   "word-post-office": {
     "meaning": "post office",

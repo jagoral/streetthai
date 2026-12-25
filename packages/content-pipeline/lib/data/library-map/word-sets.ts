@@ -99,6 +99,7 @@ export const wordSets: readonly MapWordSet[] = [
       { id: "word-vegetables", meaning: "vegetables" },
       { id: "word-curry", meaning: "curry" },
       { id: "word-bread", meaning: "bread" },
+      { id: "word-breakfast", meaning: "breakfast" },
     ],
   },
   {
@@ -116,6 +117,22 @@ export const wordSets: readonly MapWordSet[] = [
       { id: "word-fresh-milk", meaning: "fresh milk" },
       { id: "word-condensed-milk", meaning: "condensed milk" },
       { id: "word-sugar", meaning: "sugar" },
+    ],
+  },
+  {
+    id: "drinks",
+    title: "Drinks",
+    endsOnPhraseId: "get-some-water",
+    note: "Nám and a fruit make a drink: nám-sôm, orange juice, and nám-má-práao, coconut water.",
+    words: [
+      { id: "word-water", meaning: "water" },
+      { id: "word-coconut-water", meaning: "coconut water" },
+      { id: "word-orange-juice", meaning: "orange juice" },
+      { id: "word-lime-juice", meaning: "lime juice" },
+      { id: "word-soft-drink", meaning: "soft drink, such as cola" },
+      { id: "word-soda-water", meaning: "soda water" },
+      { id: "word-beer", meaning: "beer" },
+      { id: "word-wine", meaning: "wine" },
     ],
   },
   {
@@ -337,6 +354,10 @@ export const wordSets: readonly MapWordSet[] = [
       { id: "word-train-station", meaning: "train station" },
       { id: "word-bus-stop", meaning: "bus stop" },
       { id: "word-beach", meaning: "beach" },
+      { id: "word-pharmacy", meaning: "pharmacy" },
+      { id: "word-hospital", meaning: "hospital" },
+      { id: "word-police-station", meaning: "police station" },
+      { id: "word-park", meaning: "park" },
     ],
   },
   {
