@@ -248,10 +248,10 @@ function openLane(options: LaneOptions): Lane {
     for (const lamp of glow.glows.values()) lamp.power = power;
     cooking += (cookingTarget - cooking) * share(seconds, 2.4);
     const sinceBlink = (now % 4700) / 1000;
-    const lid = Math.max(0, 1 - Math.abs(sinceBlink - 0.17) / 0.17);
     const isShining = (isDark && table === "empty") || isOut;
     shine += ((isShining ? 1 : 0) - shine) * share(seconds, 9);
     const isCalled = sounding !== undefined && stage !== "choose" && isAboutCat(sounding);
+    const lid = isCalled ? 0 : Math.max(0, 1 - Math.abs(sinceBlink - 0.13) / 0.13);
     const calm = isStill ? 0 : 0.03 * Math.sin(now / 1300);
     tilt += ((isCalled && !isStill ? 0.24 : calm) - tilt) * share(seconds, isCalled ? 7 : 1.6);
     look = moved(

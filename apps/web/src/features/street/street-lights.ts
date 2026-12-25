@@ -51,8 +51,8 @@ const thing: StreetLamp = { rest: 0.16, colour: warm, pool: 1, reach: 0.1, own: 
 
 export const streetLamps: Readonly<Record<StreetLight, StreetLamp>> = {
   ball: { ...thing, rest: 0, colour: [1, 0.1, 0.12], reach: 0.19, own: 0 },
-  spoons: { ...thing, rest: 0.3, reach: 0.06 },
-  rice: { ...thing, rest: 0.36, reach: 0.085 },
+  spoons: { ...thing, rest: 0.22, reach: 0.045, own: 0.1, gain: 1.1 },
+  rice: { ...thing, rest: 0.36, reach: 0.06, own: 0.05, gain: 1.15 },
   umbrella: { ...thing, reach: 0.17, own: 0.1 },
   "cart-front": { ...thing, rest: 0.05, reach: 0.12, own: 0.1 },
   tube: { ...thing, rest: 0.85, colour: [0.8, 1, 0.98], pool: 0.4, reach: 0.18, own: 0.1 },
