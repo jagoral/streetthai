@@ -36,6 +36,7 @@ test.each([
   ["/food/pad-thai", "food/pad-thai"],
   ["/phrases/build/want", undefined],
   ["/phrases/build/want/replies", undefined],
+  ["/hello", "hello"],
   ["/phrases", undefined],
   ["/settings/help", undefined],
 ])("the screen %s is about %s", (path, tune) => {
@@ -54,6 +55,19 @@ test("each word, each stroke and the ring leave and land under names of their ow
 
   settleTune();
   expect(travelling()).toEqual([]);
+});
+
+test("a ball that stands outside of its line flies too", () => {
+  show(line({ rows: [["a"]], ring: true }));
+  expect(leaveWithTune("/topics/t", "/phrases/p", true)).toBe(true);
+  show(line({ rows: [["a"]], ring: false }));
+  const place = document.querySelector<HTMLElement>("[data-tune]");
+  const ball = document.createElement("span");
+  ball.dataset["tuneBall"] = place?.dataset["tune"] ?? "";
+  screens.push(ball);
+  document.body.append(ball);
+  landWithTune();
+  expect(ball.style.getPropertyValue("--tune")).toBe("tune-ball-0");
 });
 
 test("a syllable that stands in another row on the next screen stays with its screen", () => {

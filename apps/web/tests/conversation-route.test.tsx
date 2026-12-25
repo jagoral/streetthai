@@ -1,6 +1,7 @@
-import { expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { conversationKey } from "../src/features/conversation/conversation-store.ts";
+import { politeWordKey, startedKey } from "../src/db/learner-voice-store.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { conversationCatalog as content } from "./conversation-library.ts";
 
@@ -33,9 +34,18 @@ test("Skip leads to Home", async () => {
   await expect.poll(app.address).toBe("/");
 });
 
+test("an address after a question that was not answered opens the question, in silence", async () => {
+  const app = await mountApp("/hello#11", { content });
+  await seen("Where are you from?");
+  await expect.poll(app.address).toBe("/hello#5");
+  expect(app.audio.started).toEqual([]);
+});
+
 test("what the Learner says about themselves stays on the device and is there next time", async () => {
   const local = new Map<string, string>();
-  await mountApp("/hello#7", { content, local });
+  await mountApp("/hello#5", { content, local });
+  await page.getByRole("button", { name: "The UK" }).click();
+  await page.getByRole("button", { name: "Next, without playing" }).click();
   await seen("What do you do?");
   await page.getByRole("button", { name: "I’m studying." }).click();
   await seen("I’m studying.");
@@ -55,6 +65,112 @@ test("the lines of the last time open with the kept answers, also on a desktop, 
   await userEvent.keyboard("{Escape}");
   await expect.poll(app.address).toBe("/");
 });
+
+describe("the ways in", () => {
+  const start = page.getByRole("button", { name: "Start", exact: true });
+  const note = "You find the first conversation in the Topic “Introducing yourself”.";
+
+  /** Somebody new who has chosen kráp, on the landing page. */
+  async function landed() {
+    const local = new Map([[politeWordKey, "krap"]]);
+    const app = await mountApp("/", { content, local, isNew: true });
+    await expect.element(start).toBeVisible();
+    return { app, local };
+  }
+
+  test("Start opens the conversation, Back returns to the landing page, and Skip ends both", async () => {
+    const { app, local } = await landed();
+    expect(page.getByRole("link", { name: "How to read the sounds" }).elements()).toEqual([]);
+    await start.click();
+    await seen("Hello!");
+    await expect.poll(() => app.audio.started.length).toBe(1);
+    expect([app.address(), local.has(startedKey)]).toEqual(["/hello", false]);
+    await page.getByRole("button", { name: "Back" }).click();
+    await expect.element(start).toHaveFocus();
+    await start.click();
+    await seen("Hello!");
+    await page.getByRole("button", { name: "Skip" }).click();
+    await seen("StreetThai");
+    expect([app.address(), local.has(startedKey)]).toEqual(["/", true]);
+    await expect.element(page.getByRole("heading", { level: 1 })).toHaveFocus();
+    await expect.element(page.getByRole("status").filter({ hasText: note })).toBeInTheDocument();
+    expect(app.router.history.canGoBack(), "Home is there once").toBe(false);
+    await app.router.navigate({ to: "/phrases" });
+    await app.router.navigate({ to: "/" });
+    await seen("StreetThai");
+    expect(page.getByText(note).elements(), "it is said once").toEqual([]);
+  });
+
+  test("Go to Home ends it too, without the note", async () => {
+    const { app, local } = await landed();
+    local.set(conversationKey, spoken);
+    await app.router.navigate({ to: "/hello", hash: "11" });
+    await seen("These are your lines.");
+    await page.getByRole("button", { name: "Go to Home" }).click();
+    await seen("StreetThai");
+    expect([local.has(startedKey), page.getByText(note).elements()]).toEqual([true, []]);
+  });
+
+  test.for([
+    { at: "/topics/introducing-yourself", width: 390 },
+    { at: "/topics/introducing-yourself", width: 1440 },
+    { at: "/settings/help", width: 390 },
+    { at: "/settings/help", width: 1440 },
+  ])(
+    "$at has a row for it at $width, which opens the lines once there are some",
+    async ({ at, width }) => {
+      await page.viewport(width, 900);
+      const app = await mountApp(at, { content, local: new Map([[conversationKey, spoken]]) });
+      const row = page.getByRole("link", { name: "Your first conversation" });
+      await row.click();
+      await seen("These are your lines.");
+      await page.getByRole("button", { name: "Back" }).click();
+      await expect.poll(app.address).toBe(at);
+      await expect.element(row).toHaveFocus();
+    },
+  );
+
+  test("without a polite word Skip leads to the landing page, which asks for it", async () => {
+    const local = new Map<string, string>();
+    await mountApp("/hello", { content, local, isNew: true });
+    await seen("Hello!");
+    await page.getByRole("button", { name: "Skip" }).click();
+    await seen("Speak everyday Thai");
+    expect(local.has(startedKey)).toBe(false);
+  });
+
+  test("when the conversation cannot load, Start opens Home", async () => {
+    const local = new Map([[politeWordKey, "krap"]]);
+    const broken = { ...content, getFirstConversation: () => Promise.reject(new Error("offline")) };
+    const app = await mountApp("/", { content: broken, local, isNew: true });
+    await start.click();
+    await seen("StreetThai");
+    expect([app.address(), app.audio.silent]).toEqual(["/", undefined]);
+  });
+
+  test("a row that was drawn before another tab finished the conversation loses nothing", async () => {
+    const local = new Map<string, string>();
+    await mountApp("/settings/help", { content, local });
+    const row = page.getByRole("link", { name: "Your first conversation" });
+    await expect.element(row).toBeVisible();
+    local.set(conversationKey, spoken);
+    await row.click();
+    await seen("Hello!");
+    expect(local.get(conversationKey)).toBe(spoken);
+  });
+
+  test("the row opens the first line for somebody without lines, and other Topics have no row", async () => {
+    const app = await mountApp("/topics/introducing-yourself", { content });
+    await page.getByRole("link", { name: "Your first conversation" }).click();
+    await seen("Hello!");
+    await app.router.navigate({ to: "/topics/$id", params: { id: "greetings" } });
+    await expect
+      .poll(() => page.getByRole("link", { name: "Your first conversation" }).elements())
+      .toEqual([]);
+  });
+});
+
+const spoken = JSON.stringify({ name: "", country: "from-uk", occupation: "studying" });
 
 async function seen(title: string): Promise<void> {
   await expect.element(page.getByRole("heading", { level: 1, name: title })).toBeVisible();

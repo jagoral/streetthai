@@ -17,6 +17,8 @@ export interface ConversationLineProps {
   shown?: number | undefined;
   hasMeanings?: boolean;
   meaningClassName?: string;
+  /** Marks the line that the words and strokes of the landing page fly to. */
+  tune?: string | undefined;
 }
 
 /**
@@ -32,6 +34,7 @@ export function ConversationLine({
   shown = line.words.length,
   hasMeanings = true,
   meaningClassName,
+  tune,
 }: ConversationLineProps) {
   const { size, words, strokes, meaningTop, height, width } = line;
   return (
@@ -39,6 +42,7 @@ export function ConversationLine({
       aria-hidden="true"
       data-slot="conversation-line"
       data-line={name}
+      data-tune={tune}
       className="relative text-left font-sound font-semibold"
       style={{ height, width, fontSize: size.word, lineHeight: `${size.wordLineHeight}px` }}
     >
@@ -167,6 +171,8 @@ function Letters({ placed }: LettersProps) {
       {placed.word.syllables.map((syllable, index) => (
         <span
           key={index}
+          data-slot="tone-syllable-text"
+          data-tone={syllable.tone}
           className={cn("relative block", toneText[syllable.tone])}
           style={wide(syllable)}
         >

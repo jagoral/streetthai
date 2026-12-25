@@ -56,11 +56,13 @@ export function titleOfStep(run: ConversationRun, step: ConversationStep): strin
   return run.isOpen ? meaningOfStep(step, run.choices) : asCopy(step.card.meaning);
 }
 
-/** What stands over the small line, such as "Bee: What do you do?". */
+/** What stands over the small line, such as "Bee: What do you do?". While it sounds it says what the clip says. */
 export function labelBefore(run: ConversationRun, before: ConversationStep): string {
   const neighbour = before.key === "hello" && run.place.part === "learn" ? "Your neighbour" : "Bee";
   const who = before.speaker === "you" ? "You" : neighbour;
-  return `${who}: ${meaningOfStep(before, run.choices)}`;
+  const isPlaying = run.saying?.what === "before";
+  const meaning = isPlaying ? asCopy(before.card.meaning) : meaningOfStep(before, run.choices);
+  return `${who}: ${meaning}`;
 }
 
 /** What the Learner puts into the gap, or what belongs there. */

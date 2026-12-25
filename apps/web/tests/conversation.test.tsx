@@ -197,13 +197,61 @@ describe("the ball and the voice", () => {
   });
 });
 
+test("after Start the neighbour says hello by themselves, once the page is there", async () => {
+  const { audio, motion } = await openConversation(
+    { part: "learn", key: "hello" },
+    { isGreeted: true },
+  );
+  expect([audio.started.length, voice()]).toEqual([0, ""]);
+  await glide(motion, 200);
+  expect(audio.started).toHaveLength(1);
+  await act(() => audio.finish());
+  expect(document.activeElement?.ariaLabel).toBe("Next");
+});
+
+test("the ball does not jump at the end of a row, nor when a scrolled page goes to the next line", async () => {
+  await page.viewport(390, 400);
+  const { audio, motion } = await openConversation({ part: "lines" });
+  await act(() => document.querySelector<HTMLElement>("ol button")?.click());
+  await glide(motion, 50);
+  await act(() => audio.setClipTime({ position: 0.02, length: 1.2 }));
+  await glide(motion, 60);
+  await act(() => audio.setClipTime({ position: 1.19, length: 1.2 }));
+  await glide(motion, 300);
+  const end = ball();
+  await act(() => audio.finish());
+  await glide(motion, 10);
+  expect(Math.abs(ball().x - end.x)).toBeLessThan(12);
+  await glide(motion, 400);
+  window.scrollTo({ top: 80, behavior: "instant" });
+  expect(window.scrollY).toBe(80);
+  const before = ball();
+  const talk = document.querySelector<HTMLElement>('[data-slot="screen-footer"] button');
+  await act(() => talk?.click());
+  expect(title()).toBe("Hello!");
+  expect(window.scrollY).toBe(0);
+  expect(Math.abs(ball().y - before.y)).toBeLessThan(2);
+});
+
+test("on a usual desktop no line has to be scrolled", async () => {
+  await page.viewport(1440, 900);
+  const { motion } = await openConversation({ part: "learn", key: "hello" }, { isWide: true });
+  const { scrollHeight } = document.documentElement;
+  expect(scrollHeight).toBeLessThanOrEqual(900);
+  await press("Next, without playing");
+  await glide(motion, 350);
+  expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(900);
+});
+
 describe("the name", () => {
   test("is written, stands in the line, and can be changed and removed", async () => {
     const { kept, motion } = await openConversation({ part: "learn", key: "own-name" });
     await press("Next, without playing");
     await press("Next");
     expect(title(), "a second tap at once does nothing").toBe("My name’s …");
+    expect(guard()).toBe("true");
     await glide(motion, 350);
+    expect(guard()).toBe("false");
     expect(document.activeElement?.ariaLabel, "the main button goes on").toBe("Next");
     expect(largeWords()).toEqual(["chʉ̂ʉ", "", "kráp"]);
     await pressText("Write your name");
@@ -231,6 +279,14 @@ describe("the name", () => {
     expect(field()).toBeNull();
   });
 
+  test("the white arrow during the clip gives the focus to Next", async () => {
+    const { motion } = await openConversation({ part: "learn", key: "own-name" });
+    await press("Play");
+    await glide(motion, 50);
+    await press("Next, without playing");
+    expect([title(), document.activeElement?.ariaLabel]).toEqual(["My name’s …", "Next"]);
+  });
+
   test("no recording sounds under it: Play brings Sam back", async () => {
     const { audio, motion } = await openConversation(
       { part: "learn", key: "own-name" },
@@ -253,6 +309,7 @@ describe("the name", () => {
     expect(small()?.textContent).toContain("Jo");
     await act(() => small()?.click());
     expect(audio.started).toHaveLength(1);
+    expect(small()?.textContent).toContain("You: My name’s Sam.");
     expect(small()?.textContent).toContain("sɛɛm");
     await act(() => audio.finish());
     expect(small()?.textContent).not.toContain("sɛɛm");
@@ -450,6 +507,11 @@ async function write(name: string): Promise<void> {
   const input = field();
   if (input !== null) input.value = name;
   await act(() => input?.form?.requestSubmit());
+}
+
+/** Whether Next has just appeared and takes no tap yet. */
+function guard(): string | null | undefined {
+  return document.querySelector("[data-guarded]")?.getAttribute("data-guarded");
 }
 
 function small(): HTMLElement | null {

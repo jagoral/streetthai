@@ -1,5 +1,6 @@
 import { paddleBuyerPortalUrl, supportEmail } from "../../legal/refund.ts";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
+import { ConversationLink, conversationTitle } from "../conversation/conversation-link.tsx";
 import {
   SettingsExternalRow,
   SettingsLegalRow,
@@ -17,6 +18,9 @@ export function HelpScreen() {
         <SoundsLink name="help-sounds" className={settingsRowClassName}>
           <SettingsRowContent title={soundsTitle} />
         </SoundsLink>
+        <ConversationLink name="help-conversation" className={settingsRowClassName}>
+          <SettingsRowContent title={conversationTitle} />
+        </ConversationLink>
         <SettingsExternalRow
           href={`mailto:${supportEmail}`}
           title="Contact us"

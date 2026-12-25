@@ -4,7 +4,13 @@ import { politeWordKey, startedKey } from "../../db/learner-voice-store.ts";
 import type { EarlyPress } from "./landing-page.tsx";
 
 /** The pages that have no rail and no tab bar until somebody has pressed Start. */
-export const landingPaths: ReadonlySet<string> = new Set(["/", "/terms", "/privacy", "/refund"]);
+export const landingPaths: ReadonlySet<string> = new Set([
+  "/",
+  "/hello",
+  "/terms",
+  "/privacy",
+  "/refund",
+]);
 
 /**
  * The HTML of `/` holds Home and every state of the landing page. This decides which one is painted:

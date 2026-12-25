@@ -43,6 +43,8 @@ export interface ConversationBallOptions {
 export interface ConversationBall {
   /** The page changed, or was laid out again. Without a goal the ball goes away. */
   show(goal: BallGoal | undefined, clipTime: () => ClipReading | undefined): void;
+  /** The page went back to its top. The ball stays where it is seen, `by` px higher on the page. */
+  rise(by: number): void;
   /** The way of a throw that has just begun, by which words appear in the wake of the ball. */
   thrown(): Thrown | undefined;
   end(): void;
@@ -215,15 +217,18 @@ export function createConversationBall({
     show(next, clipTime) {
       read = clipTime;
       const target = next && placeOf(next, next.stroke, next.progress);
-      const isSame = goal !== undefined && next !== undefined && placeKey(goal) === placeKey(next);
+      const hasRidden = goal?.isRiding === true && next?.isRiding !== true;
+      const isSame =
+        goal !== undefined && next !== undefined && placeKey(goal) === placeKey(next) && !hasRidden;
       if (next !== undefined && target !== undefined && !(isSame && next.isRiding)) {
         ride = undefined;
+        if (spot === undefined) size = 1;
         const isNew = spot === undefined || size === 0;
         if (next.isWaiting && !(isSame && goal?.isWaiting === true)) {
           const isThrow = !isNew && moving === undefined && kindOf(next) === "throw";
           [waited, wait] = [
             0,
-            motion.reduced() ? reducedWait : isNew || isThrow ? afterLanding : 0,
+            motion.reduced() ? reducedWait : isNew ? afterEntry : isThrow ? afterLanding : 0,
           ];
         }
         if (spot === undefined || size === 0 || motion.reduced()) {
@@ -254,6 +259,12 @@ export function createConversationBall({
       }
       write();
       request();
+    },
+    rise(by) {
+      if (spot !== undefined) spot = { ...spot, y: spot.y - by };
+      if (moving === undefined || spot === undefined) return;
+      const flight = flightOf({ from: spot, to: moving.to, kind: "bend", speed });
+      moving = { ...moving, flight, time: 0, from: spot.width };
     },
     thrown: () => throwNow,
     end() {
@@ -296,6 +307,8 @@ const squashTime = 240;
 const reducedWait = 320;
 /** The moment between the landing and the voice, in ms. */
 const afterLanding = 120;
+/** The time in which the page slides in, before the first line is said, in ms. */
+const afterEntry = 400;
 
 const silent = (): ClipReading | undefined => undefined;
 

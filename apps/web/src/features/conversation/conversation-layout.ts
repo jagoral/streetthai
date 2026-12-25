@@ -81,7 +81,10 @@ function wideLayout({ width, height, scale, asks, run, step }: WideOptions): Con
   const pad = width < 1200 ? 48 : 88;
   const column = width - 2 * pad;
   const room = height - 88 - 84 - 120;
-  const besides = 268 + (step?.key === "own-name" || run.place.part === "talk" ? 46 : 0);
+  const besides =
+    268 +
+    (step?.key === "hello" ? 30 : 0) +
+    (step?.key === "own-name" || run.place.part === "talk" ? 46 : 0);
   const tall = Math.min(126, Math.max(56, (room - besides) / 2.95));
   return {
     pad,

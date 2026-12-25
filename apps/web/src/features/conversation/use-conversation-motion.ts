@@ -10,7 +10,8 @@ import {
   type ConversationBall,
   type Thrown,
 } from "./conversation-ball.ts";
-import type { Change } from "./conversation-run.ts";
+import { zoomOf } from "./use-page-room.ts";
+import type { Change, Place } from "./conversation-run.ts";
 
 export interface ConversationMotionOptions {
   root: RefObject<HTMLElement | null>;
@@ -19,6 +20,7 @@ export interface ConversationMotionOptions {
   ball: RefObject<HTMLElement | null>;
   goal: BallGoal | undefined;
   clipTime: ClipPlayback["clipTime"];
+  place: Place;
   change: Change;
   motion: RideMotion;
   wordMotion: LandingMotion;
@@ -39,6 +41,7 @@ export function useConversationMotion({
   ball,
   goal,
   clipTime,
+  place,
   change,
   motion,
   wordMotion,
@@ -48,6 +51,7 @@ export function useConversationMotion({
   const mover = useRef<ConversationBall | undefined>(undefined);
   const departure = useRef<Departure | undefined>(undefined);
   const hidden = useRef<ReadonlySet<string>>(new Set());
+  const scrolled = useRef(0);
   const landed = useRef(onLanded);
 
   useLayoutEffect(() => {
@@ -63,6 +67,13 @@ export function useConversationMotion({
     mover.current = created;
     return () => created.end();
   }, [ball, motion, root]);
+
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    if (scrolled.current > 0 && root.current !== null)
+      mover.current?.rise(scrolled.current / zoomOf(root.current));
+    scrolled.current = 0;
+  }, [place, root]);
 
   useLayoutEffect(() => {
     mover.current?.show(goal, clipTime);
@@ -143,6 +154,7 @@ export function useConversationMotion({
   return () => {
     if (root.current === null) return;
     departure.current ??= glide.leave(root.current);
+    scrolled.current = window.scrollY;
     const words = root.current.querySelectorAll<HTMLElement>('main [data-hidden="true"]');
     hidden.current = new Set([...words].map(nameOfHidden));
   };

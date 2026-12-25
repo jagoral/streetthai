@@ -9,6 +9,7 @@ import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import { carryChange } from "../../lib/screen-change.ts";
 import { cn } from "../../lib/utils.ts";
 import type { SceneSeen, StageMemory } from "../../stage/stage-memory.ts";
+import { SkippedNote } from "../conversation/skipped-note.tsx";
 import type { SoundsMark } from "../sounds/sounds-mark.ts";
 import { SoundsRow } from "../sounds/sounds-row.tsx";
 import type { NextPhrase } from "../topics/next-phrase.ts";
@@ -21,6 +22,8 @@ export interface HomeScreenProps extends HomeSource {
   memory: StageMemory;
   focusReturn: FocusReturn;
   soundsMark: SoundsMark;
+  /** Whether the Learner has just skipped the first conversation. */
+  hasSkipped?: boolean;
 }
 
 /**
@@ -28,7 +31,14 @@ export interface HomeScreenProps extends HomeSource {
  * phrase, and one button that opens this phrase. Nothing else to choose, and no Review, hands-free, days
  * left or time of day (ch.07 §1B).
  */
-export function HomeScreen({ voice, memory, focusReturn, soundsMark, ...source }: HomeScreenProps) {
+export function HomeScreen({
+  voice,
+  memory,
+  focusReturn,
+  soundsMark,
+  hasSkipped = false,
+  ...source
+}: HomeScreenProps) {
   const { next } = useNextOnHome(source);
   return (
     <main className="mx-auto flex min-h-dvh max-w-120 flex-col sideways:max-w-180 bg-background pt-[env(safe-area-inset-top,0px)] pr-[max(24px,env(safe-area-inset-right,0px))] pb-(--tab-clear) pl-[max(24px,env(safe-area-inset-left,0px))] text-foreground">
@@ -39,6 +49,7 @@ export function HomeScreen({ voice, memory, focusReturn, soundsMark, ...source }
           <span className="sr-only">StreetThai</span>
         </h1>
       </header>
+      {hasSkipped && <SkippedNote />}
       {next !== undefined && (
         <SceneOnHome
           key={sceneName(next)}

@@ -1,5 +1,5 @@
 import type { FirstConversation, Voice } from "@streetthai/content";
-import { useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { soundStarts as appSoundStarts, type SoundStart } from "../../audio/sound-start.ts";
@@ -65,6 +65,10 @@ export interface ConversationScreenProps {
   soundStarts?: SoundStart;
   firstPlace?: Place;
   firstChoices?: Choices;
+  /** Whether the neighbour says the first line at once, because Start has just been pressed. */
+  isGreeted?: boolean;
+  /** Whether Back leaves from the page with the lines, because a row opened that page. */
+  leavesFromLines?: boolean;
   /** Whether the app knows which line the address asks for. The page from the server does not. */
   isSettled?: boolean;
   /** Whether it stands in a window of 64rem or more. */
@@ -92,6 +96,8 @@ export function ConversationScreen({
   soundStarts = appSoundStarts,
   firstPlace = theStart,
   firstChoices = noChoices,
+  isGreeted = false,
+  leavesFromLines = false,
   isSettled = true,
   isWide = false,
   onPlace,
@@ -114,6 +120,8 @@ export function ConversationScreen({
     soundStarts,
     firstPlace,
     firstChoices,
+    isGreeted,
+    leavesFromLines,
     onChoices,
     onLeave,
     onBefore: () => noteBefore.current(),
@@ -153,15 +161,13 @@ export function ConversationScreen({
   const space = look.spaceAround(fitted);
 
   const goal = goalOf({ run, step, fitted, own, ownFits });
-  useLayoutEffect(() => {
-    globalThis.window.scrollTo({ top: 0, behavior: "instant" });
-  }, [place]);
   noteBefore.current = useConversationMotion({
     root,
     layer,
     ball,
     goal,
     clipTime: talk.clipTime,
+    place,
     change: run.change,
     motion,
     wordMotion,
@@ -199,6 +205,7 @@ export function ConversationScreen({
   );
 
   const status = saying === undefined ? statusNow({ run, step, voice }) : "";
+  const tune = place.part === "learn" && place.key === "hello" ? "hello" : undefined;
   const placeName = "key" in place ? `${place.part}-${place.key}` : place.part;
 
   return (
@@ -356,6 +363,7 @@ export function ConversationScreen({
                     className={cn("cursor-pointer", isWide ? "mt-3" : "mt-5.5")}
                   >
                     <ConversationLine
+                      tune={tune}
                       line={fitted}
                       name={placeName}
                       names={(wordNames?.line ?? []).map((name, index) =>
@@ -417,6 +425,7 @@ export function ConversationScreen({
             ) : (
               <div
                 data-slot="conversation-player"
+                data-guarded={talk.isGuarded}
                 className={cn(
                   "relative z-2 grid min-h-30 shrink-0 items-center",
                   isWide && "justify-center",
@@ -452,7 +461,7 @@ export function ConversationScreen({
           </>
         )}
       </main>
-      <Ball ball={ball} />
+      <Ball ball={ball} tune={tune} />
       <div
         ref={layer}
         aria-hidden="true"
@@ -627,15 +636,18 @@ function TextButton({ name, slot, onClick, children }: TextButtonProps) {
 
 interface BallProps {
   ball: React.Ref<HTMLSpanElement>;
+  /** The tune with which it comes from the landing page. */
+  tune: string | undefined;
 }
 
 /** The one ball. Its hole opens into the ring on the Learner's turn. */
-function Ball({ ball }: BallProps) {
+function Ball({ ball, tune }: BallProps) {
   return (
     <span
       ref={ball}
       aria-hidden="true"
       data-slot="ball"
+      data-tune-ball={tune}
       className="conversation-ball pointer-events-none absolute top-0 left-0 z-1 rounded-full bg-foreground forced-colors:bg-[CanvasText]"
       style={{ width: ballBox, height: ballBox, visibility: "hidden" }}
     />

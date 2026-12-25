@@ -6,6 +6,7 @@ import {
   ExternalCard,
   LegalCard,
   SettingsTitle,
+  ConversationCard,
   SoundsCard,
   WaysOn,
   settingsCardClassName,
@@ -20,6 +21,7 @@ export function HelpStage(list: SettingsListProps) {
       <SettingsTitle>Help and legal</SettingsTitle>
       <div className="flex flex-col gap-4 pt-6 snug:pt-7 roomy:pt-8 grand:pt-9">
         <SoundsCard />
+        <ConversationCard />
         <ExternalLink
           href={`mailto:${supportEmail}`}
           className={cn(settingsCardClassName, "gap-4 pt-5 pb-5.5")}

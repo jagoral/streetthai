@@ -20,6 +20,7 @@ export interface OpenOptions {
   readonly choices?: Partial<Choices>;
   readonly conversation?: FirstConversation;
   readonly isWide?: boolean;
+  readonly isGreeted?: boolean;
 }
 
 export interface Opened {
@@ -39,6 +40,7 @@ export async function openConversation(place: Place, options: OpenOptions = {}):
     choices = {},
     conversation = whole,
     isWide = false,
+    isGreeted = false,
   } = options;
   const audio = new FakeAudioPlayer();
   const slower = createSlowerStore();
@@ -62,6 +64,7 @@ export async function openConversation(place: Place, options: OpenOptions = {}):
             firstPlace={place}
             firstChoices={firstChoices}
             isWide={isWide}
+            isGreeted={isGreeted}
             onChoices={keepIn(kept)}
             onLeave={() => log.push("left")}
             onSkip={() => log.push("skipped")}

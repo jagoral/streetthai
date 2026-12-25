@@ -17,6 +17,7 @@ import {
   type MouseEvent,
   type PointerEvent,
   type ReactNode,
+  type Ref,
 } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { soundStarts as soundStartsHere, type SoundStart } from "../../audio/sound-start.ts";
@@ -43,6 +44,8 @@ export interface LandingPageProps {
   /** Saves the polite word. `voice` follows, a moment later when the device is still reading. */
   onChoose: (voice: Voice) => void;
   onStart: () => void;
+  /** Takes the focus back to Start. */
+  startRef?: Ref<HTMLButtonElement>;
   /** Whether the app has taken the page over. The other states of the page in the HTML stand still. */
   isLive?: boolean;
   /** Tells what was pressed before the app ran. The page asks once, as soon as it is live. */
@@ -60,12 +63,13 @@ export type EarlyPress = Voice | "start";
  * word, it moves into the line, the phrase plays, and Start leads on.
  */
 export function LandingPage({
-  content: { phrase, freePhrases },
+  content: { phrase, freePhrases, hasConversation },
   voice,
   audio,
   clock,
   onChoose,
   onStart,
+  startRef,
   isLive = true,
   takeEarly,
   motion = browserLandingMotion,
@@ -112,7 +116,14 @@ export function LandingPage({
     >
       <LandingBar />
       {isChosen ? (
-        <Chosen landing={landing} voice={shown} phrase={phrase} onStart={onStart} />
+        <Chosen
+          landing={landing}
+          voice={shown}
+          phrase={phrase}
+          hasSounds={!hasConversation}
+          onStart={onStart}
+          startRef={startRef}
+        />
       ) : (
         <Unchosen landing={landing} phrase={phrase} freePhrases={freePhrases} />
       )}
@@ -282,10 +293,13 @@ interface ChosenProps {
   landing: Landing;
   voice: Voice;
   phrase: TopicPhrase;
+  /** Whether the way to the Sound Spelling intro is here. While Start opens the conversation, only Home has it. */
+  hasSounds: boolean;
   onStart: () => void;
+  startRef: Ref<HTMLButtonElement> | undefined;
 }
 
-function Chosen({ landing, voice, phrase, onStart }: ChosenProps) {
+function Chosen({ landing, voice, phrase, hasSounds, onStart, startRef }: ChosenProps) {
   const { isPlaying, playback, ride, start } = landing;
   const line = phrase.lines[voice];
   return (
@@ -332,7 +346,7 @@ function Chosen({ landing, voice, phrase, onStart }: ChosenProps) {
       </section>
       <span className="min-h-4 flex-159 lg:h-9.5 lg:min-h-0 lg:flex-none" />
       <PoliteSwitch landing={landing} voice={voice} />
-      <LandingStart state={start} onStart={onStart} />
+      <LandingStart state={start} hasSounds={hasSounds} onStart={onStart} startRef={startRef} />
       <span className="hidden flex-1 lg:block" />
     </>
   );
@@ -376,26 +390,31 @@ function PoliteSwitch({ landing, voice }: PoliteSwitchProps) {
 
 interface LandingStartProps {
   state: Landing["start"];
+  hasSounds: boolean;
   onStart: () => void;
+  startRef: Ref<HTMLButtonElement> | undefined;
 }
 
 /** What leads on from the landing page. Everything here takes a press only once `state` is `open`. */
-function LandingStart({ state, onStart }: LandingStartProps) {
+function LandingStart({ state, hasSounds, onStart, startRef }: LandingStartProps) {
   return (
     <div
       data-enters=""
       inert={state !== "open"}
       className={cn("shrink-0 pt-4.5 lg:pt-6.5", state === "hidden" && "motion-reduce:invisible")}
     >
-      <SoundsLink
-        name="landing-sounds"
-        className="touch-control -mt-3.5 mb-3.5 flex min-h-11 items-center justify-between text-ui-md text-muted-foreground active:opacity-60 lg:hidden"
-      >
-        {soundsTitle}
-        <Chevron direction="forward" className="size-4.5 shrink-0" />
-      </SoundsLink>
+      {hasSounds && (
+        <SoundsLink
+          name="landing-sounds"
+          className="touch-control -mt-3.5 mb-3.5 flex min-h-11 items-center justify-between text-ui-md text-muted-foreground active:opacity-60 lg:hidden"
+        >
+          {soundsTitle}
+          <Chevron direction="forward" className="size-4.5 shrink-0" />
+        </SoundsLink>
+      )}
       <div className="flex flex-col lg:flex-row lg:items-center lg:gap-7">
         <button
+          ref={startRef}
           type="button"
           data-early="start"
           onClick={onStart}
@@ -406,13 +425,15 @@ function LandingStart({ state, onStart }: LandingStartProps) {
         <p className="pt-3.5 text-center text-ui-sm text-muted-foreground lg:pt-0 lg:text-ui-md">
           No account is needed.
         </p>
-        <SoundsLink
-          name="landing-sounds-wide"
-          className="hidden items-center gap-1 rounded-full text-ui-md whitespace-nowrap underline-offset-4 hover:underline lg:inline-flex"
-        >
-          {soundsTitle}
-          <Chevron direction="forward" className="size-4.5" />
-        </SoundsLink>
+        {hasSounds && (
+          <SoundsLink
+            name="landing-sounds-wide"
+            className="hidden items-center gap-1 rounded-full text-ui-md whitespace-nowrap underline-offset-4 hover:underline lg:inline-flex"
+          >
+            {soundsTitle}
+            <Chevron direction="forward" className="size-4.5" />
+          </SoundsLink>
+        )}
       </div>
       <LegalLinks className="flex flex-wrap justify-center gap-x-4.5 pt-1 text-ui-sm lg:hidden" />
     </div>
@@ -465,6 +486,7 @@ function PhraseWords({ phrase, voice, landing, className, children }: PhraseWord
       <div
         ref={landing?.ride.phrase}
         data-slot="landing-line"
+        data-tune={voice === undefined ? undefined : "hello"}
         className={cn(
           "relative flex gap-[0.42em] pb-[calc(0.176em+27.2px)] lg:pb-[calc(0.176em+34.2px)] font-sound font-semibold [--spare:0.2] transition-none lg:[--spare:0.305] **:transition-none",
           className,

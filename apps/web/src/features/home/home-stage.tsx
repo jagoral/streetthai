@@ -24,6 +24,7 @@ import { StageWords } from "../../stage/stage-words.tsx";
 import { useCardPlayback } from "../phrases/use-card-playback.ts";
 import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
 import { openerIn } from "../../lib/focus-return.ts";
+import { SkippedNote } from "../conversation/skipped-note.tsx";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import { TopicPicture } from "../topics/topic-picture.tsx";
 import type { HomeContent } from "./home-content.ts";
@@ -36,6 +37,8 @@ export interface HomeStageProps extends HomeSource, HomeContent {
   slower: SlowerStore;
   voice: Voice;
   onVoiceChange: (voice: Voice) => void;
+  /** Whether the Learner has just skipped the first conversation. */
+  hasSkipped?: boolean;
   motion?: RideMotion | undefined;
 }
 
@@ -56,6 +59,7 @@ export function HomeStage({
   slower,
   voice,
   onVoiceChange,
+  hasSkipped = false,
   motion,
 }: HomeStageProps) {
   const { next, following, open, goOn } = useNextOnHome({
@@ -137,6 +141,7 @@ export function HomeStage({
           sound
         />
       </header>
+      {hasSkipped && <SkippedNote />}
       {next !== undefined && (
         <>
           <div
