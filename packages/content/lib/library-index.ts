@@ -43,6 +43,11 @@ const indexedBuildUpSchema = buildUpSchema.extend({
   tones: z.record(z.enum(voices), z.array(syllableSchema.shape.tone)),
 });
 
+/** The letters of Sound Spelling that a beginner cannot guess, in the order the intro shows them. */
+export const specialLetters = ["ʉ", "ɛ", "ɔ", "ə"] as const;
+
+export type SpecialLetter = (typeof specialLetters)[number];
+
 const indexedPackSchema = z.strictObject({
   id,
   automatedChecksPassed: z.boolean(),
@@ -62,6 +67,8 @@ const indexedPackSchema = z.strictObject({
       saidWordId: id.optional(),
       /** Whether a word is Preview Audio, which its screen says. */
       hasPreviewAudio: z.boolean(),
+      /** The letters of its Sound Spelling that English does not have. */
+      specialLetters: z.array(z.enum(specialLetters)),
     })
     .optional(),
   phrases: z.array(indexedPhraseSchema),
@@ -191,6 +198,13 @@ function indexedWordSet(
     ...wordSet,
     ...(saidWord === undefined ? {} : { saidWordId: saidWord.id }),
     hasPreviewAudio: hasPreviewClip(voiced),
+    specialLetters: specialLetters.filter((letter) =>
+      voiced.some(({ lines }) =>
+        voices.some((voice) =>
+          lines[voice].syllables.some(({ soundSpelling }) => soundSpelling.includes(letter)),
+        ),
+      ),
+    ),
   };
 }
 

@@ -18,17 +18,20 @@ export interface PaywallSearch extends ListSearch {
   phrase?: string;
   /** The id of the locked Topic that led here. */
   topic?: string;
+  /** The id of the locked Word Set that led here. */
+  set?: string;
 }
 
 export const Route = createFileRoute("/plans")({
   ssr: false,
   validateSearch: (search): PaywallSearch => {
-    const { phrase, topic } = search;
+    const { phrase, topic, set } = search;
     if (typeof phrase === "string") return { phrase, ...readListSearch(search) };
-    return typeof topic === "string" ? { topic } : {};
+    if (typeof topic === "string") return { topic };
+    return typeof set === "string" ? { set } : {};
   },
-  loaderDeps: ({ search: { phrase, topic, list } }) => ({ phrase, topic, list }),
-  loader: async ({ deps: { phrase: phraseId, topic, list }, context: { content } }) => {
+  loaderDeps: ({ search: { phrase, topic, list, set } }) => ({ phrase, topic, list, set }),
+  loader: async ({ deps: { phrase: phraseId, topic, list, set }, context: { content } }) => {
     const phrase = phraseId === undefined ? undefined : content.currentId(phraseId);
     if (content.phrases.find(({ id }) => id === phrase)?.access === "free") {
       throw redirect({
@@ -40,6 +43,9 @@ export const Route = createFileRoute("/plans")({
     }
     if (content.topics.find(({ id }) => id === topic)?.access === "free") {
       throw redirect({ to: "/topics/$id", params: { id: topic ?? "" }, replace: true });
+    }
+    if (content.wordSets.find(({ id }) => id === set)?.access === "free") {
+      throw redirect({ to: "/phrases/words/$id", params: { id: set ?? "" }, replace: true });
     }
     return { phrase: phrase === undefined ? undefined : await content.getPhrase(phrase) };
   },
@@ -66,7 +72,7 @@ function PaywallPage() {
 
 function Paywall() {
   const { phrase } = Route.useLoaderData();
-  const { topic: topicId = phrase?.topicId } = Route.useSearch();
+  const { topic: wantedTopic, set: setId } = Route.useSearch();
   const { content, db, billingApi, paddle, clock, access, stage, clickSoundsSetting } =
     Route.useRouteContext();
   const { history } = useRouter();
@@ -74,13 +80,18 @@ function Paywall() {
   const visit = useLocation({ select: ({ state }) => state.key });
   const left = useRef<string | undefined>(undefined);
   const saved = useSavedHere();
-  const topic = content.topics.find(({ id }) => id === topicId);
+  const set = phrase === undefined ? content.wordSets.find(({ id }) => id === setId) : undefined;
+  const topicId = phrase?.topicId ?? wantedTopic ?? set?.topicId;
+  const found = content.topics.find(({ id }) => id === topicId);
+  const topic = found && { ...found, title: set?.title ?? found.title };
   const origin =
     saved.list === "saved"
       ? ({ to: "/saved" } as const)
       : topic === undefined
         ? ({ to: "/settings" } as const)
-        : ({ to: "/topics/$id", params: { id: topic.id } } as const);
+        : set !== undefined
+          ? ({ to: "/phrases/words/$id", params: { id: set.id } } as const)
+          : ({ to: "/topics/$id", params: { id: topic.id } } as const);
 
   function goBack() {
     if (visit !== undefined && left.current === visit) return;
@@ -90,7 +101,7 @@ function Paywall() {
 
   return (
     <PaywallScreen
-      key={phrase?.id ?? topic?.id ?? "settings"}
+      key={phrase?.id ?? set?.id ?? topic?.id ?? "settings"}
       connection={db}
       billingApi={billingApi}
       paddle={paddle}
@@ -111,11 +122,11 @@ function Paywall() {
         if (phrase === undefined) {
           if (topic === undefined) return;
           if (history.canGoBack()) {
-            stage.lastOpen.set(topicsList, topic.id);
+            if (set === undefined) stage.lastOpen.set(topicsList, topic.id);
             goBack();
             return;
           }
-          void navigate({ to: "/topics/$id", params: { id: topic.id }, replace: true });
+          void navigate({ ...origin, replace: true });
           return;
         }
         void navigate({

@@ -5,7 +5,13 @@ import { notYetLive } from "./data/not-yet-live.ts";
 import { soundIntroPack, soundIntroScreens } from "./data/sound-intro.ts";
 import { retiredPhrases } from "./data/retired-phrases.ts";
 import { firstConversationFrom, type FirstConversation } from "./first-conversation.ts";
-import { indexOf, stepId, type IndexedPack, type Stroke } from "./library-index.ts";
+import {
+  indexOf,
+  stepId,
+  type IndexedPack,
+  type SpecialLetter,
+  type Stroke,
+} from "./library-index.ts";
 import { isLiveReady } from "./live-ready.ts";
 import type { PackEntry, PackLibrary } from "./packs.ts";
 import { parseStudioPack } from "./parse/studio-pack.ts";
@@ -96,6 +102,8 @@ export interface WordSetSummary {
   readonly saidWordId?: string;
   /** Whether a word is Preview Audio. */
   readonly hasPreviewAudio: boolean;
+  /** The letters of its Sound Spelling that English does not have. */
+  readonly specialLetters: readonly SpecialLetter[];
 }
 
 /** One line of a Build-up. */
@@ -443,7 +451,7 @@ function wordSetOf(
     .map((word) => ({ id: word.id, meaning: word.meaning }));
   const saidWord = voiced.find((word) => word.id === wordSet.saidWordId);
   if (phrase === undefined || voiced.length === 0) return [];
-  const { title, note, hasPreviewAudio } = wordSet;
+  const { title, note, hasPreviewAudio, specialLetters } = wordSet;
   return [
     {
       id,
@@ -455,6 +463,7 @@ function wordSetOf(
       words: voiced,
       ...(saidWord === undefined ? {} : { saidWordId: saidWord.id }),
       hasPreviewAudio,
+      specialLetters,
     },
   ];
 }

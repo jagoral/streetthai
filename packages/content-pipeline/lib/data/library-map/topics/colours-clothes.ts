@@ -87,6 +87,20 @@ export const coloursClothes: MapTopic = {
           replies: ["The mirror is over there.", "Sorry, you can't try it on."],
         },
         {
+          id: "try-this-shirt",
+          meaning: "Can I try this shirt on?",
+          fullerVersionOf: "try-it-on",
+          intent:
+            "Name what you want to try on: ask to, try, shirt, the counting word for clothes, this. No softener at the end.",
+          hint: "The tip, in exactly these words: You can say it for trousers and skirts too: put gaang-geeng or grà-bproong in place of sʉ̂a.",
+          sentence: "statement",
+          to: "seller",
+          verbs: [],
+          warnings: [],
+          replies: ["Sure, over there.", "Yes. What size do you wear?"],
+          swapIn: "trousers, a skirt or a dress",
+        },
+        {
           id: "too-tight",
           meaning: "It's too tight.",
           intent: "Say a piece of clothing does not fit because it is too small.",

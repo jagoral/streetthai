@@ -554,6 +554,29 @@
       "date": "2026-12-25"
     }
   ],
+  "are-we-going-now": [
+    {
+      "textHash": "afa8373db289a95a10d167690e762ba283027fd1e0a852e1cc9179d992fe1ba6",
+      "backTranslation": {
+        "line": "Is the boat about to leave yet?",
+        "replies": ["It's about to leave. Get on the boat now.", "In another five minutes."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The English of reply 1 (\"Yes, please get on.\") leaves out what the crew says first: that the boat is about to leave."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "are-you-tired": [
     {
       "textHash": "00367d9db9c815eaacfe9935dec5f662652a1e7acdea061a791f7d35a5a49b85",
@@ -2093,6 +2116,27 @@
           "Go ahead, have a seat.",
           "Someone is already sitting here. (This seat is taken.)"
         ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "can-you-swim": [
+    {
+      "textHash": "86056be59d6a93d50aa7a59a37f4e7c9e94fba58125c5bdc6bbf88c3b1d90952",
+      "backTranslation": {
+        "line": "Can you swim?",
+        "replies": ["A little.", "No, I can't."]
       },
       "scores": {
         "meaning": 2,
@@ -4671,6 +4715,27 @@
       "date": "2026-12-25"
     }
   ],
+  "going-to-rain": [
+    {
+      "textHash": "dccf7e6f0e0f8cd582b75828c6b97118e767c0ee59267d0c973cbeeda0370970",
+      "backTranslation": {
+        "line": "It's about to rain.",
+        "replies": ["Let's go inside.", "It won't rain for long."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "green-curry": [
     {
       "textHash": "df667ec3c832b15ec4aea9b74cc20a2daeab40dfc645189095893803446244f3",
@@ -4938,6 +5003,27 @@
       "backTranslation": {
         "line": "Do you have a room?",
         "replies": ["Yes. How many people are staying?", "Sorry, we're full."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "have-an-umbrella": [
+    {
+      "textHash": "f7da91617941dba81ab8366d3143d9ee610d5353a3b9c46cdbf50127a67b4e86",
+      "backTranslation": {
+        "line": "Do you have an umbrella?",
+        "replies": ["Yes, here you are.", "No, but it will stop soon."]
       },
       "scores": {
         "meaning": 2,
@@ -5590,6 +5676,27 @@
       "backTranslation": {
         "line": "How much is it per night?",
         "replies": ["Eight hundred baht.", "Fan or air conditioning?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "how-much-boat": [
+    {
+      "textHash": "07affcd1f2bed0882b01bea8ef748e9654792c89205572c2c863a7fb3db18807",
+      "backTranslation": {
+        "line": "How much is the boat fare?",
+        "replies": ["Three hundred baht each.", "Two thousand to hire the whole boat."]
       },
       "scores": {
         "meaning": 2,
@@ -6778,6 +6885,27 @@
       "date": "2026-12-25"
     }
   ],
+  "its-raining": [
+    {
+      "textHash": "bcd155b542883ebe991bf4265827a670f7210d9a426d9ebcc3998ba9f5fbe3b2",
+      "backTranslation": {
+        "line": "It's raining.",
+        "replies": ["Shall we wait a moment?", "Do you have an umbrella?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "ive-forgotten": [
     {
       "textHash": "b6469672f7de3dbeb9e7452003e3c4aefc203c180001e834d3428437dd254552",
@@ -7634,6 +7762,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "lets-go-swimming": [
+    {
+      "textHash": "8cb70bd087380c34c7b464dba5939f76ad707a78fcc4d0acd818230e843f6d13",
+      "backTranslation": {
+        "line": "Let's go swimming.",
+        "replies": ["Let's go right now.", "You go ahead first."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "like-cooking": [
@@ -8659,6 +8808,27 @@
       "date": "2026-12-24"
     }
   ],
+  "nice-and-cool": [
+    {
+      "textHash": "f20865e8bb09265a66c2cb9e9688ad4ff69c3787e8342e322a1a7551ecc1f777",
+      "backTranslation": {
+        "line": "The weather is nice and cool.",
+        "replies": ["Yes, it's very comfortable.", "It's not hot at all."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "nice-to-meet-you": [
     {
       "textHash": "4f61c57b768ce502d0e35bdf2741d3bfca6311ab798ae139a80cd373384b51bf",
@@ -9483,6 +9653,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "one-mat": [
+    {
+      "textHash": "ec5c5261a69a8849c1ce376344a1442ebb36ff6c40fdf6e8b894cff76462172f",
+      "backTranslation": {
+        "line": "Can I have a mat, please?",
+        "replies": ["Fifty baht.", "Do you want an umbrella too?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "one-more-round": [
@@ -10942,6 +11133,27 @@
       "backTranslation": {
         "line": "One more time, please. (polite, male speaker)",
         "replies": ["I said, turn left.", "Hold on, I'll write it down for you."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "sea-is-beautiful": [
+    {
+      "textHash": "bbad121fa7e4a11a882260e283d7c2c3794581677c63e504671420ce71503f63",
+      "backTranslation": {
+        "line": "The sea is very beautiful.",
+        "replies": ["It really is beautiful.", "Let's take a photo."]
       },
       "scores": {
         "meaning": 2,
@@ -14855,6 +15067,29 @@
       "date": "2026-12-25"
     }
   ],
+  "try-this-shirt": [
+    {
+      "textHash": "07bae03380429c1619ba008a75b1b65b065dc4b4f0ed1c84881eff1fce3a60f2",
+      "backTranslation": {
+        "line": "Can I try on this shirt, please? (literally: I'd like to try this top)",
+        "replies": ["Yes, try it on over there.", "Yes. What size do you wear?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "Reply 2 asks which size the learner wears, although the learner has just pointed at one particular shirt. It is possible in a shop, but it fits a general request to try something on better than this line."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "turn-left-here": [
     {
       "textHash": "a0c09b2de562b95ace2c0ec02fbbbb59f4e7aab20b03c23401a11617f283c9d9",
@@ -15361,6 +15596,50 @@
       "date": "2026-12-25"
     }
   ],
+  "very-windy": [
+    {
+      "textHash": "2cbc839625dda4fe908030430fe9b849525c723b15066a41a0fc2c000dc79602",
+      "backTranslation": {
+        "line": "The wind is very strong.",
+        "replies": ["Hold on to your hat.", "The boat might not go out, you know."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The tip asks whether the boat still goes with the plain verb \"go\", while the second reply uses the verb for a boat setting off. The verb in the reply is the usual one for this question, so the tip should use it too."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "345c6ba78a5827552cd08cd9d5d1f6198f660458b5f0b7be35c4833a8bfc6676",
+      "backTranslation": {
+        "line": "The wind is very strong.",
+        "replies": ["Hold on to your hat.", "The boat might not go out, you know."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The tip asks about the boat with the verb for 'go', but the second reply uses the verb for 'go out, depart', which is the usual one for a boat leaving in bad weather. The tip's question also has no polite particle and does not carry the 'still' in its English. Use the reply's verb in the tip."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "wait-a-moment": [
     {
       "textHash": "095aecb1fb3c4013d853fac5208a6e39648ccde7827e80509c8628753c45a73c",
@@ -15747,6 +16026,48 @@
         "consistency": 2
       },
       "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "water-is-cold": [
+    {
+      "textHash": "93185125e75ef1ca596a4879a29a9e773b52125ef753b2f54af0953afa00c267",
+      "backTranslation": {
+        "line": "The water is so cold!",
+        "replies": ["You'll get used to it in a moment.", "Really? It's just right."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "bbffc81e38c760abd64cb11e617dbb5a0fc038dfcd930f1c49e929360eb8c168",
+      "backTranslation": {
+        "line": "The water is so cold!",
+        "replies": ["Yes, it's very cold.", "It's just right."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The English of the second reply, 'I think it's nice', is loose: the Thai says 'It's just right' and has no 'I think'."
+      ],
       "better": null,
       "date": "2026-12-25"
     }
@@ -16306,6 +16627,29 @@
       "date": "2026-12-25"
     }
   ],
+  "when-boat-back": [
+    {
+      "textHash": "0c5db3944bdccae9fefd33ccacdd20e20da812b05e65627466af237e6167fb51",
+      "backTranslation": {
+        "line": "What time does the boat go back?",
+        "replies": ["Four in the afternoon.", "After lunch."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The card says \"come back\" but the Word Meaning says \"go back\". The Thai has no direction word, so the card should use one wording, such as \"go back\" or \"return\", in both places."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "when-next-one": [
     {
       "textHash": "302bdb93b43ca5d5defc18d47e3276fd4c8b9826df38857d85e0885f9159ce7e",
@@ -16496,6 +16840,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "where-get-on-boat": [
+    {
+      "textHash": "9f7f600fdd76c7d3c00e0d4ca2fcb5c8ac8c65bfba4060ff7baac889bd5e22ad",
+      "backTranslation": {
+        "line": "Where do I get on the boat?",
+        "replies": ["At that pier.", "Right here on this beach."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "where-off-to": [
@@ -17022,6 +17387,27 @@
       "date": "2026-12-25"
     }
   ],
+  "word-arm": [
+    {
+      "textHash": "c228e48a12762ce9ffdae65b87a1368d01f392e64e021fccc51b5f633a8055ab",
+      "backTranslation": {
+        "line": "Arm",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-aunt": [
     {
       "textHash": "463cd99e4018e3c16842ea6b4126beef1a25102ee80e81cc1e8f76bb45868dd0",
@@ -17083,11 +17469,53 @@
       "date": "2026-12-24"
     }
   ],
+  "word-back": [
+    {
+      "textHash": "d0cb15426d152c976af22d19945ff8a250a57669f69ad899b27571b3c3523bbf",
+      "backTranslation": {
+        "line": "Back (the body part; the word can also mean behind or after)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-bad": [
     {
       "textHash": "e735a949573b277fe149f9cc1de18d2587b4b002eed0ac655d1e290c21b1b975",
       "backTranslation": {
         "line": "Not good, bad",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-bag-to-carry": [
+    {
+      "textHash": "02a4246e9dc0febdce8a8b463484acd7a573c64d711190306e545835e59f1719",
+      "backTranslation": {
+        "line": "A bag",
         "replies": []
       },
       "scores": {
@@ -17277,6 +17705,27 @@
       "textHash": "cdee00f49a2fbeb6d73612c57180c7cb055936f02698514b9ec15ead6f05a0ad",
       "backTranslation": {
         "line": "behind; at the back",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-belt": [
+    {
+      "textHash": "d8a4f37f20e6dfe911cab6f73b8846d764ef7b8135ea57dd20843e48c10582d0",
+      "backTranslation": {
+        "line": "A belt",
         "replies": []
       },
       "scores": {
@@ -17778,6 +18227,29 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-cold-weather": [
+    {
+      "textHash": "aefdda8a047f75da8e6241aaf8c4b75dd50d2b6ef74438a9fa1f66cce87892c9",
+      "backTranslation": {
+        "line": "Cold (feeling cold, or cold weather)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The card's meaning is \"cold (weather)\" but the Word Meaning is \"feel cold\". The Thai word covers both a person who feels cold and cold weather, so the two should say the same thing."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-condensed-milk": [
@@ -18604,6 +19076,27 @@
       "date": "2026-12-25"
     }
   ],
+  "word-dress": [
+    {
+      "textHash": "74107ea4bb51d7d3821fe6b9f3a99e61ce5bbbb5a148f7bef76bfe4b282baef9",
+      "backTranslation": {
+        "line": "A dress",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-durian": [
     {
       "textHash": "84b46af4c1cfeb2fc2d82c478f119cc9ff6d3c46f9d906aacbfebd44f389e27f",
@@ -18623,6 +19116,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-ear": [
+    {
+      "textHash": "efad957f64923dd6914b1a068d873cd6e2036ae782881bc02707db5f470b9d23",
+      "backTranslation": {
+        "line": "Ear",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-easy": [
@@ -18751,6 +19265,48 @@
       "date": "2026-12-25"
     }
   ],
+  "word-eye": [
+    {
+      "textHash": "3077a76145d59c42d3b35bfaf6732063990421d45b7b47781e88ae61793af5a5",
+      "backTranslation": {
+        "line": "Eye / eyes (can also mean grandfather on the mother's side)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-face": [
+    {
+      "textHash": "2846e88f2e413deb9783132ac274580fd53272b33407fd9677f6eab04583674b",
+      "backTranslation": {
+        "line": "Face (on its own the word can also mean front, page or next)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-fan": [
     {
       "textHash": "0b02518435b7462f1b79022c1e0b370135907e921f3bac51e469c3a148138815",
@@ -18814,6 +19370,27 @@
       "date": "2026-12-24"
     }
   ],
+  "word-finger": [
+    {
+      "textHash": "379da671c8857e6d0bc9c11c6202635453870787c5a253982a69afb2a06355b2",
+      "backTranslation": {
+        "line": "Finger (also toe, or an inch)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-fish": [
     {
       "textHash": "4f64b0de2dd6941dadb5649585d0af5beb20cef8fec155e51b100ff1c22c6fa5",
@@ -18854,6 +19431,48 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-flower": [
+    {
+      "textHash": "0c33ac6bde770a6caf84a5321cb980a2f8fbeecea19d313175841b722944968a",
+      "backTranslation": {
+        "line": "A flower / flowers",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-foot": [
+    {
+      "textHash": "fb59f72bf626e50767f9c80d0cc24907ddf6f6534cf06d4e5ff0209d919ce472",
+      "backTranslation": {
+        "line": "Foot / feet",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-football": [
@@ -19192,6 +19811,29 @@
       "date": "2026-12-24"
     }
   ],
+  "word-hair": [
+    {
+      "textHash": "851b423d808b56e023ad1b864dbdde27ab0d416564a8ad0a3618c22108074c6c",
+      "backTranslation": {
+        "line": "Hair (on the head; literally a strand or strands of hair)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "In everyday speech people say only the second syllable for hair. This full form is clear on its own, because the short word is also the male word for \"I\", but it is longer and a little more careful than normal speech."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-half": [
     {
       "textHash": "399a84e704029fc2279f53e543b93c25697a15af8710fd4af9a46448cebb8f56",
@@ -19234,11 +19876,74 @@
       "date": "2026-12-24"
     }
   ],
+  "word-hand": [
+    {
+      "textHash": "e516ace1d552e99e0072208eca466fe84fc68c34f7a22c5de5bb4a6d02a3c536",
+      "backTranslation": {
+        "line": "Hand",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-happy": [
     {
       "textHash": "2da0e68284c843fb705a5539667c1c3bb86fe5fd92e5d0724fa73c1f55cf15de",
       "backTranslation": {
         "line": "glad, happy (about something)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-hat": [
+    {
+      "textHash": "a807bea11b3ea191a619af199c84504ddc1c18fd41711331dab5767969110962",
+      "backTranslation": {
+        "line": "A hat",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-head": [
+    {
+      "textHash": "8aedd20f190cf7fe3b8513c2cda25773afd48f2b260115c1938bcfdfb978086b",
+      "backTranslation": {
+        "line": "Head",
         "replies": []
       },
       "scores": {
@@ -19316,6 +20021,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-hot-weather": [
+    {
+      "textHash": "cb46a1cad545382e3d74f41e72dfc6aa7645ef4b464952ebb96ff9673e49db2d",
+      "backTranslation": {
+        "line": "Hot",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-hotel": [
@@ -19551,6 +20277,27 @@
       "date": "2026-12-25"
     }
   ],
+  "word-island": [
+    {
+      "textHash": "7dc7f0c909ff25a72a6e81a128f69cd8dfe6c433c01104d069c7510021266058",
+      "backTranslation": {
+        "line": "An island",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-japan": [
     {
       "textHash": "10280aaa9f69eb4283b40b2e593f6cba9e10ddb2cba20e592bd54eec839a4791",
@@ -19577,6 +20324,27 @@
       "textHash": "f77519d8c68e4b86acd17cd14d484878e4200ffb84cae8f7573ca361502efc25",
       "backTranslation": {
         "line": "key",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-knee": [
+    {
+      "textHash": "623f45ded6f95465e6ef09054c61a5f5717b775ffcf6df800b37cb69f7f41357",
+      "backTranslation": {
+        "line": "Knee",
         "replies": []
       },
       "scores": {
@@ -19640,6 +20408,27 @@
       "textHash": "a23e2dbf3807df635d33eb071c594e0b8254e5cde05475c2e63b19a3d2f32d48",
       "backTranslation": {
         "line": "left (the side)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-leg": [
+    {
+      "textHash": "d8d4b5d6d293914ac96f1658702e58494a942ba92fa9cdabb5cb858557a6b198",
+      "backTranslation": {
+        "line": "Leg",
         "replies": []
       },
       "scores": {
@@ -19931,6 +20720,69 @@
       "date": "2026-12-25"
     }
   ],
+  "word-mountain": [
+    {
+      "textHash": "9a2dc3952d45aeecb8c40ff938ca0286c63cbc1471cdfb5f002460deb94406fc",
+      "backTranslation": {
+        "line": "A mountain",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-mouth": [
+    {
+      "textHash": "d3f800c6a94b3f83260bb388d2b7bf31acf6827bcd7b4471b1547af47d1d19e3",
+      "backTranslation": {
+        "line": "Mouth",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-neck": [
+    {
+      "textHash": "53a5ea333a4436605009df3d02852159f508e183ec692760772a457d3c42a617",
+      "backTranslation": {
+        "line": "Neck (also throat)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-neighbour": [
     {
       "textHash": "07d26709b0fa9c1a13af0660abcca65ac273a17a8db5577567192dbf95c1a33c",
@@ -20078,6 +20930,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-nose": [
+    {
+      "textHash": "42a2fad041c33fdbd56d29197259c909fcbfe5dcc78336df3bb3fb4483706b93",
+      "backTranslation": {
+        "line": "Nose",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-not-yet-word": [
@@ -20624,6 +21497,27 @@
       "date": "2026-12-24"
     }
   ],
+  "word-rain": [
+    {
+      "textHash": "9a00ec577b2acb238f3459186c66a3bcd71e59dc6e80a885e4ca60ef02a763c5",
+      "backTranslation": {
+        "line": "Rain",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-rambutan": [
     {
       "textHash": "9e9783a6162f5caceb8f4a052562753c569e2d90a88f3c69cc254de8989e3182",
@@ -20750,6 +21644,27 @@
       "date": "2026-12-25"
     }
   ],
+  "word-river": [
+    {
+      "textHash": "ef4845f6e39acf6a3bd3137a765c04b2cc2952ebe13c47850fbb2b9abe46bd8a",
+      "backTranslation": {
+        "line": "A river",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-run": [
     {
       "textHash": "fc82076905a29dadf7e22ce23fbd22d6d93feaeae44d406c846a66ba93f94ae2",
@@ -20792,6 +21707,27 @@
       "date": "2026-12-25"
     }
   ],
+  "word-sandals": [
+    {
+      "textHash": "07e697adbb57f22a8c6d4b814d41aeb4489e884fa69c243a16de07eaeaab5c0d",
+      "backTranslation": {
+        "line": "Sandals / flip-flops",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-saturday": [
     {
       "textHash": "2c3884af05f6883e0c30d07e91df2eb5d48bea913cf9d96a1ce449a61596267e",
@@ -20818,6 +21754,27 @@
       "textHash": "0ca801f6dea38df3787bcd48d43439e96ee440da7e946eb0467f82d42c4da0c5",
       "backTranslation": {
         "line": "school",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-sea": [
+    {
+      "textHash": "0057996a8fe709283c550f62fb7d677675abca14637e2a29206ab9eb8f39a42d",
+      "backTranslation": {
+        "line": "The sea",
         "replies": []
       },
       "scores": {
@@ -20937,6 +21894,48 @@
       "date": "2026-12-25"
     }
   ],
+  "word-shirt": [
+    {
+      "textHash": "d71c4e8131690db04d92f9a6c4aea078144ce4376cc70c2bc060ac4054d50c6b",
+      "backTranslation": {
+        "line": "A shirt / top",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-shoes": [
+    {
+      "textHash": "754c0f09a81fe5cbe5bbf138418830158a7575cebbd44e7587f2dfe7e1f5ff3d",
+      "backTranslation": {
+        "line": "Shoes",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-shop": [
     {
       "textHash": "d2874e0871fe33330b5f8636f63869bfc62bbedb63bdc90a5c3c571841ad29bb",
@@ -20963,6 +21962,27 @@
       "textHash": "1317da9042c62437a389c3f4827e90e56abb62934b8592ff493c3970702d405a",
       "backTranslation": {
         "line": "Short (in length)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-shoulder": [
+    {
+      "textHash": "beb1ccbb79d238b81b69781f50aa2ed2d7532ed6e8a3cd754a55644c2c492c4a",
+      "backTranslation": {
+        "line": "Shoulder",
         "replies": []
       },
       "scores": {
@@ -21061,6 +22081,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-skirt": [
+    {
+      "textHash": "ae15acb818119935829de63d97ba597a6538886cc715768f0fa9f0532bb26c1d",
+      "backTranslation": {
+        "line": "A skirt",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-sky-blue": [
@@ -21275,6 +22316,27 @@
       "date": "2026-12-24"
     }
   ],
+  "word-stomach": [
+    {
+      "textHash": "79c77e747f948f74fff0df2449bb3603528fa25b6b077701018f4c30e7e48cb9",
+      "backTranslation": {
+        "line": "Belly / stomach",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-sugar": [
     {
       "textHash": "d620fc80df1604b5ee6064c6b006de3edb099a2917f629788c96da75879bd0e4",
@@ -21294,6 +22356,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-sun": [
+    {
+      "textHash": "16fb56fca4f31760b04d6a13e4c69b3498c37e0386ad3253343cd8174a5cbcd7",
+      "backTranslation": {
+        "line": "The sun",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-sunday": [
@@ -21343,6 +22426,27 @@
       "textHash": "c326b629091a23e29937d04a067b6b17aba41407f28418fc25491c97272d1ec0",
       "backTranslation": {
         "line": "to swim",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-swimsuit": [
+    {
+      "textHash": "a262d8c7b06a9fb2d438c1524d935d22034cf7052e68c3cf77b63a2a3d4fcb85",
+      "backTranslation": {
+        "line": "A swimsuit",
         "replies": []
       },
       "scores": {
@@ -21802,6 +22906,27 @@
       "date": "2026-12-24"
     }
   ],
+  "word-tooth": [
+    {
+      "textHash": "37ab632b84648c012a5d6c3b9a00cd4cfbd33632f29e457282460b7056c417d4",
+      "backTranslation": {
+        "line": "Tooth / teeth",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-toothbrush": [
     {
       "textHash": "b2c54b7464610dee9976b4311c3ff19420e19860b5e2b95da3145ae8e4fe9fa8",
@@ -21912,6 +23037,48 @@
       "textHash": "7d45f2a138a08f4e70d9f88dd39ec7c2b5c52be1aebc9ca764bc28271d765107",
       "backTranslation": {
         "line": "to go out for fun, go on a trip",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-tree": [
+    {
+      "textHash": "90e0a4a48bbbfd259796070a135eaf0b8f167564526b394b7856e7ab6019ccba",
+      "backTranslation": {
+        "line": "A tree",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-trousers": [
+    {
+      "textHash": "ec5f17fcdfd82283960f61a26da87d63d26a6a9f0d3609a4f60bf3d481cc2a6e",
+      "backTranslation": {
+        "line": "Trousers",
         "replies": []
       },
       "scores": {
@@ -22122,6 +23289,27 @@
       "textHash": "b7bca30c73ca2308a24c8161afc350d831e2038542524d92ecb326b62c2b7e46",
       "backTranslation": {
         "line": "to watch a movie",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-waterfall": [
+    {
+      "textHash": "be64c37fe9e30253ca94e52efa95e171d1a8fc05ae116192f6ea7acec9f28cd0",
+      "backTranslation": {
+        "line": "A waterfall",
         "replies": []
       },
       "scores": {
@@ -22367,6 +23555,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-wind": [
+    {
+      "textHash": "94c8cc9234d40fe81dc62584a1c948cb3dc8dcc198b7a9e0af2e2928b8cee66b",
+      "backTranslation": {
+        "line": "Wind",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-window": [

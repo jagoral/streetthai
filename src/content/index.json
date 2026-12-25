@@ -1440,7 +1440,7 @@
     "id": "getting-around",
     "automatedChecksPassed": true,
     "spotCheck": null,
-    "isWhole": false,
+    "isWhole": true,
     "topic": {
       "title": "Getting around",
       "access": "pass",
@@ -1448,9 +1448,43 @@
       "cultureNotes": [],
       "scenes": [
         {
+          "id": "which-way",
+          "title": "Which way?",
+          "phrases": [
+            "speak-english",
+            "how-to-get-there",
+            "show-me-on-the-map",
+            "is-it-far",
+            "how-long-to-get-there",
+            "going-to-old-town",
+            "how-much-to-this-place"
+          ]
+        },
+        {
           "id": "in-the-taxi",
           "title": "In the taxi",
-          "phrases": ["use-meter", "turn-left-here"]
+          "phrases": [
+            "to-this-place",
+            "use-meter",
+            "go-straight",
+            "turn-left-here",
+            "turn-left-up-ahead",
+            "turn-right-ahead",
+            "drive-slower"
+          ]
+        },
+        {
+          "id": "scooter",
+          "title": "Rent a scooter",
+          "phrases": [
+            "rent-a-scooter",
+            "how-much-per-day",
+            "for-three-days",
+            "have-a-helmet",
+            "brakes-not-right",
+            "fill-it-up",
+            "be-careful"
+          ]
         }
       ],
       "bestKnown": "use-meter",
@@ -1504,6 +1538,86 @@
     },
     "phrases": [
       {
+        "id": "speak-english",
+        "status": "generated",
+        "meaning": "Do you speak English?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "how-to-get-there",
+        "status": "generated",
+        "meaning": "How do I get to the old town?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "show-me-on-the-map",
+        "status": "generated",
+        "meaning": "Can you point and show me?",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "is-it-far",
+        "status": "generated",
+        "meaning": "Is it far?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "how-long-to-get-there",
+        "status": "generated",
+        "meaning": "How long does it take?",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "going-to-old-town",
+        "status": "generated",
+        "meaning": "Are you going to the old town?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "how-much-to-this-place",
+        "status": "generated",
+        "meaning": "How much to this place?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "to-this-place",
+        "status": "generated",
+        "meaning": "To this place, please.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
         "id": "use-meter",
         "status": "generated",
         "meaning": "Will you use the meter?",
@@ -1514,7 +1628,27 @@
         "replies": 2
       },
       {
+        "id": "go-straight",
+        "status": "generated",
+        "meaning": "Go straight.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
         "id": "turn-left-here",
+        "status": "generated",
+        "meaning": "Turn left, please.",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "turn-left-up-ahead",
         "status": "generated",
         "meaning": "Turn left up ahead, please.",
         "tones": {
@@ -1522,6 +1656,97 @@
           "female": "falling"
         },
         "replies": 2
+      },
+      {
+        "id": "turn-right-ahead",
+        "status": "generated",
+        "meaning": "Turn right, please.",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "drive-slower",
+        "status": "generated",
+        "meaning": "Please drive a bit slower.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "rent-a-scooter",
+        "status": "generated",
+        "meaning": "I'd like to rent a scooter.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "how-much-per-day",
+        "status": "generated",
+        "meaning": "How much is it per day?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "for-three-days",
+        "status": "generated",
+        "meaning": "For three days.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "have-a-helmet",
+        "status": "generated",
+        "meaning": "Do you have a helmet?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "brakes-not-right",
+        "status": "generated",
+        "meaning": "The brakes don't feel right.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "fill-it-up",
+        "status": "generated",
+        "meaning": "Fill it up with 95 petrol, please.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "be-careful",
+        "status": "generated",
+        "meaning": "Be careful!",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 0,
+        "cue": "Nat steps into the road in front of a scooter."
       }
     ],
     "words": [],
