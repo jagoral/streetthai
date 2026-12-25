@@ -16,14 +16,13 @@ export interface ClipTimerOptions extends ElevenLabsOptions {
  * share one folder of paid alignments.
  */
 export function createClipTimer({
-  apiKey,
-  fetch,
   folder,
+  ...elevenLabs
 }: ClipTimerOptions): (pack: StudioPack) => Promise<StudioPack> {
-  const readClip = limited(6, clipReader(folder, fetch));
+  const readClip = limited(6, clipReader(folder, elevenLabs.fetch));
   const align = createDraftAligner(
     join(folder, "alignments"),
-    limited(6, createElevenLabsAligner({ apiKey, fetch })),
+    limited(6, createElevenLabsAligner(elevenLabs)),
   );
   return (pack) => timeClips(pack, { readClip, align });
 }

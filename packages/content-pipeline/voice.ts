@@ -8,13 +8,16 @@ import {
   createElevenLabsSpeaker,
   createElevenLabsTranscriber,
   createMaster,
+  creditLimit,
   draftDir,
+  libraryFiles,
   limited,
   parseItemReport,
   PipelineSetupError,
   recordTopic,
   repoRoot,
   requiredEnv,
+  type CreditMeter,
   type EarlierReport,
   type Recorder,
   type RunFfmpeg,
@@ -25,16 +28,25 @@ if (topicId === undefined) {
   throw new PipelineSetupError("Name a Topic: bun run content:voice <topic>");
 }
 const folder = draftDir(topicId);
-const { pack, reports, held } = await recordTopic(repoRoot, topicId, createRecorder);
+const { pack, reports, held, credits } = await recordTopic(
+  repoRoot,
+  { topicId, startedAt: new Date().toISOString() },
+  createRecorder,
+).finally(() =>
+  console.log(`If ${libraryFiles.spending} changed, commit it: it counts the credits.`),
+);
 for (const { id, failure } of reports) {
   if (failure !== null) console.log(`FAIL ${id}: ${failure}`);
 }
 for (const { id, reasons } of held) console.log([`HELD ${id}`, ...reasons].join("\n  - "));
 console.log(`Recorded ${reports.length} items of ${topicId}: ${folder}`);
+console.log(
+  `Expected ${credits.estimated} credits. All runs together cost ${credits.spent} of ${creditLimit}.`,
+);
 if (!pack.automatedChecksPassed) process.exitCode = 1;
 
-async function createRecorder(): Promise<Recorder> {
-  const elevenLabs = { apiKey: requiredEnv("ELEVENLABS_API_KEY"), fetch };
+async function createRecorder(meter: CreditMeter): Promise<Recorder> {
+  const elevenLabs = { apiKey: requiredEnv("ELEVENLABS_API_KEY"), fetch, meter };
   return {
     adapters: {
       speak: limited(3, createElevenLabsSpeaker(elevenLabs)),
