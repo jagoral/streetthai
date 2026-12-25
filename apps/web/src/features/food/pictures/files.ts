@@ -1,9 +1,11 @@
 /** Written by tools/food-art/app.py: the file of each dish that has a picture. */
+import boatNoodles from "./boat-noodles.svg?url&no-inline";
 import gaiYang from "./gai-yang.svg?url&no-inline";
 import greenCurry from "./green-curry.svg?url&no-inline";
 import kanaMooKrob from "./kana-moo-krob.svg?url&no-inline";
 import khaoKaiJiao from "./khao-kai-jiao.svg?url&no-inline";
 import khaoKhaMoo from "./khao-kha-moo.svg?url&no-inline";
+import khaoManGai from "./khao-man-gai.svg?url&no-inline";
 import khaoMokGai from "./khao-mok-gai.svg?url&no-inline";
 import khaoPad from "./khao-pad.svg?url&no-inline";
 import khaoSoi from "./khao-soi.svg?url&no-inline";
@@ -25,11 +27,13 @@ import tomYumGoong from "./tom-yum-goong.svg?url&no-inline";
 import tomYumNoodles from "./tom-yum-noodles.svg?url&no-inline";
 
 export const dishPictureFiles: Readonly<Record<string, string>> = {
+  "boat-noodles": boatNoodles,
   "gai-yang": gaiYang,
   "green-curry": greenCurry,
   "kana-moo-krob": kanaMooKrob,
   "khao-kai-jiao": khaoKaiJiao,
   "khao-kha-moo": khaoKhaMoo,
+  "khao-man-gai": khaoManGai,
   "khao-mok-gai": khaoMokGai,
   "khao-pad": khaoPad,
   "khao-soi": khaoSoi,
