@@ -240,6 +240,23 @@
       }
     ]
   },
+  "receipt-please": {
+    "meaning": "Can I have a receipt, please?",
+    "tip": "Ask right after you pay. Staff may ask first: ráp bai-sèt mái, would you like a receipt?",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have ใบเสร็จ=bai:m-sèt:l=receipt *",
+    "replies": [
+      {
+        "meaning": "Here you are.",
+        "question": false,
+        "line": "นี่=nîi:f *"
+      },
+      {
+        "meaning": "One moment, please.",
+        "question": false,
+        "line": "รอ=rɔɔ:m แป๊บนึง=bpɛ́p:h-nʉng:m นะ=ná:h *"
+      }
+    ]
+  },
   "see-that-one": {
     "meaning": "Can I see that one?",
     "tip": "Use this one when several things lie together, and point at the one you want.",

@@ -1,0 +1,34 @@
+{
+  "word-beer": {
+    "meaning": "beer",
+    "line": "เบียร์=bia:m=beer"
+  },
+  "word-coconut-water": {
+    "meaning": "coconut water",
+    "line": "น้ำมะพร้าว=nám:h-má:h-práao:h=coconut_water"
+  },
+  "word-lime-juice": {
+    "meaning": "lime juice",
+    "line": "น้ำมะนาว=nám:h-má:h-naao:m=lime_juice"
+  },
+  "word-orange-juice": {
+    "meaning": "orange juice",
+    "line": "น้ำส้ม=nám:h-sôm:f=orange_juice"
+  },
+  "word-soda-water": {
+    "meaning": "soda water",
+    "line": "โซดา=soo:m-daa:m=soda_water"
+  },
+  "word-soft-drink": {
+    "meaning": "soft drink, such as cola",
+    "line": "น้ำอัดลม=nám:h-àt:l-lom:m=soft_drink"
+  },
+  "word-water": {
+    "meaning": "water",
+    "line": "น้ำ=náam:h=water"
+  },
+  "word-wine": {
+    "meaning": "wine",
+    "line": "ไวน์=waai:m=wine"
+  }
+}
