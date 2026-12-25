@@ -29,7 +29,6 @@ import { Route as tabsRoute } from "../src/routes/_tabs.tsx";
 import { Route as homeRoute } from "../src/routes/_tabs/index.tsx";
 import { Route as helloRoute } from "../src/routes/hello.tsx";
 import { Route as phrasesRoute } from "../src/routes/_tabs/phrases.tsx";
-import { Route as buildUpStepsRoute } from "../src/routes/phrases.build.$id.index.tsx";
 import { Route as buildUpRepliesRoute } from "../src/routes/phrases.build.$id.replies.tsx";
 import { Route as buildUpRoute } from "../src/routes/phrases.build.$id.tsx";
 import { Route as repliesRoute } from "../src/routes/phrases.$id.replies.tsx";
@@ -218,7 +217,6 @@ function joinRoutes() {
   place(phraseRoute, rootRoute, { id: "/phrases/$id", path: "/phrases/$id" });
   place(repliesRoute, phraseRoute, { id: "/replies", path: "/replies" });
   place(buildUpRoute, rootRoute, { id: "/phrases/build/$id", path: "/phrases/build/$id" });
-  place(buildUpStepsRoute, buildUpRoute, { id: "/", path: "/" });
   place(buildUpRepliesRoute, buildUpRoute, { id: "/replies", path: "/replies" });
   place(wordsRoute, rootRoute, { id: "/phrases/words/", path: "/phrases/words/" });
   place(wordSetRoute, rootRoute, { id: "/phrases/words/$id", path: "/phrases/words/$id" });
@@ -232,7 +230,7 @@ function joinRoutes() {
   return rootRoute.addChildren([
     tabsRoute.addChildren([homeRoute, phrasesRoute]),
     phraseRoute.addChildren([repliesRoute]),
-    buildUpRoute.addChildren([buildUpStepsRoute, buildUpRepliesRoute]),
+    buildUpRoute.addChildren([buildUpRepliesRoute]),
     wordsRoute,
     wordSetRoute,
     plansRoute,

@@ -1,13 +1,15 @@
 import { phraseGate } from "@streetthai/content";
-import { Navigate, Outlet, createFileRoute, notFound, useLocation } from "@tanstack/react-router";
+import { Navigate, createFileRoute, notFound } from "@tanstack/react-router";
 import { useAccess } from "../billing/access-store.ts";
 import { ScreenFrame } from "../components/screen-frame.tsx";
 import { BuildUpDesktop } from "../features/build-up/build-up-desktop.tsx";
+import { BuildUpScreen } from "../features/build-up/build-up-screen.tsx";
 import { PlaceMark } from "../features/steps/place-mark.tsx";
 import { useBuildUpPage } from "../features/build-up/use-build-up-page.ts";
 import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
 import { PhraseVoicesProvider, usePhraseVoices } from "../features/phrases/phrase-voices.tsx";
 import { SavedProvider, useSavedHere } from "../features/saved/use-saved.tsx";
+import { phrasesOf } from "../features/topics/topic-words.ts";
 import { ByWidth } from "../stage/by-width.tsx";
 
 export const Route = createFileRoute("/phrases/build/$id")({
@@ -48,7 +50,7 @@ function BuildUpPages() {
             gate === "unknown" ? (
               <ScreenFrame slot="build-up-unknown">{null}</ScreenFrame>
             ) : (
-              <Outlet />
+              <BuildUpOnPhone />
             )
           }
           desktop={<BuildUpOnDesktop />}
@@ -58,14 +60,38 @@ function BuildUpPages() {
   );
 }
 
-/** The replies have no page of their own here: their address opens the last step with the first reply large. */
+function BuildUpOnPhone() {
+  const { buildUp } = Route.useLoaderData();
+  const { audio, listScroll, slower, stage } = Route.useRouteContext();
+  const voices = usePhraseVoices();
+  const { save } = useSavedHere();
+  const { topic, key, opensAt, opensWithReply, keepStep, openScene } = useBuildUpPage();
+  if (topic === undefined) return null;
+  return (
+    <BuildUpScreen
+      key={key}
+      buildUp={buildUp}
+      topic={topic}
+      audio={audio}
+      slower={slower}
+      voices={voices}
+      memory={stage}
+      opensWithReply={opensWithReply}
+      save={save}
+      isSettled={opensAt !== undefined}
+      {...(opensAt === undefined ? {} : { opensAt, onStep: keepStep })}
+      onDone={openScene}
+      onBack={() => listScroll.returnTo(phrasesOf(topic.id))}
+    />
+  );
+}
+
 function BuildUpOnDesktop() {
   const { buildUp } = Route.useLoaderData();
   const { access, audio, slower, stage } = Route.useRouteContext();
   const voices = usePhraseVoices();
   const { save } = useSavedHere();
-  const { topic, key, opensAt, keepStep, openScene } = useBuildUpPage({ showsReplies: true });
-  const opensReplies = useLocation({ select: ({ pathname }) => pathname.endsWith("/replies") });
+  const { topic, key, opensAt, opensWithReply, keepStep, openScene } = useBuildUpPage();
   const known = useAccess(access);
   if (topic === undefined) return null;
   return (
@@ -79,7 +105,7 @@ function BuildUpOnDesktop() {
       slower={slower}
       voices={voices}
       save={save}
-      startWithReply={opensReplies ? 0 : undefined}
+      startWithReply={opensWithReply ? 0 : undefined}
       isSettled={opensAt !== undefined}
       {...(opensAt === undefined ? {} : { opensAt, onStep: keepStep })}
       onDone={openScene}

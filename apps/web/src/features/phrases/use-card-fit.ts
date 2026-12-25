@@ -5,6 +5,8 @@ import { fitCardLine, type CardFit, type CardRoom, type CardTitle } from "./card
 export interface MeasuredCardFit extends CardFit {
   /** The height of the player that stays at the bottom, in px. */
   readonly playerHeight: number;
+  /** Whether a page of steps is taller than the screen, so that it scrolls. */
+  readonly isTall: boolean;
 }
 
 /**
@@ -24,7 +26,7 @@ export function useCardFit(
     if (!element || !main) return;
     const measure = () => {
       const next = roomIn(element, main);
-      setRoom((last) => (next === undefined || isSame(last, next) ? last : next));
+      setRoom((last) => (isSame(last, { ...last, ...next }) ? last : { ...last, ...next }));
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -35,43 +37,51 @@ export function useCardFit(
   });
 
   return useMemo(
-    () => ({ ...fitCardLine(syllables, room), playerHeight: room.player }),
+    () => ({ ...fitCardLine(syllables, room), playerHeight: room.player, isTall: room.isTall }),
     [syllables, room],
   );
 }
 
 interface MeasuredRoom extends CardRoom {
   readonly player: number;
+  readonly isTall: boolean;
 }
 
 /** The room on a usual phone, for the page from the server. */
-const usualRoom: MeasuredRoom = { width: 342, heights: { large: 270, small: 300 }, player: 140 };
+const usualRoom: MeasuredRoom = {
+  width: 342,
+  heights: { large: 270, small: 300 },
+  player: 140,
+  isTall: false,
+};
 
 /** The space above and below the strokes, in px. */
 const around = { large: 42, small: 22 } as const satisfies Record<CardTitle, number>;
 
-function roomIn(body: HTMLElement, main: HTMLElement): MeasuredRoom | undefined {
+/** A page of steps has no strokes to fit, so it says only whether it is too tall. */
+function roomIn(body: HTMLElement, main: HTMLElement): Partial<MeasuredRoom> {
   const strokes = body.querySelector<HTMLElement>(':scope > [data-slot="card-strokes"]');
-  if (strokes === null || strokes.clientWidth === 0) return undefined;
   const header = main.querySelector<HTMLElement>(":scope > header");
   const player = playerOf(main)?.offsetHeight ?? 0;
   const top = Number.parseFloat(getComputedStyle(main).paddingTop) + (header?.offsetHeight ?? 0);
   const zoom = main.getBoundingClientRect().width / main.offsetWidth;
   const screen = window.innerHeight / zoom - top - player;
-  const shown = body.dataset["title"];
+  if (strokes === null) return { player, isTall: heightBeside(body) > screen + 1 };
+  if (strokes.clientWidth === 0) return {};
+  const shown = body.dataset["heading"];
   const leftWith = (title: CardTitle) => {
-    body.dataset["title"] = title;
-    return Math.floor(screen - heightBeside(strokes) - around[title]);
+    body.dataset["heading"] = title;
+    return Math.floor(screen - heightBeside(body, strokes) - around[title]);
   };
   const heights = { large: leftWith("large"), small: leftWith("small") };
-  body.dataset["title"] = shown;
-  return { width: strokes.clientWidth, heights, player };
+  body.dataset["heading"] = shown;
+  return { width: strokes.clientWidth, heights, player, isTall: false };
 }
 
 /** The height of everything in the card but the strokes, with its margins. */
-function heightBeside(strokes: HTMLElement): number {
+function heightBeside(body: HTMLElement, strokes?: HTMLElement): number {
   let total = 0;
-  for (const part of strokes.parentElement?.children ?? []) {
+  for (const part of body.children) {
     if (!(part instanceof HTMLElement) || part === strokes) continue;
     const { position, marginTop, marginBottom } = getComputedStyle(part);
     if (position === "absolute" || position === "sticky") continue;
@@ -88,6 +98,7 @@ function isSame(one: MeasuredRoom, other: MeasuredRoom): boolean {
   return (
     one.width === other.width &&
     one.player === other.player &&
+    one.isTall === other.isTall &&
     one.heights.large === other.heights.large &&
     one.heights.small === other.heights.small
   );

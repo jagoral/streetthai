@@ -1,7 +1,7 @@
 import type { Voice } from "@streetthai/content";
 import { useState } from "react";
 import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { page } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import type { SoundStart } from "../src/audio/sound-start.ts";
@@ -166,15 +166,12 @@ test.for([
       ...document.querySelectorAll('[data-slot="step-meanings"][data-step="3"] li'),
     ];
     const lowest = Math.max(...meanings.map((one) => one.getBoundingClientRect().bottom));
-    const player = document.querySelector('section[aria-label="Player"] button:nth-of-type(2)');
+    const player = document.querySelector('section[aria-label="Player"] .screen-act');
     expect(error?.top).toBeGreaterThanOrEqual(lowest);
     expect(error?.bottom).toBeLessThanOrEqual(player?.getBoundingClientRect().top ?? 0);
-    const replies = page.getByRole("link", { name: /^They may say/ }).element();
-    const isCovered = () => (error?.bottom ?? 0) > replies.getBoundingClientRect().top;
-    expect(isSeen(replies) && isCovered()).toBe(false);
-    while (document.activeElement !== replies) await userEvent.tab();
-    await expect.poll(() => isSeen(replies)).toBe(true);
-    expect(isSeen(document.querySelector('[role="alert"]')) && isCovered()).toBe(false);
+    const replies = page.getByRole("button", { name: /^They may say: / }).element();
+    expect(isSeen(replies)).toBe(true);
+    expect(error?.top).toBeGreaterThanOrEqual(replies.getBoundingClientRect().bottom);
   },
 );
 
@@ -391,7 +388,6 @@ test("only the last step has Save, More and the replies", async () => {
   expect(extras()).toEqual([1, 1, 1]);
   await page.getByRole("button", { name: "More" }).click();
   await expect.element(page.getByRole("button", { name: "Show to Local" })).toBeVisible();
-  await expect.element(page.getByRole("button", { name: "Word by word" })).not.toBeInTheDocument();
 });
 
 interface OpenOptions {
@@ -463,7 +459,7 @@ function extras(): readonly number[] {
   return [
     page.getByRole("button", { name: "Save phrase" }).elements().length,
     page.getByRole("button", { name: "More" }).elements().length,
-    page.getByRole("link", { name: /^They may say/ }).elements().length,
+    page.getByRole("button", { name: /^They may say/ }).elements().length,
   ];
 }
 

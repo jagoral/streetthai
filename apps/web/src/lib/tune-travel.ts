@@ -20,8 +20,7 @@ export function leaveWithTune(from: string, to: string, isDeeper: boolean): bool
   if (parts.length === 0) return false;
   mark(parts);
   const syllables = parts.filter(({ name }) => name.startsWith("tune-stroke-")).length;
-  const leads = isDeeper && !to.endsWith("/replies");
-  const step = leads ? Math.min(longestStep, longestWait / Math.max(1, syllables - 1)) : 0;
+  const step = isDeeper ? Math.min(longestStep, longestWait / Math.max(1, syllables - 1)) : 0;
   document.documentElement.style.setProperty("--tune-step", `${step}ms`);
   carried = { tune, toHome: to === "/", rows: new Map(parts.map(({ name, row }) => [name, row])) };
   return true;

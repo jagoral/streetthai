@@ -21,7 +21,7 @@ export interface BuildUpOptions {
   motion: RideMotion;
   soundStarts: SoundStart;
   firstStep: number;
-  /** Whether the first step shown was heard before, as on the way back from the replies. */
+  /** Whether the first step shown was heard before. */
   isHeard: boolean;
   /** Hears Next on the last step. */
   onDone: () => void;

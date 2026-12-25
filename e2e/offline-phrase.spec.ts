@@ -7,21 +7,35 @@ import { expect, test } from "./network-guard.ts";
 
 test.use({ viewport: { width: 390, height: 844 } });
 
-const phrase = createContentCatalog("internal", committedLibrary).phrases.findLast(
-  ({ access, replies }) => access === "pass" && replies > 0,
-);
-if (phrase === undefined) throw new Error("the library lacks a Pass phrase with replies");
+const { phrases } = createContentCatalog("internal", committedLibrary);
+const phrase = phrases.findLast(({ access, replies }) => access === "pass" && replies > 0);
+const free = phrases.find(({ access, replies }) => access === "free" && replies > 0);
+if (phrase === undefined || free === undefined) {
+  throw new Error("the library lacks phrases with replies");
+}
 const { id, meaning } = phrase;
 
-test("without signal the address of a Pass phrase that was never open shows its card, also after a reload", async ({
+test("the address of a phrase and of its replies opens the card, from the server and without signal", async ({
   page,
   context,
 }) => {
   await signInWithPass(page);
   await page.goto("/");
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
-  await context.setOffline(true);
   const consoleProblems = collectConsoleProblems(page);
+  const firstReply = page.getByRole("button", { name: /^They may say: / });
+  for (const [address, back] of [
+    [`/phrases/${free.id}/replies?list=saved`, "Back to Saved"],
+    [`/phrases/${free.id}/replies?set=numbers`, "Back to Numbers"],
+  ] as const) {
+    await openAddress(page, address);
+    await expect(firstReply).toHaveAttribute("aria-current", "true");
+    await expect(page.getByRole("link", { name: back })).toBeVisible();
+    await expect(page).toHaveURL(address);
+  }
+  expect(consoleProblems).toEqual([]);
+
+  await context.setOffline(true);
 
   await openAddress(page, `/phrases/${id}`);
   const card = page.locator('[data-slot="phrase-card"]');
@@ -31,7 +45,7 @@ test("without signal the address of a Pass phrase that was never open shows its 
   await expect(card).toContainText(meaning.replace(/[.]$/, ""));
 
   await openAddress(page, `/phrases/${id}/replies`);
-  await expect(page.locator('[data-slot="tone-stroke"]').first()).toBeVisible();
+  await expect(firstReply).toHaveAttribute("aria-current", "true");
   await expect(page).toHaveURL(`/phrases/${id}/replies`);
   expect(consoleProblems.filter((problem) => !problem.startsWith(noNetwork))).toEqual([]);
 });

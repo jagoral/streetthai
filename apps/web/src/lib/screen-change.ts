@@ -56,7 +56,7 @@ export function browserHasShown(): boolean {
 
 /**
  * The `viewTransition` of Start, which becomes Play on the next screen. Both have the `screen-act` class.
- * The way back, where Play becomes Start, and Play between a phrase and its replies need no link to ask.
+ * The way back, where Play becomes Start, needs no link to ask.
  */
 export const carryChange: ScreenChange = {
   types: (navigation) => {
@@ -74,13 +74,8 @@ export function movesOnPhone(): boolean {
 export function screenChangeTypes(from: string, to: string): string[] | false {
   const step = depthOf(to) - depthOf(from);
   if (step === 0) return false;
-  const staysPlay = isReplies(from) || isReplies(to);
   const becomesStart = step < 0 && isPhrase(from) && (to === "/" || to.startsWith("/topics/"));
-  return [
-    step > 0 ? "push" : "pop",
-    ...(staysPlay ? ["carry", "same-act"] : []),
-    ...(becomesStart ? ["carry"] : []),
-  ];
+  return [step > 0 ? "push" : "pop", ...(becomesStart ? ["carry"] : [])];
 }
 
 /** Whether the page shows the main button that a screen change carries. */
@@ -90,13 +85,9 @@ function hasAct(): boolean {
   );
 }
 
-/** Whether the path is a phrase or a Build-up, which ends in one. */
+/** Whether the path is a phrase or a Build-up, which ends in one, also with a reply large. */
 function isPhrase(path: string): boolean {
-  return /^\/phrases\/(?!words$)(build\/)?[^/]+$/.test(path);
-}
-
-function isReplies(path: string): boolean {
-  return /^\/phrases\/(build\/)?[^/]+\/replies$/.test(path);
+  return /^\/phrases\/(?!words(?:\/|$))(build\/)?[^/]+(\/replies)?$/.test(path);
 }
 
 const tabs: readonly string[] = navItems.map(({ to }) => to);
@@ -109,7 +100,7 @@ function phoneTypes({ fromLocation, toLocation }: Navigation): string[] | false 
   const [from, to] = [trimmed(fromLocation.pathname), trimmed(toLocation.pathname)];
   const all = screenChangeTypes(from, to);
   if (all === false) return false;
-  const types = hasAct() ? all : all.filter((type) => type !== "carry" && type !== "same-act");
+  const types = hasAct() ? all : all.filter((type) => type !== "carry");
   if (!leaveWithTune(from, to, types.includes("push"))) return types;
   return [...types, "tune", ...(to === "/" ? ["home"] : [])];
 }
@@ -121,7 +112,6 @@ function depthOf(path: string): number {
   if (at.startsWith("/phrases/words/")) return 1.5;
   if (at === "/prices") return 1.75;
   if (isPhrase(at)) return 2;
-  if (isReplies(at)) return 3;
   if (at === "/plans" || at === "/sounds" || at === "/hello") return 4;
   if (/^\/(privacy|terms|refund)$/.test(at)) return 5;
   return 1;

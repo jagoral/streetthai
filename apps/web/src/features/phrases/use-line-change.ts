@@ -19,8 +19,11 @@ export function useLineChange(
     if (element === null || was === is) return;
     const side = is > was ? 1 : -1;
     const isOtherSpeaker = was === ownPlace || is === ownPlace;
-    enter(element.querySelector(isOtherSpeaker ? headSlot : "h1"), comesFrom * side);
-    enter(element.querySelector(strokesSlot), comesFrom * side);
+    const own = is === ownPlace ? element.querySelector(ownStepsSlot) : null;
+    const parts = [isOtherSpeaker ? headSlot : titleSlot, strokesSlot];
+    for (const part of own === null ? parts.map((slot) => element.querySelector(slot)) : [own]) {
+      enter(part, comesFrom * side);
+    }
     if (was === ownPlace) enter(element.querySelector(ownSlot), goesTo);
   }, [body, reply]);
 
@@ -30,13 +33,17 @@ export function useLineChange(
     for (const old of element.querySelectorAll(leavingSlot)) old.remove();
     const side = placeOf(next) > placeOf(reply) ? 1 : -1;
     const isOtherSpeaker = next === undefined || reply === undefined;
-    for (const slot of [isOtherSpeaker ? headSlot : "h1", strokesSlot])
-      leave(element, element.querySelector(slot), side);
+    const own = reply === undefined ? element.querySelector(ownStepsSlot) : null;
+    const slots = [isOtherSpeaker ? headSlot : titleSlot, strokesSlot];
+    const parts = own === null ? slots.map((slot) => element.querySelector(slot)) : [own];
+    for (const part of parts) leave(element, part, side);
   };
 }
 
 const ownPlace = -1;
 const headSlot = '[data-slot="card-head"]';
+const titleSlot = `${headSlot} h1`;
+const ownStepsSlot = '[data-slot="card-own"]';
 const strokesSlot = '[data-slot="card-strokes"]';
 const ownSlot = '[data-slot="own-row"]';
 const leavingSlot = '[data-slot="leaving"]';

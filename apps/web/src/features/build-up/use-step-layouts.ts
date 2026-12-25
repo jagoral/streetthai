@@ -8,8 +8,6 @@ export interface StepLayouts {
   readonly tops: readonly number[];
   /** How far under the middle of its free part of the screen each line stands, in px. */
   readonly lowered: readonly number[];
-  /** How much of that part is free under each line, in px. */
-  readonly under: readonly number[];
   /** Whether the screen is small, so words and meanings start from a smaller size. */
   readonly isSmall: boolean;
   /** The meanings to measure, and where their widths go. */
@@ -88,16 +86,14 @@ export function useStepLayouts(
         return {
           top: (stage.areas[index] ?? 0) + top,
           lowered: top - above,
-          under: free - top - height,
         };
       }),
     [layouts, stage],
   );
   const tops = useMemo(() => places.map(({ top }) => top), [places]);
   const lowered = places.map((place) => place.lowered);
-  const under = places.map((place) => place.under);
 
-  return { layouts, tops, lowered, under, isSmall: stage.isSmall, meanings: { texts, onWidths } };
+  return { layouts, tops, lowered, isSmall: stage.isSmall, meanings: { texts, onWidths } };
 }
 
 /** What stands around the words, with what each step has for them. In px. */
@@ -126,7 +122,7 @@ const space = 24;
 const optical = 0.075;
 
 const measuredParts =
-  'main, [data-slot="step-area"], [data-title], [data-slot="step-replies"], [data-slot="screen-footer"]';
+  'main, [data-slot="step-area"], [data-title], [data-slot="card-replies"], [data-slot="screen-footer"]';
 
 function measureStage(screen: HTMLElement): Stage | undefined {
   const area = screen.querySelector<HTMLElement>('[data-slot="step-area"]');
@@ -134,7 +130,7 @@ function measureStage(screen: HTMLElement): Stage | undefined {
   const titles = [...screen.querySelectorAll<HTMLElement>("[data-title]")];
   const open = titles.findIndex((title) => title.ariaHidden !== "true");
   const heights = titles.map(({ offsetHeight }) => offsetHeight);
-  const replies = screen.querySelector<HTMLElement>('[data-slot="step-replies"]');
+  const replies = screen.querySelector<HTMLElement>('[data-slot="card-replies"]');
   const last = titles.length - 1;
   const besides = (step: number) =>
     (heights[step] ?? 0) + (step === last ? (replies?.offsetHeight ?? 0) : 0);

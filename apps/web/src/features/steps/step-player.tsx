@@ -1,5 +1,6 @@
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { Chevron } from "../../components/chevron.tsx";
+import { KeyCaption } from "../../components/key-caption.tsx";
 import { SlowerToggle } from "../../components/slower-toggle.tsx";
 import { cn } from "../../lib/utils.ts";
 import { ignoreHeldKey } from "../../stage/stage-keys.ts";
@@ -20,6 +21,8 @@ export interface StepControls {
   /** Hears where a press begins, before it is one. */
   onPressStart?: (() => void) | undefined;
   slower: SlowerStore;
+  /** The word under the arrow while it goes on. Without it the arrow stands alone. */
+  onwardCaption?: string;
 }
 
 /**
@@ -37,6 +40,7 @@ export function StepPlayer({
   onSide,
   onPressStart,
   slower,
+  onwardCaption,
 }: StepControls) {
   const isSlower = useSlower(slower);
   const isNext = buttons.main === "next";
@@ -79,33 +83,38 @@ export function StepPlayer({
               {isEnd ? "Done" : "Next"}
             </span>
           </button>
-          <button
-            ref={isHome ? undefined : ride.home}
-            type="button"
-            aria-label={names.side}
-            data-practice=""
-            onKeyDown={(event) => {
-              ignoreHeldKey(event);
-              if (!event.repeat) onPressStart?.();
-            }}
-            onPointerDown={onPressStart}
-            onClick={onSide}
-            className={cn(
-              "relative size-11 shrink-0 rounded-full forced-colors:outline-1 forced-colors:focus-visible:outline-3 transition-[scale] duration-120 ease-settle touch-control active:scale-96 motion-reduce:active:scale-100 @min-[320px]:size-15",
-              isAway && !isHome ? "inset-ring-[2.5px] inset-ring-secondary" : "bg-card",
-            )}
-          >
-            <span className={cn(faceClassName, buttons.side !== "next" && awayClassName)}>
-              {isEnd ? (
-                <Tick className="size-6" />
-              ) : (
-                <Chevron direction="forward" className="size-5.5" />
+          <div className="relative flex shrink-0">
+            <button
+              ref={isHome ? undefined : ride.home}
+              type="button"
+              aria-label={names.side}
+              data-practice=""
+              onKeyDown={(event) => {
+                ignoreHeldKey(event);
+                if (!event.repeat) onPressStart?.();
+              }}
+              onPointerDown={onPressStart}
+              onClick={onSide}
+              className={cn(
+                "relative size-11 shrink-0 rounded-full forced-colors:outline-1 forced-colors:focus-visible:outline-3 transition-[scale] duration-120 ease-settle touch-control active:scale-96 motion-reduce:active:scale-100 @min-[320px]:size-15",
+                isAway && !isHome ? "inset-ring-[2.5px] inset-ring-secondary" : "bg-card",
               )}
-            </span>
-            <span className={cn(faceClassName, buttons.side === "next" && awayClassName)}>
-              <PlayGlyph sounds={buttons.side === "stop"} className="size-5.5" />
-            </span>
-          </button>
+            >
+              <span className={cn(faceClassName, buttons.side !== "next" && awayClassName)}>
+                {isEnd ? (
+                  <Tick className="size-6" />
+                ) : (
+                  <Chevron direction="forward" className="size-5.5" />
+                )}
+              </span>
+              <span className={cn(faceClassName, buttons.side === "next" && awayClassName)}>
+                <PlayGlyph sounds={buttons.side === "stop"} className="size-5.5" />
+              </span>
+            </button>
+            {onwardCaption !== undefined && buttons.side === "next" && (
+              <KeyCaption>{onwardCaption}</KeyCaption>
+            )}
+          </div>
         </div>
       </div>
     </section>

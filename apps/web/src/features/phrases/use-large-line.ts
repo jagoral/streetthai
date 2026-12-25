@@ -16,6 +16,8 @@ export interface LargeLineOptions {
   motion: RideMotion | undefined;
   /** Whether the card opens with the first reply large, as the address of its replies asks. */
   opensWithReply: boolean;
+  /** Whether the screen itself plays the learner's own line, as a page of steps does. */
+  playsRepliesOnly?: boolean;
 }
 
 /** The line of a Phrase Card that is large, and its sound. */
@@ -30,6 +32,8 @@ export interface LargeLine {
    * once with the first one, `at` ms of the same clock, does nothing.
    */
   readonly choose: (reply: number | undefined, at: number) => void;
+  /** Makes the learner's own line large again, in silence. */
+  readonly close: () => void;
 }
 
 /**
@@ -43,6 +47,7 @@ export function useLargeLine({
   slower,
   motion,
   opensWithReply,
+  playsRepliesOnly = false,
 }: LargeLineOptions): LargeLine {
   const isSlower = useSlower(slower);
   const lastTap = useRef(Number.NEGATIVE_INFINITY);
@@ -59,7 +64,7 @@ export function useLargeLine({
     (at === undefined ? undefined : card.replyVariants[at]?.lines[voices.replyVoice]) ??
     card.lines[voices.voice];
   const line = lineAt(reply);
-  const url = line.clip?.url;
+  const url = playsRepliesOnly && reply === undefined ? undefined : line.clip?.url;
   if (chosen.url !== undefined && chosen.url !== url) {
     setChosen({ ...chosen, url: undefined });
   }
@@ -83,6 +88,7 @@ export function useLargeLine({
       if (isOther) setChosen({ cardId: card.id, reply: next, url: lineAt(next).clip?.url });
       else playback.toggle();
     },
+    close: () => setChosen({ cardId: card.id, reply: undefined, url: undefined }),
   };
 }
 

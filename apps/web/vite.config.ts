@@ -22,8 +22,8 @@ const appShell = "phrases/app-shell";
 
 /**
  * Routes prerendered to static HTML, which the service worker precaches except for `pagesLeftOut`:
- * the root tabs, the Settings screens, one page per Topic, one Phrase Card per phrase, with its exchange,
- * one page per Build-up and one for its replies, the list of Word Sets and one page per set, the Sound
+ * the root tabs, the Settings screens, one page per Topic, one Phrase Card per phrase, one page per
+ * Build-up, the list of Word Sets and one page per set, the Sound
  * Spelling intro and the First Conversation when they are complete, Saved, and one dish page per dish this
  * build loads, the price drill, and the legal pages.
  */
@@ -33,11 +33,7 @@ export const prerenderedRoutes: readonly string[] = [
   `/${appShell}`,
   ...topics.map(({ id }) => `/topics/${id}`),
   ...phrases.map(({ id }) => `/phrases/${id}`),
-  ...phrases.filter(({ replies }) => replies > 0).map(({ id }) => `/phrases/${id}/replies`),
   ...buildUps.map(({ id }) => `/phrases/build/${id}`),
-  ...buildUps
-    .filter(({ phrase }) => phrase.replies > 0)
-    .map(({ id }) => `/phrases/build/${id}/replies`),
   ...(wordSets.length === 0 ? [] : ["/phrases/words"]),
   ...wordSets.map(({ id }) => `/phrases/words/${id}`),
   ...(catalog.hasSoundIntro ? ["/sounds"] : []),
@@ -60,20 +56,26 @@ export const prerenderedRoutes: readonly string[] = [
  * The pages of Pass phrases and Pass Word Sets, which the phone does not store: they are most of a large library, and their
  * card data, which it does store, is far smaller.
  */
-const pagesLeftOut: ReadonlySet<string> = new Set(
-  [
-    ...phrases.filter(({ access }) => access === "pass").map(({ id }) => `phrases/${id}`),
-    ...buildUps.filter(({ access }) => access === "pass").map(({ id }) => `phrases/build/${id}`),
-    ...wordSets.filter(({ access }) => access === "pass").map(({ id }) => `phrases/words/${id}`),
-  ].flatMap((route) => [route, `${route}/replies`]),
-);
+const pagesLeftOut: ReadonlySet<string> = new Set([
+  ...phrases.filter(({ access }) => access === "pass").map(({ id }) => `phrases/${id}`),
+  ...buildUps.filter(({ access }) => access === "pass").map(({ id }) => `phrases/build/${id}`),
+  ...wordSets.filter(({ access }) => access === "pass").map(({ id }) => `phrases/words/${id}`),
+]);
+
+/** The addresses that open a phrase or a Build-up with its first reply large. They have no page of their own. */
+const replyAddresses = [
+  ...phrases.filter(({ replies }) => replies > 0).map(({ id }) => `/phrases/${id}/replies`),
+  ...buildUps
+    .filter(({ phrase }) => phrase.replies > 0)
+    .map(({ id }) => `/phrases/build/${id}/replies`),
+];
 
 /**
  * The addresses `appShell` may stand in for: the phrase pages of this version. An installed app that is
  * older than a phrase does not know it, so that address goes to the server.
  */
 const phrasePages = new RegExp(
-  `^(?:${prerenderedRoutes.filter((route) => /^\/phrases\/./.test(route)).join("|")})/?(?:\\?|$)`,
+  `^(?:${[...prerenderedRoutes, ...replyAddresses].filter((route) => /^\/phrases\/./.test(route)).join("|")})/?(?:\\?|$)`,
 );
 
 /**

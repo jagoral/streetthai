@@ -16,7 +16,7 @@ export interface PhrasePlayerProps {
 }
 
 /**
- * The player at the bottom of a Phrase Card and its exchange: Slower, Play as the ball, the way on, and above
+ * The player at the bottom of a Phrase Card: Slower, Play as the ball, the way on, and above
  * them the line that says a clip failed.
  */
 export function PhrasePlayer({ playback, label, ride, slower, onward }: PhrasePlayerProps) {
