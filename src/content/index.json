@@ -5204,6 +5204,207 @@
     ]
   },
   {
+    "id": "sea",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "topic": {
+      "title": "A day by the sea",
+      "access": "pass",
+      "story": "You and Nat take the first bus to the sea. You swim, rent a mat and sit on the sand. Then you take a small boat to an island.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "on-the-beach",
+          "title": "On the beach",
+          "phrases": [
+            "sea-is-beautiful",
+            "can-you-swim",
+            "lets-go-swimming",
+            "water-is-cold",
+            "one-mat",
+            "shower-here"
+          ]
+        },
+        {
+          "id": "the-boat",
+          "title": "The boat",
+          "phrases": [
+            "how-much-boat",
+            "how-many-islands",
+            "where-get-on-boat",
+            "when-boat-back",
+            "are-we-going-now"
+          ]
+        }
+      ],
+      "bestKnown": "lets-go-swimming",
+      "strokes": {
+        "male": [
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ]
+      },
+      "hasPreviewAudio": true
+    },
+    "phrases": [
+      {
+        "id": "sea-is-beautiful",
+        "status": "generated",
+        "meaning": "The sea is so beautiful!",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "can-you-swim",
+        "status": "generated",
+        "meaning": "Can you swim?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "lets-go-swimming",
+        "status": "generated",
+        "meaning": "Let's go swimming!",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "water-is-cold",
+        "status": "generated",
+        "meaning": "The water is so cold!",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "one-mat",
+        "status": "generated",
+        "meaning": "One mat, please.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "shower-here",
+        "status": "generated",
+        "meaning": "Is there a shower here?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "how-much-boat",
+        "status": "generated",
+        "meaning": "How much is the boat?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "how-many-islands",
+        "status": "generated",
+        "meaning": "How many islands do we visit?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "where-get-on-boat",
+        "status": "generated",
+        "meaning": "Where do I get on the boat?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "when-boat-back",
+        "status": "generated",
+        "meaning": "What time does the boat come back?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "are-we-going-now",
+        "status": "generated",
+        "meaning": "Is the boat leaving now?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      }
+    ],
+    "words": [],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "visiting",
     "automatedChecksPassed": true,
     "spotCheck": null,
