@@ -115,7 +115,7 @@ export function WordSetStage({
       data-ride-scroller=""
       className={cn(
         "relative flex min-w-0 flex-1 flex-col overflow-y-auto scroll-pb-44 px-10 snug:px-14 grand:px-22",
-        "transition-opacity duration-140 ease-settle group-has-data-finding/list-stage:not-hover:not-focus-within:opacity-35",
+        "transition-opacity duration-140 ease-settle group-has-data-finding/list-stage:not-hover:not-focus-within:opacity-50",
       )}
       style={{ scrollPaddingTop: headStays ? edges.headHeight : 0 }}
     >

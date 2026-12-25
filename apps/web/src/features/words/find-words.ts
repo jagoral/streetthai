@@ -31,13 +31,19 @@ export interface FindIn {
  * at the start of any word, or `undefined` before the second letter. What is free comes first, for everybody, as
  * the free Topics do. Then `text` as a whole word goes before the start of a longer one, and at the beginning
  * before later on. After them come those that fit only in their explanation, such as "person (for counting)",
- * and last those that say the same with another English word, such as "restroom" for "toilet".
+ * and last those that have it without its plural "s", unless a set has the plural in its name, or say the same
+ * with another English word, such as "restroom" for "toilet".
  */
 export function findWords({ sets, phrases, topics }: FindIn, text: string): Found | undefined {
   const wanted = plain(text);
   if (wanted.length < 2) return undefined;
-  const others = otherWordsFor(wanted);
   const has = (english: string, part: string) => ` ${plain(english)}`.includes(` ${part}`);
+  const isPlural = wanted.length >= 5 && wanted.endsWith("s");
+  const isSetName = sets.some(({ title }) => has(title, wanted));
+  const others = [
+    ...otherWordsFor(wanted),
+    ...(isPlural && !isSetName ? [wanted.slice(0, -1)] : []),
+  ];
   const fits = (english: string) => [wanted, ...others].some((part) => has(english, part));
   const rank = (meaning: string) => {
     const said = meaning.replaceAll(/\(.*?\)/g, "");

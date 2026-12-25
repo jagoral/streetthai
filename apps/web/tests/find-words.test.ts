@@ -88,7 +88,9 @@ test("another English word for the same thing finds it too, after what has the w
   expect(found?.phrases.map(({ phrase }) => phrase)).toEqual([free, paid]);
   expect(look("bathr", rooms)).toEqual(["Where is the restroom?"]);
   expect(look("bat", rooms)).toEqual([]);
-  expect(look("toilets", rooms)).toEqual(["Where is the restroom?"]);
+  expect(look("toilets", rooms)).toHaveLength(2);
+  expect(look("bookings", ["I have a booking."])).toHaveLength(1);
+  expect(look("his", ["Hello!"])).toEqual([]);
   expect(look("good", ["See you tomorrow."])).toEqual([]);
   expect(look("goodbye", ["See you tomorrow."])).toHaveLength(1);
   expect(look("i'l", ["I'll take two."])).toHaveLength(1);

@@ -263,12 +263,12 @@ test("on a desktop the open set steps back while it is not a result, and is clea
   await open(withPass);
   expect(stageOpacity()).toBe(1);
   await field().fill("mango");
-  await expect.poll(stageOpacity).toBeLessThan(0.5);
+  await expect.poll(stageOpacity).toBe(0.5);
   await expect.element(page.getByText("Enter", { exact: true })).not.toBeVisible();
   await field().fill("elephant");
   await expect.poll(stageOpacity).toBe(1);
   await field().fill("colours");
-  await expect.poll(stageOpacity).toBeLessThan(0.5);
+  await expect.poll(stageOpacity).toBe(0.5);
   await page.getByRole("link", { name: /^Colours, 10 words/ }).click();
   await expect.element(page.getByRole("heading", { name: "Colours" }).first()).toBeVisible();
   await expect.poll(stageOpacity).toBe(1);
@@ -298,7 +298,7 @@ test("an open phrase stands over locked words, and one line says what the lock m
     ),
   };
   await open({ content });
-  const lock = page.getByText("Phrases with a lock need the paid Thailand Pass.");
+  const lock = page.getByText("Words and phrases with a lock need the paid Thailand Pass.");
   await field().fill("for us");
   await expect.element(page.getByRole("link", { name: /^A mango for us/ })).toBeVisible();
   await expect.element(lock).not.toBeInTheDocument();

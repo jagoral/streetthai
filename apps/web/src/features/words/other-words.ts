@@ -4,7 +4,9 @@
  */
 export function otherWordsFor(wanted: string): readonly string[] {
   const isMeant = (other: string) =>
-    [other, `${other}s`].includes(wanted) || (wanted.length >= 5 && other.startsWith(wanted));
+    other === wanted ||
+    (other.length > 2 && `${other}s` === wanted) ||
+    (wanted.length >= 5 && other.startsWith(wanted));
   return sameMeaning.flatMap(([others, own]) => (others.some(isMeant) ? own : []));
 }
 

@@ -74,15 +74,16 @@ export function FoundWords({ found, source, playsPhrases = false, children }: Fo
   const phrasesFirst = phraseGates.includes("open") && openSets.size === 0;
   const isAnyLocked = (sets: readonly WordSetSummary[]) =>
     sets.some((set) => phraseGate(set, access) === "locked");
-  const locks = [
-    ["Phrases", phrasesFirst && phraseGates.includes("locked")],
-    ["Words", isAnyLocked(found.words.map(({ set }) => set))],
-    ["Sets", isAnyLocked(found.sets)],
-    ["Phrases", phraseGates.includes("locked")],
-  ] as const;
-  const firstLocked = locks.find(([, isLocked]) => isLocked)?.[0];
+  const locked = [
+    ...(isAnyLocked(found.words.map(({ set }) => set)) ? ["words"] : []),
+    ...(isAnyLocked(found.sets) ? ["sets"] : []),
+    ...(phraseGates.includes("locked") ? ["phrases"] : []),
+  ];
+  const firstLocked = phrasesFirst && locked.includes("phrases") ? "phrases" : locked[0];
+  const lockedParts = listFormat.format(locked);
+  const lockLine = `${lockedParts.charAt(0).toUpperCase()}${lockedParts.slice(1)} with a lock need the paid Thailand Pass.`;
   const phrases = found.phrases.length > 0 && (
-    <FoundPart heading="Phrases" explainsLock={firstLocked === "Phrases"}>
+    <FoundPart heading="Phrases" note={firstLocked === "phrases" ? lockLine : undefined}>
       <ul>
         {found.phrases.map(({ phrase, topic }) => (
           <PhraseFound
@@ -102,7 +103,11 @@ export function FoundWords({ found, source, playsPhrases = false, children }: Fo
     <>
       {phrasesFirst && phrases}
       {found.words.length > 0 && (
-        <FoundPart heading="Words" ref={heading} explainsLock={firstLocked === "Words"}>
+        <FoundPart
+          heading="Words"
+          ref={heading}
+          note={firstLocked === "words" ? lockLine : undefined}
+        >
           {failed.size > 0 && (
             <div role="alert" className="flex flex-col items-start px-4 pb-2 text-ui-sm">
               <p>The Thai words did not load.</p>
@@ -160,7 +165,7 @@ export function FoundWords({ found, source, playsPhrases = false, children }: Fo
         </FoundPart>
       )}
       {found.sets.length > 0 && (
-        <FoundPart heading="Sets" explainsLock={firstLocked === "Sets"}>
+        <FoundPart heading="Sets" note={firstLocked === "sets" ? lockLine : undefined}>
           {children}
         </FoundPart>
       )}
@@ -180,13 +185,20 @@ export interface FoundStatusProps {
 export function FoundStatus({ found, text }: FoundStatusProps) {
   const hasNothing = found !== undefined && isNothing(found);
   return (
-    <p role="status" className={hasNothing ? "pt-3.5 text-ui-lead text-pretty" : "sr-only"}>
-      {hasNothing
-        ? `The app does not have “${text.trim()}”. Try another word.`
-        : found && countFound(found)}
+    <p role="status" className={hasNothing ? "pt-3.5 pb-2 text-ui-lead text-pretty" : "sr-only"}>
+      {hasNothing ? (
+        <>
+          The app does not have “{text.trim()}”.{" "}
+          <span className="inline-block">Try another word.</span>
+        </>
+      ) : (
+        found && countFound(found)
+      )}
     </p>
   );
 }
+
+const listFormat = new Intl.ListFormat("en-GB");
 
 /** A row that Play all never touches. */
 const alone = {
@@ -201,12 +213,12 @@ interface FoundPartProps {
   heading: string;
   /** The heading, which takes the focus from a button that goes. */
   ref?: Ref<HTMLHeadingElement>;
-  /** Whether a line under the rows says what a lock means. */
-  explainsLock: boolean;
+  /** A line under the rows, which says what a lock means. */
+  note: string | undefined;
   children: ReactNode;
 }
 
-function FoundPart({ heading, ref, explainsLock, children }: FoundPartProps) {
+function FoundPart({ heading, ref, note, children }: FoundPartProps) {
   const headingId = useId();
   return (
     <section
@@ -222,10 +234,8 @@ function FoundPart({ heading, ref, explainsLock, children }: FoundPartProps) {
         {heading}
       </h2>
       {children}
-      {explainsLock && (
-        <p className="px-4 pt-1.5 pb-1 text-ui-sm text-pretty text-muted-foreground">
-          {heading} with a lock need the paid Thailand Pass.
-        </p>
+      {note !== undefined && (
+        <p className="px-4 pt-1.5 pb-1 text-ui-sm text-pretty text-muted-foreground">{note}</p>
       )}
     </section>
   );

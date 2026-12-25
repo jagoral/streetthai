@@ -61,7 +61,9 @@ export function WordsPane({
   const hasField = source !== undefined && sets.length >= manySets;
   const found = hasField ? findWords({ sets, ...source.content }, text) : undefined;
   const isFinding = found !== undefined && !isNothing(found);
-  const isElsewhere = isFinding && !found.sets.some(({ id }) => id === openId);
+  const isElsewhere =
+    isFinding &&
+    ![...found.sets, ...found.words.map(({ set }) => set)].some(({ id }) => id === openId);
   const sections = wordSections(sets, topics, access);
   const rows = sections.flatMap((section) => section.sets);
   const step = useRowSteps(
