@@ -30,6 +30,7 @@ import { createEnglishFirst } from "./features/words/english-first.ts";
 import { createFocusReturn } from "./lib/focus-return.ts";
 import { createListScroll } from "./lib/list-scroll.ts";
 import { createScreenChange, landScreen } from "./lib/screen-change.ts";
+import { createConnection, stayWithoutSignal } from "./lib/stay-without-signal.ts";
 import { routeTree } from "./routeTree.gen.ts";
 import { createStageMemory } from "./stage/stage-memory.ts";
 import type { RouterContext } from "./routes/__root.tsx";
@@ -96,6 +97,7 @@ export function getRouter() {
     defaultNotFoundComponent: PageNotFound,
   });
   if (screenChange) router.subscribe("onRendered", landScreen);
+  if (typeof window !== "undefined") stayWithoutSignal(router, createConnection());
   return router;
 }
 

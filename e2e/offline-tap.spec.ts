@@ -1,0 +1,193 @@
+import type { Page } from "@playwright/test";
+import { expect, test } from "./network-guard.ts";
+
+/** Without a worker the phone stores nothing, as in the first seconds of a first visit. */
+test.use({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
+
+test("a tap without a signal keeps the open page and its place, and works once the signal is back", async ({
+  page,
+  context,
+}) => {
+  await open(page, "/phrases");
+  const topic = page.locator('a[href^="/topics/"]').last();
+  await topic.scrollIntoViewIfNeeded();
+  const place = await page.evaluate(() => window.scrollY);
+  expect(place).toBeGreaterThan(0);
+
+  await context.setOffline(true);
+  await tapInVain(page, () => topic.click());
+  await expect(page).toHaveURL("/phrases");
+  await expect(page.getByRole("heading", { level: 1, name: "Phrases" })).toBeVisible();
+  expect(await page.evaluate(() => window.scrollY)).toBe(place);
+
+  await context.setOffline(false);
+  await topic.click();
+  await expect(page).toHaveURL(/\/topics\//);
+  await expect(page.locator('a[href*="/phrases/"]').first()).toBeAttached();
+  await page.goBack();
+  await expect(page).toHaveURL("/phrases");
+});
+
+test("the arrow of a phrase keeps the Topic open without a signal, and the way back works", async ({
+  page,
+  context,
+}) => {
+  await open(page, "/phrases");
+  await page.locator('a[href="/topics/greetings"]').click();
+  await expect(page).toHaveURL("/topics/greetings");
+  const phrase = page.locator('a[href^="/phrases/"]:visible').first();
+  await expect(phrase).toBeVisible();
+  await context.setOffline(true);
+  await tapInVain(page, () => phrase.click());
+  await expect(page).toHaveURL("/topics/greetings");
+  await expect(phrase).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL("/phrases");
+  await expect(page.getByRole("heading", { level: 1, name: "Phrases" })).toBeVisible();
+  await page.goForward();
+  await expect(page).toHaveURL("/topics/greetings");
+  await expect(phrase).toBeVisible();
+});
+
+test("a screen whose code a new release replaced loads the page anew, once", async ({ page }) => {
+  await open(page, "/phrases");
+  await page.route(/\/assets\/topics\._id-.*\.js/, (route) => route.fulfill({ status: 404 }));
+  let loads = 0;
+  page.on("request", (request) => {
+    if (request.isNavigationRequest()) loads += 1;
+  });
+  await page.locator('a[href^="/topics/"]').first().click();
+  await expect(page).toHaveURL(/\/topics\//);
+  await expect.poll(() => loads).toBe(1);
+  await page.waitForLoadState("networkidle");
+  expect(loads).toBe(1);
+});
+
+test("the latest tap wins, and the way back leaves a screen that still loads", async ({ page }) => {
+  await open(page, "/phrases");
+  const held = Promise.withResolvers<void>();
+  await page.route(/\/assets\/topics\._id-.*\.js/, async (route) => {
+    await held.promise;
+    await route.fallback();
+  });
+  const nav = page.getByRole("navigation", { name: "Main" });
+  await nav.getByRole("link", { name: "Food" }).click();
+  await expect(page).toHaveURL("/food");
+  await nav.getByRole("link", { name: "Phrases" }).click();
+  await expect(page).toHaveURL("/phrases");
+
+  const asked = page.waitForRequest(/\/assets\/topics\._id-/);
+  const topic = page.locator('a[href^="/topics/"]').first();
+  await topic.click();
+  await asked;
+  await page.goBack();
+  await expect(page).toHaveURL("/phrases");
+  await nav.getByRole("link", { name: "Settings" }).click();
+  await expect(page).toHaveURL("/settings");
+
+  const loaded = page.waitForResponse(/\/assets\/topics\._id-/);
+  held.resolve();
+  await (await loaded).finished();
+  await nav.getByRole("link", { name: "Phrases" }).click();
+  await topic.click();
+  await expect(page).toHaveURL(/\/topics\//);
+  await page.goBack();
+  await expect(page).toHaveURL("/phrases");
+  await page.goBack();
+  await expect(page).toHaveURL("/settings");
+  await page.goBack();
+  await expect(page).toHaveURL("/phrases");
+});
+
+test("a tap held without a signal gives way to a later tap and to the way back", async ({
+  page,
+}) => {
+  await open(page, "/phrases");
+  const nav = page.getByRole("navigation", { name: "Main" });
+  await nav.getByRole("link", { name: "Food" }).click();
+  await expect(page).toHaveURL("/food");
+  await nav.getByRole("link", { name: "Phrases" }).click();
+  await expect(page).toHaveURL("/phrases");
+  const topic = page.locator('a[href^="/topics/"]').first();
+  const words = page.locator('a[href="/phrases/words"]').first();
+
+  const release = await holdWhileOffline(page, /\/assets\/topics\._id-.*\.js/, () => topic.click());
+  await nav.getByRole("link", { name: "Settings" }).click();
+  await expect(page).toHaveURL("/settings");
+  await release();
+  await expect(page).toHaveURL("/settings");
+
+  await nav.getByRole("link", { name: "Phrases" }).click();
+  await expect(page).toHaveURL("/phrases");
+  const releaseWords = await holdWhileOffline(page, /\/assets\/phrases\.words.*\.js/, () =>
+    words.click(),
+  );
+  await page.goBack();
+  await expect(page).toHaveURL("/settings");
+  await releaseWords();
+  await expect(page).toHaveURL("/settings");
+});
+
+test("a sound that plays goes on when a tap without a signal opens nothing", async ({
+  page,
+  context,
+}) => {
+  await page.addInitScript(() => {
+    const heard: string[] = [];
+    Object.assign(window, { heard });
+    const { play } = HTMLMediaElement.prototype;
+    HTMLMediaElement.prototype.play = function listen() {
+      this.addEventListener("pause", () => heard.push(this.ended ? "ended" : "cut off"));
+      return play.call(this);
+    };
+  });
+  await open(page, "/topics/greetings");
+  await page.waitForLoadState("networkidle");
+  await context.setOffline(true);
+  await page.getByRole("button", { name: /^Play/ }).first().click();
+  await tapInVain(page, () => page.locator('a[href^="/phrases/"]:visible').first().click());
+  await expect.poll(() => page.evaluate(() => Reflect.get(window, "heard"))).toEqual(["ended"]);
+});
+
+async function open(page: Page, path: string): Promise<void> {
+  await page.goto(path);
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+}
+
+/** Taps, and waits until the app has asked the server in vain. */
+async function tapInVain(page: Page, tap: () => Promise<void>): Promise<void> {
+  const asked = page.waitForEvent("requestfailed", {
+    predicate: (request) => new URL(request.url()).pathname === "/sw.js",
+  });
+  await tap();
+  await asked;
+  await settle(page);
+}
+
+/** Taps while the browser says it is offline, and says it is online again before the file has come. */
+async function holdWhileOffline(page: Page, file: RegExp, tap: () => Promise<void>) {
+  const held = Promise.withResolvers<void>();
+  await page.route(file, async (route) => {
+    await held.promise;
+    await route.fallback();
+  });
+  await page.evaluate(() => window.dispatchEvent(new Event("offline")));
+  const asked = page.waitForRequest(file);
+  await tap();
+  await asked;
+  await page.evaluate(() => window.dispatchEvent(new Event("online")));
+  return async () => {
+    const loaded = page.waitForResponse(file);
+    held.resolve();
+    await (await loaded).finished();
+    await page.waitForLoadState("networkidle");
+    await settle(page);
+  };
+}
+
+/** Two frames, in which a move that was let go would have changed the address. */
+async function settle(page: Page): Promise<void> {
+  await page.evaluate(
+    () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+  );
+}
