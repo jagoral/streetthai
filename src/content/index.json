@@ -10020,6 +10020,12 @@
         "status": "generated",
         "name": "Thai iced tea",
         "description": "Iced milk tea, sweet and orange in colour"
+      },
+      {
+        "slug": "mango-smoothie",
+        "status": "generated",
+        "name": "Mango smoothie",
+        "description": "Cold, sweet drink of ripe mango blended with ice"
       }
     ],
     "buildUps": []

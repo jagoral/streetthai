@@ -108,8 +108,19 @@ test.each([
   ["where can i eat pad thai", "pad-thai"],
   ["sticky rice with mango", "mango-sticky-rice"],
   ["congee", "joke"],
+  ["mango smoothies", "mango-smoothie"],
+  ["mango shake", "mango-smoothie"],
 ])("“%s” finds the dish %s first", (typed, slug) => {
   expect(slugs(typed)[0]).toBe(slug);
+});
+
+test("a search for a smoothie finds the dish beside the watermelon shake, and mango alone finds no dish", () => {
+  for (const typed of ["smoothie", "shake", "fruit shake"]) {
+    expect(slugs(typed)).toEqual(["mango-smoothie"]);
+  }
+  expect(phraseIds("smoothie")).toContain("watermelon-shake");
+  expect(phraseIds("shake")).toContain("watermelon-shake");
+  expect(slugs("mango")).toEqual([]);
 });
 
 test("a question about what is there finds no dish, because a description does not name everything", () => {
