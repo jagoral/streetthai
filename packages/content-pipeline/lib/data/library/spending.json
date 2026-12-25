@@ -3,9 +3,29 @@
     "characters": 1975,
     "credits": 947
   },
+  "counting-words 2026-12-25T09:39:25.056Z": {
+    "characters": 507,
+    "credits": 253
+  },
+  "counting-words 2026-12-25T09:41:23.599Z": {
+    "characters": 44,
+    "credits": 25
+  },
+  "countries 2026-12-25T09:38:27.148Z": {
+    "characters": 631,
+    "credits": 314
+  },
   "errands 2026-12-25T09:27:22.011Z": {
     "characters": 1859,
     "credits": 897
+  },
+  "everyday-actions 2026-12-25T09:39:07.368Z": {
+    "characters": 536,
+    "credits": 261
+  },
+  "everyday-actions 2026-12-25T09:41:15.977Z": {
+    "characters": 61,
+    "credits": 36
   },
   "first-days 2026-12-25T07:57:11.453Z": {
     "characters": 811,
@@ -75,6 +95,10 @@
     "characters": 1975,
     "credits": 966
   },
+  "opinions 2026-12-25T09:31:32.634Z": {
+    "characters": 30,
+    "credits": 18
+  },
   "out-and-about 2026-12-25T08:33:55.388Z": {
     "characters": 2490,
     "credits": 1185
@@ -86,6 +110,10 @@
   "plans 2026-12-25T09:12:21.990Z": {
     "characters": 61,
     "credits": 33
+  },
+  "question-words 2026-12-25T09:38:51.548Z": {
+    "characters": 438,
+    "credits": 230
   },
   "reactions 2026-12-25T09:06:16.193Z": {
     "characters": 795,
@@ -139,8 +167,12 @@
     "characters": 1874,
     "credits": 895
   },
-  "opinions 2026-12-25T09:31:32.634Z": {
-    "characters": 30,
-    "credits": 18
+  "when-and-how-often 2026-12-25T09:39:42.986Z": {
+    "characters": 612,
+    "credits": 312
+  },
+  "when-and-how-often 2026-12-25T09:41:32.269Z": {
+    "characters": 42,
+    "credits": 22
   }
 }

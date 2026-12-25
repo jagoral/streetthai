@@ -163,6 +163,41 @@ const committedPackEntries: readonly PackEntry[] = [
     },
   },
   {
+    id: "countries",
+    async load() {
+      const module = await import("../../../src/content/packs/countries.json");
+      return module.default;
+    },
+  },
+  {
+    id: "question-words",
+    async load() {
+      const module = await import("../../../src/content/packs/question-words.json");
+      return module.default;
+    },
+  },
+  {
+    id: "everyday-actions",
+    async load() {
+      const module = await import("../../../src/content/packs/everyday-actions.json");
+      return module.default;
+    },
+  },
+  {
+    id: "counting-words",
+    async load() {
+      const module = await import("../../../src/content/packs/counting-words.json");
+      return module.default;
+    },
+  },
+  {
+    id: "when-and-how-often",
+    async load() {
+      const module = await import("../../../src/content/packs/when-and-how-often.json");
+      return module.default;
+    },
+  },
+  {
     id: "sound-spelling-intro",
     async load() {
       const module = await import("../../../src/content/packs/sound-spelling-intro.json");

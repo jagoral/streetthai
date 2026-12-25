@@ -1,0 +1,583 @@
+{
+  "id": "when-and-how-often",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "When and how often",
+    "endsOn": "not-yet-hungry"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-now",
+      "status": "generated",
+      "meaning": "now",
+      "lines": {
+        "male": {
+          "thai": "ตอนนี้",
+          "syllables": [
+            {
+              "soundSpelling": "dtɔɔn",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["now"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/when-and-how-often/word-now-male-6377e655d1c0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.48, 0.74],
+              "ends": [0.74, 1],
+              "length": 1.25
+            }
+          }
+        },
+        "female": {
+          "thai": "ตอนนี้",
+          "syllables": [
+            {
+              "soundSpelling": "dtɔɔn",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["now"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/when-and-how-often/word-now-female-b69d56136c5e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.38],
+              "ends": [0.36, 0.7],
+              "length": 0.91
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-soon-word",
+      "status": "generated",
+      "meaning": "in a moment",
+      "lines": {
+        "male": {
+          "thai": "เดี๋ยว",
+          "syllables": [
+            {
+              "soundSpelling": "dǐao",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["in a moment"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/when-and-how-often/word-soon-word-male-a1e4179676df.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.44],
+              "ends": [0.82],
+              "length": 1.12
+            }
+          }
+        },
+        "female": {
+          "thai": "เดี๋ยว",
+          "syllables": [
+            {
+              "soundSpelling": "dǐao",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["in a moment"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/when-and-how-often/word-soon-word-female-4984736535aa.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.62],
+              "length": 0.89
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-before-word",
+      "status": "generated",
+      "meaning": "before, first",
+      "lines": {
+        "male": {
+          "thai": "ก่อน",
+          "syllables": [
+            {
+              "soundSpelling": "gɔ̀ɔn",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["before"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/when-and-how-often/word-before-word-male-3c677bbfd79b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.5],
+              "ends": [0.88],
+              "length": 1.07
+            }
+          }
+        },
+        "female": {
+          "thai": "ก่อน",
+          "syllables": [
+            {
+              "soundSpelling": "gɔ̀ɔn",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["before"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/when-and-how-often/word-before-word-female-20b42a4e417f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1],
+              "ends": [0.58],
+              "length": 0.76
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-after-word",
+      "status": "generated",
+      "meaning": "after",
+      "lines": {
+        "male": {
+          "thai": "หลัง",
+          "syllables": [
+            {
+              "soundSpelling": "lǎng",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["after"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/when-and-how-often/word-after-word-male-0af5903e46d3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46],
+              "ends": [0.88],
+              "length": 1.07
+            }
+          }
+        },
+        "female": {
+          "thai": "หลัง",
+          "syllables": [
+            {
+              "soundSpelling": "lǎng",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["after"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/when-and-how-often/word-after-word-female-0b107f464696.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22],
+              "ends": [0.7],
+              "length": 0.86
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-always",
+      "status": "generated",
+      "meaning": "always, all the time",
+      "lines": {
+        "male": {
+          "thai": "ตลอด",
+          "syllables": [
+            {
+              "soundSpelling": "dtà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lɔ̀ɔt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["always"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/when-and-how-often/word-always-male-9e0ee0443c8d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.52, 0.6],
+              "ends": [0.6, 1.1],
+              "length": 1.2
+            }
+          }
+        },
+        "female": {
+          "thai": "ตลอด",
+          "syllables": [
+            {
+              "soundSpelling": "dtà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lɔ̀ɔt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["always"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/when-and-how-often/word-always-female-75d91a4ae857.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.28],
+              "ends": [0.16, 0.68],
+              "length": 0.84
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-often",
+      "status": "generated",
+      "meaning": "often",
+      "lines": {
+        "male": {
+          "thai": "บ่อยๆ",
+          "syllables": [
+            {
+              "soundSpelling": "bɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["often", "often"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/when-and-how-often/word-often-male-c367715ca272.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.44, 0.68],
+              "ends": [0.68, 0.94],
+              "length": 1.18
+            }
+          }
+        },
+        "female": {
+          "thai": "บ่อยๆ",
+          "syllables": [
+            {
+              "soundSpelling": "bɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["often", "often"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/when-and-how-often/word-often-female-e92e53741853.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.4],
+              "ends": [0.4, 0.74],
+              "length": 0.91
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-sometimes",
+      "status": "generated",
+      "meaning": "sometimes",
+      "lines": {
+        "male": {
+          "thai": "บางครั้ง",
+          "syllables": [
+            {
+              "soundSpelling": "baang",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kráng",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sometimes"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/when-and-how-often/word-sometimes-male-bbbd17041d2c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46, 0.76],
+              "ends": [0.76, 1.18],
+              "length": 1.38
+            }
+          }
+        },
+        "female": {
+          "thai": "บางครั้ง",
+          "syllables": [
+            {
+              "soundSpelling": "baang",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kráng",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sometimes"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/when-and-how-often/word-sometimes-female-d0612bed8bd1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.46],
+              "ends": [0.46, 0.94],
+              "length": 1.07
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-never",
+      "status": "generated",
+      "meaning": "never (up to now)",
+      "lines": {
+        "male": {
+          "thai": "ไม่เคย",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kəəi",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not", "ever"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/when-and-how-often/word-never-male-1a23aa8fe2b6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4, 0.62],
+              "ends": [0.62, 1.08],
+              "length": 1.38
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่เคย",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kəəi",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not", "ever"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/when-and-how-often/word-never-female-7c41f067ce61.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.4],
+              "ends": [0.4, 0.9],
+              "length": 1.07
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-again",
+      "status": "generated",
+      "meaning": "again, one more",
+      "lines": {
+        "male": {
+          "thai": "อีก",
+          "syllables": [
+            {
+              "soundSpelling": "ìik",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["again"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/when-and-how-often/word-again-male-093b6a96563d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.5],
+              "ends": [0.92],
+              "length": 1.15
+            }
+          }
+        },
+        "female": {
+          "thai": "อีก",
+          "syllables": [
+            {
+              "soundSpelling": "ìik",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["again"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/when-and-how-often/word-again-female-7206c0f03e03.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14],
+              "ends": [0.7],
+              "length": 0.94
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-already-word",
+      "status": "generated",
+      "meaning": "already",
+      "lines": {
+        "male": {
+          "thai": "แล้ว",
+          "syllables": [
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["already"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/when-and-how-often/word-already-word-male-7085cafb047d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46],
+              "ends": [0.94],
+              "length": 1.25
+            }
+          }
+        },
+        "female": {
+          "thai": "แล้ว",
+          "syllables": [
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["already"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/when-and-how-often/word-already-word-female-f29e8d143834.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26],
+              "ends": [0.84],
+              "length": 1.07
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-not-yet-word",
+      "status": "generated",
+      "meaning": "not yet",
+      "lines": {
+        "male": {
+          "thai": "ยัง",
+          "syllables": [
+            {
+              "soundSpelling": "yang",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not yet"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/when-and-how-often/word-not-yet-word-male-6bd3938c0351.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4],
+              "ends": [0.78],
+              "length": 1.04
+            }
+          }
+        },
+        "female": {
+          "thai": "ยัง",
+          "syllables": [
+            {
+              "soundSpelling": "yang",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not yet"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/when-and-how-often/word-not-yet-word-female-67a15e7b6d65.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46],
+              "ends": [0.94],
+              "length": 1.2
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}
