@@ -23,7 +23,7 @@ import {
 } from "../phrases/stage-cards.tsx";
 import { VoiceSwitch } from "../phrases/voice-switch.tsx";
 import { useWordMeanings } from "../phrases/word-meanings.ts";
-import { SaveMessage, StageSave } from "../saved/save-button.tsx";
+import { SaveMessage, saveSlot, StageSave } from "../saved/save-button.tsx";
 import { SentenceEnds } from "./sentence-ends.tsx";
 import { fromTheStart } from "../steps/use-open-step.ts";
 import type { BuildUpScreenProps } from "./build-up-screen.tsx";
@@ -149,6 +149,9 @@ export function BuildUpStage({
     const picked = cards[index];
     if (!isLast || picked === undefined) return;
     if (reply === undefined && (sounds || run.waits !== undefined)) buildUp.stop();
+    if (document.activeElement?.matches(`[data-slot="${saveSlot}"]`) === true) {
+      main.current?.focus({ preventScroll: true });
+    }
     trade(index);
     setChosen(picked.reply);
     setStartUrl(picked.reply === undefined ? undefined : picked.line.clip?.url);
@@ -194,7 +197,7 @@ export function BuildUpStage({
         controls={
           <>
             <div {...arrives} className="flex gap-2">
-              <StageSave save={save} />
+              <StageSave save={save} isAway={reply !== undefined} />
               <ThaiWindow
                 trigger={
                   <button

@@ -182,7 +182,7 @@ export function BuildUpScreen({
               style={{ visibility: isLast ? undefined : "hidden" }}
             >
               <SaveMessage save={save} className="mr-0.5 min-w-0 text-right text-ui-sm" />
-              <SaveButton save={save} />
+              <SaveButton save={save} isAway={isReply} />
               <PhraseMoreSheet
                 card={card}
                 audio={audio}

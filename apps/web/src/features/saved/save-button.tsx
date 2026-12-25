@@ -9,18 +9,27 @@ export interface SaveButtonProps {
   save: PhraseSave;
   /** Keeps the button still, as while a payment runs. */
   waiting?: boolean;
+  /**
+   * Whether a reply is the large line. Save keeps the learner's own phrase, so beside a reply it would seem to
+   * keep the reply. It is out of reach then, and its place stays free.
+   */
+  isAway?: boolean;
 }
 
+/** Finds Save, which can lose the focus when a reply becomes large. */
+export const saveSlot = "save";
+
 /** Save on a phone, a bookmark beside More. A clip that plays goes on. */
-export function SaveButton({ save, waiting = false }: SaveButtonProps) {
+export function SaveButton({ save, waiting = false, isAway = false }: SaveButtonProps) {
   return (
     <button
       type="button"
+      data-slot={saveSlot}
       aria-label={saveName}
       aria-pressed={save.isSaved}
       aria-disabled={waiting}
       onClick={waiting ? undefined : save.toggle}
-      className={cn(iconButtonClassName, waitingClassName)}
+      className={cn(iconButtonClassName, waitingClassName, isAway && "invisible")}
     >
       <Bookmark saved={save.isSaved} moves={save.moves} className="size-5.5" />
     </button>
@@ -31,9 +40,10 @@ export function SaveButton({ save, waiting = false }: SaveButtonProps) {
  * Save on a stage. It is equally wide on and off, so nothing moves under the pointer, and below 1200px
  * it is the bookmark alone. A mouse click leaves the focus where it was.
  */
-export function StageSave({ save, waiting = false }: SaveButtonProps) {
+export function StageSave({ save, waiting = false, isAway = false }: SaveButtonProps) {
   return (
     <Toggle
+      data-slot={saveSlot}
       aria-label={saveName}
       aria-disabled={waiting}
       pressed={save.isSaved}
@@ -44,6 +54,7 @@ export function StageSave({ save, waiting = false }: SaveButtonProps) {
       className={cn(
         "size-11 shrink-0 gap-2 rounded-full bg-card p-0 text-ui-md font-medium text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 aria-pressed:bg-card aria-pressed:hover:bg-muted motion-reduce:active:scale-100 snug:w-25.5 snug:justify-start snug:pl-3.5",
         waitingClassName,
+        isAway && "invisible",
       )}
     >
       <Bookmark saved={save.isSaved} moves={save.moves} className="size-5" />

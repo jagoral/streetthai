@@ -26,7 +26,7 @@ import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
 import { ThaiWindow } from "../../stage/thai-window.tsx";
-import { SaveMessage, StageSave } from "../saved/save-button.tsx";
+import { SaveMessage, saveSlot, StageSave } from "../saved/save-button.tsx";
 import type { PhraseSave } from "../saved/use-saved.tsx";
 import { AlsoSay, alsoSaySlot, type FullerLink } from "./also-say.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
@@ -65,7 +65,8 @@ export interface StagePlayback {
  * is not there while that line has no Word Meanings; Play, or the card without a clip to play, then
  * takes the focus it had. The row "You can also say" is there with the learner's line only, and loses the
  * focus in the same way. A reaction has no replies: its Cue stands in their place, and says when to
- * say it. The words, the cards and Play keep their places from phrase to phrase. Key it by the phrase.
+ * say it. Save is there with the learner's line only. The words, the cards and Play keep their places from
+ * phrase to phrase. Key it by the phrase.
  */
 export function PhraseStage({
   card,
@@ -112,7 +113,8 @@ export function PhraseStage({
     if (picked === undefined) return;
     const focused = document.activeElement;
     const losesSwitch = meantWords(picked.line).length === 0 && focused === wordSwitch.current;
-    if (losesSwitch || focused?.matches(`[data-slot="${alsoSaySlot}"]`) === true) {
+    const isLeaving = `[data-slot="${alsoSaySlot}"], [data-slot="${saveSlot}"]`;
+    if (losesSwitch || focused?.matches(isLeaving) === true) {
       const hasPlay = url !== undefined && picked.line.clip !== undefined;
       const next = hasPlay
         ? foot.current?.querySelector("button")
@@ -169,7 +171,7 @@ export function PhraseStage({
               Word by word
             </Toggle>
           )}
-          {save !== undefined && <StageSave save={save} />}
+          {save !== undefined && <StageSave save={save} isAway={reply !== undefined} />}
           <ThaiWindow
             trigger={
               <button
