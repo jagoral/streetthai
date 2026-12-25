@@ -71,6 +71,10 @@
     "characters": 24,
     "credits": 14
   },
+  "drinks 2026-12-25T18:00:49.779Z": {
+    "characters": 88,
+    "credits": 44
+  },
   "errands 2026-12-25T09:27:22.011Z": {
     "characters": 1859,
     "credits": 897
@@ -186,6 +190,14 @@
   "hotel 2026-12-25T09:53:01.576Z": {
     "characters": 382,
     "credits": 178
+  },
+  "i-you-we 2026-12-25T18:06:51.712Z": {
+    "characters": 221,
+    "credits": 119
+  },
+  "i-you-we 2026-12-25T18:08:10.186Z": {
+    "characters": 44,
+    "credits": 24
   },
   "in-your-room 2026-12-25T09:48:04.858Z": {
     "characters": 680,
@@ -483,8 +495,8 @@
     "characters": 63,
     "credits": 30
   },
-  "drinks 2026-12-25T18:00:49.779Z": {
-    "characters": 88,
-    "credits": 44
+  "i-you-we 2026-12-25T18:13:25.752Z": {
+    "characters": 69,
+    "credits": 36
   }
 }

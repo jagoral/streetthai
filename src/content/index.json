@@ -8871,6 +8871,68 @@
     "buildUps": []
   },
   {
+    "id": "i-you-we",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "I, you, we",
+      "note": "Thai often leaves out “I” and “you”. Not sure of an adult's age? Say pîi, not bpâa or lung.",
+      "endsOn": "this-is-my-friend",
+      "saidWordId": "word-we",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɔ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-i",
+        "status": "generated",
+        "meaning": "I",
+        "isVoiced": true
+      },
+      {
+        "id": "word-we",
+        "status": "generated",
+        "meaning": "we",
+        "isVoiced": true
+      },
+      {
+        "id": "word-you-older",
+        "status": "generated",
+        "meaning": "you (to somebody a little older)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-you-younger",
+        "status": "generated",
+        "meaning": "you (to somebody younger)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-you-older-man",
+        "status": "generated",
+        "meaning": "you (to a man about your parents' age)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-you-older-woman",
+        "status": "generated",
+        "meaning": "you (to a woman about your parents' age)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-he-she-they",
+        "status": "generated",
+        "meaning": "he, she, they",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "people",
     "automatedChecksPassed": true,
     "spotCheck": null,
