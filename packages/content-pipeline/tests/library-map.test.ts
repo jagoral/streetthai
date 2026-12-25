@@ -32,7 +32,7 @@ test("every recordable item has its own id", () => {
 });
 
 test("the library has the agreed size", () => {
-  expect(topics).toHaveLength(14);
+  expect(topics).toHaveLength(15);
   expect(phrases.length).toBeGreaterThanOrEqual(190);
   expect(phrases.length).toBeLessThanOrEqual(230);
   expect(buildUps).toHaveLength(8);
@@ -59,16 +59,21 @@ test("stories stay within 35 words and culture notes within 60", () => {
   expect(notes.filter(({ text }) => wordCount(text) > 60).map(({ title }) => title)).toEqual([]);
 });
 
-test("only the first two Topics are free", () => {
-  expect(topics.slice(0, 2).map(({ id }) => id)).toEqual(["greetings", "first-days"]);
+test("only the first three Topics are free", () => {
+  expect(topics.slice(0, 3).map(({ id }) => id)).toEqual([
+    "greetings",
+    "introducing-yourself",
+    "first-days",
+  ]);
   expect(topics.map(({ access }) => access)).toEqual([
     "free",
     "free",
-    ...topics.slice(2).map(() => "pass"),
+    "free",
+    ...topics.slice(3).map(() => "pass"),
   ]);
 });
 
-test("Greetings and small talk holds the 20 agreed phrases", () => {
+test("Greetings and small talk holds the 18 agreed phrases", () => {
   expect(idsIn("greetings").toSorted()).toEqual(
     [
       "hello",
@@ -79,11 +84,9 @@ test("Greetings and small talk holds the 20 agreed phrases", () => {
       "out-for-walk",
       "hows-it-going",
       "im-good",
-      "and-you",
       "slept-well",
       "long-time-no-see",
-      "whats-your-name",
-      "my-name-sam",
+      "thank-you",
       "thank-you-so-much",
       "sorry",
       "so-hot-today",
@@ -94,6 +97,34 @@ test("Greetings and small talk holds the 20 agreed phrases", () => {
     ].toSorted(),
   );
   expect(topics[0]?.cultureNotes).toHaveLength(2);
+});
+
+test("Introducing yourself holds the lines of the first conversation", () => {
+  expect(idsIn("introducing-yourself")).toEqual([
+    "my-name-sam",
+    "and-you",
+    "whats-your-name",
+    "nice-to-meet-you",
+    "where-from",
+    "from-uk",
+    "on-holiday",
+    "live-here",
+    "what-do-you-do",
+    "work-online",
+    "im-a-teacher",
+    "work-at-a-company",
+    "studying",
+    "retired",
+  ]);
+});
+
+test("a fuller version comes after its simple phrase, which is not a fuller version itself", () => {
+  const wrong = phrases.filter(({ fullerVersionOf }, index) => {
+    if (fullerVersionOf === undefined) return false;
+    const simple = phrases.slice(0, index).find(({ id }) => id === fullerVersionOf);
+    return simple === undefined || simple.fullerVersionOf !== undefined;
+  });
+  expect(wrong.map(({ id }) => id)).toEqual([]);
 });
 
 test("First days holds today's free phrases and the emergency lines the owner made free", () => {
