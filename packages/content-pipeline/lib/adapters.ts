@@ -17,6 +17,9 @@ export interface MasteredClip {
 /** Trims silence, sets loudness and tags a clip as AI voice. */
 export type Master = (mp3: Uint8Array) => Promise<MasteredClip>;
 
+/** Cuts a clip at its longest pause and gives the part before it, or nothing when it has no pause. */
+export type FirstHalf = (mp3: Uint8Array) => Promise<Uint8Array | undefined>;
+
 export type Transcribe = (mp3: Uint8Array) => Promise<string>;
 
 /** One character of a line and the seconds of the clip in which it is said. */
@@ -38,6 +41,7 @@ export interface RecordingAdapters {
   readonly speak: Speak;
   readonly master: Master;
   readonly transcribe: Transcribe;
+  readonly firstHalf: FirstHalf;
   readonly save: SaveDraft;
 }
 
@@ -50,4 +54,6 @@ export interface ClipAttempt {
   readonly durationMs: number | null;
   readonly credits: number | null;
   readonly problems: readonly string[];
+  /** Whether the voice said the line twice and the clip is the first of the two. */
+  readonly isFirstHalf?: boolean;
 }

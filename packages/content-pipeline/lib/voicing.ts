@@ -3,7 +3,7 @@ import type { ClipAttempt, RecordingAdapters, Speech } from "./adapters.ts";
 import type { LinePlace, VoicedLine } from "./map-lines.ts";
 import type { EarlierReport } from "./parse/item-report.ts";
 import { LoudnessReportError } from "./parse/loudness.ts";
-import { saysTheSame } from "./transcript.ts";
+import { saysItTwice, saysTheSame } from "./transcript.ts";
 
 /** Clips are mastered to this integrated loudness, in LUFS. */
 export const targetLufs = -16;
@@ -63,7 +63,21 @@ async function makeClip(
   throw new ClipRejectedError(name);
 }
 
+/** Judges a take. Of one that says the line twice it judges the first half as well, and keeps it if it passes. */
 async function judgeTake(
+  thai: string,
+  spoken: Uint8Array,
+  adapters: RecordingAdapters,
+): Promise<JudgedTake> {
+  const whole = await listenTo(thai, spoken, adapters);
+  if (whole.transcript === null || !saysItTwice(thai, whole.transcript)) return whole;
+  const cut = await adapters.firstHalf(whole.mp3);
+  if (cut === undefined) return whole;
+  const half = await listenTo(thai, cut, adapters);
+  return half.problems.length === 0 ? { ...half, isFirstHalf: true } : whole;
+}
+
+async function listenTo(
   thai: string,
   spoken: Uint8Array,
   adapters: RecordingAdapters,

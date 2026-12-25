@@ -7,6 +7,7 @@ import {
   createClipTimer,
   createElevenLabsSpeaker,
   createElevenLabsTranscriber,
+  createHalver,
   createMaster,
   creditLimit,
   draftDir,
@@ -50,6 +51,7 @@ async function createRecorder(meter: CreditMeter): Promise<Recorder> {
   return {
     adapters: {
       speak: limited(3, createElevenLabsSpeaker(elevenLabs)),
+      firstHalf: limited(4, createHalver(runFfmpeg())),
       transcribe: limited(8, createElevenLabsTranscriber(elevenLabs)),
       master: limited(4, createMaster(runFfmpeg())),
       save: async (path, content) => {
