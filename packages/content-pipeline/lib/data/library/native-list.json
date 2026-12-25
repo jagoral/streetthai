@@ -32,6 +32,7 @@
     "call-an-ambulance": ["free"],
     "call-the-police": ["tone"],
     "can-eat-spicy": ["sample"],
+    "can-you-do-it": ["sample"],
     "card-minimum": ["sample"],
     "change-for-thousand": ["tone"],
     "change-money": ["sample", "tone"],
