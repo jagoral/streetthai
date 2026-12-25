@@ -16879,6 +16879,25 @@
       ],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "5715e58f7ae76398dc6905e8e2da9010d40d5d637418278354c94d24741d9851",
+      "backTranslation": {
+        "line": "The wind is very strong.",
+        "replies": ["Hold on to your hat.", "Please close the window."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "wait-a-moment": [

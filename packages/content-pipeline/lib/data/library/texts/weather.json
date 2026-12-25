@@ -154,7 +154,7 @@
   },
   "very-windy": {
     "meaning": "It's very windy.",
-    "tip": "To ask if the boat still goes, say rʉa bpai mái.",
+    "tip": "For a pleasant, cool wind, say lom yen.",
     "line": "ลม=lom:m=wind แรง=rɛɛng:m=strong มาก=mâak:f=very *",
     "replies": [
       {
@@ -163,9 +163,9 @@
         "line": "จับ=jàp:l หมวก=mùak:l ไว้=wái:h นะ=ná:h *"
       },
       {
-        "meaning": "The boat may not go.",
+        "meaning": "Please close the window.",
         "question": false,
-        "line": "เรือ=rʉa:m อาจ=àat:l จะ=jà:l ไม่=mâi:f ออก=ɔ̀ɔk:l นะ=ná:h *"
+        "line": "ปิด=bpìt:l หน้าต่าง=nâa:f-dtàang:l หน่อย=nɔ̀i:l *"
       }
     ]
   },
