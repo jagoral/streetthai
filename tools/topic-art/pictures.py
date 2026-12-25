@@ -158,6 +158,38 @@ def street_food(lo=False):
     o+=S('M146 101H152',V('k2'),4.500)
     for x in(44,116):o+=C(x,132,14,V('k'))+C(x,132,8.500,V('rim'))+C(x,132,3,V('k2'))
     return floor(128)+o,'rose'
+def out_and_about(lo=False):
+    "the front of a temple hall: a steep gable on white columns, orange roofs that step down on both sides; a camera waits at the side"
+    TI,TI2='#d9643f','#b84c2e'
+    cx=80;o=floor(124)
+    def both(d,f,f2):
+        "a shape drawn left of the middle, and its mirror image on the right in shade"
+        return P(d,f)+T(f'translate({2*cx} 0) scale(-1 1)',P(d,f2))
+    # the side halls: white walls, then two steps of tiled roof with a green border
+    o+=both('M20 90H46V122H20Z',V('w'),V('w2'))+both('M36 74H60V122H36Z',V('w'),V('w2'))
+    o+=both('M23 66H52V94H12C17 86 20 76 23 66Z',TI,TI2)+both('M13.800 90H52V95.500H11Z',GRN,GRN2)
+    o+=both('M41 44H72V68H33C36.500 60 39.500 52 41 44Z',TI,TI2)
+    if not lo:o+=R(47.500,95.500,3.500,26,V('w2'))
+    # slim points at the ends of the ridges
+    o+=both('M22 69C23.500 63 23 58 20.500 53C25.500 56 27.500 62 26 69Z',YEL2,YEL2)+both('M40 47C41.500 41 41 36 38.500 31C43.500 34 45.500 40 44 47Z',YEL2,YEL2)
+    if not lo:o+=both('M26 122V109C26 106 29.500 103 29.500 103S33 106 33 109V122Z',YEL2,YEL2)+both('M27.700 122V110.500H31.300V122Z','#8f3a2a','#8f3a2a')
+    # the porch in shade, a door and four white columns with golden tops
+    o+=R(52,80,56,42,V('b2'))+P('M73 122V101C73 97 80 91 80 91S87 97 87 101V122Z',YEL)+R(75.500,103,9,19,'#8f3a2a')
+    for x in(51,63.500,90.500,103) if not lo else (51,102):o+=R(x,82,6 if not lo else 7,40,'#ffffff')+R(x-.8,82,7.600 if not lo else 8.600,4,YEL)
+    # two gables, one in front of the other: tiles, thin golden boards that turn up at the ends
+    edge=lambda t,w,b:both(f'M{cx} {t-4}L{cx-w} {b-5}C{cx-w-2} {b-2} {cx-w-5} {b-2} {cx-w-7} {b-6}C{cx-w-8} {b} {cx-w-4} {b+3} {cx-w+2} {b+1}L{cx} {t+3.500}Z',YEL,YEL2)
+    o+=P(f'M{cx} 20L{cx+37} 78H{cx-37}Z',TI)+edge(20,36,75)
+    o+=P(f'M{cx} 33L{cx+30} 82H{cx-30}Z',BLU2)+edge(33,30,81)+R(cx-31,80,62,4,YEL2)
+    # a golden leaf in the blue field
+    o+=P(f'M{cx} 47C{cx+7} 56 {cx+8} 64 {cx} 74C{cx-8} 64 {cx-7} 56 {cx} 47Z',YEL)
+    if not lo:o+=both(f'M{cx-4} 74C{cx-12} 75 {cx-17} 72 {cx-19} 67C{cx-12} 66 {cx-7} 68 {cx-4} 74Z',YEL,YEL)
+    o+=P(f'M{cx-1.800} 19C{cx-2.300} 14 {cx-1} 10 {cx+2.500} 7C{cx+1.500} 11 {cx+2.200} 15 {cx+1.800} 19Z',YEL2)
+    # steps
+    o+=R(14,121,132,5,V('w2'))+R(44,126,72,5,V('b'))
+    c=P('M6 12H22L27 3H47L52 12H68C72 12 75 15 75 19V50C75 54 72 57 68 57H6C2 57 -1 54 -1 50V19C-1 15 2 12 6 12Z',BLU2)+R(-1,24,76,20,'#e9836b')+P('M30 3H44L46 8H28Z',BLU)
+    c+=C(37,34,18.500,V('w2'))+C(37,34,14.500,'#1d3350')+C(37,34,8.500,BLU)+C(33,30,3.200,'#ffffff')+R(58,16,10,5,YEL,1.500)
+    o+=E(121,147,23,3,V('sh') if not lo else V('g2'))+T('translate(103 119) scale(.48)' if not lo else 'translate(93 108.500) scale(.66)',c)
+    return o,'leaf'
 def home(lo=False):
     "a delivery at the front door: food in a bag on the handle, a parcel on the mat"
     D,D1,D2='#5f9ea0','#4b8486','#7db8b8'
@@ -204,5 +236,5 @@ def greetings(lo=False):
     o+=P('M78 9H120C126 9 129 12 129 18V33C129 39 126 42 120 42H92C88 47 83 50 75 51C78 48 79 46 78.500 42H78C72 42 69 39 69 33V18C69 12 72 9 78 9Z',V('w'))+''.join(C(x,25.500,4 if not lo else 5,BLU2) for x in(85,99,113))
     return o,'blue'
 # By the id of the Topic or the Word Set.
-TOPICS={'greetings':greetings,'getting-around':getting_around,'shopping':shopping,'first-days':first_days,'introducing-yourself':introducing,'street-food':street_food,'home':home,'muay-thai':muay_thai}
+TOPICS={'greetings':greetings,'getting-around':getting_around,'shopping':shopping,'first-days':first_days,'introducing-yourself':introducing,'street-food':street_food,'out-and-about':out_and_about,'home':home,'muay-thai':muay_thai}
 WORD_SETS={'fruits':fruit_set}
