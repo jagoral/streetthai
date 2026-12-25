@@ -155,6 +155,20 @@ test("Escape closes, and the exercise opens again at the same answer, silently",
   expect(audio.started).toHaveLength(2);
 });
 
+test("a run that was left on a phone goes on here in the voice of its open answer", async () => {
+  const memory = createStageMemory();
+  const phone = mountAnswers({ memory });
+  await answer(phone);
+  await next().click();
+  await expect.element(page.getByText("2 of 6")).toBeVisible();
+  phone.routes.unmount();
+  mountAnswers({ onStage: true, memory });
+  await expect.element(page.getByText("2 of 6")).toBeVisible();
+  await expect
+    .element(page.getByRole("button", { name: "Male", exact: true }))
+    .toHaveAttribute("aria-pressed", "true");
+});
+
 test("a kept run with a phrase that is closed by now is dropped", async () => {
   const memory = createStageMemory();
   const { routes } = mountAnswers({ onStage: true, memory });

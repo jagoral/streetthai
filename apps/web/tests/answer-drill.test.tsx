@@ -196,6 +196,33 @@ test("with reduced motion the ball stays on Play", async () => {
   await expect.element(play()).toHaveAttribute("data-ball", "home");
 });
 
+test("an exercise that was left goes on at the same answer, silently, and a finished one starts again", async () => {
+  const mounted = mountAnswers({
+    source: { met: cardsOf(["takeaway", "check-bill"]), starters: [] },
+  });
+  const { audio, routes } = mounted;
+  await answer(mounted);
+  await next().click();
+  const asked = page.getByRole("heading", { level: 1 }).element().textContent;
+  await expect.element(page.getByText("2 of 2")).toBeVisible();
+  const started = audio.started.length;
+  routes.router.history.push("/phrases");
+  await expect.element(page.getByText("Phrases", { exact: true })).toBeVisible();
+  routes.router.history.push("/answers");
+  await expect.element(page.getByText("2 of 2")).toBeVisible();
+  await expect.element(heading(asked)).toBeVisible();
+  expect(audio.started).toHaveLength(started);
+  await play().click();
+  audio.finish();
+  await expect.poll(choiceStates).toEqual(["live", "live", "live"]);
+  await choice(heardMeaning(audio)).click();
+  await next().click();
+  routes.router.history.push("/phrases");
+  await expect.element(page.getByText("Phrases", { exact: true })).toBeVisible();
+  routes.router.history.push("/answers");
+  await expect.element(page.getByText("1 of 2")).toBeVisible();
+});
+
 test("without an answer to ask the screen says so and can be closed", async () => {
   mountAnswers({ source: { met: [], starters: [] } });
   await expect.element(page.getByText("No answers to practise yet.")).toBeVisible();
