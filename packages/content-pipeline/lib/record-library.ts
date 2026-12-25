@@ -12,7 +12,6 @@ import { openMain, RecordingRefusedError, type HeldItem } from "./recording-gate
 export interface Recorder {
   readonly adapters: RecordingAdapters;
   readonly time: (pack: StudioPack) => Promise<StudioPack>;
-  readonly earlierReports: readonly EarlierReport[];
 }
 
 export interface RecordedTopic extends RecordedPack {
@@ -26,6 +25,8 @@ export interface RecordingRun {
   readonly topicId: string;
   /** When the run started, which names it in the count of credits. */
   readonly startedAt: string;
+  /** Reports of earlier runs that are not published yet. Their good clips cost nothing again. */
+  readonly earlierReports: readonly EarlierReport[];
   /** Records only these items, for a sample to listen to. */
   readonly only?: readonly string[];
 }
@@ -37,7 +38,7 @@ export interface RecordingRun {
  */
 export async function recordTopic(
   root: string,
-  { topicId, startedAt, only }: RecordingRun,
+  { topicId, startedAt, earlierReports, only }: RecordingRun,
   createRecorder: (meter: CreditMeter) => Promise<Recorder>,
 ): Promise<RecordedTopic> {
   const { library, main } = await openMain(root);
@@ -57,9 +58,10 @@ export async function recordTopic(
     const estimated = await estimatedCredits(
       await reuseClips(library.packOf(topicId), library.published),
       spent,
+      earlierReports,
     );
     meter.check(`The Topic ${topicId}`, estimated);
-    const { adapters, time, earlierReports } = await createRecorder(meter);
+    const { adapters, time } = await createRecorder(meter);
     const { pack, reports } = await recordPack(
       { library, topicId, maxAttempts: 3, earlierReports, ...(only && { only }) },
       adapters,
