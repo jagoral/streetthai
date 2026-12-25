@@ -303,6 +303,13 @@ const committedPackEntries: readonly PackEntry[] = [
     },
   },
   {
+    id: "size-weight-age-speed",
+    async load() {
+      const module = await import("../../../src/content/packs/size-weight-age-speed.json");
+      return module.default;
+    },
+  },
+  {
     id: "good-bad-easy-difficult",
     async load() {
       const module = await import("../../../src/content/packs/good-bad-easy-difficult.json");

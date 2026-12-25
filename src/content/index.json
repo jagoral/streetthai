@@ -7817,6 +7817,86 @@
     "buildUps": []
   },
   {
+    "id": "size-weight-age-speed",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Size, weight, age and speed",
+      "note": "Say mâi in front to make the opposite: mâi yài, not big.",
+      "endsOn": "have-a-bigger-one",
+      "saidWordId": "word-big",
+      "hasPreviewAudio": true,
+      "specialLetters": []
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-big",
+        "status": "generated",
+        "meaning": "big",
+        "isVoiced": true
+      },
+      {
+        "id": "word-small",
+        "status": "generated",
+        "meaning": "small",
+        "isVoiced": true
+      },
+      {
+        "id": "word-long-length",
+        "status": "generated",
+        "meaning": "long",
+        "isVoiced": true
+      },
+      {
+        "id": "word-short-length",
+        "status": "generated",
+        "meaning": "short (length, not height)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-heavy",
+        "status": "generated",
+        "meaning": "heavy",
+        "isVoiced": true
+      },
+      {
+        "id": "word-light-weight",
+        "status": "generated",
+        "meaning": "light (not heavy)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-new",
+        "status": "generated",
+        "meaning": "new",
+        "isVoiced": true
+      },
+      {
+        "id": "word-old-things",
+        "status": "generated",
+        "meaning": "old (things, not people)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-fast",
+        "status": "generated",
+        "meaning": "fast",
+        "isVoiced": true
+      },
+      {
+        "id": "word-slow",
+        "status": "generated",
+        "meaning": "slow",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "good-bad-easy-difficult",
     "automatedChecksPassed": true,
     "spotCheck": null,
