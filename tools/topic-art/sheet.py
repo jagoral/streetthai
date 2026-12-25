@@ -2,8 +2,8 @@
 import pathlib,sys
 from export import file
 from parts import colours
-from pictures import TOPICS,WORD_SETS
-drawn={**TOPICS,**WORD_SETS};names=sys.argv[1:] or list(drawn)
+from pictures import TOPICS,WAYS_IN,WORD_SETS
+drawn={**TOPICS,**WORD_SETS,**WAYS_IN};names=sys.argv[1:] or list(drawn)
 SIZES=((250,48,'large'),(112,28,'large'),(56,16,'small'),(44,12,'small'))
 def one(name,size,round_,which):
     s=file(drawn[name]);inside=s.split(f'<symbol id="{which}" viewBox="0 0 160 160">')[1].split('</symbol>')[0]

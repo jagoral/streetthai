@@ -1,4 +1,4 @@
-/** Written by tools/topic-art/export.py: the file of each Topic and Word Set that has a picture. */
+/** Written by tools/topic-art/export.py: the file of each Topic, Word Set and way in to Phrases that has a picture. */
 import aboutMe from "./about-me.svg?url&no-inline";
 import armsLegsBack from "./arms-legs-back.svg?url&no-inline";
 import clothes from "./clothes.svg?url&no-inline";
@@ -9,6 +9,7 @@ import countingWords from "./counting-words.svg?url&no-inline";
 import countries from "./countries.svg?url&no-inline";
 import days from "./days.svg?url&no-inline";
 import errands from "./errands.svg?url&no-inline";
+import everydayActions from "./everyday-actions.svg?url&no-inline";
 import family from "./family.svg?url&no-inline";
 import feelings from "./feelings.svg?url&no-inline";
 import firstDays from "./first-days.svg?url&no-inline";
@@ -37,6 +38,7 @@ import outAndAbout from "./out-and-about.svg?url&no-inline";
 import people from "./people.svg?url&no-inline";
 import placesInTown from "./places-in-town.svg?url&no-inline";
 import plans from "./plans.svg?url&no-inline";
+import pricesByEar from "./prices-by-ear.svg?url&no-inline";
 import questionWords from "./question-words.svg?url&no-inline";
 import reactions from "./reactions.svg?url&no-inline";
 import sea from "./sea.svg?url&no-inline";
@@ -55,6 +57,7 @@ import visiting from "./visiting.svg?url&no-inline";
 import weatherAndNature from "./weather-and-nature.svg?url&no-inline";
 import whenAndHowOften from "./when-and-how-often.svg?url&no-inline";
 import whereThingsAre from "./where-things-are.svg?url&no-inline";
+import words from "./words.svg?url&no-inline";
 
 export const pictureFiles: Readonly<Record<string, string>> = {
   "about-me": aboutMe,
@@ -67,6 +70,7 @@ export const pictureFiles: Readonly<Record<string, string>> = {
   countries,
   days,
   errands,
+  "everyday-actions": everydayActions,
   family,
   feelings,
   "first-days": firstDays,
@@ -95,6 +99,7 @@ export const pictureFiles: Readonly<Record<string, string>> = {
   people,
   "places-in-town": placesInTown,
   plans,
+  "prices-by-ear": pricesByEar,
   "question-words": questionWords,
   reactions,
   sea,
@@ -113,4 +118,5 @@ export const pictureFiles: Readonly<Record<string, string>> = {
   "weather-and-nature": weatherAndNature,
   "when-and-how-often": whenAndHowOften,
   "where-things-are": whereThingsAre,
+  words,
 };
