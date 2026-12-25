@@ -112,11 +112,12 @@ export const coloursClothes: MapTopic = {
           id: "suits-you",
           meaning: "It suits you!",
           intent: "Tell a friend that something looks good on them.",
+          hint: "Keep the line, the Word Meanings, the tip and the other reply exactly. Only the reply that asked 'Really?' changes: the recorded voice says that word wrongly, so do not use it.",
           sentence: "statement",
           to: "friend",
           verbs: [],
           warnings: ["register"],
-          replies: ["Really?", "Then I'll take it!"],
+          replies: ["Thank you!", "Then I'll take it!"],
           localUse:
             "A normal, friendly compliment about clothes, also to people you do not know well.",
         },

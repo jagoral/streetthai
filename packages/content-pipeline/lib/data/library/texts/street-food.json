@@ -302,9 +302,9 @@
     "line": "อิ่ม=ìm:l=full มาก=mâak:f=very เลย=ləəi:m=really *",
     "replies": [
       {
-        "meaning": "Really? Just a bit more!",
-        "question": true,
-        "line": "จริง=jing:m เหรอ=rə̌ə:r _ กิน=gin:m อีก=ìik:l นิด=nít:h นึง=nʉng:m สิ=sì:l"
+        "meaning": "Have a little more!",
+        "question": false,
+        "line": "กิน=gin:m อีก=ìik:l นิด=nít:h นึง=nʉng:m สิ=sì:l"
       },
       {
         "meaning": "Was it good?",

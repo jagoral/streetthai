@@ -90,9 +90,9 @@
     "line": "เหมาะ=mɔ̀:l=suits มาก=mâak:f=very เลย=ləəi:m=really *",
     "replies": [
       {
-        "meaning": "Really?",
-        "question": true,
-        "line": "จริง=jing:m เหรอ=rə̌ə:r *"
+        "meaning": "Thank you!",
+        "question": false,
+        "line": "ขอบคุณ=kɔ̀ɔp:l-kun:m *"
       },
       {
         "meaning": "Then I'll take it!",

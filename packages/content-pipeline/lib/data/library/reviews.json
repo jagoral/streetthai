@@ -1020,6 +1020,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "0972f36913657c618e074aaaff0d33ef17182d3d25173e4bf81b0cf407d1903f",
+      "backTranslation": {
+        "line": "Because it's fun.",
+        "replies": ["Oh, I see. I understand now.", "I'd like to give it a try."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "bill-in-a-restaurant": [
@@ -6755,6 +6774,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "f81a3638a1d667aae3c70698238667294f031e6d0543cac74e28800dc51ddd10",
+      "backTranslation": {
+        "line": "It's easy.",
+        "replies": ["I think it's hard, though.", "You're so good at it!"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The English of reply 1 is not exact: the card says It is difficult for me, but the Thai says I think it is difficult, which is an opinion about the thing and not about the speaker's own ability."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "its-good": [
@@ -6763,6 +6803,25 @@
       "backTranslation": {
         "line": "It's good. / Good.",
         "replies": ["I think so too. / I think the same.", "Really?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "cba27491943827b1495d23b7c3c315c5cb72c83982b2c23764a05dd28fd14988",
+      "backTranslation": {
+        "line": "It's good. / Good.",
+        "replies": ["I think so too.", "I'd like to go and see it."]
       },
       "scores": {
         "meaning": 2,
@@ -7684,6 +7743,25 @@
       "backTranslation": {
         "line": "I like it a lot.",
         "replies": ["Really?", "What do you like most?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "a0bb4703b971e3bbe2b8c0a7a2bcc9224257eeebf225c4015ad35e5afe345139",
+      "backTranslation": {
+        "line": "I like it a lot.",
+        "replies": ["I like it too.", "What do you like the most?"]
       },
       "scores": {
         "meaning": 2,
@@ -12147,6 +12225,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "de249df5cc1617e1128f8202dd95033b97469135bfae07b8a7e752ecd3df846b",
+      "backTranslation": {
+        "line": "I'm really full.",
+        "replies": ["Come on, eat a little more.", "Is it tasty? / Was it tasty?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The line carries two intensifiers, very and really. The same line without the final really is shorter, common and just as respectful, also as a friendly no to more food."
+      ],
+      "better": "อิ่มมากครับ",
+      "date": "2026-12-25"
     }
   ],
   "so-funny": [
@@ -12959,6 +13058,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "c72b08b293cce3189e64a7c942854a5d5324d4efc63f83737370bad927f400ae",
+      "backTranslation": {
+        "line": "It really suits you. / It's a perfect fit.",
+        "replies": ["Thank you.", "In that case, I'll take this one."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The line carries two intensifiers, very and really, while the card only says: It suits you! The same line without the final really is shorter, common and just as respectful."
+      ],
+      "better": "เหมาะมากครับ",
+      "date": "2026-12-25"
     }
   ],
   "table-for-two": [
