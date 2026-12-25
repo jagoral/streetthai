@@ -1,15 +1,24 @@
-import type { PriceItem, SpokenLine } from "@streetthai/content";
+import { lineWords, numberWords, type PriceItem, type SpokenLine } from "@streetthai/content";
 import { largestFitting, lineSize } from "@streetthai/ui";
-import { useEffect, useId, useRef, type KeyboardEvent, type RefObject } from "react";
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type RefObject,
+} from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
+import { TextRuler } from "../../components/text-ruler.tsx";
 import { RidingBall } from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
-import { WordRow } from "../../stage/stage-words.tsx";
+import { markedType, WordRow } from "../../stage/stage-words.tsx";
 import { StageClipError } from "../phrases/phrase-stage.tsx";
 import { ExitLink } from "./exit-link.tsx";
 import type { PricesExit } from "./prices-search.ts";
@@ -62,7 +71,7 @@ export function PriceResultsStage({
   const isMany = missed.length > 2;
   const listScrolls = isMany && !isLow;
   const inside = ((drillWidth(window) - 16) / 2 - 2 * byWindow(window, cardPadding)) * window.scale;
-  const words = missed.map(({ line }) => largestWord(line, inside, 60 * window.scale));
+  const words = missed.map(({ line }) => largestWord(line, inside, window.scale));
   const shared = Math.min(...words.filter((word) => word >= 20 * window.scale));
 
   useEffect(() => title.current?.focus({ preventScroll: true }), []);
@@ -282,6 +291,12 @@ function MissedCard({
   const ride = useBallRide({ playback, line, motion });
   const size = lineSize(word);
   const isPlaying = playback.status === "playing";
+  const window = useStageWindow();
+  const [widths, setWidths] = useState<readonly number[]>([]);
+  const numbers = useMemo(() => {
+    const starts = new Set(numberWords(line).map(({ from }) => from));
+    return lineWords(line).map(({ from, meaning = "" }) => (starts.has(from) ? meaning : ""));
+  }, [line]);
   return (
     <button
       type="button"
@@ -322,7 +337,16 @@ function MissedCard({
         data-ride={ride.phase}
         className="relative mt-2 block snug:mt-2.5 roomy:mt-3.5 grand:mt-4.5"
       >
-        <WordRow syllables={line.syllables} size={size} ride={ride} isFirst={false} />
+        <TextRuler texts={numbers} className={markedType} onWidths={setWidths} />
+        <WordRow
+          syllables={line.syllables}
+          size={size}
+          ride={ride}
+          isFirst={false}
+          meanings={
+            sum && { texts: numbers, widths, marks: numbers.map(() => true), scale: window.scale }
+          }
+        />
         <RidingBall ride={ride} size={size} />
       </span>
       {sum !== undefined && <PriceSum sum={sum} className="pt-1" />}
@@ -330,8 +354,10 @@ function MissedCard({
   );
 }
 
-function largestWord({ syllables }: SpokenLine, width: number, largest: number): number {
-  return largestFitting(syllables, width, largest, smallestWord) ?? smallestWord;
+/** The largest word size in px that fits the card, with some room for number words with a wide meaning. */
+function largestWord(line: SpokenLine, inside: number, scale: number): number {
+  const width = inside - numberWords(line).length * 24 * scale;
+  return largestFitting(line.syllables, width, 60 * scale, smallestWord) ?? smallestWord;
 }
 
 const smallestWord = 14;

@@ -1,5 +1,5 @@
 import { cn } from "../../lib/utils.ts";
-import type { NumberSum } from "./number-sum.ts";
+import type { NumberNote, NumberSum } from "./number-sum.ts";
 
 export interface PriceSumProps {
   sum: NumberSum;
@@ -8,9 +8,10 @@ export interface PriceSumProps {
   className?: string;
 }
 
-/** How the words of a price make its amount, with the full form of a number that was said short. */
+/** How the words of a price make its amount, with a note where a Learner could take it for another
+ * amount. */
 export function PriceSum({
-  sum: { parts, amount, short },
+  sum: { parts, amount, note },
   onStage = false,
   className,
 }: PriceSumProps) {
@@ -19,19 +20,48 @@ export function PriceSum({
       <span className={cn("block font-medium", onStage ? "text-ui-lead-lg" : "text-ui-lead")}>
         {parts} <span className="whitespace-nowrap">= {amount}</span>
       </span>
-      {short !== undefined && (
+      {note !== undefined && (
         <span
           className={cn(
             "block pt-0.5 text-pretty text-muted-foreground",
             onStage ? "text-ui-md" : "text-ui-sm",
           )}
         >
-          <Sound>{short.said}</Sound> is short for <Sound>{short.full}</Sound>, {amount}. The last “
-          {short.dropped}” is dropped.
+          <Note note={note} amount={amount} />
         </span>
       )}
     </span>
   );
+}
+
+interface NoteProps {
+  note: NumberNote;
+  amount: string;
+}
+
+function Note({ note, amount }: NoteProps) {
+  const said = <Sound>{note.said}</Sound>;
+  switch (note.kind) {
+    case "short":
+      return (
+        <>
+          {said} is short for <Sound>{note.full}</Sound>, {amount}. The last “{note.dropped}” is
+          dropped.
+        </>
+      );
+    case "one-after":
+      return (
+        <>
+          In {said} the “one” comes after “hundred”. It still means {amount}, not {note.notAmount}.
+        </>
+      );
+    case "in-full":
+      return (
+        <>
+          {said} starts with “one”, so nothing is dropped. It is {amount}, not {note.notAmount}.
+        </>
+      );
+  }
 }
 
 interface SoundProps {

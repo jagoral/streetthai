@@ -266,7 +266,8 @@ export function WordRow({
 
 const gaps = { word: lineWordGap, join: lineJoinGap } as const;
 const meaningType = "text-ui-md font-normal";
-const markedType = "text-ui-md font-medium";
+/** The type of a meaning that stands out. */
+export const markedType = "text-ui-md font-medium";
 const meaningGap = 14;
 const meaningTop = 10;
 const meaningHeight = 32;

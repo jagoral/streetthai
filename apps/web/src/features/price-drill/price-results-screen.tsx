@@ -1,5 +1,5 @@
-import type { PriceItem } from "@streetthai/content";
-import { useEffect, useId, useRef, type MouseEvent } from "react";
+import { numberWords, type PriceItem } from "@streetthai/content";
+import { useEffect, useId, useMemo, useRef, type MouseEvent } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { ClipError } from "../../components/play-button.tsx";
@@ -8,6 +8,7 @@ import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
+import { AnswerWords } from "../answer-drill/answer-words.tsx";
 import { ExitLink } from "./exit-link.tsx";
 import type { PricesExit } from "./prices-search.ts";
 import { numberSum, type NumberSum } from "./number-sum.ts";
@@ -147,6 +148,10 @@ function MissedRow({
   motion,
 }: MissedRowProps) {
   const soundId = useId();
+  const numbers = useMemo(
+    () => new Set(numberWords(question.line).map(({ from }) => from)),
+    [question.line],
+  );
   const ride = useBallRide({ playback, line: question.line, motion });
   return (
     <li data-slot="missed-price" className="relative px-3 py-2.5">
@@ -162,12 +167,24 @@ function MissedRow({
           <span className="text-ui-sm text-muted-foreground">You picked {formatBaht(picked)}</span>
         </p>
         <div id={soundId} aria-hidden="true">
-          <ToneSyllables
-            syllables={question.line.syllables}
-            size="list"
-            ride={isActive ? ride : undefined}
-          />
-          {sum !== undefined && <PriceSum sum={sum} className="pt-1" />}
+          {sum === undefined ? (
+            <ToneSyllables
+              syllables={question.line.syllables}
+              size="list"
+              ride={isActive ? ride : undefined}
+            />
+          ) : (
+            <>
+              <AnswerWords
+                line={question.line}
+                largest={23}
+                ride={ride}
+                ring={isActive}
+                marked={numbers}
+              />
+              <PriceSum sum={sum} className="pt-2" />
+            </>
+          )}
         </div>
         <ClipError playback={playback} className="text-left" />
       </div>

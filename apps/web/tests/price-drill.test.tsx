@@ -211,6 +211,23 @@ test.each([
   expectTargets(mainOf());
 });
 
+test("a tap on Play just after the clip started by itself does not stop it", async () => {
+  const { audio, motion } = mountDrill();
+  await hear(audio, "female");
+  await page.getByRole("button", { name: "20 baht" }).click();
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect.element(page.getByText("2 of 15")).toBeVisible();
+  motion.advance();
+  motion.advance(700);
+  await expect.element(play("male")).toHaveAttribute("aria-pressed", "true");
+  const { stops } = audio;
+  await play("male").click();
+  expect([audio.started.length, audio.stops]).toEqual([2, stops]);
+  await expect.element(play("male")).toHaveAttribute("aria-pressed", "true");
+  audio.finish();
+  await expect.poll(tileStates).toEqual(["live", "live", "live", "live"]);
+});
+
 test("in StrictMode, which runs effects twice, the next clip starts once and Play stops it", async () => {
   const { audio, motion } = mountDrill({ isStrict: true });
   await hear(audio, "female");
@@ -221,6 +238,8 @@ test("in StrictMode, which runs effects twice, the next clip starts once and Pla
   motion.advance(700);
   await expect.element(play("male")).toHaveAttribute("aria-pressed", "true");
   expect(audio.started).toHaveLength(2);
+  motion.advance();
+  motion.advance(700);
   await play("male").click();
   await expect.element(play("male")).toHaveAttribute("aria-pressed", "false");
 });

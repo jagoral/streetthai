@@ -6,17 +6,18 @@ export interface NumberSum {
   readonly parts: string;
   /** The amount as digits, such as "1,200". */
   readonly amount: string;
-  /** The full form of a number that was said short. */
-  readonly short?: ShortNumber;
+  /** What a Learner could take for another amount. */
+  readonly note?: NumberNote;
 }
 
-export interface ShortNumber {
-  /** The number as it was said, in Sound Spelling. */
-  readonly said: string;
-  readonly full: string;
-  /** The last word of the full form, which was not said. */
-  readonly dropped: "ten" | "hundred";
-}
+/** Why the words of a price mean this amount and no other one. `said` is the number in Sound Spelling. */
+export type NumberNote =
+  /** The last word of the full form was not said. */
+  | { kind: "short"; said: string; full: string; dropped: "ten" | "hundred" }
+  /** "Hundred, one" for 100. */
+  | { kind: "one-after"; said: string; notAmount: string }
+  /** "One, hundred, five" for 105, which is no short form of 150. */
+  | { kind: "in-full"; said: string; notAmount: string };
 
 /**
  * Explains a price by the words of its line, or `undefined` when the content gives the line no meanings. The
@@ -29,22 +30,39 @@ export function numberSum(
 ): NumberSum | undefined {
   const words = numberWords(line);
   if (words.length === 0) return undefined;
-  const sum = { parts: partsOf(amount).join(" + "), amount: amount.toLocaleString("en-US") };
+  const sum = { parts: partsOf(amount).join(" + "), amount: digitsOf(amount) };
+  const note = noteOf(words, amount, prices);
+  return note === undefined ? sum : { ...sum, note };
+}
+
+function noteOf(
+  words: readonly NumberWord[],
+  amount: number,
+  prices: readonly PriceItem[],
+): NumberNote | undefined {
+  const said = soundOf(words);
+  const [first, last] = [words[0]?.meaning, words.at(-1)?.meaning];
+  if (amount === 100 && first === "hundred" && last === "one") {
+    return { kind: "one-after", said, notAmount: digitsOf(101) };
+  }
+  if (amount > 100 && amount < 200 && amount % 100 < 10 && first === "one") {
+    return { kind: "in-full", said, notAmount: digitsOf(100 + (amount % 10) * 10) };
+  }
   const dropped = droppedWord(words, amount);
   const unit = dropped && findWord(prices, dropped);
-  if (dropped === undefined || unit === undefined) return sum;
-  const said = soundOf(words);
+  if (dropped === undefined || unit === undefined) return undefined;
   const full = `${said}${dropped === "ten" ? "-" : " "}${soundOf([unit])}`;
-  return { ...sum, short: { said, full, dropped } };
+  return { kind: "short", said, full, dropped };
+}
+
+function digitsOf(amount: number): string {
+  return amount.toLocaleString("en-US");
 }
 
 type NumberWord = ReturnType<typeof numberWords>[number];
 
 /** A tens word of one syllable lost its "ten", and a digit after "thousand" in a full amount its "hundred". */
-function droppedWord(
-  words: readonly NumberWord[],
-  amount: number,
-): ShortNumber["dropped"] | undefined {
+function droppedWord(words: readonly NumberWord[], amount: number): "ten" | "hundred" | undefined {
   const last = words.at(-1);
   if (last?.meaning === undefined || words.length < 2) return undefined;
   if (amount > 1000 && amount % 100 === 0 && ones.includes(last.meaning)) return "hundred";
