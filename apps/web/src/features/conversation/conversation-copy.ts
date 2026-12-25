@@ -46,8 +46,9 @@ export function turnLabel(place: Place, speaker: Speaker): string {
 /** The button that leads back to the place where the conversation was left. */
 export function goOnLabel(place: Place, choices: Pick<Choices, "occupation">): string {
   if (!("key" in place)) return "Go on to your lines";
-  if (place.part === "talk") return "Go on with Bee";
-  return `Go on from line ${keysOf("learn", choices).indexOf(place.key) + 1}`;
+  const line = keysOf(place.part, choices).indexOf(place.key) + 1;
+  if (place.part === "talk") return line === 0 ? "Go on with Bee" : `Go on with Bee, line ${line}`;
+  return line === 0 ? "Go on" : `Go on from line ${line}`;
 }
 
 /** The English of a line, with the Learner's own word when it stands there. */

@@ -37,7 +37,7 @@ export const placeKey = "streetthai.first-conversation-place.v1";
 /** Keeps the choices in the storage that `openStorage` returns, or until the app is closed when it is blocked. */
 export function createConversationStore(openStorage: () => SettingStorage): ConversationStore {
   let kept: Choices | undefined;
-  let keptPlace: string | undefined;
+  let unsavedPlace: string | undefined;
   let way: WayOut | undefined;
   let wayIn: WayIn | undefined;
 
@@ -49,23 +49,28 @@ export function createConversationStore(openStorage: () => SettingStorage): Conv
     }
   }
 
+  function placeName(): string {
+    if (unsavedPlace !== undefined) return unsavedPlace;
+    try {
+      return openStorage().getItem(placeKey) ?? "";
+    } catch {
+      return "";
+    }
+  }
+
   function writePlace(name: string): void {
-    keptPlace = name;
+    if (name === placeName()) return;
+    unsavedPlace = undefined;
     try {
       openStorage().setItem(placeKey, name);
     } catch {
-      return;
+      unsavedPlace = name;
     }
   }
 
   return {
     readPlace() {
-      let name = keptPlace;
-      try {
-        name = openStorage().getItem(placeKey) ?? undefined;
-      } catch {
-        name = keptPlace;
-      }
+      const name = placeName();
       return places.find((place) => nameOf(place) === name);
     },
     keepPlace(place) {

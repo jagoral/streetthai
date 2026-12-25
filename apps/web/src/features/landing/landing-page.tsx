@@ -448,9 +448,9 @@ function LandingStart({ state, hasSounds, onStart, resume, startRef }: LandingSt
           <button
             type="button"
             onClick={onStart}
-            className="touch-control flex min-h-11 items-center justify-center pt-1 text-ui-md text-muted-foreground transition-colors duration-120 hover:text-foreground max-lg:active:opacity-60 lg:pt-0"
+            className="touch-control -mt-1 -mb-1.5 flex min-h-11 items-center justify-center text-ui-md text-muted-foreground transition-colors duration-120 hover:text-foreground max-lg:active:opacity-60 lg:my-0"
           >
-            Start from the beginning
+            Start again from line 1
           </button>
         )}
         {hasSounds && (

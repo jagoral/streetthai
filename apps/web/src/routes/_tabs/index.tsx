@@ -3,7 +3,7 @@ import { createFileRoute, useHydrated, useRouter } from "@tanstack/react-router"
 import { useEffect, useRef, useState, type Ref } from "react";
 import { useAccess } from "../../billing/access-store.ts";
 import { useAwaitsPaidAccess } from "../../billing/last-access.ts";
-import { addressOf } from "../../features/conversation/conversation-address.ts";
+import { addressOf, openPlace } from "../../features/conversation/conversation-address.ts";
 import { goOnLabel } from "../../features/conversation/conversation-copy.ts";
 import type { Place } from "../../features/conversation/conversation-run.ts";
 import { otherVoice } from "../../features/conversation/conversation-steps.ts";
@@ -122,7 +122,9 @@ interface LandingStatesProps {
 function LandingStates({ content, startRef, onStart, onResume }: LandingStatesProps) {
   const { audio, db, clock, conversationStore } = Route.useRouteContext();
   const hydrated = useHydrated();
-  const left = hydrated && onResume !== undefined ? conversationStore.readPlace() : undefined;
+  const choices = conversationStore.read();
+  const kept = hydrated && onResume !== undefined ? conversationStore.readPlace() : undefined;
+  const left = kept && openPlace(kept, choices);
   const { voice, isKnown } = useLearner(db);
   const [painted] = useState(() => db.learner.read().voice);
 
@@ -145,7 +147,7 @@ function LandingStates({ content, startRef, onStart, onResume }: LandingStatesPr
           resume={
             left &&
             onResume && {
-              label: goOnLabel(left, conversationStore.read()),
+              label: goOnLabel(left, choices),
               onResume: () => void onResume(left),
             }
           }
