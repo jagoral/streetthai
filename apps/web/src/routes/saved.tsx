@@ -8,8 +8,12 @@ import { useSavedRows, useSavedView } from "../features/saved/use-saved.tsx";
 import { ByWidth } from "../stage/by-width.tsx";
 import { ListPane, ListStage } from "../stage/list-stage.tsx";
 import { StageFrame } from "../stage/stage-frame.tsx";
+import { pageTitle } from "../lib/page-title.ts";
 
-export const Route = createFileRoute("/saved")({ component: SavedPage });
+export const Route = createFileRoute("/saved")({
+  head: () => pageTitle(savedTitle),
+  component: SavedPage,
+});
 
 /** When the device cannot read its saves there is nothing to show here, so Phrases opens instead. */
 function SavedPage() {

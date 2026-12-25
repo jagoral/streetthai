@@ -7,6 +7,8 @@ import { RoomMark } from "../features/sounds/room-mark.tsx";
 import { SoundsScreen, type SoundsScreenProps } from "../features/sounds/sounds-screen.tsx";
 import { SoundsStage } from "../features/sounds/sounds-stage.tsx";
 import { useSoundsPage } from "../features/sounds/use-sounds-page.ts";
+import { soundsTitle } from "../features/sounds/sounds-link.tsx";
+import { pageTitle } from "../lib/page-title.ts";
 
 export const Route = createFileRoute("/sounds")({
   loader: async ({ context: { content } }) => {
@@ -15,6 +17,7 @@ export const Route = createFileRoute("/sounds")({
     return { intro };
   },
   staleTime: Number.POSITIVE_INFINITY,
+  head: () => pageTitle(soundsTitle),
   component: SoundsOnAnyScreen,
 });
 

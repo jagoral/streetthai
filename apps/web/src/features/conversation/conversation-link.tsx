@@ -3,8 +3,7 @@ import type { ReactNode } from "react";
 import { createFocusReturn, useOpener } from "../../lib/focus-return.ts";
 import { hasSpoken, linesAddress } from "./conversation-address.ts";
 
-/** What every way back to the first conversation is called. */
-export const conversationTitle = "Your first conversation";
+export { conversationTitle } from "./conversation-title.ts";
 
 export interface ConversationLinkProps {
   /** Names the link, so that it takes the focus back when the conversation closes. */

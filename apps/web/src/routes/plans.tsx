@@ -15,6 +15,8 @@ import { useListName, useSimpleBehind } from "../features/saved/use-list-name.ts
 import { useReturnToRow } from "../features/phrases/also-say.tsx";
 import { SavedProvider, useSavedHere } from "../features/saved/use-saved.tsx";
 import { topicsList } from "../features/topics/topic-words.ts";
+import { passName } from "../features/paywall/pass-name.ts";
+import { pageTitle } from "../lib/page-title.ts";
 
 export interface PaywallSearch extends ListSearch {
   /** The id of the locked phrase that led here. */
@@ -54,6 +56,7 @@ export const Route = createFileRoute("/plans")({
     }
     return { phrase: undefined };
   },
+  head: () => pageTitle(passName),
   component: PaywallPage,
 });
 

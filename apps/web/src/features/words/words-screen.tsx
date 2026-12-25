@@ -81,7 +81,9 @@ export function WordsScreen({
         data-settled={useHydrated()}
         className={cn("flex flex-1 flex-col px-6 pt-2", hiddenForAccess)}
       >
-        <h1 className="text-ui-xl font-medium">{wordsTitle}</h1>
+        <h1 tabIndex={-1} className="text-ui-xl font-medium outline-none">
+          {wordsTitle}
+        </h1>
         {hasField && (
           <div className="pt-3.5">
             <WordField

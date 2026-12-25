@@ -13,6 +13,8 @@ import { listSearch, simpleSearch } from "../features/saved/list-search.ts";
 import { useListName, useSetBehind, useSimpleBehind } from "../features/saved/use-list-name.ts";
 import { SavedProvider, useSavedHere } from "../features/saved/use-saved.tsx";
 import { ByWidth } from "../stage/by-width.tsx";
+import { asTitle } from "../lib/as-title.ts";
+import { pageTitle } from "../lib/page-title.ts";
 
 export const Route = createFileRoute("/phrases/$id")({
   validateSearch: readListSearch,
@@ -30,6 +32,7 @@ export const Route = createFileRoute("/phrases/$id")({
     if (card === undefined) throw notFound();
     return { card };
   },
+  head: ({ loaderData }) => pageTitle(loaderData && asTitle(loaderData.card.meaning)),
   component: PhrasePages,
 });
 

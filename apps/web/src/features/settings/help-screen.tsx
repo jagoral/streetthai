@@ -13,7 +13,9 @@ import { SettingsScreen } from "./settings-screen.tsx";
 export function HelpScreen() {
   return (
     <SettingsScreen slot="settings-help">
-      <h1 className="pt-2 pb-3.5 text-ui-xl">Help and legal</h1>
+      <h1 tabIndex={-1} className="pt-2 pb-3.5 text-ui-xl outline-none">
+        Help and legal
+      </h1>
       <div className="-mx-3">
         <SoundsLink name="help-sounds" className={settingsRowClassName}>
           <SettingsRowContent title={soundsTitle} />
