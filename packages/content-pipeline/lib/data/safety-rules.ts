@@ -1,6 +1,28 @@
-/** English a Learner reads that makes a line one about medicine or danger. */
+/**
+ * English a Learner reads that makes a line one about health, medicine or danger. It is a word list, so
+ * it catches what it names and nothing else. A line it catches without need gets a fact check that says
+ * it claims nothing.
+ */
 export const safetyWords =
-  /\b(?:medicines?|pills?|tablets?|dose|pharmac\w*|hospitals?|ambulances?|emergenc\w*|police|danger\w*|insurance|licen[cs]e|helmets?|poison\w*|drown\w*|1669|1155|191)\b/iu;
+  /\b(?:medic\w*|pills?|tablets?|doses?|overdose\w*|drugs?|pharmac\w*|hospitals?|clinics?|doctors?|nurses?|ambulances?|first aid|emergenc\w*|police|danger\w*|insurance|licen[cs]es?|helmets?|poison\w*|drown\w*|dizzy|faint\w*|fever\w*|pains?|painful|aches?|headaches?|hurts?|injur\w*|bleed\w*|blood|sick|ill|illness|unwell|vomit\w*|diarrh\w*|crash\w*|accidents?|1669|1155|191)\b/iu;
+
+/** Thai that does the same, whatever the English says. */
+export const safetyThai: readonly string[] = [
+  "โรงพยาบาล",
+  "รถพยาบาล",
+  "ตำรวจ",
+  "หมอ",
+  "ฉุกเฉิน",
+  "อันตราย",
+  "ระวัง",
+  "ช่วยด้วย",
+  "เจ็บ",
+  "ปวด",
+  "ไข้",
+  "กินยา",
+  "ร้านยา",
+  "มียา",
+];
 
 /** English a Learner reads that makes a line one about allergies. AI never approves one. */
 export const allergyWords = /\ballerg\w*\b/iu;
@@ -10,7 +32,7 @@ export interface FactCheck {
   readonly id: string;
   /** The text the facts were checked in. Another text needs another check. */
   readonly textHash: string;
-  readonly facts: readonly CheckedFact[];
+  readonly facts: readonly [CheckedFact, ...CheckedFact[]];
   readonly date: string;
 }
 

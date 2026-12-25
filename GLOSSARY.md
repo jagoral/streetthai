@@ -67,7 +67,7 @@ The published content of one **Topic**, or of the prices and dishes: AI-written,
 _Avoid_: course, module, deck
 
 **AI Approval**:
-The record that automated checks and AI reviewers found the text of one item good enough for testers, with its scores, risk and reasons. It never stands in for a decision of the owner or a verdict of a native speaker, and never opens a live build.
+The record of whether automated checks and AI reviewers find the text of one item good enough for testers, with its scores, risk and reasons. It never stands in for a decision of the owner or a verdict of a native speaker, and never opens a live build.
 _Avoid_: approval (alone), AI verdict, auto-approval
 
 **Phrase Card**:

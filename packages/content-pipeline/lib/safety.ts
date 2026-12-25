@@ -1,4 +1,10 @@
-import { allergyWords, factChecks, safetyWords, type FactCheck } from "./data/safety-rules.ts";
+import {
+  allergyWords,
+  factChecks,
+  safetyThai,
+  safetyWords,
+  type FactCheck,
+} from "./data/safety-rules.ts";
 import { allergyWord } from "./data/thai-rules.ts";
 import { cardLines, type LibraryCard } from "./map-lines.ts";
 import { textHash } from "./text-hash.ts";
@@ -13,17 +19,18 @@ export function safetyDoubts(
   checks: readonly FactCheck[] = factChecks,
 ): readonly string[] {
   const read = englishOf(card);
-  if (
-    allergyWords.test(read) ||
-    cardLines(card).some(({ line }) => line.thai.includes(allergyWord))
-  ) {
+  const said = cardLines(card).map(({ line }) => line.thai);
+  if (allergyWords.test(read) || said.some((thai) => thai.includes(allergyWord))) {
     return ["It is about an allergy. AI never writes or approves such a line."];
   }
-  if (!safetyWords.test(read)) return [];
+  const namesDanger = said.some((thai) => safetyThai.some((word) => thai.includes(word)));
+  if (!safetyWords.test(read) && !namesDanger) return [];
   const hash = textHash(card);
   return checks.some((check) => check.id === id && check.textHash === hash)
     ? []
-    : ["It is about medicine or danger, and nobody checked its facts against an official source."];
+    : [
+        "It is about health, medicine or danger, and nobody checked its facts against an official source.",
+      ];
 }
 
 function englishOf(card: LibraryCard): string {

@@ -12,7 +12,7 @@ import {
   type Review,
 } from "./parse/library-records.ts";
 import type { ManifestItem, Topic } from "./parse/manifest.ts";
-import { textHash } from "./text-hash.ts";
+import { spokenHash, textHash } from "./text-hash.ts";
 import { cardToneMismatches, type ToneMismatch } from "./tone-check.ts";
 
 export type ItemState = "undecided" | "approved" | "held" | "cut";
@@ -38,6 +38,8 @@ export interface LibraryItem extends BriefedItem {
   readonly review: Review | undefined;
   /** The native verdict on this text. */
   readonly native: NativeVerdict | undefined;
+  /** Whether the native speaker refused this text, or its Thai or Sound Spelling under another tip. */
+  readonly isRefused: boolean;
   /** Whether the native speaker refused an earlier text of this item. */
   readonly wasRefused: boolean;
   /** The owner's latest decision, which may be about an earlier text. */
@@ -88,15 +90,22 @@ export function nativeRefuses({ marks }: Pick<NativeVerdict, "marks">): boolean 
  * now. A refused tip can wait for its new text.
  */
 export function refusedCards({ published, nativeVerdicts }: Library): ReadonlySet<string> {
+  const cards = new Map(published.flatMap(cardsOf));
   return new Set(
-    published.flatMap(cardsOf).flatMap(([id, card]) => {
-      const hash = textHash(card);
-      const marks = nativeVerdicts.findLast(
-        (verdict) => verdict.id === id && verdict.textHash === hash,
-      )?.marks;
-      return marks?.thai === "no" || marks?.soundSpelling === "no" ? [id] : [];
-    }),
+    [...cards].flatMap(([id, card]) => (saysRefused(id, card, nativeVerdicts) ? [id] : [])),
   );
+}
+
+/**
+ * Why no AI approval counts: the owner asked for another text than this one, or the native speaker
+ * refused it.
+ */
+export function humanObjections({ decision, hash, isRefused }: LibraryItem): readonly string[] {
+  const wantsAnother = decision?.decision === "change" && decision.textHash === (hash ?? null);
+  return [
+    ...(wantsAnother ? [`The owner wants another text: ${decision.note ?? "no note."}`] : []),
+    ...(isRefused ? ["The native speaker refused this text."] : []),
+  ];
 }
 
 /** Whether an item is still meant to be recorded, so not held and not cut. */
@@ -111,14 +120,27 @@ export function approvalBlockers(item: LibraryItem): readonly string[] {
     ...(item.card !== undefined && item.review === undefined
       ? ["The blind reviewer has not read this text."]
       : []),
-    ...(item.native !== undefined && nativeRefuses(item.native)
-      ? ["The native speaker refused this text."]
-      : []),
+    ...(item.isRefused ? ["The native speaker refused this text."] : []),
     ...item.tones.map(
       ({ word, written, derived }) =>
         `"${word}" is written ${written} but spelled ${derived}, and no native speaker has confirmed it.`,
     ),
   ];
+}
+
+type NativeVerdicts = readonly NativeVerdict[];
+
+function isRefusedCard(id: string, card: LibraryCard, verdicts: NativeVerdicts): boolean {
+  const hash = textHash(card);
+  const verdict = verdicts.findLast((each) => each.id === id && each.textHash === hash);
+  return (verdict !== undefined && nativeRefuses(verdict)) || saysRefused(id, card, verdicts);
+}
+
+/** Whether the last verdict on exactly this Thai and Sound Spelling was a "no" to one of them. */
+function saysRefused(id: string, card: LibraryCard, verdicts: NativeVerdicts): boolean {
+  const spoken = spokenHash(card);
+  const marks = verdicts.findLast((each) => each.id === id && each.spokenHash === spoken)?.marks;
+  return marks?.thai === "no" || marks?.soundSpelling === "no";
 }
 
 interface ItemSource {
@@ -153,6 +175,7 @@ function libraryItem(source: ItemSource): LibraryItem {
     ai: ai?.textHash === hash ? ai : undefined,
     review: library.reviews[brief.id]?.findLast((review) => review.textHash === hash),
     native: verdicts.findLast((verdict) => verdict.textHash === hash),
+    isRefused: card !== undefined && isRefusedCard(brief.id, card, verdicts),
     wasRefused: verdicts.some((verdict) => verdict.textHash !== hash && nativeRefuses(verdict)),
     decision,
     state: stateOf(decision, isSameText),

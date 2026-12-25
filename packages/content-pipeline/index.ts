@@ -76,7 +76,7 @@ export {
   type Library,
 } from "./lib/library.ts";
 export { mergedMain, workingCopy, type LibrarySource } from "./lib/library-source.ts";
-export { cardsOf, libraryItems, type LibraryItem } from "./lib/library-item.ts";
+export { cardsOf, libraryItems, refusedCards, type LibraryItem } from "./lib/library-item.ts";
 export { missingFromNativeList, nativeList } from "./lib/native-list.ts";
 export {
   ApprovedLibrary,
@@ -86,9 +86,8 @@ export {
   UnknownTopicError,
 } from "./lib/recording-gate.ts";
 export { recordTopic, type RecordedTopic, type Recorder } from "./lib/record-library.ts";
-export { aiApprovals, aiBlockers } from "./lib/ai-approvals.ts";
-export { toneEvidence, type ProvenTone } from "./lib/data/tone-evidence.ts";
-export type { FactCheck } from "./lib/data/safety-rules.ts";
+export { aiApprovals } from "./lib/ai-approvals.ts";
+export { toneEvidence } from "./lib/data/tone-evidence.ts";
 export { safetyDoubts } from "./lib/safety.ts";
 export { nativePage, ownerPage } from "./lib/review-page-data.ts";
 export {
@@ -105,8 +104,13 @@ export {
   unlisted,
   writeIndex,
 } from "./lib/library-index.ts";
-export { liveDoubts, recordSpotCheck, spotCheckOf } from "./lib/spot-check.ts";
+export {
+  liveDoubts,
+  recordSpotCheck,
+  SpotCheckRefusedError,
+  spotCheckOf,
+} from "./lib/spot-check.ts";
 export { accessChanges, LostCardError, refreshedPacks, waitingCuts } from "./lib/topic-packs.ts";
 export { confirmedNotes, cultureNoteHash, StaleConfirmationError } from "./lib/culture-notes.ts";
 export { nativeVerdicts, ownerDecisions } from "./lib/verdicts.ts";
-export { ExportRefusedError } from "./lib/parse/library-records.ts";
+export { aiApprovalsSchema, ExportRefusedError } from "./lib/parse/library-records.ts";

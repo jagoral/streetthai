@@ -1,5 +1,11 @@
 import { proposalOf } from "./review-page-data.ts";
-import { isWanted, libraryItems, reviewPasses, type LibraryItem } from "./library-item.ts";
+import {
+  humanObjections,
+  isWanted,
+  libraryItems,
+  reviewPasses,
+  type LibraryItem,
+} from "./library-item.ts";
 import type { Library } from "./library.ts";
 import type { AiApproval } from "./parse/library-records.ts";
 import { safetyDoubts } from "./safety.ts";
@@ -29,6 +35,7 @@ export function aiApprovals(library: Library, date: string): Library["aiApproval
 export function aiBlockers(item: LibraryItem): readonly string[] {
   const { id, card, review, unprovenTones } = item;
   if (card === undefined) return ["It has no text that passes the checks."];
+  const proposal = proposalOf(id);
   return [
     ...(review === undefined ? ["The blind reviewer has not read this text."] : []),
     ...(review !== undefined && !reviewPasses(review)
@@ -39,17 +46,14 @@ export function aiBlockers(item: LibraryItem): readonly string[] {
         `"${word}" is written ${written} but spelled ${derived}, and no dictionary we have confirms it.`,
     ),
     ...safetyDoubts(id, card),
+    ...(proposal === null ? [] : [`The library map proposes: ${proposal}`]),
   ];
 }
 
 function approvalOf(item: LibraryItem, date: string): AiApproval | undefined {
-  const { id, hash, review, tones, wasRefused } = item;
+  const { hash, review, tones, wasRefused } = item;
   if (hash === undefined || review === undefined) return undefined;
-  const proposal = proposalOf(id);
-  const blockers = [
-    ...aiBlockers(item),
-    ...(proposal === null ? [] : [`The library map proposes: ${proposal}`]),
-  ];
+  const blockers = [...humanObjections(item), ...aiBlockers(item)];
   const doubts = [
     ...(wasRefused ? ["It is a new text for one the native speaker refused."] : []),
     ...tones.map(

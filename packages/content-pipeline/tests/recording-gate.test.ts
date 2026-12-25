@@ -141,6 +141,41 @@ describe("the recording gate", () => {
     ]);
   });
 
+  test("the owner's approval counts the native list that the code draws, not only the stored one", () => {
+    const { "stop-here": _dropped, ...required } = complete.nativeList.required;
+    const unread = decided(read(ready, { only: ids.slice(1) }));
+    const shorter = { ...unread, nativeList: { ...unread.nativeList, required } };
+    expect(gateProblems(shorter)).toEqual([
+      `stop-here: The native speaker has not read it. ${noApproval}`,
+    ]);
+  });
+
+  test("a native no to the Thai outlives a change of the tip", () => {
+    const written = { ...start, texts: new Map([["stop-here", generated()]]) };
+    const refused = read(listed(reviewed(written)), { refused: ["stop-here"] });
+    const texts = new Map([["stop-here", generated({ tip: "Another tip." })]]);
+    const other = reviewed({ ...refused, texts });
+    const library = { ...other, aiApprovals: aiApprovals(other, day) };
+    expect(library.aiApprovals["stop-here"]?.verdict).toBe("hold");
+    expect(gateProblems(library)).toContain("stop-here: The native speaker refused this text.");
+    const line = explain("ตลาด=dtà:l-làat:l *");
+    const rewritten = reviewed({ ...other, texts: new Map([["stop-here", generated({ line })]]) });
+    const approved = { ...rewritten, aiApprovals: aiApprovals(rewritten, day) };
+    expect(approved.aiApprovals["stop-here"]).toMatchObject({ verdict: "approve", risk: "medium" });
+    expect(gateProblems(approved)).toEqual([]);
+    expect(gateProblems(decided(rewritten, "approve", ["stop-here"]))).toContain(
+      `stop-here: The native speaker has not read it. ${noApproval}`,
+    );
+  });
+
+  test("a Topic from which AI holds an unpublished item is not whole", () => {
+    const texts = new Map([["joke", generatedDish()]]);
+    const missing = { ...aiApproved(start), texts, published: [{ ...pack, dishes: [] }] };
+    expect(ApprovedLibrary.open(missing).packOf("draft").isWhole).toBe(false);
+    const held = decided(missing, "hold", ["joke"]);
+    expect(ApprovedLibrary.open(held).packOf("draft").isWhole).toBe(true);
+  });
+
   test("refuses a library that lost an item", () => {
     const topics = complete.manifest.topics.map((topic) => ({
       ...topic,
@@ -229,7 +264,8 @@ describe("recording reads only what the owner merged", () => {
     expect(recorder.built).toEqual([]);
 
     push();
-    const { pack: recorded } = await recordTopic(root, "draft", recorder.create);
+    const { pack: recorded, held } = await recordTopic(root, "draft", recorder.create);
+    expect(held).toEqual([]);
     expect(recorder.built).toEqual(["recorder"]);
     expect(recorded.phrases[0]?.lines.male.clip?.url).toBe("clips/stop-here-male.mp3");
   });

@@ -2,14 +2,16 @@ import { parseStudioPack, type StudioPack } from "@streetthai/content";
 import { aiBlockers } from "./ai-approvals.ts";
 import {
   cardsOf,
+  humanObjections,
   libraryItems,
-  nativeRefuses,
   refusedCards,
   type LibraryItem,
 } from "./library-item.ts";
 import { mergedMain } from "./library-source.ts";
 import { readLibrary, type Library } from "./library.ts";
 import type { LibraryCard } from "./map-lines.ts";
+import { nativeList } from "./native-list.ts";
+import type { NativeList } from "./parse/library-records.ts";
 import type { Topic } from "./parse/manifest.ts";
 import { textHash } from "./text-hash.ts";
 import { packTopic, refreshedPacks } from "./topic-packs.ts";
@@ -73,9 +75,8 @@ export class ApprovedLibrary {
 
   /** Whether the owner or AI approved anything in a Topic. */
   hasApproved(topicId: string): boolean {
-    const settled = new Set(this.held.map(({ id }) => id));
     return this.#items.some(
-      ({ id, topic, state }) => topic.id === topicId && state !== "cut" && !settled.has(id),
+      ({ id, topic, state }) => topic.id === topicId && state !== "cut" && !this.#heldIds.has(id),
     );
   }
 
@@ -102,7 +103,10 @@ export class ApprovedLibrary {
       id: topic.id,
       automatedChecksPassed: true,
       spotCheck: null,
-      isWhole: true,
+      isWhole: this.#items.every(
+        ({ id, topic: { id: itsTopic }, state }) =>
+          itsTopic !== topicId || cards.has(id) || state === "held" || state === "cut",
+      ),
       topic: packTopic(
         topic,
         new Set(own.flatMap(({ kind, id }) => (kind === "phrase" ? [id] : []))),
@@ -157,15 +161,18 @@ export class ApprovedLibrary {
   readonly #library: Library;
   readonly #items: readonly LibraryItem[];
   readonly #topics: readonly Topic[];
+  readonly #heldIds: ReadonlySet<string>;
   readonly #refused: ReadonlySet<string>;
 
   private constructor(library: Library, items: readonly LibraryItem[]) {
     this.#library = library;
     this.published = library.published;
+    const { required } = nativeList(library);
     this.held = items.flatMap((item) => {
-      const reasons = item.state === "cut" ? [] : doubtsAbout(item, library);
+      const reasons = item.state === "cut" ? [] : doubtsAbout(item, required);
       return reasons.length === 0 ? [] : [{ id: item.id, topicId: item.topic.id, reasons }];
     });
+    this.#heldIds = new Set(this.held.map(({ id }) => id));
     this.#refused = refusedCards(library);
     this.#items = items;
     this.#topics = library.manifest.topics;
@@ -173,9 +180,7 @@ export class ApprovedLibrary {
 
   #cardFor({ id, state, card, hash, published }: LibraryItem): LibraryCard | undefined {
     if (state === "cut") return undefined;
-    if (this.held.some((item) => item.id === id)) {
-      return this.#refused.has(id) ? undefined : published;
-    }
+    if (this.#heldIds.has(id)) return this.#refused.has(id) ? undefined : published;
     const isUnchanged = published !== undefined && textHash(published) === hash;
     return isUnchanged ? published : card;
   }
@@ -194,16 +199,12 @@ export async function approvedOnMain(root: string): Promise<ApprovedLibrary> {
 }
 
 /** Why a text is not recorded, or nothing when the owner or AI approved exactly this text. */
-function doubtsAbout(item: LibraryItem, library: Library): readonly string[] {
-  const { decision, hash, native, state } = item;
+function doubtsAbout(item: LibraryItem, required: NativeList["required"]): readonly string[] {
+  const { state } = item;
   if (state === "held") return ["The owner holds it."];
-  if (decision?.decision === "change" && decision.textHash === (hash ?? null)) {
-    return [`The owner wants another text: ${decision.note ?? "no note."}`];
-  }
-  if (native !== undefined && nativeRefuses(native)) {
-    return ["The native speaker refused this text."];
-  }
-  const fromOwner = state === "approved" ? ownerDoubts(item, library) : [];
+  const objections = humanObjections(item);
+  if (objections.length > 0) return objections;
+  const fromOwner = state === "approved" ? ownerDoubts(item, required) : [];
   if (state === "approved" && fromOwner.length === 0) return [];
   const fromAi = aiDoubts(item);
   return fromAi.length === 0 ? [] : [...fromOwner, ...fromAi];
@@ -212,9 +213,9 @@ function doubtsAbout(item: LibraryItem, library: Library): readonly string[] {
 /** What an approval of the owner still lacks. */
 function ownerDoubts(
   { id, review, native, wasRefused, tones }: LibraryItem,
-  { nativeList }: Library,
+  required: NativeList["required"],
 ): readonly string[] {
-  const mustBeRead = wasRefused || nativeList.required[id] !== undefined;
+  const mustBeRead = wasRefused || required[id] !== undefined;
   return [
     ...(review === undefined ? ["The blind reviewer has not read this text."] : []),
     ...(native === undefined && mustBeRead ? ["The native speaker has not read it."] : []),

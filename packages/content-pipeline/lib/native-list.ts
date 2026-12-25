@@ -56,7 +56,7 @@ export function nativeList(library: Library): NativeList {
   };
 }
 
-/** The items the stored list lacks. While there is one, nothing is recorded. */
+/** The items the stored list lacks. A test keeps it empty for the committed library. */
 export function missingFromNativeList(library: Library): readonly string[] {
   const { required } = library.nativeList;
   return Object.keys(nativeList(library).required).filter((id) => required[id] === undefined);

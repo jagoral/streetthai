@@ -127,6 +127,8 @@ const nativeMarks = {
 
 const nativeVerdictSchema = z.strictObject({
   ...nativeMarks,
+  /** The Thai and Sound Spelling that was read, so a "no" to them outlives a change of the tip. */
+  spokenHash: hash,
   /** Words whose tones the native speaker confirmed although their letters say otherwise. */
   confirmedTones: z
     .array(z.strictObject({ word: text, tones: z.array(z.enum(tones)).readonly() }))

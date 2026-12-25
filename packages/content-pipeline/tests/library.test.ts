@@ -135,7 +135,7 @@ describe("the committed library", async () => {
 
   test("a pack shows a spot-check only while it is the pack that was heard", () => {
     for (const published of library.published) {
-      expect(published.spotCheck).toEqual(spotCheckOf(published, library));
+      expect(published.spotCheck).toEqual(spotCheckOf(published, library.spotChecks));
     }
   });
 });

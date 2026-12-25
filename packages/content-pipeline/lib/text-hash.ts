@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import type { LibraryCard } from "./map-lines.ts";
+import { cardLines, type LibraryCard } from "./map-lines.ts";
 
 /**
  * A hash of everything a Learner reads or hears in an item. Where it stands, whether it is free, its
@@ -7,6 +7,11 @@ import type { LibraryCard } from "./map-lines.ts";
  */
 export function textHash(card: LibraryCard): string {
   return hashOf(card, new Set(["id", "slug", "status", "firstRow", "clip"]));
+}
+
+/** A hash of what a card says: its Thai and Sound Spelling, without its English and its tip. */
+export function spokenHash(card: LibraryCard): string {
+  return hashOf(cardLines(card).map(({ line: { thai, syllables } }) => ({ thai, syllables })));
 }
 
 /** A hash of the text and the clips of a card, which a spot-check is tied to. */

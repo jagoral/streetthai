@@ -1,5 +1,5 @@
 import type { SpotCheck, StudioPack } from "@streetthai/content";
-import { cardsOf, nativeRefuses } from "./library-item.ts";
+import { cardsOf, nativeRefuses, refusedCards } from "./library-item.ts";
 import type { Library } from "./library.ts";
 import { nativeList } from "./native-list.ts";
 import type { SpotCheckRecord } from "./parse/library-records.ts";
@@ -8,17 +8,15 @@ import { heardHash, textHash } from "./text-hash.ts";
 /**
  * The spot-check of a pack, or null when it holds a card nobody has heard as it is now. Taking a card out
  * keeps the check, so a wrong line can leave a live build at once. So does moving a card from one
- * pack that passed to another. A pass also needs what `liveDoubts` asks of people, so an AI approval
- * never opens a live build.
+ * pack that passed to another. A later Hold or Change of the owner closes nothing that is live.
  */
-export function spotCheckOf(pack: StudioPack, library: Library): SpotCheck | null {
-  const { spotChecks } = library;
+export function spotCheckOf(pack: StudioPack, spotChecks: Library["spotChecks"]): SpotCheck | null {
   const cards = cardsOf(pack).map(([id, card]) => [id, heardHash(card)] as const);
   const own = spotChecks[pack.id];
   if (own?.passed === false && covers([own], cards)) return resultOf(own);
   const passed = Object.values(spotChecks).filter((record) => record.passed);
   if (own?.passed !== true || !covers(passed, cards)) return null;
-  return liveDoubts(pack, library).length === 0 ? resultOf(own) : null;
+  return resultOf(own);
 }
 
 /**
@@ -27,27 +25,51 @@ export function spotCheckOf(pack: StudioPack, library: Library): SpotCheck | nul
  */
 export function liveDoubts(pack: StudioPack, library: Library): readonly string[] {
   const { required } = nativeList(library);
+  const refused = refusedCards(library);
   return cardsOf(pack).flatMap(([id, card]) => {
     const hash = textHash(card);
     const decision = library.decisions[id];
     const verdict = library.nativeVerdicts.findLast(
       (each) => each.id === id && each.textHash === hash,
     );
+    const mustBeRead =
+      required[id] !== undefined ||
+      library.nativeVerdicts.some((each) => each.id === id && nativeRefuses(each));
     const isApproved = decision?.decision === "approve" && decision.textHash === hash;
     return [
       ...(isApproved ? [] : [`${id} is not approved by the owner in this text.`]),
-      ...(verdict !== undefined && nativeRefuses(verdict)
+      ...(refused.has(id) || (verdict !== undefined && nativeRefuses(verdict))
         ? [`${id} was refused by the native speaker.`]
         : []),
-      ...(verdict === undefined && required[id] !== undefined
+      ...(verdict === undefined && mustBeRead
         ? [`${id} must be read by the native speaker, and is unread.`]
         : []),
     ];
   });
 }
 
-/** Records what a native speaker heard in exactly this pack. */
-export function recordSpotCheck(pack: StudioPack, result: SpotCheck): SpotCheckRecord {
+/** Thrown when somebody records a pass for texts that only AI approved, or that were not read. */
+export class SpotCheckRefusedError extends Error {
+  readonly problems: readonly string[];
+
+  constructor(id: string, problems: readonly string[]) {
+    super(`${id} cannot pass yet:\n${problems.map((problem) => `  - ${problem}`).join("\n")}`);
+    this.name = "SpotCheckRefusedError";
+    this.problems = problems;
+  }
+}
+
+/**
+ * Records what a native speaker heard in exactly this pack. A pass opens the pack for strangers, so it
+ * is refused while `liveDoubts` has any. This is the only code that makes one.
+ */
+export function recordSpotCheck(
+  pack: StudioPack,
+  library: Library,
+  result: SpotCheck,
+): SpotCheckRecord {
+  const doubts = result.passed ? liveDoubts(pack, library) : [];
+  if (doubts.length > 0) throw new SpotCheckRefusedError(pack.id, doubts);
   const cards = Object.fromEntries(cardsOf(pack).map(([id, card]) => [id, heardHash(card)]));
   return { cards, ...result };
 }

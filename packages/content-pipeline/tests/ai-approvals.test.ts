@@ -10,6 +10,7 @@ import {
 import { describe, expect, test } from "vitest";
 import {
   aiApprovals,
+  aiApprovalsSchema,
   ApprovedLibrary,
   libraryItems,
   liveDoubts,
@@ -17,19 +18,17 @@ import {
   recordSpotCheck,
   refreshedPacks,
   safetyDoubts,
+  SpotCheckRefusedError,
   toneEvidence,
   type Library,
 } from "../index.ts";
-import { aiApprovalsSchema } from "../lib/parse/library-records.ts";
-import { generated, generatedDish, generatedPack, textPack } from "./builders.ts";
+import { explain, generated, generatedDish, generatedPack, textPack } from "./builders.ts";
 import {
   aiApproved,
   day,
   decided,
   fullScores,
   libraryOf,
-  listed,
-  read,
   reviewed,
   settled,
 } from "./library-builders.ts";
@@ -99,7 +98,7 @@ describe("a line that could hurt somebody", () => {
   test("on medicine or danger waits until its facts are checked in exactly this text", () => {
     const { card: medicine, hash } = cardWith({ tip: "Ask the pharmacist." });
     const fact = { claim: "The line names a pharmacist only.", source: null };
-    const check = { id: "stop-here", textHash: hash, facts: [fact], date: day };
+    const check = { id: "stop-here", textHash: hash, facts: [fact], date: day } as const;
     expect(safetyDoubts("stop-here", medicine, [])).toHaveLength(1);
     expect(safetyDoubts("stop-here", medicine, [check])).toEqual([]);
     const other = cardWith({ tip: "Ask the pharmacist twice." }).card;
@@ -108,10 +107,16 @@ describe("a line that could hurt somebody", () => {
 
   test("on an allergy is never approved by AI, whatever was checked", () => {
     const { card: allergy, hash } = cardWith({ tip: "Say what you are allergic to." });
-    const check = { id: "stop-here", textHash: hash, facts: [], date: day };
+    const fact = { claim: "It claims nothing.", source: null };
+    const check = { id: "stop-here", textHash: hash, facts: [fact], date: day } as const;
     expect(safetyDoubts("stop-here", allergy, [check])).toEqual([
       "It is about an allergy. AI never writes or approves such a line.",
     ]);
+  });
+
+  test("is found in the Thai when the English hides it", () => {
+    const thai = cardWith({ line: explain("ไข้=kâi:f *") }).card;
+    expect(safetyDoubts("stop-here", thai, [])).toHaveLength(1);
   });
 
   test("is not every line", () => {
@@ -132,25 +137,28 @@ describe("a live build", () => {
     }
   });
 
-  test("gets no such pack even when somebody records a passed spot-check for it", async () => {
+  test("cannot be opened by a passed spot-check of texts that only AI approved", async () => {
     const library = aiApproved(start);
     const published = await publish(library);
-    const spotChecks = { draft: recordSpotCheck(published, passed) };
-    const [forced] = refreshedPacks({ ...library, published: [published], spotChecks });
     expect(liveDoubts(published, library)).toHaveLength(8);
-    expect(forced?.spotCheck).toBeNull();
-    expect(phrasesIn("live", forced)).toEqual([]);
+    expect(() => recordSpotCheck(published, library, passed)).toThrow(SpotCheckRefusedError);
+    const byOwner = decided(library);
+    expect(() => recordSpotCheck(published, byOwner, passed)).toThrow(/joke must be read/);
+    const failed = recordSpotCheck(published, library, { ...passed, passed: false });
+    const [closed] = refreshedPacks({
+      ...library,
+      published: [published],
+      spotChecks: { draft: failed },
+    });
+    expect(phrasesIn("live", closed)).toEqual([]);
   });
 
   test("opens once the owner approved every text, the native speaker read it, and heard it", async () => {
     const library = settled(aiApproved(start));
     const published = await publish(library);
-    const spotChecks = { draft: recordSpotCheck(published, passed) };
+    const spotChecks = { draft: recordSpotCheck(published, library, passed) };
     const heard = { ...library, published: [published], spotChecks };
     expect(phrasesIn("live", refreshedPacks(heard)[0])).toEqual(["stop-here"]);
-    const unread = decided(read(listed(reviewed(start)), { only: ["joke"] }));
-    const [closed] = refreshedPacks({ ...unread, published: [published], spotChecks });
-    expect(phrasesIn("live", closed)).toEqual([]);
   });
 
   test("shows testers generated cards, never audited ones, after an AI approval", async () => {
