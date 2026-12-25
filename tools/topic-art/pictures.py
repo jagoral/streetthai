@@ -365,6 +365,29 @@ def sea(lo=False):
     o+=R(128,108,12,10,INK,2.500)
     if not lo:o+=R(18,150,26,3,'#a5d6dc',1.500)+R(96,152,34,3,'#a5d6dc',1.500)
     return o,'blue'
+def weather(lo=False):
+    "a frog keeps dry under a big umbrella in the rain"
+    c,c1,c2='#e9836b','#cf654e','#f4ab95'
+    o=floor(132)+E(80,143,56,8 if not lo else 9,'#7fb4d8')+('' if lo else E(80,142,40,4.500,'#a9cfe8'))
+    drop=lambda x,y,k:T(f'translate({x} {y}) scale({k})',P('M0 -9C5 -2 7 2 7 5.500C7 9.500 4 12 0 12S-7 9.500 -7 5.500C-7 2 -5 -2 0 -9Z','#5f9fd0'))
+    o+=''.join(drop(*d) for d in(((20,30,.900),(140,30,.900),(19,106,1),(141,106,1),(40,14,.700),(120,14,.700)) if not lo else ((21,28,1.250),(139,28,1.250),(20,110,1.350),(140,110,1.350))))
+    # shaft with a hook, behind the canopy
+    w=4.500 if not lo else 6.500
+    o+=S('M80 60V128C80 138 66 138 66 128','#a8633a',w)
+    # canopy: five panels from the tip to the rim
+    x=(14,36,64,96,124,146)
+    o+=P('M80 24C40 26 19 46 16 68H144C141 46 120 26 80 24Z',c)
+    for k,f in enumerate((c1,c,c2,c,c1)):
+        a,b=x[k],x[k+1];bend=lambda e:(80+(e-80)*.860)
+        o+=P(f'M80 24C{bend(a):.1f} 28 {a} 50 {a} 80Q{(a+b)/2} {69} {b} 80C{b} 50 {bend(b):.1f} 28 80 24Z',f)
+    o+=R(77.500,13,5,14,'#a8633a',2.500)
+    # frog
+    G,G1,G2='#8fb04a',GRN,'#e3eccb'
+    f=E(-17,24,10,7,G1,-18)+E(17,24,10,7,G1,18)+P('M-19 12C-19 -4 -11 -10 0 -10S19 -4 19 12C19 24 11 29 0 29S-19 24 -19 12Z',G)+E(0,16,11.500,11.500,G2)
+    f+=P('M-22 -12C-22 -22 -12 -26 0 -26S22 -22 22 -12C22 -2 12 3 0 3S-22 -2 -22 -12Z',G)+C(-12,-25,7.500,G)+C(12,-25,7.500,G)+C(-12,-25.500,5,'#ffffff')+C(12,-25.500,5,'#ffffff')+C(-11.500,-25,3,'#33201c')+C(12.500,-25,3,'#33201c')
+    f+=S('M-9 -9C-5 -4 5 -4 9 -9','#4f621a',2.400 if not lo else 3.200)
+    o+=T('translate(106 113) scale(%s)'%(.860 if not lo else 1),f)+S('M92 119L82 113',G,6 if not lo else 7)+E(80,112,5.500,4.600,G)
+    return o,'blue'
 def transport(lo=False):
     "a city bus at a pier, a river boat beside it and a train on a high track behind"
     o=R(0,108,160,52,'#6fb7c4')+R(0,108,160,5,'#a5d6dc')
@@ -854,6 +877,6 @@ def words_way(lo=False):
     m=P('M-4 -30C14 -36 28 -20 26 2C24 24 6 38 -14 32C-24 29 -26 20 -20 12C-12 0 -22 -22 -4 -30Z',YEL)+P('M14 -30C24 -24 27 -12 26 2C24 24 6 38 -14 32C4 26 14 14 16 -4C17 -14 16 -23 14 -30Z',YEL2)+S('M-1 -30L1 -37','#8f6038',4.500)+P('M1 -33C-5 -43 -17 -44 -24 -37C-18 -30 -7 -28 1 -33Z',GRN)
     flower=''.join(E(0,-9,6,8,YEL).replace('/>',f' transform="rotate({a})"/>') for a in range(0,360,72))+C(0,0,5.500,'#ffffff')
     return c(-15,44,72,'#e9836b','#cf6650',T('translate(-11 -22) scale(1.050)',flower))+c(15,116,72,BLU,BLU2,T('translate(8 -25) scale(.450)',duck(False,lo)))+c(0,80,92,V('w'),V('w2'),T('translate(1.500 2) rotate(-14) scale(.960)',m)),'blue'
-TOPICS={'about-me':about_me,'special-days':special_days,'sea':sea,'transport':transport,'hotel':hotel,'free-time':free_time,'visiting':visiting,'errands':errands,'opinions':opinions,'greetings':greetings,'getting-around':getting_around,'shopping':shopping,'first-days':first_days,'introducing-yourself':introducing,'street-food':street_food,'out-and-about':out_and_about,'home':home,'muay-thai':muay_thai,'reactions':reactions,'fruit':fruit_topic,'colours-clothes':clothes,'plans':plans,'health':health}
+TOPICS={'weather':weather,'about-me':about_me,'special-days':special_days,'sea':sea,'transport':transport,'hotel':hotel,'free-time':free_time,'visiting':visiting,'errands':errands,'opinions':opinions,'greetings':greetings,'getting-around':getting_around,'shopping':shopping,'first-days':first_days,'introducing-yourself':introducing,'street-food':street_food,'out-and-about':out_and_about,'home':home,'muay-thai':muay_thai,'reactions':reactions,'fruit':fruit_topic,'colours-clothes':clothes,'plans':plans,'health':health}
 WORD_SETS={'fruits':fruit_set,'numbers':numbers_set,'countries':countries_set,'family':family_set,'foods':foods_set,'coffee':coffee_set,'colours':colours_set,'times':times_set,'days':days_set,'question-words':question_set,'joining-words':joining_set,'everyday-actions':actions_set,'speaking-and-thinking':speaking_set,'counting-words':counting_set,'transport-words':tuk_set,'places-in-town':places_set,'where-things-are':where_set,'toiletries':toiletries_set,'size-weight-age-speed':size_set,'good-bad-easy-difficult':good_bad_set,'in-your-room':room_set,'when-and-how-often':when_set,'feelings':feelings_set,'free-time-activities':activities_set,'people':people_set,'weather-and-nature':weather_set,'clothes':clothes_set,'head-and-face':head_set,'arms-legs-back':body_set,'tastes':tastes_set,'thai-dishes':dishes_set,'on-the-table':table_set,'months':months_set,'jobs':jobs_set}
 WAYS_IN={'prices-by-ear':prices_by_ear,'words':words_way}
