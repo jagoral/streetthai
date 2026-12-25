@@ -42,6 +42,8 @@ export interface TopicPlan {
   readonly bestKnown?: string;
   readonly note?: CultureNote;
   readonly title?: string;
+  /** The ids of fuller versions in this Topic, each with its simple phrase. */
+  readonly fullerVersions?: Readonly<Record<string, string>>;
 }
 
 /** A Topic of frozen cards, for a test that needs another one, such as one with a long title. */
@@ -52,6 +54,7 @@ export function topicOf({
   note,
   title = `The Topic ${id}`,
   bestKnown = Object.values(scenes).flat()[0] ?? "",
+  fullerVersions = {},
 }: TopicPlan): StudioPack {
   const ids = Object.values(scenes).flat();
   return parseStudioPack({
@@ -70,6 +73,7 @@ export function topicOf({
         phrases,
       })),
       bestKnown,
+      fullerVersions,
     },
     phrases: ids.map(cardOf),
     prices: [],

@@ -9,7 +9,8 @@ import { useRef } from "react";
 import { countOffer } from "../features/paywall/offer.ts";
 import { PaywallScreen } from "../features/paywall/paywall-screen.tsx";
 import { readListSearch } from "../features/saved/list-search.parse.ts";
-import { listSearch, type ListSearch } from "../features/saved/list-search.ts";
+import { listSearch, simpleSearch, type ListSearch } from "../features/saved/list-search.ts";
+import { useListName, useSimpleBehind } from "../features/saved/use-list-name.ts";
 import { SavedProvider, useSavedHere } from "../features/saved/use-saved.tsx";
 import { topicsList } from "../features/topics/topic-words.ts";
 
@@ -30,14 +31,15 @@ export const Route = createFileRoute("/plans")({
     if (typeof topic === "string") return { topic };
     return typeof set === "string" ? { set } : {};
   },
-  loaderDeps: ({ search: { phrase, topic, list, set } }) => ({ phrase, topic, list, set }),
-  loader: async ({ deps: { phrase: phraseId, topic, list, set }, context: { content } }) => {
+  loaderDeps: ({ search }) => search,
+  loader: async ({ deps, context: { content } }) => {
+    const { phrase: phraseId, topic, set } = deps;
     const phrase = phraseId === undefined ? undefined : content.currentId(phraseId);
     if (content.phrases.find(({ id }) => id === phrase)?.access === "free") {
       throw redirect({
         to: "/phrases/$id",
         params: { id: phrase ?? "" },
-        search: listSearch(list),
+        search: readListSearch({ ...deps }),
         replace: true,
       });
     }
@@ -54,7 +56,7 @@ export const Route = createFileRoute("/plans")({
 
 function PaywallPage() {
   const { phrase } = Route.useLoaderData();
-  const { list } = Route.useSearch();
+  const list = useListName();
   const { content, saved, firstSave, clock } = Route.useRouteContext();
   return (
     <SavedProvider
@@ -80,18 +82,21 @@ function Paywall() {
   const visit = useLocation({ select: ({ state }) => state.key });
   const left = useRef<string | undefined>(undefined);
   const saved = useSavedHere();
+  const simple = useSimpleBehind(content, phrase?.id);
   const set = phrase === undefined ? content.wordSets.find(({ id }) => id === setId) : undefined;
   const topicId = phrase?.topicId ?? wantedTopic ?? set?.topicId;
   const found = content.topics.find(({ id }) => id === topicId);
   const topic = found && { ...found, title: set?.title ?? found.title };
   const origin =
-    saved.list === "saved"
-      ? ({ to: "/saved" } as const)
-      : topic === undefined
-        ? ({ to: "/settings" } as const)
-        : set !== undefined
-          ? ({ to: "/phrases/words/$id", params: { id: set.id } } as const)
-          : ({ to: "/topics/$id", params: { id: topic.id } } as const);
+    simple !== undefined
+      ? ({ to: "/phrases/$id", params: { id: simple.id }, search: simple.search } as const)
+      : saved.list === "saved"
+        ? ({ to: "/saved" } as const)
+        : topic === undefined
+          ? ({ to: "/settings" } as const)
+          : set !== undefined
+            ? ({ to: "/phrases/words/$id", params: { id: set.id } } as const)
+            : ({ to: "/topics/$id", params: { id: topic.id } } as const);
 
   function goBack() {
     if (visit !== undefined && left.current === visit) return;
@@ -135,7 +140,7 @@ function Paywall() {
         void navigate({
           to: "/phrases/$id",
           params: { id: phrase.id },
-          search: listSearch(saved.list),
+          search: { ...listSearch(saved.list), ...simpleSearch(simple) },
           replace: true,
         });
       }}

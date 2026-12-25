@@ -10,7 +10,7 @@ import { KeyHint } from "../../stage/stage-controls.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { phraseLink } from "../phrases/phrase-link.ts";
-import { originSearch, type SetBehind } from "../saved/list-search.ts";
+import { originSearch, type SetBehind, type SimpleBehind } from "../saved/list-search.ts";
 import { wordsOf } from "../words/set-words.ts";
 import { buildUpKey, buildUpLink, buildUpName, phrasesOf, topicsList } from "./topic-words.ts";
 
@@ -26,13 +26,15 @@ export interface TopicPaneProps {
   onReplay?: (() => void) | undefined;
   /** The Word Set whose last row opened the phrase. Back leads there, until another phrase opens. */
   set?: (SetBehind & { readonly title: string }) | undefined;
+  /** The simple phrase that led to its longer version. Back leads there, until another phrase opens. */
+  simple?: SimpleBehind | undefined;
 }
 
 /**
  * The phrases of one Topic beside the open one, under the names of their Scenes. A Build-up stands over the
  * Scene that it ends in. A click opens a phrase
  * and plays it. Up and Down open the next one silently and stay in the Topic. Escape and the arrow go
- * back to the Topic, or to the Word Set that opened the phrase.
+ * back to the Topic, or to the Word Set or the simple phrase that opened the phrase.
  */
 export function TopicPane({
   topic,
@@ -42,6 +44,7 @@ export function TopicPane({
   playing = false,
   onReplay,
   set,
+  simple,
 }: TopicPaneProps) {
   const navigate = useNavigate();
   const locked = phraseGate(topic, access) === "locked";
@@ -52,16 +55,9 @@ export function TopicPane({
     })),
     ...phrases.map(({ id }) => ({ key: id, link: phraseLink(id, locked) })),
   ]);
-  const back =
-    set === undefined
-      ? ({ to: "/topics/$id", params: { id: topic.id }, resetScroll: false } as const)
-      : ({
-          to: "/phrases/words/$id",
-          params: { id: set.id },
-          search: originSearch(set.from),
-          resetScroll: false,
-        } as const);
+  const back = wayBack(topic, set, simple);
   const goBack = () => {
+    if (simple !== undefined) return;
     memory.backTo = set === undefined ? phrasesOf(topic.id) : wordsOf(set.id);
   };
   const step = useRowSteps(
@@ -92,7 +88,7 @@ export function TopicPane({
             if (isPlainClick(event)) goBack();
           }}
           activeOptions={{ exact: true }}
-          aria-label={`Back to ${(set ?? topic).title}`}
+          aria-label={`Back to ${simple === undefined ? (set ?? topic).title : asTitle(simple.meaning)}`}
           aria-keyshortcuts="Escape"
           className="flex size-11 shrink-0 items-center justify-center rounded-full transition-colors duration-120 ease-settle hover:bg-muted active:bg-tab-pill"
         >
@@ -155,4 +151,23 @@ export function TopicPane({
       ))}
     </ListPane>
   );
+}
+
+function wayBack(
+  topic: TopicSummary,
+  set: TopicPaneProps["set"],
+  simple: TopicPaneProps["simple"],
+) {
+  if (simple !== undefined) {
+    const { id, search } = simple;
+    return { to: "/phrases/$id", params: { id }, search, resetScroll: false } as const;
+  }
+  return set === undefined
+    ? ({ to: "/topics/$id", params: { id: topic.id }, resetScroll: false } as const)
+    : ({
+        to: "/phrases/words/$id",
+        params: { id: set.id },
+        search: originSearch(set.from),
+        resetScroll: false,
+      } as const);
 }

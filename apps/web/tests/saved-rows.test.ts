@@ -2,7 +2,7 @@ import { retiredPhrases } from "@streetthai/content";
 import { expect, test } from "vitest";
 import type { PhraseListItem } from "../src/features/phrases/phrase-rows.ts";
 import { readListSearch } from "../src/features/saved/list-search.parse.ts";
-import { listSearch } from "../src/features/saved/list-search.ts";
+import { listSearch, simpleSearch } from "../src/features/saved/list-search.ts";
 import { openRowBeside, savedRows } from "../src/features/saved/saved-rows.ts";
 import { withPhrases } from "../src/features/saved/saved-store.ts";
 
@@ -67,6 +67,18 @@ test("an address names only a list that the app has", () => {
   expect(readListSearch({ list: "saved" })).toEqual({ list: "saved" });
   expect(readListSearch({ list: "topics" })).toEqual({});
   expect(listSearch(undefined)).toEqual({});
+});
+
+test("an address keeps the simple phrase beside the list that it came from", () => {
+  const search = { list: "saved", set: "numbers", simple: "how-much" };
+  expect(readListSearch(search)).toEqual(search);
+  expect(readListSearch({ simple: "" })).toEqual({});
+  expect(readListSearch({ simple: 4 })).toEqual({});
+  expect(simpleSearch({ id: "how-much", search: { list: "saved" } })).toEqual({
+    list: "saved",
+    simple: "how-much",
+  });
+  expect(simpleSearch(undefined)).toEqual({});
 });
 
 function stored(id: string, minute: number) {
