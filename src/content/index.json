@@ -2812,6 +2812,194 @@
     "buildUps": []
   },
   {
+    "id": "health",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "topic": {
+      "title": "Health and help",
+      "access": "pass",
+      "story": "Too much sun, too much chili. A pharmacy is still open, and you say where it hurts. When it goes wrong is not part of the day: learn it before you need it.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "at-the-pharmacy",
+          "title": "At the pharmacy",
+          "phrases": [
+            "dont-feel-well",
+            "headache",
+            "stomach-hurts",
+            "have-a-fever",
+            "it-hurts-here",
+            "medicine-for-this",
+            "how-many-times-a-day"
+          ]
+        },
+        {
+          "id": "when-it-goes-wrong",
+          "title": "When it goes wrong",
+          "phrases": ["lost-my-phone", "leave-me-alone", "fell-off-scooter", "call-the-police"]
+        }
+      ],
+      "bestKnown": "dont-feel-well",
+      "strokes": {
+        "male": [
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ]
+      },
+      "hasPreviewAudio": true
+    },
+    "phrases": [
+      {
+        "id": "dont-feel-well",
+        "status": "generated",
+        "meaning": "I don't feel well.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "headache",
+        "status": "generated",
+        "meaning": "I have a headache.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "stomach-hurts",
+        "status": "generated",
+        "meaning": "My stomach hurts.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "have-a-fever",
+        "status": "generated",
+        "meaning": "I have a fever.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "it-hurts-here",
+        "status": "generated",
+        "meaning": "It hurts here.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "medicine-for-this",
+        "status": "generated",
+        "meaning": "Do you have medicine for this?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "how-many-times-a-day",
+        "status": "generated",
+        "meaning": "How many times a day?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "lost-my-phone",
+        "status": "generated",
+        "meaning": "I've lost my phone.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "leave-me-alone",
+        "status": "generated",
+        "meaning": "Please leave me alone!",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "fell-off-scooter",
+        "status": "generated",
+        "meaning": "I fell off my scooter.",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "call-the-police",
+        "status": "generated",
+        "meaning": "Please call the police!",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      }
+    ],
+    "words": [],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "muay-thai",
     "automatedChecksPassed": true,
     "spotCheck": null,
