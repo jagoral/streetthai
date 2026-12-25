@@ -41,6 +41,27 @@
       "date": "2026-12-25"
     }
   ],
+  "a-towel": [
+    {
+      "textHash": "6de2d2c84d27dfd0eff16fac09919ba92cd2de78ec421980925dca32d5c12bb1",
+      "backTranslation": {
+        "line": "Could I have a towel, please?",
+        "replies": ["Sure, just a moment.", "I'll bring it up to you in a moment."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "add-on-line": [
     {
       "textHash": "f88f76922be5395f239c5dd479495d87065a750b8e843f603b6f3fc427136a10",
@@ -1204,6 +1225,30 @@
       "date": "2026-12-24"
     }
   ],
+  "breakfast-included": [
+    {
+      "textHash": "48a2810a21299c455d1ce7f173bd94b5e58ea81ffb356b12f905a81547d12246",
+      "backTranslation": {
+        "line": "Is breakfast included?",
+        "replies": [
+          "Yes, it's included, from seven in the morning.",
+          "It's not included. Breakfast is extra."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "build-can": [
     {
       "textHash": "af2df966a1444dee460dbbba0b03ef56cfcbf212de9ee49d00a0ab896d2c80d7",
@@ -1580,6 +1625,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "call-a-taxi": [
+    {
+      "textHash": "7607a8a5d92df5edb6ec76e7b0c016e9687a7db42c2cff1aee32badec72357f3",
+      "backTranslation": {
+        "line": "Could you call a taxi for me, please?",
+        "replies": ["Where are you going?", "It'll be here in five minutes."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "call-an-ambulance": [
@@ -2181,6 +2247,27 @@
       "date": "2026-12-25"
     }
   ],
+  "change-rooms": [
+    {
+      "textHash": "8ab2834275dad9c6e170f57ee6aa1f10206b0d9bd7021f5def48bd88bd847042",
+      "backTranslation": {
+        "line": "Can I change rooms?",
+        "replies": ["Yes, of course.", "Sorry, the rooms are all full."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "charge-my-phone": [
     {
       "textHash": "c5a470886135857f478f4000b187c2039cc38d0f09cbe874a357e3bc7d7dd045",
@@ -2438,6 +2525,48 @@
       "date": "2026-12-25"
     }
   ],
+  "checking-out": [
+    {
+      "textHash": "a645ea61c26787215d39dff035a727d7def933f02087178ffffd98010471dd96",
+      "backTranslation": {
+        "line": "Checking out, please.",
+        "replies": ["Just a moment, let me check the room first.", "Thank you. Have a safe trip."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "checkout-time": [
+    {
+      "textHash": "700d3c20871f57aebefc16d593b8af0d47eece9073063abfc44200c112ca81fd",
+      "backTranslation": {
+        "line": "What time is check-out?",
+        "replies": ["Noon.", "Eleven o'clock, but you can stay until noon."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "cheers": [
     {
       "textHash": "881de24f00788ce1f9c134a7e49b8d2bcd2c96fb9e1cba78d61efb723fa7ff83",
@@ -2457,6 +2586,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "clean-the-room": [
+    {
+      "textHash": "ea9a4dd70d537b77deba41866976f7cd2d8c9f2278bbbc2529824ae42a0aac26",
+      "backTranslation": {
+        "line": "Could you make up (clean) the room, please?",
+        "replies": ["Is now OK?", "Sure, I'll do it for you at noon."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "come-again-on-thursday": [
@@ -4677,6 +4827,27 @@
       "date": "2026-12-25"
     }
   ],
+  "have-a-room": [
+    {
+      "textHash": "321b0ba085ffccc2d7a4ff1614df0d45ae5e8d2112085781fa590ff1fff09d34",
+      "backTranslation": {
+        "line": "Do you have a room?",
+        "replies": ["Yes. How many people are staying?", "Sorry, we're full."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "have-it-in-black": [
     {
       "textHash": "b6c6a95cb4a928dedc5acb22d7a30aee7f2f5143d1fee22ff8bf2b4eba31545c",
@@ -5306,6 +5477,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "how-much-a-night": [
+    {
+      "textHash": "8042ed306b6d26f1b55731f8620bf92d115bba946e01084e0ca7ea4dd607f9f6",
+      "backTranslation": {
+        "line": "How much is it per night?",
+        "replies": ["Eight hundred baht.", "Fan or air conditioning?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "how-much-per-day": [
@@ -6856,6 +7048,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "leave-bag-here": [
+    {
+      "textHash": "be18dc4af35f3083de294612f18851c26bb68f2c7a8dde23678b928d7049b053",
+      "backTranslation": {
+        "line": "Can I leave my bag here?",
+        "replies": ["Of course. Until what time?", "Yes. Here's your luggage claim tag."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "leave-me-alone": [
@@ -10544,6 +10757,27 @@
       "backTranslation": {
         "line": "Could I have a look at that one, please?",
         "replies": ["This one?", "Here you are."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "see-the-room": [
+    {
+      "textHash": "03f07bddd8674ce1260fa2826b5732a3bccdffc9f5a924c73cb8ccdc77bab5e5",
+      "backTranslation": {
+        "line": "Could I see the room, please?",
+        "replies": ["Sure, right this way.", "Just a moment, let me go and get the key first."]
       },
       "scores": {
         "meaning": 2,
@@ -14497,6 +14731,27 @@
       "date": "2026-12-25"
     }
   ],
+  "two-nights": [
+    {
+      "textHash": "6e02abbcc20413c72e3199504fe28751f6509a8194d8f7035dd699f9efbcb488",
+      "backTranslation": {
+        "line": "Two nights.",
+        "replies": ["Could I see your passport, please?", "Starting today, right?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "two-tickets": [
     {
       "textHash": "0d731d084a6b29c4581b608818b56db22c07cf73bbfe62a113b83dffc9f2bdd7",
@@ -14760,6 +15015,29 @@
       },
       "problems": [],
       "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "very-noisy": [
+    {
+      "textHash": "b69c98f17a72000bedced3dea456728cb931e2d0c46ae6efd35fc0c32ffb350b",
+      "backTranslation": {
+        "line": "It's very noisy.",
+        "replies": ["I'm sorry about that.", "Would you like to change rooms?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 1,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Said bare at the front desk, the line sounds like a complaint, and only the tip softens it. A small softening word after \"very\" would make it sound like a guest who asks for help."
+      ],
+      "better": "เสียงดังมากเลยครับ",
       "date": "2026-12-25"
     }
   ],
@@ -16210,11 +16488,118 @@
       "date": "2026-12-25"
     }
   ],
+  "word-after-word": [
+    {
+      "textHash": "ad4269c24385783b6f7f68aff7375d410355a25ec31e2d7f8f89ef39cd726b68",
+      "backTranslation": {
+        "line": "after; behind; back (also the counting word for houses)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "On its own, this word is just as likely to be heard as \"behind\" or \"back\" as \"after\". It clearly means \"after\" only when a time or an event follows it, and the card does not say so."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-again": [
+    {
+      "textHash": "2bafb56da6338b4cc868f881e13c41a135dac913122112364afb057628a84c7d",
+      "backTranslation": {
+        "line": "more; another; again",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-air-conditioner": [
+    {
+      "textHash": "1afbb47fc48b11d8d6803f4e55119fab10c6b2bd046b391146a2f4307061ac67",
+      "backTranslation": {
+        "line": "air conditioning; air conditioner",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-airport": [
     {
       "textHash": "d5c8a34111d1ca5006c99700ad970875df42c607d1c8f030b26b6c2a699e1c41",
       "backTranslation": {
         "line": "airport",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-already-word": [
+    {
+      "textHash": "b64f8d80d9234f99f6e8f19d2b2facc285b9a48f30cb10bb8c5d19e4c777b37b",
+      "backTranslation": {
+        "line": "already; then (also \"and\")",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-always": [
+    {
+      "textHash": "145b13452fa5d339fa529032034dc26397dc9b2346aac1801cc3a75b3b4e8a41",
+      "backTranslation": {
+        "line": "all the time; always; throughout",
         "replies": []
       },
       "scores": {
@@ -16441,6 +16826,27 @@
       "date": "2026-12-25"
     }
   ],
+  "word-bed": [
+    {
+      "textHash": "81259084863da7b39c736142be94ef3ecc88ff10267fd89f9c694612b453f7ed",
+      "backTranslation": {
+        "line": "bed",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-beef": [
     {
       "textHash": "ba5583c1b8f06fca4f2bc2d8a832e16c4c0aaf3ba4edd13c336dbdb436379eba",
@@ -16460,6 +16866,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-before-word": [
+    {
+      "textHash": "9f328788c7c8c6ebc04e4cc291ac5f77881f1af02ee39819ad496c3abf0ed3d3",
+      "backTranslation": {
+        "line": "before; first",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-behind": [
@@ -16733,6 +17160,27 @@
       "problems": [
         "The card's meaning says 'car' but the Word Meaning of the same single word says 'vehicle'. The word covers both, but the card does not explain the difference."
       ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-chair": [
+    {
+      "textHash": "35cfe4e26d9d1a86b4ea8b2054cf2963a93b05e9db4aed64e72693a15912ff97",
+      "backTranslation": {
+        "line": "chair",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
       "better": null,
       "date": "2026-12-25"
     }
@@ -17647,6 +18095,27 @@
       "date": "2026-12-25"
     }
   ],
+  "word-door": [
+    {
+      "textHash": "c361ac6d649af9d7a076fcd8210c6cbe96c36009f1794e2759637fb0e4fea1c1",
+      "backTranslation": {
+        "line": "door",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-downstairs": [
     {
       "textHash": "064da1211f217b00dd8397ce05e7d18e849137d6067d68df8d9d3c80538585ff",
@@ -17771,6 +18240,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-fan": [
+    {
+      "textHash": "0b02518435b7462f1b79022c1e0b370135907e921f3bac51e469c3a148138815",
+      "backTranslation": {
+        "line": "electric fan",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-fast": [
@@ -17979,6 +18469,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-fridge": [
+    {
+      "textHash": "37d7a0c40f8fa987b6c73221ca707c8a3c241c089e1ddc1044cab57a8b7da463",
+      "backTranslation": {
+        "line": "refrigerator; fridge",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-germany": [
@@ -18426,6 +18937,48 @@
       "date": "2026-12-24"
     }
   ],
+  "word-key": [
+    {
+      "textHash": "f77519d8c68e4b86acd17cd14d484878e4200ffb84cae8f7573ca361502efc25",
+      "backTranslation": {
+        "line": "key",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-lamp": [
+    {
+      "textHash": "d00a5653e72eff0ff9b8324180b59a4e2b1289351a34aff6b481be2285a32512",
+      "backTranslation": {
+        "line": "light; electricity (also fire)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-latte": [
     {
       "textHash": "c68cb728f275ac87f014a487a6cd4a40b45bf1d17d65b83fb66888a7a05d447f",
@@ -18701,6 +19254,27 @@
       "date": "2026-12-25"
     }
   ],
+  "word-never": [
+    {
+      "textHash": "33623eaf949399c8ec69c249975fc374d385850b430900aa64dce02051f824f4",
+      "backTranslation": {
+        "line": "never (have never done it)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-new": [
     {
       "textHash": "dd54ee195ee9406229ac36eccc6cbac7a1423e39c6d3ede5a0898e076ad1c2ae",
@@ -18806,6 +19380,69 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-not-yet-word": [
+    {
+      "textHash": "4248ca6ae7352221003456f9e03b50f391f838641b05a24293031419a36b7456",
+      "backTranslation": {
+        "line": "not yet; still",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-now": [
+    {
+      "textHash": "958de0b5f9de8df0480d5cf51b7541d464e97df73b8a582561570e8a8494a09e",
+      "backTranslation": {
+        "line": "now; right now",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-often": [
+    {
+      "textHash": "57682506d3143a1995960aa928cf736dcd5e63e38bc9a1084bc9892ca38e69ce",
+      "backTranslation": {
+        "line": "often; frequently",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-old-things": [
@@ -19119,6 +19756,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-pillow": [
+    {
+      "textHash": "f11b1ca67831f0b20ded2fdb563c838e5d7485981981ef93d35d5ebb39e0a989",
+      "backTranslation": {
+        "line": "pillow",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-pineapple": [
@@ -19730,11 +20388,53 @@
       "date": "2026-12-25"
     }
   ],
+  "word-sometimes": [
+    {
+      "textHash": "1139e38fb206289e8b7f9e363bf70cd1cfe76e1f4260b5028f47b2b546940127",
+      "backTranslation": {
+        "line": "sometimes",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-songthaew": [
     {
       "textHash": "9984511a913abc71fabad3adec783f9664b88b80e3fb6d637ad861277d513630",
       "backTranslation": {
         "line": "songthaew: a pickup truck with two benches in the back, used as a shared taxi or bus",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-soon-word": [
+    {
+      "textHash": "f4209a49b19ea59b541a8615c88e3af045176a49047a851951b83292e83212ea",
+      "backTranslation": {
+        "line": "in a moment; just a moment; soon",
         "replies": []
       },
       "scores": {
@@ -19819,6 +20519,27 @@
       "textHash": "61d1de2fe1238f7fbad5fbd132d190588d2e9a51a77850981f39fa1299be0260",
       "backTranslation": {
         "line": "Sunscreen",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-table": [
+    {
+      "textHash": "d20d7989cc91dcfe279c14bc1d2a359d4de608ea5c7cbe89acc1d676268b22b0",
+      "backTranslation": {
+        "line": "table; desk",
         "replies": []
       },
       "scores": {
@@ -20220,6 +20941,27 @@
       "textHash": "805b731aff0011175d77a2fcbbf7189c416485f73175b0b63391c5b5a97b676b",
       "backTranslation": {
         "line": "Toothpaste",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-towel": [
+    {
+      "textHash": "9a85a2249ce2e290475776caa5d65b2fa79cb73430dfdcce229937ac8391c867",
+      "backTranslation": {
+        "line": "towel",
         "replies": []
       },
       "scores": {
@@ -20696,6 +21438,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-window": [
+    {
+      "textHash": "6026416693c1977d99155ca645f25d904bf9a3de4ffddae60ac8b45d9062f314",
+      "backTranslation": {
+        "line": "window",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-with-someone": [

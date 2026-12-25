@@ -3984,6 +3984,237 @@
       "buildUps": []
     },
     {
+      "id": "hotel",
+      "title": "At a hotel",
+      "about": {
+        "access": "pass",
+        "story": "You arrive in a small town after dark, without a booking. You look at a room first, then ask for a quieter one. In the morning you leave your bag at the desk.",
+        "cultureNotes": [],
+        "scenes": [
+          {
+            "id": "is-there-a-room",
+            "title": "Is there a room?",
+            "phrases": [
+              "have-a-room",
+              "two-nights",
+              "how-much-a-night",
+              "see-the-room",
+              "breakfast-included"
+            ]
+          },
+          {
+            "id": "in-the-room",
+            "title": "In the room",
+            "phrases": ["a-towel", "very-noisy", "clean-the-room", "change-rooms"]
+          },
+          {
+            "id": "leaving",
+            "title": "Leaving",
+            "phrases": ["checkout-time", "checking-out", "leave-bag-here", "call-a-taxi"]
+          }
+        ],
+        "bestKnown": "have-a-room"
+      },
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "have-a-room",
+          "situation": "At a hotel, Is there a room?",
+          "intent": "Ask at the front desk of a hotel or guesthouse without a booking: have, room, or not. Short, with the word for free or empty only if people need it.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Do you have a room?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Yes. How many people are staying?",
+            "They may reply: Sorry, we're full.",
+            "From an earlier review: The first reply has a pause after yes and says stay, so that it cannot be heard as one question. The tip, in exactly these words: The staff may say hɔ̂ng wâang, a free room, in the answer."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "two-nights",
+          "situation": "At a hotel, Is there a room?",
+          "intent": "Say how long you want to stay: two, night.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Two nights, please.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Can I see your passport?",
+            "They may reply: From today?",
+            "What a Learner swaps in: another number",
+            "From an earlier review: The tip, in exactly these words: For one night, say kʉʉn diao, just one night. You may also hear kʉʉn nʉng."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "how-much-a-night",
+          "situation": "At a hotel, Is there a room?",
+          "intent": "Ask the price of a room: night, per, how much. The same pattern as for a kilo or a month.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: How much is it per night?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Eight hundred baht.",
+            "They may reply: Fan or air conditioning?"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "see-the-room",
+          "situation": "At a hotel, Is there a room?",
+          "intent": "Ask to look at the room before you pay: ask to, look, room, a little.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Can I see the room?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Of course, this way.",
+            "They may reply: One moment, I'll get the key.",
+            "From an earlier review: The tip, in exactly these words: It is normal to ask this before you pay."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "breakfast-included",
+          "situation": "At a hotel, Is there a room?",
+          "intent": "Ask whether the price covers breakfast: have or include, breakfast, or not.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Is breakfast included?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Yes, from seven o'clock.",
+            "They may reply: No, breakfast is extra."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "a-towel",
+          "situation": "At a hotel, In the room",
+          "intent": "Ask the staff for a towel, in three short words: ask for, towel, a little.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: A towel, please.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Sure, one moment.",
+            "They may reply: I'll bring it up.",
+            "From an earlier review: The tip, in exactly these words: For one more, say ìik pʉ̌ʉn, one more piece, at the end instead of nɔ̀i."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "very-noisy",
+          "situation": "At a hotel, In the room",
+          "intent": "Tell the front desk that you cannot sleep because of noise: noise, loud, very.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: It's very noisy.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: I'm sorry about that.",
+            "They may reply: Would you like to change rooms?",
+            "From an earlier review: The tip, in exactly these words: Say kɔ̌ɔ-tôot, sorry, first, and say it calmly at the desk. Then ask for another room."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "clean-the-room",
+          "situation": "At a hotel, In the room",
+          "intent": "Ask the staff to clean your room today: help, do, room, a little. The everyday words that hotel staff use.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Please clean the room.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Is now OK?",
+            "They may reply: OK, I'll do it at noon.",
+            "From an earlier review: The tip, in exactly these words: At a hotel, tam hɔ̂ng means to clean the room and make the bed. Say your room number as well."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "change-rooms",
+          "situation": "At a hotel, In the room",
+          "intent": "Ask for another room: change, room, can, or not.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Can I change rooms?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Of course.",
+            "They may reply: Sorry, we're full.",
+            "From an earlier review: The tip, in exactly these words: First say what is wrong, for example sǐang dang mâak, it's very noisy."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "checkout-time",
+          "situation": "At a hotel, Leaving",
+          "intent": "Ask until when you can keep the room: check out, what time.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: What time is check-out?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: At noon.",
+            "They may reply: Eleven, but you can stay until twelve."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "checking-out",
+          "situation": "At a hotel, Leaving",
+          "intent": "Hand back the key at the front desk, in one short word: check out. No opening word, as with the bill.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'm checking out.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: One moment, I'll check the room.",
+            "They may reply: Thank you. Safe travels!",
+            "From an earlier review: The tip, in exactly these words: Put the key on the desk as you say it."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "leave-bag-here",
+          "situation": "At a hotel, Leaving",
+          "intent": "Ask the staff to keep your bag until the evening: leave with you, bag, can, or not.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Can I leave my bag here?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Of course. Until what time?",
+            "They may reply: Yes, here is your luggage ticket.",
+            "From an earlier review: The Word Meaning of grà-bpǎo is bag. The tip, in exactly these words: Ask it when you check out and your bus leaves later."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "call-a-taxi",
+          "situation": "At a hotel, Leaving",
+          "intent": "Ask the front desk to get a taxi: call, taxi, for me, a little. The same pattern as calling a technician.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Please call a taxi for me.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Where are you going?",
+            "They may reply: It will be here in five minutes.",
+            "From an earlier review: The tip, in exactly these words: To be more polite, start with chûai, help. In a small town, say rót, car, instead of tɛ́k-sîi."
+          ]
+        }
+      ],
+      "buildUps": []
+    },
+    {
       "id": "out-and-about",
       "title": "Out and about",
       "about": {
@@ -7740,6 +7971,191 @@
       "wordSet": {
         "note": "For something that is only a little bad, people say mâi-kɔ̂i dii, not very good.",
         "endsOn": "its-easy"
+      }
+    },
+    {
+      "id": "in-your-room",
+      "title": "In your room",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-bed",
+          "situation": "The Word Set \"In your room\"",
+          "intent": "Say \"bed\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-pillow",
+          "situation": "The Word Set \"In your room\"",
+          "intent": "Say \"pillow\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-towel",
+          "situation": "The Word Set \"In your room\"",
+          "intent": "Say \"towel\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-table",
+          "situation": "The Word Set \"In your room\"",
+          "intent": "Say \"table\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-chair",
+          "situation": "The Word Set \"In your room\"",
+          "intent": "Say \"chair\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-door",
+          "situation": "The Word Set \"In your room\"",
+          "intent": "Say \"door\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-window",
+          "situation": "The Word Set \"In your room\"",
+          "intent": "Say \"window\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-lamp",
+          "situation": "The Word Set \"In your room\"",
+          "intent": "Say \"light (lamp)\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-fan",
+          "situation": "The Word Set \"In your room\"",
+          "intent": "Say \"fan\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-air-conditioner",
+          "situation": "The Word Set \"In your room\"",
+          "intent": "Say \"air conditioner\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-fridge",
+          "situation": "The Word Set \"In your room\"",
+          "intent": "Say \"fridge\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-key",
+          "situation": "The Word Set \"In your room\"",
+          "intent": "Say \"key\" on its own.",
+          "sentence": "statement"
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "endsOn": "a-towel"
+      }
+    },
+    {
+      "id": "when-and-how-often",
+      "title": "When and how often",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-now",
+          "situation": "The Word Set \"When and how often\"",
+          "intent": "Say \"now\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-soon-word",
+          "situation": "The Word Set \"When and how often\"",
+          "intent": "Say \"in a moment\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-before-word",
+          "situation": "The Word Set \"When and how often\"",
+          "intent": "Say \"before, first\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-after-word",
+          "situation": "The Word Set \"When and how often\"",
+          "intent": "Say \"after\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-always",
+          "situation": "The Word Set \"When and how often\"",
+          "intent": "Say \"always, all the time\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-often",
+          "situation": "The Word Set \"When and how often\"",
+          "intent": "Say \"often\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-sometimes",
+          "situation": "The Word Set \"When and how often\"",
+          "intent": "Say \"sometimes\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-never",
+          "situation": "The Word Set \"When and how often\"",
+          "intent": "Say \"never (up to now)\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-again",
+          "situation": "The Word Set \"When and how often\"",
+          "intent": "Say \"again, one more\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-already-word",
+          "situation": "The Word Set \"When and how often\"",
+          "intent": "Say \"already\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-not-yet-word",
+          "situation": "The Word Set \"When and how often\"",
+          "intent": "Say \"not yet\" on its own.",
+          "sentence": "statement"
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "endsOn": "not-yet-hungry"
       }
     },
     {

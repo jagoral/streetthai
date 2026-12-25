@@ -1,0 +1,50 @@
+{
+  "word-air-conditioner": {
+    "meaning": "air conditioner",
+    "line": "แอร์=ɛɛ:m=air_conditioner"
+  },
+  "word-bed": {
+    "meaning": "bed",
+    "line": "เตียง=dtiang:m=bed"
+  },
+  "word-chair": {
+    "meaning": "chair",
+    "line": "เก้าอี้=gâo:f-îi:f=chair"
+  },
+  "word-door": {
+    "meaning": "door",
+    "line": "ประตู=bprà:l-dtuu:m=door"
+  },
+  "word-fan": {
+    "meaning": "fan",
+    "line": "พัดลม=pát:h-lom:m=fan"
+  },
+  "word-fridge": {
+    "meaning": "fridge",
+    "line": "ตู้เย็น=dtûu:f-yen:m=fridge"
+  },
+  "word-key": {
+    "meaning": "key",
+    "line": "กุญแจ=gun:m-jɛɛ:m=key"
+  },
+  "word-lamp": {
+    "meaning": "light (lamp)",
+    "line": "ไฟ=fai:m=lamp"
+  },
+  "word-pillow": {
+    "meaning": "pillow",
+    "line": "หมอน=mɔ̌ɔn:r=pillow"
+  },
+  "word-table": {
+    "meaning": "table",
+    "line": "โต๊ะ=dtó:h=table"
+  },
+  "word-towel": {
+    "meaning": "towel",
+    "line": "ผ้าเช็ดตัว=pâa:f-chét:h-dtua:m=towel"
+  },
+  "word-window": {
+    "meaning": "window",
+    "line": "หน้าต่าง=nâa:f-dtàang:l=window"
+  }
+}
