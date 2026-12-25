@@ -40,7 +40,11 @@ function topicPack(id: string, access: PhraseAccess, overrides: Record<string, u
 const greetings = topicPack("greetings", "free");
 const introducingYourself = topicPack("introducing-yourself", "free");
 const firstDays = topicPack("first-days", "free");
-const shopping = topicPack("shopping", "pass");
+const sold = ["shopping-phrase", "sold-2", "sold-3", "sold-4"];
+const shopping = topicPack("shopping", "pass", {
+  phrases: sold.map((id) => phraseCard({ id })),
+  topic: topic({ access: "pass", scenes: [scene({ id: "shopping-scene", phrases: sold })] }),
+});
 const priceAndDish = parseStudioPack(pack({ id: "thin-slice", spotCheck: passed, phrases: [] }));
 const library = [greetings, introducingYourself, firstDays, shopping, priceAndDish];
 
@@ -199,13 +203,22 @@ describe("a live build refuses", () => {
     ]);
   });
 
+  test("a library that sells no more phrases than it gives away", () => {
+    const small = topicPack("shopping", "pass");
+    const free = [greetings, introducingYourself, firstDays];
+    expect(problems("live", [...free, small])).toEqual([
+      "The Thailand Pass opens 1 phrases, which is not more than the 3 free ones.",
+    ]);
+    expect(problems("user-testing", [...free, small])).toEqual([]);
+  });
+
   test("a free Topic that somebody put off, while a paid one may wait and stays hidden", () => {
     const early = topicPack("fruit", "pass", { spotCheck: null });
     expect(problems("live", [...library, early], ["fruit"])).toEqual([]);
     const ready = [...library, topicPack("fruit", "pass")];
     const live = createContentCatalog("live", libraryFrom(ready), ["fruit"]);
     const topics = live.phrases.map(({ topicId }) => topicId);
-    expect(topics.toSorted()).toEqual([
+    expect([...new Set(topics)].toSorted()).toEqual([
       "first-days",
       "greetings",
       "introducing-yourself",
