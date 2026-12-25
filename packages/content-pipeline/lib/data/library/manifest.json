@@ -698,6 +698,94 @@
             "They may reply: So you have plenty of free time.",
             "From an earlier review: Keep the line, the Word Meanings and the tip. The first reply says in full that you do not look old enough to have retired, because the short one does not say what cannot be seen. The second reply is a guess, so it ends the way Thais end a guess before the polite particle."
           ]
+        },
+        {
+          "kind": "word",
+          "id": "from-australia",
+          "situation": "The phrase \"I'm from the UK.\" with another word in it",
+          "intent": "Say \"I'm from Australia.\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: Someone you have just met. End the line with *.",
+            "Everything but that one word is the same as in the phrase."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "from-canada",
+          "situation": "The phrase \"I'm from the UK.\" with another word in it",
+          "intent": "Say \"I'm from Canada.\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: Someone you have just met. End the line with *.",
+            "Everything but that one word is the same as in the phrase."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "from-france",
+          "situation": "The phrase \"I'm from the UK.\" with another word in it",
+          "intent": "Say \"I'm from France.\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: Someone you have just met. End the line with *.",
+            "Everything but that one word is the same as in the phrase."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "from-germany",
+          "situation": "The phrase \"I'm from the UK.\" with another word in it",
+          "intent": "Say \"I'm from Germany.\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: Someone you have just met. End the line with *.",
+            "Everything but that one word is the same as in the phrase."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "from-india",
+          "situation": "The phrase \"I'm from the UK.\" with another word in it",
+          "intent": "Say \"I'm from India.\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: Someone you have just met. End the line with *.",
+            "Everything but that one word is the same as in the phrase."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "from-japan",
+          "situation": "The phrase \"I'm from the UK.\" with another word in it",
+          "intent": "Say \"I'm from Japan.\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: Someone you have just met. End the line with *.",
+            "Everything but that one word is the same as in the phrase."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "from-poland",
+          "situation": "The phrase \"I'm from the UK.\" with another word in it",
+          "intent": "Say \"I'm from Poland.\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: Someone you have just met. End the line with *.",
+            "Everything but that one word is the same as in the phrase."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "from-the-us",
+          "situation": "The phrase \"I'm from the UK.\" with another word in it",
+          "intent": "Say \"I'm from the US.\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: Someone you have just met. End the line with *.",
+            "Everything but that one word is the same as in the phrase."
+          ]
         }
       ],
       "buildUps": []
