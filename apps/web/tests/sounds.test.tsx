@@ -519,3 +519,41 @@ async function painted(): Promise<void> {
     await new Promise((resolve) => requestAnimationFrame(resolve));
   }
 }
+
+test.for([
+  [320, 568],
+  [360, 640],
+  [390, 844],
+  [844, 390],
+] as const)(
+  "at %i x %i the first screen names all five tones and the key covers no word",
+  async ([width, height]) => {
+    await page.viewport(width, height);
+    await open();
+    const legend = page.getByRole("list", { name: "The five tones" }).element();
+    expect([...legend.querySelectorAll("li")].map(({ textContent }) => textContent)).toEqual([
+      "mid",
+      "low",
+      "falling",
+      "high",
+      "rising",
+    ]);
+    const area = legend.getBoundingClientRect();
+    const covered = [...document.querySelectorAll('[data-screen="0"] [data-word]')].flatMap(
+      (word) =>
+        [...word.querySelectorAll('[data-slot="tone-syllable-text"], path, p span')].filter(
+          (part) => {
+            const { left, right, top, bottom, width: wide } = part.getBoundingClientRect();
+            return (
+              wide > 0 &&
+              left < area.right &&
+              right > area.left &&
+              top < area.bottom &&
+              bottom > area.top
+            );
+          },
+        ),
+    );
+    expect(covered.map(({ outerHTML }) => outerHTML.slice(0, 160))).toEqual([]);
+  },
+);

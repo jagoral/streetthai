@@ -118,6 +118,12 @@ describe("line by line", () => {
     expect([again.saying?.part, isSlowed(again), again.turn]).toEqual(["sounds", false, slow.turn]);
   });
 
+  test("the first note says what a line and its colour show, and that a tone can change a word", () => {
+    expect(plain(first())).toContain(
+      "The line and its colour show the tone of each syllable. Another tone can make another word.",
+    );
+  });
+
   test("the last line leads to the page with the Learner's lines", () => {
     const end = after(at({ part: "learn", key: "nice-too" }), "next");
     expect(end.place).toEqual({ part: "lines" });
