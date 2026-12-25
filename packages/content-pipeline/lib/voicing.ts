@@ -31,6 +31,12 @@ export class ClipRejectedError extends Error {
   }
 }
 
+/** Whether an earlier run left a clip of exactly this Thai that passed, which is used again for nothing. */
+export function hasGoodTake(takes: EarlierReport["takes"][string], thai: string): boolean {
+  const last = takes.at(-1);
+  return last?.thai === thai && last.problems.length === 0;
+}
+
 /** Gives a line a passing clip. A line that already has one keeps it. */
 export async function voiceLine<Line extends VoicedLine>(
   line: Line,
@@ -50,8 +56,7 @@ async function makeClip(
   const url = `clips/${name}.mp3`;
   const attempts = [...(earlierTakes[name] ?? [])];
   takes[name] = attempts;
-  const lastTake = attempts.at(-1);
-  if (lastTake?.thai === thai && lastTake.problems.length === 0) return { url, source: "preview" };
+  if (hasGoodTake(attempts, thai)) return { url, source: "preview" };
   for (let tries = 0; tries < maxAttempts; tries += 1) {
     const seed = attempts.length + 1;
     const speech = await adapters.speak(isWord ? inSentence(thai) : thai, voice, seed);

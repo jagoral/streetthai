@@ -34,7 +34,12 @@ if (topicId === undefined) {
 const folder = draftDir(topicId);
 const { pack, reports, held, credits } = await recordTopic(
   repoRoot,
-  { topicId, startedAt: new Date().toISOString(), ...(only.length > 0 && { only }) },
+  {
+    topicId,
+    startedAt: new Date().toISOString(),
+    earlierReports: await savedReports(join(folder, "reports")),
+    ...(only.length > 0 && { only }),
+  },
   createRecorder,
 ).finally(() =>
   console.log(`If ${libraryFiles.spending} changed, commit it: it counts the credits.`),
@@ -65,7 +70,6 @@ async function createRecorder(meter: CreditMeter): Promise<Recorder> {
       },
     },
     time: createClipTimer({ ...elevenLabs, folder }),
-    earlierReports: await savedReports(join(folder, "reports")),
   };
 }
 

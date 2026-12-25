@@ -1,6 +1,8 @@
 import type { StudioPack } from "@streetthai/content";
 import { mapPackLines } from "./map-lines.ts";
+import type { EarlierReport } from "./parse/item-report.ts";
 import type { Spending } from "./parse/spending.ts";
+import { hasGoodTake } from "./voicing.ts";
 
 /** What the owner allows the library to cost in ElevenLabs credits, all Topics and runs together. */
 export const creditLimit = 32_600;
@@ -84,14 +86,20 @@ export class CreditMeter {
 /**
  * What the clips that `pack` still lacks will cost. What a character cost so far holds its share of the
  * transcripts and alignments, so those count apart only before the first run and for a clip that is only
- * timed again.
+ * timed again. A clip that `earlierReports` already has costs a timing at most.
  */
-export async function estimatedCredits(pack: StudioPack, spent: Spending): Promise<number> {
+export async function estimatedCredits(
+  pack: StudioPack,
+  spent: Spending,
+  earlierReports: readonly EarlierReport[] = [],
+): Promise<number> {
+  const drafted = new Map(earlierReports.flatMap(({ takes }) => Object.entries(takes)));
   let characters = 0;
   let clips = 0;
   let timings = 0;
-  await mapPackLines(pack, async (line, { rides }) => {
-    if (line.clip === undefined) {
+  await mapPackLines(pack, async (line, { name, rides }) => {
+    if (line.clip === undefined && hasGoodTake(drafted.get(name) ?? [], line.thai)) timings += 1;
+    else if (line.clip === undefined) {
       characters += speechPrice(line.thai).characters;
       clips += 1;
     } else if (rides && line.clip.timing === undefined) timings += 1;

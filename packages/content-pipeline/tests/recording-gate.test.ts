@@ -342,6 +342,26 @@ describe("recording reads only what the owner merged", () => {
     expect(recorder.built).toEqual([]);
   });
 
+  test("near the limit a Topic still starts when the draft has its clips", async () => {
+    const { root, commit, push } = await repository();
+    await writeLibrary(root, complete);
+    commit();
+    push();
+    const { reports } = await recordTopic(root, runOf("draft"), fakeRecorder().create);
+    const earlier = { characters: creditLimit - 40, credits: creditLimit - 40 };
+    await writeFile(join(root, libraryFiles.spending), JSON.stringify({ earlier }));
+    commit();
+    push();
+    const recorder = fakeRecorder();
+    await expect(recordTopic(root, runOf("draft"), recorder.create)).rejects.toBeInstanceOf(
+      CreditLimitError,
+    );
+    expect(recorder.built).toEqual([]);
+    const again = { ...runOf("draft"), earlierReports: reports };
+    await recordTopic(root, again, recorder.create);
+    expect(recorder.built).toEqual(["recorder"]);
+  });
+
   test("an unknown Topic builds no recorder", async () => {
     const { root, commit, push } = await repository();
     await writeLibrary(root, complete);
@@ -409,7 +429,7 @@ function withBuildUp(published = start.published): Library {
 }
 
 function runOf(topicId: string): RecordingRun {
-  return { topicId, startedAt: "2027-01-05T09:00:00Z" };
+  return { topicId, startedAt: "2027-01-05T09:00:00Z", earlierReports: [] };
 }
 
 function fakeRecorder() {
@@ -426,7 +446,6 @@ function fakeRecorder() {
         save: async () => {},
       },
       time: async (recorded) => recorded,
-      earlierReports: [],
     };
   };
   return { built, create };

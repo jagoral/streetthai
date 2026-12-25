@@ -138,6 +138,25 @@ test("a Topic is estimated by its missing clips and by what a character cost so 
   expect(await estimatedCredits({ ...recorded, phrases: [], dishes: [] }, {})).toBe(2);
 });
 
+test("a clip an earlier run left in the draft is estimated at its timing, and only for its Thai", async () => {
+  const { words, ...text } = parseStudioPack(textPack());
+  const one = { ...text, words, phrases: [], prices: [], dishes: [] };
+  const [word] = words;
+  if (word === undefined) throw new TypeError("there is no word");
+  const estimateWith = (male: ReturnType<typeof take>) =>
+    estimatedCredits(one, {}, [
+      { id: word.id, failure: null, takes: { [`${word.id}-male`]: male } },
+    ]);
+  const all = await estimatedCredits(one, {});
+  expect(await estimateWith(take("ครับ"))).toBe(all - ("[slowly] ครับ".length + 2) + 1);
+  expect(await estimateWith(take("ครับ", ["The clip is silent."]))).toBe(all);
+  expect(await estimateWith(take("คะ"))).toBe(all);
+});
+
+function take(thai: string, problems: readonly string[] = []) {
+  return [{ seed: 1, thai, transcript: thai, lufs: -16, durationMs: 900, credits: 9, problems }];
+}
+
 const listening = { characters: 0, credits: 1 };
 
 function speaking(characters: number) {
