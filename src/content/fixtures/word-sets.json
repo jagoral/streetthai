@@ -1,0 +1,3649 @@
+[
+  {
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "prices": [],
+    "dishes": [],
+    "buildUps": [],
+    "id": "greetings",
+    "topic": {
+      "title": "Greetings and small talk",
+      "access": "free",
+      "story": "You step out for a walk, and Lek calls from the food stall in your lane. Nat, a friend from a short trip last year, gets off the night bus. A new neighbour joins you.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "nat-is-back",
+          "title": "Nat is back",
+          "phrases": ["table-for-two"]
+        }
+      ],
+      "bestKnown": "table-for-two"
+    },
+    "phrases": [
+      {
+        "id": "table-for-two",
+        "status": "generated",
+        "meaning": "There are two of us.",
+        "tip": "Swap in your own number, such as sǎam kon for three people. If you are alone, say kon diao.",
+        "lines": {
+          "male": {
+            "thai": "สองคนครับ",
+            "particle": "kráp",
+            "syllables": [
+              {
+                "soundSpelling": "sɔ̌ɔng",
+                "tone": "rising",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "kon",
+                "tone": "mid",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "kráp",
+                "tone": "high",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["two", "people"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.4, 0.8],
+                "ends": [0.4, 0.8, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "สองคนค่ะ",
+            "particle": "kâ",
+            "syllables": [
+              {
+                "soundSpelling": "sɔ̌ɔng",
+                "tone": "rising",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "kon",
+                "tone": "mid",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "kâ",
+                "tone": "falling",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["two", "people"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.4, 0.8],
+                "ends": [0.4, 0.8, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        },
+        "replyVariants": [
+          {
+            "meaning": "Sit anywhere you like.",
+            "lines": {
+              "male": {
+                "thai": "นั่งตรงไหนก็ได้เลยครับ",
+                "particle": "kráp",
+                "syllables": [
+                  {
+                    "soundSpelling": "nâng",
+                    "tone": "falling",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "dtrong",
+                    "tone": "mid",
+                    "joinsNext": true
+                  },
+                  {
+                    "soundSpelling": "nǎi",
+                    "tone": "rising",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "gɔ̂ɔ",
+                    "tone": "falling",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "dâai",
+                    "tone": "falling",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "ləəi",
+                    "tone": "mid",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "kráp",
+                    "tone": "high",
+                    "joinsNext": false
+                  }
+                ],
+                "clip": {
+                  "url": "/fixture-clip.mp3",
+                  "source": "preview",
+                  "timing": {
+                    "starts": [0, 0.17, 0.34, 0.51, 0.69, 0.86, 1.03],
+                    "ends": [0.17, 0.34, 0.51, 0.69, 0.86, 1.03, 1.2],
+                    "length": 1.2
+                  }
+                }
+              },
+              "female": {
+                "thai": "นั่งตรงไหนก็ได้เลยค่ะ",
+                "particle": "kâ",
+                "syllables": [
+                  {
+                    "soundSpelling": "nâng",
+                    "tone": "falling",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "dtrong",
+                    "tone": "mid",
+                    "joinsNext": true
+                  },
+                  {
+                    "soundSpelling": "nǎi",
+                    "tone": "rising",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "gɔ̂ɔ",
+                    "tone": "falling",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "dâai",
+                    "tone": "falling",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "ləəi",
+                    "tone": "mid",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "kâ",
+                    "tone": "falling",
+                    "joinsNext": false
+                  }
+                ],
+                "clip": {
+                  "url": "/fixture-clip.mp3",
+                  "source": "preview",
+                  "timing": {
+                    "starts": [0, 0.17, 0.34, 0.51, 0.69, 0.86, 1.03],
+                    "ends": [0.17, 0.34, 0.51, 0.69, 0.86, 1.03, 1.2],
+                    "length": 1.2
+                  }
+                }
+              }
+            }
+          },
+          {
+            "meaning": "Can you wait a little?",
+            "lines": {
+              "male": {
+                "thai": "รอหน่อยได้ไหมครับ",
+                "particle": "kráp",
+                "syllables": [
+                  {
+                    "soundSpelling": "rɔɔ",
+                    "tone": "mid",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "nɔ̀i",
+                    "tone": "low",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "dâai",
+                    "tone": "falling",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "mái",
+                    "tone": "high",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "kráp",
+                    "tone": "high",
+                    "joinsNext": false
+                  }
+                ],
+                "clip": {
+                  "url": "/fixture-clip.mp3",
+                  "source": "preview",
+                  "timing": {
+                    "starts": [0, 0.24, 0.48, 0.72, 0.96],
+                    "ends": [0.24, 0.48, 0.72, 0.96, 1.2],
+                    "length": 1.2
+                  }
+                }
+              },
+              "female": {
+                "thai": "รอหน่อยได้ไหมคะ",
+                "particle": "ká",
+                "syllables": [
+                  {
+                    "soundSpelling": "rɔɔ",
+                    "tone": "mid",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "nɔ̀i",
+                    "tone": "low",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "dâai",
+                    "tone": "falling",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "mái",
+                    "tone": "high",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "ká",
+                    "tone": "high",
+                    "joinsNext": false
+                  }
+                ],
+                "clip": {
+                  "url": "/fixture-clip.mp3",
+                  "source": "preview",
+                  "timing": {
+                    "starts": [0, 0.24, 0.48, 0.72, 0.96],
+                    "ends": [0.24, 0.48, 0.72, 0.96, 1.2],
+                    "length": 1.2
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "words": []
+  },
+  {
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "prices": [],
+    "dishes": [],
+    "buildUps": [],
+    "id": "numbers",
+    "wordSet": {
+      "title": "Numbers",
+      "note": "Bigger numbers are built from these: 52 is “five ten two”, but 20 has its own word.",
+      "endsOn": "table-for-two"
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-zero",
+        "status": "generated",
+        "meaning": "zero",
+        "lines": {
+          "male": {
+            "thai": "ศูนย์",
+            "syllables": [
+              {
+                "soundSpelling": "sǔun",
+                "tone": "rising",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["zero"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "ศูนย์",
+            "syllables": [
+              {
+                "soundSpelling": "sǔun",
+                "tone": "rising",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["zero"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-one",
+        "status": "generated",
+        "meaning": "one",
+        "lines": {
+          "male": {
+            "thai": "หนึ่ง",
+            "syllables": [
+              {
+                "soundSpelling": "nʉ̀ng",
+                "tone": "low",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["one"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "หนึ่ง",
+            "syllables": [
+              {
+                "soundSpelling": "nʉ̀ng",
+                "tone": "low",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["one"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-two",
+        "status": "generated",
+        "meaning": "two",
+        "lines": {
+          "male": {
+            "thai": "สอง",
+            "syllables": [
+              {
+                "soundSpelling": "sɔ̌ɔng",
+                "tone": "rising",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["two"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "สอง",
+            "syllables": [
+              {
+                "soundSpelling": "sɔ̌ɔng",
+                "tone": "rising",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["two"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-three",
+        "status": "generated",
+        "meaning": "three",
+        "lines": {
+          "male": {
+            "thai": "สาม",
+            "syllables": [
+              {
+                "soundSpelling": "sǎam",
+                "tone": "rising",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["three"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "สาม",
+            "syllables": [
+              {
+                "soundSpelling": "sǎam",
+                "tone": "rising",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["three"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-four",
+        "status": "generated",
+        "meaning": "four",
+        "lines": {
+          "male": {
+            "thai": "สี่",
+            "syllables": [
+              {
+                "soundSpelling": "sìi",
+                "tone": "low",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["four"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "สี่",
+            "syllables": [
+              {
+                "soundSpelling": "sìi",
+                "tone": "low",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["four"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-five",
+        "status": "generated",
+        "meaning": "five",
+        "lines": {
+          "male": {
+            "thai": "ห้า",
+            "syllables": [
+              {
+                "soundSpelling": "hâa",
+                "tone": "falling",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["five"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "ห้า",
+            "syllables": [
+              {
+                "soundSpelling": "hâa",
+                "tone": "falling",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["five"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-six",
+        "status": "generated",
+        "meaning": "six",
+        "lines": {
+          "male": {
+            "thai": "หก",
+            "syllables": [
+              {
+                "soundSpelling": "hòk",
+                "tone": "low",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["six"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "หก",
+            "syllables": [
+              {
+                "soundSpelling": "hòk",
+                "tone": "low",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["six"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-seven",
+        "status": "generated",
+        "meaning": "seven",
+        "lines": {
+          "male": {
+            "thai": "เจ็ด",
+            "syllables": [
+              {
+                "soundSpelling": "jèt",
+                "tone": "low",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["seven"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "เจ็ด",
+            "syllables": [
+              {
+                "soundSpelling": "jèt",
+                "tone": "low",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["seven"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-eight",
+        "status": "generated",
+        "meaning": "eight",
+        "lines": {
+          "male": {
+            "thai": "แปด",
+            "syllables": [
+              {
+                "soundSpelling": "bpɛ̀ɛt",
+                "tone": "low",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["eight"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "แปด",
+            "syllables": [
+              {
+                "soundSpelling": "bpɛ̀ɛt",
+                "tone": "low",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["eight"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-nine",
+        "status": "generated",
+        "meaning": "nine",
+        "lines": {
+          "male": {
+            "thai": "เก้า",
+            "syllables": [
+              {
+                "soundSpelling": "gâao",
+                "tone": "falling",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["nine"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "เก้า",
+            "syllables": [
+              {
+                "soundSpelling": "gâao",
+                "tone": "falling",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["nine"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-ten",
+        "status": "generated",
+        "meaning": "ten",
+        "lines": {
+          "male": {
+            "thai": "สิบ",
+            "syllables": [
+              {
+                "soundSpelling": "sìp",
+                "tone": "low",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["ten"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "สิบ",
+            "syllables": [
+              {
+                "soundSpelling": "sìp",
+                "tone": "low",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["ten"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-twenty",
+        "status": "generated",
+        "meaning": "twenty",
+        "lines": {
+          "male": {
+            "thai": "ยี่สิบ",
+            "syllables": [
+              {
+                "soundSpelling": "yîi",
+                "tone": "falling",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "sìp",
+                "tone": "low",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["twenty"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "ยี่สิบ",
+            "syllables": [
+              {
+                "soundSpelling": "yîi",
+                "tone": "falling",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "sìp",
+                "tone": "low",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["twenty"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-hundred",
+        "status": "generated",
+        "meaning": "hundred",
+        "lines": {
+          "male": {
+            "thai": "ร้อย",
+            "syllables": [
+              {
+                "soundSpelling": "rɔ́ɔi",
+                "tone": "high",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["hundred"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "ร้อย",
+            "syllables": [
+              {
+                "soundSpelling": "rɔ́ɔi",
+                "tone": "high",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["hundred"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-thousand",
+        "status": "generated",
+        "meaning": "thousand",
+        "lines": {
+          "male": {
+            "thai": "พัน",
+            "syllables": [
+              {
+                "soundSpelling": "pan",
+                "tone": "mid",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["thousand"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "พัน",
+            "syllables": [
+              {
+                "soundSpelling": "pan",
+                "tone": "mid",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["thousand"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "prices": [],
+    "dishes": [],
+    "buildUps": [],
+    "id": "fruit",
+    "topic": {
+      "title": "Fruit",
+      "access": "pass",
+      "story": "The fruit seller waves you over. You taste, you ask, and you finally meet a durian. You pick your own mangoes and leave with a kilo and a cold shake.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "taste-first",
+          "title": "Taste first",
+          "phrases": ["like-mango-best"]
+        }
+      ],
+      "bestKnown": "like-mango-best"
+    },
+    "phrases": [
+      {
+        "id": "like-mango-best",
+        "status": "generated",
+        "meaning": "I like mango best.",
+        "tip": "Swap in your own favourite fruit for má-mûang.",
+        "lines": {
+          "male": {
+            "thai": "ชอบมะม่วงที่สุดครับ",
+            "particle": "kráp",
+            "syllables": [
+              {
+                "soundSpelling": "chɔ̂ɔp",
+                "tone": "falling",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "má",
+                "tone": "high",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "mûang",
+                "tone": "falling",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "tîi",
+                "tone": "falling",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "sùt",
+                "tone": "low",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "kráp",
+                "tone": "high",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["like", "mango", "the most"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.2, 0.4, 0.6, 0.8, 1],
+                "ends": [0.2, 0.4, 0.6, 0.8, 1, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "ชอบมะม่วงที่สุดค่ะ",
+            "particle": "kâ",
+            "syllables": [
+              {
+                "soundSpelling": "chɔ̂ɔp",
+                "tone": "falling",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "má",
+                "tone": "high",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "mûang",
+                "tone": "falling",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "tîi",
+                "tone": "falling",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "sùt",
+                "tone": "low",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "kâ",
+                "tone": "falling",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["like", "mango", "the most"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.2, 0.4, 0.6, 0.8, 1],
+                "ends": [0.2, 0.4, 0.6, 0.8, 1, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        },
+        "replyVariants": [
+          {
+            "meaning": "Me too.",
+            "lines": {
+              "male": {
+                "thai": "เหมือนกันครับ",
+                "particle": "kráp",
+                "syllables": [
+                  {
+                    "soundSpelling": "mʉ̌an",
+                    "tone": "rising",
+                    "joinsNext": true
+                  },
+                  {
+                    "soundSpelling": "gan",
+                    "tone": "mid",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "kráp",
+                    "tone": "high",
+                    "joinsNext": false
+                  }
+                ],
+                "clip": {
+                  "url": "/fixture-clip.mp3",
+                  "source": "preview",
+                  "timing": {
+                    "starts": [0, 0.4, 0.8],
+                    "ends": [0.4, 0.8, 1.2],
+                    "length": 1.2
+                  }
+                }
+              },
+              "female": {
+                "thai": "เหมือนกันค่ะ",
+                "particle": "kâ",
+                "syllables": [
+                  {
+                    "soundSpelling": "mʉ̌an",
+                    "tone": "rising",
+                    "joinsNext": true
+                  },
+                  {
+                    "soundSpelling": "gan",
+                    "tone": "mid",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "kâ",
+                    "tone": "falling",
+                    "joinsNext": false
+                  }
+                ],
+                "clip": {
+                  "url": "/fixture-clip.mp3",
+                  "source": "preview",
+                  "timing": {
+                    "starts": [0, 0.4, 0.8],
+                    "ends": [0.4, 0.8, 1.2],
+                    "length": 1.2
+                  }
+                }
+              }
+            }
+          },
+          {
+            "meaning": "They're in season now.",
+            "lines": {
+              "male": {
+                "thai": "ตอนนี้หน้ามะม่วงพอดีครับ",
+                "particle": "kráp",
+                "syllables": [
+                  {
+                    "soundSpelling": "dtɔɔn",
+                    "tone": "mid",
+                    "joinsNext": true
+                  },
+                  {
+                    "soundSpelling": "níi",
+                    "tone": "high",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "nâa",
+                    "tone": "falling",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "má",
+                    "tone": "high",
+                    "joinsNext": true
+                  },
+                  {
+                    "soundSpelling": "mûang",
+                    "tone": "falling",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "pɔɔ",
+                    "tone": "mid",
+                    "joinsNext": true
+                  },
+                  {
+                    "soundSpelling": "dii",
+                    "tone": "mid",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "kráp",
+                    "tone": "high",
+                    "joinsNext": false
+                  }
+                ],
+                "clip": {
+                  "url": "/fixture-clip.mp3",
+                  "source": "preview",
+                  "timing": {
+                    "starts": [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.05],
+                    "ends": [0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.05, 1.2],
+                    "length": 1.2
+                  }
+                }
+              },
+              "female": {
+                "thai": "ตอนนี้หน้ามะม่วงพอดีค่ะ",
+                "particle": "kâ",
+                "syllables": [
+                  {
+                    "soundSpelling": "dtɔɔn",
+                    "tone": "mid",
+                    "joinsNext": true
+                  },
+                  {
+                    "soundSpelling": "níi",
+                    "tone": "high",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "nâa",
+                    "tone": "falling",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "má",
+                    "tone": "high",
+                    "joinsNext": true
+                  },
+                  {
+                    "soundSpelling": "mûang",
+                    "tone": "falling",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "pɔɔ",
+                    "tone": "mid",
+                    "joinsNext": true
+                  },
+                  {
+                    "soundSpelling": "dii",
+                    "tone": "mid",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "kâ",
+                    "tone": "falling",
+                    "joinsNext": false
+                  }
+                ],
+                "clip": {
+                  "url": "/fixture-clip.mp3",
+                  "source": "preview",
+                  "timing": {
+                    "starts": [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.05],
+                    "ends": [0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.05, 1.2],
+                    "length": 1.2
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "words": []
+  },
+  {
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "prices": [],
+    "dishes": [],
+    "buildUps": [],
+    "id": "fruits",
+    "wordSet": {
+      "title": "Fruit",
+      "endsOn": "like-mango-best"
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-mango",
+        "status": "generated",
+        "meaning": "mango",
+        "lines": {
+          "male": {
+            "thai": "มะม่วง",
+            "syllables": [
+              {
+                "soundSpelling": "má",
+                "tone": "high",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "mûang",
+                "tone": "falling",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["mango"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "มะม่วง",
+            "syllables": [
+              {
+                "soundSpelling": "má",
+                "tone": "high",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "mûang",
+                "tone": "falling",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["mango"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-banana",
+        "status": "generated",
+        "meaning": "banana",
+        "lines": {
+          "male": {
+            "thai": "กล้วย",
+            "syllables": [
+              {
+                "soundSpelling": "glûai",
+                "tone": "falling",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["banana"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "กล้วย",
+            "syllables": [
+              {
+                "soundSpelling": "glûai",
+                "tone": "falling",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["banana"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-pineapple",
+        "status": "generated",
+        "meaning": "pineapple",
+        "lines": {
+          "male": {
+            "thai": "สับปะรด",
+            "syllables": [
+              {
+                "soundSpelling": "sàp",
+                "tone": "low",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "bpà",
+                "tone": "low",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "rót",
+                "tone": "high",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["pineapple"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.4, 0.8],
+                "ends": [0.4, 0.8, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "สับปะรด",
+            "syllables": [
+              {
+                "soundSpelling": "sàp",
+                "tone": "low",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "bpà",
+                "tone": "low",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "rót",
+                "tone": "high",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["pineapple"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.4, 0.8],
+                "ends": [0.4, 0.8, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-watermelon",
+        "status": "generated",
+        "meaning": "watermelon",
+        "lines": {
+          "male": {
+            "thai": "แตงโม",
+            "syllables": [
+              {
+                "soundSpelling": "dtɛɛng",
+                "tone": "mid",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "moo",
+                "tone": "mid",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["watermelon"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "แตงโม",
+            "syllables": [
+              {
+                "soundSpelling": "dtɛɛng",
+                "tone": "mid",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "moo",
+                "tone": "mid",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["watermelon"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-coconut",
+        "status": "generated",
+        "meaning": "coconut",
+        "lines": {
+          "male": {
+            "thai": "มะพร้าว",
+            "syllables": [
+              {
+                "soundSpelling": "má",
+                "tone": "high",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "práao",
+                "tone": "high",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["coconut"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "มะพร้าว",
+            "syllables": [
+              {
+                "soundSpelling": "má",
+                "tone": "high",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "práao",
+                "tone": "high",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["coconut"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-papaya",
+        "status": "generated",
+        "meaning": "papaya",
+        "lines": {
+          "male": {
+            "thai": "มะละกอ",
+            "syllables": [
+              {
+                "soundSpelling": "má",
+                "tone": "high",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "lá",
+                "tone": "high",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "gɔɔ",
+                "tone": "mid",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["papaya"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.4, 0.8],
+                "ends": [0.4, 0.8, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "มะละกอ",
+            "syllables": [
+              {
+                "soundSpelling": "má",
+                "tone": "high",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "lá",
+                "tone": "high",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "gɔɔ",
+                "tone": "mid",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["papaya"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.4, 0.8],
+                "ends": [0.4, 0.8, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-mangosteen",
+        "status": "generated",
+        "meaning": "mangosteen",
+        "lines": {
+          "male": {
+            "thai": "มังคุด",
+            "syllables": [
+              {
+                "soundSpelling": "mang",
+                "tone": "mid",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "kút",
+                "tone": "high",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["mangosteen"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "มังคุด",
+            "syllables": [
+              {
+                "soundSpelling": "mang",
+                "tone": "mid",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "kút",
+                "tone": "high",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["mangosteen"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-rambutan",
+        "status": "generated",
+        "meaning": "rambutan",
+        "lines": {
+          "male": {
+            "thai": "เงาะ",
+            "syllables": [
+              {
+                "soundSpelling": "ngɔ́",
+                "tone": "high",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["rambutan"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "เงาะ",
+            "syllables": [
+              {
+                "soundSpelling": "ngɔ́",
+                "tone": "high",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["rambutan"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-durian",
+        "status": "generated",
+        "meaning": "durian",
+        "lines": {
+          "male": {
+            "thai": "ทุเรียน",
+            "syllables": [
+              {
+                "soundSpelling": "tú",
+                "tone": "high",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "rian",
+                "tone": "mid",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["durian"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "ทุเรียน",
+            "syllables": [
+              {
+                "soundSpelling": "tú",
+                "tone": "high",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "rian",
+                "tone": "mid",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["durian"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-guava",
+        "status": "generated",
+        "meaning": "guava",
+        "lines": {
+          "male": {
+            "thai": "ฝรั่ง",
+            "syllables": [
+              {
+                "soundSpelling": "fà",
+                "tone": "low",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "ràng",
+                "tone": "low",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["guava"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "ฝรั่ง",
+            "syllables": [
+              {
+                "soundSpelling": "fà",
+                "tone": "low",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "ràng",
+                "tone": "low",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["guava"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-orange-fruit",
+        "status": "generated",
+        "meaning": "orange (fruit)",
+        "lines": {
+          "male": {
+            "thai": "ส้ม",
+            "syllables": [
+              {
+                "soundSpelling": "sôm",
+                "tone": "falling",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["orange"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "ส้ม",
+            "syllables": [
+              {
+                "soundSpelling": "sôm",
+                "tone": "falling",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["orange"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "prices": [],
+    "dishes": [],
+    "buildUps": [],
+    "id": "colours-clothes",
+    "topic": {
+      "title": "Colours and clothes",
+      "access": "pass",
+      "story": "Two rows on, you and Nat both need a shirt for the temple. You cannot agree on a colour. The first one is too tight, and the red one wins.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "try-it-on",
+          "title": "Try it on",
+          "phrases": ["the-red-one"]
+        }
+      ],
+      "bestKnown": "the-red-one"
+    },
+    "phrases": [
+      {
+        "id": "the-red-one",
+        "status": "generated",
+        "meaning": "The red one, please.",
+        "tip": "Swap in any colour, but use this only to buy, because ao means you are taking it.",
+        "lines": {
+          "male": {
+            "thai": "เอาสีแดงครับ",
+            "particle": "kráp",
+            "syllables": [
+              {
+                "soundSpelling": "ao",
+                "tone": "mid",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "sǐi",
+                "tone": "rising",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "dɛɛng",
+                "tone": "mid",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "kráp",
+                "tone": "high",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["take", "colour", "red"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.3, 0.6, 0.9],
+                "ends": [0.3, 0.6, 0.9, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "เอาสีแดงค่ะ",
+            "particle": "kâ",
+            "syllables": [
+              {
+                "soundSpelling": "ao",
+                "tone": "mid",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "sǐi",
+                "tone": "rising",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "dɛɛng",
+                "tone": "mid",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "kâ",
+                "tone": "falling",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["take", "colour", "red"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.3, 0.6, 0.9],
+                "ends": [0.3, 0.6, 0.9, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        },
+        "replyVariants": [
+          {
+            "meaning": "Just one?",
+            "lines": {
+              "male": {
+                "thai": "ตัวเดียวใช่ไหมครับ",
+                "particle": "kráp",
+                "syllables": [
+                  {
+                    "soundSpelling": "dtua",
+                    "tone": "mid",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "diao",
+                    "tone": "mid",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "châi",
+                    "tone": "falling",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "mái",
+                    "tone": "high",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "kráp",
+                    "tone": "high",
+                    "joinsNext": false
+                  }
+                ],
+                "clip": {
+                  "url": "/fixture-clip.mp3",
+                  "source": "preview",
+                  "timing": {
+                    "starts": [0, 0.24, 0.48, 0.72, 0.96],
+                    "ends": [0.24, 0.48, 0.72, 0.96, 1.2],
+                    "length": 1.2
+                  }
+                }
+              },
+              "female": {
+                "thai": "ตัวเดียวใช่ไหมคะ",
+                "particle": "ká",
+                "syllables": [
+                  {
+                    "soundSpelling": "dtua",
+                    "tone": "mid",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "diao",
+                    "tone": "mid",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "châi",
+                    "tone": "falling",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "mái",
+                    "tone": "high",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "ká",
+                    "tone": "high",
+                    "joinsNext": false
+                  }
+                ],
+                "clip": {
+                  "url": "/fixture-clip.mp3",
+                  "source": "preview",
+                  "timing": {
+                    "starts": [0, 0.24, 0.48, 0.72, 0.96],
+                    "ends": [0.24, 0.48, 0.72, 0.96, 1.2],
+                    "length": 1.2
+                  }
+                }
+              }
+            }
+          },
+          {
+            "meaning": "Two hundred baht.",
+            "lines": {
+              "male": {
+                "thai": "สองร้อยบาทครับ",
+                "particle": "kráp",
+                "syllables": [
+                  {
+                    "soundSpelling": "sɔ̌ɔng",
+                    "tone": "rising",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "rɔ́ɔi",
+                    "tone": "high",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "bàat",
+                    "tone": "low",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "kráp",
+                    "tone": "high",
+                    "joinsNext": false
+                  }
+                ],
+                "clip": {
+                  "url": "/fixture-clip.mp3",
+                  "source": "preview",
+                  "timing": {
+                    "starts": [0, 0.3, 0.6, 0.9],
+                    "ends": [0.3, 0.6, 0.9, 1.2],
+                    "length": 1.2
+                  }
+                }
+              },
+              "female": {
+                "thai": "สองร้อยบาทค่ะ",
+                "particle": "kâ",
+                "syllables": [
+                  {
+                    "soundSpelling": "sɔ̌ɔng",
+                    "tone": "rising",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "rɔ́ɔi",
+                    "tone": "high",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "bàat",
+                    "tone": "low",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "kâ",
+                    "tone": "falling",
+                    "joinsNext": false
+                  }
+                ],
+                "clip": {
+                  "url": "/fixture-clip.mp3",
+                  "source": "preview",
+                  "timing": {
+                    "starts": [0, 0.3, 0.6, 0.9],
+                    "ends": [0.3, 0.6, 0.9, 1.2],
+                    "length": 1.2
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "words": []
+  },
+  {
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "prices": [],
+    "dishes": [],
+    "buildUps": [],
+    "id": "colours",
+    "wordSet": {
+      "title": "Colours",
+      "note": "The colours show how your voice moves, not the meaning. Every name starts with sǐi, colour.",
+      "endsOn": "the-red-one"
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-black",
+        "status": "generated",
+        "meaning": "black",
+        "lines": {
+          "male": {
+            "thai": "สีดำ",
+            "syllables": [
+              {
+                "soundSpelling": "sǐi",
+                "tone": "rising",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "dam",
+                "tone": "mid",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["colour", "black"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "สีดำ",
+            "syllables": [
+              {
+                "soundSpelling": "sǐi",
+                "tone": "rising",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "dam",
+                "tone": "mid",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["colour", "black"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-white",
+        "status": "generated",
+        "meaning": "white",
+        "lines": {
+          "male": {
+            "thai": "สีขาว",
+            "syllables": [
+              {
+                "soundSpelling": "sǐi",
+                "tone": "rising",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "kǎao",
+                "tone": "rising",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["colour", "white"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "สีขาว",
+            "syllables": [
+              {
+                "soundSpelling": "sǐi",
+                "tone": "rising",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "kǎao",
+                "tone": "rising",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["colour", "white"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-red",
+        "status": "generated",
+        "meaning": "red",
+        "lines": {
+          "male": {
+            "thai": "สีแดง",
+            "syllables": [
+              {
+                "soundSpelling": "sǐi",
+                "tone": "rising",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "dɛɛng",
+                "tone": "mid",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["colour", "red"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "สีแดง",
+            "syllables": [
+              {
+                "soundSpelling": "sǐi",
+                "tone": "rising",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "dɛɛng",
+                "tone": "mid",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["colour", "red"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-dark-blue",
+        "status": "generated",
+        "meaning": "dark blue",
+        "lines": {
+          "male": {
+            "thai": "สีน้ำเงิน",
+            "syllables": [
+              {
+                "soundSpelling": "sǐi",
+                "tone": "rising",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "nám",
+                "tone": "high",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "ngən",
+                "tone": "mid",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["colour", "dark blue"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.4, 0.8],
+                "ends": [0.4, 0.8, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "สีน้ำเงิน",
+            "syllables": [
+              {
+                "soundSpelling": "sǐi",
+                "tone": "rising",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "nám",
+                "tone": "high",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "ngən",
+                "tone": "mid",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["colour", "dark blue"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.4, 0.8],
+                "ends": [0.4, 0.8, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-sky-blue",
+        "status": "generated",
+        "meaning": "sky blue",
+        "lines": {
+          "male": {
+            "thai": "สีฟ้า",
+            "syllables": [
+              {
+                "soundSpelling": "sǐi",
+                "tone": "rising",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "fáa",
+                "tone": "high",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["colour", "sky blue"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "สีฟ้า",
+            "syllables": [
+              {
+                "soundSpelling": "sǐi",
+                "tone": "rising",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "fáa",
+                "tone": "high",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["colour", "sky blue"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-green",
+        "status": "generated",
+        "meaning": "green",
+        "lines": {
+          "male": {
+            "thai": "สีเขียว",
+            "syllables": [
+              {
+                "soundSpelling": "sǐi",
+                "tone": "rising",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "kǐao",
+                "tone": "rising",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["colour", "green"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "สีเขียว",
+            "syllables": [
+              {
+                "soundSpelling": "sǐi",
+                "tone": "rising",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "kǐao",
+                "tone": "rising",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["colour", "green"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-yellow",
+        "status": "generated",
+        "meaning": "yellow",
+        "lines": {
+          "male": {
+            "thai": "สีเหลือง",
+            "syllables": [
+              {
+                "soundSpelling": "sǐi",
+                "tone": "rising",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "lʉ̌ang",
+                "tone": "rising",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["colour", "yellow"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "สีเหลือง",
+            "syllables": [
+              {
+                "soundSpelling": "sǐi",
+                "tone": "rising",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "lʉ̌ang",
+                "tone": "rising",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["colour", "yellow"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-orange-colour",
+        "status": "generated",
+        "meaning": "orange (colour)",
+        "lines": {
+          "male": {
+            "thai": "สีส้ม",
+            "syllables": [
+              {
+                "soundSpelling": "sǐi",
+                "tone": "rising",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "sôm",
+                "tone": "falling",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["colour", "orange"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "สีส้ม",
+            "syllables": [
+              {
+                "soundSpelling": "sǐi",
+                "tone": "rising",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "sôm",
+                "tone": "falling",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["colour", "orange"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-pink",
+        "status": "generated",
+        "meaning": "pink",
+        "lines": {
+          "male": {
+            "thai": "สีชมพู",
+            "syllables": [
+              {
+                "soundSpelling": "sǐi",
+                "tone": "rising",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "chom",
+                "tone": "mid",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "puu",
+                "tone": "mid",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["colour", "pink"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.4, 0.8],
+                "ends": [0.4, 0.8, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "สีชมพู",
+            "syllables": [
+              {
+                "soundSpelling": "sǐi",
+                "tone": "rising",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "chom",
+                "tone": "mid",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "puu",
+                "tone": "mid",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["colour", "pink"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.4, 0.8],
+                "ends": [0.4, 0.8, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-purple",
+        "status": "generated",
+        "meaning": "purple",
+        "lines": {
+          "male": {
+            "thai": "สีม่วง",
+            "syllables": [
+              {
+                "soundSpelling": "sǐi",
+                "tone": "rising",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "mûang",
+                "tone": "falling",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["colour", "purple"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "สีม่วง",
+            "syllables": [
+              {
+                "soundSpelling": "sǐi",
+                "tone": "rising",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "mûang",
+                "tone": "falling",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["colour", "purple"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "prices": [],
+    "dishes": [],
+    "buildUps": [],
+    "id": "plans",
+    "topic": {
+      "title": "Plans with friends",
+      "access": "pass",
+      "story": "Nat texts: dinner tonight? You agree on a place and still arrive late. Nat's friends are there too. After two plates and one beer you are all planning a trip to the sea.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "nat-texts",
+          "title": "Nat texts",
+          "phrases": ["see-you-at-seven"]
+        }
+      ],
+      "bestKnown": "see-you-at-seven"
+    },
+    "phrases": [
+      {
+        "id": "see-you-at-seven",
+        "status": "generated",
+        "meaning": "See you at seven in the evening.",
+        "tip": "Evening hours count from seven: nʉ̀ng tûm is seven, sɔ̌ɔng tûm is eight.",
+        "lines": {
+          "male": {
+            "thai": "เจอกันหนึ่งทุ่มครับ",
+            "particle": "kráp",
+            "syllables": [
+              {
+                "soundSpelling": "jəə",
+                "tone": "mid",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "gan",
+                "tone": "mid",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "nʉ̀ng",
+                "tone": "low",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "tûm",
+                "tone": "falling",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "kráp",
+                "tone": "high",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["meet", "each other", "one", "evening hour"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.24, 0.48, 0.72, 0.96],
+                "ends": [0.24, 0.48, 0.72, 0.96, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "เจอกันหนึ่งทุ่มค่ะ",
+            "particle": "kâ",
+            "syllables": [
+              {
+                "soundSpelling": "jəə",
+                "tone": "mid",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "gan",
+                "tone": "mid",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "nʉ̀ng",
+                "tone": "low",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "tûm",
+                "tone": "falling",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "kâ",
+                "tone": "falling",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["meet", "each other", "one", "evening hour"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.24, 0.48, 0.72, 0.96],
+                "ends": [0.24, 0.48, 0.72, 0.96, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        },
+        "replyVariants": [
+          {
+            "meaning": "OK, see you there.",
+            "lines": {
+              "male": {
+                "thai": "โอเค เจอกันครับ",
+                "particle": "kráp",
+                "syllables": [
+                  {
+                    "soundSpelling": "oo",
+                    "tone": "mid",
+                    "joinsNext": true
+                  },
+                  {
+                    "soundSpelling": "kee",
+                    "tone": "mid",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "jəə",
+                    "tone": "mid",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "gan",
+                    "tone": "mid",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "kráp",
+                    "tone": "high",
+                    "joinsNext": false
+                  }
+                ],
+                "clip": {
+                  "url": "/fixture-clip.mp3",
+                  "source": "preview",
+                  "timing": {
+                    "starts": [0, 0.24, 0.48, 0.72, 0.96],
+                    "ends": [0.24, 0.48, 0.72, 0.96, 1.2],
+                    "length": 1.2
+                  }
+                }
+              },
+              "female": {
+                "thai": "โอเค เจอกันค่ะ",
+                "particle": "kâ",
+                "syllables": [
+                  {
+                    "soundSpelling": "oo",
+                    "tone": "mid",
+                    "joinsNext": true
+                  },
+                  {
+                    "soundSpelling": "kee",
+                    "tone": "mid",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "jəə",
+                    "tone": "mid",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "gan",
+                    "tone": "mid",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "kâ",
+                    "tone": "falling",
+                    "joinsNext": false
+                  }
+                ],
+                "clip": {
+                  "url": "/fixture-clip.mp3",
+                  "source": "preview",
+                  "timing": {
+                    "starts": [0, 0.24, 0.48, 0.72, 0.96],
+                    "ends": [0.24, 0.48, 0.72, 0.96, 1.2],
+                    "length": 1.2
+                  }
+                }
+              }
+            }
+          },
+          {
+            "meaning": "I may be a little late.",
+            "lines": {
+              "male": {
+                "thai": "อาจจะสายนิดนึงนะครับ",
+                "particle": "kráp",
+                "syllables": [
+                  {
+                    "soundSpelling": "àat",
+                    "tone": "low",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "jà",
+                    "tone": "low",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "sǎai",
+                    "tone": "rising",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "nít",
+                    "tone": "high",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "nʉng",
+                    "tone": "mid",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "ná",
+                    "tone": "high",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "kráp",
+                    "tone": "high",
+                    "joinsNext": false
+                  }
+                ],
+                "clip": {
+                  "url": "/fixture-clip.mp3",
+                  "source": "preview",
+                  "timing": {
+                    "starts": [0, 0.17, 0.34, 0.51, 0.69, 0.86, 1.03],
+                    "ends": [0.17, 0.34, 0.51, 0.69, 0.86, 1.03, 1.2],
+                    "length": 1.2
+                  }
+                }
+              },
+              "female": {
+                "thai": "อาจจะสายนิดนึงนะคะ",
+                "particle": "ká",
+                "syllables": [
+                  {
+                    "soundSpelling": "àat",
+                    "tone": "low",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "jà",
+                    "tone": "low",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "sǎai",
+                    "tone": "rising",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "nít",
+                    "tone": "high",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "nʉng",
+                    "tone": "mid",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "ná",
+                    "tone": "high",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "ká",
+                    "tone": "high",
+                    "joinsNext": false
+                  }
+                ],
+                "clip": {
+                  "url": "/fixture-clip.mp3",
+                  "source": "preview",
+                  "timing": {
+                    "starts": [0, 0.17, 0.34, 0.51, 0.69, 0.86, 1.03],
+                    "ends": [0.17, 0.34, 0.51, 0.69, 0.86, 1.03, 1.2],
+                    "length": 1.2
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "words": []
+  },
+  {
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "prices": [],
+    "dishes": [],
+    "buildUps": [],
+    "id": "times",
+    "wordSet": {
+      "title": "Clock times",
+      "note": "Thais count the hours in their own way, so learn each time as one phrase.",
+      "endsOn": "see-you-at-seven"
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-seven-in-the-morning",
+        "status": "generated",
+        "meaning": "seven in the morning",
+        "lines": {
+          "male": {
+            "thai": "เจ็ดโมงเช้า",
+            "syllables": [
+              {
+                "soundSpelling": "jèt",
+                "tone": "low",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "moong",
+                "tone": "mid",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "cháao",
+                "tone": "high",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["seven", "o'clock", "morning"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.4, 0.8],
+                "ends": [0.4, 0.8, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "เจ็ดโมงเช้า",
+            "syllables": [
+              {
+                "soundSpelling": "jèt",
+                "tone": "low",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "moong",
+                "tone": "mid",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "cháao",
+                "tone": "high",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["seven", "o'clock", "morning"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.4, 0.8],
+                "ends": [0.4, 0.8, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-ten-in-the-morning",
+        "status": "generated",
+        "meaning": "ten in the morning",
+        "lines": {
+          "male": {
+            "thai": "สิบโมง",
+            "syllables": [
+              {
+                "soundSpelling": "sìp",
+                "tone": "low",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "moong",
+                "tone": "mid",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["ten", "o'clock"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "สิบโมง",
+            "syllables": [
+              {
+                "soundSpelling": "sìp",
+                "tone": "low",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "moong",
+                "tone": "mid",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["ten", "o'clock"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-noon",
+        "status": "generated",
+        "meaning": "noon",
+        "lines": {
+          "male": {
+            "thai": "เที่ยง",
+            "syllables": [
+              {
+                "soundSpelling": "tîang",
+                "tone": "falling",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["noon"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "เที่ยง",
+            "syllables": [
+              {
+                "soundSpelling": "tîang",
+                "tone": "falling",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["noon"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0],
+                "ends": [1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-one-in-the-afternoon",
+        "status": "generated",
+        "meaning": "one in the afternoon",
+        "lines": {
+          "male": {
+            "thai": "บ่ายโมง",
+            "syllables": [
+              {
+                "soundSpelling": "bàai",
+                "tone": "low",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "moong",
+                "tone": "mid",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["afternoon", "o'clock"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "บ่ายโมง",
+            "syllables": [
+              {
+                "soundSpelling": "bàai",
+                "tone": "low",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "moong",
+                "tone": "mid",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["afternoon", "o'clock"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-four-in-the-afternoon",
+        "status": "generated",
+        "meaning": "four in the afternoon",
+        "lines": {
+          "male": {
+            "thai": "สี่โมงเย็น",
+            "syllables": [
+              {
+                "soundSpelling": "sìi",
+                "tone": "low",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "moong",
+                "tone": "mid",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "yen",
+                "tone": "mid",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["four", "o'clock", "late afternoon"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.4, 0.8],
+                "ends": [0.4, 0.8, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "สี่โมงเย็น",
+            "syllables": [
+              {
+                "soundSpelling": "sìi",
+                "tone": "low",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "moong",
+                "tone": "mid",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "yen",
+                "tone": "mid",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["four", "o'clock", "late afternoon"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.4, 0.8],
+                "ends": [0.4, 0.8, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-seven-in-the-evening",
+        "status": "generated",
+        "meaning": "seven in the evening",
+        "lines": {
+          "male": {
+            "thai": "หนึ่งทุ่ม",
+            "syllables": [
+              {
+                "soundSpelling": "nʉ̀ng",
+                "tone": "low",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "tûm",
+                "tone": "falling",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["one", "evening hour"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "หนึ่งทุ่ม",
+            "syllables": [
+              {
+                "soundSpelling": "nʉ̀ng",
+                "tone": "low",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "tûm",
+                "tone": "falling",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["one", "evening hour"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-eight-in-the-evening",
+        "status": "generated",
+        "meaning": "eight in the evening",
+        "lines": {
+          "male": {
+            "thai": "สองทุ่ม",
+            "syllables": [
+              {
+                "soundSpelling": "sɔ̌ɔng",
+                "tone": "rising",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "tûm",
+                "tone": "falling",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["two", "evening hour"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "สองทุ่ม",
+            "syllables": [
+              {
+                "soundSpelling": "sɔ̌ɔng",
+                "tone": "rising",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "tûm",
+                "tone": "falling",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["two", "evening hour"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-half-past-eight-in-the-evening",
+        "status": "generated",
+        "meaning": "half past eight in the evening",
+        "lines": {
+          "male": {
+            "thai": "สองทุ่มครึ่ง",
+            "syllables": [
+              {
+                "soundSpelling": "sɔ̌ɔng",
+                "tone": "rising",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "tûm",
+                "tone": "falling",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "krʉ̂ng",
+                "tone": "falling",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["two", "evening hour", "half"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.4, 0.8],
+                "ends": [0.4, 0.8, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "สองทุ่มครึ่ง",
+            "syllables": [
+              {
+                "soundSpelling": "sɔ̌ɔng",
+                "tone": "rising",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "tûm",
+                "tone": "falling",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "krʉ̂ng",
+                "tone": "falling",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["two", "evening hour", "half"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.4, 0.8],
+                "ends": [0.4, 0.8, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "word-midnight",
+        "status": "generated",
+        "meaning": "midnight",
+        "lines": {
+          "male": {
+            "thai": "เที่ยงคืน",
+            "syllables": [
+              {
+                "soundSpelling": "tîang",
+                "tone": "falling",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "kʉʉn",
+                "tone": "mid",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["midnight"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "เที่ยงคืน",
+            "syllables": [
+              {
+                "soundSpelling": "tîang",
+                "tone": "falling",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "kʉʉn",
+                "tone": "mid",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["midnight"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.6],
+                "ends": [0.6, 1.2],
+                "length": 1.2
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+]

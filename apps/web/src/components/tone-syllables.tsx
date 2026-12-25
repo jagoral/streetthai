@@ -42,6 +42,8 @@ export interface ToneSyllablesProps {
   size?: PhraseSizeName;
   /** The ball that rides these strokes. Leave it out for a phrase that has no clip. */
   ride?: BallRide | undefined;
+  /** Whether a ring waits on the first stroke, as on the one line of several that a screen offers. */
+  ring?: boolean;
   /** What the line belongs to, by which it travels to the next screen (`tuneOf`). */
   tune?: string | undefined;
 }
@@ -57,6 +59,7 @@ export function ToneSyllables({
   syllables,
   size: largest = "phrase",
   ride,
+  ring = true,
   tune,
 }: ToneSyllablesProps) {
   const voiced = useVoiced();
@@ -107,7 +110,7 @@ export function ToneSyllables({
               size={size}
               gaps={phraseGaps}
               ride={ride}
-              isFirst={wordIndex === 0 && syllableIndex === 0}
+              isFirst={ring && wordIndex === 0 && syllableIndex === 0}
             />
           ))}
         </span>

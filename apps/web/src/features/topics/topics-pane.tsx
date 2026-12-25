@@ -19,8 +19,8 @@ import { Bookmark } from "../saved/bookmark.tsx";
 import { savedLabel } from "../saved/saved-link.tsx";
 import { savedTitle } from "../saved/saved-words.ts";
 import { LineStrokes, type StrokeLook } from "./line-strokes.tsx";
+import { accessSections } from "./access-sections.ts";
 import { TopicPicture } from "./topic-picture.tsx";
-import { topicSections } from "./topic-sections.ts";
 import { countWords, phrasesIn } from "./topic-words.ts";
 
 export interface TopicsPaneProps {
@@ -56,8 +56,8 @@ export function TopicsPane({
   const navigate = useNavigate();
   const scroller = useRef<HTMLDivElement>(null);
   const savedRow = useSavedRowPlace(scroller, savedCount > 0, memory);
-  const sections = topicSections(topics, access);
-  const rows = sections.flatMap((section) => section.topics);
+  const sections = accessSections(topics, access);
+  const rows = sections.flatMap((section) => section.items);
   const endedAt = access?.passEndedAt ?? null;
   const settled = useHydrated();
 
@@ -122,7 +122,7 @@ export function TopicsPane({
         {topics.length === 0 && (
           <p className="px-3.5 text-ui-md text-muted-foreground">No phrases yet.</p>
         )}
-        {sections.map(({ heading, topics: inSection, isPaid }, index) => (
+        {sections.map(({ heading, items: inSection, isPaid }, index) => (
           <Fragment key={heading ?? "all"}>
             {heading !== undefined && (
               <h2

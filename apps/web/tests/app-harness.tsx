@@ -32,6 +32,8 @@ import { Route as buildUpRoute } from "../src/routes/phrases.build.$id.tsx";
 import { Route as cardRoute } from "../src/routes/phrases.$id.index.tsx";
 import { Route as repliesRoute } from "../src/routes/phrases.$id.replies.tsx";
 import { Route as phraseRoute } from "../src/routes/phrases.$id.tsx";
+import { Route as wordSetRoute } from "../src/routes/phrases.words.$id.tsx";
+import { Route as wordsRoute } from "../src/routes/phrases.words.index.tsx";
 import { Route as plansRoute } from "../src/routes/plans.tsx";
 import { Route as savedRoute } from "../src/routes/saved.tsx";
 import { Route as helpRoute } from "../src/routes/settings.help.tsx";
@@ -210,6 +212,8 @@ function joinRoutes() {
   place(buildUpRoute, rootRoute, { id: "/phrases/build/$id", path: "/phrases/build/$id" });
   place(buildUpStepsRoute, buildUpRoute, { id: "/", path: "/" });
   place(buildUpRepliesRoute, buildUpRoute, { id: "/replies", path: "/replies" });
+  place(wordsRoute, rootRoute, { id: "/phrases/words/", path: "/phrases/words/" });
+  place(wordSetRoute, rootRoute, { id: "/phrases/words/$id", path: "/phrases/words/$id" });
   place(plansRoute, rootRoute, { id: "/plans", path: "/plans" });
   place(savedRoute, rootRoute, { id: "/saved", path: "/saved" });
   place(helpRoute, rootRoute, { id: "/settings/help", path: "/settings/help" });
@@ -219,6 +223,8 @@ function joinRoutes() {
     tabsRoute.addChildren([homeRoute, phrasesRoute]),
     phraseRoute.addChildren([cardRoute, repliesRoute]),
     buildUpRoute.addChildren([buildUpStepsRoute, buildUpRepliesRoute]),
+    wordsRoute,
+    wordSetRoute,
     plansRoute,
     savedRoute,
     helpRoute,

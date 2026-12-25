@@ -30,6 +30,8 @@ export interface ExchangeScreenProps {
   motion?: RideMotion | undefined;
   /** The list that the phrase was opened from, unless it is Phrases. */
   list?: PhraseListName | undefined;
+  /** The id of the Word Set that opened the phrase, for the way back. */
+  set?: string | undefined;
   /** The arrow back, when the exchange was not opened from the phrase itself. */
   back?: ReactNode;
 }
@@ -47,6 +49,7 @@ export function ExchangeScreen({
   memory,
   motion,
   list,
+  set,
   back,
 }: ExchangeScreenProps) {
   const [chosen, setChosen] = useState<Side>("theirs");
@@ -70,7 +73,7 @@ export function ExchangeScreen({
             <Link
               to="/phrases/$id"
               params={{ id: card.id }}
-              search={listSearch(list)}
+              search={listSearch(list, set)}
               aria-label="Back to the phrase"
               className={iconButtonClassName}
             >
