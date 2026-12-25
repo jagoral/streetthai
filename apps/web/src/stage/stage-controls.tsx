@@ -42,7 +42,7 @@ export interface StageOption<Option extends string> {
   readonly shortcut?: string;
 }
 
-/** Two choices on a stage; the chosen one is a soft pill. One is always chosen. */
+/** A few choices side by side; the chosen one is a soft pill. One is always chosen. */
 export function StageChoice<Option extends string>({
   label,
   options,
