@@ -7,6 +7,7 @@ import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { BuildUpDesktop } from "../src/features/build-up/build-up-desktop.tsx";
 import type { OpenStep } from "../src/features/steps/use-open-step.ts";
+import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createStageMemory, type StageMemory } from "../src/stage/stage-memory.ts";
 import { mountPaths, useRidePage } from "./ball-ride-harness.tsx";
 import {
@@ -313,6 +314,7 @@ async function open(
                 places={noPlaces}
                 access={free}
                 memory={memory}
+                focusReturn={createFocusReturn()}
                 audio={audio}
                 slower={slower}
                 voices={{

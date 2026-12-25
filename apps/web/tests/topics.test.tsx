@@ -4,6 +4,7 @@ import { page, userEvent } from "vitest/browser";
 import { lastAccessKey } from "../src/billing/last-access.ts";
 import { mountApp, useAppPage, type AppSetup } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
+import { placesKey } from "../src/features/topics/places.ts";
 import {
   boxOf,
   expectNoHorizontalOverflow,
@@ -14,6 +15,8 @@ import {
   expectBeside,
   swipeToNext,
 } from "./screen-checks.ts";
+import { frozenCatalog } from "./frozen-pack.ts";
+import { asTitle } from "../src/lib/as-title.ts";
 import { topicCatalog, topicLibrary, topicOf } from "./topic-library.ts";
 import { zoomText } from "./zoom-text.ts";
 
@@ -26,6 +29,11 @@ const afterPass: AppSetup = {
   serve: (server) => server.free(daysAfter(-20)),
 };
 const unknown: AppSetup = { signedInAs: learner, neverAnswers: true };
+
+/** The phrases of "First days", as the list on a desktop shows them. */
+const free = (frozenCatalog.topics.find(({ id }) => id === "first-days")?.scenes ?? [])
+  .flatMap(({ phrases }) => phrases)
+  .map(({ id, meaning }) => ({ id, title: asTitle(meaning) }));
 
 useAppPage("topics-test", [390, 844]);
 
@@ -421,6 +429,139 @@ describe("on a desktop", () => {
     },
   );
 
+  test.each(["Escape", "the arrow", "the browser"])(
+    "%s leads from a phrase to its row in the Topic",
+    async (way) => {
+      const app = await open("/topics/greetings");
+      focus(link("It was really delicious").element());
+      await userEvent.keyboard("{Enter}");
+      await expect.poll(app.address).toBe("/phrases/delicious");
+      await expect.element(link("Back to The Topic greetings")).toBeVisible();
+      if (way === "Escape") await userEvent.keyboard("{Escape}");
+      else if (way === "the arrow") await link("Back to The Topic greetings").click();
+      else app.router.history.back();
+      await expect.element(link("It was really delicious. Opened before.")).toHaveFocus();
+      expect(app.address()).toBe("/topics/greetings");
+    },
+  );
+
+  test("the way back from Start leads to the button, by mouse and by Enter", async () => {
+    const app = await open("/topics/greetings");
+    for (const [name, press] of [
+      ["Start: How much is this?", () => link("Start: How much is this?").click()],
+      [/^Continue: /, () => userEvent.keyboard("{Enter}")],
+    ] as const) {
+      await expect.element(page.getByRole("link", { name })).toBeVisible();
+      await press();
+      await expect.element(link("Back to The Topic greetings")).toBeVisible();
+      await userEvent.keyboard("{Escape}");
+      await expect.element(page.getByRole("link", { name: /^Continue: / })).toHaveFocus();
+      expect(app.address()).toBe("/topics/greetings");
+    }
+  });
+
+  test("after Down the way back leads to the phrase that is open now, and brings it into sight", async () => {
+    await page.viewport(1024, 500);
+    const app = await open("/topics/greetings");
+    await link("Start: How much is this?").click();
+    await expect.poll(app.address).toBe("/phrases/how-much");
+    await userEvent.keyboard("{ArrowDown}{ArrowDown}");
+    await expect.poll(app.address).toBe("/phrases/delicious");
+    await userEvent.keyboard("{Escape}");
+    const row = link("It was really delicious. Opened before.");
+    await expect.element(row).toHaveFocus();
+    await framesPassed();
+    const foot = document.querySelector('[data-slot="screen-footer"]') ?? document.body;
+    expect(boxOf(row.element()).bottom).toBeLessThanOrEqual(boxOf(foot).top);
+  });
+
+  test("after Down the way back of the browser leads to the phrase that is open now too", async () => {
+    const app = await open("/topics/greetings");
+    await link("How much is this?").click();
+    await expect.poll(app.address).toBe("/phrases/how-much");
+    await userEvent.keyboard("{ArrowDown}");
+    await expect.poll(app.address).toBe("/phrases/takeaway");
+    app.router.history.back();
+    await expect
+      .element(page.getByRole("link", { name: /^I'll take it to go.* Opened/ }))
+      .toHaveFocus();
+    expect(app.address()).toBe("/topics/greetings");
+  });
+
+  test.each([
+    ["Escape", 0],
+    ["the browser", 60],
+  ])("the way back by %s to Start leaves the page where it stood", async (by, place) => {
+    await page.viewport(1280, 380);
+    const app = await mountApp("/topics/first-days");
+    const start = page.getByRole("link", { name: /^Start: / });
+    await expect.element(start).toBeVisible();
+    if (place > 0) openStage().scrollTo({ top: place, behavior: "instant" });
+    await framesPassed();
+    const startLink = start.element();
+    if (startLink instanceof HTMLElement) startLink.click();
+    await expect.poll(app.address).toMatch(/^\/phrases\//);
+    await framesPassed();
+    if (by === "Escape") await userEvent.keyboard("{Escape}");
+    else app.router.history.back();
+    await expect.element(page.getByRole("link", { name: /^Continue: / })).toHaveFocus();
+    await framesPassed();
+    expect(openStage().scrollTop).toBe(place);
+  });
+
+  test("the browser's way back brings a phrase far down the Topic into sight", async () => {
+    await page.viewport(1280, 380);
+    const app = await mountApp("/topics/first-days");
+    const [first, last] = [free.at(0), free.at(-1)];
+    if (first === undefined || last === undefined) throw new Error("the Topic has no phrases");
+    await expect.element(page.getByRole("link", { name: first.title, exact: true })).toBeVisible();
+    openStage().scrollTo({ top: 60, behavior: "instant" });
+    await framesPassed();
+    await page.getByRole("link", { name: first.title, exact: true }).click();
+    await expect.poll(app.address).toBe(`/phrases/${first.id}`);
+    for (const { id } of free.slice(1)) {
+      await userEvent.keyboard("{ArrowDown}");
+      await expect.poll(app.address).toBe(`/phrases/${id}`);
+    }
+    app.router.history.back();
+    const row = page.getByRole("link", { name: `${last.title}`, exact: false }).last();
+    await expect.element(row).toHaveFocus();
+    await framesPassed();
+    const foot = document.querySelector('[data-slot="screen-footer"]') ?? document.body;
+    expect(boxOf(row.element()).top).toBeGreaterThanOrEqual(0);
+    expect(boxOf(row.element()).bottom).toBeLessThanOrEqual(boxOf(foot).top);
+  });
+
+  test("the line about new phrases leads back to the row of the phrase that it opened", async () => {
+    const app = await open("/topics/greetings", {
+      local: new Map([
+        [placesKey, JSON.stringify({ opened: ["delicious"], recent: ["delicious"] })],
+      ]),
+    });
+    await page.getByRole("link", { name: /^Not opened yet: / }).click();
+    await expect.poll(app.address).toBe("/phrases/how-much");
+    await expect.element(link("Back to The Topic greetings")).toBeVisible();
+    await userEvent.keyboard("{Escape}");
+    await expect.element(link("How much is this? Opened before.")).toHaveFocus();
+  });
+
+  test.each(["the list", "the menu"])(
+    "a phrase that was left another way does not take the focus when %s opens its Topic again",
+    async (way) => {
+      const app = await open("/topics/greetings");
+      await link("How much is this?").click();
+      await expect.element(link("Back to The Topic greetings")).toBeVisible();
+      await app.router.navigate(
+        way === "the menu" ? { to: "/food" } : { to: "/topics/$id", params: { id: "first-days" } },
+      );
+      if (way === "the list") await link("The Topic greetings, 3 phrases, 1 opened").click();
+      else await app.router.navigate({ to: "/phrases" });
+      await expect.element(link("How much is this? Opened before.")).toBeVisible();
+      await framesPassed();
+      expect(openStage().contains(document.activeElement)).toBe(false);
+    },
+  );
+
   test("Back from a phrase far down its list shows the open Topic in the list of Topics", async () => {
     await page.viewport(1280, 380);
     const app = await mountApp("/topics/first-days");
@@ -643,6 +784,11 @@ function rowNames(): readonly (string | null)[] {
 
 function headings(level: number): readonly (string | null)[] {
   return [...document.querySelectorAll(`main h${level}`)].map(({ textContent }) => textContent);
+}
+
+function focus(element: Element): void {
+  if (!(element instanceof HTMLElement)) throw new Error("not a control");
+  element.focus();
 }
 
 function openStage(): Element {
