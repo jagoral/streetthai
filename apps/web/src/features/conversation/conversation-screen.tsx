@@ -208,6 +208,10 @@ export function ConversationScreen({
   const tune = place.part === "learn" && place.key === "hello" ? "hello" : undefined;
   const placeName = "key" in place ? `${place.part}-${place.key}` : place.part;
 
+  const isHelpOver = look.isLow && hidesWords(run);
+  const note = step && (
+    <NoteText run={run} note={noteOf(run, step, voice)} name={placeName} isWide={isWide} />
+  );
   const showWords = hidesWords(run) && (
     <TextButton name={`${placeName}-show`} onClick={() => send({ type: "showed-words" })}>
       Show the words
@@ -353,7 +357,8 @@ export function ConversationScreen({
                   Preview Audio
                 </Text>
               )}
-              {look.isLow && showWords}
+              {isHelpOver && note}
+              {isHelpOver && showWords}
               {run.isWriting ? (
                 <NameField
                   name={choices.name}
@@ -367,7 +372,10 @@ export function ConversationScreen({
                   </p>
                   <div
                     onClick={talk.toggle}
-                    className={cn("cursor-pointer", isWide ? "mt-3" : "mt-5.5")}
+                    className={cn(
+                      "cursor-pointer",
+                      isWide ? "mt-3" : look.isLow ? "mt-2" : "mt-5.5",
+                    )}
                   >
                     <ConversationLine
                       tune={tune}
@@ -386,13 +394,8 @@ export function ConversationScreen({
                   </div>
                 </>
               )}
-              <NoteText
-                run={run}
-                note={noteOf(run, step, voice)}
-                name={placeName}
-                isWide={isWide}
-              />
-              {!look.isLow && showWords}
+              {!isHelpOver && note}
+              {!isHelpOver && showWords}
               {step.key === "own-name" &&
                 run.isOpen &&
                 !run.isWriting &&
@@ -428,7 +431,8 @@ export function ConversationScreen({
                 data-slot="conversation-player"
                 data-guarded={talk.isGuarded}
                 className={cn(
-                  "relative grid min-h-30 shrink-0 items-center",
+                  "relative grid shrink-0 items-center",
+                  look.isLow ? "min-h-25" : "min-h-30",
                   isWide ? "z-2 justify-center" : cn("z-3", footerClassName),
                   look.hasFixedButtons && "sticky bottom-0",
                 )}
