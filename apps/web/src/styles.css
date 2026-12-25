@@ -891,7 +891,30 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
   }
 
   .word-row-play {
-    @apply absolute inset-x-0 inset-y-0.75 rounded-[20px] transition-colors duration-140 ease-settle touch-control select-none active:bg-muted active:duration-0 aria-current:bg-card aria-current:active:bg-muted;
+    @apply absolute inset-x-0 inset-y-0.75 rounded-[20px] transition-colors duration-140 ease-settle touch-control select-none active:bg-muted active:duration-0 scroll-mt-20 scroll-mb-32;
+  }
+
+  /** The white ground of the row that plays. It lies under the words of all rows, so that it can slide. */
+  .word-row-fill {
+    @apply absolute inset-x-0 inset-y-0.75 -z-10 rounded-[20px] bg-card opacity-0 transition-opacity duration-(--fill-fade) ease-settle motion-reduce:duration-120 data-on:opacity-100;
+  }
+
+  .word-rows {
+    @apply isolate;
+
+    &[data-slides] .word-row-fill {
+      @apply transition-none;
+
+      &[data-on] {
+        animation: fill-slide var(--fill-slide) var(--ease-settle);
+      }
+    }
+  }
+
+  @keyframes fill-slide {
+    from {
+      transform: translateY(calc(-100% - 6px));
+    }
   }
 
   /** A word of a Word Set, English above Thai. With lanes they stand side by side where the text has room. */
@@ -900,17 +923,53 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
   }
 
   /** Under a single word the strokes stand closer, so that a low one belongs to its own word and not to the next. */
-  .word-lanes [data-slot="tone-stroke"] {
+  .word-lanes :is([data-slot="tone-stroke"], [data-slot="ring"]) {
     margin-top: -4px;
+  }
+
+  .word-lanes [data-slot="ring"] {
+    --background: var(--card);
+  }
+
+  .word-lanes-english {
+    @apply flex min-w-0 flex-col wrap-anywhere;
+  }
+
+  .word-lanes-thai {
+    @apply min-w-0;
   }
 
   @container (min-width: 264px) {
     .word-lanes-beside {
-      @apply grid grid-cols-[104px_minmax(0,1fr)] items-start gap-3 pt-2.75 pb-1.5 *:nth-1:pt-1;
+      @apply grid grid-cols-[104px_minmax(0,1fr)] grid-rows-[auto_1fr] items-start gap-x-3 gap-y-0 pt-2.75 pb-1.5;
+
+      & > .word-lanes-english {
+        @apply col-start-1 row-start-1 pt-1;
+      }
+
+      & > .word-lanes-thai {
+        @apply col-start-2 row-span-2 row-start-1;
+      }
+
+      & > .word-lanes-turn {
+        @apply col-start-1 row-start-2;
+      }
     }
 
     .word-lanes-beside.word-lanes-swatch {
-      @apply grid-cols-[32px_96px_minmax(0,1fr)] *:nth-1:pt-0 *:nth-2:pt-1;
+      @apply grid-cols-[32px_96px_minmax(0,1fr)];
+
+      & > .word-lanes-english {
+        @apply col-start-2;
+      }
+
+      & > .word-lanes-thai {
+        @apply col-start-3;
+      }
+
+      & > .word-lanes-turn {
+        @apply col-span-2 pt-1;
+      }
     }
   }
 

@@ -8,8 +8,10 @@ import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import type { RowCard } from "../phrases/phrase-row.tsx";
+import type { PlayAllPlace } from "./play-all.ts";
 import { rowLabel } from "./set-words.ts";
 import { swatches } from "./swatches.ts";
+import type { PlayAllHere } from "./use-play-all.ts";
 
 export interface WordRowProps {
   card: RowCard;
@@ -18,7 +20,18 @@ export interface WordRowProps {
   motion?: RideMotion | undefined;
   /** Whether this row was the last one to play. Only that one says that its clip failed. */
   isLast: boolean;
-  onPlay: (id: string) => void;
+  /** The place of the word in its set. */
+  index: number;
+  /** Hears a tap on the row. The row plays by itself unless the answer is `true`. */
+  onTap: (index: number, id: string, isPointer: boolean) => boolean;
+  /** What Play all does with this row now, or `undefined` while it is off or at another row. */
+  step: PlayAllPlace["step"] | undefined;
+  /** Another number at each clip that Play all starts. */
+  turn: number;
+  /** Whether Play all passed over this word, because its clip did not play. */
+  isPassedOver: boolean;
+  onHeard: () => void;
+  onBroken: PlayAllHere["onBroken"];
   /** Whether the English and the Thai stand side by side where the screen has room for it. */
   lanes: boolean;
   /** Whether the Thai came after the page. It fades in then, and the English stays. */
@@ -27,7 +40,8 @@ export interface WordRowProps {
 
 /**
  * One word of a Word Set. A tap anywhere on the row plays it, and a second tap stops it. The row that plays
- * has a white fill and a heavier English word. No ring waits on it, because every row plays.
+ * has a white fill and a heavier English word. No ring waits on it, because every row plays. After each word
+ * of Play all the ring stands at the start of its strokes, and the row says that it is the Learner's turn.
  */
 export const WordRow = memo(function WordRow({
   card: { id, meaning, lines },
@@ -35,43 +49,57 @@ export const WordRow = memo(function WordRow({
   audio,
   motion,
   isLast,
-  onPlay,
+  index,
+  onTap,
+  step,
+  turn,
+  isPassedOver,
+  onHeard,
+  onBroken,
   lanes,
   isLate,
 }: WordRowProps) {
   const errorId = useId();
   const line = lines[voice];
-  const playback = useClipPlayback({ audio, url: line.clip?.url });
+  const playback = useClipPlayback({
+    audio,
+    url: line.clip?.url,
+    autoPlay: step === "sounding",
+    turn,
+    onEnd: step === undefined ? undefined : onHeard,
+    onBroken: step === undefined ? undefined : onBroken,
+  });
   const ride = useBallRide({ playback, line, motion });
   const isPlayable = line.clip !== undefined;
-  const isPlaying = playback.status === "playing";
-  const hasFailed = isLast && playback.status === "failed";
+  const isMarked = step !== undefined || playback.status === "playing";
+  const isTurn = step === "turn";
+  const hasFailed = (isLast || isPassedOver) && playback.status === "failed" && step !== "arriving";
 
   return (
     <li data-slot="word-row" className="relative px-4">
+      <span aria-hidden="true" data-on={isMarked || undefined} className="word-row-fill" />
       {isPlayable && (
         <button
           type="button"
           data-practice=""
           aria-label={rowLabel(meaning, line.syllables)}
-          aria-current={isPlaying || undefined}
+          aria-current={isMarked || undefined}
           aria-describedby={hasFailed ? errorId : undefined}
-          onClick={() => {
-            onPlay(id);
-            playback.toggle();
+          onClick={({ detail }) => {
+            if (!onTap(index, id, detail > 0)) playback.toggle();
           }}
           className="word-row-play"
         />
       )}
       <WordLanes id={id} lanes={lanes}>
-        <div aria-hidden={isPlayable || undefined} className="flex min-w-0 flex-col wrap-anywhere">
-          <EnglishWord meaning={meaning} isHeavy={isPlaying} />
+        <div aria-hidden={isPlayable || undefined} className="word-lanes-english">
+          <EnglishWord meaning={meaning} isHeavy={isMarked} />
           {!isPlayable && <span className="text-ui-sm text-muted-foreground">No sound yet</span>}
         </div>
         <div
           aria-hidden={isPlayable || undefined}
           className={cn(
-            "min-w-0",
+            "word-lanes-thai",
             isLate && "transition-opacity duration-140 ease-settle starting:opacity-0",
           )}
         >
@@ -79,13 +107,18 @@ export const WordRow = memo(function WordRow({
             syllables={line.syllables}
             size="list"
             ride={isPlayable && isLast ? ride : undefined}
-            ring={false}
+            ring={isTurn}
           />
         </div>
+        <YourTurn isOn={isTurn} />
       </WordLanes>
       {hasFailed && (
         <div id={errorId} className="pointer-events-none relative pb-3">
-          <ClipError playback={playback} className="text-left text-pretty" />
+          <ClipError
+            playback={playback}
+            isLoud={step === undefined && !isPassedOver}
+            className="text-left text-pretty"
+          />
         </div>
       )}
     </li>
@@ -104,12 +137,15 @@ export function WaitingWordRow({ id, meaning, index }: WaitingWordRowProps) {
   return (
     <li data-slot="waiting-word-row" className="px-4">
       <WordLanes id={id} lanes>
-        <EnglishWord meaning={meaning} isHeavy={false} />
+        <div className="word-lanes-english">
+          <EnglishWord meaning={meaning} isHeavy={false} />
+        </div>
         <span
           aria-hidden="true"
-          className="mt-1 block h-5.5 max-w-full rounded-[8px] bg-secondary"
+          className="word-lanes-thai mt-1 block h-5.5 max-w-full rounded-[8px] bg-secondary"
           style={{ width: blockWidths[index % blockWidths.length] }}
         />
+        <YourTurn isOn={false} />
       </WordLanes>
     </li>
   );
@@ -135,6 +171,26 @@ function WordLanes({ id, lanes, children }: WordLanesProps) {
       )}
       {children}
     </div>
+  );
+}
+
+interface YourTurnProps {
+  isOn: boolean;
+}
+
+/** Keeps its place in every row, so that nothing moves when it comes. */
+function YourTurn({ isOn }: YourTurnProps) {
+  return (
+    <span
+      aria-hidden="true"
+      data-slot="your-turn"
+      className={cn(
+        "word-lanes-turn text-ui-sm whitespace-nowrap",
+        isOn ? "transition-opacity duration-140 ease-settle" : "invisible opacity-0",
+      )}
+    >
+      Your turn: say it
+    </span>
   );
 }
 

@@ -63,6 +63,7 @@ function OpenWordSet({ set }: OpenWordSetProps) {
       })}
       access={useTopicAccess(access, lastAccess)}
       audio={audio}
+      clock={clock}
       voice={useLearnerVoice(db)}
       focusReturn={focusReturn}
       onBack={() => listScroll.returnTo(from === "topic" ? phrasesOf(set.topicId) : wordsList)}

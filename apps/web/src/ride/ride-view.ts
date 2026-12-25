@@ -34,7 +34,8 @@ export interface RideView {
   fill(pathOf: (index: number) => string | undefined): void;
   /**
    * Scrolls when a syllable's row is out of sight or under the dock or the tab bar: the nearest
-   * `[data-ride-scroller]` around the phrase, else the page.
+   * `[data-ride-scroller]` around the phrase, else the page. Nothing scrolls inside `[data-ride-still]`,
+   * where the screen itself moves its list.
    */
   showRow(index: number, glide: boolean): void;
 }
@@ -115,7 +116,7 @@ export function viewOf(stage: RideStage): RideView | undefined {
     },
     showRow(index, glide) {
       const row = syllables[index]?.getBoundingClientRect();
-      if (row === undefined) return;
+      if (row === undefined || phrase.closest(stillSelector) !== null) return;
       const dock = play?.closest(dockSelector)?.getBoundingClientRect().top;
       const scroller = phrase.closest(scrollerSelector);
       const seen = scroller?.getBoundingClientRect() ?? {
@@ -139,6 +140,7 @@ const fillSelector = '[data-slot="tone-fill"]';
 /** Words that are not part of the line that is said, such as one that fades out. */
 const asideSelector = "[data-aside]";
 const scrollerSelector = "[data-ride-scroller]";
+const stillSelector = "[data-ride-still]";
 const dockSelector = '[data-slot="screen-footer"]';
 
 function pageScrollPaddingBottom(): number {
