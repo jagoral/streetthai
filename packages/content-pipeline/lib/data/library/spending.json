@@ -11,6 +11,14 @@
     "characters": 55,
     "credits": 30
   },
+  "animals 2026-12-25T18:19:41.233Z": {
+    "characters": 534,
+    "credits": 270
+  },
+  "animals 2026-12-25T18:23:44.143Z": {
+    "characters": 108,
+    "credits": 48
+  },
   "building-numbers 2026-12-25T16:30:18.803Z": {
     "characters": 554,
     "credits": 284
@@ -74,6 +82,10 @@
   "drinks 2026-12-25T18:00:49.779Z": {
     "characters": 88,
     "credits": 44
+  },
+  "drinks 2026-12-25T18:24:28.928Z": {
+    "characters": 22,
+    "credits": 12
   },
   "errands 2026-12-25T09:27:22.011Z": {
     "characters": 1859,
@@ -199,6 +211,10 @@
     "characters": 44,
     "credits": 24
   },
+  "i-you-we 2026-12-25T18:13:25.752Z": {
+    "characters": 69,
+    "credits": 36
+  },
   "in-your-room 2026-12-25T09:48:04.858Z": {
     "characters": 680,
     "credits": 344
@@ -253,6 +269,10 @@
   },
   "numbers 2026-12-25T09:22:39.410Z": {
     "characters": 23,
+    "credits": 12
+  },
+  "numbers 2026-12-25T18:24:15.329Z": {
+    "characters": 22,
     "credits": 12
   },
   "on-the-table 2026-12-25T09:46:04.495Z": {
@@ -310,6 +330,10 @@
   "places-in-town 2026-12-25T17:52:40.856Z": {
     "characters": 220,
     "credits": 112
+  },
+  "places-in-town 2026-12-25T18:24:22.330Z": {
+    "characters": 22,
+    "credits": 12
   },
   "plans 2026-12-25T08:37:09.937Z": {
     "characters": 2385,
@@ -495,8 +519,8 @@
     "characters": 63,
     "credits": 30
   },
-  "i-you-we 2026-12-25T18:13:25.752Z": {
-    "characters": 69,
-    "credits": 36
+  "drinks 2026-12-25T18:24:57.856Z": {
+    "characters": 22,
+    "credits": 12
   }
 }
