@@ -158,6 +158,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["hello", "go", "where"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/hello-reply-1-male-63ecc6150426.mp3",
                 "source": "preview",
@@ -203,6 +204,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["hello", "go", "where"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/hello-reply-1-female-b628f9b324fd.mp3",
                 "source": "preview",
@@ -268,6 +270,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["hello", "eat", "meal", "already", "or", "not yet"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/hello-reply-2-male-25a076d7d91f.mp3",
                 "source": "preview",
@@ -328,6 +331,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["hello", "eat", "meal", "already", "or", "not yet"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/hello-reply-2-female-61c9f8de5177.mp3",
                 "source": "preview",
@@ -460,6 +464,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["eat", "meal", "already"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/eaten-yet-reply-1-male-10365fc78aed.mp3",
                 "source": "preview",
@@ -495,6 +500,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["eat", "meal", "already"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/eaten-yet-reply-1-female-7d3f48ee41af.mp3",
                 "source": "preview",
@@ -545,6 +551,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["not yet", "at all", "and", "you", "what about"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/eaten-yet-reply-2-male-08d82a8ee3a6.mp3",
                 "source": "preview",
@@ -590,6 +597,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["not yet", "at all", "and", "you", "what about"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/eaten-yet-reply-2-female-57141d11e1d4.mp3",
                 "source": "preview",
@@ -717,6 +725,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["eat", "what", "before now"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/eaten-already-reply-1-male-53988601d125.mp3",
                 "source": "preview",
@@ -757,6 +766,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["eat", "what", "before now"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/eaten-already-reply-1-female-0ffad5e525b5.mp3",
                 "source": "preview",
@@ -802,6 +812,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["good", "already", "go", "where"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/eaten-already-reply-2-male-3cfbaf1b3874.mp3",
                 "source": "preview",
@@ -842,6 +853,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["good", "already", "go", "where"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/eaten-already-reply-2-female-0983478be55a.mp3",
                 "source": "preview",
@@ -979,6 +991,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["come", "eat", "meal", "right away"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/not-yet-hungry-reply-1-male-2b32fa8e275e.mp3",
                 "source": "preview",
@@ -1019,6 +1032,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["come", "eat", "meal", "right away"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/not-yet-hungry-reply-1-female-dfafe740016d.mp3",
                 "source": "preview",
@@ -1064,6 +1078,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["take", "what", "good"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/not-yet-hungry-reply-2-male-8696a56e3f35.mp3",
                 "source": "preview",
@@ -1104,6 +1119,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["take", "what", "good"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/not-yet-hungry-reply-2-female-4c058e9e1d9f.mp3",
                 "source": "preview",
@@ -1216,6 +1232,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["go", "walk", "for fun"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/where-off-to-reply-1-male-aca05f4b10e6.mp3",
                 "source": "preview",
@@ -1251,6 +1268,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["go", "walk", "for fun"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/where-off-to-reply-1-female-d3aa339bc797.mp3",
                 "source": "preview",
@@ -1291,6 +1309,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["go", "market"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/where-off-to-reply-2-male-c29eabd7e929.mp3",
                 "source": "preview",
@@ -1326,6 +1345,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["go", "market"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/where-off-to-reply-2-female-cee84ecaac27.mp3",
                 "source": "preview",
@@ -1463,6 +1483,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["hot", "okay?", "take", "water", "go", "with you"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/out-for-walk-reply-1-male-9a5627680369.mp3",
                 "source": "preview",
@@ -1513,6 +1534,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["hot", "okay?", "take", "water", "go", "with you"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/out-for-walk-reply-1-female-ee94ea5073f2.mp3",
                 "source": "preview",
@@ -1563,6 +1585,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["eat", "meal", "already", "or", "not yet"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/out-for-walk-reply-2-male-cfa707eb7caa.mp3",
                 "source": "preview",
@@ -1608,6 +1631,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["eat", "meal", "already", "or", "not yet"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/out-for-walk-reply-2-female-6fd7e42abaf9.mp3",
                 "source": "preview",
@@ -1760,6 +1784,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["that", "surely", "long time", "very", "really"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/long-time-no-see-reply-1-male-47efca3ab020.mp3",
                 "source": "preview",
@@ -1805,6 +1830,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["that", "surely", "long time", "very", "really"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/long-time-no-see-reply-1-female-b21d9a32d518.mp3",
                 "source": "preview",
@@ -1855,6 +1881,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["go", "stay", "way", "north", "before now"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/long-time-no-see-reply-2-male-d1b72de11256.mp3",
                 "source": "preview",
@@ -1900,6 +1927,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["go", "stay", "way", "north", "before now"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/long-time-no-see-reply-2-female-df2291481173.mp3",
                 "source": "preview",
@@ -2037,6 +2065,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["sleep", "well", "very"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/slept-well-reply-1-male-83a87f67e549.mp3",
                 "source": "preview",
@@ -2077,6 +2106,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["sleep", "well", "very"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/slept-well-reply-1-female-df896d4e4a98.mp3",
                 "source": "preview",
@@ -2127,6 +2157,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["sleep", "not very", "soundly"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/slept-well-reply-2-male-b31dd0585524.mp3",
                 "source": "preview",
@@ -2172,6 +2203,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["sleep", "not very", "soundly"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/slept-well-reply-2-female-a42858a6bbab.mp3",
                 "source": "preview",
@@ -2294,6 +2326,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["well", "good"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/hows-it-going-reply-1-male-4efb2f74df3b.mp3",
                 "source": "preview",
@@ -2329,6 +2362,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["well", "good"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/hows-it-going-reply-1-female-6bc067d5440a.mp3",
                 "source": "preview",
@@ -2364,6 +2398,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["work", "busy"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/hows-it-going-reply-2-male-db6e8be64230.mp3",
                 "source": "preview",
@@ -2394,6 +2429,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["work", "busy"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/hows-it-going-reply-2-female-81d6b83ff677.mp3",
                 "source": "preview",
@@ -2511,6 +2547,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["good", "already"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/im-good-reply-1-male-f5bc4b2f9d97.mp3",
                 "source": "preview",
@@ -2541,6 +2578,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["good", "already"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/im-good-reply-1-female-200fa04f4778.mp3",
                 "source": "preview",
@@ -2586,6 +2624,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["but", "look", "tired", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/im-good-reply-2-male-d417e17c4507.mp3",
                 "source": "preview",
@@ -2626,6 +2665,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["but", "look", "tired", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/im-good-reply-2-female-1eff41686eba.mp3",
                 "source": "preview",
@@ -2753,6 +2793,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["sit", "where", "any", "can", "go ahead"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/table-for-two-reply-1-male-37dd1f580828.mp3",
                 "source": "preview",
@@ -2803,6 +2844,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["sit", "where", "any", "can", "go ahead"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/table-for-two-reply-1-female-f971ef5e0b49.mp3",
                 "source": "preview",
@@ -2848,6 +2890,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["wait", "a little", "can", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/table-for-two-reply-2-male-5136aa2dfdcd.mp3",
                 "source": "preview",
@@ -2888,6 +2931,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["wait", "a little", "can", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/table-for-two-reply-2-female-3fd28513caaf.mp3",
                 "source": "preview",
@@ -3025,6 +3069,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["that", "surely", "hot", "very"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/so-hot-today-reply-1-male-b8a5fdcf9ef3.mp3",
                 "source": "preview",
@@ -3065,6 +3110,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["that", "surely", "hot", "very"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/so-hot-today-reply-1-female-c237a0fde3fe.mp3",
                 "source": "preview",
@@ -3115,6 +3161,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["in a moment", "rain", "probably", "fall"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/so-hot-today-reply-2-male-ef551335ca20.mp3",
                 "source": "preview",
@@ -3160,6 +3207,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["in a moment", "rain", "probably", "fall"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/so-hot-today-reply-2-female-3669cbd60512.mp3",
                 "source": "preview",
@@ -3272,6 +3320,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["never mind"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/sorry-reply-1-male-67e89d0554d0.mp3",
                 "source": "preview",
@@ -3307,6 +3356,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["never mind"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/sorry-reply-1-female-483a18814007.mp3",
                 "source": "preview",
@@ -3362,6 +3412,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["never mind", "just a little", "only"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/sorry-reply-2-male-641cfa7ceeb8.mp3",
                 "source": "preview",
@@ -3412,6 +3463,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["never mind", "just a little", "only"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/sorry-reply-2-female-abea20ba1336.mp3",
                 "source": "preview",
@@ -3519,6 +3571,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["happy"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/thank-you-reply-1-male-2634ac373876.mp3",
                 "source": "preview",
@@ -3549,6 +3602,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["happy"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/thank-you-reply-1-female-9b41e9b885cc.mp3",
                 "source": "preview",
@@ -3589,6 +3643,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["never mind"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/thank-you-reply-2-male-f3dd7a1d0c23.mp3",
                 "source": "preview",
@@ -3624,6 +3679,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["never mind"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/thank-you-reply-2-female-157e73e2ee3f.mp3",
                 "source": "preview",
@@ -3756,6 +3812,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["never mind"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/thank-you-so-much-reply-1-male-32aed362d9f1.mp3",
                 "source": "preview",
@@ -3791,6 +3848,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["never mind"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/thank-you-so-much-reply-1-female-9364da20cd2f.mp3",
                 "source": "preview",
@@ -3861,6 +3919,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["have", "anything", "then", "tell", "can", "always", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/thank-you-so-much-reply-2-male-f9b7484b413c.mp3",
                 "source": "preview",
@@ -3926,6 +3985,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["have", "anything", "then", "tell", "can", "always", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/thank-you-so-much-reply-2-female-892ed756f62c.mp3",
                 "source": "preview",
@@ -4232,6 +4292,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["and then", "meet", "each other"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/im-off-see-you-reply-1-male-3a343fe23fe5.mp3",
                 "source": "preview",
@@ -4267,6 +4328,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["and then", "meet", "each other"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/im-off-see-you-reply-1-female-2013a295f766.mp3",
                 "source": "preview",
@@ -4302,6 +4364,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["go", "where"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/im-off-see-you-reply-2-male-74331797692e.mp3",
                 "source": "preview",
@@ -4332,6 +4395,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["go", "where"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/im-off-see-you-reply-2-female-31f20670167b.mp3",
                 "source": "preview",
@@ -4499,6 +4563,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["thank you", "take care of", "yourself", "too", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/take-care-reply-1-male-0a1ca364d230.mp3",
                 "source": "preview",
@@ -4559,6 +4624,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["thank you", "take care of", "yourself", "too", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/take-care-reply-1-female-2419c13debdd.mp3",
                 "source": "preview",
@@ -4614,6 +4680,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["return", "come", "and then", "meet", "each other", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/take-care-reply-2-male-245ee9c77b89.mp3",
                 "source": "preview",
@@ -4664,6 +4731,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["return", "come", "and then", "meet", "each other", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/take-care-reply-2-female-82181a551b84.mp3",
                 "source": "preview",
