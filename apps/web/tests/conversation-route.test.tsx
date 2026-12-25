@@ -1,6 +1,10 @@
 import { describe, expect, test, onTestFinished } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { conversationKey, placeKey } from "../src/features/conversation/conversation-store.ts";
+import {
+  conversationKey,
+  placeKey,
+  practiceKey,
+} from "../src/features/conversation/conversation-store.ts";
 import { politeWordKey, startedKey } from "../src/db/learner-voice-store.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { conversationCatalog as content } from "./conversation-library.ts";
@@ -178,6 +182,61 @@ describe("the ways in", () => {
     expect([local.has(startedKey), page.getByText(note).elements()]).toEqual([true, []]);
   });
 
+  test("the last page ends it, so the app opens with Home also when it was closed there", async () => {
+    const local = new Map([
+      [politeWordKey, "krap"],
+      [placeKey, "talk nice-too"],
+      [conversationKey, spoken],
+    ]);
+    const app = await mountApp("/", { content, local, isNew: true });
+    await page.getByRole("button", { name: /^Go on with Bee/ }).click();
+    await playerOpen();
+    expect(local.has(startedKey)).toBe(false);
+    await page.getByRole("button", { name: /^Next/ }).click();
+    await seen("You can introduce yourself in Thai.");
+    await expect.poll(() => [local.has(startedKey), local.get(placeKey)]).toEqual([true, ""]);
+    await page.getByRole("button", { name: "Go to Home" }).click();
+    await seen("StreetThai");
+    expect([app.address(), app.router.history.canGoBack()]).toEqual(["/", false]);
+    expect(page.getByText(note).elements()).toEqual([]);
+  });
+
+  test("a practice goes on where it was left, and the way back to Bee stays", async () => {
+    const local = new Map([
+      [politeWordKey, "krap"],
+      [placeKey, "talk own-name"],
+      [practiceKey, "learn name"],
+      [conversationKey, spoken],
+    ]);
+    hideTabBar();
+    const app = await mountApp("/", { content, local, isNew: true });
+    await expect
+      .element(page.getByRole("button", { name: "Go on with Bee, line 3" }))
+      .toBeVisible();
+    await page.getByRole("button", { name: "Go on practising, line 4" }).click();
+    await seen("My name’s Bee.");
+    await playerOpen();
+    expect([app.address(), app.audio.started]).toEqual(["/hello#4", []]);
+    await next.click();
+    await seen("Where are you from?");
+    await expect.poll(() => local.get(practiceKey)).toBe("learn ask-country");
+    expect(local.get(placeKey)).toBe("talk own-name");
+  });
+
+  test("an answer that was taken back during a practice comes first, with one way to the first line", async () => {
+    const local = new Map([
+      [politeWordKey, "krap"],
+      [placeKey, "talk own-name"],
+      [practiceKey, "learn nice"],
+      [conversationKey, JSON.stringify({ name: "", country: "from-uk" })],
+    ]);
+    await mountApp("/", { content, local, isNew: true });
+    await expect.element(page.getByRole("button", { name: "Go on from line 7" })).toBeVisible();
+    await expect
+      .element(page.getByRole("button", { name: "Start again from line 1" }))
+      .toBeInTheDocument();
+  });
+
   test.for([
     { at: "/topics/introducing-yourself", width: 390 },
     { at: "/topics/introducing-yourself", width: 1440 },
@@ -235,7 +294,7 @@ describe("the ways in", () => {
     hideTabBar();
     const app = await mountApp("/", { content, local, isNew: true });
     const goOn = page.getByRole("button", { name: "Go on with Bee, line 3" });
-    const again = page.getByRole("button", { name: "Practise lines 1 to 10 first" });
+    const again = page.getByRole("button", { name: "Practise all 10 lines again first" });
     await expect.element(goOn).toBeVisible();
     await again.click();
     await seen("Hello!");
