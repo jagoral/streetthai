@@ -163,9 +163,9 @@
         "line": "ได้=dâai:f _ ลอง=lɔɔng:m ตรงนั้น=dtrong:m-nán:h *"
       },
       {
-        "meaning": "Yes. What size do you wear?",
-        "question": true,
-        "line": "ได้=dâai:f _ ใส่=sài:l ไซส์=sái:h ไหน=nǎi:r *"
+        "meaning": "Of course. There is a mirror here.",
+        "question": false,
+        "line": "ได้=dâai:f เลย=ləəi:m _ ตรงนี้=dtrong:m-níi:h มี=mii:m กระจก=grà:l-jòk:l *"
       }
     ]
   },

@@ -41,14 +41,14 @@ test("every recordable item has its own id", () => {
 });
 
 test("the library has the agreed size", () => {
-  expect(topics).toHaveLength(21);
+  expect(topics).toHaveLength(22);
   expect(phrases.length).toBeGreaterThanOrEqual(190);
-  expect(phrases.length).toBeLessThanOrEqual(355);
+  expect(phrases.length).toBeLessThanOrEqual(372);
   expect(buildUps).toHaveLength(8);
   expect(toneItems).toHaveLength(40);
   const words = wordSets.flatMap((set) => set.words);
   expect(words.length).toBeGreaterThanOrEqual(75);
-  expect(words.length).toBeLessThanOrEqual(335);
+  expect(words.length).toBeLessThanOrEqual(362);
 });
 
 test("the Sound Spelling intro has the words of its screens, and those that left it are proposed as cut", () => {

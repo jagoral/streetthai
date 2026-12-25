@@ -1,0 +1,34 @@
+{
+  "word-bitter": {
+    "meaning": "bitter",
+    "line": "ขม=kǒm:r=bitter"
+  },
+  "word-bland": {
+    "meaning": "bland",
+    "line": "จืด=jʉ̀ʉt:l=bland"
+  },
+  "word-oily": {
+    "meaning": "oily, rich",
+    "line": "มัน=man:m=oily,_rich"
+  },
+  "word-salty": {
+    "meaning": "salty",
+    "line": "เค็ม=kem:m=salty"
+  },
+  "word-sour": {
+    "meaning": "sour",
+    "line": "เปรี้ยว=bprîao:f=sour"
+  },
+  "word-spicy": {
+    "meaning": "spicy",
+    "line": "เผ็ด=pèt:l=spicy"
+  },
+  "word-sweet": {
+    "meaning": "sweet",
+    "line": "หวาน=wǎan:r=sweet"
+  },
+  "word-tasty": {
+    "meaning": "delicious",
+    "line": "อร่อย=à:l-rɔ̀i:l=delicious"
+  }
+}

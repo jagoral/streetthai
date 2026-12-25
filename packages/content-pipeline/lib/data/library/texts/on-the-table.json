@@ -1,0 +1,34 @@
+{
+  "word-bowl": {
+    "meaning": "small bowl",
+    "line": "ถ้วย=tûai:f=small_bowl"
+  },
+  "word-chopsticks": {
+    "meaning": "chopsticks",
+    "line": "ตะเกียบ=dtà:l-gìap:l=chopsticks"
+  },
+  "word-fish-sauce": {
+    "meaning": "fish sauce",
+    "line": "น้ำปลา=nám:h-bplaa:m=fish_sauce"
+  },
+  "word-fork": {
+    "meaning": "fork",
+    "line": "ส้อม=sɔ̂m:f=fork"
+  },
+  "word-ice": {
+    "meaning": "ice",
+    "line": "น้ำแข็ง=nám:h-kɛ̌ng:r=ice"
+  },
+  "word-knife": {
+    "meaning": "knife",
+    "line": "มีด=mîit:f=knife"
+  },
+  "word-spoon": {
+    "meaning": "spoon",
+    "line": "ช้อน=chɔ́ɔn:h=spoon"
+  },
+  "word-straw": {
+    "meaning": "straw",
+    "line": "หลอด=lɔ̀ɔt:l=straw"
+  }
+}

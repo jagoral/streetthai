@@ -1314,6 +1314,27 @@
       "date": "2026-12-25"
     }
   ],
+  "brought-you-something": [
+    {
+      "textHash": "0652f6b2a50caa1d355575274a1705031ef48c376b6481f1ed62bfa177e96167",
+      "backTranslation": {
+        "line": "I've brought you a little something. (I have a gift for you.)",
+        "replies": ["You really didn't have to bring anything.", "Thank you so much."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "build-can": [
     {
       "textHash": "af2df966a1444dee460dbbba0b03ef56cfcbf212de9ee49d00a0ab896d2c80d7",
@@ -1881,6 +1902,76 @@
       "backTranslation": {
         "line": "Can I go in?",
         "replies": ["Yes, please come in.", "We're closed today."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "can-i-help": [
+    {
+      "textHash": "c782b440a0f72926da42f70e8c4e7b44a49d9ea5dd5ae1bcf2ab546f348dc15a",
+      "backTranslation": {
+        "line": "Can I help? (Do you want me to help?)",
+        "replies": ["No need, just sit down.", "Yes, please help carry the plates over."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "Reply 2 opens with the word that grants a request or a permission ('can do'). To accept an offer of help it sounds slightly off; a host would say 'great' or go straight to 'please take the plates'."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "3b16c857c9d5c428b53bb4b3749ea2b36469eca16e7a97dadf6aae696a881e3a",
+      "backTranslation": {
+        "line": "Would you like me to help? / Do you want some help?",
+        "replies": [
+          "No need. Go ahead and sit down.",
+          "Thanks. Please carry the plates over there."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 1
+      },
+      "problems": [
+        "Reply 2 (Please take the plates) does not say where to carry them, so it sounds unfinished. Name the place, such as the table, or ask for a simpler job.",
+        "The tip overstates its point: without the first word, the question with its question ending would still usually be heard as an offer, or at worst as 'will you help?', not as a call for help. Say only that the first word makes it clear that you are the one helping."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "6910545e86f46bb05b2416db658fc18c92b60470a80fa5c71f20eac2a20bc526",
+      "backTranslation": {
+        "line": "Do you want me to help? / Can I give you a hand?",
+        "replies": [
+          "No need, just have a seat.",
+          "Thanks. Please carry the plates (or dishes) to the table."
+        ]
       },
       "scores": {
         "meaning": 2,
@@ -2779,6 +2870,27 @@
       "backTranslation": {
         "line": "See you on Thursday.",
         "replies": ["See you on Thursday.", "Morning or afternoon?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "come-and-visit-me": [
+    {
+      "textHash": "51aa155be5d881feb5e3c85b940c2b2b9d56c559b026812b6468b09728402b8d",
+      "backTranslation": {
+        "line": "Come and visit my place some time. (Come and visit our home some time.)",
+        "replies": ["I'll definitely come.", "What day are you free?"]
       },
       "scores": {
         "meaning": 2,
@@ -4422,6 +4534,27 @@
       "date": "2026-12-24"
     }
   ],
+  "get-home-safely": [
+    {
+      "textHash": "cdaf2b75e1d500567e715ef5a1d6ceec87fd1d9d20e0404d77b477a02ef5ffe6",
+      "backTranslation": {
+        "line": "Get home safely.",
+        "replies": ["Thank you, you too.", "See you later."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "get-past": [
     {
       "textHash": "4cbc2fba36f59dc3d415daa81ad148bd05598f6bbc39a83f1aa4c7af10876308",
@@ -5239,6 +5372,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "have-to-go-now": [
+    {
+      "textHash": "f728f7c7489349a96dd15e4fd69f1605b55fce00e7b598d0439c356a4f9061b7",
+      "backTranslation": {
+        "line": "I have to go now.",
+        "replies": ["Are you leaving already?", "Come again."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "headache": [
@@ -6082,6 +6236,27 @@
       "date": "2026-12-25"
     }
   ],
+  "im-here": [
+    {
+      "textHash": "294b617c9067de30beab79a23622c3671f348ce4a5f75926a1469937e65ceec1",
+      "backTranslation": {
+        "line": "I'm here. (I've arrived.)",
+        "replies": ["I'm on my way down.", "Come on in, the door is open."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "im-lost": [
     {
       "textHash": "96fbb4bc22074631b7286da0b151f6b9ab0fa82ea40e6d782fc1de77d8540f2d",
@@ -6617,6 +6792,27 @@
       "date": "2026-12-24"
     }
   ],
+  "is-anyone-home": [
+    {
+      "textHash": "3c2e72ef0ce269a1be81a24fb315b562439f7e7505c40a27cb2d1880ab606db4",
+      "backTranslation": {
+        "line": "Is anybody there? (Is anyone home?)",
+        "replies": ["Yes, I'm here, come on in.", "Just a moment, please."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "is-it-far": [
     {
       "textHash": "ce648aa77981bcf40b31a934fec67de7f8eab5d998082708152c181f8b87cdf7",
@@ -6949,6 +7145,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "just-a-little": [
+    {
+      "textHash": "80aa8d3530a3982b1ae6c0bf53fb728582f1091d518ac5d4da4102e61480cafb",
+      "backTranslation": {
+        "line": "Just a little is enough. (Just a little, please.)",
+        "replies": ["Is this much enough?", "Do have some more. (Go on, eat some more.)"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "just-a-trim": [
@@ -8300,6 +8517,27 @@
       "date": "2026-12-25"
     }
   ],
+  "lovely-home": [
+    {
+      "textHash": "812a5532030fab647623927048407b85791a0854cc939f5e8db7dea8302774ad",
+      "backTranslation": {
+        "line": "Your home is so lovely. (What a nice house to live in.)",
+        "replies": ["Thank you.", "Please have a seat."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "lower-the-price": [
     {
       "textHash": "26ae2a4d70cb2e4e6a96f34a47d2bf790775fd136705f5d843074642034f053c",
@@ -8344,6 +8582,27 @@
       "backTranslation": {
         "line": "Can you lower the price?",
         "replies": ["I'll take twenty baht off for you.", "This is already the cheapest."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "made-this-yourself": [
+    {
+      "textHash": "15ffc2b4878a4d25be3c301070ba0137ed6a3189fefc2cb8f6225c976e46ac37",
+      "backTranslation": {
+        "line": "Did you make it yourself? (impressed)",
+        "replies": ["Yes, I made it myself.", "No, I bought it at the market."]
       },
       "scores": {
         "meaning": 2,
@@ -9714,6 +9973,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "one-pad-thai": [
+    {
+      "textHash": "72e7d5e3be94edbe78fd72116d72c11850eb9e08e61cf175b7adbad63241dd3e",
+      "backTranslation": {
+        "line": "One plate of pad thai, please.",
+        "replies": ["Is that all?", "Shrimp or pork?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "order-holy-basil": [
@@ -12298,6 +12578,27 @@
       "date": "2026-12-25"
     }
   ],
+  "smells-so-good": [
+    {
+      "textHash": "33f71446c4482f2584fe23ed6e9670c5f243a00375d24290f7502cdaca1a8f53",
+      "backTranslation": {
+        "line": "It smells really good.",
+        "replies": ["It's ready. (It's done.)", "Let's eat."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "so-beautiful": [
     {
       "textHash": "f26222465ad80bb2380a863ceed1b339f715f02863ab42c3b55927945f22d4a6",
@@ -12483,6 +12784,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "some-more-please": [
+    {
+      "textHash": "3c00f8b7bf6214d10839a373a0026c1c8d08a6fac38173f34df93f8eb26b0290",
+      "backTranslation": {
+        "line": "Can I have a little more, please?",
+        "replies": ["Sure, go ahead.", "Eat as much as you like."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "sorry": [
@@ -13565,6 +13887,48 @@
       "date": "2026-12-25"
     }
   ],
+  "thank-you-for-today": [
+    {
+      "textHash": "41c51dc9323d8c92b0299adde5d40f24bbc1008a729ae5d631c0fdf6e768e50a",
+      "backTranslation": {
+        "line": "Thank you very much for today.",
+        "replies": ["You're welcome. (My pleasure.)", "Come again any time."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The Thai says 'thank you very much', and the Word Meanings show 'very much', but the card's meaning says only 'Thank you for today'. Either add 'so much' to the meaning or drop that word from the Thai."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "30da59df919895c9adffdaad9636f3c98bee063ec7b887e53f83900835a88369",
+      "backTranslation": {
+        "line": "Thank you very much for today.",
+        "replies": ["You're welcome. / My pleasure.", "You can come again any time."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "thank-you-so-much": [
     {
       "textHash": "85a19a2103aec9dad40c5afe0f2bed1991239d1d0402513b0c4fb3e9382f05a3",
@@ -13626,6 +13990,29 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "thats-enough": [
+    {
+      "textHash": "1e325f5115cae7de8dfcc1ec65d80ef5f50100317657e3afdeed7c2f2c48cdf1",
+      "backTranslation": {
+        "line": "That's enough, thank you. (I've had enough, thanks.)",
+        "replies": ["Are you sure?", "You've only eaten a little bit."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 1,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Saying 'enough already' to a host is a little blunt, even with thanks. Saying 'I'm full' is the gentler everyday way to stop somebody who keeps filling your plate; the card has it only in the tip."
+      ],
+      "better": "อิ่มแล้ว ขอบคุณครับ",
+      "date": "2026-12-25"
     }
   ],
   "thats-right": [
@@ -13730,6 +14117,29 @@
       },
       "problems": [],
       "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "this-is-my-friend": [
+    {
+      "textHash": "4e2ee4bb7e91dd7c25af07153827f7e27d32269e00c966f1a47a3521ca111091",
+      "backTranslation": {
+        "line": "This is my friend.",
+        "replies": ["Hello, come on in.", "Nice to meet you."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 1,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The casual word for 'my' (also 'our') is fine between close friends, but it sits a little oddly with the polite particle, and it is too casual if the friend's parents open the door. The tip does not say that the line is for a friend."
+      ],
+      "better": "นี่เพื่อนผมครับ",
       "date": "2026-12-25"
     }
   ],
@@ -15088,6 +15498,25 @@
       ],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "d0578d39c4460d0d1d3a0724c34d77236cd18bc9e690a94bb31077c6956d3e69",
+      "backTranslation": {
+        "line": "Can I try on this shirt, please?",
+        "replies": ["Yes, try it on over there.", "Sure, go ahead. There's a mirror right here."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "turn-left-here": [
@@ -16196,6 +16625,50 @@
       ],
       "better": "เมื่อวานทำอะไรบ้างครับ",
       "date": "2026-12-24"
+    }
+  ],
+  "what-dish-is-this": [
+    {
+      "textHash": "cace966729bfe242b749c70ff9edbc6675a11628f0c6ef5cf8263cded1124a65",
+      "backTranslation": {
+        "line": "What is this called?",
+        "replies": ["Green curry.", "You're sure to like it."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 0,
+        "consistency": 2
+      },
+      "problems": [
+        "Reply 2, 'You will like it', does not answer the question 'What is this called?'. A reply must give a name or say something about the name, for example another dish name or 'I don't know what it is called either'."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "5f44332994cb7b6709eedffedff0303aca3de6a945791721df5539c0748167d3",
+      "backTranslation": {
+        "line": "What is this one called?",
+        "replies": ["Green curry.", "It's called khao soi (northern curry noodle soup)."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "A shorter respectful line is common at the table: just 'What is this?', without the words for 'called'. It gets the same answers. The longer line is natural and is justified only if the card must teach how to ask for a name."
+      ],
+      "better": "อันนี้อะไรครับ",
+      "date": "2026-12-25"
     }
   ],
   "what-do-you-do": [
@@ -17784,6 +18257,27 @@
       "date": "2026-12-25"
     }
   ],
+  "word-bitter": [
+    {
+      "textHash": "7766129e107205001296698624f1dd702fb2d1fe38bd8c7a5427dbd2147eda97",
+      "backTranslation": {
+        "line": "Bitter",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-black": [
     {
       "textHash": "efb157c02f47322e703a4237e9734e5f043e27ceeef6b47f13c5b457d0fc84de",
@@ -17824,6 +18318,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-bland": [
+    {
+      "textHash": "7a865aeb2dfeacb9d3825cdf32b626161a14c7f56cedd2ff0249be3cad505c25",
+      "backTranslation": {
+        "line": "Bland (lacking flavour, not salty enough)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-blended": [
@@ -17906,6 +18421,50 @@
         "consistency": 2
       },
       "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-bowl": [
+    {
+      "textHash": "e260bcda3471e2873f74f8409634d7c47f6c891a5804bdd7a65a1f589617a863",
+      "backTranslation": {
+        "line": "Cup; also a small bowl",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "On its own the word is heard as 'cup' as much as 'small bowl', and the card does not mention 'cup'. The Word Meaning says only 'bowl', without 'small', so it does not set this word apart from the larger noodle bowl."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "9bd098b09c843225c9a84bc3265bdb05ca33486b88c2996ba5c04d5019a5ad91",
+      "backTranslation": {
+        "line": "A cup or small bowl (the small, rounded kind for soup, sauce or dessert).",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Small doubt: the word also covers a small cup, which the card does not say. The meaning 'small bowl' is still right for a table setting."
+      ],
       "better": null,
       "date": "2026-12-25"
     }
@@ -18148,6 +18707,27 @@
       "textHash": "b6d60f8c61e19dfae341febe73343eb95364dc44aa5e1bc73f88f20c5cbcc958",
       "backTranslation": {
         "line": "child, kid",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-chopsticks": [
+    {
+      "textHash": "db26d87f000a5aa45374a6632e1999253377a87c72667dd74933c9fbf42525c5",
+      "backTranslation": {
+        "line": "Chopsticks",
         "replies": []
       },
       "scores": {
@@ -19412,6 +19992,27 @@
       "date": "2026-12-24"
     }
   ],
+  "word-fish-sauce": [
+    {
+      "textHash": "ba5b424c1760807ee2607fc2cf3bb4f5c5c5aef5fe1c43b00e0004671608ec14",
+      "backTranslation": {
+        "line": "Fish sauce",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-five": [
     {
       "textHash": "0b1b1b8796da4dfa13c70d07cc14b57272491ab683b25b77bf7e68a115187651",
@@ -19501,6 +20102,27 @@
       "textHash": "00409d0c6be974b164ce3739530f44d79992ca472793a514f00ce66cc3077c81",
       "backTranslation": {
         "line": "foreigner (a person from another country)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-fork": [
+    {
+      "textHash": "4ad42084b31de895942ea6f5c965aac1948c55ba55bb5e457af1214bfcf73d03",
+      "backTranslation": {
+        "line": "Fork",
         "replies": []
       },
       "scores": {
@@ -19662,6 +20284,27 @@
       "date": "2026-12-25"
     }
   ],
+  "word-fried-rice": [
+    {
+      "textHash": "86517f41d7a1a6dd9ba6b74fb1c2fff73f82ea2e132e148229ebc106ffb6989e",
+      "backTranslation": {
+        "line": "Fried rice",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-friend": [
     {
       "textHash": "25a670710d1ffa111b95a6aa6de906ea3b39bf42d72082b69496921f138516a0",
@@ -19767,6 +20410,27 @@
       "date": "2026-12-24"
     }
   ],
+  "word-green-curry": [
+    {
+      "textHash": "3a60d75bce68b2c7641b4498cc9b32d71a5bc7d6df29ee0c65456c8897319cb3",
+      "backTranslation": {
+        "line": "Green curry",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-green-tea": [
     {
       "textHash": "2e4de3d22d02cc57748648d9b46c704b6e020f4407ebfed35f0511796f059bda",
@@ -19786,6 +20450,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-grilled-chicken": [
+    {
+      "textHash": "497d01731266b0107959b69d2d97e7f70b25a6eb1896b1fac4920db96f880c7b",
+      "backTranslation": {
+        "line": "Grilled chicken",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-guava": [
@@ -20191,6 +20876,27 @@
       "date": "2026-12-24"
     }
   ],
+  "word-ice": [
+    {
+      "textHash": "b744b06fbdb5f18827f7597a35f73fdfc6abb16aad894b7dc9c4416777ad2674",
+      "backTranslation": {
+        "line": "Ice",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-iced": [
     {
       "textHash": "6cf71770db0e2a650b02fb3db25c61428ef0bd9ea5660a5a8c3ffea6dc2eb441",
@@ -20340,11 +21046,53 @@
       "date": "2026-12-25"
     }
   ],
+  "word-khao-soi": [
+    {
+      "textHash": "8eb3ddd9ab6f09ca879d053dc3a16dc62347a7db71af10663fff8b95d65d2f15",
+      "backTranslation": {
+        "line": "Khao soi (northern Thai curry noodle soup)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-knee": [
     {
       "textHash": "623f45ded6f95465e6ef09054c61a5f5717b775ffcf6df800b37cb69f7f41357",
       "backTranslation": {
         "line": "Knee",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-knife": [
+    {
+      "textHash": "03cf6af9b97dc7ad7afa56a87c4bb7b2e2fe6914687091078567e7151319c502",
+      "backTranslation": {
+        "line": "Knife",
         "replies": []
       },
       "scores": {
@@ -20550,6 +21298,27 @@
       "date": "2026-12-24"
     }
   ],
+  "word-mango-sticky-rice": [
+    {
+      "textHash": "a17d6344ca4df6befa6a03537b5cf1ee12a5fabeee542708a754b1a16ae7e138",
+      "backTranslation": {
+        "line": "Mango sticky rice",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-mangosteen": [
     {
       "textHash": "3faf826ecc317722db6d669b408e24f4181637b863bfa6a5698c9c923eb1654d",
@@ -20576,6 +21345,27 @@
       "textHash": "1c2026a915da5572dd837d0a96749bbdb83b91cc1e3809c3d0da788c37f08012",
       "backTranslation": {
         "line": "market",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-massaman-curry": [
+    {
+      "textHash": "1df67caa1fe23ae686a3a452427658e9162ddbd545eeb4b989c95ac61f2f61e4",
+      "backTranslation": {
+        "line": "Massaman curry",
         "replies": []
       },
       "scores": {
@@ -21016,6 +21806,51 @@
       "date": "2026-12-25"
     }
   ],
+  "word-oily": [
+    {
+      "textHash": "77492d01e9506977caa497a8610d0afaae033fbe056b68d9511a07b784a30fea",
+      "backTranslation": {
+        "line": "Unclear on its own: most often heard as \"it\"; it can also mean fatty, oily or rich (of food), or potato / yam",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "Said on its own, this word is most often heard as the pronoun 'it', and it can also mean potato or yam. The card has no tip that says it is a taste word only when you talk about food.",
+        "The Word Meaning says only 'oily', while the card says 'oily, rich'. As a taste, the word is mostly the pleasant richness of nuts, coconut milk or fat, so 'oily' alone misleads."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "4ec12282d1364d34cb35eba427ac2c2a2154d760f550694401611fb2f8d454d5",
+      "backTranslation": {
+        "line": "Unclear on its own: most often \"it\"; as a describing word for food, \"fatty, oily, rich\"; it can also mean a potato or other starchy root.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Said on its own, the word is ambiguous: it is also the everyday word for 'it' and for potato or other starchy roots. Only the Word Set makes the taste meaning clear, and the card has no tip that says so."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-old-things": [
     {
       "textHash": "0c9b5eb8b65d645bb1aa331b82035b9f6d99d7259ee91c3e6ce60469e293e46d",
@@ -21077,6 +21912,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-omelette": [
+    {
+      "textHash": "4477d7d8f8b0c3bd7bd238d00823584baa796aa97efac1a213d9ae404823bb8f",
+      "backTranslation": {
+        "line": "Thai omelette (fried beaten egg)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-one": [
@@ -21287,6 +22143,27 @@
       "date": "2026-12-25"
     }
   ],
+  "word-pad-thai": [
+    {
+      "textHash": "38eca1371eb06d2878325d204085d8553d6f2bcfb48106b0e7a1f89705cad168",
+      "backTranslation": {
+        "line": "Pad thai (Thai stir-fried noodles)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-papaya": [
     {
       "textHash": "d273de304b6496633b5982f414eb430d54127a208340fa794fce4e2866dab99b",
@@ -21306,6 +22183,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-papaya-salad": [
+    {
+      "textHash": "723ffef7fe71eed2eeaff48ab5b25831ad50c2ce72f70791fd787ee4500aa203",
+      "backTranslation": {
+        "line": "Som tam (green papaya salad)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-partner": [
@@ -21707,11 +22605,53 @@
       "date": "2026-12-25"
     }
   ],
+  "word-salty": [
+    {
+      "textHash": "85583a0452a3f2f8281a5be1a7661902ad1b4c630662873fb4bd296efbb94997",
+      "backTranslation": {
+        "line": "Salty",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-sandals": [
     {
       "textHash": "07e697adbb57f22a8c6d4b814d41aeb4489e884fa69c243a16de07eaeaab5c0d",
       "backTranslation": {
         "line": "Sandals / flip-flops",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-satay": [
+    {
+      "textHash": "c36e0fcf04dd73a024a1388d84f612c5326748c8a8e73638e7c4319aad02c7ed",
+      "backTranslation": {
+        "line": "Satay (grilled meat skewers)",
         "replies": []
       },
       "scores": {
@@ -22295,6 +23235,69 @@
       "date": "2026-12-25"
     }
   ],
+  "word-sour": [
+    {
+      "textHash": "9b3c44c2ad853402666c1db6b13c7b6e9ffb25b5237b4c0040eaf9e8fc6170ce",
+      "backTranslation": {
+        "line": "Sour",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-spicy": [
+    {
+      "textHash": "4e3fb8e0da434ead06437f5299f5be423a9af784a26b175b0e43567f62cf5a4b",
+      "backTranslation": {
+        "line": "Spicy (hot)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-spoon": [
+    {
+      "textHash": "c96916f5d076b5b82f553a1118c5f340f4d06e13f5f8a48eb6fdfbe38f015e8a",
+      "backTranslation": {
+        "line": "Spoon",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-sticky-rice": [
     {
       "textHash": "e1295d3c279fcb18ecce77099802527c1aec5970cc577bd3f8eff1fa2c0fa371",
@@ -22321,6 +23324,27 @@
       "textHash": "79c77e747f948f74fff0df2449bb3603528fa25b6b077701018f4c30e7e48cb9",
       "backTranslation": {
         "line": "Belly / stomach",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-straw": [
+    {
+      "textHash": "29aeabe466c621747c25e7c7fe6645fc41c7bece7970180238d641afc20ca1f7",
+      "backTranslation": {
+        "line": "(Drinking) straw; also a tube",
         "replies": []
       },
       "scores": {
@@ -22421,6 +23445,27 @@
       "date": "2026-12-25"
     }
   ],
+  "word-sweet": [
+    {
+      "textHash": "e4e8b9c481e28268fe15425728d5dec8b634114ab9433353e76f18ae1773e3ea",
+      "backTranslation": {
+        "line": "Sweet",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-swim": [
     {
       "textHash": "c326b629091a23e29937d04a067b6b17aba41407f28418fc25491c97272d1ec0",
@@ -22489,6 +23534,27 @@
       "textHash": "4ca10d673dcb9a6a25e8cca51efe207a3ac864831ef525ed6f75556f3eab1be6",
       "backTranslation": {
         "line": "to take a photo, take pictures",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-tasty": [
+    {
+      "textHash": "edcd84d73de9c60fe552e89d817c99cf8349cbe8d205db3c8286bdf6f5faf498",
+      "backTranslation": {
+        "line": "Delicious (tasty)",
         "replies": []
       },
       "scores": {
@@ -22883,6 +23949,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-tom-yum": [
+    {
+      "textHash": "b57c0c589e86c97ea848321d39d34b13a3e891e251f21750f47e0be63c74f5c6",
+      "backTranslation": {
+        "line": "Tom yam (hot and sour soup)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-tomorrow": [
