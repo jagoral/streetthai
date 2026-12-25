@@ -426,7 +426,7 @@
       "title": "First days",
       "about": {
         "access": "free",
-        "story": "Nat goes home to unpack. You eat at Lek's, buy an iced tea and a snack, then lose your way. A taxi brings you home. Finding help has your emergency lines.",
+        "story": "You eat breakfast at Lek's, the food stall in your lane. You buy an iced tea and a snack, then lose your way. A taxi brings you home.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -447,13 +447,14 @@
               "dont-understand",
               "speak-slowly",
               "say-that-again",
-              "where-toilet"
+              "where-toilet",
+              "stop-here"
             ]
           },
           {
             "id": "finding-help",
             "title": "Finding help",
-            "phrases": ["im-lost", "stop-here", "help-me", "to-hospital", "call-an-ambulance"]
+            "phrases": ["im-lost", "help-me", "to-hospital", "call-an-ambulance"]
           }
         ],
         "bestKnown": "how-much"
@@ -689,6 +690,21 @@
         },
         {
           "kind": "phrase",
+          "id": "stop-here",
+          "situation": "First days, Finding your way",
+          "intent": "In the back of a taxi, close to the destination. Ask the driver to pull over right here.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Please pull over right here.",
+            "Said to: A driver. Address: Older sibling, or uncle or aunt for an older driver.",
+            "They may reply: Sure, no problem.",
+            "They may reply: Is just ahead okay?",
+            "From an earlier review: The tip explains pîi: older brother or sister, a polite way to call the driver, said in front of the line. No remark about nɔ̀i."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "im-lost",
           "situation": "First days, Finding help",
           "intent": "Tell someone that you do not know the way.",
@@ -699,21 +715,6 @@
             "Said to: A stranger. Address: Older sibling when you need to get their attention.",
             "They may reply: Where do you want to go?",
             "They may reply: Come, I'll show you."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "stop-here",
-          "situation": "First days, Finding help",
-          "intent": "In the back of a taxi, close to the destination. Ask the driver to pull over right here.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: Please pull over right here.",
-            "Said to: A driver. Address: Older sibling, or uncle or aunt for an older driver.",
-            "They may reply: Sure, no problem.",
-            "They may reply: Is just ahead okay?",
-            "From an earlier review: The tip explains pîi: older brother or sister, a polite way to call the driver, said in front of the line. No remark about nɔ̀i."
           ]
         },
         {
