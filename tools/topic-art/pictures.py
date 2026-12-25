@@ -636,6 +636,21 @@ def face(kind,lo,asleep=False):
     o=ear+T('scale(-1 1)',ear)+E(0,0,20,16,F)+E(0,6.500,9,7,F2)
     o+=S('M-12 -1C-10 2 -7 2 -5 -1M5 -1C7 2 10 2 12 -1','#33201c',2.600) if asleep else C(-8.500,-2,2.900,'#33201c')+C(8.500,-2,2.900,'#33201c')
     return o+E(0,3.500,3,2.200,'#d9705c' if kind=='cat' else '#33201c')
+def useful_set(lo=False):
+    "an open red toolbox with a friendly face, and in it a hammer, a screwdriver and a wrench: the things that help with everything"
+    M,M2='#7594bf',BLU2
+    ham=R(-6.500,-58,13,76,'#cf9a62',4)+('' if lo else P('M1.500 -56H6.500V18H1.500Z','#a97744'))
+    ham+=P('M-20 -76H3C15 -76 23 -69 26 -54C19 -60 13 -59 8 -53H-20Z',M)+('' if lo else P('M-20 -60H16C13 -59 10 -56 8 -53H-20Z',M2))+R(-29,-79,12,29,'#8facd2',3)
+    wr=P('M-9.500 -84V-69L0 -62.500L9.500 -69V-84C18 -80 22.500 -73 21.500 -64C20.500 -56 15 -50 8 -47.500V18H-8V-47.500C-15 -50 -20.500 -56 -21.500 -64C-22.500 -73 -18 -80 -9.500 -84Z',M)
+    if not lo:wr+=P('M9.500 -84C18 -80 22.500 -73 21.500 -64C20.500 -56 15 -50 8 -47.500V18H2.500V-50C12 -53 16.500 -61 15.500 -69C15 -72 12.500 -74 9.500 -75Z',M2)
+    drv=R(-4,-28,8,42,V('b'))+P('M-11 -62C-11 -69 -7 -72 0 -72S11 -69 11 -62V-41C11 -35 7.500 -33 7 -27H-7C-7.500 -33 -11 -35 -11 -41Z',YEL)+P('M4 -71.500C8.500 -70.500 11 -68 11 -62V-41C11 -35 7.500 -33 7 -27H1C5.500 -35 6 -60 4 -71.500Z',YEL2)
+    lid=lambda c,c1:P('M34 106L12 82C10 80 10 78 11.500 76L20 67C21.500 65 24 65 26 67L50 92V106Z',c)+P('M34 106L12 82C10 80 10 78 11.500 76L15 72.300L46 106Z',c1)
+    o=E(80,146,66,5,V('sh'))+lid(RED3,RED2)+T('translate(160 0) scale(-1 1)',lid('#e2705a','#a33626'))+P('M30 86H130V102H30Z','#6b2a20')
+    o+=T('translate(47 98) rotate(-9)',ham)+T('translate(113 98) rotate(9)',wr)+T('translate(81 98)',drv)
+    o+=R(24,90,112,54,RED,6)+P('M118 90H130C134 90 136 92 136 96V138C136 142 134 144 130 144H118Z',RED2)+P('M24 101V96C24 92 26 90 30 90H130C134 90 136 92 136 96V101Z',RED3)
+    if not lo:o+=R(73,98,14,17,YEL,4)+R(73,109,14,6,YEL2,3)+C(56,115,5,'#33201c')+C(104,115,5,'#33201c')+C(57.600,113.200,1.700,'#ffffff')+C(105.600,113.200,1.700,'#ffffff')+P('M71 122H89C89 129 85.500 133 80 133S71 129 71 122Z','#ffffff')
+    else:o+=R(73,100,14,15,YEL,4)+C(53,116,6.500,'#33201c')+C(107,116,6.500,'#33201c')+P('M68 122H92C92 131 87 136 80 136S68 131 68 122Z','#ffffff')
+    return floor(126)+(o if lo else T('translate(4.800 7.500) scale(.940)',o)),'blue'
 def actions_set(lo=False):
     "four fields, one for each thing done every day: a cat eats, a puppy drinks, a duckling walks and a cat sleeps"
     ginger=lambda x:x.replace('#93a2b8','#f0b368').replace('#76869f','#d2914a').replace('#d3dbe6','#fdf0d8')
@@ -901,5 +916,5 @@ def words_way(lo=False):
     flower=''.join(E(0,-9,6,8,YEL).replace('/>',f' transform="rotate({a})"/>') for a in range(0,360,72))+C(0,0,5.500,'#ffffff')
     return c(-15,44,72,'#e9836b','#cf6650',T('translate(-11 -22) scale(1.050)',flower))+c(15,116,72,BLU,BLU2,T('translate(8 -25) scale(.450)',duck(False,lo)))+c(0,80,92,V('w'),V('w2'),T('translate(1.500 2) rotate(-14) scale(.960)',m)),'blue'
 TOPICS={'weather':weather,'about-me':about_me,'special-days':special_days,'sea':sea,'transport':transport,'hotel':hotel,'free-time':free_time,'visiting':visiting,'errands':errands,'opinions':opinions,'greetings':greetings,'getting-around':getting_around,'shopping':shopping,'first-days':first_days,'introducing-yourself':introducing,'street-food':street_food,'out-and-about':out_and_about,'home':home,'muay-thai':muay_thai,'reactions':reactions,'fruit':fruit_topic,'colours-clothes':clothes,'plans':plans,'health':health}
-WORD_SETS={'fruits':fruit_set,'numbers':numbers_set,'building-numbers':building_set,'countries':countries_set,'family':family_set,'foods':foods_set,'coffee':coffee_set,'colours':colours_set,'times':times_set,'days':days_set,'question-words':question_set,'joining-words':joining_set,'everyday-actions':actions_set,'speaking-and-thinking':speaking_set,'counting-words':counting_set,'transport-words':tuk_set,'places-in-town':places_set,'where-things-are':where_set,'toiletries':toiletries_set,'size-weight-age-speed':size_set,'good-bad-easy-difficult':good_bad_set,'in-your-room':room_set,'when-and-how-often':when_set,'feelings':feelings_set,'free-time-activities':activities_set,'people':people_set,'weather-and-nature':weather_set,'clothes':clothes_set,'head-and-face':head_set,'arms-legs-back':body_set,'tastes':tastes_set,'thai-dishes':dishes_set,'on-the-table':table_set,'months':months_set,'jobs':jobs_set}
+WORD_SETS={'fruits':fruit_set,'numbers':numbers_set,'building-numbers':building_set,'countries':countries_set,'family':family_set,'foods':foods_set,'coffee':coffee_set,'colours':colours_set,'times':times_set,'days':days_set,'question-words':question_set,'joining-words':joining_set,'useful-verbs':useful_set,'everyday-actions':actions_set,'speaking-and-thinking':speaking_set,'counting-words':counting_set,'transport-words':tuk_set,'places-in-town':places_set,'where-things-are':where_set,'toiletries':toiletries_set,'size-weight-age-speed':size_set,'good-bad-easy-difficult':good_bad_set,'in-your-room':room_set,'when-and-how-often':when_set,'feelings':feelings_set,'free-time-activities':activities_set,'people':people_set,'weather-and-nature':weather_set,'clothes':clothes_set,'head-and-face':head_set,'arms-legs-back':body_set,'tastes':tastes_set,'thai-dishes':dishes_set,'on-the-table':table_set,'months':months_set,'jobs':jobs_set}
 WAYS_IN={'prices-by-ear':prices_by_ear,'answers-by-ear':answers_by_ear,'words':words_way}

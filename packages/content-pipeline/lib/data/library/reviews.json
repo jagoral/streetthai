@@ -20940,6 +20940,67 @@
       "date": "2026-12-25"
     }
   ],
+  "word-do-can": [
+    {
+      "textHash": "af2df966a1444dee460dbbba0b03ef56cfcbf212de9ee49d00a0ab896d2c80d7",
+      "backTranslation": {
+        "line": "Can. / Get. (as an answer: \"Yes, that's OK\"; after a verb it means \"can\", and before a noun \"get\")",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-close": [
+    {
+      "textHash": "3a59dae37fa6256fa4b12ac5a472c6ccef230c7c954d083b2ebc5e036b16e259",
+      "backTranslation": {
+        "line": "Close. / Turn off.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "fbb5cabae04098f6ba6b6954290459fca3bbfdf9dc0516be942ca7214635ae98",
+      "backTranslation": {
+        "line": "Close. / Turn off.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-do-come": [
     {
       "textHash": "e8561c945cd1ac6fcbdad37c2759c2e54c2c4e3041c722c87bfd35dcc03b1df7",
@@ -21026,11 +21087,74 @@
       "date": "2026-12-25"
     }
   ],
+  "word-do-give": [
+    {
+      "textHash": "ef1e9fee9e478e0d59cbeb4afc11049bbcd9ec452775fd7503fb96035b330e7e",
+      "backTranslation": {
+        "line": "Give. (also \"for\" or \"let\" together with other verbs)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-do-go": [
     {
       "textHash": "5822e59efe12b1a63f0832f78104baaa6237f4fd41d189cd82f48612df3c9f5e",
       "backTranslation": {
         "line": "to go",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-have": [
+    {
+      "textHash": "0365accc032d5f0644c01489a89a3a05aab3ce4b58226f7cfd45d9f3468619c1",
+      "backTranslation": {
+        "line": "Have. / There is.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-help": [
+    {
+      "textHash": "0f306792528eed645a394f7a5dfd27af16c897f291058eac11312625b742bf91",
+      "backTranslation": {
+        "line": "Help.",
         "replies": []
       },
       "scores": {
@@ -21068,11 +21192,177 @@
       "date": "2026-12-25"
     }
   ],
+  "word-do-like": [
+    {
+      "textHash": "749383d48ed695b2e3529a7dbbd4c3a6d6784e7dd28f53995d689ecd1ff28ed4",
+      "backTranslation": {
+        "line": "Like.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-do-listen": [
     {
       "textHash": "fe9883f51dc0b870ba757b5e1b152245cef3210c51e94fa65e1f982e27d6a7fb",
       "backTranslation": {
         "line": "to listen",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-live": [
+    {
+      "textHash": "45b796981744defbc03db504cff1611780716dbb4bc247034f2b0267fc0efc0f",
+      "backTranslation": {
+        "line": "Be somewhere. / Live, stay.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The meaning \"live, stay\" is true but leaves out the most common sense, \"be somewhere\", which a beginner needs to ask where a thing or a place is. Add it, such as \"be at, live, stay\"."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "df64d477b79a0f6d5aee45addda356202c869c203fad920522d3f3162a6b5298",
+      "backTranslation": {
+        "line": "Be somewhere. / Live, stay.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-look": [
+    {
+      "textHash": "d051e6b9a2fb4533bef3572c9ad4fac07046643a7e80c31a34686cc459d543be",
+      "backTranslation": {
+        "line": "Look at. / Watch.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-love": [
+    {
+      "textHash": "9f6bac94f03f7fad6457a3873be6e68f41682a832047d3636c80401f33bda511",
+      "backTranslation": {
+        "line": "Love.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-make": [
+    {
+      "textHash": "a5ab18d49d355750a9f0e656de47ed5d509f6c3d87f3ab98ba0681ee52592c47",
+      "backTranslation": {
+        "line": "Do. / Make.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-open": [
+    {
+      "textHash": "3c99d87e7a2ca8c5992836708565ac484ea19ac5b10e9d205d8011943125e968",
+      "backTranslation": {
+        "line": "Open. / Turn on.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "552d1c613811bf37979b0839d2408ea3f4500999a542e938661a588d2ed6be0a",
+      "backTranslation": {
+        "line": "Open. / Turn on.",
         "replies": []
       },
       "scores": {
@@ -21173,6 +21463,48 @@
       "date": "2026-12-25"
     }
   ],
+  "word-do-speak": [
+    {
+      "textHash": "502462b72e14a65e3ff5ec351f5b01f3f2df87fb66497fdd1ab29f7f95605d99",
+      "backTranslation": {
+        "line": "Speak. / Say.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-take": [
+    {
+      "textHash": "453b38439584152ec9972d7d8e6532be4e2efb581d4376c9c9ca1df8bfcbf6cd",
+      "backTranslation": {
+        "line": "Want (a thing). / Take. (used to choose or order something)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-do-tell": [
     {
       "textHash": "030d945bb0e2bfa39a670112c44443813c431684c1cff64922fdc164e6bd4528",
@@ -21236,6 +21568,27 @@
       "date": "2026-12-25"
     }
   ],
+  "word-do-use": [
+    {
+      "textHash": "801f78aa74dc90e5b5543d0089576a646bc4025e70df4c5ba781920c8b0e6c73",
+      "backTranslation": {
+        "line": "Use.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-do-wait": [
     {
       "textHash": "a76788dc49bdcf60ad0ce23e5be727ad85077a810090a790ca2cb3afee5c609e",
@@ -21283,6 +21636,27 @@
       "textHash": "06fce7b241aae3d7842b03f2ea17e668706663bd9ee23cb64ec9f07efc530690",
       "backTranslation": {
         "line": "to walk",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-want": [
+    {
+      "textHash": "b59678122583641c3d65dc7fed0573da7db502bf35e72f5b6518f3882026dbbb",
+      "backTranslation": {
+        "line": "Want to. (needs another verb after it; it is not the word for wanting a thing)",
         "replies": []
       },
       "scores": {

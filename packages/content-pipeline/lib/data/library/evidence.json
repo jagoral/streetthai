@@ -2291,6 +2291,11 @@
       "within": 234,
       "commonerOrder": null
     },
+    "ช่วย": {
+      "whole": 127,
+      "within": 119999,
+      "commonerOrder": null
+    },
     "ช่วยด้วย": {
       "whole": 2130,
       "within": 3806,
@@ -2454,6 +2459,11 @@
     "ดื่มน้ำพอไหม": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "ดู": {
+      "whole": 389,
+      "within": 228353,
       "commonerOrder": null
     },
     "ดูก่อนนะ": {
@@ -4334,6 +4344,11 @@
     "ระวังบันไดนะ": {
       "whole": 1,
       "within": 2,
+      "commonerOrder": null
+    },
+    "รัก": {
+      "whole": 202,
+      "within": 117755,
       "commonerOrder": null
     },
     "รับ": {
@@ -6916,6 +6931,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "เอา": {
+      "whole": 104,
+      "within": 171349,
+      "commonerOrder": null
+    },
     "เอากลับบ้าน": {
       "whole": 1,
       "within": 64,
@@ -7481,6 +7501,11 @@
       "within": 3561,
       "commonerOrder": null
     },
+    "ใช้": {
+      "whole": 93,
+      "within": 95007,
+      "commonerOrder": null
+    },
     "ใช้กี่วัน": {
       "whole": 0,
       "within": 0,
@@ -7564,6 +7589,11 @@
     "ใหม่": {
       "whole": 13,
       "within": 41413,
+      "commonerOrder": null
+    },
+    "ให้": {
+      "whole": 61,
+      "within": 599473,
       "commonerOrder": null
     },
     "ให้ช่วยไหม": {

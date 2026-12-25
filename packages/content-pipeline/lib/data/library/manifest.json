@@ -8751,6 +8751,169 @@
       }
     },
     {
+      "id": "useful-verbs",
+      "title": "The most useful verbs",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-do-have",
+          "situation": "The Word Set \"The most useful verbs\"",
+          "intent": "Say \"have\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Can goes after the verb: pûut dâai, can speak. Want to goes before it: yàak bpai, want to go."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-do-want",
+          "situation": "The Word Set \"The most useful verbs\"",
+          "intent": "Say \"want to\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Can goes after the verb: pûut dâai, can speak. Want to goes before it: yàak bpai, want to go."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-do-take",
+          "situation": "The Word Set \"The most useful verbs\"",
+          "intent": "Say \"take, want (a thing)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Can goes after the verb: pûut dâai, can speak. Want to goes before it: yàak bpai, want to go."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-do-like",
+          "situation": "The Word Set \"The most useful verbs\"",
+          "intent": "Say \"like\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Can goes after the verb: pûut dâai, can speak. Want to goes before it: yàak bpai, want to go."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-do-can",
+          "situation": "The Word Set \"The most useful verbs\"",
+          "intent": "Say \"can\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Can goes after the verb: pûut dâai, can speak. Want to goes before it: yàak bpai, want to go."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-do-make",
+          "situation": "The Word Set \"The most useful verbs\"",
+          "intent": "Say \"do, make\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Can goes after the verb: pûut dâai, can speak. Want to goes before it: yàak bpai, want to go."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-do-look",
+          "situation": "The Word Set \"The most useful verbs\"",
+          "intent": "Say \"look, watch\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Can goes after the verb: pûut dâai, can speak. Want to goes before it: yàak bpai, want to go."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-do-speak",
+          "situation": "The Word Set \"The most useful verbs\"",
+          "intent": "Say \"speak\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Can goes after the verb: pûut dâai, can speak. Want to goes before it: yàak bpai, want to go."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-do-live",
+          "situation": "The Word Set \"The most useful verbs\"",
+          "intent": "Say \"be at, live\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Can goes after the verb: pûut dâai, can speak. Want to goes before it: yàak bpai, want to go."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-do-love",
+          "situation": "The Word Set \"The most useful verbs\"",
+          "intent": "Say \"love\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Can goes after the verb: pûut dâai, can speak. Want to goes before it: yàak bpai, want to go."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-do-give",
+          "situation": "The Word Set \"The most useful verbs\"",
+          "intent": "Say \"give\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Can goes after the verb: pûut dâai, can speak. Want to goes before it: yàak bpai, want to go."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-do-help",
+          "situation": "The Word Set \"The most useful verbs\"",
+          "intent": "Say \"help\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Can goes after the verb: pûut dâai, can speak. Want to goes before it: yàak bpai, want to go."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-do-use",
+          "situation": "The Word Set \"The most useful verbs\"",
+          "intent": "Say \"use\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Can goes after the verb: pûut dâai, can speak. Want to goes before it: yàak bpai, want to go."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-do-open",
+          "situation": "The Word Set \"The most useful verbs\"",
+          "intent": "Say \"open, turn on\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Can goes after the verb: pûut dâai, can speak. Want to goes before it: yàak bpai, want to go."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-do-close",
+          "situation": "The Word Set \"The most useful verbs\"",
+          "intent": "Say \"close, turn off\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Can goes after the verb: pûut dâai, can speak. Want to goes before it: yàak bpai, want to go."
+          ]
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "note": "Can goes after the verb: pûut dâai, can speak. Want to goes before it: yàak bpai, want to go.",
+        "endsOn": "can-you-do-it"
+      }
+    },
+    {
       "id": "everyday-actions",
       "title": "Everyday actions",
       "nativeReads": "sample",
