@@ -310,7 +310,7 @@ function PreviousKey({ onPress, onLeave }: PreviousKeyProps) {
       aria-keyshortcuts="ArrowLeft"
       onMouseDown={keepFocus}
       onClick={onPress}
-      className={cn(wayClassName, "pr-5 pl-4 text-muted-foreground hover:text-foreground")}
+      className={cn(wayClassName, "pr-5 pl-4 text-foreground")}
     >
       <Chevron direction="back" className="size-4.5" />
       Previous
