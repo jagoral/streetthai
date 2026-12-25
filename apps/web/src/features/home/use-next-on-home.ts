@@ -20,7 +20,7 @@ export interface NextOnHome {
   readonly following: NextPhrase | undefined;
   /** Remembers that the next phrase was opened here, and keeps it on the screen. */
   open(): void;
-  /** Goes on to the following phrase and opens it. */
+  /** Goes on to the following phrase and opens it. The one it leaves counts as opened too, played or not. */
   goOn(): void;
 }
 
@@ -61,5 +61,10 @@ export function useNextOnHome({
     places.open(phrase.phrase);
   }
 
-  return { next, isFinished, following, open: () => show(next), goOn: () => show(following) };
+  function goOn() {
+    if (next !== undefined && !isWaiting) places.open(next.phrase);
+    show(following);
+  }
+
+  return { next, isFinished, following, open: () => show(next), goOn };
 }

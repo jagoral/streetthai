@@ -280,6 +280,21 @@ describe("on a desktop", () => {
     expectNoHorizontalOverflow(main);
   });
 
+  test("going on from the last phrase without playing it finishes all, and it does not come back", async () => {
+    await page.viewport(1280, 800);
+    await open("/", greetings);
+    await expect.element(heading("I'll pay in cash.")).toBeVisible();
+    expect(page.getByText(allFree).elements()).toEqual([]);
+    const seen: (string | undefined)[] = [];
+    for (const _ of everyFree) {
+      await page.getByRole("button", { name: "Next phrase" }).click();
+      await expect.element(heading(allFree)).toBeVisible();
+      seen.push(document.querySelector("main h2.text-ui-title")?.textContent);
+    }
+    expect(seen.at(0)).toBe("Repeat from How much is this?");
+    expect(new Set(seen).size).toBe(everyFree.length);
+  });
+
   test("a finished Topic says so and leads on to the next one", async () => {
     await page.viewport(1280, 800);
     await open("/topics/greetings", greetings);
