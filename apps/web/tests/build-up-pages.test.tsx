@@ -357,17 +357,23 @@ test("before the last step nobody sees or hears that the sentence is complete", 
 });
 
 test.each([
-  [320, 568],
-  [375, 553],
-])("at %i x %i “The sentence is complete.” stands over the player", async (width, height) => {
-  await page.viewport(width, height);
-  await mountApp("/phrases/build/can#4", { content });
-  const ends = page.getByText(/^The sentence is complete\./);
-  await expect.element(ends).toBeVisible();
-  await expect.element(page.getByText(/^Next: the phrases of/)).not.toBeVisible();
-  const player = document.querySelector('[data-slot="screen-footer"]');
-  const replies = page.getByRole("group", { name: "What they may say back" }).element();
-  const { bottom } = ends.element().getBoundingClientRect();
-  expect(bottom).toBeLessThanOrEqual(player?.getBoundingClientRect().top ?? 0);
-  expect(bottom).toBeLessThanOrEqual(replies.getBoundingClientRect().top);
-});
+  [320, 568, false],
+  [375, 553, false],
+  [360, 640, true],
+  [375, 667, true],
+])(
+  "at %i x %i “The sentence is complete.” stands over the player",
+  async (width, height, saysNext) => {
+    await page.viewport(width, height);
+    await mountApp("/phrases/build/can#4", { content });
+    const ends = page.getByText(/^The sentence is complete\./);
+    await expect.element(ends).toBeVisible();
+    const next = page.getByText(/^Next: the phrases of/).element();
+    expect(next.checkVisibility()).toBe(saysNext);
+    const player = document.querySelector('[data-slot="screen-footer"]');
+    const replies = page.getByRole("group", { name: "What they may say back" }).element();
+    const { bottom } = ends.element().getBoundingClientRect();
+    expect(bottom).toBeLessThanOrEqual(player?.getBoundingClientRect().top ?? 0);
+    expect(bottom).toBeLessThanOrEqual(replies.getBoundingClientRect().top);
+  },
+);

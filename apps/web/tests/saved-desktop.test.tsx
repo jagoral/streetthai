@@ -23,7 +23,7 @@ test("Save is as wide on as off, right of Show to Local, and its message stands 
   expect(boxOf(heading("How much is this?").element())).toEqual(title);
   const message = boxOf(status.element());
   expect(Math.abs(message.left - off.left - frameInset)).toBeLessThanOrEqual(textWidthGive);
-  expect(message.top).toBeGreaterThan(off.bottom);
+  expect(message.top - off.bottom).toBeCloseTo(0, 0);
 });
 
 test.each([1024, 1280, 1440, 1920])(
@@ -42,8 +42,8 @@ test.each([1024, 1280, 1440, 1920])(
     await userEvent.keyboard("1");
     await expect.element(heading("One hundred baht.")).toBeVisible();
     expect(boxOf(heading("One hundred baht.").element())).toEqual(title);
-    const line = status.element().parentElement;
-    expectNoOverlap([...(line?.children ?? [])]);
+    const label = page.getByText("They may say", { exact: true }).first().element().parentElement;
+    expectNoOverlap([status.element(), ...(label?.children ?? [])]);
     expect(boxOf(status.element()).right).toBeLessThanOrEqual(width);
   },
 );
@@ -84,6 +84,22 @@ test.each(["/phrases/how-much", "/phrases/build/can#4"])(
     expect(await app.stored()).toEqual([id]);
   },
 );
+
+test("in a Build-up the message leaves the sentence at the end in its place", async () => {
+  const app = await mountApp("/phrases/build/can#4", {
+    content: buildUpCatalog,
+    saved: ["pay-by-scan"],
+  });
+  app.clock.hold();
+  const ends = page.getByText(/^The sentence is complete\./);
+  await expect.element(ends).toBeVisible();
+  const place = boxOf(ends.element());
+  await save.click();
+  const message = page.getByText("Removed from Saved", { exact: true });
+  await expect.element(message).toBeVisible();
+  expect(boxOf(ends.element())).toEqual(place);
+  expect(boxOf(message.element()).top - boxOf(save.element()).bottom).toBeLessThan(4);
+});
 
 test("beside a reply a phrase that is not saved shows no mark", async () => {
   await mountApp("/phrases/how-much");
@@ -391,6 +407,6 @@ async function scrollList(inside: Element, to: number): Promise<void> {
 }
 
 /** How far, in px, the message stands in from the left edge of Save in the frame. */
-const frameInset = 18;
+const frameInset = 14;
 /** The words beside Save are up to this many px wider or narrower on another system. */
 const textWidthGive = 1.5;

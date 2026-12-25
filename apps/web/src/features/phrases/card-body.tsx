@@ -32,7 +32,8 @@ export interface CardBodyProps {
   also?: ReactNode;
   /**
    * What stands under the replies, such as what ends with this phrase. On a short screen it stands above them,
-   * so that the player never hides it. On a page of steps the last step has it.
+   * so that the player never hides it. On a page of steps the last step has it, and is taller, so there it
+   * stands above them on a low screen too.
    */
   foot?: ReactNode;
   /**
@@ -47,6 +48,8 @@ export interface StepsInCard {
   /** The step that the replies belong to, and whether it is open. */
   readonly last: number;
   readonly isLast: boolean;
+  /** Whether a clip failed. The line about it needs room over the player, so the replies stand first then. */
+  readonly hasFailed: boolean;
 }
 
 /**
@@ -195,6 +198,7 @@ export function CardBody({
           data-arrives={steps?.last}
           className={cn(
             "pt-5 text-center empty:hidden short:pt-1 short:pb-3",
+            steps !== undefined && "low:pb-3",
             steps !== undefined &&
               !steps.isLast &&
               "pointer-events-none invisible absolute inset-x-6 bottom-0",
@@ -223,7 +227,7 @@ interface ReplyRowsProps {
   reply?: number | undefined;
   isPlaying: boolean;
   onChoose: (reply: number, at: number) => void;
-  steps?: Pick<StepsInCard, "last" | "isLast"> | undefined;
+  steps?: Omit<StepsInCard, "content"> | undefined;
 }
 
 /** What they may say back, one row for each Reply Variant. The row of the large one is filled. */
@@ -239,7 +243,7 @@ function ReplyRows({ card, voice, reply, isPlaying, onChoose, steps }: ReplyRows
       inert={isAway}
       className={cn(
         lineRowsClassName,
-        afterFootClassName,
+        steps === undefined ? afterFootClassName : !steps.hasFailed && "low:order-1",
         isAway && "pointer-events-none invisible absolute inset-x-6 bottom-0",
       )}
     >

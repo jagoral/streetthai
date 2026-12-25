@@ -26,7 +26,7 @@ import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
 import { ThaiWindow } from "../../stage/thai-window.tsx";
-import { SaveMessage, saveSlot, StageSave } from "../saved/save-button.tsx";
+import { saveSlot, StageSaveWithMessage } from "../saved/save-button.tsx";
 import type { PhraseSave } from "../saved/use-saved.tsx";
 import { AlsoSay, alsoSaySlot, type FullerLink } from "./also-say.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
@@ -191,7 +191,7 @@ export function PhraseStage({
             playback={card.lines[chosen.voice].clip && playback}
             note={previewNote(card.lines[chosen.voice])}
           />
-          {save !== undefined && <StageSave save={save} isAway={reply !== undefined} />}
+          {save !== undefined && <StageSaveWithMessage save={save} isAway={reply !== undefined} />}
           <VoiceSwitch
             of={reply === undefined ? "learner" : "local"}
             voice={reply === undefined ? chosen.voice : chosen.replyVoice}
@@ -279,11 +279,6 @@ export function PhraseStage({
             content: <AlsoSay fuller={fuller} simple={card.id} memory={memory} isLow={isLow} />,
             isBeside: isLow,
           }
-        }
-        message={
-          save && (
-            <SaveMessage save={save} className="ml-auto w-69.5 min-w-max snug:w-85.5 grand:w-88" />
-          )
         }
       />
       <div ref={stage} className="flex min-h-0 flex-1 shrink-0 flex-col gap-5.5">

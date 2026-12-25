@@ -238,6 +238,7 @@ export function BuildUpScreen({
             steps={{
               last,
               isLast,
+              hasFailed: (isReply ? large.playback : playback).status === "failed",
               content: (
                 <>
                   <div className="relative pt-3">

@@ -23,7 +23,7 @@ import {
 } from "../phrases/stage-cards.tsx";
 import { VoiceSwitch } from "../phrases/voice-switch.tsx";
 import { useWordMeanings } from "../phrases/word-meanings.ts";
-import { SaveMessage, saveSlot, StageSave } from "../saved/save-button.tsx";
+import { SaveMessage, saveSlot, StageSave, StageSaveWithMessage } from "../saved/save-button.tsx";
 import { SentenceEnds } from "./sentence-ends.tsx";
 import { fromTheStart } from "../steps/use-open-step.ts";
 import type { BuildUpScreenProps } from "./build-up-screen.tsx";
@@ -113,6 +113,8 @@ export function BuildUpStage({
   const isWide = window.width >= 1200;
   /** Whether there is room for a sentence of two or three lines between Next and Slower. */
   const hasRoom = window.width >= 1280;
+  const isUnderSave = hasRoom && window.height >= 780;
+  const SaveHere = isUnderSave ? StageSaveWithMessage : StageSave;
   const cardWord = cardWordSize(lines, window, reply === undefined ? card.firstRow : undefined);
 
   function toggle() {
@@ -183,7 +185,8 @@ export function BuildUpStage({
     style: { visibility: isLast ? undefined : "hidden" },
   } as const;
   const note = previewNote(reply?.line ?? buildUp.line);
-  const ends = isLast && save.message === undefined && playback.status !== "failed" && (
+  const hasEndsRoom = isUnderSave || save.message === undefined;
+  const ends = isLast && hasEndsRoom && playback.status !== "failed" && (
     <SentenceEnds
       sceneTitle={hasRoom ? sceneTitle : undefined}
       className={
@@ -215,7 +218,7 @@ export function BuildUpStage({
                 playback={card.lines[voice].clip && { ...buildUp.playback, toggle }}
                 note={previewNote(card.lines[voice])}
               />
-              <StageSave save={save} isAway={reply !== undefined} />
+              <SaveHere save={save} isAway={reply !== undefined} />
             </div>
             <VoiceSwitch
               of={reply === undefined ? "learner" : "local"}
@@ -276,10 +279,12 @@ export function BuildUpStage({
               note !== undefined && <span className="shrink-0">{note}</span>
             )}
             {!hasRoom && ends}
-            <SaveMessage
-              save={save}
-              className={cn("min-w-0 text-right", (hasRoom || !ends) && "ml-auto")}
-            />
+            {!isUnderSave && (
+              <SaveMessage
+                save={save}
+                className={cn("min-w-0 text-right", (hasRoom || !ends) && "ml-auto")}
+              />
+            )}
           </div>
           <div className="grid">
             {steps.map(({ meaning }, index) => {

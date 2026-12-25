@@ -71,6 +71,19 @@ export function SavedMark() {
   return <Bookmark saved className="size-4 text-foreground" />;
 }
 
+/** Save on a stage with its message right under it. The message takes no room, so nothing moves for it. */
+export function StageSaveWithMessage(props: SaveButtonProps) {
+  return (
+    <div className="relative flex shrink-0">
+      <StageSave {...props} />
+      <SaveMessage
+        save={props.save}
+        className="absolute top-full left-3.5 pt-0.5 text-ui-sm font-medium whitespace-nowrap grand:text-ui-md"
+      />
+    </div>
+  );
+}
+
 export interface SaveMessageProps {
   save: PhraseSave;
   className?: string;

@@ -133,7 +133,12 @@ export function LineCard({
       >
         <span className="flex shrink-0 items-center gap-2 text-ui-sm whitespace-nowrap text-muted-foreground grand:text-ui-md">
           {who}
-          {showsSaved && <SavedMark />}
+          {showsSaved && (
+            <span className="flex items-center gap-1 text-foreground">
+              <SavedMark />
+              Saved
+            </span>
+          )}
         </span>
         <span
           className={
