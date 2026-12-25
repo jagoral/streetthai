@@ -11,14 +11,15 @@ test("a stranger chooses their polite word, says a line to their neighbour, and 
   await context.route("https://audio.streetthai.app/**", (route) =>
     route.fulfill({ contentType: "audio/mpeg", path }),
   );
+  const clip = context.waitForEvent("request", {
+    predicate: (request) =>
+      request.serviceWorker() === null && request.url().startsWith("https://audio.streetthai.app/"),
+  });
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Speak everyday Thai");
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
   await expect(page.getByRole("navigation", { name: "Main" })).toHaveCount(0);
 
-  const clip = context.waitForEvent("request", {
-    predicate: (request) => request.url().endsWith(".mp3"),
-  });
   await page.getByRole("button", { name: "kâ", exact: true }).click();
   await clip;
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(firstPhraseTitle());

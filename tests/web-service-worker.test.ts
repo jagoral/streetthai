@@ -5,6 +5,7 @@ import { createContentCatalog } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { fileURLToPath } from "node:url";
 import { test } from "vitest";
+import { startWorker } from "./fake-worker.ts";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const publicDir = join(repoRoot, "apps/web/.output/public");
@@ -97,6 +98,46 @@ test("the built service worker precaches no /api URL", () => {
     [],
     "API responses are never precached",
   );
+});
+
+test("a phone stores the whole app in a few round trips, however many files the app has", async () => {
+  const worker = startWorker(publicDir);
+  const { result, roundTrips } = await worker.install();
+  assert.equal(result, "stored");
+  assert.ok(roundTrips <= 5, `the install waits for ${roundTrips} round trips, one after another`);
+});
+
+test("the built service worker answers every address it stores without a signal, with the file of the build", async () => {
+  const worker = startWorker(publicDir);
+  await worker.install();
+  worker.answerWith(() => Response.error());
+  worker.asked.length = 0;
+  const wrong = await Promise.all(
+    precacheUrls().map(async (url) => {
+      const response = await worker.open(`/${url.replace(/^\//, "")}`);
+      const body = response && Buffer.from(await response.arrayBuffer());
+      const file = readFileSync(join(publicDir, /\.\w+$/.test(url) ? url : `${url}/index.html`));
+      return body?.equals(file) && response?.headers.get("content-type") ? [] : [url];
+    }),
+  );
+  assert.deepEqual(wrong.flat(), []);
+  assert.deepEqual(worker.asked, [], "nothing goes to the network");
+});
+
+test("an install that loses the signal fails, and the next one asks only for what is missing", async () => {
+  const first = startWorker(publicDir);
+  const packs = globSync("assets/precache-*.json", { cwd: publicDir }).map((file) => `/${file}`);
+  const [kept] = packs.toSorted();
+  assert.ok(kept !== undefined && packs.length > 1);
+  first.answerWith((path) =>
+    path === kept ? new Response(readFileSync(join(publicDir, path))) : Response.error(),
+  );
+  assert.equal((await first.install()).result, "failed");
+
+  const second = startWorker(publicDir, first.stored);
+  assert.equal((await second.install()).result, "stored");
+  assert.deepEqual(second.asked.toSorted(), packs.filter((pack) => pack !== kept).toSorted());
+  assert.equal(second.stored.size, precacheUrls().length);
 });
 
 function precacheUrls(): string[] {

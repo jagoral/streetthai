@@ -10,6 +10,7 @@ import { VitePWA, type VitePWAOptions, type VitePluginPWAAPI } from "vite-plugin
 import { APP_TAGLINE } from "./src/app-tagline.ts";
 import { loadBuildContent } from "./src/build-content.ts";
 import { BUILD_MODE } from "./src/build-mode.ts";
+import { writePrecachePacks } from "./src/service-worker/write-packs.ts";
 import { tokensInStylesheet } from "./src/tokens-in-stylesheet.ts";
 
 const catalog = await loadBuildContent(BUILD_MODE);
@@ -183,6 +184,7 @@ export const nitroOptions = {
     "vite:compile:before": async (app) => {
       nitroPublicDir = app.options.output.publicDir;
       await pwaApi.generateSW();
+      await writePrecachePacks(nitroPublicDir);
     },
   },
 } satisfies Parameters<typeof nitro>[0];
