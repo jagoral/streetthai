@@ -1,7 +1,7 @@
-"""python3 export.py: writes one file per Topic picture into the app, the list of them, and the colours of both themes."""
+"""python3 export.py: writes one file per picture of a Topic or a Word Set into the app, the list of them, and the colours of both themes."""
 import pathlib,re
 from parts import *
-from pictures import TOPICS
+from pictures import TOPICS,WORD_SETS
 APP=pathlib.Path(__file__).resolve().parents[2]/'apps/web/src/features/topics/pictures'
 def file(picture):
     draw=lambda name,small:f'<symbol id="{name}" viewBox="0 0 160 160">{whole(picture,small)}</symbol>'
@@ -15,8 +15,9 @@ def index(names):
     word=lambda n:re.sub('-(.)',lambda m:m[1].upper(),n)
     key=lambda n:word(n) if word(n)==n else f'"{n}": {word(n)}'
     lines=[f'import {word(n)} from "./{n}.svg?url&no-inline";' for n in sorted(names)]
-    return '/** Written by tools/topic-art/export.py: the file of each Topic that has a picture. */\n'+'\n'.join(lines)+'\n\nexport const pictureFiles: Readonly<Record<string, string>> = {\n'+''.join(f'  {key(n)},\n' for n in sorted(names))+'};\n'
+    return '/** Written by tools/topic-art/export.py: the file of each Topic and Word Set that has a picture. */\n'+'\n'.join(lines)+'\n\nexport const pictureFiles: Readonly<Record<string, string>> = {\n'+''.join(f'  {key(n)},\n' for n in sorted(names))+'};\n'
 if __name__=='__main__':
     for old in APP.glob('*.svg'):old.unlink()
-    for name,picture in TOPICS.items():(APP/f'{name}.svg').write_text(file(picture))
-    (APP/'colours.css').write_text(css());(APP/'files.ts').write_text(index(TOPICS))
+    drawn={**TOPICS,**WORD_SETS}
+    for name,picture in drawn.items():(APP/f'{name}.svg').write_text(file(picture))
+    (APP/'colours.css').write_text(css());(APP/'files.ts').write_text(index(drawn))
