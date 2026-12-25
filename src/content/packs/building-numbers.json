@@ -1,0 +1,657 @@
+{
+  "id": "building-numbers",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Building numbers",
+    "note": "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200.",
+    "endsOn": "how-much"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-thirty-five",
+      "status": "generated",
+      "meaning": "thirty-five",
+      "lines": {
+        "male": {
+          "thai": "สามสิบห้า",
+          "syllables": [
+            {
+              "soundSpelling": "sǎam",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sìp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "hâa",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["thirty", "five"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/building-numbers/word-thirty-five-male-ec6ba769d784.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.44, 0.72],
+              "ends": [0.44, 0.7, 0.98],
+              "length": 1.23
+            }
+          }
+        },
+        "female": {
+          "thai": "สามสิบห้า",
+          "syllables": [
+            {
+              "soundSpelling": "sǎam",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sìp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "hâa",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["thirty", "five"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/building-numbers/word-thirty-five-female-f3c57af3abe9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.48, 0.78],
+              "ends": [0.48, 0.76, 1.22],
+              "length": 1.38
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-forty-five",
+      "status": "generated",
+      "meaning": "forty-five",
+      "lines": {
+        "male": {
+          "thai": "สี่สิบห้า",
+          "syllables": [
+            {
+              "soundSpelling": "sìi",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sìp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "hâa",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["forty", "five"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/building-numbers/word-forty-five-male-397b63a28924.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.38, 0.64],
+              "ends": [0.38, 0.64, 0.94],
+              "length": 1.2
+            }
+          }
+        },
+        "female": {
+          "thai": "สี่สิบห้า",
+          "syllables": [
+            {
+              "soundSpelling": "sìi",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sìp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "hâa",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["forty", "five"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/building-numbers/word-forty-five-female-7a248c0f6f26.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.38, 0.68],
+              "ends": [0.38, 0.68, 1.06],
+              "length": 1.25
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-sixty",
+      "status": "generated",
+      "meaning": "sixty",
+      "lines": {
+        "male": {
+          "thai": "หกสิบ",
+          "syllables": [
+            {
+              "soundSpelling": "hòk",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sìp",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sixty"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/building-numbers/word-sixty-male-9b01130d4c14.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.52],
+              "ends": [0.52, 0.84],
+              "length": 0.91
+            }
+          }
+        },
+        "female": {
+          "thai": "หกสิบ",
+          "syllables": [
+            {
+              "soundSpelling": "hòk",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sìp",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sixty"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/building-numbers/word-sixty-female-c11c73ff495e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.56],
+              "ends": [0.52, 0.76],
+              "length": 0.78
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-hundred-and-twenty",
+      "status": "generated",
+      "meaning": "a hundred and twenty",
+      "lines": {
+        "male": {
+          "thai": "ร้อยยี่สิบ",
+          "syllables": [
+            {
+              "soundSpelling": "rɔ́ɔi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yîi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sìp",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["hundred", "twenty"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/building-numbers/word-hundred-and-twenty-male-90a5b12cf15c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.52, 0.76],
+              "ends": [0.5, 0.74, 0.98],
+              "length": 1.18
+            }
+          }
+        },
+        "female": {
+          "thai": "ร้อยยี่สิบ",
+          "syllables": [
+            {
+              "soundSpelling": "rɔ́ɔi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yîi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sìp",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["hundred", "twenty"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/building-numbers/word-hundred-and-twenty-female-fe481c4c540b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.54, 0.82],
+              "ends": [0.54, 0.82, 1.06],
+              "length": 1.2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-eleven",
+      "status": "generated",
+      "meaning": "eleven",
+      "lines": {
+        "male": {
+          "thai": "สิบเอ็ด",
+          "syllables": [
+            {
+              "soundSpelling": "sìp",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "èt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["eleven"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/building-numbers/word-eleven-male-c2acdb6ae8f0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.38],
+              "ends": [0.38, 0.66],
+              "length": 0.86
+            }
+          }
+        },
+        "female": {
+          "thai": "สิบเอ็ด",
+          "syllables": [
+            {
+              "soundSpelling": "sìp",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "èt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["eleven"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/building-numbers/word-eleven-female-d9ac5b64c9b1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.4],
+              "ends": [0.4, 0.64],
+              "length": 0.68
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-twelve",
+      "status": "generated",
+      "meaning": "twelve",
+      "lines": {
+        "male": {
+          "thai": "สิบสอง",
+          "syllables": [
+            {
+              "soundSpelling": "sìp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sɔ̌ɔng",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ten", "two"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/building-numbers/word-twelve-male-6e257635fb16.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.48],
+              "ends": [0.48, 0.92],
+              "length": 1.2
+            }
+          }
+        },
+        "female": {
+          "thai": "สิบสอง",
+          "syllables": [
+            {
+              "soundSpelling": "sìp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sɔ̌ɔng",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ten", "two"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/building-numbers/word-twelve-female-477e8557ae3a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.48],
+              "ends": [0.48, 0.92],
+              "length": 1.12
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-twenty-one",
+      "status": "generated",
+      "meaning": "twenty-one",
+      "lines": {
+        "male": {
+          "thai": "ยี่สิบเอ็ด",
+          "syllables": [
+            {
+              "soundSpelling": "yîi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sìp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "èt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["twenty", "one"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/building-numbers/word-twenty-one-male-048283e87f41.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.42, 0.6],
+              "ends": [0.42, 0.6, 0.88],
+              "length": 0.99
+            }
+          }
+        },
+        "female": {
+          "thai": "ยี่สิบเอ็ด",
+          "syllables": [
+            {
+              "soundSpelling": "yîi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sìp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "èt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["twenty", "one"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/building-numbers/word-twenty-one-female-2630dc0bd92a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.38, 0.56],
+              "ends": [0.38, 0.56, 0.8],
+              "length": 0.84
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-hundred-and-fifty",
+      "status": "generated",
+      "meaning": "a hundred and fifty",
+      "lines": {
+        "male": {
+          "thai": "ร้อยห้าสิบ",
+          "syllables": [
+            {
+              "soundSpelling": "rɔ́ɔi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "hâa",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sìp",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["hundred", "fifty"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/building-numbers/word-hundred-and-fifty-male-60ee4a3ede82.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.54, 0.82],
+              "ends": [0.52, 0.82, 1.08],
+              "length": 1.36
+            }
+          }
+        },
+        "female": {
+          "thai": "ร้อยห้าสิบ",
+          "syllables": [
+            {
+              "soundSpelling": "rɔ́ɔi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "hâa",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sìp",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["hundred", "fifty"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/building-numbers/word-hundred-and-fifty-female-b8351c35ec43.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.56, 0.84],
+              "ends": [0.52, 0.84, 1.18],
+              "length": 1.28
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-twelve-hundred",
+      "status": "generated",
+      "meaning": "one thousand two hundred",
+      "lines": {
+        "male": {
+          "thai": "พันสองร้อย",
+          "syllables": [
+            {
+              "soundSpelling": "pan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sɔ̌ɔng",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rɔ́ɔi",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["thousand", "two", "hundred"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/building-numbers/word-twelve-hundred-male-a1376ce4fe2e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.54, 0.86],
+              "ends": [0.54, 0.84, 1.2],
+              "length": 1.44
+            }
+          }
+        },
+        "female": {
+          "thai": "พันสองร้อย",
+          "syllables": [
+            {
+              "soundSpelling": "pan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sɔ̌ɔng",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rɔ́ɔi",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["thousand", "two", "hundred"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/building-numbers/word-twelve-hundred-female-1d0e210fff1c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.48, 0.82],
+              "ends": [0.48, 0.8, 1.24],
+              "length": 1.44
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-twelve-thousand",
+      "status": "generated",
+      "meaning": "twelve thousand",
+      "lines": {
+        "male": {
+          "thai": "หมื่นสองพัน",
+          "syllables": [
+            {
+              "soundSpelling": "mʉ̀ʉn",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sɔ̌ɔng",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ten thousand", "two", "thousand"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/building-numbers/word-twelve-thousand-male-2ff2e0c24e56.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.56, 0.88],
+              "ends": [0.56, 0.88, 1.2],
+              "length": 1.41
+            }
+          }
+        },
+        "female": {
+          "thai": "หมื่นสองพัน",
+          "syllables": [
+            {
+              "soundSpelling": "mʉ̀ʉn",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sɔ̌ɔng",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ten thousand", "two", "thousand"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/building-numbers/word-twelve-thousand-female-814681e2d52c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.56, 0.9],
+              "ends": [0.56, 0.88, 1.28],
+              "length": 1.44
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

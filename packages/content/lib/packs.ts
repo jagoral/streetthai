@@ -191,6 +191,13 @@ const committedPackEntries: readonly PackEntry[] = [
     },
   },
   {
+    id: "building-numbers",
+    async load() {
+      const module = await import("../../../src/content/packs/building-numbers.json");
+      return module.default;
+    },
+  },
+  {
     id: "countries",
     async load() {
       const module = await import("../../../src/content/packs/countries.json");

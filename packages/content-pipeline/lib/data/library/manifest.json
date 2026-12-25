@@ -7539,7 +7539,7 @@
           "intent": "Say \"thirty-five\" on its own.",
           "sentence": "statement",
           "notes": [
-            "120 and 1,200 often start without “one”. In prices “ten” can go too: rɔ́ɔi yîi is 120."
+            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
           ]
         },
         {
@@ -7549,7 +7549,7 @@
           "intent": "Say \"forty-five\" on its own.",
           "sentence": "statement",
           "notes": [
-            "120 and 1,200 often start without “one”. In prices “ten” can go too: rɔ́ɔi yîi is 120."
+            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
           ]
         },
         {
@@ -7559,7 +7559,7 @@
           "intent": "Say \"sixty\" on its own.",
           "sentence": "statement",
           "notes": [
-            "120 and 1,200 often start without “one”. In prices “ten” can go too: rɔ́ɔi yîi is 120."
+            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
           ]
         },
         {
@@ -7569,7 +7569,7 @@
           "intent": "Say \"a hundred and twenty\" on its own.",
           "sentence": "statement",
           "notes": [
-            "120 and 1,200 often start without “one”. In prices “ten” can go too: rɔ́ɔi yîi is 120."
+            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
           ]
         },
         {
@@ -7579,7 +7579,7 @@
           "intent": "Say \"eleven\" on its own.",
           "sentence": "statement",
           "notes": [
-            "120 and 1,200 often start without “one”. In prices “ten” can go too: rɔ́ɔi yîi is 120."
+            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
           ]
         },
         {
@@ -7589,7 +7589,7 @@
           "intent": "Say \"twelve\" on its own.",
           "sentence": "statement",
           "notes": [
-            "120 and 1,200 often start without “one”. In prices “ten” can go too: rɔ́ɔi yîi is 120."
+            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
           ]
         },
         {
@@ -7599,7 +7599,7 @@
           "intent": "Say \"twenty-one\" on its own.",
           "sentence": "statement",
           "notes": [
-            "120 and 1,200 often start without “one”. In prices “ten” can go too: rɔ́ɔi yîi is 120."
+            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
           ]
         },
         {
@@ -7609,7 +7609,7 @@
           "intent": "Say \"a hundred and fifty\" on its own.",
           "sentence": "statement",
           "notes": [
-            "120 and 1,200 often start without “one”. In prices “ten” can go too: rɔ́ɔi yîi is 120."
+            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
           ]
         },
         {
@@ -7619,7 +7619,7 @@
           "intent": "Say \"one thousand two hundred\" on its own.",
           "sentence": "statement",
           "notes": [
-            "120 and 1,200 often start without “one”. In prices “ten” can go too: rɔ́ɔi yîi is 120."
+            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
           ]
         },
         {
@@ -7629,13 +7629,13 @@
           "intent": "Say \"twelve thousand\" on its own.",
           "sentence": "statement",
           "notes": [
-            "120 and 1,200 often start without “one”. In prices “ten” can go too: rɔ́ɔi yîi is 120."
+            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
           ]
         }
       ],
       "buildUps": [],
       "wordSet": {
-        "note": "120 and 1,200 often start without “one”. In prices “ten” can go too: rɔ́ɔi yîi is 120.",
+        "note": "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200.",
         "endsOn": "how-much"
       }
     },

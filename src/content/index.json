@@ -6522,6 +6522,85 @@
     "buildUps": []
   },
   {
+    "id": "building-numbers",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Building numbers",
+      "note": "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200.",
+      "endsOn": "how-much",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɔ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-thirty-five",
+        "status": "generated",
+        "meaning": "thirty-five",
+        "isVoiced": true
+      },
+      {
+        "id": "word-forty-five",
+        "status": "generated",
+        "meaning": "forty-five",
+        "isVoiced": true
+      },
+      {
+        "id": "word-sixty",
+        "status": "generated",
+        "meaning": "sixty",
+        "isVoiced": true
+      },
+      {
+        "id": "word-hundred-and-twenty",
+        "status": "generated",
+        "meaning": "a hundred and twenty",
+        "isVoiced": true
+      },
+      {
+        "id": "word-eleven",
+        "status": "generated",
+        "meaning": "eleven",
+        "isVoiced": true
+      },
+      {
+        "id": "word-twelve",
+        "status": "generated",
+        "meaning": "twelve",
+        "isVoiced": true
+      },
+      {
+        "id": "word-twenty-one",
+        "status": "generated",
+        "meaning": "twenty-one",
+        "isVoiced": true
+      },
+      {
+        "id": "word-hundred-and-fifty",
+        "status": "generated",
+        "meaning": "a hundred and fifty",
+        "isVoiced": true
+      },
+      {
+        "id": "word-twelve-hundred",
+        "status": "generated",
+        "meaning": "one thousand two hundred",
+        "isVoiced": true
+      },
+      {
+        "id": "word-twelve-thousand",
+        "status": "generated",
+        "meaning": "twelve thousand",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "countries",
     "automatedChecksPassed": true,
     "spotCheck": null,
