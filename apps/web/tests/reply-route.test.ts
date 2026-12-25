@@ -33,18 +33,18 @@ const [pack] = frozenPacks;
 const [card] = pack?.phrases ?? [];
 if (card === undefined) throw new Error("the pack has no phrases");
 
-test("the exchange of a card without Reply Variants sends the learner to the card", async () => {
-  const response = await openExchange({ ...card, replyVariants: [] });
+test("the address of the replies of a card without Reply Variants leads to the card", async () => {
+  const response = await openReplies({ ...card, replyVariants: [] });
   expect(response.status).toBe(307);
   expect(response.headers.get("Location")).toBe(`/phrases/${card.id}`);
 });
 
-test("the exchange of a card with Reply Variants opens", async () => {
-  const response = await openExchange(card);
+test("the address of the replies of a card with Reply Variants opens", async () => {
+  const response = await openReplies(card);
   expect(await response.text()).toBe(`/phrases/${card.id}/replies`);
 });
 
-function openExchange(phrase: PhraseCard): Promise<Response> {
+function openReplies(phrase: PhraseCard): Promise<Response> {
   const handle = createRequestHandler({
     createRouter: () => createRouter({ routeTree, context: contextWith(phrase), isServer: true }),
     request: new Request(`http://localhost/phrases/${phrase.id}/replies`),

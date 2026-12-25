@@ -1,6 +1,7 @@
 import { getRouteApi, useNavigate } from "@tanstack/react-router";
-import { useCallback, useEffect } from "react";
+import { useCallback } from "react";
 import type { TopicSummary } from "@streetthai/content";
+import { useAtReplies } from "../phrases/use-at-replies.ts";
 import { useOpenStep, type OpenStep } from "../steps/use-open-step.ts";
 import { startOfScene } from "../topics/next-phrase.ts";
 
@@ -11,34 +12,30 @@ export interface BuildUpPage {
   readonly key: string;
   /** The step that the address asks for, and `undefined` in the page from the server, which cannot read it. */
   readonly opensAt: OpenStep | undefined;
+  /** Whether the address is the one of the replies. */
+  readonly opensWithReply: boolean;
   /** Keeps the open step in the address, without a new entry in the history. */
   readonly keepStep: (step: number) => void;
   /** Opens the Scene that the Build-up belongs to, at the Learner's place in it. */
   readonly openScene: () => void;
 }
 
-export interface BuildUpPageOptions {
-  /** Whether this page also shows the address of the replies, as the desktop does. */
-  showsReplies: boolean;
-}
-
-/** What the phone and the desktop page of a Build-up share: the address, and the way on. */
-export function useBuildUpPage({ showsReplies }: BuildUpPageOptions): BuildUpPage {
+/**
+ * What the phone and the desktop page of a Build-up share: the address, and the way on. The address of the
+ * replies opens the last step with the first reply large, and becomes the address of that step.
+ */
+export function useBuildUpPage(): BuildUpPage {
   const { buildUp } = pages.useLoaderData();
-  const { content, places, stage } = pages.useRouteContext();
+  const { content, places } = pages.useRouteContext();
   const navigate = useNavigate();
   const { summary, steps } = buildUp;
   const path = `/phrases/build/${summary.id}`;
-  const last = steps.length - 1;
   const { opensAt, key, keep } = useOpenStep({
     path,
-    lastPath: showsReplies ? `${path}/replies` : undefined,
+    lastPath: `${path}/replies`,
     steps: steps.length,
-    wasHeard: (step) => step === last && stage.repliesOf === summary.id,
   });
-  useEffect(() => {
-    stage.repliesOf = undefined;
-  }, [stage]);
+  const opensWithReply = useAtReplies();
   const topic = content.topics.find(({ id }) => id === summary.topicId);
   const scene = topic?.scenes.find(({ buildUps }) => buildUps.some(({ id }) => id === summary.id));
 
@@ -62,6 +59,7 @@ export function useBuildUpPage({ showsReplies }: BuildUpPageOptions): BuildUpPag
     topic,
     key,
     opensAt,
+    opensWithReply,
     keepStep,
     openScene() {
       const phrase = topic && scene && startOfScene(scene, places.read().opened[topic.id]);

@@ -4,11 +4,11 @@ import { page, userEvent } from "vitest/browser";
 import { placesKey } from "../src/features/topics/places.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
+import { slot } from "./ball-ride-harness.tsx";
 import { buildUpCatalog, meantReplyCatalog } from "./build-up-library.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 
 const content = buildUpCatalog;
-const back = page.getByRole("link", { name: "Back to the sentence" });
 
 useAppPage("build-up-pages-test", [390, 844]);
 
@@ -81,46 +81,99 @@ test("a number that no step has opens the last one", async () => {
     .toBeVisible();
 });
 
-test("Back from the replies returns to the last step, which counts as heard, and Back again leaves", async () => {
-  const app = await mountApp("/phrases/build/can#4", {
-    content,
-    before: ["/topics/first-days"],
+test("a reply takes the place of the sentence, which waits at the top, and the way on stays the Scene", async () => {
+  const app = await mountApp("/phrases/build/can#4", { content });
+  const sentence = page.getByRole("heading", {
+    level: 1,
+    name: "Can I pay by scanning a QR code?",
   });
-  const replies = page.getByRole("link", { name: /^They may say/ });
-  await expect.element(replies).toBeVisible();
-  click(replies.element());
-  await expect.poll(app.address).toBe("/phrases/build/can/replies");
-  await expect.element(back).toBeVisible();
-  click(back.element());
-  await expect.poll(app.address).toBe("/phrases/build/can#4");
+  await expect.element(sentence).toBeVisible();
+  const [first, second] = [/^They may say: /, /^or: /].map((name) =>
+    page.getByRole("button", { name }),
+  );
+  if (first === undefined || second === undefined) throw new Error("there are two rows");
+  const tops = () => [first, second].map((row) => row.element().getBoundingClientRect().top);
+  const before = tops();
+  await first.click();
+  await expect
+    .element(page.getByRole("heading", { level: 1 }))
+    .toHaveTextContent("You can scan right here");
+  await expect.element(first).toHaveFocus();
+  await expect.element(first).toHaveAttribute("aria-current", "true");
+  expect(tops()).toEqual(before);
+  expect(app.audio.started).toHaveLength(1);
+  expect(slot("step-voice").textContent, "nothing speaks over the reply").toBe("");
   await expect.element(page.getByRole("button", { name: "Next, to the Scene" })).toBeVisible();
-  app.router.history.back();
-  await expect.poll(app.address).toBe("/topics/first-days");
+
+  await page.getByRole("button", { name: /^You say: / }).click();
+  await expect.element(sentence).toBeVisible();
+  await expect.element(sentence).toHaveFocus();
+  await expect.poll(() => app.audio.started).toHaveLength(2);
+  expect(app.address()).toBe("/phrases/build/can#4");
+  click(page.getByRole("button", { name: "Next, to the Scene" }).element());
+  await expect.poll(app.address).toMatch(/^\/phrases\/(?!build)/);
 });
 
-test("More on the page of the replies explains the large line word by word, theirs or yours", async () => {
+test("the address of the replies opens the last step with the first reply large, in silence", async () => {
+  const app = await mountApp("/phrases/build/can/replies", { content });
+  await expect
+    .element(page.getByRole("button", { name: /^They may say: / }))
+    .toHaveAttribute("aria-current", "true");
+  expect(app.audio.started).toEqual([]);
+  await expect.poll(app.address).toBe("/phrases/build/can#4");
+  expect(app.router.history.length).toBe(1);
+  const firstStep = document.querySelector<HTMLElement>('[data-slot="trail"] button');
+  firstStep?.click();
+  await expect
+    .element(page.getByRole("heading", { level: 1, name: "Can", exact: true }))
+    .toBeVisible();
+  await expect.poll(app.address).toBe("/phrases/build/can");
+});
+
+test.for([
+  [390, 844, 0],
+  [320, 480, 1],
+] as const)(
+  "on a phone of %i x %i the last step fades over the player only when it is cut",
+  async ([width, height, fades]) => {
+    await page.viewport(width, height);
+    await mountApp("/phrases/build/can#4", { content });
+    await expect.element(page.getByRole("button", { name: /^or: / })).toBeInTheDocument();
+    await expect
+      .poll(() => document.querySelectorAll('[data-slot="scroll-fade"]').length)
+      .toBe(fades);
+  },
+);
+
+test("on a small phone the keyboard scrolls a reply clear of the player", async () => {
+  await page.viewport(320, 568);
+  await mountApp("/phrases/build/can#4", { content });
+  const last = page.getByRole("button", { name: /^or: / });
+  await expect.element(last).toBeVisible();
+  page
+    .getByRole("button", { name: /^They may say: / })
+    .element()
+    .focus();
+  await userEvent.keyboard("{Tab}");
+  await expect.element(last).toHaveFocus();
+  const { bottom } = last.element().getBoundingClientRect();
+  expect(bottom).toBeLessThanOrEqual(slot("screen-footer").getBoundingClientRect().top);
+});
+
+test("More on the last step explains the large line word by word, theirs or yours", async () => {
   await mountApp("/phrases/build/can/replies", { content: meantReplyCatalog });
-  await expect.element(back).toBeVisible();
   const more = page.getByRole("button", { name: "More" });
   const opener = page.getByRole("button", { name: "Word by word" });
+  await expect.element(more).toBeVisible();
   click(more.element());
   await expect.element(opener).toBeVisible();
   click(opener.element());
   await expect.element(page.getByRole("list", { name: /^They may say: / })).toBeVisible();
   await userEvent.keyboard("{Escape}");
   await expect.element(opener).not.toBeInTheDocument();
-  click(page.getByRole("button", { name: /^Play: Can I pay by scanning/ }).element());
+  click(page.getByRole("button", { name: /^You say: / }).element());
   click(more.element());
   await expect.element(page.getByRole("list", { name: /^You say: / })).toBeVisible();
-});
-
-test("replies that were opened directly lead back to the last step without a second entry", async () => {
-  const app = await mountApp("/phrases/build/can/replies", { content });
-  await expect.element(back).toBeVisible();
-  click(back.element());
-  await expect.poll(app.address).toBe("/phrases/build/can#4");
-  await expect.element(page.getByRole("button", { name: "Next, to the Scene" })).toBeVisible();
-  expect(app.router.history.length).toBe(1);
 });
 
 test("Next on the last step opens the Scene, and does not move the Learner's place", async () => {
@@ -198,17 +251,6 @@ test("a step that somebody writes into the address opens", async () => {
   await expect.element(page.getByRole("heading", { level: 1, name: "Can I pay?" })).toBeVisible();
   app.router.history.back();
   await expect.element(page.getByRole("heading", { level: 1, name: "Can I?" })).toBeVisible();
-});
-
-test("on the way to the replies the last step stays until they are there, and nothing takes the address back", async () => {
-  const slow = slowContent();
-  const app = await mountApp("/phrases/build/can#4", { content: slow.content });
-  const replies = page.getByRole("link", { name: /^They may say/ });
-  await expect.element(replies).toBeVisible();
-  const left = await leave(slow, () => click(replies.element()));
-  await expect.element(back).toBeVisible();
-  expect(app.address()).toBe("/phrases/build/can/replies");
-  expect(left).toEqual(["Can I pay by scanning a QR code?"]);
 });
 
 test.for([

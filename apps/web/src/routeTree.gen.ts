@@ -35,7 +35,6 @@ import { Route as PhrasesIdRepliesRouteImport } from './routes/phrases.$id.repli
 import { Route as PhrasesBuildIdRouteImport } from './routes/phrases.build.$id'
 import { Route as PhrasesWordsIndexRouteImport } from './routes/phrases.words.index'
 import { Route as PhrasesWordsIdRouteImport } from './routes/phrases.words.$id'
-import { Route as PhrasesBuildIdIndexRouteImport } from './routes/phrases.build.$id.index'
 import { Route as PhrasesBuildIdRepliesRouteImport } from './routes/phrases.build.$id.replies'
 
 const TabsRoute = TabsRouteImport.update({
@@ -167,11 +166,6 @@ const PhrasesWordsIdRoute = PhrasesWordsIdRouteImport.update({
   path: '/phrases/words/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PhrasesBuildIdIndexRoute = PhrasesBuildIdIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => PhrasesBuildIdRoute,
-} as any)
 const PhrasesBuildIdRepliesRoute = PhrasesBuildIdRepliesRouteImport.update({
   id: '/replies',
   path: '/replies',
@@ -205,7 +199,6 @@ export interface FileRoutesByFullPath {
   '/phrases/words/$id': typeof PhrasesWordsIdRoute
   '/phrases/words/': typeof PhrasesWordsIndexRoute
   '/phrases/build/$id/replies': typeof PhrasesBuildIdRepliesRoute
-  '/phrases/build/$id/': typeof PhrasesBuildIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/hello': typeof HelloRoute
@@ -230,10 +223,10 @@ export interface FileRoutesByTo {
   '/topics/$id': typeof TopicsIdRoute
   '/': typeof TabsIndexRoute
   '/phrases/$id/replies': typeof PhrasesIdRepliesRoute
+  '/phrases/build/$id': typeof PhrasesBuildIdRouteWithChildren
   '/phrases/words/$id': typeof PhrasesWordsIdRoute
   '/phrases/words': typeof PhrasesWordsIndexRoute
   '/phrases/build/$id/replies': typeof PhrasesBuildIdRepliesRoute
-  '/phrases/build/$id': typeof PhrasesBuildIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -264,7 +257,6 @@ export interface FileRoutesById {
   '/phrases/words/$id': typeof PhrasesWordsIdRoute
   '/phrases/words/': typeof PhrasesWordsIndexRoute
   '/phrases/build/$id/replies': typeof PhrasesBuildIdRepliesRoute
-  '/phrases/build/$id/': typeof PhrasesBuildIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -295,7 +287,6 @@ export interface FileRouteTypes {
     | '/phrases/words/$id'
     | '/phrases/words/'
     | '/phrases/build/$id/replies'
-    | '/phrases/build/$id/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/hello'
@@ -320,10 +311,10 @@ export interface FileRouteTypes {
     | '/topics/$id'
     | '/'
     | '/phrases/$id/replies'
+    | '/phrases/build/$id'
     | '/phrases/words/$id'
     | '/phrases/words'
     | '/phrases/build/$id/replies'
-    | '/phrases/build/$id'
   id:
     | '__root__'
     | '/_tabs'
@@ -353,7 +344,6 @@ export interface FileRouteTypes {
     | '/phrases/words/$id'
     | '/phrases/words/'
     | '/phrases/build/$id/replies'
-    | '/phrases/build/$id/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -564,13 +554,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PhrasesWordsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/phrases/build/$id/': {
-      id: '/phrases/build/$id/'
-      path: '/'
-      fullPath: '/phrases/build/$id/'
-      preLoaderRoute: typeof PhrasesBuildIdIndexRouteImport
-      parentRoute: typeof PhrasesBuildIdRoute
-    }
     '/phrases/build/$id/replies': {
       id: '/phrases/build/$id/replies'
       path: '/replies'
@@ -611,12 +594,10 @@ const PhrasesIdRouteWithChildren = PhrasesIdRoute._addFileChildren(
 
 interface PhrasesBuildIdRouteChildren {
   PhrasesBuildIdRepliesRoute: typeof PhrasesBuildIdRepliesRoute
-  PhrasesBuildIdIndexRoute: typeof PhrasesBuildIdIndexRoute
 }
 
 const PhrasesBuildIdRouteChildren: PhrasesBuildIdRouteChildren = {
   PhrasesBuildIdRepliesRoute: PhrasesBuildIdRepliesRoute,
-  PhrasesBuildIdIndexRoute: PhrasesBuildIdIndexRoute,
 }
 
 const PhrasesBuildIdRouteWithChildren = PhrasesBuildIdRoute._addFileChildren(

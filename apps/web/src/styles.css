@@ -704,18 +704,6 @@ html[data-act-alone] {
   }
 }
 
-/** Play stays Play between a phrase and its replies. */
-html:not([data-act-alone]):active-view-transition-type(same-act) {
-  &::view-transition-old(screen-act) {
-    animation: none;
-    opacity: 0;
-  }
-
-  &::view-transition-new(screen-act) {
-    animation: none;
-  }
-}
-
 @keyframes screen-out {
   to {
     opacity: 0;

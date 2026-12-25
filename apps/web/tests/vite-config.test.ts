@@ -69,6 +69,16 @@ test("the page that stands in answers for the phrases of this version, and leave
   for (const suffix of ["", "/", "?list=saved"]) {
     expect(known.filter((route) => !standsIn(`${route}${suffix}`))).toEqual([]);
   }
+  const { phrases, topics } = createContentCatalog(BUILD_MODE, committedLibrary);
+  const buildUps = topics.flatMap(({ scenes }) => scenes.flatMap((scene) => scene.buildUps));
+  const withReplies = [
+    ...phrases.filter(({ replies }) => replies > 0).map(({ id }) => `/phrases/${id}`),
+    ...buildUps.filter(({ phrase }) => phrase.replies > 0).map(({ id }) => `/phrases/build/${id}`),
+  ];
+  expect(withReplies.length).toBeGreaterThan(1);
+  for (const suffix of ["/replies", "/replies/", "/replies?list=saved", "/replies?set=numbers"]) {
+    expect(withReplies.filter((route) => !standsIn(`${route}${suffix}`))).toEqual([]);
+  }
   const others = ["/", "/phrases", "/phrases/", "/topics/shopping", "/api/v1/health", "/plans"];
   const addedLater = ["/phrases/added-later", ...known.map((route) => `${route}-too`)];
   expect([...others, ...addedLater].filter(standsIn)).toEqual([]);
@@ -142,18 +152,15 @@ test("the app runs in the build mode whose content was checked, whatever an env 
   });
 });
 
-test("the four root tabs, the page that stands in for others, the Settings screens, every Topic page, loaded Phrase Card, exchange, Build-up, Word Set and dish page, the complete Sound Spelling intro and First Conversation, the price drill and the legal pages are prerendered through both Nitro routeRules and tanstackStart pages", async () => {
+test("the four root tabs, the page that stands in for others, the Settings screens, every Topic page, loaded Phrase Card, Build-up, Word Set and dish page, the complete Sound Spelling intro and First Conversation, the price drill and the legal pages are prerendered through both Nitro routeRules and tanstackStart pages", async () => {
   const catalog = createContentCatalog(BUILD_MODE, committedLibrary);
   const topicPages = catalog.topics.map(({ id }) => `/topics/${id}`);
   const phraseCards = catalog.phrases.map(({ id }) => `/phrases/${id}`);
-  const exchanges = catalog.phrases
-    .filter(({ replies }) => replies > 0)
-    .map(({ id }) => `/phrases/${id}/replies`);
   const buildUps = catalog.topics.flatMap(({ scenes }) =>
     scenes.flatMap((scene) => scene.buildUps),
   );
   const dishPages = (await catalog.listDishes()).map(({ slug }) => `/food/${slug}`);
-  for (const pages of [topicPages, phraseCards, exchanges, dishPages]) {
+  for (const pages of [topicPages, phraseCards, dishPages]) {
     expect(pages.length).toBeGreaterThan(0);
   }
   const routes = [
@@ -162,11 +169,7 @@ test("the four root tabs, the page that stands in for others, the Settings scree
     "/phrases/app-shell",
     ...topicPages,
     ...phraseCards,
-    ...exchanges,
     ...buildUps.map(({ id }) => `/phrases/build/${id}`),
-    ...buildUps
-      .filter(({ phrase }) => phrase.replies > 0)
-      .map(({ id }) => `/phrases/build/${id}/replies`),
     ...(catalog.wordSets.length === 0 ? [] : ["/phrases/words"]),
     ...catalog.wordSets.map(({ id }) => `/phrases/words/${id}`),
     ...(catalog.hasSoundIntro ? ["/sounds"] : []),

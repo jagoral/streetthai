@@ -3,7 +3,7 @@ import { createContext, useContext, useMemo, useState, type ReactNode } from "re
 import type { LearnerVoiceChoice } from "../learner/use-learner-voice.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 
-/** The two voices of one Phrase Card, shared by the card and its exchange. */
+/** The two voices of one Phrase Card, the learner's and that of the replies. */
 export interface PhraseVoices {
   /** Says the learner's line. */
   readonly voice: Voice;

@@ -10,7 +10,7 @@ import type { StageWindow } from "../../stage/stage-window.ts";
 import { WordRow } from "../../stage/stage-words.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
 
-/** A line of an exchange on a stage. */
+/** One of the lines of a phrase on a stage: the learner's own or a reply. */
 export interface StageLine {
   readonly who: "You say" | "They may say";
   readonly meaning: string;
@@ -94,7 +94,7 @@ export interface LineCardProps {
   onChoose: () => void;
 }
 
-/** A line of the exchange as a card, which trades places with the large one. */
+/** A line of the phrase as a card, which trades places with the large one. */
 export function LineCard({
   line: { who, meaning, line, reply },
   number,

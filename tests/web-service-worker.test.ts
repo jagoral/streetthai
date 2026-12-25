@@ -44,7 +44,7 @@ test("the phone stores the card data of every pack, and the pages of free phrase
     ...wordSets.filter(({ access }) => access === "pass").map(({ id }) => `phrases/words/${id}`),
   ];
   assert.deepEqual(
-    paid.flatMap((route) => [route, `${route}/replies`]).filter((route) => precached.has(route)),
+    paid.filter((route) => precached.has(route)),
     [],
     "no page of paid content is stored",
   );

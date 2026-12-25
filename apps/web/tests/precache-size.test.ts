@@ -75,14 +75,10 @@ const { phrases, topics, wordSets, hasSoundIntro } = createContentCatalog(
   committedLibrary,
 );
 const buildUps = topics.flatMap(({ scenes }) => scenes.flatMap((scene) => scene.buildUps));
-const pages = phrases.flatMap(({ id, access, replies }) =>
-  [`phrases/${id}`, ...(replies > 0 ? [`phrases/${id}/replies`] : [])].map((route) => ({
-    id,
-    access,
-    route,
-    html: builtFile(route).toString("utf8"),
-  })),
-);
+const pages = phrases.map(({ id, access }) => {
+  const route = `phrases/${id}`;
+  return { id, access, route, html: builtFile(route).toString("utf8") };
+});
 
 test("a phrase page names no phrase outside its own Topic", () => {
   const topicOf = new Map(phrases.map(({ id, topicId }) => [id, topicId]));

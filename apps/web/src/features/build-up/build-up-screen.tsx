@@ -13,7 +13,10 @@ import { asTitle } from "../../lib/as-title.ts";
 import { cn } from "../../lib/utils.ts";
 import { browserMotion, type RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
+import { CardBody } from "../phrases/card-body.tsx";
+import { useLargeLine } from "../phrases/use-large-line.ts";
 import { PhraseMoreSheet } from "../phrases/phrase-more-sheet.tsx";
+import type { StageMemory } from "../../stage/stage-memory.ts";
 import type { PhraseVoices } from "../phrases/phrase-voices.tsx";
 import { SaveButton, SaveMessage } from "../saved/save-button.tsx";
 import type { PhraseSave } from "../saved/use-saved.tsx";
@@ -38,8 +41,12 @@ export interface BuildUpScreenProps {
   save: PhraseSave;
   motion?: RideMotion | undefined;
   soundStarts?: SoundStart;
+  /** Keeps whether Word by word is open. */
+  memory?: StageMemory | undefined;
   /** The step to open, and whether it was heard before. */
   opensAt?: OpenStep;
+  /** Whether it opens with the first reply to the finished sentence large, as the address of the replies asks. */
+  opensWithReply?: boolean;
   /** Hears every step that is shown. */
   onStep?: (step: number) => void;
   /** Hears Next on the last step, which opens the Scene. */
@@ -52,7 +59,8 @@ export interface BuildUpScreenProps {
 /**
  * A Build-up on a phone: one verb becomes a whole sentence, a word or two at a time. Next brings the new
  * word and plays the step. The white arrow and a swipe go on in silence. The strokes at the top lead back.
- * The last step is the Phrase Card of the sentence, with Save, More and the replies.
+ * The last step is the Phrase Card of the sentence, with Save, More and the replies. A tap on a reply makes it
+ * large in the place of the sentence, and the way on still leads to the Scene.
  */
 export function BuildUpScreen({
   buildUp: loaded,
@@ -63,13 +71,15 @@ export function BuildUpScreen({
   save,
   motion = browserMotion,
   soundStarts = appSoundStarts,
+  memory,
   opensAt = fromTheStart,
+  opensWithReply = false,
   onStep,
   onDone,
   isSettled = true,
   onBack,
 }: BuildUpScreenProps) {
-  const { card, summary } = loaded;
+  const { card } = loaded;
   const { voice } = voices;
   const buildUp = useBuildUp({
     buildUp: loaded,
@@ -86,15 +96,21 @@ export function BuildUpScreen({
   const { step } = run;
   const last = loaded.steps.length - 1;
   const isLast = step === last;
-  const names = buttonNames(buildUp.buttons, isLast);
-  const [reply] = card.replyVariants;
+  const large = useLargeLine({
+    card,
+    voices,
+    audio,
+    slower,
+    motion,
+    opensWithReply,
+    playsRepliesOnly: true,
+  });
+  const { reply } = large;
+  const isReply = isLast && reply !== undefined;
+  const said = isReply ? card.replyVariants[reply] : undefined;
   const hand = useRef<SwipeHand>(null);
   const page = useRef<HTMLDivElement>(null);
-  const { layouts, tops, lowered, under, isSmall, meanings } = useStepLayouts(
-    page,
-    words,
-    card.firstRow,
-  );
+  const { layouts, tops, lowered, isSmall, meanings } = useStepLayouts(page, words, card.firstRow);
   const meaningClassName = isSmall ? "text-ui-sm" : "text-[0.9375rem] leading-5";
   const swipe = useSwipe({
     hand,
@@ -104,11 +120,20 @@ export function BuildUpScreen({
     onHold: buildUp.hold,
     onStep: buildUp.swipeTo,
   });
-  const hasReplies = isLast && reply !== undefined;
-  const takesReplies =
-    hasReplies && playback.status === "failed" && (under[step] ?? 0) < errorSpace;
   const trail = useMemo(() => trailSteps(loaded, voice), [loaded, voice]);
-  const isQuiet = playback.status !== "playing" && !ride.ballIsOut;
+  const buttons = isReply
+    ? ({ main: large.playback.status === "playing" ? "stop" : "play", side: "next" } as const)
+    : buildUp.buttons;
+  const names = buttonNames(buttons, isLast);
+  const choose = (next: number | undefined, at: number) => {
+    if (next === undefined) {
+      large.close();
+      buildUp.play();
+      return;
+    }
+    if (!isReply) buildUp.stop();
+    large.choose(next, at);
+  };
 
   useEffect(() => onStep?.(step), [onStep, step]);
 
@@ -135,7 +160,10 @@ export function BuildUpScreen({
               steps={trail}
               step={step}
               isHeard={run.heard.has(step)}
-              onStep={buildUp.backTo}
+              onStep={(back) => {
+                large.close();
+                buildUp.backTo(back);
+              }}
               isSettled={isSettled}
               isAway={isLast && save.message !== undefined}
               className={cn(
@@ -154,107 +182,116 @@ export function BuildUpScreen({
               <PhraseMoreSheet
                 card={card}
                 audio={audio}
+                memory={memory}
                 playback={playback}
                 voice={voice}
                 onVoiceChange={voices.onVoiceChange}
+                {...(card.replyVariants.length > 0 && {
+                  reply: { voice: voices.replyVoice, onVoiceChange: voices.onReplyVoiceChange },
+                  explained: {
+                    line: isReply ? large.line : card.lines[voice],
+                    who: isReply ? "They may say" : "You say",
+                    meaning: asTitle((said ?? card).meaning),
+                  },
+                })}
               />
             </div>
           </>
         }
-        footerClassName="bg-background pt-3.5 pb-[max(24px,env(safe-area-inset-bottom,0px))]"
+        footerClassName="bg-background pt-3.5 pb-[max(34px,env(safe-area-inset-bottom,0px))]"
         footer={
-          <StepPlayer
-            buttons={buildUp.buttons}
-            names={names}
-            home={run.player}
-            ride={ride}
-            onMain={buildUp.pressMain}
-            onSide={buildUp.pressSide}
-            slower={slower}
-          />
+          <>
+            {isLast && (
+              <ClipError playback={isReply ? large.playback : playback} className="pb-3" />
+            )}
+            <StepPlayer
+              buttons={buttons}
+              names={names}
+              home={isReply ? "main" : run.player}
+              ride={isReply ? large.ride : ride}
+              onMain={isReply ? large.playback.toggle : buildUp.pressMain}
+              onSide={isReply ? onDone : buildUp.pressSide}
+              slower={slower}
+              onwardCaption="Next"
+            />
+          </>
         }
       >
         <div
           data-settled={isSettled}
-          className={cn(
-            "group/step relative flex flex-1 touch-pan-y flex-col overflow-x-clip px-6",
-            hiddenForStep,
-          )}
-          {...swipe}
+          className={cn("relative flex flex-1 touch-pan-y flex-col overflow-x-clip", hiddenForStep)}
+          {...(isReply ? {} : swipe)}
         >
-          <div className="relative pt-4">
-            {loaded.steps.map(({ meaning, lines }, index) => {
-              const Title = index === step ? "h1" : "p";
-              return (
-                <div
-                  key={index}
-                  data-title={index}
-                  aria-hidden={index !== step}
-                  className={cn(
-                    "flex flex-col gap-2",
-                    index !== step && "absolute inset-x-0 top-4",
-                  )}
-                  style={{ visibility: index === step ? undefined : "hidden" }}
-                >
-                  <Title className="text-ui-xl font-medium text-balance">
-                    {stepTitle(meaning)}
-                  </Title>
-                  {lines[voice].clip?.source === "preview" && (
-                    <p className="text-ui-sm text-muted-foreground">Preview Audio</p>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-          <div data-slot="step-area" className="relative flex flex-1 flex-col justify-center py-3">
-            <div className="relative" style={{ top: lowered[step] }}>
-              <StepLine
-                words={words}
-                layouts={layouts}
-                tops={tops}
-                root={page}
-                run={run}
-                ride={line.clip === undefined ? undefined : ride}
-                frames={frames}
-                hand={hand}
-                onStill={buildUp.settle}
-                meaningClassOf={() => meaningClassName}
-              />
-            </div>
-            <ClipError
-              playback={playback}
-              className={cn(
-                "pointer-events-none absolute inset-x-0 z-10",
-                hasReplies ? (takesReplies ? "top-full" : "bottom-0") : "-bottom-5",
-                takesReplies && "group-has-[a:focus-visible]/step:opacity-0",
-              )}
-            />
-          </div>
-          {reply !== undefined && (
-            <div
-              data-slot="step-replies"
-              data-arrives={last}
-              inert={!isLast}
-              className={cn("-mx-3", !isLast && "pointer-events-none absolute inset-x-6 bottom-0")}
-              style={{ visibility: isLast ? undefined : "hidden" }}
-            >
-              <Link
-                to="/phrases/build/$id/replies"
-                params={{ id: summary.id }}
-                className={cn(
-                  "flex min-h-13 items-center gap-3 rounded-3xl px-3 py-2 transition-[opacity,background-color] duration-120 ease-settle touch-control active:bg-muted",
-                  (!isQuiet || takesReplies) &&
-                    "pointer-events-none opacity-0 focus-visible:opacity-100",
-                )}
-              >
-                <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3">
-                  <span className="text-ui-sm text-muted-foreground">They may say</span>{" "}
-                  <span className="min-w-0 text-ui-md">{asTitle(reply.meaning)}</span>
-                </span>
-                <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
-              </Link>
-            </div>
-          )}
+          <CardBody
+            card={card}
+            voices={voices}
+            reply={isReply ? reply : undefined}
+            isPlaying={large.playback.status === "playing"}
+            ride={large.ride}
+            onChoose={choose}
+            steps={{
+              last,
+              isLast,
+              content: (
+                <>
+                  <div className="relative pt-3">
+                    {loaded.steps.map(({ meaning, lines }, index) => {
+                      const Title = index === step ? "h1" : "p";
+                      return (
+                        <div
+                          key={index}
+                          data-title={index}
+                          aria-hidden={index !== step}
+                          className={cn(
+                            "flex flex-col gap-1",
+                            index !== step && "absolute inset-x-0 top-3",
+                          )}
+                          style={{ visibility: index === step ? undefined : "hidden" }}
+                        >
+                          <p className="flex flex-wrap items-baseline gap-x-3.5 text-ui-sm text-muted-foreground">
+                            {index === last && (
+                              <span className="text-ui-md font-medium text-foreground">
+                                You say{" "}
+                              </span>
+                            )}
+                            {lines[voice].clip?.source === "preview" && <span>Preview Audio</span>}
+                          </p>
+                          <Title tabIndex={-1} className="text-ui-xl text-balance outline-none">
+                            {stepTitle(meaning)}
+                          </Title>
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <div
+                    data-slot="step-area"
+                    className="relative flex flex-1 flex-col justify-center py-3"
+                  >
+                    <div className="relative" style={{ top: lowered[step] }}>
+                      <StepLine
+                        words={words}
+                        layouts={layouts}
+                        tops={tops}
+                        root={page}
+                        run={run}
+                        ride={line.clip === undefined ? undefined : ride}
+                        frames={frames}
+                        hand={hand}
+                        onStill={buildUp.settle}
+                        meaningClassOf={() => meaningClassName}
+                      />
+                    </div>
+                    {!isLast && (
+                      <ClipError
+                        playback={playback}
+                        className="pointer-events-none absolute inset-x-0 -bottom-5 z-10"
+                      />
+                    )}
+                  </div>
+                </>
+              ),
+            }}
+          />
           <TextRuler
             texts={meanings.texts}
             className={`${meaningClassName} font-medium`}
@@ -265,7 +302,10 @@ export function BuildUpScreen({
           text={`${spokenStep(words, step)} ${names.main}.`}
           step={step}
           isSilent={
-            playback.status !== "playing" && run.waits === undefined && run.words === "still"
+            !isReply &&
+            playback.status !== "playing" &&
+            run.waits === undefined &&
+            run.words === "still"
           }
           hasFailed={playback.status === "failed"}
           isHeard={run.heard.has(step)}
@@ -274,6 +314,3 @@ export function BuildUpScreen({
     </div>
   );
 }
-
-/** The height that the line about a failed clip needs under the words, in px. */
-const errorSpace = 44;

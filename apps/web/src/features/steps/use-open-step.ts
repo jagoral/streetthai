@@ -22,8 +22,6 @@ export interface OpenStepOptions {
   /** Another address of the same page, which opens the last step. */
   lastPath?: string | undefined;
   steps: number;
-  /** Whether the Learner heard a step before they went to another page from it. */
-  wasHeard?: (step: number) => boolean;
 }
 
 export interface UsedStep {
@@ -38,7 +36,7 @@ export interface UsedStep {
  * A number that no step has leads to the nearest one, and `lastPath` to the last. The page stays while the
  * next one loads, and the address is already the next one's then, so only its own addresses count.
  */
-export function useOpenStep({ path, lastPath, steps, wasHeard }: OpenStepOptions): UsedStep {
+export function useOpenStep({ path, lastPath, steps }: OpenStepOptions): UsedStep {
   const isHydrated = useHydrated();
   const { history } = useRouter();
   const ownAddress = useCallback(
@@ -61,7 +59,7 @@ export function useOpenStep({ path, lastPath, steps, wasHeard }: OpenStepOptions
     const { hash: asked, pathname } = history.location;
     if (pathname.replace(/\/$/, "") === lastPath) return { step: steps - 1, isHeard: true };
     const step = Math.min(steps, Math.max(1, Number.parseInt(asked.slice(1), 10) || 1)) - 1;
-    return { step, isHeard: wasHeard?.(step) ?? false };
+    return { step, isHeard: false };
   }
 
   useLayoutEffect(() => {
