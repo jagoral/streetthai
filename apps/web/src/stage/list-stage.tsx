@@ -181,7 +181,7 @@ export interface ListRowProps {
   open: boolean;
   /** Whether Tab stops at the row, which is the open one unless said otherwise. */
   tabStop?: boolean;
-  /** Whether Enter, Space and the arrows on the row belong to the stage. Without it Enter opens the row. */
+  /** Whether Enter on the row belongs to the stage, as Space and the arrows do. Without it Enter opens the row. */
   takesStageKeys?: boolean;
   /** Ends a title that does not fit in an ellipsis, as for an email address. */
   oneLine?: boolean;
