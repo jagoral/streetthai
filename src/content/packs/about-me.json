@@ -171,6 +171,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["like", "country", "Thai", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/here-a-week-reply-1-male-14eedbfa4106.mp3",
                 "source": "preview",
@@ -211,6 +212,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["like", "country", "Thai", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/here-a-week-reply-1-female-e6fd838c0f99.mp3",
                 "source": "preview",
@@ -261,6 +263,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["speak", "Thai", "skilled", "already", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/here-a-week-reply-2-male-fff26d3b9c4f.mp3",
                 "source": "preview",
@@ -306,6 +309,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["speak", "Thai", "skilled", "already", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/here-a-week-reply-2-female-4f420540b788.mp3",
                 "source": "preview",
@@ -438,6 +442,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["a moment", "single", "only"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/staying-another-month-reply-1-male-370e91b5e803.mp3",
                 "source": "preview",
@@ -473,6 +478,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["a moment", "single", "only"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/staying-another-month-reply-1-female-42db9442e80d.mp3",
                 "source": "preview",
@@ -518,6 +524,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["and", "go", "where", "next"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/staying-another-month-reply-2-male-5197826479d9.mp3",
                 "source": "preview",
@@ -558,6 +565,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["and", "go", "where", "next"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/staying-another-month-reply-2-female-7b989fda8da6.mp3",
                 "source": "preview",
@@ -675,6 +683,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["lane", "which"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/live-near-here-reply-1-male-2178f298f342.mp3",
                 "source": "preview",
@@ -705,6 +714,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["lane", "which"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/live-near-here-reply-1-female-bb612332e0ef.mp3",
                 "source": "preview",
@@ -755,6 +765,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["live", "near here", "also"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/live-near-here-reply-2-male-661678385e24.mp3",
                 "source": "preview",
@@ -800,6 +811,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["live", "near here", "also"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/live-near-here-reply-2-female-aa5960c93f85.mp3",
                 "source": "preview",
@@ -917,6 +929,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["brave", "so"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/came-alone-reply-1-male-b214bdcc411e.mp3",
                 "source": "preview",
@@ -947,6 +960,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["brave", "so"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/came-alone-reply-1-female-a0cd375b0f30.mp3",
                 "source": "preview",
@@ -1002,6 +1016,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["sightsee", "alone", "fun", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/came-alone-reply-2-male-460b36d84b22.mp3",
                 "source": "preview",
@@ -1052,6 +1067,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["sightsee", "alone", "fun", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/came-alone-reply-2-female-96fa38e4b3eb.mp3",
                 "source": "preview",
@@ -1204,6 +1220,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["in that case", "then", "age", "much", "more than", "me"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/im-thirty-reply-1-male-d8435889e83c.mp3",
                 "source": "preview",
@@ -1259,6 +1276,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["in that case", "then", "age", "much", "more than", "me"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/im-thirty-reply-1-female-f31905eaa986.mp3",
                 "source": "preview",
@@ -1299,6 +1317,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["face", "kid", "so"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/im-thirty-reply-2-male-21f03419db96.mp3",
                 "source": "preview",
@@ -1334,6 +1353,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["face", "kid", "so"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/im-thirty-reply-2-female-2f6c6c948b13.mp3",
                 "source": "preview",
@@ -1461,6 +1481,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["and", "partner", "is at", "where"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/came-with-partner-reply-1-male-babc41e312b3.mp3",
                 "source": "preview",
@@ -1501,6 +1522,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["and", "partner", "is at", "where"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/came-with-partner-reply-1-female-05ef63f24ead.mp3",
                 "source": "preview",
@@ -1551,6 +1573,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["marry", "each other", "or", "not yet"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/came-with-partner-reply-2-male-593b16740af4.mp3",
                 "source": "preview",
@@ -1596,6 +1619,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["marry", "each other", "or", "not yet"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/came-with-partner-reply-2-female-a7917f783791.mp3",
                 "source": "preview",
@@ -1733,6 +1757,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["have", "partner", "or", "not yet"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/not-married-yet-reply-1-male-ea28121e2374.mp3",
                 "source": "preview",
@@ -1773,6 +1798,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["have", "partner", "or", "not yet"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/not-married-yet-reply-1-female-36391e22e589.mp3",
                 "source": "preview",
@@ -1813,6 +1839,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["not yet", "also"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/not-married-yet-reply-2-male-05070c032668.mp3",
                 "source": "preview",
@@ -1848,6 +1875,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["not yet", "also"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/not-married-yet-reply-2-female-0f4ac1e62569.mp3",
                 "source": "preview",
@@ -1980,6 +2008,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["younger sibling", "age", "how much"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/younger-brother-reply-1-male-d750f69d1bb2.mp3",
                 "source": "preview",
@@ -2025,6 +2054,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["younger sibling", "age", "how much"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/younger-brother-reply-1-female-1b6798ea59d0.mp3",
                 "source": "preview",
@@ -2080,6 +2110,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["younger sibling", "live", "country", "Thai", "too", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/younger-brother-reply-2-male-13e72c933fa9.mp3",
                 "source": "preview",
@@ -2130,6 +2161,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["younger sibling", "live", "country", "Thai", "too", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/younger-brother-reply-2-female-1e4ff781783c.mp3",
                 "source": "preview",
@@ -2277,6 +2309,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["speak", "skilled", "very", "really"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/speak-a-little-thai-reply-1-male-6f9637f7167f.mp3",
                 "source": "preview",
@@ -2317,6 +2350,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["speak", "skilled", "very", "really"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/speak-a-little-thai-reply-1-female-1ca896d987fd.mp3",
                 "source": "preview",
@@ -2367,6 +2401,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["go", "learn", "where", "before now"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/speak-a-little-thai-reply-2-male-a9251f0442ee.mp3",
                 "source": "preview",
@@ -2412,6 +2447,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["go", "learn", "where", "before now"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/speak-a-little-thai-reply-2-female-4b28b3b30749.mp3",
                 "source": "preview",
@@ -2539,6 +2575,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["skilled", "truly", "truly", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/not-that-good-yet-reply-1-male-2d378d65484b.mp3",
                 "source": "preview",
@@ -2579,6 +2616,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["skilled", "truly", "truly", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/not-that-good-yet-reply-1-female-59df968bf89a.mp3",
                 "source": "preview",
@@ -2629,6 +2667,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["practise", "go", "steadily", "steadily", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/not-that-good-yet-reply-2-male-bdac9909d020.mp3",
                 "source": "preview",
@@ -2674,6 +2713,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["practise", "go", "steadily", "steadily", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/not-that-good-yet-reply-2-female-4a0d1c1d9e1f.mp3",
                 "source": "preview",
@@ -2801,6 +2841,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["correct", "already", "spot on", "really"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/said-that-right-reply-1-male-ccb569305f9f.mp3",
                 "source": "preview",
@@ -2841,6 +2882,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["correct", "already", "spot on", "really"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/said-that-right-reply-1-female-ba9bfc069751.mp3",
                 "source": "preview",
@@ -2896,6 +2938,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["almost", "already", "speak", "like this", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/said-that-right-reply-2-male-7cc6bfa9045a.mp3",
                 "source": "preview",
@@ -2946,6 +2989,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["almost", "already", "speak", "like this", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/said-that-right-reply-2-female-67b34d9a6adf.mp3",
                 "source": "preview",
@@ -3088,6 +3132,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["like", "what", "the most"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/like-thailand-reply-1-male-ab31922872e5.mp3",
                 "source": "preview",
@@ -3133,6 +3178,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["like", "what", "the most"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/like-thailand-reply-1-female-fa28a584583f.mp3",
                 "source": "preview",
@@ -3193,6 +3239,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["should", "stay", "long time", "more than", "this", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/like-thailand-reply-2-male-0a34c20f429e.mp3",
                 "source": "preview",
@@ -3248,6 +3295,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["should", "stay", "long time", "more than", "this", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/about-me/like-thailand-reply-2-female-4eb8ddc7ae19.mp3",
                 "source": "preview",

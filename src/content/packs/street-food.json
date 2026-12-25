@@ -251,6 +251,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["sit", "can", "go ahead"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/out-and-about/can-i-sit-here-reply-1-male-4af8d761e394.mp3",
                 "source": "preview",
@@ -286,6 +287,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["sit", "can", "go ahead"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/out-and-about/can-i-sit-here-reply-1-female-ef9828a8720b.mp3",
                 "source": "preview",
@@ -408,6 +410,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["this"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/shopping/see-that-one-reply-2-male-272589672854.mp3",
                 "source": "preview",
@@ -433,6 +436,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["this"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/shopping/see-that-one-reply-2-female-3aa9bdd359d6.mp3",
                 "source": "preview",
@@ -488,6 +492,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["menu", "is at", "on", "wall"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/menu-please-reply-2-male-7ab4a5c6a785.mp3",
                 "source": "preview",
@@ -538,6 +543,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["menu", "is at", "on", "wall"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/menu-please-reply-2-female-5935b7dc0365.mp3",
                 "source": "preview",
@@ -665,6 +671,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["come", "now"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/can-i-order-reply-1-male-97b6291695b6.mp3",
                 "source": "preview",
@@ -695,6 +702,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["come", "now"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/can-i-order-reply-1-female-1a8b51cab395.mp3",
                 "source": "preview",
@@ -740,6 +748,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["take", "what", "good"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/can-i-order-reply-2-male-692e4e87785c.mp3",
                 "source": "preview",
@@ -780,6 +789,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["take", "what", "good"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/can-i-order-reply-2-female-ee5f949ba55e.mp3",
                 "source": "preview",
@@ -947,6 +957,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["stir fry", "holy basil", "delicious", "very"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/whats-good-reply-1-male-fa940df24128.mp3",
                 "source": "preview",
@@ -997,6 +1008,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["stir fry", "holy basil", "delicious", "very"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/whats-good-reply-1-female-ca8733c18c21.mp3",
                 "source": "preview",
@@ -1042,6 +1054,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["delicious", "everything"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/whats-good-reply-2-male-871e7ba52b64.mp3",
                 "source": "preview",
@@ -1082,6 +1095,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["delicious", "everything"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/whats-good-reply-2-female-a41f32c431d0.mp3",
                 "source": "preview",
@@ -1224,6 +1238,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["spicy", "a little", "eat", "can", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/want-to-try-this-reply-1-male-1d870065a85b.mp3",
                 "source": "preview",
@@ -1269,6 +1284,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["spicy", "a little", "eat", "can", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/want-to-try-this-reply-1-female-e5fc9b4f7683.mp3",
                 "source": "preview",
@@ -1309,6 +1325,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["choose", "correct", "already"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/want-to-try-this-reply-2-male-9ac0e57c06b2.mp3",
                 "source": "preview",
@@ -1344,6 +1361,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["choose", "correct", "already"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/want-to-try-this-reply-2-female-1bcb9e13d0ea.mp3",
                 "source": "preview",
@@ -1471,6 +1489,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["plate", "single", "right", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/have-this-one-reply-1-male-4c5ad353b5ad.mp3",
                 "source": "preview",
@@ -1511,6 +1530,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["plate", "single", "right", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/have-this-one-reply-1-female-4ea36d501c89.mp3",
                 "source": "preview",
@@ -1551,6 +1571,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["take", "spicy", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/have-this-one-reply-2-male-e20d8b74c3bc.mp3",
                 "source": "preview",
@@ -1586,6 +1607,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["take", "spicy", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/have-this-one-reply-2-female-7286b07730a8.mp3",
                 "source": "preview",
@@ -1698,6 +1720,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["can"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/turn-left-here-reply-1-male-0b006adf0a67.mp3",
                 "source": "preview",
@@ -1723,6 +1746,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["can"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/turn-left-here-reply-1-female-1f6883a32e2d.mp3",
                 "source": "preview",
@@ -1773,6 +1797,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["take", "not", "spicy", "at all", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/less-spicy-reply-2-male-47cbd49d8d30.mp3",
                 "source": "preview",
@@ -1818,6 +1843,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["take", "not", "spicy", "at all", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/less-spicy-reply-2-female-46bfcf30d61a.mp3",
                 "source": "preview",
@@ -1940,6 +1966,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["sure", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/can-eat-spicy-reply-1-male-10091d3d13be.mp3",
                 "source": "preview",
@@ -1975,6 +2002,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["sure", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/can-eat-spicy-reply-1-female-cd22ca60a5e0.mp3",
                 "source": "preview",
@@ -2030,6 +2058,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["spicy", "style", "people", "Thai", "really", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/can-eat-spicy-reply-2-male-644bdc61366b.mp3",
                 "source": "preview",
@@ -2080,6 +2109,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["spicy", "style", "people", "Thai", "really", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/can-eat-spicy-reply-2-female-18e2c7b24420.mp3",
                 "source": "preview",
@@ -2197,6 +2227,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["not", "have"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/fried-egg-reply-1-male-4d2a149f2a66.mp3",
                 "source": "preview",
@@ -2227,6 +2258,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["not", "have"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/fried-egg-reply-1-female-ea2add965898.mp3",
                 "source": "preview",
@@ -2277,6 +2309,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["take", "cooked", "or", "not", "cooked"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/fried-egg-reply-2-male-ee1f838b55da.mp3",
                 "source": "preview",
@@ -2322,6 +2355,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["take", "cooked", "or", "not", "cooked"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/fried-egg-reply-2-female-d1082734f2f4.mp3",
                 "source": "preview",
@@ -2464,6 +2498,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["put in", "spring onion", "can", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/no-coriander-reply-1-male-8bb5a0e16adf.mp3",
                 "source": "preview",
@@ -2509,6 +2544,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["put in", "spring onion", "can", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/no-coriander-reply-1-female-c06ffaa32541.mp3",
                 "source": "preview",
@@ -2549,6 +2585,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["put in", "go", "already"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/no-coriander-reply-2-male-e9c9003a050f.mp3",
                 "source": "preview",
@@ -2584,6 +2621,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["put in", "go", "already"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/no-coriander-reply-2-female-4d8fa82bbd72.mp3",
                 "source": "preview",
@@ -2736,6 +2774,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["spicy", "how much"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/holy-basil-and-egg-reply-1-male-3a41253595a3.mp3",
                 "source": "preview",
@@ -2771,6 +2810,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["spicy", "how much"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/holy-basil-and-egg-reply-1-female-5781ee7c3efc.mp3",
                 "source": "preview",
@@ -2826,6 +2866,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["eat", "here", "or", "go back", "home"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/holy-basil-and-egg-reply-2-male-7e12652f2af4.mp3",
                 "source": "preview",
@@ -2876,6 +2917,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["eat", "here", "or", "go back", "home"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/holy-basil-and-egg-reply-2-female-3493f40f94b6.mp3",
                 "source": "preview",
@@ -3214,6 +3256,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["can", "go ahead", "wait", "a moment", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/pay-together-reply-2-male-97c697d4c6b2.mp3",
                 "source": "preview",
@@ -3259,6 +3302,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["can", "go ahead", "wait", "a moment", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/pay-together-reply-2-female-354dd1c6dc43.mp3",
                 "source": "preview",
@@ -3459,6 +3503,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["can", "go ahead"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/medium-spicy-reply-2-male-bcc591c1ca24.mp3",
                 "source": "preview",
@@ -3489,6 +3534,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["can", "go ahead"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/medium-spicy-reply-2-female-45b342ef576f.mp3",
                 "source": "preview",
@@ -3601,6 +3647,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["wait", "a moment", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/thats-all-reply-1-male-a2de7a3dd597.mp3",
                 "source": "preview",
@@ -3636,6 +3683,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["wait", "a moment", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/thats-all-reply-1-female-046a2bde6bb8.mp3",
                 "source": "preview",
@@ -3681,6 +3729,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["take", "water", "too", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/thats-all-reply-2-male-b019296d294b.mp3",
                 "source": "preview",
@@ -3721,6 +3770,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["take", "water", "too", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/thats-all-reply-2-female-f41210d7706b.mp3",
                 "source": "preview",
@@ -3863,6 +3913,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["sweet", "how much"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/iced-coffee-reply-1-male-487e9487e8ed.mp3",
                 "source": "preview",
@@ -3898,6 +3949,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["sweet", "how much"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/iced-coffee-reply-1-female-70bb3f757dfc.mp3",
                 "source": "preview",
@@ -3938,6 +3990,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["put in", "milk", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/no-sugar-reply-1-male-9cef04d1fca1.mp3",
                 "source": "preview",
@@ -3973,6 +4026,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["put in", "milk", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/no-sugar-reply-1-female-77127a425ff6.mp3",
                 "source": "preview",
@@ -4105,6 +4159,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["put in", "milk", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/no-sugar-reply-1-male-9cef04d1fca1.mp3",
                 "source": "preview",
@@ -4140,6 +4195,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["put in", "milk", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/no-sugar-reply-1-female-77127a425ff6.mp3",
                 "source": "preview",
@@ -4190,6 +4246,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["thing", "this", "sweet", "right now", "already"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/no-sugar-reply-2-male-95ff18fc0220.mp3",
                 "source": "preview",
@@ -4235,6 +4292,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["thing", "this", "sweet", "right now", "already"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/no-sugar-reply-2-female-daafb5cd1cff.mp3",
                 "source": "preview",
@@ -4362,6 +4420,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["only", "this", "enough", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/less-ice-reply-1-male-123927a7e294.mp3",
                 "source": "preview",
@@ -4402,6 +4461,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["only", "this", "enough", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/less-ice-reply-1-female-2d1ba97602c3.mp3",
                 "source": "preview",
@@ -4452,6 +4512,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["glass", "this", "ice", "not much"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/less-ice-reply-2-male-b1dd2692f18f.mp3",
                 "source": "preview",
@@ -4497,6 +4558,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["glass", "this", "ice", "not much"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/less-ice-reply-2-female-5ed419d662d4.mp3",
                 "source": "preview",
@@ -4614,6 +4676,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["sweet", "not much", "right", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/same-again-reply-1-male-00df3a6461b0.mp3",
                 "source": "preview",
@@ -4654,6 +4717,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["sweet", "not much", "right", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/same-again-reply-1-female-953267f4f959.mp3",
                 "source": "preview",
@@ -4704,6 +4768,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["can", "go ahead", "wait", "a moment", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/pay-together-reply-2-male-97c697d4c6b2.mp3",
                 "source": "preview",
@@ -4749,6 +4814,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["can", "go ahead", "wait", "a moment", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/pay-together-reply-2-female-354dd1c6dc43.mp3",
                 "source": "preview",
@@ -4916,6 +4982,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["have to", "sorry", "softens", "wait", "a short while", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/food-not-here-reply-1-male-4a21a677d51f.mp3",
                 "source": "preview",
@@ -4976,6 +5043,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["have to", "sorry", "softens", "wait", "a short while", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/food-not-here-reply-1-female-c0cfc69e1519.mp3",
                 "source": "preview",
@@ -5021,6 +5089,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["order", "what", "go"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/food-not-here-reply-2-male-99d1c11472f2.mp3",
                 "source": "preview",
@@ -5061,6 +5130,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["order", "what", "go"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/food-not-here-reply-2-female-3fc50b59cad1.mp3",
                 "source": "preview",
@@ -5453,6 +5523,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["take", "water", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/too-spicy-reply-1-male-93ddfb0ef2b6.mp3",
                 "source": "preview",
@@ -5488,6 +5559,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["take", "water", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/too-spicy-reply-1-female-d8c43a106ae3.mp3",
                 "source": "preview",
@@ -5538,6 +5610,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["put in", "chili", "pod", "single", "only"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/too-spicy-reply-2-male-9475d14092a9.mp3",
                 "source": "preview",
@@ -5583,6 +5656,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["put in", "chili", "pod", "single", "only"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/too-spicy-reply-2-female-17e152a239af.mp3",
                 "source": "preview",
@@ -5730,6 +5804,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["oh", "sorry", "softens"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/not-my-order-reply-1-male-c257c2741e0c.mp3",
                 "source": "preview",
@@ -5770,6 +5845,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["oh", "sorry", "softens"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/not-my-order-reply-1-female-44434ea0d3af.mp3",
                 "source": "preview",
@@ -5815,6 +5891,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["order", "what", "go"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/not-my-order-reply-2-male-2acaead9cddf.mp3",
                 "source": "preview",
@@ -5855,6 +5932,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["order", "what", "go"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/not-my-order-reply-2-female-241cfc967213.mp3",
                 "source": "preview",
@@ -6052,6 +6130,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["oh", "sorry", "softens", "order", "what", "go"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/didnt-order-this-reply-1-male-27aefd02c57d.mp3",
                 "source": "preview",
@@ -6112,6 +6191,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["oh", "sorry", "softens", "order", "what", "go"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/didnt-order-this-reply-1-female-abc80676baca.mp3",
                 "source": "preview",
@@ -6157,6 +6237,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["belongs to", "table", "next to", "next to"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/didnt-order-this-reply-2-male-094f33697b5e.mp3",
                 "source": "preview",
@@ -6197,6 +6278,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["belongs to", "table", "next to", "next to"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/didnt-order-this-reply-2-female-e88bc7bf22ba.mp3",
                 "source": "preview",
@@ -6323,6 +6405,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["eat", "some more", "bit", "one", "go on"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/so-full-reply-1-male-66813582e558.mp3",
                 "source": "preview",
@@ -6362,6 +6445,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["eat", "some more", "bit", "one", "go on"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/so-full-reply-1-female-cfcdd63ea576.mp3",
                 "source": "preview",
@@ -6396,6 +6480,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["delicious", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/so-full-reply-2-male-0a9147ccccc6.mp3",
                 "source": "preview",
@@ -6425,6 +6510,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["delicious", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/so-full-reply-2-female-4e12b41a9849.mp3",
                 "source": "preview",

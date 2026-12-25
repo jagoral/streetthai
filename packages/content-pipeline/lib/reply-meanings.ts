@@ -1,5 +1,5 @@
 import { lineWords, type ReplyVariant } from "@streetthai/content";
-import { isWanted, libraryItems } from "./library-item.ts";
+import { isWanted, libraryItems, type LibraryItem } from "./library-item.ts";
 import type { Library } from "./library.ts";
 import type { LibraryCard } from "./map-lines.ts";
 import type { ReplyMeanings } from "./parse/reply-meanings.ts";
@@ -55,12 +55,15 @@ export interface OpenWord {
   readonly elsewhere: readonly string[];
 }
 
-/** The replies of a Topic that wait for Word Meanings, each once. Held and cut items wait. */
+/**
+ * The replies of a Topic that wait for Word Meanings, each once. Held and cut items wait, and
+ * a phrase the map replaces gets none, because it leaves the app.
+ */
 export function repliesWithoutMeanings(library: Library, topicId: string): readonly OpenReply[] {
   const elsewhere = meaningsByWord(library);
   const open = libraryItems(library).flatMap((item): readonly OpenReply[] => {
     const { card, topic } = item;
-    if (topic.id !== topicId || card === undefined || !isWanted(item)) return [];
+    if (topic.id !== topicId || card === undefined || !isWanted(item) || leaves(item)) return [];
     if (!("replyVariants" in card)) return [];
     return card.replyVariants.flatMap((reply) => {
       const hash = replyHash(reply);
@@ -78,18 +81,25 @@ export function repliesWithoutMeanings(library: Library, topicId: string): reado
   return [...new Map(open.map((reply) => [reply.hash, reply])).values()];
 }
 
-/** The stored Word Meanings with `added`, and without those of replies no card has any more. */
+/** The stored Word Meanings with `added`, and without those of replies that only a leaving card has, or none. */
 export function storedMeanings(library: Library, added: ReplyMeanings): ReplyMeanings {
   const used = new Set(
-    libraryItems(library).flatMap(({ card, published }) =>
-      [...repliesOf(card), ...repliesOf(published)].map(replyHash),
-    ),
+    libraryItems(library)
+      .filter((item) => !leaves(item))
+      .flatMap(({ card, published }) =>
+        [...repliesOf(card), ...repliesOf(published)].map(replyHash),
+      ),
   );
   return Object.fromEntries(
     Object.entries({ ...library.replyMeanings, ...added })
       .filter(([hash]) => used.has(hash))
       .toSorted(([one], [other]) => (one < other ? -1 : 1)),
   );
+}
+
+/** Whether the map has another phrase in the place of this one. */
+function leaves({ brief }: Pick<LibraryItem, "brief">): boolean {
+  return brief.kind === "phrase" && brief.replacedBy !== undefined;
 }
 
 function repliesOf(card: LibraryCard | undefined): readonly ReplyVariant[] {
