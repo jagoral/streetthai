@@ -150,7 +150,7 @@ function TitleWithRow({ title, row }: TitleWithRowProps) {
         ) : (
           <p className={titleClassName}>{row.of}</p>
         )}
-        <div className={row.isBeside ? "-mt-1 -mb-0.75 max-w-full" : "-mt-0.25 mb-1.25 basis-full"}>
+        <div className={row.isBeside ? "mt-0.5 mb-0.75 max-w-full" : "-mt-0.25 mb-1.25 basis-full"}>
           {row.content}
         </div>
       </div>

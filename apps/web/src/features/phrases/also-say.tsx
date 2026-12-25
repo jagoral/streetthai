@@ -13,6 +13,8 @@ export interface AlsoSayProps {
   /** The id of the simple phrase. */
   simple: string;
   memory: StageMemory;
+  /** Whether it is lower, so that it keeps clear of the title in a low window. */
+  isLow: boolean;
 }
 
 /** The Fuller Version of a simple phrase, and the list that Back shows again. */
@@ -28,7 +30,7 @@ export const alsoSaySlot = "also-say";
  * The row under the title of a simple phrase. A click opens its Fuller Version and plays it, or the offer
  * when it is locked. Each way back puts the focus on the row. A row or an arrow key of the list does not.
  */
-export function AlsoSay({ fuller, simple, memory }: AlsoSayProps) {
+export function AlsoSay({ fuller, simple, memory, isLow }: AlsoSayProps) {
   const { id, meaning, gate, search } = fuller;
   const router = useRouter();
   const row = useRef<HTMLAnchorElement>(null);
@@ -54,7 +56,10 @@ export function AlsoSay({ fuller, simple, memory }: AlsoSayProps) {
       onClick={(event) => {
         if (isPlainClick(event) && gate === "open") memory.playNext(id);
       }}
-      className="-mx-3.5 flex min-h-10 w-fit max-w-[calc(100%+1.75rem)] items-baseline gap-3.5 rounded-[1.25rem] px-3.5 py-2.25 hover:bg-muted dark:hover:bg-card"
+      className={cn(
+        "-mx-3.5 flex w-fit max-w-[calc(100%+1.75rem)] items-baseline gap-3.5 rounded-[1.25rem] px-3.5 hover:bg-muted dark:hover:bg-card",
+        isLow ? "py-0.75 focus-visible:outline-offset-0" : "min-h-10 py-2.25",
+      )}
     >
       <span className="shrink-0 text-ui-sm leading-[1.375rem] text-muted-foreground grand:text-ui-md grand:leading-[1.625rem]">
         You can also say
@@ -89,6 +94,7 @@ export function useReturnToRow(simple: SimpleBehind | undefined, memory: StageMe
   }, [id, memory, router]);
 }
 
+// PLATFORM: @tanstack/react-router@1.170.46 keeps the place in the history in this field of its state.
 function stepOf({ state }: AnyRouter): number {
   const { __TSR_index: step } = state.location.state;
   return step;

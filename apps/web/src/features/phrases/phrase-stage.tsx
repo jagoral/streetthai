@@ -141,6 +141,7 @@ export function PhraseStage({
 
   const sounds = useSoundsOpener(openerIn("tip", card.id));
   const isWide = window.width >= 1200;
+  const isLow = window.height < 780;
   const firstRow = reply === undefined ? card.firstRow : undefined;
   const cardWord = cardWordSize(lines, window, firstRow);
   const tip = (
@@ -273,8 +274,8 @@ export function PhraseStage({
           fuller && {
             of: card.meaning,
             isShown: reply === undefined,
-            content: <AlsoSay fuller={fuller} simple={card.id} memory={memory} />,
-            isBeside: window.height < 780,
+            content: <AlsoSay fuller={fuller} simple={card.id} memory={memory} isLow={isLow} />,
+            isBeside: isLow,
           }
         }
         message={

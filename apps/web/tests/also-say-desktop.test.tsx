@@ -183,8 +183,11 @@ test.each([
   await page.viewport(width, height);
   await mountApp("/phrases/how-much", { content });
   await expect.element(locked).toBeVisible();
-  const label = page.getByText("You can also say", { exact: true }).element();
-  expectNoOverlap([heading("How much is this?").element(), label, find('[data-trade="large"]')]);
+  expectNoOverlap([
+    heading("How much is this?").element(),
+    locked.element(),
+    find('[data-trade="large"]'),
+  ]);
 });
 
 test("in a low window the row beside the title moves nothing", async () => {
