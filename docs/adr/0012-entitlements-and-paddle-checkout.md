@@ -52,13 +52,13 @@ After `checkout.completed`, the client shows the *"Activating your pass"* state 
 The Paywall opens a popup of our own, a sheet on a phone and a dialog on a desktop, and Paddle.js puts its one-page form inside it (`displayMode: "inline"`). Paddle's own overlay ignores the colours and corners saved in the Paddle account, so it cannot look like StreetThai. Card details stay in Paddle's frame, and its "Sold by Paddle" line is always shown whole. The frame has a light and a dark style, chosen when it opens, so the popup keeps the theme it opened with.
 
 - **The popup shows what Paddle charges.** The total, the tax and the price before tax come from Paddle's events. Until Paddle knows the tax, as before a ZIP code in the United States, the popup says "Tax included."
-- **Close always works.** Escape and a swipe wait while a payment runs in the form, and a press beside the popup does nothing.
+- **Close always works.** Escape and a swipe wait while a payment runs in the form; a PayPal payment runs in its own window, so they do not wait for it, and a press beside the popup does nothing.
 - **Closing while a payment may still go through asks the server.** Paddle sends no event when a **Learner** closes PayPal's window or cancels the bank's check. The popup therefore treats every started payment as open until Paddle says that it failed, or the **Learner** chooses another method.
 - **A form that does not load in 15 seconds closes the popup** with an error, and later events are ignored.
 
 These settings live in the Paddle account, not in the code, so sandbox and live each need them: the default payment link, the saved checkout styles, the product name "StreetThai", the price name "90-Day Thailand Pass", and a price that includes tax (`tax_mode: internal`). Without the last one, buyers in some countries pay more than the $19.99 on the Paywall.
 
-Paddle reports a declined card as `checkout.payment.failed`, and its form says so and stays open. Only then does the Paywall, after the popup closes, say "You weren't charged". A `checkout.error` says nothing about the money, so the Paywall first polls the server for a pass and, when none arrives, asks the **Learner** to look for a Paddle receipt before paying again.
+Paddle reports a declined card as `checkout.payment.failed`, and its form says so and stays open. Only then does the Paywall, after the popup closes, say "You weren't charged". A `checkout.error` before the form has loaded only says that checkout did not open, because nobody could pay yet. After that it says nothing about the money, so the Paywall first polls the server for a pass and, when none arrives, asks the **Learner** to look for a Paddle receipt before paying again.
 
 ## Runtime checkout config, sign-in handoff, and EU consent stay server-anchored
 

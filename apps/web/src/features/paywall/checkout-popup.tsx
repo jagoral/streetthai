@@ -72,7 +72,7 @@ function OpenedPopup({ paywall, form }: OpenedPopupProps) {
           data-slot="checkout"
           className={cn(
             form.theme,
-            "fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-2rem)] w-200 max-w-[calc(100vw-2rem)] overflow-hidden rounded-[1.9375rem] bg-popover text-popover-foreground transition-[opacity,scale] duration-200 ease-settle data-ending-style:scale-97 data-ending-style:opacity-0 data-starting-style:scale-97 data-starting-style:opacity-0 max-sm:flex-col max-sm:overflow-y-auto forced-colors:border",
+            "fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-2rem)] w-200 max-w-[calc(100vw-2rem)] overflow-hidden rounded-[1.9375rem] bg-popover text-popover-foreground transition-[opacity,scale] duration-200 ease-settle data-ending-style:scale-97 data-ending-style:opacity-0 data-starting-style:scale-97 data-starting-style:opacity-0 max-md:flex-col max-md:overflow-y-auto forced-colors:border",
             form.theme === "dark"
               ? "shadow-[0_-20px_60px_#000000a6] after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_1px_0_#ffffff24]"
               : "shadow-[0_-16px_48px_#112d4e29]",
@@ -80,20 +80,20 @@ function OpenedPopup({ paywall, form }: OpenedPopupProps) {
         >
           <div
             className={cn(
-              "flex shrink-0 flex-col p-8 wrap-anywhere sm:w-76 sm:overflow-y-auto",
+              "flex shrink-0 flex-col p-8 wrap-anywhere md:w-76 md:overflow-y-auto",
               form.theme === "dark" ? "bg-card" : "bg-muted",
             )}
           >
             <LogoMark className="w-8 shrink-0" />
             <Dialog.Title className="mt-6 text-ui-xl-wide">{passName}</Dialog.Title>
             <Dialog.Description className="mt-3 text-ui-md leading-6 text-muted-foreground">
-              {words.ends[0]} <span className="sm:block">{words.ends[1]}</span>{" "}
-              <span className="sm:block">Your account is {form.email}.</span>
+              {words.ends[0]} <span className="md:block">{words.ends[1]}</span>{" "}
+              <span className="md:block">Your account is {form.email}.</span>
             </Dialog.Description>
             <Total words={words} form={form} className="mt-9" amountClassName="text-ui-xl" />
           </div>
-          <div className="flex min-w-0 flex-1 flex-col max-sm:shrink-0">
-            <div className="flex h-14 shrink-0 items-start justify-end pt-2.5 pr-3.5 max-sm:absolute max-sm:top-0 max-sm:right-0">
+          <div className="flex min-w-0 flex-1 flex-col max-md:shrink-0">
+            <div className="flex h-14 shrink-0 items-start justify-end pt-2.5 pr-3.5 max-md:absolute max-md:top-0 max-md:right-0">
               <Dialog.Close
                 aria-label="Close"
                 className="flex size-11 items-center justify-center rounded-full transition-colors duration-120 hover:bg-muted"
@@ -101,7 +101,7 @@ function OpenedPopup({ paywall, form }: OpenedPopupProps) {
                 <CloseIcon className="size-5.5" />
               </Dialog.Close>
             </div>
-            <div className="@container min-h-0 px-8 pb-6 max-sm:pt-6 sm:overflow-y-auto sm:overscroll-contain">
+            <div className="@container min-h-0 px-8 pb-6 max-md:pt-6 md:overflow-y-auto md:overscroll-contain">
               {frame}
             </div>
           </div>
@@ -174,14 +174,9 @@ function Total({ words, form, className, amountClassName }: TotalProps) {
 interface FormFrameProps {
   form: CheckoutForm;
   isOpen: boolean;
-  /** The element that Paddle fills, and that React leaves alone. */
   children: ReactNode;
 }
 
-/**
- * Shapes of the fields stand where Paddle puts them, until its form fades in. The form is as high as
- * Paddle says, so that its "Sold by" line is never cut off.
- */
 function FormFrame({ form, isOpen, children }: FormFrameProps) {
   const isShown = isOpen && form.isLoaded;
   return (

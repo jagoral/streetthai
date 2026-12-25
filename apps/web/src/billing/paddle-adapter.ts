@@ -1,4 +1,5 @@
 import type { CheckoutConfig } from "@streetthai/entitlements/client";
+import type { PaintedTheme } from "../components/theme-provider.tsx";
 import { readCheckoutTotals, type CheckoutTotals, type PaddleMoney } from "./checkout-totals.ts";
 
 /**
@@ -39,7 +40,7 @@ export interface PaddleCheckoutOpenOptions {
   /** The empty element that Paddle fills with its form, once it is in the page. */
   readonly frame: Promise<HTMLElement>;
   /** The form keeps the theme it opened with. */
-  readonly theme: "light" | "dark";
+  readonly theme: PaintedTheme;
   readonly onEvent: (event: PaddleCheckoutEvent) => void;
   /** Aborts when the Learner leaves: Paddle does not open, and closes when it is open. */
   readonly signal: AbortSignal;
@@ -92,7 +93,7 @@ export interface PaddleGlobal {
 export interface PaddleFormSettings {
   readonly displayMode: "inline";
   readonly variant: "one-page";
-  readonly theme: "light" | "dark";
+  readonly theme: PaintedTheme;
   /** A class name. */
   readonly frameTarget: string;
   readonly frameInitialHeight: number;
@@ -190,10 +191,8 @@ function nameForm(target: HTMLElement): void {
   target.querySelector("iframe")?.setAttribute("title", "Payment form by Paddle");
 }
 
-/**
- * Reads the events of one checkout. Paddle sends none when the Learner cancels the bank's check, but the
- * form, which grew for that check, is then as high as before.
- */
+// PLATFORM: Paddle.js v2 sends no event when the Learner cancels the bank's check, for which the form
+// grew, so the size events tell it.
 function createEventReader(): (raw: PaddleRawEvent) => readonly PaddleCheckoutEvent[] {
   let formHeight = 0;
   let isPaying = false;

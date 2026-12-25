@@ -58,7 +58,7 @@ export function readCheckoutTotals(data: PaddleMoney): CheckoutTotals | null {
 const taxedByPostalCode = new Set(["US", "CA"]);
 
 const vatCountries = new Set(
-  "AT BE BG CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IT LT LU LV MT NL NO PL PT RO SE SI SK TH".split(
+  "AE AT BE BG CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT KR LT LU LV MT NL NO PH PL PT RO SA SE SI SK TH TR ZA".split(
     " ",
   ),
 );

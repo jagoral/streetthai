@@ -21,7 +21,7 @@ Navy, not a hue, is `primary`. The Phrase Card draws Play and active fills in in
 | `ring` | `#3f72af` | `#b6b6b9` | Focus ring | 4.64 / 10.01 on page |
 | `overlay` | `#112d4e4d` (30%) | `#00000080` (50%) | Sheet and dialog scrim, over a 12px backdrop blur | - |
 
-`designTokensCss` writes camelCase keys in kebab-case, so `color.mutedForeground` becomes `--st-color-muted-foreground`. It declares the light values on `:root` and overrides the ones that differ on `.dark`, and each semantic variable (`--muted-foreground`) points at its `--st-color-*` property in both themes.
+`designTokensCss` writes camelCase keys in kebab-case, so `color.mutedForeground` becomes `--st-color-muted-foreground`. It declares the light values on `:root` and overrides the ones that differ on `.dark`. `.light` repeats the light side of those, so that a part of a dark page can stay light. Each semantic variable (`--muted-foreground`) points at its `--st-color-*` property in both themes.
 
 ## The tab bar glass has its own tokens
 

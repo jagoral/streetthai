@@ -4,6 +4,7 @@ import { cn } from "../../lib/utils.ts";
 import { iconButtonClassName } from "../action-class.ts";
 import { backdropClassName } from "../backdrop-class.ts";
 import { CloseIcon } from "../close-icon.tsx";
+import type { PaintedTheme } from "../theme-provider.tsx";
 
 export type BottomSheetProps = Omit<Drawer.Root.Props, "swipeDirection">;
 
@@ -36,7 +37,7 @@ export interface TallBottomSheetContentProps extends BottomSheetContentProps {
   /** Stays in view over the content. Only here does the sheet follow the finger. */
   header: ReactNode;
   /** Keeps the colours of one theme, also when the page changes its own. */
-  theme: "light" | "dark";
+  theme: PaintedTheme;
   /** Keeps the sheet in place when a finger pulls it. */
   isHeld?: boolean;
 }
@@ -68,40 +69,6 @@ export function TallBottomSheetContent({
         <div aria-hidden="true" className="sticky bottom-0 -mt-6 shrink-0 scroll-fade-end" />
       </div>
     </SheetSurface>
-  );
-}
-
-interface SheetSurfaceProps extends Pick<Drawer.Popup.Props, "finalFocus"> {
-  className: string;
-  isHeld?: boolean;
-  children: ReactNode;
-}
-
-function SheetSurface({ className, finalFocus, isHeld = false, children }: SheetSurfaceProps) {
-  return (
-    <Drawer.Portal>
-      <Drawer.Backdrop
-        className={cn(
-          backdropClassName,
-          "min-h-dvh opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity duration-500 ease-sheet data-ending-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-starting-style:opacity-0 data-swiping:duration-0",
-        )}
-      />
-      <Drawer.Viewport className="fixed inset-0 z-50 flex items-end justify-center">
-        <Drawer.Popup
-          finalFocus={finalFocus}
-          {...(isHeld ? { "data-base-ui-swipe-ignore": "" } : {})}
-          className={cn(
-            "@container flex w-full max-w-140 [transform:translateY(var(--drawer-swipe-movement-y))] touch-auto flex-col rounded-t-4xl bg-popover text-popover-foreground shadow-lg outline-none wrap-anywhere transition-transform duration-500 ease-sheet data-ending-style:[transform:translateY(100%)] data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-starting-style:[transform:translateY(100%)] data-swiping:select-none",
-            className,
-          )}
-        >
-          <div aria-hidden="true" className="flex h-7 shrink-0 items-center justify-center">
-            <div className="h-1.25 w-10 rounded-full bg-stroke-link" />
-          </div>
-          {children}
-        </Drawer.Popup>
-      </Drawer.Viewport>
-    </Drawer.Portal>
   );
 }
 
@@ -137,4 +104,38 @@ export function BottomSheetTitle(props: Drawer.Title.Props) {
 
 export function BottomSheetDescription({ className, ...props }: Drawer.Description.Props) {
   return <Drawer.Description className={cn("text-muted-foreground", className)} {...props} />;
+}
+
+interface SheetSurfaceProps extends Pick<Drawer.Popup.Props, "finalFocus"> {
+  className: string;
+  isHeld?: boolean;
+  children: ReactNode;
+}
+
+function SheetSurface({ className, finalFocus, isHeld = false, children }: SheetSurfaceProps) {
+  return (
+    <Drawer.Portal>
+      <Drawer.Backdrop
+        className={cn(
+          backdropClassName,
+          "min-h-dvh opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity duration-500 ease-sheet data-ending-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-starting-style:opacity-0 data-swiping:duration-0",
+        )}
+      />
+      <Drawer.Viewport className="fixed inset-0 z-50 flex items-end justify-center">
+        <Drawer.Popup
+          finalFocus={finalFocus}
+          {...(isHeld ? { "data-base-ui-swipe-ignore": "" } : {})}
+          className={cn(
+            "@container flex w-full max-w-140 [transform:translateY(var(--drawer-swipe-movement-y))] touch-auto flex-col rounded-t-4xl bg-popover text-popover-foreground shadow-lg outline-none wrap-anywhere transition-transform duration-500 ease-sheet data-ending-style:[transform:translateY(100%)] data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-starting-style:[transform:translateY(100%)] data-swiping:select-none",
+            className,
+          )}
+        >
+          <div aria-hidden="true" className="flex h-7 shrink-0 items-center justify-center">
+            <div className="h-1.25 w-10 rounded-full bg-stroke-link" />
+          </div>
+          {children}
+        </Drawer.Popup>
+      </Drawer.Viewport>
+    </Drawer.Portal>
+  );
 }

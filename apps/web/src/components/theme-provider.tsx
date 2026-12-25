@@ -5,6 +5,9 @@ export const themes = ["light", "dark", "system"] as const;
 
 export type Theme = (typeof themes)[number];
 
+/** A theme as it is painted, with `system` resolved. */
+export type PaintedTheme = Exclude<Theme, "system">;
+
 export interface ThemeProviderProps {
   children: ReactNode;
   defaultTheme?: Theme;
@@ -69,8 +72,8 @@ export function useTheme(): ThemeState {
   return useContext(ThemeContext);
 }
 
-/** The theme the page is painted in, with `system` resolved. Call it in the browser only. */
-export function shownTheme(): "light" | "dark" {
+/** The theme the page is painted in. Call it in the browser only. */
+export function shownTheme(): PaintedTheme {
   return document.documentElement.classList.contains("dark") ? "dark" : "light";
 }
 

@@ -15,7 +15,7 @@ import {
   type PaddleCheckoutEvent,
 } from "../../billing/paddle-adapter.ts";
 import type { LearnerSession } from "../../billing/session-store.ts";
-import { shownTheme } from "../../components/theme-provider.tsx";
+import { shownTheme, type PaintedTheme } from "../../components/theme-provider.tsx";
 import { legalTextDate } from "../../legal/seller.ts";
 
 /** Everything a checkout talks to. */
@@ -34,7 +34,7 @@ export type CheckoutPhase =
 export interface CheckoutForm {
   readonly email: string;
   /** The theme it opened with, which Paddle cannot change later. */
-  readonly theme: "light" | "dark";
+  readonly theme: PaintedTheme;
   readonly isLoaded: boolean;
   /** Whether a payment runs in the form, so that only Close leaves it. */
   readonly isProcessing: boolean;
@@ -142,7 +142,7 @@ export function usePassCheckout({ db, billingApi, paddle, clock }: CheckoutAdapt
       return;
     }
 
-    const left = new AbortController();
+    const formClosed = new AbortController();
     let isLoaded = false;
     let mayBePaid = false;
     let isDeclined = false;
@@ -169,8 +169,8 @@ export function usePassCheckout({ db, billingApi, paddle, clock }: CheckoutAdapt
     }
 
     function leave() {
-      if (signal.aborted || left.signal.aborted) return;
-      left.abort();
+      if (signal.aborted || formClosed.signal.aborted) return;
+      formClosed.abort();
       if (mayBePaid) {
         void waitForPass("checking");
         return;
@@ -180,13 +180,13 @@ export function usePassCheckout({ db, billingApi, paddle, clock }: CheckoutAdapt
     }
 
     function failToOpen(error: Error) {
-      if (signal.aborted || left.signal.aborted) return;
-      left.abort();
+      if (signal.aborted || formClosed.signal.aborted) return;
+      formClosed.abort();
       fail(error);
     }
 
     function handleEvent(event: PaddleCheckoutEvent) {
-      if (signal.aborted || left.signal.aborted) return;
+      if (signal.aborted || formClosed.signal.aborted) return;
       switch (event.type) {
         case "checkout.loaded":
           isLoaded = true;
@@ -213,7 +213,7 @@ export function usePassCheckout({ db, billingApi, paddle, clock }: CheckoutAdapt
           update({ isProcessing: false });
           return;
         case "checkout.completed":
-          left.abort();
+          formClosed.abort();
           void waitForPass("activating");
           return;
         case "checkout.error":
@@ -221,7 +221,7 @@ export function usePassCheckout({ db, billingApi, paddle, clock }: CheckoutAdapt
             failToOpen(new PaddleLoadError("Paddle reported an error before its form."));
             return;
           }
-          left.abort();
+          formClosed.abort();
           void waitForPass("checking");
           return;
         case "checkout.closed":
@@ -254,7 +254,7 @@ export function usePassCheckout({ db, billingApi, paddle, clock }: CheckoutAdapt
         customData: { learnerId: session.learnerId, art16mConsentedAt: consentedAt, legalTextDate },
         frame: nextFrame(),
         theme,
-        signal: AbortSignal.any([signal, left.signal]),
+        signal: AbortSignal.any([signal, formClosed.signal]),
         onEvent: handleEvent,
       });
       if (!isLoaded) void limitLoading();
