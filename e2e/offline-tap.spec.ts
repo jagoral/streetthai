@@ -50,6 +50,63 @@ test("a screen whose code a new release replaced loads the page anew, once", asy
   expect(loads).toBe(1);
 });
 
+test("the latest tap wins, and the way back leaves a screen that still loads", async ({ page }) => {
+  await open(page, "/phrases");
+  const held = Promise.withResolvers<void>();
+  await page.route(/\/assets\/topics\._id-.*\.js/, async (route) => {
+    await held.promise;
+    await route.fallback();
+  });
+  const nav = page.getByRole("navigation", { name: "Main" });
+  await nav.getByRole("link", { name: "Food" }).click();
+  await expect(page).toHaveURL("/food");
+  await nav.getByRole("link", { name: "Phrases" }).click();
+  await expect(page).toHaveURL("/phrases");
+
+  const asked = page.waitForRequest(/\/assets\/topics\._id-/);
+  const topic = page.locator('a[href^="/topics/"]').first();
+  await topic.click();
+  await asked;
+  await page.goBack();
+  await expect(page).toHaveURL("/food");
+  await nav.getByRole("link", { name: "Settings" }).click();
+  await expect(page).toHaveURL("/settings");
+
+  const loaded = page.waitForResponse(/\/assets\/topics\._id-/);
+  held.resolve();
+  await (await loaded).finished();
+  await nav.getByRole("link", { name: "Phrases" }).click();
+  await topic.click();
+  await expect(page).toHaveURL(/\/topics\//);
+  await page.goBack();
+  await expect(page).toHaveURL("/phrases");
+  await page.goBack();
+  await expect(page).toHaveURL("/settings");
+  await page.goBack();
+  await expect(page).toHaveURL("/food");
+});
+
+test("a sound that plays goes on when a tap without a signal opens nothing", async ({
+  page,
+  context,
+}) => {
+  await page.addInitScript(() => {
+    const heard: string[] = [];
+    Object.assign(window, { heard });
+    const { play } = HTMLMediaElement.prototype;
+    HTMLMediaElement.prototype.play = function listen() {
+      this.addEventListener("pause", () => heard.push(this.ended ? "ended" : "cut off"));
+      return play.call(this);
+    };
+  });
+  await open(page, "/topics/greetings");
+  await page.waitForLoadState("networkidle");
+  await context.setOffline(true);
+  await page.getByRole("button", { name: /^Play/ }).first().click();
+  await tapInVain(page, () => page.locator('a[href^="/phrases/"]:visible').first().click());
+  await expect.poll(() => page.evaluate(() => Reflect.get(window, "heard"))).toEqual(["ended"]);
+});
+
 async function open(page: Page, path: string): Promise<void> {
   await page.goto(path);
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
