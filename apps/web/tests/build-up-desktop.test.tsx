@@ -308,6 +308,7 @@ async function open(
               <BuildUpDesktop
                 buildUp={buildUp}
                 topic={topic}
+                sceneTitle="Lek calls out"
                 access={free}
                 memory={memory}
                 audio={audio}

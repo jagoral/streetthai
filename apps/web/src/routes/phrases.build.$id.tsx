@@ -67,13 +67,14 @@ function BuildUpOnPhone() {
   const { audio, listScroll, slower, stage } = Route.useRouteContext();
   const voices = usePhraseVoices();
   const { save } = useSavedHere();
-  const { topic, key, opensAt, opensWithReply, keepStep, openScene } = useBuildUpPage();
+  const { topic, sceneTitle, key, opensAt, opensWithReply, keepStep, openScene } = useBuildUpPage();
   if (topic === undefined) return null;
   return (
     <BuildUpScreen
       key={key}
       buildUp={buildUp}
       topic={topic}
+      sceneTitle={sceneTitle}
       audio={audio}
       slower={slower}
       voices={voices}
@@ -93,7 +94,7 @@ function BuildUpOnDesktop() {
   const { access, audio, slower, stage } = Route.useRouteContext();
   const voices = usePhraseVoices();
   const { save } = useSavedHere();
-  const { topic, key, opensAt, opensWithReply, keepStep, openScene } = useBuildUpPage();
+  const { topic, sceneTitle, key, opensAt, opensWithReply, keepStep, openScene } = useBuildUpPage();
   const known = useAccess(access);
   if (topic === undefined) return null;
   return (
@@ -101,6 +102,7 @@ function BuildUpOnDesktop() {
       key={key}
       buildUp={buildUp}
       topic={topic}
+      sceneTitle={sceneTitle}
       access={known}
       memory={stage}
       audio={audio}

@@ -334,3 +334,42 @@ function press(key: string): void {
 function click(element: Element): void {
   if (element instanceof HTMLElement) element.click();
 }
+
+test.each([
+  { width: 390, says: "The sentence is complete. Next: the phrases of “Iced tea and a snack”" },
+  { width: 1024, says: "The sentence is complete." },
+  { width: 1200, says: "The sentence is complete." },
+  { width: 1280, says: "The sentence is complete. Next: the phrases of “Iced tea and a snack”" },
+])("at $width px the last step says: $says", async ({ width, says }) => {
+  await page.viewport(width, 844);
+  await mountApp("/phrases/build/can#4", { content });
+  const ends = page.getByText(says, { exact: true });
+  await expect.element(ends).toBeVisible();
+  const play = page.getByRole("button", { name: "Play", exact: true }).element();
+  const { height } = ends.element().getBoundingClientRect();
+  expect(height).toBeLessThan(play.getBoundingClientRect().height);
+});
+
+test("before the last step nobody sees or hears that the sentence is complete", async () => {
+  await mountApp("/phrases/build/can#3", { content });
+  await expect.element(page.getByRole("button", { name: /^Next/ }).first()).toBeVisible();
+  await expect.element(page.getByText(/^The sentence is complete/)).not.toBeVisible();
+});
+
+test.each([
+  [320, 568],
+  [375, 553],
+])("at %i x %i “The sentence is complete.” stands over the player", async (width, height) => {
+  await page.viewport(width, height);
+  await mountApp("/phrases/build/can#4", { content });
+  const ends = page.getByText(/^The sentence is complete\./);
+  await expect.element(ends).toBeVisible();
+  const player = document.querySelector('[data-slot="screen-footer"]');
+  const replies = page.getByRole("group", { name: "What they may say back" }).element();
+  const underSentence = page
+    .getByText(/^Next: the phrases of/)
+    .element()
+    .getBoundingClientRect();
+  expect(underSentence.top).toBeLessThanOrEqual(player?.getBoundingClientRect().top ?? 0);
+  expect(underSentence.bottom).toBeLessThanOrEqual(replies.getBoundingClientRect().top);
+});

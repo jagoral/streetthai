@@ -14,6 +14,8 @@ export interface BuildUpPage {
   readonly opensAt: OpenStep | undefined;
   /** Whether the address is the one of the replies. */
   readonly opensWithReply: boolean;
+  /** The name of the Scene that the Build-up belongs to. */
+  readonly sceneTitle: string | undefined;
   /** Keeps the open step in the address, without a new entry in the history. */
   readonly keepStep: (step: number) => void;
   /** Opens the Scene that the Build-up belongs to, at the Learner's place in it. */
@@ -60,6 +62,7 @@ export function useBuildUpPage(): BuildUpPage {
     key,
     opensAt,
     opensWithReply,
+    sceneTitle: scene?.title,
     keepStep,
     openScene() {
       const phrase = topic && scene && startOfScene(scene, places.read());

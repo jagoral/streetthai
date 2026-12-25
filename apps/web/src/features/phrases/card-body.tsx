@@ -28,6 +28,11 @@ export interface CardBodyProps {
   /** What stands under the title while the learner's own line is large, such as a fuller way to say it. */
   also?: ReactNode;
   /**
+   * What stands under the replies, such as what ends with this phrase. On a short screen it stands above them,
+   * so that the player never hides it. On a page of steps the last step has it.
+   */
+  foot?: ReactNode;
+  /**
    * What a page of steps shows in the place of the title and the strokes of the learner's own line. It keeps
    * its size while a reply is large, but nobody sees it then.
    */
@@ -55,6 +60,7 @@ export function CardBody({
   ride,
   onChoose,
   also,
+  foot,
   steps,
 }: CardBodyProps) {
   const body = useRef<HTMLDivElement>(null);
@@ -168,17 +174,31 @@ export function CardBody({
         steps={steps}
       />
       {card.cue !== undefined && (
-        <div className={lineRowsClassName}>
+        <div className={cn(lineRowsClassName, afterFootClassName)}>
           <p className={cn(lineRowInGridClassName, "active:bg-transparent")}>
             <LineRowParts label="When" sentence={card.cue} />
           </p>
+        </div>
+      )}
+      {foot !== undefined && (
+        <div
+          data-slot="card-foot"
+          data-arrives={steps?.last}
+          className={cn(
+            "pt-5 text-center empty:hidden short:pt-1 short:pb-3",
+            steps !== undefined &&
+              !steps.isLast &&
+              "pointer-events-none invisible absolute inset-x-6 bottom-0",
+          )}
+        >
+          {foot}
         </div>
       )}
       {(isInSteps ? fit.isTall : !fit.fits) && (
         <div
           aria-hidden="true"
           data-slot="scroll-fade"
-          className="pointer-events-none sticky -mx-6 -mt-6 h-11 shrink-0 bg-linear-to-b from-transparent to-background"
+          className="pointer-events-none sticky order-2 -mx-6 -mt-6 h-11 shrink-0 bg-linear-to-b from-transparent to-background"
           style={{ bottom: fit.playerHeight }}
         />
       )}
@@ -210,6 +230,7 @@ function ReplyRows({ card, voice, reply, isPlaying, onChoose, steps }: ReplyRows
       inert={isAway}
       className={cn(
         lineRowsClassName,
+        afterFootClassName,
         isAway && "pointer-events-none invisible absolute inset-x-6 bottom-0",
       )}
     >
@@ -260,6 +281,9 @@ function showLine(body: HTMLElement): void {
   const by = Math.min(strokes.top - statusBar - strokesSpace, toRow);
   window.scrollTo({ top: Math.max(0, window.scrollY + by), behavior: "instant" });
 }
+
+/** Rows that stand under the foot of the card on a short screen. */
+const afterFootClassName = "short:order-1";
 
 /** In px, so that the fade over the player leaves the row alone. */
 const rowSpace = 44;

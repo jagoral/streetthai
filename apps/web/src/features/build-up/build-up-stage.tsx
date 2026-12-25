@@ -24,6 +24,7 @@ import {
 import { VoiceSwitch } from "../phrases/voice-switch.tsx";
 import { useWordMeanings } from "../phrases/word-meanings.ts";
 import { SaveMessage, StageSave } from "../saved/save-button.tsx";
+import { SentenceEnds } from "./sentence-ends.tsx";
 import { fromTheStart } from "../steps/use-open-step.ts";
 import type { BuildUpScreenProps } from "./build-up-screen.tsx";
 import type { StepButtons } from "../steps/step-buttons.ts";
@@ -52,6 +53,7 @@ export interface BuildUpStageProps extends Omit<BuildUpScreenProps, "topic" | "o
 export function BuildUpStage({
   buildUp: loaded,
   audio,
+  sceneTitle,
   slower,
   voices,
   save,
@@ -109,6 +111,8 @@ export function BuildUpStage({
   const shownButtons: StepButtons =
     reply === undefined ? buttons : { main: "next", side: sounds ? "stop" : "play" };
   const isWide = window.width >= 1200;
+  /** Whether there is room for a sentence of two or three lines between Next and Slower. */
+  const hasRoom = window.width >= 1280;
   const cardWord = cardWordSize(lines, window, reply === undefined ? card.firstRow : undefined);
 
   function toggle() {
@@ -175,6 +179,14 @@ export function BuildUpStage({
     style: { visibility: isLast ? undefined : "hidden" },
   } as const;
   const note = previewNote(reply?.line ?? buildUp.line);
+  const ends = isLast && save.message === undefined && playback.status !== "failed" && (
+    <SentenceEnds
+      sceneTitle={hasRoom ? sceneTitle : undefined}
+      className={
+        hasRoom ? "ml-2 min-w-0" : "-my-2.5 ml-auto min-w-0 text-right text-ui-sm text-foreground"
+      }
+    />
+  );
 
   return (
     <div ref={page} className="contents">
@@ -222,8 +234,15 @@ export function BuildUpStage({
               onSide={reply === undefined ? buildUp.pressSide : toggle}
               slower={slower}
               main={main}
+              {...(isWide && {
+                beside: (
+                  <>
+                    <StageClipError playback={playback} />
+                    {hasRoom && ends}
+                  </>
+                ),
+              })}
             />
-            {isWide && <StageClipError playback={playback} />}
           </div>
         }
       >
@@ -239,7 +258,7 @@ export function BuildUpStage({
             <TrailBar
               steps={trail}
               step={step}
-              isHeard={run.heard.has(step)}
+              isHeard={isLast || run.heard.has(step)}
               onStep={(next) => {
                 showSentence();
                 buildUp.backTo(next);
@@ -252,7 +271,11 @@ export function BuildUpStage({
             ) : (
               note !== undefined && <span className="shrink-0">{note}</span>
             )}
-            <SaveMessage save={save} className="ml-auto min-w-0 text-right" />
+            {!hasRoom && ends}
+            <SaveMessage
+              save={save}
+              className={cn("min-w-0 text-right", (hasRoom || !ends) && "ml-auto")}
+            />
           </div>
           <div className="grid">
             {steps.map(({ meaning }, index) => {

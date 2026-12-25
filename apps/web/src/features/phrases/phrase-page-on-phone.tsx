@@ -11,6 +11,8 @@ import { AlsoSayRow } from "./also-say-row.tsx";
 import { useReturnToRow } from "./also-say.tsx";
 import { PhraseCardScreen, type PhraseCardScreenProps } from "./phrase-card-screen.tsx";
 import { usePhraseVoices } from "./phrase-voices.tsx";
+import { SceneLine } from "./scene-line.tsx";
+import { sceneNews, scenePlaceOf } from "./scene-place.ts";
 import { useAtReplies } from "./use-at-replies.ts";
 import { usePhraseCards } from "./use-phrase-cards.ts";
 
@@ -46,8 +48,13 @@ export function PhrasePageOnPhone() {
   const topic = content.topics.find(({ id }) => id === card.topicId);
   if (topic === undefined) return null;
   const listName = list ?? (set === undefined ? phrasesOf(topic.id) : wordsOf(set.id));
+  const standsAlone = list === "words" || set !== undefined || simple !== undefined;
+  const isInTopic = !standsAlone && list !== "saved";
   return (
     <PhraseCardScreen
+      scenePlace={isInTopic ? scenePlaceOf(topic, card) : undefined}
+      sceneText={isInTopic ? sceneNews(topic, card)?.text : undefined}
+      foot={isInTopic ? (other) => <SceneLine topic={topic} card={other} /> : undefined}
       card={card}
       topic={topic}
       set={set}
@@ -56,7 +63,7 @@ export function PhrasePageOnPhone() {
       slower={slower}
       voices={voices}
       memory={stage}
-      {...useWalk(list === "words" || set !== undefined || simple !== undefined)}
+      {...useWalk(standsAlone)}
       onOpen={({ id }) =>
         void navigate({
           to: "/phrases/$id",

@@ -427,6 +427,7 @@ async function open(
             <BuildUpScreen
               buildUp={buildUp}
               topic={{ id: "greetings", title: "Greetings" }}
+              sceneTitle="Lek calls out"
               audio={audio}
               slower={slower}
               voices={{
