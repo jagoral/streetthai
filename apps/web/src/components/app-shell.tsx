@@ -105,11 +105,5 @@ export function BodyText({ role, children }: BodyTextProps) {
  * opaque element at the top edge, iOS 26 and later blur and shade the top of every screen.
  */
 function StatusBarGround() {
-  return (
-    <div
-      aria-hidden="true"
-      data-slot="status-bar-ground"
-      className="pointer-events-none fixed inset-x-0 top-0 z-20 h-[env(safe-area-inset-top,0px)] bg-background"
-    />
-  );
+  return <div aria-hidden="true" data-slot="status-bar-ground" className="status-ground" />;
 }

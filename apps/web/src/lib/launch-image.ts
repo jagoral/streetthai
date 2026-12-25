@@ -22,6 +22,11 @@ export function offerLaunchImages(page: LaunchPage): void {
   if (navigator.maxTouchPoints === 0 || document.querySelector(`link[rel="${rel}"]`)) return;
   const width = Math.min(screen.width, screen.height) * ratio;
   const height = Math.max(screen.width, screen.height) * ratio;
+  // PLATFORM: iOS shows `apple-touch-startup-image` only on a page with this tag.
+  const capable = document.createElement("meta");
+  capable.name = "apple-mobile-web-app-capable";
+  capable.content = "yes";
+  document.head.append(capable);
   for (const theme of ["light", "dark"] as const) {
     const canvas = document.createElement("canvas");
     canvas.width = width;

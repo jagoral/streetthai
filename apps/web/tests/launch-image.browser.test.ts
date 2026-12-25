@@ -4,15 +4,17 @@ import { offerLaunchImages, type LaunchPage } from "../src/lib/launch-image.ts";
 import { rgb } from "./screen-checks.ts";
 
 const startupImages = 'link[rel="apple-touch-startup-image"]';
+const capable = 'meta[name="apple-mobile-web-app-capable"][content="yes"]';
 
 afterEach(() => {
-  for (const link of document.querySelectorAll(startupImages)) link.remove();
+  for (const tag of document.querySelectorAll(`${startupImages}, ${capable}`)) tag.remove();
 });
 
 test("Safari on an iPhone gets a light and a dark launch image of its exact size, once", async () => {
   offerLaunchImages(phone({ standalone: false, maxTouchPoints: 5 }));
   offerLaunchImages(phone({ standalone: false, maxTouchPoints: 5 }));
 
+  expect(document.querySelectorAll(capable)).toHaveLength(1);
   const links = [...document.querySelectorAll<HTMLLinkElement>(startupImages)];
   expect(links.map(({ media }) => media)).toEqual([
     "(prefers-color-scheme: light)",
@@ -36,7 +38,7 @@ test.each([
   { name: "Android", navigator: { maxTouchPoints: 5 } },
 ])("$name gets no launch image", ({ navigator }) => {
   offerLaunchImages(phone(navigator));
-  expect(document.querySelectorAll(startupImages)).toHaveLength(0);
+  expect(document.querySelectorAll(`${startupImages}, ${capable}`)).toHaveLength(0);
 });
 
 function phone(navigator: LaunchPage["navigator"]): LaunchPage {

@@ -73,8 +73,6 @@ export const Route = createRootRouteWithContext<RouterContext>()({
         media: "(prefers-color-scheme: dark)",
         content: designTokens.dark.color.background,
       },
-      // PLATFORM: iOS shows `apple-touch-startup-image` only on a page with this tag.
-      { name: "apple-mobile-web-app-capable", content: "yes" },
       { title: "StreetThai" },
     ],
     links: [
