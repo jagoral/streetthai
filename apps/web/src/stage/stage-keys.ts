@@ -11,8 +11,7 @@ export const stageKeyEvent = "stagekey";
  * while a key is held down unless `held` has it. A control that has the focus keeps the keys that it uses
  * itself: a button Space and Enter, a link Enter, a tick box and a radio button Space, Enter and the
  * arrows. The rail keeps Enter and the arrows. Inside `[data-stage-keys]`, as on the open row of a list,
- * Space and Enter belong to the stage. With the value `not-enter`, as on the other rows, Enter opens what
- * has the focus. A dialog with that mark leaves the keys on. Space on a radio button or a
+ * Space and Enter belong to the stage, and a dialog with that mark leaves the keys on. Space on a radio button or a
  * polite word that is already chosen would do nothing, so the stage takes it. `takes` can leave a key alone
  * at the moment it is pressed, and `held` says what a key does again and again while it is held down.
  */
@@ -94,9 +93,8 @@ function isForStage(event: KeyboardEvent): boolean {
   if (moves) return target.closest(menus) === null;
   if (!presses) return true;
   if (target.closest(openStroke) !== null) return true;
-  const isEnter = event.key === "Enter";
   return (
-    target.closest(isEnter ? '[data-stage-keys=""]' : "[data-stage-keys]") !== null ||
-    target.closest(isEnter ? "a, button" : "button") === null
+    target.closest("[data-stage-keys]") !== null ||
+    target.closest(event.key === " " ? "button" : "a, button") === null
   );
 }

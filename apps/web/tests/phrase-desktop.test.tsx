@@ -316,7 +316,7 @@ function WithVoices({ memory, children }: WithVoicesProps) {
 }
 
 function rows(): readonly HTMLElement[] {
-  return [...document.querySelectorAll<HTMLElement>("main a[data-stage-keys]")];
+  return [...document.querySelectorAll<HTMLElement>("main a.stage-list-row")];
 }
 
 function row(name: string) {

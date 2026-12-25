@@ -246,7 +246,7 @@ export function ListRow({
       aria-current={open ? "true" : undefined}
       aria-keyshortcuts={takesStageKeys ? "ArrowUp ArrowDown" : undefined}
       tabIndex={tabStop ? 0 : -1}
-      data-stage-keys={takesStageKeys ? (open ? "" : "not-enter") : undefined}
+      data-stage-keys={takesStageKeys && open ? "" : undefined}
       data-open={open ? "" : undefined}
       data-practice={playsThai ? "" : undefined}
       onClick={(event) => {
@@ -258,7 +258,7 @@ export function ListRow({
           "bg-tab-pill hover:bg-tab-pill dark:hover:bg-tab-pill forced-colors:outline-1 forced-colors:focus-visible:outline-2",
         open && !isTopic && "font-medium",
         (quiet || (locked && !open)) && "text-muted-foreground",
-        isTopic && "gap-1.5 py-1.75 text-ui-note leading-5.5 grand:text-ui-lead",
+        isTopic && "topic-list-row",
       )}
     >
       {picture}
@@ -303,11 +303,7 @@ export interface RowNumberProps {
 
 /** The count at the end of a row. The counts of a list end on one line. */
 export function RowNumber({ children }: RowNumberProps) {
-  return (
-    <span className="min-w-6 shrink-0 text-right text-ui-sm font-normal text-muted-foreground tabular-nums grand:text-ui-md">
-      {children}
-    </span>
-  );
+  return <span className="stage-list-row-number">{children}</span>;
 }
 
 /** Whether a click opens a link here, and not in a new tab or window. */

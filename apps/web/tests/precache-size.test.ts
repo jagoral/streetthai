@@ -119,6 +119,12 @@ test("the page of a free simple phrase has the English of its fuller version, an
 });
 
 test("the page of a paid Topic has its text and no Sound Spelling, and no Topic page is too large", () => {
+  const paid = topics.filter(({ access }) => access === "pass").map(({ id }) => `topics/${id}`);
+  noteLargest(
+    "Largest Topic page with the Pass",
+    paid.map((route) => ({ route, bytes: builtFile(route).length })),
+    largestTopicPage.pass,
+  );
   const problems = topics.flatMap(({ id, access, title }) => {
     const html = builtFile(`topics/${id}`).toString("utf8");
     const size = Buffer.byteLength(html);
@@ -167,7 +173,11 @@ test("no phrase page is larger than its ceiling, however many phrases there are"
     route,
     bytes: Buffer.byteLength(html),
   }));
-  noteLargestFreePage(sizes.filter(({ access }) => access === "free"));
+  noteLargest(
+    "Largest free phrase page",
+    sizes.filter(({ access }) => access === "free"),
+    largestPage.free,
+  );
   const tooLarge = sizes
     .filter(({ access, bytes }) => bytes > largestPage[access])
     .map(({ route, bytes }) => `${route}: ${bytes}`);
@@ -242,13 +252,12 @@ interface PageSize {
  * Shows the room under the ceiling as a note on the CI run, which `gh run view` prints too. Two PRs that
  * both fit alone can be too large together, so compare it with the note of the last run on main.
  */
-function noteLargestFreePage(free: readonly PageSize[]): void {
-  const [largest] = free.toSorted((one, other) => other.bytes - one.bytes);
+function noteLargest(title: string, sizes: readonly PageSize[], limit: number): void {
+  const [largest] = sizes.toSorted((one, other) => other.bytes - one.bytes);
   if (largest === undefined) return;
   const { route, bytes } = largest;
-  const room = largestPage.free - bytes;
   console.log(
-    `::notice title=Largest free phrase page::${route} has ${bytes} bytes of ${largestPage.free}, room for ${room} more.`,
+    `::notice title=${title}::${route} has ${bytes} bytes of ${limit}, room for ${limit - bytes} more.`,
   );
 }
 
