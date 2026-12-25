@@ -2,7 +2,7 @@
   "id": "first-days",
   "automatedChecksPassed": true,
   "spotCheck": null,
-  "isWhole": false,
+  "isWhole": true,
   "topic": {
     "title": "First days",
     "access": "free",
@@ -23,6 +23,11 @@
         "id": "finding-your-way",
         "title": "Finding your way",
         "phrases": ["learning-thai", "dont-understand", "speak-slowly", "where-toilet", "stop-here"]
+      },
+      {
+        "id": "finding-help",
+        "title": "Finding help",
+        "phrases": ["im-lost", "help-me", "to-hospital", "call-an-ambulance"]
       }
     ],
     "bestKnown": "how-much"
@@ -32,7 +37,7 @@
       "id": "not-spicy",
       "status": "generated",
       "meaning": "Not spicy, please.",
-      "tip": "Say it as you order, before the cook starts on your dish.",
+      "tip": "The cook may still use a little chili. For none at all, say mâi sài prík, no chili.",
       "lines": {
         "male": {
           "thai": "ไม่เผ็ดครับ",
@@ -54,6 +59,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["not", "spicy"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/not-spicy-male-464eb2a678b6.mp3",
             "source": "preview",
@@ -84,6 +90,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["not", "spicy"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/not-spicy-female-3265673758b0.mp3",
             "source": "preview",
@@ -97,7 +104,7 @@
       },
       "replyVariants": [
         {
-          "meaning": "No chilli at all, right?",
+          "meaning": "No chili at all, right?",
           "lines": {
             "male": {
               "thai": "ไม่ใส่พริกเลยใช่ไหมครับ",
@@ -319,6 +326,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["not", "put in", "chili"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/no-chili-male-1ef7117e9c75.mp3",
             "source": "preview",
@@ -354,6 +362,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["not", "put in", "chili"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/no-chili-female-7a9faa47dc93.mp3",
             "source": "preview",
@@ -562,7 +571,7 @@
       "id": "bottle-of-water",
       "status": "generated",
       "meaning": "One bottle of plain water, please.",
-      "tip": "Say nám-bplào for plain water, and use kùat for bottles with nʉng (the casual spoken form of nʉ̀ng) after it.",
+      "tip": "After the word for bottle, one is nʉng, said lightly; other numbers go before it, so two bottles is sɔ̌ɔng kùat.",
       "lines": {
         "male": {
           "thai": "ขอน้ำเปล่าขวดนึงครับ",
@@ -599,6 +608,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["may I have", "plain water", "bottle", "one"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/bottle-of-water-male-c639af83434d.mp3",
             "source": "preview",
@@ -644,6 +654,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["may I have", "plain water", "bottle", "one"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/bottle-of-water-female-d6007a69dd02.mp3",
             "source": "preview",
@@ -842,7 +853,7 @@
       "id": "delicious",
       "status": "generated",
       "meaning": "It was really delicious.",
-      "tip": "Stretch the vowel in mâak slightly and smile to sound genuinely appreciative as you finish up.",
+      "tip": "Smile and say it when you finish eating. Make mâak a little longer to show that you mean it.",
       "lines": {
         "male": {
           "thai": "อร่อยมากครับ",
@@ -869,6 +880,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["delicious", "very"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/delicious-male-e4d63e93710a.mp3",
             "source": "preview",
@@ -904,6 +916,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["delicious", "very"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/delicious-female-615c32293bb3.mp3",
             "source": "preview",
@@ -1101,26 +1114,21 @@
     {
       "id": "check-bill",
       "status": "generated",
-      "meaning": "Could I get the bill, please?",
-      "tip": "Raise one hand lightly to catch the staff's eye, and say this casually when you are ready to pay.",
+      "meaning": "The bill, please.",
+      "tip": "Catch their eye or raise a hand first. At street stalls, customers also say gèp dtang, collect the money.",
       "lines": {
         "male": {
-          "thai": "เก็บตังค์ด้วยครับ",
+          "thai": "เช็กบิลครับ",
           "particle": "kráp",
           "syllables": [
             {
-              "soundSpelling": "gèp",
-              "tone": "low",
+              "soundSpelling": "chék",
+              "tone": "high",
               "joinsNext": false
             },
             {
-              "soundSpelling": "dtang",
+              "soundSpelling": "bin",
               "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dûai",
-              "tone": "falling",
               "joinsNext": false
             },
             {
@@ -1129,33 +1137,29 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["check", "bill"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/check-bill-male-ef13cc44e14f.mp3",
+            "url": "https://audio.streetthai.app/preview/first-days/check-bill-male-1278688e13ee.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.06, 0.5, 0.86, 1.16],
-              "ends": [0.48, 0.86, 1.16, 1.54],
-              "length": 1.8
+              "starts": [0.2, 0.58, 0.88],
+              "ends": [0.58, 0.88, 1.2],
+              "length": 1.38
             }
           }
         },
         "female": {
-          "thai": "เก็บตังค์ด้วยค่ะ",
+          "thai": "เช็กบิลค่ะ",
           "particle": "kâ",
           "syllables": [
             {
-              "soundSpelling": "gèp",
-              "tone": "low",
+              "soundSpelling": "chék",
+              "tone": "high",
               "joinsNext": false
             },
             {
-              "soundSpelling": "dtang",
+              "soundSpelling": "bin",
               "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dûai",
-              "tone": "falling",
               "joinsNext": false
             },
             {
@@ -1164,13 +1168,14 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["check", "bill"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/check-bill-female-d42613696b00.mp3",
+            "url": "https://audio.streetthai.app/preview/first-days/check-bill-female-fe0a88e45176.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.08, 0.54, 0.9, 1.2],
-              "ends": [0.52, 0.88, 1.2, 1.54],
-              "length": 1.85
+              "starts": [0.2, 0.64, 1.04],
+              "ends": [0.64, 1.04, 1.36],
+              "length": 1.62
             }
           }
         }
@@ -1384,6 +1389,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["thing", "this", "how much"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/how-much-male-1fb9e40456a6.mp3",
             "source": "preview",
@@ -1424,6 +1430,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["thing", "this", "how much"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/how-much-female-66807e2d924f.mp3",
             "source": "preview",
@@ -1572,7 +1579,7 @@
       "id": "takeaway",
       "status": "generated",
       "meaning": "I'll take it to go, please.",
-      "tip": "Say glàp bâan, literally 'go home,' to ask for takeaway at any stall.",
+      "tip": "The vendor may ask gin nîi rʉ̌ʉ glàp bâan (eat here or take away?). Keep ao in front when you start the order yourself.",
       "lines": {
         "male": {
           "thai": "เอากลับบ้านครับ",
@@ -1599,6 +1606,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["take", "go back", "home"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/takeaway-male-f5e83cc9981f.mp3",
             "source": "preview",
@@ -1634,6 +1642,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["take", "go back", "home"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/takeaway-female-2dd003d53cc6.mp3",
             "source": "preview",
@@ -1661,7 +1670,7 @@
                 {
                   "soundSpelling": "bpɛ́p",
                   "tone": "high",
-                  "joinsNext": false
+                  "joinsNext": true
                 },
                 {
                   "soundSpelling": "nʉng",
@@ -1701,7 +1710,7 @@
                 {
                   "soundSpelling": "bpɛ́p",
                   "tone": "high",
-                  "joinsNext": false
+                  "joinsNext": true
                 },
                 {
                   "soundSpelling": "nʉng",
@@ -1749,7 +1758,7 @@
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "sɔ̂ɔm",
+                  "soundSpelling": "sɔ̂m",
                   "tone": "falling",
                   "joinsNext": false
                 },
@@ -1789,7 +1798,7 @@
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "sɔ̂ɔm",
+                  "soundSpelling": "sɔ̂m",
                   "tone": "falling",
                   "joinsNext": false
                 },
@@ -1822,7 +1831,7 @@
       "id": "less-sweet",
       "status": "generated",
       "meaning": "Less sweet, please.",
-      "tip": "Say this right after naming your drink, since standard Thai iced coffee and tea are usually very sweet.",
+      "tip": "If they ask how many percent, say hâa-sìp, fifty. That is half sweet.",
       "lines": {
         "male": {
           "thai": "หวานน้อยนะครับ",
@@ -1849,6 +1858,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["sweet", "not much", "okay?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/less-sweet-male-707da6922740.mp3",
             "source": "preview",
@@ -1884,6 +1894,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["sweet", "not much", "okay?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/less-sweet-female-743907318be2.mp3",
             "source": "preview",
@@ -2051,11 +2062,11 @@
     {
       "id": "pay-by-scan",
       "status": "generated",
-      "meaning": "Can I pay by scanning a QR code?",
-      "tip": "Just say sà-gɛɛn jàai without mentioning QR code — market vendors in Bangkok will point straight to their code.",
+      "meaning": "Can I scan to pay?",
+      "tip": "Many foreign bank apps cannot pay Thai QR codes, so test yours first and carry cash. Thai often leaves out the word for \"I\".",
       "lines": {
         "male": {
-          "thai": "สแกนจ่ายได้ไหมครับ",
+          "thai": "สแกนได้ไหมครับ",
           "particle": "kráp",
           "syllables": [
             {
@@ -2066,11 +2077,6 @@
             {
               "soundSpelling": "gɛɛn",
               "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jàai",
-              "tone": "low",
               "joinsNext": false
             },
             {
@@ -2089,18 +2095,19 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["scan", "can", "or not?"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/pay-by-scan-male-c91651bb5e1d.mp3",
+            "url": "https://audio.streetthai.app/preview/first-days/pay-by-scan-male-8cb522aef20d.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.22, 0.32, 1.28, 1.58, 1.8, 2],
-              "ends": [0.32, 1.28, 1.58, 1.8, 2, 2.32],
-              "length": 2.48
+              "starts": [0.22, 0.3, 1.12, 1.42, 1.6],
+              "ends": [0.3, 0.88, 1.42, 1.6, 1.9],
+              "length": 2.09
             }
           }
         },
         "female": {
-          "thai": "สแกนจ่ายได้ไหมคะ",
+          "thai": "สแกนได้ไหมคะ",
           "particle": "ká",
           "syllables": [
             {
@@ -2111,11 +2118,6 @@
             {
               "soundSpelling": "gɛɛn",
               "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jàai",
-              "tone": "low",
               "joinsNext": false
             },
             {
@@ -2134,13 +2136,14 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["scan", "can", "or not?"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/pay-by-scan-female-f89bdc696e53.mp3",
+            "url": "https://audio.streetthai.app/preview/first-days/pay-by-scan-female-2e5725c898ff.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.2, 0.3, 0.88, 1.16, 1.36, 1.54],
-              "ends": [0.28, 0.88, 1.16, 1.36, 1.54, 1.78],
-              "length": 2.01
+              "starts": [0.22, 0.32, 0.82, 1.08, 1.28],
+              "ends": [0.32, 0.82, 1.08, 1.28, 1.56],
+              "length": 1.83
             }
           }
         }
@@ -2166,7 +2169,7 @@
                 {
                   "soundSpelling": "dtrong",
                   "tone": "mid",
-                  "joinsNext": false
+                  "joinsNext": true
                 },
                 {
                   "soundSpelling": "níi",
@@ -2216,7 +2219,7 @@
                 {
                   "soundSpelling": "dtrong",
                   "tone": "mid",
-                  "joinsNext": false
+                  "joinsNext": true
                 },
                 {
                   "soundSpelling": "níi",
@@ -2271,7 +2274,7 @@
                 {
                   "soundSpelling": "ngən",
                   "tone": "mid",
-                  "joinsNext": false
+                  "joinsNext": true
                 },
                 {
                   "soundSpelling": "sòt",
@@ -2311,7 +2314,7 @@
                 {
                   "soundSpelling": "ngən",
                   "tone": "mid",
-                  "joinsNext": false
+                  "joinsNext": true
                 },
                 {
                   "soundSpelling": "sòt",
@@ -2342,7 +2345,7 @@
       "id": "pay-cash",
       "status": "generated",
       "meaning": "I'll pay in cash.",
-      "tip": "Keep the first syllable of ngən-sòt short, and you can also drop jàai if the staff just asked how you want to pay.",
+      "tip": "If they have just asked how you want to pay, ngən-sòt alone is enough.",
       "lines": {
         "male": {
           "thai": "จ่ายเงินสดครับ",
@@ -2369,6 +2372,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["pay", "cash"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/pay-cash-male-2df8d1b49987.mp3",
             "source": "preview",
@@ -2404,6 +2408,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["pay", "cash"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/pay-cash-female-f57079484c2d.mp3",
             "source": "preview",
@@ -2440,11 +2445,11 @@
                 }
               ],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/thin-slice/pay-cash-reply-1-male-00c6da7aa5e7.mp3",
+                "url": "https://audio.streetthai.app/preview/thin-slice/less-sweet-reply-1-male-f22a5a137388.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.2, 0.54, 0.8],
-                  "ends": [0.54, 0.8, 1.22],
+                  "starts": [0.2, 0.54, 0.82],
+                  "ends": [0.54, 0.8, 1.2],
                   "length": 1.52
                 }
               }
@@ -2470,12 +2475,12 @@
                 }
               ],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/thin-slice/pay-cash-reply-1-female-b40b748375ed.mp3",
+                "url": "https://audio.streetthai.app/preview/thin-slice/less-sweet-reply-1-female-493c5ab7d756.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.18, 0.5, 0.82],
-                  "ends": [0.5, 0.8, 1.2],
-                  "length": 1.49
+                  "starts": [0.18, 0.5, 0.8],
+                  "ends": [0.5, 0.8, 1.18],
+                  "length": 1.46
                 }
               }
             }
@@ -2562,7 +2567,7 @@
       "id": "learning-thai",
       "status": "generated",
       "meaning": "I'm learning Thai.",
-      "tip": "Putting yùu at the end shows it's something you are doing right now.",
+      "tip": "Here yùu means that it is happening now. Say this early in a chat, so the other person keeps it simple.",
       "lines": {
         "male": {
           "thai": "เรียนภาษาไทยอยู่ครับ",
@@ -2599,6 +2604,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["learn", "language", "Thai", "right now"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/learning-thai-male-86b3e54670b7.mp3",
             "source": "preview",
@@ -2644,6 +2650,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["learn", "language", "Thai", "right now"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/learning-thai-female-baed32781d46.mp3",
             "source": "preview",
@@ -2746,7 +2753,7 @@
                 {
                   "soundSpelling": "tîi",
                   "tone": "falling",
-                  "joinsNext": false
+                  "joinsNext": true
                 },
                 {
                   "soundSpelling": "nǎi",
@@ -2781,7 +2788,7 @@
                 {
                   "soundSpelling": "tîi",
                   "tone": "falling",
-                  "joinsNext": false
+                  "joinsNext": true
                 },
                 {
                   "soundSpelling": "nǎi",
@@ -2812,7 +2819,7 @@
       "id": "dont-understand",
       "status": "generated",
       "meaning": "I don't understand.",
-      "tip": "Say this with a light smile so it sounds warm, and keep the vowel in jai short and flat.",
+      "tip": "Hold out your phone as you say it, so that they can type it or show you.",
       "lines": {
         "male": {
           "thai": "ไม่เข้าใจครับ",
@@ -2839,6 +2846,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["not", "understand"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/dont-understand-male-5278221ac312.mp3",
             "source": "preview",
@@ -2874,6 +2882,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["not", "understand"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/dont-understand-female-dc407c8d5fe3.mp3",
             "source": "preview",
@@ -2890,7 +2899,7 @@
           "meaning": "I'll say it slowly.",
           "lines": {
             "male": {
-              "thai": "เดี๋ยวพูดช้า ๆ นะครับ",
+              "thai": "เดี๋ยวพูดช้าๆ นะครับ",
               "particle": "kráp",
               "syllables": [
                 {
@@ -2925,17 +2934,17 @@
                 }
               ],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/thin-slice/dont-understand-reply-1-male-f4d31d0156c7.mp3",
+                "url": "https://audio.streetthai.app/preview/first-days/dont-understand-reply-1-male-13fcc180a60d.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.22, 0.56, 0.82, 1.04, 1.42, 1.56],
-                  "ends": [0.56, 0.82, 0.98, 1.36, 1.56, 1.82],
-                  "length": 1.96
+                  "starts": [0.2, 0.74, 1, 1.2, 1.58, 1.72],
+                  "ends": [0.72, 1, 1.2, 1.52, 1.72, 2],
+                  "length": 2.14
                 }
               }
             },
             "female": {
-              "thai": "เดี๋ยวพูดช้า ๆ นะคะ",
+              "thai": "เดี๋ยวพูดช้าๆ นะคะ",
               "particle": "ká",
               "syllables": [
                 {
@@ -2970,12 +2979,12 @@
                 }
               ],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/thin-slice/dont-understand-reply-1-female-d970b3220405.mp3",
+                "url": "https://audio.streetthai.app/preview/first-days/dont-understand-reply-1-female-64e72ffb57d4.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.2, 1.06, 1.3, 1.5, 1.8, 1.94],
-                  "ends": [1.06, 1.3, 1.44, 1.74, 1.94, 2.14],
-                  "length": 2.32
+                  "starts": [0.16, 1, 1.22, 1.4, 1.68, 1.82],
+                  "ends": [1, 1.22, 1.38, 1.62, 1.82, 2.04],
+                  "length": 2.25
                 }
               }
             }
@@ -3082,7 +3091,7 @@
       "id": "speak-slowly",
       "status": "generated",
       "meaning": "Please speak a bit slower.",
-      "tip": "The softener nɔ̀i makes this request sound warm and polite without needing a word for please.",
+      "tip": "Here nɔ̀i means a little and also makes the request polite, so you need no word for please.",
       "lines": {
         "male": {
           "thai": "พูดช้าๆ หน่อยครับ",
@@ -3114,6 +3123,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["speak", "slowly", "slowly", "a little"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/speak-slowly-male-eb94feaba56d.mp3",
             "source": "preview",
@@ -3154,6 +3164,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["speak", "slowly", "slowly", "a little"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/speak-slowly-female-f368c7ccb082.mp3",
             "source": "preview",
@@ -3342,7 +3353,7 @@
       "id": "where-toilet",
       "status": "generated",
       "meaning": "Where is the restroom?",
-      "tip": "Use yùu nǎi right after any place name to ask where it is, and hold the aa in náam slightly longer.",
+      "tip": "Use yùu nǎi right after any place name to ask where it is.",
       "lines": {
         "male": {
           "thai": "ห้องน้ำอยู่ไหนครับ",
@@ -3374,6 +3385,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["restroom", "is at", "where"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/where-toilet-male-b90dc637fbf7.mp3",
             "source": "preview",
@@ -3414,6 +3426,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["restroom", "is at", "where"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/where-toilet-female-a27807de159f.mp3",
             "source": "preview",
@@ -3602,7 +3615,7 @@
       "id": "stop-here",
       "status": "generated",
       "meaning": "Please pull over right here.",
-      "tip": "Add pîi before jɔ̀ɔt to get the driver's attention warmly, and keep nɔ̀i light to soften the request.",
+      "tip": "To call the driver politely, say pîi (older brother or sister) first. Nɔ̀i means a little, but here it only softens the request.",
       "lines": {
         "male": {
           "thai": "จอดตรงนี้หน่อยครับ",
@@ -3616,7 +3629,7 @@
             {
               "soundSpelling": "dtrong",
               "tone": "mid",
-              "joinsNext": false
+              "joinsNext": true
             },
             {
               "soundSpelling": "níi",
@@ -3634,6 +3647,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["stop", "here", "a little"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/stop-here-male-bd35784a862d.mp3",
             "source": "preview",
@@ -3656,7 +3670,7 @@
             {
               "soundSpelling": "dtrong",
               "tone": "mid",
-              "joinsNext": false
+              "joinsNext": true
             },
             {
               "soundSpelling": "níi",
@@ -3674,6 +3688,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["stop", "here", "a little"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/stop-here-female-0ca248fb7576.mp3",
             "source": "preview",
@@ -3710,11 +3725,11 @@
                 }
               ],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/thin-slice/stop-here-reply-1-male-cc80e36357cb.mp3",
+                "url": "https://audio.streetthai.app/preview/thin-slice/less-sweet-reply-1-male-f22a5a137388.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.2, 0.54, 0.8],
-                  "ends": [0.54, 0.8, 1.22],
+                  "starts": [0.2, 0.54, 0.82],
+                  "ends": [0.54, 0.8, 1.2],
                   "length": 1.52
                 }
               }
@@ -3740,12 +3755,12 @@
                 }
               ],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/thin-slice/stop-here-reply-1-female-f18c6d86e3aa.mp3",
+                "url": "https://audio.streetthai.app/preview/thin-slice/less-sweet-reply-1-female-493c5ab7d756.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.16, 0.5, 0.82],
-                  "ends": [0.5, 0.82, 1.2],
-                  "length": 1.44
+                  "starts": [0.18, 0.5, 0.8],
+                  "ends": [0.5, 0.8, 1.18],
+                  "length": 1.46
                 }
               }
             }
@@ -3837,10 +3852,1198 @@
           }
         }
       ]
+    },
+    {
+      "id": "im-lost",
+      "status": "generated",
+      "meaning": "I'm lost.",
+      "tip": "Have the name or a map of the place you want ready on your phone to show next.",
+      "lines": {
+        "male": {
+          "thai": "หลงทางครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "lǒng",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "taang",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["lost", "way"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/first-days/im-lost-male-cab455692a4e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.58, 1.06],
+              "ends": [0.56, 1.04, 1.42],
+              "length": 1.65
+            }
+          }
+        },
+        "female": {
+          "thai": "หลงทางค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "lǒng",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "taang",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["lost", "way"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/first-days/im-lost-female-3a5d7912f3e0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.68, 1.2],
+              "ends": [0.66, 1.2, 1.56],
+              "length": 1.78
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Where do you want to go?",
+          "lines": {
+            "male": {
+              "thai": "จะไปไหนครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "jà",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/first-days/im-lost-reply-1-male-7f0f732a83cf.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.26, 0.68, 1.04],
+                  "ends": [0.26, 0.68, 1.04, 1.38],
+                  "length": 1.54
+                }
+              }
+            },
+            "female": {
+              "thai": "จะไปไหนคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "jà",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/first-days/im-lost-reply-1-female-a4edfa2da799.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.3, 0.56, 0.94],
+                  "ends": [0.26, 0.56, 0.94, 1.2],
+                  "length": 1.41
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Come, I'll show you.",
+          "lines": {
+            "male": {
+              "thai": "มา เดี๋ยวพาไปครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "paa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/first-days/im-lost-reply-2-male-2978477581ec.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 1.2, 1.46, 1.66, 1.98],
+                  "ends": [0.52, 1.46, 1.66, 1.98, 2.26],
+                  "length": 2.38
+                }
+              }
+            },
+            "female": {
+              "thai": "มา เดี๋ยวพาไปค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "paa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/first-days/im-lost-reply-2-female-1387d4a3e6ff.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 1.18, 1.46, 1.7, 2.06],
+                  "ends": [0.66, 1.46, 1.7, 2.06, 2.34],
+                  "length": 2.51
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "help-me",
+      "status": "generated",
+      "meaning": "Please help me!",
+      "tip": "Only for real danger: shout it again and again, and drop the polite ending if you have no time for it.",
+      "lines": {
+        "male": {
+          "thai": "ช่วยด้วยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["help", "please"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/first-days/help-me-male-2dbe0f3022ed.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.66, 0.98],
+              "ends": [0.64, 0.96, 1.5],
+              "length": 1.78
+            }
+          }
+        },
+        "female": {
+          "thai": "ช่วยด้วยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["help", "please"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/first-days/help-me-female-3b93a9083bbb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.62, 0.96],
+              "ends": [0.62, 0.96, 1.4],
+              "length": 1.65
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "What happened?",
+          "lines": {
+            "male": {
+              "thai": "เกิดอะไรขึ้นครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "gə̀ət",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kʉ̂n",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/first-days/help-me-reply-1-male-beb243f90be8.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.52, 0.6, 0.88, 1.2],
+                  "ends": [0.52, 0.6, 0.86, 1.2, 1.48],
+                  "length": 1.72
+                }
+              }
+            },
+            "female": {
+              "thai": "เกิดอะไรขึ้นคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "gə̀ət",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kʉ̂n",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/first-days/help-me-reply-1-female-288a29623fe7.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.4, 0.48, 0.78, 1.1],
+                  "ends": [0.4, 0.48, 0.74, 1.1, 1.34],
+                  "length": 1.57
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "I'm coming!",
+          "lines": {
+            "male": {
+              "thai": "กำลังไปครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "gam",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "lang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/first-days/help-me-reply-2-male-642a8619a7e1.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.44, 0.76, 1.12],
+                  "ends": [0.42, 0.76, 1.12, 1.5],
+                  "length": 1.72
+                }
+              }
+            },
+            "female": {
+              "thai": "กำลังไปค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "gam",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "lang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/first-days/help-me-reply-2-female-5976f5f73412.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.3, 0.58, 1.02],
+                  "ends": [0.28, 0.58, 1, 1.36],
+                  "length": 1.65
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "to-hospital",
+      "status": "generated",
+      "meaning": "Please take me to hospital.",
+      "tip": "If they ask which hospital, say tîi glâi tîi-sùt, the nearest. Nɔ̀i means a little, but here it only softens the request.",
+      "lines": {
+        "male": {
+          "thai": "พาไปโรงพยาบาลหน่อยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "paa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "roong",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "pá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yaa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "baan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["take", "go", "hospital", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/first-days/to-hospital-male-9323a8d5216c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.48, 0.7, 0.94, 1.02, 1.2, 1.46, 1.7],
+              "ends": [0.48, 0.7, 0.94, 0.98, 1.2, 1.46, 1.7, 2],
+              "length": 2.35
+            }
+          }
+        },
+        "female": {
+          "thai": "พาไปโรงพยาบาลหน่อยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "paa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "roong",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "pá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yaa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "baan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["take", "go", "hospital", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/first-days/to-hospital-female-1d50798e2aa4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.38, 0.62, 0.88, 0.96, 1.14, 1.4, 1.7],
+              "ends": [0.38, 0.62, 0.88, 0.94, 1.14, 1.4, 1.7, 1.96],
+              "length": 2.14
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Which hospital?",
+          "lines": {
+            "male": {
+              "thai": "โรงพยาบาลไหนครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "roong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "pá",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "yaa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "baan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/first-days/to-hospital-reply-1-male-9eb71572e88d.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.6, 0.68, 0.86, 1.16, 1.48],
+                  "ends": [0.6, 0.64, 0.86, 1.16, 1.48, 1.8],
+                  "length": 1.91
+                }
+              }
+            },
+            "female": {
+              "thai": "โรงพยาบาลไหนคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "roong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "pá",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "yaa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "baan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/first-days/to-hospital-reply-1-female-5eaa39d47676.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.46, 0.52, 0.7, 0.94, 1.24],
+                  "ends": [0.44, 0.52, 0.7, 0.94, 1.24, 1.46],
+                  "length": 1.65
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Get in, quick!",
+          "lines": {
+            "male": {
+              "thai": "รีบขึ้นรถเลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "rîip",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kʉ̂n",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rót",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/first-days/to-hospital-reply-2-male-7b8709144506.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.62, 0.92, 1.1, 1.36],
+                  "ends": [0.6, 0.92, 1.08, 1.34, 1.76],
+                  "length": 2.04
+                }
+              }
+            },
+            "female": {
+              "thai": "รีบขึ้นรถเลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "rîip",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kʉ̂n",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rót",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/first-days/to-hospital-reply-2-female-f2cec29c01a7.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.54, 0.9, 1.1, 1.38],
+                  "ends": [0.54, 0.9, 1.1, 1.38, 1.68],
+                  "length": 1.93
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call-an-ambulance",
+      "status": "generated",
+      "meaning": "Please call an ambulance!",
+      "tip": "The ambulance number is 1669, so show it on your phone as you say this.",
+      "lines": {
+        "male": {
+          "thai": "ช่วยเรียกรถพยาบาลด้วยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rîak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rót",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "pá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yaa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "baan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["help", "call", "ambulance", "please"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/first-days/call-an-ambulance-male-a783bad28d9c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.6, 0.96, 1.2, 1.28, 1.46, 1.78, 2],
+              "ends": [0.6, 0.96, 1.2, 1.28, 1.46, 1.78, 2, 2.32],
+              "length": 2.51
+            }
+          }
+        },
+        "female": {
+          "thai": "ช่วยเรียกรถพยาบาลด้วยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rîak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rót",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "pá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yaa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "baan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["help", "call", "ambulance", "please"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/first-days/call-an-ambulance-female-e542a708068c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.54, 0.94, 1.14, 1.26, 1.42, 1.74, 1.98],
+              "ends": [0.54, 0.94, 1.14, 1.24, 1.42, 1.74, 1.98, 2.3],
+              "length": 2.48
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "They're on their way.",
+          "lines": {
+            "male": {
+              "thai": "รถกำลังมาแล้วครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "rót",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gam",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "lang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/first-days/call-an-ambulance-reply-1-male-2968aabf4d02.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.48, 0.7, 0.98, 1.18, 1.38],
+                  "ends": [0.48, 0.68, 0.98, 1.18, 1.38, 1.74],
+                  "length": 2.01
+                }
+              }
+            },
+            "female": {
+              "thai": "รถกำลังมาแล้วค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "rót",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gam",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "lang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/first-days/call-an-ambulance-reply-1-female-cd6f0b7e325f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.44, 0.64, 0.92, 1.12, 1.38],
+                  "ends": [0.44, 0.62, 0.9, 1.12, 1.38, 1.66],
+                  "length": 1.85
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Don't move.",
+          "lines": {
+            "male": {
+              "thai": "อย่าขยับนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "yàa",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "yàp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/first-days/call-an-ambulance-reply-2-male-e9994c9d4729.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.62, 0.7, 1.12, 1.26],
+                  "ends": [0.62, 0.7, 1.12, 1.26, 1.56],
+                  "length": 1.75
+                }
+              }
+            },
+            "female": {
+              "thai": "อย่าขยับนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "yàa",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "yàp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/first-days/call-an-ambulance-reply-2-female-536aaec59582.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.46, 0.58, 0.9, 1.08],
+                  "ends": [0.46, 0.56, 0.9, 1.06, 1.42],
+                  "length": 1.67
+                }
+              }
+            }
+          }
+        }
+      ]
     }
   ],
   "prices": [],
   "dishes": [],
-  "words": [],
-  "buildUps": []
+  "words": [
+    {
+      "id": "build-can",
+      "status": "generated",
+      "meaning": "can",
+      "lines": {
+        "male": {
+          "thai": "ได้",
+          "syllables": [
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["can"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/first-days/build-can-male-dfdcaadcd225.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22],
+              "ends": [0.86],
+              "length": 1.23
+            }
+          }
+        },
+        "female": {
+          "thai": "ได้",
+          "syllables": [
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["can"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/first-days/build-can-female-5bfc63fba825.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.86],
+              "length": 1.23
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "build-can-i",
+      "status": "generated",
+      "meaning": "Can I?",
+      "lines": {
+        "male": {
+          "thai": "ได้ไหม",
+          "syllables": [
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["can", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/first-days/build-can-i-male-693b6bff9d4f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.7],
+              "ends": [0.7, 1.06],
+              "length": 1.49
+            }
+          }
+        },
+        "female": {
+          "thai": "ได้ไหม",
+          "syllables": [
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["can", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/first-days/build-can-i-female-ba8bc6089833.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.62],
+              "ends": [0.62, 1.04],
+              "length": 1.41
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": [
+    {
+      "id": "build-up-can",
+      "steps": [
+        {
+          "word": "build-can"
+        },
+        {
+          "word": "build-can-i"
+        },
+        {
+          "phrase": "pay-by-scan"
+        }
+      ]
+    }
+  ]
 }

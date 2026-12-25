@@ -63,6 +63,10 @@ test("exactly these everyday phrases are free, and the Thailand Pass opens other
       "dont-understand",
       "speak-slowly",
       "learning-thai",
+      "im-lost",
+      "help-me",
+      "to-hospital",
+      "call-an-ambulance",
     ]),
   );
   expect(pass.length).toBeGreaterThan(0);
@@ -74,7 +78,7 @@ test("a live build loads nothing until a native spot-check passes", async () => 
   expect(await live.listPrices()).toEqual([]);
 });
 
-test("every line, replies included, has its own Preview Audio clip on R2 in both voices", () => {
+test("every line, replies included, has a Preview Audio clip on R2 in both voices, and no clip says two things", () => {
   const lines = voices.flatMap((voice) => [
     ...phrases.flatMap((card) => [
       card.lines[voice],
@@ -86,7 +90,10 @@ test("every line, replies included, has its own Preview Audio clip on R2 in both
   const clips = lines.map((line) => line?.clip);
   expect(clips.length).toBeGreaterThan(0);
   expect(new Set(clips.map((clip) => clip?.source))).toEqual(new Set(["preview"]));
-  expect(new Set(clips.map((clip) => clip?.url)).size).toBe(clips.length);
+  const saidBy = Map.groupBy(lines, (line) => line?.clip?.url);
+  for (const said of saidBy.values()) {
+    expect(new Set(said.map((line) => line?.thai)).size).toBe(1);
+  }
   for (const clip of clips) {
     expect(clip?.url).toMatch(/^https:\/\/audio\.streetthai\.app\/preview\/[a-z0-9-]+\/.+\.mp3$/);
   }

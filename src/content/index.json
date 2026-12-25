@@ -349,7 +349,7 @@
     "id": "first-days",
     "automatedChecksPassed": true,
     "spotCheck": null,
-    "isWhole": false,
+    "isWhole": true,
     "topic": {
       "title": "First days",
       "access": "free",
@@ -376,6 +376,11 @@
             "where-toilet",
             "stop-here"
           ]
+        },
+        {
+          "id": "finding-help",
+          "title": "Finding help",
+          "phrases": ["im-lost", "help-me", "to-hospital", "call-an-ambulance"]
         }
       ],
       "bestKnown": "how-much",
@@ -471,10 +476,10 @@
       {
         "id": "check-bill",
         "status": "generated",
-        "meaning": "Could I get the bill, please?",
+        "meaning": "The bill, please.",
         "tones": {
-          "male": "low",
-          "female": "low"
+          "male": "high",
+          "female": "high"
         },
         "replies": 2
       },
@@ -511,7 +516,7 @@
       {
         "id": "pay-by-scan",
         "status": "generated",
-        "meaning": "Can I pay by scanning a QR code?",
+        "meaning": "Can I scan to pay?",
         "tones": {
           "male": "low",
           "female": "low"
@@ -577,12 +582,85 @@
           "female": "low"
         },
         "replies": 2
+      },
+      {
+        "id": "im-lost",
+        "status": "generated",
+        "meaning": "I'm lost.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "help-me",
+        "status": "generated",
+        "meaning": "Please help me!",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "to-hospital",
+        "status": "generated",
+        "meaning": "Please take me to hospital.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "call-an-ambulance",
+        "status": "generated",
+        "meaning": "Please call an ambulance!",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
       }
     ],
-    "words": [],
+    "words": [
+      {
+        "id": "build-can",
+        "status": "generated",
+        "meaning": "can",
+        "isVoiced": true
+      },
+      {
+        "id": "build-can-i",
+        "status": "generated",
+        "meaning": "Can I?",
+        "isVoiced": true
+      }
+    ],
     "prices": [],
     "dishes": [],
-    "buildUps": []
+    "buildUps": [
+      {
+        "id": "build-up-can",
+        "steps": [
+          {
+            "word": "build-can"
+          },
+          {
+            "word": "build-can-i"
+          },
+          {
+            "phrase": "pay-by-scan"
+          }
+        ],
+        "meaning": "can",
+        "tones": {
+          "male": ["falling", "high", "low"],
+          "female": ["falling", "high", "low"]
+        }
+      }
+    ]
   },
   {
     "id": "street-food",
