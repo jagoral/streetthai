@@ -3197,6 +3197,233 @@
     "buildUps": []
   },
   {
+    "id": "transport",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "topic": {
+      "title": "Buses, trains and boats",
+      "access": "pass",
+      "story": "You go to the old town by bus, without Nat. You find the stop, give your seat to an older woman and get off at the right place. Then you plan a longer trip.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "finding-your-bus-or-boat",
+          "title": "Finding your bus or boat",
+          "phrases": [
+            "where-bus-stop",
+            "which-bus-old-town",
+            "where-buy-ticket",
+            "how-many-stops",
+            "when-next-one"
+          ]
+        },
+        {
+          "id": "on-the-way",
+          "title": "On the way",
+          "phrases": [
+            "get-past",
+            "take-my-seat",
+            "getting-off-here",
+            "there-yet",
+            "tell-me-when-there"
+          ]
+        },
+        {
+          "id": "tickets",
+          "title": "Tickets",
+          "phrases": ["return-ticket", "window-seat", "missed-my-bus", "how-long-stop"]
+        }
+      ],
+      "bestKnown": "getting-off-here",
+      "strokes": {
+        "male": [
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ]
+      },
+      "hasPreviewAudio": true
+    },
+    "phrases": [
+      {
+        "id": "where-bus-stop",
+        "status": "generated",
+        "meaning": "Where is the bus stop?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "which-bus-old-town",
+        "status": "generated",
+        "meaning": "Which bus goes to the old town?",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "where-buy-ticket",
+        "status": "generated",
+        "meaning": "Where do I buy a ticket?",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "how-many-stops",
+        "status": "generated",
+        "meaning": "How many stops?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "when-next-one",
+        "status": "generated",
+        "meaning": "When is the next one?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "get-past",
+        "status": "generated",
+        "meaning": "Excuse me, can I get past?",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "take-my-seat",
+        "status": "generated",
+        "meaning": "Please take my seat.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "getting-off-here",
+        "status": "generated",
+        "meaning": "I'm getting off here.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "there-yet",
+        "status": "generated",
+        "meaning": "Are we there yet?",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "tell-me-when-there",
+        "status": "generated",
+        "meaning": "Please tell me when we get there.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "return-ticket",
+        "status": "generated",
+        "meaning": "A return ticket, please.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "window-seat",
+        "status": "generated",
+        "meaning": "A window seat, please.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "missed-my-bus",
+        "status": "generated",
+        "meaning": "I've missed my bus.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "how-long-stop",
+        "status": "generated",
+        "meaning": "How long do we stop here?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      }
+    ],
+    "words": [],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "hotel",
     "automatedChecksPassed": true,
     "spotCheck": null,
@@ -6325,6 +6552,7 @@
     "wordSet": {
       "title": "Places in town",
       "endsOn": "where-bus-stop",
+      "saidWordId": "word-bus-stop",
       "hasPreviewAudio": true,
       "specialLetters": ["ɛ"]
     },
