@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { wordSetCatalog } from "./word-set-library.ts";
 import { alsoSayCatalog as content } from "./also-say-library.ts";
 import { mountApp, useAppPage, type AppSetup } from "./app-harness.tsx";
@@ -58,6 +58,23 @@ test("from Saved, the way back leads to the simple phrase that is still inside S
   expect(app.address()).toBe("/phrases/how-much?list=saved");
   await expect.element(link("Back to Saved")).toBeVisible();
 });
+
+test.each([[["how-much", "delicious"]], [["delicious", "how-much"]]])(
+  "beside another simple phrase in Saved %j, each way back still finds the own row",
+  async (saved) => {
+    const app = await mountApp("/phrases/how-much?list=saved", { ...withPass, saved });
+    for (const goBack of [
+      () => link("Back to How much is this?").click(),
+      () => link("Done").click(),
+      () => app.router.history.back(),
+    ]) {
+      await open.click();
+      await expect.element(heading("Do you take cards?")).toBeVisible();
+      await goBack();
+      await expect.element(open).toHaveFocus();
+    }
+  },
+);
 
 test("from a Word Set, the way back keeps the set, and Done leads on to it", async () => {
   const app = await mountApp("/phrases/how-much?set=numbers&from=topic", {
@@ -160,6 +177,22 @@ test("with text at 200% the row wraps and covers nothing", async () => {
   await expectRowApart();
   expect(boxOf(locked.element()).height).toBeGreaterThan(2 * 44);
 });
+
+test("with text at 200%, the Tab key brings the whole row clear of the player", async () => {
+  await page.viewport(360, 640);
+  await zoomText(2);
+  await mountApp("/phrases/how-much", { content });
+  await expect.element(locked).toBeVisible();
+  expect(boxOf(locked.element()).bottom).toBeGreaterThan(playerTop());
+  await heading("How much is this?").click();
+  await userEvent.keyboard("{Tab}");
+  await expect.element(locked).toHaveFocus();
+  await expect.poll(() => boxOf(locked.element()).bottom - playerTop()).toBeLessThanOrEqual(0);
+});
+
+function playerTop(): number {
+  return boxOf(page.getByRole("region", { name: "Player" }).element()).top;
+}
 
 async function expectRowApart(): Promise<void> {
   await mountApp("/phrases/how-much", { content });

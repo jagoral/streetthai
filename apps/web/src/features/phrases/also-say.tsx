@@ -86,11 +86,12 @@ export function fullerLink({ id, meaning, gate, search: list }: FullerLink, simp
 /** Gives the row of the open phrase `simple` the focus on each way back to it. */
 export function useRowFocus(
   simple: string,
-  memory: StageMemory,
+  memory: StageMemory | undefined,
 ): RefObject<HTMLAnchorElement | null> {
   const router = useRouter();
   const row = useRef<HTMLAnchorElement>(null);
   useLayoutEffect(() => {
+    if (memory === undefined) return;
     const place = memory.returnsTo;
     memory.returnsTo = undefined;
     const step = stepOf(router);

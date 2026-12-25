@@ -73,7 +73,9 @@ export function PhrasePageOnPhone() {
         const { meaning } = version;
         const gate = phraseGate(version, access);
         const fuller = { id: version.id, meaning, gate, search: listSearch(list, set) };
-        return <AlsoSayRow fuller={fuller} simple={id} memory={stage} />;
+        return (
+          <AlsoSayRow fuller={fuller} simple={id} memory={id === card.id ? stage : undefined} />
+        );
       }}
       onBack={toRow ?? (() => listScroll.returnTo(listName))}
       onDone={() => {
