@@ -4697,7 +4697,7 @@
     "id": "plans",
     "automatedChecksPassed": true,
     "spotCheck": null,
-    "isWhole": false,
+    "isWhole": true,
     "topic": {
       "title": "Plans with friends",
       "access": "pass",
@@ -4725,6 +4725,7 @@
             "where-are-you-now",
             "in-front-of-7-eleven",
             "sorry-im-late",
+            "one-pad-thai",
             "cheers",
             "what-did-you-do-yesterday"
           ]
@@ -4892,6 +4893,16 @@
         "tones": {
           "male": "rising",
           "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "one-pad-thai",
+        "status": "generated",
+        "meaning": "One pad thai, please.",
+        "tones": {
+          "male": "low",
+          "female": "low"
         },
         "replies": 2
       },
@@ -7711,6 +7722,7 @@
     "wordSet": {
       "title": "Thai dishes",
       "endsOn": "one-pad-thai",
+      "saidWordId": "word-pad-thai",
       "hasPreviewAudio": true,
       "specialLetters": ["ɛ", "ɔ"]
     },
