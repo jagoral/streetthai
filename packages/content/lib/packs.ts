@@ -44,9 +44,23 @@ const committedPackEntries: readonly PackEntry[] = [
     },
   },
   {
+    id: "opinions",
+    async load() {
+      const module = await import("../../../src/content/packs/opinions.json");
+      return module.default;
+    },
+  },
+  {
     id: "about-me",
     async load() {
       const module = await import("../../../src/content/packs/about-me.json");
+      return module.default;
+    },
+  },
+  {
+    id: "free-time",
+    async load() {
+      const module = await import("../../../src/content/packs/free-time.json");
       return module.default;
     },
   },
@@ -79,6 +93,13 @@ const committedPackEntries: readonly PackEntry[] = [
     },
   },
   {
+    id: "transport",
+    async load() {
+      const module = await import("../../../src/content/packs/transport.json");
+      return module.default;
+    },
+  },
+  {
     id: "hotel",
     async load() {
       const module = await import("../../../src/content/packs/hotel.json");
@@ -100,9 +121,30 @@ const committedPackEntries: readonly PackEntry[] = [
     },
   },
   {
+    id: "errands",
+    async load() {
+      const module = await import("../../../src/content/packs/errands.json");
+      return module.default;
+    },
+  },
+  {
     id: "plans",
     async load() {
       const module = await import("../../../src/content/packs/plans.json");
+      return module.default;
+    },
+  },
+  {
+    id: "visiting",
+    async load() {
+      const module = await import("../../../src/content/packs/visiting.json");
+      return module.default;
+    },
+  },
+  {
+    id: "special-days",
+    async load() {
+      const module = await import("../../../src/content/packs/special-days.json");
       return module.default;
     },
   },
@@ -124,6 +166,167 @@ const committedPackEntries: readonly PackEntry[] = [
     id: "numbers",
     async load() {
       const module = await import("../../../src/content/packs/numbers.json");
+      return module.default;
+    },
+  },
+  {
+    id: "countries",
+    async load() {
+      const module = await import("../../../src/content/packs/countries.json");
+      return module.default;
+    },
+  },
+  {
+    id: "family",
+    async load() {
+      const module = await import("../../../src/content/packs/family.json");
+      return module.default;
+    },
+  },
+  {
+    id: "foods",
+    async load() {
+      const module = await import("../../../src/content/packs/foods.json");
+      return module.default;
+    },
+  },
+  {
+    id: "coffee",
+    async load() {
+      const module = await import("../../../src/content/packs/coffee.json");
+      return module.default;
+    },
+  },
+  {
+    id: "fruits",
+    async load() {
+      const module = await import("../../../src/content/packs/fruits.json");
+      return module.default;
+    },
+  },
+  {
+    id: "colours",
+    async load() {
+      const module = await import("../../../src/content/packs/colours.json");
+      return module.default;
+    },
+  },
+  {
+    id: "times",
+    async load() {
+      const module = await import("../../../src/content/packs/times.json");
+      return module.default;
+    },
+  },
+  {
+    id: "question-words",
+    async load() {
+      const module = await import("../../../src/content/packs/question-words.json");
+      return module.default;
+    },
+  },
+  {
+    id: "joining-words",
+    async load() {
+      const module = await import("../../../src/content/packs/joining-words.json");
+      return module.default;
+    },
+  },
+  {
+    id: "everyday-actions",
+    async load() {
+      const module = await import("../../../src/content/packs/everyday-actions.json");
+      return module.default;
+    },
+  },
+  {
+    id: "speaking-and-thinking",
+    async load() {
+      const module = await import("../../../src/content/packs/speaking-and-thinking.json");
+      return module.default;
+    },
+  },
+  {
+    id: "counting-words",
+    async load() {
+      const module = await import("../../../src/content/packs/counting-words.json");
+      return module.default;
+    },
+  },
+  {
+    id: "transport-words",
+    async load() {
+      const module = await import("../../../src/content/packs/transport-words.json");
+      return module.default;
+    },
+  },
+  {
+    id: "places-in-town",
+    async load() {
+      const module = await import("../../../src/content/packs/places-in-town.json");
+      return module.default;
+    },
+  },
+  {
+    id: "where-things-are",
+    async load() {
+      const module = await import("../../../src/content/packs/where-things-are.json");
+      return module.default;
+    },
+  },
+  {
+    id: "good-bad-easy-difficult",
+    async load() {
+      const module = await import("../../../src/content/packs/good-bad-easy-difficult.json");
+      return module.default;
+    },
+  },
+  {
+    id: "in-your-room",
+    async load() {
+      const module = await import("../../../src/content/packs/in-your-room.json");
+      return module.default;
+    },
+  },
+  {
+    id: "when-and-how-often",
+    async load() {
+      const module = await import("../../../src/content/packs/when-and-how-often.json");
+      return module.default;
+    },
+  },
+  {
+    id: "feelings",
+    async load() {
+      const module = await import("../../../src/content/packs/feelings.json");
+      return module.default;
+    },
+  },
+  {
+    id: "weather-and-nature",
+    async load() {
+      const module = await import("../../../src/content/packs/weather-and-nature.json");
+      return module.default;
+    },
+  },
+  {
+    id: "tastes",
+    async load() {
+      const module = await import("../../../src/content/packs/tastes.json");
+      return module.default;
+    },
+  },
+  {
+    id: "thai-dishes",
+    async load() {
+      const module = await import("../../../src/content/packs/thai-dishes.json");
+      return module.default;
+    },
+  },
+  {
+    id: "on-the-table",
+    async load() {
+      const module = await import("../../../src/content/packs/on-the-table.json");
       return module.default;
     },
   },

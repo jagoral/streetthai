@@ -1,0 +1,510 @@
+{
+  "id": "question-words",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Question words",
+    "note": "The question word often stands at the end. After “how many”, add a counting word.",
+    "endsOn": "where-toilet"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-what",
+      "status": "generated",
+      "meaning": "what",
+      "lines": {
+        "male": {
+          "thai": "อะไร",
+          "syllables": [
+            {
+              "soundSpelling": "à",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["what"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/question-words/word-what-male-b1c622ed6c3b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38, 0.5],
+              "ends": [0.48, 0.76],
+              "length": 1.07
+            }
+          }
+        },
+        "female": {
+          "thai": "อะไร",
+          "syllables": [
+            {
+              "soundSpelling": "à",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["what"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/question-words/word-what-female-00cd981e388f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.22],
+              "ends": [0.22, 0.52],
+              "length": 0.86
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-where",
+      "status": "generated",
+      "meaning": "where",
+      "lines": {
+        "male": {
+          "thai": "ที่ไหน",
+          "syllables": [
+            {
+              "soundSpelling": "tîi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["where"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/question-words/word-where-male-9ec0f5611652.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42, 0.58],
+              "ends": [0.58, 0.92],
+              "length": 1.2
+            }
+          }
+        },
+        "female": {
+          "thai": "ที่ไหน",
+          "syllables": [
+            {
+              "soundSpelling": "tîi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["where"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/question-words/word-where-female-24e89a8310e9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.36],
+              "ends": [0.32, 0.74],
+              "length": 0.99
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-when",
+      "status": "generated",
+      "meaning": "when",
+      "lines": {
+        "male": {
+          "thai": "เมื่อไหร่",
+          "syllables": [
+            {
+              "soundSpelling": "mʉ̂a",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rài",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["when"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/question-words/word-when-male-6b18ef560479.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4, 0.62],
+              "ends": [0.62, 0.9],
+              "length": 1.15
+            }
+          }
+        },
+        "female": {
+          "thai": "เมื่อไหร่",
+          "syllables": [
+            {
+              "soundSpelling": "mʉ̂a",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rài",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["when"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/question-words/word-when-female-4a11c5878b58.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.36],
+              "ends": [0.36, 0.72],
+              "length": 0.91
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-who",
+      "status": "generated",
+      "meaning": "who",
+      "lines": {
+        "male": {
+          "thai": "ใคร",
+          "syllables": [
+            {
+              "soundSpelling": "krai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["who"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/question-words/word-who-male-8573425fac5b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38],
+              "ends": [0.56],
+              "length": 1.1
+            }
+          }
+        },
+        "female": {
+          "thai": "ใคร",
+          "syllables": [
+            {
+              "soundSpelling": "krai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["who"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/question-words/word-who-female-c04212040d1b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1],
+              "ends": [0.26],
+              "length": 0.78
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-why-question",
+      "status": "generated",
+      "meaning": "why",
+      "lines": {
+        "male": {
+          "thai": "ทำไม",
+          "syllables": [
+            {
+              "soundSpelling": "tam",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["why"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/question-words/word-why-question-male-ccffa7199769.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42, 0.6],
+              "ends": [0.6, 0.88],
+              "length": 1.12
+            }
+          }
+        },
+        "female": {
+          "thai": "ทำไม",
+          "syllables": [
+            {
+              "soundSpelling": "tam",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["why"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/question-words/word-why-question-female-0d8ebb55ae63.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.36],
+              "ends": [0.36, 0.72],
+              "length": 0.94
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-how",
+      "status": "generated",
+      "meaning": "how",
+      "lines": {
+        "male": {
+          "thai": "ยังไง",
+          "syllables": [
+            {
+              "soundSpelling": "yang",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ngai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["how"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/question-words/word-how-male-d23fa33d5e65.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38, 0.54],
+              "ends": [0.54, 0.84],
+              "length": 1.12
+            }
+          }
+        },
+        "female": {
+          "thai": "ยังไง",
+          "syllables": [
+            {
+              "soundSpelling": "yang",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ngai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["how"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/question-words/word-how-female-a4c6d095ffd8.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.34],
+              "ends": [0.34, 0.68],
+              "length": 0.94
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-how-much",
+      "status": "generated",
+      "meaning": "how much",
+      "lines": {
+        "male": {
+          "thai": "เท่าไหร่",
+          "syllables": [
+            {
+              "soundSpelling": "tâo",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rài",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["how much"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/question-words/word-how-much-male-ca9867f805ee.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.48, 0.72],
+              "ends": [0.72, 1.02],
+              "length": 1.28
+            }
+          }
+        },
+        "female": {
+          "thai": "เท่าไหร่",
+          "syllables": [
+            {
+              "soundSpelling": "tâo",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rài",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["how much"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/question-words/word-how-much-female-2a503fa6b852.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.42],
+              "ends": [0.42, 0.8],
+              "length": 1.04
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-how-many",
+      "status": "generated",
+      "meaning": "how many (before a counting word)",
+      "lines": {
+        "male": {
+          "thai": "กี่",
+          "syllables": [
+            {
+              "soundSpelling": "gìi",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["how many"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/question-words/word-how-many-male-3f4df3725c12.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42],
+              "ends": [0.74],
+              "length": 1.04
+            }
+          }
+        },
+        "female": {
+          "thai": "กี่",
+          "syllables": [
+            {
+              "soundSpelling": "gìi",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["how many"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/question-words/word-how-many-female-50f84f31c6ea.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1],
+              "ends": [0.58],
+              "length": 0.76
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-which-one",
+      "status": "generated",
+      "meaning": "which one",
+      "lines": {
+        "male": {
+          "thai": "อันไหน",
+          "syllables": [
+            {
+              "soundSpelling": "an",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["thing", "which"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/question-words/word-which-one-male-c2cef055df9d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38, 0.54],
+              "ends": [0.54, 0.88],
+              "length": 1.12
+            }
+          }
+        },
+        "female": {
+          "thai": "อันไหน",
+          "syllables": [
+            {
+              "soundSpelling": "an",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["thing", "which"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/question-words/word-which-one-female-a2a6e0665021.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.3],
+              "ends": [0.3, 0.72],
+              "length": 0.94
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

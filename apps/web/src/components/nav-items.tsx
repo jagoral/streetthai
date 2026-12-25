@@ -16,15 +16,16 @@ export interface NavGlyphProps {
 }
 
 /**
- * Index in `navItems` of the root tab that owns the current route: price practice belongs to Home, Saved
- * and a Topic to Phrases, the Paywall to Phrases when a Topic or a phrase led there, and it and the legal
+ * Index in `navItems` of the root tab that owns the current route: Listen to prices, Saved and a Topic
+ * belong to Phrases, the Paywall to Phrases when a Topic or a phrase led there, and it and the legal
  * pages to Settings otherwise.
  */
 export function useCurrentNavIndex(): number {
   const owner = useLocation({
     select: ({ pathname, search }) => {
-      if (pathname === "/prices") return "/";
-      if (pathname === "/saved" || pathname.startsWith("/topics/")) return "/phrases";
+      if (pathname === "/prices" || pathname === "/saved" || pathname.startsWith("/topics/")) {
+        return "/phrases";
+      }
       if (pathname === "/plans") {
         return "phrase" in search || "topic" in search ? "/phrases" : "/settings";
       }

@@ -73,7 +73,7 @@ export function clipSeconds(mp3: Uint8Array): number {
 
 type EncodedClip = Pick<MasteredClip, "mp3" | "lufs">;
 
-const maxPasses = 4;
+const maxPasses = 12;
 const sampleRate = 44_100;
 const bytesPerSecond = sampleRate * 2;
 const mp3BytesPerSecond = 128_000 / 8;

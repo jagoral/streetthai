@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import {
   closingTitle,
   countSetWords,
+  countSetsAndFree,
   hasLanes,
   letterParts,
   noteParts,
@@ -26,6 +27,16 @@ test("a count of one word has no s", () => {
   const { words } = setOf("fruits");
   expect(countSetWords({ words })).toBe("11 words");
   expect(countSetWords({ words: words.slice(0, 1) })).toBe("1 word");
+});
+
+test("the count of sets says how many are free, unless all or none are or the Learner has the Pass", () => {
+  const [free, paid] = [{ access: "free" }, { access: "pass" }] as const;
+  const noPass = { hasPaidAccess: false, passEndedAt: null };
+  expect(countSetsAndFree([free, paid, paid], undefined)).toBe("3 sets, 1 free");
+  expect(countSetsAndFree([free, paid, paid], noPass)).toBe("3 sets, 1 free");
+  expect(countSetsAndFree([free, paid, paid], { ...noPass, hasPaidAccess: true })).toBe("3 sets");
+  expect(countSetsAndFree([free, free], undefined)).toBe("2 sets");
+  expect(countSetsAndFree([paid], undefined)).toBe("1 set");
 });
 
 test("the special letters stand in one sentence", () => {

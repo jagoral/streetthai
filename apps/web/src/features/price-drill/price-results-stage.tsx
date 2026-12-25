@@ -1,6 +1,5 @@
 import type { PriceItem, SpokenLine } from "@streetthai/content";
 import { largestFitting, lineSize } from "@streetthai/ui";
-import { Link } from "@tanstack/react-router";
 import { useEffect, useId, useRef, type KeyboardEvent, type RefObject } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
@@ -12,6 +11,8 @@ import { useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { WordRow } from "../../stage/stage-words.tsx";
 import { StageClipError } from "../phrases/phrase-stage.tsx";
+import { ExitLink } from "./exit-link.tsx";
+import type { PricesExit } from "./prices-search.ts";
 import { Baht } from "./baht.tsx";
 import { formatBaht } from "./price-format.ts";
 import { useOneOfMany } from "./use-one-of-many.ts";
@@ -24,6 +25,8 @@ export interface PriceResultsStageProps {
   prices: readonly PriceItem[];
   audio: AudioPlayer;
   onAgain: () => void;
+  exit: PricesExit;
+  /** Leaves as `exit` does, for Escape. */
   onClose: () => void;
   motion?: RideMotion | undefined;
 }
@@ -38,6 +41,7 @@ export function PriceResultsStage({
   prices,
   audio,
   onAgain,
+  exit,
   onClose,
   motion,
 }: PriceResultsStageProps) {
@@ -184,12 +188,12 @@ export function PriceResultsStage({
           />
         )}
         <div className="flex h-21 shrink-0 items-center gap-2">
-          <Link
-            to="/"
+          <ExitLink
+            exit={exit}
             className="flex h-17 w-50 items-center justify-center rounded-full bg-primary text-ui-lead font-medium text-primary-foreground transition-[scale] duration-120 ease-settle active:scale-96 snug:w-60 roomy:w-64 grand:w-70 motion-reduce:active:scale-100"
           >
             Done
-          </Link>
+          </ExitLink>
           <button
             type="button"
             data-practice=""

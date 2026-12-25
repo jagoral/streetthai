@@ -1,0 +1,550 @@
+{
+  "id": "times",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Clock times",
+    "note": "Thais count the hours in their own way, so learn each time as one phrase.",
+    "endsOn": "see-you-at-seven"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-seven-in-the-morning",
+      "status": "generated",
+      "meaning": "seven in the morning",
+      "lines": {
+        "male": {
+          "thai": "เจ็ดโมงเช้า",
+          "syllables": [
+            {
+              "soundSpelling": "jèt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "moong",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "cháao",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["seven", "o'clock", "morning"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/times/word-seven-in-the-morning-male-e6e8abc385c9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36, 0.64, 0.92],
+              "ends": [0.64, 0.92, 1.38],
+              "length": 1.62
+            }
+          }
+        },
+        "female": {
+          "thai": "เจ็ดโมงเช้า",
+          "syllables": [
+            {
+              "soundSpelling": "jèt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "moong",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "cháao",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["seven", "o'clock", "morning"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/times/word-seven-in-the-morning-female-210ce4f34894.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.38, 0.66],
+              "ends": [0.38, 0.66, 1.28],
+              "length": 1.41
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-ten-in-the-morning",
+      "status": "generated",
+      "meaning": "ten in the morning",
+      "lines": {
+        "male": {
+          "thai": "สิบโมง",
+          "syllables": [
+            {
+              "soundSpelling": "sìp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "moong",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ten", "o'clock"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/times/word-ten-in-the-morning-male-590a535f7753.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38, 0.68],
+              "ends": [0.68, 1.1],
+              "length": 1.28
+            }
+          }
+        },
+        "female": {
+          "thai": "สิบโมง",
+          "syllables": [
+            {
+              "soundSpelling": "sìp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "moong",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ten", "o'clock"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/times/word-ten-in-the-morning-female-8c3bfc6c6f6c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.52],
+              "ends": [0.52, 1.1],
+              "length": 1.23
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-noon",
+      "status": "generated",
+      "meaning": "noon",
+      "lines": {
+        "male": {
+          "thai": "เที่ยง",
+          "syllables": [
+            {
+              "soundSpelling": "tîang",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["noon"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/times/word-noon-male-da01fc22ec5f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.34],
+              "ends": [0.92],
+              "length": 1.12
+            }
+          }
+        },
+        "female": {
+          "thai": "เที่ยง",
+          "syllables": [
+            {
+              "soundSpelling": "tîang",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["noon"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/times/word-noon-female-6ac2bdae8ff7.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08],
+              "ends": [0.7],
+              "length": 0.86
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-one-in-the-afternoon",
+      "status": "generated",
+      "meaning": "one in the afternoon",
+      "lines": {
+        "male": {
+          "thai": "บ่ายโมง",
+          "syllables": [
+            {
+              "soundSpelling": "bàai",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "moong",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["afternoon", "o'clock"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/times/word-one-in-the-afternoon-male-a28d25f898d6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36, 0.68],
+              "ends": [0.68, 1.14],
+              "length": 1.33
+            }
+          }
+        },
+        "female": {
+          "thai": "บ่ายโมง",
+          "syllables": [
+            {
+              "soundSpelling": "bàai",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "moong",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["afternoon", "o'clock"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/times/word-one-in-the-afternoon-female-3e8fafb4b662.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.58],
+              "ends": [0.58, 1.12],
+              "length": 1.28
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-four-in-the-afternoon",
+      "status": "generated",
+      "meaning": "four in the afternoon",
+      "lines": {
+        "male": {
+          "thai": "สี่โมงเย็น",
+          "syllables": [
+            {
+              "soundSpelling": "sìi",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "moong",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yen",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["four", "o'clock", "late afternoon"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/times/word-four-in-the-afternoon-male-8d2c6dd533dd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.32, 0.58, 0.88],
+              "ends": [0.58, 0.88, 1.26],
+              "length": 1.46
+            }
+          }
+        },
+        "female": {
+          "thai": "สี่โมงเย็น",
+          "syllables": [
+            {
+              "soundSpelling": "sìi",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "moong",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yen",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["four", "o'clock", "late afternoon"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/times/word-four-in-the-afternoon-female-5efd8f149b81.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.52, 0.86],
+              "ends": [0.5, 0.86, 1.3],
+              "length": 1.46
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-seven-in-the-evening",
+      "status": "generated",
+      "meaning": "seven in the evening",
+      "lines": {
+        "male": {
+          "thai": "หนึ่งทุ่ม",
+          "syllables": [
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tûm",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["one", "evening hour"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/times/word-seven-in-the-evening-male-3d7e369d4c09.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4, 0.76],
+              "ends": [0.76, 1.1],
+              "length": 1.23
+            }
+          }
+        },
+        "female": {
+          "thai": "หนึ่งทุ่ม",
+          "syllables": [
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tûm",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["one", "evening hour"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/times/word-seven-in-the-evening-female-5ba1b4a3fc0b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.56],
+              "ends": [0.56, 1],
+              "length": 1.15
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-eight-in-the-evening",
+      "status": "generated",
+      "meaning": "eight in the evening",
+      "lines": {
+        "male": {
+          "thai": "สองทุ่ม",
+          "syllables": [
+            {
+              "soundSpelling": "sɔ̌ɔng",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tûm",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["two", "evening hour"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/times/word-eight-in-the-evening-male-bce9b98bcd5c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.5, 0.88],
+              "ends": [0.88, 1.22],
+              "length": 1.38
+            }
+          }
+        },
+        "female": {
+          "thai": "สองทุ่ม",
+          "syllables": [
+            {
+              "soundSpelling": "sɔ̌ɔng",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tûm",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["two", "evening hour"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/times/word-eight-in-the-evening-female-2fbadbb556d2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.68],
+              "ends": [0.66, 1.06],
+              "length": 1.25
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-half-past-eight-in-the-evening",
+      "status": "generated",
+      "meaning": "half past eight in the evening",
+      "lines": {
+        "male": {
+          "thai": "สองทุ่มครึ่ง",
+          "syllables": [
+            {
+              "soundSpelling": "sɔ̌ɔng",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tûm",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "krʉ̂ng",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["two", "evening hour", "half"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/times/word-half-past-eight-in-the-evening-male-859b45a8f51f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.48, 0.78, 1.04],
+              "ends": [0.78, 1.04, 1.44],
+              "length": 1.65
+            }
+          }
+        },
+        "female": {
+          "thai": "สองทุ่มครึ่ง",
+          "syllables": [
+            {
+              "soundSpelling": "sɔ̌ɔng",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tûm",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "krʉ̂ng",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["two", "evening hour", "half"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/times/word-half-past-eight-in-the-evening-female-45a24c921774.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.6, 0.94],
+              "ends": [0.6, 0.94, 1.46],
+              "length": 1.59
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-midnight",
+      "status": "generated",
+      "meaning": "midnight",
+      "lines": {
+        "male": {
+          "thai": "เที่ยงคืน",
+          "syllables": [
+            {
+              "soundSpelling": "tîang",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kʉʉn",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["midnight"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/times/word-midnight-male-0d6c3a16e985.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.32, 0.78],
+              "ends": [0.78, 1.18],
+              "length": 1.33
+            }
+          }
+        },
+        "female": {
+          "thai": "เที่ยงคืน",
+          "syllables": [
+            {
+              "soundSpelling": "tîang",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kʉʉn",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["midnight"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/times/word-midnight-female-916d6df228af.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.62],
+              "ends": [0.6, 1.1],
+              "length": 1.25
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

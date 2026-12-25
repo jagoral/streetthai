@@ -27,7 +27,7 @@ export interface PlayAllOptions {
   readonly voice: Voice;
   readonly clock: Pick<Clock, "sleep">;
   readonly motion?: RideMotion | undefined;
-  /** Holds the word rows and the row that opens the phrase. */
+  /** Holds the word rows and the ways on after them. */
   readonly page: RefObject<HTMLElement | null>;
 }
 
@@ -103,7 +103,7 @@ export function usePlayAll({
   const arrivesAt = at?.step === "arriving" ? at.index : undefined;
   useLayoutEffect(() => {
     if (arrivesAt !== undefined) glideTo(rowsOf(page.current)[arrivesAt], middleOfWindow());
-    else if (hasEnded) glideTo(closingRowOf(page.current), wholeWindow());
+    else if (hasEnded) glideTo(waysOnOf(page.current), wholeWindow());
   }, [arrivesAt, glideTo, hasEnded, page]);
 
   useEffect(() => {
@@ -137,7 +137,7 @@ export function usePlayAll({
     window.addEventListener(
       "keydown",
       ({ key }) => {
-        if (scrollKeys.has(key)) letGo();
+        if (now.current.at === undefined || scrollKeys.has(key)) letGo();
       },
       { signal },
     );
@@ -236,6 +236,11 @@ function isNeighbour(
 
 export function rowsOf(page: HTMLElement | null): readonly HTMLElement[] {
   return page === null ? [] : [...page.querySelectorAll<HTMLElement>('[data-slot="word-row"]')];
+}
+
+/** The row that opens the phrase, with the way to an exercise under it. The first one wins the room. */
+function waysOnOf(page: HTMLElement | null): HTMLElement | null | undefined {
+  return page?.querySelector<HTMLElement>('[data-slot="ways-on"]');
 }
 
 export function closingRowOf(page: HTMLElement | null): HTMLElement | null | undefined {

@@ -130,17 +130,25 @@ describe("recordPack", () => {
     const wordOnly = { pack: oneOfEach, only: ["politely"] };
     const word = oneOfEach.words[0]?.lines.male.thai ?? "";
 
-    test("is said at the end of a sentence, and the cut is in the middle of the pause before it", async () => {
-      const { run, spoken, drafts } = recorder();
+    test("is said at the end of a sentence, and the cut is in the middle of a short pause before it", async () => {
+      const { run, spoken, drafts } = recorder({ pause: 0.2 });
       const { pack, reports } = await run(wordOnly);
       expect(spoken).toContain(`คำว่า ... ${word} 1`);
       expect(new TextDecoder().decode(bytesOf(drafts, "clips/politely-male.mp3"))).toContain(
-        '"from":"0.70"',
+        '"from":"0.60"',
       );
       expect(reports[0]?.takes["politely-male"]).toEqual([
         expect.objectContaining({ thai: word, problems: [], isFromSentence: true }),
       ]);
       expect(pack.automatedChecksPassed).toBe(true);
+    });
+
+    test("starts soon after the tap, however long the pause before it is", async () => {
+      const { run, drafts } = recorder({ pause: 1 });
+      await run(wordOnly);
+      expect(new TextDecoder().decode(bytesOf(drafts, "clips/politely-male.mp3"))).toContain(
+        '"from":"1.35"',
+      );
     });
 
     test("that the voice says wrongly there has a sentence of its own", async () => {
@@ -323,6 +331,7 @@ describe("saysTheSame", () => {
     expect(saysTheSame("เปิดแอร์ ได้ไหมคะ", "เปิดแอร์ได้มั้ยคะ?")).toBe(true);
     expect(saysTheSame("ชนแก้วครับ", "ชลแก้วครับ")).toBe(true);
     expect(saysTheSame("คำว่า เก้า", "คำว่าก้าว")).toBe(true);
+    expect(saysTheSame("ส้อม", "ซ่อม")).toBe(true);
   });
 
   test("tells particles, tone marks and missing words apart", () => {

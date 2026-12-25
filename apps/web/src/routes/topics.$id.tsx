@@ -7,6 +7,7 @@ import { useLearnerVoice, useLearnerVoiceChoice } from "../features/learner/use-
 import type { RowCard } from "../features/phrases/phrase-row.tsx";
 import { usePhraseCards } from "../features/phrases/use-phrase-cards.ts";
 import { useSavedRows } from "../features/saved/use-saved.tsx";
+import { pricesTopic } from "../features/price-drill/prices-words.ts";
 import { packCard, unpackCard } from "../features/topics/packed-cards.ts";
 import { usePlaces } from "../features/topics/places.ts";
 import { loadTopicCards, phraseIds } from "../features/topics/topic-cards.ts";
@@ -66,6 +67,7 @@ function TopicOnPhone() {
       key={topic.id}
       topic={topic}
       sets={content.wordSets.filter(({ topicId }) => topicId === topic.id)}
+      hasPrices={topic.id === pricesTopic && content.priceCount > 0}
       cardOf={(id) => cards.find((card) => card.id === id) ?? loaded.cardOf(id)}
       cards={loaded}
       access={useTopicAccess(access, lastAccess)}

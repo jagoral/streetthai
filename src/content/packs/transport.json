@@ -1,0 +1,3476 @@
+{
+  "id": "transport",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "topic": {
+    "title": "Buses, trains and boats",
+    "access": "pass",
+    "story": "You go to the old town by bus, without Nat. You find the stop, give your seat to an older woman and get off at the right place. Then you plan a longer trip.",
+    "cultureNotes": [],
+    "scenes": [
+      {
+        "id": "finding-your-bus-or-boat",
+        "title": "Finding your bus or boat",
+        "phrases": [
+          "where-bus-stop",
+          "which-bus-old-town",
+          "where-buy-ticket",
+          "how-many-stops",
+          "when-next-one"
+        ]
+      },
+      {
+        "id": "on-the-way",
+        "title": "On the way",
+        "phrases": [
+          "get-past",
+          "take-my-seat",
+          "getting-off-here",
+          "there-yet",
+          "tell-me-when-there"
+        ]
+      },
+      {
+        "id": "tickets",
+        "title": "Tickets",
+        "phrases": ["return-ticket", "window-seat", "missed-my-bus", "how-long-stop"]
+      }
+    ],
+    "bestKnown": "getting-off-here"
+  },
+  "phrases": [
+    {
+      "id": "where-bus-stop",
+      "status": "generated",
+      "meaning": "Where is the bus stop?",
+      "tip": "Put any other place in front of yùu nǎi to ask for it.",
+      "lines": {
+        "male": {
+          "thai": "ป้ายรถเมล์อยู่ไหนครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "bpâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rót",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mee",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yùu",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["stop", "bus", "is at", "where"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport/where-bus-stop-male-3333d2154381.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.4, 0.58, 1.46, 1.62, 1.92],
+              "ends": [0.4, 0.58, 1.46, 1.62, 1.92, 2.2],
+              "length": 2.27
+            }
+          }
+        },
+        "female": {
+          "thai": "ป้ายรถเมล์อยู่ไหนคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "bpâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rót",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mee",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yùu",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["stop", "bus", "is at", "where"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport/where-bus-stop-female-c1aa7c40a4ff.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.42, 0.62, 1.22, 1.36, 1.7],
+              "ends": [0.4, 0.62, 1.22, 1.36, 1.7, 1.92],
+              "length": 2.14
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Over there, in front of the market.",
+          "lines": {
+            "male": {
+              "thai": "อยู่ตรงโน้น หน้าตลาดครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "yùu",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nóon",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "làat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/where-bus-stop-reply-1-male-3fa628bdf229.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.5, 0.78, 1.84, 2.1, 2.22, 2.5],
+                  "ends": [0.5, 0.78, 1.38, 2.1, 2.22, 2.5, 2.74],
+                  "length": 2.87
+                }
+              }
+            },
+            "female": {
+              "thai": "อยู่ตรงโน้น หน้าตลาดค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "yùu",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nóon",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "làat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/where-bus-stop-reply-1-female-f01592d15b84.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.5, 0.82, 2, 2.3, 2.42, 2.8],
+                  "ends": [0.5, 0.82, 1.48, 2.28, 2.42, 2.78, 3.06],
+                  "length": 3.19
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "It's not far.",
+          "lines": {
+            "male": {
+              "thai": "ไม่ไกลครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "glai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/getting-around/is-it-far-reply-1-male-12b9af368ae9.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.54, 1],
+                  "ends": [0.54, 1, 1.38],
+                  "length": 1.59
+                }
+              }
+            },
+            "female": {
+              "thai": "ไม่ไกลค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "glai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/getting-around/is-it-far-reply-1-female-5ef31e147ee3.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.5, 1],
+                  "ends": [0.42, 1, 1.32],
+                  "length": 1.54
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "which-bus-old-town",
+      "status": "generated",
+      "meaning": "Which bus goes to the old town?",
+      "tip": "Ask this at a bus stop. When a bus has already stopped, just ask bpai mʉang gào mái, are you going to the old town?",
+      "lines": {
+        "male": {
+          "thai": "สายไหนไปเมืองเก่าครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "sǎai",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mʉang",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gào",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["route", "which", "go", "town", "old"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport/which-bus-old-town-male-589c2c12a11e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.54, 0.84, 1.02, 1.32, 1.64],
+              "ends": [0.54, 0.8, 1, 1.28, 1.64, 1.9],
+              "length": 2.04
+            }
+          }
+        },
+        "female": {
+          "thai": "สายไหนไปเมืองเก่าคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "sǎai",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mʉang",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gào",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["route", "which", "go", "town", "old"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport/which-bus-old-town-female-266fe2bbd75b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.6, 0.92, 1.18, 1.52, 1.9],
+              "ends": [0.6, 0.92, 1.14, 1.48, 1.88, 2.12],
+              "length": 2.35
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Number three.",
+          "lines": {
+            "male": {
+              "thai": "สายสามครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sǎai",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sǎam",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/which-bus-old-town-reply-1-male-1a0691079031.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.62, 1.08],
+                  "ends": [0.62, 1.08, 1.36],
+                  "length": 1.59
+                }
+              }
+            },
+            "female": {
+              "thai": "สายสามค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "sǎai",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sǎam",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/which-bus-old-town-reply-1-female-614befe5d680.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.66, 1.16],
+                  "ends": [0.66, 1.16, 1.48],
+                  "length": 1.72
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "That red one.",
+          "lines": {
+            "male": {
+              "thai": "คันสีแดงนั้นครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sǐi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dɛɛng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nán",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/which-bus-old-town-reply-2-male-1580ffe0b8da.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.56, 0.78, 1.14, 1.44],
+                  "ends": [0.56, 0.76, 1.14, 1.44, 1.72],
+                  "length": 1.85
+                }
+              }
+            },
+            "female": {
+              "thai": "คันสีแดงนั้นค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "kan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sǐi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dɛɛng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nán",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/which-bus-old-town-reply-2-female-adad30b2ae9a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.56, 0.76, 1.18, 1.52],
+                  "ends": [0.56, 0.76, 1.18, 1.52, 1.84],
+                  "length": 2.09
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "where-buy-ticket",
+      "status": "generated",
+      "meaning": "Where do I buy a ticket?",
+      "tip": "If you hear bon rót, on the bus, get on first and buy your ticket there.",
+      "lines": {
+        "male": {
+          "thai": "ซื้อตั๋วที่ไหนครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "sʉ́ʉ",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtǔa",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tîi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["buy", "ticket", "where"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport/where-buy-ticket-male-e4d6b43f7cdd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.62, 0.94, 1.08, 1.42],
+              "ends": [0.62, 0.94, 1.08, 1.4, 1.76],
+              "length": 1.93
+            }
+          }
+        },
+        "female": {
+          "thai": "ซื้อตั๋วที่ไหนคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "sʉ́ʉ",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtǔa",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tîi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["buy", "ticket", "where"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport/where-buy-ticket-female-059064b95077.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3, 0.66, 1, 1.12, 1.48],
+              "ends": [0.66, 1, 1.12, 1.48, 1.72],
+              "length": 1.96
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Over there.",
+          "lines": {
+            "male": {
+              "thai": "ตรงโน้นครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nóon",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/where-buy-ticket-reply-1-male-d81210367983.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.42, 0.86],
+                  "ends": [0.42, 0.86, 1.2],
+                  "length": 1.33
+                }
+              }
+            },
+            "female": {
+              "thai": "ตรงโน้นค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nóon",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/where-buy-ticket-reply-1-female-d0083adba4d5.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.4, 0.98],
+                  "ends": [0.4, 0.96, 1.3],
+                  "length": 1.54
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "On the bus.",
+          "lines": {
+            "male": {
+              "thai": "บนรถครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "bon",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rót",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/where-buy-ticket-reply-2-male-7db2c097e65d.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.6, 0.88],
+                  "ends": [0.58, 0.88, 1.28],
+                  "length": 1.49
+                }
+              }
+            },
+            "female": {
+              "thai": "บนรถค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "bon",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rót",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/where-buy-ticket-reply-2-female-b7bb83b9932e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.56, 0.88],
+                  "ends": [0.56, 0.86, 1.24],
+                  "length": 1.46
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "how-many-stops",
+      "status": "generated",
+      "meaning": "How many stops?",
+      "tip": "Show the place on your phone as you ask. On a train or the skytrain, ask gìi sà-tǎa-nii, how many stations.",
+      "lines": {
+        "male": {
+          "thai": "กี่ป้ายครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "gìi",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["how many", "stop"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport/how-many-stops-male-92bb196a52a7.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.46, 0.82],
+              "ends": [0.46, 0.82, 1.14],
+              "length": 1.33
+            }
+          }
+        },
+        "female": {
+          "thai": "กี่ป้ายคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "gìi",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["how many", "stop"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport/how-many-stops-female-ed4361e01376.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.48, 0.88],
+              "ends": [0.48, 0.88, 1.12],
+              "length": 1.36
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Four stops.",
+          "lines": {
+            "male": {
+              "thai": "สี่ป้ายครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/how-many-stops-reply-1-male-905221237804.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.78, 1.2],
+                  "ends": [0.78, 1.2, 1.54],
+                  "length": 1.67
+                }
+              }
+            },
+            "female": {
+              "thai": "สี่ป้ายค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "sìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/how-many-stops-reply-1-female-0a6656efd669.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.72, 1.16],
+                  "ends": [0.72, 1.16, 1.42],
+                  "length": 1.62
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "One more stop, and you're there.",
+          "lines": {
+            "male": {
+              "thai": "อีกป้ายเดียวก็ถึงแล้วครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ìik",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "diao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̂ɔ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tʉ̌ng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/how-many-stops-reply-2-male-6222e1283860.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.48, 0.82, 1.38, 1.6, 1.82, 2.06],
+                  "ends": [0.48, 0.8, 1.38, 1.6, 1.82, 2.06, 2.32],
+                  "length": 2.53
+                }
+              }
+            },
+            "female": {
+              "thai": "อีกป้ายเดียวก็ถึงแล้วค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "ìik",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "diao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̂ɔ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tʉ̌ng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/how-many-stops-reply-2-female-3a6b38e7faf3.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.4, 0.74, 1.26, 1.48, 1.68, 1.94],
+                  "ends": [0.4, 0.7, 1.26, 1.48, 1.68, 1.92, 2.18],
+                  "length": 2.4
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "when-next-one",
+      "status": "generated",
+      "meaning": "When is the next one?",
+      "tip": "Here tîao means one trip of a bus, train or boat. It is for services with a timetable.",
+      "lines": {
+        "male": {
+          "thai": "เที่ยวต่อไปกี่โมงครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "tîao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtɔ̀ɔ",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gìi",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "moong",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["trip", "next", "what time"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport/when-next-one-male-aed670cdecea.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.56, 0.8, 1.08, 1.26, 1.62],
+              "ends": [0.56, 0.8, 1.08, 1.26, 1.6, 1.86],
+              "length": 2.04
+            }
+          }
+        },
+        "female": {
+          "thai": "เที่ยวต่อไปกี่โมงคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "tîao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtɔ̀ɔ",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gìi",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "moong",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["trip", "next", "what time"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport/when-next-one-female-faa1c49e5795.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.56, 0.78, 1.08, 1.26, 1.62],
+              "ends": [0.56, 0.78, 1.08, 1.26, 1.62, 1.86],
+              "length": 2.12
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "In ten minutes.",
+          "lines": {
+            "male": {
+              "thai": "อีกสิบนาทีครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ìik",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sìp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "naa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/next-class-time-reply-2-male-6eee1282b8fb.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.38, 0.62, 0.78, 1.12],
+                  "ends": [0.36, 0.62, 0.78, 1.12, 1.42],
+                  "length": 1.67
+                }
+              }
+            },
+            "female": {
+              "thai": "อีกสิบนาทีค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "ìik",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sìp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "naa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/next-class-time-reply-2-female-5a3152ec5f46.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.4, 0.7, 0.9, 1.26],
+                  "ends": [0.4, 0.7, 0.88, 1.26, 1.54],
+                  "length": 1.78
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "At three in the afternoon.",
+          "lines": {
+            "male": {
+              "thai": "บ่ายสามโมงครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "bàai",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sǎam",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "moong",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/when-next-one-reply-2-male-40909e1d92fe.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.6, 0.9, 1.32],
+                  "ends": [0.6, 0.9, 1.3, 1.64],
+                  "length": 1.88
+                }
+              }
+            },
+            "female": {
+              "thai": "บ่ายสามโมงค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "bàai",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sǎam",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "moong",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/when-next-one-reply-2-female-33f36ef76630.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.58, 0.9, 1.36],
+                  "ends": [0.56, 0.9, 1.34, 1.66],
+                  "length": 1.85
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get-past",
+      "status": "generated",
+      "meaning": "Excuse me, can I get past?",
+      "tip": "Say it softly and lower your head a little as you go past.",
+      "lines": {
+        "male": {
+          "thai": "ขอทางหน่อยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "taang",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["may I have", "way", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport/get-past-male-c7d3290e18b1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.58, 0.9, 1.16],
+              "ends": [0.58, 0.9, 1.16, 1.5],
+              "length": 1.8
+            }
+          }
+        },
+        "female": {
+          "thai": "ขอทางหน่อยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "taang",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["may I have", "way", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport/get-past-female-33b8bcb85e6c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.5, 0.8, 1.16],
+              "ends": [0.48, 0.8, 1.16, 1.54],
+              "length": 1.78
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Of course.",
+          "lines": {
+            "male": {
+              "thai": "เชิญเลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "chəən",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/get-past-reply-1-male-c430bb9bf0c8.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.56, 0.8],
+                  "ends": [0.56, 0.8, 1.18],
+                  "length": 1.38
+                }
+              }
+            },
+            "female": {
+              "thai": "เชิญเลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "chəən",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/get-past-reply-1-female-208552de8340.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.54, 0.84],
+                  "ends": [0.54, 0.84, 1.28],
+                  "length": 1.46
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Sorry.",
+          "lines": {
+            "male": {
+              "thai": "ขอโทษทีครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tôot",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/get-past-reply-2-male-2b97e2bb6915.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.4, 0.86, 1.1],
+                  "ends": [0.4, 0.86, 1.1, 1.46],
+                  "length": 1.8
+                }
+              }
+            },
+            "female": {
+              "thai": "ขอโทษทีค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tôot",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/get-past-reply-2-female-aabf9cd049af.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.32, 0.82, 1.14],
+                  "ends": [0.32, 0.82, 1.14, 1.48],
+                  "length": 1.78
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "take-my-seat",
+      "status": "generated",
+      "meaning": "Please take my seat.",
+      "tip": "Stand up first, then point to the seat with an open hand. If they say mâi-bpen-rai, smile and do not insist.",
+      "lines": {
+        "male": {
+          "thai": "เชิญนั่งครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chəən",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nâng",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["please", "sit"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/a-haircut-reply-1-male-f956f8c27af3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4, 0.84, 1.18],
+              "ends": [0.84, 1.18, 1.52],
+              "length": 1.83
+            }
+          }
+        },
+        "female": {
+          "thai": "เชิญนั่งค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chəən",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nâng",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["please", "sit"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/a-haircut-reply-1-female-3e1149da6c4c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.52, 0.88],
+              "ends": [0.52, 0.88, 1.16],
+              "length": 1.33
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Thank you so much.",
+          "lines": {
+            "male": {
+              "thai": "ขอบคุณมากครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̀ɔp",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kun",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/take-my-seat-reply-1-male-6cbd1124c7fa.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.52, 0.82, 1.16],
+                  "ends": [0.52, 0.78, 1.16, 1.5],
+                  "length": 1.75
+                }
+              }
+            },
+            "female": {
+              "thai": "ขอบคุณมากค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̀ɔp",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kun",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/take-my-seat-reply-1-female-c6b05d08d693.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.48, 0.8, 1.2],
+                  "ends": [0.48, 0.8, 1.2, 1.54],
+                  "length": 1.8
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "It's all right, I get off soon.",
+          "lines": {
+            "male": {
+              "thai": "ไม่เป็นไร เดี๋ยวก็ลงแล้วครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "bpen",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̂ɔ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "long",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/take-my-seat-reply-2-male-20ca42a15210.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.3, 0.46, 0.64, 1.68, 1.86, 2.02, 2.14, 2.34],
+                  "ends": [0.44, 0.62, 1.02, 1.86, 2.02, 2.14, 2.34, 2.66],
+                  "length": 2.8
+                }
+              }
+            },
+            "female": {
+              "thai": "ไม่เป็นไร เดี๋ยวก็ลงแล้วค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "bpen",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̂ɔ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "long",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/take-my-seat-reply-2-female-15c1a340f5fb.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.38, 0.6, 1.68, 1.9, 2.06, 2.22, 2.42],
+                  "ends": [0.38, 0.6, 1, 1.9, 2.06, 2.22, 2.42, 2.66],
+                  "length": 2.87
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "getting-off-here",
+      "status": "generated",
+      "meaning": "I'm getting off here.",
+      "tip": "Say it as your stop comes into view. In a van, say it earlier, because the driver needs time to pull over.",
+      "lines": {
+        "male": {
+          "thai": "ลงตรงนี้ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "long",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtrong",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["get off", "here"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport/getting-off-here-male-e29ae565c99b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.32, 0.64, 0.94, 1.26],
+              "ends": [0.64, 0.92, 1.26, 1.6],
+              "length": 1.83
+            }
+          }
+        },
+        "female": {
+          "thai": "ลงตรงนี้ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "long",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtrong",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["get off", "here"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport/getting-off-here-female-9992bfd03a75.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3, 0.58, 0.86, 1.2],
+              "ends": [0.58, 0.86, 1.2, 1.5],
+              "length": 1.72
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "OK.",
+          "lines": {
+            "male": {
+              "thai": "ได้ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/turn-left-here-reply-1-male-0b006adf0a67.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.66],
+                  "ends": [0.64, 1.06],
+                  "length": 1.41
+                }
+              }
+            },
+            "female": {
+              "thai": "ได้ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/turn-left-here-reply-1-female-1f6883a32e2d.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.7],
+                  "ends": [0.68, 1.02],
+                  "length": 1.33
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Mind the step.",
+          "lines": {
+            "male": {
+              "thai": "ระวังบันไดนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "rá",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "wang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ban",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "dai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/getting-off-here-reply-2-male-4149d7216451.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.42, 0.66, 0.84, 1.12, 1.3],
+                  "ends": [0.38, 0.66, 0.84, 1.1, 1.28, 1.62],
+                  "length": 1.78
+                }
+              }
+            },
+            "female": {
+              "thai": "ระวังบันไดนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "rá",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "wang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ban",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "dai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/getting-off-here-reply-2-female-a5a162171458.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.34, 0.6, 0.78, 1.08, 1.26],
+                  "ends": [0.32, 0.6, 0.78, 1.06, 1.26, 1.6],
+                  "length": 1.85
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "there-yet",
+      "status": "generated",
+      "meaning": "Are we there yet?",
+      "tip": "Ask once, with a smile. The answer for no is yang, not yet.",
+      "lines": {
+        "male": {
+          "thai": "ถึงหรือยังครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "tʉ̌ng",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rʉ̌ʉ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yang",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["reach", "or", "not yet"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport/there-yet-male-9bfec14c9931.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.58, 0.8, 1.04],
+              "ends": [0.58, 0.8, 1.04, 1.36],
+              "length": 1.59
+            }
+          }
+        },
+        "female": {
+          "thai": "ถึงหรือยังคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "tʉ̌ng",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rʉ̌ʉ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yang",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["reach", "or", "not yet"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport/there-yet-female-14b501615831.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.5, 0.7, 1],
+              "ends": [0.5, 0.68, 0.98, 1.28],
+              "length": 1.52
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Not yet.",
+          "lines": {
+            "male": {
+              "thai": "ยังครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "yang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/there-yet-reply-1-male-921819b65f15.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.32, 0.74],
+                  "ends": [0.72, 1.18],
+                  "length": 1.49
+                }
+              }
+            },
+            "female": {
+              "thai": "ยังค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "yang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/there-yet-reply-1-female-97d2cbc6b139.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.72],
+                  "ends": [0.7, 1.1],
+                  "length": 1.38
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Nearly there.",
+          "lines": {
+            "male": {
+              "thai": "ใกล้ถึงแล้วครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "glâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tʉ̌ng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/plans/where-are-you-now-reply-1-male-90a528e10858.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.6, 0.82, 1.02],
+                  "ends": [0.58, 0.82, 1.02, 1.36],
+                  "length": 1.59
+                }
+              }
+            },
+            "female": {
+              "thai": "ใกล้ถึงแล้วค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "glâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tʉ̌ng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/plans/where-are-you-now-reply-1-female-be94cedb0c6e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.48, 0.72, 0.96],
+                  "ends": [0.48, 0.72, 0.96, 1.26],
+                  "length": 1.57
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tell-me-when-there",
+      "status": "generated",
+      "meaning": "Please tell me when we get there.",
+      "tip": "Show the name of your stop on your phone. Word for word it means: once we have arrived, please tell me.",
+      "lines": {
+        "male": {
+          "thai": "ถึงแล้วบอกด้วยนะครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "tʉ̌ng",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bɔ̀ɔk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["reach", "already", "tell", "please", "okay?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport/tell-me-when-there-male-7c8f45c96133.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.42, 1.24, 1.5, 1.68, 1.8],
+              "ends": [0.4, 1.2, 1.5, 1.68, 1.8, 2.08],
+              "length": 2.25
+            }
+          }
+        },
+        "female": {
+          "thai": "ถึงแล้วบอกด้วยนะคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "tʉ̌ng",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bɔ̀ɔk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["reach", "already", "tell", "please", "okay?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport/tell-me-when-there-female-9e677c85f581.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.42, 1.3, 1.58, 1.76, 1.92],
+              "ends": [0.42, 1.28, 1.56, 1.76, 1.92, 2.16],
+              "length": 2.38
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Sure.",
+          "lines": {
+            "male": {
+              "thai": "ได้เลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/less-sweet-reply-1-male-f22a5a137388.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.54, 0.82],
+                  "ends": [0.54, 0.8, 1.2],
+                  "length": 1.52
+                }
+              }
+            },
+            "female": {
+              "thai": "ได้เลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/less-sweet-reply-1-female-493c5ab7d756.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.5, 0.8],
+                  "ends": [0.5, 0.8, 1.18],
+                  "length": 1.46
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "It's still far.",
+          "lines": {
+            "male": {
+              "thai": "ยังอีกไกลนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "yang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ìik",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "glai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/tell-me-when-there-reply-2-male-68994e1b6290.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.5, 0.74, 1.16, 1.36],
+                  "ends": [0.48, 0.74, 1.16, 1.34, 1.66],
+                  "length": 1.85
+                }
+              }
+            },
+            "female": {
+              "thai": "ยังอีกไกลนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "yang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ìik",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "glai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/tell-me-when-there-reply-2-female-ca7e699ce68d.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.52, 0.8, 1.18, 1.36],
+                  "ends": [0.52, 0.78, 1.18, 1.36, 1.62],
+                  "length": 1.91
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "return-ticket",
+      "status": "generated",
+      "meaning": "A return ticket, please.",
+      "tip": "Add the place at the end, such as chiang-mài, Chiang Mai. Be ready to say the day you come back.",
+      "lines": {
+        "male": {
+          "thai": "ขอตั๋วไปกลับครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtǔa",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "glàp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["may I have", "ticket", "go", "go back"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport/return-ticket-male-bf4e43bad876.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.52, 0.8, 1.04, 1.36],
+              "ends": [0.42, 0.8, 1.04, 1.36, 1.62],
+              "length": 1.83
+            }
+          }
+        },
+        "female": {
+          "thai": "ขอตั๋วไปกลับค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtǔa",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "glàp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["may I have", "ticket", "go", "go back"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport/return-ticket-female-7447dfbd0eb9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.48, 0.74, 0.98, 1.32],
+              "ends": [0.48, 0.74, 0.98, 1.32, 1.58],
+              "length": 1.83
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Which day do you come back?",
+          "lines": {
+            "male": {
+              "thai": "กลับวันไหนครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "glàp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "wan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/return-ticket-reply-1-male-7ceeae559939.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.48, 0.66, 1],
+                  "ends": [0.44, 0.66, 0.98, 1.28],
+                  "length": 1.46
+                }
+              }
+            },
+            "female": {
+              "thai": "กลับวันไหนคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "glàp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "wan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/return-ticket-reply-1-female-cdea297014d6.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.46, 0.66, 1.06],
+                  "ends": [0.42, 0.66, 1.04, 1.28],
+                  "length": 1.52
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Four hundred baht.",
+          "lines": {
+            "male": {
+              "thai": "สี่ร้อยบาทครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔ́ɔi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/return-ticket-reply-2-male-dbcdcbbd4c1b.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.64, 0.98, 1.34],
+                  "ends": [0.64, 0.98, 1.34, 1.62],
+                  "length": 1.75
+                }
+              }
+            },
+            "female": {
+              "thai": "สี่ร้อยบาทค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "sìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔ́ɔi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/return-ticket-reply-2-female-f44cc8cfcc5e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.68, 1.02, 1.42],
+                  "ends": [0.66, 1.02, 1.42, 1.7],
+                  "length": 1.96
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "window-seat",
+      "status": "generated",
+      "meaning": "A window seat, please.",
+      "tip": "For a seat by the aisle, say kɔ̌ɔ rim taang-dəən instead.",
+      "lines": {
+        "male": {
+          "thai": "ขอริมหน้าต่างครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rim",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nâa",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtàang",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["may I have", "by", "window"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport/window-seat-male-5701e927c4a8.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.48, 0.68, 0.92, 1.28],
+              "ends": [0.48, 0.68, 0.9, 1.26, 1.52],
+              "length": 1.75
+            }
+          }
+        },
+        "female": {
+          "thai": "ขอริมหน้าต่างค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rim",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nâa",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtàang",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["may I have", "by", "window"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport/window-seat-female-721e77d9d214.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.46, 0.66, 0.9, 1.32],
+              "ends": [0.44, 0.66, 0.88, 1.32, 1.56],
+              "length": 1.75
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "All right.",
+          "lines": {
+            "male": {
+              "thai": "ได้ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/turn-left-here-reply-1-male-0b006adf0a67.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.66],
+                  "ends": [0.64, 1.06],
+                  "length": 1.41
+                }
+              }
+            },
+            "female": {
+              "thai": "ได้ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/turn-left-here-reply-1-female-1f6883a32e2d.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.7],
+                  "ends": [0.68, 1.02],
+                  "length": 1.33
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "There are only aisle seats left.",
+          "lines": {
+            "male": {
+              "thai": "เหลือแค่ริมทางเดินครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "lʉ̌a",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kɛ̂ɛ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rim",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "taang",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "dəən",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/window-seat-reply-2-male-78ce4fc7f1de.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.52, 0.88, 1.18, 1.42, 1.82],
+                  "ends": [0.52, 0.86, 1.18, 1.42, 1.82, 2.1],
+                  "length": 2.32
+                }
+              }
+            },
+            "female": {
+              "thai": "เหลือแค่ริมทางเดินค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "lʉ̌a",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kɛ̂ɛ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rim",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "taang",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "dəən",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/window-seat-reply-2-female-eea38c4155c8.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.56, 0.94, 1.24, 1.54, 2],
+                  "ends": [0.56, 0.94, 1.24, 1.54, 1.98, 2.26],
+                  "length": 2.46
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "missed-my-bus",
+      "status": "generated",
+      "meaning": "I've missed my bus.",
+      "tip": "Show your ticket as you say it, so that the staff can look for another bus.",
+      "lines": {
+        "male": {
+          "thai": "ตกรถแล้วครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "dtòk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rót",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["miss", "vehicle", "already"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport/missed-my-bus-male-df8d9cc03c71.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.5, 0.72, 0.96],
+              "ends": [0.46, 0.72, 0.96, 1.4],
+              "length": 1.72
+            }
+          }
+        },
+        "female": {
+          "thai": "ตกรถแล้วค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "dtòk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rót",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["miss", "vehicle", "already"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport/missed-my-bus-female-ee1583a15c3b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.42, 0.66, 0.96],
+              "ends": [0.4, 0.66, 0.96, 1.3],
+              "length": 1.62
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "The next one is at five.",
+          "lines": {
+            "male": {
+              "thai": "เที่ยวต่อไปห้าโมงเย็นครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "tîao",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtɔ̀ɔ",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "moong",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yen",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/missed-my-bus-reply-1-male-6c6b0bd0fdeb.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.5, 0.72, 1.18, 1.4, 1.64, 2],
+                  "ends": [0.5, 0.72, 1.18, 1.4, 1.64, 1.98, 2.28],
+                  "length": 2.43
+                }
+              }
+            },
+            "female": {
+              "thai": "เที่ยวต่อไปห้าโมงเย็นค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "tîao",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtɔ̀ɔ",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "moong",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yen",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/missed-my-bus-reply-1-female-1886d392960a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.54, 0.8, 1.2, 1.42, 1.7, 2.1],
+                  "ends": [0.54, 0.8, 1.2, 1.42, 1.68, 2.1, 2.36],
+                  "length": 2.51
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "You can change your ticket.",
+          "lines": {
+            "male": {
+              "thai": "เปลี่ยนตั๋วได้นะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "bplìan",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtǔa",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/missed-my-bus-reply-2-male-ec35ed750094.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.06, 0.54, 0.84, 1.12, 1.28],
+                  "ends": [0.54, 0.84, 1.12, 1.26, 1.6],
+                  "length": 1.78
+                }
+              }
+            },
+            "female": {
+              "thai": "เปลี่ยนตั๋วได้นะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "bplìan",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtǔa",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/missed-my-bus-reply-2-female-d9ced88b1e24.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.58, 0.88, 1.2, 1.36],
+                  "ends": [0.58, 0.88, 1.18, 1.36, 1.64],
+                  "length": 1.88
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "how-long-stop",
+      "status": "generated",
+      "meaning": "How long do we stop here?",
+      "tip": "Take a photo of your bus and its number before you walk away.",
+      "lines": {
+        "male": {
+          "thai": "จอดกี่นาทีครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "jɔ̀ɔt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gìi",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "naa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["stop", "how many", "minute"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport/how-long-stop-male-82b2cd39d098.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.64, 0.86, 1.08, 1.42],
+              "ends": [0.64, 0.86, 1.06, 1.42, 1.7],
+              "length": 1.93
+            }
+          }
+        },
+        "female": {
+          "thai": "จอดกี่นาทีคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "jɔ̀ɔt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gìi",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "naa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["stop", "how many", "minute"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport/how-long-stop-female-626fbeca008b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.58, 0.8, 1, 1.32],
+              "ends": [0.58, 0.8, 1, 1.32, 1.58],
+              "length": 1.85
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Twenty minutes.",
+          "lines": {
+            "male": {
+              "thai": "ยี่สิบนาทีครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "yîi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sìp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "naa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/how-long-stop-reply-1-male-79729cbd15e1.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.54, 0.78, 0.98, 1.34],
+                  "ends": [0.54, 0.78, 0.96, 1.32, 1.68],
+                  "length": 1.91
+                }
+              }
+            },
+            "female": {
+              "thai": "ยี่สิบนาทีค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "yîi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sìp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "naa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/how-long-stop-reply-1-female-ff71e238228a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.48, 0.72, 0.94, 1.3],
+                  "ends": [0.48, 0.72, 0.9, 1.3, 1.56],
+                  "length": 1.78
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Not long.",
+          "lines": {
+            "male": {
+              "thai": "ไม่นานครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "naan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/how-long-stop-reply-2-male-281bd2b0533b.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.3, 0.6, 1.08],
+                  "ends": [0.58, 0.96, 1.4],
+                  "length": 1.57
+                }
+              }
+            },
+            "female": {
+              "thai": "ไม่นานค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "naan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/how-long-stop-reply-2-female-98e34d0b68cf.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.46, 0.9],
+                  "ends": [0.44, 0.9, 1.2],
+                  "length": 1.46
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "prices": [],
+  "dishes": [],
+  "words": [],
+  "buildUps": []
+}

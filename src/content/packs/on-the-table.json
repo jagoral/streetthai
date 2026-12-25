@@ -1,0 +1,423 @@
+{
+  "id": "on-the-table",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "On the table",
+    "note": "People eat rice with a spoon and a fork. A large bowl for noodles is chaam.",
+    "endsOn": "less-ice"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-spoon",
+      "status": "generated",
+      "meaning": "spoon",
+      "lines": {
+        "male": {
+          "thai": "ช้อน",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ́ɔn",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["spoon"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/on-the-table/word-spoon-male-72e1a8c76c47.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26],
+              "ends": [0.8],
+              "length": 1.02
+            }
+          }
+        },
+        "female": {
+          "thai": "ช้อน",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ́ɔn",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["spoon"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/on-the-table/word-spoon-female-c6e1e093d7b0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24],
+              "ends": [0.82],
+              "length": 0.97
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-fork",
+      "status": "generated",
+      "meaning": "fork",
+      "lines": {
+        "male": {
+          "thai": "ส้อม",
+          "syllables": [
+            {
+              "soundSpelling": "sɔ̂m",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["fork"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/on-the-table/word-fork-male-411d04907ca1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42],
+              "ends": [0.84],
+              "length": 1.07
+            }
+          }
+        },
+        "female": {
+          "thai": "ส้อม",
+          "syllables": [
+            {
+              "soundSpelling": "sɔ̂m",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["fork"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/on-the-table/word-fork-female-dccc9423221e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4],
+              "ends": [0.94],
+              "length": 1.1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-chopsticks",
+      "status": "generated",
+      "meaning": "chopsticks",
+      "lines": {
+        "male": {
+          "thai": "ตะเกียบ",
+          "syllables": [
+            {
+              "soundSpelling": "dtà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gìap",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["chopsticks"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/on-the-table/word-chopsticks-male-bc917dc32ca4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42, 0.54],
+              "ends": [0.54, 1.18],
+              "length": 1.33
+            }
+          }
+        },
+        "female": {
+          "thai": "ตะเกียบ",
+          "syllables": [
+            {
+              "soundSpelling": "dtà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gìap",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["chopsticks"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/on-the-table/word-chopsticks-female-ab89cac75c76.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.22],
+              "ends": [0.18, 0.76],
+              "length": 0.78
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-knife",
+      "status": "generated",
+      "meaning": "knife",
+      "lines": {
+        "male": {
+          "thai": "มีด",
+          "syllables": [
+            {
+              "soundSpelling": "mîit",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["knife"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/on-the-table/word-knife-male-8001597a9dbd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.34],
+              "ends": [0.84],
+              "length": 1.02
+            }
+          }
+        },
+        "female": {
+          "thai": "มีด",
+          "syllables": [
+            {
+              "soundSpelling": "mîit",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["knife"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/on-the-table/word-knife-female-4ecae196af5a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26],
+              "ends": [0.84],
+              "length": 0.97
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-bowl",
+      "status": "generated",
+      "meaning": "small bowl",
+      "lines": {
+        "male": {
+          "thai": "ถ้วย",
+          "syllables": [
+            {
+              "soundSpelling": "tûai",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["small bowl"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/on-the-table/word-bowl-male-f82900785e77.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36],
+              "ends": [0.86],
+              "length": 1.04
+            }
+          }
+        },
+        "female": {
+          "thai": "ถ้วย",
+          "syllables": [
+            {
+              "soundSpelling": "tûai",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["small bowl"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/on-the-table/word-bowl-female-e87e1a22e5fa.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.68],
+              "length": 0.86
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-straw",
+      "status": "generated",
+      "meaning": "straw",
+      "lines": {
+        "male": {
+          "thai": "หลอด",
+          "syllables": [
+            {
+              "soundSpelling": "lɔ̀ɔt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["straw"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/on-the-table/word-straw-male-ac83b6ddd387.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.48],
+              "ends": [1],
+              "length": 1.2
+            }
+          }
+        },
+        "female": {
+          "thai": "หลอด",
+          "syllables": [
+            {
+              "soundSpelling": "lɔ̀ɔt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["straw"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/on-the-table/word-straw-female-50c76e1e279e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22],
+              "ends": [0.84],
+              "length": 0.94
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-fish-sauce",
+      "status": "generated",
+      "meaning": "fish sauce",
+      "lines": {
+        "male": {
+          "thai": "น้ำปลา",
+          "syllables": [
+            {
+              "soundSpelling": "nám",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bplaa",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["fish sauce"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/on-the-table/word-fish-sauce-male-5874754dcfa6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46, 0.78],
+              "ends": [0.76, 1.14],
+              "length": 1.44
+            }
+          }
+        },
+        "female": {
+          "thai": "น้ำปลา",
+          "syllables": [
+            {
+              "soundSpelling": "nám",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bplaa",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["fish sauce"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/on-the-table/word-fish-sauce-female-6d1667b6f836.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42, 0.7],
+              "ends": [0.7, 1.2],
+              "length": 1.44
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-ice",
+      "status": "generated",
+      "meaning": "ice",
+      "lines": {
+        "male": {
+          "thai": "น้ำแข็ง",
+          "syllables": [
+            {
+              "soundSpelling": "nám",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɛ̌ng",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ice"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/on-the-table/word-ice-male-95b00914d53b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46, 0.7],
+              "ends": [0.7, 1.16],
+              "length": 1.38
+            }
+          }
+        },
+        "female": {
+          "thai": "น้ำแข็ง",
+          "syllables": [
+            {
+              "soundSpelling": "nám",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɛ̌ng",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ice"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/on-the-table/word-ice-female-937f5e4125ec.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.4],
+              "ends": [0.4, 0.92],
+              "length": 1.07
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

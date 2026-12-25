@@ -2,6 +2,7 @@ import { createContentCatalog, libraryFrom } from "@streetthai/content";
 import { beforeEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { mountApp, useAppPage } from "./app-harness.tsx";
+import { channelsOf, paintedAt } from "./painted-picture.ts";
 import { boxOf, settle } from "./screen-checks.ts";
 import { topicOf } from "./topic-library.ts";
 import { zoomText } from "./zoom-text.ts";
@@ -72,7 +73,7 @@ test("the browser paints the file in the colours of the theme", async () => {
     document.documentElement.classList.toggle("dark", theme === "dark");
     await settle(page.getByRole("main").element());
     const ground = getComputedStyle(document.documentElement).getPropertyValue("--picture-blue");
-    await expect.poll(() => paintedAt(picture, 0.15, 0.2)).toEqual(channelsOf(ground));
+    expect(await paintedAt(picture, 0.15, 0.2)).toEqual(channelsOf(ground));
   }
 });
 
@@ -102,20 +103,4 @@ function sizeOf(picture: Element): number {
 
 function drawingOf(picture: Element): string | undefined {
   return picture.querySelector("use")?.getAttribute("href")?.split("#")[1];
-}
-
-/** The colour on the screen at a part of the way across and down the picture. */
-async function paintedAt(picture: Element, across: number, down: number) {
-  const base64 = await page.screenshot({ element: picture, save: false });
-  const bytes = Uint8Array.from(atob(base64), (letter) => letter.charCodeAt(0));
-  const image = await createImageBitmap(new Blob([bytes], { type: "image/png" }));
-  const context = new OffscreenCanvas(image.width, image.height).getContext("2d");
-  if (context === null) throw new Error("no canvas");
-  context.drawImage(image, 0, 0);
-  const at = [Math.round(image.width * across), Math.round(image.height * down)] as const;
-  return [...context.getImageData(...at, 1, 1).data].slice(0, 3);
-}
-
-function channelsOf(hex: string): readonly number[] {
-  return [...hex.matchAll(/[0-9a-f]{2}/g)].map(([pair]) => Number.parseInt(pair, 16));
 }

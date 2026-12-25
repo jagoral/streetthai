@@ -1,0 +1,660 @@
+{
+  "id": "in-your-room",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "In your room",
+    "endsOn": "a-towel"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-bed",
+      "status": "generated",
+      "meaning": "bed",
+      "lines": {
+        "male": {
+          "thai": "เตียง",
+          "syllables": [
+            {
+              "soundSpelling": "dtiang",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["bed"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/in-your-room/word-bed-male-1a5075858b48.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.48],
+              "ends": [0.96],
+              "length": 1.12
+            }
+          }
+        },
+        "female": {
+          "thai": "เตียง",
+          "syllables": [
+            {
+              "soundSpelling": "dtiang",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["bed"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/in-your-room/word-bed-female-453382f61c96.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.06],
+              "ends": [0.56],
+              "length": 0.76
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-pillow",
+      "status": "generated",
+      "meaning": "pillow",
+      "lines": {
+        "male": {
+          "thai": "หมอน",
+          "syllables": [
+            {
+              "soundSpelling": "mɔ̌ɔn",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["pillow"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/in-your-room/word-pillow-male-943457d8ad27.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.52],
+              "ends": [0.98],
+              "length": 1.2
+            }
+          }
+        },
+        "female": {
+          "thai": "หมอน",
+          "syllables": [
+            {
+              "soundSpelling": "mɔ̌ɔn",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["pillow"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/in-your-room/word-pillow-female-0cb5c9129cdb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24],
+              "ends": [0.8],
+              "length": 0.97
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-towel",
+      "status": "generated",
+      "meaning": "towel",
+      "lines": {
+        "male": {
+          "thai": "ผ้าเช็ดตัว",
+          "syllables": [
+            {
+              "soundSpelling": "pâa",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "chét",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtua",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["towel"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/in-your-room/word-towel-male-c0fd0229dab4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.48, 0.72, 1.06],
+              "ends": [0.7, 1.06, 1.36],
+              "length": 1.54
+            }
+          }
+        },
+        "female": {
+          "thai": "ผ้าเช็ดตัว",
+          "syllables": [
+            {
+              "soundSpelling": "pâa",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "chét",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtua",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["towel"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/in-your-room/word-towel-female-08fd1b10959d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.38, 0.76],
+              "ends": [0.38, 0.74, 1.14],
+              "length": 1.33
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-table",
+      "status": "generated",
+      "meaning": "table",
+      "lines": {
+        "male": {
+          "thai": "โต๊ะ",
+          "syllables": [
+            {
+              "soundSpelling": "dtó",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["table"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/in-your-room/word-table-male-7169f2774163.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38],
+              "ends": [0.6],
+              "length": 0.91
+            }
+          }
+        },
+        "female": {
+          "thai": "โต๊ะ",
+          "syllables": [
+            {
+              "soundSpelling": "dtó",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["table"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/in-your-room/word-table-female-81216a32786a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.06],
+              "ends": [0.32],
+              "length": 0.63
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-chair",
+      "status": "generated",
+      "meaning": "chair",
+      "lines": {
+        "male": {
+          "thai": "เก้าอี้",
+          "syllables": [
+            {
+              "soundSpelling": "gâo",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "îi",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["chair"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/in-your-room/word-chair-male-9a168dcbcc22.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.34, 0.64],
+              "ends": [0.64, 0.94],
+              "length": 1.2
+            }
+          }
+        },
+        "female": {
+          "thai": "เก้าอี้",
+          "syllables": [
+            {
+              "soundSpelling": "gâo",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "îi",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["chair"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/in-your-room/word-chair-female-99d44eab7781.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.44],
+              "ends": [0.42, 0.88],
+              "length": 1.12
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-door",
+      "status": "generated",
+      "meaning": "door",
+      "lines": {
+        "male": {
+          "thai": "ประตู",
+          "syllables": [
+            {
+              "soundSpelling": "bprà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtuu",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["door"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/in-your-room/word-door-male-26767e56fe56.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.5, 0.78],
+              "ends": [0.66, 1.06],
+              "length": 1.28
+            }
+          }
+        },
+        "female": {
+          "thai": "ประตู",
+          "syllables": [
+            {
+              "soundSpelling": "bprà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtuu",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["door"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/in-your-room/word-door-female-3bdb8073741c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.38],
+              "ends": [0.28, 0.8],
+              "length": 0.94
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-window",
+      "status": "generated",
+      "meaning": "window",
+      "lines": {
+        "male": {
+          "thai": "หน้าต่าง",
+          "syllables": [
+            {
+              "soundSpelling": "nâa",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtàang",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["window"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/in-your-room/word-window-male-e515c2290f39.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.44, 0.7],
+              "ends": [0.7, 1.1],
+              "length": 1.31
+            }
+          }
+        },
+        "female": {
+          "thai": "หน้าต่าง",
+          "syllables": [
+            {
+              "soundSpelling": "nâa",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtàang",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["window"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/in-your-room/word-window-female-234c907fca0b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.48],
+              "ends": [0.48, 1],
+              "length": 1.12
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-lamp",
+      "status": "generated",
+      "meaning": "light (lamp)",
+      "lines": {
+        "male": {
+          "thai": "ไฟ",
+          "syllables": [
+            {
+              "soundSpelling": "fai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["lamp"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/in-your-room/word-lamp-male-961e91efe757.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.48],
+              "ends": [0.84],
+              "length": 1.12
+            }
+          }
+        },
+        "female": {
+          "thai": "ไฟ",
+          "syllables": [
+            {
+              "soundSpelling": "fai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["lamp"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/in-your-room/word-lamp-female-4177be5948a6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26],
+              "ends": [0.68],
+              "length": 0.97
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-fan",
+      "status": "generated",
+      "meaning": "fan",
+      "lines": {
+        "male": {
+          "thai": "พัดลม",
+          "syllables": [
+            {
+              "soundSpelling": "pát",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lom",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["fan"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/in-your-room/word-fan-male-a88333ef2116.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.48, 0.84],
+              "ends": [0.72, 1.12],
+              "length": 1.36
+            }
+          }
+        },
+        "female": {
+          "thai": "พัดลม",
+          "syllables": [
+            {
+              "soundSpelling": "pát",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lom",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["fan"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/in-your-room/word-fan-female-a51ee8aececd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.52],
+              "ends": [0.48, 0.88],
+              "length": 1.04
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-air-conditioner",
+      "status": "generated",
+      "meaning": "air conditioner",
+      "lines": {
+        "male": {
+          "thai": "แอร์",
+          "syllables": [
+            {
+              "soundSpelling": "ɛɛ",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["air conditioner"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/in-your-room/word-air-conditioner-male-3612df1d4ba0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3],
+              "ends": [0.78],
+              "length": 1.12
+            }
+          }
+        },
+        "female": {
+          "thai": "แอร์",
+          "syllables": [
+            {
+              "soundSpelling": "ɛɛ",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["air conditioner"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/in-your-room/word-air-conditioner-female-b57648978030.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38],
+              "ends": [0.96],
+              "length": 1.28
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-fridge",
+      "status": "generated",
+      "meaning": "fridge",
+      "lines": {
+        "male": {
+          "thai": "ตู้เย็น",
+          "syllables": [
+            {
+              "soundSpelling": "dtûu",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yen",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["fridge"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/in-your-room/word-fridge-male-b9afc9464bd5.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36, 0.6],
+              "ends": [0.6, 1.04],
+              "length": 1.23
+            }
+          }
+        },
+        "female": {
+          "thai": "ตู้เย็น",
+          "syllables": [
+            {
+              "soundSpelling": "dtûu",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yen",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["fridge"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/in-your-room/word-fridge-female-b0ce1e9fce3a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.36],
+              "ends": [0.36, 0.8],
+              "length": 0.99
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-key",
+      "status": "generated",
+      "meaning": "key",
+      "lines": {
+        "male": {
+          "thai": "กุญแจ",
+          "syllables": [
+            {
+              "soundSpelling": "gun",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "jɛɛ",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["key"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/in-your-room/word-key-male-a18d24b5cf44.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38, 0.6],
+              "ends": [0.6, 1.02],
+              "length": 1.33
+            }
+          }
+        },
+        "female": {
+          "thai": "กุญแจ",
+          "syllables": [
+            {
+              "soundSpelling": "gun",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "jɛɛ",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["key"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/in-your-room/word-key-female-3b6c37672c39.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.32],
+              "ends": [0.3, 0.66],
+              "length": 1.1
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

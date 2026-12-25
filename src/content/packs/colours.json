@@ -1,0 +1,607 @@
+{
+  "id": "colours",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Colours",
+    "note": "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”.",
+    "endsOn": "the-red-one"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-black",
+      "status": "generated",
+      "meaning": "black",
+      "lines": {
+        "male": {
+          "thai": "สีดำ",
+          "syllables": [
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dam",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["colour", "black"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours/word-black-male-f4cef48d1d53.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.48, 0.78],
+              "ends": [0.78, 1.12],
+              "length": 1.31
+            }
+          }
+        },
+        "female": {
+          "thai": "สีดำ",
+          "syllables": [
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dam",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["colour", "black"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours/word-black-female-fe5fbf1b0c9b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.58],
+              "ends": [0.58, 0.98],
+              "length": 1.15
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-white",
+      "status": "generated",
+      "meaning": "white",
+      "lines": {
+        "male": {
+          "thai": "สีขาว",
+          "syllables": [
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kǎao",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["colour", "white"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours/word-white-male-63086b8c5f7f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46, 0.8],
+              "ends": [0.78, 1.26],
+              "length": 1.52
+            }
+          }
+        },
+        "female": {
+          "thai": "สีขาว",
+          "syllables": [
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kǎao",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["colour", "white"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours/word-white-female-35b95e5d6e84.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.6],
+              "ends": [0.58, 1.12],
+              "length": 1.31
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-red",
+      "status": "generated",
+      "meaning": "red",
+      "lines": {
+        "male": {
+          "thai": "สีแดง",
+          "syllables": [
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dɛɛng",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["colour", "red"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours/word-red-male-613f51826f32.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36, 0.6],
+              "ends": [0.58, 1.1],
+              "length": 1.41
+            }
+          }
+        },
+        "female": {
+          "thai": "สีแดง",
+          "syllables": [
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dɛɛng",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["colour", "red"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours/word-red-female-16f4a83829b9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.52],
+              "ends": [0.52, 1.12],
+              "length": 1.28
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-dark-blue",
+      "status": "generated",
+      "meaning": "dark blue",
+      "lines": {
+        "male": {
+          "thai": "สีน้ำเงิน",
+          "syllables": [
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nám",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ngən",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["colour", "dark blue"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours/word-dark-blue-male-6d52e36f08b8.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36, 0.56, 0.72],
+              "ends": [0.56, 0.72, 1.12],
+              "length": 1.31
+            }
+          }
+        },
+        "female": {
+          "thai": "สีน้ำเงิน",
+          "syllables": [
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nám",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ngən",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["colour", "dark blue"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours/word-dark-blue-female-446d5dfc2184.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.48, 0.66],
+              "ends": [0.46, 0.66, 1.1],
+              "length": 1.28
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-sky-blue",
+      "status": "generated",
+      "meaning": "sky blue",
+      "lines": {
+        "male": {
+          "thai": "สีฟ้า",
+          "syllables": [
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "fáa",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["colour", "sky blue"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours/word-sky-blue-male-564098912d6d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4, 0.78],
+              "ends": [0.78, 1.16],
+              "length": 1.41
+            }
+          }
+        },
+        "female": {
+          "thai": "สีฟ้า",
+          "syllables": [
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "fáa",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["colour", "sky blue"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours/word-sky-blue-female-d2b6694b3c6b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.64],
+              "ends": [0.64, 1.2],
+              "length": 1.44
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-green",
+      "status": "generated",
+      "meaning": "green",
+      "lines": {
+        "male": {
+          "thai": "สีเขียว",
+          "syllables": [
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kǐao",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["colour", "green"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours/word-green-male-9aa8f0cef35d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.34, 0.56],
+              "ends": [0.54, 1.18],
+              "length": 1.44
+            }
+          }
+        },
+        "female": {
+          "thai": "สีเขียว",
+          "syllables": [
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kǐao",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["colour", "green"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours/word-green-female-5cc0679f24da.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.5],
+              "ends": [0.5, 1.1],
+              "length": 1.28
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-yellow",
+      "status": "generated",
+      "meaning": "yellow",
+      "lines": {
+        "male": {
+          "thai": "สีเหลือง",
+          "syllables": [
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lʉ̌ang",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["colour", "yellow"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours/word-yellow-male-06efec63ace3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3, 0.54],
+              "ends": [0.54, 1.1],
+              "length": 1.36
+            }
+          }
+        },
+        "female": {
+          "thai": "สีเหลือง",
+          "syllables": [
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lʉ̌ang",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["colour", "yellow"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours/word-yellow-female-fec23b73a7c3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.5],
+              "ends": [0.5, 1.1],
+              "length": 1.23
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-orange-colour",
+      "status": "generated",
+      "meaning": "orange (colour)",
+      "lines": {
+        "male": {
+          "thai": "สีส้ม",
+          "syllables": [
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sôm",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["colour", "orange"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours/word-orange-colour-male-19ba85583545.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4, 0.78],
+              "ends": [0.78, 1.12],
+              "length": 1.33
+            }
+          }
+        },
+        "female": {
+          "thai": "สีส้ม",
+          "syllables": [
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sôm",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["colour", "orange"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours/word-orange-colour-female-e09c3fc59adb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42, 0.84],
+              "ends": [0.82, 1.24],
+              "length": 1.46
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-pink",
+      "status": "generated",
+      "meaning": "pink",
+      "lines": {
+        "male": {
+          "thai": "สีชมพู",
+          "syllables": [
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chom",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "puu",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["colour", "pink"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours/word-pink-male-c44c9eef4c1f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38, 0.62, 0.9],
+              "ends": [0.62, 0.9, 1.26],
+              "length": 1.52
+            }
+          }
+        },
+        "female": {
+          "thai": "สีชมพู",
+          "syllables": [
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chom",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "puu",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["colour", "pink"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours/word-pink-female-a54b14794177.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.52, 0.82],
+              "ends": [0.52, 0.82, 1.26],
+              "length": 1.44
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-purple",
+      "status": "generated",
+      "meaning": "purple",
+      "lines": {
+        "male": {
+          "thai": "สีม่วง",
+          "syllables": [
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mûang",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["colour", "purple"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours/word-purple-male-1f8198d4fc06.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.32, 0.62],
+              "ends": [0.62, 1.06],
+              "length": 1.25
+            }
+          }
+        },
+        "female": {
+          "thai": "สีม่วง",
+          "syllables": [
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mûang",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["colour", "purple"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours/word-purple-female-bd4e9053337c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.58],
+              "ends": [0.58, 1.14],
+              "length": 1.28
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

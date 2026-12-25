@@ -1,0 +1,680 @@
+{
+  "id": "where-things-are",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Where things are",
+    "endsOn": "in-front-of-7-eleven"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-here",
+      "status": "generated",
+      "meaning": "here (this exact spot)",
+      "lines": {
+        "male": {
+          "thai": "ตรงนี้",
+          "syllables": [
+            {
+              "soundSpelling": "dtrong",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["here"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/where-things-are/word-here-male-9b4c988de17b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42, 0.7],
+              "ends": [0.68, 0.96],
+              "length": 1.25
+            }
+          }
+        },
+        "female": {
+          "thai": "ตรงนี้",
+          "syllables": [
+            {
+              "soundSpelling": "dtrong",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["here"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/where-things-are/word-here-female-8fce6a98be19.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.4],
+              "ends": [0.36, 0.78],
+              "length": 0.99
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-over-there",
+      "status": "generated",
+      "meaning": "over there",
+      "lines": {
+        "male": {
+          "thai": "ตรงโน้น",
+          "syllables": [
+            {
+              "soundSpelling": "dtrong",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nóon",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["over there"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/where-things-are/word-over-there-male-effeb1335ae9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46, 0.7],
+              "ends": [0.7, 1.16],
+              "length": 1.36
+            }
+          }
+        },
+        "female": {
+          "thai": "ตรงโน้น",
+          "syllables": [
+            {
+              "soundSpelling": "dtrong",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nóon",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["over there"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/where-things-are/word-over-there-female-7be4dbf76b9d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.38],
+              "ends": [0.36, 0.86],
+              "length": 1.02
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-left-side",
+      "status": "generated",
+      "meaning": "left",
+      "lines": {
+        "male": {
+          "thai": "ซ้าย",
+          "syllables": [
+            {
+              "soundSpelling": "sáai",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["left"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/where-things-are/word-left-side-male-32c3b97aaf28.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36],
+              "ends": [0.88],
+              "length": 1.1
+            }
+          }
+        },
+        "female": {
+          "thai": "ซ้าย",
+          "syllables": [
+            {
+              "soundSpelling": "sáai",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["left"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/where-things-are/word-left-side-female-b1922c196474.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3],
+              "ends": [0.88],
+              "length": 1.1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-right-side",
+      "status": "generated",
+      "meaning": "right",
+      "lines": {
+        "male": {
+          "thai": "ขวา",
+          "syllables": [
+            {
+              "soundSpelling": "kwǎa",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["right"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/where-things-are/word-right-side-male-a39c3f06b356.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42],
+              "ends": [0.92],
+              "length": 1.18
+            }
+          }
+        },
+        "female": {
+          "thai": "ขวา",
+          "syllables": [
+            {
+              "soundSpelling": "kwǎa",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["right"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/where-things-are/word-right-side-female-191a0f7bd945.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.76],
+              "length": 0.97
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-in-front",
+      "status": "generated",
+      "meaning": "in front; up ahead",
+      "lines": {
+        "male": {
+          "thai": "ข้างหน้า",
+          "syllables": [
+            {
+              "soundSpelling": "kâang",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nâa",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["in front"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/where-things-are/word-in-front-male-049f157dc636.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3, 0.6],
+              "ends": [0.6, 0.94],
+              "length": 1.25
+            }
+          }
+        },
+        "female": {
+          "thai": "ข้างหน้า",
+          "syllables": [
+            {
+              "soundSpelling": "kâang",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nâa",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["in front"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/where-things-are/word-in-front-female-c5512cad102c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.42],
+              "ends": [0.42, 0.86],
+              "length": 1.07
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-behind",
+      "status": "generated",
+      "meaning": "behind",
+      "lines": {
+        "male": {
+          "thai": "ข้างหลัง",
+          "syllables": [
+            {
+              "soundSpelling": "kâang",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lǎng",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["behind"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/where-things-are/word-behind-male-2b4f60f8e478.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36, 0.62],
+              "ends": [0.62, 0.98],
+              "length": 1.2
+            }
+          }
+        },
+        "female": {
+          "thai": "ข้างหลัง",
+          "syllables": [
+            {
+              "soundSpelling": "kâang",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lǎng",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["behind"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/where-things-are/word-behind-female-9f7cc6ba9127.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.44],
+              "ends": [0.44, 0.86],
+              "length": 1.02
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-next-to",
+      "status": "generated",
+      "meaning": "next to",
+      "lines": {
+        "male": {
+          "thai": "ข้างๆ",
+          "syllables": [
+            {
+              "soundSpelling": "kâang",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâang",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["next to", "next to"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/where-things-are/word-next-to-male-86ff46f54633.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36, 0.64],
+              "ends": [0.62, 1.02],
+              "length": 1.28
+            }
+          }
+        },
+        "female": {
+          "thai": "ข้างๆ",
+          "syllables": [
+            {
+              "soundSpelling": "kâang",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâang",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["next to", "next to"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/where-things-are/word-next-to-female-e9a560ac6932.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.48],
+              "ends": [0.48, 0.98],
+              "length": 1.12
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-opposite",
+      "status": "generated",
+      "meaning": "opposite",
+      "lines": {
+        "male": {
+          "thai": "ตรงข้าม",
+          "syllables": [
+            {
+              "soundSpelling": "dtrong",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kâam",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["opposite"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/where-things-are/word-opposite-male-e5e03af7e8ed.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.44, 0.8],
+              "ends": [0.78, 1.2],
+              "length": 1.36
+            }
+          }
+        },
+        "female": {
+          "thai": "ตรงข้าม",
+          "syllables": [
+            {
+              "soundSpelling": "dtrong",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kâam",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["opposite"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/where-things-are/word-opposite-female-177003014fba.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.5],
+              "ends": [0.48, 0.98],
+              "length": 1.15
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-inside",
+      "status": "generated",
+      "meaning": "inside",
+      "lines": {
+        "male": {
+          "thai": "ข้างใน",
+          "syllables": [
+            {
+              "soundSpelling": "kâang",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["inside"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/where-things-are/word-inside-male-dcc240439338.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36, 0.62],
+              "ends": [0.62, 0.94],
+              "length": 1.23
+            }
+          }
+        },
+        "female": {
+          "thai": "ข้างใน",
+          "syllables": [
+            {
+              "soundSpelling": "kâang",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["inside"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/where-things-are/word-inside-female-831df3d32deb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.46],
+              "ends": [0.46, 0.86],
+              "length": 1.07
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-outside",
+      "status": "generated",
+      "meaning": "outside",
+      "lines": {
+        "male": {
+          "thai": "ข้างนอก",
+          "syllables": [
+            {
+              "soundSpelling": "kâang",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nɔ̂ɔk",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["outside"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/where-things-are/word-outside-male-d64322ea6f92.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.34, 0.66],
+              "ends": [0.64, 1.1],
+              "length": 1.28
+            }
+          }
+        },
+        "female": {
+          "thai": "ข้างนอก",
+          "syllables": [
+            {
+              "soundSpelling": "kâang",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nɔ̂ɔk",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["outside"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/where-things-are/word-outside-female-c322cb4a6577.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.5],
+              "ends": [0.5, 1.04],
+              "length": 1.15
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-upstairs",
+      "status": "generated",
+      "meaning": "upstairs",
+      "lines": {
+        "male": {
+          "thai": "ข้างบน",
+          "syllables": [
+            {
+              "soundSpelling": "kâang",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bon",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["upstairs"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/where-things-are/word-upstairs-male-3410e1d14871.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.34, 0.68],
+              "ends": [0.66, 0.98],
+              "length": 1.25
+            }
+          }
+        },
+        "female": {
+          "thai": "ข้างบน",
+          "syllables": [
+            {
+              "soundSpelling": "kâang",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bon",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["upstairs"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/where-things-are/word-upstairs-female-81020a4d517b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.56],
+              "ends": [0.54, 0.92],
+              "length": 1.07
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-downstairs",
+      "status": "generated",
+      "meaning": "downstairs",
+      "lines": {
+        "male": {
+          "thai": "ข้างล่าง",
+          "syllables": [
+            {
+              "soundSpelling": "kâang",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lâang",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["downstairs"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/where-things-are/word-downstairs-male-6d4ca7c8a8de.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4, 0.7],
+              "ends": [0.7, 1.1],
+              "length": 1.33
+            }
+          }
+        },
+        "female": {
+          "thai": "ข้างล่าง",
+          "syllables": [
+            {
+              "soundSpelling": "kâang",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lâang",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["downstairs"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/where-things-are/word-downstairs-female-ef0a76d45c51.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.5],
+              "ends": [0.5, 1],
+              "length": 1.2
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

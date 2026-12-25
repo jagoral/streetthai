@@ -1,0 +1,720 @@
+{
+  "id": "transport-words",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Transport",
+    "endsOn": "which-bus-old-town"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-taxi",
+      "status": "generated",
+      "meaning": "taxi",
+      "lines": {
+        "male": {
+          "thai": "แท็กซี่",
+          "syllables": [
+            {
+              "soundSpelling": "tɛ́k",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sîi",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["taxi"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport-words/word-taxi-male-59a74bdfa105.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42, 0.78],
+              "ends": [0.74, 1.06],
+              "length": 1.28
+            }
+          }
+        },
+        "female": {
+          "thai": "แท็กซี่",
+          "syllables": [
+            {
+              "soundSpelling": "tɛ́k",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sîi",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["taxi"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport-words/word-taxi-female-6538ae86b32b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.48],
+              "ends": [0.46, 0.96],
+              "length": 1.23
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-tuk-tuk",
+      "status": "generated",
+      "meaning": "tuk-tuk",
+      "lines": {
+        "male": {
+          "thai": "ตุ๊กตุ๊ก",
+          "syllables": [
+            {
+              "soundSpelling": "dtúk",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtúk",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["tuk-tuk"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport-words/word-tuk-tuk-male-49e3dc3ad31f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.5],
+              "ends": [0.5, 0.78],
+              "length": 1.1
+            }
+          }
+        },
+        "female": {
+          "thai": "ตุ๊กตุ๊ก",
+          "syllables": [
+            {
+              "soundSpelling": "dtúk",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtúk",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["tuk-tuk"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport-words/word-tuk-tuk-female-9920bec75ef3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.42],
+              "ends": [0.42, 0.74],
+              "length": 0.97
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-motorbike-taxi",
+      "status": "generated",
+      "meaning": "motorbike taxi",
+      "lines": {
+        "male": {
+          "thai": "วินมอเตอร์ไซค์",
+          "syllables": [
+            {
+              "soundSpelling": "win",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mɔɔ",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtəə",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["motorbike taxi"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport-words/word-motorbike-taxi-male-d00760ad4648.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36, 0.62, 0.74, 0.94],
+              "ends": [0.62, 0.74, 0.94, 1.32],
+              "length": 1.54
+            }
+          }
+        },
+        "female": {
+          "thai": "วินมอเตอร์ไซค์",
+          "syllables": [
+            {
+              "soundSpelling": "win",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mɔɔ",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtəə",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["motorbike taxi"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport-words/word-motorbike-taxi-female-44ae6442ea88.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.44, 0.58, 0.78],
+              "ends": [0.44, 0.58, 0.78, 1.2],
+              "length": 1.44
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-songthaew",
+      "status": "generated",
+      "meaning": "shared pickup truck",
+      "lines": {
+        "male": {
+          "thai": "สองแถว",
+          "syllables": [
+            {
+              "soundSpelling": "sɔ̌ɔng",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tɛ̌ɛo",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["shared pickup truck"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport-words/word-songthaew-male-f276f42a5a84.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.44, 0.76],
+              "ends": [0.74, 1.16],
+              "length": 1.41
+            }
+          }
+        },
+        "female": {
+          "thai": "สองแถว",
+          "syllables": [
+            {
+              "soundSpelling": "sɔ̌ɔng",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tɛ̌ɛo",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["shared pickup truck"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport-words/word-songthaew-female-908e7fe8f4d8.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.58],
+              "ends": [0.58, 1.08],
+              "length": 1.25
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-bus",
+      "status": "generated",
+      "meaning": "bus",
+      "lines": {
+        "male": {
+          "thai": "รถเมล์",
+          "syllables": [
+            {
+              "soundSpelling": "rót",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mee",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["bus"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport-words/word-bus-male-fb103707231b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.5, 0.7],
+              "ends": [0.7, 1.16],
+              "length": 1.46
+            }
+          }
+        },
+        "female": {
+          "thai": "รถเมล์",
+          "syllables": [
+            {
+              "soundSpelling": "rót",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mee",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["bus"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport-words/word-bus-female-7dbeb5a65871.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.44],
+              "ends": [0.42, 1.02],
+              "length": 1.25
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-van",
+      "status": "generated",
+      "meaning": "van",
+      "lines": {
+        "male": {
+          "thai": "รถตู้",
+          "syllables": [
+            {
+              "soundSpelling": "rót",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtûu",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["van"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport-words/word-van-male-c890fc53998b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38, 0.78],
+              "ends": [0.78, 1.18],
+              "length": 1.49
+            }
+          }
+        },
+        "female": {
+          "thai": "รถตู้",
+          "syllables": [
+            {
+              "soundSpelling": "rót",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtûu",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["van"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport-words/word-van-female-0ad0b3832cb0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.56],
+              "ends": [0.56, 0.98],
+              "length": 1.18
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-train",
+      "status": "generated",
+      "meaning": "train",
+      "lines": {
+        "male": {
+          "thai": "รถไฟ",
+          "syllables": [
+            {
+              "soundSpelling": "rót",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "fai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["train"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport-words/word-train-male-c80f298cb5b8.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.44, 0.68],
+              "ends": [0.68, 1.06],
+              "length": 1.28
+            }
+          }
+        },
+        "female": {
+          "thai": "รถไฟ",
+          "syllables": [
+            {
+              "soundSpelling": "rót",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "fai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["train"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport-words/word-train-female-12238dc93142.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.36],
+              "ends": [0.36, 0.84],
+              "length": 1.04
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-skytrain",
+      "status": "generated",
+      "meaning": "skytrain",
+      "lines": {
+        "male": {
+          "thai": "รถไฟฟ้า",
+          "syllables": [
+            {
+              "soundSpelling": "rót",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "fai",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "fáa",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["skytrain"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport-words/word-skytrain-male-84cb48661182.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.44, 0.7, 1.08],
+              "ends": [0.7, 1.08, 1.48],
+              "length": 1.72
+            }
+          }
+        },
+        "female": {
+          "thai": "รถไฟฟ้า",
+          "syllables": [
+            {
+              "soundSpelling": "rót",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "fai",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "fáa",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["skytrain"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport-words/word-skytrain-female-e54e9f433307.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.38, 0.7],
+              "ends": [0.38, 0.7, 1.18],
+              "length": 1.41
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-boat",
+      "status": "generated",
+      "meaning": "boat",
+      "lines": {
+        "male": {
+          "thai": "เรือ",
+          "syllables": [
+            {
+              "soundSpelling": "rʉa",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["boat"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport-words/word-boat-male-8f0bbb033151.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42],
+              "ends": [0.82],
+              "length": 1.04
+            }
+          }
+        },
+        "female": {
+          "thai": "เรือ",
+          "syllables": [
+            {
+              "soundSpelling": "rʉa",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["boat"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport-words/word-boat-female-4326a143ab00.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.64],
+              "length": 0.86
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-plane",
+      "status": "generated",
+      "meaning": "plane",
+      "lines": {
+        "male": {
+          "thai": "เครื่องบิน",
+          "syllables": [
+            {
+              "soundSpelling": "krʉ̂ang",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bin",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["plane"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport-words/word-plane-male-934d9f57d290.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38, 0.8],
+              "ends": [0.8, 1.08],
+              "length": 1.28
+            }
+          }
+        },
+        "female": {
+          "thai": "เครื่องบิน",
+          "syllables": [
+            {
+              "soundSpelling": "krʉ̂ang",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bin",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["plane"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport-words/word-plane-female-aa58ffb3961c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.54],
+              "ends": [0.54, 0.84],
+              "length": 1.02
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-car",
+      "status": "generated",
+      "meaning": "car",
+      "lines": {
+        "male": {
+          "thai": "รถ",
+          "syllables": [
+            {
+              "soundSpelling": "rót",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["vehicle"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport-words/word-car-male-bb81985ff49e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.5],
+              "length": 0.65
+            }
+          }
+        },
+        "female": {
+          "thai": "รถ",
+          "syllables": [
+            {
+              "soundSpelling": "rót",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["vehicle"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport-words/word-car-female-202581ba0d6f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28],
+              "ends": [0.48],
+              "length": 0.63
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-bicycle",
+      "status": "generated",
+      "meaning": "bicycle",
+      "lines": {
+        "male": {
+          "thai": "จักรยาน",
+          "syllables": [
+            {
+              "soundSpelling": "jàk",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "grà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yaan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["bicycle"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport-words/word-bicycle-male-373c3e2a4483.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42, 0.66, 0.8],
+              "ends": [0.66, 0.76, 1.24],
+              "length": 1.41
+            }
+          }
+        },
+        "female": {
+          "thai": "จักรยาน",
+          "syllables": [
+            {
+              "soundSpelling": "jàk",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "grà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yaan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["bicycle"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport-words/word-bicycle-female-850867d7ea8f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.42, 0.56],
+              "ends": [0.4, 0.52, 1.08],
+              "length": 1.25
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

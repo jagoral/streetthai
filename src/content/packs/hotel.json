@@ -2,7 +2,7 @@
   "id": "hotel",
   "automatedChecksPassed": true,
   "spotCheck": null,
-  "isWhole": false,
+  "isWhole": true,
   "topic": {
     "title": "At a hotel",
     "access": "pass",
@@ -28,7 +28,7 @@
       {
         "id": "leaving",
         "title": "Leaving",
-        "phrases": ["leave-bag-here", "call-a-taxi"]
+        "phrases": ["checkout-time", "checking-out", "leave-bag-here", "call-a-taxi"]
       }
     ],
     "bestKnown": "have-a-room"
@@ -2565,6 +2565,610 @@
                   "starts": [0.16, 0.34, 0.84, 1.86, 2.16, 2.52],
                   "ends": [0.34, 0.82, 1.36, 2.12, 2.52, 2.8],
                   "length": 2.98
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "checkout-time",
+      "status": "generated",
+      "meaning": "What time is check-out?",
+      "tip": "Listen for tîang, noon, or a number before moong, o'clock.",
+      "lines": {
+        "male": {
+          "thai": "คืนห้องกี่โมงครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kʉʉn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "hɔ̂ng",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gìi",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "moong",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["give back", "room", "what time"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/hotel/checkout-time-male-419c40d172a2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.64, 1.02, 1.22, 1.56],
+              "ends": [0.62, 1, 1.22, 1.54, 1.82],
+              "length": 2.01
+            }
+          }
+        },
+        "female": {
+          "thai": "คืนห้องกี่โมงคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "kʉʉn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "hɔ̂ng",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gìi",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "moong",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["give back", "room", "what time"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/hotel/checkout-time-female-5002629a7f1c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.6, 0.96, 1.14, 1.56],
+              "ends": [0.6, 0.96, 1.14, 1.54, 1.8],
+              "length": 2.04
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "At noon.",
+          "lines": {
+            "male": {
+              "thai": "เที่ยงครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "tîang",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/hotel/checkout-time-reply-1-male-22bacef29d73.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.64],
+                  "ends": [0.64, 1],
+                  "length": 1.23
+                }
+              }
+            },
+            "female": {
+              "thai": "เที่ยงค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "tîang",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/hotel/checkout-time-reply-1-female-7583cd6ef690.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.76],
+                  "ends": [0.74, 1.1],
+                  "length": 1.28
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Eleven, but you can stay until twelve.",
+          "lines": {
+            "male": {
+              "thai": "สิบเอ็ดโมง แต่อยู่ถึงเที่ยงได้นะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sìp",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "èt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "moong",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtɛ̀ɛ",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yùu",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tʉ̌ng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîang",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/hotel/checkout-time-reply-2-male-462920be6b47.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.42, 0.74, 1.82, 2, 2.22, 2.38, 2.72, 2.98, 3.1],
+                  "ends": [0.42, 0.74, 1.26, 2, 2.22, 2.38, 2.72, 2.96, 3.1, 3.32],
+                  "length": 3.4
+                }
+              }
+            },
+            "female": {
+              "thai": "สิบเอ็ดโมง แต่อยู่ถึงเที่ยงได้นะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "sìp",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "èt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "moong",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtɛ̀ɛ",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yùu",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tʉ̌ng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîang",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/hotel/checkout-time-reply-2-female-21c9592e7ce4.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.4, 0.74, 1.8, 1.98, 2.18, 2.36, 2.72, 3, 3.14],
+                  "ends": [0.4, 0.74, 1.28, 1.98, 2.18, 2.36, 2.72, 3, 3.14, 3.32],
+                  "length": 3.5
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "checking-out",
+      "status": "generated",
+      "meaning": "I'd like to check out.",
+      "tip": "Put the key on the desk as you say it. The staff may also use the English word, check-out.",
+      "lines": {
+        "male": {
+          "thai": "ขอคืนห้องครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kʉʉn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "hɔ̂ng",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ask to", "give back", "room"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/hotel/checking-out-male-bddcbb842cc8.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.54, 0.9, 1.24],
+              "ends": [0.44, 0.88, 1.22, 1.54],
+              "length": 1.8
+            }
+          }
+        },
+        "female": {
+          "thai": "ขอคืนห้องค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kʉʉn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "hɔ̂ng",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ask to", "give back", "room"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/hotel/checking-out-female-a2e7a2e1ec42.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.54, 0.92, 1.32],
+              "ends": [0.42, 0.9, 1.3, 1.62],
+              "length": 1.85
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "One moment, I'll check the room.",
+          "lines": {
+            "male": {
+              "thai": "รอแป๊บนึง ขอเช็กห้องก่อนนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpɛ́p",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nʉng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "chék",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hɔ̂ng",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̀ɔn",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/hotel/checking-out-reply-1-male-b1bce750198a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.3, 0.46, 0.76, 1.7, 1.82, 2.08, 2.28, 2.44, 2.54],
+                  "ends": [0.46, 0.74, 1.1, 1.82, 2.06, 2.28, 2.44, 2.54, 2.76],
+                  "length": 2.9
+                }
+              }
+            },
+            "female": {
+              "thai": "รอแป๊บนึง ขอเช็กห้องก่อนนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpɛ́p",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nʉng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "chék",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hɔ̂ng",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̀ɔn",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/hotel/checking-out-reply-1-female-6a216a72694f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.32, 0.64, 1.56, 1.72, 2.02, 2.24, 2.42, 2.56],
+                  "ends": [0.32, 0.62, 1.04, 1.72, 2, 2.24, 2.42, 2.56, 2.8],
+                  "length": 2.98
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Thank you. Safe travels!",
+          "lines": {
+            "male": {
+              "thai": "ขอบคุณ เดินทางปลอดภัยนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̀ɔp",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kun",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dəən",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "taang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bplɔ̀ɔt",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "pai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/hotel/checking-out-reply-2-male-6a0069f17311.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.52, 1.5, 1.76, 1.98, 2.24, 2.42, 2.56],
+                  "ends": [0.52, 0.94, 1.76, 1.98, 2.24, 2.4, 2.56, 2.82],
+                  "length": 2.98
+                }
+              }
+            },
+            "female": {
+              "thai": "ขอบคุณ เดินทางปลอดภัยนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̀ɔp",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kun",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dəən",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "taang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bplɔ̀ɔt",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "pai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/hotel/checking-out-reply-2-female-ada81b6131e0.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.5, 1.56, 1.82, 2.06, 2.32, 2.52, 2.68],
+                  "ends": [0.48, 0.9, 1.82, 2.06, 2.32, 2.52, 2.68, 2.92],
+                  "length": 3.08
                 }
               }
             }

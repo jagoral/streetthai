@@ -97,15 +97,19 @@ async function judgeWord(
   };
 }
 
-/** The middle of the pause before the last word of a sentence, or nothing when there is no clear pause. */
+/** A moment in the pause before the last word of a sentence, or nothing when there is no clear pause. */
 function startOf(word: string, alignment: Alignment): number | undefined {
   const said = alignment.filter(({ text }) => /[\p{L}\p{M}]/u.test(text));
   const letters = [...word].filter((letter) => /[\p{L}\p{M}]/u.test(letter)).length;
   const before = said.at(-letters - 1);
   const first = said.at(-letters);
   if (before === undefined || first === undefined) return undefined;
-  return first.start - before.end < shortestPause ? undefined : (before.end + first.start) / 2;
+  if (first.start - before.end < shortestPause) return undefined;
+  return Math.max((before.end + first.start) / 2, first.start - longestLead);
 }
+
+/** The most sound, in seconds, kept before a word, so that it starts soon after the tap. */
+const longestLead = 0.15;
 
 /** The shortest pause, in seconds, at which a cut leaves both words whole. */
 const shortestPause = 0.1;

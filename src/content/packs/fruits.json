@@ -1,0 +1,633 @@
+{
+  "id": "fruits",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Fruit",
+    "endsOn": "like-mango-best"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-mango",
+      "status": "generated",
+      "meaning": "mango",
+      "lines": {
+        "male": {
+          "thai": "มะม่วง",
+          "syllables": [
+            {
+              "soundSpelling": "má",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mûang",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["mango"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruits/word-mango-male-fee2ddfcd47d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.32, 0.56],
+              "ends": [0.54, 1.06],
+              "length": 1.2
+            }
+          }
+        },
+        "female": {
+          "thai": "มะม่วง",
+          "syllables": [
+            {
+              "soundSpelling": "má",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mûang",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["mango"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruits/word-mango-female-45ef176ff419.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.46],
+              "ends": [0.46, 1.08],
+              "length": 1.23
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-banana",
+      "status": "generated",
+      "meaning": "banana",
+      "lines": {
+        "male": {
+          "thai": "กล้วย",
+          "syllables": [
+            {
+              "soundSpelling": "glûai",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["banana"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruits/word-banana-male-f7bff654b4d5.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46],
+              "ends": [0.94],
+              "length": 1.2
+            }
+          }
+        },
+        "female": {
+          "thai": "กล้วย",
+          "syllables": [
+            {
+              "soundSpelling": "glûai",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["banana"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruits/word-banana-female-c07eb423a9d4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08],
+              "ends": [0.66],
+              "length": 0.84
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-pineapple",
+      "status": "generated",
+      "meaning": "pineapple",
+      "lines": {
+        "male": {
+          "thai": "สับปะรด",
+          "syllables": [
+            {
+              "soundSpelling": "sàp",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bpà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rót",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["pineapple"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruits/word-pineapple-male-8800e703cb1f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38, 0.66, 0.82],
+              "ends": [0.66, 0.82, 1.06],
+              "length": 1.28
+            }
+          }
+        },
+        "female": {
+          "thai": "สับปะรด",
+          "syllables": [
+            {
+              "soundSpelling": "sàp",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bpà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rót",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["pineapple"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruits/word-pineapple-female-2b57af51299e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.56, 0.74],
+              "ends": [0.56, 0.72, 1],
+              "length": 1.15
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-watermelon",
+      "status": "generated",
+      "meaning": "watermelon",
+      "lines": {
+        "male": {
+          "thai": "แตงโม",
+          "syllables": [
+            {
+              "soundSpelling": "dtɛɛng",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "moo",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["watermelon"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruits/word-watermelon-male-cf1210516eb9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.48, 0.8],
+              "ends": [0.78, 1.16],
+              "length": 1.44
+            }
+          }
+        },
+        "female": {
+          "thai": "แตงโม",
+          "syllables": [
+            {
+              "soundSpelling": "dtɛɛng",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "moo",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["watermelon"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruits/word-watermelon-female-84d3e50f44bd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.44],
+              "ends": [0.42, 0.9],
+              "length": 1.1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-coconut",
+      "status": "generated",
+      "meaning": "coconut",
+      "lines": {
+        "male": {
+          "thai": "มะพร้าว",
+          "syllables": [
+            {
+              "soundSpelling": "má",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "práao",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["coconut"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruits/word-coconut-male-8ece9f0dee86.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3, 0.52],
+              "ends": [0.52, 1.12],
+              "length": 1.33
+            }
+          }
+        },
+        "female": {
+          "thai": "มะพร้าว",
+          "syllables": [
+            {
+              "soundSpelling": "má",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "práao",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["coconut"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruits/word-coconut-female-500d13585862.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.44],
+              "ends": [0.44, 1.12],
+              "length": 1.31
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-papaya",
+      "status": "generated",
+      "meaning": "papaya",
+      "lines": {
+        "male": {
+          "thai": "มะละกอ",
+          "syllables": [
+            {
+              "soundSpelling": "má",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gɔɔ",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["papaya"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruits/word-papaya-male-e598aea80e67.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36, 0.52, 0.76],
+              "ends": [0.52, 0.76, 1.08],
+              "length": 1.33
+            }
+          }
+        },
+        "female": {
+          "thai": "มะละกอ",
+          "syllables": [
+            {
+              "soundSpelling": "má",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gɔɔ",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["papaya"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruits/word-papaya-female-36a35827e632.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.4, 0.64],
+              "ends": [0.4, 0.62, 1.1],
+              "length": 1.31
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-mangosteen",
+      "status": "generated",
+      "meaning": "mangosteen",
+      "lines": {
+        "male": {
+          "thai": "มังคุด",
+          "syllables": [
+            {
+              "soundSpelling": "mang",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kút",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["mangosteen"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruits/word-mangosteen-male-69540fc575c6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38, 0.74],
+              "ends": [0.74, 1.16],
+              "length": 1.33
+            }
+          }
+        },
+        "female": {
+          "thai": "มังคุด",
+          "syllables": [
+            {
+              "soundSpelling": "mang",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kút",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["mangosteen"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruits/word-mangosteen-female-6e3fca33f2d3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.6],
+              "ends": [0.58, 1],
+              "length": 1.2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-rambutan",
+      "status": "generated",
+      "meaning": "rambutan",
+      "lines": {
+        "male": {
+          "thai": "เงาะ",
+          "syllables": [
+            {
+              "soundSpelling": "ngɔ́",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["rambutan"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruits/word-rambutan-male-45d31d217a69.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.52],
+              "ends": [0.8],
+              "length": 1.07
+            }
+          }
+        },
+        "female": {
+          "thai": "เงาะ",
+          "syllables": [
+            {
+              "soundSpelling": "ngɔ́",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["rambutan"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruits/word-rambutan-female-ae5e442645b4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1],
+              "ends": [0.62],
+              "length": 0.73
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-durian",
+      "status": "generated",
+      "meaning": "durian",
+      "lines": {
+        "male": {
+          "thai": "ทุเรียน",
+          "syllables": [
+            {
+              "soundSpelling": "tú",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rian",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["durian"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruits/word-durian-male-508c13467011.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42, 0.6],
+              "ends": [0.6, 1.1],
+              "length": 1.28
+            }
+          }
+        },
+        "female": {
+          "thai": "ทุเรียน",
+          "syllables": [
+            {
+              "soundSpelling": "tú",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rian",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["durian"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruits/word-durian-female-3bae732f62b0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.32],
+              "ends": [0.32, 0.9],
+              "length": 1.07
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-guava",
+      "status": "generated",
+      "meaning": "guava",
+      "lines": {
+        "male": {
+          "thai": "ฝรั่ง",
+          "syllables": [
+            {
+              "soundSpelling": "fà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ràng",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["guava"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruits/word-guava-male-437f5204266f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4, 0.5],
+              "ends": [0.5, 0.9],
+              "length": 1.1
+            }
+          }
+        },
+        "female": {
+          "thai": "ฝรั่ง",
+          "syllables": [
+            {
+              "soundSpelling": "fà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ràng",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["guava"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruits/word-guava-female-c87ce00f3442.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.46],
+              "ends": [0.34, 0.88],
+              "length": 0.99
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-orange-fruit",
+      "status": "generated",
+      "meaning": "orange (fruit)",
+      "lines": {
+        "male": {
+          "thai": "ส้ม",
+          "syllables": [
+            {
+              "soundSpelling": "sôm",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["orange"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruits/word-orange-fruit-male-e7f5cbb33486.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42],
+              "ends": [0.82],
+              "length": 0.94
+            }
+          }
+        },
+        "female": {
+          "thai": "ส้ม",
+          "syllables": [
+            {
+              "soundSpelling": "sôm",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["orange"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruits/word-orange-fruit-female-230107537f08.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3],
+              "ends": [0.72],
+              "length": 0.97
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

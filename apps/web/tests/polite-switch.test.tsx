@@ -26,6 +26,7 @@ import { packDish } from "./dish-content.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { homeSource } from "./home-source.ts";
+import { toPhrases } from "./prices-exit.ts";
 import { packPrices } from "./price-content.ts";
 import { topicCatalog } from "./topic-library.ts";
 
@@ -247,7 +248,15 @@ function Food({ audio, motion }: ScreenProps) {
 
 function Prices({ audio, motion }: ScreenProps) {
   const [memory] = useState(createStageMemory);
-  return <PriceDrillStage prices={packPrices()} audio={audio} memory={memory} motion={motion} />;
+  return (
+    <PriceDrillStage
+      prices={packPrices()}
+      audio={audio}
+      memory={memory}
+      exit={toPhrases}
+      motion={motion}
+    />
+  );
 }
 
 function setReducedMotion(value: "reduce" | "no-preference") {

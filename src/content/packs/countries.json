@@ -1,0 +1,646 @@
+{
+  "id": "countries",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Countries",
+    "endsOn": "from-uk"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-the-uk",
+      "status": "generated",
+      "meaning": "the UK",
+      "lines": {
+        "male": {
+          "thai": "อังกฤษ",
+          "syllables": [
+            {
+              "soundSpelling": "ang",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "grìt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["the UK"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/countries/word-the-uk-male-8b29431fbe77.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38, 0.62],
+              "ends": [0.62, 0.86],
+              "length": 1.04
+            }
+          }
+        },
+        "female": {
+          "thai": "อังกฤษ",
+          "syllables": [
+            {
+              "soundSpelling": "ang",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "grìt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["the UK"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/countries/word-the-uk-female-5c1b86eb8fa8.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.34],
+              "ends": [0.34, 0.54],
+              "length": 0.81
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-the-us",
+      "status": "generated",
+      "meaning": "the US",
+      "lines": {
+        "male": {
+          "thai": "อเมริกา",
+          "syllables": [
+            {
+              "soundSpelling": "à",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mee",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rí",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gaa",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["the US"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/countries/word-the-us-male-40a41dc86104.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4, 0.46, 0.66, 0.88],
+              "ends": [0.44, 0.64, 0.88, 1.18],
+              "length": 1.41
+            }
+          }
+        },
+        "female": {
+          "thai": "อเมริกา",
+          "syllables": [
+            {
+              "soundSpelling": "à",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mee",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rí",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gaa",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["the US"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/countries/word-the-us-female-4e4fadf464fc.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.18, 0.42, 0.68],
+              "ends": [0.18, 0.4, 0.68, 1.08],
+              "length": 1.33
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-australia",
+      "status": "generated",
+      "meaning": "Australia",
+      "lines": {
+        "male": {
+          "thai": "ออสเตรเลีย",
+          "syllables": [
+            {
+              "soundSpelling": "ɔ́t",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtree",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lia",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["Australia"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/countries/word-australia-male-ff0f33190eb9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42, 0.7, 1.02],
+              "ends": [0.7, 0.88, 1.36],
+              "length": 1.57
+            }
+          }
+        },
+        "female": {
+          "thai": "ออสเตรเลีย",
+          "syllables": [
+            {
+              "soundSpelling": "ɔ́t",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtree",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lia",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["Australia"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/countries/word-australia-female-b83118473906.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.44, 0.76],
+              "ends": [0.42, 0.64, 1.16],
+              "length": 1.33
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-canada",
+      "status": "generated",
+      "meaning": "Canada",
+      "lines": {
+        "male": {
+          "thai": "แคนาดา",
+          "syllables": [
+            {
+              "soundSpelling": "kɛɛ",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "naa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "daa",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["Canada"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/countries/word-canada-male-5274abc85e5f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36, 0.56, 0.8],
+              "ends": [0.56, 0.78, 1.1],
+              "length": 1.41
+            }
+          }
+        },
+        "female": {
+          "thai": "แคนาดา",
+          "syllables": [
+            {
+              "soundSpelling": "kɛɛ",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "naa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "daa",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["Canada"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/countries/word-canada-female-b05241e5aacb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.3, 0.54],
+              "ends": [0.3, 0.54, 0.9],
+              "length": 1.12
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-germany",
+      "status": "generated",
+      "meaning": "Germany",
+      "lines": {
+        "male": {
+          "thai": "เยอรมัน",
+          "syllables": [
+            {
+              "soundSpelling": "yəə",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "man",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["Germany"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/countries/word-germany-male-4376ddea198f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42, 0.6, 0.74],
+              "ends": [0.6, 0.74, 1.04],
+              "length": 1.25
+            }
+          }
+        },
+        "female": {
+          "thai": "เยอรมัน",
+          "syllables": [
+            {
+              "soundSpelling": "yəə",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "man",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["Germany"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/countries/word-germany-female-1fb659edb438.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.44, 0.6],
+              "ends": [0.42, 0.6, 0.96],
+              "length": 1.1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-france",
+      "status": "generated",
+      "meaning": "France",
+      "lines": {
+        "male": {
+          "thai": "ฝรั่งเศส",
+          "syllables": [
+            {
+              "soundSpelling": "fà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ràng",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sèet",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["France"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/countries/word-france-male-ac159d116ea6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38, 0.48, 0.72],
+              "ends": [0.48, 0.72, 1.22],
+              "length": 1.36
+            }
+          }
+        },
+        "female": {
+          "thai": "ฝรั่งเศส",
+          "syllables": [
+            {
+              "soundSpelling": "fà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ràng",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sèet",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["France"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/countries/word-france-female-216a9a2a9a44.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.34, 0.64],
+              "ends": [0.34, 0.64, 1.26],
+              "length": 1.41
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-poland",
+      "status": "generated",
+      "meaning": "Poland",
+      "lines": {
+        "male": {
+          "thai": "โปแลนด์",
+          "syllables": [
+            {
+              "soundSpelling": "bpoo",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lɛɛn",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["Poland"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/countries/word-poland-male-1d5ed437da5f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38, 0.62],
+              "ends": [0.6, 1.18],
+              "length": 1.33
+            }
+          }
+        },
+        "female": {
+          "thai": "โปแลนด์",
+          "syllables": [
+            {
+              "soundSpelling": "bpoo",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lɛɛn",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["Poland"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/countries/word-poland-female-43b274e95ffb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36, 0.6],
+              "ends": [0.6, 1.3],
+              "length": 1.46
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-india",
+      "status": "generated",
+      "meaning": "India",
+      "lines": {
+        "male": {
+          "thai": "อินเดีย",
+          "syllables": [
+            {
+              "soundSpelling": "in",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dia",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["India"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/countries/word-india-male-787990d4a2f2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.34, 0.58],
+              "ends": [0.58, 1],
+              "length": 1.28
+            }
+          }
+        },
+        "female": {
+          "thai": "อินเดีย",
+          "syllables": [
+            {
+              "soundSpelling": "in",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dia",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["India"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/countries/word-india-female-95e1b0d1a134.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.36],
+              "ends": [0.36, 0.86],
+              "length": 1.1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-japan",
+      "status": "generated",
+      "meaning": "Japan",
+      "lines": {
+        "male": {
+          "thai": "ญี่ปุ่น",
+          "syllables": [
+            {
+              "soundSpelling": "yîi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bpùn",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["Japan"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/countries/word-japan-male-cb53d36bfded.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.34, 0.6],
+              "ends": [0.6, 0.9],
+              "length": 1.15
+            }
+          }
+        },
+        "female": {
+          "thai": "ญี่ปุ่น",
+          "syllables": [
+            {
+              "soundSpelling": "yîi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bpùn",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["Japan"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/countries/word-japan-female-02c4cf525300.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.4],
+              "ends": [0.4, 0.78],
+              "length": 0.94
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-thailand",
+      "status": "generated",
+      "meaning": "Thailand",
+      "lines": {
+        "male": {
+          "thai": "เมืองไทย",
+          "syllables": [
+            {
+              "soundSpelling": "mʉang",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["country", "Thai"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/countries/word-thailand-male-5e6338266563.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4, 0.7],
+              "ends": [0.7, 1.08],
+              "length": 1.28
+            }
+          }
+        },
+        "female": {
+          "thai": "เมืองไทย",
+          "syllables": [
+            {
+              "soundSpelling": "mʉang",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["country", "Thai"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/countries/word-thailand-female-f2f86f88b200.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.52],
+              "ends": [0.52, 1.02],
+              "length": 1.23
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

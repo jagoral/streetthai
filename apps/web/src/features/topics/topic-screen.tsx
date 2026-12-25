@@ -21,6 +21,7 @@ import { isPlainClick } from "../../stage/list-stage.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { BuildUpRow } from "../build-up/build-up-row.tsx";
 import { PhraseRow, PlainRow, lockedLabel, type RowCard } from "../phrases/phrase-row.tsx";
+import { PricesRow } from "../price-drill/prices-row.tsx";
 import { SetRow } from "../words/set-row.tsx";
 import { wordsTitle } from "../words/set-words.ts";
 import { BestLine, useBestLine, type BestLineSource } from "./best-line.tsx";
@@ -36,6 +37,8 @@ export interface TopicScreenProps {
   topic: TopicSummary;
   /** The Word Sets of the Topic. */
   sets?: readonly WordSetSummary[];
+  /** Whether the Topic leads to Listen to prices. */
+  hasPrices?: boolean;
   /** The card of a phrase, once it is loaded. */
   cardOf: (id: string) => RowCard | undefined;
   /** Whether more cards may come soon, and how to ask for the missing ones again. */
@@ -62,6 +65,7 @@ export interface TopicScreenProps {
 export function TopicScreen({
   topic,
   sets = [],
+  hasPrices = false,
   cardOf,
   cards,
   access,
@@ -148,7 +152,9 @@ export function TopicScreen({
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3 pt-6.5">
           <TopicPicture topic={topic.id} drawing="large" className="size-[112px] rounded-[28px]" />
           <div className="min-w-[min(100%,11rem)] flex-1">
-            <h1 className="text-ui-xl font-medium text-balance">{topic.title}</h1>
+            <h1 tabIndex={-1} className="text-ui-xl font-medium text-balance outline-none">
+              {topic.title}
+            </h1>
             <p className="flex flex-wrap items-center gap-x-3.5 pt-1 text-ui-sm text-muted-foreground">
               <TopicSize topic={topic} gate={gate} />
             </p>
@@ -170,6 +176,16 @@ export function TopicScreen({
               />
             ))}
           </Section>
+        )}
+        {hasPrices && (
+          <div className="@container -mx-3 pt-4">
+            <PricesRow
+              access={access}
+              list={list}
+              search={{ topic: topic.id }}
+              focusReturn={focusReturn}
+            />
+          </div>
         )}
         {topic.scenes.map((scene) => (
           <Fragment key={scene.id}>
