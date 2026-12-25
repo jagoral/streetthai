@@ -68,4 +68,29 @@ export const buildUps: readonly MapBuildUp[] = [
       { phraseId: "what-are-you-doing" },
     ],
   },
+  {
+    verb: "be-at",
+    steps: [
+      { id: "build-be-at", meaning: "is at" },
+      { id: "build-where-is-it", meaning: "Where is it?" },
+      { phraseId: "where-toilet" },
+    ],
+  },
+  {
+    verb: "put-in",
+    steps: [
+      { id: "build-put-in", meaning: "put in" },
+      { id: "build-leave-out", meaning: "leave out" },
+      { phraseId: "no-chili" },
+    ],
+  },
+  {
+    verb: "pay",
+    steps: [
+      { id: "build-pay", meaning: "pay" },
+      { id: "build-pay-separately", meaning: "pay separately" },
+      { id: "build-can-pay-separately", meaning: "can pay separately" },
+      { phraseId: "split-bill" },
+    ],
+  },
 ];

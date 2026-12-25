@@ -1135,6 +1135,34 @@
           "situation": "A step of the Build-up for \"can\"",
           "intent": "Say \"Can I?\" on its own.",
           "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "build-be-at",
+          "situation": "A step of the Build-up for \"be-at\"",
+          "intent": "Say \"is at\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "build-where-is-it",
+          "situation": "A step of the Build-up for \"be-at\"",
+          "intent": "Say \"Where is it?\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "build-put-in",
+          "situation": "A step of the Build-up for \"put-in\"",
+          "intent": "Say \"put in\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "build-leave-out",
+          "situation": "A step of the Build-up for \"put-in\"",
+          "intent": "Say \"leave out\" on its own.",
+          "sentence": "statement"
         }
       ],
       "buildUps": [
@@ -1149,6 +1177,34 @@
             },
             {
               "phrase": "pay-by-scan"
+            }
+          ]
+        },
+        {
+          "id": "build-up-be-at",
+          "steps": [
+            {
+              "word": "build-be-at"
+            },
+            {
+              "word": "build-where-is-it"
+            },
+            {
+              "phrase": "where-toilet"
+            }
+          ]
+        },
+        {
+          "id": "build-up-put-in",
+          "steps": [
+            {
+              "word": "build-put-in"
+            },
+            {
+              "word": "build-leave-out"
+            },
+            {
+              "phrase": "no-chili"
             }
           ]
         }
@@ -3513,6 +3569,27 @@
           "situation": "A step of the Build-up for \"have\"",
           "intent": "Say \"have sunscreen\" on its own.",
           "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "build-pay",
+          "situation": "A step of the Build-up for \"pay\"",
+          "intent": "Say \"pay\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "build-pay-separately",
+          "situation": "A step of the Build-up for \"pay\"",
+          "intent": "Say \"pay separately\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "build-can-pay-separately",
+          "situation": "A step of the Build-up for \"pay\"",
+          "intent": "Say \"can pay separately\" on its own.",
+          "sentence": "statement"
         }
       ],
       "buildUps": [
@@ -3527,6 +3604,23 @@
             },
             {
               "phrase": "have-sunscreen"
+            }
+          ]
+        },
+        {
+          "id": "build-up-pay",
+          "steps": [
+            {
+              "word": "build-pay"
+            },
+            {
+              "word": "build-pay-separately"
+            },
+            {
+              "word": "build-can-pay-separately"
+            },
+            {
+              "phrase": "split-bill"
             }
           ]
         }

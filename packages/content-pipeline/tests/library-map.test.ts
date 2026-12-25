@@ -44,7 +44,7 @@ test("the library has the agreed size", () => {
   expect(topics).toHaveLength(24);
   expect(phrases.length).toBeGreaterThanOrEqual(190);
   expect(phrases.length).toBeLessThanOrEqual(530);
-  expect(buildUps).toHaveLength(8);
+  expect(buildUps).toHaveLength(11);
   expect(toneItems).toHaveLength(40);
   const words = wordSets.flatMap((set) => set.words);
   expect(words.length).toBeGreaterThanOrEqual(75);
