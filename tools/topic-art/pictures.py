@@ -3,10 +3,8 @@ import math
 from parts import *
 RED,RED2,RED3='#e2583e','#b83f2c','#f58a70'
 YEL,YEL2,YEL3='#ffd83d','#e0c42c','#fff0a3'
-HAIR=V('hr')
 BLU,BLU2,BLU3='#6b8bb5','#506e98','#a9c0dd'
 GRN,GRN2,GRN3='#6f8f35','#4f621a','#a6bf5f'
-SK,SK1,SK2='#d99b72','#cb8b63','#bd7a54'
 TEA='#d9774a'
 floor=lambda y:R(0,y,160,160-y,V('g2'))
 def wheel(x,y,r,lo):
@@ -79,36 +77,6 @@ def fruit_set(lo=False):
     if lo:return o+T('translate(53 58) scale(1.240)',pineapple(1))+T('translate(106 45) scale(1.120)',bananas(1))+T('translate(108 109) scale(1.300)',mangosteen(1)),'leaf'
     o+=P('M14 118H146C148 134 140 142 128 142H32C20 142 12 134 14 118Z',V('b'))+P('M14 118H146C146.600 122 146.500 125.500 145.500 128.500H14.500C13.500 125.500 13.400 122 14 118Z',V('b3'))
     return o+T('translate(55 57) scale(1.050)',pineapple(0))+T('translate(105 48)',bananas(0))+T('translate(55 103) rotate(-7) scale(.840)',melon(0))+T('translate(130 104) scale(.820)',mangosteen_whole())+T('translate(107 110) scale(.940)',mangosteen(0)),'leaf'
-def hand(x,y,a,s=1):
-    "an open right palm that waves, one outline, thumb toward the head"
-    return T(f'translate({x} {y}) rotate({a}) scale({s})',P('M-10 9C-14 2 -14 -4 -15 -10L-19 -24C-20 -29 -14 -31 -12.500 -26L-8.500 -14C-8 -12.500 -7 -13 -7 -14.500L-8 -31C-8 -36 -1.800 -36 -1.500 -31L-.5 -15C-.3 -13.500 .8 -13.500 1 -15L3 -30C3.800 -35 9.500 -34 9 -29L7 -13C7 -11.500 8 -11 8.800 -12.500L13 -23C15 -27.500 20 -25 18.500 -20.500L14 -5C13.500 -2 14 0 16 -2L22 -8C26 -11.500 30 -7.500 27 -4L16 8C11 13 8.500 17 8 24H-7.500C-7.500 17 -8 13 -10 9Z',SK),P('M14 0C9 2 6 6 5.500 12C8.500 9 12 6 14 0Z',SK2),P('M-10 -4C-5 -1 2 -2 7 -6C3 0 -6 1 -10 -4Z',SK1))
-def greetings(lo=False):
-    "a neighbour of any age waves over a low wall; the bubble says that this is about talking"
-    o=R(50,22 if not lo else 28,78,110,V('g2'))
-    o+=P('M125 26H146C150.500 26 153 28.500 153 33V46C153 50.500 150.500 53 146 53H133C131 59 126 64 118 67C122 62 123 57 122.500 52.500C120 51.500 118.500 49 118.500 46V33C118.500 28.500 121 26 125 26Z',V('bub'))
-    b=P('M46 134C44 128 54 112 75 107H99C123 111 136 122 137 134Z','#94b04c')+P('M104 108.500C124 112 136 122 137 134H120C120 124 114 114 104 108.500Z',GRN)
-    b+=P('M30.700 98C31 104 32 111 36 119L45 110C42 105 41.600 101 41.800 96Z',SK)+P('M58 141C44 137 35 128 30.500 118L45 106.500C49 112 57 115.500 66 117Z','#94b04c')+P('M30.500 118L45 106.500L47.300 109.300L33 122Z',GRN)
-    b+=P('M78 92H98V107C98 115 78 115 78 107Z',SK2)+P('M74 107.500C78 118 97 118 101 107.500L97 106C94 112.500 82 112.500 79 106Z','#dfe8b8')
-    h=P('M61 66C57 44 69 30 88 29C108 28 119 43 115 66C114 76 113 83 109 88L103 80H73L67 88C63 82 61.500 75 61 66Z',HAIR)
-    h+=E(65.500,73,3.6,5.600,SK)+E(111,73,3.6,5.600,SK2)
-    h+=P('M66 62C65 84 75 98 88.500 98C102 98 112 84 111 62C109 48 68 48 66 62Z',SK)
-    h+=P('M102 54C108 65 106 86 92.500 97.700C105 95 111.500 80 111 62C110.500 57 107 54.500 102 54Z',SK1)
-    h+=P('M62 72C67 67 70 62 71 56C80 58 92 55 98 48C100 56 106 63 114 70C120 48 109 30 89 29.500C68 29 57 47 62 72Z',HAIR)+('' if lo else S('M72 45C75 40 80 37 86 36.500','#5d4850',3))
-    e='#33201c'
-    h+=E(79.500,70.500,2.200 if not lo else 3,2.900 if not lo else 3.900,e)+E(97.500,70.500,2.200 if not lo else 3,2.900 if not lo else 3.900,e)
-    if not lo:h+=S('M75.500 65C77.500 63.300 80.500 63.300 82.500 64.300M94.500 64.300C96.500 63 99.500 63 101.500 64.500',HAIR,1.7)+S('M88 73L86.500 78C87 79 88.500 79 89.500 78.600',SK2,1.9)+E(73.500,79.500,4,2.700,'#e29272')+E(103,79.500,3.600,2.700,'#d8805f')
-    h+=P('M77.500 81.500C84 84.500 92 84 99.500 80.500C99 88 95 92 89 92C83 92 78.500 88 77.500 81.500Z','#7a2b2a')+P('M79 82.200C85 84.800 92 84.300 98.200 81.500C98 85 94.500 87.300 89 87.300C84 87.300 80.500 85.500 79 82.200Z','#ffffff')
-    o+=T('translate(8 5) scale(.944)',b+T('rotate(-5 88 98)',h)+hand(32,82,-12,.76 if not lo else .8))
-    # a low garden wall with a plant on it
-    if lo:o=T('translate(-4 -5.200) scale(1.040)',o)
-    o+=R(0,134,160,26,V('wa'))+R(0,128,160,8,V('wa3'))
-    if lo:return o+R(52,136,4,24,V('wa2'))+R(112,136,4,24,V('wa2')),'rose'
-    o+=''.join(R(x,y,2.4,h,V('wa2')) for x,y,h in((38,136,11),(96,136,11),(66,149,11),(126,149,11)))+R(0,147,160,2.2,V('wa2'))
-    leaf=lambda x,y,r,c:P('M0 0C-5 -3 -6 -10 0 -16C6 -10 5 -3 0 0Z',c,f' transform="translate({x} {y}) rotate({r})"')
-    chili=lambda x,y,r:P('M-2.200 0H2.200C3 5 2 9.500 -.5 12.500C-2.500 9 -3 4 -2.200 0Z',RED,f' transform="translate({x} {y}) rotate({r})"')+R(x-2.200,y-2,4.4,2.6,GRN2,1)
-    o+=P('M134.500 112L135 84H137L137.500 112Z',GRN2)+leaf(136,88,0,'#94b04c')+leaf(136,92,-48,GRN)+leaf(136,92,50,GRN)+leaf(135,103,-78,GRN2)+leaf(137,103,78,GRN2)+leaf(136,99,-24,'#94b04c')+leaf(136,99,28,GRN)+chili(126,97,10)+chili(146,91,-12)+chili(141,87,172)
-    o+=P('M125 111H147L144 129H128Z','#c4694a')+P('M139 111H147L144 129H138Z','#a5523a')+R(123,107.500,26,5.5,'#d9805f',2)
-    return o,'rose'
 def greens(x,y,a,s=1,f=GRN,f2=GRN2):
     "pak choi leaf: wavy edge, one side folded into shade, thick white stem"
     return T(f'translate({x} {y}) rotate({a}) scale({s})',P('M-3.500 10C-5 0 -4.500 -8 -3 -16H3C4.500 -8 5 0 3.500 10Z','#eaf0d2'),P('M0 -9C-7 -7 -10 -11 -10 -14C-15 -16 -15 -22 -12 -25C-14 -31 -9 -36 -5 -36C-2 -41 5 -40 7 -36C12 -35 14 -30 12 -26C15 -22 14 -16 10 -14C10 -10 6 -7 0 -9Z',f),P('M0 -9C-7 -7 -10 -11 -10 -14C-15 -16 -15 -22 -12 -25C-14 -31 -9 -36 -5 -36C-3.500 -38.500 -1 -39.500 1 -39.500C-3 -30 -3 -18 0 -9Z',f2),P('M-1.500 -9L-.4 -32H.9L1.700 -9Z','#eaf0d2'))
@@ -169,6 +137,72 @@ def introducing(lo=False):
     p=P('M112 111H139C144 111 147 114 147 119V130C147 135 144 138 139 138H138C138.500 142 140.500 145 144 148C137 147 131 143.500 128.500 138H112C107 138 104 135 104 130V119C104 114 107 111 112 111Z','#e9836b')
     p+=S('M116 122C120 129 131 129 135 122','#ffffff',4)
     return b+q+p,'lilac'
+def street_food(lo=False):
+    "a food cart from the side: umbrella, glass case with skewers, steaming pot, two wheels"
+    o=E(80,146,60,4.500,V('sh'))
+    # umbrella pole and umbrella
+    o+=R(77,40,5,60,V('k2'))
+    o+=P('M14 46C18 20 46 10 80 10S142 20 146 46C140 41 131 41 124 46C117 41 105 41 97 46C91 41 69 41 63 46C55 41 43 41 36 46C29 41 20 41 14 46Z',GRN)
+    o+=P('M80 10C60 14 40 24 36 46C43 41 55 41 63 46C63 28 70 15 80 10Z','#f1f5d8')+P('M80 10C100 14 120 24 124 46C117 41 105 41 97 46C97 28 90 15 80 10Z','#f1f5d8')+P('M80 10C114 10 142 20 146 46C140 41 131 41 124 46C120 24 100 14 80 10Z',GRN2)+C(80,9.500,3,GRN2)
+    # glass case with grilled skewers
+    o+=R(18,62,56,36,V('b3'),3)+R(22,66,48,28,'#d3e8ef',2)
+    for x in(29,40.500,52,63.500) if not lo else (31,46,61):
+        w=1 if not lo else 1.35
+        o+=S(f'M{x} 66V93','#c98f4e',1.8*w)+''.join(R(x-3.800*w,y,7.600*w,6.400,c,2.600) for y,c in((70,'#b8623a'),(77.500,'#d08a4c'),(85,'#b8623a')))
+    # pot with steam
+    o+=P('M94 80H134V94C134 98 131 100 127 100H101C97 100 94 98 94 94Z',V('b'))+P('M121 80H134V94C134 98 131 100 127 100H116C120 97 121 92 121 88Z',V('b2'))+R(90,76,48,6.500,V('w2'),3)
+    if not lo:o+=''.join(P('M0 0C-6 -6 4 -9 1 -17C8 -10 -1 -6 0 0Z',V('w2'),f' transform="translate({x} 72) scale(1.150)"') for x in(105,113,121))
+    # counter, body, wheels
+    o+=R(12,98,136,8,YEL,3)+P('M18 106H142L139 132H21Z',RED)+P('M124 106H142L139 132H121Z',RED2)
+    o+=('' if lo else R(30,112,40,14,RED3,2.500)+R(82,112,32,14,RED3,2.500))
+    o+=S('M146 101H152',V('k2'),4.500)
+    for x in(44,116):o+=C(x,132,14,V('k'))+C(x,132,8.500,V('rim'))+C(x,132,3,V('k2'))
+    return floor(128)+o,'rose'
+def home(lo=False):
+    "a delivery at the front door: food in a bag on the handle, a parcel on the mat"
+    D,D1,D2='#5f9ea0','#4b8486','#7db8b8'
+    o=floor(126)+R(26,14,74,116,V('w'))+R(32,20,62,108,D)+P('M84 20H94V128H84Z',D1)
+    o+=''.join(R(40,y,38,h,D1,2)+R(42,y+2,34,h-2,D2,2) for y,h in((28,34),(72,44)))
+    if not lo:o+=R(108,40,20,26,V('w2'),3)+C(118,48,3.600,V('k2'))+R(112.500,56,11,3,V('b2'),1.500)
+    # mat
+    o+=P('M20 131H104L112 143H12Z','#8a6a86')+('' if lo else P('M25 134H99L103 140H21Z','#a585a0'))
+    # a take-away bag on the handle, with a fork and a spoon on it
+    b=S('M-9 4C-9 -10 -5 -18 0 -18S9 -10 9 4',GRN,3.200)+P('M-19 2H19L22 42C22 45 20 47 17 47H-17C-20 47 -22 45 -22 42Z',GRN3)+P('M10 2H19L22 42C22 45 20 47 17 47H8C12 42 12 18 10 2Z',GRN)
+    b+=S('M-7 24V38','#ffffff',3.200)+E(-7,18,4.200,6,'#ffffff')+S('M5 23V38','#ffffff',3.200)+P('M0 12H2.200V18H3.900V12H6.100V18H7.800V12H10V20C10 23 8 25 5 25S0 23 0 20Z','#ffffff')
+    o+=T('translate(70 83.500) scale(.880)' if not lo else 'translate(68 85) scale(1)',b)+S('M86 70H66',YEL,4.600)+C(87,70,4,YEL2)
+    o+=E(125,144,30,3.500,V('sh'))
+    # parcel
+    p=P('M0 14L10 0H58L48 14Z','#e0b07a')+R(0,14,48,40,'#cf9a62',1.500)+P('M48 14L58 0V40L48 54Z','#a97744')+P('M19 14L29 0H37L29 14V28L24 25L19 28Z','#f3dfc0')+('' if lo else R(6,42,14,7,'#f7ead6',1.200))
+    o+=T('translate(101 101) scale(.8)' if not lo else 'translate(96 94) scale(.940)',p)
+    return o,'lilac'
+def muay_thai(lo=False):
+    "a pair of blue gloves hangs by its laces from the rope of a boxing ring"
+    G,G1,G2=BLU2,'#3d5779',BLU
+    o=R(0,124,160,36,V('g2'))
+    # corner post with its pad, and three ropes
+    for y,c in((36,RED),(74,V('b2')),(112,RED)):o+=R(0,y,160,6,c)+R(0,y+4,160,2,{RED:RED2,YEL:YEL2}.get(c,V('b2')))
+    o+=E(138,143,20,3.600,V('sh'))+R(124,134,28,8,V('b2'),2)+R(128,16,20,120,V('b'),3)+R(140,16,8,120,V('b2'),3)+R(124,26,28,30,YEL,5)+P('M143 26H147C150 26 152 28 152 31V51C152 54 150 56 147 56H143Z',YEL2)
+    glove=P('M-13 -30H13V-12H-13Z',YEL)+P('M5 -30H13V-12H5Z',YEL2)+S('M-13 -21H13',RED,3.500)
+    glove+=P('M-15 -13H15C22 -4 25 8 23 20C21 34 11 41 -1 41C-14 41 -22 33 -23 20C-24 8 -21 -4 -15 -13Z',G)+P('M8 -13H15C22 -4 25 8 23 20C21 34 11 41 -1 41C10 36 16 28 16 14C16 2 13 -6 8 -13Z',G1)
+    glove+=P('M-17 -9C-27 -7 -33 2 -32 13C-31 21 -24 24 -19 20C-14 16 -15 8 -14 2Z',G2)+S('M-14 1C-14 9 -14 16 -19 20.500',G1,2.400)
+    if not lo:glove+=S('M-9 28C-4 32 4 32 9 28',G2,2.600)+S('M-8 -5C-3 -3 3 -3 8 -5',G2,2.400)
+    # laces over the top rope
+    o+=S('M49 62C54 50 61 41 68 36M80 66C79 54 75 43 70 36',V('k2'),3.200)
+    o+=T('translate(88 97) rotate(-13) scale(-1.02 1.02)',glove)+T('translate(42 92) rotate(11) scale(1.02)',glove)
+    o+=R(61,33,17,11,V('k2'),3)+('' if lo else S('M64 44L60 53M76 43L84 51',V('k2'),2.800))
+    return o,'rose'
+def greetings(lo=False):
+    "two birds chat on a wire; one lifts a wing to say hello"
+    def bird(x,y,s,flip,c,c1,c2,wave):
+        b=P('M-20 10L-41 19L-37 9L-43 4Z' if not lo else 'M-18 10L-33 18L-30 9L-35 3Z',c1)+S('M-3 24V32M6 24V32M-5 33H1M4 33H10','#c9703a',2.800)
+        b+=P('M-26 8C-24 -8 -10 -12 -2 -22C4 -32 20 -34 27 -24C32 -16 28 -6 26 4C23 20 10 28 -3 27C-16 26 -26 20 -26 8Z',c)+P('M26.500 0C24 20 10 28 -3 27C-10 26.500 -15 25 -18.500 22C0 26 12 14 14 -4C18 -4 24 -4 26.500 0Z',c2)
+        b+=(P('M27 -24L41 -24L29 -16Z',YEL2)+P('M28 -17L38 -13L27 -10Z',YEL2) if wave else P('M28 -22L41 -16L28 -11Z',YEL2))+E(18,-20,3 if not lo else 4,3.400 if not lo else 4.400,'#33201c')+('' if lo else C(19,-21.300,1.100,'#ffffff')+E(13,-11,3.600,2.400,c2))
+        b+=P('M5 0C-6 9 -23 3 -27 -8L-21 -9C-29 -12 -33 -18 -34 -25L-27 -25C-33 -30 -35 -36 -34 -43C-13 -39 5 -23 5 0Z',c1) if wave else P('M4 -4C6 8 -4 18 -24 14C-20 4 -8 -6 4 -4Z',c1)
+        return T(f'translate({x} {y}) scale({-s if flip else s} {s})',b)
+    o=R(0,131,160,3.400 if not lo else 5,V('k2'))
+    o+=bird(43 if not lo else 38,101.500 if not lo else 98.500,.9 if not lo else 1,False,'#e9836b','#cf654e','#f4ab95',True)+bird(119 if not lo else 123,102.500 if not lo else 100,.87 if not lo else .95,True,BLU,BLU2,BLU3,False)
+    o+=P('M78 9H120C126 9 129 12 129 18V33C129 39 126 42 120 42H92C88 47 83 50 75 51C78 48 79 46 78.500 42H78C72 42 69 39 69 33V18C69 12 72 9 78 9Z',V('w'))+''.join(C(x,25.500,4 if not lo else 5,BLU2) for x in(85,99,113))
+    return o,'blue'
 # By the id of the Topic or the Word Set.
-TOPICS={'greetings':greetings,'getting-around':getting_around,'shopping':shopping,'first-days':first_days,'introducing-yourself':introducing}
+TOPICS={'greetings':greetings,'getting-around':getting_around,'shopping':shopping,'first-days':first_days,'introducing-yourself':introducing,'street-food':street_food,'home':home,'muay-thai':muay_thai}
 WORD_SETS={'fruits':fruit_set}

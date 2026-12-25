@@ -1,16 +1,13 @@
 """Shared parts of the pictures: the colours that differ by theme, the four grounds and short names for SVG shapes."""
 THEME={ # light, dark
- 'wa':('#a3b5d0','#85757e'),'wa2':('#8197b8','#64565e'),'wa3':('#c3d1e6','#a08e98'),   # garden wall
- 'hr':('#33262b','#110c0f'),   # hair
  'rim':('#a3b5d0','#c2c2cc'),'sh':('#a3b5d0','#1f2126'),   # wheel rims, shadow on the floor
- 'bub':('#506e98','#f1f1f5'),   # speech bubble
  'ri':('#6a2632','#8f3848'),'ri2':('#a8434f','#c05864'),'ri3':('#4e1a26','#6e2837'),   # mangosteen rind, inside, shade
  'b':('#a3b5d0','#8a8a96'),   # built things, as the plates of Food
  'b2':('#8197b8','#686874'),  # their shade
  'b3':('#f1f5fa','#a0a0ac'),  # their light side
  'w':('#ffffff','#f1f1f5'),   # white things
  'w2':('#c3cfe0','#c3c3cd'),  # shade on white
- 'k':('#1d3350','#74747f'),   # darkest: tyres, hair, screens
+ 'k':('#1d3350','#74747f'),   # darkest: tyres and screens
  'k2':('#35506f','#9a9aa6'),  # light on darkest
 }
 def P(d,f,k=''):return f'<path d="{d}" fill="{f}"{k}/>'
