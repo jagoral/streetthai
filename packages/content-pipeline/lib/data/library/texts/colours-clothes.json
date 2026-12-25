@@ -39,9 +39,9 @@
     "line": "มี=mii:m=have สี=sǐi:r=colour ดำ=dam:m=black ไหม=mái:h=or_not? *",
     "replies": [
       {
-        "meaning": "Yes, here you are.",
+        "meaning": "Yes, we do.",
         "question": false,
-        "line": "มี=mii:m _ นี่=nîi:f *"
+        "line": "มี=mii:m *"
       },
       {
         "meaning": "Black is sold out.",
@@ -119,9 +119,9 @@
     ]
   },
   "too-tight": {
-    "meaning": "It's too tight.",
-    "tip": "Here bpai means too much, not go. If it is too loose instead, say lǔam (loose) in place of káp.",
-    "line": "คับ=káp:h=tight ไป=bpai:m=too_much *",
+    "meaning": "It's too small.",
+    "tip": "Here bpai means too much, not go. If it is too big instead, say yài, big, in place of lék.",
+    "line": "เล็ก=lék:h=small ไป=bpai:m=too_much *",
     "replies": [
       {
         "meaning": "Try a bigger one.",

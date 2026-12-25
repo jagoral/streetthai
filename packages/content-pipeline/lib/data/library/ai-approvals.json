@@ -1584,19 +1584,15 @@
     "date": "2026-12-25"
   },
   "didnt-mean-to": {
-    "textHash": "7734d98d915d0c71d5519ca01bc78b5686911712597e556ea2d556a2165ba21c",
-    "verdict": "hold",
-    "risk": "high",
-    "reasons": [
-      "It is about health, medicine or danger, and nobody checked its facts against an official source.",
-      "The word for sorry stands bare, with the polite particle only at the very end. To a stranger whose foot you stepped on, the particle belongs right after sorry, where the apology itself is heard; without it the apology sounds a little abrupt.",
-      "Street reader (Claude Sonnet 5.6) would say \"ขอโทษครับ ไม่ได้ตั้งใจ\"."
-    ],
+    "textHash": "c251d80110d678d196182936d44eb5245e8ee8fc5a44750f3d27b3a3b8d903b1",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
       "wordOrder": 2,
-      "register": 1,
+      "register": 2,
       "brevity": 2,
       "replies": 2,
       "consistency": 2
@@ -2976,17 +2972,19 @@
     "date": "2026-12-25"
   },
   "have-an-umbrella": {
-    "textHash": "f7da91617941dba81ab8366d3143d9ee610d5353a3b9c46cdbf50127a67b4e86",
+    "textHash": "13b4d8ae1e36914b24d9533003aaf936fc0baa74042fd1a40358688144eda320",
     "verdict": "approve",
     "risk": "medium",
-    "reasons": ["Film subtitles have these words far more often in the order \"นี่ มี\"."],
+    "reasons": [
+      "The second reply says that it will stop soon, but neither the reply nor the rest of the card mentions rain, so a learner may not know what will stop. Name the rain in the reply, or say in the tip that it is raining."
+    ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
       "wordOrder": 2,
       "register": 2,
       "brevity": 2,
-      "replies": 2,
+      "replies": 1,
       "consistency": 2
     },
     "reviewers": [
@@ -2999,13 +2997,10 @@
     "date": "2026-12-25"
   },
   "have-it-in-black": {
-    "textHash": "4e66a8648ff630597310695acc9f097da6f54dca07cccd65b27e6ffe96361dd7",
-    "verdict": "hold",
-    "risk": "high",
-    "reasons": [
-      "Street reader (Claude Sonnet 5.6), reply 1: A bare มี before นี่ sounds clipped and abrupt from a seller, who would say มีครับ or มีค่ะ and then offer the item.",
-      "Film subtitles have these words far more often in the order \"นี่ มี\"."
-    ],
+    "textHash": "e275693910c1d792caaefd230647885b10cb8d867103d8df5148e39d5059f29c",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -7976,13 +7971,10 @@
     "date": "2026-12-25"
   },
   "thank-you-for-today": {
-    "textHash": "30da59df919895c9adffdaad9636f3c98bee063ec7b887e53f83900835a88369",
+    "textHash": "673050b541d3b65d23dfdddd0a7045e97baa2d83c7f93fec094ebffb572fff58",
     "verdict": "approve",
-    "risk": "medium",
-    "reasons": [
-      "Street reader (Claude Sonnet 5.6) would say \"วันนี้ขอบคุณมากครับ\".",
-      "Street reader (Claude Sonnet 5.6), reply 1: A bare ยินดี sounds like service or translated English from a host; ไม่เป็นไร or ยินดีมากเลย is what people say."
-    ],
+    "risk": "low",
+    "reasons": [],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -8382,10 +8374,10 @@
     "date": "2026-12-25"
   },
   "too-tight": {
-    "textHash": "e50c6531e10ed1b1be20de4d896747c501af354d90312abbda916d37c04f9584",
+    "textHash": "111f56fd13f07c5a9285fc8bf60ddb6b802da0e5e3ee0d5f9e17ade68a01bfa4",
     "verdict": "approve",
-    "risk": "medium",
-    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"เล็กไปครับ\"."],
+    "risk": "low",
+    "reasons": [],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -9316,12 +9308,11 @@
     "date": "2026-12-25"
   },
   "when-boat-back": {
-    "textHash": "0c5db3944bdccae9fefd33ccacdd20e20da812b05e65627466af237e6167fb51",
+    "textHash": "7127cfe885e65f81f6e203b9a9fc55e64a601ec11e47edf98e851d5c923cadfd",
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
-      "The card says \"come back\" but the Word Meaning says \"go back\". The Thai has no direction word, so the card should use one wording, such as \"go back\" or \"return\", in both places.",
-      "Street reader (Claude Sonnet 5.6), reply 2: The phrase หลังอาหารเที่ยง is a bit bookish; in speech people say หลังเที่ยง or หลังกินข้าวเที่ยง."
+      "The card's meaning says \"come back\", but the Word Meaning says \"go back\". The Thai verb covers both, so the card leaves open whether the time is when the boat leaves for the return trip or when it arrives back at the pier. The tip about how long you can stay points to the departure. Use one wording in both places."
     ],
     "scores": {
       "meaning": 2,
@@ -12620,10 +12611,10 @@
     "date": "2026-12-25"
   },
   "word-football": {
-    "textHash": "5e49ca5776b9465c36bda2d137dafabbd468b644369ccff5c1a5c3744119a9b9",
-    "verdict": "hold",
-    "risk": "high",
-    "reasons": ["The dictionary says \"บอล\" as bɔn or bɔl, and we spell \"บอล\" bɔɔn."],
+    "textHash": "c59f0e5e5959ca37764dc51d8be9219e94812ab8aa48a2d1bdbb8575fc354b37",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -13059,21 +13050,18 @@
     "date": "2026-12-25"
   },
   "word-hair": {
-    "textHash": "851b423d808b56e023ad1b864dbdde27ab0d416564a8ad0a3618c22108074c6c",
-    "verdict": "hold",
-    "risk": "high",
+    "textHash": "14980f4e1426019ea4d773346b2f8e044208d54db4e3a1f15e782d11f5b2a652",
+    "verdict": "approve",
+    "risk": "medium",
     "reasons": [
-      "Blind reader (Gemini 4 Neon), line: เส้นผม refers specifically to hair strands, whereas the normal everyday word for hair on the head is simply ผม.",
-      "In everyday speech people say only the second syllable for hair. This full form is clear on its own, because the short word is also the male word for \"I\", but it is longer and a little more careful than normal speech.",
-      "Street reader (Claude Sonnet 5.6), line: เส้นผม means strands of hair; the everyday word on its own is ผม.",
-      "Street reader (Claude Sonnet 5.6) would say \"ผม\"."
+      "Said on its own, this word is heard first as the male word for \"I\"; it means \"hair\" only in context. It is the right everyday word for hair on the head, but the card has no tip that says it sounds the same as \"I\"."
     ],
     "scores": {
-      "meaning": 2,
+      "meaning": 1,
       "naturalness": 2,
       "wordOrder": 2,
       "register": 2,
-      "brevity": 1,
+      "brevity": 2,
       "replies": 2,
       "consistency": 2
     },
@@ -15351,13 +15339,10 @@
     "date": "2026-12-25"
   },
   "word-programmer": {
-    "textHash": "55512bc0f05591c2cac9f3a7fe52410e50e72acc10407da2b9e26620c8acfaf9",
-    "verdict": "hold",
-    "risk": "high",
-    "reasons": [
-      "The dictionary says \"โปรแกรมเมอร์\" as bproo-grɛm-mə̂ə, and we spell \"โปรแกรมเมอร์\" bproo-grɛɛm-mə̂ə.",
-      "\"โปรแกรมเมอร์\" is said falling, although its letters say mid."
-    ],
+    "textHash": "4a2c24b2b9da289f14197542fd71344963892f11eaa8379d36d1d62e9715a2f3",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["\"โปรแกรมเมอร์\" is said falling, although its letters say mid."],
     "scores": {
       "meaning": 2,
       "naturalness": 2,

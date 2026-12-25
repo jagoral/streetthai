@@ -47,15 +47,13 @@ export function spacingProblems(where: string, line: GeneratedLine): readonly st
 /** A line both voices share must fit both, so it cannot hold a pronoun only one of them uses. */
 export function sharedLineProblems(where: string, line: GeneratedLine): readonly string[] {
   return line.words
-    .filter(({ thai }) => thai === malePronoun || thai === femalePronoun)
+    .filter((word) => saysMaleI(word) || word.thai === femalePronoun)
     .map(({ thai }) => `${where}: "${thai}" fits one voice only.`);
 }
 
 /** Problems in a line that only the female voice says. */
 export function femaleLineProblems(where: string, line: GeneratedLine): readonly string[] {
-  return line.words.some(({ thai }) => thai === malePronoun)
-    ? [`${where}: a woman does not say "${malePronoun}".`]
-    : [];
+  return line.words.some(saysMaleI) ? [`${where}: a woman does not say "${malePronoun}".`] : [];
 }
 
 export interface SpokenLine {
@@ -91,6 +89,11 @@ export function spokenBy(
     ],
     ...explained,
   };
+}
+
+/** The man's word for "I" is also the everyday word for hair, which both voices say. */
+function saysMaleI({ thai, meaning }: GeneratedWord): boolean {
+  return thai === malePronoun && meaning !== "hair";
 }
 
 function endsHigh({ words }: GeneratedLine): boolean {

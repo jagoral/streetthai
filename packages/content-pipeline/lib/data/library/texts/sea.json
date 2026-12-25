@@ -56,9 +56,9 @@
     "line": "มี=mii:m=have ร่ม=rôm:f=umbrella ไหม=mái:h=or_not? *",
     "replies": [
       {
-        "meaning": "Yes, here you are.",
+        "meaning": "Yes, I do.",
         "question": false,
-        "line": "มี=mii:m _ นี่=nîi:f *"
+        "line": "มี=mii:m *"
       },
       {
         "meaning": "No, but it will stop soon.",
@@ -216,7 +216,7 @@
       {
         "meaning": "After lunch.",
         "question": false,
-        "line": "หลัง=lǎng:r อาหาร=aa:m-hǎan:r เที่ยง=tîang:f *"
+        "line": "หลัง=lǎng:r กิน=gin:m ข้าว=kâao:f เที่ยง=tîang:f *"
       }
     ]
   },

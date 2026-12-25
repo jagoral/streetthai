@@ -499,7 +499,7 @@ export const wordSets: readonly MapWordSet[] = [
     id: "head-and-face",
     title: "Head and face",
     endsOnPhraseId: "a-haircut",
-    note: "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm.",
+    note: "Do not touch anyone's head, the most respected part. Pǒm is hair, and also a man's word for I.",
     words: [
       { id: "word-head", meaning: "head" },
       { id: "word-hair", meaning: "hair" },

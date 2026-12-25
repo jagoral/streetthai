@@ -1315,15 +1315,15 @@
           "kind": "phrase",
           "id": "didnt-mean-to",
           "situation": "Everyday reactions, Nat's news",
-          "intent": "Apologise for an accident, such as stepping on a foot or knocking over a glass: sorry, not, on purpose.",
+          "intent": "Say after an apology that it was an accident, such as stepping on a foot or knocking over a glass: not, did, on purpose (mâi dâai dtâng-jai). Without the word for sorry: the Learner says that first, as its own polite line.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: Sorry, I didn't mean to.",
+            "The line means: I didn't mean to.",
             "Said to: A Thai friend, such as Nat. Address: Their nickname.",
             "They may reply: Never mind.",
             "They may reply: It's a small thing.",
-            "From an earlier review: The tip, in exactly these words: Say it right away, for a small accident such as a spilled drink or a step on someone's foot. The second reply: a small matter, said kindly by the person it happened to."
+            "From an earlier review: Keep the two replies and the Word Meanings of the words that stay. The tip, in exactly these words: First say kɔ̌ɔ-tôot, sorry, with the polite word. Then say this, for a small accident such as a spilled drink."
           ]
         },
         {
@@ -3472,7 +3472,7 @@
       "title": "Colours and clothes",
       "about": {
         "access": "pass",
-        "story": "Two rows on, you and Nat both need a shirt for the temple. You cannot agree on a colour. The first one is too tight, and the red one wins.",
+        "story": "Two rows on, you and Nat both need a shirt for the temple. You cannot agree on a colour. The first one is too small, and the red one wins.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -3574,10 +3574,10 @@
           "notes": [
             "The line means: Do you have it in black?",
             "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
-            "They may reply: Yes, here you are.",
+            "They may reply: Yes, we do.",
             "They may reply: Black is sold out.",
             "What a Learner swaps in: any colour",
-            "From an earlier review: Keep the line, the Word Meanings, the tip and the second reply. Do not use the loanword for size: nobody can confirm its tone."
+            "From an earlier review: Keep the line, the Word Meanings, the tip and the second reply. The first reply is only the word for have, with the polite word. Do not use the loanword for size: nobody can confirm its tone."
           ]
         },
         {
@@ -3615,15 +3615,15 @@
           "kind": "phrase",
           "id": "too-tight",
           "situation": "Colours and clothes, Try it on",
-          "intent": "Say a piece of clothing does not fit because it is too small.",
+          "intent": "Say that a piece of clothing does not fit because it is too small: small, too much. The shortest everyday line.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: It's too tight.",
+            "The line means: It's too small.",
             "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: Try a bigger one.",
             "They may reply: It stretches.",
-            "From an earlier review: Keep the line, the Word Meanings, the tip and the second reply. The first reply: try, piece of clothing, bigger than this. Do not use the loanword for size: nobody can confirm its tone. The Word Meaning of bpai is too_much. The tip says that bpai here means too much, not go, and gives lǔam, loose, to swap in."
+            "From an earlier review: Do not use the word for tight: the recorded voice makes it sound like the word for drive. Use the plain word for small. The Word Meaning of the last word is too_much. The tip says that bpai here means too much, not go, and gives yài, big, to swap in. The first reply: try, piece of clothing, bigger than this. Keep the second reply. Do not use the loanword for size: nobody can confirm its tone."
           ]
         },
         {
@@ -6000,9 +6000,9 @@
           "notes": [
             "The line means: Do you have an umbrella?",
             "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: Yes, here you are.",
+            "They may reply: Yes, I do.",
             "They may reply: No, but it will stop soon.",
-            "From an earlier review: The tip, in exactly these words: In a shop it asks if they sell umbrellas."
+            "From an earlier review: Keep the line, the Word Meanings and the second reply. The first reply is only the word for have, with the polite word. The tip, in exactly these words: In a shop it asks if they sell umbrellas."
           ]
         },
         {
@@ -6118,7 +6118,7 @@
             "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
             "They may reply: At four in the afternoon.",
             "They may reply: After lunch.",
-            "From an earlier review: The tip, in exactly these words: Ask this before you pay, so that you know how long you can stay."
+            "From an earlier review: Keep the line, the Word Meanings and the first reply. The second reply uses everyday words for lunch: after, eat, rice, noon. The tip, in exactly these words: Ask this before you pay, so that you know how long you can stay."
           ]
         },
         {
@@ -6387,9 +6387,9 @@
           "notes": [
             "The line means: Thank you so much for today.",
             "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: It was my pleasure.",
+            "They may reply: Thank you for coming.",
             "They may reply: Come again any time.",
-            "From an earlier review: Today, thank you, a lot, and a warm ná before the polite word. Keep the tip."
+            "From an earlier review: Keep the line, the Word Meanings, the tip and the second reply. The first reply is what a host says at the door: thank you, that, come, softener."
           ]
         },
         {
@@ -9813,7 +9813,7 @@
           "intent": "Say \"head\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm."
+            "Do not touch anyone's head, the most respected part. Pǒm is hair, and also a man's word for I."
           ]
         },
         {
@@ -9823,7 +9823,7 @@
           "intent": "Say \"hair\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm."
+            "Do not touch anyone's head, the most respected part. Pǒm is hair, and also a man's word for I."
           ]
         },
         {
@@ -9833,7 +9833,7 @@
           "intent": "Say \"face\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm."
+            "Do not touch anyone's head, the most respected part. Pǒm is hair, and also a man's word for I."
           ]
         },
         {
@@ -9843,7 +9843,7 @@
           "intent": "Say \"eye\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm."
+            "Do not touch anyone's head, the most respected part. Pǒm is hair, and also a man's word for I."
           ]
         },
         {
@@ -9853,7 +9853,7 @@
           "intent": "Say \"ear\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm."
+            "Do not touch anyone's head, the most respected part. Pǒm is hair, and also a man's word for I."
           ]
         },
         {
@@ -9863,7 +9863,7 @@
           "intent": "Say \"nose\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm."
+            "Do not touch anyone's head, the most respected part. Pǒm is hair, and also a man's word for I."
           ]
         },
         {
@@ -9873,7 +9873,7 @@
           "intent": "Say \"mouth\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm."
+            "Do not touch anyone's head, the most respected part. Pǒm is hair, and also a man's word for I."
           ]
         },
         {
@@ -9883,7 +9883,7 @@
           "intent": "Say \"tooth\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm."
+            "Do not touch anyone's head, the most respected part. Pǒm is hair, and also a man's word for I."
           ]
         },
         {
@@ -9893,13 +9893,13 @@
           "intent": "Say \"neck\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm."
+            "Do not touch anyone's head, the most respected part. Pǒm is hair, and also a man's word for I."
           ]
         }
       ],
       "buildUps": [],
       "wordSet": {
-        "note": "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm.",
+        "note": "Do not touch anyone's head, the most respected part. Pǒm is hair, and also a man's word for I.",
         "endsOn": "a-haircut"
       }
     },

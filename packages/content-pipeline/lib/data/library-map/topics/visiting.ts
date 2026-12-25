@@ -178,12 +178,12 @@ export const visiting: MapTopic = {
           meaning: "Thank you so much for today.",
           intent:
             "Thank the host as you leave: thank you, for, today. Only if Thai people really say it so; if not, the closest everyday line.",
-          hint: "Today, thank you, a lot, and a warm ná before the polite word. Keep the tip.",
+          hint: "Keep the line, the Word Meanings, the tip and the second reply. The first reply is what a host says at the door: thank you, that, come, softener.",
           sentence: "statement",
           to: "friend",
           verbs: [],
           warnings: [],
-          replies: ["It was my pleasure.", "Come again any time."],
+          replies: ["Thank you for coming.", "Come again any time."],
         },
         {
           id: "come-and-visit-me",
