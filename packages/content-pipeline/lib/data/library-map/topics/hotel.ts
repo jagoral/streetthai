@@ -131,7 +131,9 @@ export const hotel: MapTopic = {
         {
           id: "checkout-time",
           meaning: "What time is check-out?",
-          intent: "Ask until when you can keep the room: check out, what time.",
+          intent:
+            "Ask until when you can keep the room: give back, room, what time (kʉʉn hɔ̂ng gìi-moong). Do not use the loanword for check-out: no dictionary confirms its tones.",
+          hint: "No word for must: the short line is just as polite. Keep the replies and the tip.",
           sentence: "question",
           to: "staff",
           verbs: [],
@@ -140,10 +142,10 @@ export const hotel: MapTopic = {
         },
         {
           id: "checking-out",
-          meaning: "I'm checking out.",
+          meaning: "I'd like to check out.",
           intent:
-            "Hand back the key at the front desk, in one short word: check out. No opening word, as with the bill.",
-          hint: "The tip, in exactly these words: Put the key on the desk as you say it.",
+            "Hand back the room at the front desk: ask to, give back, room (kɔ̌ɔ kʉʉn hɔ̂ng). Do not use the loanword for check-out: no dictionary confirms its tones.",
+          hint: "The tip, in exactly these words: Put the key on the desk as you say it. The staff may also use the English word, check-out.",
           sentence: "statement",
           to: "staff",
           verbs: [],

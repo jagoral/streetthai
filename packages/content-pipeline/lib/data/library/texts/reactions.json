@@ -16,9 +16,9 @@
         "line": "ไม่เป็นไร=mâi:f-bpen:m-rai:m *"
       },
       {
-        "meaning": "Are you OK?",
-        "question": true,
-        "line": "เป็น=bpen:m อะไร=à:l-rai:m ไหม=mái:h *"
+        "meaning": "It's a small thing.",
+        "question": false,
+        "line": "เรื่อง=rʉ̂ang:f เล็ก=lék:h *"
       }
     ]
   },

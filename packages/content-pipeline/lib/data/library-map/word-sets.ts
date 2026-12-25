@@ -202,7 +202,7 @@ export const wordSets: readonly MapWordSet[] = [
       { id: "word-but", meaning: "but" },
       { id: "word-because", meaning: "because" },
       { id: "word-with-someone", meaning: "with; and (between two things)" },
-      { id: "word-then-after-that", meaning: "then (after that)" },
+      { id: "word-then-after-that", meaning: "and then; and also" },
     ],
   },
   {
