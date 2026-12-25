@@ -66,7 +66,10 @@ export function createFocusReturn(): FocusReturn {
       );
       if (element === null || name !== last) return;
       last = undefined;
-      element.scrollIntoView({ block: "center", behavior: "instant" });
+      showInMiddle(element);
+      requestAnimationFrame(() => {
+        if (document.activeElement === element) showInMiddle(element);
+      });
     },
     returnElsewhere(list, element) {
       const index = openers.findLastIndex(({ name }) => isIn(list, name));
@@ -99,6 +102,11 @@ export function createFocusReturn(): FocusReturn {
       if (last !== undefined && isIn(list, last)) last = undefined;
     },
   };
+}
+
+/** The router puts back the scroll of a page after its controls took the focus, so this is called again then. */
+function showInMiddle(element: HTMLElement): void {
+  element.scrollIntoView({ block: "center", behavior: "instant" });
 }
 
 function isIn(list: string, name: string): boolean {

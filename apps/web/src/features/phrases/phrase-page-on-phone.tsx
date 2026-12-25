@@ -1,5 +1,6 @@
 import { phraseGate } from "@streetthai/content";
 import { getRouteApi, useNavigate } from "@tanstack/react-router";
+import { useEffect, useRef } from "react";
 import { useAccess } from "../../billing/access-store.ts";
 import { forgetListStart } from "../../lib/list-start.ts";
 import { listSearch } from "../saved/list-search.ts";
@@ -19,7 +20,8 @@ import { usePhraseCards } from "./use-phrase-cards.ts";
 
 /**
  * The open phrase on a phone. The address of its replies opens the same card with the first reply large. Every
- * phrase opens in this one page, so the player stays while the Learner goes on.
+ * phrase opens in this one page, so the player stays while the Learner goes on. Back then leads to the row of the
+ * phrase that is open now.
  */
 export function PhrasePageOnPhone() {
   const { card } = phrase.useLoaderData();
@@ -47,9 +49,18 @@ export function PhrasePageOnPhone() {
       stage.returnsTo = { id: simple.id, step: undefined };
     });
   const topic = content.topics.find(({ id }) => id === card.topicId);
-  if (topic === undefined) return null;
-  const listName = list ?? (set === undefined ? phrasesOf(topic.id) : wordsOf(set.id));
+  const listName = list ?? (set === undefined ? phrasesOf(card.topicId) : wordsOf(set.id));
   const standsAlone = list === "words" || set !== undefined || simple !== undefined;
+  const hasMoved = useRef(false);
+  useEffect(() => {
+    if (standsAlone) return;
+    const wasMoved = hasMoved.current;
+    hasMoved.current = focusReturn.follow(listName, card.id);
+    if (!hasMoved.current && !wasMoved) return;
+    stage.lastOpen.set(listName, card.id);
+    forgetListStart(listName);
+  }, [card.id, focusReturn, listName, stage, standsAlone]);
+  if (topic === undefined) return null;
   const isInTopic = !standsAlone && list !== "saved";
   return (
     <PhraseCardScreen
@@ -85,7 +96,12 @@ export function PhrasePageOnPhone() {
           <AlsoSayRow fuller={fuller} simple={id} memory={id === card.id ? stage : undefined} />
         );
       }}
-      onBack={toRow ?? (() => listScroll.returnTo(listName))}
+      onBack={
+        toRow ??
+        (() => {
+          if (!hasMoved.current) listScroll.returnTo(listName);
+        })
+      }
       onDone={() => {
         if (toRow !== undefined) {
           toRow();
