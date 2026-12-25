@@ -118,7 +118,7 @@ test.each(["/phrases/words/numbers", "topic"])(
     const foot = document.querySelector('[data-slot="screen-footer"]');
     if (foot === null) throw new Error("the stage has no bar");
     const { left, top } = boxOf(foot);
-    expect(foot.contains(document.elementFromPoint(left - 12, top + 20))).toBe(true);
+    expect(foot.contains(document.elementFromPoint(left - 12, top + 2))).toBe(true);
   },
 );
 
