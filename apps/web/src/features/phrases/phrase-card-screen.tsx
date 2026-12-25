@@ -240,10 +240,15 @@ export function PhraseCardScreen({
         />
       </PhraseSwipe>
       <p aria-live="polite" className="sr-only">
-        {hasMoved &&
-          place !== undefined &&
-          `Phrase ${place.at} of ${place.of}: ${asTitle(card.meaning)}`}
-        {hasMoved && sceneText !== undefined && `. ${sceneText}`}
+        {hasMoved && place !== undefined && (
+          <span>{`Phrase ${place.at} of ${place.of}: ${asTitle(card.meaning)}`}</span>
+        )}
+        {hasMoved && sceneText !== undefined && (
+          <>
+            {/[.!?]$/.test(asTitle(card.meaning)) ? " " : ". "}
+            <span>{sceneText}</span>
+          </>
+        )}
       </p>
     </ScreenFrame>
   );

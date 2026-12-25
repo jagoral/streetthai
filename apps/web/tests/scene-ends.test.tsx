@@ -6,7 +6,7 @@ import { wordSetCatalog } from "./word-set-library.ts";
 
 useAppPage("streetthai-scene-ends-test", [390, 844]);
 
-const ends = page.getByText(/^“Breakfast at Lek's” ends here\./);
+const ends = page.getByText(/^“Breakfast at Lek's” ends here\. Next:/);
 
 test("the phrase page shows the place in the Scene, and its last phrase says what ends and what follows", async () => {
   await mountApp("/phrases/delicious");
@@ -19,9 +19,11 @@ test("the phrase page shows the place in the Scene, and its last phrase says wha
   await expect
     .element(ends)
     .toHaveTextContent("“Breakfast at Lek's” ends here. Next: “Iced tea and a snack”");
-  await expect
-    .element(page.getByText(/^Phrase 5 of \d+: .+\. “Breakfast at Lek's” ends here\.$/))
-    .toBeInTheDocument();
+  const heard = page.getByText(/^Phrase 5 of \d+: /);
+  await expect.element(heard).toBeInTheDocument();
+  expect(heard.element().parentElement?.textContent).toMatch(
+    /^Phrase 5 of \d+: .+[^.!?][.!?] “Breakfast at Lek's” ends here\.$/,
+  );
   await expect
     .element(page.getByRole("img", { name: "Breakfast at Lek's, phrase 5 of 5" }))
     .toBeVisible();
@@ -30,7 +32,9 @@ test("the phrase page shows the place in the Scene, and its last phrase says wha
     .element(page.getByRole("img", { name: "Iced tea and a snack, phrase 1 of 5" }))
     .toBeVisible();
   await expect
-    .element(page.getByText("“Iced tea and a snack” begins here.", { exact: true }))
+    .element(
+      page.getByRole("paragraph").filter({ hasText: /^“Iced tea and a snack” begins here\.$/ }),
+    )
     .toBeVisible();
   await expect.element(ends).not.toBeInViewport();
 });
@@ -72,4 +76,15 @@ test.each([
   const play = page.getByRole("button", { name: "Play your line" }).element();
   expect(line.bottom).toBeLessThanOrEqual(play.getBoundingClientRect().top);
   expectNoHorizontalOverflow(ends.element());
+});
+
+test("on a short screen the line stands above the replies, so the player never hides it", async () => {
+  await page.viewport(320, 480);
+  await mountApp("/phrases/check-bill");
+  await expect.element(ends).toBeVisible();
+  const line = ends.element().getBoundingClientRect();
+  const play = page.getByRole("button", { name: "Play your line" }).element();
+  const replies = page.getByRole("group", { name: "What they may say back" }).element();
+  expect(line.bottom).toBeLessThanOrEqual(play.getBoundingClientRect().top);
+  expect(line.bottom).toBeLessThanOrEqual(replies.getBoundingClientRect().top);
 });
