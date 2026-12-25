@@ -86,6 +86,10 @@ test.each([
 test("a question about what is there finds no dish, because a description does not name everything", () => {
   const typed = [
     "what is in pad thai",
+    "does laab have pork",
+    "is there peanut in phad thai",
+    "pad krapow no egg",
+    "water",
     "is there soy",
     "is there garlic",
     "are there eggs",
@@ -109,7 +113,15 @@ test("every other spelling finds exactly the dishes it stands for", () => {
     [...owners].map(([word, dish]) => [word, dish.map(({ slug }) => slug).toSorted()]),
   );
   const shared = [...owners].flatMap(([word, { length }]) => (length > 1 ? [word] : []));
-  expect(shared.toSorted()).toEqual(["guay teow", "kuai tiao", "kuay teow", "tom yam", "tomyam"]);
+  expect(shared.toSorted()).toEqual([
+    "guay teow",
+    "kuai tiao",
+    "kuay teow",
+    "kuay tiew",
+    "kway teow",
+    "tom yam",
+    "tomyam",
+  ]);
   expect(Object.keys(extraDishWords).toSorted()).toEqual(dishes.map(({ slug }) => slug).toSorted());
   expect(slugs("one pad krapow please")).toEqual(["pad-kra-pao"]);
   expect(slugs("Som Tum")).toEqual(["som-tam"]);

@@ -109,7 +109,7 @@ export function FoundWords({ found, source, playsPhrases = false, children }: Fo
     </FoundPart>
   );
   const dishes = found.dishes.length > 0 && (
-    <FoundPart heading="How to order" note="A description does not name everything in a dish.">
+    <FoundPart heading="How to order" before="A description does not name everything in a dish.">
       <ul className="@container">
         {found.dishes.map(({ slug, name, description }) => (
           <SilentRow
@@ -245,12 +245,14 @@ interface FoundPartProps {
   heading: string;
   /** The heading, which takes the focus from a button that goes. */
   ref?: Ref<HTMLHeadingElement>;
+  /** A line between the heading and the rows, which has to be read before them. */
+  before?: string;
   /** A line under the rows, which says what a lock means. */
-  note: string | undefined;
+  note?: string | undefined;
   children: ReactNode;
 }
 
-function FoundPart({ heading, ref, note, children }: FoundPartProps) {
+function FoundPart({ heading, ref, before, note, children }: FoundPartProps) {
   const headingId = useId();
   return (
     <section
@@ -265,6 +267,9 @@ function FoundPart({ heading, ref, note, children }: FoundPartProps) {
       >
         {heading}
       </h2>
+      {before !== undefined && (
+        <p className="px-4 pb-1.5 text-ui-sm text-pretty text-muted-foreground">{before}</p>
+      )}
       {children}
       {note !== undefined && (
         <p className="px-4 pt-1.5 pb-1 text-ui-sm text-pretty text-muted-foreground">{note}</p>

@@ -68,6 +68,9 @@ export const extraWords: Readonly<Record<string, readonly string[]>> = {
  */
 export const extraDishWords: Readonly<Record<string, readonly string[]>> = {
   "pad-kra-pao": [
+    "pad kra pow",
+    "pad gra pow",
+    "thai basil pork",
     "pad krapow",
     "pad kaprao",
     "pad krapao",
@@ -86,7 +89,7 @@ export const extraDishWords: Readonly<Record<string, readonly string[]>> = {
     "pad krapow moo",
   ],
   "khao-soi": ["kao soi", "khao soy", "kao soy", "khao soi gai"],
-  "som-tam": ["som tum", "somtum", "som tam thai", "som tum thai"],
+  "som-tam": ["som tham", "som tum", "somtum", "som tam thai", "som tum thai"],
   "pad-thai": ["phad thai", "phat thai", "pad tai", "pad thai goong", "pad thai kung"],
   "tom-yum-goong": [
     "tom yam",
@@ -121,6 +124,7 @@ export const extraDishWords: Readonly<Record<string, readonly string[]>> = {
   "larb-moo": ["laab", "laap", "larp", "laab moo", "laap moo", "larb mu"],
   "nam-tok-moo": ["nam tok mu", "num tok", "num tok moo"],
   "pad-see-ew": [
+    "pad see yew",
     "pad siew",
     "pad see eew",
     "pad see iew",
@@ -131,6 +135,8 @@ export const extraDishWords: Readonly<Record<string, readonly string[]>> = {
   ],
   "rad-na": ["lad na", "raad na", "rat na", "lard na"],
   "boat-noodles": [
+    "kuay tiew",
+    "kway teow",
     "kuay teow",
     "guay teow",
     "kuai tiao",
@@ -139,7 +145,14 @@ export const extraDishWords: Readonly<Record<string, readonly string[]>> = {
     "kuai tiao ruea",
     "guay teow rua",
   ],
-  "khao-mok-gai": ["kao mok gai", "khao mok kai", "biryani", "chicken biryani", "thai biryani"],
+  "khao-mok-gai": [
+    "biriyani",
+    "kao mok gai",
+    "khao mok kai",
+    "biryani",
+    "chicken biryani",
+    "thai biryani",
+  ],
   "khao-kai-jiao": [
     "kai jeow",
     "kai jiao",
@@ -156,7 +169,7 @@ export const extraDishWords: Readonly<Record<string, readonly string[]>> = {
     "kao niew mamuang",
     "khao niew mamuang",
   ],
-  "sticky-rice": ["khao niao", "khao neow", "khao niew", "kao niew", "kao neow"],
+  "sticky-rice": ["kao niao", "khao niao", "khao neow", "khao niew", "kao niew", "kao neow"],
   "sai-krok-isan": [
     "sai krok isaan",
     "sai grok",
@@ -175,6 +188,8 @@ export const extraDishWords: Readonly<Record<string, readonly string[]>> = {
     "kana moo crob",
   ],
   "tom-yum-noodles": [
+    "kuay tiew",
+    "kway teow",
     "tom yam",
     "tomyam",
     "tom yam noodles",

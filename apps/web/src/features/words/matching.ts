@@ -48,7 +48,7 @@ export function matchText(text: string): Matching | undefined {
   return {
     fits: (english, extra = []) =>
       fits(english) ||
-      extra.some((word) => forms.includes(word) || (wanted.length >= 5 && word.startsWith(wanted))),
+      extra.some((word) => forms.includes(word) || (wanted.length >= 6 && word.startsWith(wanted))),
     isNamed: (english) =>
       [...forms, ...others.flatMap(withPlurals)].some((form) => hasWhole(english, form)),
     isOneOf: (extra) => extra.includes(wanted),
@@ -138,7 +138,8 @@ const asksWhatIsInside =
   /\bin (?:this|it|that|these|here)\b|\b(?:this|it|that|these|dish|food) (?:have|has|contain|contains)\b|\bsafe\b|\bwhat is in\b|\b(?:is|are) (?:this|it|that|there|these) (?:any )?(?:pork|beef|meat|chicken|eggs?|fish|shrimps?|prawns?|milk)\b/;
 
 /** "Are there eggs" and "is there soy": the description of a dish does not name everything in it. */
-const asksWhatIsThere = /\b(?:is|are) there\b|\b(?:is|are) (?:this|it|that|these)\b/;
+const asksWhatIsThere =
+  /\bdoes .+ (?:have|contain)\b|\b(?:is|are) there\b|\b(?:is|are) (?:this|it|that|these)\b/;
 
 const fullForms: ReadonlyMap<string, readonly string[]> = new Map([
   ["not", [no]],
