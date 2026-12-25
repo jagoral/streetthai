@@ -52,8 +52,8 @@ const published = await Promise.all(
   ),
 );
 const cards = published.flatMap(({ phrases }) => phrases);
-const withoutTopic = published.filter(({ topic }) => topic === undefined);
-const filled = [...topics.map(packOf), ...wordSets.map(setPack), introPack(), ...withoutTopic];
+const made = [...topics.map(packOf), ...wordSets.map(setPack), introPack()];
+const filled = [...made, ...published.filter(({ id }) => made.every((pack) => pack.id !== id))];
 
 for (const name of names) await rm(join(packsFolder, name));
 for (const pack of filled) {

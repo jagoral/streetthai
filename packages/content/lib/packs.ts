@@ -121,6 +121,13 @@ const committedPackEntries: readonly PackEntry[] = [
     },
   },
   {
+    id: "sound-spelling-intro",
+    async load() {
+      const module = await import("../../../src/content/packs/sound-spelling-intro.json");
+      return module.default;
+    },
+  },
+  {
     id: "thin-slice",
     async load() {
       const module = await import("../../../src/content/packs/thin-slice.json");
