@@ -2493,9 +2493,49 @@
       "within": 791,
       "commonerOrder": null
     },
+    "มาจากญี่ปุ่น": {
+      "whole": 2,
+      "within": 80,
+      "commonerOrder": null
+    },
+    "มาจากฝรั่งเศส": {
+      "whole": 1,
+      "within": 28,
+      "commonerOrder": null
+    },
+    "มาจากออสเตรเลีย": {
+      "whole": 0,
+      "within": 16,
+      "commonerOrder": null
+    },
     "มาจากอังกฤษ": {
       "whole": 0,
       "within": 30,
+      "commonerOrder": null
+    },
+    "มาจากอินเดีย": {
+      "whole": 1,
+      "within": 32,
+      "commonerOrder": null
+    },
+    "มาจากอเมริกา": {
+      "whole": 0,
+      "within": 190,
+      "commonerOrder": null
+    },
+    "มาจากเยอรมัน": {
+      "whole": 0,
+      "within": 13,
+      "commonerOrder": null
+    },
+    "มาจากแคนาดา": {
+      "whole": 0,
+      "within": 8,
+      "commonerOrder": null
+    },
+    "มาจากโปแลนด์": {
+      "whole": 0,
+      "within": 3,
       "commonerOrder": null
     },
     "มาจากไหน": {
