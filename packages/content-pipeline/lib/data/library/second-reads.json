@@ -2881,6 +2881,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "c251d80110d678d196182936d44eb5245e8ee8fc5a44750f3d27b3a3b8d903b1",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I didn't mean to.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "It's okay / no problem.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "It's a small thing / no big deal.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "c251d80110d678d196182936d44eb5245e8ee8fc5a44750f3d27b3a3b8d903b1",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ได้ตั้งใจครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่เป็นไรครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่เป็นไรค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
     }
   ],
   "didnt-order-this": [
@@ -5389,6 +5433,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "13b4d8ae1e36914b24d9533003aaf936fc0baa74042fd1a40358688144eda320",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you have an umbrella?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Yes, I do.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "No, but it will stop soon.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "13b4d8ae1e36914b24d9533003aaf936fc0baa74042fd1a40358688144eda320",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มีร่มไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "มีค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่มีค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
     }
   ],
   "have-it-in-black": [
@@ -5474,6 +5562,50 @@
         },
         {
           "first": "สีดำหมดค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "e275693910c1d792caaefd230647885b10cb8d867103d8df5148e39d5059f29c",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you have black?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Yes, we do.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Black is all sold out.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "e275693910c1d792caaefd230647885b10cb8d867103d8df5148e39d5059f29c",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มีสีดำไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "มีค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "สีดำหมดแล้วค่ะ",
           "marks": "22222",
           "problem": null
         }
@@ -14763,6 +14895,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "673050b541d3b65d23dfdddd0a7045e97baa2d83c7f93fec094ebffb572fff58",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Thank you very much for today.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Thank you for coming.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "You can come again anytime.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "673050b541d3b65d23dfdddd0a7045e97baa2d83c7f93fec094ebffb572fff58",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "วันนี้ขอบคุณมากนะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ยินดีค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่เป็นไรค่ะ แล้วมาใหม่นะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
     }
   ],
   "thank-you-so-much": [
@@ -15544,6 +15720,50 @@
         },
         {
           "first": "ไม่มีไซซ์ใหญ่กว่านี้แล้วค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "111f56fd13f07c5a9285fc8bf60ddb6b802da0e5e3ee0d5f9e17ade68a01bfa4",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Too small.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Try a bigger one (using classifier ตัว, e.g. clothing; slightly direct without นะ or ไหม).",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "The fabric can stretch, you know.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "111f56fd13f07c5a9285fc8bf60ddb6b802da0e5e3ee0d5f9e17ade68a01bfa4",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เล็กไปครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "มีไซส์ใหญ่กว่านี้ค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ลองไซส์ใหญ่ขึ้นไหมคะ",
           "marks": "22222",
           "problem": null
         }
@@ -17320,6 +17540,50 @@
           "first": "บ่ายสามครับ",
           "marks": "22122",
           "problem": "The phrase หลังอาหารเที่ยง is a bit bookish; in speech people say หลังเที่ยง or หลังกินข้าวเที่ยง."
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "7127cfe885e65f81f6e203b9a9fc55e64a601ec11e47edf98e851d5c923cadfd",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "What time does the boat return?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Four o'clock in the afternoon.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "After eating lunch.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "7127cfe885e65f81f6e203b9a9fc55e64a601ec11e47edf98e851d5c923cadfd",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เรือกลับกี่โมงครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "บ่ายสามค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "สี่โมงเย็นครับ",
+          "marks": "22222",
+          "problem": null
         }
       ],
       "date": "2026-12-25"
@@ -21439,6 +21703,30 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "c59f0e5e5959ca37764dc51d8be9219e94812ab8aa48a2d1bdbb8575fc354b37",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Play football / soccer.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "c59f0e5e5959ca37764dc51d8be9219e94812ab8aa48a2d1bdbb8575fc354b37",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เตะบอล",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
     }
   ],
   "word-foreigner": [
@@ -21930,6 +22218,30 @@
           "first": "ผม",
           "marks": "22212",
           "problem": "เส้นผม means strands of hair; the everyday word on its own is ผม."
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "14980f4e1426019ea4d773346b2f8e044208d54db4e3a1f15e782d11f5b2a652",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I (male speaker) / hair.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "14980f4e1426019ea4d773346b2f8e044208d54db4e3a1f15e782d11f5b2a652",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ผม",
+          "marks": "22222",
+          "problem": null
         }
       ],
       "date": "2026-12-25"
@@ -24498,6 +24810,30 @@
     },
     {
       "textHash": "55512bc0f05591c2cac9f3a7fe52410e50e72acc10407da2b9e26620c8acfaf9",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "โปรแกรมเมอร์",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "4a2c24b2b9da289f14197542fd71344963892f11eaa8379d36d1d62e9715a2f3",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Programmer.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "4a2c24b2b9da289f14197542fd71344963892f11eaa8379d36d1d62e9715a2f3",
       "reader": "street",
       "lines": [
         {

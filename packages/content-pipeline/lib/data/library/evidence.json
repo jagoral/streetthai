@@ -112,7 +112,6 @@
     "คะ": ["ká"],
     "คะน้า": ["ká-náa"],
     "คัน": ["kan"],
-    "คับ": ["káp"],
     "คาว": ["kaao"],
     "คิด": ["kít"],
     "คิว": ["kiu"],
@@ -905,7 +904,6 @@
     "เสื้อ": ["sʉ̂ʉa"],
     "เสื้อผ้า": ["sʉ̂ʉa-pâa"],
     "เส้น": ["sên"],
-    "เส้นผม": [],
     "เส้นใหญ่": ["sêen-yài"],
     "เหนียว": ["nǐao"],
     "เหนือ": ["nʉ̌ʉa"],
@@ -1473,6 +1471,11 @@
       "within": 1,
       "commonerOrder": null
     },
+    "ขอบคุณที่มานะ": {
+      "whole": 129,
+      "within": 225,
+      "commonerOrder": null
+    },
     "ขอบคุณมาก": {
       "whole": 2799,
       "within": 8756,
@@ -1596,11 +1599,6 @@
     "ขอโทษนะอันนี้ไม่ได้สั่ง": {
       "whole": 0,
       "within": 0,
-      "commonerOrder": null
-    },
-    "ขอโทษไม่ได้ตั้งใจ": {
-      "whole": 1,
-      "within": 15,
       "commonerOrder": null
     },
     "ขอไปกินน้ำนะ": {
@@ -1831,11 +1829,6 @@
     "คันสีแดงนั้น": {
       "whole": 0,
       "within": 0,
-      "commonerOrder": null
-    },
-    "คับไป": {
-      "whole": 0,
-      "within": 46,
       "commonerOrder": null
     },
     "คาว": {
@@ -3338,6 +3331,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "ผม": {
+      "whole": 3020,
+      "within": 587115,
+      "commonerOrder": null
+    },
     "ผัก": {
       "whole": 13,
       "within": 2099,
@@ -3888,11 +3886,6 @@
       "within": 349,
       "commonerOrder": null
     },
-    "มีนี่": {
-      "whole": 3,
-      "within": 457,
-      "commonerOrder": "นี่ มี"
-    },
     "มีน้องชาย": {
       "whole": 1,
       "within": 193,
@@ -4095,7 +4088,7 @@
     },
     "ยาก": {
       "whole": 22,
-      "within": 208434,
+      "within": 208429,
       "commonerOrder": null
     },
     "ยาย": {
@@ -4615,7 +4608,7 @@
     },
     "วิ่ง": {
       "whole": 931,
-      "within": 14587,
+      "within": 14584,
       "commonerOrder": null
     },
     "ว่าง": {
@@ -5059,8 +5052,8 @@
       "commonerOrder": null
     },
     "ส้อม": {
-      "whole": 2,
-      "within": 181,
+      "whole": 6,
+      "within": 4406,
       "commonerOrder": null
     },
     "หก": {
@@ -5193,9 +5186,9 @@
       "within": 71527,
       "commonerOrder": null
     },
-    "หลังอาหารเที่ยง": {
-      "whole": 1,
-      "within": 16,
+    "หลังกินข้าวเที่ยง": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "หลังเที่ยงได้ตลอด": {
@@ -5685,7 +5678,7 @@
     },
     "อีก": {
       "whole": 104,
-      "within": 188842,
+      "within": 188839,
       "commonerOrder": null
     },
     "อีกกี่นาที": {
@@ -5844,8 +5837,8 @@
       "commonerOrder": null
     },
     "เก้า": {
-      "whole": 90,
-      "within": 3253,
+      "whole": 116,
+      "within": 10360,
       "commonerOrder": null
     },
     "เก้าสิบห้าบาท": {
@@ -5865,7 +5858,7 @@
     },
     "เก้าอี้": {
       "whole": 11,
-      "within": 1698,
+      "within": 1699,
       "commonerOrder": null
     },
     "เก้าโมงเช้า": {
@@ -6653,6 +6646,11 @@
       "within": 22892,
       "commonerOrder": null
     },
+    "เล็กไป": {
+      "whole": 6,
+      "within": 235,
+      "commonerOrder": null
+    },
     "เล็มนิดหน่อย": {
       "whole": 0,
       "within": 1,
@@ -6716,11 +6714,6 @@
     "เสื้อ": {
       "whole": 19,
       "within": 15414,
-      "commonerOrder": null
-    },
-    "เส้นผม": {
-      "whole": 12,
-      "within": 380,
       "commonerOrder": null
     },
     "เหนื่อย": {
@@ -8051,6 +8044,11 @@
     "ไม่ได้ขอโทษด้วย": {
       "whole": 0,
       "within": 15,
+      "commonerOrder": null
+    },
+    "ไม่ได้ตั้งใจ": {
+      "whole": 8,
+      "within": 2175,
       "commonerOrder": null
     },
     "ไม่ได้ทำอะไร": {

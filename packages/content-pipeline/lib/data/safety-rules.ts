@@ -310,4 +310,16 @@ export const factChecks: readonly FactCheck[] = [
     facts: [{ claim: "The word names a job.", source: null }],
     date: "2026-12-25",
   },
+  {
+    id: "didnt-mean-to",
+    textHash: "c251d80110d678d196182936d44eb5245e8ee8fc5a44750f3d27b3a3b8d903b1",
+    facts: [
+      {
+        claim:
+          "The tip calls a spilled drink a small accident, and says nothing about anybody hurt.",
+        source: null,
+      },
+    ],
+    date: "2026-12-25",
+  },
 ];
