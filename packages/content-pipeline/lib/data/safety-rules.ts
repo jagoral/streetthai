@@ -89,4 +89,184 @@ export const factChecks: readonly FactCheck[] = [
     ],
     date: "2026-12-25",
   },
+  {
+    id: "rent-a-scooter",
+    textHash: "c0b2938ebdadf2a5fe15e1fc55d1c47ec5aa8c866ce5971c143bbc5ef0628eda",
+    facts: [
+      {
+        claim:
+          "Insurance may not pay without a valid licence: a Thai one, or your own together with an international permit.",
+        source: "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security",
+      },
+      {
+        claim: "Do not leave your passport as a guarantee with a rental shop.",
+        source: "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security",
+      },
+    ],
+    date: "2026-12-25",
+  },
+  {
+    id: "call-the-police",
+    textHash: "a6d9c60ac04f2e20e28d3bef0ec78ae103833023aecf1d697366038e14b6ef1e",
+    facts: [
+      {
+        claim: "The police answer on 191 and the tourist police on 1155.",
+        source: "https://www.gov.uk/foreign-travel-advice/thailand/getting-help",
+      },
+      {
+        claim:
+          "The tourist police on 1155 help in several languages, and their officers in English.",
+        source:
+          "https://thailand.go.th/public/issue-focus-detail/explore-thailand-worry-free-with-the-new-tourist-police-app",
+      },
+    ],
+    date: "2026-12-25",
+  },
+  {
+    id: "have-a-helmet",
+    textHash: "f26972c06e5a1f9436bada369e854b6372056142c85d65583d0935e2271ce809",
+    facts: [
+      {
+        claim: "The tip says to ask for a helmet before you pay and to try it on. It names no law.",
+        source: null,
+      },
+    ],
+    date: "2026-12-25",
+  },
+  {
+    id: "brakes-not-right",
+    textHash: "79e0962d7c6a5d4b0d06f25f67fe258f7e987be4209f4b02ac1deef79ef0e329",
+    facts: [
+      {
+        claim: "The tip says to test the brakes before you ride off, and claims nothing else.",
+        source: null,
+      },
+    ],
+    date: "2026-12-25",
+  },
+  {
+    id: "be-careful",
+    textHash: "2602b5d27dcb2739c99b337dbf15899e1ef866b4cd9e2b5bf93767ba2144efc2",
+    facts: [
+      { claim: "The tip says how to name a danger, and claims nothing about one.", source: null },
+    ],
+    date: "2026-12-25",
+  },
+  {
+    id: "dont-feel-well",
+    textHash: "ab5f3460f95e07a6b1bca309139fd205e6659c504455453dc0eab6eb118f0c82",
+    facts: [
+      {
+        claim: "The line says that somebody is ill. The tip tells it from the word for an injury.",
+        source: null,
+      },
+    ],
+    date: "2026-12-25",
+  },
+  {
+    id: "headache",
+    textHash: "9256824b122b9e5ac53f0c1f00122a8ddee023a0d5fa671d349335529ff381f1",
+    facts: [
+      {
+        claim:
+          "The line names a headache. The tip tells two words for pain apart, and advises nothing.",
+        source: null,
+      },
+    ],
+    date: "2026-12-25",
+  },
+  {
+    id: "stomach-hurts",
+    textHash: "77c17894ebddc1e3af698359c3db86de388ba7758f5f9679a805e85c9f12aa43",
+    facts: [
+      {
+        claim:
+          "The line names a stomach ache. The tip says to point to the place, and advises nothing.",
+        source: null,
+      },
+    ],
+    date: "2026-12-25",
+  },
+  {
+    id: "have-a-fever",
+    textHash: "f5130a15b1fb994596efbda75e5cf8e965a75da3f96d980edfbf78a929bedf63",
+    facts: [
+      {
+        claim:
+          "The line names a fever. The tip says how to give a number of days, and advises nothing.",
+        source: null,
+      },
+    ],
+    date: "2026-12-25",
+  },
+  {
+    id: "it-hurts-here",
+    textHash: "665036f15b3fc7d2bc282d5945e6e6617199f925e5c06f2c10d5466fa765e9a0",
+    facts: [
+      {
+        claim: "The tip says to point at the place that hurts, and advises nothing.",
+        source: null,
+      },
+    ],
+    date: "2026-12-25",
+  },
+  {
+    id: "medicine-for-this",
+    textHash: "5ed9274e7fae52bae787451d722a1922544392ba0e23f084717f7237b850124d",
+    facts: [
+      {
+        claim: "The line asks for medicine and names none. A reply says to see a doctor.",
+        source: null,
+      },
+    ],
+    date: "2026-12-25",
+  },
+  {
+    id: "fell-off-scooter",
+    textHash: "c321f662ef741d4a379c1a01ff18598b1be9e285b7931bd1ce2f8186c6cd6c49",
+    facts: [
+      {
+        claim:
+          "The tip tells a bike that fell over from a crash with another vehicle, and advises nothing.",
+        source: null,
+      },
+    ],
+    date: "2026-12-25",
+  },
+  {
+    id: "go-lighter",
+    textHash: "1c798f1f6a42e060653c60275323d672d833be02f52e646496e627844e04a66f",
+    facts: [
+      { claim: "The line asks a partner to use less force, and claims nothing.", source: null },
+    ],
+    date: "2026-12-25",
+  },
+  {
+    id: "leg-hurts",
+    textHash: "bb66fd009bc045f3c02d0ed443e2272ea664d9c1df77736aa59b085fc90f0e68",
+    facts: [
+      {
+        claim: "The line names a leg that hurts. The tip gives two other parts of the body.",
+        source: null,
+      },
+    ],
+    date: "2026-12-25",
+  },
+  {
+    id: "worn-out",
+    textHash: "611a7efb0d7c7e370d73bc49377d56d2d9328f9225e114f5a88ae7cb8394008c",
+    facts: [{ claim: "The tip tells tired from ill, and advises nothing.", source: null }],
+    date: "2026-12-25",
+  },
+  {
+    id: "what-a-pity",
+    textHash: "0d510e864b5e8970f6308a1f0984603e14b967e0b8578493f109c51ccd968e48",
+    facts: [
+      {
+        claim: "The tip says not to use the line when somebody is ill or hurt, and claims nothing.",
+        source: null,
+      },
+    ],
+    date: "2026-12-25",
+  },
 ];
