@@ -168,6 +168,7 @@ test("the four root tabs, the Settings screens, every Topic page, loaded Phrase 
   expect(filter({ path: "/sounds" })).toBe(catalog.hasSoundIntro);
   expect(filter({ path: "/plans" })).toBe(true);
   expect(nitroOptions.routeRules).toEqual({
+    ...indexingRules(BUILD_MODE),
     ...Object.fromEntries(routes.map((path) => [path, { prerender: true }])),
     "/sw.js": { headers: { "cache-control": "no-cache" } },
   });
