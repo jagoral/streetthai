@@ -100,7 +100,7 @@ test("a wrong pick says what they answered and what was picked", async () => {
   expect(choiceNames()).toContain(`${picked} Your pick, not right`);
   await expect.element(page.getByText("You picked", { exact: true })).toBeVisible();
   await expect.element(page.getByText("They answered", { exact: true })).toBeVisible();
-  expect([...mounted.missed.read()]).toEqual([["where-toilet", meaning]]);
+  expect(mounted.missed.read()).toEqual([["where-toilet", meaning]]);
 });
 
 test("Slower comes after the pick, plays the answer slowly at once, and is off again at the next one", async () => {
@@ -145,9 +145,9 @@ test("the end lists the missed answers, plays them, and asks only them again in 
   const { audio, missed } = mounted;
   const meanings = await finishRound(mounted, 6, new Set([1, 4]));
   await expect.element(heading("Two to hear again")).toHaveFocus();
-  expect(missed.read().size).toBe(2);
+  expect(missed.read().length).toBe(2);
   expect(document.querySelectorAll('[data-slot="missed-answer"]')).toHaveLength(2);
-  expect(understood()).toEqual([true, false, true, true, false, true]);
+  expect(answerStates()).toEqual(statesWith("missed"));
   const row = page.getByRole("button", { name: new RegExp(`^Play: ${escaped(meanings[1])}`) });
   await row.click();
   await expect.element(row).toHaveAttribute("aria-pressed", "true");
@@ -161,16 +161,38 @@ test("the end lists the missed answers, plays them, and asks only them again in 
   await next().click();
   await answer(mounted);
   await next().click();
-  await expect.element(heading("You understood all six")).toHaveFocus();
-  expect(missed.read().size).toBe(2);
+  await expect.element(heading("You got all six, two after another try")).toHaveFocus();
+  await expect.element(page.getByText("You will hear these two again later.")).toBeVisible();
+  expect(answerStates()).toEqual(statesWith("later"));
+  expect(missed.read().length).toBe(2);
   await expect
     .element(page.getByRole("link", { name: "Done" }))
     .toHaveAttribute("href", "/phrases");
 
+  expect(document.querySelectorAll('[data-slot="missed-answer"]')).toHaveLength(2);
+});
+
+test("More answers after a bad run asks other answers, and the missed ones stay on the list", async () => {
+  const mounted = mountAnswers({ source: { met: cardsOf(askedIds), starters: [] } });
+  const { audio, missed } = mounted;
+  const all = [0, 1, 2, 3, 4, 5];
+  const first = await finishRound(mounted, 6, new Set(all));
+  await page.getByRole("button", { name: "Try 6 again" }).click();
+  await finishRound(mounted, 6);
+  await expect.element(heading("You got all six after another try")).toHaveFocus();
   const started = audio.started.length;
-  await page.getByRole("button", { name: "Go again" }).click();
+  await page.getByRole("button", { name: "More answers" }).click();
   await expect.element(page.getByText("1 of 6")).toBeVisible();
   expect(audio.started).toHaveLength(started);
+  const second = await finishRound(mounted, 6);
+  expect(second.filter((meaning) => first.includes(meaning))).toEqual([]);
+  await expect.element(heading("You understood all six")).toHaveFocus();
+  expect(
+    missed
+      .read()
+      .map(([, meaning]) => meaning)
+      .toSorted(),
+  ).toEqual(first.toSorted());
 });
 
 test("a double tap on the last Next stays at the end", async () => {
@@ -361,9 +383,13 @@ function places(): number[][] {
   });
 }
 
-function understood(): boolean[] {
-  return [...document.querySelectorAll("[data-understood]")].map(
-    (bar) => bar.getAttribute("data-understood") === "true",
+function statesWith(state: "missed" | "later") {
+  return ["understood", state, "understood", "understood", state, "understood"];
+}
+
+function answerStates() {
+  return [...document.querySelectorAll("[data-answer]")].map((bar) =>
+    bar.getAttribute("data-answer"),
   );
 }
 

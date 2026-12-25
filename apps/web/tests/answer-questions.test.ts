@@ -88,6 +88,31 @@ test("a missed answer opens the next run and is the same one", () => {
   expect(meanings).toEqual(expect.arrayContaining(["Second9?", "Second10?"]));
 });
 
+test("an answer that was missed a moment ago waits, and is never asked with the same meaning", () => {
+  const first = answerQuestions({ met: library, starters: [] }, randomFrom(1));
+  const heard = new Map(
+    first.map(({ id, meaning }) => [id, { meaning, isMissed: true, isHeld: true }]),
+  );
+  const second = answerQuestions({ met: library, starters: [], heard }, randomFrom(2));
+  expect(second.filter(({ id }) => heard.has(id))).toEqual([]);
+  const few = library.filter(({ id }) => heard.has(id));
+  for (let seed = 1; seed <= 20; seed += 1) {
+    const again = answerQuestions({ met: few, starters: [], heard }, randomFrom(seed));
+    expect(again.filter(({ id, meaning }) => heard.get(id)?.meaning === meaning)).toEqual([]);
+  }
+});
+
+test("a run opens with a phrase that was not asked before, while there is one", () => {
+  const heard = new Map(
+    library.slice(1).map(({ id }) => [id, { meaning: "Another", isMissed: false }]),
+  );
+  const [fresh] = library;
+  for (let seed = 1; seed <= 20; seed += 1) {
+    const [opening] = answerQuestions({ met: library, starters: [], heard }, randomFrom(seed));
+    expect(opening?.id).toBe(fresh?.id);
+  }
+});
+
 test("a missed first phrase of the library comes back also when the Learner met enough by then", () => {
   const [missed] = library.slice(12);
   const id = missed?.id ?? "";

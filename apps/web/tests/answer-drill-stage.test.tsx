@@ -197,7 +197,7 @@ test("skipping every answer leaves, and the next visit starts a new run", async 
   await expect.element(page.getByText("1 of 2")).toBeVisible();
 });
 
-test("Go again keeps the voice that the Learner chose", async () => {
+test("More answers keeps the voice that the Learner chose", async () => {
   const mounted = mountAnswers({ onStage: true });
   await answer(mounted);
   await next().click();
@@ -207,7 +207,7 @@ test("Go again keeps the voice that the Learner chose", async () => {
     await answer(mounted);
     await next().click();
   }
-  await page.getByRole("button", { name: "Go again" }).click();
+  await page.getByRole("button", { name: "More answers" }).click();
   await expect
     .element(page.getByRole("button", { name: "Play the answer, male voice" }))
     .toBeVisible();
@@ -225,7 +225,32 @@ test("the end names the missed answers and asks them again", async () => {
     .toBeVisible();
   await answer(mounted);
   await next().click();
-  await expect.element(heading("You understood all six")).toHaveFocus();
+  await expect.element(heading("You got all six, one after another try")).toHaveFocus();
+});
+
+test("Enter tries again and then leaves, but not right after the last Next", async () => {
+  const mounted = mountAnswers({
+    onStage: true,
+    source: { met: cardsOf(["takeaway"]), starters: cardsOf(["check-bill"]) },
+  });
+  const { motion } = mounted;
+  await answer(mounted, true);
+  await next().click();
+  await expect.element(page.getByText("2 of 2")).toBeVisible();
+  await answer(mounted);
+  await userEvent.keyboard("{Enter}{Enter}");
+  await expect.element(heading("One to hear again")).toHaveFocus();
+  motion.advance();
+  motion.advance(500);
+  await userEvent.keyboard("{Enter}");
+  await expect.element(page.getByText("1 of 1")).toBeVisible();
+  await answer(mounted);
+  await userEvent.keyboard("{Enter}");
+  await expect.element(heading("You got all two, one after another try")).toHaveFocus();
+  motion.advance();
+  motion.advance(500);
+  await userEvent.keyboard("{Enter}");
+  await expect.element(page.getByText("Phrases", { exact: true })).toBeVisible();
 });
 
 test.each([

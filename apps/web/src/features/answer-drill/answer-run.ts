@@ -1,5 +1,6 @@
 import type { VendorLine, Voice } from "@streetthai/content";
 import type { StageMemory } from "../../stage/stage-memory.ts";
+import type { RunCounts } from "./answers-words.ts";
 import type { Missed } from "./missed-store.ts";
 import {
   shuffled,
@@ -19,6 +20,8 @@ export interface AnswerRun {
   readonly questions: readonly AskedAnswer[];
   /** The meaning that was picked last for each answer, by the id of its phrase. */
   readonly lastPicks: ReadonlyMap<string, string>;
+  /** The ids of the answers that were not understood at the first try. They come back in the next run. */
+  readonly comeBack: ReadonlySet<string>;
   /** The answers asked now: all of them, or the missed ones again. */
   readonly round: AnswerRound;
 }
@@ -31,13 +34,6 @@ export interface AnswerRound {
   readonly pick?: string | undefined;
 }
 
-export interface MissedAnswer {
-  /** Its place in the whole run. */
-  readonly index: number;
-  readonly question: AskedAnswer;
-  readonly picked: string;
-}
-
 /** Starts a run in which the voices take turns, a woman first. */
 export function startRun(questions: readonly AnswerQuestion[]): AnswerRun {
   return {
@@ -46,6 +42,7 @@ export function startRun(questions: readonly AnswerQuestion[]): AnswerRun {
       voice: index % 2 === 0 ? "female" : "male",
     })),
     lastPicks: new Map(),
+    comeBack: new Set(),
     round: { ids: questions.map(({ id }) => id), index: 0 },
   };
 }
@@ -63,8 +60,10 @@ export function lineOf({ lines, voice }: AskedAnswer): VendorLine {
 export function pickMeaning(run: AnswerRun, meaning: string): AnswerRun {
   const question = openAnswer(run);
   if (question === undefined || run.round.pick !== undefined) return run;
+  const isMissedAtFirst = !run.lastPicks.has(question.id) && meaning !== question.meaning;
   return {
     ...run,
+    comeBack: isMissedAtFirst ? new Set(run.comeBack).add(question.id) : run.comeBack,
     lastPicks: new Map(run.lastPicks).set(question.id, meaning),
     round: { ...run.round, pick: meaning },
   };
@@ -75,18 +74,18 @@ export function nextAnswer({ round: { ids, index }, ...run }: AnswerRun): Answer
 }
 
 /** Leaves the open answer out of the run. One that was missed before stays missed. */
-export function skipAnswer({ questions, lastPicks, round }: AnswerRun): AnswerRun {
+export function skipAnswer({ questions, round, ...run }: AnswerRun): AnswerRun {
   const skipped = round.ids[round.index];
   return {
-    lastPicks,
-    questions: questions.filter(({ id }) => id !== skipped || lastPicks.has(id)),
+    ...run,
+    questions: questions.filter(({ id }) => id !== skipped || run.lastPicks.has(id)),
     round: { ids: round.ids.filter((id) => id !== skipped), index: round.index },
   };
 }
 
 /** Asks only the missed answers again, each in the other voice and with its choices in another order. */
 export function retryMissed(run: AnswerRun, random: Random): AnswerRun {
-  const ids = missedAnswers(run).map(({ question }) => question.id);
+  const ids = missedAnswers(run).map(({ id }) => id);
   return {
     ...run,
     questions: run.questions.map((question) =>
@@ -108,20 +107,50 @@ export function inVoice(run: AnswerRun, voice: Voice): AnswerRun {
 }
 
 /** The answers of the whole run that were not understood yet. */
-export function missedAnswers({ questions, lastPicks }: AnswerRun): readonly MissedAnswer[] {
-  return questions.flatMap((question, index) => {
-    const picked = lastPicks.get(question.id);
-    return picked === undefined || picked === question.meaning ? [] : [{ index, question, picked }];
+export function missedAnswers({ questions, lastPicks }: AnswerRun): readonly AskedAnswer[] {
+  return questions.filter(({ id, meaning }) => {
+    const picked = lastPicks.get(id);
+    return picked !== undefined && picked !== meaning;
   });
 }
 
-/** What was asked in this visit, the oldest first, and every missed answer that the device keeps. */
+/** What the end lists: the missed answers, or once they are all right, those that needed another try. */
+export function answersToHear(run: AnswerRun): readonly AskedAnswer[] {
+  const missed = missedAnswers(run);
+  return missed.length > 0 ? missed : run.questions.filter(({ id }) => run.comeBack.has(id));
+}
+
+/** How far an answer got: understood at the first try, right after another one, or still missed. */
+export function stateOf({ lastPicks, comeBack }: AnswerRun, { id, meaning }: AskedAnswer) {
+  if (!comeBack.has(id)) return "understood";
+  return lastPicks.get(id) === meaning ? "later" : "missed";
+}
+
+/** The numbers that the end tells. */
+export function countsOf(run: AnswerRun): RunCounts {
+  return {
+    total: run.questions.length,
+    missed: missedAnswers(run).length,
+    comeBack: run.comeBack.size,
+  };
+}
+
+/**
+ * What was asked in this visit, the oldest first, and the missed answers that the device keeps. Of two for one
+ * phrase it takes the older one, unless that has to wait.
+ */
 export function heardBefore(memory: StageMemory, missed: Missed): ReadonlyMap<string, HeardAnswer> {
   const all = new Map<string, HeardAnswer>();
   for (const [id, meaning] of askedBefore.get(memory) ?? []) {
     all.set(id, { meaning, isMissed: false });
   }
-  for (const [id, meaning] of missed) all.set(id, { meaning, isMissed: true });
+  for (const [id, meaning] of missed) {
+    const isHeld = wasJustMissed(memory, { id, meaning });
+    const before = all.get(id);
+    if (before?.isMissed !== true || (before.isHeld === true && !isHeld)) {
+      all.set(id, { meaning, isMissed: true, isHeld });
+    }
+  }
   return all;
 }
 
@@ -133,10 +162,29 @@ export function keepAsked(memory: StageMemory, { id, meaning }: AnswerQuestion):
   askedBefore.set(memory, next);
 }
 
-/** Keeps an unfinished run for this visit. A finished one is forgotten, so the next starts at 1. */
+/**
+ * Keeps an unfinished run for this visit. A finished one is forgotten, so the next starts at 1, but for the
+ * answers it missed at the first try.
+ */
 export function keepRun(memory: StageMemory, run: AnswerRun): void {
-  if (openAnswer(run) === undefined) keptRuns.delete(memory);
-  else keptRuns.set(memory, run);
+  if (openAnswer(run) !== undefined) {
+    keptRuns.set(memory, run);
+    return;
+  }
+  keptRuns.delete(memory);
+  justMissed.set(
+    memory,
+    run.questions.filter(({ id }) => run.comeBack.has(id)),
+  );
+}
+
+/** Whether the run that ended last missed this answer. Picking it right now would only show a good memory. */
+export function wasJustMissed(
+  memory: StageMemory,
+  { id, meaning }: Pick<AnswerQuestion, "id" | "meaning">,
+): boolean {
+  const missed = justMissed.get(memory) ?? [];
+  return missed.some((one) => one.id === id && one.meaning === meaning);
 }
 
 export function keptRun(memory: StageMemory): AnswerRun | undefined {
@@ -146,3 +194,4 @@ export function keptRun(memory: StageMemory): AnswerRun | undefined {
 const otherVoice = { female: "male", male: "female" } as const satisfies Record<Voice, Voice>;
 const askedBefore = new WeakMap<StageMemory, ReadonlyMap<string, string>>();
 const keptRuns = new WeakMap<StageMemory, AnswerRun>();
+const justMissed = new WeakMap<StageMemory, readonly AnswerQuestion[]>();

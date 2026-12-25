@@ -1,12 +1,12 @@
 import type { SettingStorage } from "../../audio/click-sounds-setting.ts";
 import { parseMissed } from "./missed-store.parse.ts";
 
-/** The meaning of each missed answer, by the id of its phrase, the oldest first. */
-export type Missed = ReadonlyMap<string, string>;
+/** Each missed answer as the id of its phrase and its meaning, the oldest first. A phrase may have two. */
+export type Missed = readonly (readonly [phraseId: string, meaning: string])[];
 
 /**
- * Keeps on this device which answers the Learner missed in Listen to answers, so that they come back in the
- * next run, also on another day. Injected from the composition root (`router.tsx`) through the router
+ * Keeps on this device which answers the Learner missed in Listen to answers, so that they come back in a
+ * later run, also on another day. Injected from the composition root (`router.tsx`) through the router
  * context key `missedAnswers`.
  */
 export interface MissedStore {
@@ -30,19 +30,18 @@ export function createMissedStore(openStorage: () => SettingStorage): MissedStor
     }
   }
 
-  const read = () => (missed ??= readKept() ?? new Map());
+  const read = () => (missed ??= readKept() ?? []);
 
   return {
     read,
     record(phraseId, meaning, isUnderstood) {
       const kept = (isFull ? undefined : readKept()) ?? read();
-      if (isUnderstood && !kept.has(phraseId)) return;
-      const next = new Map(kept);
-      next.delete(phraseId);
-      if (!isUnderstood) next.set(phraseId, meaning);
+      const others = kept.filter(([id, one]) => id !== phraseId || one !== meaning);
+      if (isUnderstood && others.length === kept.length) return;
+      const next: Missed = isUnderstood ? others : [...others, [phraseId, meaning]];
       missed = next;
       try {
-        openStorage().setItem(missedKey, JSON.stringify([...next]));
+        openStorage().setItem(missedKey, JSON.stringify(next));
       } catch {
         isFull = true;
       }
