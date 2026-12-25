@@ -3003,7 +3003,7 @@
     "id": "muay-thai",
     "automatedChecksPassed": true,
     "spotCheck": null,
-    "isWhole": false,
+    "isWhole": true,
     "topic": {
       "title": "Muay Thai",
       "access": "pass",
@@ -3011,14 +3011,27 @@
       "cultureNotes": [],
       "scenes": [
         {
+          "id": "before-class",
+          "title": "Before class",
+          "phrases": ["first-time", "borrow-gloves", "how-much-a-class", "next-class-time"]
+        },
+        {
           "id": "on-the-pads",
           "title": "On the pads",
-          "phrases": ["go-lighter", "one-more-round"]
+          "phrases": ["show-me-again", "like-this", "go-lighter", "one-more-round"]
         },
         {
           "id": "catch-your-breath",
           "title": "Catch your breath",
-          "phrases": ["go-harder", "short-rest", "see-you-tomorrow"]
+          "phrases": [
+            "worn-out",
+            "go-harder",
+            "get-some-water",
+            "short-rest",
+            "leg-hurts",
+            "come-again-on-thursday",
+            "see-you-tomorrow"
+          ]
         }
       ],
       "bestKnown": "one-more-round",
@@ -3056,6 +3069,66 @@
     },
     "phrases": [
       {
+        "id": "first-time",
+        "status": "generated",
+        "meaning": "It's my first time.",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "borrow-gloves",
+        "status": "generated",
+        "meaning": "Can I borrow some gloves?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "how-much-a-class",
+        "status": "generated",
+        "meaning": "How much is a class?",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "next-class-time",
+        "status": "generated",
+        "meaning": "What time is the next class?",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "show-me-again",
+        "status": "generated",
+        "meaning": "Can I see it one more time?",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "like-this",
+        "status": "generated",
+        "meaning": "Like this?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
         "id": "go-lighter",
         "status": "generated",
         "meaning": "Go a bit lighter, please.",
@@ -3076,6 +3149,17 @@
         "replies": 2
       },
       {
+        "id": "worn-out",
+        "status": "generated",
+        "meaning": "I'm worn out!",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 0,
+        "cue": "The bell rings after your third round."
+      },
+      {
         "id": "go-harder",
         "status": "generated",
         "meaning": "Harder, please.",
@@ -3086,12 +3170,42 @@
         "replies": 2
       },
       {
+        "id": "get-some-water",
+        "status": "generated",
+        "meaning": "Can I go and get some water?",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
         "id": "short-rest",
         "status": "generated",
         "meaning": "Can I rest for a moment?",
         "tones": {
           "male": "high",
           "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "leg-hurts",
+        "status": "generated",
+        "meaning": "My leg hurts.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "come-again-on-thursday",
+        "status": "generated",
+        "meaning": "See you on Thursday.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
         },
         "replies": 2
       },
