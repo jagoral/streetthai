@@ -105,7 +105,7 @@ export const WordRow = memo(function WordRow({
           className="word-row-play"
         />
       )}
-      <WordLanes id={id} lanes={lanes}>
+      <WordLanes id={id} lanes={lanes} isNamed={from !== undefined}>
         <div aria-hidden={isPlayable || undefined} className="word-lanes-english">
           <EnglishWord meaning={meaning} isHeavy={isMarked} />
           {!isPlayable && <span className="text-ui-sm text-muted-foreground">No sound yet</span>}
@@ -155,7 +155,7 @@ export interface WaitingWordRowProps {
 export function WaitingWordRow({ id, meaning, index, from }: WaitingWordRowProps) {
   return (
     <li data-slot="waiting-word-row" className="px-4">
-      <WordLanes id={id} lanes>
+      <WordLanes id={id} lanes isNamed={from !== undefined}>
         <div className="word-lanes-english">
           <EnglishWord meaning={meaning} isHeavy={false} />
         </div>
@@ -173,13 +173,22 @@ export function WaitingWordRow({ id, meaning, index, from }: WaitingWordRowProps
 interface WordLanesProps {
   id: string;
   lanes: boolean;
+  /** Whether the name of its set stands under the English. */
+  isNamed: boolean;
   children: React.ReactNode;
 }
 
-function WordLanes({ id, lanes, children }: WordLanesProps) {
+function WordLanes({ id, lanes, isNamed, children }: WordLanesProps) {
   const swatch = swatches[id];
   return (
-    <div className={cn("word-lanes", lanes && "word-lanes-beside", swatch && "word-lanes-swatch")}>
+    <div
+      className={cn(
+        "word-lanes",
+        lanes && "word-lanes-beside",
+        isNamed && "word-lanes-named",
+        swatch && "word-lanes-swatch",
+      )}
+    >
       {swatch !== undefined && (
         <span
           aria-hidden="true"

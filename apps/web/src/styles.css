@@ -997,6 +997,10 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
       @apply min-h-21.5 pb-0;
     }
 
+    .word-lanes-named {
+      @apply pb-3;
+    }
+
     .word-row-play {
       @apply hover:not-aria-[current]:bg-muted hover:duration-0 active:not-aria-[current]:bg-tab-pill dark:hover:not-aria-[current]:bg-card/60 dark:active:not-aria-[current]:bg-tab-pill;
     }
