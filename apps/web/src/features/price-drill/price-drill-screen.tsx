@@ -2,6 +2,7 @@ import type { PriceItem } from "@streetthai/content";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
+import type { Random } from "../../lib/shuffled.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import type { PricesExit } from "./prices-search.ts";
@@ -25,6 +26,8 @@ export interface PriceDrillScreenProps {
   exit: PricesExit;
   /** Keeps an unfinished run while the Learner is on another screen. */
   memory: StageMemory;
+  /** Mixes the prices and the amounts beside them. */
+  random: Random;
   motion?: RideMotion | undefined;
 }
 
@@ -34,10 +37,17 @@ export interface PriceDrillScreenProps {
  * After the results the missed prices can be asked again. An unfinished run goes on at the same price until the
  * app reloads.
  */
-export function PriceDrillScreen({ prices, audio, exit, memory, motion }: PriceDrillScreenProps) {
+export function PriceDrillScreen({
+  prices,
+  audio,
+  exit,
+  memory,
+  random,
+  motion,
+}: PriceDrillScreenProps) {
   const navigate = useNavigate();
   const [turns, setTurns] = useState<PriceTurns>(
-    () => keptTurns(memory, prices) ?? startTurns(prices),
+    () => keptTurns(memory, prices) ?? startTurns(prices, random),
   );
   const [playsNext, setPlaysNext] = useState(false);
   const { questions, index, picks } = turns.round;
@@ -85,10 +95,10 @@ export function PriceDrillScreen({ prices, audio, exit, memory, motion }: PriceD
       prices={prices}
       audio={audio}
       exit={exit}
-      onRetry={() => goOn(retryMissed(turns, prices))}
+      onRetry={() => goOn(retryMissed(turns, prices, random))}
       onAgain={() => {
         setPlaysNext(false);
-        setTurns(startTurns(prices));
+        setTurns(startTurns(prices, random));
       }}
       motion={motion}
     />

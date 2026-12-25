@@ -18,6 +18,7 @@ import {
   settle,
 } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
+import { unmixed } from "./random-from.ts";
 
 const prices = packPrices();
 
@@ -86,7 +87,7 @@ test("a pick turns the line into strokes, keeps the amounts in place, and Next p
   expectNear(centreOf(slot("ring")), { x: line.left + 1.5, y: line.top + line.height / 2 }, 2);
   motion.advance(500);
   await settle(page.getByRole("main").element());
-  expect(tileStates()).toEqual(["picked", "out", "out", "right"]);
+  expect(tileStates()).toEqual(["right", "out", "picked", "out"]);
   expect(tilePlaces()).toEqual(before);
   expect(audio.started).toHaveLength(1);
 
@@ -270,6 +271,7 @@ function mountDrill({
       prices={items}
       audio={audio}
       memory={memory}
+      random={unmixed}
       exit={toPhrases}
       motion={motion}
     />

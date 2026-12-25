@@ -8,8 +8,8 @@ import {
   hasTwoAnswers,
   runLength,
   type AskedPhrase,
-  type Random,
 } from "../src/features/answer-drill/answer-questions.ts";
+import { randomFrom } from "./random-from.ts";
 
 test("a run has six answers with three different choices each, and the right one is among them", () => {
   for (let seed = 1; seed <= 30; seed += 1) {
@@ -276,13 +276,5 @@ function spoken(
       joinsNext: false,
     })),
     clip: { url: "/clip.mp3", source: "preview" },
-  };
-}
-
-function randomFrom(seed: number): Random {
-  let state = seed;
-  return () => {
-    state = (state * 48271) % 2147483647;
-    return state / 2147483647;
   };
 }

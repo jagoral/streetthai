@@ -2,6 +2,7 @@ import type { PriceItem, Voice } from "@streetthai/content";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
+import type { Random } from "../../lib/shuffled.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import type { PricesExit } from "./prices-search.ts";
@@ -16,6 +17,8 @@ export interface PriceDrillStageProps {
   exit: PricesExit;
   /** Keeps an unfinished run while the learner is on another screen. */
   memory: StageMemory;
+  /** Mixes the prices and the amounts beside them. */
+  random: Random;
   motion?: RideMotion | undefined;
 }
 
@@ -23,9 +26,18 @@ export interface PriceDrillStageProps {
  * The price drill on a desktop. It opens at the first price without a start screen and waits silently
  * for the first click or key; every later price plays by itself. Closing keeps the run for this visit.
  */
-export function PriceDrillStage({ prices, audio, memory, exit, motion }: PriceDrillStageProps) {
+export function PriceDrillStage({
+  prices,
+  audio,
+  memory,
+  random,
+  exit,
+  motion,
+}: PriceDrillStageProps) {
   const navigate = useNavigate();
-  const [run, setRun] = useState<PriceRun>(() => keptRun(memory) ?? startRun(prices, firstVoice));
+  const [run, setRun] = useState<PriceRun>(
+    () => keptRun(memory) ?? startRun(prices, firstVoice, random),
+  );
   const [playsNext, setPlaysNext] = useState(false);
   const question = run.questions[run.index];
 
@@ -46,11 +58,11 @@ export function PriceDrillStage({ prices, audio, memory, exit, motion }: PriceDr
         audio={audio}
         onRetry={() => {
           setPlaysNext(true);
-          setRun(retryRun(run));
+          setRun(retryRun(run, prices, random));
         }}
         onAgain={() => {
           setPlaysNext(false);
-          setRun(startRun(prices, run.voice));
+          setRun(startRun(prices, run.voice, random));
         }}
         exit={exit}
         onClose={close}

@@ -1,6 +1,7 @@
 import type { VendorLine } from "@streetthai/content";
 import { expect, test } from "vitest";
-import type { AnswerQuestion, Random } from "../src/features/answer-drill/answer-questions.ts";
+import type { AnswerQuestion } from "../src/features/answer-drill/answer-questions.ts";
+import type { Random } from "../src/lib/shuffled.ts";
 import {
   answersToHear,
   countsOf,
@@ -39,22 +40,22 @@ test("a pick stays, and Next opens the answer after it", () => {
   expect([openAnswer(next)?.id, next.round.pick]).toEqual(["b", undefined]);
 });
 
-test("the end names the missed answers, and asks only them again, in the other voice", () => {
+test("the end names the missed answers, and asks only them again, in another order and in the other voice", () => {
   const end = played(startRun(questions), ["right a", "wrong", "wrong"]);
   expect(openAnswer(end)).toBeUndefined();
   expect(missedAnswers(end).map(({ id }) => id)).toEqual(["b", "c"]);
   const again = retryMissed(end, reversing());
-  expect(again.round.ids).toEqual(["b", "c"]);
+  expect(again.round.ids).toEqual(["c", "b"]);
   expect(again.questions.map(({ voice }) => voice)).toEqual(["female", "female", "male"]);
-  expect(openAnswer(again)?.choices).toEqual(["right b", "wrong"]);
-  const second = played(again, ["right b", "wrong"]);
+  expect(openAnswer(again)?.choices).toEqual(["right c", "wrong"]);
+  const second = played(again, ["wrong", "right b"]);
   expect(missedAnswers(second).map(({ id }) => id)).toEqual(["c"]);
 });
 
 test("after another try the end lists the same answers, and says which were right only then", () => {
   const end = played(startRun(questions), ["right a", "wrong", "wrong"]);
   expect(countsOf(end)).toEqual({ total: 3, missed: 2, comeBack: 2 });
-  const again = played(retryMissed(end, reversing()), ["right b", "wrong"]);
+  const again = played(retryMissed(end, reversing()), ["wrong", "right b"]);
   expect(answersToHear(again).map(({ id }) => id)).toEqual(["c"]);
   expect(again.questions.map((one) => stateOf(again, one))).toEqual([
     "understood",

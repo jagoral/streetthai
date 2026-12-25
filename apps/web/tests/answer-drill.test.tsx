@@ -177,7 +177,7 @@ test("a clip that cannot load offers Try again and Skip, and a skipped answer le
   await expect.element(page.getByText("1 of 5")).toBeVisible();
 });
 
-test("the end lists the missed answers, plays them, and asks only them again in the other voice", async () => {
+test("the end lists the missed answers, plays them, and asks only them again in another order and voice", async () => {
   const mounted = mountAnswers();
   const { audio, missed } = mounted;
   const meanings = await finishRound(mounted, 6, new Set([1, 4]));
@@ -193,10 +193,10 @@ test("the end lists the missed answers, plays them, and asks only them again in 
 
   await page.getByRole("button", { name: "Try 2 again" }).click();
   await expect.element(page.getByText("1 of 2")).toBeVisible();
+  expect(await answer(mounted)).toBe(meanings[4]);
+  await next().click();
   expect(await answer(mounted)).toBe(meanings[1]);
   expect(audio.started.at(-1)).not.toBe(missedClip);
-  await next().click();
-  await answer(mounted);
   await next().click();
   await expect.element(heading("You got all six. Two of them needed another try.")).toHaveFocus();
   await expect.element(page.getByText("You will hear these two again later.")).toBeVisible();

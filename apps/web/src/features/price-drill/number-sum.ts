@@ -2,7 +2,7 @@ import { numberWords, type PriceItem, type VendorLine } from "@streetthai/conten
 
 /** How the words of a price make its amount. */
 export interface NumberSum {
-  /** Such as "one hundred + five", or "forty" for a number of one word. */
+  /** Such as "one hundred + five", or "four × ten" for a number of one word. */
   readonly parts: string;
   /** Whether one word says the whole number, so that nothing has to be added up. */
   readonly isOneWord: boolean;
@@ -36,7 +36,7 @@ export function numberSum(
   const words = numberWords(line);
   if (words.length === 0) return undefined;
   const sum = {
-    parts: partsOf(amount).join(" + "),
+    parts: timesTen(amount) ?? partsOf(amount).join(" + "),
     isOneWord: words.length === 1,
     amount: digitsOf(amount),
   };
@@ -104,6 +104,13 @@ function partsOf(amount: number): readonly string[] {
     named(ones, Math.floor((amount % 1000) / 100), " hundred"),
     ...(rest === 11 ? ["eleven"] : [named(tens, Math.floor(rest / 10)), named(ones, rest % 10)]),
   ].filter((part) => part !== undefined);
+}
+
+/** "Four × ten" for 40, as Thai says every full ten from thirty on. */
+function timesTen(amount: number): string | undefined {
+  const count = amount / 10;
+  const name = count >= 3 && count <= 9 ? ones[count - 1] : undefined;
+  return name && `${name} × ten`;
 }
 
 function named(names: readonly string[], count: number, unit = ""): string | undefined {

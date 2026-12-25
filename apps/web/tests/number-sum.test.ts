@@ -7,7 +7,7 @@ import { packPrices } from "./price-content.ts";
 test.each([
   [14, "ten + four"],
   [21, "twenty + one"],
-  [40, "forty"],
+  [40, "four × ten"],
   [250, "two hundred + fifty"],
 ])("%i is %s, and nothing was dropped", (amount, parts) => {
   expect(sumsOf(amount)).toEqual([

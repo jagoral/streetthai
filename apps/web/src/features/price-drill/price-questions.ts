@@ -1,4 +1,5 @@
 import { voices, type PriceItem, type VendorLine, type Voice } from "@streetthai/content";
+import { reordered, shuffled, type Random } from "../../lib/shuffled.ts";
 
 export interface PriceQuestion {
   id: string;
@@ -7,6 +8,7 @@ export interface PriceQuestion {
   voice: Voice;
   line: VendorLine;
   clipUrl: string;
+  /** The amounts to pick from, in the order they show. */
   options: readonly number[];
 }
 
@@ -14,39 +16,71 @@ export interface PriceQuestion {
 export const drillLength = 15;
 
 /**
- * The questions of one price drill run in the chosen vendor voice: the loaded prices in order,
- * skipping any without a vendor clip in that voice, capped at `drillLength`. Each question offers
- * its amount plus up to three distractors from every loaded amount, picked by question index and
- * shown in ascending order, so a run is the same every time.
+ * The questions of one price drill run in the chosen vendor voice, skipping any price without a vendor clip
+ * in that voice, capped at `drillLength`. The run goes from short amounts to long ones, and inside each
+ * length the order is another one every time. So are the wrong amounts and the places of all of them, so that
+ * only the ear can tell the price and not the memory of the last run.
  */
-export function priceQuestions(prices: readonly PriceItem[], vendorVoice: Voice): PriceQuestion[] {
-  return withOptions(
-    prices,
-    prices.flatMap((price) => spoken(price, vendorVoice) ?? []),
-  );
+export function priceQuestions(
+  prices: readonly PriceItem[],
+  vendorVoice: Voice,
+  random: Random,
+): PriceQuestion[] {
+  const playable = prices.flatMap((price) => spoken(price, vendorVoice) ?? []);
+  return withOptions(prices, inSteps(playable, random), random);
 }
 
 /**
  * The same questions with voices that take turns, `first` first. A price without a clip in the voice
  * whose turn it is speaks in the other one.
  */
-export function questionsInTurns(prices: readonly PriceItem[], first: Voice): PriceQuestion[] {
+export function questionsInTurns(
+  prices: readonly PriceItem[],
+  first: Voice,
+  random: Random,
+): PriceQuestion[] {
   const playable = prices.filter((price) =>
     voices.some((voice) => spoken(price, voice) !== undefined),
   );
   return withOptions(
     prices,
-    playable.flatMap((price, index) => {
+    inSteps(playable, random).flatMap((price, index) => {
       const turn = index % 2 === 0 ? first : otherVoice[first];
       return spoken(price, turn) ?? spoken(price, otherVoice[turn]) ?? [];
     }),
+    random,
   );
+}
+
+/** The same questions in another order, each with other wrong amounts as far as there are any. */
+export function askedAnew(
+  prices: readonly PriceItem[],
+  questions: readonly PriceQuestion[],
+  random: Random,
+): PriceQuestion[] {
+  const amounts = amountsOf(prices);
+  return reordered(questions, random).map((question) => ({
+    ...question,
+    options: optionsFor({ amounts, amount: question.amount, before: question.options, random }),
+  }));
 }
 
 /** The same question in the other voice, or as it was when that voice has no clip. */
 export function inOtherVoice(prices: readonly PriceItem[], question: PriceQuestion): PriceQuestion {
   const price = prices.find(({ id }) => id === question.id);
   return { ...question, ...(price && spoken(price, otherVoice[question.voice])) };
+}
+
+/**
+ * Whether a vendor who says one of the amounts can be understood as the other, because the last word of a
+ * price is often dropped: "hundred five" is 105 or 150, and "thousand two" 1,002 or 1,200. Two such amounts
+ * never stand side by side.
+ */
+export function canBeConfused(one: number, other: number): boolean {
+  const [low, high] = one < other ? [one, other] : [other, one];
+  const unit = 10 ** (lengthOf(low) - 1);
+  const rest = low % unit;
+  return unit >= 100 && rest > 0 && rest < 10 && high === low - rest + (rest * unit) / 10;
 }
 
 type SpokenPrice = Omit<PriceQuestion, "options">;
@@ -58,23 +92,59 @@ function spoken({ id, amount, lines }: PriceItem, voice: Voice): SpokenPrice | u
   return line?.clip && { id, amount, voice, line, clipUrl: line.clip.url };
 }
 
+/** At most `drillLength` of the prices, the short amounts first, and inside each length in a new order. */
+function inSteps<Price extends Pick<PriceItem, "amount">>(
+  prices: readonly Price[],
+  random: Random,
+): Price[] {
+  return shuffled(prices, random)
+    .slice(0, drillLength)
+    .toSorted((one, other) => lengthOf(one.amount) - lengthOf(other.amount));
+}
+
 function withOptions(
   prices: readonly PriceItem[],
   playable: readonly SpokenPrice[],
+  random: Random,
 ): PriceQuestion[] {
-  const amounts = [...new Set(prices.map(({ amount }) => amount))].toSorted((a, b) => a - b);
-  return playable
-    .slice(0, drillLength)
-    .map((question, index) => ({ ...question, options: options(amounts, question.amount, index) }));
+  const amounts = amountsOf(prices);
+  return playable.map((question) => ({
+    ...question,
+    options: optionsFor({ amounts, amount: question.amount, before: [], random }),
+  }));
 }
 
-function options(amounts: readonly number[], amount: number, index: number): number[] {
-  const others = amounts.filter((other) => other !== amount);
-  const distractors = others.length <= 3 ? others : rotate(others, index).slice(0, 3);
-  return [amount, ...distractors].toSorted((a, b) => a - b);
+function amountsOf(prices: readonly PriceItem[]): readonly number[] {
+  return [...new Set(prices.map(({ amount }) => amount))];
 }
 
-function rotate(values: readonly number[], by: number): number[] {
-  const start = by % values.length;
-  return [...values.slice(start), ...values.slice(0, start)];
+interface OptionsFor {
+  readonly amounts: readonly number[];
+  readonly amount: number;
+  /** The amounts that stood there the last time. */
+  readonly before: readonly number[];
+  readonly random: Random;
+}
+
+/** The right amount and up to three others. Two of them are as long as it, so that its length tells little. */
+function optionsFor({ amounts, amount, before, random }: OptionsFor): number[] {
+  const others = shuffled(amounts, random).toSorted(
+    (one, other) => Number(before.includes(one)) - Number(before.includes(other)),
+  );
+  const alike = others.filter((other) => lengthOf(other) === lengthOf(amount));
+  return shuffled(filledUp(filledUp([amount], alike, 3), others, 4), random);
+}
+
+/** `options` with more amounts `from` a list, up to `count`, and no two that can be mixed up. */
+function filledUp(options: readonly number[], from: readonly number[], count: number): number[] {
+  const all = [...options];
+  for (const next of from) {
+    if (all.length === count) break;
+    if (all.every((one) => one !== next && !canBeConfused(one, next))) all.push(next);
+  }
+  return all;
+}
+
+function lengthOf(amount: number): number {
+  return `${amount}`.length;
 }
