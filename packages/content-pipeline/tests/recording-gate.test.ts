@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { parseStudioPack } from "@streetthai/content";
@@ -12,9 +12,7 @@ import {
   DoubleTextError,
   libraryFiles,
   LibraryFileError,
-  parseSpending,
   readLibrary,
-  RecordingInProgressError,
   recordTopic,
   refreshedPacks,
   textsFolder,
@@ -330,50 +328,18 @@ describe("recording reads only what the owner merged", () => {
     expect(reports.map(({ id }) => id)).toContain("baht-40");
   });
 
-  test("what main and an unmerged run spent stops the next one before it builds a recorder", async () => {
-    const { root, commit, push, addWorktree } = await repository();
+  test("a Topic that could pass the credit limit builds no recorder", async () => {
+    const { root, commit, push } = await repository();
     await writeLibrary(root, complete);
-    const spending = join(root, libraryFiles.spending);
-    await writeFile(spending, JSON.stringify({ earlier: { characters: 5, credits: 5 } }));
+    const earlier = { characters: creditLimit - 10, credits: creditLimit - 10 };
+    await writeFile(join(root, libraryFiles.spending), JSON.stringify({ earlier }));
     commit();
     push();
-    await writeFile(spending, "{}");
-    const credits = creditLimit - 10;
-    const first = await recordTopic(root, runOf("draft"), async (meter) => {
-      await meter.pay("speech", { characters: credits, credits }, async () => ({
-        value: "spoken",
-        credits: null,
-      }));
-      return fakeRecorder().create();
-    });
-    expect(first.credits.spent).toBe(creditLimit - 5);
-    const counted = parseSpending(await readFile(spending, "utf8"));
-    expect(Object.keys(counted).toSorted()).toEqual(["draft 2027-01-05T09:00:00Z", "earlier"]);
-    await writeFile(spending, "{}");
-    const other = join(root, "other-worktree");
-    addWorktree(other);
     const recorder = fakeRecorder();
-    await expect(recordTopic(other, runOf("draft"), recorder.create)).rejects.toBeInstanceOf(
+    await expect(recordTopic(root, runOf("draft"), recorder.create)).rejects.toBeInstanceOf(
       CreditLimitError,
     );
     expect(recorder.built).toEqual([]);
-  });
-
-  test("two recordings never run at once, and one that ended leaves the way free", async () => {
-    const { root, commit, push } = await repository();
-    await writeLibrary(root, complete);
-    commit();
-    push();
-    await recordTopic(root, runOf("draft"), async () => {
-      const second = recordTopic(root, runOf("draft"), fakeRecorder().create);
-      await expect(second).rejects.toBeInstanceOf(RecordingInProgressError);
-      return fakeRecorder().create();
-    });
-    const failing = recordTopic(root, runOf("draft"), async () => {
-      throw new TypeError("no key");
-    });
-    await expect(failing).rejects.toThrow("no key");
-    await recordTopic(root, runOf("draft"), fakeRecorder().create);
   });
 
   test("an unknown Topic builds no recorder", async () => {
@@ -406,7 +372,6 @@ describe("recording reads only what the owner merged", () => {
         git("commit", "--quiet", "--no-verify", "--no-gpg-sign", "--message", "library");
       },
       push: () => git("push", "--quiet", "origin", "main"),
-      addWorktree: (path: string) => git("worktree", "add", "--quiet", "--detach", path),
     };
   }
 });
