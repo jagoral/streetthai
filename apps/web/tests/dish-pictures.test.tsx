@@ -1,5 +1,5 @@
 import type { Dish } from "@streetthai/content";
-import { beforeEach, expect, test } from "vitest";
+import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { FoodList } from "../src/features/food/food-list.tsx";
 import { mountScreen, useRidePage } from "./ball-ride-harness.tsx";
@@ -8,11 +8,7 @@ import { channelsOf, paintedAt, shownUse } from "./painted-picture.ts";
 import { boxOf, expectNoHorizontalOverflow, settle } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
 
-useRidePage();
-
-beforeEach(async () => {
-  await page.viewport(390, 844);
-});
+useRidePage([390, 844]);
 
 test("each dish has its own picture at the right edge of its row", async () => {
   await open([packDish("pad-thai"), packDish("green-curry")]);

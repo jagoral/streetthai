@@ -1,4 +1,4 @@
-import { beforeEach, expect, test } from "vitest";
+import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { SoundsStage } from "../src/features/sounds/sounds-stage.tsx";
@@ -23,11 +23,7 @@ import {
   wordsArea,
 } from "./sounds-harness.tsx";
 
-useRidePage();
-
-beforeEach(async () => {
-  await page.viewport(390, 844);
-});
+useRidePage([390, 844]);
 
 test("Play says both words with a pause of 400 ms, and the line bends over in it", async () => {
   const { audio, motion } = await open();

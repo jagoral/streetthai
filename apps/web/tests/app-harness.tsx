@@ -56,12 +56,16 @@ import {
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeClickSounds, clickSoundsSetting } from "./fake-click-sounds.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
-import { loadFonts } from "./screen-checks.ts";
+import { loadFonts, type PageSize } from "./screen-checks.ts";
 
 let dbName = "";
 
-/** Loads the styles and gives each test an empty device. Call it once per file, with its own name. */
-export function useAppPage(name: string): void {
+/**
+ * Loads the styles and gives each test an empty device. Call it once per file, with its own name.
+ * The page has its `size` before each test and is not set back after one. Vitest does nothing when the size
+ * is already right, and each change can stop the page for good in Chromium (microsoft/playwright#44939).
+ */
+export function useAppPage(name: string, size: PageSize = [414, 896]): void {
   dbName = name;
 
   beforeAll(async () => {
@@ -72,12 +76,12 @@ export function useAppPage(name: string): void {
   });
 
   beforeEach(async () => {
+    await page.viewport(...size);
     await clearTestDatabases(name);
   });
 
-  afterEach(async () => {
+  afterEach(() => {
     document.documentElement.classList.remove("dark");
-    await page.viewport(414, 896);
   });
 }
 

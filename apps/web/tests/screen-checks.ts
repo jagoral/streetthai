@@ -1,5 +1,8 @@
 import { expect } from "vitest";
 
+/** The size of the page in a test, in px. */
+export type PageSize = readonly [width: number, height: number];
+
 /** Swipes the open phrase away to the left, as a finger does. */
 export function swipeToNext(): void {
   const track = document.querySelector('[data-slot="phrase-swipe"]');

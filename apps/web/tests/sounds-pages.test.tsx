@@ -1,4 +1,4 @@
-import { beforeEach, expect, onTestFinished, test } from "vitest";
+import { expect, onTestFinished, test } from "vitest";
 import { cdp, page, userEvent } from "vitest/browser";
 import { politeWordKey } from "../src/db/learner-voice-store.ts";
 import { soundsMarkKey } from "../src/features/sounds/sounds-mark.ts";
@@ -11,11 +11,7 @@ const way = page.getByRole("link", { name: /How to read the sounds/ });
 const hide = page.getByRole("button", { name: `Hide “${title}”` });
 const start = page.getByRole("link", { name: /^Start: / });
 
-useAppPage("sounds-pages-test");
-
-beforeEach(async () => {
-  await page.viewport(390, 844);
-});
+useAppPage("sounds-pages-test", [390, 844]);
 
 test("the row on Home opens the intro, the cross on it closes it, and the row takes the focus back", async () => {
   const local = new Map<string, string>();

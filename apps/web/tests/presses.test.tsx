@@ -1,7 +1,7 @@
 import type { Voice } from "@streetthai/content";
 import { useParams } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { afterEach, beforeEach, expect, test } from "vitest";
+import { afterEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { watchPresses } from "../src/audio/presses.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
@@ -29,11 +29,7 @@ import { topicOfCards } from "./topic-page.tsx";
 
 const cleanups: (() => void)[] = [];
 
-useRidePage();
-
-beforeEach(async () => {
-  await page.viewport(1280, 800);
-});
+useRidePage([1280, 800]);
 
 afterEach(() => {
   for (const cleanup of cleanups.splice(0)) cleanup();

@@ -1,5 +1,5 @@
 import { designTokensCss } from "@streetthai/ui";
-import { afterEach, beforeAll, expect, test } from "vitest";
+import { afterEach, beforeAll, beforeEach, expect, test } from "vitest";
 import { cdp, page } from "vitest/browser";
 import { AppShell } from "../src/components/app-shell.tsx";
 import { HomeScreen } from "../src/features/home/home-screen.tsx";
@@ -31,13 +31,16 @@ beforeAll(async () => {
   await loadFonts();
 });
 
+beforeEach(async () => {
+  await page.viewport(414, 896);
+});
+
 afterEach(async () => {
   for (const routes of mounted.splice(0)) {
     routes.unmount();
   }
   await setReducedMotion("reduce");
   await resetZoom();
-  await page.viewport(414, 896);
 });
 
 test("a first visit shows the first Scene in grey, names its first phrase and has one way on", async () => {

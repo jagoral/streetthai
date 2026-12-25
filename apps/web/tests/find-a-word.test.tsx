@@ -23,11 +23,10 @@ const withPass: AppSetup = {
   serve: (server) => server.passUntil(daysAfter(30)),
 };
 
-useAppPage("find-a-word-test");
+useAppPage("find-a-word-test", [390, 844]);
 
 beforeEach(async () => {
   await resetZoom();
-  await page.viewport(390, 844);
 });
 
 test("a word plays in place and says its set, and a second tap stops it", async () => {

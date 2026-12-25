@@ -1,5 +1,5 @@
 import type { ContentCatalog } from "@streetthai/content";
-import { beforeEach, expect, test } from "vitest";
+import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { placesKey } from "../src/features/topics/places.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
@@ -10,11 +10,7 @@ import { frozenCatalog } from "./frozen-pack.ts";
 const content = buildUpCatalog;
 const back = page.getByRole("link", { name: "Back to the sentence" });
 
-useAppPage("build-up-pages-test");
-
-beforeEach(async () => {
-  await page.viewport(390, 844);
-});
+useAppPage("build-up-pages-test", [390, 844]);
 
 test("a Topic has a row for each Build-up above its Scene, and Back returns to the row", async () => {
   const app = await mountApp("/topics/first-days", { content });

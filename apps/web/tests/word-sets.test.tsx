@@ -20,11 +20,10 @@ const withPass: AppSetup = {
   serve: (server) => server.passUntil(daysAfter(30)),
 };
 
-useAppPage("word-sets-test");
+useAppPage("word-sets-test", [390, 844]);
 
 beforeEach(async () => {
   await resetZoom();
-  await page.viewport(390, 844);
 });
 
 describe("the list of sets", () => {

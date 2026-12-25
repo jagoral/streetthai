@@ -1,4 +1,4 @@
-import { beforeEach, expect, test } from "vitest";
+import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { AppFrame } from "../src/components/app-shell.tsx";
 import { LegalPage } from "../src/components/legal-page.tsx";
@@ -8,11 +8,7 @@ import { mountPaths, useRidePage } from "./ball-ride-harness.tsx";
 import { boxOf, expectNoHorizontalOverflow, expectTargets, settle } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
 
-useRidePage();
-
-beforeEach(async () => {
-  await page.viewport(1280, 800);
-});
+useRidePage([1280, 800]);
 
 test("on a desktop the contents stand left of the text and follow what is read", async () => {
   mountPaths({
