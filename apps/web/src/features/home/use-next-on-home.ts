@@ -29,8 +29,8 @@ export interface NextOnHome {
   readonly following: NextPhrase | undefined;
   /** What stood here before it in this visit, or else the phrase directly before it, if it was opened. */
   readonly previous: NextPhrase | undefined;
-  /** The ids of all phrases that were opened, and of those that stood here in this visit. */
-  readonly seen: ReadonlySet<string>;
+  /** The ids of all phrases that were opened. One that only stands here is not among them. */
+  readonly opened: ReadonlySet<string>;
   /** Remembers that the next phrase was opened here, and keeps it on the screen. */
   open(): void;
   /** Goes on to the following phrase and opens it. The one it leaves counts as opened too, played or not. */
@@ -102,7 +102,5 @@ export function useNextOnHome({
     setVisit({ before: before.slice(0, -1), held: back, after: [next, ...after] });
   }
 
-  const stoodHere = [...before, ...after, ...(next === undefined ? [] : [next])];
-  const seen = new Set([...openedIds(known), ...stoodHere.map(({ phrase }) => phrase.id)]);
-  return { next, isFinished, following, previous, seen, open, goOn, goBack };
+  return { next, isFinished, following, previous, opened: openedIds(known), open, goOn, goBack };
 }

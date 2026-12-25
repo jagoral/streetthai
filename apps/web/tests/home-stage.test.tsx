@@ -209,17 +209,18 @@ test("in a new visit Previous leads to the opened phrase directly before, and st
   await expect.poll(() => audio.started).toHaveLength(1);
   expect(places.read().opened).toEqual(opened);
   await expect.element(previousPhrase()).not.toBeInTheDocument();
-  await expect.element(page.getByText("2 of 5 opened", { exact: true })).toBeVisible();
-  expect(coloured()).toEqual([false, true, true, false, false]);
+  await expect.element(page.getByText("1 of 5 opened", { exact: true })).toBeVisible();
+  expect(coloured()).toEqual([false, true, false, false, false]);
   await nextPhrase().click();
   await expect.element(phrase("Less sweet, please.")).toBeVisible();
 });
 
-test("the number of opened phrases has the one that stands on Home, and goes up by one", async () => {
+test("a phrase that only stands on Home is not counted as opened, until it plays or Next phrase leaves it", async () => {
   const { places } = mountHome();
   const count = page.getByText(/^\d of 5 opened$/);
-  await expect.element(count).toHaveTextContent("1 of 5 opened");
-  expect(places.read().opened).toEqual([]);
+  await expect.element(nextPhrase()).toBeVisible();
+  expect(count.elements()).toEqual([]);
+  expect(coloured()).toEqual([false, false, false, false, false]);
   await userEvent.keyboard(" ");
   await expect.element(count).toHaveTextContent("1 of 5 opened");
   await nextPhrase().click();
@@ -228,15 +229,16 @@ test("the number of opened phrases has the one that stands on Home, and goes up 
   await expect.element(count).toHaveTextContent("3 of 5 opened");
   await previousPhrase().click();
   await expect.element(count).toHaveTextContent("3 of 5 opened");
+  expect(places.read().opened).toHaveLength(3);
 });
 
 test("a sentence that a Build-up ended in counts as opened, and does not move Home", async () => {
   const { places } = mountHome({ opened: ["how-much"] });
   await expect.element(phrase("I'll take it to go, please.")).toBeVisible();
-  await expect.element(page.getByText("2 of 5 opened", { exact: true })).toBeVisible();
+  await expect.element(page.getByText("1 of 5 opened", { exact: true })).toBeVisible();
   places.build({ id: "pay-by-scan" });
-  await expect.element(page.getByText("3 of 5 opened", { exact: true })).toBeVisible();
-  expect(coloured()).toEqual([true, true, false, true, false]);
+  await expect.element(page.getByText("2 of 5 opened", { exact: true })).toBeVisible();
+  expect(coloured()).toEqual([true, false, false, true, false]);
   await expect.element(phrase("I'll take it to go, please.")).toBeVisible();
 });
 
@@ -253,10 +255,10 @@ test("Next phrase counts the phrase it leaves, also one that never played", asyn
   expect(places.read().opened).toEqual(["how-much", left.id, shown.id]);
 });
 
-test("Home goes on where the Learner was, with colour for the opened phrases and the one that stands here", async () => {
+test("Home goes on where the Learner was, with colour for the opened phrases only", async () => {
   mountHome({ opened: ["how-much", "takeaway"] });
   await expect.element(phrase("Less sweet, please.")).toBeVisible();
-  expect(coloured()).toEqual([true, true, true, false, false]);
+  expect(coloured()).toEqual([true, true, false, false, false]);
   await expect
     .poll(() => document.querySelectorAll('[data-slot="tone-syllable-text"]').length)
     .toBe(phraseCard("less-sweet").lines.male.syllables.length);
@@ -265,8 +267,8 @@ test("Home goes on where the Learner was, with colour for the opened phrases and
 test("a phrase that was passed over has a grey stroke, also before the one that stands on Home", async () => {
   mountHome({ opened: ["takeaway"] });
   await expect.element(phrase("Less sweet, please.")).toBeVisible();
-  expect(coloured()).toEqual([false, true, true, false, false]);
-  await expect.element(page.getByText("2 of 5 opened", { exact: true })).toBeVisible();
+  expect(coloured()).toEqual([false, true, false, false, false]);
+  await expect.element(page.getByText("1 of 5 opened", { exact: true })).toBeVisible();
 });
 
 test("the polite word changes the words without playing, and a click on it keeps Space for Play", async () => {
