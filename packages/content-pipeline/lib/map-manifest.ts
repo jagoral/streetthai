@@ -14,6 +14,7 @@ import type {
 import { verdicts } from "./data/library-map/verdicts.ts";
 import { wordSets } from "./data/library-map/word-sets.ts";
 import { confirmedNotes } from "./culture-notes.ts";
+import { fullerVersionsOf } from "./fuller-versions.ts";
 import type { Manifest, ManifestItem, Topic } from "./parse/manifest.ts";
 
 /** The Topic of the prices and dishes, which were recorded before the map. */
@@ -104,13 +105,6 @@ function phraseTopic(topic: MapTopic, replacedIn: ReplacedIn): Topic {
     return { id: scene.id, title: scene.title, items };
   });
   const ids = new Set(topic.scenes.flatMap(({ phrases }) => phrases.map(({ id }) => id)));
-  const fullerVersions = Object.fromEntries(
-    topic.scenes.flatMap(({ phrases }) =>
-      phrases.flatMap(({ id, fullerVersionOf }) =>
-        fullerVersionOf === undefined ? [] : [[id, fullerVersionOf] as const],
-      ),
-    ),
-  );
   const own = buildUps.filter(({ steps }) =>
     steps.some((step) => "phraseId" in step && ids.has(step.phraseId)),
   );
@@ -126,7 +120,7 @@ function phraseTopic(topic: MapTopic, replacedIn: ReplacedIn): Topic {
         phrases: items.map(({ id }) => id),
       })),
       bestKnown: topic.bestKnown,
-      ...(Object.keys(fullerVersions).length === 0 ? {} : { fullerVersions }),
+      ...fullerVersionsOf(topic),
     },
     nativeReads: "sample",
     isTestOnly: false,
