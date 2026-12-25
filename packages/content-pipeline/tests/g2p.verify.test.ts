@@ -11,6 +11,7 @@ import {
   checkPrice,
   numberReadings,
   soundSpellingProblems,
+  toneEvidence,
   toneMismatches,
   type ToneLine,
 } from "../index.ts";
@@ -209,6 +210,14 @@ describe("tones derived from the Thai letters", () => {
       toneMismatches(line).map(({ word: thai }) => thai),
     );
     expect(new Set(found)).toEqual(new Set(awaitingNativeVerdict));
+  });
+
+  test("a word that waits for a native verdict has the tones its dictionary entry gives", () => {
+    const unproven = committedLines
+      .flatMap((line) => toneMismatches(line, toneEvidence))
+      .map(({ word: thai }) => thai)
+      .filter((thai) => awaitingNativeVerdict.includes(thai));
+    expect(unproven).toEqual([]);
   });
 
   test("the parts hold every committed line once", () => {
@@ -454,7 +463,22 @@ interface ToneForm {
 }
 
 /** Words whose spoken tone the letters do not show and no chapter or corpus entry fixes. */
-const awaitingNativeVerdict = ["คลาส", "ชาร์จ", "ตำรวจ", "พาสปอร์ต", "มังสวิรัติ", "มิเตอร์", "สลิป"];
+const awaitingNativeVerdict = [
+  "คลาส",
+  "จักรยาน",
+  "ฉัน",
+  "ชาร์จ",
+  "ตำรวจ",
+  "พาสปอร์ต",
+  "มังสวิรัติ",
+  "มิเตอร์",
+  "วิศวกร",
+  "สลิป",
+  "ออสเตรเลีย",
+  "เขา",
+  "แล้วก็",
+  "โปรแกรมเมอร์",
+];
 
 const packsDir = join(import.meta.dirname, "../../../src/content/packs");
 const committedLines: readonly ToneLine[] = readdirSync(packsDir)
@@ -466,6 +490,7 @@ const committedLines: readonly ToneLine[] = readdirSync(packsDir)
     ]),
     ...pack.prices.map((item) => item.lines),
     ...pack.dishes.map((dish) => dish.sentences),
+    ...pack.words.map((card) => card.lines),
   ])
   .flatMap((said) => Object.values(said));
 
