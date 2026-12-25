@@ -32,6 +32,7 @@ afterEach(async () => {
 test("email-code Sign-In sheet validates input, rejects a wrong code, and verifies a valid 6-digit code", async () => {
   const sentTo: string[] = [];
   const triedCodes: string[] = [];
+  let serverIsDown = false;
   const signedIn: LearnerSession[] = [];
   const sessionStore = createSessionStore();
 
@@ -42,6 +43,7 @@ test("email-code Sign-In sheet validates input, rejects a wrong code, and verifi
     },
     async verifyEmailOtp(email, otp) {
       triedCodes.push(otp);
+      if (serverIsDown) throw new BillingApiError("internal", 500, "Down");
       if (otp !== "482913") {
         throw new BillingApiError("bad-request", 400, "Invalid OTP");
       }
@@ -112,12 +114,22 @@ test("email-code Sign-In sheet validates input, rejects a wrong code, and verifi
   await expect.element(code).toHaveFocus();
   expect(triedCodes).toEqual(["000000"]);
 
-  await pasteInto(code.element(), "482 913");
+  await userEvent.keyboard("111111");
+  await expect.element(page.getByRole("alert")).toBeVisible();
+  serverIsDown = true;
+  for (const tried of [3, 4]) {
+    await pasteInto(code.element(), "482 913");
+    await expect.poll(() => triedCodes.length).toBe(tried);
+    await expect.element(code).toHaveValue("482913");
+    await expect.element(code).toBeEnabled();
+  }
+  serverIsDown = false;
+  await page.getByRole("button", { name: "Continue" }).click();
 
   await expect
     .poll(() => signedIn)
     .toEqual([{ learnerId: "learner-42", email: "maya@example.com", token: "tok-42" }]);
-  expect(triedCodes).toEqual(["000000", "482913"]);
+  expect(triedCodes).toEqual(["000000", "111111", "482913", "482913", "482913"]);
   expect(open).toBe(false);
 });
 

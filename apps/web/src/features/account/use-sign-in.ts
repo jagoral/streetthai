@@ -30,8 +30,10 @@ export interface SignIn {
   readonly errorMessage: string | null;
   readonly statusMessage: string | null;
   readonly changeEmail: (email: string) => void;
-  /** Keeps the digits of what was typed or pasted, and verifies the code once all six are there. */
+  /** Keeps the digits of what was typed, and verifies the code once all six are there. */
   readonly changeCode: (code: string) => void;
+  /** Verifies the whole code in `text` in place of the digits so far. False when it holds none. */
+  readonly pasteCode: (text: string) => boolean;
   readonly sendCode: (event: FormEvent) => Promise<void>;
   readonly resendCode: () => Promise<void>;
   readonly verifyCode: (event: FormEvent) => Promise<void>;
@@ -43,6 +45,9 @@ export interface SignIn {
 
 /** What the email step says when the address cannot be one. */
 export const invalidEmailMessage = "Enter a valid email address.";
+
+/** How many digits the emailed code has. */
+export const codeLength = 6;
 
 /**
  * Collects an email address, sends a 6-digit code, verifies the code, reconciles the server
@@ -122,11 +127,19 @@ export function useSignIn({
   }
 
   function changeCode(next: string) {
-    const digits = next.replace(/\D+/g, "").slice(0, codeLength);
+    const digits = codeDigits(next);
     if (digits === code) return;
     setCode(digits);
     setErrorMessage(null);
     if (digits.length === codeLength) void submitCode(digits);
+  }
+
+  function pasteCode(text: string) {
+    const digits = codeDigits(text);
+    if (digits.length !== codeLength) return false;
+    setCode(digits);
+    void submitCode(digits);
+    return true;
   }
 
   async function verifyCode(event: FormEvent) {
@@ -168,6 +181,7 @@ export function useSignIn({
       if (errorMessage !== null) setErrorMessage(null);
     },
     changeCode,
+    pasteCode,
     sendCode,
     resendCode,
     verifyCode,
@@ -176,4 +190,6 @@ export function useSignIn({
   };
 }
 
-const codeLength = 6;
+function codeDigits(text: string): string {
+  return text.replace(/\D+/g, "").slice(0, codeLength);
+}

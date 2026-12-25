@@ -22,7 +22,7 @@ import { useIsDesktop } from "../../stage/stage-window.ts";
 import { signInCopy, type SignInReason } from "./sign-in-copy.ts";
 import { SignInDialog } from "./sign-in-dialog.tsx";
 import { CodeField, EmailField, SignInAgreement, SignInMessage } from "./sign-in-parts.tsx";
-import { useSignIn, type SignIn } from "./use-sign-in.ts";
+import { codeLength, useSignIn, type SignIn } from "./use-sign-in.ts";
 
 export type { SignInReason } from "./sign-in-copy.ts";
 
@@ -189,7 +189,7 @@ function CodeStep({ signIn }: CodeStepProps) {
         <SignInMessage id={errorId} signIn={signIn} className={messageClassName} />
         <button
           type="submit"
-          disabled={busy || code.length < 6}
+          disabled={busy || code.length < codeLength}
           aria-busy={busy}
           className={submitClassName}
         >
