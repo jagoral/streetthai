@@ -125,6 +125,18 @@ test("a run that accepts nothing still drops the record of a reply no card has",
   expect(JSON.parse(await readFile(file, "utf8"))).toEqual(all);
 });
 
+test("a phrase the map replaces gets none, and keeps none", () => {
+  const topics = start.manifest.topics.map((topic) => ({
+    ...topic,
+    items: topic.items.map((item) =>
+      item.kind === "phrase" ? { ...item, replacedBy: "go-there" } : item,
+    ),
+  }));
+  const leaving = { ...start, manifest: { topics }, replyMeanings: allMeanings(start) };
+  expect(storedMeanings(leaving, {})).toEqual({});
+  expect(repliesWithoutMeanings({ ...leaving, replyMeanings: {} }, "draft")).toEqual([]);
+});
+
 describe("the desk of the replies", () => {
   test("stores only what another reader called right, and asks for the rest again", async () => {
     const library = twoReplies(start);

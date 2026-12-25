@@ -8,6 +8,7 @@ import {
   refreshedPacks,
   refusedCards,
   repoRoot,
+  storedMeanings,
   storeReplyMeanings,
   waitingCuts,
   writeIndex,
@@ -15,7 +16,8 @@ import {
   writeJson,
 } from "./index.ts";
 
-const library = await readLibrary(workingCopy(repoRoot));
+const read = await readLibrary(workingCopy(repoRoot));
+const library = { ...read, replyMeanings: storedMeanings(read, {}) };
 const packs = refreshedPacks(library);
 await Promise.all(packs.map((pack) => writeJson(packFile(pack.id), pack)));
 const kept = new Set(packs.map(({ id }) => id));
