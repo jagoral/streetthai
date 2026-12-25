@@ -488,6 +488,27 @@ describe("on a desktop", () => {
     expect(app.address()).toBe("/topics/greetings");
   });
 
+  test.each([
+    ["Escape", 0],
+    ["the browser", 60],
+  ])("the way back by %s to Start leaves the page where it stood", async (by, place) => {
+    await page.viewport(1280, 380);
+    const app = await mountApp("/topics/first-days");
+    const start = page.getByRole("link", { name: /^Start: / });
+    await expect.element(start).toBeVisible();
+    if (place > 0) openStage().scrollTo({ top: place, behavior: "instant" });
+    await framesPassed();
+    const startLink = start.element();
+    if (startLink instanceof HTMLElement) startLink.click();
+    await expect.poll(app.address).toMatch(/^\/phrases\//);
+    await framesPassed();
+    if (by === "Escape") await userEvent.keyboard("{Escape}");
+    else app.router.history.back();
+    await expect.element(page.getByRole("link", { name: /^Continue: / })).toHaveFocus();
+    await framesPassed();
+    expect(openStage().scrollTop).toBe(place);
+  });
+
   test("the browser's way back brings a phrase far down the Topic into sight", async () => {
     await page.viewport(1280, 380);
     const app = await mountApp("/topics/first-days");
