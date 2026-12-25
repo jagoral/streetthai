@@ -2,11 +2,11 @@ import type { StudioPack } from "@streetthai/content";
 import type { RecordingAdapters } from "./adapters.ts";
 import { openSpendingBook } from "./spending-book.ts";
 import { CreditMeter, estimatedCredits } from "./credit-meter.ts";
-import { mergedMain, workingCopy } from "./library-source.ts";
+import { workingCopy } from "./library-source.ts";
 import type { EarlierReport } from "./parse/item-report.ts";
 import { recordPack, type RecordedPack } from "./record-pack.ts";
 import { reuseClips } from "./reuse-clips.ts";
-import { approvedOnMain, RecordingRefusedError, type HeldItem } from "./recording-gate.ts";
+import { openMain, RecordingRefusedError, type HeldItem } from "./recording-gate.ts";
 
 /** Everything that can spend credits. It is built only after the gate has passed. */
 export interface Recorder {
@@ -38,7 +38,7 @@ export async function recordTopic(
   { topicId, startedAt }: RecordingRun,
   createRecorder: (meter: CreditMeter) => Promise<Recorder>,
 ): Promise<RecordedTopic> {
-  const library = await approvedOnMain(root);
+  const { library, main } = await openMain(root);
   const { id: wanted } = library.topic(topicId);
   const held = library.held.filter((item) => item.topicId === wanted);
   if (!library.hasApproved(topicId)) {
@@ -48,7 +48,7 @@ export async function recordTopic(
     ]);
   }
   const run = `${topicId} ${startedAt}`;
-  const book = await openSpendingBook(root, run, [await mergedMain(root), workingCopy(root)]);
+  const book = await openSpendingBook(root, run, [main, workingCopy(root)]);
   try {
     const { spent } = book;
     const meter = new CreditMeter(spent, run, book.save);

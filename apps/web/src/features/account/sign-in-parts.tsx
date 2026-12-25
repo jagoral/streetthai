@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, type RefObject } from "react";
 import { WarningIcon } from "../../components/warning-icon.tsx";
 import { cn } from "../../lib/utils.ts";
-import { invalidEmailMessage, type SignIn } from "./use-sign-in.ts";
+import { codeLength, invalidEmailMessage, type SignIn } from "./use-sign-in.ts";
 
 /** The parts of signing in that the sheet of a phone, the dialog and the Settings stage share. */
 export interface EmailFieldProps {
@@ -62,12 +62,13 @@ export interface CodeFieldProps {
 
 /**
  * One field for the whole code, so that paste and autofill work, drawn as six places. The ball stands
- * where the next digit goes. After a wrong code all of it is selected, and typing starts it again.
+ * where the next digit goes. A pasted code takes the place of the digits so far. There is no
+ * `maxLength`, which would cut an autofilled "482 913" before its digits are picked out. After a wrong code all of it is selected, and typing starts it again.
  */
 export function CodeField({
   id,
   errorId,
-  signIn: { code, busy, errorMessage, changeCode },
+  signIn: { code, busy, errorMessage, changeCode, pasteCode },
 }: CodeFieldProps) {
   const field = useRef<HTMLInputElement>(null);
   const hasError = errorMessage !== null;
@@ -87,11 +88,13 @@ export function CodeField({
         type="text"
         inputMode="numeric"
         autoComplete="one-time-code"
-        maxLength={6}
         required
         disabled={busy}
         value={code}
         onChange={(event) => changeCode(event.target.value)}
+        onPaste={(event) => {
+          if (pasteCode(event.clipboardData.getData("text"))) event.preventDefault();
+        }}
         onSelect={({ currentTarget: { selectionStart, selectionEnd, value }, currentTarget }) => {
           if (selectionStart === selectionEnd && selectionEnd !== value.length) {
             currentTarget.setSelectionRange(value.length, value.length);
@@ -189,4 +192,4 @@ export const signInButtonClassName =
 const agreementLinkClassName =
   "text-foreground underline underline-offset-3 transition-opacity duration-120 ease-settle max-lg:active:opacity-60";
 
-const places = [0, 1, 2, 3, 4, 5] as const;
+const places = Array.from({ length: codeLength }, (_, place) => place);
