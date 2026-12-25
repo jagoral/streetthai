@@ -178,7 +178,7 @@ export function situationOf(brief: LibraryItem["brief"]): string {
     case "price":
       return `${brief.situation}. A listening drill: a few natural words may stand around the amount.`;
     case "dish":
-      return "A customer orders one portion at a food stall. The card shows only the name of the dish.";
+      return "A customer orders one portion at a food stall. The card shows the name of the dish and one English line about it.";
     case "phrase":
     case "word":
       return brief.situation;

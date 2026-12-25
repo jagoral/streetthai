@@ -133,6 +133,7 @@ export function checkDish(brief: DishBrief, text: string): Check<Dish> {
       slug: brief.id,
       status: "generated",
       name: brief.name,
+      description: brief.description,
       sentences: bothVoices("statement", line),
     },
     ({ sentences }) =>

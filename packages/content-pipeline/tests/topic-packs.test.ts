@@ -400,6 +400,19 @@ test("prices and dishes have a pack without a Topic", () => {
   expect(library([pack]).manifest.topics).toEqual([expect.objectContaining(topicBase)]);
 });
 
+test("a dish gets a new description without new audio", () => {
+  const { dishes } = parseStudioPack(generatedPack());
+  const food = parseStudioPack({ ...taxi, id: "food", topic: undefined, phrases: [], dishes });
+  const changed = withTopic(library([food]), "food", (topic) => ({
+    ...topic,
+    items: topic.items.map((item) =>
+      item.kind === "dish" ? { ...item, description: "Rice porridge with chicken" } : item,
+    ),
+  }));
+  const [dish] = refreshed(changed, "food").dishes;
+  expect(dish).toEqual({ ...dishes[0], description: "Rice porridge with chicken" });
+});
+
 test("only a culture note confirmed word for word leaves the map", () => {
   const note = { title: "Hello", text: "People smile a lot." };
   const confirmed = { reviewer: "AB", date: "2027-01-08", textHash: cultureNoteHash(note) };
