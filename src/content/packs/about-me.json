@@ -1532,6 +1532,83 @@
       },
       "replyVariants": [
         {
+          "meaning": "You look younger!",
+          "lines": {
+            "male": {
+              "thai": "หน้าเด็กจังครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "nâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dèk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["face", "kid", "so"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/im-thirty-reply-2-male-21f03419db96.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.62, 0.96, 1.22],
+                  "ends": [0.58, 0.96, 1.22, 1.6],
+                  "length": 1.85
+                }
+              }
+            },
+            "female": {
+              "thai": "หน้าเด็กจังค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "nâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dèk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["face", "kid", "so"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/im-thirty-reply-2-female-2f6c6c948b13.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.5, 0.88, 1.2],
+                  "ends": [0.5, 0.86, 1.18, 1.5],
+                  "length": 1.78
+                }
+              }
+            }
+          }
+        },
+        {
           "meaning": "So you're older than me.",
           "lines": {
             "male": {
@@ -1643,83 +1720,6 @@
                   "starts": [0.24, 0.62, 1.38, 1.46, 1.8, 2.06, 2.2, 2.56],
                   "ends": [0.62, 1.36, 1.46, 1.78, 2.06, 2.2, 2.56, 2.8],
                   "length": 2.98
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "You look younger!",
-          "lines": {
-            "male": {
-              "thai": "หน้าเด็กจังครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "nâa",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dèk",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "jang",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["face", "kid", "so"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/im-thirty-reply-2-male-21f03419db96.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.24, 0.62, 0.96, 1.22],
-                  "ends": [0.58, 0.96, 1.22, 1.6],
-                  "length": 1.85
-                }
-              }
-            },
-            "female": {
-              "thai": "หน้าเด็กจังค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "nâa",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dèk",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "jang",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["face", "kid", "so"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/im-thirty-reply-2-female-2f6c6c948b13.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.18, 0.5, 0.88, 1.2],
-                  "ends": [0.5, 0.86, 1.18, 1.5],
-                  "length": 1.78
                 }
               }
             }
