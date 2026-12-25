@@ -35,8 +35,12 @@ import type { RouterContext } from "./routes/__root.tsx";
  */
 export function getRouter() {
   const session = createBrowserSessionStore();
-  const db = createDbConnection({ loadStorage: loadDexieStorage });
   const clock = createSystemClock();
+  const db = createDbConnection({
+    loadStorage: loadDexieStorage,
+    openStorage: () => window.localStorage,
+    sleep: clock.sleep,
+  });
   const billingApi = createHttpBillingApiClient({
     fetch: (input, init) => fetch(input, init),
     session,

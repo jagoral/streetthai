@@ -10,6 +10,7 @@ import {
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { cn } from "../lib/utils.ts";
 import type { BallRide } from "../ride/use-ball-ride.ts";
+import { useVoiced } from "./device-marks.tsx";
 
 export interface ToneSyllablesProps {
   syllables: readonly Syllable[];
@@ -27,6 +28,7 @@ export interface ToneSyllablesProps {
  * ball rides: strokes ahead dim and fill as it passes, and the words never move.
  */
 export function ToneSyllables({ syllables, size: largest = "phrase", ride }: ToneSyllablesProps) {
+  const voiced = useVoiced();
   const ownContainer = useRef<HTMLDivElement>(null);
   const container = ride?.phrase ?? ownContainer;
   const phrase = words(syllables);
@@ -55,6 +57,7 @@ export function ToneSyllables({ syllables, size: largest = "phrase", ride }: Ton
 
   return (
     <div
+      {...voiced}
       ref={container}
       data-slot="tone-syllables"
       data-size={sizeName}

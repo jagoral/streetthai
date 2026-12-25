@@ -9,6 +9,8 @@ export interface ThemeProviderProps {
   children: ReactNode;
   defaultTheme?: Theme;
   storageKey?: string;
+  /** More of the script that runs before the page is painted. */
+  beforePaint?: string;
 }
 
 export interface ThemeState {
@@ -25,12 +27,13 @@ export function ThemeProvider({
   children,
   defaultTheme = "system",
   storageKey = "theme",
+  beforePaint = "",
 }: ThemeProviderProps) {
   const [theme, setThemeState] = useState<Theme>(defaultTheme);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setThemeState(parseTheme(localStorage.getItem(storageKey)) ?? defaultTheme);
+    setThemeState(parseTheme(readTheme(storageKey)) ?? defaultTheme);
     setMounted(true);
   }, [defaultTheme, storageKey]);
 
@@ -47,13 +50,13 @@ export function ThemeProvider({
   }, [theme, mounted]);
 
   const setTheme = (next: Theme) => {
-    localStorage.setItem(storageKey, next);
+    keepTheme(storageKey, next);
     setThemeState(next);
   };
 
   return (
     <ThemeContext value={{ theme, setTheme }}>
-      <ScriptOnce>{themeScript(storageKey, defaultTheme)}</ScriptOnce>
+      <ScriptOnce>{themeScript(storageKey, defaultTheme) + beforePaint}</ScriptOnce>
       {children}
     </ThemeContext>
   );
@@ -85,6 +88,22 @@ function applyTheme(theme: Theme): void {
   root.classList.remove("light", "dark");
   root.classList.add(resolved);
   root.style.colorScheme = resolved;
+}
+
+function readTheme(storageKey: string): string | null {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function keepTheme(storageKey: string, theme: Theme): void {
+  try {
+    localStorage.setItem(storageKey, theme);
+  } catch {
+    return;
+  }
 }
 
 function parseTheme(value: string | null): Theme | undefined {

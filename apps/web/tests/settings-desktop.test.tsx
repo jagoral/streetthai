@@ -294,7 +294,7 @@ test("a click on a polite word plays it and saves it for the whole app", async (
   expect(audio.started.at(-1)).toBe(takeaway.lines.female.clip?.url);
   await expect.element(row("Polite word, kâ, open")).toBeVisible();
   const { db } = await connection.open();
-  expect(db.politeParticle()).toBe("ka");
+  await expect.poll(() => db.politeParticle()).toBe("ka");
 
   await choice("female").click();
   await expect

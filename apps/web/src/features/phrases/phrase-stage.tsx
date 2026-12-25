@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, useState, type RefObject } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { useClipPlayback, type ClipPlayback } from "../../audio/use-clip-playback.ts";
+import { useVoiced } from "../../components/device-marks.tsx";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import {
@@ -351,7 +352,8 @@ interface LineCardProps {
   onChoose: () => void;
 }
 
-function LineCard({ line: { who, meaning, line }, number, word, onChoose }: LineCardProps) {
+function LineCard({ line: { who, meaning, line, reply }, number, word, onChoose }: LineCardProps) {
+  const voiced = useVoiced();
   const isStrip = word === undefined;
   return (
     <button
@@ -397,7 +399,11 @@ function LineCard({ line: { who, meaning, line }, number, word, onChoose }: Line
           <span className="mt-0.5 mb-1.5 hidden min-h-6 text-ui-lead font-medium snug:block grand:text-[1.25rem]">
             {meaning}
           </span>
-          <span aria-hidden="true" className="block">
+          <span
+            {...(reply === undefined ? voiced : { "data-speaker": "local" })}
+            aria-hidden="true"
+            className="block"
+          >
             <WordRow syllables={line.syllables} size={lineSize(word)} />
           </span>
         </>

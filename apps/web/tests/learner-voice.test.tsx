@@ -4,11 +4,10 @@ import { getRxStorageDexie } from "rxdb/plugins/storage-dexie";
 import { afterEach, beforeAll, beforeEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { createDbConnection, type DbConnection } from "../src/db/use-street-thai-db.ts";
+import { politeParticleForVoice, voiceForPoliteParticle } from "../src/db/learner-voice-store.ts";
 import {
-  politeParticleForVoice,
   useLearnerVoice,
   useLearnerVoiceChoice,
-  voiceForPoliteParticle,
 } from "../src/features/learner/use-learner-voice.ts";
 import { DishDesktop } from "../src/features/food/dish-desktop.tsx";
 import { FoodMenu } from "../src/features/food/food-menu.tsx";

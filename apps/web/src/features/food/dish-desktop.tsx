@@ -5,6 +5,7 @@ import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { Chevron } from "../../components/chevron.tsx";
+import { useVoiced } from "../../components/device-marks.tsx";
 import { PlayButton } from "../../components/play-button.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import { cn } from "../../lib/utils.ts";
@@ -255,6 +256,7 @@ interface VendorCardProps {
 
 /** The order as the vendor reads it. The whole card opens Show the vendor. A low window has a low card. */
 function VendorCard({ thai, window, ...trigger }: VendorCardProps) {
+  const voiced = useVoiced();
   const isLow = window.height < 700;
   const largest = window.width >= 1800 ? 84 : 56;
   const size = isLow
@@ -268,6 +270,7 @@ function VendorCard({ thai, window, ...trigger }: VendorCardProps) {
   const chevron = <Chevron direction="forward" className="size-5 text-muted-foreground" />;
   const words = (
     <span
+      {...voiced}
       lang="th"
       className="min-w-0 font-thai leading-[1.7] wrap-anywhere"
       style={{ fontSize: `${size / 16}rem` }}

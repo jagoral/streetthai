@@ -1,4 +1,5 @@
 import { toneStrokePath } from "@streetthai/ui";
+import { useVoiced } from "../../components/device-marks.tsx";
 import type { OfferLead } from "./offer-lead.ts";
 import { rem } from "./stage-parts.tsx";
 
@@ -22,9 +23,11 @@ export function LargeLockedTune({
   gap,
   widest = Number.POSITIVE_INFINITY,
 }: LargeLockedTuneProps) {
+  const voiced = useVoiced();
   const step = Math.min((width + gap) / strokes.length, widest);
   return (
     <svg
+      {...voiced}
       aria-hidden="true"
       data-slot="locked-tune"
       viewBox={`0 0 ${width} ${height}`}

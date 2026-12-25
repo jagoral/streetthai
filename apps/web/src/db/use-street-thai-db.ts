@@ -1,5 +1,7 @@
 import type { CreateDbOptions, PoliteParticle, StreetThaiDb } from "@streetthai/db";
 import { use } from "react";
+import type { SettingStorage } from "../audio/click-sounds-setting.ts";
+import { createLearnerVoiceStore, type LearnerVoiceStore } from "./learner-voice-store.ts";
 
 /** Options for a lazily opened, client-only StreetThai database. */
 export interface DbConnectionOptions<TInternals, TInstanceCreationOptions> {
@@ -9,6 +11,10 @@ export interface DbConnectionOptions<TInternals, TInstanceCreationOptions> {
   >;
   /** Database name isolating persisted data (defaults to the `@streetthai/db` default). */
   readonly name?: string;
+  /** Where the polite word is marked for the first moment of the app. Without it, nothing is marked. */
+  readonly openStorage?: () => SettingStorage;
+  /** Ends the wait for the saved polite word. Without it, the wait has no end. */
+  readonly sleep?: (ms: number) => Promise<void>;
 }
 
 /** An open StreetThai database together with the polite particles a Learner can choose from. */
@@ -25,6 +31,8 @@ export interface DbConnection {
   open(): Promise<OpenStreetThaiDb>;
   /** The database once it is open. */
   current(): OpenStreetThaiDb | undefined;
+  /** The Learner's polite word, which is there before the database is, and without it. */
+  readonly learner: LearnerVoiceStore;
 }
 
 /** Creates a connection whose database (and `@streetthai/db` code) loads only when first opened. */
@@ -39,12 +47,19 @@ export function createDbConnection<TInternals, TInstanceCreationOptions>(
     return opened;
   }
 
+  function open(): Promise<OpenStreetThaiDb> {
+    opening ??= openAndKeep();
+    return opening;
+  }
+
   return {
-    open() {
-      opening ??= openAndKeep();
-      return opening;
-    },
+    open,
     current: () => opened,
+    learner: createLearnerVoiceStore({
+      open,
+      openStorage: options.openStorage ?? noStorage,
+      sleep: options.sleep ?? forever,
+    }),
   };
 }
 
@@ -56,6 +71,10 @@ export function createDbConnection<TInternals, TInstanceCreationOptions>(
 export function useStreetThaiDb(connection: DbConnection): OpenStreetThaiDb {
   return connection.current() ?? use(connection.open());
 }
+
+const nothingKept: SettingStorage = { getItem: () => null, setItem: () => {} };
+const noStorage = () => nothingKept;
+const forever = () => new Promise<void>(() => {});
 
 async function openStreetThaiDb<TInternals, TInstanceCreationOptions>(
   options: DbConnectionOptions<TInternals, TInstanceCreationOptions>,
