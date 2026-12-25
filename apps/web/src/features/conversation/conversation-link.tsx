@@ -9,6 +9,10 @@ export interface ConversationLinkProps {
   /** Names the link, so that it takes the focus back when the conversation closes. */
   name: string;
   className: string;
+  /** The id of what a screen reader calls the link, when the link holds more than that. */
+  labelledBy?: string;
+  /** The id of what describes the link to a screen reader. */
+  describedBy?: string;
   children: ReactNode;
 }
 
@@ -16,7 +20,13 @@ export interface ConversationLinkProps {
  * A way back to the first conversation. It opens the page with the Learner's lines, or the first line when
  * they have none yet. It shows nothing while a clip of the conversation is missing.
  */
-export function ConversationLink({ name, className, children }: ConversationLinkProps) {
+export function ConversationLink({
+  name,
+  className,
+  labelledBy,
+  describedBy,
+  children,
+}: ConversationLinkProps) {
   const { content, conversationStore, focusReturn = noReturn } = useRouteContext({ strict: false });
   const opener = useOpener(focusReturn, name);
   const isHydrated = useHydrated();
@@ -33,6 +43,8 @@ export function ConversationLink({ name, className, children }: ConversationLink
         conversationStore?.noteWayIn("row");
         opener.onClick(event);
       }}
+      aria-labelledby={labelledBy}
+      aria-describedby={describedBy}
       className={className}
     >
       {children}

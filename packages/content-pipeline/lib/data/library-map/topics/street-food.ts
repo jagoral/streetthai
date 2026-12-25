@@ -69,16 +69,6 @@ export const streetFood: MapTopic = {
           warnings: [],
           replies: ["It's a bit spicy, OK?", "Good choice!"],
         },
-        {
-          id: "have-this-one",
-          meaning: "I'll have this one.",
-          intent: "Point at a picture or a tray and order that one.",
-          sentence: "statement",
-          to: "vendor",
-          verbs: ["take"],
-          warnings: ["word-for-word"],
-          replies: ["One plate?", "Spicy or not?"],
-        },
       ],
     },
     {

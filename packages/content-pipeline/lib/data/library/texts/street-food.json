@@ -109,23 +109,6 @@
       }
     ]
   },
-  "have-this-one": {
-    "meaning": "I'll have this one.",
-    "tip": "If you want two plates of it, add sɔ̌ɔng jaan after níi.",
-    "line": "เอา=ao:m=take อัน=an:m=thing นี้=níi:h=this *",
-    "replies": [
-      {
-        "meaning": "Just one plate?",
-        "question": true,
-        "line": "จาน=jaan:m เดียว=diao:m ใช่=châi:f ไหม=mái:h *"
-      },
-      {
-        "meaning": "Spicy or not?",
-        "question": true,
-        "line": "เอา=ao:m เผ็ด=pèt:l ไหม=mái:h *"
-      }
-    ]
-  },
   "holy-basil-and-egg": {
     "meaning": "Holy basil with minced pork and a fried egg, please.",
     "tip": "It usually comes spicy. If you do not want that, add mâi pèt, not spicy.",

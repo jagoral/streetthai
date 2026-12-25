@@ -1,7 +1,10 @@
-/** The Topic that holds the first conversation, except for the word "Hello!". */
+/** The Topic whose page opens the first conversation. It holds the lines about country and work. */
 export const conversationTopic = "introducing-yourself";
 
-/** The Topic that holds "Hello!". */
+/** The title of `conversationTopic`, for sentences that tell a Learner where the conversation is. */
+export const conversationTopicTitle = "Getting to know people";
+
+/** The Topic that holds "Hello!" and the lines about names. */
 export const helloTopic = "greetings";
 
 /** The phrases that the first conversation cannot do without. */
