@@ -120,12 +120,8 @@ export function CardBody({
           <LineRowParts
             label="You say"
             sentence={asTitle(card.meaning)}
-            sign={
-              <>
-                {isSaved && <SavedMark />}
-                {own.clip && <PlayGlyph sounds={false} className="ml-3 size-5" />}
-              </>
-            }
+            mark={isSaved ? <SavedMark /> : undefined}
+            sign={own.clip && <PlayGlyph sounds={false} className="size-5" />}
           />
         </button>
       )}
