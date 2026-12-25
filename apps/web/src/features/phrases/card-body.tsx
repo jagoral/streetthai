@@ -179,6 +179,7 @@ export function CardBody({
       )}
       {foot !== undefined && (
         <div
+          data-slot="card-foot"
           data-arrives={steps?.last}
           className={cn(
             "pt-2 text-center empty:hidden",

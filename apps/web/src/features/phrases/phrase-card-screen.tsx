@@ -159,7 +159,9 @@ export function PhraseCardScreen({
             <Chevron direction="back" className="size-5.5" />
           </Link>
           {scenePlace !== undefined && saved?.save.message === undefined && (
-            <SceneTrail {...scenePlace} voice={voices.voice} />
+            <div className="@container flex min-w-0 flex-1 justify-center">
+              <SceneTrail {...scenePlace} voice={voices.voice} />
+            </div>
           )}
           <div key={card.id} className="flex min-w-0 items-center">
             {saved !== undefined && (
@@ -264,12 +266,12 @@ function SceneTrail({ scene, at, voice }: SceneTrailProps) {
       size={sceneTrail}
       step={at}
       isHeard
-      className="relative shrink-0"
+      className="relative hidden shrink-0 @min-[150px]:block"
     />
   );
 }
 
-/** Seven phrases fit between Back and Save on the narrowest phone. */
+/** Seven phrases fit between Back and Save on the narrowest phone. Larger text takes the place of the line. */
 const sceneTrail: TrailSize = { stroke: 16, gap: 6, high: 10 };
 
 type BackProps = Pick<PhraseCardScreenProps, "topic" | "set" | "simple"> & Pick<SavedHere, "list">;

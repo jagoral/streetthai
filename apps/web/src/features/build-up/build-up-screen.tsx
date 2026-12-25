@@ -163,7 +163,7 @@ export function BuildUpScreen({
             <TrailBar
               steps={trail}
               step={step}
-              isHeard={run.heard.has(step)}
+              isHeard={isLast || run.heard.has(step)}
               onStep={(back) => {
                 large.close();
                 buildUp.backTo(back);

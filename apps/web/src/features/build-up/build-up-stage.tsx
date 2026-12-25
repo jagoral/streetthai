@@ -180,8 +180,7 @@ export function BuildUpStage({
   const ends = isLast && save.message === undefined && playback.status !== "failed" && (
     <SentenceEnds
       sceneTitle={isWide ? sceneTitle : undefined}
-      hasList
-      className={isWide ? "ml-4 min-w-0" : "-my-2.5 ml-auto min-w-0 text-right text-ui-sm"}
+      className={isWide ? "min-w-0" : "-my-2.5 ml-auto min-w-0 text-right text-ui-sm"}
     />
   );
 
@@ -231,9 +230,15 @@ export function BuildUpStage({
               onSide={reply === undefined ? buildUp.pressSide : toggle}
               slower={slower}
               main={main}
+              {...(isWide && {
+                beside: (
+                  <>
+                    <StageClipError playback={playback} />
+                    {ends}
+                  </>
+                ),
+              })}
             />
-            {isWide && <StageClipError playback={playback} />}
-            {isWide && ends}
           </div>
         }
       >
@@ -249,7 +254,7 @@ export function BuildUpStage({
             <TrailBar
               steps={trail}
               step={step}
-              isHeard={run.heard.has(step)}
+              isHeard={isLast || run.heard.has(step)}
               onStep={(next) => {
                 showSentence();
                 buildUp.backTo(next);
