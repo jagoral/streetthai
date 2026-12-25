@@ -43,7 +43,8 @@ export default defineConfig({
             enabled: true,
             headless: true,
             provider: playwright({
-              launchOptions: { args: ["--disable-gpu"] },
+              // PLATFORM: Chromium waits for the sound device of the computer, and a clip never ends while that is stuck.
+              launchOptions: { args: ["--disable-gpu", "--disable-audio-output"] },
               contextOptions: { timezoneId: "UTC", locale: "en-US", reducedMotion: "reduce" },
             }),
             instances: [{ browser: "chromium" }],
