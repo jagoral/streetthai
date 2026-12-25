@@ -20,6 +20,7 @@ import { createFirstSave } from "../src/features/saved/first-save.ts";
 import { createSavedStore } from "../src/features/saved/saved-store.ts";
 import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
+import { createEnglishFirst } from "../src/features/words/english-first.tsx";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createListScroll } from "../src/lib/list-scroll.ts";
 import { Route as rootRoute, type RouterContext } from "../src/routes/__root.tsx";
@@ -149,6 +150,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     audio,
     clickSounds,
     clickSoundsSetting: clickSoundsSetting(),
+    englishFirst: createEnglishFirst(() => window.localStorage),
     slower: createSlowerStore(),
     clock,
     billingApi: server.api,

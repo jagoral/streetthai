@@ -5,6 +5,7 @@ import {
   passedOver,
   pauseAfter,
   playAllAfter,
+  timeToSay,
   type PlayAll,
   type PlayAllEvent,
   type PlayAllWord,
@@ -39,7 +40,7 @@ test("after the last word and its turn it is off and has ended, and the next sta
   expect(end.at).toBeUndefined();
   expect(end.hasEnded).toBe(true);
   expect(passedOver(end, spoken)).toBeUndefined();
-  const again = playAllAfter(end, { type: "start" }, spoken);
+  const again = playAllAfter(end, { type: "start", isNamed: false }, spoken);
   expect(again.at?.index).toBe(0);
   expect(again.hasEnded).toBe(false);
 });
@@ -60,7 +61,7 @@ test("a clip that fails gives no turn, and the line at the end counts it", () =>
 
 test("a tap on a row goes on from there, and a word that failed gets another chance", () => {
   const failed = after(["start", "failed", "arrived", "heard"]);
-  const chosen = playAllAfter(failed, { type: "choose", index: 0 }, spoken);
+  const chosen = playAllAfter(failed, { type: "choose", index: 0, isNamed: false }, spoken);
   expect(chosen.at).toEqual({ index: 0, step: "sounding", slides: false });
   expect(chosen.failed).toEqual([]);
   expect(chosen.turn).toBeGreaterThan(failed.turn);
@@ -68,7 +69,7 @@ test("a tap on a row goes on from there, and a word that failed gets another cha
 
 test("a word that failed and comes round again counts once at most", () => {
   const failed = after(["start", "heard", next, "arrived", "failed"]);
-  const back = playAllAfter(failed, { type: "choose", index: 0 }, spoken);
+  const back = playAllAfter(failed, { type: "choose", index: 0, isNamed: false }, spoken);
   const again = after(["heard", next, "arrived"], spoken, back);
   expect(again.failed).toEqual([]);
   expect(after(["failed"], spoken, again).failed).toEqual(["two"]);
@@ -93,10 +94,24 @@ test("a held key aims in silence, and the word it chooses then sounds", () => {
   const aimed = after(["start", { type: "aim", index: 1 }, { type: "aim", index: 2 }]);
   expect(aimed).toMatchObject({ at: { index: 2, step: "aiming" }, turn: 1 });
   expect(after(["heard", "arrived", next], spoken, aimed)).toEqual(aimed);
-  expect(after([{ type: "choose", index: 2 }], spoken, aimed)).toMatchObject({
+  expect(after([{ type: "choose", index: 2, isNamed: false }], spoken, aimed)).toMatchObject({
     at: { index: 2, step: "sounding" },
     turn: 2,
   });
+});
+
+test("a word that is named first waits before its clip, at the start and after a key", () => {
+  const named = after([{ type: "start", isNamed: true }]);
+  expect(named).toMatchObject({ at: { index: 0, step: "arriving" }, turn: 0 });
+  expect(after(["arrived"], spoken, named)).toMatchObject({ at: { step: "sounding" }, turn: 1 });
+  const chosen = after(["start", "heard", { type: "choose", index: 2, isNamed: true }]);
+  expect(chosen).toMatchObject({ at: { index: 2, step: "arriving", slides: false }, turn: 1 });
+});
+
+test("a longer English word gets more time, and the first one waits behind Stop", () => {
+  expect(timeToSay("quarter past seven", false)).toBe(2140);
+  expect(timeToSay("one", false)).toBe(940);
+  expect(timeToSay("one", true)).toBe(1640);
 });
 
 test("the pause is as long as the word and one second more, and at least two seconds", () => {
@@ -115,9 +130,13 @@ type Step = Exclude<PlayAllEvent["type"], "choose" | "aim" | "next"> | PlayAllEv
 
 function after(steps: readonly Step[], words = spoken, from: PlayAll = noPlayAll): PlayAll {
   return steps.reduce(
-    (state, step) => playAllAfter(state, typeof step === "string" ? { type: step } : step, words),
+    (state, step) => playAllAfter(state, typeof step === "string" ? plain(step) : step, words),
     from,
   );
+}
+
+function plain(type: Extract<Step, string>): PlayAllEvent {
+  return type === "start" ? { type, isNamed: false } : { type };
 }
 
 function placeAfter(steps: readonly Step[], words = spoken): string {

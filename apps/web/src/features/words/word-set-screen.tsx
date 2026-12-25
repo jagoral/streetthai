@@ -21,12 +21,13 @@ import { PricesRow } from "../price-drill/prices-row.tsx";
 import { originSearch, type SetOrigin } from "../saved/list-search.ts";
 import { hasPicture, TopicPicture } from "../topics/topic-picture.tsx";
 import { seePass } from "../topics/topic-words.ts";
+import { EnglishFirstSwitch, type EnglishFirst } from "./english-first.tsx";
 import { PlayAllButton } from "./play-all-button.tsx";
 import { countSetWords, wordsOf, wordsTitle } from "./set-words.ts";
 import { closingRowOf, rowsOf, usePlayAll, type PlayAllHere } from "./use-play-all.ts";
 import type { SetWords } from "./use-set-words.ts";
 import { WaitingWordRow } from "./word-row.tsx";
-import { ClosingRow, Hint, LettersLink, SetNote, WordRows } from "./word-set-parts.tsx";
+import { ClosingRow, Hint, LettersLink, SaidLine, SetNote, WordRows } from "./word-set-parts.tsx";
 
 export interface WordSetScreenProps {
   set: WordSetSummary;
@@ -41,6 +42,8 @@ export interface WordSetScreenProps {
   access: ListAccess | undefined;
   audio: AudioPlayer;
   clock: Pick<Clock, "sleep">;
+  /** Whether a screen reader says each English word during Play all. */
+  englishFirst: EnglishFirst;
   voice: Voice;
   motion?: RideMotion | undefined;
   focusReturn: FocusReturn;
@@ -61,6 +64,7 @@ export function WordSetScreen({
   access,
   audio,
   clock,
+  englishFirst,
   voice,
   motion,
   focusReturn,
@@ -73,7 +77,15 @@ export function WordSetScreen({
   const hint = useRef<HTMLParagraphElement>(null);
   const page = useRef<HTMLDivElement>(null);
   const smallStop = useRef<HTMLButtonElement>(null);
-  const playAll = usePlayAll({ cards: words.cards, voice, clock, motion, page });
+  const playAll = usePlayAll({
+    cards: words.cards,
+    voice,
+    audio,
+    clock,
+    englishFirst,
+    motion,
+    page,
+  });
   const isOn = playAll.state.at !== undefined;
   const isWaiting = state === "loading";
   const hasPlayAll = isWaiting || (state === "ready" && playAll.canPlay);
@@ -134,12 +146,15 @@ export function WordSetScreen({
                       !isOn && "@max-[264px]:opacity-0",
                     )}
                   />
-                  <PlayAllButton
-                    isOn={isOn}
-                    isWaiting={isWaiting}
-                    onToggle={playAll.toggle}
-                    className="min-h-16 w-full gap-2 px-5 py-2 text-ui-lead-lg @max-[264px]:hidden"
-                  />
+                  <div className="relative @max-[264px]:hidden">
+                    {!isWaiting && <EnglishFirstSwitch setting={englishFirst} />}
+                    <PlayAllButton
+                      isOn={isOn}
+                      isWaiting={isWaiting}
+                      onToggle={playAll.toggle}
+                      className="min-h-16 w-full gap-2 px-5 py-2 text-ui-lead-lg"
+                    />
+                  </div>
                   <PlayAllButton
                     ref={smallStop}
                     isOn
@@ -185,13 +200,16 @@ export function WordSetScreen({
           )}
         </div>
         {hasPlayAll && (
-          <PlayAllButton
-            isOn={false}
-            isWaiting={isWaiting}
-            isAway={isOn}
-            onToggle={playAll.toggle}
-            className="mb-4 min-h-16 w-full gap-2 px-5 py-2 text-ui-lead-lg @min-[264px]:hidden"
-          />
+          <div className="relative mb-4 @min-[264px]:hidden">
+            {!isWaiting && <EnglishFirstSwitch setting={englishFirst} />}
+            <PlayAllButton
+              isOn={false}
+              isWaiting={isWaiting}
+              isAway={isOn}
+              onToggle={playAll.toggle}
+              className="min-h-16 w-full gap-2 px-5 py-2 text-ui-lead-lg"
+            />
+          </div>
         )}
         {state === "ready" || state === "loading" || state === "failed" ? (
           <>
@@ -214,6 +232,7 @@ export function WordSetScreen({
             <p aria-live="polite" className="pt-2 text-ui-sm text-muted-foreground empty:pt-0">
               {playAll.message}
             </p>
+            <SaidLine playAll={playAll} />
           </>
         ) : state === "loading" ? (
           <ul aria-label={wordsTitle} className="-mx-4 pt-3">

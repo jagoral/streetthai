@@ -22,6 +22,7 @@ export function WordSetOnDesktop({ set, first }: WordSetOnDesktopProps) {
     clock,
     content,
     db,
+    englishFirst,
     focusReturn,
     lastAccess,
     stage,
@@ -45,6 +46,7 @@ export function WordSetOnDesktop({ set, first }: WordSetOnDesktopProps) {
       memory={stage}
       audio={audio}
       clock={clock}
+      englishFirst={englishFirst}
       voice={useLearnerVoice(db)}
       focusReturn={focusReturn}
     />
