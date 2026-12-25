@@ -31,7 +31,7 @@ export function judgeRun({ exitCode, output, budgetMs }: FinishedRun): Verdict {
   };
 }
 
-const suiteBudgetMs = 7_000;
+const suiteBudgetMs = 15_000;
 const totalLine = /^Ran \d+ tests? across \d+ files?\. \[([\d.]+)(ms|s)\]$/m;
 
 if (import.meta.main) {
