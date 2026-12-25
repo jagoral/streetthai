@@ -44,7 +44,7 @@ export function linesToRead(
   const entries = new Map(
     ownerPage(library).topics.flatMap(({ items }) => items.map((entry) => [entry.id, entry])),
   );
-  const lines = readable(library).flatMap(({ item, card, hash }) => {
+  return readable(library).flatMap(({ item, card, codes }) => {
     const entry = entries.get(item.id);
     if (entry === undefined || !topicIds.includes(item.topic.id)) return [];
     if (item.secondReads.some((read) => read.reader === reader)) return [];
@@ -52,17 +52,13 @@ export function linesToRead(
     const situation = situationOf(item.brief);
     const said = meaning ?? intent;
     return thaiOf(card).map((thai, index) => {
-      const code = codeOf(item.id, hash, index);
+      const code = codes[index] ?? "";
       if (index === 0) return { code, thai, situation, intent, meaning: said };
       const asked = `An answer the learner may hear after "${said}"`;
       const reply = entry.replies[index - 1]?.meaning ?? "";
       return { code, thai, situation, intent: asked, meaning: reply };
     });
   });
-  const codes = lines.map(({ code }) => code);
-  const shared = codes.find((code, index) => codes.indexOf(code) !== index);
-  if (shared !== undefined) throw new SharedCodeError(shared);
-  return lines;
 }
 
 /**
@@ -75,8 +71,7 @@ export function takeSecondReads(library: Library, file: string): Library["second
   const reads = new Map(Object.entries(library.secondReads));
   const left = new Set([marks, firsts, problems].flatMap((each) => Object.keys(each)));
   const faults: string[] = [];
-  for (const { item, card, hash } of readable(library)) {
-    const codes = thaiOf(card).map((_, index) => codeOf(item.id, hash, index));
+  for (const { item, hash, codes } of readable(library)) {
     if (!codes.some((code) => left.has(code))) continue;
     if (item.secondReads.some((read) => read.reader === reader)) {
       faults.push(`${item.id}: this reader has read this text.`);
@@ -136,24 +131,30 @@ function saysOurs(thai: string, card: LibraryCard): boolean {
   return [male, female].some((line) => line !== undefined && lineKey(line.thai) === lineKey(thai));
 }
 
-function codeOf(id: string, hash: string, line: number): string {
-  return `${hashOf({ id, hash }).slice(0, 6)}.${line}`;
-}
-
 interface ReadableText {
   readonly item: LibraryItem;
   readonly card: LibraryCard;
   readonly hash: string;
+  /** The code of each line, in the order of `thaiOf`. */
+  readonly codes: readonly string[];
 }
 
 function readable(library: Library): readonly ReadableText[] {
-  return libraryItems(library)
+  const texts = libraryItems(library)
     .flatMap((item) => {
-      const { card, hash } = item;
+      const { id, card, hash } = item;
       if (card === undefined || hash === undefined || !isWanted(item)) return [];
-      return isAboutAllergy(card) ? [] : [{ item, card, hash }];
+      if (isAboutAllergy(card)) return [];
+      const name = hashOf({ id, hash }).slice(0, 6);
+      return [{ item, card, hash, codes: thaiOf(card).map((_, index) => `${name}.${index}`) }];
     })
     .toSorted((one, other) => (one.hash < other.hash ? -1 : 1));
+  const codes = new Set<string>();
+  for (const code of texts.flatMap((each) => each.codes)) {
+    if (codes.has(code)) throw new SharedCodeError(code);
+    codes.add(code);
+  }
+  return texts;
 }
 
 /** Each line of a card in both voices, written once with both endings where only those differ. */

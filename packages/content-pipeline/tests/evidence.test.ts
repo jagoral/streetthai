@@ -7,6 +7,7 @@ import {
   libraryItems,
   linesToRead,
   saidWords,
+  secondReadsSchema,
   takeSecondReads,
 } from "../index.ts";
 import { generated, generatedDish, textPack } from "./builders.ts";
@@ -200,6 +201,12 @@ describe("the second readers", () => {
     const tip = "Say what you are allergic to.";
     const library = { ...start, texts: new Map([["stop-here", generated({ tip })]]) };
     expect(linesToRead(library, "gemini", ["draft"])).toHaveLength(3);
+  });
+
+  test("cannot be stored with two answers of one reader about one text", () => {
+    const reads = reviewed(start).secondReads["joke"] ?? [];
+    expect(secondReadsSchema.safeParse({ joke: reads }).success).toBe(true);
+    expect(secondReadsSchema.safeParse({ joke: [...reads, ...reads] }).success).toBe(false);
   });
 
   test("hand in marks for whole items of the library as it is now", () => {

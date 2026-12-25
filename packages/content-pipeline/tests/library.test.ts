@@ -6,6 +6,7 @@ import { parseStudioPack, thaiWords, type PhraseCard, type StudioPack } from "@s
 import { afterEach, describe, expect, test } from "vitest";
 import {
   aiApprovals,
+  ApprovedLibrary,
   askReviewer,
   beforeTheMap,
   cardLines,
@@ -59,6 +60,10 @@ describe("the committed library", async () => {
     const published = library.published.flatMap(cardsOf).map(([id]) => id);
     expect(published.filter((id) => !briefed.has(id))).toEqual([]);
     expect(items.filter(({ textProblems }) => textProblems.length > 0)).toEqual([]);
+  });
+
+  test("passes the recording gate, which refuses a library that lost an item", () => {
+    expect(ApprovedLibrary.open(library).hasApproved("introducing-yourself")).toBe(true);
   });
 
   test("has the AI approvals that today's rules would make", () => {

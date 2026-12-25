@@ -31,7 +31,14 @@ const secondReadSchema = z.strictObject({
 export type SecondRead = z.infer<typeof secondReadSchema>;
 
 /** Every second reading of an item, oldest first, by id. */
-export const secondReadsSchema = z.record(text, z.array(secondReadSchema).readonly());
+export const secondReadsSchema = z.record(
+  text,
+  z.array(secondReadSchema).refine(hasOneAnswerEach, "A reader read one text twice.").readonly(),
+);
+
+function hasOneAnswerEach(reads: readonly SecondRead[]): boolean {
+  return new Set(reads.map((read) => `${read.reader} ${read.textHash}`)).size === reads.length;
+}
 
 const answerSchema = z.strictObject({
   reader,

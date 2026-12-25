@@ -125,3 +125,4 @@ export { accessChanges, LostCardError, refreshedPacks, waitingCuts } from "./lib
 export { confirmedNotes, cultureNoteHash, StaleConfirmationError } from "./lib/culture-notes.ts";
 export { nativeVerdicts, ownerDecisions } from "./lib/verdicts.ts";
 export { aiApprovalsSchema, ExportRefusedError } from "./lib/parse/library-records.ts";
+export { secondReadsSchema } from "./lib/parse/second-reads.ts";

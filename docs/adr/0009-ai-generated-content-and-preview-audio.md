@@ -55,16 +55,16 @@ A word whose spelling differs from the dictionary on purpose stands with its rea
 
 `content:second-read` then gives each line to two more readers, and stores their marks for meaning, correctness, real use, simplicity and respect in `second-reads.json`, tied to the item and its exact text. What a reader wrote before it saw more is stored too. The blind reviewer is the only model that reads tips:
 
-- **The street reader** (Claude Sonnet) first writes the shortest respectful line Thais would say in the situation, and only then sees ours. Where the two lines differ, its own is kept as a small doubt, which is our best sign of whether a line is the simplest one.
+- **The street reader** (Claude Sonnet) first writes the shortest respectful line Thais would say in the situation, and only then sees ours. Where the two main lines differ, its own is kept as a small doubt, which is our best sign of whether a line is the simplest one.
 - **Gemini 4 Neon**, a model of another company, translates the Thai back before it sees the meaning. It gets only the Thai, the English meaning, the situation and neutral instructions: no project name, no code, nothing personal and never a line on allergies. It is still a language model and no native speaker, and it is used only through the owner's subscription.
 
-**One reader is enough to hold a text.** A 0, or two points lost on one line, holds the item, whatever the others say. The text is written again through the pipeline or stays held; readers who disagree are never settled by a majority, and nobody can ask a reader twice about one text. A single point lost stays as a reason for the native speaker.
+**One reader is enough to hold a text.** A 0, or two points lost on one line, holds the item, whatever the others say. The text is written again through the pipeline or stays held; readers who disagree are never settled by a majority, and a second answer of one reader about the same text is refused. A single point lost stays as a reason for the native speaker.
 
 **We measured the checks with planted errors** on 25 December 2026, with the rules as they run.
 
 | Planted | What happened |
 | :--- | :--- |
-| 3,468 wrong tones | 99.9% refused or held (99.7% by the letters alone) |
+| 3,468 wrong tones | 99.9% refused or held (99.7% without the dictionary) |
 | 787 wrong vowel lengths | 98.0% refused or held (76.5% without the dictionary) |
 | 1,746 pairs of neighbouring words changed over | 38% noted by the subtitles, which hold nothing. They also note 34 of our 699 lines as they are |
 | 64 lines with a wrong order, ending, meaning, register or word, or with padding | Held by the street reader 57, by Gemini 63, by either 64 |

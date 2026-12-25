@@ -779,7 +779,7 @@
   "lines": {
     "กด": {
       "whole": 29,
-      "within": 54890,
+      "within": 54865,
       "commonerOrder": null
     },
     "กดมิเตอร์ไหม": {
@@ -864,7 +864,7 @@
     },
     "กิน": {
       "whole": 89,
-      "within": 82925,
+      "within": 82886,
       "commonerOrder": null
     },
     "กินข้าว": {
@@ -1008,8 +1008,8 @@
       "commonerOrder": null
     },
     "ขอบคุณ": {
-      "whole": 18486,
-      "within": 67274,
+      "whole": 18479,
+      "within": 67245,
       "commonerOrder": null
     },
     "ขอบคุณดูแลตัวเองด้วยนะ": {
@@ -1039,7 +1039,7 @@
     },
     "ขอโทษ": {
       "whole": 7268,
-      "within": 70551,
+      "within": 70520,
       "commonerOrder": null
     },
     "ขอโทษด้วยตั๋วหมดแล้ว": {
@@ -1094,12 +1094,12 @@
     },
     "ขาว": {
       "whole": 14,
-      "within": 13185,
+      "within": 13178,
       "commonerOrder": null
     },
     "ข่าว": {
       "whole": 31,
-      "within": 26042,
+      "within": 26040,
       "commonerOrder": null
     },
     "ข้างหน้าเลี้ยวซ้ายนะ": {
@@ -1114,7 +1114,7 @@
     },
     "ข้าว": {
       "whole": 47,
-      "within": 17280,
+      "within": 17272,
       "commonerOrder": null
     },
     "ข้าวขาหมูจานหนึ่ง": {
@@ -1169,7 +1169,7 @@
     },
     "ครั้งแรก": {
       "whole": 59,
-      "within": 11924,
+      "within": 11916,
       "commonerOrder": null
     },
     "คลาสต่อไปกี่โมง": {
@@ -1204,7 +1204,7 @@
     },
     "คืน": {
       "whole": 18,
-      "within": 56031,
+      "within": 56019,
       "commonerOrder": null
     },
     "คืนนี้ว่างไหม": {
@@ -1218,8 +1218,8 @@
       "commonerOrder": "คืนนี้ ไม่ ว่าง ได้ พรุ่งนี้ ไหม"
     },
     "ค่า": {
-      "whole": 212,
-      "within": 25353,
+      "whole": 210,
+      "within": 25332,
       "commonerOrder": null
     },
     "ค่าห้องคืนละพันห้า": {
@@ -1244,7 +1244,7 @@
     },
     "ค้า": {
       "whole": 12,
-      "within": 102361,
+      "within": 102354,
       "commonerOrder": null
     },
     "งั้นกินก๋วยเตี๋ยวกัน": {
@@ -1283,8 +1283,8 @@
       "commonerOrder": null
     },
     "จริงเหรอ": {
-      "whole": 7613,
-      "within": 12934,
+      "whole": 7610,
+      "within": 12929,
       "commonerOrder": null
     },
     "จริงเหรอกินอีกนิดหนึ่งสิ": {
@@ -1314,7 +1314,7 @@
     },
     "จะไปไหน": {
       "whole": 218,
-      "within": 8402,
+      "within": 8400,
       "commonerOrder": null
     },
     "จานนี้สี่สิบบาท": {
@@ -1359,12 +1359,12 @@
     },
     "ชนแก้ว": {
       "whole": 188,
-      "within": 400,
+      "within": 399,
       "commonerOrder": null
     },
     "ชอบ": {
       "whole": 112,
-      "within": 73510,
+      "within": 73469,
       "commonerOrder": null
     },
     "ชอบที่นี่ไหม": {
@@ -1404,7 +1404,7 @@
     },
     "ชา": {
       "whole": 73,
-      "within": 165468,
+      "within": 165374,
       "commonerOrder": null
     },
     "ชาขิง": {
@@ -1429,7 +1429,7 @@
     },
     "ชาเขียว": {
       "whole": 3,
-      "within": 132,
+      "within": 131,
       "commonerOrder": null
     },
     "ชาเย็นหนึ่งแก้ว": {
@@ -1464,7 +1464,7 @@
     },
     "ชื่ออะไร": {
       "whole": 142,
-      "within": 3622,
+      "within": 3621,
       "commonerOrder": null
     },
     "ชื่อแซม": {
@@ -1489,7 +1489,7 @@
     },
     "ช้า": {
       "whole": 44,
-      "within": 31050,
+      "within": 31038,
       "commonerOrder": null
     },
     "ช้าๆแบบนี้": {
@@ -1514,7 +1514,7 @@
     },
     "ญี่ปุ่น": {
       "whole": 41,
-      "within": 5295,
+      "within": 5289,
       "commonerOrder": null
     },
     "ดอกใหม่สองร้อยบาท": {
@@ -1528,8 +1528,8 @@
       "commonerOrder": null
     },
     "ดีแล้ว": {
-      "whole": 758,
-      "within": 8908,
+      "whole": 757,
+      "within": 8905,
       "commonerOrder": null
     },
     "ดีแล้วไปไหน": {
@@ -1574,7 +1574,7 @@
     },
     "ตรงไป": {
       "whole": 45,
-      "within": 2092,
+      "within": 2091,
       "commonerOrder": null
     },
     "ตรงไปแล้วเลี้ยวขวา": {
@@ -1719,7 +1719,7 @@
     },
     "ทำ": {
       "whole": 136,
-      "within": 730578,
+      "within": 730245,
       "commonerOrder": null
     },
     "ทำกุญแจหาย": {
@@ -1734,7 +1734,7 @@
     },
     "ทำงานอยู่": {
       "whole": 7,
-      "within": 1832,
+      "within": 1830,
       "commonerOrder": null
     },
     "ทำงานออนไลน์": {
@@ -1744,27 +1744,27 @@
     },
     "ทำงานอะไร": {
       "whole": 21,
-      "within": 676,
+      "within": 675,
       "commonerOrder": null
     },
     "ทำอะไร": {
       "whole": 451,
-      "within": 80338,
+      "within": 80315,
       "commonerOrder": null
     },
     "ทำอะไรอยู่": {
       "whole": 201,
-      "within": 6396,
+      "within": 6394,
       "commonerOrder": null
     },
     "ที": {
       "whole": 43,
-      "within": 1448827,
+      "within": 1448331,
       "commonerOrder": null
     },
     "ที่": {
       "whole": 371,
-      "within": 1333645,
+      "within": 1333164,
       "commonerOrder": null
     },
     "ที่นั่นหนาวไหม": {
@@ -1834,12 +1834,12 @@
     },
     "นา": {
       "whole": 62,
-      "within": 506770,
+      "within": 506639,
       "commonerOrder": null
     },
     "นี่": {
-      "whole": 12416,
-      "within": 486589,
+      "whole": 12413,
+      "within": 486396,
       "commonerOrder": null
     },
     "นี่ถูกสุดแล้ว": {
@@ -1854,7 +1854,7 @@
     },
     "นี้": {
       "whole": 278,
-      "within": 617001,
+      "within": 616671,
       "commonerOrder": null
     },
     "น่าจะอยู่นานกว่านี้นะ": {
@@ -1864,7 +1864,7 @@
     },
     "น่ารักจัง": {
       "whole": 375,
-      "within": 1515,
+      "within": 1513,
       "commonerOrder": null
     },
     "น้องชาย": {
@@ -1874,7 +1874,7 @@
     },
     "น้องสาว": {
       "whole": 106,
-      "within": 6054,
+      "within": 6053,
       "commonerOrder": null
     },
     "น้องอยู่เมืองไทยด้วยไหม": {
@@ -1889,7 +1889,7 @@
     },
     "น้า": {
       "whole": 64,
-      "within": 132972,
+      "within": 132885,
       "commonerOrder": null
     },
     "น้ำตกหมูหนึ่งจาน": {
@@ -1929,7 +1929,7 @@
     },
     "บอก": {
       "whole": 48,
-      "within": 219505,
+      "within": 219417,
       "commonerOrder": null
     },
     "บอกว่าเลี้ยวซ้าย": {
@@ -1944,7 +1944,7 @@
     },
     "บาท": {
       "whole": 12,
-      "within": 19280,
+      "within": 19269,
       "commonerOrder": null
     },
     "บิดสะโพกอีก": {
@@ -1954,7 +1954,7 @@
     },
     "บ่า": {
       "whole": 1,
-      "within": 4554,
+      "within": 4553,
       "commonerOrder": null
     },
     "บ่ายนี้อยู่ห้องไหม": {
@@ -1979,12 +1979,12 @@
     },
     "ปลา": {
       "whole": 62,
-      "within": 13395,
+      "within": 13389,
       "commonerOrder": null
     },
     "ปวดท้อง": {
       "whole": 22,
-      "within": 577,
+      "within": 575,
       "commonerOrder": null
     },
     "ปวดหัว": {
@@ -2009,12 +2009,12 @@
     },
     "ป่า": {
       "whole": 23,
-      "within": 15405,
+      "within": 15403,
       "commonerOrder": null
     },
     "ป้า": {
-      "whole": 371,
-      "within": 19955,
+      "whole": 370,
+      "within": 19950,
       "commonerOrder": null
     },
     "ผัก": {
@@ -2054,7 +2054,7 @@
     },
     "ผ่า": {
       "whole": 5,
-      "within": 43668,
+      "within": 43656,
       "commonerOrder": null
     },
     "ผ้ายืดได้นะ": {
@@ -2069,7 +2069,7 @@
     },
     "ฝรั่ง": {
       "whole": 3,
-      "within": 3726,
+      "within": 3724,
       "commonerOrder": null
     },
     "ฝรั่งเศส": {
@@ -2144,7 +2144,7 @@
     },
     "พัน": {
       "whole": 19,
-      "within": 28905,
+      "within": 28898,
       "commonerOrder": null
     },
     "พัสดุมาหรือยัง": {
@@ -2169,12 +2169,12 @@
     },
     "พี่สาว": {
       "whole": 651,
-      "within": 7629,
+      "within": 7627,
       "commonerOrder": null
     },
     "พูด": {
       "whole": 142,
-      "within": 177600,
+      "within": 177517,
       "commonerOrder": null
     },
     "พูดช้าๆหน่อย": {
@@ -2218,8 +2218,8 @@
       "commonerOrder": null
     },
     "พ่อ": {
-      "whole": 7114,
-      "within": 136083,
+      "whole": 7112,
+      "within": 136053,
       "commonerOrder": null
     },
     "ฟังทันไหม": {
@@ -2229,7 +2229,7 @@
     },
     "ภรรยา": {
       "whole": 61,
-      "within": 9990,
+      "within": 9984,
       "commonerOrder": null
     },
     "ภาษาอังกฤษเรียกว่าอะไร": {
@@ -2244,7 +2244,7 @@
     },
     "มะม่วง": {
       "whole": 8,
-      "within": 75,
+      "within": 74,
       "commonerOrder": null
     },
     "มะม่วงโลหนึ่ง": {
@@ -2264,7 +2264,7 @@
     },
     "มา": {
       "whole": 853,
-      "within": 1098714,
+      "within": 1098267,
       "commonerOrder": null
     },
     "มากับแฟน": {
@@ -2284,7 +2284,7 @@
     },
     "มาคนเดียว": {
       "whole": 17,
-      "within": 782,
+      "within": 781,
       "commonerOrder": null
     },
     "มาจากอังกฤษ": {
@@ -2294,7 +2294,7 @@
     },
     "มาจากไหน": {
       "whole": 34,
-      "within": 4262,
+      "within": 4259,
       "commonerOrder": null
     },
     "มาอยู่นานหรือยัง": {
@@ -2309,7 +2309,7 @@
     },
     "มาเที่ยว": {
       "whole": 1,
-      "within": 425,
+      "within": 424,
       "commonerOrder": null
     },
     "มาเมืองไทยครั้งแรกเหรอ": {
@@ -2319,7 +2319,7 @@
     },
     "มาแล้ว": {
       "whole": 464,
-      "within": 27809,
+      "within": 27799,
       "commonerOrder": null
     },
     "มาแล้วเซ็นตรงนี้เลย": {
@@ -2334,7 +2334,7 @@
     },
     "มี": {
       "whole": 618,
-      "within": 655181,
+      "within": 654917,
       "commonerOrder": null
     },
     "มีกินตัวนี้นะ": {
@@ -2514,12 +2514,12 @@
     },
     "ยังไม่แต่งงาน": {
       "whole": 6,
-      "within": 188,
+      "within": 187,
       "commonerOrder": null
     },
     "ยินดี": {
       "whole": 372,
-      "within": 20958,
+      "within": 20954,
       "commonerOrder": null
     },
     "ยินดีด้วยนะ": {
@@ -2529,7 +2529,7 @@
     },
     "ยินดีที่ได้รู้จัก": {
       "whole": 676,
-      "within": 1826,
+      "within": 1825,
       "commonerOrder": null
     },
     "ยี่สิบ": {
@@ -2588,8 +2588,8 @@
       "commonerOrder": null
     },
     "รอแป๊บนะ": {
-      "whole": 55,
-      "within": 129,
+      "whole": 53,
+      "within": 127,
       "commonerOrder": null
     },
     "รอแป๊บหนึ่งนะ": {
@@ -2599,12 +2599,12 @@
     },
     "ระวัง": {
       "whole": 1048,
-      "within": 14801,
+      "within": 14797,
       "commonerOrder": null
     },
     "รับ": {
       "whole": 85,
-      "within": 425770,
+      "within": 425519,
       "commonerOrder": null
     },
     "รับช้อนไหม": {
@@ -2649,7 +2649,7 @@
     },
     "ร้อน": {
       "whole": 195,
-      "within": 13812,
+      "within": 13809,
       "commonerOrder": null
     },
     "ร้อนนะเอาน้ำไปด้วย": {
@@ -2659,7 +2659,7 @@
     },
     "ร้อย": {
       "whole": 8,
-      "within": 16585,
+      "within": 16571,
       "commonerOrder": null
     },
     "ร้อยบาท": {
@@ -2718,8 +2718,8 @@
       "commonerOrder": null
     },
     "ลูก": {
-      "whole": 357,
-      "within": 133173,
+      "whole": 356,
+      "within": 133147,
       "commonerOrder": null
     },
     "ล่มทั้งตึกเลย": {
@@ -2748,8 +2748,8 @@
       "commonerOrder": null
     },
     "วันนี้": {
-      "whole": 540,
-      "within": 41053,
+      "whole": 539,
+      "within": 41020,
       "commonerOrder": null
     },
     "วันนี้ปิด": {
@@ -2809,12 +2809,12 @@
     },
     "วันอาทิตย์": {
       "whole": 22,
-      "within": 1017,
+      "within": 1016,
       "commonerOrder": null
     },
     "วันเสาร์": {
       "whole": 31,
-      "within": 1078,
+      "within": 1077,
       "commonerOrder": null
     },
     "วางไว้ตรงโต๊ะได้ไหม": {
@@ -2829,12 +2829,12 @@
     },
     "ว่าง": {
       "whole": 19,
-      "within": 32034,
+      "within": 32022,
       "commonerOrder": null
     },
     "ศูนย์": {
       "whole": 53,
-      "within": 4379,
+      "within": 4377,
       "commonerOrder": null
     },
     "สนุกมากเลย": {
@@ -2844,7 +2844,7 @@
     },
     "สบายดี": {
       "whole": 305,
-      "within": 9179,
+      "within": 9178,
       "commonerOrder": null
     },
     "สวยจัง": {
@@ -2863,8 +2863,8 @@
       "commonerOrder": null
     },
     "สวัสดี": {
-      "whole": 9800,
-      "within": 22167,
+      "whole": 9798,
+      "within": 22155,
       "commonerOrder": null
     },
     "สวัสดีกินข้าวแล้วหรือยัง": {
@@ -2879,12 +2879,12 @@
     },
     "สอง": {
       "whole": 768,
-      "within": 55748,
+      "within": 55724,
       "commonerOrder": null
     },
     "สองคน": {
       "whole": 31,
-      "within": 18072,
+      "within": 18061,
       "commonerOrder": null
     },
     "สองทุ่ม": {
@@ -2939,7 +2939,7 @@
     },
     "สาม": {
       "whole": 610,
-      "within": 110148,
+      "within": 110097,
       "commonerOrder": null
     },
     "สามครั้งหลังอาหาร": {
@@ -2959,12 +2959,12 @@
     },
     "สามี": {
       "whole": 53,
-      "within": 10645,
+      "within": 10644,
       "commonerOrder": null
     },
     "สิบ": {
       "whole": 72,
-      "within": 8686,
+      "within": 8678,
       "commonerOrder": null
     },
     "สิบโมง": {
@@ -2979,17 +2979,17 @@
     },
     "สี": {
       "whole": 9,
-      "within": 140153,
+      "within": 140097,
       "commonerOrder": null
     },
     "สีขาว": {
       "whole": 25,
-      "within": 1408,
+      "within": 1407,
       "commonerOrder": null
     },
     "สีชมพู": {
       "whole": 18,
-      "within": 634,
+      "within": 633,
       "commonerOrder": null
     },
     "สีดำ": {
@@ -3014,12 +3014,12 @@
     },
     "สีฟ้า": {
       "whole": 20,
-      "within": 1259,
+      "within": 1258,
       "commonerOrder": null
     },
     "สีม่วง": {
       "whole": 8,
-      "within": 277,
+      "within": 276,
       "commonerOrder": null
     },
     "สีส้ม": {
@@ -3099,7 +3099,7 @@
     },
     "ส้ม": {
       "whole": 17,
-      "within": 1238,
+      "within": 1237,
       "commonerOrder": null
     },
     "ส้มตำไทยหนึ่งจาน": {
@@ -3109,7 +3109,7 @@
     },
     "หก": {
       "whole": 135,
-      "within": 23578,
+      "within": 23569,
       "commonerOrder": null
     },
     "หกโมงเย็น": {
@@ -3119,12 +3119,12 @@
     },
     "หนา": {
       "whole": 2,
-      "within": 9947,
+      "within": 9946,
       "commonerOrder": null
     },
     "หนี": {
       "whole": 151,
-      "within": 31093,
+      "within": 31087,
       "commonerOrder": null
     },
     "หนี้": {
@@ -3134,7 +3134,7 @@
     },
     "หนึ่ง": {
       "whole": 701,
-      "within": 86646,
+      "within": 86618,
       "commonerOrder": null
     },
     "หนึ่งทุ่ม": {
@@ -3144,7 +3144,7 @@
     },
     "หน้า": {
       "whole": 76,
-      "within": 126513,
+      "within": 126427,
       "commonerOrder": null
     },
     "หน้าเด็กจัง": {
@@ -3154,17 +3154,17 @@
     },
     "หมดแรงแล้ว": {
       "whole": 5,
-      "within": 90,
+      "within": 89,
       "commonerOrder": null
     },
     "หมา": {
       "whole": 46,
-      "within": 109518,
+      "within": 109463,
       "commonerOrder": null
     },
     "หมู": {
       "whole": 55,
-      "within": 9261,
+      "within": 9257,
       "commonerOrder": null
     },
     "หมูปิ้งห้าไม้": {
@@ -3189,7 +3189,7 @@
     },
     "หลับสบายไหม": {
       "whole": 61,
-      "within": 155,
+      "within": 154,
       "commonerOrder": null
     },
     "หลับไม่ค่อยสนิท": {
@@ -3259,12 +3259,12 @@
     },
     "ห้า": {
       "whole": 197,
-      "within": 19576,
+      "within": 19569,
       "commonerOrder": null
     },
     "อยาก": {
       "whole": 99,
-      "within": 175309,
+      "within": 175241,
       "commonerOrder": null
     },
     "อยากลอง": {
@@ -3309,7 +3309,7 @@
     },
     "อยู่ตรงนั้น": {
       "whole": 60,
-      "within": 4088,
+      "within": 4087,
       "commonerOrder": null
     },
     "อยู่ตรงนี้": {
@@ -3329,7 +3329,7 @@
     },
     "อยู่ที่นี่": {
       "whole": 108,
-      "within": 25843,
+      "within": 25838,
       "commonerOrder": null
     },
     "อยู่ที่ใบเสร็จ": {
@@ -3339,7 +3339,7 @@
     },
     "อยู่บ้าน": {
       "whole": 15,
-      "within": 3746,
+      "within": 3745,
       "commonerOrder": null
     },
     "อยู่หน้าตลาด": {
@@ -3369,7 +3369,7 @@
     },
     "อยู่แถวนี้": {
       "whole": 1,
-      "within": 1096,
+      "within": 1095,
       "commonerOrder": null
     },
     "อยู่แถวนี้เหมือนกัน": {
@@ -3384,7 +3384,7 @@
     },
     "อย่ามายุ่ง": {
       "whole": 46,
-      "within": 1020,
+      "within": 1019,
       "commonerOrder": null
     },
     "อร่อยทุกอย่าง": {
@@ -3394,7 +3394,7 @@
     },
     "อร่อยมาก": {
       "whole": 194,
-      "within": 1676,
+      "within": 1675,
       "commonerOrder": null
     },
     "อร่อยสุดๆเลย": {
@@ -3418,8 +3418,8 @@
       "commonerOrder": null
     },
     "อะไรนะ": {
-      "whole": 24756,
-      "within": 37727,
+      "whole": 24744,
+      "within": 37703,
       "commonerOrder": null
     },
     "อังกฤษ": {
@@ -3534,7 +3534,7 @@
     },
     "อเมริกา": {
       "whole": 107,
-      "within": 5612,
+      "within": 5611,
       "commonerOrder": null
     },
     "อ้าวขอโทษที": {
@@ -3569,12 +3569,12 @@
     },
     "เกา": {
       "whole": 3,
-      "within": 13426,
+      "within": 13410,
       "commonerOrder": null
     },
     "เกิดอะไรขึ้น": {
       "whole": 8100,
-      "within": 32167,
+      "within": 32153,
       "commonerOrder": null
     },
     "เกินโลนิดหนึ่งได้ไหม": {
@@ -3604,7 +3604,7 @@
     },
     "เก่า": {
       "whole": 7,
-      "within": 10833,
+      "within": 10832,
       "commonerOrder": null
     },
     "เก้า": {
@@ -3629,12 +3629,12 @@
     },
     "เขา": {
       "whole": 947,
-      "within": 541339,
+      "within": 541134,
       "commonerOrder": null
     },
     "เข่า": {
       "whole": 6,
-      "within": 2434,
+      "within": 2430,
       "commonerOrder": null
     },
     "เข้าได้ไหม": {
@@ -3654,7 +3654,7 @@
     },
     "เจอกัน": {
       "whole": 174,
-      "within": 15900,
+      "within": 15898,
       "commonerOrder": null
     },
     "เจอกันที่ไหนดี": {
@@ -3689,7 +3689,7 @@
     },
     "เจ็ด": {
       "whole": 114,
-      "within": 2352,
+      "within": 2351,
       "commonerOrder": null
     },
     "เจ็ดโมงเช้า": {
@@ -3729,7 +3729,7 @@
     },
     "เช่นกัน": {
       "whole": 382,
-      "within": 5578,
+      "within": 5572,
       "commonerOrder": null
     },
     "เช่ากี่วัน": {
@@ -3858,13 +3858,13 @@
       "commonerOrder": null
     },
     "เธอ": {
-      "whole": 2388,
-      "within": 603081,
+      "whole": 2385,
+      "within": 602781,
       "commonerOrder": null
     },
     "เนื้อ": {
       "whole": 70,
-      "within": 10943,
+      "within": 10940,
       "commonerOrder": null
     },
     "เน็ตที่นี่เร็วไหม": {
@@ -3934,7 +3934,7 @@
     },
     "เป็นอะไร": {
       "whole": 390,
-      "within": 21274,
+      "within": 21268,
       "commonerOrder": null
     },
     "เป็นแบบนี้มียาไหม": {
@@ -3944,7 +3944,7 @@
     },
     "เป็นไงบ้าง": {
       "whole": 1243,
-      "within": 6926,
+      "within": 6925,
       "commonerOrder": null
     },
     "เผ็ดกลาง": {
@@ -3994,7 +3994,7 @@
     },
     "เมื่อวาน": {
       "whole": 123,
-      "within": 7327,
+      "within": 7322,
       "commonerOrder": null
     },
     "เมื่อวานทำอะไร": {
@@ -4009,7 +4009,7 @@
     },
     "เย็น": {
       "whole": 45,
-      "within": 20999,
+      "within": 20994,
       "commonerOrder": null
     },
     "เราชอบนะ": {
@@ -4059,7 +4059,7 @@
     },
     "เลี้ยวขวา": {
       "whole": 37,
-      "within": 314,
+      "within": 312,
       "commonerOrder": null
     },
     "เลี้ยวซ้าย": {
@@ -4089,7 +4089,7 @@
     },
     "เสร็จแล้ว": {
       "whole": 497,
-      "within": 5144,
+      "within": 5143,
       "commonerOrder": null
     },
     "เสาร์อาทิตย์": {
@@ -4104,17 +4104,17 @@
     },
     "เสือ": {
       "whole": 41,
-      "within": 2009,
+      "within": 2008,
       "commonerOrder": null
     },
     "เสื่อ": {
       "whole": 3,
-      "within": 1537,
+      "within": 1536,
       "commonerOrder": null
     },
     "เสื้อ": {
       "whole": 19,
-      "within": 15135,
+      "within": 15129,
       "commonerOrder": null
     },
     "เหนื่อยไหม": {
@@ -4134,12 +4134,12 @@
     },
     "เหมือนกัน": {
       "whole": 308,
-      "within": 38324,
+      "within": 38309,
       "commonerOrder": null
     },
     "เหมือนเดิม": {
       "whole": 57,
-      "within": 4249,
+      "within": 4246,
       "commonerOrder": null
     },
     "เอากลับบ้าน": {
@@ -4294,7 +4294,7 @@
     },
     "แตงโม": {
       "whole": 19,
-      "within": 363,
+      "within": 362,
       "commonerOrder": null
     },
     "แตงโมปั่นแก้วหนึ่ง": {
@@ -4329,7 +4329,7 @@
     },
     "แบบนี้ใช่ไหม": {
       "whole": 18,
-      "within": 472,
+      "within": 470,
       "commonerOrder": null
     },
     "แบบนี้ได้ไหม": {
@@ -4359,12 +4359,12 @@
     },
     "แฟน": {
       "whole": 124,
-      "within": 16761,
+      "within": 16748,
       "commonerOrder": null
     },
     "แม่": {
-      "whole": 7804,
-      "within": 146470,
+      "whole": 7796,
+      "within": 146406,
       "commonerOrder": null
     },
     "แยกกี่บิล": {
@@ -4384,12 +4384,12 @@
     },
     "แลก": {
       "whole": 3,
-      "within": 4662,
+      "within": 4661,
       "commonerOrder": null
     },
     "แล้ว": {
       "whole": 3921,
-      "within": 704479,
+      "within": 704191,
       "commonerOrder": null
     },
     "แล้วพี่ล่ะ": {
@@ -4399,7 +4399,7 @@
     },
     "แล้วเจอกัน": {
       "whole": 1078,
-      "within": 3643,
+      "within": 3642,
       "commonerOrder": null
     },
     "แล้วแต่เลย": {
@@ -4453,8 +4453,8 @@
       "commonerOrder": null
     },
     "โอเค": {
-      "whole": 15934,
-      "within": 67013,
+      "whole": 15931,
+      "within": 66997,
       "commonerOrder": null
     },
     "โอเคเจอกัน": {
@@ -4479,7 +4479,7 @@
     },
     "ใกล้": {
       "whole": 18,
-      "within": 19248,
+      "within": 19244,
       "commonerOrder": null
     },
     "ใกล้ถึงแล้ว": {
@@ -4488,8 +4488,8 @@
       "commonerOrder": null
     },
     "ใช่": {
-      "whole": 33674,
-      "within": 367468,
+      "whole": 33665,
+      "within": 367303,
       "commonerOrder": null
     },
     "ใช่เลย": {
@@ -4539,12 +4539,12 @@
     },
     "ใหม่": {
       "whole": 13,
-      "within": 40669,
+      "within": 40637,
       "commonerOrder": null
     },
     "ไกล": {
       "whole": 7,
-      "within": 11537,
+      "within": 11524,
       "commonerOrder": null
     },
     "ไกลอยู่นะนั่งแท็กซี่ดีกว่า": {
@@ -4559,7 +4559,7 @@
     },
     "ไก่": {
       "whole": 63,
-      "within": 4236,
+      "within": 4235,
       "commonerOrder": null
     },
     "ไก่ย่างหนึ่งจาน": {
@@ -4574,12 +4574,12 @@
     },
     "ไข้": {
       "whole": 5,
-      "within": 6237,
+      "within": 6229,
       "commonerOrder": null
     },
     "ได้": {
-      "whole": 6745,
-      "within": 965189,
+      "whole": 6743,
+      "within": 964818,
       "commonerOrder": null
     },
     "ได้ขอโทษที": {
@@ -4603,8 +4603,8 @@
       "commonerOrder": null
     },
     "ได้เลย": {
-      "whole": 2149,
-      "within": 19750,
+      "whole": 2148,
+      "within": 19745,
       "commonerOrder": null
     },
     "ได้เลยนี่": {
@@ -4644,12 +4644,12 @@
     },
     "ได้ไหม": {
       "whole": 363,
-      "within": 39817,
+      "within": 39798,
       "commonerOrder": null
     },
     "ไป": {
       "whole": 3717,
-      "within": 874527,
+      "within": 874188,
       "commonerOrder": null
     },
     "ไปกันเลย": {
@@ -4669,7 +4669,7 @@
     },
     "ไปก่อนนะ": {
       "whole": 277,
-      "within": 2198,
+      "within": 2194,
       "commonerOrder": null
     },
     "ไปขึ้นมาเลย": {
@@ -4679,7 +4679,7 @@
     },
     "ไปด้วย": {
       "whole": 19,
-      "within": 18941,
+      "within": 18926,
       "commonerOrder": null
     },
     "ไปด้วยกันไหม": {
@@ -4689,7 +4689,7 @@
     },
     "ไปตลาด": {
       "whole": 0,
-      "within": 251,
+      "within": 249,
       "commonerOrder": null
     },
     "ไปถามคนอื่นกัน": {
@@ -4719,12 +4719,12 @@
     },
     "ไปเดิน": {
       "whole": 2,
-      "within": 1456,
+      "within": 1455,
       "commonerOrder": null
     },
     "ไปเดินเล่น": {
       "whole": 7,
-      "within": 780,
+      "within": 779,
       "commonerOrder": null
     },
     "ไปเมืองเก่ายังไง": {
@@ -4749,12 +4749,12 @@
     },
     "ไปเลย": {
       "whole": 797,
-      "within": 18338,
+      "within": 18331,
       "commonerOrder": null
     },
     "ไปไหน": {
       "whole": 436,
-      "within": 22819,
+      "within": 22815,
       "commonerOrder": null
     },
     "ไปไหนมาบ้างแล้ว": {
@@ -4763,8 +4763,8 @@
       "commonerOrder": null
     },
     "ไม่": {
-      "whole": 24115,
-      "within": 1384022,
+      "whole": 24109,
+      "within": 1383432,
       "commonerOrder": null
     },
     "ไม่ชอบสีนี้": {
@@ -4783,8 +4783,8 @@
       "commonerOrder": null
     },
     "ไม่มี": {
-      "whole": 1891,
-      "within": 161060,
+      "whole": 1890,
+      "within": 160985,
       "commonerOrder": null
     },
     "ไม่มีขั้นต่ำ": {
@@ -4819,7 +4819,7 @@
     },
     "ไม่เข้าใจ": {
       "whole": 51,
-      "within": 11494,
+      "within": 11489,
       "commonerOrder": null
     },
     "ไม่เข้าใจตรงไหน": {
@@ -4839,7 +4839,7 @@
     },
     "ไม่เป็นไร": {
       "whole": 6113,
-      "within": 36738,
+      "within": 36729,
       "commonerOrder": null
     },
     "ไม่เป็นไรขอบคุณ": {
@@ -4924,7 +4924,7 @@
     },
     "ไหม": {
       "whole": 59,
-      "within": 304391,
+      "within": 304263,
       "commonerOrder": null
     }
   }
