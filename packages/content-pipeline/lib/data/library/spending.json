@@ -1,11 +1,31 @@
 {
+  "about-me 2026-12-25T08:35:57.469Z": {
+    "characters": 1975,
+    "credits": 947
+  },
   "first-days 2026-12-25T07:57:11.453Z": {
     "characters": 811,
     "credits": 397
   },
+  "fruit 2026-12-25T08:38:18.309Z": {
+    "characters": 1573,
+    "credits": 754
+  },
+  "getting-around 2026-12-25T08:29:31.483Z": {
+    "characters": 2719,
+    "credits": 1294
+  },
   "greetings 2026-12-25T07:55:53.486Z": {
     "characters": 2683,
     "credits": 1300
+  },
+  "health 2026-12-25T08:39:02.207Z": {
+    "characters": 1489,
+    "credits": 720
+  },
+  "home 2026-12-25T08:35:02.739Z": {
+    "characters": 1728,
+    "credits": 818
   },
   "introducing-yourself 2026-12-25T07:44:46.338Z": {
     "characters": 2363,
@@ -19,6 +39,18 @@
     "characters": 457,
     "credits": 225
   },
+  "muay-thai 2026-12-25T08:39:42.971Z": {
+    "characters": 1342,
+    "credits": 652
+  },
+  "out-and-about 2026-12-25T08:33:55.388Z": {
+    "characters": 2490,
+    "credits": 1185
+  },
+  "plans 2026-12-25T08:37:09.937Z": {
+    "characters": 2385,
+    "credits": 1148
+  },
   "shopping 2026-12-25T08:28:18.477Z": {
     "characters": 1643,
     "credits": 794
@@ -27,12 +59,20 @@
     "characters": 686,
     "credits": 342
   },
+  "sound-spelling-intro 2026-12-25T08:40:30.045Z": {
+    "characters": 136,
+    "credits": 64
+  },
+  "sound-spelling-intro 2026-12-25T08:41:50.582Z": {
+    "characters": 182,
+    "credits": 92
+  },
   "street-food 2026-12-25T08:26:54.687Z": {
     "characters": 2338,
     "credits": 1109
   },
-  "getting-around 2026-12-25T08:29:31.483Z": {
-    "characters": 2719,
-    "credits": 1294
+  "sound-spelling-intro 2026-12-25T08:42:46.275Z": {
+    "characters": 45,
+    "credits": 26
   }
 }
