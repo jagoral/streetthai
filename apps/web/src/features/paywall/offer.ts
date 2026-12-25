@@ -1,8 +1,8 @@
 import type { ContentCatalog, PhraseAccess } from "@streetthai/content";
 
 /**
- * The kinds of content that need the Thailand Pass or are free, by the label of their Topic. A test compares
- * them with the catalog, so that the offer never leaves one out.
+ * The kinds of content that need the Thailand Pass or are free, by their access label. A test fails when the
+ * catalog labels a kind that is missing here. Content without a label is not covered: it stays free.
  */
 export const passKinds = {
   phrases: ({ phrases }) => phrases,
