@@ -8335,6 +8335,98 @@
     "buildUps": []
   },
   {
+    "id": "jobs",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Jobs",
+      "note": "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi.",
+      "endsOn": "im-a-teacher",
+      "saidWordId": "word-teacher",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɛ", "ɔ", "ə"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-teacher",
+        "status": "generated",
+        "meaning": "teacher",
+        "isVoiced": true
+      },
+      {
+        "id": "word-student",
+        "status": "generated",
+        "meaning": "student (at a university)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-doctor",
+        "status": "generated",
+        "meaning": "doctor",
+        "isVoiced": true
+      },
+      {
+        "id": "word-nurse",
+        "status": "generated",
+        "meaning": "nurse",
+        "isVoiced": true
+      },
+      {
+        "id": "word-engineer",
+        "status": "generated",
+        "meaning": "engineer",
+        "isVoiced": true
+      },
+      {
+        "id": "word-programmer",
+        "status": "generated",
+        "meaning": "programmer",
+        "isVoiced": true
+      },
+      {
+        "id": "word-designer",
+        "status": "generated",
+        "meaning": "designer",
+        "isVoiced": true
+      },
+      {
+        "id": "word-job-cook",
+        "status": "generated",
+        "meaning": "cook (in a restaurant)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-driver",
+        "status": "generated",
+        "meaning": "driver",
+        "isVoiced": true
+      },
+      {
+        "id": "word-photographer",
+        "status": "generated",
+        "meaning": "photographer",
+        "isVoiced": true
+      },
+      {
+        "id": "word-company-employee",
+        "status": "generated",
+        "meaning": "company employee",
+        "isVoiced": true
+      },
+      {
+        "id": "word-business-owner",
+        "status": "generated",
+        "meaning": "business owner",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "sound-spelling-intro",
     "automatedChecksPassed": true,
     "spotCheck": null,

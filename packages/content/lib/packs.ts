@@ -352,6 +352,13 @@ const committedPackEntries: readonly PackEntry[] = [
     },
   },
   {
+    id: "jobs",
+    async load() {
+      const module = await import("../../../src/content/packs/jobs.json");
+      return module.default;
+    },
+  },
+  {
     id: "sound-spelling-intro",
     async load() {
       const module = await import("../../../src/content/packs/sound-spelling-intro.json");
