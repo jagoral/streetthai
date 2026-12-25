@@ -5,7 +5,7 @@ import {
   createElevenLabsAligner,
   createElevenLabsSpeaker,
   createElevenLabsTranscriber,
-  createSplitter,
+  createCutter,
   createMaster,
   ElevenLabsError,
   LoudnessReportError,
@@ -114,27 +114,12 @@ test("refuses a silent clip, which has no finite loudness", async () => {
   await expect(master(new Uint8Array([1]))).rejects.toBeInstanceOf(LoudnessReportError);
 });
 
-test("cuts a clip in the middle of its longest pause", async () => {
-  const cuts: string[] = [];
-  const split = createSplitter(async (args) => {
-    const filter = args[args.indexOf("-af") + 1] ?? "";
-    if (filter.startsWith("atrim")) cuts.push(filter);
-    return {
-      stdout: new Uint8Array([7]),
-      stderr: [
-        "[silencedetect] silence_start: 0.4",
-        "[silencedetect] silence_end: 0.53 | silence_duration: 0.13",
-        "[silencedetect] silence_start: 1.2",
-        "[silencedetect] silence_end: 1.6 | silence_duration: 0.4",
-      ].join("\n"),
-    };
+test("cuts away what a clip says before a moment", async () => {
+  const filters: string[] = [];
+  const cutFrom = createCutter(async (args) => {
+    filters.push(args[args.indexOf("-af") + 1] ?? "");
+    return { stdout: new Uint8Array([7]), stderr: "" };
   });
-  const part = new Uint8Array([7]);
-  expect(await split(new Uint8Array([1]))).toEqual({ before: part, after: part });
-  expect(cuts).toEqual(["atrim=end=1.400", "atrim=start=1.400"]);
-});
-
-test("does not cut a clip without a pause", async () => {
-  const split = createSplitter(async () => ({ stdout: new Uint8Array([7]), stderr: "size=N/A" }));
-  expect(await split(new Uint8Array([1]))).toBeUndefined();
+  expect(await cutFrom(new Uint8Array([1]), 0.72)).toEqual(new Uint8Array([7]));
+  expect(filters).toEqual(["atrim=start=0.720,asetpts=PTS-STARTPTS"]);
 });

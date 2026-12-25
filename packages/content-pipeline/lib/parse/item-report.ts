@@ -18,7 +18,6 @@ const takeSchema = z.object({
   durationMs: z.number().nullable(),
   credits: z.number().nullable(),
   problems,
-  isFirstHalf: z.boolean().exactOptional(),
   isFromSentence: z.boolean().exactOptional(),
 }) satisfies z.ZodType<ClipAttempt>;
 

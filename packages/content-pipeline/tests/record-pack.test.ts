@@ -22,8 +22,8 @@ interface Script {
   readonly lufs?: number;
   readonly refuseToSpeak?: string;
   readonly silent?: string;
-  /** Words whose doubled clip has no pause to cut at. */
-  readonly withoutPause?: string;
+  /** The seconds of silence between the opening of a sentence and its word. */
+  readonly pause?: number;
 }
 
 const phraseOnly = parseStudioPack(textPack({ prices: [], dishes: [], words: [] }));
@@ -52,13 +52,16 @@ function recorder(script: Script = {}) {
       const { thai, seed } = JSON.parse(new TextDecoder().decode(mp3));
       return script.hear?.(thai, seed) ?? thai;
     },
-    async splitAtPause(mp3) {
+    async align(sentence) {
+      const wordAt = sentence.lastIndexOf(" ") + 1;
+      return [...sentence].map((text, index) => {
+        const start = index * 0.1 + (index < wordAt ? 0 : (script.pause ?? 0.4) - 0.5);
+        return { text, start, end: start + 0.1 };
+      });
+    },
+    async cutFrom(mp3, seconds) {
       const { thai, seed } = JSON.parse(new TextDecoder().decode(mp3));
-      if (thai === script.withoutPause) return undefined;
-      const [before, after] = [seed + 0.5, seed + 0.25].map((part) =>
-        new TextEncoder().encode(JSON.stringify({ thai, seed: part })),
-      );
-      return before && after && { before, after };
+      return new TextEncoder().encode(JSON.stringify({ thai, seed, from: seconds.toFixed(2) }));
     },
     async save(path, content) {
       drafts.set(path, content);
@@ -78,14 +81,6 @@ function recorder(script: Script = {}) {
         },
         adapters,
       ),
-  };
-}
-
-/** Hears `whole` in each take of the woman's line, and `half` once such a take is cut. */
-function hears(whole: string, half: string) {
-  return (thai: string, seed: number) => {
-    if (thai !== "ค่ะ") return thai;
-    return Number.isInteger(seed) ? whole : half;
   };
 }
 
@@ -131,41 +126,16 @@ describe("recordPack", () => {
     expect(pack.automatedChecksPassed).toBe(true);
   });
 
-  test("keeps the first half of a take that says the line twice, once it was heard again", async () => {
-    const { run, spoken, drafts } = recorder({ hear: hears("ค่ะ ค่ะ", "ค่ะ") });
-    const { pack, reports } = await run();
-    expect(spoken.filter((take) => take.startsWith("ค่ะ"))).toEqual(["ค่ะ 1"]);
-    expect(reports[0]?.takes["stop-here-female"]).toEqual([
-      expect.objectContaining({ transcript: "ค่ะ", problems: [], isFirstHalf: true }),
-    ]);
-    expect(new TextDecoder().decode(bytesOf(drafts, "clips/stop-here-female.mp3"))).toContain(
-      "1.5",
-    );
-    expect(pack.automatedChecksPassed).toBe(true);
-  });
-
-  test.each([
-    ["the half says something else", { hear: hears("ค่ะ ค่ะ", "คะ") }],
-    ["there is no pause to cut at", { hear: hears("ค่ะ ค่ะ", "ค่ะ"), withoutPause: "ค่ะ" }],
-    ["the line is not simply said twice", { hear: hears("ค่ะ คะ", "ค่ะ") }],
-    ["the line is said three times", { hear: hears("ค่ะ ค่ะ ค่ะ", "ค่ะ") }],
-  ])("a doubled take stays rejected when %s", async (_why, script) => {
-    const { run } = recorder(script);
-    const { reports } = await run();
-    const takes = reports[0]?.takes["stop-here-female"];
-    expect(takes?.map(({ problems }) => problems.length)).toEqual([1, 1, 1]);
-  });
-
   describe("a single word", () => {
     const wordOnly = { pack: oneOfEach, only: ["politely"] };
     const word = oneOfEach.words[0]?.lines.male.thai ?? "";
 
-    test("is said at the end of a sentence, and only the part after the pause is kept", async () => {
+    test("is said at the end of a sentence, and the cut is in the middle of the pause before it", async () => {
       const { run, spoken, drafts } = recorder();
       const { pack, reports } = await run(wordOnly);
       expect(spoken).toContain(`คำว่า ... ${word} 1`);
       expect(new TextDecoder().decode(bytesOf(drafts, "clips/politely-male.mp3"))).toContain(
-        "1.25",
+        '"from":"0.70"',
       );
       expect(reports[0]?.takes["politely-male"]).toEqual([
         expect.objectContaining({ thai: word, problems: [], isFromSentence: true }),
@@ -175,7 +145,7 @@ describe("recordPack", () => {
 
     test.each([
       ["the sentence was heard with another word", { hear: () => "คำว่า อื่น" }],
-      ["there is no pause before it", { withoutPause: `คำว่า ... ${word}` }],
+      ["there is no pause before it", { pause: 0.05 }],
       ["it has the wrong loudness", { lufs: -19 }],
     ])("is rejected when %s", async (_why, script) => {
       const { run, drafts } = recorder(script);
