@@ -1,6 +1,11 @@
 import type { ContentCatalog } from "@streetthai/content";
 import { useEffect, useEffectEvent, useState } from "react";
-import { followingOnHome, nextOnHome, type NextPhrase } from "../topics/next-phrase.ts";
+import {
+  followingOnHome,
+  nextOnHome,
+  openedBefore,
+  type NextPhrase,
+} from "../topics/next-phrase.ts";
 import { openedIds } from "../topics/opened-phrases.ts";
 import { usePlaces, type PlaceStore } from "../topics/places.ts";
 
@@ -19,7 +24,7 @@ export interface NextOnHome {
   readonly isFinished: boolean;
   /** What Next phrase leads to, so that its card can load ahead. After a way back it was there before. */
   readonly following: NextPhrase | undefined;
-  /** What stood here before it in this visit, or `undefined` for the first one. */
+  /** What stood here before it in this visit, or else the phrase directly before it, if it was opened. */
   readonly previous: NextPhrase | undefined;
   /** The ids of all phrases that were opened. */
   readonly opened: ReadonlySet<string>;
@@ -60,7 +65,8 @@ export function useNextOnHome({
   const isFinished = next?.isRepeat === true && current?.isRepeat === true;
   const following =
     after[0] ?? (next && followingOnHome(content.topics, known, hasPaidAccess, next));
-  const previous = before.at(-1);
+  const previous =
+    before.at(-1) ?? (next && openedBefore(content.topics, known, hasPaidAccess, next));
 
   const hold = useEffectEvent(() => {
     if (!isWaiting) setVisit({ before, held: next, after });

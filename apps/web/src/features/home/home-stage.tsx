@@ -195,9 +195,11 @@ export function HomeStage({
                 <span>{next.scene.title}</span>
                 <SceneMark scene={next.scene} voice={voice} next={next.index} opened={opened} />
                 <span className="sr-only">{`${next.index + 1} of ${next.scene.phrases.length}`}</span>
-                <span className="text-muted-foreground">
-                  {`${openedHere} of ${next.scene.phrases.length} opened`}
-                </span>
+                {!isFinished && (
+                  <span className="text-muted-foreground">
+                    {`${openedHere} of ${next.scene.phrases.length} opened`}
+                  </span>
+                )}
                 {line.clip?.source === "preview" && (
                   <span className="ml-auto text-muted-foreground">Preview Audio</span>
                 )}

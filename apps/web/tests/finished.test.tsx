@@ -285,12 +285,15 @@ describe("on a desktop", () => {
     await open("/", greetings);
     await expect.element(heading("I'll pay in cash.")).toBeVisible();
     expect(page.getByText(allFree).elements()).toEqual([]);
+    const count = page.getByText(/^\d+ of \d+ opened$/);
+    await expect.element(count).toBeVisible();
     const seen: (string | undefined)[] = [];
     for (const _ of everyFree) {
       await page.getByRole("button", { name: "Next phrase" }).click();
       await expect.element(heading(allFree)).toBeVisible();
       seen.push(document.querySelector("main h2.text-ui-title")?.textContent);
     }
+    expect(count.elements()).toEqual([]);
     expect(seen.at(0)).toBe("How much is this?");
     expect(new Set(seen).size).toBe(everyFree.length);
   });
