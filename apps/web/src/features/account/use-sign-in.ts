@@ -30,6 +30,7 @@ export interface SignIn {
   readonly errorMessage: string | null;
   readonly statusMessage: string | null;
   readonly changeEmail: (email: string) => void;
+  /** Keeps the digits of what was typed or pasted, and verifies the code once all six are there. */
   readonly changeCode: (code: string) => void;
   readonly sendCode: (event: FormEvent) => Promise<void>;
   readonly resendCode: () => Promise<void>;
@@ -111,6 +112,7 @@ export function useSignIn({
     setStatusMessage(null);
     try {
       await billingApi.sendEmailOtp(email);
+      setCode("");
       setStatusMessage("Sent a new 6-digit code.");
     } catch (caught) {
       setErrorMessage(toBillingErrorCopy(caught, "resend-code"));
@@ -119,18 +121,29 @@ export function useSignIn({
     }
   }
 
+  function changeCode(next: string) {
+    const digits = next.replace(/\D+/g, "").slice(0, codeLength);
+    if (digits === code) return;
+    setCode(digits);
+    setErrorMessage(null);
+    if (digits.length === codeLength) void submitCode(digits);
+  }
+
   async function verifyCode(event: FormEvent) {
     event.preventDefault();
-    const normalized = code.replace(/\s+/g, "");
-    if (!/^\d{6}$/.test(normalized)) {
+    if (code.length !== codeLength) {
       setErrorMessage("Enter the 6-digit code from your email.");
       return;
     }
+    await submitCode(code);
+  }
+
+  async function submitCode(digits: string) {
     setBusy(true);
     setErrorMessage(null);
     setStatusMessage(null);
     try {
-      const verified = await billingApi.verifyEmailOtp(email, normalized);
+      const verified = await billingApi.verifyEmailOtp(email, digits);
       const access = await refreshEntitlementFromServer(billingApi, await openDb(), clock);
       if (hasLeft.current) return;
       onSignedIn(verified, access);
@@ -154,10 +167,7 @@ export function useSignIn({
       setEmail(next);
       if (errorMessage !== null) setErrorMessage(null);
     },
-    changeCode(next) {
-      setCode(next.replace(/\D+/g, "").slice(0, 6));
-      if (errorMessage !== null) setErrorMessage(null);
-    },
+    changeCode,
     sendCode,
     resendCode,
     verifyCode,
@@ -165,3 +175,5 @@ export function useSignIn({
     reset,
   };
 }
+
+const codeLength = 6;

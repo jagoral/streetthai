@@ -62,7 +62,8 @@ export interface CodeFieldProps {
 
 /**
  * One field for the whole code, so that paste and autofill work, drawn as six places. The ball stands
- * where the next digit goes. After a wrong code all of it is selected, and typing starts it again.
+ * where the next digit goes. It has no `maxLength`, which would cut a pasted "482 913" before its
+ * digits are picked out. After a wrong code all of it is selected, and typing starts it again.
  */
 export function CodeField({
   id,
@@ -87,7 +88,6 @@ export function CodeField({
         type="text"
         inputMode="numeric"
         autoComplete="one-time-code"
-        maxLength={6}
         required
         disabled={busy}
         value={code}

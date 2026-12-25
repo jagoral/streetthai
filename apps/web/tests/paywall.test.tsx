@@ -332,7 +332,6 @@ async function signIn(): Promise<void> {
   await page.getByLabelText("Email").fill(learner.email);
   await page.getByRole("button", { name: "Send 6-digit code" }).click();
   await page.getByLabelText("6-digit code").fill(signInCode);
-  await page.getByRole("button", { name: "Continue" }).click();
 }
 
 /** Lets every promise that is already settled run its handlers. */
