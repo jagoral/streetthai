@@ -1,6 +1,11 @@
 import type { PhraseAccess, PhraseSummary, TopicSummary } from "@streetthai/content";
 import { expect, test } from "vitest";
-import { nextOnHome, startOfTopic, type NextPhrase } from "../src/features/topics/next-phrase.ts";
+import {
+  nextOnHome,
+  startOfScene,
+  startOfTopic,
+  type NextPhrase,
+} from "../src/features/topics/next-phrase.ts";
 import { parsePlaces } from "../src/features/topics/places.parse.ts";
 import {
   createPlaceStore,
@@ -89,6 +94,16 @@ test("Start of a Topic opens the phrase after its place, and the first one after
   expect(shown(startOfTopic(taxi, store.read()))).toBe("taxi/ride/meter 1");
   open(store, "meter");
   expect(shown(startOfTopic(taxi, store.read()))).toBe("taxi/ride/stop 0");
+});
+
+test("a Build-up opens its Scene after the place in it, or from the start", () => {
+  const { scenes } = topicOf("market", "free", { fruit: ["ripe", "sweet", "cut"] });
+  const [scene] = scenes;
+  if (scene === undefined) throw new Error("the Topic has no Scene");
+  const opens = [undefined, "ripe", "sweet", "cut", "elsewhere"].map(
+    (place) => startOfScene(scene, place)?.id,
+  );
+  expect(opens).toEqual(["ripe", "sweet", "cut", "ripe", "ripe"]);
 });
 
 test("a place at a phrase that this build does not have starts its Topic again", () => {

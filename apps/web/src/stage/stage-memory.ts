@@ -18,6 +18,8 @@ export interface StageMemory {
   leftSaved: "key" | "click" | undefined;
   /** Whether the words of a phrase stand over their meanings. Off when the app opens. */
   wordByWord: boolean;
+  /** The Build-up whose replies were open last, so that its last step counts as heard on the way back. */
+  repliesOf: string | undefined;
   /** What Home showed last, so that the ball rides on from there. */
   home: SceneSeen | undefined;
 }
@@ -46,6 +48,7 @@ export function createStageMemory(): StageMemory {
     backToTopic: undefined,
     leftSaved: undefined,
     wordByWord: false,
+    repliesOf: undefined,
     home: undefined,
   };
 }

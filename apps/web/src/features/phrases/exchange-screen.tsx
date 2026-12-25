@@ -27,10 +27,12 @@ export interface ExchangeScreenProps {
   audio: AudioPlayer;
   slower: SlowerStore;
   voices: PhraseVoices;
-  memory: StageMemory;
+  memory?: StageMemory | undefined;
   motion?: RideMotion | undefined;
   /** The list that the phrase was opened from, unless it is Phrases. */
   list?: PhraseListName | undefined;
+  /** The arrow back, when the exchange was not opened from the phrase itself. */
+  back?: ReactNode;
 }
 
 /**
@@ -46,6 +48,7 @@ export function ExchangeScreen({
   memory,
   motion,
   list,
+  back,
 }: ExchangeScreenProps) {
   const [chosen, setChosen] = useState<Side>("theirs");
   const [replyIndex, setReplyIndex] = useState(0);
@@ -64,16 +67,18 @@ export function ExchangeScreen({
       headerClassName="px-3"
       header={
         <>
-          <Link
-            to="/phrases/$id"
-            params={{ id: card.id }}
-            search={listSearch(list)}
-            viewTransition={carryChange}
-            aria-label="Back to the phrase"
-            className={iconButtonClassName}
-          >
-            <Chevron direction="back" className="size-5.5" />
-          </Link>
+          {back ?? (
+            <Link
+              to="/phrases/$id"
+              params={{ id: card.id }}
+              search={listSearch(list)}
+              viewTransition={carryChange}
+              aria-label="Back to the phrase"
+              className={iconButtonClassName}
+            >
+              <Chevron direction="back" className="size-5.5" />
+            </Link>
+          )}
           <PhraseMoreSheet
             card={card}
             audio={audio}

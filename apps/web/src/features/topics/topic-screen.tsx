@@ -7,7 +7,7 @@ import {
   type Voice,
 } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
-import { useId, useState, type ReactNode } from "react";
+import { Fragment, useId, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ListAccess } from "../../billing/last-access.ts";
 import { iconButtonClassName } from "../../components/action-class.ts";
@@ -20,6 +20,7 @@ import { useOpener } from "../../lib/use-opener.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
+import { BuildUpRow } from "../build-up/build-up-row.tsx";
 import { PhraseRow, PlainRow, lockedLabel, type RowCard } from "../phrases/phrase-row.tsx";
 import { BestLine, useBestLine, type BestLineSource } from "./best-line.tsx";
 import { CultureNotes } from "./culture-notes.tsx";
@@ -27,7 +28,7 @@ import type { StrokeLook } from "./line-strokes.tsx";
 import { startOfTopic } from "./next-phrase.ts";
 import type { Places } from "./places.ts";
 import { TopicSize } from "./topic-size.tsx";
-import { phrasesOf, seePass } from "./topic-words.ts";
+import { buildUpKey, phrasesOf, seePass } from "./topic-words.ts";
 
 export interface TopicScreenProps {
   topic: TopicSummary;
@@ -147,9 +148,24 @@ export function TopicScreen({
         <p className="pt-3.5 text-ui-lead">{topic.story}</p>
         <CultureNotes notes={topic.cultureNotes} className="-mx-4 pt-5" />
         {topic.scenes.map((scene) => (
-          <SceneSection key={scene.id} scene={scene} rowGap={gate === "open"}>
-            {scene.phrases.map(row)}
-          </SceneSection>
+          <Fragment key={scene.id}>
+            {scene.buildUps.length > 0 && (
+              <ul aria-label="Build a sentence" className="-mx-4 flex flex-col gap-2 pt-7">
+                {scene.buildUps.map((buildUp) => (
+                  <BuildUpRow
+                    key={buildUp.id}
+                    buildUp={buildUp}
+                    gate={gate}
+                    opener={openerIn(list, buildUpKey(buildUp))}
+                    focusReturn={focusReturn}
+                  />
+                ))}
+              </ul>
+            )}
+            <SceneSection scene={scene} rowGap={gate === "open"}>
+              {scene.phrases.map(row)}
+            </SceneSection>
+          </Fragment>
         ))}
       </div>
     </ScreenFrame>

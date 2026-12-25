@@ -107,6 +107,14 @@ export function toneStrokeTop(tone: Tone): number {
   return turnsUp ? toneStrokePoint(tone, turn).y : Math.min(start, end);
 }
 
+/** The `y` of the lowest point of a tone's stroke, where the voice is lowest. */
+export function toneStrokeBottom(tone: Tone): number {
+  const { start, control, end } = strokes[tone];
+  const turn = (start - control) / (start - 2 * control + end);
+  const turnsDown = control > Math.max(start, end);
+  return turnsDown ? toneStrokePoint(tone, turn).y : Math.max(start, end);
+}
+
 const strokes = {
   mid: { start: 0.52, control: 0.515, end: 0.53 },
   low: { start: 0.72, control: 0.93, end: 1.02 },

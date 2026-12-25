@@ -21,7 +21,8 @@ import { WordByWordRow } from "./word-by-word-row.tsx";
 export interface PhraseMoreSheetProps {
   card: PhraseCard;
   audio: AudioPlayer;
-  memory: StageMemory;
+  /** Keeps whether Word by word is open. Without it the sheet has no such row. */
+  memory?: StageMemory | undefined;
   /** The playback of the learner's own line, which Show to Local plays. */
   playback: ClipPlayback;
   voice: Voice;
@@ -69,17 +70,19 @@ export function PhraseMoreSheet({
         </BottomSheetTrigger>
         <BottomSheetContent finalFocus={() => (open === "local" ? false : button.current)}>
           <BottomSheetHeader title="More" />
-          <WordByWordRow
-            line={line}
-            audio={audio}
-            memory={memory}
-            className={cn(rowClassName, pressClassName)}
-            icon={
-              <RowIcon>
-                <path d="M4 7h5M12 7h8M4 17h9M16 17h4" />
-              </RowIcon>
-            }
-          />
+          {memory !== undefined && (
+            <WordByWordRow
+              line={line}
+              audio={audio}
+              memory={memory}
+              className={cn(rowClassName, pressClassName)}
+              icon={
+                <RowIcon>
+                  <path d="M4 7h5M12 7h8M4 17h9M16 17h4" />
+                </RowIcon>
+              }
+            />
+          )}
           <button
             type="button"
             onClick={() => setOpen("local")}

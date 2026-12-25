@@ -114,7 +114,7 @@ export function StageSlower({ slower, onSlowerChange }: StageSlowerProps) {
       onPressedChange={onSlowerChange}
       onMouseDown={keepFocus}
       title={`${slowerRate}x`}
-      className="h-13 shrink-0 gap-2 rounded-full bg-card pr-4.5 pl-3.5 text-ui-md font-medium text-card-foreground transition-[scale,background-color,color] duration-120 ease-settle active:scale-96 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-primary aria-pressed:hover:text-primary-foreground motion-reduce:active:scale-100"
+      className="h-13 shrink-0 gap-2 rounded-full forced-colors:outline-solid forced-colors:outline-1 forced-colors:focus-visible:outline-3 forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] bg-card pr-4.5 pl-3.5 text-ui-md font-medium text-card-foreground transition-[scale,background-color,color] duration-120 ease-settle active:scale-96 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-primary aria-pressed:hover:text-primary-foreground motion-reduce:active:scale-100"
     >
       <svg
         aria-hidden="true"
