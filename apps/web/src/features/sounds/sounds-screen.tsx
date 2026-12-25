@@ -236,8 +236,11 @@ export function SoundsScreen({
                         onSay={() => sounds.sayOne(at)}
                         labelTop={look?.labelGaps[at] ?? 0}
                         className={index === 2 && at === 2 ? "max-[22rem]:col-span-2" : ""}
-                        labelClassName={index < 2 ? "text-[1.1875rem] leading-6.5" : "leading-6"}
-                        afterClassName="ml-2.5 text-[0.875rem] leading-none"
+                        labelClassName={labelClassNames[index] ?? ""}
+                        afterClassName={cn(
+                          "text-[0.875rem]",
+                          index === 3 ? "leading-4" : "ml-2.5 leading-none",
+                        )}
                       />
                     );
                   })}
@@ -264,6 +267,14 @@ export function SoundsScreen({
     </div>
   );
 }
+
+/** The labels of each screen. On the last one the tone stands under a meaning that is long. */
+const labelClassNames: readonly string[] = [
+  "text-[1.1875rem] leading-6.5",
+  "text-[1.1875rem] leading-6.5",
+  "leading-6",
+  "flex-col leading-5.5 sideways:leading-4.5",
+];
 
 /** The words of a screen stand in columns. `phoneRows` has the same rows. */
 const columns: readonly string[] = [
