@@ -35,7 +35,14 @@
       {
         "id": "how-do-you-feel",
         "title": "How do you feel?",
-        "phrases": ["im-happy", "im-bored", "im-sleepy", "a-little-sad", "are-you-tired"]
+        "phrases": [
+          "im-happy",
+          "im-bored",
+          "im-sleepy",
+          "a-little-sad",
+          "are-you-tired",
+          "tired-so-going-home"
+        ]
       }
     ],
     "bestKnown": "like-it-a-lot"
@@ -3929,6 +3936,292 @@
                 "timing": {
                   "starts": [0.18, 0.4, 0.84, 1.1],
                   "ends": [0.4, 0.84, 1.1, 1.38],
+                  "length": 1.67
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tired-so-going-home",
+      "status": "generated",
+      "meaning": "I'm tired, so I'm going home now.",
+      "tip": "Thai needs no word for “so” here. Say the reason first, and then that you are going.",
+      "lines": {
+        "male": {
+          "thai": "เหนื่อยแล้ว กลับก่อนนะครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "nʉ̀ai",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "glàp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gɔ̀ɔn",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["tired", "now", "go back", "first", "okay?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/tired-so-going-home-male-bff18258291b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.6, 1.68, 1.92, 2.12, 2.24],
+              "ends": [0.6, 1.02, 1.92, 2.12, 2.24, 2.5],
+              "length": 2.61
+            }
+          }
+        },
+        "female": {
+          "thai": "เหนื่อยแล้ว กลับก่อนนะคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "nʉ̀ai",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "glàp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gɔ̀ɔn",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["tired", "now", "go back", "first", "okay?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/tired-so-going-home-female-027da9ac8cef.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.54, 1.6, 1.86, 2.08, 2.22],
+              "ends": [0.54, 0.98, 1.86, 2.08, 2.22, 2.44],
+              "length": 2.69
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "OK, get some rest.",
+          "lines": {
+            "male": {
+              "thai": "โอเค พักเยอะๆ นะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "oo",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kee",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pák",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yə́",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yə́",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["OK", "rest", "a lot", "a lot", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/tired-so-going-home-reply-1-male-7d0fad2c97c0.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.32, 1.74, 1.98, 2.16, 2.4, 2.52],
+                  "ends": [0.32, 0.74, 1.98, 2.16, 2.36, 2.52, 2.82],
+                  "length": 2.95
+                }
+              }
+            },
+            "female": {
+              "thai": "โอเค พักเยอะๆ นะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "oo",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kee",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pák",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yə́",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yə́",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["OK", "rest", "a lot", "a lot", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/tired-so-going-home-reply-1-female-3ad80f05283d.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.2, 1.66, 1.98, 2.18, 2.44, 2.6],
+                  "ends": [0.2, 0.64, 1.98, 2.18, 2.4, 2.6, 2.9],
+                  "length": 3.16
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Going already?",
+          "lines": {
+            "male": {
+              "thai": "กลับแล้วเหรอครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "glàp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rə̌ə",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["go back", "already", "is it"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/tired-so-going-home-reply-2-male-1db485e172f0.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.6, 0.96, 1.16],
+                  "ends": [0.6, 0.96, 1.16, 1.48],
+                  "length": 1.67
+                }
+              }
+            },
+            "female": {
+              "thai": "กลับแล้วเหรอคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "glàp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rə̌ə",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["go back", "already", "is it"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/tired-so-going-home-reply-2-female-b380e0c2bc8f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.48, 0.82, 1.04],
+                  "ends": [0.48, 0.82, 1.04, 1.38],
                   "length": 1.67
                 }
               }

@@ -12,7 +12,13 @@
       {
         "id": "your-stay",
         "title": "Your stay in Thailand",
-        "phrases": ["here-a-week", "staying-another-month", "live-near-here", "came-alone"]
+        "phrases": [
+          "here-a-week",
+          "staying-another-month",
+          "live-near-here",
+          "came-alone",
+          "came-for-the-food"
+        ]
       },
       {
         "id": "getting-to-know-you",
@@ -28,7 +34,13 @@
       {
         "id": "your-thai",
         "title": "Your Thai",
-        "phrases": ["speak-a-little-thai", "not-that-good-yet", "said-that-right", "like-thailand"]
+        "phrases": [
+          "speak-a-little-thai",
+          "not-that-good-yet",
+          "difficult-but-fun",
+          "said-that-right",
+          "like-thailand"
+        ]
       },
       {
         "id": "what-you-eat",
@@ -1086,6 +1098,342 @@
                   "starts": [0.1, 0.54, 0.76, 1.6, 1.7, 1.92, 2.12],
                   "ends": [0.54, 0.76, 1.6, 1.66, 1.92, 2.12, 2.32],
                   "length": 2.53
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "came-for-the-food",
+      "status": "generated",
+      "meaning": "I came because I like Thai food.",
+      "tip": "Put your own reason after prɔ́, because: maa prɔ́ chɔ̂ɔp tá-lee, I came because I like the sea.",
+      "lines": {
+        "male": {
+          "thai": "มาเพราะชอบอาหารไทยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "prɔ́",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "hǎan",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "because", "like", "food", "Thai"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/about-me/came-for-the-food-male-bc0258bb84a5.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3, 0.5, 0.88, 1.22, 1.34, 1.62, 2.06],
+              "ends": [0.5, 0.86, 1.2, 1.32, 1.62, 2.06, 2.36],
+              "length": 2.53
+            }
+          }
+        },
+        "female": {
+          "thai": "มาเพราะชอบอาหารไทยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "prɔ́",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "hǎan",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "because", "like", "food", "Thai"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/about-me/came-for-the-food-female-07cf51a7f4f1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.44, 0.8, 1.1, 1.22, 1.46, 1.9],
+              "ends": [0.44, 0.78, 1.1, 1.2, 1.46, 1.9, 2.22],
+              "length": 2.35
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "What do you like most?",
+          "lines": {
+            "male": {
+              "thai": "ชอบอะไรที่สุดครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sùt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["like", "what", "the most"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/like-thailand-reply-1-male-ab31922872e5.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.56, 0.64, 0.86, 1.06, 1.28],
+                  "ends": [0.56, 0.64, 0.86, 1.06, 1.28, 1.56],
+                  "length": 1.72
+                }
+              }
+            },
+            "female": {
+              "thai": "ชอบอะไรที่สุดคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sùt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["like", "what", "the most"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/like-thailand-reply-1-female-fa28a584583f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.56, 0.64, 0.9, 1.1, 1.36],
+                  "ends": [0.56, 0.64, 0.9, 1.1, 1.36, 1.64],
+                  "length": 1.8
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Is there Thai food in your country?",
+          "lines": {
+            "male": {
+              "thai": "ประเทศพี่มีอาหารไทยไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "bprà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "têet",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "aa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "hǎan",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["country", "you", "have", "food", "Thai", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/came-for-the-food-reply-2-male-47568dec2502.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.26, 0.62, 1.18, 1.32, 1.44, 1.68, 1.96, 2.12],
+                  "ends": [0.26, 0.62, 1.18, 1.32, 1.44, 1.68, 1.96, 2.12, 2.4],
+                  "length": 2.51
+                }
+              }
+            },
+            "female": {
+              "thai": "ประเทศพี่มีอาหารไทยไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "bprà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "têet",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "aa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "hǎan",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["country", "you", "have", "food", "Thai", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/came-for-the-food-reply-2-female-fd1e1e76ccf2.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.24, 0.6, 0.92, 1.1, 1.24, 1.48, 1.74, 1.94],
+                  "ends": [0.22, 0.58, 0.92, 1.1, 1.24, 1.48, 1.74, 1.94, 2.16],
+                  "length": 2.32
                 }
               }
             }
@@ -3018,6 +3366,282 @@
                   "starts": [0.24, 0.54, 0.76, 1.06, 1.48, 1.64],
                   "ends": [0.48, 0.76, 1.06, 1.42, 1.64, 1.9],
                   "length": 2.17
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "difficult-but-fun",
+      "status": "generated",
+      "meaning": "It's difficult, but it's fun.",
+      "tip": "Other words fit around dtɛ̀ɛ, but, in the same way: pɛɛng dtɛ̀ɛ à-rɔ̀i, expensive but delicious.",
+      "lines": {
+        "male": {
+          "thai": "ยากแต่สนุกครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "yâak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtɛ̀ɛ",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nùk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["difficult", "but", "fun"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/about-me/difficult-but-fun-male-e788175e6bde.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.98, 1.2, 1.28, 1.64],
+              "ends": [0.98, 1.2, 1.28, 1.64, 1.92],
+              "length": 2.06
+            }
+          }
+        },
+        "female": {
+          "thai": "ยากแต่สนุกค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "yâak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtɛ̀ɛ",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nùk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["difficult", "but", "fun"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/about-me/difficult-but-fun-female-f9188cf92cfd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.76, 1, 1.12, 1.46],
+              "ends": [0.76, 0.98, 1.06, 1.44, 1.76],
+              "length": 1.99
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "You can already say a lot!",
+          "lines": {
+            "male": {
+              "thai": "พูดได้เยอะแล้วครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "pûut",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yə́",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["speak", "can", "a lot", "already"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/difficult-but-fun-reply-1-male-f70d032545b0.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.58, 0.88, 1.24, 1.48],
+                  "ends": [0.58, 0.84, 1.18, 1.48, 1.84],
+                  "length": 2.14
+                }
+              }
+            },
+            "female": {
+              "thai": "พูดได้เยอะแล้วค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "pûut",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yə́",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["speak", "can", "a lot", "already"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/difficult-but-fun-reply-1-female-4a9abf7a9111.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.52, 0.78, 1.1, 1.36],
+                  "ends": [0.52, 0.78, 1.1, 1.36, 1.66],
+                  "length": 1.96
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "What is the most difficult part?",
+          "lines": {
+            "male": {
+              "thai": "ตรงไหนยากที่สุดครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sùt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["where", "difficult", "the most"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/difficult-but-fun-reply-2-male-05d84ff46f0a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.42, 0.88, 1.16, 1.34, 1.58],
+                  "ends": [0.42, 0.88, 1.16, 1.34, 1.58, 1.84],
+                  "length": 1.99
+                }
+              }
+            },
+            "female": {
+              "thai": "ตรงไหนยากที่สุดคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sùt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["where", "difficult", "the most"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/difficult-but-fun-reply-2-female-7232d4e26f3a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.38, 0.88, 1.16, 1.34, 1.6],
+                  "ends": [0.38, 0.86, 1.14, 1.34, 1.6, 1.84],
+                  "length": 2.09
                 }
               }
             }

@@ -17,7 +17,8 @@
           "very-sunny",
           "very-windy",
           "hotter-than-yesterday",
-          "like-rainy-season"
+          "like-rainy-season",
+          "not-going-if-it-rains"
         ]
       },
       {
@@ -1430,6 +1431,322 @@
                   "starts": [0.12, 0.42, 0.74, 1, 1.38, 1.66, 2],
                   "ends": [0.4, 0.74, 1, 1.38, 1.66, 2, 2.24],
                   "length": 2.4
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "not-going-if-it-rains",
+      "status": "generated",
+      "meaning": "If it rains, I'm not going.",
+      "tip": "Name your own plan after bpai, go: tâa fǒn dtòk, mâi bpai tá-lee ná, if it rains, I'm not going to the sea.",
+      "lines": {
+        "male": {
+          "thai": "ถ้าฝนตก ไม่ไปนะครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "tâa",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "fǒn",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtòk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["if", "rain", "fall", "not", "go", "okay?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather/not-going-if-it-rains-male-27a5e7e49d9b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.54, 0.86, 1.62, 1.88, 2.16, 2.34],
+              "ends": [0.52, 0.86, 1.12, 1.88, 2.16, 2.34, 2.62],
+              "length": 2.69
+            }
+          }
+        },
+        "female": {
+          "thai": "ถ้าฝนตก ไม่ไปนะคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "tâa",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "fǒn",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtòk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["if", "rain", "fall", "not", "go", "okay?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather/not-going-if-it-rains-female-12e715efae15.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.44, 0.8, 1.58, 1.82, 2.1, 2.28],
+              "ends": [0.42, 0.8, 1.08, 1.82, 2.1, 2.28, 2.52],
+              "length": 2.74
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "OK, let's go another day.",
+          "lines": {
+            "male": {
+              "thai": "โอเค ไปวันอื่นกันครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "oo",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kee",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "wan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ʉ̀ʉn",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["OK", "go", "day", "other", "together"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/not-going-if-it-rains-reply-1-male-711fe2261984.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.28, 1.56, 1.76, 1.9, 2.1, 2.3],
+                  "ends": [0.28, 0.8, 1.72, 1.9, 2.1, 2.3, 2.58],
+                  "length": 2.74
+                }
+              }
+            },
+            "female": {
+              "thai": "โอเค ไปวันอื่นกันค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "oo",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kee",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "wan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ʉ̀ʉn",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["OK", "go", "day", "other", "together"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/not-going-if-it-rains-reply-1-female-d3cae8735951.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.22, 1.6, 1.82, 1.98, 2.22, 2.44],
+                  "ends": [0.22, 0.92, 1.8, 1.98, 2.22, 2.44, 2.74],
+                  "length": 2.9
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Take an umbrella, then!",
+          "lines": {
+            "male": {
+              "thai": "ก็เอาร่มไปสิครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "gɔ̂ɔ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rôm",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sì",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["then", "take", "umbrella", "go", "surely"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/not-going-if-it-rains-reply-2-male-eea507843741.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.26, 0.64, 0.94, 1.2, 1.34],
+                  "ends": [0.26, 0.46, 0.94, 1.2, 1.34, 1.78],
+                  "length": 1.99
+                }
+              }
+            },
+            "female": {
+              "thai": "ก็เอาร่มไปสิคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "gɔ̂ɔ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rôm",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sì",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["then", "take", "umbrella", "go", "surely"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/not-going-if-it-rains-reply-2-female-c73cc255fa08.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.24, 0.6, 0.9, 1.16, 1.32],
+                  "ends": [0.24, 0.6, 0.9, 1.16, 1.32, 1.62],
+                  "length": 1.88
                 }
               }
             }
