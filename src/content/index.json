@@ -4358,7 +4358,7 @@
     "id": "home",
     "automatedChecksPassed": true,
     "spotCheck": null,
-    "isWhole": false,
+    "isWhole": true,
     "topic": {
       "title": "Home and deliveries",
       "access": "pass",
@@ -4379,18 +4379,25 @@
         {
           "id": "something-is-broken",
           "title": "Something is broken",
-          "phrases": ["aircon-not-cold", "no-hot-water", "internet-down"]
+          "phrases": [
+            "aircon-not-cold",
+            "no-hot-water",
+            "water-leaking",
+            "toilet-blocked",
+            "internet-down"
+          ]
         },
         {
           "id": "getting-it-repaired",
           "title": "Getting it repaired",
-          "phrases": ["aircon-technician", "room-512", "time-tomorrow"]
+          "phrases": ["aircon-technician", "room-512", "time-tomorrow", "works-now"]
         },
         {
           "id": "rent-keys-laundry",
           "title": "Rent, keys and laundry",
           "phrases": [
             "how-much-a-month",
+            "electricity-bill",
             "stay-another-month",
             "rent-transferred",
             "lost-my-key",
@@ -4544,6 +4551,26 @@
         "replies": 2
       },
       {
+        "id": "water-leaking",
+        "status": "generated",
+        "meaning": "The water is leaking.",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "toilet-blocked",
+        "status": "generated",
+        "meaning": "The toilet is blocked.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
         "id": "internet-down",
         "status": "generated",
         "meaning": "The internet is down.",
@@ -4584,12 +4611,32 @@
         "replies": 2
       },
       {
+        "id": "works-now",
+        "status": "generated",
+        "meaning": "It works now. Thank you!",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
         "id": "how-much-a-month",
         "status": "generated",
         "meaning": "How much is it per month?",
         "tones": {
           "male": "mid",
           "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "electricity-bill",
+        "status": "generated",
+        "meaning": "How much is the electricity bill?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
         },
         "replies": 2
       },
