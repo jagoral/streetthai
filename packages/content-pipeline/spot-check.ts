@@ -1,6 +1,7 @@
 import { parseArgs } from "node:util";
 import {
   libraryFiles,
+  liveDoubts,
   packFile,
   PipelineSetupError,
   readLibrary,
@@ -36,12 +37,19 @@ if (
 const library = await readLibrary(workingCopy(repoRoot));
 const pack = library.published.find(({ id }) => id === topicId);
 if (pack === undefined) throw new UnknownTopicError(topicId);
+const doubts = result === "passed" ? liveDoubts(pack, library) : [];
+if (doubts.length > 0) {
+  throw new PipelineSetupError(`${topicId} cannot pass yet:\n  - ${doubts.join("\n  - ")}`);
+}
 const spotChecks = {
   ...library.spotChecks,
   [topicId]: recordSpotCheck(pack, { passed: result === "passed", reviewer, date }),
 };
 await writeJson(libraryFiles.spotChecks, spotChecks);
-await writeJson(packFile(topicId), { ...pack, spotCheck: spotCheckOf(pack, spotChecks) });
+await writeJson(packFile(topicId), {
+  ...pack,
+  spotCheck: spotCheckOf(pack, { ...library, spotChecks }),
+});
 await writeIndex();
 console.log(
   `Recorded the spot-check of ${topicId}. Run bun fmt, then open a PR: it counts once the owner merges it.`,

@@ -1,20 +1,20 @@
 import { parseStudioPack, type StudioPack } from "@streetthai/content";
+import { aiBlockers } from "./ai-approvals.ts";
 import {
   cardsOf,
-  isWanted,
   libraryItems,
   nativeRefuses,
+  refusedCards,
   type LibraryItem,
 } from "./library-item.ts";
 import { mergedMain } from "./library-source.ts";
 import { readLibrary, type Library } from "./library.ts";
 import type { LibraryCard } from "./map-lines.ts";
-import { missingFromNativeList } from "./native-list.ts";
 import type { Topic } from "./parse/manifest.ts";
 import { textHash } from "./text-hash.ts";
 import { packTopic, refreshedPacks } from "./topic-packs.ts";
 
-/** Thrown when anything in the library is unsettled. It names every item, and nothing is recorded. */
+/** Thrown when the library itself is broken, or a Topic has nothing to record. Nothing is recorded. */
 export class RecordingRefusedError extends Error {
   readonly problems: readonly string[];
 
@@ -33,25 +33,33 @@ export class UnknownTopicError extends Error {
   }
 }
 
+/** An item that is not recorded now, with every reason. It stops no other item. */
+export interface HeldItem {
+  readonly id: string;
+  readonly topicId: string;
+  readonly reasons: readonly string[];
+}
+
 /**
- * A library the owner has settled completely. `open` is the only way to get one, and recording and
- * publishing accept nothing else, so no code can record a text that did not pass the gate (ADR-0009).
+ * A library in which each text is either approved, by the owner or by AI for testers, or held with its
+ * reasons. `open` is the only way to get one, and recording and publishing accept nothing else, so no
+ * code can record a text that did not pass the gate (ADR-0009). It says nothing about live builds.
  */
 export class ApprovedLibrary {
   /** The packs the app has now. */
   readonly published: readonly StudioPack[];
-  readonly spotChecks: Library["spotChecks"];
+  /** What is not recorded, and why. An item the owner cut is not here. */
+  readonly held: readonly HeldItem[];
 
-  /** Passes the library through the gate, or throws `RecordingRefusedError` naming every problem. */
+  /**
+   * Passes the library through the gate. A doubtful item is held. Only a library that lost an item, or
+   * has none, throws `RecordingRefusedError`.
+   */
   static open(library: Library): ApprovedLibrary {
     const items = libraryItems(library);
     const problems = [
       ...(items.length === 0 ? ["The manifest has no items."] : []),
       ...lostIds(library).map((id) => `${id} left the manifest. Ids are permanent: mark it cut.`),
-      ...missingFromNativeList(library).map(
-        (id) => `${id} is missing from the native speaker's list. Run content:native.`,
-      ),
-      ...items.flatMap((item) => itemProblems(item, library)),
     ];
     if (problems.length > 0) throw new RecordingRefusedError(problems);
     return new ApprovedLibrary(library, items);
@@ -63,15 +71,24 @@ export class ApprovedLibrary {
     return topic;
   }
 
+  /** Whether the owner or AI approved anything in a Topic. */
+  hasApproved(topicId: string): boolean {
+    const settled = new Set(this.held.map(({ id }) => id));
+    return this.#items.some(
+      ({ id, topic, state }) => topic.id === topicId && state !== "cut" && !settled.has(id),
+    );
+  }
+
   /**
    * The approved text of a Topic as a pack. A held item stays as Learners have it now, or is left out
-   * when it was never published. A cut one is left out. So is a Build-up that lacks a step.
+   * when it was never published. A cut one is left out, and so is a published one whose Thai the native
+   * speaker refused. So is a Build-up that lacks a step.
    */
   packOf(topicId: string): StudioPack {
     const topic = this.topic(topicId);
     const cards = new Map(
       this.#items.flatMap((item) => {
-        const card = cardFor(item);
+        const card = this.#cardFor(item);
         return card === undefined ? [] : [[item.id, { item, card }] as const];
       }),
     );
@@ -119,7 +136,7 @@ export class ApprovedLibrary {
       ...this.published
         .filter(({ id }) => id === draft.id)
         .flatMap(cardsOf)
-        .filter(([id]) => !settled.has(id) && !this.#isCut(id))
+        .filter(([id]) => !settled.has(id) && !this.#hasLeft(id))
         .map(([id]) => `${id} is in the published pack, and the library has it in another Topic.`),
     ];
   }
@@ -140,17 +157,34 @@ export class ApprovedLibrary {
   readonly #library: Library;
   readonly #items: readonly LibraryItem[];
   readonly #topics: readonly Topic[];
+  readonly #refused: ReadonlySet<string>;
 
   private constructor(library: Library, items: readonly LibraryItem[]) {
     this.#library = library;
     this.published = library.published;
-    this.spotChecks = library.spotChecks;
+    this.held = items.flatMap((item) => {
+      const reasons = item.state === "cut" ? [] : doubtsAbout(item, library);
+      return reasons.length === 0 ? [] : [{ id: item.id, topicId: item.topic.id, reasons }];
+    });
+    this.#refused = refusedCards(library);
     this.#items = items;
     this.#topics = library.manifest.topics;
   }
 
-  #isCut(id: string): boolean {
-    return this.#items.some((item) => item.id === id && item.state === "cut");
+  #cardFor({ id, state, card, hash, published }: LibraryItem): LibraryCard | undefined {
+    if (state === "cut") return undefined;
+    if (this.held.some((item) => item.id === id)) {
+      return this.#refused.has(id) ? undefined : published;
+    }
+    const isUnchanged = published !== undefined && textHash(published) === hash;
+    return isUnchanged ? published : card;
+  }
+
+  /** Whether Learners lose a published item on purpose. */
+  #hasLeft(id: string): boolean {
+    return (
+      this.#refused.has(id) || this.#items.some((item) => item.id === id && item.state === "cut")
+    );
   }
 }
 
@@ -159,35 +193,42 @@ export async function approvedOnMain(root: string): Promise<ApprovedLibrary> {
   return ApprovedLibrary.open(await readLibrary(await mergedMain(root)));
 }
 
-function cardFor({ state, card, hash, published }: LibraryItem): LibraryCard | undefined {
-  if (state === "held") return published;
-  if (state !== "approved" || card === undefined) return undefined;
-  const isUnchanged = published !== undefined && textHash(published) === hash;
-  return isUnchanged ? published : card;
+/** Why a text is not recorded, or nothing when the owner or AI approved exactly this text. */
+function doubtsAbout(item: LibraryItem, library: Library): readonly string[] {
+  const { decision, hash, native, state } = item;
+  if (state === "held") return ["The owner holds it."];
+  if (decision?.decision === "change" && decision.textHash === (hash ?? null)) {
+    return [`The owner wants another text: ${decision.note ?? "no note."}`];
+  }
+  if (native !== undefined && nativeRefuses(native)) {
+    return ["The native speaker refused this text."];
+  }
+  const fromOwner = state === "approved" ? ownerDoubts(item, library) : [];
+  if (state === "approved" && fromOwner.length === 0) return [];
+  const fromAi = aiDoubts(item);
+  return fromAi.length === 0 ? [] : [...fromOwner, ...fromAi];
 }
 
-function itemProblems(item: LibraryItem, { nativeList }: Library): readonly string[] {
-  const { id, state, hasChanged, review, native, wasRefused, tones } = item;
-  if (!isWanted(item)) return [];
-  if (hasChanged) return [`${id} changed after the owner approved it.`];
-  if (state === "undecided") return [`${id} is undecided.`];
-  const isRequired = nativeList.required[id] !== undefined;
+/** What an approval of the owner still lacks. */
+function ownerDoubts(
+  { id, review, native, wasRefused, tones }: LibraryItem,
+  { nativeList }: Library,
+): readonly string[] {
+  const mustBeRead = wasRefused || nativeList.required[id] !== undefined;
   return [
-    ...(review === undefined ? [`${id} was not read by the blind reviewer.`] : []),
-    ...(native !== undefined && nativeRefuses(native)
-      ? [`${id} was refused by the native speaker.`]
-      : []),
-    ...(native === undefined && wasRefused
-      ? [`${id} is a rewrite of a text the native speaker refused, and is unread.`]
-      : []),
-    ...(native === undefined && !wasRefused && isRequired
-      ? [`${id} must be read by the native speaker, and is unread.`]
-      : []),
+    ...(review === undefined ? ["The blind reviewer has not read this text."] : []),
+    ...(native === undefined && mustBeRead ? ["The native speaker has not read it."] : []),
     ...tones.map(
       ({ word, written, derived }) =>
-        `${id}: the native speaker has not confirmed "${word}", written ${written} but spelled ${derived}.`,
+        `The native speaker has not confirmed "${word}", written ${written} but spelled ${derived}.`,
     ),
   ];
+}
+
+function aiDoubts(item: LibraryItem): readonly string[] {
+  if (item.ai === undefined) return ["AI has not approved this text."];
+  if (item.ai.verdict === "hold") return item.ai.reasons;
+  return aiBlockers(item);
 }
 
 /** Ids somebody already wrote, read, decided or published that the manifest no longer has. */
@@ -199,6 +240,7 @@ function lostIds(library: Library): readonly string[] {
     ...Object.keys(library.nativeList.required),
     ...library.nativeVerdicts.map(({ id }) => id),
     ...Object.keys(library.decisions),
+    ...Object.keys(library.aiApprovals),
     ...library.published.flatMap(cardsOf).map(([id]) => id),
   ];
   return [...new Set(used.filter((id) => !known.has(id)))];

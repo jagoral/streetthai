@@ -1,10 +1,12 @@
 import { type StudioPack } from "@streetthai/content";
 import { briefedItem, type BriefedItem } from "./briefed-items.ts";
+import { toneEvidence } from "./data/tone-evidence.ts";
 import { fixedToneExceptions, type ToneException } from "./data/tone-rules.ts";
 import type { Library } from "./library.ts";
 import type { LibraryCard } from "./map-lines.ts";
 import {
   reviewCriteria,
+  type AiApproval,
   type Decision,
   type NativeVerdict,
   type Review,
@@ -28,6 +30,10 @@ export interface LibraryItem extends BriefedItem {
   readonly published: LibraryCard | undefined;
   /** Tones the letters contradict and no native speaker has confirmed. */
   readonly tones: readonly ToneMismatch[];
+  /** Those of `tones` that no dictionary confirms either. AI cannot approve a text with one. */
+  readonly unprovenTones: readonly ToneMismatch[];
+  /** The AI approval of this text, or its hold. */
+  readonly ai: AiApproval | undefined;
   /** The blind review of this text. */
   readonly review: Review | undefined;
   /** The native verdict on this text. */
@@ -77,6 +83,22 @@ export function nativeRefuses({ marks }: Pick<NativeVerdict, "marks">): boolean 
   return Object.values(marks).includes("no");
 }
 
+/**
+ * The published cards whose Thai or Sound Spelling the native speaker refused, as Learners have them
+ * now. A refused tip can wait for its new text.
+ */
+export function refusedCards({ published, nativeVerdicts }: Library): ReadonlySet<string> {
+  return new Set(
+    published.flatMap(cardsOf).flatMap(([id, card]) => {
+      const hash = textHash(card);
+      const marks = nativeVerdicts.findLast(
+        (verdict) => verdict.id === id && verdict.textHash === hash,
+      )?.marks;
+      return marks?.thai === "no" || marks?.soundSpelling === "no" ? [id] : [];
+    }),
+  );
+}
+
 /** Whether an item is still meant to be recorded, so not held and not cut. */
 export function isWanted({ state }: Pick<LibraryItem, "state">): boolean {
   return state === "undecided" || state === "approved";
@@ -115,6 +137,7 @@ function libraryItem(source: ItemSource): LibraryItem {
   const hash = card === undefined ? undefined : textHash(card);
   const verdicts = library.nativeVerdicts.filter(({ id }) => id === brief.id);
   const decision = library.decisions[brief.id];
+  const ai = library.aiApprovals[brief.id];
   const isSameText = decision?.textHash === hash;
   return {
     ...briefed,
@@ -125,6 +148,9 @@ function libraryItem(source: ItemSource): LibraryItem {
     textProblems,
     published,
     tones: card === undefined ? [] : cardToneMismatches(card, exceptions),
+    unprovenTones:
+      card === undefined ? [] : cardToneMismatches(card, [...exceptions, ...toneEvidence]),
+    ai: ai?.textHash === hash ? ai : undefined,
     review: library.reviews[brief.id]?.findLast((review) => review.textHash === hash),
     native: verdicts.findLast((verdict) => verdict.textHash === hash),
     wasRefused: verdicts.some((verdict) => verdict.textHash !== hash && nativeRefuses(verdict)),

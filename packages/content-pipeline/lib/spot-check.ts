@@ -1,21 +1,49 @@
 import type { SpotCheck, StudioPack } from "@streetthai/content";
-import { cardsOf } from "./library-item.ts";
+import { cardsOf, nativeRefuses } from "./library-item.ts";
 import type { Library } from "./library.ts";
+import { nativeList } from "./native-list.ts";
 import type { SpotCheckRecord } from "./parse/library-records.ts";
-import { heardHash } from "./text-hash.ts";
+import { heardHash, textHash } from "./text-hash.ts";
 
 /**
  * The spot-check of a pack, or null when it holds a card nobody has heard as it is now. Taking a card out
  * keeps the check, so a wrong line can leave a live build at once. So does moving a card from one
- * pack that passed to another.
+ * pack that passed to another. A pass also needs what `liveDoubts` asks of people, so an AI approval
+ * never opens a live build.
  */
-export function spotCheckOf(pack: StudioPack, spotChecks: Library["spotChecks"]): SpotCheck | null {
+export function spotCheckOf(pack: StudioPack, library: Library): SpotCheck | null {
+  const { spotChecks } = library;
   const cards = cardsOf(pack).map(([id, card]) => [id, heardHash(card)] as const);
   const own = spotChecks[pack.id];
   if (own?.passed === false && covers([own], cards)) return resultOf(own);
   const passed = Object.values(spotChecks).filter((record) => record.passed);
-  if (own === undefined || !covers(passed, cards)) return null;
-  return own.passed ? resultOf(own) : null;
+  if (own?.passed !== true || !covers(passed, cards)) return null;
+  return liveDoubts(pack, library).length === 0 ? resultOf(own) : null;
+}
+
+/**
+ * What people have not done yet for the texts of a pack: the owner approves each one, and the native
+ * speaker reads those on their list. An AI approval stands in for neither.
+ */
+export function liveDoubts(pack: StudioPack, library: Library): readonly string[] {
+  const { required } = nativeList(library);
+  return cardsOf(pack).flatMap(([id, card]) => {
+    const hash = textHash(card);
+    const decision = library.decisions[id];
+    const verdict = library.nativeVerdicts.findLast(
+      (each) => each.id === id && each.textHash === hash,
+    );
+    const isApproved = decision?.decision === "approve" && decision.textHash === hash;
+    return [
+      ...(isApproved ? [] : [`${id} is not approved by the owner in this text.`]),
+      ...(verdict !== undefined && nativeRefuses(verdict)
+        ? [`${id} was refused by the native speaker.`]
+        : []),
+      ...(verdict === undefined && required[id] !== undefined
+        ? [`${id} must be read by the native speaker, and is unread.`]
+        : []),
+    ];
+  });
 }
 
 /** Records what a native speaker heard in exactly this pack. */

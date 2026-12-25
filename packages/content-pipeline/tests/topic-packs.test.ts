@@ -15,7 +15,15 @@ import {
   type Topic,
 } from "../index.ts";
 import { generated, generatedPack, textPack } from "./builders.ts";
-import { decided, libraryOf, listed, read, reviewed, topicBase } from "./library-builders.ts";
+import {
+  decided,
+  libraryOf,
+  listed,
+  read,
+  reviewed,
+  settled,
+  topicBase,
+} from "./library-builders.ts";
 
 const [card] = parseStudioPack(generatedPack()).phrases;
 if (card === undefined) throw new TypeError("the fixture has no phrase");
@@ -224,7 +232,7 @@ describe("a pack is whole", () => {
 
 describe("a spot-check", () => {
   const heard = {
-    ...library(),
+    ...settled(library()),
     spotChecks: { taxi: recordSpotCheck(taxi, passed), market: recordSpotCheck(market, passed) },
   };
 
