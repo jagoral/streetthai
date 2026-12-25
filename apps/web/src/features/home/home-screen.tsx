@@ -12,9 +12,9 @@ import type { SceneSeen, StageMemory } from "../../stage/stage-memory.ts";
 import { SkippedNote } from "../conversation/skipped-note.tsx";
 import type { SoundsMark } from "../sounds/sounds-mark.ts";
 import { SoundsRow } from "../sounds/sounds-row.tsx";
+import { FinishedNote } from "../topics/finished-note.tsx";
 import type { NextPhrase } from "../topics/next-phrase.ts";
 import { TopicPicture } from "../topics/topic-picture.tsx";
-import { FinishedNote } from "./finished-note.tsx";
 import { ScenePath } from "./scene-path.tsx";
 import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
 
@@ -40,7 +40,7 @@ export function HomeScreen({
   hasSkipped = false,
   ...source
 }: HomeScreenProps) {
-  const { next } = useNextOnHome(source);
+  const { next, isFinished } = useNextOnHome(source);
   return (
     <main className="mx-auto flex min-h-dvh max-w-120 flex-col sideways:max-w-180 bg-background pt-[env(safe-area-inset-top,0px)] pr-[max(24px,env(safe-area-inset-right,0px))] pb-(--tab-clear) pl-[max(24px,env(safe-area-inset-left,0px))] text-foreground">
       <DeviceMarks />
@@ -55,6 +55,7 @@ export function HomeScreen({
         <SceneOnHome
           key={sceneName(next)}
           next={next}
+          isFinished={isFinished}
           voice={voice}
           memory={memory}
           focusReturn={focusReturn}
@@ -70,6 +71,7 @@ export function HomeScreen({
 
 interface SceneOnHomeProps extends Pick<HomeSource, "isWaiting" | "hasPaidAccess"> {
   next: NextPhrase;
+  isFinished: boolean;
   topics: readonly TopicSummary[];
   voice: Voice;
   memory: StageMemory;
@@ -79,6 +81,7 @@ interface SceneOnHomeProps extends Pick<HomeSource, "isWaiting" | "hasPaidAccess
 
 function SceneOnHome({
   next,
+  isFinished,
   topics,
   hasPaidAccess,
   voice,
@@ -124,17 +127,19 @@ function SceneOnHome({
     >
       {isRepeat ? (
         <div className="shrink-0 sideways:flex sideways:gap-8">
-          <FinishedNote
-            id="home-scene"
-            topics={topics}
-            hasPaidAccess={hasPaidAccess}
-            focusReturn={focusReturn}
-            from="home"
-            className="pt-2 short:pt-0 sideways:flex-3 sideways:pt-0 tall:pt-4"
-            titleClassName="text-ui-xl font-normal short:text-[20px] short:leading-[28px] sideways:text-ui-lead-lg sideways:font-medium tall:text-ui-scene"
-            textClassName="pt-2 text-ui-lead short:text-ui-md sideways:pt-0.5 sideways:text-ui-sm"
-          />
-          <div className="flex items-center gap-x-3 pt-5 short:pt-3 sideways:flex-2 sideways:pt-0 tall:pt-8">
+          {isFinished && (
+            <FinishedNote
+              title="h2"
+              id="home-scene"
+              topics={topics}
+              hasPaidAccess={hasPaidAccess}
+              wayToTopics={{ from: "home", focusReturn }}
+              className="pt-2 short:pt-0 sideways:flex-3 sideways:pt-0 tall:pt-4"
+              titleClassName="text-ui-xl font-normal short:text-[20px] short:leading-[28px] sideways:text-ui-lead-lg sideways:font-medium tall:text-ui-scene"
+              textClassName="pt-2 text-ui-lead short:text-ui-md sideways:pt-0.5 sideways:text-ui-sm sideways:text-wrap"
+            />
+          )}
+          <div className="flex items-center gap-x-3 pt-5 short:pt-4 sideways:flex-2 sideways:pt-0 tall:pt-8">
             <TopicPicture
               topic={topic.id}
               drawing="small"
@@ -142,7 +147,10 @@ function SceneOnHome({
             />
             <div className="min-w-0 flex-1">
               <p className="text-ui-sm text-muted-foreground">{topic.title}</p>
-              <p className="text-[20px] leading-[28px] tracking-[-0.01em] wrap-anywhere">
+              <p
+                id={isFinished ? undefined : "home-scene"}
+                className="text-[20px] leading-[28px] tracking-[-0.01em] wrap-anywhere short:text-ui-lead-lg"
+              >
                 {scene.title}
               </p>
             </div>
@@ -164,7 +172,10 @@ function SceneOnHome({
         </div>
       )}
       <p
-        className={cn("shrink-0 pt-3 text-ui-sm sideways:pt-1 tall:pt-5", isRepeat && "short:pt-2")}
+        className={cn(
+          "shrink-0 pt-3 text-ui-sm sideways:pt-1 tall:pt-5",
+          isRepeat && "short:pt-2 sideways:pt-3",
+        )}
       >
         <span aria-hidden="true">
           <span className="text-muted-foreground">{lead}</span> {meaning}

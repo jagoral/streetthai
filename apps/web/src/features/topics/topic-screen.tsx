@@ -6,13 +6,15 @@ import {
   type Voice,
   type WordSetSummary,
 } from "@streetthai/content";
-import { Link } from "@tanstack/react-router";
+import { Link, useHydrated } from "@tanstack/react-router";
 import { Fragment, useId, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ListAccess } from "../../billing/last-access.ts";
 import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
+import { DeviceMarks, hiddenForPlace } from "../../components/device-marks.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
+import { cn } from "../../lib/utils.ts";
 import { asTitle } from "../../lib/as-title.ts";
 import { openerIn, type FocusReturn, useOpener } from "../../lib/focus-return.ts";
 import { carryChange } from "../../lib/screen-change.ts";
@@ -25,11 +27,11 @@ import { BuildUpRow } from "../build-up/build-up-row.tsx";
 import { PhraseRow, PlainRow, lockedLabel, type RowCard } from "../phrases/phrase-row.tsx";
 import { PricesRow } from "../price-drill/prices-row.tsx";
 import { SetRow } from "../words/set-row.tsx";
-import { FinishedNote } from "../home/finished-note.tsx";
 import { Tick } from "../steps/step-player.tsx";
 import { wordsTitle } from "../words/set-words.ts";
 import { BestLine, useBestLine, type BestLineSource } from "./best-line.tsx";
 import { CultureNotes } from "./culture-notes.tsx";
+import { FinishedNote } from "./finished-note.tsx";
 import type { StrokeLook } from "./line-strokes.tsx";
 import type { Places } from "./places.ts";
 import { topicAct, type TopicAct } from "./topic-act.ts";
@@ -149,6 +151,7 @@ export function TopicScreen({
         </div>
       }
     >
+      <DeviceMarks />
       <div className="flex flex-1 flex-col px-6 pt-2">
         <BestLine
           topic={topic}
@@ -221,14 +224,14 @@ export function TopicScreen({
           </Fragment>
         ))}
         {act?.isFinished === true && (
-          <div data-slot="topic-finished" className="flex items-start gap-2.5 pt-6">
-            <Tick className="size-6 shrink-0" />
+          <div data-slot="topic-finished" className="flex items-start gap-2 pt-6 pb-3.5">
+            <Tick className="-ml-1 size-6 shrink-0" />
             {act.isAllFinished ? (
               <FinishedNote
                 topics={topics}
-                hasPaidAccess={access?.hasPaidAccess === true}
-                focusReturn={focusReturn}
-                from={list}
+                hasPaidAccess={access?.hasPaidAccess}
+                wayToTopics={{ from: list, focusReturn }}
+                title="p"
                 className="min-w-0 flex-1"
                 titleClassName="text-ui-lead font-medium"
                 textClassName="pt-1 text-ui-md"
@@ -236,7 +239,7 @@ export function TopicScreen({
             ) : (
               <div className="min-w-0 flex-1">
                 <p className="text-ui-lead font-medium text-pretty">
-                  You have finished “{topic.title}”.
+                  You have finished “{topic.title}”
                 </p>
                 <p className="pt-1 text-ui-md text-muted-foreground">
                   You can repeat it, and it stays finished.
@@ -261,6 +264,7 @@ function TopicButton({ topic, gate, act, focusReturn }: TopicButtonProps) {
     focusReturn,
     openerIn(phrasesOf(topic.id), gate === "locked" ? "pass" : "start"),
   );
+  const hydrated = useHydrated();
   if (act !== undefined) {
     return (
       <Link
@@ -269,7 +273,8 @@ function TopicButton({ topic, gate, act, focusReturn }: TopicButtonProps) {
         viewTransition={carryChange}
         {...opener}
         aria-label={act.name}
-        className={actClassName}
+        data-settled={hydrated}
+        className={cn(actClassName, hiddenForPlace)}
       >
         {act.text}
       </Link>

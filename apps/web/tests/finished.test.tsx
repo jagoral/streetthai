@@ -1,6 +1,7 @@
 import type { ContentCatalog } from "@streetthai/content";
-import { afterEach, describe, expect, test } from "vitest";
-import { page } from "vitest/browser";
+import { afterEach, describe, expect, onTestFinished, test } from "vitest";
+import { page, userEvent } from "vitest/browser";
+import { lastAccessKey } from "../src/billing/last-access.ts";
 import { placesKey } from "../src/features/topics/places.ts";
 import { mountApp, useAppPage, type AppSetup } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
@@ -22,9 +23,19 @@ const withPass: AppSetup = {
   signedInAs: learner,
   serve: (server) => server.passUntil(daysAfter(30)),
 };
+const hadPass = [
+  [
+    lastAccessKey,
+    JSON.stringify({
+      learnerId: learner.learnerId,
+      paidUntil: daysAfter(20).toISOString(),
+      endedAt: null,
+    }),
+  ],
+] as const;
 const allFree = "You have finished all the free phrases";
 const all = "You have finished all the phrases";
-const topicDone = "You have finished “The Topic greetings”.";
+const topicDone = "You have finished “The Topic greetings”";
 
 useAppPage("finished-test", [390, 844]);
 
@@ -36,7 +47,7 @@ describe("Home on a phone, once every phrase was opened", () => {
     await expect.element(heading(allFree)).toBeVisible();
     const main = page.getByRole("main").element();
     expect(main.textContent).toContain(
-      "You can repeat them, and they stay finished. For the other Topics, you need the paid Thailand Pass.",
+      "You can repeat them, and they stay finished. For the Topics with a lock, you need the paid Thailand Pass.",
     );
     expect(slots("path-stroke-done")).toBe(slots("path-stroke"));
     await expect.element(link("Repeat: How much is this?")).toBeVisible();
@@ -48,9 +59,11 @@ describe("Home on a phone, once every phrase was opened", () => {
 
   test("leads to the list of the Topics, and Back returns to the same link", async () => {
     const app = await open("/", everyFree);
-    await link("the other Topics").click();
+    await link("the Topics with a lock").click();
     await expect.element(link("The Topic shopping, 2 phrases, locked")).toBeVisible();
     expect(app.address()).toBe("/phrases");
+    app.router.history.back();
+    await expect.element(link("the Topics with a lock")).toHaveFocus();
   });
 
   test("goes on through the phrases from the one that was repeated last", async () => {
@@ -66,7 +79,7 @@ describe("Home on a phone, once every phrase was opened", () => {
     await open("/", everyPhrase, withPass);
     await expect.element(heading(all)).toBeVisible();
     expect(page.getByRole("main").element().textContent).not.toContain("Pass");
-    expect(link("the other Topics").elements()).toEqual([]);
+    expect(link("the Topics with a lock").elements()).toEqual([]);
   });
 
   test("shows the first paid phrase to a Learner who has just got the Pass", async () => {
@@ -114,13 +127,68 @@ test.each([
 
 test("a finger hits the link in the sentence 22 px over and under its middle", async () => {
   await open("/", everyFree);
-  const way = link("the other Topics");
+  const way = link("the Topics with a lock");
   await expect.element(way).toBeVisible();
   const { left, width, top, height } = boxOf(way.element());
   const middle = top + height / 2;
   for (const y of [middle - 22, middle, middle + 22]) {
     expect(document.elementFromPoint(left + width / 2, y)).toBe(way.element());
   }
+});
+
+describe.each([
+  ["a phone", 390, 844],
+  ["a desktop", 1280, 800],
+])("while the access is not known, on %s", (_screen, width, height) => {
+  test("Home says what is finished and nothing about the Pass", async () => {
+    await page.viewport(width, height);
+    await open("/", everyFree, { signedInAs: learner, neverAnswers: true });
+    await expect.element(heading(allFree)).toBeVisible();
+    await expect
+      .element(page.getByText("You can repeat them, and they stay finished.", { exact: true }))
+      .toBeVisible();
+    expect(page.getByRole("main").element().textContent).not.toContain("Pass");
+  });
+
+  test("a Learner who had the Pass sees no message before the answer", async () => {
+    await page.viewport(width, height);
+    document.documentElement.dataset["place"] = "";
+    onTestFinished(() => {
+      delete document.documentElement.dataset["place"];
+    });
+    await open("/", everyFree, { signedInAs: learner, neverAnswers: true }, hadPass);
+    await expect.poll(() => document.querySelector('[data-slot="finished-note"]')).not.toBeNull();
+    const note = document.querySelector('[data-slot="finished-note"]');
+    expect(note?.checkVisibility({ visibilityProperty: true })).toBe(false);
+  });
+
+  test("the Pass that is known after a touch takes the message away and keeps the phrase", async () => {
+    await page.viewport(width, height);
+    const held = Promise.withResolvers<void>();
+    await open("/", everyFree, {
+      signedInAs: learner,
+      serve: (server) => {
+        server.passUntil(daysAfter(30));
+        const pass = server.answer;
+        server.answer = () => held.promise.then(pass);
+      },
+    });
+    await expect.element(heading(allFree)).toBeVisible();
+    await userEvent.keyboard("{Tab}");
+    held.resolve();
+    await expect.element(heading(allFree)).not.toBeInTheDocument();
+    expect(page.getByRole("main").element().textContent).toContain("How much is this?");
+    expect(page.getByText(all).elements()).toEqual([]);
+  });
+});
+
+test("after a Pass ended Home is finished with the free phrases only", async () => {
+  await open("/", everyPhrase, {
+    signedInAs: learner,
+    serve: (server) => server.free(daysAfter(-20)),
+  });
+  await expect.element(heading(allFree)).toBeVisible();
+  await expect.element(link("the Topics with a lock")).toBeVisible();
 });
 
 describe("a finished Topic on a phone", () => {
@@ -136,8 +204,8 @@ describe("a finished Topic on a phone", () => {
   test("says that all is finished once no Topic has anything new, and repeats", async () => {
     const app = await open("/topics/greetings", everyFree);
     await expect.element(link("Repeat this Topic: How much is this?")).toBeVisible();
-    await expect.element(heading(allFree)).toBeVisible();
-    await link("the other Topics").click();
+    await expect.element(page.getByText(allFree)).toBeVisible();
+    await link("the Topics with a lock").click();
     await expect.element(link("The Topic shopping, 2 phrases, locked")).toBeVisible();
     expect(app.address()).toBe("/phrases");
   });
@@ -145,7 +213,7 @@ describe("a finished Topic on a phone", () => {
   test("while the access is not known it says nothing about all phrases", async () => {
     await open("/topics/greetings", everyFree, { signedInAs: learner, neverAnswers: true });
     await expect.element(page.getByText(topicDone)).toBeVisible();
-    expect(heading(allFree).elements()).toEqual([]);
+    expect(page.getByText(allFree).elements()).toEqual([]);
   });
 
   test("a Topic with a new phrase says nothing of the kind", async () => {
@@ -201,20 +269,26 @@ describe("on a desktop", () => {
     const next = link("Next: The Topic first-days");
     await expect.element(next).toBeVisible();
     expect(boxOf(next.element()).height).toBe(64);
-    expect(heading(allFree).elements()).toEqual([]);
+    expect(page.getByText(allFree).elements()).toEqual([]);
   });
 
   test("the last Topic says that all is finished", async () => {
     await page.viewport(1280, 800);
     await open("/topics/first-days", everyFree);
-    await expect.element(heading(allFree)).toBeVisible();
+    await expect.element(page.getByText(allFree)).toBeVisible();
     await expect.element(page.getByRole("link", { name: /^Repeat this Topic: / })).toBeVisible();
+    expect(link("the Topics with a lock").elements()).toEqual([]);
   });
 });
 
 /** Opens the app on a device where the phrases `opened` were opened, in this order. */
-function open(path: string, opened: readonly string[], setup: AppSetup = {}) {
-  const local = new Map([[placesKey, JSON.stringify({ opened, recent: opened })]]);
+function open(
+  path: string,
+  opened: readonly string[],
+  setup: AppSetup = {},
+  kept: readonly (readonly [string, string])[] = [],
+) {
+  const local = new Map([[placesKey, JSON.stringify({ opened, recent: opened })], ...kept]);
   return mountApp(path, { content: topicCatalog, local, ...setup });
 }
 

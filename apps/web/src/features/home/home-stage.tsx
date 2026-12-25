@@ -26,8 +26,8 @@ import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
 import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
 import { SkippedNote } from "../conversation/skipped-note.tsx";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
+import { FinishedNote } from "../topics/finished-note.tsx";
 import { TopicPicture } from "../topics/topic-picture.tsx";
-import { FinishedNote } from "./finished-note.tsx";
 import type { HomeContent } from "./home-content.ts";
 import { SceneMark } from "./scene-mark.tsx";
 import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
@@ -65,7 +65,7 @@ export function HomeStage({
   hasSkipped = false,
   motion,
 }: HomeStageProps) {
-  const { next, following, open, goOn } = useNextOnHome({
+  const { next, isFinished, following, open, goOn } = useNextOnHome({
     content,
     places,
     hasPaidAccess,
@@ -145,16 +145,17 @@ export function HomeStage({
         />
       </header>
       {hasSkipped && <SkippedNote />}
-      {next?.isRepeat === true && (
-        <FinishedNote
-          topics={content.topics}
-          hasPaidAccess={hasPaidAccess}
-          focusReturn={focusReturn}
-          from="home"
-          className="pt-4"
-          titleClassName="text-ui-xl font-normal grand:text-ui-xl-wide grand:font-normal"
-          textClassName="pt-1 text-ui-lead"
-        />
+      {isFinished && (
+        <div data-settled={settled} className={cn("shrink-0 pt-6", hiddenForPlace)}>
+          <FinishedNote
+            topics={content.topics}
+            hasPaidAccess={hasPaidAccess}
+            wayToTopics={{ from: "home", focusReturn }}
+            title="h2"
+            titleClassName="text-ui-xl font-normal grand:text-ui-xl-wide grand:font-normal"
+            textClassName="pt-1 text-ui-lead"
+          />
+        </div>
       )}
       {next !== undefined && (
         <>
@@ -162,7 +163,7 @@ export function HomeStage({
             data-settled={settled}
             className={cn(
               "mb-5 flex shrink-0 items-center gap-4",
-              next.isRepeat ? "mt-[4vh]" : "mt-[7.5vh]",
+              isFinished ? "mt-[4vh]" : "mt-[7.5vh]",
               hiddenForPlace,
             )}
           >

@@ -5,12 +5,13 @@ import {
   type Voice,
   type WordSetSummary,
 } from "@streetthai/content";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useHydrated, useNavigate } from "@tanstack/react-router";
 import { useId, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ListAccess } from "../../billing/last-access.ts";
 import { asTitle } from "../../lib/as-title.ts";
 import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
+import { hiddenForPlace } from "../../components/device-marks.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
@@ -27,10 +28,10 @@ import { lockedLabel, type RowCard } from "../phrases/phrase-row.tsx";
 import { VoiceSwitch } from "../phrases/voice-switch.tsx";
 import { PricesLine } from "../price-drill/prices-row.tsx";
 import { SetRow } from "../words/set-row.tsx";
-import { FinishedNote } from "../home/finished-note.tsx";
 import { wordsTitle } from "../words/set-words.ts";
 import { BestLine, useBestLine, type BestLineSource } from "./best-line.tsx";
 import { CultureNotes } from "./culture-notes.tsx";
+import { FinishedNote } from "./finished-note.tsx";
 import type { StrokeLook } from "./line-strokes.tsx";
 import type { Places } from "./places.ts";
 import { topicAct } from "./topic-act.ts";
@@ -85,6 +86,7 @@ export function TopicStage({
   const window = useStageWindow();
   const navigate = useNavigate();
   const gate = phraseGate(topic, access);
+  const settled = useHydrated();
   const line = gate === "open" ? card?.lines[voice] : undefined;
   const best = useBestLine({ audio, line, cards, motion });
   const open = topicAct({ topic, topics, gate, access, places });
@@ -154,8 +156,12 @@ export function TopicStage({
                   onClick: () => focusReturn.opened(passOpener),
                 })}
                 aria-label={open?.name}
+                data-settled={settled}
                 aria-keyshortcuts="Enter"
-                className="flex h-16 items-center rounded-full bg-primary px-10 text-ui-lead-lg font-medium text-primary-foreground transition-[scale] duration-120 ease-settle active:scale-98 motion-reduce:active:scale-100"
+                className={cn(
+                  "flex h-16 items-center rounded-full bg-primary px-10 text-ui-lead-lg font-medium text-primary-foreground transition-[scale] duration-120 ease-settle active:scale-98 motion-reduce:active:scale-100",
+                  hiddenForPlace,
+                )}
               >
                 {open?.text ?? seePass}
               </Link>
@@ -180,9 +186,8 @@ export function TopicStage({
             {open?.isAllFinished === true && (
               <FinishedNote
                 topics={topics}
-                hasPaidAccess={access?.hasPaidAccess === true}
-                focusReturn={focusReturn}
-                from={phrasesOf(topic.id)}
+                hasPaidAccess={access?.hasPaidAccess}
+                title="p"
                 className="pt-4"
                 titleClassName="text-ui-lead font-medium grand:text-ui-lead-lg"
                 textClassName="pt-0.5 text-ui-md"
