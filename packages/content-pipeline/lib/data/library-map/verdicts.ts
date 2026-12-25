@@ -3,7 +3,12 @@ import type { ExistingPhraseVerdict } from "./types.ts";
 /** What happens to each phrase recorded before the map. */
 export const verdicts: readonly ExistingPhraseVerdict[] = [
   { id: "less-spicy", verdict: "keep", reason: "The most common spice request." },
-  { id: "pay-by-scan", verdict: "keep", reason: "Most stalls take a QR scan." },
+  {
+    id: "pay-by-scan",
+    verdict: "change",
+    before: "Can I pay by scanning a QR code?",
+    reason: "Simple first: the everyday question is one word shorter.",
+  },
   { id: "pay-by-card", verdict: "keep", reason: "Visitors without a Thai bank app need it." },
   {
     id: "card-minimum",
@@ -25,7 +30,12 @@ export const verdicts: readonly ExistingPhraseVerdict[] = [
   { id: "takeaway", verdict: "keep", reason: "Said daily at food stalls." },
   { id: "bottle-of-water", verdict: "keep", reason: "Said daily." },
   { id: "less-sweet", verdict: "keep", reason: "Drinks come very sweet by default." },
-  { id: "check-bill", verdict: "keep", reason: "Ends every meal." },
+  {
+    id: "check-bill",
+    verdict: "change",
+    before: "Could I get the bill, please?",
+    reason: "Simple first: the owner asked for the short line that works everywhere.",
+  },
   { id: "delicious", verdict: "keep", reason: "The polite thanks to a cook." },
   { id: "no-bag", verdict: "keep", reason: "Said at every convenience store." },
   { id: "use-meter", verdict: "keep", reason: "Said in every street taxi." },

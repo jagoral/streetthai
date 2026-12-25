@@ -55,6 +55,31 @@ export const introducingYourself: MapTopic = {
             "People give a nickname. Asking an older person works better after you have said your own name.",
         },
         {
+          id: "sorry-what",
+          meaning: "Sorry, what was that?",
+          intent:
+            "You did not hear what somebody said. The short question that Thai people ask all day in this moment: what, then the softening ná.",
+          hint: "Keep the line and the replies. The Word Meaning of ná is again? here, because it asks the person to repeat. The tip, in exactly these words: Say this when you missed a word. Keep the polite word at the end, because without it the line can sound annoyed.",
+          sentence: "question",
+          to: "new-friend",
+          verbs: [],
+          warnings: ["register"],
+          replies: ["It's one hundred baht.", "Where are you going?"],
+          localUse: "Everybody says it. With its polite word it is fine to a stranger too.",
+        },
+        {
+          id: "say-that-again",
+          meaning: "Could you say that again?",
+          intent:
+            "Ask someone to repeat what they said, in three short words: ask to have, one more, time. It is soft because of the opening kɔ̌ɔ, so it needs no question at the end.",
+          hint: "Keep the line, the Word Meanings and the first reply. The tip, in exactly these words: Say this to hear all of it again. If they spoke too fast, say pûut cháa cháa nɔ̀i, speak slowly.",
+          sentence: "statement",
+          to: "new-friend",
+          verbs: ["ask-for"],
+          warnings: [],
+          replies: ["I said, turn left.", "I'll write it down."],
+        },
+        {
           id: "nice-to-meet-you",
           meaning: "Nice to meet you.",
           intent: "Say you are pleased to meet someone, once names are known.",

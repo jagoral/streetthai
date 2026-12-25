@@ -4,7 +4,7 @@ export const wordSets: readonly MapWordSet[] = [
   {
     id: "numbers",
     title: "Numbers",
-    endsOnPhraseId: "bottle-of-water",
+    endsOnPhraseId: "table-for-two",
     note: 'Bigger numbers are built from these: 52 is "five ten two". Twenty has its own word, and a final one changes, as in 11 and 21.',
     words: [
       { id: "word-zero", meaning: "zero" },

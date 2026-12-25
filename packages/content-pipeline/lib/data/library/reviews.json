@@ -2146,6 +2146,44 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "b3096728124302fe98862d1872ef63073b62e897dd003f083e0755cdc4954829",
+      "backTranslation": {
+        "line": "The bill, please.",
+        "replies": ["Just a moment, please.", "What did you have? (asking which dishes were eaten)"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "eeb23401aec7f97868c6f034d91a813dda7a28787749adc615f5d600dd1694df",
+      "backTranslation": {
+        "line": "The bill, please. (polite, male speaker)",
+        "replies": ["One moment, please.", "What did you have? (asking which dishes were eaten)"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "cheers": [
@@ -2851,6 +2889,54 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "6325cc99e57a478b4854c088213cee375bfb07f6f3c7abd00fb8af397e01232b",
+      "backTranslation": {
+        "line": "Have you eaten yet?",
+        "replies": [
+          "I've eaten already.",
+          "Not yet. And what about you? (politely addressing someone a little older)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "A slightly shorter form that drops the word for \"or\" is just as common in everyday speech and still respectful with the polite particle. The line on the card is correct and natural, only a little fuller."
+      ],
+      "better": "กินข้าวยังครับ",
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "bdbc70cb7ef2c2001fcd1c28effc16a7659c94191f7e3837cc081479d12a0678",
+      "backTranslation": {
+        "line": "Have you eaten yet? (polite, male speaker)",
+        "replies": [
+          "I've eaten already.",
+          "Not yet. And how about you? (addressing the other person as an older brother or sister)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "A shorter form is also very common in speech: the same line without the word for \"or\", with the polite word kept at the end. It is a little more casual, so the present line is still a good choice for an older listener."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "fell-off-scooter": [
@@ -4594,6 +4680,27 @@
         "consistency": 2
       },
       "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "b2651c4cad4550e37e847f493cb521e3197967fc821173009388034889d774fb",
+      "backTranslation": {
+        "line": "I'm off now. / I'm going now, bye.",
+        "replies": ["See you later.", "Where are you going?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The Word Meaning \"okay?\" for the softening particle makes the line look like a request for permission, while the card's meaning is a plain announcement, \"I'm off!\". Describe it as a word that softens the line."
+      ],
       "better": null,
       "date": "2026-12-25"
     }
@@ -7764,6 +7871,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "3bf4d230a72a9cff0905ce4f246a39b981e6fff7d04104aa4a156511da683c21",
+      "backTranslation": {
+        "line": "Can I scan? (asking to pay by scanning a QR code)",
+        "replies": ["You can scan right here.", "We only take cash."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "pay-cash": [
@@ -8578,6 +8704,68 @@
       "backTranslation": {
         "line": "Could you say that again?",
         "replies": ["I said, turn left.", "I'll write it down for you in a moment."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "b8ae9ffe56516ec762f4cd8c2336d90eea471a77f04990ae08b0e4774eccf257",
+      "backTranslation": {
+        "line": "Once more, please? / Can you do that one more time? (does not say what should be repeated)",
+        "replies": ["I said, turn left.", "I'll write it down for you."]
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 1,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The line only says \"one more time, can you?\". It never says that speaking should be repeated, so it means \"say that again\" only when the other person has just spoken.",
+        "Without an opening word it sounds a little clipped. A local would more often start with the word for asking a favour, or with the word for speak."
+      ],
+      "better": "ขออีกทีได้ไหมครับ",
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "7ad3a6bb1ea0edea47dd601ac7731be98c7e3cd39a22504a5f5f1093770ac3d1",
+      "backTranslation": {
+        "line": "Once more, please. (Asking for something again: to say it again, do it again, or have another go; the line alone does not say which.)",
+        "replies": ["I said turn left.", "I'll write it down for you in a moment."]
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The line has no word for saying or speaking. It only asks for one more time, so away from a conversation it can also mean do it again or let me try again. The card's meaning, asking someone to say it again, comes only from the situation."
+      ],
+      "better": "พูดอีกทีได้ไหมครับ",
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "b800a42bb1d3389d1c56ed1f55fa7308a71574a821a86d533c9f19caf9c87a81",
+      "backTranslation": {
+        "line": "One more time, please. (polite, male speaker)",
+        "replies": ["I said, turn left.", "Hold on, I'll write it down for you."]
       },
       "scores": {
         "meaning": 2,
@@ -9730,6 +9918,69 @@
       "date": "2026-12-24"
     }
   ],
+  "sorry-what": [
+    {
+      "textHash": "cb5ecdf0a449f2d571510ab931d4a92c1a108ffd6f97be5d936d748429489b21",
+      "backTranslation": {
+        "line": "Sorry, what was that? (asking someone to repeat what they said)",
+        "replies": ["A hundred baht.", "Where are you going?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The tip is too absolute. Without the polite word the line can sound blunt or annoyed to a stranger, but between friends it is a normal, neutral question. Say \"can sound\" instead of \"sounds\"."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "4b28aaf80c298dca8d71059b964a64bdec852ab79b55addca224a2c7b95189f2",
+      "backTranslation": {
+        "line": "Sorry, what was that? (Polite way to ask someone to repeat what they just said.)",
+        "replies": ["A hundred baht.", "Where are you going?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "42f87fbea7a91e4923f7b40aecec8c5cedea77f7e148bb18c8b2decfd8f49c6f",
+      "backTranslation": {
+        "line": "Sorry, what was that? (polite, male speaker; asking someone to repeat what they said)",
+        "replies": ["A hundred baht.", "Where are you going?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The Word Meaning \"again?\" for the second word is not exact. That word is a softening particle that here signals \"tell me once more\"; it does not mean \"again\", and a learner could wrongly reuse it with that meaning."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "speak-a-little-thai": [
     {
       "textHash": "a1fd26d0ab81827ea20e8dd1c293f039251fd996207f4e6187025b6aee66c3c8",
@@ -10233,6 +10484,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "bb1fc4b5ae6ff4675d5e45af21a46d950f840692e8e282f8a8e3d3f184d51577",
+      "backTranslation": {
+        "line": "Two people. (polite, male speaker)",
+        "replies": ["Sit anywhere you like.", "Could you wait a little?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "take-care": [

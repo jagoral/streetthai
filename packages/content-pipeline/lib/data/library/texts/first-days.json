@@ -24,10 +24,6 @@
     "meaning": "Can I?",
     "line": "ได้=dâai:f=can ไหม=mái:h=or_not?"
   },
-  "build-can-i-pay": {
-    "meaning": "Can I pay?",
-    "line": "จ่าย=jàai:l=pay ได้=dâai:f=can ไหม=mái:h=or_not?"
-  },
   "call-an-ambulance": {
     "meaning": "Please call an ambulance!",
     "tip": "The ambulance number is 1669, so show it on your phone as you say this.",
@@ -46,9 +42,9 @@
     ]
   },
   "check-bill": {
-    "meaning": "Could I get the bill, please?",
-    "tip": "Say this at stalls and in simple places. In a smarter restaurant, say chék bin, the bill, instead.",
-    "line": "เก็บ=gèp:l=collect ตังค์=dtang:m=money ด้วย=dûai:f=please *",
+    "meaning": "The bill, please.",
+    "tip": "Catch their eye or raise a hand first. At street stalls, customers also say gèp dtang, collect the money.",
+    "line": "เช็ก=chék:h=check บิล=bin:m=bill *",
     "replies": [
       {
         "meaning": "Just a moment, please.",
@@ -216,9 +212,9 @@
     ]
   },
   "pay-by-scan": {
-    "meaning": "Can I pay by scanning a QR code?",
+    "meaning": "Can I scan to pay?",
     "tip": "Many foreign bank apps cannot pay Thai QR codes, so test yours first and carry cash. Thai often leaves out the word for \"I\".",
-    "line": "สแกน=sà:l-gɛɛn:m=scan จ่าย=jàai:l=pay ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "line": "สแกน=sà:l-gɛɛn:m=scan ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "You can scan right here.",
@@ -246,23 +242,6 @@
         "meaning": "Do you have small change?",
         "question": true,
         "line": "มี=mii:m เศษ=sèet:l ไหม=mái:h *"
-      }
-    ]
-  },
-  "say-that-again": {
-    "meaning": "Could you say that again?",
-    "tip": "If they spoke too fast, say pûut cháa cháa nɔ̀i (speak slowly). Mái is a neutral question word, not impatient like the English \"or not?\".",
-    "line": "พูด=pûut:f=speak อีก=ìik:l=one_more ที=tii:m=time ได้=dâai:f=can ไหม=mái:h=or_not? *",
-    "replies": [
-      {
-        "meaning": "I said, turn left.",
-        "question": false,
-        "line": "บอก=bɔ̀ɔk:l ว่า=wâa:f เลี้ยว=líao:h ซ้าย=sáai:h *"
-      },
-      {
-        "meaning": "I'll write it down.",
-        "question": false,
-        "line": "เดี๋ยว=dǐao:r เขียน=kǐan:r ให้=hâi:f *"
       }
     ]
   },
