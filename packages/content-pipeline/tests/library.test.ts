@@ -28,7 +28,7 @@ import {
   type Library,
   type NamedLine,
 } from "../index.ts";
-import { proposals, verdicts } from "../library-map.ts";
+import { proposals, verdicts, wordSets } from "../library-map.ts";
 import { generated, generatedDish, textPack } from "./builders.ts";
 import {
   day,
@@ -75,6 +75,19 @@ describe("the committed library", async () => {
     expect(library.manifest).toEqual(manifestOfMap(library.manifest));
     expect(items.length).toBeGreaterThan(300);
     expect(library.manifest.topics.filter(({ isTestOnly }) => isTestOnly)).toHaveLength(1);
+  });
+
+  test("ends every Word Set on the phrase the map gives it, with the note a Learner reads", () => {
+    const sets = library.manifest.topics.flatMap(({ id, title, wordSet }) =>
+      wordSet === undefined ? [] : [{ id, title, ...wordSet }],
+    );
+    const onTheMap = wordSets.map(({ id, title, note, endsOnPhraseId }) => ({
+      id,
+      title,
+      ...(note === undefined ? {} : { note }),
+      endsOn: endsOnPhraseId,
+    }));
+    expect(sets).toEqual(onTheMap);
   });
 
   test("places each phrase the map replaced right before its replacement, however often it is made", () => {
@@ -211,6 +224,16 @@ describe("the manifest", () => {
       "a phrase replaced by nothing",
       [topic("a", [{ ...phrase, replacedBy: "go" }])],
       "replaced by go, which is no phrase",
+    ],
+    [
+      "a Word Set that ends on no phrase",
+      [{ ...topic("fruit", [word]), wordSet: { endsOn: "stop" } }],
+      "The Word Set fruit ends on stop, which is no phrase",
+    ],
+    [
+      "a Word Set with a phrase in it",
+      [{ ...topic("fruit", [word, phrase]), wordSet: { endsOn: "stop-here" } }],
+      "The Word Set fruit holds more than words",
     ],
     ["a Cue beside replies", [topic("a", [{ ...phrase, cue: "Later" }])], "not both"],
   ])("refuses %s", (_name, topics, message) => {

@@ -39,13 +39,15 @@ export function libraryOf(pack: StudioPack, overrides: Partial<Library> = {}): L
 }
 
 /** The Topic of the manifest that a pack was made from. */
-export function topicOf({ id, topic, ...pack }: StudioPack): Topic {
-  const { title = "Draft", ...about } = topic ?? {};
+export function topicOf({ id, topic, wordSet, ...pack }: StudioPack): Topic {
+  const { title = wordSet?.title ?? "Draft", ...about } = topic ?? {};
+  const { title: _title, ...set } = wordSet ?? {};
   return {
     ...topicBase,
     id,
     title,
     ...("access" in about ? { about } : {}),
+    ...("endsOn" in set ? { wordSet: set } : {}),
     items: briefsOf({ id, ...pack }),
     buildUps: pack.buildUps,
   };
