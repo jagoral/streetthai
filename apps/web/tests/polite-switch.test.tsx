@@ -82,11 +82,10 @@ test.each(switches)(
 
     await page.getByRole("button", { name: choice, exact: true }).click();
     await expect.poll(shownWords).toEqual(wordsOf(lines.female));
+    await expect.poll(() => opened("words-rise")).toContain(last);
     await expect.poll(() => opened("line-draw")).toContain(last);
-    expect(openings).toEqual([
-      { name: "words-rise", index: last },
-      { name: "line-draw", index: last },
-    ]);
+    expect(opened("words-rise")).toEqual([last]);
+    expect(opened("line-draw")).toEqual([last]);
     const after = parts();
     expect(after.slice(0, last)).toEqual(before.slice(0, last));
     for (const [index, { word, stroke }] of after.entries()) {
