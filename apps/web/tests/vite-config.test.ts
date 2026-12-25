@@ -6,6 +6,7 @@ import { expect, test } from "vitest";
 import { BUILD_MODE } from "../src/build-mode.ts";
 import { loadBuildContent } from "../src/build-content.ts";
 import viteConfig, {
+  indexingRules,
   nitroOptions,
   prerenderedRoutes,
   pwaOptions,
@@ -72,6 +73,14 @@ test("the nested index.html workaround keys index.html by route (/ and a/b) unde
 test("Nitro builds the standalone bun server and hooks the service worker build into vite:compile:before", () => {
   expect(nitroOptions.preset).toBe("bun");
   expect(Object.keys(nitroOptions.hooks)).toEqual(["vite:compile:before"]);
+});
+
+test("only a live build may be listed by search engines", () => {
+  const hidden = { "/**": { headers: { "x-robots-tag": "noindex, nofollow" } } };
+  expect(indexingRules("live")).toEqual({});
+  expect(indexingRules("user-testing")).toEqual(hidden);
+  expect(indexingRules("internal")).toEqual(hidden);
+  expect(nitroOptions.routeRules).toMatchObject(indexingRules(BUILD_MODE));
 });
 
 test("the service worker build fails loudly when Nitro has not set its public output folder", () => {
