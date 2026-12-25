@@ -8,7 +8,9 @@ on:
       - packages/content/**
       - packages/ui/**
       - packages/config/**
+      - packages/content-pipeline/lib/data/library/**
       - packages/content-pipeline/lib/data/library-map/**
+      - packages/content-pipeline/tests/**
       - src/content/**
       - e2e/**
       - tests/**
