@@ -67,6 +67,8 @@ test("the only fixed exceptions are ไหม said high and ก็ said falling,
   expect(mismatches("ก็ได้", "gɔ̂ɔ dâai", ["falling", "falling"])).toEqual([]);
   expect(mismatches("ก็", "gɔ̂ɔ", ["falling"], [])).toHaveLength(1);
   expect(mismatches("ไหม", "mái", ["high"])).toEqual([]);
+  expect(mismatches("ก็", "gɔɔ", ["mid"])).toHaveLength(1);
+  expect(mismatches("ไหม", "mǎi", ["rising"])).toHaveLength(1);
   expect(mismatches("ผ้าไหม", "pâa-mái", ["falling", "high"])).toHaveLength(1);
   expect(mismatches("ไหม", "mái", ["high"], [])).toHaveLength(1);
 });

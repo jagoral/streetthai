@@ -33,7 +33,8 @@ export interface ToneLine {
 /**
  * Derives every tone of a line from its Thai letters and returns those the Sound Spelling contradicts.
  * It trusts the Sound Spelling for where a syllable ends and how long its vowel is, so it finds wrong
- * tones and not every wrong vowel length. A word in `exceptions` passes with the tones given there.
+ * tones and not every wrong vowel length. A word in `exceptions` passes with the tones given there. A
+ * word of `fixedToneExceptions` among them passes with no others, not even with those its letters give.
  */
 export function toneMismatches(
   line: ToneLine,
@@ -45,7 +46,13 @@ export function toneMismatches(
         exception.word === word.thai &&
         exception.tones.join(" ") === word.syllables.map(({ written }) => written).join(" "),
     );
-    return isException ? [] : word.syllables.filter(({ written, derived }) => written !== derived);
+    if (isException) return [];
+    const fixed = fixedToneExceptions.find(
+      (exception) => exception.word === word.thai && exceptions.includes(exception),
+    );
+    return word.syllables
+      .map((said, index) => ({ ...said, derived: fixed?.tones[index] ?? said.derived }))
+      .filter(({ written, derived }) => written !== derived);
   });
 }
 

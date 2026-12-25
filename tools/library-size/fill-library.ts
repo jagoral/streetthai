@@ -33,7 +33,7 @@ class WorkingCopyError extends Error {
 /**
  * Fills a checkout with a pack for every Topic of the library map, so its build has the size the app
  * will have. Each phrase of the map, and each step of its Build-ups, gets its own id, meaning and clip
- * addresses and the lines of a published card, so nothing here is new Thai. So does each word of the
+ * addresses and the lines of a published card, its own if it has one, so nothing here is new Thai. So does each word of the
  * Sound Spelling intro. Every word of a line gets a Word Meaning of usual length. The result is measured and never committed.
  */
 const repoRoot = resolve(import.meta.dirname, "../..");
@@ -121,7 +121,9 @@ function wordOf({ id, meaning }: Pick<MapWord, "id" | "meaning">, index: number)
 }
 
 function cardOf(phrase: MapPhrase, index: number): PhraseCard {
-  const model = cards[(phrase.id.length * 7 + index) % cards.length];
+  const model =
+    cards.find(({ id }) => id === phrase.id) ??
+    cards[(phrase.id.length * 7 + index) % cards.length];
   if (model === undefined) throw new TypeError("the packs have no phrase");
   return {
     ...model,
