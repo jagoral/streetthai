@@ -31,6 +31,17 @@ const hardPlaces: readonly Place[] = [
   { part: "talk", key: "own-work" },
 ];
 
+const wholePlaces: readonly Place[] = [
+  { part: "learn", key: "own-name" },
+  { part: "learn", key: "own-country" },
+  { part: "learn", key: "ask-work" },
+  { part: "learn", key: "nice" },
+  { part: "lines" },
+  { part: "talk", key: "own-hello" },
+  { part: "talk", key: "own-name" },
+  { part: "talk", key: "own-work" },
+];
+
 const cases = rooms.flatMap((room) => hardPlaces.map((place) => ({ ...room, place })));
 
 test.for(cases)(
@@ -86,6 +97,33 @@ test.for(usualPhones)(
     const bottom = document.querySelector("main section")?.getBoundingClientRect().bottom;
     const player = document.querySelector('[data-slot="conversation-player"]');
     expect(bottom).toBeLessThanOrEqual(player?.getBoundingClientRect().top ?? 0);
+  },
+);
+
+const desktops = [
+  { width: 1024, height: 600 },
+  { width: 1280, height: 633 },
+  { width: 1280, height: 720 },
+  { width: 1413, height: 763 },
+  { width: 1440, height: 800 },
+].flatMap((window) => wholePlaces.map((place) => ({ ...window, place })));
+
+test.for(desktops)(
+  "a desktop of $width x $height shows the whole page: $place.part $place.key",
+  async ({ width, height, place }) => {
+    await page.viewport(width, height);
+    await openConversation(place, {
+      choices: { country: "from-uk", occupation: "work-online" },
+      isWide: true,
+    });
+    const next = document.querySelector<HTMLElement>('[aria-label="Next, without playing"]');
+    if (place.part === "learn") await act(() => next?.click());
+    expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(height);
+    const line = document.querySelector('[data-slot="conversation-line"]');
+    const tops = [...(line?.querySelectorAll<HTMLElement>("[data-word]") ?? [])].map(
+      ({ style }) => style.top,
+    );
+    expect(new Set(tops).size).toBe(1);
   },
 );
 
