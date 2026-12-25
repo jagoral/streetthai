@@ -11657,6 +11657,32 @@
       "date": "2026-12-25"
     }
   ],
+  "mango-smoothie": [
+    {
+      "textHash": "a805263a36822f9e80499fa8369afab4f02cbc681ad6a9ec0c9a186cc263a705",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มะม่วงปั่นแก้วหนึ่งครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "a805263a36822f9e80499fa8369afab4f02cbc681ad6a9ec0c9a186cc263a705",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "One cup/glass of mango smoothie (blended mango); fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "maybe": [
     {
       "textHash": "559404923f26d7e9a411b9d95f9a98ff913c4dcf12d6dccc2fbd21d5975d1e65",
