@@ -1,8 +1,10 @@
 import { phraseGate } from "@streetthai/content";
 import { createFileRoute, getRouteApi, useNavigate } from "@tanstack/react-router";
 import { useAccess } from "../billing/access-store.ts";
-import { PhraseCardScreen } from "../features/phrases/phrase-card-screen.tsx";
-import type { PhraseNeighbours } from "../features/phrases/phrase-swipe.tsx";
+import {
+  PhraseCardScreen,
+  type PhraseCardScreenProps,
+} from "../features/phrases/phrase-card-screen.tsx";
 import { usePhraseCards } from "../features/phrases/use-phrase-cards.ts";
 import { usePhraseVoices } from "../features/phrases/phrase-voices.tsx";
 import { listSearch } from "../features/saved/list-search.ts";
@@ -18,7 +20,7 @@ const phrase = getRouteApi("/phrases/$id");
 
 function PhraseCardPage() {
   const { card } = phrase.useLoaderData();
-  const { audio, content, slower, stage, listScroll } = Route.useRouteContext();
+  const { audio, content, focusReturn, slower, stage, listScroll } = Route.useRouteContext();
   const voices = usePhraseVoices();
   const saved = useSavedHere();
   const { list } = saved;
@@ -26,9 +28,9 @@ function PhraseCardPage() {
   const set = useSetBehind(content.wordSets);
   const topic = content.topics.find(({ id }) => id === card.topicId);
   if (topic === undefined) return null;
+  const listName = list ?? (set === undefined ? phrasesOf(topic.id) : wordsOf(set.id));
   return (
     <PhraseCardScreen
-      key={card.id}
       card={card}
       topic={topic}
       set={set}
@@ -36,7 +38,7 @@ function PhraseCardPage() {
       slower={slower}
       voices={voices}
       memory={stage}
-      neighbours={useNeighbours()}
+      {...useWalk(set !== undefined)}
       onOpen={({ id }) =>
         void navigate({
           to: "/phrases/$id",
@@ -46,23 +48,36 @@ function PhraseCardPage() {
         })
       }
       saved={saved}
-      onBack={() =>
-        listScroll.returnTo(list ?? (set === undefined ? phrasesOf(topic.id) : wordsOf(set.id)))
-      }
+      onBack={() => listScroll.returnTo(listName)}
+      onDone={() => {
+        if (list === undefined && set !== undefined) {
+          listScroll.returnTo(listName);
+          return;
+        }
+        stage.lastOpen.set(listName, card.id);
+        focusReturn.leftFrom(listName, card.id);
+      }}
     />
   );
 }
 
-/** The phrases beside this one in its Topic, or in Saved, as far as the learner may open them. */
-function useNeighbours(): PhraseNeighbours {
+/**
+ * The phrases beside this one in its Topic, or in Saved, as far as the learner may open them. A phrase that a
+ * Word Set opened stands alone, because the way on leads back to the set.
+ */
+function useWalk(
+  isFromSet: boolean,
+): Pick<PhraseCardScreenProps, "neighbours" | "nextId" | "place"> {
   const { card } = phrase.useLoaderData();
   const { access: store, clock, content } = Route.useRouteContext();
   const access = useAccess(store);
   const { list, walk } = useSavedHere();
-  const items = content.phrases.filter(({ topicId }) => topicId === card.topicId);
+  const items =
+    list === "saved" ? walk : content.phrases.filter(({ topicId }) => topicId === card.topicId);
+  const at = items.findIndex(({ id }) => id === card.id);
   const beside = (step: 1 | -1): string | undefined => {
     if (list === "saved") return openRowBeside(walk, card.id, step, access)?.id;
-    const item = items[items.findIndex(({ id }) => id === card.id) + step];
+    const item = isFromSet ? undefined : items[at + step];
     return item !== undefined && phraseGate(item, access) === "open" ? item.id : undefined;
   };
   const previous = beside(-1);
@@ -73,7 +88,11 @@ function useNeighbours(): PhraseNeighbours {
     clock,
   );
   return {
-    previous: previous === undefined ? undefined : cardOf(previous),
-    next: next === undefined ? undefined : cardOf(next),
+    neighbours: {
+      previous: previous === undefined ? undefined : cardOf(previous),
+      next: next === undefined ? undefined : cardOf(next),
+    },
+    nextId: next,
+    place: at < 0 ? undefined : { at: at + 1, of: items.length },
   };
 }

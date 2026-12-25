@@ -24,7 +24,7 @@ test("on a stage that scrolls, a hidden row comes into view and the page stays",
           thai={line.thai}
           largest={72}
           largestInTwoRows={46}
-          ride={{ phase: "riding", ballIsOut: true, phrase, ball, home }}
+          ride={{ phase: "riding", ballIsOut: true, phrase, ball, home, endNow: () => {} }}
         />
       </div>
     );

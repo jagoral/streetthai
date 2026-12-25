@@ -1,6 +1,6 @@
 import type { PhraseCard, PhraseLine, TopicSummary, WordSetSummary } from "@streetthai/content";
-import { Link } from "@tanstack/react-router";
-import { useRef } from "react";
+import { Link, linkOptions } from "@tanstack/react-router";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
@@ -22,9 +22,10 @@ import {
 } from "../saved/list-search.ts";
 import { SaveButton, SaveMessage } from "../saved/save-button.tsx";
 import type { SavedHere } from "../saved/use-saved.tsx";
+import { OnwardKey } from "./onward-key.tsx";
 import { PhraseMoreSheet } from "./phrase-more-sheet.tsx";
 import { PhrasePlayer } from "./phrase-player.tsx";
-import { PhraseSwipe, type PhraseNeighbours } from "./phrase-swipe.tsx";
+import { PhraseSwipe, type PhraseNeighbours, type PhraseSwipeHand } from "./phrase-swipe.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import type { PhraseVoices } from "./phrase-voices.tsx";
 
@@ -38,6 +39,10 @@ export interface PhraseCardScreenProps {
   motion?: RideMotion | undefined;
   /** The phrases that a swipe opens. */
   neighbours?: PhraseNeighbours;
+  /** The id of the phrase that comes next, also while its card is not loaded. Without it the list ends here. */
+  nextId?: string | undefined;
+  /** Where the phrase stands in its list, which a screen reader hears when another one opens. */
+  place?: PhrasePlace | undefined;
   onOpen?: (card: PhraseCard) => void;
   /** What Save shows and does, and the list to go back to. Without it there is no Save. */
   saved?: SavedHere | undefined;
@@ -47,6 +52,13 @@ export interface PhraseCardScreenProps {
   set?: (SetBehind & Pick<WordSetSummary, "title">) | undefined;
   /** Hears a tap on the arrow back to the list. */
   onBack?: () => void;
+  /** Hears a tap on Done, which leads to the list too. */
+  onDone?: () => void;
+}
+
+export interface PhrasePlace {
+  readonly at: number;
+  readonly of: number;
 }
 
 /**
@@ -56,7 +68,9 @@ export interface PhraseCardScreenProps {
  * also mid-phrase, and stays on in every card until tapped again. A card with Reply Variants has a row
  * that opens the exchange. It fades out while the phrase plays, but keeps its place and the focus. In a
  * reaction, which has none, its Cue stands there.
- * A swipe across the phrase opens the one beside it in its Topic, or in Saved. Save stands beside More, and does nothing
+ * The key right of Play goes on to the next phrase in silence, and is Done after the last one, which leads to
+ * the list. A swipe across the phrase does the same, and also goes back. Another phrase takes the place of
+ * this one while the player stays, so the focus stays on its key and a quick second tap counts. Save stands beside More, and does nothing
  * while a swipe takes this phrase away. Everything else is in the More sheet.
  */
 export function PhraseCardScreen({
@@ -67,14 +81,24 @@ export function PhraseCardScreen({
   memory,
   motion,
   neighbours = noNeighbours,
+  nextId,
+  place,
   onOpen = () => {},
   saved,
   topic,
   set,
   onBack,
+  onDone,
 }: PhraseCardScreenProps) {
   const isSlower = useSlower(slower);
-  const isLeaving = useRef(false);
+  const leavingId = useRef<string | undefined>(undefined);
+  const swipe = useRef<PhraseSwipeHand>(null);
+  useLayoutEffect(() => {
+    leavingId.current = undefined;
+  }, [card.id]);
+  const [firstId] = useState(card.id);
+  const [hasMoved, setHasMoved] = useState(false);
+  if (!hasMoved && card.id !== firstId) setHasMoved(true);
   const list = saved?.list;
   const line = card.lines[voices.voice];
   const playback = useClipPlayback({
@@ -83,6 +107,29 @@ export function PhraseCardScreen({
     playbackRate: isSlower ? slowerRate : 1,
   });
   const ride = useBallRide({ playback, line, motion, carry: audio });
+  const listLink =
+    list === "saved"
+      ? linkOptions({ to: "/saved" })
+      : set === undefined
+        ? linkOptions({ to: "/topics/$id", params: { id: topic.id } })
+        : linkOptions({
+            to: "/phrases/words/$id",
+            params: { id: set.id },
+            search: originSearch(set.from),
+          });
+  const isEnd = nextId === undefined;
+  const onward = (
+    <OnwardKey
+      isEnd={isEnd}
+      way={
+        isEnd
+          ? { ...listLink, resetScroll: false }
+          : { to: "/phrases/$id", params: { id: nextId }, search: listSearch(list) }
+      }
+      onGo={neighbours.next === undefined ? undefined : () => swipe.current?.goOn()}
+      onDone={isEnd ? onDone : undefined}
+    />
+  );
   const quiet = playback.status !== "playing" && !ride.ballIsOut;
 
   return (
@@ -92,15 +139,7 @@ export function PhraseCardScreen({
       header={
         <>
           <Link
-            {...(list === "saved"
-              ? ({ to: "/saved" } as const)
-              : set === undefined
-                ? ({ to: "/topics/$id", params: { id: topic.id } } as const)
-                : ({
-                    to: "/phrases/words/$id",
-                    params: { id: set.id },
-                    search: originSearch(set.from),
-                  } as const))}
+            {...listLink}
             resetScroll={false}
             onClick={(event) => {
               if (isPlainClick(event)) onBack?.();
@@ -110,7 +149,7 @@ export function PhraseCardScreen({
           >
             <Chevron direction="back" className="size-5.5" />
           </Link>
-          <div className="flex min-w-0 items-center">
+          <div key={card.id} className="flex min-w-0 items-center">
             {saved !== undefined && (
               <>
                 <SaveMessage save={saved.save} className="mr-0.5 min-w-0 text-right text-ui-sm" />
@@ -118,7 +157,7 @@ export function PhraseCardScreen({
                   save={{
                     ...saved.save,
                     toggle: () => {
-                      if (!isLeaving.current) saved.save.toggle();
+                      if (leavingId.current !== card.id) saved.save.toggle();
                     },
                   }}
                 />
@@ -137,17 +176,29 @@ export function PhraseCardScreen({
       }
       footerClassName="bg-background pt-3.5 pb-[max(34px,env(safe-area-inset-bottom,0px))]"
       footer={
-        line.clip && (
-          <PhrasePlayer playback={playback} label="Play your line" ride={ride} slower={slower} />
+        line.clip === undefined ? (
+          <div className="@container mx-auto flex max-w-[390px] justify-end px-6">{onward}</div>
+        ) : (
+          <PhrasePlayer
+            playback={playback}
+            label="Play your line"
+            ride={ride}
+            slower={slower}
+            onward={onward}
+          />
         )
       }
     >
       <PhraseSwipe
+        id={card.id}
+        hand={swipe}
         neighbours={neighbours}
         list={list}
         onOpen={onOpen}
         onLeave={() => {
-          isLeaving.current = true;
+          leavingId.current = card.id;
+          playback.stop();
+          ride.endNow();
         }}
         drawn={(other) => <PhraseBody card={other} line={other.lines[voices.voice]} list={list} />}
       >
@@ -160,6 +211,11 @@ export function PhraseCardScreen({
           set={set}
         />
       </PhraseSwipe>
+      <p aria-live="polite" className="sr-only">
+        {hasMoved &&
+          place !== undefined &&
+          `Phrase ${place.at} of ${place.of}: ${asTitle(card.meaning)}`}
+      </p>
     </ScreenFrame>
   );
 }
@@ -181,7 +237,9 @@ function PhraseBody({ card, line, ride, quiet = true, list, set }: PhraseBodyPro
   return (
     <div className="flex flex-1 flex-col px-6">
       <div className="flex flex-col gap-2 pt-4">
-        <h1 className="text-ui-xl font-medium">{asTitle(card.meaning)}</h1>
+        <h1 tabIndex={-1} className="text-ui-xl font-medium outline-none">
+          {asTitle(card.meaning)}
+        </h1>
         {line.clip?.source === "preview" && (
           <p className="text-ui-sm text-muted-foreground">Preview Audio</p>
         )}

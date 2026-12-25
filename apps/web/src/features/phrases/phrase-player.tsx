@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
@@ -10,13 +11,15 @@ export interface PhrasePlayerProps {
   label: string;
   ride: BallRide;
   slower: SlowerStore;
+  /** What stands right of Play and leads on. */
+  onward?: ReactNode;
 }
 
 /**
- * The player at the bottom of a Phrase Card and its exchange: Slower, Play as the ball, and above
+ * The player at the bottom of a Phrase Card and its exchange: Slower, Play as the ball, the way on, and above
  * them the line that says a clip failed.
  */
-export function PhrasePlayer({ playback, label, ride, slower }: PhrasePlayerProps) {
+export function PhrasePlayer({ playback, label, ride, slower, onward }: PhrasePlayerProps) {
   const isSlower = useSlower(slower);
   return (
     <section aria-label="Player" className="@container mx-auto max-w-[390px]">
@@ -27,6 +30,7 @@ export function PhrasePlayer({ playback, label, ride, slower }: PhrasePlayerProp
           <div className="screen-act rounded-full">
             <PlayButton playback={playback} label={label} ride={ride} size="fitted" />
           </div>
+          {onward}
         </div>
       </div>
     </section>

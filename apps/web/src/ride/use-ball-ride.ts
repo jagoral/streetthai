@@ -1,5 +1,13 @@
 import type { SpokenLine } from "@streetthai/content";
-import { useEffect, useMemo, useRef, useState, type ComponentProps, type RefObject } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentProps,
+  type RefObject,
+} from "react";
 import type { AudioPlayer } from "../audio/audio-player.ts";
 import type { ClipPlayback } from "../audio/use-clip-playback.ts";
 import { createBallRider, type BallHome, type BallPhase, type BallRider } from "./ball-rider.ts";
@@ -29,6 +37,8 @@ export interface BallRide {
   readonly home: RefObject<HTMLButtonElement | null>;
   /** The handlers of the place where a finger takes the ball. `undefined` when it cannot be carried. */
   readonly handle?: BallHandle | undefined;
+  /** Puts the ball back in Play at once, when the phrase slides away under it. */
+  readonly endNow: () => void;
 }
 
 export type BallHandle = Pick<
@@ -89,8 +99,10 @@ export function useBallRide({
   useRingLean({ phrase, tone: canCarry ? line.syllables[0]?.tone : undefined });
   const handle = useMemo(() => (canCarry ? handleOf(rider) : undefined), [canCarry]);
 
+  const endNow = useCallback(() => rider.current?.reset(), []);
+
   const ballIsOut = phase === "leaving" || phase === "riding" || phase === "returning";
-  return { phase, ballIsOut, phrase, ball, home, handle };
+  return { phase, ballIsOut, phrase, ball, home, handle, endNow };
 }
 
 function handleOf(rider: RefObject<BallRider | undefined>): BallHandle {

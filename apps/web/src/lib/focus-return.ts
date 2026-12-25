@@ -15,6 +15,11 @@ export interface FocusReturn {
    * removed there. Call it after the controls that are still in the list could take the focus.
    */
   returnElsewhere(list: string, element: HTMLElement | null): void;
+  /**
+   * Call it when the Learner goes back to `list` from another entry than the one they opened, as after the
+   * last phrase of a Topic. The control of `id` then takes the focus and stands in sight.
+   */
+  leftFrom(list: string, id: string): void;
   /** Forgets every control, when the Learner goes to Home instead of back. */
   forget(): void;
 }
@@ -26,6 +31,7 @@ export function openerIn(list: string, id: string): string {
 
 export function createFocusReturn(): FocusReturn {
   let openers: readonly string[] = [];
+  let last: string | undefined;
   function focusAt(index: number, element: HTMLElement | null) {
     if (element === null || index < 0) return;
     openers = openers.slice(0, index);
@@ -38,13 +44,21 @@ export function createFocusReturn(): FocusReturn {
     },
     returnFocus(name, element) {
       focusAt(openers.lastIndexOf(name), element);
+      if (element === null || name !== last) return;
+      last = undefined;
+      element.scrollIntoView({ block: "center", behavior: "instant" });
     },
     returnElsewhere(list, element) {
       const index = openers.findLastIndex((name) => name.startsWith(openerIn(list, "")));
       focusAt(index, element);
     },
+    leftFrom(list, id) {
+      last = openerIn(list, id);
+      openers = [...openers.filter((name) => !name.startsWith(openerIn(list, ""))), last];
+    },
     forget() {
       openers = [];
+      last = undefined;
     },
   };
 }
