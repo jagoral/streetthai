@@ -52,16 +52,20 @@ export function questionsInTurns(
   );
 }
 
-/** The same questions in another order, each with other wrong amounts as far as there are any. */
+/**
+ * The same questions in another order. The wrong amounts are other prices that are asked again, as far as there
+ * are enough, because the results have just listed them all and a Learner may remember that list.
+ */
 export function askedAnew(
   prices: readonly PriceItem[],
   questions: readonly PriceQuestion[],
   random: Random,
 ): PriceQuestion[] {
   const amounts = amountsOf(prices);
+  const listed = questions.map(({ amount }) => amount);
   return reordered(questions, random).map((question) => ({
     ...question,
-    options: optionsFor({ amounts, amount: question.amount, before: question.options, random }),
+    options: optionsFor({ amounts, amount: question.amount, listed, random }),
   }));
 }
 
@@ -110,7 +114,7 @@ function withOptions(
   const amounts = amountsOf(prices);
   return playable.map((question) => ({
     ...question,
-    options: optionsFor({ amounts, amount: question.amount, before: [], random }),
+    options: optionsFor({ amounts, amount: question.amount, listed: [], random }),
   }));
 }
 
@@ -121,25 +125,38 @@ function amountsOf(prices: readonly PriceItem[]): readonly number[] {
 interface OptionsFor {
   readonly amounts: readonly number[];
   readonly amount: number;
-  /** The amounts that stood there the last time. */
-  readonly before: readonly number[];
+  /** The amounts that a Learner may expect, because the results just listed them. */
+  readonly listed: readonly number[];
   readonly random: Random;
 }
 
-/** The right amount and up to three others. Two of them are as long as it, so that its length tells little. */
-function optionsFor({ amounts, amount, before, random }: OptionsFor): number[] {
-  const others = shuffled(amounts, random).toSorted(
-    (one, other) => Number(before.includes(one)) - Number(before.includes(other)),
+/**
+ * The right amount and up to three others. The one that sounds nearly the same always stands beside it. The
+ * others are as long as it, but for one beside a long amount, because there are few of those.
+ */
+function optionsFor({ amounts, amount, listed, random }: OptionsFor): number[] {
+  const others = shuffled(amounts, random);
+  const isAlike = (other: number) => lengthOf(other) === lengthOf(amount);
+  const alike = others.filter(isAlike);
+  const expected = shuffled(listed, random).toSorted(
+    (one, other) => Number(isAlike(other)) - Number(isAlike(one)),
   );
-  const alike = others.filter((other) => lengthOf(other) === lengthOf(amount));
-  return shuffled(filledUp(filledUp([amount], alike, 3), others, 4), random);
+  const twin = others.filter((other) => isTurnedAround(amount, other));
+  const near = filledUp(filledUp([amount], twin, 2), expected, 4);
+  return shuffled(filledUp(filledUp(near, alike, amount < 100 ? 4 : 3), others, 4), random);
+}
+
+/** Whether two amounts say the same two words in the other order, as "ten, four" and "four, ten" do. */
+function isTurnedAround(one: number, other: number): boolean {
+  const [low, high] = one < other ? [one, other] : [other, one];
+  return low > 10 && low < 20 && high === (low - 10) * 10;
 }
 
 /** `options` with more amounts `from` a list, up to `count`, and no two that can be mixed up. */
 function filledUp(options: readonly number[], from: readonly number[], count: number): number[] {
   const all = [...options];
   for (const next of from) {
-    if (all.length === count) break;
+    if (all.length >= count) break;
     if (all.every((one) => one !== next && !canBeConfused(one, next))) all.push(next);
   }
   return all;

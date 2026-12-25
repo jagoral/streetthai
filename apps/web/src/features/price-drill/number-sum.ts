@@ -4,8 +4,8 @@ import { numberWords, type PriceItem, type VendorLine } from "@streetthai/conten
 export interface NumberSum {
   /** Such as "one hundred + five", or "four × ten" for a number of one word. */
   readonly parts: string;
-  /** Whether one word says the whole number, so that nothing has to be added up. */
-  readonly isOneWord: boolean;
+  /** Whether one word says the whole number, as "twenty" does, so that there is nothing to work out. */
+  readonly isPlain: boolean;
   /** The amount as digits, such as "1,200". */
   readonly amount: string;
   /** What a Learner could take for another amount. */
@@ -35,9 +35,10 @@ export function numberSum(
 ): NumberSum | undefined {
   const words = numberWords(line);
   if (words.length === 0) return undefined;
+  const product = timesTen(amount);
   const sum = {
-    parts: timesTen(amount) ?? partsOf(amount).join(" + "),
-    isOneWord: words.length === 1,
+    parts: product ?? partsOf(amount).join(" + "),
+    isPlain: words.length === 1 && product === undefined,
     amount: digitsOf(amount),
   };
   const note = noteOf(words, amount, prices);

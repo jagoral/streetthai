@@ -114,13 +114,21 @@ test("105 is told apart from 150, and 100 from 101", async () => {
   }
 });
 
-test("a missed price of one word shows its meaning at the end, and no sum", async () => {
+test("a missed 40 says four × ten at the end", async () => {
   const { audio } = mount(40);
   await hear(audio);
   await page.getByRole("button", { name: "14 baht", exact: true }).click();
   await page.getByRole("button", { name: "Next" }).click();
+  await expect.poll(sumText).toBe("four × ten = 40");
+});
+
+test("a missed price of one word shows its meaning at the end, and no sum", async () => {
+  const { audio } = mount(20);
+  await hear(audio);
+  await page.getByRole("button", { name: "14 baht", exact: true }).click();
+  await page.getByRole("button", { name: "Next" }).click();
   await expect.element(page.getByRole("heading", { name: "One to hear again" })).toBeVisible();
-  await expect.poll(markedMeanings).toEqual(["forty"]);
+  await expect.poll(markedMeanings).toEqual(["twenty"]);
   expect(sumText()).toBe("");
 });
 

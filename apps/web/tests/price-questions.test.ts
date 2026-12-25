@@ -50,17 +50,41 @@ test("the same random numbers give the same run", () => {
   expect(one).toEqual(other);
 });
 
-test("asked anew, the order opens with another price and a price gets other wrong amounts", () => {
+test("two amounts of the same words in the other order always stand together", () => {
+  const run = priceQuestions(committedPrices, "male", randomFrom(9));
+  for (const [amount, twin] of [
+    [14, 40],
+    [40, 14],
+    [15, 50],
+    [60, 16],
+  ] as const) {
+    const again = askedAnew(committedPrices, run, randomFrom(amount));
+    for (const questions of [run, again]) {
+      expect(questions.find((question) => question.amount === amount)?.options ?? [twin]).toContain(
+        twin,
+      );
+    }
+  }
+});
+
+test("a price of two digits never stands beside a longer one in a full run", () => {
+  for (let seed = 1; seed <= 50; seed += 1) {
+    const run = priceQuestions(committedPrices, "male", randomFrom(seed));
+    const short = run.filter(({ amount }) => amount < 100).flatMap(({ options }) => options);
+    expect(Math.max(...short)).toBeLessThan(100);
+  }
+});
+
+test("asked anew, the order opens with another price, and the wrong amounts are asked again too", () => {
   for (let seed = 1; seed <= 50; seed += 1) {
     const random = randomFrom(seed);
-    const before = priceQuestions(committedPrices, "male", random).slice(3, 9);
+    const before = priceQuestions(committedPrices, "male", random).slice(3, 11);
     const after = askedAnew(committedPrices, before, random);
     expect(after.map(({ id }) => id).toSorted()).toEqual(before.map(({ id }) => id).toSorted());
     expect(after[0]?.id).not.toBe(before[0]?.id);
-    for (const question of after) {
-      const last = before.find(({ id }) => id === question.id)?.options ?? [];
-      const isNew = (amount: number) => !last.includes(amount);
-      expect(question.options.filter(isNew).length).toBeGreaterThan(0);
+    const listed = before.map(({ amount }) => amount);
+    for (const { options } of after) {
+      expect(options.filter((amount) => listed.includes(amount)).length).toBeGreaterThanOrEqual(3);
     }
   }
 });
