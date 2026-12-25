@@ -2,6 +2,7 @@ import { greetings } from "./topics/greetings.ts";
 import { introducingYourself } from "./topics/introducing-yourself.ts";
 import { firstDays } from "./topics/first-days.ts";
 import { reactions } from "./topics/reactions.ts";
+import { opinions } from "./topics/opinions.ts";
 import { aboutMe } from "./topics/about-me.ts";
 import { streetFood } from "./topics/street-food.ts";
 import { shopping } from "./topics/shopping.ts";
@@ -21,6 +22,7 @@ export const topics: readonly MapTopic[] = [
   introducingYourself,
   firstDays,
   reactions,
+  opinions,
   aboutMe,
   streetFood,
   shopping,

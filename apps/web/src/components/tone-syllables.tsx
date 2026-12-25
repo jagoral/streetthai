@@ -94,15 +94,11 @@ export function ToneSyllables({
       data-tune={tune}
       data-size={sizeName}
       data-ride={ride?.phase}
-      className="relative flex min-w-0 flex-wrap items-start font-sound font-semibold transition-none **:transition-none"
-      style={{
-        columnGap: `${wordGap}em`,
-        fontSize: size.word,
-        lineHeight: `${size.wordLineHeight}px`,
-      }}
+      className="tone-line transition-none **:transition-none"
+      style={toneLineStyle(size, phraseGaps)}
     >
       {phrase.map((word, wordIndex) => (
-        <span key={wordIndex} data-slot="tone-word" className="flex min-w-0 flex-wrap items-start">
+        <span key={wordIndex} data-slot="tone-word">
           {word.map((syllable, syllableIndex) => (
             <ToneSyllable
               key={syllableIndex}
@@ -127,6 +123,27 @@ export interface ToneGaps {
   readonly join: number;
 }
 
+/**
+ * The style of the element around a line of `ToneSyllable`s: the type of the words, and the lengths that
+ * the class `tone-syllable` lays each word and stroke out with. The lengths stand here once, so a syllable
+ * adds little to a page that holds hundreds of them.
+ */
+export function toneLineStyle(size: PhraseSize, gaps: ToneGaps): ToneLineStyle {
+  return {
+    fontSize: size.word,
+    lineHeight: `${size.wordLineHeight}px`,
+    "--line-row": `${size.rowHeight}px`,
+    "--line-words-top": `${size.wordsTop}px`,
+    "--line-strokes-top": `${size.strokesTop}px`,
+    "--line-high": `${size.high}px`,
+    "--line-stroke": `${size.stroke}px`,
+    "--line-word-gap": `${gaps.word}em`,
+    "--line-join-gap": `${gaps.join}em`,
+  };
+}
+
+export type ToneLineStyle = CSSProperties & Readonly<Record<`--line-${string}`, string>>;
+
 export interface ToneSyllableProps {
   syllable: Syllable;
   joinsPrevious: boolean;
@@ -148,7 +165,10 @@ export interface OpeningPart {
   readonly of: number;
 }
 
-/** One Sound Spelling syllable above its tone stroke. */
+/**
+ * One Sound Spelling syllable above its tone stroke. An element around it needs the `toneLineStyle` of the
+ * same size and gaps.
+ */
 export function ToneSyllable({
   syllable,
   joinsPrevious,
@@ -169,53 +189,28 @@ export function ToneSyllable({
   return (
     <span
       data-tone={tone}
-      className={cn("relative block shrink-0 whitespace-nowrap", toneText[tone])}
-      style={{ height: size.rowHeight }}
+      data-joined={joinsPrevious ? "" : undefined}
+      data-joins={joinsNext ? "" : undefined}
+      className="tone-syllable"
     >
-      <span
-        data-slot="tone-syllable-text"
-        className={cn("relative block", opening !== undefined && "motion-safe:animate-words-rise")}
-        style={{ top: size.wordsTop }}
-      >
+      <span data-slot="tone-syllable-text" className={opening && "motion-safe:animate-words-rise"}>
         {soundSpelling}
-        {joinsNext && (
-          <span aria-hidden="true" className="relative inline-block" style={{ width: hyphenWidth }}>
-            <span className="absolute bottom-[0.23em] left-1/2 -ml-[0.097em] h-[0.085em] w-[0.194em] rounded-full bg-muted-foreground" />
-          </span>
-        )}
+        {joinsNext && <span aria-hidden="true" className="tone-hyphen" />}
       </span>
       <svg
         aria-hidden="true"
         data-slot="tone-stroke"
         viewBox="0 0 1 1"
         preserveAspectRatio="none"
-        className={cn(
-          "absolute overflow-visible",
-          opening !== undefined && "motion-safe:animate-line-draw",
-        )}
-        style={{
-          ...(opening && drawingTime(opening)),
-          top: size.strokesTop,
-          left: startInset,
-          width: `calc(100% - ${startInset + endInset + hyphenWidth}px)`,
-          height: size.high,
-        }}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={size.stroke}
-        strokeLinecap="round"
+        className={opening && "motion-safe:animate-line-draw"}
+        style={opening && drawingTime(opening)}
       >
         <path
           d={toneStrokePath(tone)}
-          vectorEffect="non-scaling-stroke"
-          className={cn(filling && "opacity-75 dark:opacity-56")}
+          className={filling ? "opacity-75 dark:opacity-56" : undefined}
         />
         {ride !== undefined && (
-          <path
-            data-slot="tone-fill"
-            vectorEffect="non-scaling-stroke"
-            className={cn(!filling && "hidden")}
-          />
+          <path data-slot="tone-fill" className={filling ? undefined : "hidden"} />
         )}
       </svg>
       {ride !== undefined && isFirst && (

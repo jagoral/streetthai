@@ -45,6 +45,10 @@ test("a free Topic opens with all its cards, and carries only what its rows show
   expect(new Set(cards.flatMap((card) => Object.keys(card)))).toEqual(
     new Set(["id", "meaning", "lines"]),
   );
+  const lines = cards.flatMap((card) => Object.values(card.lines));
+  expect(new Set(lines.flatMap((line) => Object.keys(line)))).toEqual(
+    new Set(["syllables", "clip"]),
+  );
 });
 
 function open(id: string, access: EntitlementView | undefined) {

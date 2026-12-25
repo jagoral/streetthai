@@ -194,6 +194,23 @@
       }
     ]
   },
+  "menu-please": {
+    "meaning": "Can I have the menu, please?",
+    "tip": "If there is no menu, point at a dish and say ao an níi, I'll have this one.",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have เมนู=mee:m-nuu:m=menu หน่อย=nɔ̀i:l=a_little *",
+    "replies": [
+      {
+        "meaning": "Here you are.",
+        "question": false,
+        "line": "นี่=nîi:f *"
+      },
+      {
+        "meaning": "The menu is on the wall.",
+        "question": false,
+        "line": "เมนู=mee:m-nuu:m อยู่=yùu:l บน=bon:m ผนัง=pà:l-nǎng:r *"
+      }
+    ]
+  },
   "no-coriander": {
     "meaning": "No coriander, please.",
     "tip": "Say it when you order, because coriander usually goes on top at the very end.",

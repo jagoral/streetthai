@@ -105,6 +105,7 @@ export {
   type Recorder,
   type RecordingRun,
 } from "./lib/record-library.ts";
+export { readLines } from "./lib/read-lines.ts";
 export { gatherEvidence, type EvidenceSources } from "./lib/gather-evidence.ts";
 export { secondReaders, secondReadRules } from "./lib/data/second-readers.ts";
 export {

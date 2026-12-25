@@ -773,6 +773,176 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
   animation: scroll-fade-in 200ms 8s linear forwards;
 }
 
+/**
+ * What a page repeats many times has one short class here, because the phone stores every page. A page with
+ * 40 phrases holds about 200 of these syllables. The layer lets any utility on the element win.
+ */
+@layer components {
+  .tone-line {
+    @apply relative flex min-w-0 flex-wrap items-start font-sound font-semibold;
+    column-gap: var(--line-word-gap);
+
+    > [data-slot="tone-word"] {
+      @apply flex min-w-0 flex-wrap items-start;
+    }
+  }
+
+  /** `toneLineStyle` gives the lengths. A stroke ends short of the next one, whose space is a gap. */
+  .tone-syllable {
+    --line-from: max(0px, (var(--line-stroke) + 2px - var(--line-word-gap)) / 2);
+    --line-to: max(0px, (var(--line-stroke) + 2px - var(--line-word-gap)) / 2);
+    --line-hyphen: 0px;
+
+    @apply relative block shrink-0 whitespace-nowrap;
+    height: var(--line-row);
+
+    &[data-joined] {
+      --line-from: max(0px, (var(--line-stroke) + 2px - var(--line-join-gap)) / 2);
+    }
+
+    &[data-joins] {
+      --line-to: max(0px, (var(--line-stroke) + 2px - var(--line-join-gap)) / 2);
+      --line-hyphen: var(--line-join-gap);
+    }
+
+    > [data-slot="tone-syllable-text"] {
+      @apply relative block;
+      top: var(--line-words-top);
+    }
+
+    > svg {
+      @apply absolute overflow-visible;
+      top: var(--line-strokes-top);
+      left: var(--line-from);
+      width: calc(100% - var(--line-from) - var(--line-to) - var(--line-hyphen));
+      height: var(--line-high);
+    }
+  }
+
+  /** One of a row of strokes without words. `LineStrokes` gives the lengths. */
+  .line-stroke {
+    @apply relative block min-w-0;
+    height: var(--line-high);
+    flex: var(--line-flex);
+
+    > svg {
+      @apply absolute -top-[4%] left-0 size-full overflow-visible;
+    }
+  }
+
+  .tone-syllable,
+  .line-stroke {
+    > svg {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: var(--line-stroke);
+      stroke-linecap: round;
+    }
+
+    > svg > path {
+      vector-effect: non-scaling-stroke;
+    }
+  }
+
+  .tone-syllable[data-tone="mid"] {
+    @apply text-tone-mid;
+  }
+
+  .tone-syllable[data-tone="low"] {
+    @apply text-tone-low;
+  }
+
+  .tone-syllable[data-tone="falling"] {
+    @apply text-tone-falling;
+  }
+
+  .tone-syllable[data-tone="high"] {
+    @apply text-tone-high;
+  }
+
+  .tone-syllable[data-tone="rising"] {
+    @apply text-tone-rising;
+  }
+
+  .tone-hyphen {
+    @apply relative inline-block;
+    width: var(--line-join-gap);
+
+    &::after {
+      @apply absolute bottom-[0.23em] left-1/2 -ml-[0.097em] h-[0.085em] w-[0.194em] rounded-full bg-muted-foreground content-[""];
+    }
+  }
+
+  .play-surface {
+    @apply absolute inset-0 rounded-3xl transition-colors duration-120 ease-settle select-none active:bg-tab-pill;
+  }
+
+  .phrase-row {
+    @apply relative flex items-center gap-1 pt-2.5 pb-1.5 pl-3 wrap-anywhere;
+  }
+
+  .phrase-row-line {
+    @apply pointer-events-none relative flex min-w-0 flex-1 flex-col gap-1.5;
+  }
+
+  .phrase-row-arrow {
+    @apply touch-control flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground;
+  }
+
+  /** The arrow of a row that plays. Alone it is the link of the whole row, which any `scale` would shrink. */
+  .phrase-row-arrow-beside-play {
+    @apply relative transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100;
+  }
+
+  .stage-list-row {
+    @apply flex min-h-11 shrink-0 items-center gap-1 rounded-[1.125rem] py-2.5 pr-3 pl-3.5 text-ui-md transition-[background-color,color] duration-120 ease-settle select-none hover:bg-muted active:bg-tab-pill focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground in-data-pointer:focus-visible:outline-transparent grand:min-h-12.5 grand:text-ui-lead-lg dark:hover:bg-card dark:active:bg-tab-pill;
+  }
+
+  .stage-list-row-words {
+    @apply flex min-w-0 flex-1 flex-col wrap-anywhere;
+  }
+
+  .stage-list-row-end {
+    @apply flex w-4 shrink-0 items-center justify-end;
+  }
+
+  .topic-stage-row {
+    @apply -mx-3.5 flex min-h-9 items-center rounded-xl px-3.5 py-1 text-ui-note leading-5.5 wrap-anywhere pointer-coarse:min-h-11 grand:min-h-10 grand:text-ui-lead;
+  }
+
+  .topic-stage-link {
+    @apply transition-colors duration-120 ease-settle select-none -outline-offset-2 hover:bg-muted active:bg-tab-pill dark:hover:bg-card;
+  }
+
+  .chevron {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .rail-item {
+    @apply relative isolate flex h-16 w-20 flex-col items-center justify-center gap-1 rounded-[1.375rem] text-ui-xs font-medium text-muted-foreground transition-colors duration-150 ease-settle select-none hover:text-foreground aria-[current=page]:font-semibold aria-[current=page]:text-foreground;
+  }
+
+  .rail-glyph {
+    @apply size-6 transition-[scale] duration-300 ease-spring group-hover/item:scale-110 group-active/item:scale-95 motion-reduce:scale-100!;
+  }
+
+  .rail-pill {
+    @apply absolute inset-0 -z-10 scale-85 overflow-hidden rounded-[inherit] bg-transparent transition-[background-color,scale] duration-300 ease-spring group-hover/item:scale-104 group-hover/item:bg-muted group-active/item:scale-97 group-active/item:duration-100 group-aria-[current=page]/item:scale-100 group-aria-[current=page]/item:bg-tab-pill group-hover/item:group-aria-[current=page]/item:scale-104 group-active/item:group-aria-[current=page]/item:scale-97 dark:group-hover/item:bg-card forced-colors:group-aria-[current=page]/item:outline-2 motion-reduce:scale-100!;
+  }
+
+  .rail-light {
+    @apply absolute inset-0 bg-[radial-gradient(circle_4rem_at_var(--light-x,50%)_var(--light-y,50%),color-mix(in_srgb,var(--ring)_24%,transparent),transparent)] opacity-0 transition-opacity duration-300 group-hover/item:opacity-100 dark:bg-[radial-gradient(circle_4rem_at_var(--light-x,50%)_var(--light-y,50%),#ffffff29,transparent)];
+  }
+
+  .rail-bloom {
+    @apply absolute inset-0 bg-[radial-gradient(circle_5rem_at_var(--light-x,50%)_var(--light-y,50%),color-mix(in_srgb,var(--rail-glow)_70%,transparent),color-mix(in_srgb,var(--rail-glow)_25%,transparent))] opacity-0 transition-opacity duration-900 ease-out group-active/item:opacity-100 group-active/item:duration-75 dark:bg-[radial-gradient(circle_5rem_at_var(--light-x,50%)_var(--light-y,50%),color-mix(in_srgb,var(--rail-glow)_95%,transparent),color-mix(in_srgb,var(--rail-glow)_35%,transparent))];
+  }
+}
+
 @layer base {
   :root {
     --tab-bar-h: max(60px, 3.75rem);
