@@ -1,6 +1,7 @@
 import {
   buildUpSchema,
   dishDescriptionSchema,
+  dishNoteSchema,
   mostReplies,
   packTopicSchema,
   packWordSetSchema,
@@ -177,6 +178,7 @@ const dishSchema = z.strictObject({
   id,
   name: english,
   description: dishDescriptionSchema,
+  note: dishNoteSchema.optional(),
 });
 
 const itemSchema = z.discriminatedUnion("kind", [
