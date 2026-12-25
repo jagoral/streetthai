@@ -872,6 +872,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["never mind"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/sorry-reply-1-male-67e89d0554d0.mp3",
                 "source": "preview",
@@ -907,6 +908,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["never mind"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/sorry-reply-1-female-483a18814007.mp3",
                 "source": "preview",
@@ -942,6 +944,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["matter", "small"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/reactions/didnt-mean-to-reply-2-male-700ae7f40938.mp3",
                 "source": "preview",
@@ -972,6 +975,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["matter", "small"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/reactions/didnt-mean-to-reply-2-female-2e8a21810370.mp3",
                 "source": "preview",
