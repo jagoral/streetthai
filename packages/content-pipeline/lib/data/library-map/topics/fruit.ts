@@ -36,6 +36,17 @@ export const fruit: MapTopic = {
           replies: ["Of course, here.", "Sorry, not this one."],
         },
         {
+          id: "want-to-try-some",
+          meaning: "Do you want to try some?",
+          intent: "Offer a friend some of what you are eating.",
+          hint: "Teaches offering: try, a little, or not, as short as friends say it. The tip gives the natural way to say no to such an offer.",
+          sentence: "question",
+          to: "friend",
+          verbs: [],
+          warnings: [],
+          replies: ["Yes, please!", "No, thank you, I'm full."],
+        },
+        {
           id: "never-eaten-durian",
           meaning: "I've never eaten durian.",
           intent: "Say you have never tried a food.",

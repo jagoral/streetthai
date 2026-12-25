@@ -504,6 +504,7 @@
     "มีนาคม": ["mii-naa-kom"],
     "มือ": ["mʉʉ"],
     "มือถือ": ["mʉʉ-tʉ̌ʉ"],
+    "มื้อ": ["mʉ́ʉ"],
     "มูก": ["mûuk"],
     "ม่วง": ["mûuang"],
     "ม้า": ["máa"],
@@ -902,6 +903,7 @@
     "เร็ว": ["reo"],
     "เลย": ["ləəi"],
     "เลีย": ["liia"],
+    "เลี้ยง": ["líiang"],
     "เลี้ยว": ["líao"],
     "เลือก": ["lʉ̂ʉak"],
     "เล็ก": ["lék"],
@@ -1594,6 +1596,11 @@
       "whole": 337,
       "within": 1318,
       "commonerOrder": null
+    },
+    "ขอโทษด้วยนี่ถูกสุดแล้ว": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": "ขอโทษ ด้วย นี่ ถูก แล้ว สุด"
     },
     "ขอโทษด้วยลองไม่ได้": {
       "whole": 0,
@@ -3675,6 +3682,11 @@
       "within": 17207,
       "commonerOrder": null
     },
+    "พรุ่งนี้จะไปแล้ว": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "พรุ่งนี้ช่างจะเข้าไปดูให้นะ": {
       "whole": 0,
       "within": 0,
@@ -4090,6 +4102,11 @@
       "within": 6997,
       "commonerOrder": null
     },
+    "มีถูกกว่านี้ไหม": {
+      "whole": 1,
+      "within": 1,
+      "commonerOrder": null
+    },
     "มีทอน": {
       "whole": 0,
       "within": 11,
@@ -4205,6 +4222,11 @@
       "within": 1,
       "commonerOrder": null
     },
+    "มีแต่เป็นห้องพัดลม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "มีแฟนหรือยัง": {
       "whole": 2,
       "within": 90,
@@ -4258,6 +4280,11 @@
     "มือถือหาย": {
       "whole": 0,
       "within": 31,
+      "commonerOrder": null
+    },
+    "มื้อนี้เลี้ยงเอง": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "ม้า": {
@@ -4708,6 +4735,11 @@
     "ลองปิดแล้วเปิดใหม่ดูนะ": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "ลองหน่อยไหม": {
+      "whole": 12,
+      "within": 28,
       "commonerOrder": null
     },
     "ลองได้ไหม": {
@@ -7905,6 +7937,11 @@
       "within": 599473,
       "commonerOrder": null
     },
+    "ให้ช่วยถือไหม": {
+      "whole": 1,
+      "within": 3,
+      "commonerOrder": null
+    },
     "ให้ช่วยไหม": {
       "whole": 79,
       "within": 529,
@@ -8260,6 +8297,11 @@
       "within": 23232,
       "commonerOrder": null
     },
+    "ไปไหนต่อ": {
+      "whole": 8,
+      "within": 194,
+      "commonerOrder": null
+    },
     "ไปไหนมาบ้างแล้ว": {
       "whole": 0,
       "within": 0,
@@ -8329,6 +8371,11 @@
       "whole": 81,
       "within": 16729,
       "commonerOrder": null
+    },
+    "ไม่ต้องครั้งนี้ขอเลี้ยงเอง": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": "ไม่ ต้อง นี้ ครั้ง ขอ เลี้ยง เอง"
     },
     "ไม่ต้องถอด": {
       "whole": 0,
@@ -8480,6 +8527,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "ไม่เป็นไรอิ่มแล้ว": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "ไม่เป็นไรเดี๋ยวก็ลงแล้ว": {
       "whole": 0,
       "within": 0,
@@ -8494,6 +8546,11 @@
       "whole": 0,
       "within": 0,
       "commonerOrder": "ไม่เป็นไร มา เพิ่ง ถึง"
+    },
+    "ไม่เป็นไรไม่หนัก": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
     },
     "ไม่เป็นไรไว้คราวหน้านะ": {
       "whole": 0,

@@ -177,6 +177,23 @@
       }
     ]
   },
+  "want-to-try-some": {
+    "meaning": "Do you want to try some?",
+    "tip": "Hold out the food as you ask. The natural way to say no is mâi-bpen-rai, kɔ̀ɔp-kun, no, thank you.",
+    "line": "ลอง=lɔɔng:m=try หน่อย=nɔ̀i:l=a_little ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "Yes, please!",
+        "question": false,
+        "line": "เอา=ao:m *"
+      },
+      {
+        "meaning": "No, thank you, I'm full.",
+        "question": false,
+        "line": "ไม่เป็นไร=mâi:f-bpen:m-rai:m _ อิ่ม=ìm:l แล้ว=lɛ́ɛo:h *"
+      }
+    ]
+  },
   "watermelon-shake": {
     "meaning": "One watermelon shake, please.",
     "tip": "Swap in another fruit before bpàn, such as má-mûang for mango.",
