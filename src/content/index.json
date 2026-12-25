@@ -1279,12 +1279,18 @@
         {
           "id": "words-and-meanings",
           "title": "Words and meanings",
-          "phrases": ["what-does-this-mean", "i-remember", "ive-forgotten"]
+          "phrases": [
+            "what-does-this-mean",
+            "do-you-understand",
+            "i-understand",
+            "i-remember",
+            "ive-forgotten"
+          ]
         },
         {
           "id": "between-friends",
           "title": "Between friends",
-          "phrases": ["just-joking", "let-me-think"]
+          "phrases": ["can-you-do-it", "i-cant", "just-joking", "let-me-think"]
         }
       ],
       "bestKnown": "maybe",
@@ -1452,6 +1458,26 @@
         "replies": 2
       },
       {
+        "id": "do-you-understand",
+        "status": "generated",
+        "meaning": "Do you understand?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "i-understand",
+        "status": "generated",
+        "meaning": "I understand.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
         "id": "i-remember",
         "status": "generated",
         "meaning": "I remember.",
@@ -1465,6 +1491,26 @@
         "id": "ive-forgotten",
         "status": "generated",
         "meaning": "I've forgotten.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "can-you-do-it",
+        "status": "generated",
+        "meaning": "Can you do it?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "i-cant",
+        "status": "generated",
+        "meaning": "I can't.",
         "tones": {
           "male": "mid",
           "female": "mid"
