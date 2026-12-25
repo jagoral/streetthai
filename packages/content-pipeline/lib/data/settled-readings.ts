@@ -20,6 +20,18 @@ export const settledReadings: readonly SettledReading[] = [
   },
   { word: "แถวนี้", soundSpelling: "tɛ̌ɛo-níi", reason: longLetters },
   { word: "สองแถว", soundSpelling: "sɔ̌ɔng-tɛ̌ɛo", reason: longLetters },
+  { word: "หรอก", soundSpelling: "rɔ̀ɔk", reason: longLetters },
+  {
+    word: "น้ำปลา",
+    soundSpelling: "nám-bplaa",
+    reason: "น้ำ is short in a compound, as the dictionary itself says for น้ำแข็ง and น้ำเปล่า",
+  },
+  {
+    word: "นักออกแบบ",
+    soundSpelling: "nák-ɔ̀ɔk-bɛ̀ɛp",
+    reason:
+      "the dictionary's reading ends with the word for fashion, which the letters do not have",
+  },
   { word: "แถวไหน", soundSpelling: "tɛ̌ɛo-nǎi", reason: longLetters },
   {
     word: "เส้นใหญ่",

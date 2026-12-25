@@ -37,6 +37,13 @@ const committedPackEntries: readonly PackEntry[] = [
     },
   },
   {
+    id: "reactions",
+    async load() {
+      const module = await import("../../../src/content/packs/reactions.json");
+      return module.default;
+    },
+  },
+  {
     id: "about-me",
     async load() {
       const module = await import("../../../src/content/packs/about-me.json");
@@ -68,6 +75,13 @@ const committedPackEntries: readonly PackEntry[] = [
     id: "getting-around",
     async load() {
       const module = await import("../../../src/content/packs/getting-around.json");
+      return module.default;
+    },
+  },
+  {
+    id: "hotel",
+    async load() {
+      const module = await import("../../../src/content/packs/hotel.json");
       return module.default;
     },
   },
