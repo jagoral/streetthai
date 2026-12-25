@@ -962,6 +962,264 @@
     ]
   },
   {
+    "id": "about-me",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": false,
+    "topic": {
+      "title": "About me",
+      "access": "pass",
+      "story": "Two of Nat's friends join you. They want to know how long you are staying, how old you are and who you came with. Then they praise your Thai.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "your-stay",
+          "title": "Your stay in Thailand",
+          "phrases": ["here-a-week", "staying-another-month", "live-near-here", "came-alone"]
+        },
+        {
+          "id": "getting-to-know-you",
+          "title": "Getting to know you",
+          "phrases": ["im-thirty", "came-with-partner", "not-married-yet", "younger-brother"]
+        },
+        {
+          "id": "your-thai",
+          "title": "Your Thai",
+          "phrases": [
+            "speak-a-little-thai",
+            "not-that-good-yet",
+            "said-that-right",
+            "like-thailand"
+          ]
+        }
+      ],
+      "bestKnown": "speak-a-little-thai",
+      "strokes": {
+        "male": [
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ]
+      },
+      "hasPreviewAudio": true
+    },
+    "phrases": [
+      {
+        "id": "here-a-week",
+        "status": "generated",
+        "meaning": "I've been here a week.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "staying-another-month",
+        "status": "generated",
+        "meaning": "I'm staying another month.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "live-near-here",
+        "status": "generated",
+        "meaning": "I live near here.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "came-alone",
+        "status": "generated",
+        "meaning": "I came alone.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "im-thirty",
+        "status": "generated",
+        "meaning": "I'm thirty.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "came-with-partner",
+        "status": "generated",
+        "meaning": "I came with my partner.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "not-married-yet",
+        "status": "generated",
+        "meaning": "I'm not married yet.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "younger-brother",
+        "status": "generated",
+        "meaning": "I have a younger brother.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "speak-a-little-thai",
+        "status": "generated",
+        "meaning": "I can speak a little Thai.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "not-that-good-yet",
+        "status": "generated",
+        "meaning": "I'm not that good yet!",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "said-that-right",
+        "status": "generated",
+        "meaning": "Did I say that right?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "like-thailand",
+        "status": "generated",
+        "meaning": "I really like Thailand.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      }
+    ],
+    "words": [
+      {
+        "id": "build-speak",
+        "status": "generated",
+        "meaning": "speak",
+        "isVoiced": true
+      },
+      {
+        "id": "build-speak-thai",
+        "status": "generated",
+        "meaning": "speak Thai",
+        "isVoiced": true
+      },
+      {
+        "id": "build-can-speak-thai",
+        "status": "generated",
+        "meaning": "can speak Thai",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": [
+      {
+        "id": "build-up-speak",
+        "steps": [
+          {
+            "word": "build-speak"
+          },
+          {
+            "word": "build-speak-thai"
+          },
+          {
+            "word": "build-can-speak-thai"
+          },
+          {
+            "phrase": "speak-a-little-thai"
+          }
+        ],
+        "meaning": "speak",
+        "tones": {
+          "male": ["falling", "mid", "falling", "high"],
+          "female": ["falling", "mid", "falling", "high"]
+        }
+      }
+    ]
+  },
+  {
     "id": "street-food",
     "automatedChecksPassed": true,
     "spotCheck": null,
