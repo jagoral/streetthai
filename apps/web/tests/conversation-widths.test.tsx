@@ -59,7 +59,8 @@ test.for(cases)(
     if (main === null) throw new Error("the page has no main part");
     expectTextInside(main);
     expectTargets(main);
-    expectNoOverlap([...main.querySelectorAll('section [data-glide$="-letters"], h1, header')]);
+    const apart = 'section [data-glide$="-letters"], h1, header, [data-slot="key-caption"]';
+    expectNoOverlap([...main.querySelectorAll(apart)]);
     const { x } = ball();
     expect(x).toBeGreaterThan(0);
     expect(x).toBeLessThan(width);

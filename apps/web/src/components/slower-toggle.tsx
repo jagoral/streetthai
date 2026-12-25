@@ -1,4 +1,4 @@
-import { cn } from "../lib/utils.ts";
+import { KeyCaption } from "./key-caption.tsx";
 import { Toggle } from "./ui/toggle.tsx";
 
 /** The playback speed while Slower is on. */
@@ -7,17 +7,12 @@ export const slowerRate = 0.75;
 export interface SlowerToggleProps {
   slower: boolean;
   onSlowerChange: (slower: boolean) => void;
-  /** Whether the speed always stands under the button, because something else is beside it. */
-  speedIsUnder?: boolean;
 }
 
-/**
- * The round Slower button beside Play. While it is on it fills with ink and the speed stands beside
- * it, or under it when the `@container` around the player is too narrow.
- */
-export function SlowerToggle({ slower, onSlowerChange, speedIsUnder = false }: SlowerToggleProps) {
+/** The round Slower button beside Play, with its name under it. While it is on it fills with ink. */
+export function SlowerToggle({ slower, onSlowerChange }: SlowerToggleProps) {
   return (
-    <div className="relative">
+    <div className="relative flex w-fit min-w-12 justify-center">
       <Toggle
         aria-label="Slower"
         pressed={slower}
@@ -38,18 +33,7 @@ export function SlowerToggle({ slower, onSlowerChange, speedIsUnder = false }: S
           <path d="M12 6v6l3.5 2" />
         </svg>
       </Toggle>
-      {slower && (
-        <span
-          data-slot="speed"
-          className={cn(
-            "absolute top-full left-0 w-11 pt-0.5 text-center text-ui-sm whitespace-nowrap @min-[320px]:w-15",
-            !speedIsUnder &&
-              "@min-[360px]:top-1/2 @min-[360px]:left-15 @min-[360px]:w-auto @min-[360px]:-translate-y-1/2 @min-[360px]:pt-0 @min-[360px]:pl-1.5 @min-[375px]:pl-2.5",
-          )}
-        >
-          {slowerRate}x
-        </span>
-      )}
+      <KeyCaption>Slower</KeyCaption>
     </div>
   );
 }
