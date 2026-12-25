@@ -3,7 +3,7 @@ import { mapPackLines } from "./map-lines.ts";
 import type { Spending } from "./parse/spending.ts";
 
 /** What the owner allows the library to cost in ElevenLabs credits, all Topics and runs together. */
-export const creditLimit = 20_000;
+export const creditLimit = 32_000;
 
 /** Thrown before a call or a Topic that could pass `creditLimit`. Nothing is sent. */
 export class CreditLimitError extends Error {
