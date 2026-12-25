@@ -187,6 +187,7 @@
     "ซีอิ๊ว": ["sii-íu"],
     "ซี่": ["sîi"],
     "ซื้อ": ["sʉ́ʉ"],
+    "ซ้อม": ["sɔ́ɔm"],
     "ซ้าย": ["sáai"],
     "ญี่ปุ่น": ["yîi-bpùn"],
     "ดอก": ["dɔ̀ɔk"],
@@ -293,7 +294,6 @@
     "ทิชชู่": ["tít-chûu"],
     "ที": ["tii"],
     "ที่": ["tîi"],
-    "ที่ชาร์จ": [],
     "ที่นั่น": ["tîi-nân"],
     "ที่นี่": ["tîi-nîi"],
     "ที่สุด": ["tîi-sùt"],
@@ -812,7 +812,6 @@
     "เชื่อ": ["chʉ̂ʉa"],
     "เชื่อม": ["chʉ̂ʉam"],
     "เช็ก": ["chék"],
-    "เช็กเอาต์": [],
     "เช็ด": ["chét"],
     "เช่น": ["chên"],
     "เช่นกัน": [],
@@ -882,6 +881,7 @@
     "เรียก": ["rîiak"],
     "เรียน": ["riian"],
     "เรือ": ["rʉʉa"],
+    "เรื่อง": ["rʉ̂ʉang"],
     "เรื่อย": ["rʉ̂ai"],
     "เร็ว": ["reo"],
     "เลย": ["ləəi"],
@@ -1023,7 +1023,6 @@
     "ไข่เจียว": ["kài-jiao"],
     "ไข้": ["kâi"],
     "ไง": ["ngai"],
-    "ไซส์": [],
     "ได้": ["dâai"],
     "ไทย": ["tai", "tai-yá-"],
     "ไป": ["bpai"],
@@ -1397,6 +1396,11 @@
     "ขอคิดแป๊บหนึ่ง": {
       "whole": 3,
       "within": 5,
+      "commonerOrder": null
+    },
+    "ขอคืนห้อง": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "ของดีนะ": {
@@ -1867,6 +1871,11 @@
     "คืนละเท่าไหร่": {
       "whole": 1,
       "within": 2,
+      "commonerOrder": null
+    },
+    "คืนห้องกี่โมง": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "ค่า": {
@@ -2353,6 +2362,11 @@
       "whole": 1,
       "within": 1,
       "commonerOrder": null
+    },
+    "ซ้อมอีกนิดเดียวก่อนนะ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": "ซ้อม อีก นิดเดียว นะ ก่อน"
     },
     "ซ้าย": {
       "whole": 83,
@@ -3324,11 +3338,6 @@
       "within": 0,
       "commonerOrder": null
     },
-    "ป้ายหน้า": {
-      "whole": 4,
-      "within": 51,
-      "commonerOrder": null
-    },
     "ผัก": {
       "whole": 13,
       "within": 2099,
@@ -3964,11 +3973,6 @@
       "within": 0,
       "commonerOrder": null
     },
-    "มีเอาไซส์ไหน": {
-      "whole": 0,
-      "within": 0,
-      "commonerOrder": null
-    },
     "มีแค่สีนี้": {
       "whole": 0,
       "within": 1,
@@ -4419,12 +4423,12 @@
       "within": 17,
       "commonerOrder": null
     },
-    "ลองปิดแล้วเปิดใหม่ดูนะ": {
+    "ลองตัวใหญ่กว่านี้ดู": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
     },
-    "ลองไซส์ใหญ่กว่านี้ดู": {
+    "ลองปิดแล้วเปิดใหม่ดูนะ": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -5694,9 +5698,9 @@
       "within": 375,
       "commonerOrder": null
     },
-    "อีกนิดเดียวนะ": {
-      "whole": 2,
-      "within": 8,
+    "อีกป้ายเดียวก็ถึงแล้ว": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "อีกยก": {
@@ -6042,16 +6046,6 @@
     "เช็กบิล": {
       "whole": 4,
       "within": 53,
-      "commonerOrder": null
-    },
-    "เช็กเอาต์": {
-      "whole": 0,
-      "within": 5,
-      "commonerOrder": null
-    },
-    "เช็กเอาต์กี่โมง": {
-      "whole": 0,
-      "within": 0,
       "commonerOrder": null
     },
     "เช่นกัน": {
@@ -6414,11 +6408,6 @@
       "within": 386,
       "commonerOrder": null
     },
-    "เป็นอะไรไหม": {
-      "whole": 423,
-      "within": 2035,
-      "commonerOrder": null
-    },
     "เป็นแบบนี้มียาไหม": {
       "whole": 0,
       "within": 0,
@@ -6617,6 +6606,11 @@
     "เรืออาจจะไม่ออกนะ": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "เรื่องเล็ก": {
+      "whole": 13,
+      "within": 943,
       "commonerOrder": null
     },
     "เร็ว": {

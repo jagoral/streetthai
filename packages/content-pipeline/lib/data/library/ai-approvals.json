@@ -1322,18 +1322,16 @@
     "date": "2026-12-25"
   },
   "checking-out": {
-    "textHash": "a645ea61c26787215d39dff035a727d7def933f02087178ffffd98010471dd96",
-    "verdict": "hold",
-    "risk": "high",
+    "textHash": "88fe351d60428649198050c475afd116296f2c88cbf49736aeed78cdb8bb48e3",
+    "verdict": "approve",
+    "risk": "medium",
     "reasons": [
-      "\"เช็กเอาต์\" is written high but spelled mid, and no dictionary we have confirms it.",
-      "\"เช็กเอาต์\" is said high, although its letters say mid.",
-      "No dictionary we have knows \"เช็กเอาต์\", which we spell chék-áo.",
+      "At a hotel desk most Bangkok locals say the English loanword for check-out. Giving back the room is correct and understood, but less usual there.",
       "No dictionary we have knows \"แป๊บนึง\", which we spell bpɛ́p-nʉng."
     ],
     "scores": {
       "meaning": 2,
-      "naturalness": 2,
+      "naturalness": 1,
       "wordOrder": 2,
       "register": 2,
       "brevity": 2,
@@ -1350,17 +1348,16 @@
     "date": "2026-12-25"
   },
   "checkout-time": {
-    "textHash": "700d3c20871f57aebefc16d593b8af0d47eece9073063abfc44200c112ca81fd",
-    "verdict": "hold",
-    "risk": "high",
+    "textHash": "46976019ab642edcea99fe8e1e14840952090a27954211273dc8ad36d06a2daf",
+    "verdict": "approve",
+    "risk": "medium",
     "reasons": [
-      "\"เช็กเอาต์\" is written high but spelled mid, and no dictionary we have confirms it.",
-      "\"เช็กเอาต์\" is said high, although its letters say mid.",
-      "No dictionary we have knows \"เช็กเอาต์\", which we spell chék-áo."
+      "At a hotel desk most Bangkok locals use the English loanword for check-out; giving back the room is understood and is said, but it is the less usual choice. Without a word for 'have to', the line can also be heard for a moment as asking when somebody will give the room back, not what the deadline is.",
+      "Street reader (Claude Sonnet 5.6) would say \"ต้องคืนห้องกี่โมงครับ\"."
     ],
     "scores": {
       "meaning": 2,
-      "naturalness": 2,
+      "naturalness": 1,
       "wordOrder": 2,
       "register": 2,
       "brevity": 2,
@@ -1587,21 +1584,21 @@
     "date": "2026-12-25"
   },
   "didnt-mean-to": {
-    "textHash": "9cad74310d9b814704b3029851703bc7aeea09e1377b84089f976c2c58f0404f",
+    "textHash": "7734d98d915d0c71d5519ca01bc78b5686911712597e556ea2d556a2165ba21c",
     "verdict": "hold",
     "risk": "high",
     "reasons": [
       "It is about health, medicine or danger, and nobody checked its facts against an official source.",
-      "Reply 2 asks the person who apologises if they are OK. After stepping on a foot, one of the examples, the hurt person would not ask that. It fits only a spill or a bump.",
+      "The word for sorry stands bare, with the polite particle only at the very end. To a stranger whose foot you stepped on, the particle belongs right after sorry, where the apology itself is heard; without it the apology sounds a little abrupt.",
       "Street reader (Claude Sonnet 5.6) would say \"ขอโทษครับ ไม่ได้ตั้งใจ\"."
     ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
       "wordOrder": 2,
-      "register": 2,
+      "register": 1,
       "brevity": 2,
-      "replies": 1,
+      "replies": 2,
       "consistency": 2
     },
     "reviewers": [
@@ -3002,13 +2999,12 @@
     "date": "2026-12-25"
   },
   "have-it-in-black": {
-    "textHash": "5ec911870b308eee359dc4d369535d6dc2721874f56a68a8c32aef000f303b1d",
+    "textHash": "4e66a8648ff630597310695acc9f097da6f54dca07cccd65b27e6ffe96361dd7",
     "verdict": "hold",
     "risk": "high",
     "reasons": [
-      "\"ไซส์\" is written high but spelled mid, and no dictionary we have confirms it.",
-      "\"ไซส์\" is said high, although its letters say mid.",
-      "No dictionary we have knows \"ไซส์\", which we spell sái."
+      "Street reader (Claude Sonnet 5.6), reply 1: A bare มี before นี่ sounds clipped and abrupt from a seller, who would say มีครับ or มีค่ะ and then offer the item.",
+      "Film subtitles have these words far more often in the order \"นี่ มี\"."
     ],
     "scores": {
       "meaning": 2,
@@ -3316,17 +3312,20 @@
     "date": "2026-12-25"
   },
   "how-many-stops": {
-    "textHash": "ae99690d4edd2a35bcf0e1f182e46835ac40c6ccf5cef4d2e7a83b281ebbac98",
+    "textHash": "798a5e8d6bd78598d95366ff026650982480028bd67a752b6f8a079ce906849b",
     "verdict": "approve",
     "risk": "medium",
-    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"อีกกี่ป้ายครับ\"."],
+    "reasons": [
+      "Reply 2 (\"One more stop, and you're there\") sounds like something said to a passenger who is already riding, while the card is placed at finding your bus, before the ride. It still answers the question, but a reply that gives the count from the boarding stop would fit the place better.",
+      "Street reader (Claude Sonnet 5.6) would say \"อีกกี่ป้ายครับ\"."
+    ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
       "wordOrder": 2,
       "register": 2,
       "brevity": 2,
-      "replies": 2,
+      "replies": 1,
       "consistency": 2
     },
     "reviewers": [
@@ -7126,13 +7125,14 @@
     "date": "2026-12-25"
   },
   "short-rest": {
-    "textHash": "a8de96887790aff49bb791524b8c3477a2f065a84a7aa034394c81e960843a71",
-    "verdict": "hold",
-    "risk": "high",
+    "textHash": "f9c9feeb9afc57ac948babb37598ec5579953acb537d88aad313c28ad806cf9f",
+    "verdict": "approve",
+    "risk": "medium",
     "reasons": [
-      "It is about health, medicine or danger, and nobody checked its facts against an official source.",
+      "The tip says to say it between rounds, but between rounds you are already resting. The line, and the reply that asks for a little more training first, fit the middle of training, when you are out of breath.",
       "No dictionary we have knows \"แป๊บนึง\", which we spell bpɛ́p-nʉng.",
-      "Street reader (Claude Sonnet 5.6) would say \"ขอพักแป๊บนึงได้ไหมครับ\"."
+      "Film subtitles have these words far more often in the order \"ซ้อม อีก นิดเดียว นะ ก่อน\".",
+      "Street reader (Claude Sonnet 5.6) would say \"ขอพักแป๊บนึงครับ\"."
     ],
     "scores": {
       "meaning": 2,
@@ -7141,7 +7141,7 @@
       "register": 2,
       "brevity": 2,
       "replies": 2,
-      "consistency": 2
+      "consistency": 1
     },
     "reviewers": [
       "Text and tone checks",
@@ -7463,6 +7463,29 @@
       "Blind reviewer (Claude Opus)",
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "sorry-for-your-loss": {
+    "textHash": "512d55ca31cb65d38368252fa4228fcccd52ca8c3aa2c7c074866da3ce61f3e7",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Blind reader (Gemini 4 Neon)",
+      "Street reader (Claude Sonnet 5.6)"
     ],
     "date": "2026-12-25"
   },
@@ -8359,14 +8382,10 @@
     "date": "2026-12-25"
   },
   "too-tight": {
-    "textHash": "0ac35fb0a88f07f6ea3971db434eb2b2955b415b16970cc4fec769d9b3cda5ed",
-    "verdict": "hold",
-    "risk": "high",
-    "reasons": [
-      "\"ไซส์\" is written high but spelled mid, and no dictionary we have confirms it.",
-      "\"ไซส์\" is said high, although its letters say mid.",
-      "No dictionary we have knows \"ไซส์\", which we spell sái."
-    ],
+    "textHash": "e50c6531e10ed1b1be20de4d896747c501af354d90312abbda916d37c04f9584",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"เล็กไปครับ\"."],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -10862,13 +10881,10 @@
     "date": "2026-12-25"
   },
   "word-charger": {
-    "textHash": "ced72c16d7bac75c021dc485b58ee3dc5fcade0c8051a48e2fd311aca1e3ab4f",
-    "verdict": "hold",
-    "risk": "high",
-    "reasons": [
-      "\"ที่ชาร์จ\" is written high but spelled falling, and no dictionary we have confirms it.",
-      "\"ที่ชาร์จ\" is said high, although its letters say falling."
-    ],
+    "textHash": "dba1876bf35f6951347442feedeb8f516aa9e66212d4c171b5dc12df18f97aa0",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["\"ชาร์จ\" is said high, although its letters say falling."],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -15844,10 +15860,10 @@
     "date": "2026-12-25"
   },
   "word-shampoo": {
-    "textHash": "6f0cee2637786aef4c3ad0692177a3ef0413836277fb555ade53a32319c7c7d2",
-    "verdict": "hold",
-    "risk": "high",
-    "reasons": ["The dictionary says \"แชมพู\" as chɛm-puu, and we spell \"แชมพู\" chɛɛm-puu."],
+    "textHash": "8b376423ad2c3f4d7ab593c2ce77c15ea2dfc96149e50437bf437d0f3ac7188d",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ยาสระผม\"."],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -16931,15 +16947,12 @@
     "date": "2026-12-25"
   },
   "word-then-after-that": {
-    "textHash": "6ab388ef6a03164565c9075c14cb502b78381cd2e5f0975cfbf3fb3d9f83ec61",
+    "textHash": "2314d2f78f19ece2501e31e56c08a460254f9fc34948f8ea18976ab7314c76db",
     "verdict": "approve",
     "risk": "medium",
-    "reasons": [
-      "\"แล้วก็\" is said falling, although its letters say mid.",
-      "The word means \"and then\" and is also very often used for \"and also\" when listing things. \"then (after that)\" gives only half of its everyday use."
-    ],
+    "reasons": ["\"แล้วก็\" is said falling, although its letters say mid."],
     "scores": {
-      "meaning": 1,
+      "meaning": 2,
       "naturalness": 2,
       "wordOrder": 2,
       "register": 2,
