@@ -549,6 +549,214 @@
       "date": "2026-12-25"
     }
   ],
+  "from-australia": [
+    {
+      "textHash": "f48abece38e7075f07f855377e55dc8da5ae9caa50430a7ef2d884d88f92c2e6",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm from Australia. (Natural spoken Thai; polite statement endings ครับ/ค่ะ are correct.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "f48abece38e7075f07f855377e55dc8da5ae9caa50430a7ef2d884d88f92c2e6",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากออสเตรเลียครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "from-canada": [
+    {
+      "textHash": "3d8c442a53997956f489d715e11285bcef423a4d213b4f83c0c9af72d32e6e31",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm from Canada. (Natural spoken Thai; polite statement endings ครับ/ค่ะ are correct.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "3d8c442a53997956f489d715e11285bcef423a4d213b4f83c0c9af72d32e6e31",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากแคนาดาครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "from-france": [
+    {
+      "textHash": "28ad79830a450372b1451d0f21e1e4568a46d6e6a50d1001ef9f59f7b30bf0bd",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm from France. (Natural spoken Thai; polite statement endings ครับ/ค่ะ are correct.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "28ad79830a450372b1451d0f21e1e4568a46d6e6a50d1001ef9f59f7b30bf0bd",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากฝรั่งเศสครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "from-germany": [
+    {
+      "textHash": "b025ab66c89c860c3181273648cb0a19d8c6d936a60adfcdfe3692c094c2fb27",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm from Germany. (Natural spoken Thai; เยอรมัน is the everyday spoken form for Germany, polite statement endings ครับ/ค่ะ are correct.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "b025ab66c89c860c3181273648cb0a19d8c6d936a60adfcdfe3692c094c2fb27",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากเยอรมันครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "from-india": [
+    {
+      "textHash": "0441e327a7e3a42f985b3de64ff8f7923634409f40a14c1c108c653d71aa5870",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm from India. (Natural spoken Thai; polite statement endings ครับ/ค่ะ are correct.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "0441e327a7e3a42f985b3de64ff8f7923634409f40a14c1c108c653d71aa5870",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากอินเดียครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "from-japan": [
+    {
+      "textHash": "f63bfc0eb5208185247b669a859ba251d32cdbf140d5a8c50e5175ec246e788a",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm from Japan. (Natural spoken Thai; polite statement endings ครับ/ค่ะ are correct.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "f63bfc0eb5208185247b669a859ba251d32cdbf140d5a8c50e5175ec246e788a",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากญี่ปุ่นครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "from-poland": [
+    {
+      "textHash": "17f550a467a73c3bed8e3caf365b9a51109a8054282e6d792835cc14f0ab2389",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm from Poland. (Natural spoken Thai; polite statement endings ครับ/ค่ะ are correct.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "17f550a467a73c3bed8e3caf365b9a51109a8054282e6d792835cc14f0ab2389",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากโปแลนด์ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "from-the-us": [
+    {
+      "textHash": "7d2ec4d557dfe59b3ebefb5c492f60f3fd06911cfb6b49e0c95f5cc9af1a129e",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm from America. (Natural spoken Thai; polite statement endings ครับ/ค่ะ are correct.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "7d2ec4d557dfe59b3ebefb5c492f60f3fd06911cfb6b49e0c95f5cc9af1a129e",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากอเมริกาครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
   "from-uk": [
     {
       "textHash": "e7a9d233884404ed5e7d243976f390e41e42655671a0d013aa882f118433dfd4",
@@ -1550,6 +1758,50 @@
         },
         {
           "first": "Where are you from?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "b19ddf7ca3d23d6ccef59c4b4b12c35dfd1dcdc3b7ae2415c438f5546efb5fea",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "My name is Sam. (Natural spoken Thai; omitted subject and polite statement endings ครับ/ค่ะ are correct.)",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Nice to meet you / Pleased to get to know you. (Natural polite spoken Thai; endings ครับ/ค่ะ are correct.)",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Where are you from? (Natural spoken Thai; question endings ครับ/คะ are correct.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "b19ddf7ca3d23d6ccef59c4b4b12c35dfd1dcdc3b7ae2415c438f5546efb5fea",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชื่อแซมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ยินดีที่ได้รู้จักค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "สวัสดีค่ะ คุณแซม",
           "marks": "22222",
           "problem": null
         }

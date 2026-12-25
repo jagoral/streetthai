@@ -7997,6 +7997,28 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "b19ddf7ca3d23d6ccef59c4b4b12c35dfd1dcdc3b7ae2415c438f5546efb5fea",
+      "backTranslation": {
+        "line": "My name is Sam. (polite, male speaker)",
+        "replies": [
+          "Nice to meet you. (polite, male speaker)",
+          "Where are you from? (polite, male speaker)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "nam-tok-moo": [
