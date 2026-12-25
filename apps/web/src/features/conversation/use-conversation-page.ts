@@ -54,6 +54,7 @@ export function useConversationPage(): ConversationPage {
 
   const keepPlace = useCallback(
     (place: Place, isNext: boolean) => {
+      conversationStore.keepPlace(place);
       const hash = addressOf(place);
       if (!keep(hash)) return;
       const { linesBefore = 0 } = history.location.state;
@@ -66,7 +67,7 @@ export function useConversationPage(): ConversationPage {
         hashScrollIntoView: false,
       });
     },
-    [history, keep, navigate],
+    [conversationStore, history, keep, navigate],
   );
 
   const keepChoices = useCallback(
@@ -114,9 +115,11 @@ export function useConversationPage(): ConversationPage {
       const { hasStarted, voice } = db.learner.read();
       const isNew = !hasStarted && voice !== undefined;
       conversationStore.noteLeft(isNew && isSkipped ? "skipped" : "finished");
+      conversationStore.forgetPlace();
       focusReturn.forget();
       if (isNew) db.learner.start();
-      if (wayIn === "start") history.go(-1 - (history.location.state.linesBefore ?? 0));
+      if (wayIn === "start" || wayIn === "resume")
+        history.go(-1 - (history.location.state.linesBefore ?? 0));
       else openHome();
     });
   }

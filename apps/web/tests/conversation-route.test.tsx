@@ -1,6 +1,6 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, onTestFinished } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { conversationKey } from "../src/features/conversation/conversation-store.ts";
+import { conversationKey, placeKey } from "../src/features/conversation/conversation-store.ts";
 import { politeWordKey, startedKey } from "../src/db/learner-voice-store.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { conversationCatalog as content } from "./conversation-library.ts";
@@ -122,6 +122,14 @@ test("the lines of the last time open with the kept answers, also on a desktop, 
   await expect.poll(app.address).toBe("/");
 });
 
+/** What the server writes into the page of somebody new. */
+function hideTabBar(): void {
+  document.documentElement.dataset["landing"] = "";
+  onTestFinished(() => {
+    delete document.documentElement.dataset["landing"];
+  });
+}
+
 describe("the ways in", () => {
   const start = page.getByRole("button", { name: "Start", exact: true });
   const note = "You find the first conversation in the Topic “Introducing yourself”.";
@@ -188,6 +196,76 @@ describe("the ways in", () => {
       await expect.element(row).toHaveFocus();
     },
   );
+
+  test("the open line is kept for the next time the app opens", async () => {
+    const { local } = await landed();
+    await start.click();
+    await seen("Hello!");
+    await playerOpen();
+    await next.click();
+    await seen("My name’s Sam.");
+    await expect.poll(() => local.get(placeKey)).toBe("learn own-name");
+  });
+
+  test("a conversation that was left goes on at its line in silence, and Back leads out of it", async () => {
+    const local = new Map([
+      [politeWordKey, "krap"],
+      [placeKey, "learn own-name"],
+    ]);
+    const app = await mountApp("/", { content, local, isNew: true });
+    const goOn = page.getByRole("button", { name: "Go on from line 2" });
+    await expect.element(goOn).toBeVisible();
+    expect(start.elements(), "Start has given way").toEqual([]);
+    await goOn.click();
+    await seen("My name’s Sam.");
+    await playerOpen();
+    expect([app.address(), app.audio.started]).toEqual(["/hello#2", []]);
+    await page.getByRole("button", { name: "Back" }).click();
+    await seen("Hello!");
+    await page.getByRole("button", { name: "Back" }).click();
+    await expect.element(start, { message: "line 1 is no place to go on from" }).toBeVisible();
+  });
+
+  test("Start again opens line 1, and Skip forgets the place", async () => {
+    const local = new Map([
+      [politeWordKey, "krap"],
+      [placeKey, "talk own-name"],
+      [conversationKey, JSON.stringify({ name: "Jo", country: "from-uk", occupation: "retired" })],
+    ]);
+    hideTabBar();
+    const app = await mountApp("/", { content, local, isNew: true });
+    await expect
+      .element(page.getByRole("button", { name: "Go on with Bee, line 3" }))
+      .toBeVisible();
+    await page.getByRole("button", { name: "Start again from line 1" }).click();
+    await seen("Hello!");
+    await expect.poll(() => app.audio.started.length).toBe(1);
+    expect(app.address()).toBe("/hello");
+    expect(local.get(conversationKey), "the name stays").toContain("Jo");
+    await playerOpen();
+    await next.click();
+    await seen("My name’s Sam.");
+    await page.getByRole("button", { name: "Skip" }).click();
+    await seen("StreetThai");
+    expect([app.address(), local.get(placeKey)]).toEqual(["/", ""]);
+  });
+
+  test("after going on, Skip leads to a Home that is there once", async () => {
+    const local = new Map([
+      [politeWordKey, "krap"],
+      [placeKey, "learn own-name"],
+    ]);
+    const app = await mountApp("/", { content, local, isNew: true });
+    await page.getByRole("button", { name: "Go on from line 2" }).click();
+    await seen("My name’s Sam.");
+    await playerOpen();
+    await page.getByRole("button", { name: "Next, without playing" }).click();
+    await seen("My name’s …");
+    await page.getByRole("button", { name: "Skip" }).click();
+    await seen("StreetThai");
+    expect([app.address(), app.router.history.canGoBack()]).toEqual(["/", false]);
+    expect([local.has(startedKey), local.get(placeKey)]).toEqual([true, ""]);
+  });
 
   test("without a polite word Skip leads to the landing page, which asks for it", async () => {
     const local = new Map<string, string>();
