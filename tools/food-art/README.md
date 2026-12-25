@@ -2,10 +2,10 @@
 
 Dishes and drinks as inline SVG, drawn in code. No image files, no generated pictures.
 
-**In the app:** the Food list on a phone shows 19 of them. `python3 app.py`, then `bun fmt`, writes them to `apps/web/src/features/food/pictures/`, one file per dish with the drawings for 88 and 72, and the colours of both themes in `colours.css`. The other screens do not show pictures yet.
+**In the app:** the Food list on a phone shows 21 of them. `python3 app.py`, then `bun fmt`, writes them to `apps/web/src/features/food/pictures/`, one file per dish with the drawings for 88 and 72, and the colours of both themes in `colours.css`. The other screens do not show pictures yet.
 
 - `DISHES` in `app.py` says which drawing belongs to which dish of the app. The drawing must show what the order names: pad thai has shrimp because the order asks for it, and boat noodles have no picture because the order is with pork and the drawing has beef.
-- Khao man gai and joke are drawn (`chicken-rice`, `rice-porridge`) but not shown: newcomers scored them 8.3 and 7.9 at 72 px, under the lowest score of 8.5.
+- Six dishes are drawn but not shown, because newcomers scored them under 8.5 (the lowest score allowed) and could not read them at 72 px: khao man gai (`chicken-rice`, 8.3), joke (`rice-porridge`, 7.9), larb moo (`larb`, 8.2), nam tok moo (`nam-tok`, 8.2), pad pak boong (`morning-glory`, 8.1) and rad na (`rad-na`, 6.9).
 - **The app has no allergy or diet setting yet.** The change that adds one must also hide these pictures when any card or diet is on.
 
 | File | What it is |
