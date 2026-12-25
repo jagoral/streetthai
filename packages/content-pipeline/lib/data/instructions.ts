@@ -109,6 +109,12 @@ THE LINE
 - Short reading: the clipped street form. 100 is ร้อยนึง. 1,000 is พันนึง. For 120 to 190 and 1,200 to 1,900 drop the leading "one" and the last unit word, so 130 is ร้อยสาม and 1,300 is พันสาม. No other amount has a short form: say it in full, so 250 is สองร้อยห้าสิบ. Leave out บาท.
 - Never write _ in the line.
 - End with *. The line is a statement.
+- Each ten is one word with the digit before it, and so is eleven. A digit after a ten, and a hundred or a thousand, is a word of its own.
+
+WORD MEANINGS
+- Give every word its meaning after a second =, in one to three plain English words, joined by _ as in how_much, and none for the closing *.
+- A number word means its number in English letters, such as twenty, hundred or five.
+${settledMeanings}
 
 ${commonRules}`;
 

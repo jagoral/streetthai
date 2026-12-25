@@ -181,7 +181,10 @@ describe("the committed library", async () => {
       verdicts.filter(({ verdict }) => verdict === "replace").map(({ id }) => id),
     );
     const lines = items
-      .filter((item) => item.topic.id !== beforeTheMap && !replaced.has(item.id))
+      .filter(
+        (item) =>
+          (item.topic.id !== beforeTheMap || item.brief.kind === "price") && !replaced.has(item.id),
+      )
       .flatMap(({ card }) => (card === undefined ? [] : cardLines(card)))
       .map(({ line }) => saidWords(line));
     const said = Map.groupBy(
@@ -353,6 +356,21 @@ describe("the texts still to write", () => {
     expect(missing.get("stop-here")).toContain("Meaning: Please stop at the market.");
     const topics = bare.manifest.topics.map((each) => ({ ...each, id: beforeTheMap }));
     expect([...missingTexts({ ...bare, manifest: { topics } }).keys()]).toEqual([]);
+  });
+
+  test("include a published price without Word Meanings, with the price as it is", () => {
+    const prices = pack.prices.map((item) => ({
+      ...item,
+      lines: Object.fromEntries(
+        Object.entries(item.lines).map(([voice, { wordMeanings: _meanings, ...line }]) => [
+          voice,
+          line,
+        ]),
+      ),
+    }));
+    const reasons = missingTexts(libraryOf({ ...pack, prices })).get("baht-40");
+    expect(reasons?.[0]).toContain("has no Word Meanings");
+    expect(reasons).toContain("Meaning: 40 baht");
   });
 
   test("ask only for the change when the owner wants a published phrase changed", () => {

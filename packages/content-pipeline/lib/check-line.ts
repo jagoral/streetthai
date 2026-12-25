@@ -33,7 +33,7 @@ export function lineProblems(
   ].map((problem) => `${where}: ${problem}`);
 }
 
-/** A Learner reads what each word of their own line means, so none may go without. */
+/** A Learner reads what each word of their own line and of a price means, so none may go without. */
 export function meaningProblems(where: string, line: GeneratedLine): readonly string[] {
   return line.words
     .filter(({ meaning }) => meaning === undefined)

@@ -1,0 +1,50 @@
+{
+  "baht-100": {
+    "line": "ตัว=dtua:m=piece_of_clothing นี้=níi:h=this ร้อย=rɔ́ɔi:h=hundred นึง=nʉng:m=one *"
+  },
+  "baht-105": {
+    "line": "ทั้งหมด=táng:h-mòt:l=in_total หนึ่ง=nʉ̀ng:l=one ร้อย=rɔ́ɔi:h=hundred ห้า=hâa:f=five บาท=bàat:l=baht *"
+  },
+  "baht-120": {
+    "line": "ทั้งหมด=táng:h-mòt:l=in_total ร้อย=rɔ́ɔi:h=hundred ยี่=yîi:f=twenty *"
+  },
+  "baht-1200": {
+    "line": "ค่า=kâa:f=cost เรียน=rian:m=learning ส่วนตัว=sùan:l-dtua:m=private พัน=pan:m=thousand สอง=sɔ̌ɔng:r=two *"
+  },
+  "baht-14": {
+    "line": "อัน=an:m=thing นี้=níi:h=this สิบ=sìp:l=ten สี่=sìi:l=four บาท=bàat:l=baht *"
+  },
+  "baht-15": {
+    "line": "ขนม=kà:l-nǒm:r=snack สิบ=sìp:l=ten ห้า=hâa:f=five บาท=bàat:l=baht *"
+  },
+  "baht-150": {
+    "line": "ใบ=bai:m=piece นี้=níi:h=this หนึ่ง=nʉ̀ng:l=one ร้อย=rɔ́ɔi:h=hundred ห้าสิบ=hâa:f-sìp:l=fifty บาท=bàat:l=baht *"
+  },
+  "baht-1500": {
+    "line": "ค่า=kâa:f=cost ห้อง=hɔ̂ng:f=room คืน=kʉʉn:m=night ละ=lá:h=per พัน=pan:m=thousand ห้า=hâa:f=five *"
+  },
+  "baht-16": {
+    "line": "อัน=an:m=thing นี้=níi:h=this สิบ=sìp:l=ten หก=hòk:l=six บาท=bàat:l=baht *"
+  },
+  "baht-20": {
+    "line": "ขวด=kùat:l=bottle นี้=níi:h=this ยี่สิบ=yîi:f-sìp:l=twenty บาท=bàat:l=baht *"
+  },
+  "baht-21": {
+    "line": "ทั้งหมด=táng:h-mòt:l=in_total ยี่สิบ=yîi:f-sìp:l=twenty เอ็ด=èt:l=one บาท=bàat:l=baht *"
+  },
+  "baht-250": {
+    "line": "นวด=nûat:f=massage เท้า=táao:h=foot ชั่วโมง=chûa:f-moong:m=hour ละ=lá:h=per สอง=sɔ̌ɔng:r=two ร้อย=rɔ́ɔi:h=hundred ห้าสิบ=hâa:f-sìp:l=fifty บาท=bàat:l=baht *"
+  },
+  "baht-40": {
+    "line": "จาน=jaan:m=plate นี้=níi:h=this สี่สิบ=sìi:l-sìp:l=forty บาท=bàat:l=baht *"
+  },
+  "baht-50": {
+    "line": "ก๋วยเตี๋ยว=gǔai:r-dtǐao:r=noodles ห้าสิบ=hâa:f-sìp:l=fifty บาท=bàat:l=baht *"
+  },
+  "baht-60": {
+    "line": "กาแฟ=gaa:m-fɛɛ:m=coffee เย็น=yen:m=iced หกสิบ=hòk:l-sìp:l=sixty บาท=bàat:l=baht *"
+  },
+  "baht-95": {
+    "line": "เก้าสิบ=gâao:f-sìp:l=ninety ห้า=hâa:f=five บาท=bàat:l=baht *"
+  }
+}

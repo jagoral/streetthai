@@ -102,6 +102,7 @@ export function checkPrice(brief: PriceBrief, text: string): Check<PriceItem> {
   const { line } = parsed.value;
   const problems = [
     ...lineProblems("line", line),
+    ...meaningProblems("line", line),
     ...spacingProblems("line", line),
     ...amountProblems("line", brief, line),
   ];

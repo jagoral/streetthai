@@ -45,6 +45,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["bottle", "this", "twenty", "baht"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-20-male-8fef98f63b44.mp3",
             "source": "preview"
@@ -85,6 +86,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["bottle", "this", "twenty", "baht"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-20-female-a27782986a37.mp3",
             "source": "preview"
@@ -132,6 +134,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["plate", "this", "forty", "baht"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-40-male-a4d8fe8aaa34.mp3",
             "source": "preview"
@@ -172,6 +175,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["plate", "this", "forty", "baht"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-40-female-815118dc8fc8.mp3",
             "source": "preview"
@@ -219,6 +223,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["thing", "this", "ten", "four", "baht"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-14-male-057aaafcb33f.mp3",
             "source": "preview"
@@ -259,6 +264,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["thing", "this", "ten", "four", "baht"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-14-female-a05d06c6db00.mp3",
             "source": "preview"
@@ -306,6 +312,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["noodles", "fifty", "baht"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-50-male-af3e93c4806a.mp3",
             "source": "preview"
@@ -346,6 +353,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["noodles", "fifty", "baht"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-50-female-249302870f33.mp3",
             "source": "preview"
@@ -393,6 +401,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["snack", "ten", "five", "baht"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-15-male-7cc32d722b30.mp3",
             "source": "preview"
@@ -433,6 +442,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["snack", "ten", "five", "baht"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-15-female-337dca8e37e7.mp3",
             "source": "preview"
@@ -485,6 +495,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["coffee", "iced", "sixty", "baht"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-60-male-381de09920fc.mp3",
             "source": "preview"
@@ -530,6 +541,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["coffee", "iced", "sixty", "baht"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-60-female-94991da07857.mp3",
             "source": "preview"
@@ -549,7 +561,7 @@
             {
               "soundSpelling": "an",
               "tone": "mid",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "níi",
@@ -559,7 +571,7 @@
             {
               "soundSpelling": "sìp",
               "tone": "low",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "hòk",
@@ -577,6 +589,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["thing", "this", "ten", "six", "baht"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-16-male-346fed27b639.mp3",
             "source": "preview"
@@ -589,7 +602,7 @@
             {
               "soundSpelling": "an",
               "tone": "mid",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "níi",
@@ -599,7 +612,7 @@
             {
               "soundSpelling": "sìp",
               "tone": "low",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "hòk",
@@ -617,6 +630,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["thing", "this", "ten", "six", "baht"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-16-female-130cae813820.mp3",
             "source": "preview"
@@ -651,7 +665,7 @@
             {
               "soundSpelling": "sìp",
               "tone": "low",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "èt",
@@ -669,6 +683,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["in total", "twenty", "one", "baht"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-21-male-38f6323b2263.mp3",
             "source": "preview"
@@ -696,7 +711,7 @@
             {
               "soundSpelling": "sìp",
               "tone": "low",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "èt",
@@ -714,6 +729,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["in total", "twenty", "one", "baht"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-21-female-bb63681f92fc.mp3",
             "source": "preview"
@@ -756,6 +772,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["piece of clothing", "this", "hundred", "one"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-100-male-f9a9ae15d537.mp3",
             "source": "preview"
@@ -791,6 +808,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["piece of clothing", "this", "hundred", "one"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-100-female-06787667fa9e.mp3",
             "source": "preview"
@@ -843,6 +861,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["in total", "one", "hundred", "five", "baht"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-105-male-7ceb6d04d77a.mp3",
             "source": "preview"
@@ -888,6 +907,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["in total", "one", "hundred", "five", "baht"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-105-female-a3d06d89fd59.mp3",
             "source": "preview"
@@ -930,6 +950,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["in total", "hundred", "twenty"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-120-male-962e62e6c0da.mp3",
             "source": "preview"
@@ -965,6 +986,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["in total", "hundred", "twenty"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-120-female-a6f4c51aacaa.mp3",
             "source": "preview"
@@ -1004,7 +1026,7 @@
             {
               "soundSpelling": "hâa",
               "tone": "falling",
-              "joinsNext": false
+              "joinsNext": true
             },
             {
               "soundSpelling": "sìp",
@@ -1022,6 +1044,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["piece", "this", "one", "hundred", "fifty", "baht"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-150-male-09996a8ac9c5.mp3",
             "source": "preview"
@@ -1054,7 +1077,7 @@
             {
               "soundSpelling": "hâa",
               "tone": "falling",
-              "joinsNext": false
+              "joinsNext": true
             },
             {
               "soundSpelling": "sìp",
@@ -1072,6 +1095,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["piece", "this", "one", "hundred", "fifty", "baht"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-150-female-efee145d8ff3.mp3",
             "source": "preview"
@@ -1126,7 +1150,7 @@
             {
               "soundSpelling": "hâa",
               "tone": "falling",
-              "joinsNext": false
+              "joinsNext": true
             },
             {
               "soundSpelling": "sìp",
@@ -1144,6 +1168,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["massage", "foot", "hour", "per", "two", "hundred", "fifty", "baht"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-250-male-0b177b39adf2.mp3",
             "source": "preview"
@@ -1191,7 +1216,7 @@
             {
               "soundSpelling": "hâa",
               "tone": "falling",
-              "joinsNext": false
+              "joinsNext": true
             },
             {
               "soundSpelling": "sìp",
@@ -1209,6 +1234,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["massage", "foot", "hour", "per", "two", "hundred", "fifty", "baht"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-250-female-7da89928283f.mp3",
             "source": "preview"
@@ -1228,7 +1254,7 @@
             {
               "soundSpelling": "kâa",
               "tone": "falling",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "rian",
@@ -1261,6 +1287,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["cost", "learning", "private", "thousand", "two"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-1200-male-89153f33a06b.mp3",
             "source": "preview"
@@ -1273,7 +1300,7 @@
             {
               "soundSpelling": "kâa",
               "tone": "falling",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "rian",
@@ -1306,6 +1333,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["cost", "learning", "private", "thousand", "two"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-1200-female-efb1fbb65c71.mp3",
             "source": "preview"
@@ -1325,7 +1353,7 @@
             {
               "soundSpelling": "kâa",
               "tone": "falling",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "hɔ̂ng",
@@ -1358,6 +1386,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["cost", "room", "night", "per", "thousand", "five"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-1500-male-f10bf6418c8d.mp3",
             "source": "preview"
@@ -1370,7 +1399,7 @@
             {
               "soundSpelling": "kâa",
               "tone": "falling",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "hɔ̂ng",
@@ -1403,6 +1432,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["cost", "room", "night", "per", "thousand", "five"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-1500-female-ea7270296e85.mp3",
             "source": "preview"
@@ -1422,7 +1452,7 @@
             {
               "soundSpelling": "gâao",
               "tone": "falling",
-              "joinsNext": false
+              "joinsNext": true
             },
             {
               "soundSpelling": "sìp",
@@ -1445,6 +1475,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["ninety", "five", "baht"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-95-male-2c186d934812.mp3",
             "source": "preview"
@@ -1457,7 +1488,7 @@
             {
               "soundSpelling": "gâao",
               "tone": "falling",
-              "joinsNext": false
+              "joinsNext": true
             },
             {
               "soundSpelling": "sìp",
@@ -1480,6 +1511,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["ninety", "five", "baht"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/baht-95-female-11ee2d3c5948.mp3",
             "source": "preview"
