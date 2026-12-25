@@ -1,0 +1,66 @@
+{
+  "word-do-can": {
+    "meaning": "can",
+    "line": "ได้=dâai:f=can"
+  },
+  "word-do-close": {
+    "meaning": "close, turn off",
+    "line": "ปิด=bpìt:l=close"
+  },
+  "word-do-fly": {
+    "meaning": "fly",
+    "line": "บิน=bin:m=fly"
+  },
+  "word-do-give": {
+    "meaning": "give",
+    "line": "ให้=hâi:f=give"
+  },
+  "word-do-have": {
+    "meaning": "have",
+    "line": "มี=mii:m=have"
+  },
+  "word-do-help": {
+    "meaning": "help",
+    "line": "ช่วย=chûai:f=help"
+  },
+  "word-do-like": {
+    "meaning": "like",
+    "line": "ชอบ=chɔ̂ɔp:f=like"
+  },
+  "word-do-live": {
+    "meaning": "be at, live",
+    "line": "อยู่=yùu:l=is_at"
+  },
+  "word-do-look": {
+    "meaning": "look, watch",
+    "line": "ดู=duu:m=look"
+  },
+  "word-do-love": {
+    "meaning": "love",
+    "line": "รัก=rák:h=love"
+  },
+  "word-do-make": {
+    "meaning": "do, make",
+    "line": "ทำ=tam:m=do"
+  },
+  "word-do-open": {
+    "meaning": "open, turn on",
+    "line": "เปิด=bpə̀ət:l=open"
+  },
+  "word-do-speak": {
+    "meaning": "speak",
+    "line": "พูด=pûut:f=speak"
+  },
+  "word-do-take": {
+    "meaning": "take, want (a thing)",
+    "line": "เอา=ao:m=take"
+  },
+  "word-do-use": {
+    "meaning": "use",
+    "line": "ใช้=chái:h=use"
+  },
+  "word-do-want": {
+    "meaning": "want to",
+    "line": "อยาก=yàak:l=want_to"
+  }
+}
