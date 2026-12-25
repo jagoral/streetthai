@@ -4,7 +4,7 @@ import { useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } fro
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ClipPart } from "../../audio/part-player.ts";
 import { TextRuler } from "../../components/text-ruler.tsx";
-import { ToneSyllable, type ToneGaps } from "../../components/tone-syllables.tsx";
+import { ToneSyllable, toneLineStyle, type ToneGaps } from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { meantWords, type MeantWord } from "./word-meanings.ts";
@@ -108,11 +108,7 @@ function Words({ words, clip, audio }: WordsProps) {
         <ul
           aria-label="Word by word"
           className="flex flex-wrap items-start gap-y-3 font-sound font-semibold"
-          style={{
-            columnGap: wordByWordGap,
-            fontSize: size.word,
-            lineHeight: `${size.wordLineHeight}px`,
-          }}
+          style={{ ...toneLineStyle(size, gaps), columnGap: wordByWordGap }}
         >
           {words.map((word) => {
             const part = partOf(clip, word);

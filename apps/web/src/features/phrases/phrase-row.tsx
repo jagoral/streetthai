@@ -1,4 +1,4 @@
-import type { PhraseCard, PhraseSummary, Voice } from "@streetthai/content";
+import type { PhraseCard, PhraseSummary, SpokenLine, Voice } from "@streetthai/content";
 import { phraseSizes } from "@streetthai/ui";
 import { Link } from "@tanstack/react-router";
 import { memo, useId } from "react";
@@ -75,7 +75,9 @@ export interface PlainRowProps {
 }
 
 /** The part of a Phrase Card that its row shows and plays. */
-export type RowCard = Pick<PhraseCard, "id" | "meaning" | "lines">;
+export interface RowCard extends Pick<PhraseCard, "id" | "meaning"> {
+  readonly lines: Readonly<Record<Voice, SpokenLine>>;
+}
 
 export interface PhraseRowProps {
   card: RowCard;
@@ -113,10 +115,7 @@ export const PhraseRow = memo(function PhraseRow({
   const arrow = useOpener(focusReturn, opener);
 
   return (
-    <li
-      data-slot="phrase-row"
-      className="relative flex items-center gap-1 pt-2.5 pb-1.5 pl-3 wrap-anywhere"
-    >
+    <li data-slot="phrase-row" className="phrase-row">
       {playable && (
         <PlaySurface
           playback={playback}
@@ -128,7 +127,7 @@ export const PhraseRow = memo(function PhraseRow({
           }}
         />
       )}
-      <div className="pointer-events-none relative flex min-w-0 flex-1 flex-col gap-1.5">
+      <div className="phrase-row-line">
         <p aria-hidden="true" className="text-ui-lead">
           {asTitle(card.meaning)}
         </p>
@@ -153,10 +152,8 @@ export const PhraseRow = memo(function PhraseRow({
         }}
         aria-label={`Open: ${card.meaning}`}
         className={cn(
-          "touch-control flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground",
-          playable
-            ? "relative transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100"
-            : "after:absolute after:inset-0",
+          "phrase-row-arrow",
+          !playable && "static after:absolute after:inset-0",
           playable && !active && "pointer-events-none opacity-0 focus-visible:opacity-100",
         )}
       >

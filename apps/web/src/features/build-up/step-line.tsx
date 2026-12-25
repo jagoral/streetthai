@@ -1,7 +1,12 @@
 import { stepSize, toneStrokePath, tones, type StepLayout } from "@streetthai/ui";
 import { useLayoutEffect, useRef, type RefObject } from "react";
 import { useVoiced } from "../../components/device-marks.tsx";
-import { ToneSyllable, RidingBall, type ToneGaps } from "../../components/tone-syllables.tsx";
+import {
+  ToneSyllable,
+  RidingBall,
+  toneLineStyle,
+  type ToneGaps,
+} from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { BallRide } from "../../ride/use-ball-ride.ts";
 import type { SwipeHand } from "../steps/use-swipe.ts";
@@ -110,10 +115,9 @@ export function StepLine({
           aria-hidden={!isHere}
           className="absolute origin-top-left whitespace-nowrap"
           style={{
+            ...toneLineStyle(place.size, stepGaps),
             left: place.x,
             top: place.y,
-            fontSize: place.size.word,
-            lineHeight: `${place.size.wordLineHeight}px`,
             visibility: isHere ? undefined : "hidden",
           }}
         >

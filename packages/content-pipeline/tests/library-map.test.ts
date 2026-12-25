@@ -49,10 +49,10 @@ test("the Sound Spelling intro has the words of its screens, and those that left
   expect(ids).toEqual(soundIntroScreens.flat());
 });
 
-test("free Topics hold 10-19 phrases, Pass Topics 10-22, in Scenes of 4-7", () => {
+test("free Topics hold 10-40 phrases, Pass Topics 10-22, in Scenes of 4-7", () => {
   const sizes = topics.map((topic) => ({
     id: topic.id,
-    most: topic.access === "free" ? 19 : 22,
+    most: topic.access === "free" ? 40 : 22,
     size: topic.scenes.reduce((sum, scene) => sum + scene.phrases.length, 0),
   }));
   expect(sizes.filter(({ size, most }) => size < 10 || size > most)).toEqual([]);

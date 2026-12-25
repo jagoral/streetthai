@@ -26,7 +26,7 @@ export function PlaySurface({ playback, meaning, onPlay, describedBy, current }:
       aria-describedby={describedBy}
       aria-current={current}
       onClick={onPlay}
-      className="absolute inset-0 rounded-3xl transition-colors duration-120 ease-settle select-none active:bg-tab-pill"
+      className="play-surface"
     />
   );
 }

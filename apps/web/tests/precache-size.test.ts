@@ -41,6 +41,12 @@ const largestPage: Readonly<Record<PhraseAccess, number>> = {
 /** An id in an address, or in the data that the page hands to the app. */
 const idInPage = /(?:phrases\/|phrase=|\bid:")([a-z0-9-]+)/g;
 
+/** The row of a phrase on a phone, and the one on a desktop. */
+const phraseInTopicPage = /<li data-slot="phrase-row".*?<\/li>|<li><a data-practice="".*?<\/li>/gs;
+
+/** The cards that the page hands to the app. */
+const cardsInTopicPage = /cards:\$R\[.*?(?=<\/script>)/gs;
+
 const { phrases, topics, hasSoundIntro } = createContentCatalog("internal", committedLibrary);
 const buildUps = topics.flatMap(({ scenes }) => scenes.flatMap((scene) => scene.buildUps));
 const pages = phrases.flatMap(({ id, access, replies }) =>
@@ -74,6 +80,24 @@ test("the page of a paid Topic has its text and no Sound Spelling, and no Topic 
       : [`${id}: ${size} bytes`];
   });
   expect(problems).toEqual([]);
+});
+
+test("a free Topic has room for 40 phrases, so the page never decides how many it has", () => {
+  const tooSmall = topics
+    .filter(({ access }) => access === "free")
+    .flatMap(({ id, scenes }) => {
+      const html = builtFile(`topics/${id}`).toString("utf8");
+      const count = total(scenes.map((scene) => scene.phrases.length));
+      const ofPhrases = [...html.matchAll(phraseInTopicPage), ...html.matchAll(cardsInTopicPage)];
+      const each = total(ofPhrases.map(([part]) => Buffer.byteLength(part))) / count;
+      const withForty = Buffer.byteLength(html) + (40 - count) * each;
+      expect(ofPhrases).toHaveLength(2 * count + 1);
+      console.log(
+        `The page of ${id} takes ${Math.round(each)} bytes a phrase, ${Math.round(withForty)} with 40 phrases.`,
+      );
+      return withForty <= ceiling.raw.topic.free ? [] : [`${id}: ${Math.round(withForty)} bytes`];
+    });
+  expect(tooSmall).toEqual([]);
 });
 
 test("no phrase page is larger than its ceiling, however many phrases there are", () => {

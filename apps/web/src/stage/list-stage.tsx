@@ -164,8 +164,7 @@ export interface RowCount {
 }
 
 /** The size, words, hover and focus ring of a row in a `ListPane`. */
-export const listStageRowClassName =
-  "flex min-h-11 shrink-0 items-center gap-1 rounded-[1.125rem] py-2.5 pr-3 pl-3.5 text-ui-md transition-[background-color,color] duration-120 ease-settle select-none hover:bg-muted active:bg-tab-pill focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground in-data-pointer:focus-visible:outline-transparent grand:min-h-12.5 grand:text-ui-lead-lg dark:hover:bg-card dark:active:bg-tab-pill";
+export const listStageRowClassName = "stage-list-row";
 
 /** One row of a `ListPane`. */
 export function ListRow({
@@ -208,10 +207,10 @@ export function ListRow({
         open && !isTopic && "font-medium",
         (quiet || (locked && !open)) && "text-muted-foreground",
         isTopic && "gap-2 text-ui-note leading-5.5 grand:text-ui-lead",
-        tune !== undefined && "min-h-17",
+        tune !== undefined && "min-h-17 grand:min-h-12.5",
       )}
     >
-      <span className="flex min-w-0 flex-1 flex-col wrap-anywhere">
+      <span className="stage-list-row-words">
         {oneLine ? <span className="truncate">{title}</span> : title}
         {tune}
         {detail !== undefined && (
@@ -221,9 +220,7 @@ export function ListRow({
         )}
       </span>
       {count !== undefined && <RowNumber>{count.number}</RowNumber>}
-      <span
-        className={cn("flex w-4 shrink-0 items-center", isTopic ? "justify-center" : "justify-end")}
-      >
+      <span className={cn("stage-list-row-end", isTopic && "justify-center")}>
         {locked ? (
           <LockIcon className="size-4 text-muted-foreground" />
         ) : (
