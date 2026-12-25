@@ -2,7 +2,9 @@ import { expect, test } from "vitest";
 import {
   conversationKey,
   createConversationStore,
+  placeKey,
 } from "../src/features/conversation/conversation-store.ts";
+import { places } from "../src/features/conversation/conversation-run.ts";
 import { noChoices } from "../src/features/conversation/conversation-steps.ts";
 
 const choices = { name: "Jo", country: "from-poland", occupation: undefined };
@@ -22,6 +24,37 @@ test("without storage the choices last until the app is closed", () => {
   expect(store.read()).toEqual(noChoices);
   store.keep(choices);
   expect(store.read()).toEqual(choices);
+});
+
+test("the open place is there after the app was closed, until the conversation is over", () => {
+  const local = storage();
+  const store = createConversationStore(() => local);
+  const reopened = () => createConversationStore(() => local).readPlace();
+  expect(reopened()).toBeUndefined();
+  for (const place of places.slice(1)) {
+    store.keepPlace(place);
+    expect(reopened()).toEqual(place);
+  }
+  store.forgetPlace();
+  expect(reopened()).toBeUndefined();
+});
+
+test("the first line is no place to go on from, because Start opens it", () => {
+  const store = createConversationStore(() => storage());
+  store.keepPlace({ part: "learn", key: "name" });
+  store.keepPlace({ part: "learn", key: "hello" });
+  expect(store.readPlace()).toBeUndefined();
+});
+
+test("without storage the place lasts until the app is closed, and an unknown one counts as nothing", () => {
+  const blocked = createConversationStore(() => {
+    throw new Error("blocked");
+  });
+  blocked.keepPlace({ part: "lines" });
+  expect(blocked.readPlace()).toEqual({ part: "lines" });
+  const local = storage();
+  local.setItem(placeKey, "learn something-old");
+  expect(createConversationStore(() => local).readPlace()).toBeUndefined();
 });
 
 test("something else under the key counts as nothing", () => {

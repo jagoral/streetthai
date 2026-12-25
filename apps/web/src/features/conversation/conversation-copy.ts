@@ -43,6 +43,13 @@ export function turnLabel(place: Place, speaker: Speaker): string {
   return knowsBee(place) ? "Bee says" : "Your neighbour says";
 }
 
+/** The button that leads back to the place where the conversation was left. */
+export function goOnLabel(place: Place, choices: Pick<Choices, "occupation">): string {
+  if (!("key" in place)) return "Go on to your lines";
+  if (place.part === "talk") return "Go on with Bee";
+  return `Go on from line ${keysOf("learn", choices).indexOf(place.key) + 1}`;
+}
+
 /** The English of a line, with the Learner's own word when it stands there. */
 export function meaningOfStep({ key, card }: ConversationStep, choices: Choices): string {
   if (key === "own-name") return choices.name === "" ? "My name’s …" : `My name’s ${choices.name}.`;

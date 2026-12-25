@@ -3,6 +3,9 @@ import { createFileRoute, useHydrated, useRouter } from "@tanstack/react-router"
 import { useEffect, useRef, useState, type Ref } from "react";
 import { useAccess } from "../../billing/access-store.ts";
 import { useAwaitsPaidAccess } from "../../billing/last-access.ts";
+import { addressOf } from "../../features/conversation/conversation-address.ts";
+import { goOnLabel } from "../../features/conversation/conversation-copy.ts";
+import type { Place } from "../../features/conversation/conversation-run.ts";
 import { otherVoice } from "../../features/conversation/conversation-steps.ts";
 import { loadHomeContent } from "../../features/home/home-content.ts";
 import { HomeScreen } from "../../features/home/home-screen.tsx";
@@ -68,9 +71,20 @@ function FirstPage() {
       startHere();
       return;
     }
-    conversationStore.noteWayIn("start");
+    lead("start", "");
+  }
+
+  /** Back to the line that was left, in silence. The page is there without a network too, or Home opens. */
+  async function resumeConversation(place: Place): Promise<void> {
+    const matches = await router.preloadRoute({ to: "/hello" });
+    if (matches === undefined || matches.some(({ status }) => status === "error")) startHere();
+    else lead("resume", addressOf(place));
+  }
+
+  function lead(way: "start" | "resume", hash: string): void {
+    conversationStore.noteWayIn(way);
     focusReturn.opened("landing-start");
-    void router.navigate({ to: "/hello" });
+    void router.navigate({ to: "/hello", hash, hashScrollIntoView: false });
   }
 
   return (
@@ -86,6 +100,7 @@ function FirstPage() {
           key="landing"
           content={landing}
           startRef={opener.ref}
+          onResume={landing.hasConversation ? resumeConversation : undefined}
           onStart={() => {
             if (landing.hasConversation) void openConversation(landing);
             else startHere();
@@ -100,12 +115,14 @@ interface LandingStatesProps {
   content: LandingContent;
   startRef: Ref<HTMLButtonElement>;
   onStart: () => void;
+  onResume: ((place: Place) => Promise<void>) | undefined;
 }
 
 /** The three states that the HTML holds. The one that was painted goes on as the live page. */
-function LandingStates({ content, startRef, onStart }: LandingStatesProps) {
-  const { audio, db, clock } = Route.useRouteContext();
+function LandingStates({ content, startRef, onStart, onResume }: LandingStatesProps) {
+  const { audio, db, clock, conversationStore } = Route.useRouteContext();
   const hydrated = useHydrated();
+  const left = hydrated && onResume !== undefined ? conversationStore.readPlace() : undefined;
   const { voice, isKnown } = useLearner(db);
   const [painted] = useState(() => db.learner.read().voice);
 
@@ -125,6 +142,13 @@ function LandingStates({ content, startRef, onStart }: LandingStatesProps) {
           clock={clock}
           onChoose={db.learner.chooseFirst}
           onStart={onStart}
+          resume={
+            left &&
+            onResume && {
+              label: goOnLabel(left, conversationStore.read()),
+              onResume: () => void onResume(left),
+            }
+          }
           startRef={startRef}
           isLive={hydrated}
           takeEarly={takeEarlyPress}
