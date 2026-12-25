@@ -153,7 +153,7 @@ Starter is the cheapest plan that covers both needs. A line costs about 10 credi
 **The library may cost 20,000 credits in total**, the owner decided, counted from 25 December 2026. What was recorded before is not in the count. `content:voice` counts and stops by itself:
 
 - Every ElevenLabs call goes through one `CreditMeter`, and no client can be built without it. It books what we expect a call to cost at most before the call is sent, and settles it with the cost the vendor reports. A refused request costs nothing. A call that broke off, or whose cost the vendor does not say, keeps its booking.
-- A Topic is not started when its estimate would pass the limit. The estimate counts the clips that are missing at what a character cost so far, or at one credit per character before anything is known. A take that is made again can cost more than the estimate, so each call is checked too.
+- A Topic is not started when its estimate would pass the limit. The estimate counts the clips that are missing at what a character cost so far, or, before anything is known, at one credit per character and two per clip for listening. A take that is made again can cost more than the estimate, so each call is checked too.
 - The count of every run is in `spending.json`; commit it after each run. A copy in the git folder that all worktrees share counts a run before it is merged and after its worktree is gone. Another computer knows only what is on `main`.
 - One recording runs at a time on a computer. A second one is refused, because two would not see each other's cost.
 - Only the owner raises the limit, which is `creditLimit` in `lib/credit-meter.ts`.

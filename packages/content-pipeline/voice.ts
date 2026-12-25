@@ -32,7 +32,9 @@ const { pack, reports, held, credits } = await recordTopic(
   repoRoot,
   { topicId, startedAt: new Date().toISOString() },
   createRecorder,
-).finally(() => console.log(`Commit ${libraryFiles.spending}: it counts the credits.`));
+).finally(() =>
+  console.log(`If ${libraryFiles.spending} changed, commit it: it counts the credits.`),
+);
 for (const { id, failure } of reports) {
   if (failure !== null) console.log(`FAIL ${id}: ${failure}`);
 }

@@ -331,7 +331,7 @@ describe("recording reads only what the owner merged", () => {
   });
 
   test("what main and an unmerged run spent stops the next one before it builds a recorder", async () => {
-    const { root, commit, push } = await repository();
+    const { root, commit, push, addWorktree } = await repository();
     await writeLibrary(root, complete);
     const spending = join(root, libraryFiles.spending);
     await writeFile(spending, JSON.stringify({ earlier: { characters: 5, credits: 5 } }));
@@ -350,8 +350,10 @@ describe("recording reads only what the owner merged", () => {
     const counted = parseSpending(await readFile(spending, "utf8"));
     expect(Object.keys(counted).toSorted()).toEqual(["draft 2027-01-05T09:00:00Z", "earlier"]);
     await writeFile(spending, "{}");
+    const other = join(root, "other-worktree");
+    addWorktree(other);
     const recorder = fakeRecorder();
-    await expect(recordTopic(root, runOf("draft"), recorder.create)).rejects.toBeInstanceOf(
+    await expect(recordTopic(other, runOf("draft"), recorder.create)).rejects.toBeInstanceOf(
       CreditLimitError,
     );
     expect(recorder.built).toEqual([]);
@@ -404,6 +406,7 @@ describe("recording reads only what the owner merged", () => {
         git("commit", "--quiet", "--no-verify", "--no-gpg-sign", "--message", "library");
       },
       push: () => git("push", "--quiet", "origin", "main"),
+      addWorktree: (path: string) => git("worktree", "add", "--quiet", "--detach", path),
     };
   }
 });

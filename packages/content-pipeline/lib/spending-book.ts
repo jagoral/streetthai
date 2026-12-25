@@ -9,8 +9,8 @@ import { parseSpending, type Spending } from "./parse/spending.ts";
 
 /** Thrown when another recording runs on this computer, because two would not see each other's cost. */
 export class RecordingInProgressError extends Error {
-  constructor(lock: string) {
-    super(`Another recording is running. If none is, delete ${lock}.`);
+  constructor(run: string, lock: string) {
+    super(`This recording is running: ${run}. If it is not, delete ${lock}.`);
     this.name = "RecordingInProgressError";
   }
 }
@@ -30,14 +30,16 @@ export interface SpendingBook {
  */
 export async function openSpendingBook(
   root: string,
+  run: string,
   sources: readonly LibrarySource[],
 ): Promise<SpendingBook> {
   const folder = join(await sharedGitFolder(root), "content-spending");
   const shared = join(folder, "spending.json");
   const lock = join(folder, "lock");
   await mkdir(folder, { recursive: true });
-  await writeFile(lock, "", { flag: "wx" }).catch((error: unknown) => {
-    throw existsSync(lock) ? new RecordingInProgressError(lock) : error;
+  await writeFile(lock, run, { flag: "wx" }).catch(async (error: unknown) => {
+    if (!existsSync(lock)) throw error;
+    throw new RecordingInProgressError(await readFile(lock, "utf8"), lock);
   });
   const close = () => rm(lock, { force: true });
   try {

@@ -19,7 +19,7 @@ export const voiceIds = {
 export interface ElevenLabsOptions {
   readonly apiKey: string;
   readonly fetch: typeof globalThis.fetch;
-  /** Every call is paid through it, so none can pass the owner's limit. */
+  /** Every call is paid through it, so recording stops at the owner's limit. */
   readonly meter: CreditMeter;
 }
 

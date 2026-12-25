@@ -47,10 +47,11 @@ export async function recordTopic(
       ...held.map(({ id, reasons }) => `${id}: ${reasons.join(" ")}`),
     ]);
   }
-  const book = await openSpendingBook(root, [await mergedMain(root), workingCopy(root)]);
+  const run = `${topicId} ${startedAt}`;
+  const book = await openSpendingBook(root, run, [await mergedMain(root), workingCopy(root)]);
   try {
     const { spent } = book;
-    const meter = new CreditMeter(spent, `${topicId} ${startedAt}`, book.save);
+    const meter = new CreditMeter(spent, run, book.save);
     const estimated = await estimatedCredits(
       await reuseClips(library.packOf(topicId), library.published),
       spent,
