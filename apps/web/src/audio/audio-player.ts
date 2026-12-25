@@ -36,6 +36,14 @@ export interface AudioPlayer {
   /** Stops the clip or the part that is playing, if any. */
   stop(): void;
   /**
+   * Keeps the clip that is playing where it is, in silence, until `goOn`. Its `play` stays pending, and
+   * its `clipTime` has the speed 0. `stop` and another clip end it as always. Does nothing when no clip is
+   * playing.
+   */
+  hold(): void;
+  /** Lets a clip that `hold` keeps sound on from the same place. */
+  goOn(): void;
+  /**
    * Changes the speed of the clip that is playing, with the pitch kept and no gap in the sound. Does
    * nothing when no clip is playing: the next `play` sets its own speed.
    */
@@ -51,7 +59,7 @@ export interface AudioPlayer {
 
 /** One reading of the clip that plays. */
 export interface ClipReading extends ClipTime {
-  /** Media seconds per second, as `playbackRate` or `setPlaybackRate` set it. */
+  /** Media seconds per second, as `playbackRate` or `setPlaybackRate` set it, and 0 while `hold` keeps it. */
   readonly speed: number;
 }
 
@@ -82,8 +90,10 @@ export function createHtmlAudioPlayer(
 ): AudioPlayer {
   let element: HTMLAudioElement | undefined;
   let finishCurrent: (() => void) | undefined;
+  let refuseCurrent: ((error: Error) => void) | undefined;
   let currentClip: AbortSignal | undefined;
   let heldUrl: string | undefined;
+  let isWaiting = false;
   // SHORTCUT: clips stay in memory until the app closes; drop old ones once a session loads 1,000.
   const loads = new Map<string, Promise<void>>();
   const inMemory = new Map<string, string>();
@@ -103,6 +113,7 @@ export function createHtmlAudioPlayer(
 
   function open(url: string, playbackRate: number): HTMLAudioElement {
     element ??= createElement();
+    isWaiting = false;
     parts.stop();
     element.pause();
     finishCurrent?.();
@@ -124,6 +135,7 @@ export function createHtmlAudioPlayer(
     parts.stop();
     prepared = undefined;
     currentClip = undefined;
+    isWaiting = false;
     finishCurrent?.();
     element?.pause();
   }
@@ -143,12 +155,13 @@ export function createHtmlAudioPlayer(
       currentClip = signal;
       const finished = new Promise<void>((resolve, reject) => {
         finishCurrent = resolve;
+        refuseCurrent = reject;
         const end = () => {
           if (audio.ended && !audio.muted) resolve();
         };
         audio.addEventListener("ended", end, { signal });
         const pause = () => {
-          if (!audio.paused) return;
+          if (!audio.paused || isWaiting) return;
           if (audio.ended) resolve();
           else reject(new DOMException("The browser paused the clip.", "NotAllowedError"));
         };
@@ -187,6 +200,19 @@ export function createHtmlAudioPlayer(
       parts.play(url, part);
     },
     stop,
+    hold() {
+      if (element === undefined || element.ended || currentClip?.aborted !== false) return;
+      isWaiting = true;
+      element.pause();
+    },
+    goOn() {
+      if (!isWaiting || element === undefined || currentClip?.aborted !== false) return;
+      isWaiting = false;
+      const clip = currentClip;
+      element.play().catch((error) => {
+        if (currentClip === clip) refuseCurrent?.(error);
+      });
+    },
     setPlaybackRate(playbackRate) {
       if (element === undefined || currentClip?.aborted !== false) return;
       element.playbackRate = playbackRate;
@@ -194,7 +220,8 @@ export function createHtmlAudioPlayer(
     clipTime() {
       if (element === undefined || element.muted || currentClip?.aborted !== false)
         return undefined;
-      const { currentTime: position, duration: length, playbackRate: speed } = element;
+      const { currentTime: position, duration: length, playbackRate } = element;
+      const speed = isWaiting ? 0 : playbackRate;
       return Number.isFinite(length) && length > 0 ? { position, length, speed } : undefined;
     },
   };

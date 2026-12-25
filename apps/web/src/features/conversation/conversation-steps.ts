@@ -1,0 +1,170 @@
+import type {
+  ConversationCard,
+  FirstConversation,
+  Syllable,
+  Voice,
+  WordLine,
+} from "@streetthai/content";
+import { meantWords } from "../phrases/word-meanings.ts";
+
+/** What the Learner said about themselves. It stays on this device. */
+export interface Choices {
+  /** Empty until they write one. */
+  readonly name: string;
+  /** The id of a country, or `another` for one without a line. */
+  readonly country: string | undefined;
+  /** The id of an occupation, or `none`, which takes the question back. */
+  readonly occupation: string | undefined;
+}
+
+export type StepKey = (typeof stepKeys)[number];
+
+/** `learn`: line by line. `talk`: the same conversation from memory, which the Learner begins. */
+export type Part = "learn" | "talk";
+
+export type Speaker = "you" | "neighbour";
+
+export interface StepWord {
+  readonly syllables: readonly Syllable[];
+  readonly meaning: string;
+  /** Whether the Learner puts their own word here, such as their name. */
+  readonly isGap: boolean;
+}
+
+/** One line of the conversation, in the voice of the one who says it. */
+export interface ConversationStep {
+  readonly key: StepKey;
+  readonly speaker: Speaker;
+  readonly card: ConversationCard;
+  readonly line: WordLine;
+  readonly words: readonly StepWord[];
+}
+
+export const noChoices: Choices = { name: "", country: undefined, occupation: undefined };
+
+/** The keys of the lines in the order they are said. A question that was taken back is not among them. */
+export function keysOf(
+  part: Part,
+  { occupation }: Pick<Choices, "occupation">,
+): readonly StepKey[] {
+  return stepKeys.filter((key) => {
+    if (key === "own-hello") return part === "talk";
+    return occupation !== "none" || (key !== "ask-work" && key !== "own-work");
+  });
+}
+
+export function speakerOf(key: StepKey): Speaker {
+  return neighbourKeys.some((one) => one === key) ? "neighbour" : "you";
+}
+
+/** The word of the line that the Learner replaces by their own, or `undefined` when there is none. */
+export function gapAt(key: StepKey, { country }: Pick<Choices, "country">): number | undefined {
+  if (key === "own-name") return 1;
+  return key === "own-country" && country === "another" ? 2 : undefined;
+}
+
+/** The line behind a key. The neighbour has the other voice than the Learner. */
+export function stepOf(
+  conversation: FirstConversation,
+  key: StepKey,
+  { voice, choices }: StepLook,
+): ConversationStep {
+  const speaker = speakerOf(key);
+  const card = cardOf(conversation, key, choices);
+  const line = card.lines[speaker === "you" ? voice : otherVoice(voice)];
+  const gap = gapAt(key, choices);
+  const words = meantWords(line).map(({ syllables, meaning }, index) => ({
+    syllables,
+    meaning,
+    isGap: index === gap,
+  }));
+  return { key, speaker, card, line, words };
+}
+
+export interface StepLook {
+  /** The voice of the Learner's polite word. */
+  readonly voice: Voice;
+  readonly choices: Choices;
+}
+
+/** What was kept, without the countries and occupations that this conversation does not have. */
+export function knownChoices(
+  { countries, occupations }: FirstConversation,
+  { name, country, occupation }: Choices,
+): Choices {
+  return {
+    name,
+    country: country === undefined || knows(countries, country) ? country : "another",
+    occupation: occupation === undefined || knows(occupations, occupation) ? occupation : "none",
+  };
+}
+
+/** What the Learner says in the conversation, their own hello first. */
+export function ownKeys(choices: Pick<Choices, "occupation">): readonly StepKey[] {
+  return keysOf("talk", choices).filter((key) => speakerOf(key) === "you");
+}
+
+/** Sound Spelling as it is written and read out, such as `sà-wàt-dii`. */
+export function spelled(syllables: readonly Pick<Syllable, "soundSpelling">[]): string {
+  return syllables.map(({ soundSpelling }) => soundSpelling).join("-");
+}
+
+export function otherVoice(voice: Voice): Voice {
+  return voice === "male" ? "female" : "male";
+}
+
+const stepKeys = [
+  "own-hello",
+  "hello",
+  "own-name",
+  "ask-name",
+  "name",
+  "ask-country",
+  "own-country",
+  "ask-work",
+  "own-work",
+  "nice",
+  "nice-too",
+] as const;
+
+const neighbourKeys = [
+  "hello",
+  "name",
+  "ask-country",
+  "ask-work",
+  "nice-too",
+] as const satisfies readonly StepKey[];
+
+function knows(cards: readonly ConversationCard[], id: string): boolean {
+  return cards.some((card) => card.id === id);
+}
+
+function cardOf(
+  { lines, countries, occupations }: FirstConversation,
+  key: StepKey,
+  { country, occupation }: Choices,
+): ConversationCard {
+  switch (key) {
+    case "own-hello":
+    case "hello":
+      return lines.hello;
+    case "own-name":
+      return lines.myName;
+    case "ask-name":
+      return lines.askName;
+    case "name":
+      return lines.beeName;
+    case "ask-country":
+      return lines.askCountry;
+    case "own-country":
+      return countries.find(({ id }) => id === country) ?? lines.exampleCountry;
+    case "ask-work":
+      return lines.askWork;
+    case "own-work":
+      return occupations.find(({ id }) => id === occupation) ?? occupations[0] ?? lines.askWork;
+    case "nice":
+      return lines.niceToMeetYou;
+    case "nice-too":
+      return lines.niceToMeetYouToo;
+  }
+}

@@ -37,6 +37,8 @@ export function putThaiFirst(player: AudioPlayer, sounds: ClickSounds): ThaiFirs
         current = undefined;
         player.stop();
       },
+      hold: () => player.hold(),
+      goOn: () => player.goOn(),
       setPlaybackRate: (playbackRate) => player.setPlaybackRate(playbackRate),
       clipTime: () => player.clipTime(),
     },

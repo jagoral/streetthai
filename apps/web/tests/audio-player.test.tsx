@@ -112,6 +112,39 @@ test.concurrent("a part ends the clip that plays, and a whole clip still plays a
   expect(elements[0]?.ended).toBe(true);
 });
 
+test.concurrent("a clip that is held in the middle is silent until it goes on, and then ends", async () => {
+  const { player, elements } = recordingPlayer();
+  let isOver = false;
+
+  await tap(async () => {
+    const playing = player.play(clipUrl).then(() => (isOver = true));
+    await nextEvent(elements[0], "playing");
+    const paused = nextEvent(elements[0], "pause");
+    player.hold();
+    await paused;
+    expect([elements[0]?.paused, isOver, player.clipTime()?.speed]).toEqual([true, false, 0]);
+    player.goOn();
+    await playing;
+  });
+
+  expect([elements[0]?.ended, isOver]).toEqual([true, true]);
+});
+
+test.concurrent("stop ends a clip that is held, and it does not go on after that", async () => {
+  const { player, elements } = recordingPlayer();
+
+  await tap(async () => {
+    const playing = player.play(clipUrl);
+    await nextEvent(elements[0], "playing");
+    player.hold();
+    player.stop();
+    await playing;
+  });
+  player.goOn();
+
+  expect(elements[0]?.paused).toBe(true);
+});
+
 test.concurrent("a clip that cannot load rejects, and the next clip still plays", async () => {
   const { player, elements } = recordingPlayer();
 
