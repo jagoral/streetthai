@@ -58,6 +58,13 @@ const committedPackEntries: readonly PackEntry[] = [
     },
   },
   {
+    id: "fruit",
+    async load() {
+      const module = await import("../../../src/content/packs/fruit.json");
+      return module.default;
+    },
+  },
+  {
     id: "getting-around",
     async load() {
       const module = await import("../../../src/content/packs/getting-around.json");

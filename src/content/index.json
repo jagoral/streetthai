@@ -1695,6 +1695,224 @@
     ]
   },
   {
+    "id": "fruit",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": false,
+    "topic": {
+      "title": "Fruit",
+      "access": "pass",
+      "story": "The fruit seller waves you over. You taste, you ask, and you finally meet a durian. You pick your own mangoes and leave with a kilo and a cold shake.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "taste-first",
+          "title": "Taste first",
+          "phrases": ["is-it-sweet", "try-a-piece", "never-eaten-durian", "like-mango-best"]
+        },
+        {
+          "id": "buy-by-the-kilo",
+          "title": "Buy by the kilo",
+          "phrases": [
+            "price-per-kilo",
+            "pick-them-myself",
+            "kilo-of-mangoes",
+            "ripe-for-today",
+            "cut-it-for-me",
+            "watermelon-shake"
+          ]
+        }
+      ],
+      "bestKnown": "price-per-kilo",
+      "strokes": {
+        "male": [
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ]
+      },
+      "hasPreviewAudio": true
+    },
+    "phrases": [
+      {
+        "id": "is-it-sweet",
+        "status": "generated",
+        "meaning": "Is it sweet?",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "try-a-piece",
+        "status": "generated",
+        "meaning": "Can I try a piece?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "never-eaten-durian",
+        "status": "generated",
+        "meaning": "I've never eaten durian.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "like-mango-best",
+        "status": "generated",
+        "meaning": "I like mango best.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "price-per-kilo",
+        "status": "generated",
+        "meaning": "How much is a kilo?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "pick-them-myself",
+        "status": "generated",
+        "meaning": "Can I pick them myself?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "kilo-of-mangoes",
+        "status": "generated",
+        "meaning": "One kilo of mangoes, please.",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "ripe-for-today",
+        "status": "generated",
+        "meaning": "I'll eat them today.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "cut-it-for-me",
+        "status": "generated",
+        "meaning": "Please peel it for me.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "watermelon-shake",
+        "status": "generated",
+        "meaning": "One watermelon shake, please.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      }
+    ],
+    "words": [
+      {
+        "id": "build-like",
+        "status": "generated",
+        "meaning": "like",
+        "isVoiced": true
+      },
+      {
+        "id": "build-like-mango",
+        "status": "generated",
+        "meaning": "I like mango.",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": [
+      {
+        "id": "build-up-like",
+        "steps": [
+          {
+            "word": "build-like"
+          },
+          {
+            "word": "build-like-mango"
+          },
+          {
+            "phrase": "like-mango-best"
+          }
+        ],
+        "meaning": "like",
+        "tones": {
+          "male": ["falling", "high", "falling"],
+          "female": ["falling", "high", "falling"]
+        }
+      }
+    ]
+  },
+  {
     "id": "getting-around",
     "automatedChecksPassed": true,
     "spotCheck": null,
