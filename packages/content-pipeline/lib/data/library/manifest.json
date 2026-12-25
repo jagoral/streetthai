@@ -6118,7 +6118,7 @@
             "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
             "They may reply: At four in the afternoon.",
             "They may reply: After lunch.",
-            "From an earlier review: The tip, in exactly these words: Ask this before you pay, so that you know how long you can stay."
+            "From an earlier review: Keep the line, the Word Meanings and the first reply. The second reply uses everyday words for lunch: after, eat, rice, noon. The tip, in exactly these words: Ask this before you pay, so that you know how long you can stay."
           ]
         },
         {
@@ -6387,9 +6387,9 @@
           "notes": [
             "The line means: Thank you so much for today.",
             "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: It was my pleasure.",
+            "They may reply: Thank you for coming.",
             "They may reply: Come again any time.",
-            "From an earlier review: Today, thank you, a lot, and a warm ná before the polite word. Keep the tip."
+            "From an earlier review: Keep the line, the Word Meanings, the tip and the second reply. The first reply is what a host says at the door: thank you, that, come, softener."
           ]
         },
         {
@@ -9813,7 +9813,7 @@
           "intent": "Say \"head\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm."
+            "Do not touch anyone's head, the most respected part. Pǒm is hair, and also a man's word for I."
           ]
         },
         {
@@ -9823,7 +9823,7 @@
           "intent": "Say \"hair\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm."
+            "Do not touch anyone's head, the most respected part. Pǒm is hair, and also a man's word for I."
           ]
         },
         {
@@ -9833,7 +9833,7 @@
           "intent": "Say \"face\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm."
+            "Do not touch anyone's head, the most respected part. Pǒm is hair, and also a man's word for I."
           ]
         },
         {
@@ -9843,7 +9843,7 @@
           "intent": "Say \"eye\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm."
+            "Do not touch anyone's head, the most respected part. Pǒm is hair, and also a man's word for I."
           ]
         },
         {
@@ -9853,7 +9853,7 @@
           "intent": "Say \"ear\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm."
+            "Do not touch anyone's head, the most respected part. Pǒm is hair, and also a man's word for I."
           ]
         },
         {
@@ -9863,7 +9863,7 @@
           "intent": "Say \"nose\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm."
+            "Do not touch anyone's head, the most respected part. Pǒm is hair, and also a man's word for I."
           ]
         },
         {
@@ -9873,7 +9873,7 @@
           "intent": "Say \"mouth\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm."
+            "Do not touch anyone's head, the most respected part. Pǒm is hair, and also a man's word for I."
           ]
         },
         {
@@ -9883,7 +9883,7 @@
           "intent": "Say \"tooth\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm."
+            "Do not touch anyone's head, the most respected part. Pǒm is hair, and also a man's word for I."
           ]
         },
         {
@@ -9893,13 +9893,13 @@
           "intent": "Say \"neck\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm."
+            "Do not touch anyone's head, the most respected part. Pǒm is hair, and also a man's word for I."
           ]
         }
       ],
       "buildUps": [],
       "wordSet": {
-        "note": "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm.",
+        "note": "Do not touch anyone's head, the most respected part. Pǒm is hair, and also a man's word for I.",
         "endsOn": "a-haircut"
       }
     },

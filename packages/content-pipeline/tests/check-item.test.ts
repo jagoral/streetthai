@@ -285,6 +285,11 @@ describe("checkWord", () => {
     });
   });
 
+  test("allows the word for hair, which is a pronoun only when it means I", () => {
+    const hair = checkWord(marketWord, generatedWord({ line: "ผม=pǒm:r=hair" }));
+    expect(hair.ok).toBe(true);
+  });
+
   test.each([
     ["a word without its meaning", { line: "ตลาด=dtà:l-làat:l" }],
     ["Thai that does not divide", { line: "ตลาด=dtà:l=market" }],

@@ -162,7 +162,7 @@ export const sea: MapTopic = {
           meaning: "What time does the boat come back?",
           intent:
             "Ask when the boat returns: boat, come back, what time. Name the boat, or it can be heard as 'when do you go home?'.",
-          hint: "The tip, in exactly these words: Ask this before you pay, so that you know how long you can stay.",
+          hint: "Keep the line, the Word Meanings and the first reply. The second reply uses everyday words for lunch: after, eat, rice, noon. The tip, in exactly these words: Ask this before you pay, so that you know how long you can stay.",
           sentence: "question",
           to: "staff",
           verbs: ["come"],

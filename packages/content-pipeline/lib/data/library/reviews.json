@@ -14441,6 +14441,28 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "673050b541d3b65d23dfdddd0a7045e97baa2d83c7f93fec094ebffb572fff58",
+      "backTranslation": {
+        "line": "Thank you very much for today. (polite and warm, male speaker)",
+        "replies": [
+          "Thank you for coming. (polite, male speaker)",
+          "You can come again any time. (polite, male speaker)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "thank-you-so-much": [
@@ -17677,6 +17699,30 @@
       },
       "problems": [
         "The card says \"come back\" but the Word Meaning says \"go back\". The Thai has no direction word, so the card should use one wording, such as \"go back\" or \"return\", in both places."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "7127cfe885e65f81f6e203b9a9fc55e64a601ec11e47edf98e851d5c923cadfd",
+      "backTranslation": {
+        "line": "What time does the boat go back? (polite, male speaker)",
+        "replies": [
+          "Four in the afternoon. (polite, male speaker)",
+          "After lunch. (literally, after eating lunch; polite, male speaker)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The card's meaning says \"come back\", but the Word Meaning says \"go back\". The Thai verb covers both, so the card leaves open whether the time is when the boat leaves for the return trip or when it arrives back at the pier. The tip about how long you can stay points to the departure. Use one wording in both places."
       ],
       "better": null,
       "date": "2026-12-25"
@@ -20967,6 +21013,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "c59f0e5e5959ca37764dc51d8be9219e94812ab8aa48a2d1bdbb8575fc354b37",
+      "backTranslation": {
+        "line": "Play football (soccer); literally, kick a ball",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-foreigner": [
@@ -21386,6 +21451,27 @@
       },
       "problems": [
         "In everyday speech people say only the second syllable for hair. This full form is clear on its own, because the short word is also the male word for \"I\", but it is longer and a little more careful than normal speech."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "14980f4e1426019ea4d773346b2f8e044208d54db4e3a1f15e782d11f5b2a652",
+      "backTranslation": {
+        "line": "I / me (said by a man, polite). On its own the same word can also mean \"hair\" (on the head).",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Said on its own, this word is heard first as the male word for \"I\"; it means \"hair\" only in context. It is the right everyday word for hair on the head, but the card has no tip that says it sounds the same as \"I\"."
       ],
       "better": null,
       "date": "2026-12-25"
@@ -23505,6 +23591,25 @@
       "textHash": "55512bc0f05591c2cac9f3a7fe52410e50e72acc10407da2b9e26620c8acfaf9",
       "backTranslation": {
         "line": "Programmer.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "4a2c24b2b9da289f14197542fd71344963892f11eaa8379d36d1d62e9715a2f3",
+      "backTranslation": {
+        "line": "Programmer (a computer programmer, as a job)",
         "replies": []
       },
       "scores": {
