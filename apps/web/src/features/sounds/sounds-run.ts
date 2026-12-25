@@ -23,8 +23,14 @@ export interface SoundsRun {
 export interface Saying {
   readonly kind: "list" | "one";
   readonly word: number;
-  /** `pause` before the next word of a list, `near` in the end of the pause, when the ball comes in. */
-  readonly part: "pause" | "near" | "sounds";
+  /**
+   * `repeat` after a word that the Learner is asked to repeat, also after the last one, when the screen
+   * already counts as heard. `pause` before the next word of any other list, `near` in the end of both,
+   * when the ball comes to the next word.
+   */
+  readonly part: "repeat" | "pause" | "near" | "sounds";
+  /** How long the time to repeat the word is, in ms. */
+  readonly repeatTime?: number;
 }
 
 export type ScreenWay = "next" | "back" | "swipe" | "at-once";
@@ -42,13 +48,19 @@ export type SoundsEvent =
   | { readonly type: "tapped"; readonly word: number }
   | { readonly type: "stopped" }
   /** The clip of the word ended, or could not play. */
-  | { readonly type: "said"; readonly failed: boolean; readonly words: number }
-  | { readonly type: "neared" }
+  | {
+      readonly type: "said";
+      readonly failed: boolean;
+      readonly words: number;
+      /** From `repeatTimeOf`, on a screen that asks the Learner to repeat its words. */
+      readonly repeatTime?: number | undefined;
+    }
+  | { readonly type: "neared"; readonly words: number }
   | { readonly type: "started" }
   /** A finger took the words, which ends what is said. */
   | { readonly type: "moved" };
 
-/** The time between two words, in ms. Slower does not stretch it. */
+/** The time between two words that are only listened to, in ms. Slower does not stretch it. */
 export const pauseTime = 400;
 /** How long before a word the ball comes in, in ms. */
 export const nearTime = 120;
@@ -119,22 +131,31 @@ export function soundsRun(run: SoundsRun, event: SoundsEvent): SoundsRun {
       const hasFailed = run.hasFailed || event.failed;
       if (saying.kind === "one") return { ...run, saying: undefined, hasFailed };
       const hasSounded = run.hasSounded || !event.failed;
-      if (saying.word + 1 >= event.words) {
-        const heard = hasSounded ? withHeard(run) : run.heard;
-        return { ...run, saying: undefined, hasFailed, hasSounded, heard };
-      }
-      return {
-        ...run,
-        hasFailed,
-        hasSounded,
-        saying: { kind: "list", word: saying.word + 1, part: "pause" },
-      };
+      const isLast = saying.word + 1 >= event.words;
+      const heard = isLast && hasSounded ? withHeard(run) : run.heard;
+      const next = { ...run, hasFailed, hasSounded, heard };
+      const { repeatTime } = event;
+      if (repeatTime !== undefined && !event.failed)
+        return { ...next, saying: { ...saying, part: "repeat", repeatTime } };
+      if (isLast) return { ...next, saying: undefined };
+      return { ...next, saying: { kind: "list", word: saying.word + 1, part: "pause" } };
     }
     case "neared":
-      return saying?.part === "pause" ? { ...run, saying: { ...saying, part: "near" } } : run;
+      if (saying?.part === "pause") return { ...run, saying: { ...saying, part: "near" } };
+      if (saying?.part !== "repeat") return run;
+      if (saying.word + 1 >= event.words) return { ...run, saying: undefined };
+      return { ...run, saying: { kind: "list", word: saying.word + 1, part: "near" } };
     case "started":
       return saying === undefined ? run : { ...run, saying: { ...saying, part: "sounds" } };
   }
+}
+
+/**
+ * The time in which the Learner repeats a word, in ms: as long as the word took, and 0.8 s to begin. After a
+ * slower word it is longer, because a Learner says a word at the speed at which they heard it.
+ */
+export function repeatTimeOf(clipSeconds: number, playbackRate: number): number {
+  return (clipSeconds / playbackRate) * 1000 + timeToBegin;
 }
 
 /** What the two buttons do. A single word that is said can be stopped, and does not count as the list. */
@@ -145,6 +166,8 @@ export function soundsButtons({ screen, heard, saying, waits }: SoundsRun): Step
   if (waits) return { main: "next", side: "play" };
   return { main: "play", side: "next" };
 }
+
+const timeToBegin = 800;
 
 function withHeard({ heard, screen }: SoundsRun): ReadonlySet<number> {
   return new Set([...heard, screen]);

@@ -25,6 +25,8 @@ export interface SoundScreen {
   readonly text: readonly CopyPart[];
   /** The tone of its stroke at the top. */
   readonly tone: Tone;
+  /** Whether Play leaves time to repeat each word. */
+  readonly isRepeated: boolean;
   readonly labels: Readonly<Partial<Record<SoundIntroWordId, WordLabel>>>;
 }
 
@@ -34,6 +36,7 @@ export const soundScreens: readonly SoundScreen[] = [
     title: "Tone changes meaning",
     text: [{ text: "Thai has five tones, and the line shows how your voice moves." }],
     tone: "falling",
+    isRepeated: false,
     labels: {
       "intro-rice": { parts: [{ text: "rice" }], after: "falling tone" },
       "intro-white": { parts: [{ text: "white" }], after: "rising tone" },
@@ -43,6 +46,7 @@ export const soundScreens: readonly SoundScreen[] = [
     title: "Short and long vowels",
     text: [{ text: "A vowel written twice is long." }],
     tone: "low",
+    isRepeated: false,
     labels: {
       "intro-card": { parts: [{ text: "card" }], after: "short vowel", spoken: "short vowel" },
       "intro-baht": { parts: [{ text: "baht" }], after: "long vowel", spoken: "long vowel" },
@@ -51,7 +55,7 @@ export const soundScreens: readonly SoundScreen[] = [
   {
     title: "Similar consonants",
     text: [
-      { text: "Say bp, dt and g without a puff of air, as in s" },
+      { text: "Listen and repeat. Say bp, dt and g with no puff of air, as in s" },
       { text: "p", look: "under" },
       { text: "ot, s" },
       { text: "t", look: "under" },
@@ -60,6 +64,7 @@ export const soundScreens: readonly SoundScreen[] = [
       { text: "y." },
     ],
     tone: "low",
+    isRepeated: true,
     labels: {
       "intro-shoulder": likeEnglish("b", "", "b", "ed"),
       "intro-forest": likeEnglish("bp", "s", "p", "ot"),
@@ -82,9 +87,10 @@ export const soundScreens: readonly SoundScreen[] = [
       { text: ", and repeat." },
     ],
     tone: "mid",
+    isRepeated: true,
     labels: {
       "intro-return": { parts: [{ text: "give back" }] },
-      "intro-exchange": { parts: [{ text: "exchange" }] },
+      "intro-already": { parts: [{ text: "already" }] },
       "intro-tell": { parts: [{ text: "tell" }] },
       "intro-you-to-a-close-friend": { parts: [{ text: "you (to a close friend)" }] },
     },

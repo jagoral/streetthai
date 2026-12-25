@@ -1,10 +1,11 @@
 import { expect, test } from "vitest";
-import { parseStudioPack } from "@streetthai/content";
+import { parseStudioPack, soundIntroScreens } from "@streetthai/content";
 import frozenLibrary from "../../../src/content/fixtures/frozen-library.json";
 import {
   buildUps,
   introWords,
   people,
+  proposals,
   toneItems,
   topics,
   verbFamilies,
@@ -36,11 +37,16 @@ test("the library has the agreed size", () => {
   expect(phrases.length).toBeGreaterThanOrEqual(190);
   expect(phrases.length).toBeLessThanOrEqual(230);
   expect(buildUps).toHaveLength(8);
-  expect(introWords).toHaveLength(13);
   expect(toneItems).toHaveLength(40);
   const words = wordSets.flatMap((set) => set.words);
   expect(words.length).toBeGreaterThanOrEqual(75);
   expect(words.length).toBeLessThanOrEqual(100);
+});
+
+test("the Sound Spelling intro has the words of its screens, and those that left it are proposed as cut", () => {
+  const cut = new Set(proposals.filter(({ decision }) => decision === "Cut").map(({ id }) => id));
+  const ids = introWords.map(({ id }) => id).filter((id) => !cut.has(id));
+  expect(ids).toEqual(soundIntroScreens.flat());
 });
 
 test("Topics hold 10-20 phrases in Scenes of 4-7", () => {

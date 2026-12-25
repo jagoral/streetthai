@@ -24,11 +24,13 @@ import {
 } from "../steps/step-buttons.ts";
 import { previewNote } from "../phrases/stage-cards.tsx";
 import { afterTime } from "../price-drill/after-time.ts";
+import { soundScreens } from "./sound-screens.ts";
 import {
   soundsButtons,
   nearTime,
   openSounds,
   pauseTime,
+  repeatTimeOf,
   soundsRun,
   type ScreenWay,
   type SoundsRun,
@@ -49,8 +51,13 @@ export interface SoundsOptions {
 /** One word of the intro as its screen plays it. */
 export interface SaidWord {
   readonly line: SpokenLine;
-  /** For the ball: it is on the word a moment before the clip sounds, until the clip ends. */
+  /**
+   * For the ball: it is on the word a moment before the clip sounds, until the clip ends. When the Learner is
+   * asked to repeat the word, it rests at the end of the line for that time.
+   */
   readonly playback: Pick<ClipPlayback, "status" | "clipTime">;
+  /** Whether the Learner is to repeat the word now. */
+  readonly isToRepeat: boolean;
   /** Another number means that the word is said again from its start. */
   readonly turn: number;
 }
@@ -110,13 +117,24 @@ export function useSounds({
   const isLast = screen === lines.length - 1;
   const sounds = saying?.part === "sounds";
   const isSlower = useSlower(slower);
+  const playbackRate = isSlower ? slowerRate : 1;
+  const clip = words[saying?.word ?? 0]?.clip;
   const playback = useClipPlayback({
     audio,
-    url: words[saying?.word ?? 0]?.clip?.url,
+    url: clip?.url,
     autoPlay: sounds,
     turn: run.turn,
-    playbackRate: isSlower ? slowerRate : 1,
-    onEnd: () => send({ type: "said", failed: false, words: words.length }),
+    playbackRate,
+    onEnd: () =>
+      send({
+        type: "said",
+        failed: false,
+        words: words.length,
+        repeatTime:
+          soundScreens[screen]?.isRepeated === true && clip?.timing !== undefined
+            ? repeatTimeOf(clip.timing.length, playbackRate)
+            : undefined,
+      }),
   });
   const { status, prepare } = playback;
   const buttons = soundsButtons(run);
@@ -137,12 +155,15 @@ export function useSounds({
   }, [inTheTap, run.isStill, run.waits]);
 
   const part = saying?.part;
+  const silence = saying?.repeatTime ?? pauseTime;
   useEffect(() => {
-    if (part === "pause")
-      return afterTime(motion, pauseTime - nearTime, () => send({ type: "neared" }));
+    if (part === "pause" || part === "repeat")
+      return afterTime(motion, silence - nearTime, () =>
+        send({ type: "neared", words: words.length }),
+      );
     if (part === "near") return afterTime(motion, nearTime, () => send({ type: "started" }));
     return undefined;
-  }, [motion, part, saying?.word]);
+  }, [motion, part, saying?.word, silence, words.length]);
 
   const isReady = useRested(isLast && run.isStill, motion);
   const beganReady = useRef<boolean | undefined>(undefined);
@@ -150,8 +171,8 @@ export function useSounds({
   const heardNow = useRef<HeardNow>({ line: undefined, clipTime: playback.clipTime });
   useLayoutEffect(() => {
     heardNow.current = {
-      line: sounds ? words[saying.word] : undefined,
-      clipTime: playback.clipTime,
+      line: sounds || part === "repeat" ? words[saying?.word ?? 0] : undefined,
+      clipTime: part === "repeat" ? atItsEnd(clip?.timing?.length) : playback.clipTime,
     };
   });
   const clocks = useMemo(
@@ -207,6 +228,7 @@ export function useSounds({
             at === screen && saying?.word === index && saying.part !== "pause" ? "playing" : "idle",
           clipTime: clocks[at]?.[index] ?? never,
         },
+        isToRepeat: at === screen && saying?.word === index && saying.part === "repeat",
         turn: run.turn,
       })),
     ),
@@ -271,6 +293,11 @@ function namesOf({ main, side }: StepButtons, isLast: boolean): ButtonNames {
     main: main === "next" ? (isLast ? "Done" : "Next") : names[main],
     side: side === "next" ? (isLast ? "Done" : "Next, without playing") : names[side],
   };
+}
+
+/** The reading of a clip that is over. */
+function atItsEnd(length: number | undefined): ClipPlayback["clipTime"] {
+  return () => (length === undefined ? undefined : { position: length, length, speed: 0 });
 }
 
 const never = () => undefined;
