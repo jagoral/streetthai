@@ -437,6 +437,7 @@ test("a word that is replaced while it moves fades where it is", async () => {
 test("a second choice while the first page still fades does not bring that page back", async () => {
   await page.viewport(1280, 800);
   const { time } = mountLanding();
+  await expect.element(kráp).toBeVisible();
   await userEvent.keyboard("1");
   await time.pass(70);
   await userEvent.keyboard("2");
