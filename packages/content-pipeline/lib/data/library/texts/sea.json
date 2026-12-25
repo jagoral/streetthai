@@ -56,9 +56,9 @@
     "line": "มี=mii:m=have ร่ม=rôm:f=umbrella ไหม=mái:h=or_not? *",
     "replies": [
       {
-        "meaning": "Yes, here you are.",
+        "meaning": "Yes, I do.",
         "question": false,
-        "line": "มี=mii:m _ นี่=nîi:f *"
+        "line": "มี=mii:m *"
       },
       {
         "meaning": "No, but it will stop soon.",

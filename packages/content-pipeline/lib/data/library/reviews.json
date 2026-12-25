@@ -3343,6 +3343,25 @@
       ],
       "better": "ขอโทษครับ ไม่ได้ตั้งใจ",
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "c251d80110d678d196182936d44eb5245e8ee8fc5a44750f3d27b3a3b8d903b1",
+      "backTranslation": {
+        "line": "I didn't mean to. / It wasn't on purpose.",
+        "replies": ["That's all right.", "It's a small thing. / No big deal."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "didnt-order-this": [
@@ -5410,6 +5429,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "13b4d8ae1e36914b24d9533003aaf936fc0baa74042fd1a40358688144eda320",
+      "backTranslation": {
+        "line": "Do you have an umbrella?",
+        "replies": ["Yes, I do.", "No, but it'll stop soon."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "The second reply says that it will stop soon, but neither the reply nor the rest of the card mentions rain, so a learner may not know what will stop. Name the rain in the reply, or say in the tip that it is raining."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "have-it-in-black": [
@@ -5456,6 +5496,25 @@
       "backTranslation": {
         "line": "Do you have it in black? / Do you have black?",
         "replies": ["Yes, here it is.", "The black ones are sold out."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "e275693910c1d792caaefd230647885b10cb8d867103d8df5148e39d5059f29c",
+      "backTranslation": {
+        "line": "Do you have it in black?",
+        "replies": ["Yes, we do.", "The black ones are sold out."]
       },
       "scores": {
         "meaning": 2,
