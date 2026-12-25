@@ -4,6 +4,7 @@ import { useVoiced } from "../../components/device-marks.tsx";
 import { ToneSyllable, RidingBall, type ToneGaps } from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { BallRide } from "../../ride/use-ball-ride.ts";
+import type { SwipeHand } from "../steps/use-swipe.ts";
 import type { BuildUpRun } from "./build-up-run.ts";
 import { createStepGlide, type GlideStep, type StepGlide, type WordLook } from "./step-glide.ts";
 import type { BuildUpWords } from "./step-words.ts";
@@ -20,17 +21,10 @@ export interface StepLineProps {
   ride: BallRide | undefined;
   frames: FrameOrder;
   /** Where the screen puts the glide, for a finger to take it. */
-  hand?: RefObject<StepHand | null>;
+  hand?: RefObject<SwipeHand | null>;
   onStill: () => void;
   /** The type of the meanings of a step. */
   meaningClassOf: (step: number) => string;
-}
-
-/** What a finger does with the words. */
-export interface StepHand {
-  drag(by: number, time: number): void;
-  /** Lets the words go back to where they were. */
-  letGo(): void;
 }
 
 /**

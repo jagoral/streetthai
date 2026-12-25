@@ -36,6 +36,10 @@ test.each([
   ["/topics/food", "/plans", ["push"]],
   ["/plans", "/terms", ["push"]],
   ["/terms", "/plans", ["pop"]],
+  ["/", "/sounds", ["push"]],
+  ["/phrases/hello", "/sounds", ["push"]],
+  ["/sounds", "/phrases/hello", ["pop"]],
+  ["/settings/help", "/sounds", ["push"]],
 ] as const)("from %s to %s the types are %j", (from, to, types) => {
   expect(screenChangeTypes(from, to)).toEqual(types);
 });

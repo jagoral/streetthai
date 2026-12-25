@@ -334,6 +334,16 @@ test("a browser that pauses a prepared clip as its sound comes on has refused it
   expect(player.clipTime()).toBeUndefined();
 });
 
+test("a clip that is paused from outside, as by unplugged headphones, did not end", async () => {
+  const audio = new StillAudio();
+  const player = createHtmlAudioPlayer(() => audio);
+  const playing = player.play(clipUrl);
+  audio.pause();
+
+  await expect(playing).rejects.toHaveProperty("name", "NotAllowedError");
+  expect(player.clipTime()).toBeUndefined();
+});
+
 test.concurrent("a prepared clip that is not loaded yet plays as soon as it can", async () => {
   const { player, elements } = recordingPlayer();
 

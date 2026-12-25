@@ -2,15 +2,19 @@ import type { SpokenLine } from "@streetthai/content";
 import { useEffect, useMemo, useRef, useState, type ComponentProps, type RefObject } from "react";
 import type { AudioPlayer } from "../audio/audio-player.ts";
 import type { ClipPlayback } from "../audio/use-clip-playback.ts";
-import { createBallRider, type BallPhase, type BallRider } from "./ball-rider.ts";
+import { createBallRider, type BallHome, type BallPhase, type BallRider } from "./ball-rider.ts";
 import { useRingLean } from "./use-ring-lean.ts";
 import { browserMotion, type RideMotion } from "./ride-motion.ts";
 
 export interface BallRideOptions {
-  playback: ClipPlayback;
+  playback: Pick<ClipPlayback, "status" | "clipTime">;
   /** The line the clip speaks, the same object on every render. */
   line: SpokenLine;
   motion?: RideMotion | undefined;
+  /** Where the ball comes from and goes, the Play button without it. */
+  from?: BallHome;
+  /** Another number sends a ball that is on its word back to the start of it. */
+  turn?: number;
   /** Lets the learner carry the ball along the strokes with a finger, and plays each syllable it enters. */
   carry?: AudioPlayer | undefined;
 }
@@ -41,6 +45,8 @@ export function useBallRide({
   playback: { status, clipTime },
   line,
   motion = browserMotion,
+  from = "home",
+  turn = 0,
   carry,
 }: BallRideOptions): BallRide {
   const phrase = useRef<HTMLDivElement>(null);
@@ -56,11 +62,12 @@ export function useBallRide({
       clipTime,
       motion,
       onPhase: setPhase,
+      from,
       onEnter: (index) => {
         const { url, timing } = line.clip ?? {};
-        const [from, to] = [timing?.starts[index], timing?.ends[index]];
-        if (url !== undefined && from !== undefined && to !== undefined) {
-          carry?.playPart(url, { from, to });
+        const [start, end] = [timing?.starts[index], timing?.ends[index]];
+        if (url !== undefined && start !== undefined && end !== undefined) {
+          carry?.playPart(url, { from: start, to: end });
         }
       },
       stage: {
@@ -71,12 +78,12 @@ export function useBallRide({
     });
     rider.current = created;
     return () => created.reset();
-  }, [carry, clipTime, line, motion]);
+  }, [carry, clipTime, from, line, motion]);
 
   useEffect(() => {
     if (playing) rider.current?.play();
     else rider.current?.stop();
-  }, [carry, clipTime, line, motion, playing]);
+  }, [carry, clipTime, from, line, motion, playing, turn]);
 
   const canCarry = carry !== undefined && line.clip?.timing !== undefined;
   useRingLean({ phrase, tone: canCarry ? line.syllables[0]?.tone : undefined });

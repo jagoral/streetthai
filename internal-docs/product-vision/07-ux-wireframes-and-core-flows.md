@@ -224,6 +224,17 @@ A **Build-up** starts with one Thai verb and adds a word or two at each step, un
 
 The rules live in [`build-up-run.ts`](../../apps/web/src/features/build-up/build-up-run.ts) (what each button does), [`step-glide.ts`](../../apps/web/src/features/build-up/step-glide.ts) (the motion) and [`step-layout.ts`](../../packages/ui/lib/step-layout.ts) (sizes and rows).
 
+### F. How to Read the Sounds (Four Screens on Sound Spelling)
+`/sounds` teaches how to read Sound Spelling in about a minute, before the quizzes of Lesson 0. Its four screens are Tone changes meaning, Short and long vowels, Similar consonants, and Four new vowel letters. Each has one sentence and two to five words, 13 in all. Play says the words of a screen one after another in the Learner's voice, with 0.4 s between them, and a tap on a word says only that word.
+
+- **It opens from** the landing page, a quiet row on Home (a link on a desktop), the sheet More, the Tip on a desktop, and the first row of Help. It closes to where it was opened. The row on Home goes away for good on this device after Done or its cross.
+- **All or nothing:** while one of the 26 clips is missing, or the pack may not show in this build, every way in is hidden and `/sounds` opens Home.
+- **On the first screen only the line changes.** While kâao sounds, kǎao is a pale trace. Then the line of kâao glides to its place and bends from the falling into the rising tone, and the letters come up. The Learner sees the same letters with another line.
+- **It shares the player of the Build-up**, with its order of Play and Next, its strokes at the top, its swipe and its 0.3 s in which Next takes no tap. The last button is Done.
+- **On a desktop** it fills the window without the rail. Space plays or stops, Enter does what Next does, the number keys say a word, Left and Right change the screen in silence, and Esc closes.
+
+The words are in the pack `sound-spelling-intro` ([`sound-intro.ts`](../../packages/content/lib/data/sound-intro.ts)). The rules live in [`sounds-run.ts`](../../apps/web/src/features/sounds/sounds-run.ts) (what is said), [`line-trace.ts`](../../apps/web/src/features/sounds/line-trace.ts) (the line that bends) and [`intro-layout.ts`](../../apps/web/src/features/sounds/intro-layout.ts) (sizes).
+
 ---
 
 ## 2. Lesson 0 — Dual-Voice Active Ear Quizzes (19 Cards, 42 Unique Words = 84 Clips) `[MVP v1.0]`

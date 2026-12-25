@@ -18,6 +18,7 @@ export {
   type LoadedTopic,
   type PhraseSummary,
   type SceneSummary,
+  type SoundIntro,
   type StepCard,
   type TopicPhrase,
   type TopicSummary,
@@ -87,3 +88,8 @@ export {
 } from "./lib/syllable-timing.ts";
 export { SyllableSplitError, thaiSyllables } from "./lib/thai-syllables.ts";
 export { thaiWords } from "./lib/thai-words.ts";
+export {
+  soundIntroPack,
+  soundIntroScreens,
+  type SoundIntroWordId,
+} from "./lib/data/sound-intro.ts";

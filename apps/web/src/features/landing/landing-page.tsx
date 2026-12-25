@@ -1,3 +1,5 @@
+import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
+import { Chevron } from "../../components/chevron.tsx";
 import {
   politeWords,
   voices,
@@ -385,6 +387,13 @@ function LandingStart({ state, onStart }: LandingStartProps) {
       inert={state !== "open"}
       className={cn("shrink-0 pt-4.5 lg:pt-6.5", state === "hidden" && "motion-reduce:invisible")}
     >
+      <SoundsLink
+        name="landing-sounds"
+        className="touch-control -mt-3.5 mb-3.5 flex min-h-11 items-center justify-between text-ui-md text-muted-foreground active:opacity-60 lg:hidden"
+      >
+        {soundsTitle}
+        <Chevron direction="forward" className="size-4.5 shrink-0" />
+      </SoundsLink>
       <div className="flex flex-col lg:flex-row lg:items-center lg:gap-7">
         <button
           type="button"
@@ -397,6 +406,13 @@ function LandingStart({ state, onStart }: LandingStartProps) {
         <p className="pt-3.5 text-center text-ui-sm text-muted-foreground lg:pt-0 lg:text-ui-md">
           No account is needed.
         </p>
+        <SoundsLink
+          name="landing-sounds-wide"
+          className="hidden items-center gap-1 rounded-full text-ui-md whitespace-nowrap underline-offset-4 hover:underline lg:inline-flex"
+        >
+          {soundsTitle}
+          <Chevron direction="forward" className="size-4.5" />
+        </SoundsLink>
       </div>
       <LegalLinks className="flex flex-wrap justify-center gap-x-4.5 pt-1 text-ui-sm lg:hidden" />
     </div>

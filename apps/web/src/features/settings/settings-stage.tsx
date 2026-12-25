@@ -1,3 +1,4 @@
+import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import type { ReactNode, RefObject } from "react";
 import { Chevron } from "../../components/chevron.tsx";
 import type { LegalPageSlug } from "../../legal/legal-document.ts";
@@ -72,6 +73,16 @@ export function LegalCard({ page, title, detail }: LegalCardProps) {
       <CardWords title={title} detail={detail} />
       <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
     </LegalLink>
+  );
+}
+
+/** A card that opens the Sound Spelling intro. It is not there while the intro is not complete. */
+export function SoundsCard() {
+  return (
+    <SoundsLink name="help-sounds" className={wayOnClassName}>
+      <CardWords title={soundsTitle} detail={undefined} />
+      <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
+    </SoundsLink>
   );
 }
 

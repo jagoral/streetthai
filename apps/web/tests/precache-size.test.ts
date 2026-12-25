@@ -12,7 +12,8 @@ const publicDir = join(import.meta.dirname, "../.output/public");
  * Topic its page, and everything else is fixed, so the ceiling does not move when the library grows. The
  * numbers are up to 5% over the build of 24 December 2026 with all 223 phrases and 14 Topics of the
  * library map, which may take 38 MB, or 7 MB compressed. A new kind of page gets an allowance of its
- * own, as a Build-up has for its two pages and its row in the lists of its Topic; `fixed` stays.
+ * own, as a Build-up has for its two pages and its row in the lists of its Topic; `fixed` stays. The
+ * Sound Spelling intro has one for its page, its code and the link under the Tip of every phrase.
  */
 const ceiling = {
   raw: {
@@ -20,25 +21,27 @@ const ceiling = {
     phrase: { free: 185_000, pass: 113_000 },
     topic: { free: 216_000, pass: 75_000 },
     buildUp: { free: 278_000, pass: 171_000 },
+    soundIntro: 490_000,
   },
   compressed: {
     fixed: 1_600_000,
     phrase: { free: 28_000, pass: 21_000 },
     topic: { free: 21_200, pass: 11_000 },
     buildUp: { free: 44_000, pass: 31_300 },
+    soundIntro: 92_000,
   },
 } as const;
 
 /** The largest page of a phrase, in bytes. The page of a free phrase also holds its phone layout. */
 const largestPage: Readonly<Record<PhraseAccess, number>> = {
-  free: 101_300.0,
+  free: 102_000.0,
   pass: 60_100.0,
 };
 
 /** An id in an address, or in the data that the page hands to the app. */
 const idInPage = /(?:phrases\/|phrase=|\bid:")([a-z0-9-]+)/g;
 
-const { phrases, topics } = createContentCatalog("internal", committedLibrary);
+const { phrases, topics, hasSoundIntro } = createContentCatalog("internal", committedLibrary);
 const buildUps = topics.flatMap(({ scenes }) => scenes.flatMap((scene) => scene.buildUps));
 const pages = phrases.flatMap(({ id, access, replies }) =>
   [`phrases/${id}`, ...(replies > 0 ? [`phrases/${id}/replies`] : [])].map((route) => ({
@@ -82,8 +85,9 @@ test("no phrase page is larger than its ceiling, however many phrases there are"
 
 test("the app a Learner installs stays under its ceiling", () => {
   const files = precachedUrls().map(builtFile);
-  const allowed = ({ fixed, phrase, topic, buildUp }: Allowance) =>
+  const allowed = ({ fixed, phrase, topic, buildUp, soundIntro }: Allowance) =>
     fixed +
+    (hasSoundIntro ? soundIntro : 0) +
     total(phrases.map(({ access }) => phrase[access])) +
     total(topics.map(({ access }) => topic[access])) +
     total(buildUps.map(({ access }) => buildUp[access]));
@@ -103,6 +107,7 @@ interface Allowance {
   readonly phrase: Readonly<Record<PhraseAccess, number>>;
   readonly topic: Readonly<Record<PhraseAccess, number>>;
   readonly buildUp: Readonly<Record<PhraseAccess, number>>;
+  readonly soundIntro: number;
 }
 
 function precachedUrls(): readonly string[] {

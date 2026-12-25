@@ -114,7 +114,13 @@ export async function letGo(by: number, type = "pointerup"): Promise<void> {
 const frame = 200;
 const restedUntil = 1000;
 
-export function finger(type: string, by: number, time: number, buttons = 1): void {
+export function finger(
+  type: string,
+  by: number,
+  time: number,
+  buttons = 1,
+  area = '[data-slot="step-area"]',
+): void {
   const event = new PointerEvent(type, {
     bubbles: true,
     isPrimary: true,
@@ -125,5 +131,5 @@ export function finger(type: string, by: number, time: number, buttons = 1): voi
     clientY: 300,
   });
   Object.defineProperty(event, "timeStamp", { value: time });
-  document.querySelector('[data-slot="step-area"]')?.dispatchEvent(event);
+  document.querySelector(area)?.dispatchEvent(event);
 }

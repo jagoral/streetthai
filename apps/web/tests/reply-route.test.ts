@@ -14,6 +14,7 @@ import { createSystemClock } from "../src/billing/clock.ts";
 import { createBrowserPaddleAdapter } from "../src/billing/paddle-adapter.ts";
 import { createSessionStore } from "../src/billing/session-store.ts";
 import { createDbConnection } from "../src/db/use-street-thai-db.ts";
+import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createFirstSave } from "../src/features/saved/first-save.ts";
 import { createSavedStore } from "../src/features/saved/saved-store.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
@@ -73,6 +74,7 @@ function contextWith(phrase: PhraseCard): RouterContext {
     focusReturn: createFocusReturn(),
     listScroll: createListScroll(),
     stage: createStageMemory(),
+    soundsMark: createSoundsMark(() => window.localStorage),
   };
 }
 

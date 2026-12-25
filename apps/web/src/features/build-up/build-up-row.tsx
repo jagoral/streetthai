@@ -2,8 +2,7 @@ import type { BuildUpSummary, PhraseGate } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import { Chevron } from "../../components/chevron.tsx";
 import { asTitle } from "../../lib/as-title.ts";
-import type { FocusReturn } from "../../lib/focus-return.ts";
-import { useOpener } from "../../lib/use-opener.ts";
+import { useOpener, type FocusReturn } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
 import { buildUpLink, buildUpName } from "../topics/topic-words.ts";
 

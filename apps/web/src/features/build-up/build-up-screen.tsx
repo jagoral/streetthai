@@ -17,15 +17,17 @@ import { PhraseMoreSheet } from "../phrases/phrase-more-sheet.tsx";
 import type { PhraseVoices } from "../phrases/phrase-voices.tsx";
 import { SaveButton, SaveMessage } from "../saved/save-button.tsx";
 import type { PhraseSave } from "../saved/use-saved.tsx";
-import { BuildUpPlayer, buttonNames } from "./build-up-player.tsx";
-import { StepLine, type StepHand } from "./step-line.tsx";
-import { hiddenForStep } from "./step-mark.tsx";
-import { StepVoice } from "./step-voice.tsx";
-import { stepTitle, trailSteps } from "./step-words.ts";
-import { TrailBar } from "./trail-bar.tsx";
+import { StepPlayer } from "../steps/step-player.tsx";
+import { buttonNames } from "./build-up-run.ts";
+import { fromTheStart, type OpenStep } from "../steps/use-open-step.ts";
+import { useSwipe, type SwipeHand } from "../steps/use-swipe.ts";
+import { StepLine } from "./step-line.tsx";
+import { hiddenForStep } from "../steps/place-mark.tsx";
+import { StepVoice } from "../steps/step-voice.tsx";
+import { spokenStep, stepTitle, trailSteps } from "./step-words.ts";
+import { TrailBar } from "../steps/trail-bar.tsx";
 import { useBuildUp } from "./use-build-up.ts";
 import { useStepLayouts } from "./use-step-layouts.ts";
-import { useStepSwipe } from "./use-step-swipe.ts";
 
 export interface BuildUpScreenProps {
   buildUp: LoadedBuildUp;
@@ -46,13 +48,6 @@ export interface BuildUpScreenProps {
   isSettled?: boolean;
   onBack?: () => void;
 }
-
-export interface OpenStep {
-  readonly step: number;
-  readonly isHeard: boolean;
-}
-
-export const fromTheStart: OpenStep = { step: 0, isHeard: false };
 
 /**
  * A Build-up on a phone: one verb becomes a whole sentence, a word or two at a time. Next brings the new
@@ -91,8 +86,9 @@ export function BuildUpScreen({
   const { step } = run;
   const last = loaded.steps.length - 1;
   const isLast = step === last;
+  const names = buttonNames(buildUp.buttons, isLast);
   const [reply] = card.replyVariants;
-  const hand = useRef<StepHand>(null);
+  const hand = useRef<SwipeHand>(null);
   const page = useRef<HTMLDivElement>(null);
   const { layouts, tops, lowered, under, isSmall, meanings } = useStepLayouts(
     page,
@@ -100,7 +96,7 @@ export function BuildUpScreen({
     card.firstRow,
   );
   const meaningClassName = isSmall ? "text-ui-sm" : "text-[0.9375rem] leading-5";
-  const swipe = useStepSwipe({
+  const swipe = useSwipe({
     hand,
     step,
     steps: loaded.steps.length,
@@ -166,7 +162,17 @@ export function BuildUpScreen({
           </>
         }
         footerClassName="bg-background pt-3.5 pb-[max(24px,env(safe-area-inset-bottom,0px))]"
-        footer={<BuildUpPlayer buildUp={buildUp} slower={slower} />}
+        footer={
+          <StepPlayer
+            buttons={buildUp.buttons}
+            names={names}
+            home={run.player}
+            ride={ride}
+            onMain={buildUp.pressMain}
+            onSide={buildUp.pressSide}
+            slower={slower}
+          />
+        }
       >
         <div
           data-settled={isSettled}
@@ -256,14 +262,13 @@ export function BuildUpScreen({
           />
         </div>
         <StepVoice
-          words={words}
+          text={`${spokenStep(words, step)} ${names.main}.`}
           step={step}
           isSilent={
             playback.status !== "playing" && run.waits === undefined && run.words === "still"
           }
           hasFailed={playback.status === "failed"}
           isHeard={run.heard.has(step)}
-          button={buttonNames(buildUp.buttons, isLast).main}
         />
       </ScreenFrame>
     </div>

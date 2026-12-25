@@ -24,17 +24,19 @@ export interface BodyTextProps {
 export interface AppFrameProps {
   /** The foot of the desktop rail. */
   foot?: ReactNode;
+  /** Whether the open screen fills the window, without the rail. */
+  isWhole?: boolean;
   children: ReactNode;
 }
 
-/** The frame of the whole app: from 64rem every screen stands right of the rail. */
-export function AppFrame({ foot, children }: AppFrameProps) {
+/** The frame of the whole app: from 64rem every screen but a whole one stands right of the rail. */
+export function AppFrame({ foot, isWhole = false, children }: AppFrameProps) {
   useEffect(() => watchPointerFocus(document), []);
   return (
     <>
       <StatusBarGround />
-      <SideRail foot={foot} />
-      <div className="lg:pl-24 landing:pl-0">{children}</div>
+      {!isWhole && <SideRail foot={foot} />}
+      <div className={isWhole ? undefined : "lg:pl-24 landing:pl-0"}>{children}</div>
     </>
   );
 }

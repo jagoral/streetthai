@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { trailOf } from "../src/features/build-up/step-trail.ts";
+import { trailOf } from "../src/features/steps/trail.ts";
 
 test("four steps make one line of 128 px, each stroke 26 wide and 34 from the one before", () => {
   const { width, starts, links, stops } = trailOf(["falling", "high", "low", "low"]);

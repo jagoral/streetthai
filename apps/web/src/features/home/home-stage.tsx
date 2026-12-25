@@ -24,6 +24,8 @@ import { StageWords } from "../../stage/stage-words.tsx";
 import { TuneStrokes } from "../../stage/tune-strokes.tsx";
 import { useCardPlayback } from "../phrases/use-card-playback.ts";
 import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
+import { openerIn } from "../../lib/focus-return.ts";
+import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import type { HomeContent } from "./home-content.ts";
 import { SceneMark } from "./scene-mark.tsx";
 import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
@@ -173,7 +175,11 @@ export function HomeStage({
         </>
       )}
       <p className="mb-7 shrink-0 text-ui-md text-muted-foreground tall:mb-10 grand:text-ui-lead-lg">
-        Each line shows how your voice moves. Each colour is one of the five tones.
+        Each line shows how your voice moves. Each colour is one of the five tones.{" "}
+        <SoundsLink name={openerIn("home", "sounds")} className={soundsClassName}>
+          {soundsTitle}
+          <Chevron direction="forward" className="size-4" />
+        </SoundsLink>
       </p>
       <div className="flex shrink-0 items-end justify-between">
         {next !== undefined && (
@@ -220,6 +226,8 @@ export function HomeStage({
   );
 }
 
+const soundsClassName =
+  "group/way ml-2 inline-flex min-h-6 items-center gap-1 rounded-full font-medium whitespace-nowrap text-foreground hover:underline underline-offset-4";
 const noLine: SpokenLine = { syllables: [] };
 
 interface PoliteSoundProps {

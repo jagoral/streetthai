@@ -1,3 +1,5 @@
+import { useCallback, type RefCallback } from "react";
+
 /** Remembers which controls opened the screens on the way here, so going back can focus them again. */
 export interface FocusReturn {
   /** Call it when the control called `name` opens a screen. */
@@ -39,4 +41,22 @@ export function createFocusReturn(): FocusReturn {
       focusAt(index, element);
     },
   };
+}
+
+/** What a link needs to take the focus back when the Learner returns from the screen it opened. */
+export interface Opener {
+  readonly ref: RefCallback<HTMLElement>;
+  readonly onClick: () => void;
+}
+
+/**
+ * Names a link that opens a screen. The `ref` stays the same between renders, so a screen that renders
+ * again before the next one opens does not take the focus back too early.
+ */
+export function useOpener(focusReturn: FocusReturn, name: string): Opener {
+  const ref = useCallback(
+    (element: HTMLElement | null) => focusReturn.returnFocus(name, element),
+    [focusReturn, name],
+  );
+  return { ref, onClick: () => focusReturn.opened(name) };
 }
