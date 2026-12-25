@@ -67,12 +67,14 @@ function useRememberPlace(card: TopicPhrase, isInTopic: boolean): void {
 
 function PhraseOnPhone() {
   const { card } = Route.useLoaderData();
-  const { access } = Route.useRouteContext();
+  const { access, content } = Route.useRouteContext();
   const { list } = useSavedHere();
+  const simple = useSimpleBehind(content, card.id);
   const gate = phraseGate(card, useAccess(access));
   if (gate === "unknown") return <ScreenFrame slot="phrase-unknown">{null}</ScreenFrame>;
   if (gate === "locked") {
-    return <Navigate to="/plans" search={{ phrase: card.id, ...listSearch(list) }} replace />;
+    const search = { phrase: card.id, ...listSearch(list), ...simpleSearch(simple) };
+    return <Navigate to="/plans" search={search} replace />;
   }
   return <PhrasePageOnPhone />;
 }

@@ -3,10 +3,12 @@ import { getRouteApi, useNavigate } from "@tanstack/react-router";
 import { useAccess } from "../../billing/access-store.ts";
 import { listSearch } from "../saved/list-search.ts";
 import { openRowBeside } from "../saved/saved-rows.ts";
-import { useSetBehind } from "../saved/use-list-name.ts";
+import { useSetBehind, useSimpleBehind } from "../saved/use-list-name.ts";
 import { useSavedHere } from "../saved/use-saved.tsx";
 import { phrasesOf } from "../topics/topic-words.ts";
 import { wordsOf } from "../words/set-words.ts";
+import { AlsoSayRow } from "./also-say-row.tsx";
+import { useReturnToRow } from "./also-say.tsx";
 import { PhraseCardScreen, type PhraseCardScreenProps } from "./phrase-card-screen.tsx";
 import { usePhraseVoices } from "./phrase-voices.tsx";
 import { useAtReplies } from "./use-at-replies.ts";
@@ -18,13 +20,29 @@ import { usePhraseCards } from "./use-phrase-cards.ts";
  */
 export function PhrasePageOnPhone() {
   const { card } = phrase.useLoaderData();
-  const { audio, content, focusReturn, slower, stage, listScroll } = phrase.useRouteContext();
+  const {
+    access: store,
+    audio,
+    content,
+    focusReturn,
+    slower,
+    stage,
+    listScroll,
+  } = phrase.useRouteContext();
+  const access = useAccess(store);
   const voices = usePhraseVoices();
   const saved = useSavedHere();
   const { list } = saved;
   const navigate = useNavigate();
   const opensWithReply = useAtReplies();
   const set = useSetBehind(content.wordSets);
+  const simple = useSimpleBehind(content, card.id);
+  useReturnToRow(simple, stage);
+  const toRow =
+    simple &&
+    (() => {
+      stage.returnsTo = { id: simple.id, step: undefined };
+    });
   const topic = content.topics.find(({ id }) => id === card.topicId);
   if (topic === undefined) return null;
   const listName = list ?? (set === undefined ? phrasesOf(topic.id) : wordsOf(set.id));
@@ -33,11 +51,12 @@ export function PhrasePageOnPhone() {
       card={card}
       topic={topic}
       set={set}
+      simple={simple}
       audio={audio}
       slower={slower}
       voices={voices}
       memory={stage}
-      {...useWalk(set !== undefined)}
+      {...useWalk(set !== undefined || simple !== undefined)}
       onOpen={({ id }) =>
         void navigate({
           to: "/phrases/$id",
@@ -48,8 +67,22 @@ export function PhrasePageOnPhone() {
       }
       saved={saved}
       opensWithReply={opensWithReply}
-      onBack={() => listScroll.returnTo(listName)}
+      also={({ id }) => {
+        const version = content.fullerVersion(id);
+        if (version === undefined) return null;
+        const { meaning } = version;
+        const gate = phraseGate(version, access);
+        const fuller = { id: version.id, meaning, gate, search: listSearch(list, set) };
+        return (
+          <AlsoSayRow fuller={fuller} simple={id} memory={id === card.id ? stage : undefined} />
+        );
+      }}
+      onBack={toRow ?? (() => listScroll.returnTo(listName))}
       onDone={() => {
+        if (toRow !== undefined) {
+          toRow();
+          return;
+        }
         if (list === undefined && set !== undefined) {
           listScroll.returnTo(listName);
           return;
@@ -63,10 +96,10 @@ export function PhrasePageOnPhone() {
 
 /**
  * The phrases beside this one in its Topic, or in Saved, as far as the learner may open them. A phrase that a
- * Word Set opened stands alone, because the way on leads back to the set.
+ * Word Set or its simple phrase opened stands alone, because the way on leads back there.
  */
 function useWalk(
-  isFromSet: boolean,
+  standsAlone: boolean,
 ): Pick<PhraseCardScreenProps, "neighbours" | "nextId" | "place"> {
   const { card } = phrase.useLoaderData();
   const { access: store, clock, content } = phrase.useRouteContext();
@@ -77,7 +110,7 @@ function useWalk(
   const at = items.findIndex(({ id }) => id === card.id);
   const beside = (step: 1 | -1): string | undefined => {
     if (list === "saved") return openRowBeside(walk, card.id, step, access)?.id;
-    const item = isFromSet ? undefined : items[at + step];
+    const item = standsAlone ? undefined : items[at + step];
     return item !== undefined && phraseGate(item, access) === "open" ? item.id : undefined;
   };
   const previous = beside(-1);

@@ -11,7 +11,12 @@ import { asTitle } from "../../lib/as-title.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
-import { listSearch, originSearch, type SetBehind } from "../saved/list-search.ts";
+import {
+  listSearch,
+  originSearch,
+  type SetBehind,
+  type SimpleBehind,
+} from "../saved/list-search.ts";
 import { SaveButton, SaveMessage } from "../saved/save-button.tsx";
 import type { SavedHere } from "../saved/use-saved.tsx";
 import { CardBody } from "./card-body.tsx";
@@ -43,6 +48,8 @@ export interface PhraseCardScreenProps {
   topic: Pick<TopicSummary, "id" | "title">;
   /** The Word Set that opened the phrase, where Back leads then. */
   set?: (SetBehind & Pick<WordSetSummary, "title">) | undefined;
+  /** The simple phrase that opened its Fuller Version, where Back and Done lead then. */
+  simple?: SimpleBehind | undefined;
   /** Whether the first reply is large when the card opens, as its own address asks. */
   opensWithReply?: boolean;
   /** What stands under the title of a card while the learner's own line is large, such as a `LineRowParts`. */
@@ -82,6 +89,7 @@ export function PhraseCardScreen({
   saved,
   topic,
   set,
+  simple,
   opensWithReply = false,
   also,
   onBack,
@@ -109,23 +117,14 @@ export function PhraseCardScreen({
     audio,
     url: large === undefined ? undefined : card.lines[voices.voice].clip?.url,
   });
-  const listLink =
-    list === "saved"
-      ? linkOptions({ to: "/saved" })
-      : set === undefined
-        ? linkOptions({ to: "/topics/$id", params: { id: topic.id } })
-        : linkOptions({
-            to: "/phrases/words/$id",
-            params: { id: set.id },
-            search: originSearch(set.from),
-          });
+  const back = wayBack({ list, topic, set, simple });
   const isEnd = nextId === undefined;
   const onward = (
     <OnwardKey
       isEnd={isEnd}
       way={
         isEnd
-          ? { ...listLink, resetScroll: false }
+          ? { ...back.link, resetScroll: false }
           : { to: "/phrases/$id", params: { id: nextId }, search: listSearch(list) }
       }
       onGo={neighbours.next === undefined ? undefined : () => swipe.current?.goOn()}
@@ -139,12 +138,12 @@ export function PhraseCardScreen({
       header={
         <>
           <Link
-            {...listLink}
+            {...back.link}
             resetScroll={false}
             onClick={(event) => {
               if (isPlainClick(event)) onBack?.();
             }}
-            aria-label={list === "saved" ? "Back to Saved" : `Back to ${(set ?? topic).title}`}
+            aria-label={`Back to ${back.name}`}
             className={iconButtonClassName}
           >
             <Chevron direction="back" className="size-5.5" />
@@ -227,6 +226,34 @@ export function PhraseCardScreen({
       </p>
     </ScreenFrame>
   );
+}
+
+type BackProps = Pick<PhraseCardScreenProps, "topic" | "set" | "simple"> & Pick<SavedHere, "list">;
+
+/** Where Back and Done lead, and its name. */
+function wayBack({ list, topic, set, simple }: BackProps) {
+  if (simple !== undefined) {
+    const { id, meaning, search } = simple;
+    return {
+      name: asTitle(meaning),
+      link: linkOptions({ to: "/phrases/$id", params: { id }, search }),
+    };
+  }
+  if (list === "saved") return { name: "Saved", link: linkOptions({ to: "/saved" }) };
+  if (set === undefined) {
+    return {
+      name: topic.title,
+      link: linkOptions({ to: "/topics/$id", params: { id: topic.id } }),
+    };
+  }
+  return {
+    name: set.title,
+    link: linkOptions({
+      to: "/phrases/words/$id",
+      params: { id: set.id },
+      search: originSearch(set.from),
+    }),
+  };
 }
 
 const noNeighbours: PhraseNeighbours = { previous: undefined, next: undefined };
