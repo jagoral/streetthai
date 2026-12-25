@@ -57,7 +57,7 @@ export const plans: MapTopic = {
           to: "friend",
           verbs: ["go", "can"],
           warnings: ["word-for-word"],
-          replies: ["That's OK, next time.", "What a pity!"],
+          replies: ["What a pity!", "That's OK, next time."],
         },
         {
           id: "where-shall-we-meet",
@@ -179,7 +179,7 @@ export const plans: MapTopic = {
           to: "friend",
           verbs: ["be-at"],
           warnings: [],
-          replies: ["Stay there, I'm coming.", "Which 7-Eleven?"],
+          replies: ["Which 7-Eleven?", "Stay there, I'm coming."],
         },
         {
           id: "sorry-im-late",

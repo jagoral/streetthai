@@ -64,14 +64,14 @@
     "line": "วันนี้=wan:m-níi:h=today ไป=bpai:m=go ไม่=mâi:f=not ได้=dâai:f=can *",
     "replies": [
       {
-        "meaning": "That's OK, next time.",
-        "question": false,
-        "line": "ไม่เป็นไร=mâi:f-bpen:m-rai:m _ ไว้=wái:h คราว=kraao:m หน้า=nâa:f นะ=ná:h *"
-      },
-      {
         "meaning": "What a pity!",
         "question": false,
         "line": "เสียดาย=sǐa:r-daai:m จัง=jang:m *"
+      },
+      {
+        "meaning": "That's OK, next time.",
+        "question": false,
+        "line": "ไม่เป็นไร=mâi:f-bpen:m-rai:m _ ไว้=wái:h คราว=kraao:m หน้า=nâa:f นะ=ná:h *"
       }
     ]
   },
@@ -138,14 +138,14 @@
     "line": "อยู่=yùu:l=is_at หน้า=nâa:f=in_front_of เซเว่น=see:m-wên:f=7-Eleven *",
     "replies": [
       {
-        "meaning": "Stay there, I'm coming.",
-        "question": false,
-        "line": "รอ=rɔɔ:m อยู่=yùu:l ตรงนั้น=dtrong:m-nán:h นะ=ná:h _ กำลัง=gam:m-lang:m ไป=bpai:m *"
-      },
-      {
         "meaning": "Which 7-Eleven?",
         "question": true,
         "line": "เซเว่น=see:m-wên:f ไหน=nǎi:r *"
+      },
+      {
+        "meaning": "Stay there, I'm coming.",
+        "question": false,
+        "line": "รอ=rɔɔ:m อยู่=yùu:l ตรงนั้น=dtrong:m-nán:h นะ=ná:h _ กำลัง=gam:m-lang:m ไป=bpai:m *"
       }
     ]
   },
