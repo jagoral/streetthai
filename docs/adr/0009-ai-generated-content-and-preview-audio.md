@@ -42,33 +42,35 @@ The manifest lists every item of the approved library map with its brief. `conte
 
 **What people decide and what AI decides are never in one file.** `content:review` builds a page that shows every item with its verdicts. The page exports the owner's decisions as a file, and `content:decide` is the only code that turns such a file into decisions. The export carries a fingerprint of the page it came from, so decisions made on a page that no longer matches the library are refused. The decision, native-verdict and spot-check files change only in a pull request the owner merges.
 
-## Two sources that are no language model, and two readers who are not the writer, check every text
+## Two sources that are no language model, and two readers who are not the writer, check every line
 
 The writer and the blind reviewer are one model and can share a mistake. `content:evidence` therefore asks two sources that are no language model and stores only what they say about our words in `evidence.json`. The downloaded files stay in the gitignored `.content-drafts/`.
 
 | Source | What it checks | Its weight | Licence |
 | :--- | :--- | :--- | :--- |
-| Wiktionary, as [Wiktextract data from kaikki.org](https://kaikki.org/dictionary/Thai/) | Tone and vowel length of every word, or of the words a compound is made of | Another reading holds the item. A word it lacks is a small doubt | [CC BY-SA 4.0 and GFDL](https://en.wiktionary.org/wiki/Wiktionary:Copyrights): the readings in `evidence.json` stay under it and name the source |
+| Wiktionary, as [Wiktextract data from kaikki.org](https://kaikki.org/dictionary/Thai/) | Tone and vowel length of every word, or of the words a compound is made of | Another reading holds the item. The reading of the whole word counts before that of its parts. A word it lacks is a small doubt | [CC BY-SA 4.0 and GFDL](https://en.wiktionary.org/wiki/Wiktionary:Copyrights): the readings in `evidence.json` stay under it and name the source |
 | [OpenSubtitles v2018](https://opus.nlpl.eu/OpenSubtitles-v2018.php) of OPUS, 9.1 million Thai lines | How often a line is said, and whether its words are far more common in another order | A small doubt only. Subtitles are often translated, so they are a sign and no proof | OPUS names no licence. It asks for a link to [opensubtitles.org](http://www.opensubtitles.org/) and to cite Lison and Tiedemann, 2016, "OpenSubtitles2016". We store counts and our own words, never a subtitle |
 
 A word whose spelling differs from the dictionary on purpose stands with its reason in `lib/data/settled-readings.ts`.
 
-`content:second-read` then gives each line to two more readers, and stores their marks for meaning, correctness, real use, simplicity and respect in `second-reads.json`, tied to the exact text:
+`content:second-read` then gives each line to two more readers, and stores their marks for meaning, correctness, real use, simplicity and respect in `second-reads.json`, tied to the item and its exact text. What a reader wrote before it saw more is stored too. The blind reviewer is the only model that reads tips:
 
-- **The street reader** (Claude Sonnet) first writes the shortest respectful line Thais would say in the situation, and only then sees ours.
+- **The street reader** (Claude Sonnet) first writes the shortest respectful line Thais would say in the situation, and only then sees ours. Where the two lines differ, its own is kept as a small doubt, which is our best sign of whether a line is the simplest one.
 - **Gemini 4 Neon**, a model of another company, translates the Thai back before it sees the meaning. It gets only the Thai, the English meaning, the situation and neutral instructions: no project name, no code, nothing personal and never a line on allergies. It is still a language model and no native speaker, and it is used only through the owner's subscription.
 
-**One reader is enough to hold a text.** A 0, or two points lost on one line, holds the item, whatever the others say. The text is written again through the pipeline or stays held; readers who disagree are never settled by a majority. A single point lost stays as a reason for the native speaker.
+**One reader is enough to hold a text.** A 0, or two points lost on one line, holds the item, whatever the others say. The text is written again through the pipeline or stays held; readers who disagree are never settled by a majority, and nobody can ask a reader twice about one text. A single point lost stays as a reason for the native speaker.
 
-**We measured the checks with planted errors** (25 December 2026). The errors were written by Claude, so real ones can be of kinds nobody planted.
+**We measured the checks with planted errors** on 25 December 2026, with the rules as they run.
 
-| Planted | Caught |
+| Planted | What happened |
 | :--- | :--- |
-| 3,508 wrong tones | 99.9% by the letters and the dictionary |
-| 798 wrong vowel lengths | 96.5% with the dictionary, 76.2% without |
-| 523 pairs of words changed over | 54% by the subtitles alone, with 4 false alarms in 234 lines |
-| 64 lines with a wrong order, particle, meaning, register or word, or with padding, most of them small | Claude's two readers 63, Gemini 63, all three 64 |
-| 67 lines without a planted error | 1 held, by the street reader |
+| 3,468 wrong tones | 99.9% refused or held (99.7% by the letters alone) |
+| 787 wrong vowel lengths | 98.0% refused or held (76.5% without the dictionary) |
+| 1,746 pairs of neighbouring words changed over | 38% noted by the subtitles, which hold nothing. They also note 34 of our 699 lines as they are |
+| 64 lines with a wrong order, ending, meaning, register or word, or with padding | Held by the street reader 57, by Gemini 63, by either 64 |
+| 67 lines without a planted error | Held by the street reader 1, by Gemini 0 |
+
+These numbers are kinder than real life. Claude wrote the errors, so nobody planted a kind Claude does not think of, and 24 of the 64 lines had only a changed word order or ending. Half of the batch was wrong, while a real batch is mostly right and tires a reader more. No native speaker confirmed the 67 lines. The limit of two points was chosen on the same lines. Even 64 of 64 leaves room for about one missed error in twenty. The blind reviewer found 63 of the 64 with this form, but works with seven other criteria and passes a text that loses two points, so its real rate is not measured.
 
 ## An AI Approval opens an item for testers, and nothing else
 

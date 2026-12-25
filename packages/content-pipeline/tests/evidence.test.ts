@@ -28,7 +28,24 @@ describe("the dictionary", () => {
   test("agrees with a word spelled as it is, or made of words it has", () => {
     const words = { ตลาด: ["dtà-làat"], นัด: ["nát"], ตลาดนัด: [], ครับ: ["kráp"], ค่ะ: ["kâ"] };
     const card = dishSaying("ตลาดนัด=dtà:l-làat:l-nát:h *");
-    expect(evidenceDoubts(card, { words, lines: {} })).toEqual({ serious: [], small: [] });
+    expect(evidenceDoubts(card, { words, lines: uncounted("ตลาดนัด") })).toEqual({
+      serious: [],
+      small: [],
+    });
+  });
+
+  test("holds a compound it spells otherwise as a whole, although its parts agree", () => {
+    const doubts = (water: string, whole: readonly string[]) =>
+      evidenceDoubts(dishSaying("น้ำแข็ง=nám:h-kɛ̌ng:r *"), {
+        words: { น้ำ: [water], แข็ง: ["kɛ̌ng"], ครับ: ["kráp"], ค่ะ: ["kâ"], น้ำแข็ง: whole },
+        lines: uncounted("น้ำแข็ง"),
+      });
+    expect(doubts("náam", ["nám-kɛ̌ng"])).toEqual({ serious: [], small: [] });
+    expect(doubts("nám", ["náam-kɛ̌ng"]).serious).toHaveLength(1);
+    expect(doubts("nám", [])).toEqual({ serious: [], small: [] });
+    expect(doubts("náam", []).serious).toEqual([
+      'The dictionary says "น้ำ" as náam and "แข็ง" as kɛ̌ng, and we spell "น้ำแข็ง" nám-kɛ̌ng.',
+    ]);
   });
 
   test("holds a word with another tone, another length or nobody's look, and notes an unknown one", () => {
@@ -37,7 +54,7 @@ describe("the dictionary", () => {
     const doubts = (readings?: readonly string[]) =>
       evidenceDoubts(said, {
         words: { ...particles, ...(readings === undefined ? {} : { ตลาด: readings }) },
-        lines: {},
+        lines: uncounted("ตลาด"),
       });
     expect(doubts(["dtà-làat"])).toEqual({ serious: [], small: [] });
     expect(doubts(["dtà-lâat"]).serious).toHaveLength(1);
@@ -54,6 +71,13 @@ describe("the dictionary", () => {
     expect(gateProblems(doubtful)).toHaveLength(4);
     expect(aiApprovals(doubtful, day)["joke"]).toMatchObject({ verdict: "hold", risk: "high" });
   });
+});
+
+test("a line nobody counted in the subtitles is held", () => {
+  const approved = aiApproved(market);
+  expect(gateProblems(approved)).toEqual([]);
+  const problems = gateProblems({ ...approved, evidence: { ...approved.evidence, lines: {} } });
+  expect(problems).toEqual([expect.stringMatching(/^joke: Nobody counted .* in the subtitles/)]);
 });
 
 describe("gathering the evidence", () => {
@@ -92,6 +116,16 @@ describe("gathering the evidence", () => {
 });
 
 describe("the second readers", () => {
+  test("of one text in two items answer for each item apart", () => {
+    const [word] = parseStudioPack(textPack()).words;
+    if (word === undefined) throw new TypeError("the fixture has no word");
+    const twins = libraryOf(
+      parseStudioPack(textPack({ words: [word, { ...word, id: "gently" }] })),
+    );
+    const codes = linesToRead(twins, "gemini", ["draft"]).map(({ code }) => code);
+    expect(new Set(codes).size).toBe(7);
+  });
+
   test("must both have read exactly this text", () => {
     const missing = { ...aiApproved(start), secondReads: {} };
     expect(gateProblems(missing)[0]).toMatch(/Street reader .* has not .*Gemini 4 Neon\) has not/);
@@ -114,16 +148,49 @@ describe("the second readers", () => {
     const library = reviewed(start);
     const [street, gemini] = library.secondReads["joke"] ?? [];
     if (street === undefined || gemini === undefined) throw new TypeError("nobody read the dish");
-    const failed = { ...gemini, lines: [{ marks: "02222", problem: "It says another thing." }] };
+    const failed = {
+      ...gemini,
+      lines: [{ first: "Go on.", marks: "02222", problem: "It says another thing." }],
+    };
     const reads = { ...library.secondReads, joke: [street, failed] };
     expect(aiApprovals({ ...library, secondReads: reads }, day)["joke"]?.verdict).toBe("hold");
+  });
+
+  test("who would say another line leave that as a small doubt, particle and spaces aside", () => {
+    const reasonsFor = (first: string) => {
+      const library = reviewed(start);
+      const joke = (library.secondReads["joke"] ?? []).map((read) => ({
+        ...read,
+        lines: read.lines.map((line) => ({ ...line, first })),
+      }));
+      const reads = { ...library.secondReads, joke };
+      return aiApprovals({ ...library, secondReads: reads }, day)["joke"];
+    };
+    const ours = libraryItems(start).find(({ id }) => id === "joke")?.card;
+    const said = ours !== undefined && "slug" in ours ? ours.sentences.female.thai : "";
+    expect(reasonsFor(`${said.replace("ค่ะ", "")} ครับ`)?.reasons).toEqual([]);
+    expect(reasonsFor("ตลาดครับ")).toMatchObject({
+      verdict: "approve",
+      risk: "medium",
+      reasons: ['Street reader (Claude Sonnet 5.6) would say "ตลาดครับ".'],
+    });
+  });
+
+  test("who read fewer lines than the card has count as if they had not read it", () => {
+    const library = aiApproved(start);
+    const reads = (library.secondReads["stop-here"] ?? []).map((read) => ({
+      ...read,
+      lines: read.lines.slice(1),
+    }));
+    const short = { ...library, secondReads: { ...library.secondReads, "stop-here": reads } };
+    expect(gateProblems(short)).toEqual([expect.stringMatching(/^stop-here: .*has not read/)]);
   });
 
   test("get every line under a code of its exact text, and no line twice", () => {
     const lines = linesToRead(start, "gemini", ["draft"]);
     expect(lines).toHaveLength(6);
-    const hash = libraryItems(start).find(({ id }) => id === "stop-here")?.hash ?? "";
-    const own = lines.filter(({ code }) => code.startsWith(hash.slice(0, 6)));
+    const [stop] = lines.filter(({ meaning }) => meaning === "Please stop at the market.");
+    const own = lines.filter(({ code }) => code.slice(0, 6) === stop?.code.slice(0, 6));
     expect(own.map(({ code }) => code.slice(-2))).toEqual([".0", ".1", ".2"]);
     expect(own.map(({ meaning }) => meaning)).toEqual([
       "Please stop at the market.",
@@ -143,9 +210,14 @@ describe("the second readers", () => {
   test("hand in marks for whole items of the library as it is now", () => {
     const lines = linesToRead(start, "street", ["draft"]);
     const marks = Object.fromEntries(lines.map(({ code }) => [code, "22222"]));
-    const taken = takeSecondReads(start, answer({ marks }));
+    const firsts = Object.fromEntries(lines.map(({ code, thai }) => [code, thai]));
+    const answer = (given: object) =>
+      JSON.stringify({ reader: "street", date: day, marks, firsts, problems: {}, ...given });
+    const taken = takeSecondReads(start, answer({}));
     expect(Object.keys(taken)).toEqual(["baht-40", "joke", "politely", "stop-here"]);
     expect(taken["stop-here"]?.[0]?.lines).toHaveLength(3);
+    const again = { ...start, secondReads: taken };
+    expect(() => takeSecondReads(again, answer({}))).toThrow(/has read this text/);
     const [one = ""] = Object.keys(marks).filter((code) => code.endsWith(".1"));
     const { [one]: _, ...fewer } = marks;
     expect(() => takeSecondReads(start, answer({ marks: fewer }))).toThrow(/has no marks/);
@@ -171,8 +243,8 @@ function dishSaying(line: string) {
   return card;
 }
 
-function answer(given: object): string {
-  return JSON.stringify({ reader: "street", date: day, marks: {}, problems: {}, ...given });
+function uncounted(line: string) {
+  return { [line]: { whole: 0, within: 0, commonerOrder: null } };
 }
 
 function entry(word: string, ...readings: readonly (readonly [readonly string[], string])[]) {

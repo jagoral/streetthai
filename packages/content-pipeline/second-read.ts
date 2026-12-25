@@ -45,6 +45,10 @@ if (values.take !== undefined) {
   }
 } else {
   throw new PipelineSetupError(
-    "Usage: bun run content:second-read <topic>... or content:second-read --take <answer.json>",
+    [
+      "Usage: bun run content:second-read <topic>... or content:second-read --take <answer.json>",
+      'An answer is {"reader","date","firsts","marks","problems"}: the last three go by the code of a line.',
+      "`firsts` is what the reader wrote before the second file.",
+    ].join("\n"),
   );
 }

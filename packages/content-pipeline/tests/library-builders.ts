@@ -125,7 +125,9 @@ function ownCounts(library: Library): Library["evidence"]["lines"] {
     card === undefined ? [] : cardLines(card).map(({ line }) => countedLine(line)),
   );
   return Object.fromEntries(
-    lines.map((line) => [line, { whole: 0, within: 0, commonerOrder: null }]),
+    lines
+      .filter((line) => line !== "")
+      .map((line) => [line, { whole: 0, within: 0, commonerOrder: null }]),
   );
 }
 

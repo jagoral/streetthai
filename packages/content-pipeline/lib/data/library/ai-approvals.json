@@ -90,8 +90,8 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
     "date": "2026-12-25"
   },
@@ -113,8 +113,8 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
     "date": "2026-12-25"
   },
@@ -136,8 +136,31 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "intro-chicken": {
+    "textHash": "d7e86e0dea3399f5fd9f8c4a48f399ee6be29710431a27a1a479e657ad0329d2",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
     "date": "2026-12-25"
   },
@@ -161,8 +184,31 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "intro-egg": {
+    "textHash": "9ca1f37d975e06df7f43c20788cd3a5b226ad04c043ba6d082e5bdc483da3e80",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
     "date": "2026-12-25"
   },
@@ -186,8 +232,8 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
     "date": "2026-12-25"
   },
@@ -209,8 +255,8 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
     "date": "2026-12-25"
   },
@@ -234,8 +280,31 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "intro-rice": {
+    "textHash": "02d625411d37378e8f48ee924c6bdce7bbf66cf09c9cf9622ed111a2ca610f85",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
     "date": "2026-12-25"
   },
@@ -257,8 +326,8 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
     "date": "2026-12-25"
   },
@@ -280,8 +349,8 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
     "date": "2026-12-25"
   },
@@ -303,8 +372,8 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
     "date": "2026-12-25"
   },
@@ -313,7 +382,8 @@
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
-      "This 'you' is soft and intimate: it is used mostly by women with friends, or between partners. Men rarely use it with male friends, so 'to a close friend' is a little too broad. It also means 'she'."
+      "This 'you' is soft and intimate: it is used mostly by women with friends, or between partners. Men rarely use it with male friends, so 'to a close friend' is a little too broad. It also means 'she'.",
+      "Street reader (Claude Sonnet 5.6) would say \"แก\"."
     ],
     "scores": {
       "meaning": 2,
@@ -328,8 +398,8 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
     "date": "2026-12-25"
   },
@@ -339,7 +409,8 @@
     "risk": "medium",
     "reasons": [
       "Said on its own, the line can also mean only \"I'm here\" (present at this spot now). It means \"I live here\" only when the conversation is already about tourists or where someone lives. Naming the country or the city would remove the doubt.",
-      "No dictionary we have knows \"อ๋อ\", which we spell ɔ̌ɔ."
+      "No dictionary we have knows \"อ๋อ\", which we spell ɔ̌ɔ.",
+      "Street reader (Claude Sonnet 5.6) would say \"ผมอยู่ที่นี่ครับ\"."
     ],
     "scores": {
       "meaning": 1,
@@ -410,7 +481,7 @@
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
-      "The dictionary says \"บ้าง\" as bâng, and we spell it bâang: its letters write a long vowel, and the dictionary gives the short one of fast speech."
+      "The dictionary says \"บ้าง\" as bâng, and we spell \"บ้าง\" bâang: its letters write a long vowel, and the dictionary gives the short one of fast speech."
     ],
     "scores": {
       "meaning": 2,
@@ -532,8 +603,8 @@
   "where-from": {
     "textHash": "730b33fe517832aecab0ac8f62f92603537a2e1acbaf65a662cac3a66d423eef",
     "verdict": "approve",
-    "risk": "low",
-    "reasons": [],
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"มาจากไหนครับ\"."],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -552,80 +623,13 @@
     ],
     "date": "2026-12-25"
   },
-  "word-chicken": {
-    "textHash": "d7e86e0dea3399f5fd9f8c4a48f399ee6be29710431a27a1a479e657ad0329d2",
-    "verdict": "approve",
-    "risk": "low",
-    "reasons": [],
-    "scores": {
-      "meaning": 2,
-      "naturalness": 2,
-      "wordOrder": 2,
-      "register": 2,
-      "brevity": 2,
-      "replies": 2,
-      "consistency": 2
-    },
-    "reviewers": [
-      "Text and tone checks",
-      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
-      "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
-    ],
-    "date": "2026-12-25"
-  },
-  "word-egg": {
-    "textHash": "9ca1f37d975e06df7f43c20788cd3a5b226ad04c043ba6d082e5bdc483da3e80",
-    "verdict": "approve",
-    "risk": "low",
-    "reasons": [],
-    "scores": {
-      "meaning": 2,
-      "naturalness": 2,
-      "wordOrder": 2,
-      "register": 2,
-      "brevity": 2,
-      "replies": 2,
-      "consistency": 2
-    },
-    "reviewers": [
-      "Text and tone checks",
-      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
-      "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
-    ],
-    "date": "2026-12-25"
-  },
-  "word-rice": {
-    "textHash": "02d625411d37378e8f48ee924c6bdce7bbf66cf09c9cf9622ed111a2ca610f85",
-    "verdict": "approve",
-    "risk": "low",
-    "reasons": [],
-    "scores": {
-      "meaning": 2,
-      "naturalness": 2,
-      "wordOrder": 2,
-      "register": 2,
-      "brevity": 2,
-      "replies": 2,
-      "consistency": 2
-    },
-    "reviewers": [
-      "Text and tone checks",
-      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
-      "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
-    ],
-    "date": "2026-12-25"
-  },
   "work-at-a-company": {
     "textHash": "9ea86a2432110e4685bb8b0585dc00606d0f8b5c0c7b7d2ca527b0b2283eacbf",
     "verdict": "approve",
     "risk": "medium",
-    "reasons": ["No dictionary we have knows \"แถวไหน\", which we spell tɛ̌ɛo-nǎi."],
+    "reasons": [
+      "The dictionary says \"แถว\" as tɛ̌o and \"ไหน\" as nǎi, and we spell \"แถวไหน\" tɛ̌ɛo-nǎi: its letters write a long vowel, and the dictionary gives the short one of fast speech."
+    ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
