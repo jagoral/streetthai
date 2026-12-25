@@ -1,9 +1,9 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef } from "react";
 import { browserMotion } from "../../ride/ride-motion.ts";
 import { KeyHint } from "../../stage/stage-controls.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
-import { afterTime } from "../price-drill/after-time.ts";
 import { ExitLink } from "../price-drill/exit-link.tsx";
+import { useLateEnter } from "../price-drill/use-late-enter.ts";
 import type { AnswerEndProps } from "./answer-end-screen.tsx";
 import { answersToHear, countsOf, lineOf, missedAnswers } from "./answer-run.ts";
 import { comeBackNote, endTitle, moreAnswers } from "./answers-words.ts";
@@ -36,10 +36,8 @@ export function AnswerEndStage({
   const note = comeBackNote(counts);
 
   useEffect(() => title.current?.focus({ preventScroll: true }), []);
-  const [takesEnter, setTakesEnter] = useState(false);
-  useEffect(() => afterTime(motion, doublePress, () => setTakesEnter(true)), [motion]);
   const enter = isUnderstood ? onClose : onRetry;
-  useStageKeys({ Escape: onClose, Enter: takesEnter ? enter : undefined });
+  useStageKeys({ Escape: onClose, Enter: enter }, useLateEnter(motion));
 
   const done = (
     <ExitLink
@@ -113,9 +111,6 @@ export function AnswerEndStage({
     </main>
   );
 }
-
-/** How long after the last Next another Enter still belongs to it, in ms. */
-export const doublePress = 500;
 
 /** The type of the title on a desktop. */
 export const stageTitle =
