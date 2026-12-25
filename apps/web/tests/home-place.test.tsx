@@ -142,6 +142,27 @@ test("when the Pass ends while Home is open, a paid phrase leaves it, also after
     .toBeVisible();
 });
 
+test("when the Pass ends on a desktop, Previous leads back to no paid phrase", async () => {
+  await page.viewport(1280, 800);
+  const { server } = await mountApp("/", {
+    local: new Map([[placesKey, JSON.stringify(inTaxi)]]),
+    signedInAs: learner,
+    serve: (fake) => fake.passUntil(daysAfter(40)),
+  });
+  const title = page.getByRole("main").getByRole("heading", { level: 2 });
+  const previous = page.getByRole("button", { name: "Previous phrase" });
+  await expect.element(page.getByText("In the taxi", { exact: true })).toBeVisible();
+  const paid = title.element().textContent;
+  await page.getByRole("button", { name: "Next phrase" }).click();
+  await expect.element(title).not.toHaveTextContent(paid);
+  await expect.element(previous).toBeVisible();
+  server.free(daysAfter(-1));
+  document.dispatchEvent(new Event("visibilitychange"));
+  await expect.element(page.getByText("Iced tea and a snack", { exact: true })).toBeVisible();
+  await previous.click();
+  await expect.element(title).toHaveTextContent("How much is this?");
+});
+
 test("Back on Home from the phrase that Start opened, Start has the focus", async () => {
   const { router } = await mountApp("/");
   await page.getByRole("link", { name: "Start: Not spicy, please" }).click();

@@ -32,8 +32,7 @@ export function nextOnHome(
   places: Places,
   hasPaidAccess: boolean,
 ): NextPhrase | undefined {
-  const open = topics.filter(({ access }) => hasPaidAccess || access === "free");
-  return nextIn(open.flatMap(phrasesIn), places);
+  return nextIn(openIn(topics, hasPaidAccess).flatMap(phrasesIn), places);
 }
 
 /** What follows on Home once `next` was opened. */
@@ -44,6 +43,19 @@ export function followingOnHome(
   { phrase }: NextPhrase,
 ): NextPhrase | undefined {
   return nextOnHome(topics, placesAfter(places, phrase), hasPaidAccess);
+}
+
+/** What stands directly before `next` on the way of Home, if it was opened. */
+export function openedBefore(
+  topics: readonly TopicSummary[],
+  places: Places,
+  hasPaidAccess: boolean,
+  next: NextPhrase,
+): NextPhrase | undefined {
+  const walk = openIn(topics, hasPaidAccess).flatMap(phrasesIn);
+  const step = walk[walk.findIndex(({ phrase }) => phrase.id === next.phrase.id) - 1];
+  if (step === undefined || !openedIds(places).has(step.phrase.id)) return undefined;
+  return { ...step, isRepeat: next.isRepeat };
 }
 
 /** What Start of a Topic opens. It goes through the Topic as Home goes through all of them. */
@@ -98,6 +110,10 @@ function latestIn(walk: readonly Pick<NextPhrase, "phrase">[], ids: readonly str
   const indexes = new Map(walk.map(({ phrase }, index) => [phrase.id, index]));
   const latest = ids.findLast((id) => indexes.has(currentPhraseId(id)));
   return latest === undefined ? -1 : (indexes.get(currentPhraseId(latest)) ?? -1);
+}
+
+function openIn(topics: readonly TopicSummary[], hasPaidAccess: boolean): readonly TopicSummary[] {
+  return topics.filter(({ access }) => hasPaidAccess || access === "free");
 }
 
 function phrasesIn(topic: TopicSummary): readonly Step[] {
