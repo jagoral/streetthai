@@ -8,6 +8,7 @@ import { cardsOf, refusedCards } from "./library-item.ts";
 import type { Library } from "./library.ts";
 import type { LibraryCard } from "./map-lines.ts";
 import type { Topic } from "./parse/manifest.ts";
+import { withReplyMeanings } from "./reply-meanings.ts";
 import { spotCheckOf } from "./spot-check.ts";
 import { textHash } from "./text-hash.ts";
 
@@ -23,11 +24,15 @@ export class LostCardError extends Error {
  * The published packs as the manifest and the owner's decisions have them now. It moves each card to its
  * Topic with its clips and leaves held ones as Learners have them. A cut card goes, but one with a
  * replacement stays until Learners have the replacement, or until that is cut too. A card whose Thai the
- * native speaker refused goes at once. It writes no text and records nothing, so a new
+ * native speaker refused goes at once. Replies get their checked Word Meanings. It writes no text and records nothing, so a new
  * label, story or place needs no audio. A Topic without a published card has no pack.
  */
 export function refreshedPacks(library: Library): readonly StudioPack[] {
-  const cards = new Map(library.published.flatMap(cardsOf));
+  const cards = new Map(
+    library.published
+      .flatMap(cardsOf)
+      .map(([id, card]) => [id, withReplyMeanings(card, library.replyMeanings)] as const),
+  );
   const items = library.manifest.topics.flatMap((topic) => topic.items);
   const inManifest = new Set(items.map(({ id }) => id));
   for (const id of cards.keys()) if (!inManifest.has(id)) throw new LostCardError(id);

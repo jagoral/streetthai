@@ -18,6 +18,7 @@ import { parseEvidence, type Evidence } from "./parse/evidence.ts";
 import { secondReadsSchema, type SecondRead } from "./parse/second-reads.ts";
 import { parseLibraryTexts, type LibraryTexts } from "./parse/library-texts.ts";
 import { parseManifest, type Manifest } from "./parse/manifest.ts";
+import { replyMeaningsSchema, type ReplyMeanings } from "./parse/reply-meanings.ts";
 
 /** Everything known about the library at one moment. */
 export interface Library {
@@ -28,6 +29,8 @@ export interface Library {
   readonly reviews: Readonly<Record<string, readonly Review[]>>;
   /** What the second readers said, apart from the blind review. */
   readonly secondReads: Readonly<Record<string, readonly SecondRead[]>>;
+  /** The checked Word Meanings of replies, by the hash of the reply. */
+  readonly replyMeanings: ReplyMeanings;
   readonly nativeList: NativeList;
   readonly nativeVerdicts: readonly NativeVerdict[];
   readonly decisions: Readonly<Record<string, Decision>>;
@@ -43,6 +46,7 @@ export const libraryFiles = {
   manifest: `${libraryFolder}/manifest.json`,
   reviews: `${libraryFolder}/reviews.json`,
   secondReads: `${libraryFolder}/second-reads.json`,
+  replyMeanings: `${libraryFolder}/reply-meanings.json`,
   nativeList: `${libraryFolder}/native-list.json`,
   nativeVerdicts: `${libraryFolder}/native-verdicts.json`,
   decisions: `${libraryFolder}/decisions.json`,
@@ -84,6 +88,7 @@ export async function readLibrary(source: LibrarySource): Promise<Library> {
     manifest,
     reviews,
     secondReads,
+    replyMeanings,
     nativeList,
     nativeVerdicts,
     decisions,
@@ -96,6 +101,7 @@ export async function readLibrary(source: LibrarySource): Promise<Library> {
     read(libraryFiles.manifest),
     read(libraryFiles.reviews),
     read(libraryFiles.secondReads),
+    read(libraryFiles.replyMeanings),
     read(libraryFiles.nativeList),
     read(libraryFiles.nativeVerdicts),
     read(libraryFiles.decisions),
@@ -111,6 +117,7 @@ export async function readLibrary(source: LibrarySource): Promise<Library> {
     published: packs.map((pack) => parseStudioPack(JSON.parse(pack))),
     reviews: reviewsSchema.parse(JSON.parse(reviews)),
     secondReads: secondReadsSchema.parse(JSON.parse(secondReads)),
+    replyMeanings: replyMeaningsSchema.parse(JSON.parse(replyMeanings)),
     nativeList: nativeListSchema.parse(JSON.parse(nativeList)),
     nativeVerdicts: nativeVerdictsSchema.parse(JSON.parse(nativeVerdicts)),
     decisions: decisionsSchema.parse(JSON.parse(decisions)),

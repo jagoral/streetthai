@@ -81,6 +81,7 @@
     "content:manifest": "bun packages/content-pipeline/manifest.ts",
     "content:native": "bun packages/content-pipeline/native.ts",
     "content:publish": "bun packages/content-pipeline/publish.ts",
+    "content:replies": "bun packages/content-pipeline/replies.ts",
     "content:review": "bun packages/content-pipeline/review.ts",
     "content:second-read": "bun packages/content-pipeline/second-read.ts",
     "content:spot-check": "bun packages/content-pipeline/spot-check.ts",

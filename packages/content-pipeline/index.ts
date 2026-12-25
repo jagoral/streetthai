@@ -146,3 +146,11 @@ export { confirmedNotes, cultureNoteHash, StaleConfirmationError } from "./lib/c
 export { nativeVerdicts, ownerDecisions } from "./lib/verdicts.ts";
 export { aiApprovalsSchema, ExportRefusedError } from "./lib/parse/library-records.ts";
 export { secondReadsSchema } from "./lib/parse/second-reads.ts";
+export {
+  repliesWithoutMeanings,
+  replyHash,
+  storedMeanings,
+  type OpenReply,
+} from "./lib/reply-meanings.ts";
+export { deskOfReplies } from "./lib/reply-desk.ts";
+export type { ReplyMeanings } from "./lib/parse/reply-meanings.ts";
