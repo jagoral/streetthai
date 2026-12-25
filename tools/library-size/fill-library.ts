@@ -37,7 +37,7 @@ class WorkingCopyError extends Error {
  * Fills a checkout with a pack for every Topic of the library map, so its build has the size the app
  * will have. Each phrase of the map, and each step of its Build-ups, gets its own id, meaning and clip
  * addresses and the lines of a published card, its own if it has one, so nothing here is new Thai. So does
- * each word of the Sound Spelling intro and of each Word Set. Every word of a line gets a Word Meaning of
+ * each word of the Sound Spelling intro and of each Word Set. A line without Word Meanings gets some of
  * usual length. The result is measured and never committed.
  */
 const repoRoot = resolve(import.meta.dirname, "../..");
@@ -172,6 +172,7 @@ function withMeanings(lines: Readonly<Record<Voice, PhraseLine>>): Record<Voice,
 }
 
 function explained(line: PhraseLine): PhraseLine {
+  if (line.wordMeanings !== undefined) return line;
   const words = lineWords(line).filter(({ isParticle }) => !isParticle);
   return { ...line, wordMeanings: words.map((_word, index) => usualMeanings[index % 4] ?? "") };
 }
