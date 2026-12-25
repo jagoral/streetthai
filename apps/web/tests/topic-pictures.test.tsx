@@ -71,8 +71,8 @@ test("the browser paints the file in the colours of the theme", async () => {
   for (const theme of ["light", "dark"]) {
     document.documentElement.classList.toggle("dark", theme === "dark");
     await settle(page.getByRole("main").element());
-    const ground = getComputedStyle(document.documentElement).getPropertyValue("--picture-rose");
-    await expect.poll(() => paintedAt(picture, 0.1, 0.5)).toEqual(channelsOf(ground));
+    const ground = getComputedStyle(document.documentElement).getPropertyValue("--picture-blue");
+    await expect.poll(() => paintedAt(picture, 0.15, 0.2)).toEqual(channelsOf(ground));
   }
 });
 

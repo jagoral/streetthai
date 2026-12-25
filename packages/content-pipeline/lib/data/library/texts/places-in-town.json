@@ -1,0 +1,50 @@
+{
+  "word-airport": {
+    "meaning": "airport",
+    "line": "สนามบิน=sà:l-nǎam:r-bin:m=airport"
+  },
+  "word-bank": {
+    "meaning": "bank",
+    "line": "ธนาคาร=tá:h-naa:m-kaan:m=bank"
+  },
+  "word-beach": {
+    "meaning": "beach",
+    "line": "ชายหาด=chaai:m-hàat:l=beach"
+  },
+  "word-bus-stop": {
+    "meaning": "bus stop",
+    "line": "ป้าย=bpâai:f=stop รถเมล์=rót:h-mee:m=bus"
+  },
+  "word-hotel": {
+    "meaning": "hotel",
+    "line": "โรงแรม=roong:m-rɛɛm:m=hotel"
+  },
+  "word-market": {
+    "meaning": "market",
+    "line": "ตลาด=dtà:l-làat:l=market"
+  },
+  "word-post-office": {
+    "meaning": "post office",
+    "line": "ไปรษณีย์=bprai:m-sà:l-nii:m=post_office"
+  },
+  "word-restaurant": {
+    "meaning": "restaurant",
+    "line": "ร้าน=ráan:h=shop อาหาร=aa:m-hǎan:r=food"
+  },
+  "word-school": {
+    "meaning": "school",
+    "line": "โรงเรียน=roong:m-rian:m=school"
+  },
+  "word-shop": {
+    "meaning": "shop",
+    "line": "ร้าน=ráan:h=shop"
+  },
+  "word-temple": {
+    "meaning": "temple",
+    "line": "วัด=wát:h=temple"
+  },
+  "word-train-station": {
+    "meaning": "train station",
+    "line": "สถานี=sà:l-tǎa:r-nii:m=station รถไฟ=rót:h-fai:m=train"
+  }
+}

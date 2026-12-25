@@ -1,0 +1,42 @@
+{
+  "word-big": {
+    "meaning": "big",
+    "line": "ใหญ่=yài:l=big"
+  },
+  "word-fast": {
+    "meaning": "fast",
+    "line": "เร็ว=reo:m=fast"
+  },
+  "word-heavy": {
+    "meaning": "heavy",
+    "line": "หนัก=nàk:l=heavy"
+  },
+  "word-light-weight": {
+    "meaning": "light (not heavy)",
+    "line": "เบา=bao:m=light"
+  },
+  "word-long-length": {
+    "meaning": "long",
+    "line": "ยาว=yaao:m=long"
+  },
+  "word-new": {
+    "meaning": "new",
+    "line": "ใหม่=mài:l=new"
+  },
+  "word-old-things": {
+    "meaning": "old (things, not people)",
+    "line": "เก่า=gào:l=old"
+  },
+  "word-short-length": {
+    "meaning": "short (length, not height)",
+    "line": "สั้น=sân:f=short"
+  },
+  "word-slow": {
+    "meaning": "slow",
+    "line": "ช้า=cháa:h=slow"
+  },
+  "word-small": {
+    "meaning": "small",
+    "line": "เล็ก=lék:h=small"
+  }
+}

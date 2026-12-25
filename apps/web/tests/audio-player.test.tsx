@@ -1,5 +1,5 @@
 import type { ClipTime } from "@streetthai/content";
-import { afterAll, expect, test } from "vitest";
+import { beforeAll, expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
 import clipUrl from "../../../src/content/fixtures/fixture-clip.mp3?url";
 import {
@@ -9,8 +9,12 @@ import {
 } from "../src/audio/audio-player.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 
-afterAll(() => {
-  document.body.replaceChildren();
+beforeAll(async () => {
+  const button = document.createElement("button");
+  button.textContent = "Play";
+  document.body.append(button);
+  await userEvent.click(button);
+  button.remove();
 });
 
 test.concurrent("the HTML audio player plays a clip and resolves when it ends", async () => {
@@ -483,22 +487,15 @@ function recordingPlayer(): RecordingPlayer {
   return { player, elements };
 }
 
-let previousClickSettled: Promise<void> = Promise.resolve();
-
+// PLATFORM: vitest@5.1.2 gives concurrent tests one deadline, so `userEvent` can get the time left of a
+// test that ended. The one real click is in `beforeAll`; after it the page may play sound.
 async function tap(action: () => Promise<void>): Promise<void> {
+  let outcome: Promise<void> | undefined;
   const button = document.createElement("button");
-  button.textContent = "Play";
-  let outcome: Promise<PromiseSettledResult<void>[]> | undefined;
-  button.addEventListener("click", () => {
-    outcome = Promise.allSettled([action()]);
-  });
-  document.body.append(button);
-  const click = previousClickSettled.then(() => userEvent.click(button));
-  previousClickSettled = click.catch(() => undefined);
-  await click;
+  button.addEventListener("click", () => (outcome = action()));
+  button.click();
   if (outcome === undefined) throw new Error("the tap did not run its action");
-  const [result] = await outcome;
-  if (result?.status === "rejected") throw result.reason;
+  await outcome;
 }
 
 function nextEvent(audio: HTMLAudioElement | undefined, type: string): Promise<void> {

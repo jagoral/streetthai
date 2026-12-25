@@ -9,8 +9,8 @@ const publicDir = join(import.meta.dirname, "../.output/public");
 const pictureDir = join(import.meta.dirname, "../src/features/topics/pictures");
 
 /**
- * What one install may download, in bytes. Each phrase may add its two pages and its part of a pack, each
- * Topic its page, and everything else is fixed, so the ceiling does not move when the library grows. The
+ * What one install may download, in bytes. Each phrase may add its part of a pack, and a free one its two
+ * pages too, because the phone does not store the pages of a Pass phrase. Each Topic may add its page, and everything else is fixed, so the ceiling does not move when the library grows. The
  * numbers are up to 5% over the build of 24 December 2026 with all 223 phrases and 14 Topics of the
  * library map, which may take 38 MB, or 7 MB compressed. A new kind of page gets an allowance of its
  * own, as a Build-up has for its two pages and its row in the lists of its Topic; `fixed` stays. The
@@ -21,17 +21,17 @@ const pictureDir = join(import.meta.dirname, "../src/features/topics/pictures");
 const ceiling = {
   raw: {
     fixed: 6_800_000,
-    phrase: { free: 185_000, pass: 113_000 },
+    phrase: { free: 185_000, pass: 4_500 },
     topic: { free: 216_000, pass: 75_000 },
-    buildUp: { free: 278_000, pass: 171_000 },
+    buildUp: { free: 278_000, pass: 6_000 },
     soundIntro: 490_000,
     picture: 12_500,
   },
   compressed: {
     fixed: 1_600_000,
-    phrase: { free: 28_000, pass: 21_000 },
+    phrase: { free: 28_000, pass: 700 },
     topic: { free: 21_200, pass: 11_000 },
-    buildUp: { free: 44_000, pass: 31_300 },
+    buildUp: { free: 44_000, pass: 900 },
     soundIntro: 92_000,
     picture: 2_600,
   },
@@ -80,9 +80,11 @@ test("the page of a paid Topic has its text and no Sound Spelling, and no Topic 
     const html = builtFile(`topics/${id}`).toString("utf8");
     const size = Buffer.byteLength(html);
     const tells = access === "pass" && /soundSpelling|data-slot="tone-syllable|\.mp3/.test(html);
-    return html.includes(title) && !tells && size <= ceiling.raw.topic[access]
-      ? []
-      : [`${id}: ${size} bytes`];
+    return [
+      ...(html.includes(asInHtml(title)) ? [] : [`${id}: no title "${title}"`]),
+      ...(tells ? [`${id}: tells the Sound Spelling or a clip`] : []),
+      ...(size <= ceiling.raw.topic[access] ? [] : [`${id}: ${size} bytes`]),
+    ];
   });
   expect(problems).toEqual([]);
 });
@@ -178,4 +180,9 @@ function builtFile(url: string): Buffer {
 
 function total(sizes: readonly number[]): number {
   return sizes.reduce((sum, size) => sum + size, 0);
+}
+
+/** React writes these characters of a text as character references. */
+function asInHtml(text: string): string {
+  return text.replaceAll("&", "&amp;").replaceAll("'", "&#x27;");
 }

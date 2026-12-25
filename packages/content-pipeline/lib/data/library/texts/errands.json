@@ -1,0 +1,274 @@
+{
+  "a-bit-shorter": {
+    "meaning": "A bit shorter, please.",
+    "tip": "Look in the mirror first, then point to the place that is still too long.",
+    "line": "สั้น=sân:f=short อีก=ìik:l=some_more หน่อย=nɔ̀i:l=a_little *",
+    "replies": [
+      {
+        "meaning": "Is this enough?",
+        "question": true,
+        "line": "แค่=kɛ̂ɛ:f นี้=níi:h พอ=pɔɔ:m ไหม=mái:h *"
+      },
+      {
+        "meaning": "Here too?",
+        "question": true,
+        "line": "ตรงนี้=dtrong:m-níi:h ด้วย=dûai:f ไหม=mái:h *"
+      }
+    ]
+  },
+  "a-haircut": {
+    "meaning": "I'd like a haircut.",
+    "tip": "Say it as you walk in. Here pǒm means hair, but it is also the word a man uses for I.",
+    "line": "ตัดผม=dtàt:l-pǒm:r=cut_hair *",
+    "replies": [
+      {
+        "meaning": "Have a seat.",
+        "question": false,
+        "line": "เชิญ=chəən:m นั่ง=nâng:f *"
+      },
+      {
+        "meaning": "Would you like a wash too?",
+        "question": true,
+        "line": "สระ=sà:l ด้วย=dûai:f ไหม=mái:h *"
+      }
+    ]
+  },
+  "change-money": {
+    "meaning": "I'd like to change money.",
+    "tip": "Show the note you want to change as you say it.",
+    "line": "แลก=lɛ̂ɛk:f=exchange เงิน=ngən:m=money หน่อย=nɔ̀i:l=a_little *",
+    "replies": [
+      {
+        "meaning": "Which currency?",
+        "question": true,
+        "line": "เงิน=ngən:m อะไร=à:l-rai:m *"
+      },
+      {
+        "meaning": "Can I see your passport?",
+        "question": true,
+        "line": "ขอ=kɔ̌ɔ:r ดู=duu:m พาสปอร์ต=páat:h-sà:l-bpɔ̀ɔt:l หน่อย=nɔ̀i:l ได้=dâai:f ไหม=mái:h *"
+      }
+    ]
+  },
+  "doesnt-work": {
+    "meaning": "It doesn't work.",
+    "tip": "Point at the thing as you say it.",
+    "line": "ใช้=chái:h=use ไม่=mâi:f=not ได้=dâai:f=can *",
+    "replies": [
+      {
+        "meaning": "Let me have a look.",
+        "question": false,
+        "line": "ขอ=kɔ̌ɔ:r ดู=duu:m หน่อย=nɔ̀i:l *"
+      },
+      {
+        "meaning": "Try turning it off and on.",
+        "question": false,
+        "line": "ลอง=lɔɔng:m ปิด=bpìt:l แล้ว=lɛ́ɛo:h เปิด=bpə̀ət:l ใหม่=mài:l ดู=duu:m นะ=ná:h *"
+      }
+    ]
+  },
+  "for-one-month": {
+    "meaning": "For one month.",
+    "tip": "You will also hear dʉan nʉng, one month. For days, say the number and then wan: jèt wan, seven days.",
+    "line": "หนึ่ง=nʉ̀ng:l=one เดือน=dʉan:m=month *",
+    "replies": [
+      {
+        "meaning": "Three hundred baht.",
+        "question": false,
+        "line": "สาม=sǎam:r ร้อย=rɔ́ɔi:h บาท=bàat:l *"
+      },
+      {
+        "meaning": "This package is good.",
+        "question": false,
+        "line": "โปร=bproo:m นี้=níi:h ดี=dii:m นะ=ná:h *"
+      }
+    ]
+  },
+  "just-a-trim": {
+    "meaning": "Just a trim, please.",
+    "tip": "Show with your fingers how much to cut off.",
+    "line": "เล็ม=lem:m=trim นิดหน่อย=nít:h-nɔ̀i:l=a_little *",
+    "replies": [
+      {
+        "meaning": "This much?",
+        "question": true,
+        "line": "แค่=kɛ̂ɛ:f นี้=níi:h ใช่=châi:f ไหม=mái:h *"
+      },
+      {
+        "meaning": "OK.",
+        "question": false,
+        "line": "ได้=dâai:f *"
+      }
+    ]
+  },
+  "like-this-photo": {
+    "meaning": "Like this, please.",
+    "tip": "Hold out a photo of the haircut you want as you say it.",
+    "line": "เอา=ao:m=take แบบนี้=bɛ̀ɛp:l-níi:h=like_this *",
+    "replies": [
+      {
+        "meaning": "Sure, I can do that.",
+        "question": false,
+        "line": "ได้=dâai:f _ ทำ=tam:m ได้=dâai:f *"
+      },
+      {
+        "meaning": "It will look good on you.",
+        "question": false,
+        "line": "น่าจะ=nâa:f-jà:l เหมาะ=mɔ̀:l นะ=ná:h *"
+      }
+    ]
+  },
+  "need-my-passport": {
+    "meaning": "Do you need my passport?",
+    "tip": "Chái means use, and here it asks if they need it. If you hear mâi dtɔ̂ng, no need, leave it in your bag.",
+    "line": "ใช้=chái:h=use พาสปอร์ต=páat:h-sà:l-bpɔ̀ɔt:l=passport ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "Yes, please.",
+        "question": false,
+        "line": "ใช้=chái:h _ ขอ=kɔ̌ɔ:r ดู=duu:m หน่อย=nɔ̀i:l *"
+      },
+      {
+        "meaning": "No, you don't need it.",
+        "question": false,
+        "line": "ไม่=mâi:f ต้อง=dtɔ̂ng:f ใช้=chái:h *"
+      }
+    ]
+  },
+  "not-too-short": {
+    "meaning": "Not too short, please.",
+    "tip": "Say it before the first cut. Mâi ao means I don't want, and ná makes it a friendly wish.",
+    "line": "ไม่=mâi:f=not เอา=ao:m=take สั้น=sân:f=short มาก=mâak:f=very นะ=ná:h=okay? *",
+    "replies": [
+      {
+        "meaning": "Don't worry.",
+        "question": false,
+        "line": "ไม่=mâi:f ต้อง=dtɔ̂ng:f ห่วง=hùang:l *"
+      },
+      {
+        "meaning": "About this long?",
+        "question": true,
+        "line": "ยาว=yaao:m ประมาณ=bprà:l-maan:m นี้=níi:h ไหม=mái:h *"
+      }
+    ]
+  },
+  "send-this": {
+    "meaning": "I'd like to send this.",
+    "tip": "Have the full address open on your phone, so that you can copy it.",
+    "line": "ส่ง=sòng:l=send อัน=an:m=thing นี้=níi:h=this หน่อย=nɔ̀i:l=a_little *",
+    "replies": [
+      {
+        "meaning": "Where to?",
+        "question": true,
+        "line": "ส่ง=sòng:l ไป=bpai:m ไหน=nǎi:r *"
+      },
+      {
+        "meaning": "Please write the address here.",
+        "question": false,
+        "line": "เขียน=kǐan:r ที่อยู่=tîi:f-yùu:l ตรงนี้=dtrong:m-níi:h นะ=ná:h *"
+      }
+    ]
+  },
+  "set-it-up": {
+    "meaning": "Please set it up for me.",
+    "tip": "Unlock your phone first and point at the screen. To be more polite, start with chûai, help.",
+    "line": "ตั้งค่า=dtâng:f-kâa:f=set_up ให้=hâi:f=for_me หน่อย=nɔ̀i:l=a_little *",
+    "replies": [
+      {
+        "meaning": "Sure, one moment.",
+        "question": false,
+        "line": "ได้=dâai:f _ รอ=rɔɔ:m แป๊บนึง=bpɛ́p:h-nʉng:m นะ=ná:h *"
+      },
+      {
+        "meaning": "It's ready.",
+        "question": false,
+        "line": "เสร็จ=sèt:l แล้ว=lɛ́ɛo:h *"
+      }
+    ]
+  },
+  "sim-card": {
+    "meaning": "I'd like to buy a SIM card.",
+    "tip": "Bring your passport, because the shop has to register the card.",
+    "line": "ซื้อ=sʉ́ʉ:h=buy ซิม=sim:m=SIM_card *",
+    "replies": [
+      {
+        "meaning": "For how many days?",
+        "question": true,
+        "line": "ใช้=chái:h กี่=gìi:l วัน=wan:m *"
+      },
+      {
+        "meaning": "Can I see your passport?",
+        "question": true,
+        "line": "ขอ=kɔ̌ɔ:r ดู=duu:m พาสปอร์ต=páat:h-sà:l-bpɔ̀ɔt:l หน่อย=nɔ̀i:l ได้=dâai:f ไหม=mái:h *"
+      }
+    ]
+  },
+  "top-up": {
+    "meaning": "I'd like to top up my phone.",
+    "tip": "Show your phone number on the screen. In a shop, dtəəm ngən, top up, is often enough.",
+    "line": "เติม=dtəəm:m=top_up เงิน=ngən:m=money มือถือ=mʉʉ:m-tʉ̌ʉ:r=phone *",
+    "replies": [
+      {
+        "meaning": "What's your number?",
+        "question": true,
+        "line": "เบอร์=bəə:m อะไร=à:l-rai:m *"
+      },
+      {
+        "meaning": "Which network?",
+        "question": true,
+        "line": "ค่าย=kâai:f ไหน=nǎi:r *"
+      }
+    ]
+  },
+  "what-time-open": {
+    "meaning": "What time do you open?",
+    "tip": "Listen for the number before moong, o'clock. To ask when they close, say bpìt gìi-moong.",
+    "line": "เปิด=bpə̀ət:l=open กี่โมง=gìi:l-moong:m=what_time *",
+    "replies": [
+      {
+        "meaning": "At nine in the morning.",
+        "question": false,
+        "line": "เก้า=gâao:f โมง=moong:m เช้า=cháao:h *"
+      },
+      {
+        "meaning": "We're closed on Sundays.",
+        "question": false,
+        "line": "วัน=wan:m อาทิตย์=aa:m-tít:h ปิด=bpìt:l *"
+      }
+    ]
+  },
+  "where-to-queue": {
+    "meaning": "Where do I queue?",
+    "tip": "Dtɔ̀ɔ kiu together means join the queue. In a bank, look for a machine near the door that gives you a number.",
+    "line": "ต่อ=dtɔ̀ɔ:l=join คิว=kiu:m=queue ตรงไหน=dtrong:m-nǎi:r=where *",
+    "replies": [
+      {
+        "meaning": "Please take a number.",
+        "question": false,
+        "line": "รับ=ráp:h บัตร=bàt:l คิว=kiu:m ก่อน=gɔ̀ɔn:l นะ=ná:h *"
+      },
+      {
+        "meaning": "Over here.",
+        "question": false,
+        "line": "ทาง=taang:m นี้=níi:h เลย=ləəi:m *"
+      }
+    ]
+  },
+  "where-to-sign": {
+    "meaning": "Where do I sign?",
+    "tip": "At a bank, sign the same way as in your passport.",
+    "line": "เซ็น=sen:m=sign ตรงไหน=dtrong:m-nǎi:r=where *",
+    "replies": [
+      {
+        "meaning": "Sign here.",
+        "question": false,
+        "line": "เซ็น=sen:m ตรงนี้=dtrong:m-níi:h *"
+      },
+      {
+        "meaning": "Two places.",
+        "question": false,
+        "line": "สอง=sɔ̌ɔng:r ที่=tîi:f *"
+      }
+    ]
+  }
+}

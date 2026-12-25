@@ -111,6 +111,14 @@ describe("gathering the evidence", () => {
     },
   );
 
+  test.each(["no-such-file.txt", "no-such-file.txt.gz"])(
+    "stops when there is no %s",
+    async (name) => {
+      const lines = readLines(join(tmpdir(), name));
+      await expect(lines.next()).rejects.toThrow("ENOENT");
+    },
+  );
+
   test("counts a line without spaces and particle, whole and inside another", async () => {
     const { lines } = await gatherEvidence(market, {
       dictionary: linesOf([]),

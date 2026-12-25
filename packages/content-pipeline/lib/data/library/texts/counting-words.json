@@ -1,0 +1,38 @@
+{
+  "word-count-bottles": {
+    "meaning": "bottle",
+    "line": "ขวด=kùat:l=bottle"
+  },
+  "word-count-glasses": {
+    "meaning": "glass (of a drink)",
+    "line": "แก้ว=gɛ̂ɛo:f=glass"
+  },
+  "word-count-kilos": {
+    "meaning": "kilo",
+    "line": "โล=loo:m=kilo"
+  },
+  "word-count-people": {
+    "meaning": "person (for counting)",
+    "line": "คน=kon:m=person"
+  },
+  "word-count-pieces": {
+    "meaning": "piece (of something cut)",
+    "line": "ชิ้น=chín:h=cut_piece"
+  },
+  "word-count-plates": {
+    "meaning": "plate (of food)",
+    "line": "จาน=jaan:m=plate"
+  },
+  "word-count-things": {
+    "meaning": "thing (for counting)",
+    "line": "อัน=an:m=thing"
+  },
+  "word-count-tickets": {
+    "meaning": "ticket or bag (for counting)",
+    "line": "ใบ=bai:m=piece"
+  },
+  "word-count-times": {
+    "meaning": "time (once, twice)",
+    "line": "ครั้ง=kráng:h=time"
+  }
+}

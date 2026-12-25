@@ -1,0 +1,223 @@
+{
+  "a-towel": {
+    "meaning": "A towel, please.",
+    "tip": "For one more, say ìik pʉ̌ʉn, one more piece, at the end instead of nɔ̀i.",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have ผ้าเช็ดตัว=pâa:f-chét:h-dtua:m=towel หน่อย=nɔ̀i:l=a_little *",
+    "replies": [
+      {
+        "meaning": "Sure, one moment.",
+        "question": false,
+        "line": "ได้=dâai:f _ รอ=rɔɔ:m แป๊บนึง=bpɛ́p:h-nʉng:m นะ=ná:h *"
+      },
+      {
+        "meaning": "I'll bring it up.",
+        "question": false,
+        "line": "เดี๋ยว=dǐao:r เอา=ao:m ขึ้น=kʉ̂n:f ไป=bpai:m ให้=hâi:f นะ=ná:h *"
+      }
+    ]
+  },
+  "breakfast-included": {
+    "meaning": "Is breakfast included?",
+    "tip": "If they say yes, ask gìi-moong, what time, to learn when breakfast starts.",
+    "line": "รวม=ruam:m=include อาหาร=aa:m-hǎan:r=food เช้า=cháao:h=morning ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "Yes, from seven o'clock.",
+        "question": false,
+        "line": "รวม=ruam:m _ ตั้งแต่=dtâng:f-dtɛ̀ɛ:l เจ็ด=jèt:l โมง=moong:m *"
+      },
+      {
+        "meaning": "No, breakfast is extra.",
+        "question": false,
+        "line": "ไม่=mâi:f รวม=ruam:m _ อาหาร=aa:m-hǎan:r เช้า=cháao:h จ่าย=jàai:l เพิ่ม=pə̂əm:f *"
+      }
+    ]
+  },
+  "call-a-taxi": {
+    "meaning": "Please call a taxi for me.",
+    "tip": "To be more polite, start with chûai, help. In a small town, say rót, car, instead of tɛ́k-sîi.",
+    "line": "เรียก=rîak:f=call แท็กซี่=tɛ́k:h-sîi:f=taxi ให้=hâi:f=for_me หน่อย=nɔ̀i:l=a_little *",
+    "replies": [
+      {
+        "meaning": "Where are you going?",
+        "question": true,
+        "line": "ไป=bpai:m ไหน=nǎi:r *"
+      },
+      {
+        "meaning": "It will be here in five minutes.",
+        "question": false,
+        "line": "อีก=ìik:l ห้า=hâa:f นาที=naa:m-tii:m ถึง=tʉ̌ng:r *"
+      }
+    ]
+  },
+  "change-rooms": {
+    "meaning": "Can I change rooms?",
+    "tip": "First say what is wrong, for example sǐang dang mâak, it's very noisy.",
+    "line": "เปลี่ยน=bplìan:l=switch ห้อง=hɔ̂ng:f=room ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "Of course.",
+        "question": false,
+        "line": "ได้=dâai:f เลย=ləəi:m *"
+      },
+      {
+        "meaning": "Sorry, we're full.",
+        "question": false,
+        "line": "ขอโทษ=kɔ̌ɔ:r-tôot:f ด้วย=dûai:f _ ห้อง=hɔ̂ng:f เต็ม=dtem:m *"
+      }
+    ]
+  },
+  "checking-out": {
+    "meaning": "I'm checking out.",
+    "tip": "Put the key on the desk as you say it.",
+    "line": "เช็กเอาต์=chék:h-áo:h=check_out *",
+    "replies": [
+      {
+        "meaning": "One moment, I'll check the room.",
+        "question": false,
+        "line": "รอ=rɔɔ:m แป๊บนึง=bpɛ́p:h-nʉng:m _ ขอ=kɔ̌ɔ:r เช็ก=chék:h ห้อง=hɔ̂ng:f ก่อน=gɔ̀ɔn:l นะ=ná:h *"
+      },
+      {
+        "meaning": "Thank you. Safe travels!",
+        "question": false,
+        "line": "ขอบคุณ=kɔ̀ɔp:l-kun:m _ เดินทาง=dəən:m-taang:m ปลอดภัย=bplɔ̀ɔt:l-pai:m นะ=ná:h *"
+      }
+    ]
+  },
+  "checkout-time": {
+    "meaning": "What time is check-out?",
+    "tip": "Listen for tîang, noon, or a number before moong, o'clock.",
+    "line": "เช็กเอาต์=chék:h-áo:h=check_out กี่โมง=gìi:l-moong:m=what_time *",
+    "replies": [
+      {
+        "meaning": "At noon.",
+        "question": false,
+        "line": "เที่ยง=tîang:f *"
+      },
+      {
+        "meaning": "Eleven, but you can stay until twelve.",
+        "question": false,
+        "line": "สิบเอ็ด=sìp:l-èt:l โมง=moong:m _ แต่=dtɛ̀ɛ:l อยู่=yùu:l ถึง=tʉ̌ng:r เที่ยง=tîang:f ได้=dâai:f นะ=ná:h *"
+      }
+    ]
+  },
+  "clean-the-room": {
+    "meaning": "Please clean the room.",
+    "tip": "At a hotel, tam hɔ̂ng means to clean the room and make the bed. Say your room number as well.",
+    "line": "ช่วย=chûai:f=help ทำ=tam:m=do ห้อง=hɔ̂ng:f=room หน่อย=nɔ̀i:l=a_little *",
+    "replies": [
+      {
+        "meaning": "Is now OK?",
+        "question": true,
+        "line": "ตอนนี้=dtɔɔn:m-níi:h ได้=dâai:f ไหม=mái:h *"
+      },
+      {
+        "meaning": "OK, I'll do it at noon.",
+        "question": false,
+        "line": "ได้=dâai:f _ เดี๋ยว=dǐao:r ทำ=tam:m ให้=hâi:f ตอน=dtɔɔn:m เที่ยง=tîang:f นะ=ná:h *"
+      }
+    ]
+  },
+  "have-a-room": {
+    "meaning": "Do you have a room?",
+    "tip": "The staff may say hɔ̂ng wâang, a free room, in the answer.",
+    "line": "มี=mii:m=have ห้อง=hɔ̂ng:f=room ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "Yes. How many people are staying?",
+        "question": true,
+        "line": "มี=mii:m _ พัก=pák:h กี่=gìi:l คน=kon:m *"
+      },
+      {
+        "meaning": "Sorry, we're full.",
+        "question": false,
+        "line": "ขอโทษ=kɔ̌ɔ:r-tôot:f ด้วย=dûai:f _ เต็ม=dtem:m แล้ว=lɛ́ɛo:h *"
+      }
+    ]
+  },
+  "how-much-a-night": {
+    "meaning": "How much is it per night?",
+    "tip": "For the weekly price, swap kʉʉn, night, for aa-tít, week.",
+    "line": "คืน=kʉʉn:m=night ละ=lá:h=per เท่าไหร่=tâo:f-rài:l=how_much *",
+    "replies": [
+      {
+        "meaning": "Eight hundred baht.",
+        "question": false,
+        "line": "แปด=bpɛ̀ɛt:l ร้อย=rɔ́ɔi:h บาท=bàat:l *"
+      },
+      {
+        "meaning": "Fan or air conditioning?",
+        "question": true,
+        "line": "พัดลม=pát:h-lom:m หรือ=rʉ̌ʉ:r แอร์=ɛɛ:m *"
+      }
+    ]
+  },
+  "leave-bag-here": {
+    "meaning": "Can I leave my bag here?",
+    "tip": "Ask it when you check out and your bus leaves later.",
+    "line": "ฝาก=fàak:l=leave_with_you กระเป๋า=grà:l-bpǎo:r=bag ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "Of course. Until what time?",
+        "question": true,
+        "line": "ได้=dâai:f เลย=ləəi:m _ ถึง=tʉ̌ng:r กี่โมง=gìi:l-moong:m *"
+      },
+      {
+        "meaning": "Yes, here is your luggage ticket.",
+        "question": false,
+        "line": "ได้=dâai:f _ นี่=nîi:f บัตร=bàt:l รับ=ráp:h กระเป๋า=grà:l-bpǎo:r *"
+      }
+    ]
+  },
+  "see-the-room": {
+    "meaning": "Can I see the room?",
+    "tip": "It is normal to ask this before you pay.",
+    "line": "ขอ=kɔ̌ɔ:r=ask_to ดู=duu:m=look_at ห้อง=hɔ̂ng:f=room หน่อย=nɔ̀i:l=a_little *",
+    "replies": [
+      {
+        "meaning": "Of course, this way.",
+        "question": false,
+        "line": "ได้=dâai:f _ ทาง=taang:m นี้=níi:h เลย=ləəi:m *"
+      },
+      {
+        "meaning": "One moment, I'll get the key.",
+        "question": false,
+        "line": "รอ=rɔɔ:m แป๊บนึง=bpɛ́p:h-nʉng:m _ ไป=bpai:m เอา=ao:m กุญแจ=gun:m-jɛɛ:m ก่อน=gɔ̀ɔn:l นะ=ná:h *"
+      }
+    ]
+  },
+  "two-nights": {
+    "meaning": "Two nights, please.",
+    "tip": "For one night, say kʉʉn diao, just one night. You may also hear kʉʉn nʉng.",
+    "line": "สอง=sɔ̌ɔng:r=two คืน=kʉʉn:m=night *",
+    "replies": [
+      {
+        "meaning": "Can I see your passport?",
+        "question": true,
+        "line": "ขอ=kɔ̌ɔ:r ดู=duu:m พาสปอร์ต=páat:h-sà:l-bpɔ̀ɔt:l หน่อย=nɔ̀i:l ได้=dâai:f ไหม=mái:h *"
+      },
+      {
+        "meaning": "From today?",
+        "question": true,
+        "line": "ตั้งแต่=dtâng:f-dtɛ̀ɛ:l วันนี้=wan:m-níi:h ใช่=châi:f ไหม=mái:h *"
+      }
+    ]
+  },
+  "very-noisy": {
+    "meaning": "It's very noisy.",
+    "tip": "Say kɔ̌ɔ-tôot, sorry, first, and say it calmly at the desk. Then ask for another room.",
+    "line": "เสียง=sǐang:r=noise ดัง=dang:m=loud มาก=mâak:f=very *",
+    "replies": [
+      {
+        "meaning": "I'm sorry about that.",
+        "question": false,
+        "line": "ขอโทษ=kɔ̌ɔ:r-tôot:f ด้วย=dûai:f นะ=ná:h *"
+      },
+      {
+        "meaning": "Would you like to change rooms?",
+        "question": true,
+        "line": "อยาก=yàak:l เปลี่ยน=bplìan:l ห้อง=hɔ̂ng:f ไหม=mái:h *"
+      }
+    ]
+  }
+}

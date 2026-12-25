@@ -1,0 +1,240 @@
+{
+  "get-past": {
+    "meaning": "Excuse me, can I get past?",
+    "tip": "Say it softly and lower your head a little as you go past.",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have ทาง=taang:m=way หน่อย=nɔ̀i:l=a_little *",
+    "replies": [
+      {
+        "meaning": "Of course.",
+        "question": false,
+        "line": "เชิญ=chəən:m เลย=ləəi:m *"
+      },
+      {
+        "meaning": "Sorry.",
+        "question": false,
+        "line": "ขอโทษ=kɔ̌ɔ:r-tôot:f ที=tii:m *"
+      }
+    ]
+  },
+  "getting-off-here": {
+    "meaning": "I'm getting off here.",
+    "tip": "Say it as your stop comes into view. In a van, say it earlier, because the driver needs time to pull over.",
+    "line": "ลง=long:m=get_off ตรงนี้=dtrong:m-níi:h=here *",
+    "replies": [
+      {
+        "meaning": "OK.",
+        "question": false,
+        "line": "ได้=dâai:f *"
+      },
+      {
+        "meaning": "Mind the step.",
+        "question": false,
+        "line": "ระวัง=rá:h-wang:m บันได=ban:m-dai:m นะ=ná:h *"
+      }
+    ]
+  },
+  "how-long-stop": {
+    "meaning": "How long do we stop here?",
+    "tip": "Take a photo of your bus and its number before you walk away.",
+    "line": "จอด=jɔ̀ɔt:l=stop กี่=gìi:l=how_many นาที=naa:m-tii:m=minute *",
+    "replies": [
+      {
+        "meaning": "Twenty minutes.",
+        "question": false,
+        "line": "ยี่สิบ=yîi:f-sìp:l นาที=naa:m-tii:m *"
+      },
+      {
+        "meaning": "Not long.",
+        "question": false,
+        "line": "ไม่=mâi:f นาน=naan:m *"
+      }
+    ]
+  },
+  "how-many-stops": {
+    "meaning": "How many stops?",
+    "tip": "Show the place on your phone as you ask. On a train or the skytrain, ask gìi sà-tǎa-nii, how many stations.",
+    "line": "กี่=gìi:l=how_many ป้าย=bpâai:f=stop *",
+    "replies": [
+      {
+        "meaning": "Four stops.",
+        "question": false,
+        "line": "สี่=sìi:l ป้าย=bpâai:f *"
+      },
+      {
+        "meaning": "The next stop.",
+        "question": false,
+        "line": "ป้าย=bpâai:f หน้า=nâa:f *"
+      }
+    ]
+  },
+  "missed-my-bus": {
+    "meaning": "I've missed my bus.",
+    "tip": "Show your ticket as you say it, so that the staff can look for another bus.",
+    "line": "ตก=dtòk:l=miss รถ=rót:h=vehicle แล้ว=lɛ́ɛo:h=already *",
+    "replies": [
+      {
+        "meaning": "The next one is at five.",
+        "question": false,
+        "line": "เที่ยว=tîao:f ต่อไป=dtɔ̀ɔ:l-bpai:m ห้า=hâa:f โมง=moong:m เย็น=yen:m *"
+      },
+      {
+        "meaning": "You can change your ticket.",
+        "question": false,
+        "line": "เปลี่ยน=bplìan:l ตั๋ว=dtǔa:r ได้=dâai:f นะ=ná:h *"
+      }
+    ]
+  },
+  "return-ticket": {
+    "meaning": "A return ticket, please.",
+    "tip": "Add the place at the end, such as chiang-mài, Chiang Mai. Be ready to say the day you come back.",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have ตั๋ว=dtǔa:r=ticket ไป=bpai:m=go กลับ=glàp:l=go_back *",
+    "replies": [
+      {
+        "meaning": "Which day do you come back?",
+        "question": true,
+        "line": "กลับ=glàp:l วัน=wan:m ไหน=nǎi:r *"
+      },
+      {
+        "meaning": "Four hundred baht.",
+        "question": false,
+        "line": "สี่=sìi:l ร้อย=rɔ́ɔi:h บาท=bàat:l *"
+      }
+    ]
+  },
+  "take-my-seat": {
+    "meaning": "Please take my seat.",
+    "tip": "Stand up first, then point to the seat with an open hand. If they say mâi-bpen-rai, smile and do not insist.",
+    "line": "เชิญ=chəən:m=please นั่ง=nâng:f=sit *",
+    "replies": [
+      {
+        "meaning": "Thank you so much.",
+        "question": false,
+        "line": "ขอบคุณ=kɔ̀ɔp:l-kun:m มาก=mâak:f *"
+      },
+      {
+        "meaning": "It's all right, I get off soon.",
+        "question": false,
+        "line": "ไม่เป็นไร=mâi:f-bpen:m-rai:m _ เดี๋ยว=dǐao:r ก็=gɔ̂ɔ:f ลง=long:m แล้ว=lɛ́ɛo:h *"
+      }
+    ]
+  },
+  "tell-me-when-there": {
+    "meaning": "Please tell me when we get there.",
+    "tip": "Show the name of your stop on your phone. Word for word it means: once we have arrived, please tell me.",
+    "line": "ถึง=tʉ̌ng:r=reach แล้ว=lɛ́ɛo:h=already บอก=bɔ̀ɔk:l=tell ด้วย=dûai:f=please นะ=ná:h=okay? *",
+    "replies": [
+      {
+        "meaning": "Sure.",
+        "question": false,
+        "line": "ได้=dâai:f เลย=ləəi:m *"
+      },
+      {
+        "meaning": "It's still far.",
+        "question": false,
+        "line": "ยัง=yang:m อีก=ìik:l ไกล=glai:m นะ=ná:h *"
+      }
+    ]
+  },
+  "there-yet": {
+    "meaning": "Are we there yet?",
+    "tip": "Ask once, with a smile. The answer for no is yang, not yet.",
+    "line": "ถึง=tʉ̌ng:r=reach หรือ=rʉ̌ʉ:r=or ยัง=yang:m=not_yet *",
+    "replies": [
+      {
+        "meaning": "Not yet.",
+        "question": false,
+        "line": "ยัง=yang:m *"
+      },
+      {
+        "meaning": "Nearly there.",
+        "question": false,
+        "line": "ใกล้=glâi:f ถึง=tʉ̌ng:r แล้ว=lɛ́ɛo:h *"
+      }
+    ]
+  },
+  "when-next-one": {
+    "meaning": "When is the next one?",
+    "tip": "Here tîao means one trip of a bus, train or boat. It is for services with a timetable.",
+    "line": "เที่ยว=tîao:f=trip ต่อไป=dtɔ̀ɔ:l-bpai:m=next กี่โมง=gìi:l-moong:m=what_time *",
+    "replies": [
+      {
+        "meaning": "In ten minutes.",
+        "question": false,
+        "line": "อีก=ìik:l สิบ=sìp:l นาที=naa:m-tii:m *"
+      },
+      {
+        "meaning": "At three in the afternoon.",
+        "question": false,
+        "line": "บ่าย=bàai:l สาม=sǎam:r โมง=moong:m *"
+      }
+    ]
+  },
+  "where-bus-stop": {
+    "meaning": "Where is the bus stop?",
+    "tip": "Put any other place in front of yùu nǎi to ask for it.",
+    "line": "ป้าย=bpâai:f=stop รถเมล์=rót:h-mee:m=bus อยู่=yùu:l=is_at ไหน=nǎi:r=where *",
+    "replies": [
+      {
+        "meaning": "Over there, in front of the market.",
+        "question": false,
+        "line": "อยู่=yùu:l ตรงโน้น=dtrong:m-nóon:h _ หน้า=nâa:f ตลาด=dtà:l-làat:l *"
+      },
+      {
+        "meaning": "It's not far.",
+        "question": false,
+        "line": "ไม่=mâi:f ไกล=glai:m *"
+      }
+    ]
+  },
+  "where-buy-ticket": {
+    "meaning": "Where do I buy a ticket?",
+    "tip": "If you hear bon rót, on the bus, get on first and buy your ticket there.",
+    "line": "ซื้อ=sʉ́ʉ:h=buy ตั๋ว=dtǔa:r=ticket ที่ไหน=tîi:f-nǎi:r=where *",
+    "replies": [
+      {
+        "meaning": "Over there.",
+        "question": false,
+        "line": "ตรงโน้น=dtrong:m-nóon:h *"
+      },
+      {
+        "meaning": "On the bus.",
+        "question": false,
+        "line": "บน=bon:m รถ=rót:h *"
+      }
+    ]
+  },
+  "which-bus-old-town": {
+    "meaning": "Which bus goes to the old town?",
+    "tip": "Ask this at a bus stop. When a bus has already stopped, just ask bpai mʉang gào mái, are you going to the old town?",
+    "line": "สาย=sǎai:r=route ไหน=nǎi:r=which ไป=bpai:m=go เมือง=mʉang:m=town เก่า=gào:l=old *",
+    "replies": [
+      {
+        "meaning": "Number three.",
+        "question": false,
+        "line": "สาย=sǎai:r สาม=sǎam:r *"
+      },
+      {
+        "meaning": "That red one.",
+        "question": false,
+        "line": "คัน=kan:m สี=sǐi:r แดง=dɛɛng:m นั้น=nán:h *"
+      }
+    ]
+  },
+  "window-seat": {
+    "meaning": "A window seat, please.",
+    "tip": "For a seat by the aisle, say kɔ̌ɔ rim taang-dəən instead.",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have ริม=rim:m=by หน้าต่าง=nâa:f-dtàang:l=window *",
+    "replies": [
+      {
+        "meaning": "All right.",
+        "question": false,
+        "line": "ได้=dâai:f *"
+      },
+      {
+        "meaning": "There are only aisle seats left.",
+        "question": false,
+        "line": "เหลือ=lʉ̌a:r แค่=kɛ̂ɛ:f ริม=rim:m ทางเดิน=taang:m-dəən:m *"
+      }
+    ]
+  }
+}
