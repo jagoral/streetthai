@@ -15,7 +15,7 @@ NAMES={'holy-basil':'basil','omelette-rice':'omelette','papaya-salad':'papaya','
  'tom-yum':'tomyum','green-curry':'curry','panang-curry':'panang','khao-soi':'khaosoi','pad-see-ew':'padseeew','mango-sticky-rice':'stickyrice','watermelon-shake':'shake','mango-smoothie':'mangoshake'}
 # Drawn only as the app orders them: no choices, words or tips yet, and no picture with any card or diet (more.py).
 PLAIN={'massaman-curry':'massaman','chicken-rice':'mangai','boat-noodles-pork':'boatpork','fried-rice':'friedrice','pork-leg-rice':'khamoo','grilled-pork-sticks':'mooping','chicken-biryani':'mokgai','rice-porridge':'jok','tom-yum-noodles':'tomyumnoodles','iced-tea':'icedtea',
- 'larb':'larb','nam-tok':'namtok','rad-na':'radna','morning-glory':'boong','kale-crispy-pork':'kanakrob','isan-sausage':'saikrok'}
+ 'larb':'larb','nam-tok':'namtok','rad-na':'radna','hoi-tod':'hoitod','sticky-rice':'stickypacket','morning-glory':'boong','kale-crispy-pork':'kanakrob','isan-sausage':'saikrok'}
 SPICE={'no chili':0,'less spicy':1,'medium spicy':2,'very spicy':3}
 MEAT=('minced pork','crispy pork','chicken','beef','shrimp','seafood','fish','tofu')
 USUAL={'chicken':'chicken','noodle':'beef','satay':'chicken','tomkha':'chicken','tomyum':'shrimp','curry':'chicken','panang':'pork','khaosoi':'chicken','padseeew':'pork'}   # the only meat drawn in these dishes

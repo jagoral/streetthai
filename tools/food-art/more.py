@@ -76,17 +76,6 @@ def mokgai(p,lo):
     leg=G('Chicken',T(2,5,0,wholeleg(98,76,-16,{**p,'leg':p['bir2'],'leg2':p['bir2'],'leg3':p['bir2']},1,.96))+wholeleg(98,76,-16,{**p,'leg':p['bir'],'leg2':p['bir2'],'leg3':p['bir3']},lo,.96 if not lo else 1.02))
     R=random.Random(2);sh=G('Fried shallots',*(T(x,y,R.uniform(-80,80),S('M-8 2Q0 -6 8 2',p['shal' if i%2 else 'shal2'],3.800 if not lo else 7)) for i,(x,y) in enumerate(spread(5,88,120,28,11,8 if not lo else 15,13 if not lo else 5))))
     return plate(p)+o+leg+sh+cucumber([(50,146,0),(70,158,20)] if not lo else [(56,150,0)],p,lo,1.08 if not lo else 1.35)+cup(142,142,26 if not lo else 29,'mint',p,'mint2')
-def jok(p,lo):
-    "thick rice porridge with balls of minced pork, soft grains, ginger and spring onion"
-    def mb(x,y,k,i):return T(x,y,0,P(wob(1,3.500,17,15,i+3,11,.1,.05),p['mpork2'])+P(wob(0,0,17,15,i+3,11,.1,.05),p['mpork'])+S('M-10 -3Q-7 -10 1 -10',p['mpork3'],4.500)+S('M-2 1Q2 -3 7 0M-6 7Q-1 5 3 8',p['mpork4'],2.600),k)
-    dots=lambda L,w:S(''.join(f'M{f1(x)} {f1(y)}l{f1(1.6 if k%2 else -1.2)} 1' for k,(x,y) in enumerate(L)),p['jok3'],w)
-    R=random.Random(8);gr=G('Rice',S('M48 112C44 134 62 158 92 162',p['jok2'],6),S('M150 84C160 98 160 116 152 128',p['jok2'],5),dots(spread(4,100,106,64,58,8.500 if not lo else 15,95 if not lo else 28),3.400 if not lo else 5.400))
-    sp='M50 58L19 8C15 2 5 7 8 14L36 66Z';hp=P(wob(52,63,24,15,3,12,.06),p['jok3'])+P(wob(52,60,23,14,3,12,.06),p['jok'])+dots(spread(5,52,60,16,8,6.500 if not lo else 11,9 if not lo else 4),3.400 if not lo else 5.400)+C(58,58,4.500 if not lo else 6,p['mg'])+C(58,58,2 if not lo else 2.800,p['mg2'])
-    spn=G('Spoon',S(sp,p['white2'],3)+T(52,68,30,E(0,0,28,17.500,p['white2'])+E(0,0,25.500,14.500,p['white']))+P(sp,p['white'])+hp)
-    mt=G('Meat',*(mb(x,y,k,i) for i,(x,y,k) in enumerate([(66,120,1.05),(104,86,1),(100,136,1.1),(140,112,1.08)] if not lo else [(76,126,1.25),(114,140,1.2),(140,104,1.25)])))
-    gi=G('Ginger',*(T(x,y,R.uniform(-70,70),S('M-11 1Q0 -5 11 1',p['gin2'],5 if not lo else 8.500)+S('M-11 0Q0 -6 11 0',p['gin'],3.200 if not lo else 5.500)) for x,y in(((112,100),(122,104),(106,96),(120,92),(114,108),(126,98),(108,106)) if not lo else ((106,84),(114,94),(102,96)))))
-    on=G('Spring onion',*(C(x,y,5.200 if not lo else 8,p['mg'])+C(x,y,2.400 if not lo else 3.700,p['mg2']) for x,y in(((84,104),(120,126),(82,134),(120,148),(48,112),(82,152),(146,134),(126,78),(156,96)) if not lo else ((96,112),(48,122),(134,78),(128,128)))))
-    return bowl(p,'jok','jok3',gr+mt+gi+on,spn,lo)
 def tomyumnoodles(p,lo):
     "rice noodles in hot and sour soup with slices of pork, crushed peanuts and lime"
     w=4.600 if not lo else 6.500;A=[p['noo'],p['noo'],p['noo2']]
@@ -152,15 +141,6 @@ def namtok(p,lo):
 def stemleaf(x,y,a,p,lo,k=1):
     "Chinese broccoli: a thick pale stem and a dark soft leaf"
     return T(x,y,a,S('M-38 4Q-18 -2 6 0',p['kale2'],11)+S('M-38 3Q-18 -3 6 -1',p['kale3'],7.500)+P('M-4 -2C4 -17 24 -20 38 -10C46 -6 50 -1 53 3C44 13 28 17 14 14C4 11 -3 6 -4 2Z',p['kale'])+P('M53 3C44 13 28 17 14 14C5 11 1 8 -1 4C18 9 38 7 53 3Z',p['kale2'])+('' if lo else S('M0 0Q20 -3 42 1M13 -2L20 -11M24 -2L32 -9',p['kale3'],2)),k)
-def radna(p,lo):
-    "wide flat rice noodles folded over each other, in an uneven pool of thick clear gravy; pork and Chinese broccoli lie across them, off centre"
-    q={**p,'nd':p['rn2'],'n1':p['rn'],'n2':p['rn4'],'n3':p['rn3']};w=13 if not lo else 18;st=14.500 if not lo else 21;k=3 if not lo else 2
-    gv=G('Gravy',P(wob(100,108,77,61,23,10,.06),p['grv']),S('M40 140C52 154 72 163 94 164M152 146C160 140 166 130 168 120',p['grv3'],4.500 if not lo else 6.500))
-    n=bunch('M54 126C78 102 104 144 130 122S150 118 156 124',k,-2,st*.9,q,w,lo)+bunch('M42 92C62 74 84 112 110 92S148 88 162 98',k,0,st,q,w,lo,('n2','n1'))+bunch('M56 70C74 48 98 80 122 62S146 60 152 68',2,1,st,q,w,lo)+bunch('M126 74C146 96 112 118 134 150',2,st,-2,q,w,lo)
-    gl=G('Gravy on top',P('M42 128C56 118 68 132 84 130C98 126 110 138 126 134C138 130 148 126 160 128C156 152 126 164 98 163C70 162 50 154 46 136Z',p['grv'],' fill-opacity=".72"')+S('M70 152Q86 157 102 156',p['grv3'],3.400 if not lo else 5))
-    kv=G('Chinese broccoli',*(stemleaf(x,y,a,p,lo,z) for x,y,a,z in([(82,60,-26,.95),(62,98,-50,.85)] if not lo else [(78,66,-26,1.200)])))
-    pk=G('Pork',*(slab(x,y,a,p,38,21,1 if not lo else 1.450,i+2,('rpk','pkd','fat','psh')) for i,(x,y,a) in enumerate([(98,82,-20),(116,100,14),(88,106,-8)] if not lo else [(100,92,-18),(112,116,10)])))
-    return plate(p)+gv+n+gl+kv+pk
 def boong(p,lo):
     "morning glory fried fast: long pale hollow stems with the open end showing, slim limp leaves, garlic, red chili, a thin pool of sauce"
     R=random.Random(6);o=G('Sauce',P(wob(100,108,66,54,14,14,.05),p['ksau']))+P(wob(100,100,58,46,5,16,.06,.05),p['pbd']);st=''
@@ -209,6 +189,6 @@ def saikrok(p,lo):
     gi=G('Ginger',*(T(x,y,a,slice_(i+2)) for i,(x,y,a) in enumerate(((112,158,-34),(122,149,-12),(133,143,10)) if not lo else ((112,156,-30),(126,145,2)))))
     ch=G('Chili',*(chilli(x,y,a,p,lo,.85 if not lo else 1) for x,y,a in(((142,116,-34),(157,126,-20)) if not lo else ((146,124,-30),))))
     return plate(p)+G('Cabbage',cabbage(74,138,-14,p,lo,1.05 if not lo else 1.15))+gi+ch+G('Sausage',T(98,80,-14,o,1.02))
-MORE=dict(massaman=massaman,friedrice=friedrice,khamoo=khamoo,mooping=mooping,mokgai=mokgai,jok=jok,tomyumnoodles=tomyumnoodles,icedtea=icedtea,
- larb=larb,namtok=namtok,radna=radna,boong=boong,kanakrob=kanakrob,saikrok=saikrok)
+MORE=dict(massaman=massaman,friedrice=friedrice,khamoo=khamoo,mooping=mooping,mokgai=mokgai,tomyumnoodles=tomyumnoodles,icedtea=icedtea,
+ larb=larb,namtok=namtok,boong=boong,kanakrob=kanakrob,saikrok=saikrok)
 def art(dish,size,dark):return f'<svg width="{size}" height="{size}" viewBox="0 0 200 200" style="flex-shrink:0;overflow:visible">'+MORE[dish](pal2(food.pal(dark)),size<food.SMALL)+'</svg>'

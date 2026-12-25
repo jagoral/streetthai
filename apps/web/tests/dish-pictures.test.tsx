@@ -30,7 +30,7 @@ test("a phone 360 px wide gets the small and simple drawing", async () => {
 });
 
 test("a dish without a true picture has none", async () => {
-  await open([packDish("hoi-tod"), worstCaseDish()]);
+  await open([packDish("rad-na"), worstCaseDish()]);
   expect(pictures()).toEqual([]);
 });
 
