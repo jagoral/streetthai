@@ -1,0 +1,661 @@
+{
+  "id": "weather-and-nature",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Weather and nature",
+    "note": "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao.",
+    "endsOn": "its-raining"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-hot-weather",
+      "status": "generated",
+      "meaning": "hot",
+      "lines": {
+        "male": {
+          "thai": "ร้อน",
+          "syllables": [
+            {
+              "soundSpelling": "rɔ́ɔn",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["hot"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather-and-nature/word-hot-weather-male-92a78da8c261.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4],
+              "ends": [0.86],
+              "length": 1.07
+            }
+          }
+        },
+        "female": {
+          "thai": "ร้อน",
+          "syllables": [
+            {
+              "soundSpelling": "rɔ́ɔn",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["hot"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather-and-nature/word-hot-weather-female-003b34106a0b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24],
+              "ends": [0.74],
+              "length": 0.97
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-cold-weather",
+      "status": "generated",
+      "meaning": "cold (weather)",
+      "lines": {
+        "male": {
+          "thai": "หนาว",
+          "syllables": [
+            {
+              "soundSpelling": "nǎao",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["feel cold"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather-and-nature/word-cold-weather-male-b23f6ba20907.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.5],
+              "ends": [1],
+              "length": 1.23
+            }
+          }
+        },
+        "female": {
+          "thai": "หนาว",
+          "syllables": [
+            {
+              "soundSpelling": "nǎao",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["feel cold"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather-and-nature/word-cold-weather-female-85b07c5d68dd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24],
+              "ends": [0.82],
+              "length": 0.99
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-rain",
+      "status": "generated",
+      "meaning": "rain",
+      "lines": {
+        "male": {
+          "thai": "ฝน",
+          "syllables": [
+            {
+              "soundSpelling": "fǒn",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["rain"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather-and-nature/word-rain-male-d83a29c3a644.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.54],
+              "ends": [0.88],
+              "length": 1.1
+            }
+          }
+        },
+        "female": {
+          "thai": "ฝน",
+          "syllables": [
+            {
+              "soundSpelling": "fǒn",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["rain"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather-and-nature/word-rain-female-35a54d4cf0d7.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3],
+              "ends": [0.54],
+              "length": 0.89
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-sun",
+      "status": "generated",
+      "meaning": "sun",
+      "lines": {
+        "male": {
+          "thai": "พระอาทิตย์",
+          "syllables": [
+            {
+              "soundSpelling": "prá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tít",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sun"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather-and-nature/word-sun-male-31791e98ef24.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.5, 0.8, 0.96],
+              "ends": [0.8, 0.96, 1.3],
+              "length": 1.41
+            }
+          }
+        },
+        "female": {
+          "thai": "พระอาทิตย์",
+          "syllables": [
+            {
+              "soundSpelling": "prá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tít",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sun"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather-and-nature/word-sun-female-e647c62ac587.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.42, 0.6],
+              "ends": [0.4, 0.6, 1.02],
+              "length": 1.2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-wind",
+      "status": "generated",
+      "meaning": "wind",
+      "lines": {
+        "male": {
+          "thai": "ลม",
+          "syllables": [
+            {
+              "soundSpelling": "lom",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["wind"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather-and-nature/word-wind-male-466f80c532b7.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.52],
+              "ends": [0.88],
+              "length": 1.1
+            }
+          }
+        },
+        "female": {
+          "thai": "ลม",
+          "syllables": [
+            {
+              "soundSpelling": "lom",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["wind"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather-and-nature/word-wind-female-42277479f005.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3],
+              "ends": [0.68],
+              "length": 0.86
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-sea",
+      "status": "generated",
+      "meaning": "sea",
+      "lines": {
+        "male": {
+          "thai": "ทะเล",
+          "syllables": [
+            {
+              "soundSpelling": "tá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lee",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sea"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather-and-nature/word-sea-male-aec684a7f3df.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.44, 0.58],
+              "ends": [0.58, 0.74],
+              "length": 1.18
+            }
+          }
+        },
+        "female": {
+          "thai": "ทะเล",
+          "syllables": [
+            {
+              "soundSpelling": "tá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lee",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sea"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather-and-nature/word-sea-female-1866afd63103.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.26],
+              "ends": [0.26, 0.38],
+              "length": 0.97
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-tree",
+      "status": "generated",
+      "meaning": "tree",
+      "lines": {
+        "male": {
+          "thai": "ต้นไม้",
+          "syllables": [
+            {
+              "soundSpelling": "dtôn",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "máai",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["tree"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather-and-nature/word-tree-male-7b0c8827cddb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36, 0.6],
+              "ends": [0.6, 1.02],
+              "length": 1.23
+            }
+          }
+        },
+        "female": {
+          "thai": "ต้นไม้",
+          "syllables": [
+            {
+              "soundSpelling": "dtôn",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "máai",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["tree"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather-and-nature/word-tree-female-c595b931ff01.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.34],
+              "ends": [0.34, 0.82],
+              "length": 0.99
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-island",
+      "status": "generated",
+      "meaning": "island",
+      "lines": {
+        "male": {
+          "thai": "เกาะ",
+          "syllables": [
+            {
+              "soundSpelling": "gɔ̀",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["island"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather-and-nature/word-island-male-c0121ca226d0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.38],
+              "length": 0.68
+            }
+          }
+        },
+        "female": {
+          "thai": "เกาะ",
+          "syllables": [
+            {
+              "soundSpelling": "gɔ̀",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["island"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather-and-nature/word-island-female-2fe97167bc8a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08],
+              "ends": [0.32],
+              "length": 0.65
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-mountain",
+      "status": "generated",
+      "meaning": "mountain",
+      "lines": {
+        "male": {
+          "thai": "ภูเขา",
+          "syllables": [
+            {
+              "soundSpelling": "puu",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kǎo",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["mountain"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather-and-nature/word-mountain-male-e9c82cf5a07d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36, 0.56],
+              "ends": [0.56, 0.9],
+              "length": 1.36
+            }
+          }
+        },
+        "female": {
+          "thai": "ภูเขา",
+          "syllables": [
+            {
+              "soundSpelling": "puu",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kǎo",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["mountain"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather-and-nature/word-mountain-female-e73f319bf610.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.38],
+              "ends": [0.38, 0.74],
+              "length": 1.18
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-river",
+      "status": "generated",
+      "meaning": "river",
+      "lines": {
+        "male": {
+          "thai": "แม่น้ำ",
+          "syllables": [
+            {
+              "soundSpelling": "mɛ̂ɛ",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "náam",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["river"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather-and-nature/word-river-male-42bac4554236.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.44, 0.72],
+              "ends": [0.72, 1.14],
+              "length": 1.36
+            }
+          }
+        },
+        "female": {
+          "thai": "แม่น้ำ",
+          "syllables": [
+            {
+              "soundSpelling": "mɛ̂ɛ",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "náam",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["river"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather-and-nature/word-river-female-00d02d7c07ff.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.46],
+              "ends": [0.44, 0.96],
+              "length": 1.1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-waterfall",
+      "status": "generated",
+      "meaning": "waterfall",
+      "lines": {
+        "male": {
+          "thai": "น้ำตก",
+          "syllables": [
+            {
+              "soundSpelling": "nám",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtòk",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["waterfall"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather-and-nature/word-waterfall-male-2b6962e78fcb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42, 0.76],
+              "ends": [0.76, 1.06],
+              "length": 1.31
+            }
+          }
+        },
+        "female": {
+          "thai": "น้ำตก",
+          "syllables": [
+            {
+              "soundSpelling": "nám",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtòk",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["waterfall"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather-and-nature/word-waterfall-female-91b5fa7de3ee.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.58],
+              "ends": [0.58, 0.96],
+              "length": 1.12
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-flower",
+      "status": "generated",
+      "meaning": "flower",
+      "lines": {
+        "male": {
+          "thai": "ดอกไม้",
+          "syllables": [
+            {
+              "soundSpelling": "dɔ̀ɔk",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "máai",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["flower"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather-and-nature/word-flower-male-dde5942bb530.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.44, 0.7],
+              "ends": [0.7, 1.16],
+              "length": 1.44
+            }
+          }
+        },
+        "female": {
+          "thai": "ดอกไม้",
+          "syllables": [
+            {
+              "soundSpelling": "dɔ̀ɔk",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "máai",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["flower"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather-and-nature/word-flower-female-ef1c42efcd39.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.44],
+              "ends": [0.42, 0.98],
+              "length": 1.2
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

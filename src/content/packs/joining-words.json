@@ -1,0 +1,309 @@
+{
+  "id": "joining-words",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Joining words",
+    "note": "Between two things, such as rice and egg, people usually say gàp.",
+    "endsOn": "because-its-fun"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-and",
+      "status": "generated",
+      "meaning": "and",
+      "lines": {
+        "male": {
+          "thai": "และ",
+          "syllables": [
+            {
+              "soundSpelling": "lɛ́",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["and"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/joining-words/word-and-male-1d197ce5fec0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.52],
+              "ends": [0.88],
+              "length": 1.07
+            }
+          }
+        },
+        "female": {
+          "thai": "และ",
+          "syllables": [
+            {
+              "soundSpelling": "lɛ́",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["and"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/joining-words/word-and-female-642eb47d6c87.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.6],
+              "length": 0.91
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-or",
+      "status": "generated",
+      "meaning": "or",
+      "lines": {
+        "male": {
+          "thai": "หรือ",
+          "syllables": [
+            {
+              "soundSpelling": "rʉ̌ʉ",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["or"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/joining-words/word-or-male-670e8f2ede38.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.52],
+              "ends": [0.96],
+              "length": 1.23
+            }
+          }
+        },
+        "female": {
+          "thai": "หรือ",
+          "syllables": [
+            {
+              "soundSpelling": "rʉ̌ʉ",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["or"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/joining-words/word-or-female-2c34eb1e4fb0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.6],
+              "length": 0.78
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-but",
+      "status": "generated",
+      "meaning": "but",
+      "lines": {
+        "male": {
+          "thai": "แต่",
+          "syllables": [
+            {
+              "soundSpelling": "dtɛ̀ɛ",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["but"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/joining-words/word-but-male-082759b9534f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.48],
+              "ends": [0.92],
+              "length": 1.18
+            }
+          }
+        },
+        "female": {
+          "thai": "แต่",
+          "syllables": [
+            {
+              "soundSpelling": "dtɛ̀ɛ",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["but"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/joining-words/word-but-female-a6c54d393486.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08],
+              "ends": [0.54],
+              "length": 0.78
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-because",
+      "status": "generated",
+      "meaning": "because",
+      "lines": {
+        "male": {
+          "thai": "เพราะ",
+          "syllables": [
+            {
+              "soundSpelling": "prɔ́",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["because"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/joining-words/word-because-male-c8bbba054732.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.52],
+              "ends": [0.88],
+              "length": 1.18
+            }
+          }
+        },
+        "female": {
+          "thai": "เพราะ",
+          "syllables": [
+            {
+              "soundSpelling": "prɔ́",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["because"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/joining-words/word-because-female-0849a66b74a4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1],
+              "ends": [0.48],
+              "length": 0.76
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-with-someone",
+      "status": "generated",
+      "meaning": "with; and (between two things)",
+      "lines": {
+        "male": {
+          "thai": "กับ",
+          "syllables": [
+            {
+              "soundSpelling": "gàp",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["with"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/joining-words/word-with-someone-male-0cd5f6686e3e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.52],
+              "length": 0.73
+            }
+          }
+        },
+        "female": {
+          "thai": "กับ",
+          "syllables": [
+            {
+              "soundSpelling": "gàp",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["with"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/joining-words/word-with-someone-female-2c0561ef4224.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12],
+              "ends": [0.52],
+              "length": 0.68
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-then-after-that",
+      "status": "generated",
+      "meaning": "and then; and also",
+      "lines": {
+        "male": {
+          "thai": "แล้วก็",
+          "syllables": [
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gɔ̂ɔ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["then or also"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/joining-words/word-then-after-that-male-82fa72840d03.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.5, 0.72],
+              "ends": [0.72, 1.08],
+              "length": 1.28
+            }
+          }
+        },
+        "female": {
+          "thai": "แล้วก็",
+          "syllables": [
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gɔ̂ɔ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["then or also"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/joining-words/word-then-after-that-female-9d5b03e967dd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.44],
+              "ends": [0.44, 0.76],
+              "length": 1.02
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

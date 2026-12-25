@@ -205,6 +205,13 @@ const committedPackEntries: readonly PackEntry[] = [
     },
   },
   {
+    id: "colours",
+    async load() {
+      const module = await import("../../../src/content/packs/colours.json");
+      return module.default;
+    },
+  },
+  {
     id: "times",
     async load() {
       const module = await import("../../../src/content/packs/times.json");
@@ -215,6 +222,13 @@ const committedPackEntries: readonly PackEntry[] = [
     id: "question-words",
     async load() {
       const module = await import("../../../src/content/packs/question-words.json");
+      return module.default;
+    },
+  },
+  {
+    id: "joining-words",
+    async load() {
+      const module = await import("../../../src/content/packs/joining-words.json");
       return module.default;
     },
   },
@@ -240,6 +254,13 @@ const committedPackEntries: readonly PackEntry[] = [
     },
   },
   {
+    id: "transport-words",
+    async load() {
+      const module = await import("../../../src/content/packs/transport-words.json");
+      return module.default;
+    },
+  },
+  {
     id: "places-in-town",
     async load() {
       const module = await import("../../../src/content/packs/places-in-town.json");
@@ -250,6 +271,13 @@ const committedPackEntries: readonly PackEntry[] = [
     id: "where-things-are",
     async load() {
       const module = await import("../../../src/content/packs/where-things-are.json");
+      return module.default;
+    },
+  },
+  {
+    id: "good-bad-easy-difficult",
+    async load() {
+      const module = await import("../../../src/content/packs/good-bad-easy-difficult.json");
       return module.default;
     },
   },
@@ -268,9 +296,30 @@ const committedPackEntries: readonly PackEntry[] = [
     },
   },
   {
+    id: "feelings",
+    async load() {
+      const module = await import("../../../src/content/packs/feelings.json");
+      return module.default;
+    },
+  },
+  {
+    id: "weather-and-nature",
+    async load() {
+      const module = await import("../../../src/content/packs/weather-and-nature.json");
+      return module.default;
+    },
+  },
+  {
     id: "tastes",
     async load() {
       const module = await import("../../../src/content/packs/tastes.json");
+      return module.default;
+    },
+  },
+  {
+    id: "thai-dishes",
+    async load() {
+      const module = await import("../../../src/content/packs/thai-dishes.json");
       return module.default;
     },
   },

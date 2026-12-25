@@ -106,6 +106,17 @@ test("raises the gain until the limited clip measures -16 LUFS, and tags it as A
   }
 });
 
+test("goes on raising a short, sharp word that the limiter holds back", async () => {
+  const gains: number[] = [];
+  const master = createMaster(async (args) => {
+    const gain = /volume=([-\d.]+)dB/.exec(args.join(" "))?.[1];
+    if (gain !== undefined) gains.push(Number(gain));
+    const lufs = -21.5 + (gains.at(-1) ?? 0) * 0.5;
+    return { stdout: new Uint8Array(88_200), stderr: `{ "input_i" : "${lufs}" }` };
+  });
+  expect(Math.abs((await master(new Uint8Array([1]))).lufs + 16)).toBeLessThan(0.1);
+});
+
 test("makes a very short word long enough to be measured", async () => {
   const trims: string[] = [];
   const master = createMaster(async (args) => {

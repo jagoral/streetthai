@@ -1,0 +1,693 @@
+{
+  "id": "thai-dishes",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Thai dishes",
+    "endsOn": "one-pad-thai"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-pad-thai",
+      "status": "generated",
+      "meaning": "pad thai",
+      "lines": {
+        "male": {
+          "thai": "ผัดไทย",
+          "syllables": [
+            {
+              "soundSpelling": "pàt",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["pad thai"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thai-dishes/word-pad-thai-male-4ab230efd36f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36, 0.7],
+              "ends": [0.7, 1.12],
+              "length": 1.38
+            }
+          }
+        },
+        "female": {
+          "thai": "ผัดไทย",
+          "syllables": [
+            {
+              "soundSpelling": "pàt",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["pad thai"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thai-dishes/word-pad-thai-female-6a4ce2a0ecd5.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.5],
+              "ends": [0.5, 0.98],
+              "length": 1.25
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-papaya-salad",
+      "status": "generated",
+      "meaning": "papaya salad",
+      "lines": {
+        "male": {
+          "thai": "ส้มตำ",
+          "syllables": [
+            {
+              "soundSpelling": "sôm",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtam",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["papaya salad"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thai-dishes/word-papaya-salad-male-3e0ec24d90b1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.44, 0.82],
+              "ends": [0.82, 1.14],
+              "length": 1.38
+            }
+          }
+        },
+        "female": {
+          "thai": "ส้มตำ",
+          "syllables": [
+            {
+              "soundSpelling": "sôm",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtam",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["papaya salad"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thai-dishes/word-papaya-salad-female-6fee7250b0a1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3, 0.72],
+              "ends": [0.72, 1.12],
+              "length": 1.28
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-green-curry",
+      "status": "generated",
+      "meaning": "green curry",
+      "lines": {
+        "male": {
+          "thai": "แกงเขียวหวาน",
+          "syllables": [
+            {
+              "soundSpelling": "gɛɛng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kǐao",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wǎan",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["curry", "green", "sweet"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thai-dishes/word-green-curry-male-cd4cd8109086.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.44, 0.72, 1.08],
+              "ends": [0.72, 1.06, 1.46],
+              "length": 1.7
+            }
+          }
+        },
+        "female": {
+          "thai": "แกงเขียวหวาน",
+          "syllables": [
+            {
+              "soundSpelling": "gɛɛng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kǐao",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wǎan",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["curry", "green", "sweet"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thai-dishes/word-green-curry-female-2f78792a07a2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.36, 0.84],
+              "ends": [0.36, 0.82, 1.28],
+              "length": 1.46
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-tom-yum",
+      "status": "generated",
+      "meaning": "tom yum",
+      "lines": {
+        "male": {
+          "thai": "ต้มยำ",
+          "syllables": [
+            {
+              "soundSpelling": "dtôm",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yam",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["tom yum"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thai-dishes/word-tom-yum-male-03d96b409f26.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42, 0.8],
+              "ends": [0.78, 1.1],
+              "length": 1.31
+            }
+          }
+        },
+        "female": {
+          "thai": "ต้มยำ",
+          "syllables": [
+            {
+              "soundSpelling": "dtôm",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yam",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["tom yum"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thai-dishes/word-tom-yum-female-a26c5c3ebd84.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.52],
+              "ends": [0.48, 0.9],
+              "length": 1.07
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-fried-rice",
+      "status": "generated",
+      "meaning": "fried rice",
+      "lines": {
+        "male": {
+          "thai": "ข้าวผัด",
+          "syllables": [
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pàt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["rice", "stir fry"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thai-dishes/word-fried-rice-male-5613cffa4020.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38, 0.86],
+              "ends": [0.86, 1.18],
+              "length": 1.36
+            }
+          }
+        },
+        "female": {
+          "thai": "ข้าวผัด",
+          "syllables": [
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pàt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["rice", "stir fry"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thai-dishes/word-fried-rice-female-fdb680daab34.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.64],
+              "ends": [0.64, 0.88],
+              "length": 0.94
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-khao-soi",
+      "status": "generated",
+      "meaning": "khao soi",
+      "lines": {
+        "male": {
+          "thai": "ข้าวซอย",
+          "syllables": [
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sɔɔi",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["khao soi"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thai-dishes/word-khao-soi-male-374412d4ca16.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.34, 0.78],
+              "ends": [0.78, 1.2],
+              "length": 1.41
+            }
+          }
+        },
+        "female": {
+          "thai": "ข้าวซอย",
+          "syllables": [
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sɔɔi",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["khao soi"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thai-dishes/word-khao-soi-female-9ff0352498a1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.6],
+              "ends": [0.58, 1.08],
+              "length": 1.28
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-massaman-curry",
+      "status": "generated",
+      "meaning": "massaman curry",
+      "lines": {
+        "male": {
+          "thai": "แกงมัสมั่น",
+          "syllables": [
+            {
+              "soundSpelling": "gɛɛng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mát",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "màn",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["curry", "massaman"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thai-dishes/word-massaman-curry-male-508b4076db9b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46, 0.84, 0.98, 1.08],
+              "ends": [0.82, 0.98, 1.08, 1.48],
+              "length": 1.65
+            }
+          }
+        },
+        "female": {
+          "thai": "แกงมัสมั่น",
+          "syllables": [
+            {
+              "soundSpelling": "gɛɛng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mát",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "màn",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["curry", "massaman"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thai-dishes/word-massaman-curry-female-49baf39205b3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.46, 0.62, 0.74],
+              "ends": [0.44, 0.62, 0.72, 1.2],
+              "length": 1.36
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-grilled-chicken",
+      "status": "generated",
+      "meaning": "grilled chicken",
+      "lines": {
+        "male": {
+          "thai": "ไก่ย่าง",
+          "syllables": [
+            {
+              "soundSpelling": "gài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yâang",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["chicken", "grilled"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thai-dishes/word-grilled-chicken-male-962c210ca220.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36, 0.74],
+              "ends": [0.7, 1.18],
+              "length": 1.41
+            }
+          }
+        },
+        "female": {
+          "thai": "ไก่ย่าง",
+          "syllables": [
+            {
+              "soundSpelling": "gài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yâang",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["chicken", "grilled"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thai-dishes/word-grilled-chicken-female-22b1dde78822.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.54],
+              "ends": [0.5, 1.06],
+              "length": 1.28
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-omelette",
+      "status": "generated",
+      "meaning": "omelette",
+      "lines": {
+        "male": {
+          "thai": "ไข่เจียว",
+          "syllables": [
+            {
+              "soundSpelling": "kài",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "jiao",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["omelette"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thai-dishes/word-omelette-male-07b37d3b1a6c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3, 0.64],
+              "ends": [0.64, 1.18],
+              "length": 1.41
+            }
+          }
+        },
+        "female": {
+          "thai": "ไข่เจียว",
+          "syllables": [
+            {
+              "soundSpelling": "kài",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "jiao",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["omelette"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thai-dishes/word-omelette-female-77d10aad1c56.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.42],
+              "ends": [0.42, 1.04],
+              "length": 1.25
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-mango-sticky-rice",
+      "status": "generated",
+      "meaning": "mango sticky rice",
+      "lines": {
+        "male": {
+          "thai": "ข้าวเหนียวมะม่วง",
+          "syllables": [
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǐao",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "má",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mûang",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["rice", "sticky", "mango"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thai-dishes/word-mango-sticky-rice-male-778df9b388dd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.32, 0.58, 0.9, 1.08],
+              "ends": [0.58, 0.9, 1.08, 1.48],
+              "length": 1.7
+            }
+          }
+        },
+        "female": {
+          "thai": "ข้าวเหนียวมะม่วง",
+          "syllables": [
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǐao",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "má",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mûang",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["rice", "sticky", "mango"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thai-dishes/word-mango-sticky-rice-female-3326911b5869.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.4, 0.8, 0.98],
+              "ends": [0.4, 0.78, 0.98, 1.48],
+              "length": 1.62
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-satay",
+      "status": "generated",
+      "meaning": "satay",
+      "lines": {
+        "male": {
+          "thai": "สะเต๊ะ",
+          "syllables": [
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dté",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["satay"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thai-dishes/word-satay-male-57523176afd3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42, 0.6],
+              "ends": [0.6, 0.92],
+              "length": 1.25
+            }
+          }
+        },
+        "female": {
+          "thai": "สะเต๊ะ",
+          "syllables": [
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dté",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["satay"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thai-dishes/word-satay-female-63fffc65c3a5.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.42],
+              "ends": [0.42, 0.84],
+              "length": 1.15
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

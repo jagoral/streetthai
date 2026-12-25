@@ -1,0 +1,620 @@
+{
+  "id": "feelings",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Feelings",
+    "endsOn": "im-sleepy"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-happy",
+      "status": "generated",
+      "meaning": "happy, glad",
+      "lines": {
+        "male": {
+          "thai": "ดีใจ",
+          "syllables": [
+            {
+              "soundSpelling": "dii",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "jai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["glad"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/feelings/word-happy-male-f93e01765b1b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46, 0.74],
+              "ends": [0.66, 1.14],
+              "length": 1.41
+            }
+          }
+        },
+        "female": {
+          "thai": "ดีใจ",
+          "syllables": [
+            {
+              "soundSpelling": "dii",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "jai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["glad"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/feelings/word-happy-female-494b6171b535.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.4],
+              "ends": [0.4, 0.94],
+              "length": 1.15
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-sad",
+      "status": "generated",
+      "meaning": "sad",
+      "lines": {
+        "male": {
+          "thai": "เศร้า",
+          "syllables": [
+            {
+              "soundSpelling": "sâo",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sad"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/feelings/word-sad-male-fc346656e2c6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46],
+              "ends": [0.96],
+              "length": 1.2
+            }
+          }
+        },
+        "female": {
+          "thai": "เศร้า",
+          "syllables": [
+            {
+              "soundSpelling": "sâo",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sad"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/feelings/word-sad-female-c53fb8443791.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24],
+              "ends": [0.8],
+              "length": 1.07
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-tired",
+      "status": "generated",
+      "meaning": "tired",
+      "lines": {
+        "male": {
+          "thai": "เหนื่อย",
+          "syllables": [
+            {
+              "soundSpelling": "nʉ̀ai",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["tired"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/feelings/word-tired-male-6e83addcc6a6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46],
+              "ends": [0.92],
+              "length": 1.2
+            }
+          }
+        },
+        "female": {
+          "thai": "เหนื่อย",
+          "syllables": [
+            {
+              "soundSpelling": "nʉ̀ai",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["tired"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/feelings/word-tired-female-5da95c2b4ee3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2],
+              "ends": [0.72],
+              "length": 1.02
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-sleepy",
+      "status": "generated",
+      "meaning": "sleepy",
+      "lines": {
+        "male": {
+          "thai": "ง่วง",
+          "syllables": [
+            {
+              "soundSpelling": "ngûang",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sleepy"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/feelings/word-sleepy-male-1b8f63916a69.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.52],
+              "ends": [1.02],
+              "length": 1.23
+            }
+          }
+        },
+        "female": {
+          "thai": "ง่วง",
+          "syllables": [
+            {
+              "soundSpelling": "ngûang",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sleepy"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/feelings/word-sleepy-female-7b35713f2cc9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24],
+              "ends": [0.8],
+              "length": 0.97
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-bored",
+      "status": "generated",
+      "meaning": "bored",
+      "lines": {
+        "male": {
+          "thai": "เบื่อ",
+          "syllables": [
+            {
+              "soundSpelling": "bʉ̀a",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["bored"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/feelings/word-bored-male-b936e4fe9a68.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.5],
+              "ends": [0.88],
+              "length": 1.15
+            }
+          }
+        },
+        "female": {
+          "thai": "เบื่อ",
+          "syllables": [
+            {
+              "soundSpelling": "bʉ̀a",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["bored"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/feelings/word-bored-female-aff30689acc9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22],
+              "ends": [0.7],
+              "length": 0.91
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-angry",
+      "status": "generated",
+      "meaning": "angry",
+      "lines": {
+        "male": {
+          "thai": "โกรธ",
+          "syllables": [
+            {
+              "soundSpelling": "gròot",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["angry"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/feelings/word-angry-male-5abb60010cb5.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36],
+              "ends": [0.84],
+              "length": 1.04
+            }
+          }
+        },
+        "female": {
+          "thai": "โกรธ",
+          "syllables": [
+            {
+              "soundSpelling": "gròot",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["angry"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/feelings/word-angry-female-c2ef31f89b45.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.06],
+              "ends": [0.66],
+              "length": 0.84
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-afraid",
+      "status": "generated",
+      "meaning": "afraid",
+      "lines": {
+        "male": {
+          "thai": "กลัว",
+          "syllables": [
+            {
+              "soundSpelling": "glua",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["afraid"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/feelings/word-afraid-male-e9f0c75f756d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4],
+              "ends": [0.8],
+              "length": 1.04
+            }
+          }
+        },
+        "female": {
+          "thai": "กลัว",
+          "syllables": [
+            {
+              "soundSpelling": "glua",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["afraid"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/feelings/word-afraid-female-4993ca17ebf6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08],
+              "ends": [0.4],
+              "length": 0.81
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-worried",
+      "status": "generated",
+      "meaning": "worried (about a problem)",
+      "lines": {
+        "male": {
+          "thai": "กังวล",
+          "syllables": [
+            {
+              "soundSpelling": "gang",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "won",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["worried"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/feelings/word-worried-male-30aa6c35bf67.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4, 0.78],
+              "ends": [0.78, 1.1],
+              "length": 1.33
+            }
+          }
+        },
+        "female": {
+          "thai": "กังวล",
+          "syllables": [
+            {
+              "soundSpelling": "gang",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "won",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["worried"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/feelings/word-worried-female-11835d39444a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.5],
+              "ends": [0.5, 0.78],
+              "length": 1.02
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-excited",
+      "status": "generated",
+      "meaning": "excited, nervous",
+      "lines": {
+        "male": {
+          "thai": "ตื่นเต้น",
+          "syllables": [
+            {
+              "soundSpelling": "dtʉ̀ʉn",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtên",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["excited, nervous"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/feelings/word-excited-male-16871fbb73aa.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4, 0.66],
+              "ends": [0.66, 1.1],
+              "length": 1.28
+            }
+          }
+        },
+        "female": {
+          "thai": "ตื่นเต้น",
+          "syllables": [
+            {
+              "soundSpelling": "dtʉ̀ʉn",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtên",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["excited, nervous"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/feelings/word-excited-female-6c09119f017e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.38],
+              "ends": [0.38, 0.82],
+              "length": 1.02
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-hungry",
+      "status": "generated",
+      "meaning": "hungry",
+      "lines": {
+        "male": {
+          "thai": "หิว",
+          "syllables": [
+            {
+              "soundSpelling": "hǐu",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["hungry"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/feelings/word-hungry-male-7d1ad88e19de.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.44],
+              "ends": [0.8],
+              "length": 1.15
+            }
+          }
+        },
+        "female": {
+          "thai": "หิว",
+          "syllables": [
+            {
+              "soundSpelling": "hǐu",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["hungry"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/feelings/word-hungry-female-369fb85d8d75.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24],
+              "ends": [0.68],
+              "length": 0.89
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-thirsty",
+      "status": "generated",
+      "meaning": "thirsty",
+      "lines": {
+        "male": {
+          "thai": "หิวน้ำ",
+          "syllables": [
+            {
+              "soundSpelling": "hǐu",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "náam",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["hungry", "water"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/feelings/word-thirsty-male-5c7516475b4e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36, 0.7],
+              "ends": [0.7, 1.14],
+              "length": 1.33
+            }
+          }
+        },
+        "female": {
+          "thai": "หิวน้ำ",
+          "syllables": [
+            {
+              "soundSpelling": "hǐu",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "náam",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["hungry", "water"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/feelings/word-thirsty-female-b285bf5e1775.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.58],
+              "ends": [0.56, 1.1],
+              "length": 1.23
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-full",
+      "status": "generated",
+      "meaning": "full (after eating)",
+      "lines": {
+        "male": {
+          "thai": "อิ่ม",
+          "syllables": [
+            {
+              "soundSpelling": "ìm",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["full"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/feelings/word-full-male-e956dd87457a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38],
+              "ends": [0.76],
+              "length": 0.94
+            }
+          }
+        },
+        "female": {
+          "thai": "อิ่ม",
+          "syllables": [
+            {
+              "soundSpelling": "ìm",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["full"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/feelings/word-full-female-e1a5195f666e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12],
+              "ends": [0.52],
+              "length": 0.68
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}
