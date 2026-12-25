@@ -1,0 +1,915 @@
+{
+  "id": "days",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Days",
+    "note": "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt.",
+    "endsOn": "see-you-tomorrow"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-monday",
+      "status": "generated",
+      "meaning": "Monday",
+      "lines": {
+        "male": {
+          "thai": "วันจันทร์",
+          "syllables": [
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["day", "Monday"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/days/word-monday-male-51b93af69733.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.5, 0.82],
+              "ends": [0.82, 1.16],
+              "length": 1.41
+            }
+          }
+        },
+        "female": {
+          "thai": "วันจันทร์",
+          "syllables": [
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["day", "Monday"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/days/word-monday-female-6d7d35563523.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4, 0.74],
+              "ends": [0.74, 1.16],
+              "length": 1.31
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-tuesday",
+      "status": "generated",
+      "meaning": "Tuesday",
+      "lines": {
+        "male": {
+          "thai": "วันอังคาร",
+          "syllables": [
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ang",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kaan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["day", "Tuesday"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/days/word-tuesday-male-e744c6affd6f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36, 0.56, 0.78],
+              "ends": [0.56, 0.76, 1.22],
+              "length": 1.36
+            }
+          }
+        },
+        "female": {
+          "thai": "วันอังคาร",
+          "syllables": [
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ang",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kaan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["day", "Tuesday"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/days/word-tuesday-female-985b6360f10a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.44, 0.7],
+              "ends": [0.44, 0.7, 1.16],
+              "length": 1.31
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-wednesday",
+      "status": "generated",
+      "meaning": "Wednesday",
+      "lines": {
+        "male": {
+          "thai": "วันพุธ",
+          "syllables": [
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pút",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["day", "Wednesday"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/days/word-wednesday-male-76258afcac9b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.5, 0.8],
+              "ends": [0.8, 1.2],
+              "length": 1.31
+            }
+          }
+        },
+        "female": {
+          "thai": "วันพุธ",
+          "syllables": [
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pút",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["day", "Wednesday"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/days/word-wednesday-female-f0bc44ae0b70.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.54],
+              "ends": [0.54, 0.78],
+              "length": 0.81
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-thursday",
+      "status": "generated",
+      "meaning": "Thursday",
+      "lines": {
+        "male": {
+          "thai": "วันพฤหัสบดี",
+          "syllables": [
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rʉ́",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "hàt",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bɔɔ",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dii",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["day", "Thursday"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/days/word-thursday-male-a6ae59f7ef6c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.46, 0.52, 0.72, 0.88, 1.06, 1.2],
+              "ends": [0.44, 0.52, 0.72, 0.88, 1.04, 1.18, 1.42],
+              "length": 1.65
+            }
+          }
+        },
+        "female": {
+          "thai": "วันพฤหัสบดี",
+          "syllables": [
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rʉ́",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "hàt",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bɔɔ",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dii",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["day", "Thursday"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/days/word-thursday-female-5369b4da2823.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.42, 0.5, 0.7, 0.86, 1.04, 1.18],
+              "ends": [0.42, 0.5, 0.7, 0.86, 1.04, 1.12, 1.52],
+              "length": 1.67
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-friday",
+      "status": "generated",
+      "meaning": "Friday",
+      "lines": {
+        "male": {
+          "thai": "วันศุกร์",
+          "syllables": [
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sùk",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["day", "Friday"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/days/word-friday-male-ffdacc340bcf.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.52, 0.86],
+              "ends": [0.86, 1.18],
+              "length": 1.33
+            }
+          }
+        },
+        "female": {
+          "thai": "วันศุกร์",
+          "syllables": [
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sùk",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["day", "Friday"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/days/word-friday-female-cf2f98f4ef3a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.54],
+              "ends": [0.54, 0.72],
+              "length": 0.76
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-saturday",
+      "status": "generated",
+      "meaning": "Saturday",
+      "lines": {
+        "male": {
+          "thai": "วันเสาร์",
+          "syllables": [
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sǎo",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["day", "Saturday"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/days/word-saturday-male-0545ffb4e7ac.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.48, 0.68],
+              "ends": [0.68, 1.22],
+              "length": 1.46
+            }
+          }
+        },
+        "female": {
+          "thai": "วันเสาร์",
+          "syllables": [
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sǎo",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["day", "Saturday"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/days/word-saturday-female-c7c102afb388.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.4],
+              "ends": [0.38, 0.94],
+              "length": 1.15
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-sunday",
+      "status": "generated",
+      "meaning": "Sunday",
+      "lines": {
+        "male": {
+          "thai": "วันอาทิตย์",
+          "syllables": [
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tít",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["day", "Sunday"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/days/word-sunday-male-726ce4de45f6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42, 0.64, 0.82],
+              "ends": [0.64, 0.8, 1.18],
+              "length": 1.33
+            }
+          }
+        },
+        "female": {
+          "thai": "วันอาทิตย์",
+          "syllables": [
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tít",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["day", "Sunday"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/days/word-sunday-female-3587b933c10f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.44, 0.6],
+              "ends": [0.44, 0.6, 1],
+              "length": 1.07
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-today",
+      "status": "generated",
+      "meaning": "today",
+      "lines": {
+        "male": {
+          "thai": "วันนี้",
+          "syllables": [
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["today"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/days/word-today-male-b9a0a4e0d0e2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38, 0.62],
+              "ends": [0.6, 0.9],
+              "length": 1.2
+            }
+          }
+        },
+        "female": {
+          "thai": "วันนี้",
+          "syllables": [
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["today"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/days/word-today-female-465932c3155f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.4],
+              "ends": [0.4, 0.76],
+              "length": 0.94
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-tomorrow",
+      "status": "generated",
+      "meaning": "tomorrow",
+      "lines": {
+        "male": {
+          "thai": "พรุ่งนี้",
+          "syllables": [
+            {
+              "soundSpelling": "prûng",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["tomorrow"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/days/word-tomorrow-male-4046f9d7e8ec.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38, 0.72],
+              "ends": [0.7, 0.98],
+              "length": 1.2
+            }
+          }
+        },
+        "female": {
+          "thai": "พรุ่งนี้",
+          "syllables": [
+            {
+              "soundSpelling": "prûng",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["tomorrow"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/days/word-tomorrow-female-7b15e9d5b193.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.32, 0.62],
+              "ends": [0.6, 0.98],
+              "length": 1.2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-yesterday",
+      "status": "generated",
+      "meaning": "yesterday",
+      "lines": {
+        "male": {
+          "thai": "เมื่อวาน",
+          "syllables": [
+            {
+              "soundSpelling": "mʉ̂a",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "waan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["yesterday"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/days/word-yesterday-male-95389baa0ee0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.34, 0.62],
+              "ends": [0.6, 1.02],
+              "length": 1.2
+            }
+          }
+        },
+        "female": {
+          "thai": "เมื่อวาน",
+          "syllables": [
+            {
+              "soundSpelling": "mʉ̂a",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "waan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["yesterday"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/days/word-yesterday-female-bb31cdd4207c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.38],
+              "ends": [0.36, 0.82],
+              "length": 0.97
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-weekend",
+      "status": "generated",
+      "meaning": "weekend",
+      "lines": {
+        "male": {
+          "thai": "เสาร์อาทิตย์",
+          "syllables": [
+            {
+              "soundSpelling": "sǎo",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tít",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["Saturday", "Sunday"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/days/word-weekend-male-556dbf69974b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.48, 0.78, 0.92],
+              "ends": [0.78, 0.92, 1.22],
+              "length": 1.38
+            }
+          }
+        },
+        "female": {
+          "thai": "เสาร์อาทิตย์",
+          "syllables": [
+            {
+              "soundSpelling": "sǎo",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tít",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["Saturday", "Sunday"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/days/word-weekend-female-5e9da8d9c3d6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.62, 0.78],
+              "ends": [0.62, 0.78, 1.18],
+              "length": 1.25
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-this-week",
+      "status": "generated",
+      "meaning": "this week",
+      "lines": {
+        "male": {
+          "thai": "อาทิตย์นี้",
+          "syllables": [
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tít",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["week", "this"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/days/word-this-week-male-779a249f5939.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.44, 0.58, 0.9],
+              "ends": [0.58, 0.9, 1.16],
+              "length": 1.44
+            }
+          }
+        },
+        "female": {
+          "thai": "อาทิตย์นี้",
+          "syllables": [
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tít",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["week", "this"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/days/word-this-week-female-d68acc510b4d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.24, 0.54],
+              "ends": [0.24, 0.54, 0.86],
+              "length": 1.04
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-next-week",
+      "status": "generated",
+      "meaning": "next week",
+      "lines": {
+        "male": {
+          "thai": "อาทิตย์หน้า",
+          "syllables": [
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tít",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nâa",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["week", "next"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/days/word-next-week-male-ac1bf4d13951.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46, 0.58, 0.88],
+              "ends": [0.58, 0.88, 1.2],
+              "length": 1.49
+            }
+          }
+        },
+        "female": {
+          "thai": "อาทิตย์หน้า",
+          "syllables": [
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tít",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nâa",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["week", "next"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/days/word-next-week-female-34eac230415c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.24, 0.54],
+              "ends": [0.24, 0.54, 0.98],
+              "length": 1.2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-next-month",
+      "status": "generated",
+      "meaning": "next month",
+      "lines": {
+        "male": {
+          "thai": "เดือนหน้า",
+          "syllables": [
+            {
+              "soundSpelling": "dʉan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nâa",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["month", "next"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/days/word-next-month-male-ae6a64065b44.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36, 0.7],
+              "ends": [0.7, 1.06],
+              "length": 1.36
+            }
+          }
+        },
+        "female": {
+          "thai": "เดือนหน้า",
+          "syllables": [
+            {
+              "soundSpelling": "dʉan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nâa",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["month", "next"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/days/word-next-month-female-96fbb000ec58.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.52],
+              "ends": [0.52, 0.98],
+              "length": 1.23
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

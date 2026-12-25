@@ -240,6 +240,13 @@ const committedPackEntries: readonly PackEntry[] = [
     },
   },
   {
+    id: "days",
+    async load() {
+      const module = await import("../../../src/content/packs/days.json");
+      return module.default;
+    },
+  },
+  {
     id: "question-words",
     async load() {
       const module = await import("../../../src/content/packs/question-words.json");

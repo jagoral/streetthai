@@ -7113,6 +7113,110 @@
     "buildUps": []
   },
   {
+    "id": "days",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Days",
+      "note": "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt.",
+      "endsOn": "see-you-tomorrow",
+      "saidWordId": "word-tomorrow",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɔ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-monday",
+        "status": "generated",
+        "meaning": "Monday",
+        "isVoiced": true
+      },
+      {
+        "id": "word-tuesday",
+        "status": "generated",
+        "meaning": "Tuesday",
+        "isVoiced": true
+      },
+      {
+        "id": "word-wednesday",
+        "status": "generated",
+        "meaning": "Wednesday",
+        "isVoiced": true
+      },
+      {
+        "id": "word-thursday",
+        "status": "generated",
+        "meaning": "Thursday",
+        "isVoiced": true
+      },
+      {
+        "id": "word-friday",
+        "status": "generated",
+        "meaning": "Friday",
+        "isVoiced": true
+      },
+      {
+        "id": "word-saturday",
+        "status": "generated",
+        "meaning": "Saturday",
+        "isVoiced": true
+      },
+      {
+        "id": "word-sunday",
+        "status": "generated",
+        "meaning": "Sunday",
+        "isVoiced": true
+      },
+      {
+        "id": "word-today",
+        "status": "generated",
+        "meaning": "today",
+        "isVoiced": true
+      },
+      {
+        "id": "word-tomorrow",
+        "status": "generated",
+        "meaning": "tomorrow",
+        "isVoiced": true
+      },
+      {
+        "id": "word-yesterday",
+        "status": "generated",
+        "meaning": "yesterday",
+        "isVoiced": true
+      },
+      {
+        "id": "word-weekend",
+        "status": "generated",
+        "meaning": "weekend",
+        "isVoiced": true
+      },
+      {
+        "id": "word-this-week",
+        "status": "generated",
+        "meaning": "this week",
+        "isVoiced": true
+      },
+      {
+        "id": "word-next-week",
+        "status": "generated",
+        "meaning": "next week",
+        "isVoiced": true
+      },
+      {
+        "id": "word-next-month",
+        "status": "generated",
+        "meaning": "next month",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "question-words",
     "automatedChecksPassed": true,
     "spotCheck": null,
