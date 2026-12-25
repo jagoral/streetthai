@@ -57,7 +57,10 @@ export function TopicPane({
   ]);
   const back = wayBack(topic, set, simple);
   const goBack = () => {
-    if (simple !== undefined) return;
+    if (simple !== undefined) {
+      memory.returnsTo = { id: simple.id, step: undefined };
+      return;
+    }
     memory.backTo = set === undefined ? phrasesOf(topic.id) : wordsOf(set.id);
   };
   const step = useRowSteps(

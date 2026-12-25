@@ -1,4 +1,4 @@
-import { createContentCatalog, type PhraseAccess } from "@streetthai/content";
+import { createContentCatalog, type PhraseAccess, type VendorLine } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
@@ -70,7 +70,7 @@ const phraseInTopicPage = /<li data-slot="phrase-row".*?<\/li>|<li><a data-pract
 /** The cards that the page hands to the app. */
 const cardsInTopicPage = /cards:\$R\[.*?(?=<\/script>)/gs;
 
-const { phrases, topics, wordSets, hasSoundIntro } = createContentCatalog(
+const { phrases, topics, wordSets, hasSoundIntro, fullerVersion, getPhrase } = createContentCatalog(
   "internal",
   committedLibrary,
 );
@@ -80,16 +80,39 @@ const pages = phrases.map(({ id, access }) => {
   return { id, access, route, html: builtFile(route).toString("utf8") };
 });
 
-test("a phrase page names no phrase outside its own Topic", () => {
+test("a phrase page names no phrase outside its own Topic, except its fuller version", () => {
   const topicOf = new Map(phrases.map(({ id, topicId }) => [id, topicId]));
   const problems = pages.flatMap(({ id, route, html }) => {
     const named = new Set([...html.matchAll(idInPage)].map(([, name]) => name));
+    const fuller = fullerVersion(id)?.id;
     const extra = phrases.filter(
-      (other) => named.has(other.id) && other.topicId !== topicOf.get(id),
+      (other) => named.has(other.id) && other.topicId !== topicOf.get(id) && other.id !== fuller,
     );
     return extra.length === 0 ? [] : [`${route}: ${extra.map((other) => other.id)}`];
   });
   expect(problems).toEqual([]);
+});
+
+test("the page of a free simple phrase has the English of its fuller version, and no page has anything of its Thai when it needs the Pass", async () => {
+  const pairs = pages.flatMap(({ id, access, route, html }) => {
+    const fuller = fullerVersion(id);
+    return fuller === undefined ? [] : [{ id, access, route, html, fuller }];
+  });
+  expect(pairs.filter(({ fuller }) => fuller.access === "pass")).not.toEqual([]);
+  const problems = await Promise.all(
+    pairs.map(async ({ id, access, route, html, fuller }) => {
+      const own = new Set((await linesOf(id)).flatMap(thaiOf));
+      const secrets = fuller.access === "pass" ? (await linesOf(fuller.id)).flatMap(thaiOf) : [];
+      const told = secrets.filter((secret) => !own.has(secret) && html.includes(secret));
+      return [
+        ...(access === "pass" || html.includes(asInHtml(fuller.meaning))
+          ? []
+          : [`${route}: no "${fuller.meaning}"`]),
+        ...told.map((secret) => `${route}: tells ${secret}`),
+      ];
+    }),
+  );
+  expect(problems.flat()).toEqual([]);
 });
 
 test("the page of a paid Topic has its text and no Sound Spelling, and no Topic page is too large", () => {
@@ -198,6 +221,25 @@ test("the app a Learner installs stays under its ceiling", () => {
   expect(size.raw).toBeLessThanOrEqual(allowed(ceiling.raw));
   expect(size.compressed).toBeLessThanOrEqual(allowed(ceiling.compressed));
 });
+
+/** Every line of a phrase, with those of its replies. */
+async function linesOf(id: string): Promise<readonly VendorLine[]> {
+  const card = await getPhrase(id);
+  if (card === undefined) throw new Error(`the library has no ${id}`);
+  return [card, ...card.replyVariants].flatMap(({ lines }) => Object.values(lines));
+}
+
+/** What a page would have of a line: its Thai, its clip and its Sound Spelling, as data and as text. */
+function thaiOf({ thai, clip, syllables }: VendorLine): readonly string[] {
+  return [
+    thai,
+    ...(clip === undefined ? [] : [clip.url]),
+    ...syllables.flatMap(({ soundSpelling }) => [
+      `soundSpelling:"${soundSpelling}"`,
+      `>${soundSpelling}<`,
+    ]),
+  ];
+}
 
 interface Allowance {
   readonly fixed: number;

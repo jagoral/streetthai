@@ -7,6 +7,7 @@ import { StageFrame, StageHeading, headingTop } from "../../stage/stage-frame.ts
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
+import type { FullerVersion } from "./also-say.tsx";
 import { PhraseStage, type StagePlayback } from "./phrase-stage.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
 import type { ListAccess } from "../../billing/last-access.ts";
@@ -31,6 +32,8 @@ export interface PhrasesDesktopProps {
   set?: TopicPaneProps["set"];
   /** The simple phrase that opened its longer version, where Back leads. */
   simple?: TopicPaneProps["simple"];
+  /** The longer version that this phrase leads to. */
+  fuller?: FullerVersion | undefined;
 }
 
 /**
