@@ -2,6 +2,7 @@ import type { StudioPack } from "@streetthai/content";
 import {
   aiApprovals,
   ApprovedLibrary,
+  cardLines,
   cardsOf,
   libraryItems,
   nativeList,
@@ -9,6 +10,8 @@ import {
   nativeVerdicts,
   ownerDecisions,
   ownerPage,
+  saidWords,
+  secondReaders,
   type Library,
   type ManifestItem,
   type Topic,
@@ -23,10 +26,12 @@ export function libraryOf(pack: StudioPack, overrides: Partial<Library> = {}): L
     texts: new Map(),
     published: [pack],
     reviews: {},
+    secondReads: {},
     nativeList: { seed: 1, required: {} },
     nativeVerdicts: [],
     decisions: {},
     aiApprovals: {},
+    evidence: { words: {}, lines: {} },
     spotChecks: {},
     ...overrides,
   };
@@ -61,7 +66,10 @@ export const fullScores = {
   consistency: 2,
 };
 
-/** Every text of the library read by the blind reviewer, with the same scores. */
+/**
+ * Every text of the library read by all three reviewers and found in the dictionary. The blind reviewer
+ * gives each the same scores.
+ */
 export function reviewed(library: Library, scores = fullScores): Library {
   const reviews = libraryItems(library).flatMap(({ id, hash, card }) => {
     if (hash === undefined || card === undefined) return [];
@@ -76,7 +84,48 @@ export function reviewed(library: Library, scores = fullScores): Library {
     };
     return [[id, [...(library.reviews[id] ?? []), review]] as const];
   });
-  return { ...library, reviews: { ...library.reviews, ...Object.fromEntries(reviews) } };
+  return {
+    ...secondRead(library),
+    evidence: {
+      ...library.evidence,
+      words: { ...ownReadings(library), ...library.evidence.words },
+    },
+    reviews: { ...library.reviews, ...Object.fromEntries(reviews) },
+  };
+}
+
+/** Every text read by the second readers, with these marks for its main line. */
+export function secondRead(
+  library: Library,
+  marks = "22222",
+  problem: string | null = null,
+): Library {
+  const reads = libraryItems(library).flatMap(({ id, hash, card }) => {
+    if (hash === undefined || card === undefined) return [];
+    const replies = "replyVariants" in card ? card.replyVariants : [];
+    const lines = [{ marks, problem }, ...replies.map(() => ({ marks: "22222", problem: null }))];
+    const readers = Object.keys(secondReaders).map((reader) => ({
+      textHash: hash,
+      reader: reader === "gemini" ? ("gemini" as const) : ("street" as const),
+      lines,
+      date: day,
+    }));
+    return [[id, [...(library.secondReads[id] ?? []), ...readers]] as const];
+  });
+  return { ...library, secondReads: { ...library.secondReads, ...Object.fromEntries(reads) } };
+}
+
+/** A dictionary that spells every word as the library does. */
+function ownReadings(library: Library): Library["evidence"]["words"] {
+  const words = libraryItems(library).flatMap(({ card }) =>
+    card === undefined ? [] : cardLines(card).flatMap(({ line }) => saidWords(line)),
+  );
+  return Object.fromEntries(
+    words.map(({ thai, syllables }) => [
+      thai,
+      [syllables.map(({ soundSpelling }) => soundSpelling).join("-")],
+    ]),
+  );
 }
 
 export function listed(library: Library): Library {

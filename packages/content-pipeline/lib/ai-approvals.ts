@@ -8,7 +8,10 @@ import {
 } from "./library-item.ts";
 import type { Library } from "./library.ts";
 import type { AiApproval } from "./parse/library-records.ts";
+import { secondReaders } from "./data/second-readers.ts";
 import { safetyDoubts } from "./safety.ts";
+import { secondReadDoubts } from "./second-reads.ts";
+import { evidenceDoubts } from "./word-evidence.ts";
 
 /**
  * Decides for testers about every text that nobody held or cut, from what the checks and the AI
@@ -45,14 +48,16 @@ export function aiBlockers(item: LibraryItem): readonly string[] {
       ({ word, written, derived }) =>
         `"${word}" is written ${written} but spelled ${derived}, and no dictionary we have confirms it.`,
     ),
+    ...evidenceDoubts(card, item.evidence).serious,
+    ...secondReadDoubts(item).serious,
     ...safetyDoubts(id, card),
     ...(proposal === null ? [] : [`The library map proposes: ${proposal}`]),
   ];
 }
 
 function approvalOf(item: LibraryItem, date: string): AiApproval | undefined {
-  const { hash, review, tones, wasRefused } = item;
-  if (hash === undefined || review === undefined) return undefined;
+  const { card, hash, review, tones, wasRefused, secondReads, evidence } = item;
+  if (card === undefined || hash === undefined || review === undefined) return undefined;
   const blockers = [...humanObjections(item), ...aiBlockers(item)];
   const doubts = [
     ...(wasRefused ? ["It is a new text for one the native speaker refused."] : []),
@@ -61,6 +66,8 @@ function approvalOf(item: LibraryItem, date: string): AiApproval | undefined {
         `"${word}" is said ${written}, although its letters say ${derived}.`,
     ),
     ...review.problems,
+    ...evidenceDoubts(card, evidence).small,
+    ...secondReadDoubts(item).small,
   ];
   const reasons = [...new Set([...blockers, ...doubts])];
   return {
@@ -69,7 +76,12 @@ function approvalOf(item: LibraryItem, date: string): AiApproval | undefined {
     risk: blockers.length > 0 ? "high" : doubts.length > 0 ? "medium" : "low",
     reasons,
     scores: review.scores,
-    reviewers: ["Text and tone checks", "Blind reviewer (Claude)"],
+    reviewers: [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus 5.6)",
+      ...secondReads.map(({ reader }) => secondReaders[reader].name),
+    ],
     date,
   };
 }

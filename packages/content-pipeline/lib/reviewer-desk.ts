@@ -173,7 +173,7 @@ function scoreRequest(
 }
 
 /** Without this a reviewer cannot know why a line holds more than its meaning, or a single word. */
-function situationOf(brief: LibraryItem["brief"]): string {
+export function situationOf(brief: LibraryItem["brief"]): string {
   switch (brief.kind) {
     case "price":
       return `${brief.situation}. A listening drill: a few natural words may stand around the amount.`;

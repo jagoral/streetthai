@@ -364,9 +364,11 @@ async function writeLibrary(root: string, library: Library): Promise<void> {
     [libraryFiles.manifest]: library.manifest,
     [libraryFiles.reviews]: library.reviews,
     [libraryFiles.nativeList]: library.nativeList,
+    [libraryFiles.secondReads]: library.secondReads,
     [libraryFiles.nativeVerdicts]: library.nativeVerdicts,
     [libraryFiles.decisions]: library.decisions,
     [libraryFiles.aiApprovals]: library.aiApprovals,
+    [libraryFiles.evidence]: library.evidence,
     [libraryFiles.spotChecks]: library.spotChecks,
     "src/content/packs/draft.json": library.published[0],
   };

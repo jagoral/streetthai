@@ -11,6 +11,7 @@ import {
   type NativeVerdict,
   type Review,
 } from "./parse/library-records.ts";
+import type { SecondRead } from "./parse/second-reads.ts";
 import type { ManifestItem, Topic } from "./parse/manifest.ts";
 import { spokenHash, textHash } from "./text-hash.ts";
 import { cardToneMismatches, type ToneMismatch } from "./tone-check.ts";
@@ -36,6 +37,10 @@ export interface LibraryItem extends BriefedItem {
   readonly ai: AiApproval | undefined;
   /** The blind review of this text. */
   readonly review: Review | undefined;
+  /** What the dictionary and the subtitles say, for all items together. */
+  readonly evidence: Library["evidence"];
+  /** The latest reading of this text by each second reader. */
+  readonly secondReads: readonly SecondRead[];
   /** The native verdict on this text. */
   readonly native: NativeVerdict | undefined;
   /** Whether the native speaker refused this text, or its main line under another tip or reply. */
@@ -174,6 +179,8 @@ function libraryItem(source: ItemSource): LibraryItem {
       card === undefined ? [] : cardToneMismatches(card, [...exceptions, ...toneEvidence]),
     ai: ai?.textHash === hash ? ai : undefined,
     review: library.reviews[brief.id]?.findLast((review) => review.textHash === hash),
+    evidence: library.evidence,
+    secondReads: latestReads(library.secondReads[brief.id] ?? [], hash),
     native: verdicts.findLast((verdict) => verdict.textHash === hash),
     isRefused: card !== undefined && isRefusedCard(brief.id, card, verdicts),
     wasRefused: verdicts.some((verdict) => verdict.textHash !== hash && nativeRefuses(verdict)),
@@ -181,6 +188,16 @@ function libraryItem(source: ItemSource): LibraryItem {
     state: stateOf(decision, isSameText),
     hasChanged: decision?.decision === "approve" && !isSameText,
   };
+}
+
+function latestReads(
+  reads: readonly SecondRead[],
+  hash: string | undefined,
+): readonly SecondRead[] {
+  const latest = new Map(
+    reads.filter(({ textHash }) => textHash === hash).map((read) => [read.reader, read]),
+  );
+  return [...latest.values()];
 }
 
 function stateOf(decision: Decision | undefined, isSameText: boolean): ItemState {
