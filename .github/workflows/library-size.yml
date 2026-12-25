@@ -97,10 +97,6 @@ jobs:
           key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
           restore-keys: bun-${{ runner.os }}-
       - run: bun install --frozen-lockfile
-      - uses: actions/cache/restore@v4
-        with:
-          path: node_modules/.vite
-          key: vite-${{ runner.os }}-${{ hashFiles('bun.lock', 'vitest.config.ts') }}
       - id: playwright
         run: echo "version=$(bun x playwright --version | cut -d' ' -f2)" >> "$GITHUB_OUTPUT"
       - id: playwright-cache

@@ -65,11 +65,6 @@ jobs:
           key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
           restore-keys: bun-${{ runner.os }}-
       - run: bun install --frozen-lockfile
-      - id: vite-cache
-        uses: actions/cache/restore@v4
-        with:
-          path: node_modules/.vite
-          key: vite-${{ runner.os }}-${{ hashFiles('bun.lock', 'vitest.config.ts') }}
       - id: playwright
         run: echo "version=$(bun x playwright --version | cut -d' ' -f2)" >> "$GITHUB_OUTPUT"
       - id: playwright-cache
@@ -80,11 +75,6 @@ jobs:
       - if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: bun x playwright install chromium
       - run: bun run test:browser --shard=${{ matrix.part }}/2
-      - if: always() && matrix.part == 1 && steps.vite-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: node_modules/.vite
-          key: ${{ steps.vite-cache.outputs.cache-primary-key }}
 
   check:
     name: bun run check
