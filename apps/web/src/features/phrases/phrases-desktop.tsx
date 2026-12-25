@@ -29,6 +29,8 @@ export interface PhrasesDesktopProps {
   saved?: SavedHere | undefined;
   /** The Word Set that opened the phrase, where Back leads. */
   set?: TopicPaneProps["set"];
+  /** The simple phrase that opened its longer version, where Back leads. */
+  simple?: TopicPaneProps["simple"];
 }
 
 /**
@@ -42,6 +44,7 @@ export function PhrasesDesktop({
   memory,
   saved,
   set,
+  simple,
   ...stage
 }: PhrasesDesktopProps) {
   const [playback, setPlayback] = useState<StagePlayback | undefined>(undefined);
@@ -60,7 +63,7 @@ export function PhrasesDesktop({
         saved?.list === "saved" ? (
           <SavedPane saved={saved} {...list} />
         ) : (
-          <TopicPane topic={topic} set={set} {...list} />
+          <TopicPane topic={topic} set={set} simple={simple} {...list} />
         )
       }
     >
@@ -95,7 +98,10 @@ export function WaitingStage({ title }: WaitingStageProps) {
   );
 }
 
-interface OpenPhraseProps extends Omit<PhrasesDesktopProps, "topic" | "access" | "saved" | "set"> {
+interface OpenPhraseProps extends Omit<
+  PhrasesDesktopProps,
+  "topic" | "access" | "saved" | "set" | "simple"
+> {
   onPlayback: (playback: StagePlayback) => void;
   save: PhraseSave | undefined;
 }

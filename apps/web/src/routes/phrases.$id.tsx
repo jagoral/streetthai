@@ -9,24 +9,20 @@ import { PhraseVoicesProvider, usePhraseVoices } from "../features/phrases/phras
 import { PhrasesDesktop } from "../features/phrases/phrases-desktop.tsx";
 import { useAtReplies } from "../features/phrases/use-at-replies.ts";
 import { readListSearch } from "../features/saved/list-search.parse.ts";
-import { listSearch, originSearch } from "../features/saved/list-search.ts";
-import { useListName, useSetBehind } from "../features/saved/use-list-name.ts";
+import { listSearch, simpleSearch } from "../features/saved/list-search.ts";
+import { useListName, useSetBehind, useSimpleBehind } from "../features/saved/use-list-name.ts";
 import { SavedProvider, useSavedHere } from "../features/saved/use-saved.tsx";
 import { ByWidth } from "../stage/by-width.tsx";
 
 export const Route = createFileRoute("/phrases/$id")({
   validateSearch: readListSearch,
-  loaderDeps: ({ search: { list, set, from } }) => ({ list, set, from }),
-  loader: async ({ params, deps, context: { content } }) => {
+  loader: async ({ params, location, context: { content } }) => {
     const id = content.currentId(params.id);
     if (id !== params.id) {
       throw redirect({
         to: "/phrases/$id",
         params: { id },
-        search: listSearch(
-          deps.list,
-          deps.set === undefined ? undefined : { id: deps.set, ...originSearch(deps.from) },
-        ),
+        search: readListSearch(location.search),
         replace: true,
       });
     }
@@ -41,8 +37,8 @@ function PhrasePages() {
   const { card } = Route.useLoaderData();
   const { content, db, stage, saved, firstSave, clock, listScroll } = Route.useRouteContext();
   const list = useListName();
-  const { list: otherList, set } = Route.useSearch();
-  useRememberPlace(card, otherList === undefined && set === undefined);
+  const { list: otherList, set, simple } = Route.useSearch();
+  useRememberPlace(card, (otherList ?? set ?? simple) === undefined);
   return (
     <PhraseVoicesProvider learner={useLearnerVoiceChoice(db)} memory={stage}>
       <SavedProvider
@@ -89,9 +85,11 @@ function PhraseOnDesktop() {
   const voices = usePhraseVoices();
   const saved = useSavedHere();
   const set = useSetBehind(content.wordSets);
+  const simple = useSimpleBehind(content, card.id);
   const opensReplies = useAtReplies();
   if (phraseGate(card, access) === "locked") {
-    return <Navigate to="/plans" search={{ phrase: card.id, ...listSearch(saved.list) }} replace />;
+    const search = { phrase: card.id, ...listSearch(saved.list), ...simpleSearch(simple) };
+    return <Navigate to="/plans" search={search} replace />;
   }
   if (topic === undefined) return null;
   return (
@@ -106,6 +104,7 @@ function PhraseOnDesktop() {
       startWithReply={opensReplies ? 0 : undefined}
       saved={saved}
       set={set}
+      simple={simple}
     />
   );
 }
