@@ -42,6 +42,7 @@ export {
   type RecordedPack,
   type RecordingRequest,
 } from "./lib/record-pack.ts";
+export { mostRetakes } from "./lib/retake.ts";
 export { reuseClips } from "./lib/reuse-clips.ts";
 export { publishPack, PublishError, type PublishAdapters, type UploadClip } from "./lib/publish.ts";
 export { createR2Uploader, type R2Options } from "./lib/r2.ts";

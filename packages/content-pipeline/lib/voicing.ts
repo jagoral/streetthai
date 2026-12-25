@@ -19,6 +19,8 @@ export interface Voicing {
   readonly takes: Record<string, readonly ClipAttempt[]>;
   /** Takes from a run that did not finish. A good one is used again; new takes get new seeds. */
   readonly earlierTakes: EarlierReport["takes"];
+  /** Clips asked for again by name. An earlier take never stands in for them. */
+  readonly retakes?: readonly string[];
   /** A single word is said at the end of a short sentence, and only the word is kept. */
   readonly isWord?: boolean;
 }
@@ -51,14 +53,15 @@ async function makeClip(
   name: string,
   thai: string,
   voice: Voice,
-  { adapters, maxAttempts, takes, earlierTakes, isWord = false }: Voicing,
+  { adapters, maxAttempts, takes, earlierTakes, retakes = [], isWord = false }: Voicing,
 ): Promise<Clip> {
   const url = `clips/${name}.mp3`;
   const attempts = [...(earlierTakes[name] ?? [])];
   takes[name] = attempts;
-  if (hasGoodTake(attempts, thai)) return { url, source: "preview" };
+  const isRetake = retakes.includes(name);
+  if (!isRetake && hasGoodTake(attempts, thai)) return { url, source: "preview" };
   for (let tries = 0; tries < maxAttempts; tries += 1) {
-    const seed = attempts.length + 1;
+    const seed = (attempts.at(-1)?.seed ?? (isRetake ? maxAttempts : 0)) + 1;
     const speech = await adapters.speak(isWord ? inSentence(thai) : thai, voice, seed);
     const judge = isWord ? judgeWord : listenTo;
     const { mp3, ...take } = await judge(thai, speech.mp3, adapters);
