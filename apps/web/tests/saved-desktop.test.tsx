@@ -78,6 +78,7 @@ test("the rows over the Topics are Tab stops of their own, outside Up and Down",
     .toEqual([
       "Saved, 1 phrase",
       "Listen to prices. Free. Pick the price you hear",
+      "Listen to answers. Free. Pick what it means",
       "First days, 15 phrases, open",
     ]);
   await userEvent.keyboard("{ArrowUp}");

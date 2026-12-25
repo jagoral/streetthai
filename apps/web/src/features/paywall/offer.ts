@@ -1,4 +1,5 @@
 import type { ContentCatalog, PhraseAccess } from "@streetthai/content";
+import { hasAnswers } from "../answer-drill/met-phrases.ts";
 
 /**
  * The kinds of content that need the Thailand Pass or are free, by their access label. A test fails when the
@@ -23,6 +24,7 @@ export interface OfferCounts {
   readonly free: KindCounts;
   readonly dishes: number;
   readonly hasPrices: boolean;
+  readonly hasAnswers: boolean;
   readonly hasSoundIntro: boolean;
   readonly hasFirstConversation: boolean;
 }
@@ -55,6 +57,7 @@ export function countOffer(catalog: ContentCatalog): OfferCounts {
     free: countOf("free"),
     dishes: catalog.dishCount,
     hasPrices: catalog.priceCount > 0,
+    hasAnswers: hasAnswers(catalog.phrases),
     hasSoundIntro: catalog.hasSoundIntro,
     hasFirstConversation: catalog.hasFirstConversation,
   };

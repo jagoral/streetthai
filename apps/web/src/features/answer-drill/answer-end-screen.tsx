@@ -1,0 +1,84 @@
+import { useEffect, useId, useRef } from "react";
+import type { AudioPlayer } from "../../audio/audio-player.ts";
+import { ScreenFrame } from "../../components/screen-frame.tsx";
+import type { RideMotion } from "../../ride/ride-motion.ts";
+import { ExitLink } from "../price-drill/exit-link.tsx";
+import {
+  PillButton,
+  pillLook,
+  QuietButton,
+  quietLook,
+} from "../price-drill/price-question-screen.tsx";
+import type { PricesExit } from "../price-drill/prices-search.ts";
+import { lineOf, missedAnswers, type AnswerRun } from "./answer-run.ts";
+import { endTitle } from "./answers-words.ts";
+import { keepOnDoubleTap, MissedAnswers, RunBars, unlessDoubleTap } from "./missed-answers.tsx";
+
+export interface AnswerEndProps {
+  run: AnswerRun;
+  audio: AudioPlayer;
+  exit: PricesExit;
+  /** Asks the missed answers again. */
+  onRetry: () => void;
+  /** Starts a new run. */
+  onAgain: () => void;
+  motion?: RideMotion | undefined;
+}
+
+/**
+ * The end of a run on a phone: the title says how many answers to hear again, and each of them is a row that
+ * plays it. There is no score. With many of them the page scrolls behind the buttons.
+ */
+export function AnswerEndScreen({ run, audio, exit, onRetry, onAgain, motion }: AnswerEndProps) {
+  const titleId = useId();
+  const title = useRef<HTMLHeadingElement>(null);
+  const missed = missedAnswers(run);
+  const isUnderstood = missed.length === 0;
+
+  useEffect(() => {
+    title.current?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }, []);
+
+  return (
+    <ScreenFrame
+      slot="answer-end"
+      className="@container"
+      headerClassName="hidden"
+      footerClassName="@max-[12rem]:static scroll-fade-bottom z-1 flex flex-col gap-2 bg-background px-6 pt-4 pb-[max(40px,env(safe-area-inset-bottom,0px))]"
+      footer={
+        isUnderstood ? (
+          <>
+            <ExitLink exit={exit} onClick={keepOnDoubleTap} className={pillLook}>
+              Done
+            </ExitLink>
+            <QuietButton onClick={unlessDoubleTap(onAgain)}>Go again</QuietButton>
+          </>
+        ) : (
+          <>
+            <PillButton onClick={unlessDoubleTap(onRetry)}>Try {missed.length} again</PillButton>
+            <ExitLink exit={exit} onClick={keepOnDoubleTap} className={quietLook}>
+              Done
+            </ExitLink>
+          </>
+        )
+      }
+    >
+      <div className="flex flex-1 flex-col px-6 pt-17">
+        <h1 ref={title} id={titleId} tabIndex={-1} className="text-ui-xl font-medium outline-none">
+          {endTitle(missed.length, run.questions.length)}
+        </h1>
+        <p className="min-h-5 pt-1 text-ui-sm text-muted-foreground">
+          {missed.some(({ question }) => lineOf(question).clip?.source === "preview") &&
+            "Preview Audio"}
+        </p>
+        <RunBars total={run.questions.length} missed={missed} className="mt-6 h-2 gap-2" />
+        {!isUnderstood && (
+          <div className="flex flex-1 flex-col justify-center py-6">
+            <MissedAnswers labelledBy={titleId} missed={missed} audio={audio} motion={motion} />
+          </div>
+        )}
+      </div>
+    </ScreenFrame>
+  );
+}

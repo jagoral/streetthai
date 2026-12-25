@@ -48,6 +48,7 @@ export const prerenderedRoutes: readonly string[] = [
   "/settings/polite",
   "/settings/help",
   "/prices",
+  "/answers",
   "/privacy",
   "/terms",
   "/refund",

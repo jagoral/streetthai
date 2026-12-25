@@ -16,14 +16,14 @@ export interface NavGlyphProps {
 }
 
 /**
- * Index in `navItems` of the root tab that owns the current route: Listen to prices, Saved and a Topic
- * belong to Phrases, the Paywall to Phrases when a Topic or a phrase led there, and it and the legal
+ * Index in `navItems` of the root tab that owns the current route: Listen to prices, Listen to answers,
+ * Saved and a Topic belong to Phrases, the Paywall to Phrases when a Topic or a phrase led there, and it and the legal
  * pages to Settings otherwise.
  */
 export function useCurrentNavIndex(): number {
   const owner = useLocation({
     select: ({ pathname, search }) => {
-      if (pathname === "/prices" || pathname === "/saved" || pathname.startsWith("/topics/")) {
+      if (phrasesPages.has(pathname) || pathname.startsWith("/topics/")) {
         return "/phrases";
       }
       if (pathname === "/plans") {
@@ -53,6 +53,7 @@ export function NavGlyph({ className, strokeWidth = 1.8, children }: NavGlyphPro
   );
 }
 
+const phrasesPages = new Set(["/prices", "/answers", "/saved"]);
 const settingsPages = new Set(["/privacy", "/terms", "/refund"]);
 
 const solid = { fill: "currentColor", strokeWidth: 1.5 } as const;

@@ -14,6 +14,7 @@ const all: OfferCounts = {
   free: { phrases: 54, wordSets: 7, buildUps: 3 },
   dishes: 30,
   hasPrices: true,
+  hasAnswers: true,
   hasSoundIntro: true,
   hasFirstConversation: true,
 };
@@ -25,6 +26,7 @@ test("the frozen pack offers 34 phrases and 68 replies beside 15 free phrases", 
     free: { phrases: 15, wordSets: 0, buildUps: 0 },
     dishes: pack.dishes.length,
     hasPrices: true,
+    hasAnswers: true,
     hasSoundIntro: false,
     hasFirstConversation: false,
   });
@@ -62,7 +64,7 @@ test("the offer says all of it, and names only what is there", () => {
     "20 more sets of words, and 5 more sentences to build",
   ]);
   expect(alwaysFree(all)).toBe(
-    "54 phrases with their replies, 7 sets of words, 3 sentences to build, 30 dishes, “Listen to prices”, “How to read the sounds” and the first conversation.",
+    "54 phrases with their replies, 7 sets of words, 3 sentences to build, 30 dishes, “Listen to prices”, “Listen to answers” with the free phrases, “How to read the sounds” and the first conversation.",
   );
   expect(afterThePass).toBe(
     "everything under “You get” locks. Nothing else changes, and you can extend at any time.",
@@ -73,6 +75,7 @@ test("the offer says all of it, and names only what is there", () => {
     free: { phrases: 1, wordSets: 1, buildUps: 0 },
     dishes: 0,
     hasPrices: false,
+    hasAnswers: false,
     hasSoundIntro: false,
     hasFirstConversation: false,
   };

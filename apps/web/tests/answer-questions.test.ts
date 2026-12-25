@@ -1,0 +1,255 @@
+import type { VendorLine } from "@streetthai/content";
+import { expect, test } from "vitest";
+import {
+  answerQuestions,
+  answersOf,
+  areClearlyDifferent,
+  choiceCount,
+  hasTwoAnswers,
+  runLength,
+  type AskedPhrase,
+  type Random,
+} from "../src/features/answer-drill/answer-questions.ts";
+
+test("a run has six answers with three different choices each, and the right one is among them", () => {
+  for (let seed = 1; seed <= 30; seed += 1) {
+    const questions = answerQuestions({ met: library, starters: [] }, randomFrom(seed));
+    expect(questions).toHaveLength(runLength);
+    expect(new Set(questions.map(({ id }) => id)).size).toBe(runLength);
+    for (const { choices, meaning } of questions) {
+      expect(new Set(choices).size).toBe(choiceCount);
+      expect(choices).toContain(meaning);
+    }
+  }
+});
+
+test("both answers to a phrase are choices when they differ clearly, so the ear has to decide", () => {
+  const questions = answerQuestions({ met: library, starters: [] }, randomFrom(7));
+  for (const { id, choices } of questions) {
+    const own = library.find((met) => met.id === id)?.replyVariants ?? [];
+    expect(own.every(({ meaning }) => choices.includes(meaning))).toBe(true);
+  }
+});
+
+test("phrases that the Learner met come before the first phrases of the library", () => {
+  const met = library.slice(0, 2);
+  const questions = answerQuestions({ met, starters: library }, randomFrom(3));
+  expect(questions).toHaveLength(runLength);
+  expect(questions.map(({ id }) => id)).toEqual(expect.arrayContaining(met.map(({ id }) => id)));
+});
+
+test("a Learner who met nothing starts with the first phrases of the library", () => {
+  const questions = answerQuestions({ met: [], starters: library }, randomFrom(4));
+  const first = library.slice(0, runLength).map(({ id }) => id);
+  expect(questions.map(({ id }) => id).toSorted()).toEqual(first.toSorted());
+});
+
+test("the phrases that were asked before wait while there are others", () => {
+  const first = answerQuestions({ met: library, starters: [] }, randomFrom(1));
+  const heard = new Map(first.map(({ id, meaning }) => [id, { meaning, isMissed: false }]));
+  const second = answerQuestions({ met: library, starters: [], heard }, randomFrom(2));
+  expect(second.filter(({ id }) => heard.has(id))).toEqual([]);
+});
+
+test("new phrases with one answer take turns with the understood ones that have two", () => {
+  const single = Array.from({ length: 6 }, (_, index) =>
+    phrase(`single-${index}`, [[`Only${index}.`, `only${index}`]]),
+  );
+  const heard = new Map(library.map(({ id }) => [id, { meaning: "Heard.", isMissed: false }]));
+  const questions = answerQuestions(
+    { met: [...library, ...single], starters: [], heard },
+    randomFrom(6),
+  );
+  const ids = questions.map(({ id }) => id);
+  expect(ids.filter((id) => id.startsWith("single"))).toHaveLength(3);
+  expect(ids).toEqual(expect.arrayContaining(library.slice(0, 3).map(({ id }) => id)));
+});
+
+test("a phrase that comes back gets its other answer, the one asked longest ago first", () => {
+  const heard = new Map(
+    library.map(({ id }, index) => [id, { meaning: `First${index}.`, isMissed: false }]),
+  );
+  const questions = answerQuestions({ met: library, starters: [], heard }, randomFrom(2));
+  const oldest = library.slice(0, runLength);
+  expect(questions.map(({ id }) => id).toSorted()).toEqual(oldest.map(({ id }) => id).toSorted());
+  expect(questions.filter(({ meaning }) => meaning.startsWith("First"))).toEqual([]);
+});
+
+test("a missed answer opens the next run and is the same one", () => {
+  const missed = library.slice(9, 11);
+  const heard = new Map(
+    missed.map(({ id, replyVariants }) => [
+      id,
+      { meaning: replyVariants[1]?.meaning ?? "", isMissed: true },
+    ]),
+  );
+  const questions = answerQuestions({ met: library, starters: [], heard }, randomFrom(6));
+  const meanings = questions.map(({ meaning }) => meaning);
+  expect(meanings).toEqual(expect.arrayContaining(["Second9?", "Second10?"]));
+});
+
+test("a missed first phrase of the library comes back also when the Learner met enough by then", () => {
+  const [missed] = library.slice(12);
+  const id = missed?.id ?? "";
+  const heard = new Map([[id, { meaning: "First12.", isMissed: true }]]);
+  const met = library.slice(0, runLength);
+  const questions = answerQuestions({ met, starters: library, heard }, randomFrom(3));
+  expect(questions.find((one) => one.id === id)?.meaning).toBe("First12.");
+});
+
+test("a phrase waits when its other answer is asked already, while there are others", () => {
+  const same: AskedPhrase = {
+    ...phrase("same", [
+      ["Heard before.", "z"],
+      ["First0.", "one0"],
+    ]),
+    id: "same",
+  };
+  const twin: AskedPhrase = {
+    ...phrase("twin", [
+      ["First0.", "one0"],
+      ["Missed.", "y"],
+    ]),
+    id: "twin",
+  };
+  const heard = new Map([
+    ["same", { meaning: "Heard before.", isMissed: false }],
+    ["twin", { meaning: "First0.", isMissed: true }],
+  ]);
+  const others = library.slice(1, 5);
+  const asked = answerQuestions(
+    { met: [same, twin, ...others, phrase("extra", [["Later.", "x"]])], starters: [], heard },
+    randomFrom(8),
+  ).map(({ id }) => id);
+  expect(asked).toContain("extra");
+  expect(asked).not.toContain("same");
+});
+
+test("an answer is left out when it is long, has no clip in one voice, or repeats a word of the phrase", () => {
+  const line = spoken("a b c d e");
+  expect(
+    answersOf({
+      id: "bus",
+      topicId: "taxi",
+      meaning: "Where is the bus?",
+      replyVariants: [
+        { meaning: "Turn left.", lines: { male: line, female: line } },
+        { meaning: "Turn right.", lines: { male: line, female: spoken("a b c d e f") } },
+        { meaning: "Over there.", lines: { male: line, female: { ...line, clip: undefined } } },
+        { meaning: "No bus today.", lines: { male: line, female: line } },
+      ],
+    }).map(({ meaning }) => meaning),
+  ).toEqual(["Turn left."]);
+});
+
+test("answers that share a word, a syllable or a meaning are too alike", () => {
+  const alike = phrase("one", [
+    ["Turn left here.", "a"],
+    ["Go left.", "b"],
+  ]);
+  const soundsAlike = phrase("two", [
+    ["Tomorrow.", "same"],
+    ["Yesterday.", "same"],
+  ]);
+  const meansAlike = phrase("three", [
+    ["You're welcome.", "c"],
+    ["It's nothing.", "d"],
+  ]);
+  const bothAgree = phrase("five", [
+    ["Great!", "g"],
+    ["OK.", "h"],
+  ]);
+  const different = phrase("four", [
+    ["Tomorrow.", "e"],
+    ["Turn left.", "f"],
+  ]);
+  expect([alike, soundsAlike, meansAlike, bothAgree, different].map(hasTwoAnswers)).toEqual([
+    false,
+    false,
+    false,
+    false,
+    true,
+  ]);
+});
+
+test("a choice from another phrase never comes close to the right answer or to the other choice", () => {
+  const every = library.flatMap(answersOf);
+  const alike = Array.from({ length: 10 }, (_, seed) =>
+    answerQuestions({ met: library, starters: [] }, randomFrom(seed + 1)),
+  )
+    .flat()
+    .filter(({ choices }) => {
+      const shown = every.filter(({ meaning }) => choices.includes(meaning));
+      return shown.some((one) =>
+        shown.some((other) => one !== other && !areClearlyDifferent(one, other)),
+      );
+    });
+  expect(alike).toEqual([]);
+});
+
+test("a phrase that leans on what was said before is never asked alone", () => {
+  const leaning = ["and-you", "sorry-what"].map((id) => phrase(id, twoAnswers(90)));
+  const met = [...leaning, ...library.slice(0, 6)];
+  const questions = answerQuestions({ met, starters: [] }, randomFrom(5));
+  expect(questions).toHaveLength(runLength);
+  expect(questions.filter(({ id }) => leaning.some((it) => it.id === id))).toEqual([]);
+});
+
+test("the first phrases of the library stay out once the Learner met enough", () => {
+  const met = library.slice(0, runLength);
+  const questions = answerQuestions({ met, starters: library }, randomFrom(4));
+  expect(questions.map(({ id }) => id).toSorted()).toEqual(met.map(({ id }) => id).toSorted());
+});
+
+test("without enough phrases the run is shorter, and without any it is empty", () => {
+  expect(answerQuestions({ met: library.slice(0, 3), starters: [] }, randomFrom(1))).toHaveLength(
+    3,
+  );
+  expect(answerQuestions({ met: [], starters: [] }, randomFrom(1))).toEqual([]);
+});
+
+const library: readonly AskedPhrase[] = Array.from({ length: 16 }, (_, index) =>
+  phrase(`phrase-${index}`, twoAnswers(index)),
+);
+
+function twoAnswers(index: number): [string, string][] {
+  return [
+    [`First${index}.`, `one${index}`],
+    [`Second${index}?`, `two${index}`],
+  ];
+}
+
+function phrase(id: string, answers: readonly (readonly [string, string])[]): AskedPhrase {
+  return {
+    id,
+    topicId: "taxi",
+    meaning: `Said ${id}.`,
+    replyVariants: answers.map(([meaning, sound]) => {
+      const line = spoken(sound);
+      return { meaning, lines: { male: line, female: line } };
+    }),
+  };
+}
+
+function spoken(
+  sounds: string,
+): VendorLine & AskedPhrase["replyVariants"][number]["lines"]["male"] {
+  return {
+    thai: "",
+    particle: "kráp",
+    syllables: [...sounds.split(" "), "kráp"].map((soundSpelling) => ({
+      soundSpelling,
+      tone: "mid",
+      joinsNext: false,
+    })),
+    clip: { url: "/clip.mp3", source: "preview" },
+  };
+}
+
+function randomFrom(seed: number): Random {
+  let state = seed;
+  return () => {
+    state = (state * 48271) % 2147483647;
+    return state / 2147483647;
+  };
+}

@@ -8,7 +8,6 @@ import {
   type ReactNode,
 } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
-import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { iconButtonClassName } from "../../components/action-class.ts";
 import { CloseIcon } from "../../components/close-icon.tsx";
 import { PlayButton } from "../../components/play-button.tsx";
@@ -17,13 +16,13 @@ import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
 import { browserMotion, type RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
-import { afterTime } from "./after-time.ts";
 import { AmountTiles } from "./amount-tiles.tsx";
 import { bendLine } from "./bend-line.ts";
 import { ExitLink } from "./exit-link.tsx";
 import type { PricesExit } from "./prices-search.ts";
 import type { PriceQuestion } from "./price-questions.ts";
-import { SoundLine, soundLineSize, useLineSound } from "./sound-line.tsx";
+import { SoundLine, soundLineSize } from "./sound-line.tsx";
+import { useFirstHearing } from "./use-first-hearing.ts";
 
 export interface PriceQuestionScreenProps {
   question: PriceQuestion;
@@ -60,18 +59,20 @@ export function PriceQuestionScreen({
   playsByItself,
   motion = browserMotion,
 }: PriceQuestionScreenProps) {
-  const [isHeard, setIsHeard] = useState(false);
-  const [waitsToPlay, setWaitsToPlay] = useState(playsByItself);
   const [isTight, setIsTight] = useState(false);
-  const playback = useClipPlayback({ audio, url: clipUrl, onEnd: () => setIsHeard(true) });
-  const sound = useLineSound(playback, motion);
+  const { playback, sound, isHeard, play } = useFirstHearing({
+    audio,
+    url: clipUrl,
+    playsByItself,
+    motion,
+  });
   const ride = useBallRide({ playback, line, motion });
   const area = useRef<HTMLElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const said = useRef<HTMLDivElement>(null);
   const bend = useRef<(() => void) | undefined>(undefined);
   const titleId = useId();
-  const { status, toggle, clipTime } = playback;
+  const { status } = playback;
   const isAnswered = pick !== undefined;
   const isRight = pick === amount;
   const isSilent = status === "failed" && !isAnswered;
@@ -81,32 +82,12 @@ export function PriceQuestionScreen({
     (isAnswered ? title : area).current?.focus({ preventScroll: true });
   }, [isAnswered]);
 
-  useEffect(() => {
-    if (!waitsToPlay) return;
-    return afterTime(motion, pauseBeforeClip, () => {
-      setWaitsToPlay(false);
-      toggle();
-    });
-  }, [motion, toggle, waitsToPlay]);
-
-  useEffect(() => {
-    const clip = sound.isSounding && !isHeard ? clipTime() : undefined;
-    if (clip === undefined) return;
-    const left = (clip.length - clip.position) * 1000;
-    return afterTime(motion, left + lostEndAfter, () => setIsHeard(true));
-  }, [clipTime, isHeard, motion, sound.isSounding]);
-
   useLayoutEffect(() => {
     const page = document.documentElement;
     if (isAnswered && page.scrollHeight > page.clientHeight) setIsTight(true);
   }, [isAnswered]);
 
   useEffect(() => () => bend.current?.(), []);
-
-  function play() {
-    setWaitsToPlay(false);
-    toggle();
-  }
 
   function choose(picked: number) {
     onPick(picked);
@@ -291,17 +272,12 @@ export const pillLook =
 export const quietLook =
   "flex min-h-13 items-center justify-center rounded-full px-5 py-2 text-ui-lead font-medium transition-colors duration-120 ease-settle touch-control active:bg-muted";
 
-const asks = "Which price did you hear?";
-const couldNotPlay = "Couldn't play this price.";
-const pauseBeforeClip = 700;
-/** How long after its length a clip counts as heard when its end is never reported, in ms. */
-const lostEndAfter = 2000;
-
-interface TryAgainButtonProps {
+export interface TryAgainButtonProps {
   onClick: () => void;
 }
 
-function TryAgainButton({ onClick }: TryAgainButtonProps) {
+/** Takes the place of the small Play when the clip cannot load. */
+export function TryAgainButton({ onClick }: TryAgainButtonProps) {
   return (
     <button
       type="button"
@@ -316,7 +292,8 @@ function TryAgainButton({ onClick }: TryAgainButtonProps) {
   );
 }
 
-function SoundOffIcon() {
+/** Stands over the words that say that a clip could not play. */
+export function SoundOffIcon() {
   return (
     <svg
       aria-hidden="true"
@@ -328,6 +305,9 @@ function SoundOffIcon() {
     </svg>
   );
 }
+
+const asks = "Which price did you hear?";
+const couldNotPlay = "Couldn't play this price.";
 
 const strokeIcon = {
   fill: "none",

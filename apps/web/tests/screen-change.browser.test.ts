@@ -44,6 +44,8 @@ test.each([
   ["/phrases/hello", "/phrases/words/fruits", ["pop"]],
   ["/phrases", "/prices", ["push"]],
   ["/prices", "/phrases", ["pop"]],
+  ["/phrases", "/answers", ["push"]],
+  ["/answers", "/phrases", ["pop"]],
   ["/topics/food", "/prices", ["push"]],
   ["/prices", "/topics/food", ["pop"]],
   ["/phrases/words/numbers", "/prices", ["push"]],

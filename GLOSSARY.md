@@ -75,7 +75,7 @@ One curated street-Thai expression with Thai script, canonical **Sound Spelling*
 _Avoid_: flashcard, lesson card, item
 
 **Reply Variant**:
-A realistic spoken reply a Thai vendor or local may give to a **Phrase Card**, trained for ear recognition.
+A realistic spoken reply a Thai vendor or local may give to a **Phrase Card**, trained for ear recognition. Only the exercise "Listen to answers", its screens and its code call a short one an answer.
 _Avoid_: response, answer
 
 **Cue**:

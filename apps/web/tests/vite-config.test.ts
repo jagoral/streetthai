@@ -183,6 +183,7 @@ test("the four root tabs, the page that stands in for others, the Settings scree
     "/settings/polite",
     "/settings/help",
     "/prices",
+    "/answers",
     "/privacy",
     "/terms",
     "/refund",

@@ -16,7 +16,8 @@ const dishPictureDir = join(import.meta.dirname, "../src/features/food/pictures"
  * not move when the library grows. The numbers are up to 7% over the builds of 25 December 2026 with 49,
  * 265 and 624 phrases, which take 7.7, 14.3 and 17.1 MB, or 1.9, 3.1 and 3.5 MB compressed. A new kind of
  * page gets an allowance of its own, as a Build-up has for its two pages and its row in the lists of its
- * Topic; `fixed` stays. The Sound Spelling intro has one for its page and its code. A Word Set has one for
+ * Topic; `fixed` stays. The Sound Spelling intro and Listen to answers each have one for their page and their
+ * code. A Word Set has one for
  * its page, its pack and its row, and `wordList` is for their list and their code. Each picture of a Topic
  * or a Word Set has one too, because the pictures come one batch at a time, and none may be larger than it.
  * A picture of a dish has one for the average, and `largestDishPicture` is for each.
@@ -30,6 +31,7 @@ const ceiling = {
     wordSet: { free: 72_000, pass: 17_000 },
     wordList: 52_000,
     soundIntro: 170_000,
+    answers: 44_500,
     picture: 12_500,
     dishPicture: 21_000,
   },
@@ -41,6 +43,7 @@ const ceiling = {
     wordSet: { free: 10_800, pass: 2_500 },
     wordList: 12_000,
     soundIntro: 19_000,
+    answers: 13_800,
     picture: 2_600,
     dishPicture: 3_800,
   },
@@ -199,11 +202,13 @@ test("the app a Learner installs stays under its ceiling", () => {
     wordSet,
     wordList,
     soundIntro,
+    answers,
     picture,
     dishPicture,
   }: Allowance) =>
     fixed +
     (hasSoundIntro ? soundIntro : 0) +
+    answers +
     topicPictures.length * picture +
     dishPictures.length * dishPicture +
     total(phrases.map(({ access }) => phrase[access])) +
@@ -249,6 +254,7 @@ interface Allowance {
   readonly wordSet: Readonly<Record<PhraseAccess, number>>;
   readonly wordList: number;
   readonly soundIntro: number;
+  readonly answers: number;
   readonly picture: number;
   readonly dishPicture: number;
 }

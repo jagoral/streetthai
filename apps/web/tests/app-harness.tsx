@@ -20,6 +20,7 @@ import { createFirstSave } from "../src/features/saved/first-save.ts";
 import { createSavedStore } from "../src/features/saved/saved-store.ts";
 import { createConversationStore } from "../src/features/conversation/conversation-store.ts";
 import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
+import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { createEnglishFirst } from "../src/features/words/english-first.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
@@ -36,6 +37,7 @@ import { Route as phraseRoute } from "../src/routes/phrases.$id.tsx";
 import { Route as wordSetRoute } from "../src/routes/phrases.words.$id.tsx";
 import { Route as wordsRoute } from "../src/routes/phrases.words.index.tsx";
 import { Route as plansRoute } from "../src/routes/plans.tsx";
+import { Route as answersRoute } from "../src/routes/answers.tsx";
 import { Route as pricesRoute } from "../src/routes/prices.tsx";
 import { Route as savedRoute } from "../src/routes/saved.tsx";
 import { Route as helpRoute } from "../src/routes/settings.help.tsx";
@@ -169,6 +171,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     saved: createSavedStore({ connection, clock }),
     firstSave: createFirstSave(() => localStorage),
     places: createPlaceStore(() => localStorage),
+    missedAnswers: createMissedStore(() => localStorage),
     focusReturn: createFocusReturn(),
     listScroll: createListScroll(),
     stage: createStageMemory(),
@@ -221,6 +224,7 @@ function joinRoutes() {
   place(wordsRoute, rootRoute, { id: "/phrases/words/", path: "/phrases/words/" });
   place(wordSetRoute, rootRoute, { id: "/phrases/words/$id", path: "/phrases/words/$id" });
   place(plansRoute, rootRoute, { id: "/plans", path: "/plans" });
+  place(answersRoute, rootRoute, { id: "/answers", path: "/answers" });
   place(pricesRoute, rootRoute, { id: "/prices", path: "/prices" });
   place(savedRoute, rootRoute, { id: "/saved", path: "/saved" });
   place(helpRoute, rootRoute, { id: "/settings/help", path: "/settings/help" });
@@ -234,6 +238,7 @@ function joinRoutes() {
     wordsRoute,
     wordSetRoute,
     plansRoute,
+    answersRoute,
     pricesRoute,
     savedRoute,
     helpRoute,

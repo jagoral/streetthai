@@ -29,7 +29,7 @@ export interface StageMemory {
 }
 
 export interface LeftList {
-  readonly name: "saved" | "words" | "prices";
+  readonly name: "saved" | "words" | "prices" | "answers";
   readonly by: "key" | "click";
 }
 

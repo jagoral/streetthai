@@ -24,6 +24,7 @@ const withPass: AppSetup = {
   signedInAs: learner,
   serve: (server) => server.passUntil(daysAfter(30)),
 };
+const answersName = "Listen to answers. Free. Pick what it means";
 const freeName = "Listen to prices. Free. Pick the price you hear";
 
 useAppPage("listen-to-prices-test", [390, 640]);
@@ -33,14 +34,14 @@ beforeEach(async () => {
 });
 
 describe("in Phrases", () => {
-  test("Saved, Words and Listen to prices are one list above the Topics", async () => {
+  test("Saved, Words and both listening exercises are one list above the Topics", async () => {
     await open("/phrases", { saved: ["change-for-thousand"] });
     await expect.element(link("Saved, 1 phrase")).toBeVisible();
     const row = link(freeName).element();
     const names = [...(row.closest("ul")?.querySelectorAll("a") ?? [])].map((one) =>
       one.getAttribute("aria-label"),
     );
-    expect(names).toEqual(["Saved, 1 phrase", "Words. 4 sets, 1 free", freeName]);
+    expect(names).toEqual(["Saved, 1 phrase", "Words. 4 sets, 1 free", freeName, answersName]);
     const free = page.getByRole("heading", { name: "Free", exact: true }).element();
     expect(row.compareDocumentPosition(free)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });

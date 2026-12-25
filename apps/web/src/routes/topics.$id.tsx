@@ -3,6 +3,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { useEffect, useLayoutEffect, useMemo } from "react";
 import { useAccess } from "../billing/access-store.ts";
 import { useListAccess, useTopicAccess } from "../billing/last-access.ts";
+import { hasAnswers } from "../features/answer-drill/met-phrases.ts";
 import { useLearnerVoice, useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
 import type { RowCard } from "../features/phrases/phrase-row.tsx";
 import { usePhraseCards } from "../features/phrases/use-phrase-cards.ts";
@@ -112,6 +113,7 @@ function TopicOnDesktop() {
       topic={topic}
       sets={content.wordSets}
       hasPrices={content.priceCount > 0}
+      hasAnswers={hasAnswers(content.phrases)}
       savedCount={useSavedRows(saved, content.phrases)?.length}
       listAccess={useListAccess(access, lastAccess)}
       access={useTopicAccess(access, lastAccess)}

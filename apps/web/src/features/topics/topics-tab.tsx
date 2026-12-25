@@ -10,6 +10,7 @@ import { DeviceMarks, hiddenForAccess } from "../../components/device-marks.tsx"
 import { LockIcon } from "../../components/lock-icon.tsx";
 import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
+import { AnswersRow } from "../answer-drill/answers-row.tsx";
 import { PricesRow } from "../price-drill/prices-row.tsx";
 import { SavedLink } from "../saved/saved-link.tsx";
 import { WordsLink } from "../words/words-link.tsx";
@@ -30,6 +31,8 @@ export interface TopicsTabProps {
   sets?: readonly WordSetSummary[];
   /** Whether there are prices to listen to. */
   hasPrices?: boolean;
+  /** Whether there are answers to listen to. */
+  hasAnswers?: boolean;
 }
 
 /**
@@ -46,6 +49,7 @@ export function TopicsTab({
   savedCount = 0,
   sets = [],
   hasPrices = false,
+  hasAnswers = false,
 }: TopicsTabProps) {
   const endedAt = access?.passEndedAt ?? null;
   return (
@@ -74,7 +78,7 @@ export function TopicsTab({
             </Link>
           </div>
         )}
-        {(savedCount > 0 || sets.length > 0 || hasPrices) && (
+        {(savedCount > 0 || sets.length > 0 || hasPrices || hasAnswers) && (
           <ul className="@container -mx-3">
             {savedCount > 0 && (
               <li>
@@ -89,6 +93,11 @@ export function TopicsTab({
             {hasPrices && (
               <li>
                 <PricesRow access={access} list="topics" focusReturn={focusReturn} />
+              </li>
+            )}
+            {hasAnswers && (
+              <li>
+                <AnswersRow access={access} list="topics" focusReturn={focusReturn} />
               </li>
             )}
           </ul>

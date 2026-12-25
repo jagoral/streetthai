@@ -1,0 +1,145 @@
+import { beforeEach, describe, expect, test } from "vitest";
+import { page, userEvent } from "vitest/browser";
+import { missedKey } from "../src/features/answer-drill/missed-store.ts";
+import { mountApp, useAppPage, type AppSetup } from "./app-harness.tsx";
+import { choice, choiceNames, heardMeaning, play } from "./answer-harness.tsx";
+import { daysAfter, learner } from "./billing-harness.ts";
+import { frozenPacks } from "./frozen-pack.ts";
+import {
+  expectNoHorizontalOverflow,
+  expectReadable,
+  expectTargets,
+  settle,
+  type PageSize,
+} from "./screen-checks.ts";
+import { catalogOf } from "./word-set-library.ts";
+import { resetZoom, zoomText } from "./zoom-text.ts";
+
+const freeName = "Listen to answers. Free. Pick what it means";
+const phone: PageSize = [390, 640];
+const desktop: PageSize = [1280, 700];
+const withPass: AppSetup = {
+  signedInAs: learner,
+  serve: (server) => server.passUntil(daysAfter(30)),
+};
+
+useAppPage("listen-to-answers-test", phone);
+
+beforeEach(async () => {
+  await resetZoom();
+});
+
+describe.each<[string, PageSize]>([
+  ["a phone", phone],
+  ["a desktop", desktop],
+])("on %s", (_name, size) => {
+  beforeEach(async () => {
+    await page.viewport(...size);
+  });
+
+  test("the row stands right under Listen to prices", async () => {
+    await mountApp("/phrases");
+    await expect.element(row()).toBeVisible();
+    const names = [...(row().element().closest("ul")?.querySelectorAll("a") ?? [])].map((one) =>
+      one.getAttribute("aria-label"),
+    );
+    expect(names.slice(-2)).toEqual(["Listen to prices. Free. Pick the price you hear", freeName]);
+  });
+
+  test("with a Pass the row does not speak of what is free", async () => {
+    await mountApp("/phrases", withPass);
+    await expect
+      .element(page.getByRole("link", { name: "Listen to answers. Pick what it means" }))
+      .toBeVisible();
+  });
+
+  test("a build without answers does not show it", async () => {
+    await mountApp("/phrases", { content: silent });
+    await expect.element(page.getByRole("link", { name: /^Listen to prices/ })).toBeVisible();
+    await expect.element(row()).not.toBeInTheDocument();
+  });
+
+  test("the cross leads back to Phrases, and the row has the focus", async () => {
+    const app = await mountApp("/phrases");
+    await row().click();
+    await expect.element(play()).toBeVisible();
+    expect(app.address()).toBe("/answers");
+    await page.getByRole("link", { name: "Close" }).click();
+    await expect.poll(app.address).toBe("/phrases");
+    await expect.element(row()).toHaveFocus();
+  });
+
+  test("a Learner who met nothing yet gets six answers from the first Topics", async () => {
+    await mountApp("/answers");
+    await expect.element(page.getByText("1 of 6")).toBeVisible();
+  });
+
+  test("it waits for the access when the Learner met a phrase of the Pass", async () => {
+    await mountApp("/answers", {
+      signedInAs: learner,
+      neverAnswers: true,
+      local: deviceThatMet("where-atm"),
+    });
+    await expect
+      .element(page.getByRole("heading", { level: 1, name: "Listen to answers" }))
+      .toBeInTheDocument();
+    await expect.element(play()).not.toBeInTheDocument();
+  });
+
+  test("a missed answer is kept on the device", async () => {
+    const local = new Map<string, string>();
+    const { audio } = await mountApp("/answers", { local });
+    await play().click();
+    const meaning = heardMeaning(audio);
+    audio.finish();
+    await expect.poll(() => document.querySelectorAll('[data-result="live"]').length).toBe(3);
+    await choice(choiceNames().find((name) => name !== meaning) ?? "").click();
+    await expect.poll(() => local.get(missedKey)).toContain(meaning);
+  });
+});
+
+test("Escape on a desktop leads back to the row in the list", async () => {
+  await page.viewport(...desktop);
+  const app = await mountApp("/phrases");
+  await row().click();
+  await expect.element(play()).toBeVisible();
+  await userEvent.keyboard("{Escape}");
+  await expect.poll(app.address).toBe("/phrases");
+  await expect.element(row()).toHaveFocus();
+});
+
+test.each([
+  [360, 1],
+  [320, 2],
+])(
+  "at %s px and zoom %s the row is not cut, and can be read in both themes",
+  async (width, zoom) => {
+    await page.viewport(width, 640);
+    await zoomText(zoom);
+    await mountApp("/phrases");
+    await expect.element(row()).toBeInTheDocument();
+    const main = page.getByRole("main").element();
+    await settle(main);
+    expectNoHorizontalOverflow(main);
+    expectTargets(main);
+    expectReadable(main);
+    document.documentElement.classList.add("dark");
+    expectReadable(main);
+  },
+);
+
+const silent = catalogOf(
+  frozenPacks.map((pack) => ({
+    ...pack,
+    phrases: pack.phrases.map((phrase) => ({ ...phrase, replyVariants: [] })),
+  })),
+);
+
+function row() {
+  return page.getByRole("link", { name: freeName, exact: true });
+}
+
+/** A device on which these phrases were opened. */
+function deviceThatMet(...opened: string[]): Map<string, string> {
+  return new Map([["streetthai.places.v2", JSON.stringify({ opened, recent: opened })]]);
+}

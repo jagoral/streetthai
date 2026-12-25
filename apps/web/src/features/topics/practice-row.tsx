@@ -17,7 +17,7 @@ export interface PracticeRowProps {
 }
 
 /**
- * A way to practise that is not a Topic, as a row: Words, or Listen to prices. It has no strokes
+ * A way to practise that is not a Topic, as a row: Words, or a listening exercise. It has no strokes
  * and no number at its end, so it does not look like a Topic. Its parent is the `@container` it measures.
  */
 export function PracticeRow({
@@ -35,7 +35,7 @@ export function PracticeRow({
       data-slot="practice-row"
       aria-label={`${title}. ${detail}`}
       className={cn(
-        "flex items-center gap-3.5 rounded-3xl py-2 transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-tab-pill active:duration-0",
+        "flex items-center gap-3.5 rounded-3xl py-2 @max-[10rem]:gap-0 transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-tab-pill active:duration-0",
         onStage
           ? "min-h-15 pr-1 pl-4 hover:bg-muted dark:hover:bg-card dark:active:bg-tab-pill"
           : "min-h-18 pl-3",
