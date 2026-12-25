@@ -3968,6 +3968,96 @@
     "buildUps": []
   },
   {
+    "id": "sound-spelling-intro",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": false,
+    "phrases": [],
+    "words": [
+      {
+        "id": "intro-rice",
+        "status": "generated",
+        "meaning": "rice",
+        "isVoiced": true
+      },
+      {
+        "id": "intro-white",
+        "status": "generated",
+        "meaning": "white",
+        "isVoiced": true
+      },
+      {
+        "id": "intro-card",
+        "status": "generated",
+        "meaning": "card",
+        "isVoiced": true
+      },
+      {
+        "id": "intro-baht",
+        "status": "generated",
+        "meaning": "baht",
+        "isVoiced": true
+      },
+      {
+        "id": "intro-shoulder",
+        "status": "generated",
+        "meaning": "shoulder",
+        "isVoiced": true
+      },
+      {
+        "id": "intro-forest",
+        "status": "generated",
+        "meaning": "forest",
+        "isVoiced": true
+      },
+      {
+        "id": "intro-cut-as-in-surgery",
+        "status": "generated",
+        "meaning": "cut, as in surgery",
+        "isVoiced": true
+      },
+      {
+        "id": "intro-chicken",
+        "status": "generated",
+        "meaning": "chicken",
+        "isVoiced": true
+      },
+      {
+        "id": "intro-egg",
+        "status": "generated",
+        "meaning": "egg",
+        "isVoiced": true
+      },
+      {
+        "id": "intro-return",
+        "status": "generated",
+        "meaning": "give back",
+        "isVoiced": true
+      },
+      {
+        "id": "intro-already",
+        "status": "generated",
+        "meaning": "already",
+        "isVoiced": true
+      },
+      {
+        "id": "intro-tell",
+        "status": "generated",
+        "meaning": "tell",
+        "isVoiced": true
+      },
+      {
+        "id": "intro-you-to-a-close-friend",
+        "status": "generated",
+        "meaning": "you, to a close friend",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "thin-slice",
     "automatedChecksPassed": true,
     "spotCheck": null,

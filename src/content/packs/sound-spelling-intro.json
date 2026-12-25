@@ -1,0 +1,623 @@
+{
+  "id": "sound-spelling-intro",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": false,
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "intro-rice",
+      "status": "generated",
+      "meaning": "rice",
+      "lines": {
+        "male": {
+          "thai": "ข้าว",
+          "syllables": [
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["rice"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-rice-male-47c0a96884b1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4],
+              "ends": [0.9],
+              "length": 1.18
+            }
+          }
+        },
+        "female": {
+          "thai": "ข้าว",
+          "syllables": [
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["rice"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-rice-female-e5c9dd5504f6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.76],
+              "length": 0.94
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "intro-white",
+      "status": "generated",
+      "meaning": "white",
+      "lines": {
+        "male": {
+          "thai": "ขาว",
+          "syllables": [
+            {
+              "soundSpelling": "kǎao",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["white"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-white-male-6b1db893624b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36],
+              "ends": [0.88],
+              "length": 1.15
+            }
+          }
+        },
+        "female": {
+          "thai": "ขาว",
+          "syllables": [
+            {
+              "soundSpelling": "kǎao",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["white"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-white-female-6fc6684ff5e4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22],
+              "ends": [0.74],
+              "length": 0.97
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "intro-card",
+      "status": "generated",
+      "meaning": "card",
+      "lines": {
+        "male": {
+          "thai": "บัตร",
+          "syllables": [
+            {
+              "soundSpelling": "bàt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["card"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-card-male-0e302e7042b2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.58],
+              "ends": [0.94],
+              "length": 1.12
+            }
+          }
+        },
+        "female": {
+          "thai": "บัตร",
+          "syllables": [
+            {
+              "soundSpelling": "bàt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["card"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-card-female-ad86a20ef773.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28],
+              "ends": [0.68],
+              "length": 0.81
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "intro-baht",
+      "status": "generated",
+      "meaning": "baht",
+      "lines": {
+        "male": {
+          "thai": "บาท",
+          "syllables": [
+            {
+              "soundSpelling": "bàat",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["baht"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-baht-male-5cd43cf37a47.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42],
+              "ends": [0.92],
+              "length": 1.04
+            }
+          }
+        },
+        "female": {
+          "thai": "บาท",
+          "syllables": [
+            {
+              "soundSpelling": "bàat",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["baht"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-baht-female-573a2926b966.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24],
+              "ends": [0.82],
+              "length": 0.94
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "intro-shoulder",
+      "status": "generated",
+      "meaning": "shoulder",
+      "lines": {
+        "male": {
+          "thai": "บ่า",
+          "syllables": [
+            {
+              "soundSpelling": "bàa",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["shoulder"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-shoulder-male-32267986ea67.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.62],
+              "ends": [0.92],
+              "length": 1.36
+            }
+          }
+        },
+        "female": {
+          "thai": "บ่า",
+          "syllables": [
+            {
+              "soundSpelling": "bàa",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["shoulder"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-shoulder-female-a0e649d59fb9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28],
+              "ends": [0.8],
+              "length": 1.02
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "intro-forest",
+      "status": "generated",
+      "meaning": "forest",
+      "lines": {
+        "male": {
+          "thai": "ป่า",
+          "syllables": [
+            {
+              "soundSpelling": "bpàa",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["forest"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-forest-male-130d8b8014e4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.48],
+              "ends": [0.74],
+              "length": 1.12
+            }
+          }
+        },
+        "female": {
+          "thai": "ป่า",
+          "syllables": [
+            {
+              "soundSpelling": "bpàa",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["forest"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-forest-female-c019029326e0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1],
+              "ends": [0.48],
+              "length": 0.78
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "intro-cut-as-in-surgery",
+      "status": "generated",
+      "meaning": "cut, as in surgery",
+      "lines": {
+        "male": {
+          "thai": "ผ่า",
+          "syllables": [
+            {
+              "soundSpelling": "pàa",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["cut open"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-cut-as-in-surgery-male-7b4542017cfc.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.48],
+              "ends": [0.84],
+              "length": 1.18
+            }
+          }
+        },
+        "female": {
+          "thai": "ผ่า",
+          "syllables": [
+            {
+              "soundSpelling": "pàa",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["cut open"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-cut-as-in-surgery-female-b1f3a36de15b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42],
+              "ends": [0.96],
+              "length": 1.15
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "intro-chicken",
+      "status": "generated",
+      "meaning": "chicken",
+      "lines": {
+        "male": {
+          "thai": "ไก่",
+          "syllables": [
+            {
+              "soundSpelling": "gài",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["chicken"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-chicken-male-c37898839b23.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38],
+              "ends": [0.76],
+              "length": 1.02
+            }
+          }
+        },
+        "female": {
+          "thai": "ไก่",
+          "syllables": [
+            {
+              "soundSpelling": "gài",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["chicken"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-chicken-female-7804f8a44e96.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08],
+              "ends": [0.5],
+              "length": 0.68
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "intro-egg",
+      "status": "generated",
+      "meaning": "egg",
+      "lines": {
+        "male": {
+          "thai": "ไข่",
+          "syllables": [
+            {
+              "soundSpelling": "kài",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["egg"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-egg-male-03e548324708.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36],
+              "ends": [0.86],
+              "length": 1.07
+            }
+          }
+        },
+        "female": {
+          "thai": "ไข่",
+          "syllables": [
+            {
+              "soundSpelling": "kài",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["egg"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-egg-female-a8de69fad976.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1],
+              "ends": [0.66],
+              "length": 0.84
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "intro-return",
+      "status": "generated",
+      "meaning": "give back",
+      "lines": {
+        "male": {
+          "thai": "คืน",
+          "syllables": [
+            {
+              "soundSpelling": "kʉʉn",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["give back"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-return-male-13e8202e68d5.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4],
+              "ends": [0.92],
+              "length": 1.12
+            }
+          }
+        },
+        "female": {
+          "thai": "คืน",
+          "syllables": [
+            {
+              "soundSpelling": "kʉʉn",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["give back"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-return-female-c3d90bdc9875.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.74],
+              "length": 0.91
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "intro-already",
+      "status": "generated",
+      "meaning": "already",
+      "lines": {
+        "male": {
+          "thai": "แล้ว",
+          "syllables": [
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["already"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-already-male-39e74dd0bc9d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.5],
+              "ends": [0.96],
+              "length": 1.31
+            }
+          }
+        },
+        "female": {
+          "thai": "แล้ว",
+          "syllables": [
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["already"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-already-female-c8ccf9f42c57.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28],
+              "ends": [0.82],
+              "length": 1.07
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "intro-tell",
+      "status": "generated",
+      "meaning": "tell",
+      "lines": {
+        "male": {
+          "thai": "บอก",
+          "syllables": [
+            {
+              "soundSpelling": "bɔ̀ɔk",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["tell"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-tell-male-047d3a84989d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46],
+              "ends": [0.9],
+              "length": 1.07
+            }
+          }
+        },
+        "female": {
+          "thai": "บอก",
+          "syllables": [
+            {
+              "soundSpelling": "bɔ̀ɔk",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["tell"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-tell-female-ddbdbeade75c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24],
+              "ends": [0.78],
+              "length": 0.89
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "intro-you-to-a-close-friend",
+      "status": "generated",
+      "meaning": "you, to a close friend",
+      "lines": {
+        "male": {
+          "thai": "เธอ",
+          "syllables": [
+            {
+              "soundSpelling": "təə",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["you"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-you-to-a-close-friend-male-147ba155334f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.44],
+              "ends": [0.92],
+              "length": 1.15
+            }
+          }
+        },
+        "female": {
+          "thai": "เธอ",
+          "syllables": [
+            {
+              "soundSpelling": "təə",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["you"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-you-to-a-close-friend-female-75992d57e20a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1],
+              "ends": [0.62],
+              "length": 0.86
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}
