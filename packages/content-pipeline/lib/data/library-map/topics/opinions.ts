@@ -179,6 +179,31 @@ export const opinions: MapTopic = {
           replies: ["It means exit.", "It means no entry."],
         },
         {
+          id: "do-you-understand",
+          meaning: "Do you understand?",
+          intent:
+            "Ask a friend whether they followed what you said, such as your Thai: understand, or not. As short as people really say it.",
+          hint: "The card I don't understand uses the same verb. The first reply is easy: I understand. The second says that they did not and asks to hear it again.",
+          sentence: "question",
+          to: "friend",
+          verbs: [],
+          warnings: ["register"],
+          replies: ["I understand.", "No. Could you say it again?"],
+          localUse: "To an older person it can sound like a teacher checking a pupil.",
+        },
+        {
+          id: "i-understand",
+          meaning: "I understand.",
+          intent:
+            "Say that you have understood now, after somebody explained something. Two short words: understand, now.",
+          hint: "The partner of the card I don't understand. The second reply is what the friend who explained it says when you got it: good, now. The Word Meaning of the last word of the line is now, because it marks a new state. Do not use the line that welcomes a plan.",
+          sentence: "statement",
+          to: "friend",
+          verbs: [],
+          warnings: [],
+          replies: ["Very good!", "Good!"],
+        },
+        {
           id: "i-remember",
           meaning: "I remember.",
           intent: "Say that a word or a face has come back to you: remember, can.",
@@ -198,6 +223,36 @@ export const opinions: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Never mind.", "I'll tell you again."],
+        },
+      ],
+    },
+    {
+      id: "between-friends",
+      title: "Between friends",
+      phrases: [
+        {
+          id: "can-you-do-it",
+          meaning: "Can you do it?",
+          intent:
+            "Ask a friend whether they are able to do something you point at, such as open a jar or fix a bike: do, can, or not.",
+          hint: "This asks about being able to, not for permission. Can comes after the verb, and that order is what the tip should teach with one other verb.",
+          sentence: "question",
+          to: "friend",
+          verbs: ["do", "can"],
+          warnings: [],
+          replies: ["Yes, I can.", "No, I can't."],
+          swapIn: "another verb in the first place, such as read or write",
+        },
+        {
+          id: "i-cant",
+          meaning: "I can't.",
+          intent: "Say that you are not able to do something: do, not, can.",
+          hint: "The answer to the card Can you do it?. The word for not stands between the verb and can. It says that you are not able to, not that you refuse.",
+          sentence: "statement",
+          to: "friend",
+          verbs: ["do", "can"],
+          warnings: [],
+          replies: ["Never mind.", "I'll help you."],
         },
         {
           id: "just-joking",

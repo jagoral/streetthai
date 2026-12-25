@@ -59,6 +59,11 @@
     "wordMeanings": ["have", "partner", "or", "not yet"],
     "date": "2026-12-25"
   },
+  "03e25081b2e6b8d42f6a48fe35b93290e1e0e29d44e241b9bd72721ae40136f4": {
+    "thai": "เดี๋ยวช่วยนะครับ",
+    "wordMeanings": ["in a moment", "help", "okay?"],
+    "date": "2026-12-25"
+  },
   "0403ad708d03551b45399133774065fdbdfe5f2ee522b8cd268c7810602db529": {
     "thai": "ได้เลยครับ",
     "wordMeanings": ["can", "go ahead"],
@@ -552,6 +557,11 @@
   "2e70e4c8ede9f83f2de1442ed0573f24ed0e40091f74751b6c8c36ca99cf4959": {
     "thai": "สีดำหมดแล้วครับ",
     "wordMeanings": ["colour", "black", "used up", "already"],
+    "date": "2026-12-25"
+  },
+  "2ea8432bfa220316594bc781a2a6dc657143037c7b4633c1c9a44cb4aa5f2b0d": {
+    "thai": "ไม่เข้าใจ ขออีกทีครับ",
+    "wordMeanings": ["not", "understand", "may I have", "one more", "time"],
     "date": "2026-12-25"
   },
   "2fa7063bfeb577bd6a9884955e82127bd1176cba79d201d98aeff5438c1934ef": {
@@ -1157,6 +1167,11 @@
   "5bab51adcadbbd21e36a2bb771af0bbb37a87a95f0fdc85fe37c94c5fe197ed0": {
     "thai": "เอาไม่เผ็ดเลยไหมครับ",
     "wordMeanings": ["take", "not", "spicy", "at all", "or not?"],
+    "date": "2026-12-25"
+  },
+  "5bbb729313e64ca47880583e260a1d2f44ee2e3c9fa422eb43c1b716745b7f86": {
+    "thai": "ทำไม่ได้ครับ",
+    "wordMeanings": ["do", "not", "can"],
     "date": "2026-12-25"
   },
   "5c63667fb73e964ac05bb82271fabe87eef4a6f04d22f51f28be23e85a17213a": {
@@ -3166,6 +3181,11 @@
     "wordMeanings": ["lane", "this", "right", "or not?"],
     "date": "2026-12-25"
   },
+  "f040d84ccaa56f0519e6535759379c45a0ec5996068eb3d2de7c82e19fc05193": {
+    "thai": "เข้าใจแล้วครับ",
+    "wordMeanings": ["understand", "now"],
+    "date": "2026-12-25"
+  },
   "f0e074587a3f048031d848913b474fe9685a4c53d2bd3301bfbd87169627e542": {
     "thai": "เดี๋ยวเขียนให้นะครับ",
     "wordMeanings": ["in a moment", "write", "for you", "okay?"],
@@ -3351,6 +3371,11 @@
     "wordMeanings": ["good", "also"],
     "date": "2026-12-25"
   },
+  "ff0e17f164d00407fa912f4b31c2484344a97ede4a2160b8013a96a67899c957": {
+    "thai": "ดีแล้วครับ",
+    "wordMeanings": ["good", "now"],
+    "date": "2026-12-25"
+  },
   "ff265a83c4a01af072225ae076b1ea471073b62171750b9f491c4e5de28bc435": {
     "thai": "เสร็จพรุ่งนี้เย็นนะครับ",
     "wordMeanings": ["finished", "tomorrow", "evening", "okay?"],
@@ -3359,6 +3384,11 @@
   "ff3e1beb7b5119b91caf87ecbd7afee7ee7c67f30d0bb337e976a7dbb1ff873e": {
     "thai": "ตรงโน้นครับ",
     "wordMeanings": ["over there"],
+    "date": "2026-12-25"
+  },
+  "ffe486237ccd1f7125f40f646a4034d1d2165bffba75b396435c7a7074bd1cb8": {
+    "thai": "ได้ครับ",
+    "wordMeanings": ["can"],
     "date": "2026-12-25"
   }
 }

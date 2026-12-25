@@ -16,6 +16,40 @@
       }
     ]
   },
+  "can-you-do-it": {
+    "meaning": "Can you do it?",
+    "tip": "Point at the thing as you ask. For another skill, change only the first word: kǐan dâai mái, can you write it?",
+    "line": "ทำ=tam:m=do ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "Yes, I can.",
+        "question": false,
+        "line": "ได้=dâai:f *"
+      },
+      {
+        "meaning": "No, I can't.",
+        "question": false,
+        "line": "ทำ=tam:m ไม่=mâi:f ได้=dâai:f *"
+      }
+    ]
+  },
+  "do-you-understand": {
+    "meaning": "Do you understand?",
+    "tip": "Ask a friend after you say something in Thai. Do not ask an older person, because it can sound like a teacher checking a pupil.",
+    "line": "เข้าใจ=kâo:f-jai:m=understand ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "I understand.",
+        "question": false,
+        "line": "เข้าใจ=kâo:f-jai:m แล้ว=lɛ́ɛo:h *"
+      },
+      {
+        "meaning": "No. Could you say it again?",
+        "question": false,
+        "line": "ไม่=mâi:f เข้าใจ=kâo:f-jai:m _ ขอ=kɔ̌ɔ:r อีก=ìik:l ที=tii:m *"
+      }
+    ]
+  },
   "dont-think-so": {
     "meaning": "I don't think so.",
     "tip": "Say it about a film or a plan, never about someone's cooking. To disagree more gently, say mâi nɛ̂ɛ-jai, I'm not sure.",
@@ -33,6 +67,23 @@
       }
     ]
   },
+  "i-cant": {
+    "meaning": "I can't.",
+    "tip": "It means you are not able to, not that you refuse. To say you can't write it, say kǐan mâi dâai.",
+    "line": "ทำ=tam:m=do ไม่=mâi:f=not ได้=dâai:f=can *",
+    "replies": [
+      {
+        "meaning": "Never mind.",
+        "question": false,
+        "line": "ไม่เป็นไร=mâi:f-bpen:m-rai:m *"
+      },
+      {
+        "meaning": "I'll help you.",
+        "question": false,
+        "line": "เดี๋ยว=dǐao:r ช่วย=chûai:f นะ=ná:h *"
+      }
+    ]
+  },
   "i-remember": {
     "meaning": "I remember.",
     "tip": "For the opposite, say jam mâi dâai, I don't remember.",
@@ -47,6 +98,23 @@
         "meaning": "What is it?",
         "question": true,
         "line": "อะไร=à:l-rai:m เหรอ=rə̌ə:r *"
+      }
+    ]
+  },
+  "i-understand": {
+    "meaning": "I understand.",
+    "tip": "Say it when somebody has explained something to you. If you did not follow, say mâi kâo-jai, I don't understand.",
+    "line": "เข้าใจ=kâo:f-jai:m=understand แล้ว=lɛ́ɛo:h=now *",
+    "replies": [
+      {
+        "meaning": "Very good!",
+        "question": false,
+        "line": "เก่ง=gèng:l มาก=mâak:f *"
+      },
+      {
+        "meaning": "Good!",
+        "question": false,
+        "line": "ดี=dii:m แล้ว=lɛ́ɛo:h *"
       }
     ]
   },

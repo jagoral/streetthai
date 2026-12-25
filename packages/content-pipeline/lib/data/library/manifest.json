@@ -1487,11 +1487,16 @@
             "title": "Words and meanings",
             "phrases": [
               "what-does-this-mean",
+              "do-you-understand",
+              "i-understand",
               "i-remember",
-              "ive-forgotten",
-              "just-joking",
-              "let-me-think"
+              "ive-forgotten"
             ]
+          },
+          {
+            "id": "between-friends",
+            "title": "Between friends",
+            "phrases": ["can-you-do-it", "i-cant", "just-joking", "let-me-think"]
           }
         ],
         "bestKnown": "maybe"
@@ -1702,6 +1707,38 @@
         },
         {
           "kind": "phrase",
+          "id": "do-you-understand",
+          "situation": "What do you think?, Words and meanings",
+          "intent": "Ask a friend whether they followed what you said, such as your Thai: understand, or not. As short as people really say it.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Do you understand?",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: I understand.",
+            "They may reply: No. Could you say it again?",
+            "The wrong register can offend or mislead here.",
+            "How locals use it: To an older person it can sound like a teacher checking a pupil.",
+            "From an earlier review: The card I don't understand uses the same verb. The first reply is easy: I understand. The second says that they did not and asks to hear it again."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "i-understand",
+          "situation": "What do you think?, Words and meanings",
+          "intent": "Say that you have understood now, after somebody explained something. Two short words: understand, now.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I understand.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Very good!",
+            "They may reply: Good!",
+            "From an earlier review: The partner of the card I don't understand. The second reply is what the friend who explained it says when you got it: good, now. The Word Meaning of the last word of the line is now, because it marks a new state. Do not use the line that welcomes a plan."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "i-remember",
           "situation": "What do you think?, Words and meanings",
           "intent": "Say that a word or a face has come back to you: remember, can.",
@@ -1731,8 +1768,39 @@
         },
         {
           "kind": "phrase",
+          "id": "can-you-do-it",
+          "situation": "What do you think?, Between friends",
+          "intent": "Ask a friend whether they are able to do something you point at, such as open a jar or fix a bike: do, can, or not.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Can you do it?",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Yes, I can.",
+            "They may reply: No, I can't.",
+            "What a Learner swaps in: another verb in the first place, such as read or write",
+            "From an earlier review: This asks about being able to, not for permission. Can comes after the verb, and that order is what the tip should teach with one other verb."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "i-cant",
+          "situation": "What do you think?, Between friends",
+          "intent": "Say that you are not able to do something: do, not, can.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I can't.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Never mind.",
+            "They may reply: I'll help you.",
+            "From an earlier review: The answer to the card Can you do it?. The word for not stands between the verb and can. It says that you are not able to, not that you refuse."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "just-joking",
-          "situation": "What do you think?, Words and meanings",
+          "situation": "What do you think?, Between friends",
           "intent": "Say it with a laugh when a friend takes your joke seriously. As short as people really say it.",
           "sentence": "statement",
           "replies": 2,
@@ -1748,7 +1816,7 @@
         {
           "kind": "phrase",
           "id": "let-me-think",
-          "situation": "What do you think?, Words and meanings",
+          "situation": "What do you think?, Between friends",
           "intent": "Win time when a friend asks something: ask to, think, a moment.",
           "sentence": "statement",
           "replies": 2,

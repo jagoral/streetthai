@@ -1871,6 +1871,52 @@
       "date": "2026-12-25"
     }
   ],
+  "can-you-do-it": [
+    {
+      "textHash": "5f6e2af8e434c99c3a67b30ddefe4464573746d9b29a2397b69ce7d1d8d05dce",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Can you do it? / Can it be done?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Yes, I can / Sure / Okay.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I can't do it / It can't be done.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "5f6e2af8e434c99c3a67b30ddefe4464573746d9b29a2397b69ce7d1d8d05dce",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ทำได้ไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
   "can-you-swim": [
     {
       "textHash": "86056be59d6a93d50aa7a59a37f4e7c9e94fba58125c5bdc6bbf88c3b1d90952",
@@ -3012,6 +3058,52 @@
         },
         {
           "first": "ไม่ค่อยชอบครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "do-you-understand": [
+    {
+      "textHash": "c42f6605dada710f4f3ce71c19e2e79cbfdf4ed752214ce8ae3c365325feab3a",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you understand?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I understand / Got it already.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I don't understand; one more time, please.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "c42f6605dada710f4f3ce71c19e2e79cbfdf4ed752214ce8ae3c365325feab3a",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เข้าใจไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่ค่อยเข้าใจครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เข้าใจครับ",
           "marks": "22222",
           "problem": null
         }
@@ -6851,6 +6943,52 @@
       "date": "2026-12-25"
     }
   ],
+  "i-cant": [
+    {
+      "textHash": "78a0927b1b31e3cd2820e882c0dc0f442430a85cc4ee656ef8a4aa78e847635a",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I can't do it / It can't be done.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "It's okay / No problem / Never mind.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I'll help you in a moment / Let me help, okay?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "78a0927b1b31e3cd2820e882c0dc0f442430a85cc4ee656ef8a4aa78e847635a",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ทำไม่ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่เป็นไรครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เดี๋ยวช่วยครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
   "i-remember": [
     {
       "textHash": "a4a8845bc4f62c5da65bbd95094bad25ebf016dda7c073a571ea7571565188df",
@@ -6890,6 +7028,96 @@
         },
         {
           "first": "ความจำดีจัง",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "i-understand": [
+    {
+      "textHash": "a2a90afb231ebb7a4debb9f816fee6c2367cf9fa8dfc2172ef93cf02eb1f23e5",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I understand / Got it already.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Very good / Well done / Very skilled.",
+          "marks": "22221",
+          "problem": "เก่งมาก praises someone's cleverness or skill and can sound slightly teacher-to-student or patronizing between adult peers, though locals do say it warmly to learners."
+        },
+        {
+          "first": "That's good / Good then.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "a2a90afb231ebb7a4debb9f816fee6c2367cf9fa8dfc2172ef93cf02eb1f23e5",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เข้าใจแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ดีมากครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ดีครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "0c7aca1d9a419a56db157b41aa417cc266866039cc5891f6df7cf6655b4323ef",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I understand / Got it already.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Very good / Well done / Very skilled.",
+          "marks": "22221",
+          "problem": "เก่งมาก praises someone's cleverness or skill and can sound slightly teacher-to-student or patronizing between adult peers, though locals do say it warmly to learners."
+        },
+        {
+          "first": "That's good / Good then.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "0c7aca1d9a419a56db157b41aa417cc266866039cc5891f6df7cf6655b4323ef",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ค่อยเข้าใจครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ดีมากครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ดีครับ",
           "marks": "22222",
           "problem": null
         }
