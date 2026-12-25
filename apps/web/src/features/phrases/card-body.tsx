@@ -211,7 +211,7 @@ export function CardBody({
         <div
           aria-hidden="true"
           data-slot="scroll-fade"
-          className="pointer-events-none sticky order-2 -mx-6 -mt-6 h-11 shrink-0 bg-linear-to-b from-transparent to-background"
+          className="pointer-events-none sticky order-2 -mx-6 -mt-6 h-11 shrink-0 bg-linear-to-b short:mt-0 short:h-6 from-transparent to-background"
           style={{ bottom: fit.playerHeight }}
         />
       )}
