@@ -104,12 +104,12 @@
           ],
           "wordMeanings": ["temple"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/places-in-town/word-temple-female-67ac384f3d90.mp3",
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-temple-female-4a30126bfcf1.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.26],
-              "ends": [0.68],
-              "length": 0.86
+              "starts": [0.16],
+              "ends": [0.58],
+              "length": 0.76
             }
           }
         }
