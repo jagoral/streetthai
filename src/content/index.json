@@ -4758,6 +4758,207 @@
     "buildUps": []
   },
   {
+    "id": "special-days",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "topic": {
+      "title": "Special days",
+      "access": "pass",
+      "story": "It is Lek's birthday, and Nat has a cake. You give Lek a small present and take a photo together. Then everybody talks about the next holiday, Songkran in April.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "good-wishes",
+          "title": "Good wishes",
+          "phrases": [
+            "happy-birthday",
+            "happy-new-year",
+            "happy-songkran",
+            "dont-splash-me",
+            "good-luck",
+            "get-well-soon"
+          ]
+        },
+        {
+          "id": "a-party",
+          "title": "A party",
+          "phrases": [
+            "when-is-your-birthday",
+            "my-birthday-in-may",
+            "this-is-a-present",
+            "hope-you-like-it",
+            "photo-together"
+          ]
+        }
+      ],
+      "bestKnown": "happy-birthday",
+      "strokes": {
+        "male": [
+          {
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ]
+      },
+      "hasPreviewAudio": true
+    },
+    "phrases": [
+      {
+        "id": "happy-birthday",
+        "status": "generated",
+        "meaning": "Happy birthday!",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "happy-new-year",
+        "status": "generated",
+        "meaning": "Happy New Year!",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "happy-songkran",
+        "status": "generated",
+        "meaning": "Happy Songkran!",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "dont-splash-me",
+        "status": "generated",
+        "meaning": "Please don't splash me!",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "good-luck",
+        "status": "generated",
+        "meaning": "Good luck!",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "get-well-soon",
+        "status": "generated",
+        "meaning": "Get well soon!",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "when-is-your-birthday",
+        "status": "generated",
+        "meaning": "When is your birthday?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "my-birthday-in-may",
+        "status": "generated",
+        "meaning": "My birthday is in May.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "this-is-a-present",
+        "status": "generated",
+        "meaning": "This is a present.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "hope-you-like-it",
+        "status": "generated",
+        "meaning": "I hope you like it.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "photo-together",
+        "status": "generated",
+        "meaning": "Let's take a photo together!",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      }
+    ],
+    "words": [],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "health",
     "automatedChecksPassed": true,
     "spotCheck": null,
