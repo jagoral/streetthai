@@ -66,6 +66,54 @@ test("a click opens a phrase, plays it, adds a step to Back and keeps the focus 
   expect(audio.started).toHaveLength(1);
 });
 
+test("Enter on the open row goes on as Down does, in silence, and stays on the last phrase", async () => {
+  const { audio, router } = mount("how-much");
+  await expect.element(row("How much is this?, open")).toBeVisible();
+  const names = rowsOfTopic().map(({ title }) => title);
+  focusRow("How much is this?");
+  for (const name of names.slice(names.indexOf("How much is this?") + 1)) {
+    await userEvent.keyboard("{Enter}");
+    await expect.element(row(`${name}, open`)).toHaveFocus();
+    await expect.element(row(`${name}, open`)).toBeInViewport();
+  }
+  await userEvent.keyboard("{Enter}");
+  await expect.element(row(`${names.at(-1)}, open`)).toHaveFocus();
+  expect(audio.started).toEqual([]);
+  expect(router.history.length).toBe(1);
+});
+
+test("Enter held down goes on once, also onto the last phrase", async () => {
+  const last = rowsOfTopic().slice(-3);
+  const [from, second, end] = last;
+  if (!from || !second || !end) throw new Error("the Topic is too short");
+  const { audio } = mount(from.id);
+  await expect.element(row(`${from.title}, open`)).toBeVisible();
+  focusRow(from.title);
+  await userEvent.keyboard("{Enter>6/}");
+  await expect.element(row(`${second.title}, open`)).toHaveFocus();
+  await userEvent.keyboard("{Enter>6/}");
+  await expect.element(row(`${end.title}, open`)).toHaveFocus();
+  expect(audio.started).toEqual([]);
+});
+
+test("Enter opens another row and keeps its use on a button, and a click without a mouse still plays", async () => {
+  const { audio } = mount("how-much");
+  await expect.element(row("How much is this?, open")).toBeVisible();
+  const openRow = row("How much is this?, open").element();
+  openRow.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+  await expect.poll(() => audio.started).toHaveLength(1);
+  const slower = page.getByRole("button", { name: "Slower" });
+  const button = slower.element();
+  if (button instanceof HTMLElement) button.focus();
+  await userEvent.keyboard("{Enter}");
+  await expect.element(slower).toHaveAttribute("aria-pressed", "true");
+  await expect.element(heading(howMuch.meaning)).toBeVisible();
+  const [first] = rowsOfTopic();
+  focusRow(first?.title ?? "");
+  await userEvent.keyboard("{Enter}");
+  await expect.element(row(`${first?.title}, open`)).toHaveFocus();
+});
+
 test("Down and Up open the next row silently and replace the address", async () => {
   const { audio, router } = mount("how-much");
   await expect.element(heading(howMuch.meaning)).toBeVisible();
@@ -329,6 +377,24 @@ function WithVoices({ memory, children }: WithVoicesProps) {
       {children}
     </PhraseVoicesProvider>
   );
+}
+
+interface TopicRow {
+  readonly id: string;
+  readonly title: string;
+}
+
+/** The phrases of the Topic of "How much is this?", as its list shows them. */
+function rowsOfTopic(): readonly TopicRow[] {
+  return frozenCatalog.phrases
+    .filter(({ topicId }) => topicId === howMuch.topicId)
+    .map(({ id, meaning }) => ({ id, title: asTitle(meaning) }));
+}
+
+function focusRow(title: string): void {
+  rows()
+    .find(({ textContent }) => textContent === title)
+    ?.focus();
 }
 
 function rows(): readonly HTMLElement[] {

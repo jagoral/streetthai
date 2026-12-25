@@ -327,6 +327,16 @@ export function useRowSteps<Row>(
 }
 
 /**
+ * Give it to `useStageKeys` as `takes` in a list where Enter goes on from the row of the open phrase, as Down
+ * does. Any other row, link or button keeps its Enter, and so does a click that a screen reader sends.
+ */
+export function takesEnterOnOpenRow(key: string): boolean {
+  return key !== "Enter" || document.activeElement?.matches(openRow) === true;
+}
+
+const openRow = `.${listStageRowClassName}[data-open]`;
+
+/**
  * Whether a list may take the focus from `active`. A page that has just loaded keeps its focus where it
  * is, so no focus ring shows on arrival.
  */
