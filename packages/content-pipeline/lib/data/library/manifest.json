@@ -1322,8 +1322,8 @@
             "The line means: Sorry, I didn't mean to.",
             "Said to: A Thai friend, such as Nat. Address: Their nickname.",
             "They may reply: Never mind.",
-            "They may reply: Are you OK?",
-            "From an earlier review: The tip, in exactly these words: Say it right away, for a small accident such as a spilled drink or a step on someone's foot."
+            "They may reply: It's a small thing.",
+            "From an earlier review: The tip, in exactly these words: Say it right away, for a small accident such as a spilled drink or a step on someone's foot. The second reply: a small matter, said kindly by the person it happened to."
           ]
         },
         {
@@ -3574,9 +3574,10 @@
           "notes": [
             "The line means: Do you have it in black?",
             "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
-            "They may reply: Yes, what size?",
+            "They may reply: Yes, here you are.",
             "They may reply: Black is sold out.",
-            "What a Learner swaps in: any colour"
+            "What a Learner swaps in: any colour",
+            "From an earlier review: Keep the line, the Word Meanings, the tip and the second reply. Do not use the loanword for size: nobody can confirm its tone."
           ]
         },
         {
@@ -3622,7 +3623,7 @@
             "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: Try a bigger one.",
             "They may reply: It stretches.",
-            "From an earlier review: The Word Meaning of bpai is too_much. The tip says that bpai here means too much, not go, and gives lǔam, loose, to swap in."
+            "From an earlier review: Keep the line, the Word Meanings, the tip and the second reply. The first reply: try, piece of clothing, bigger than this. Do not use the loanword for size: nobody can confirm its tone. The Word Meaning of bpai is too_much. The tip says that bpai here means too much, not go, and gives lǔam, loose, to swap in."
           ]
         },
         {
@@ -4152,8 +4153,8 @@
             "The line means: How many stops?",
             "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
             "They may reply: Four stops.",
-            "They may reply: The next stop.",
-            "From an earlier review: The tip, in exactly these words: Show the place on your phone as you ask. On a train or the skytrain, ask gìi sà-tǎa-nii, how many stations."
+            "They may reply: One more stop, and you're there.",
+            "From an earlier review: Keep the line, the Word Meanings and the first reply. The second reply: more, stop, only one, then, arrive, already (ìik bpâai diao gɔ̂ɔ tʉ̌ng lɛ́ɛo). Never put the words for stop and next side by side: the recorded voice says them wrongly. The tip, in exactly these words: Show the place on your phone as you ask. On a train or the skytrain, ask gìi sà-tǎa-nii, how many stations."
           ]
         },
         {
@@ -4482,29 +4483,30 @@
           "kind": "phrase",
           "id": "checkout-time",
           "situation": "At a hotel, Leaving",
-          "intent": "Ask until when you can keep the room: check out, what time.",
+          "intent": "Ask until when you can keep the room: give back, room, what time (kʉʉn hɔ̂ng gìi-moong). Do not use the loanword for check-out: no dictionary confirms its tones.",
           "sentence": "question",
           "replies": 2,
           "notes": [
             "The line means: What time is check-out?",
             "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
             "They may reply: At noon.",
-            "They may reply: Eleven, but you can stay until twelve."
+            "They may reply: Eleven, but you can stay until twelve.",
+            "From an earlier review: No word for must: the short line is just as polite. Keep the replies and the tip."
           ]
         },
         {
           "kind": "phrase",
           "id": "checking-out",
           "situation": "At a hotel, Leaving",
-          "intent": "Hand back the key at the front desk, in one short word: check out. No opening word, as with the bill.",
+          "intent": "Hand back the room at the front desk: ask to, give back, room (kɔ̌ɔ kʉʉn hɔ̂ng). Do not use the loanword for check-out: no dictionary confirms its tones.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: I'm checking out.",
+            "The line means: I'd like to check out.",
             "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
             "They may reply: One moment, I'll check the room.",
             "They may reply: Thank you. Safe travels!",
-            "From an earlier review: The tip, in exactly these words: Put the key on the desk as you say it."
+            "From an earlier review: The tip, in exactly these words: Put the key on the desk as you say it. The staff may also use the English word, check-out."
           ]
         },
         {
@@ -7039,8 +7041,8 @@
             "The line means: Can I rest for a moment?",
             "Said to: Your Muay Thai trainer. Address: The word for teacher, which every trainer is called.",
             "They may reply: Sure, go ahead and rest.",
-            "They may reply: Just a little longer, okay?",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip: say it between rounds. If you feel dizzy, stop and sit down first, then say it."
+            "They may reply: Just a little more first, okay?",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Say it between rounds."
           ]
         },
         {
@@ -8229,7 +8231,7 @@
           "kind": "word",
           "id": "word-then-after-that",
           "situation": "The Word Set \"Joining words\"",
-          "intent": "Say \"then (after that)\" on its own.",
+          "intent": "Say \"and then; and also\" on its own.",
           "sentence": "statement",
           "notes": ["Between two things, such as rice and egg, people usually say gàp."]
         }

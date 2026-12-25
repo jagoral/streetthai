@@ -145,12 +145,12 @@ export const muayThai: MapTopic = {
           meaning: "Can I rest for a moment?",
           intent:
             "Training at a Muay Thai gym, talking to the trainer. Ask the trainer whether you can rest for a moment.",
-          hint: "Keep the line, the Word Meanings and the replies. The tip: say it between rounds. If you feel dizzy, stop and sit down first, then say it.",
+          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Say it between rounds.",
           sentence: "question",
           to: "trainer",
           verbs: ["can"],
           warnings: [],
-          replies: ["Sure, go ahead and rest.", "Just a little longer, okay?"],
+          replies: ["Sure, go ahead and rest.", "Just a little more first, okay?"],
         },
         {
           id: "leg-hurts",

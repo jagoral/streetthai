@@ -188,7 +188,7 @@
   },
   "short-rest": {
     "meaning": "Can I rest for a moment?",
-    "tip": "Say it between rounds. If you feel dizzy, stop and sit down first, then say it.",
+    "tip": "Say it between rounds.",
     "line": "พัก=pák:h=rest แป๊บนึง=bpɛ́p:h-nʉng:m=a_moment ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
@@ -199,7 +199,7 @@
       {
         "meaning": "Just a little more first, okay?",
         "question": false,
-        "line": "อีก=ìik:l นิดเดียว=nít:h-diao:m นะ=ná:h *"
+        "line": "ซ้อม=sɔ́ɔm:h อีก=ìik:l นิดเดียว=nít:h-diao:m ก่อน=gɔ̀ɔn:l นะ=ná:h *"
       }
     ]
   },

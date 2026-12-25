@@ -68,9 +68,9 @@
     ]
   },
   "checking-out": {
-    "meaning": "I'm checking out.",
-    "tip": "Put the key on the desk as you say it.",
-    "line": "เช็กเอาต์=chék:h-áo:h=check_out *",
+    "meaning": "I'd like to check out.",
+    "tip": "Put the key on the desk as you say it. The staff may also use the English word, check-out.",
+    "line": "ขอ=kɔ̌ɔ:r=ask_to คืน=kʉʉn:m=give_back ห้อง=hɔ̂ng:f=room *",
     "replies": [
       {
         "meaning": "One moment, I'll check the room.",
@@ -87,7 +87,7 @@
   "checkout-time": {
     "meaning": "What time is check-out?",
     "tip": "Listen for tîang, noon, or a number before moong, o'clock.",
-    "line": "เช็กเอาต์=chék:h-áo:h=check_out กี่โมง=gìi:l-moong:m=what_time *",
+    "line": "คืน=kʉʉn:m=give_back ห้อง=hɔ̂ng:f=room กี่โมง=gìi:l-moong:m=what_time *",
     "replies": [
       {
         "meaning": "At noon.",

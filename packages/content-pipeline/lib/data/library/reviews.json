@@ -2740,6 +2740,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "88fe351d60428649198050c475afd116296f2c88cbf49736aeed78cdb8bb48e3",
+      "backTranslation": {
+        "line": "I would like to check out (give the room back), please.",
+        "replies": ["Just a moment, let me check the room first.", "Thank you, have a safe trip."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 1,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "At a hotel desk most Bangkok locals say the English loanword for check-out. Giving back the room is correct and understood, but less usual there."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "checkout-time": [
@@ -2760,6 +2781,52 @@
       },
       "problems": [],
       "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "258cb360f4543dbdb9a1a11c2e401e3fb63c37af4da243aaa1a7a79af771469b",
+      "backTranslation": {
+        "line": "What time do I have to check out (give the room back)?",
+        "replies": ["Noon.", "Eleven in the morning, but you can stay until noon."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 1,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The word for must is not needed: give back, room, what time, plus the polite particle is shorter, common and just as respectful.",
+        "At a hotel most Bangkok locals ask this with the English loanword for check-out. Giving back the room is correct and understood, but less usual there."
+      ],
+      "better": "คืนห้องกี่โมงครับ",
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "46976019ab642edcea99fe8e1e14840952090a27954211273dc8ad36d06a2daf",
+      "backTranslation": {
+        "line": "What time do I give the room back? (What time is check-out?) (polite, male speaker)",
+        "replies": [
+          "Noon. (polite, male speaker)",
+          "Eleven in the morning, but you can stay until noon. (polite, friendly, male speaker)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 1,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "At a hotel desk most Bangkok locals use the English loanword for check-out; giving back the room is understood and is said, but it is the less usual choice. Without a word for 'have to', the line can also be heard for a moment as asking when somebody will give the room back, not what the deadline is."
+      ],
+      "better": "ต้องคืนห้องกี่โมงครับ",
       "date": "2026-12-25"
     }
   ],
@@ -3254,6 +3321,27 @@
         "Reply 2 asks the person who apologises if they are OK. After stepping on a foot, one of the examples, the hurt person would not ask that. It fits only a spill or a bump."
       ],
       "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "7734d98d915d0c71d5519ca01bc78b5686911712597e556ea2d556a2165ba21c",
+      "backTranslation": {
+        "line": "Sorry, I did not mean to (it was not on purpose).",
+        "replies": ["It is all right.", "It is nothing, a small matter."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 1,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The word for sorry stands bare, with the polite particle only at the very end. To a stranger whose foot you stepped on, the particle belongs right after sorry, where the apology itself is heard; without it the apology sounds a little abrupt."
+      ],
+      "better": "ขอโทษครับ ไม่ได้ตั้งใจ",
       "date": "2026-12-25"
     }
   ],
@@ -5362,6 +5450,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "4e66a8648ff630597310695acc9f097da6f54dca07cccd65b27e6ffe96361dd7",
+      "backTranslation": {
+        "line": "Do you have it in black? / Do you have black?",
+        "replies": ["Yes, here it is.", "The black ones are sold out."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "have-sunscreen": [
@@ -5892,6 +5999,30 @@
         "consistency": 2
       },
       "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "798a5e8d6bd78598d95366ff026650982480028bd67a752b6f8a079ce906849b",
+      "backTranslation": {
+        "line": "How many stops? (polite, male speaker; said on or about a bus. Without context, the word could also mean \"signs\")",
+        "replies": [
+          "Four stops. (polite, male speaker)",
+          "Just one more stop and we're there. (polite, male speaker)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "Reply 2 (\"One more stop, and you're there\") sounds like something said to a passenger who is already riding, while the card is placed at finding your bus, before the ride. It still answers the question, but a reply that gives the count from the boarding stop would fit the place better."
+      ],
       "better": null,
       "date": "2026-12-25"
     }
@@ -12268,6 +12399,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "f9c9feeb9afc57ac948babb37598ec5579953acb537d88aad313c28ad806cf9f",
+      "backTranslation": {
+        "line": "Can I take a short break?",
+        "replies": ["Sure, go ahead and rest.", "Train just a little bit more first, okay?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The tip says to say it between rounds, but between rounds you are already resting. The line, and the reply that asks for a little more training first, fit the middle of training, when you are out of breath."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "show-me-again": [
@@ -15757,6 +15909,28 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "e50c6531e10ed1b1be20de4d896747c501af354d90312abbda916d37c04f9584",
+      "backTranslation": {
+        "line": "It's too tight.",
+        "replies": [
+          "Try a bigger one than this.",
+          "The fabric is stretchy, you know. (It can stretch.)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "top-up": [
@@ -19113,6 +19287,25 @@
       "textHash": "ced72c16d7bac75c021dc485b58ee3dc5fcade0c8051a48e2fd311aca1e3ab4f",
       "backTranslation": {
         "line": "Charger",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "dba1876bf35f6951347442feedeb8f516aa9e66212d4c171b5dc12df18f97aa0",
+      "backTranslation": {
+        "line": "Charger (a phone or device charger)",
         "replies": []
       },
       "scores": {
@@ -23807,6 +24000,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "8b376423ad2c3f4d7ab593c2ce77c15ea2dfc96149e50437bf437d0f3ac7188d",
+      "backTranslation": {
+        "line": "Shampoo",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-shirt": [
@@ -24817,6 +25029,25 @@
       "problems": [
         "The word means \"and then\" and is also very often used for \"and also\" when listing things. \"then (after that)\" gives only half of its everyday use."
       ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "2314d2f78f19ece2501e31e56c08a460254f9fc34948f8ea18976ab7314c76db",
+      "backTranslation": {
+        "line": "And then / and also (a connector that leads into the next thing; unfinished on its own)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
       "better": null,
       "date": "2026-12-25"
     }
