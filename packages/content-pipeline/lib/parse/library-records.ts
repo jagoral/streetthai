@@ -75,9 +75,16 @@ export type DecisionExport = z.infer<typeof decisionExportSchema>;
 
 export type NativeExport = z.infer<typeof nativeExportSchema>;
 
+export type ChatCut = z.infer<typeof chatCutSchema>;
+
 /** Reads the file the owner exported, or throws `ExportRefusedError`. */
 export function parseDecisionExport(file: string): DecisionExport {
   return readExport(decisionExportSchema, file);
+}
+
+/** Reads the phrases the owner cut in a chat, or throws `ExportRefusedError`. */
+export function parseChatCut(file: string): ChatCut {
+  return readExport(chatCutSchema, file);
 }
 
 /** Reads the file the native speaker exported, or throws `ExportRefusedError`. */
@@ -151,12 +158,24 @@ const ownerAnswer = {
   note: text.nullable(),
 };
 
-const decisionSchema = z.strictObject({
-  ...ownerAnswer,
-  /** Everything the owner read, one row each, to show beside a later change. Null when there was no text yet. */
-  said: z.array(text).readonly().nullable(),
-  date,
-});
+/** Where the owner decided in a chat, with the question and the answer word for word. */
+const chatSchema = z.strictObject({ thread: text, question: text, answer: text });
+
+const decisionSchema = z
+  .strictObject({
+    ...ownerAnswer,
+    /** Everything the owner read, one row each, to show beside a later change. Null when they read no text. */
+    said: z.array(text).readonly().nullable(),
+    date,
+    /** Only when the owner decided in a chat, so that nobody takes it for a decision on the review page. */
+    chat: chatSchema.exactOptional(),
+  })
+  .refine(
+    ({ chat, decision, textHash, note, said }) =>
+      chat === undefined ||
+      (decision === "cut" && textHash === null && note === null && said === null),
+    { message: "A chat can only cut a phrase, and says nothing about a text the owner read." },
+  );
 
 /** What the automated checks and the AI reviewers decided. It is never a decision of the owner. */
 const aiApprovalSchema = z
@@ -188,6 +207,17 @@ const decisionExportSchema = z.strictObject({
     .array(z.strictObject({ id, ...ownerAnswer }))
     .min(1)
     .refine(hasEachOnce, twice),
+});
+
+/** What somebody writes down when the owner cuts phrases in a chat. */
+const chatCutSchema = z.strictObject({
+  kind: z.literal("owner-chat"),
+  date,
+  ...chatSchema.shape,
+  cut: z
+    .array(id)
+    .min(1)
+    .refine((ids) => new Set(ids).size === ids.length, twice),
 });
 
 /** What the native speaker's page exports. */

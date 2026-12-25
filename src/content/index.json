@@ -2293,7 +2293,6 @@
             "no-coriander",
             "holy-basil-and-egg",
             "order-holy-basil",
-            "medium-spicy",
             "thats-all"
           ]
         },
@@ -2305,14 +2304,7 @@
         {
           "id": "at-the-table",
           "title": "At the table",
-          "phrases": [
-            "food-not-here",
-            "no-ice",
-            "too-spicy",
-            "not-my-order",
-            "didnt-order-this",
-            "so-full"
-          ]
+          "phrases": ["food-not-here", "too-spicy", "not-my-order", "didnt-order-this", "so-full"]
         }
       ],
       "bestKnown": "less-spicy",
@@ -2478,16 +2470,6 @@
         "replies": 2
       },
       {
-        "id": "medium-spicy",
-        "status": "generated",
-        "meaning": "Medium spicy, please.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
         "id": "thats-all",
         "status": "generated",
         "meaning": "That's all, thanks.",
@@ -2544,16 +2526,6 @@
         "tones": {
           "male": "mid",
           "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "no-ice",
-        "status": "generated",
-        "meaning": "No ice, please.",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
         },
         "replies": 2
       },
@@ -2663,14 +2635,7 @@
         {
           "id": "at-the-7-eleven",
           "title": "At the 7-Eleven",
-          "phrases": [
-            "card-minimum",
-            "have-sunscreen",
-            "no-bag",
-            "pay-with-qr",
-            "paid-already",
-            "heat-it-up"
-          ]
+          "phrases": ["have-sunscreen", "no-bag", "paid-already", "heat-it-up"]
         },
         {
           "id": "who-is-paying",
@@ -2799,16 +2764,6 @@
         "replies": 2
       },
       {
-        "id": "card-minimum",
-        "status": "generated",
-        "meaning": "What's the minimum amount to pay by card?",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
         "id": "have-sunscreen",
         "status": "generated",
         "meaning": "Do you have sunscreen?",
@@ -2825,16 +2780,6 @@
         "tones": {
           "male": "falling",
           "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "pay-with-qr",
-        "status": "generated",
-        "meaning": "QR scan.",
-        "tones": {
-          "male": "low",
-          "female": "low"
         },
         "replies": 2
       },
@@ -6205,7 +6150,6 @@
           "title": "Catch your breath",
           "phrases": [
             "worn-out",
-            "go-harder",
             "get-some-water",
             "short-rest",
             "leg-hurts",
@@ -6338,16 +6282,6 @@
         },
         "replies": 0,
         "cue": "The bell rings after your third round."
-      },
-      {
-        "id": "go-harder",
-        "status": "generated",
-        "meaning": "Harder, please.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
       },
       {
         "id": "get-some-water",

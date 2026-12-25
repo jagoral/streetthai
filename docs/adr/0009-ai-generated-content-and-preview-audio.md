@@ -44,6 +44,8 @@ The manifest lists every item of the approved library map with its brief. `conte
 
 **What people decide and what AI decides are never in one file.** `content:review` builds a page that shows every item with its verdicts. The page exports the owner's decisions as a file, and `content:decide` is the only code that turns such a file into decisions. The export carries a fingerprint of the page it came from, so decisions made on a page that no longer matches the library are refused. The decision, native-verdict and spot-check files change only in a pull request the owner merges.
 
+**The owner may also cut a phrase in a chat.** `content:decide --chat` records it with the date, the thread, the question and the owner's exact words, and only after the owner was asked about that phrase by name. The record says that the owner read no text, so nobody can take it for a decision on the review page. A phrase the owner wants to keep needs no record, because an undecided one stays. A chat can do nothing else: no approval of a text, no native check, nothing on Allergy Cards, and no limit on credits, size or time. The code refuses every decision but a cut, and everything that is no phrase.
+
 ## Two sources that are no language model, and two readers who are not the writer, check every line
 
 The writer and the blind reviewer are one model and can share a mistake. `content:evidence` therefore asks two sources that are no language model and stores only what they say about our words in `evidence.json`. The downloaded files stay in the gitignored `.content-drafts/`.

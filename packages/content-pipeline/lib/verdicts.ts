@@ -3,6 +3,7 @@ import type { Library } from "./library.ts";
 import type { LibraryCard } from "./map-lines.ts";
 import {
   ExportRefusedError,
+  parseChatCut,
   parseDecisionExport,
   parseNativeExport,
   type Decision,
@@ -45,6 +46,26 @@ export function ownerDecisions(library: Library, file: string): Library["decisio
   }
   if (problems.length > 0) throw new ExportRefusedError(problems);
   return Object.fromEntries([...decided].toSorted(([one], [other]) => (one < other ? -1 : 1)));
+}
+
+/**
+ * Adds the phrases the owner cut in a chat. Each record keeps the question, the owner's own words and the
+ * thread, and says that the owner read no text. Nothing else can be decided this way: an approval counts
+ * for a live build, so it needs the review page.
+ */
+export function chatCuts(library: Library, file: string): Library["decisions"] {
+  const { date, thread, question, answer, cut } = parseChatCut(file);
+  const kinds = new Map(libraryItems(library).map(({ id, brief }) => [id, brief.kind]));
+  const problems = cut
+    .filter((id) => kinds.get(id) !== "phrase")
+    .map((id) => `${id} is no phrase of the library. A chat can only cut phrases.`);
+  if (problems.length > 0) throw new ExportRefusedError(problems);
+  const chat = { thread, question, answer };
+  const record = { decision: "cut", textHash: null, note: null, said: null, date, chat } as const;
+  const decided = { ...library.decisions, ...Object.fromEntries(cut.map((id) => [id, record])) };
+  return Object.fromEntries(
+    Object.entries(decided).toSorted(([one], [other]) => (one < other ? -1 : 1)),
+  );
 }
 
 /**

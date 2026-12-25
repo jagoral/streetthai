@@ -1,1 +1,62 @@
-{}
+{
+  "card-minimum": {
+    "decision": "cut",
+    "textHash": null,
+    "note": null,
+    "said": null,
+    "date": "2026-12-25",
+    "chat": {
+      "thread": "Refine streamlines (dd3d4e84-9648-48da-9ef6-7958b622cf1d)",
+      "question": "May the five old phrases go, and may we record such decisions from the chat?",
+      "answer": "Ok"
+    }
+  },
+  "go-harder": {
+    "decision": "cut",
+    "textHash": null,
+    "note": null,
+    "said": null,
+    "date": "2026-12-25",
+    "chat": {
+      "thread": "Refine streamlines (dd3d4e84-9648-48da-9ef6-7958b622cf1d)",
+      "question": "May the five old phrases go, and may we record such decisions from the chat?",
+      "answer": "Ok"
+    }
+  },
+  "medium-spicy": {
+    "decision": "cut",
+    "textHash": null,
+    "note": null,
+    "said": null,
+    "date": "2026-12-25",
+    "chat": {
+      "thread": "Refine streamlines (dd3d4e84-9648-48da-9ef6-7958b622cf1d)",
+      "question": "May the five old phrases go, and may we record such decisions from the chat?",
+      "answer": "Ok"
+    }
+  },
+  "no-ice": {
+    "decision": "cut",
+    "textHash": null,
+    "note": null,
+    "said": null,
+    "date": "2026-12-25",
+    "chat": {
+      "thread": "Refine streamlines (dd3d4e84-9648-48da-9ef6-7958b622cf1d)",
+      "question": "May the five old phrases go, and may we record such decisions from the chat?",
+      "answer": "Ok"
+    }
+  },
+  "pay-with-qr": {
+    "decision": "cut",
+    "textHash": null,
+    "note": null,
+    "said": null,
+    "date": "2026-12-25",
+    "chat": {
+      "thread": "Refine streamlines (dd3d4e84-9648-48da-9ef6-7958b622cf1d)",
+      "question": "May the five old phrases go, and may we record such decisions from the chat?",
+      "answer": "Ok"
+    }
+  }
+}
