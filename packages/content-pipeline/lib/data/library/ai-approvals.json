@@ -11481,9 +11481,11 @@
   },
   "word-bird": {
     "textHash": "3c1582df1df3409fca2151250355e889c169849499dc160123ee8e81a58b5e43",
-    "verdict": "approve",
-    "risk": "low",
-    "reasons": [],
+    "verdict": "hold",
+    "risk": "high",
+    "reasons": [
+      "The library map proposes: Cut. The voice cannot say it. In all 12 takes, with both voices and two openings, the word came out long and sinking, and the check heard another word. The set Animals has nine words without it."
+    ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
