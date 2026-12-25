@@ -286,4 +286,28 @@ export const factChecks: readonly FactCheck[] = [
     facts: [{ claim: "A reply asks the passenger to mind the step.", source: null }],
     date: "2026-12-25",
   },
+  {
+    id: "get-well-soon",
+    textHash: "5afaf1fb1624240dadbf75e91175f5efe5d76cfdfb69f42760b6872f4d83cef4",
+    facts: [
+      {
+        claim:
+          "The line wishes somebody well, and the tip explains one word. Neither says anything about an illness.",
+        source: null,
+      },
+    ],
+    date: "2026-12-25",
+  },
+  {
+    id: "word-doctor",
+    textHash: "eaa75b6513faef9ad03d355815a59e9b9fe9ba5ffb2182924339398124ce4554",
+    facts: [{ claim: "The word names a job.", source: null }],
+    date: "2026-12-25",
+  },
+  {
+    id: "word-nurse",
+    textHash: "00c59abbdef29f4bedf9f1e56dc5c69ce85c2f4d4560826f2161e2560d8f88be",
+    facts: [{ claim: "The word names a job.", source: null }],
+    date: "2026-12-25",
+  },
 ];

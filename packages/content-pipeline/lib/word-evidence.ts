@@ -4,7 +4,7 @@ import { repeatMark } from "./data/thai-rules.ts";
 import { settledReadings } from "./data/settled-readings.ts";
 import type { Evidence } from "./parse/evidence.ts";
 import { saidWords, type SaidWord } from "./said-words.ts";
-import { lineKey } from "./subtitle-counts.ts";
+import { oneSpelling } from "./subtitle-counts.ts";
 import type { ToneLine } from "./tone-check.ts";
 
 /** What sources that are not language models hold against a card. */
@@ -59,7 +59,7 @@ export function countedWords(line: ToneLine): readonly string[] {
 
 /** The name of a line in the counts. */
 export function countedLine(line: ToneLine): string {
-  return lineKey(countedWords(line).join(""));
+  return oneSpelling(countedWords(line).join(""));
 }
 
 const particles: ReadonlySet<string> = new Set(Object.values(particleScript));

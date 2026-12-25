@@ -7,6 +7,14 @@ export function lineKey(thai: string): string {
   return withoutEnding(oneSpelling(thai));
 }
 
+/** Thai letters only, in one spelling for each word. */
+export function oneSpelling(thai: string): string {
+  return spokenVariants.reduce(
+    (text, [heard, written]) => text.replaceAll(heard, written),
+    thai.replaceAll(/[^\u0E00-\u0E7F]/gu, "").replaceAll("\u0E4D\u0E32", "\u0E33"),
+  );
+}
+
 /**
  * Counts in subtitles how often each line is said, and whether its words are far more common in another
  * order. Subtitles are often translated, so this is a sign and never a proof.
@@ -58,13 +66,6 @@ function weakest(words: readonly string[], counter: Counter): number {
   return Math.min(...pairs(words).map((pair) => counter.of(pair).within));
 }
 
-function oneSpelling(thai: string): string {
-  return spokenVariants.reduce(
-    (text, [heard, written]) => text.replaceAll(heard, written),
-    thai.replaceAll(/[^\u0E00-\u0E7F]/gu, "").replaceAll("\u0E4D\u0E32", "\u0E33"),
-  );
-}
-
 function withoutEnding(thai: string): string {
   const ending = Object.values(particleScript).find((particle) => thai.endsWith(particle));
   return ending === undefined ? thai : thai.slice(0, -ending.length);
@@ -108,7 +109,7 @@ class Counter {
         }
       }
     }
-    const whole = this.#ids.get(withoutEnding(text));
+    const whole = this.#ids.get(text) ?? this.#ids.get(withoutEnding(text));
     if (whole !== undefined) this.#whole[whole] = (this.#whole[whole] ?? 0) + 1;
   }
 

@@ -1254,6 +1254,11 @@
       "within": 252,
       "commonerOrder": null
     },
+    "กินอีกนิดหนึ่งสิ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "กินอีกสิ": {
       "whole": 25,
       "within": 59,
@@ -1962,11 +1967,6 @@
     "จริงเหรอ": {
       "whole": 7724,
       "within": 13120,
-      "commonerOrder": null
-    },
-    "จริงเหรอกินอีกนิดหนึ่งสิ": {
-      "whole": 0,
-      "within": 0,
       "commonerOrder": null
     },
     "จองชื่ออะไร": {
@@ -5344,6 +5344,11 @@
       "within": 871,
       "commonerOrder": null
     },
+    "อยากลองดู": {
+      "whole": 1,
+      "within": 91,
+      "commonerOrder": null
+    },
     "อยากลองอันนี้": {
       "whole": 0,
       "within": 2,
@@ -5367,6 +5372,11 @@
     "อยากไป": {
       "whole": 10,
       "within": 5892,
+      "commonerOrder": null
+    },
+    "อยากไปดู": {
+      "whole": 0,
+      "within": 267,
       "commonerOrder": null
     },
     "อยากไปทะเล": {
@@ -6532,6 +6542,11 @@
     "เราชอบนะ": {
       "whole": 0,
       "within": 3,
+      "commonerOrder": null
+    },
+    "เราว่ายากนะ": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "เรียกช่างให้หน่อย": {
