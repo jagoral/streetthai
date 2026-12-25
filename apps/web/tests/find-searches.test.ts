@@ -2,7 +2,7 @@ import { createContentCatalog } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import { dishKinds, findDishes } from "../src/features/words/dish-search.ts";
-import { extraDishWords, extraWords } from "../src/features/words/extra-words.ts";
+import { extraDishWords, extraSetWords, extraWords } from "../src/features/words/extra-words.ts";
 import { findWords, isNothing } from "../src/features/words/find-words.ts";
 
 const {
@@ -37,6 +37,16 @@ const searches: readonly (readonly [typed: string, phraseId: string])[] = [
   ["no spicy", "not-spicy"],
   ["without chili", "no-chili"],
   ["can i have water", "bottle-of-water"],
+  ["cold drink", "bottle-of-water"],
+  ["cold water", "bottle-of-water"],
+  ["can i have a cold drink", "bottle-of-water"],
+  ["i want a drink", "bottle-of-water"],
+  ["i'm so thirsty", "bottle-of-water"],
+  ["very hot", "so-hot-today"],
+  ["not too hot", "not-spicy"],
+  ["i want something cold to drink", "bottle-of-water"],
+  ["i am thirsty", "bottle-of-water"],
+  ["the food is too hot", "not-spicy"],
   ["bill", "check-bill"],
   ["how much", "how-much"],
   ["how much is this", "how-much"],
@@ -79,6 +89,7 @@ test.each([
   ["i want to eat noodles", "boat-noodles"],
   ["sticky rice", "sticky-rice"],
   ["thai tea", "thai-iced-tea"],
+  ["i want to drink thai tea", "thai-iced-tea"],
   ["noodle soup", "boat-noodles"],
   ["curry", "green-curry"],
   ["curries", "green-curry"],
@@ -122,6 +133,12 @@ test("a question about what is there finds no dish, because a description does n
 test("a search for food without something, for an allergy or for a diet finds no dish", () => {
   const typed = [
     "no pork",
+    "free of pork",
+    "except pork",
+    "which dish has no pork",
+    "hold the egg",
+    "food without egg",
+    "gluten free",
     "without egg",
     "dish without pork",
     "no peanuts",
@@ -183,6 +200,8 @@ test("every other spelling finds exactly the dishes it stands for", () => {
   expect(Object.keys(extraDishWords).toSorted()).toEqual(dishes.map(({ slug }) => slug).toSorted());
   expect(slugs("one pad krapow please")).toEqual(["pad-kra-pao"]);
   expect(slugs("Som Tum")).toEqual(["som-tam"]);
+  expect(slugs("kapao")).toEqual(["pad-kra-pao"]);
+  expect(slugs("phad")).toContain("pad-thai");
 });
 
 test("every dish is the first dish for its own name", () => {
@@ -344,8 +363,9 @@ test("every phrase is the first result for its own meaning", () => {
   expect(later.map(({ meaning }) => meaning)).toEqual([]);
 });
 
-test("every extra word finds its phrase", () => {
+test("every extra word finds its phrase or Word Set", () => {
   expect(missed(extraWords, phraseIds)).toEqual([]);
+  expect(missed(extraSetWords, (text) => find(text).sets.map(({ id }) => id))).toEqual([]);
 });
 
 test("a search about an allergy finds nothing, because no result is an answer to it", () => {
@@ -370,6 +390,13 @@ test("what somebody does not want is found only where the app says no to it", ()
   expect(phraseIds("without meat")).toEqual(["dont-eat-meat"]);
   const typed = ["no egg", "egg no", "egg i can't eat", "eggs i dont eat", "without shrimp"];
   expect(typed.filter((text) => !isEmpty(text))).toEqual([]);
+});
+
+test("too hot can be the weather or the food, so both are found, the free lines first", () => {
+  expect(phraseIds("too hot")).toEqual(["so-hot-today", "not-spicy", "less-spicy", "too-spicy"]);
+  expect(phraseIds("it's too hot").slice(0, 2)).toEqual(["so-hot-today", "not-spicy"]);
+  expect(phraseIds("i am hot")).toEqual(["so-hot-today", "hotter-than-yesterday"]);
+  expect(phraseIds("i am cold")).not.toContain("bottle-of-water");
 });
 
 test("what somebody wants is not found behind a no", () => {

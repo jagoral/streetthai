@@ -144,4 +144,4 @@ function meantWords(text: string): readonly string[] {
 
 const joining: ReadonlySet<string> = new Set(["with", "and", "or", "in", "from", "on", "by"]);
 
-const aroundDishes = /^(?:one|two|three|four|\d+|dish|dishes)$/;
+const aroundDishes = /^(?:one|two|three|four|\d+|dish|dishes|drink)$/;

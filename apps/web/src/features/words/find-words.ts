@@ -6,7 +6,7 @@ import type {
   WordSummary,
 } from "@streetthai/content";
 import { findDishes } from "./dish-search.ts";
-import { extraWords } from "./extra-words.ts";
+import { extraSetWords, extraWords } from "./extra-words.ts";
 import { endsInNo, exact, matchText, matchWords, type Matching } from "./matching.ts";
 
 export interface FoundWord {
@@ -90,7 +90,7 @@ function look({ sets, phrases, topics }: FindIn, matching: Matching): Omit<Found
     words,
     setsFirst:
       sets.some(({ title }) => isNamed(title)) && words.every(({ word }) => isAside(word.meaning)),
-    sets: sets.filter(({ title }) => fits(title)),
+    sets: sets.filter(({ id, title }) => fits(title, extraSetWords[id])),
     phrases: phrases
       .filter(({ id, meaning }) => hasPhrases && fits(meaning, extraWords[id]))
       .toSorted(order)
