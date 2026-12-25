@@ -156,7 +156,8 @@ export const wordSets: readonly MapWordSet[] = [
   {
     id: "days",
     title: "Days",
-    endsOnPhraseId: "come-again-on-thursday",
+    endsOnPhraseId: "see-you-tomorrow",
+    note: "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt.",
     words: [
       { id: "word-monday", meaning: "Monday" },
       { id: "word-tuesday", meaning: "Tuesday" },
