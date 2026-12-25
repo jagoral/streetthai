@@ -36,6 +36,10 @@ test("on a phone a locked Topic leads to the Paywall, and buying the Thailand Pa
   await page.getByRole("button", { name: "Send 6-digit code" }).click();
   await page.getByLabel("6-digit code").fill(issuedCode);
 
+  const checkout = page.getByRole("dialog", { name: "90-Day Thailand Pass" });
+  await expect(checkout.getByText("Your account is buyer@example.com.")).toBeVisible();
+  await checkout.getByRole("button", { name: "Pay $19.99" }).click();
+
   await expect(page.getByText("Your 90-Day Thailand Pass is on")).toBeVisible();
   expect(openedPayloads).toHaveLength(1);
   expect(openedPayloads[0]).toMatchObject(passPayload("buyer@example.com"));

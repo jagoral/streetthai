@@ -31,6 +31,9 @@ import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
 export const buyWords = "Get the Pass - $19.99";
 export const consent = page.getByRole("checkbox", { name: EU_ART_16M_CONSENT_LABEL });
 export const alert = page.getByRole("alert");
+/** The popup with Paddle's form. */
+export const checkout = page.getByRole("dialog", { name: "90-Day Thailand Pass" });
+export const paysByCard = { type: "checkout.payment_started", inOwnWindow: false } as const;
 
 const counts = { passPhrases: 34, passReplies: 68, freePhrases: 15, dishes: 6 };
 const unmounts: (() => Promise<void>)[] = [];

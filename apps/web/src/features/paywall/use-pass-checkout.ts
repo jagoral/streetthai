@@ -1,6 +1,7 @@
 import type { StreetThaiDb } from "@streetthai/db";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type RefCallback } from "react";
 import { toError, type BillingApiClient } from "../../billing/api-client.ts";
+import type { CheckoutTotals } from "../../billing/checkout-totals.ts";
 import type { Clock } from "../../billing/clock.ts";
 import {
   pollEntitlementActivation,
@@ -8,8 +9,13 @@ import {
   type EntitlementRefreshResult,
 } from "../../billing/entitlement-sync.ts";
 import { toBillingErrorCopy } from "../../billing/error-copy.ts";
-import type { PaddleCheckoutAdapter } from "../../billing/paddle-adapter.ts";
+import {
+  PaddleLoadError,
+  type PaddleCheckoutAdapter,
+  type PaddleCheckoutEvent,
+} from "../../billing/paddle-adapter.ts";
 import type { LearnerSession } from "../../billing/session-store.ts";
+import { shownTheme, type PaintedTheme } from "../../components/theme-provider.tsx";
 import { legalTextDate } from "../../legal/seller.ts";
 
 /** Everything a checkout talks to. */
@@ -21,8 +27,20 @@ export interface CheckoutAdapters {
 }
 
 export type CheckoutPhase =
-  | { readonly kind: "idle" | "opening" | "checking" | "activating" | "timed_out" }
+  | { readonly kind: "idle" | "opening" | "paying" | "checking" | "activating" | "timed_out" }
   | { readonly kind: "activated"; readonly expiresAt: Date };
+
+/** Paddle's form in the checkout popup. The last one stays while the popup closes. */
+export interface CheckoutForm {
+  readonly email: string;
+  /** The theme it opened with, which Paddle cannot change later. */
+  readonly theme: PaintedTheme;
+  readonly isLoaded: boolean;
+  /** Whether a payment runs in the form, so that only Close leaves it. */
+  readonly isProcessing: boolean;
+  /** `null` until Paddle has answered. */
+  readonly totals: CheckoutTotals | null;
+}
 
 /**
  * Why the last try did not end in a Thailand Pass: the card was `declined`, nobody knows whether the
@@ -41,8 +59,6 @@ export interface CheckoutStart {
   readonly access?: EntitlementRefreshResult;
   /** Called when the server knows of paid access that the screen does not show. */
   readonly onAccessFound: () => void;
-  /** Called when the Learner is back from Paddle after a declined payment. */
-  readonly onBackFromDecline: () => void;
   /** Called when nobody can say whether the payment went through. */
   readonly onUnclear: () => void;
 }
@@ -50,10 +66,19 @@ export interface CheckoutStart {
 export interface PassCheckout {
   readonly phase: CheckoutPhase;
   readonly message: CheckoutMessage | null;
+  /** The form of the phase `paying`, or `null` before the first one. */
+  readonly form: CheckoutForm | null;
+  /** The ref of the empty element that Paddle fills. */
+  readonly formFrame: RefCallback<HTMLElement>;
   start(options: CheckoutStart): Promise<void>;
+  /** Leaves the form. When a payment may have gone through, it asks the server about it. */
+  close(): void;
   /** Shows a problem that came up before a checkout could start. */
   fail(error: Error): void;
 }
+
+/** How long the popup waits for Paddle's form before it closes with a problem. */
+export const FORM_TIMEOUT_MS = 15_000;
 
 /**
  * Buys one Thailand Pass. It asks the server first and opens Paddle only when the answer matches the
@@ -62,13 +87,33 @@ export interface PassCheckout {
 export function usePassCheckout({ db, billingApi, paddle, clock }: CheckoutAdapters): PassCheckout {
   const [phase, setPhase] = useState<CheckoutPhase>({ kind: "idle" });
   const [message, setMessage] = useState<CheckoutMessage | null>(null);
+  const [form, setForm] = useState<CheckoutForm | null>(null);
   const attempt = useRef<AbortController | null>(null);
+  const leaveForm = useRef<() => void>(() => {});
+  const frame = useRef<HTMLElement | null>(null);
+  const giveFrame = useRef<(element: HTMLElement) => void>(() => {});
 
   useEffect(() => () => attempt.current?.abort(), []);
+
+  const formFrame = useCallback((element: HTMLElement | null) => {
+    frame.current = element;
+    if (element !== null) giveFrame.current(element);
+  }, []);
 
   function fail(error: Error) {
     setPhase({ kind: "idle" });
     setMessage({ kind: "problem", text: toBillingErrorCopy(error, "checkout") });
+  }
+
+  function nextFrame(): Promise<HTMLElement> {
+    const { promise, resolve } = Promise.withResolvers<HTMLElement>();
+    giveFrame.current = resolve;
+    if (frame.current !== null) resolve(frame.current);
+    return promise;
+  }
+
+  function update(change: Partial<CheckoutForm>) {
+    setForm((current) => current && { ...current, ...change });
   }
 
   async function start({
@@ -77,7 +122,6 @@ export function usePassCheckout({ db, billingApi, paddle, clock }: CheckoutAdapt
     shownExpiresAt,
     access,
     onAccessFound,
-    onBackFromDecline,
     onUnclear,
   }: CheckoutStart) {
     attempt.current?.abort();
@@ -98,23 +142,21 @@ export function usePassCheckout({ db, billingApi, paddle, clock }: CheckoutAdapt
       return;
     }
 
-    let waiting: AbortController | null = null;
-    let paid = false;
-    let declined = false;
+    const formClosed = new AbortController();
+    let isLoaded = false;
+    let mayBePaid = false;
+    let isDeclined = false;
 
     async function waitForPass(kind: "checking" | "activating") {
-      waiting?.abort();
-      const current = (waiting = new AbortController());
-      setMessage(null);
       setPhase({ kind });
       const result = await pollEntitlementActivation({
         billingApi,
         db,
         clock,
         target: { expectedStatus: "thailand_pass", previousExpiresAt: expiresAt },
-        signal: AbortSignal.any([signal, current.signal]),
+        signal,
       });
-      if (signal.aborted || current.signal.aborted) return;
+      if (signal.aborted) return;
       if (result.kind === "activated" && result.cache.expiresAt !== null) {
         setPhase({ kind: "activated", expiresAt: result.cache.expiresAt });
       } else if (kind === "activating") {
@@ -126,44 +168,101 @@ export function usePassCheckout({ db, billingApi, paddle, clock }: CheckoutAdapt
       }
     }
 
+    function leave() {
+      if (signal.aborted || formClosed.signal.aborted) return;
+      formClosed.abort();
+      if (mayBePaid) {
+        void waitForPass("checking");
+        return;
+      }
+      setPhase({ kind: "idle" });
+      if (isDeclined) setMessage({ kind: "declined" });
+    }
+
+    function failToOpen(error: Error) {
+      if (signal.aborted || formClosed.signal.aborted) return;
+      formClosed.abort();
+      fail(error);
+    }
+
+    function handleEvent(event: PaddleCheckoutEvent) {
+      if (signal.aborted || formClosed.signal.aborted) return;
+      switch (event.type) {
+        case "checkout.loaded":
+          isLoaded = true;
+          update({ isLoaded });
+          return;
+        case "checkout.totals":
+          update({ totals: event.totals });
+          return;
+        case "checkout.payment_started":
+          mayBePaid = true;
+          isDeclined = false;
+          update({ isProcessing: !event.inOwnWindow });
+          return;
+        case "checkout.form_returned":
+          update({ isProcessing: false });
+          return;
+        case "checkout.payment_stopped":
+          mayBePaid = false;
+          update({ isProcessing: false });
+          return;
+        case "checkout.payment_failed":
+          mayBePaid = false;
+          isDeclined = true;
+          update({ isProcessing: false });
+          return;
+        case "checkout.completed":
+          formClosed.abort();
+          void waitForPass("activating");
+          return;
+        case "checkout.error":
+          if (!isLoaded) {
+            failToOpen(new PaddleLoadError("Paddle reported an error before its form."));
+            return;
+          }
+          formClosed.abort();
+          void waitForPass("checking");
+          return;
+        case "checkout.closed":
+          leave();
+      }
+    }
+
+    async function limitLoading() {
+      await clock.sleep(FORM_TIMEOUT_MS);
+      if (!isLoaded) failToOpen(new PaddleLoadError("Paddle's form did not load in time."));
+    }
+
     try {
       const config = await billingApi.getCheckoutConfig();
       if (signal.aborted) return;
-      await paddle.openCheckout({
+      const theme = shownTheme();
+      leaveForm.current = leave;
+      setForm({
+        email: session.email,
+        theme,
+        isLoaded: false,
+        isProcessing: false,
+        totals: null,
+      });
+      setPhase({ kind: "paying" });
+      const opening = paddle.openCheckout({
         config,
         priceId: config.prices.pass90d,
         customerEmail: session.email,
         customData: { learnerId: session.learnerId, art16mConsentedAt: consentedAt, legalTextDate },
-        signal,
-        onEvent: (event) => {
-          if (signal.aborted || paid) return;
-          switch (event.type) {
-            case "checkout.loaded":
-              return;
-            case "checkout.completed":
-              paid = true;
-              void waitForPass("activating");
-              return;
-            case "checkout.payment_failed":
-              if (waiting !== null) return;
-              declined = true;
-              setPhase({ kind: "idle" });
-              setMessage({ kind: "declined" });
-              return;
-            case "checkout.error":
-              if (waiting === null) void waitForPass("checking");
-              return;
-            case "checkout.closed":
-              if (waiting !== null) return;
-              setPhase({ kind: "idle" });
-              if (declined) onBackFromDecline();
-          }
-        },
+        frame: nextFrame(),
+        theme,
+        signal: AbortSignal.any([signal, formClosed.signal]),
+        onEvent: handleEvent,
       });
+      if (!isLoaded) void limitLoading();
+      await opening;
     } catch (error) {
-      if (!signal.aborted) fail(toError(error));
+      failToOpen(toError(error));
     }
   }
 
-  return { phase, message, start, fail };
+  return { phase, message, form, formFrame, start, close: () => leaveForm.current(), fail };
 }

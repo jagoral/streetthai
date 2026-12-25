@@ -746,6 +746,14 @@ html:not([data-act-alone]):active-view-transition-type(same-act) {
   }
 }
 
+/** Fades the end of the scroller it stands in, until that is scrolled to its end. */
+@utility scroll-fade-end {
+  @apply pointer-events-none h-6 bg-linear-to-t from-popover to-transparent opacity-0;
+  animation: scroll-fade-in linear both reverse;
+  animation-timeline: scroll(nearest);
+  animation-range: calc(100% - 24px) 100%;
+}
+
 @utility p-safe-* {
   padding-top: calc(--spacing(--value(integer)) + env(safe-area-inset-top, 0px));
   padding-right: calc(--spacing(--value(integer)) + env(safe-area-inset-right, 0px));

@@ -247,6 +247,8 @@ test("Save and Escape rest while a payment runs", async () => {
   await page.getByRole("checkbox").click();
   await page.getByRole("button", { name: /^Get the Pass/ }).click();
   await expect.poll(() => app.paddle.opened).toHaveLength(1);
+  app.clock.hold();
+  app.paddle.emit("checkout.completed");
   await expect.element(save).toHaveAttribute("aria-disabled", "true");
   await userEvent.keyboard("{Escape}");
   save.element().dispatchEvent(new MouseEvent("click", { bubbles: true }));

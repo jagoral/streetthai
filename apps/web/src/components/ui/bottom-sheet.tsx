@@ -4,6 +4,7 @@ import { cn } from "../../lib/utils.ts";
 import { iconButtonClassName } from "../action-class.ts";
 import { backdropClassName } from "../backdrop-class.ts";
 import { CloseIcon } from "../close-icon.tsx";
+import type { PaintedTheme } from "../theme-provider.tsx";
 
 export type BottomSheetProps = Omit<Drawer.Root.Props, "swipeDirection">;
 
@@ -23,25 +24,51 @@ export function BottomSheetTrigger(props: Drawer.Trigger.Props) {
 /** The sheet itself: a grabber over content that scrolls when it is too tall. */
 export function BottomSheetContent({ children, finalFocus }: BottomSheetContentProps) {
   return (
-    <Drawer.Portal>
-      <Drawer.Backdrop
-        className={cn(
-          backdropClassName,
-          "min-h-dvh opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity duration-500 ease-sheet data-ending-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-starting-style:opacity-0 data-swiping:duration-0",
-        )}
-      />
-      <Drawer.Viewport className="fixed inset-0 z-50 flex items-end justify-center">
-        <Drawer.Popup
-          finalFocus={finalFocus}
-          className="@container flex max-h-full w-full max-w-140 [transform:translateY(var(--drawer-swipe-movement-y))] touch-auto flex-col overflow-y-auto overscroll-contain rounded-t-4xl bg-popover pb-[max(40px,env(safe-area-inset-bottom,0px))] text-popover-foreground shadow-lg outline-none wrap-anywhere transition-transform duration-500 ease-sheet data-ending-style:[transform:translateY(100%)] data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-starting-style:[transform:translateY(100%)] data-swiping:select-none"
-        >
-          <div aria-hidden="true" className="flex h-7 shrink-0 items-center justify-center">
-            <div className="h-1.25 w-10 rounded-full bg-stroke-link" />
-          </div>
-          {children}
-        </Drawer.Popup>
-      </Drawer.Viewport>
-    </Drawer.Portal>
+    <SheetSurface
+      finalFocus={finalFocus}
+      className="max-h-full overflow-y-auto overscroll-contain pb-[max(40px,env(safe-area-inset-bottom,0px))]"
+    >
+      {children}
+    </SheetSurface>
+  );
+}
+
+export interface TallBottomSheetContentProps extends BottomSheetContentProps {
+  /** Stays in view over the content. Only here does the sheet follow the finger. */
+  header: ReactNode;
+  /** Keeps the colours of one theme, also when the page changes its own. */
+  theme: PaintedTheme;
+  /** Keeps the sheet in place when a finger pulls it. */
+  isHeld?: boolean;
+}
+
+/** A sheet that is as tall as the screen allows, with a header that stays while the content scrolls. */
+export function TallBottomSheetContent({
+  children,
+  finalFocus,
+  theme,
+  header,
+  isHeld = false,
+}: TallBottomSheetContentProps) {
+  return (
+    <SheetSurface
+      finalFocus={finalFocus}
+      isHeld={isHeld}
+      className={cn(
+        theme,
+        "max-h-[calc(100%-max(env(safe-area-inset-top,0px),24px))] overflow-hidden",
+      )}
+    >
+      {header}
+      <div
+        data-base-ui-swipe-ignore=""
+        data-slot="sheet-scroller"
+        className="flex min-h-0 flex-col overflow-y-auto overscroll-contain"
+      >
+        {children}
+        <div aria-hidden="true" className="sticky bottom-0 -mt-6 shrink-0 scroll-fade-end" />
+      </div>
+    </SheetSurface>
   );
 }
 
@@ -77,4 +104,38 @@ export function BottomSheetTitle(props: Drawer.Title.Props) {
 
 export function BottomSheetDescription({ className, ...props }: Drawer.Description.Props) {
   return <Drawer.Description className={cn("text-muted-foreground", className)} {...props} />;
+}
+
+interface SheetSurfaceProps extends Pick<Drawer.Popup.Props, "finalFocus"> {
+  className: string;
+  isHeld?: boolean;
+  children: ReactNode;
+}
+
+function SheetSurface({ className, finalFocus, isHeld = false, children }: SheetSurfaceProps) {
+  return (
+    <Drawer.Portal>
+      <Drawer.Backdrop
+        className={cn(
+          backdropClassName,
+          "min-h-dvh opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity duration-500 ease-sheet data-ending-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-starting-style:opacity-0 data-swiping:duration-0",
+        )}
+      />
+      <Drawer.Viewport className="fixed inset-0 z-50 flex items-end justify-center">
+        <Drawer.Popup
+          finalFocus={finalFocus}
+          {...(isHeld ? { "data-base-ui-swipe-ignore": "" } : {})}
+          className={cn(
+            "@container flex w-full max-w-140 [transform:translateY(var(--drawer-swipe-movement-y))] touch-auto flex-col rounded-t-4xl bg-popover text-popover-foreground shadow-lg outline-none wrap-anywhere transition-transform duration-500 ease-sheet data-ending-style:[transform:translateY(100%)] data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-starting-style:[transform:translateY(100%)] data-swiping:select-none",
+            className,
+          )}
+        >
+          <div aria-hidden="true" className="flex h-7 shrink-0 items-center justify-center">
+            <div className="h-1.25 w-10 rounded-full bg-stroke-link" />
+          </div>
+          {children}
+        </Drawer.Popup>
+      </Drawer.Viewport>
+    </Drawer.Portal>
+  );
 }

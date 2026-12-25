@@ -95,19 +95,29 @@ export class FakeBillingServer {
   }
 }
 
-/** Paddle's overlay: it records what the app opened, and the test plays the Learner's part. */
+/** Paddle's form: it records what the app opened, and the test plays the Learner's part. */
 export class FakePaddle implements PaddleCheckoutAdapter {
   readonly opened: PaddleCheckoutOpenOptions[] = [];
+  /** Whether its form appears at once, or only when the test says that it has loaded. */
+  loadsAtOnce = true;
 
   openCheckout = async (options: PaddleCheckoutOpenOptions): Promise<void> => {
     this.opened.push(options);
-    options.onEvent({ type: "checkout.loaded" });
+    if (this.loadsAtOnce) options.onEvent({ type: "checkout.loaded" });
   };
 
-  emit(...types: PaddleCheckoutEvent["type"][]): void {
-    for (const type of types) this.opened.at(-1)?.onEvent({ type });
+  emit(...events: (PaddleCheckoutEvent | PlainPaddleEvent)[]): void {
+    for (const event of events) {
+      this.opened.at(-1)?.onEvent(typeof event === "string" ? { type: event } : event);
+    }
   }
 }
+
+/** The events that say nothing more than their name. */
+export type PlainPaddleEvent = Exclude<
+  PaddleCheckoutEvent["type"],
+  "checkout.totals" | "checkout.payment_started"
+>;
 
 const loadStorage = async () => getRxStorageDexie();
 
