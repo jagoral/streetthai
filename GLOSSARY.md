@@ -83,7 +83,7 @@ An English line on a reaction that says when to use it, such as "A friend shows 
 _Avoid_: prompt, trigger, context
 
 **Word Meaning**:
-The English meaning of one word of a **Phrase Card**, a **Build-up** step or a line of the **First Conversation**, in the place where it is said.
+The English meaning of one word of a **Phrase Card**, a **Reply Variant**, a **Build-up** step or a line of the **First Conversation**, in the place where it is said.
 _Avoid_: gloss, word gloss, breakdown
 
 **First Conversation**:

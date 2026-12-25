@@ -7,6 +7,7 @@ import {
   phraseCardSchema,
   phraseLineSchema,
   priceItemSchema,
+  replyVariantSchema,
   studioPackSchema,
   syllableSchema,
   wordCardSchema,
@@ -302,6 +303,27 @@ describe("Cues, Word Meanings and Build-ups", () => {
       false,
       false,
     ]);
+  });
+
+  test("a Reply Variant may have Word Meanings, one per word and none for the particle", () => {
+    const syllables = [
+      { soundSpelling: "dtà", tone: "low", joinsNext: true },
+      { soundSpelling: "làat", tone: "low" },
+      { soundSpelling: "bpìt", tone: "low" },
+      { soundSpelling: "kráp", tone: "high" },
+    ];
+    const male = { thai: "ตลาดปิดครับ", particle: "kráp", syllables };
+    const parse = (words: object) =>
+      replyVariantSchema.safeParse({
+        meaning: "The market is closed.",
+        lines: { male: { ...male, ...words }, female: femaleLine },
+      }).success;
+    expect([
+      parse({}),
+      parse({ wordMeanings: ["market", "closed"] }),
+      parse({ wordMeanings: ["market"] }),
+      parse({ wordMeanings: ["market", "closed", "politely"] }),
+    ]).toEqual([true, true, false, false]);
   });
 
   test("a Build-up starts with a word, ends on a phrase and has 3 to 5 steps", () => {
