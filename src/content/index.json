@@ -1758,7 +1758,7 @@
     "id": "out-and-about",
     "automatedChecksPassed": true,
     "spotCheck": null,
-    "isWhole": false,
+    "isWhole": true,
     "topic": {
       "title": "Out and about",
       "access": "pass",
@@ -1768,12 +1768,30 @@
         {
           "id": "temple-and-museum",
           "title": "Temple and museum",
-          "phrases": ["admission-fee", "take-photo"]
+          "phrases": [
+            "can-i-go-in",
+            "shoes-off-here",
+            "admission-fee",
+            "two-tickets",
+            "take-photo",
+            "photo-please",
+            "photo-of-us"
+          ]
         },
         {
           "id": "cafe-and-massage",
           "title": "At a cafe",
-          "phrases": ["wifi-password"]
+          "phrases": ["can-i-sit-here", "wifi-password", "is-the-internet-fast", "charge-my-phone"]
+        },
+        {
+          "id": "massage-shop",
+          "title": "At the massage shop",
+          "phrases": ["whats-this", "whats-this-in-thai", "what-time-close", "one-hour-massage"]
+        },
+        {
+          "id": "between-cities",
+          "title": "Between cities",
+          "phrases": ["have-a-booking", "ticket-to-chiang-mai", "what-time-leave", "which-platform"]
         }
       ],
       "bestKnown": "take-photo",
@@ -1785,14 +1803,6 @@
           },
           {
             "tone": "falling",
-            "joinsNext": false
-          },
-          {
-            "tone": "mid",
-            "joinsNext": true
-          },
-          {
-            "tone": "high",
             "joinsNext": false
           },
           {
@@ -1818,14 +1828,6 @@
             "joinsNext": false
           },
           {
-            "tone": "mid",
-            "joinsNext": true
-          },
-          {
-            "tone": "high",
-            "joinsNext": false
-          },
-          {
             "tone": "falling",
             "joinsNext": false
           },
@@ -1843,6 +1845,26 @@
     },
     "phrases": [
       {
+        "id": "can-i-go-in",
+        "status": "generated",
+        "meaning": "Can I go in?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "shoes-off-here",
+        "status": "generated",
+        "meaning": "Do I take my shoes off?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
         "id": "admission-fee",
         "status": "generated",
         "meaning": "How much is the admission fee?",
@@ -1853,12 +1875,52 @@
         "replies": 2
       },
       {
+        "id": "two-tickets",
+        "status": "generated",
+        "meaning": "Two tickets, please.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
         "id": "take-photo",
         "status": "generated",
-        "meaning": "Can I take a photo here?",
+        "meaning": "Can I take a photo?",
         "tones": {
           "male": "low",
           "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "photo-please",
+        "status": "generated",
+        "meaning": "Please take a photo of us.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "photo-of-us",
+        "status": "generated",
+        "meaning": "Could you take a photo of us, please?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "can-i-sit-here",
+        "status": "generated",
+        "meaning": "Can I sit here?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
         },
         "replies": 2
       },
@@ -1869,6 +1931,106 @@
         "tones": {
           "male": "high",
           "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "is-the-internet-fast",
+        "status": "generated",
+        "meaning": "Is the internet fast here?",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "charge-my-phone",
+        "status": "generated",
+        "meaning": "Can I charge my phone?",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "whats-this",
+        "status": "generated",
+        "meaning": "What's this?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "whats-this-in-thai",
+        "status": "generated",
+        "meaning": "What's this called in Thai?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "what-time-close",
+        "status": "generated",
+        "meaning": "What time do you close?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "one-hour-massage",
+        "status": "generated",
+        "meaning": "A one-hour Thai massage, please.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "have-a-booking",
+        "status": "generated",
+        "meaning": "I have a booking.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "ticket-to-chiang-mai",
+        "status": "generated",
+        "meaning": "One ticket to Chiang Mai, please.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "what-time-leave",
+        "status": "generated",
+        "meaning": "What time does it leave?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "which-platform",
+        "status": "generated",
+        "meaning": "Which platform?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
         },
         "replies": 2
       }
