@@ -17,10 +17,10 @@ export interface NextPhrase {
 
 /**
  * What Home shows. It goes on after the phrase that was opened for the first time last, into the next Scene
- * and the next Topic, and passes by every phrase that was opened before, so that looking back changes
- * nothing. Paid Topics count with paid access only; without it, or while access is not known, Home goes on
- * in the free Topics. At the end it takes up what was passed over. Once every phrase was opened, it goes
- * through them again. Home never sells.
+ * and the next Topic, and passes by every phrase that was opened before. While one is left to open, looking
+ * back changes nothing. Paid Topics count with paid access only; without it, or while access is not known,
+ * Home goes on in the free Topics. At the end it takes up what was passed over. Once every phrase was
+ * opened, it goes through them again, on from the one that was opened last. Home never sells.
  */
 export function nextOnHome(
   topics: readonly TopicSummary[],
@@ -64,19 +64,22 @@ export function topicOpenedLast(
   return topics.find((topic) => phrasesIn(topic).some(({ phrase }) => phrase.id === id));
 }
 
-/** The first phrase of `walk` that was not opened yet, after the newest one that was, or else from its start. */
+/**
+ * The first phrase of `walk` that was not opened yet, after the newest one that was, or else from its start.
+ * When all were opened, it is the one after the phrase that was opened last, and after the end the first.
+ */
 function phraseToOpen<Item extends Pick<NextPhrase, "phrase">>(
   walk: readonly Item[],
   { opened, last }: Places,
 ): Item | undefined {
   const known = opened.map((id) => currentPhraseId(id));
   const isNew = ({ phrase }: Item) => !known.includes(phrase.id);
-  const placeOf = (id: string | undefined) => walk.findIndex(({ phrase }) => phrase.id === id);
-  const newest = placeOf(known.findLast((id) => placeOf(id) !== -1));
+  const indexIn = (id: string | undefined) => walk.findIndex(({ phrase }) => phrase.id === id);
+  const newest = indexIn(known.findLast((id) => indexIn(id) !== -1));
   return (
     walk.slice(newest + 1).find(isNew) ??
     walk.find(isNew) ??
-    walk[placeOf(last && currentPhraseId(last)) + 1] ??
+    walk[indexIn(last && currentPhraseId(last)) + 1] ??
     walk[0]
   );
 }

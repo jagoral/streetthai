@@ -43,7 +43,7 @@ test("looking back at a phrase, in this Topic or another, never takes away what 
   }
 });
 
-test("whatever was opened, opening one of these phrases again leaves Home where it was", () => {
+test("while a phrase is left to open, opening a known one again leaves Home where it was", () => {
   const ids = topics.flatMap((topic) => phrasesOf(topic).map(({ id }) => id));
   for (const one of ids) {
     for (const two of ids) {
@@ -133,7 +133,7 @@ test("a Build-up opens its Scene after the place in it, or from the start", () =
   expect(opens).toEqual(["ripe", "sweet", "cut", "ripe", "ripe"]);
 });
 
-test("a place at a phrase that this build does not have starts its Topic again", () => {
+test("a phrase that this build does not have counts for nothing", () => {
   const places = { opened: ["gone"], last: "gone" };
   expect(shown(nextOnHome(topics, places, false))).toBe("greetings/hello/hi 0");
   expect(nextOnHome([], places, false)).toBeUndefined();
