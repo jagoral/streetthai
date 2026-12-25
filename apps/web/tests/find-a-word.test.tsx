@@ -77,7 +77,9 @@ test("nothing found says so, and Clear and Escape bring the list back", async ()
   await field().fill("elephant");
   await expect
     .element(page.getByRole("status"))
-    .toHaveTextContent("Nothing found for “elephant”. Try another word.");
+    .toHaveTextContent(
+      "Nothing found for “elephant”. Try another word. Dishes are found by their name, not by what is in them.",
+    );
   expect(headings().length).toBeGreaterThan(1);
   await page.getByRole("button", { name: "Clear" }).click();
   await expect.element(field()).toHaveFocus();
@@ -109,9 +111,30 @@ test.each([
   ["over locked words", {}, ["How to order", "Words"]],
   ["under words that are open", withPass, ["Words", "How to order"]],
 ])("dishes stand %s", async (_where, setup, order) => {
-  await open({ ...setup, content: withDishes });
+  const dishes = withDishes.dishes.slice(0, 1).map((dish) => ({ ...dish, name: "Coconut" }));
+  await open({ ...setup, content: { ...withDishes, dishes } });
   await field().fill("coconut");
   await expect.poll(headings).toEqual(order);
+});
+
+test("a food finds its word, and no dish that has it in its description", async () => {
+  await open({ ...withPass, content: withDishes });
+  await field().fill("coconut");
+  await expect.poll(headings).toEqual(["Words"]);
+  const howFound = page.getByText("Dishes are found by their name, not by what is in them.");
+  await expect.element(howFound).toBeVisible();
+  await field().fill("coconut curry");
+  await expect
+    .element(page.getByRole("status"))
+    .toHaveTextContent(
+      "Nothing found for “coconut curry”. Try another word. Dishes are found by their name, not by what is in them.",
+    );
+  await field().fill("curry");
+  await expect.poll(headings).toEqual(["How to order"]);
+  await expect.element(howFound).not.toBeInTheDocument();
+  await field().fill("numbers");
+  await expect.poll(headings).toEqual(["Sets"]);
+  await expect.element(howFound).not.toBeInTheDocument();
 });
 
 test("what was looked for is still there on the way back from a set, and gone after Phrases", async () => {

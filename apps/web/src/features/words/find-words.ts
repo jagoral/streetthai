@@ -5,7 +5,8 @@ import type {
   WordSetSummary,
   WordSummary,
 } from "@streetthai/content";
-import { extraDishWords, extraWords } from "./extra-words.ts";
+import { findDishes } from "./dish-search.ts";
+import { extraWords } from "./extra-words.ts";
 import { endsInNo, exact, matchText, matchWords, type Matching } from "./matching.ts";
 
 export interface FoundWord {
@@ -45,16 +46,20 @@ export interface FindIn {
  * After them come those that fit only in their explanation, such as "person (for counting)", and last those
  * that fit through another English word, such as "restroom" for "toilet" and a phrase for the driver for
  * "taxi". When nothing has `text` as it stands, its words are looked for one by one.
+ * A dish is found by what it is, never by what is in it.
  */
 export function findWords(where: FindIn, text: string): Found | undefined {
   const asTyped = matchText(text);
   if (asTyped === undefined) return undefined;
   const wordByWord = matchWords(text);
-  const found = look(where, asTyped);
+  const dishes = findDishes(where.dishes, text);
+  const found = { ...look(where, asTyped), dishes };
   const isExact = found.phrases.some(({ phrase }) => asTyped.rank(phrase.meaning) === exact);
-  if (wordByWord !== undefined && endsInNo(text) && !isExact) return look(where, wordByWord);
-  if (wordByWord === undefined || !isNothing(found)) return found;
-  return { ...look(where, wordByWord), dishes: dishesFor(where, matchWords(withoutNumbers(text))) };
+  if (wordByWord === undefined) return found;
+  const isRefused = endsInNo(text) && !isExact;
+  return isRefused || isNothing({ ...found, dishes: [] })
+    ? { ...look(where, wordByWord), dishes }
+    : found;
 }
 
 export function isNothing(found: Found): boolean {
@@ -71,7 +76,7 @@ export function countFound({ words, sets, phrases, dishes }: Omit<Found, "setsFi
   ].join(", ");
 }
 
-function look({ sets, phrases, topics, dishes }: FindIn, matching: Matching): Found {
+function look({ sets, phrases, topics }: FindIn, matching: Matching): Omit<Found, "dishes"> {
   const { fits, isNamed, isAside, rank, hasPhrases } = matching;
   const order = (one: Ranked, other: Ranked) =>
     Number(rank(one.meaning) !== exact) - Number(rank(other.meaning) !== exact) ||
@@ -93,46 +98,7 @@ function look({ sets, phrases, topics, dishes }: FindIn, matching: Matching): Fo
         const topic = topics.find(({ id }) => id === phrase.topicId);
         return topic === undefined ? [] : [{ phrase, topic }];
       }),
-    dishes: dishesFor({ dishes }, matching),
   };
-}
-
-function dishesFor(
-  { dishes }: Pick<FindIn, "dishes">,
-  matching: Matching | undefined,
-): readonly DishSummary[] {
-  if (matching?.hasDishes !== true) return [];
-  const { fits, isOneOf, rank } = matching;
-  const rankOf = ({ name, description }: DishSummary) =>
-    fits(name) ? rank(name) : behindNames + rank(description);
-  const spelled = dishes.filter((dish) => isOneOf(spellingsOf(dish)));
-  const found = dishes.filter((dish) => fits(textOf(dish), spellingsOf(dish)));
-  return (spelled.length > 0 ? spelled : found).toSorted(
-    (one, other) => rankOf(one) - rankOf(other),
-  );
-}
-
-/** "Two pad thai" is about the dish, but "three nights" is not about two. */
-function withoutNumbers(text: string): string {
-  return text.replaceAll(/\b(?:one|two|three|four|\d+)\b/gi, " ");
-}
-
-/** A dish with the text in its name goes before every dish that has it in its description. */
-const behindNames = 100;
-
-/** "Som tam. Sweet, sour and spicy green papaya salad" */
-function textOf({ name, description }: DishSummary): string {
-  return `${name}. ${description}`;
-}
-
-/** What else people type for a dish, which is searched and never shown. */
-function spellingsOf({ slug, name }: DishSummary): readonly string[] {
-  return [asOneWord(name), ...(extraDishWords[slug] ?? [])];
-}
-
-/** "somtam", as many people type the name of a dish. */
-function asOneWord(name: string): string {
-  return name.toLowerCase().replaceAll(" ", "");
 }
 
 type Ranked = Pick<PhraseSummary, "access" | "meaning">;

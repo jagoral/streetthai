@@ -4,14 +4,10 @@ import { otherWordsFor } from "./other-words.ts";
 export interface Matching {
   /** Whether the text fits, or one of its extra words, which are searched and never shown. */
   fits(english: string, extra?: readonly string[]): boolean;
-  /** Whether the text is one of the extra words, and nothing more. */
-  isOneOf(extra: readonly string[]): boolean;
   /** Whether the text has what is looked for as whole words. */
   isNamed(english: string): boolean;
   /** Whether a phrase may be a result, which it may not when it would look like an answer. */
   readonly hasPhrases: boolean;
-  /** Whether a dish may be a result, which it may not for a question about what is there or in the food. */
-  readonly hasDishes: boolean;
   /** Whether the text fits only in its explanation, or through another English word. */
   isAside(english: string): boolean;
   /** The lower, the better. `exact` is the best. */
@@ -51,9 +47,7 @@ export function matchText(text: string): Matching | undefined {
       extra.some((word) => forms.includes(word) || (wanted.length >= 6 && word.startsWith(wanted))),
     isNamed: (english) =>
       [...forms, ...others.flatMap(withPlurals)].some((form) => hasWhole(english, form)),
-    isOneOf: (extra) => extra.includes(wanted),
     hasPhrases: true,
-    hasDishes: true,
     isAside: (english) => rank(english) >= onlyExplained,
     rank,
   };
@@ -100,9 +94,7 @@ export function matchWords(text: string): Matching | undefined {
   return {
     fits,
     isNamed: (english) => fits(english),
-    isOneOf: (extra) => extra.includes(whole),
     hasPhrases: !asksWhatIsInside.test(typed.join(" ")),
-    hasDishes: !asksWhatIsInside.test(typed.join(" ")) && !asksWhatIsThere.test(typed.join(" ")),
     isAside: (english) => !fits(english.replaceAll(/\(.*?\)/g, "")),
     rank(english) {
       const missing = typed.filter((word) => !clausesOf(english).some((one) => isIn(one, word)));
@@ -118,20 +110,27 @@ export function endsInNo(text: string): boolean {
   return typed.length > 1 && typed.at(-1) === no;
 }
 
+/** Whether the text asks what is there or in the food, so that a dish would look like an answer. */
+export function asksAboutFood(text: string): boolean {
+  const typed = wordsOf(text).join(" ");
+  return [asksWhatIsInside, asksWhatIsThere, asksForAdvice].some((asks) => asks.test(typed));
+}
+
 /** The parts of a sentence between its signs, in single words, with a space at both ends. */
 const clausesOf = remembered((english: string): readonly string[] =>
   english.split(/[.,!?;:()]/).map((clause) => ` ${wordsOf(clause).join(" ")} `),
 );
 
 /** The words of a text without short forms, so that "what's" is "what is", and every "not" is a "no". */
-function wordsOf(text: string): readonly string[] {
+export function wordsOf(text: string): readonly string[] {
   return plain(text)
     .split(" ")
     .filter((word) => word !== "")
     .flatMap((word) => fullForms.get(word) ?? [word]);
 }
 
-const no = "no";
+/** Every "not", "without" and "never" in the words of a text. */
+export const no = "no";
 
 /** "Is there pork in this", "does it have egg" and "is it safe": only a person who knows the food can say. */
 const asksWhatIsInside =
@@ -140,6 +139,10 @@ const asksWhatIsInside =
 /** "Are there eggs" and "is there soy": the description of a dish does not name everything in it. */
 const asksWhatIsThere =
   /\bdoes .+ (?:have|contain)\b|\b(?:is|are) there\b|\b(?:is|are) (?:this|it|that|these)\b/;
+
+/** "Can I eat noodles" and "what do noodles have", which no result of a search may answer. */
+const asksForAdvice =
+  /(?<!\bwhere )\b(?:can|could|may|should|must) \w+ eat\b|\b(?:can|could|may|should) eat\b|\b(?:do|does) .+ have$/;
 
 const fullForms: ReadonlyMap<string, readonly string[]> = new Map([
   ["not", [no]],
@@ -168,7 +171,7 @@ const fullForms: ReadonlyMap<string, readonly string[]> = new Map([
 ]);
 
 /** Words that build a sentence around what the Learner needs, and do not say what that is. */
-const smallWords: ReadonlySet<string> = new Set(
+export const smallWords: ReadonlySet<string> = new Set(
   [
     "a an the some any of in on at to for from with by and or",
     "i you he she it we they me us my your our this that these those there here",
@@ -187,7 +190,7 @@ function hasWhole(english: string, part: string): boolean {
   return ` ${plain(english)} `.includes(` ${part} `);
 }
 
-function formsOf(wanted: string): readonly string[] {
+export function formsOf(wanted: string): readonly string[] {
   return [wanted, ...singlesOf(wanted)].flatMap(withPlurals);
 }
 

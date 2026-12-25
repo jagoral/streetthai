@@ -203,6 +203,11 @@ export function FoundWords({ found, source, playsPhrases = false, children }: Fo
       {!setsFirst && sets}
       {!phrasesFirst && phrases}
       {!isLockedAbove && dishes}
+      {found.dishes.length === 0 && namesFood(found) && (
+        <p className="shrink-0 px-4 pt-4.5 text-ui-sm text-pretty text-muted-foreground">
+          {howDishesAreFound}
+        </p>
+      )}
     </>
   );
 }
@@ -221,12 +226,35 @@ export function FoundStatus({ found, text }: FoundStatusProps) {
     <p role="status" className={hasNothing ? "pt-3.5 pb-2 text-ui-lead text-pretty" : "sr-only"}>
       {hasNothing ? (
         <>
-          Nothing found for “{text.trim()}”. <span className="inline-block">Try another word.</span>
+          Nothing found for “{text.trim()}”. <span className="inline-block">Try another word.</span>{" "}
+          <span className="block pt-1.5 text-ui-sm text-muted-foreground">{howDishesAreFound}</span>
         </>
       ) : (
         found && countFound(found)
       )}
     </p>
+  );
+}
+
+/** Without it, a food that finds no dish looks as if no dish had it. */
+const howDishesAreFound = "Dishes are found by their name, not by what is in them.";
+
+/** The Word Sets with what can be in a dish. */
+const foodSets: ReadonlySet<string> = new Set([
+  "foods",
+  "fruits",
+  "coffee",
+  "drinks",
+  "on-the-table",
+]);
+
+/** The phrases on a food that somebody does not eat. */
+const foodPhrases: ReadonlySet<string> = new Set(["no-chili", "dont-eat-pork", "dont-eat-meat"]);
+
+function namesFood({ words, phrases }: Found): boolean {
+  return (
+    words.some(({ set }) => foodSets.has(set.id)) ||
+    phrases.some(({ phrase }) => foodPhrases.has(phrase.id))
   );
 }
 
