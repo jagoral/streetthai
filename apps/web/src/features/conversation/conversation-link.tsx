@@ -30,9 +30,9 @@ export function ConversationLink({ name, className, children }: ConversationLink
       {...(hasLines && { hash: linesAddress })}
       hashScrollIntoView={false}
       ref={opener.ref}
-      onClick={() => {
+      onClick={(event) => {
         conversationStore?.noteWayIn("row");
-        opener.onClick();
+        opener.onClick(event);
       }}
       className={className}
     >

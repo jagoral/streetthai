@@ -65,7 +65,9 @@ export type ConversationEvent =
   | { readonly type: "showed-words" }
   | { readonly type: "writes" | "cancelled" }
   | { readonly type: "wrote"; readonly name: string }
-  | { readonly type: "talks" };
+  | { readonly type: "talks" }
+  /** The browser went to another line, as with the Back button of a phone. */
+  | { readonly type: "returned"; readonly place: Place; readonly isShown: boolean };
 
 /** Opens the conversation in silence, or with the voice of the neighbour when Start has just been pressed. */
 export function openConversation(
@@ -106,6 +108,8 @@ export function conversationRun(run: ConversationRun, event: ConversationEvent):
         return went(run, { part: "learn", key: "ask-work" }, "back");
       return went(run, placeBefore(run), "back");
     }
+    case "returned":
+      return isSamePlace(event.place, run.place) ? run : went(run, event.place, "back");
     case "pressed":
       if (saying?.what === "line") return stopped(run);
       return stayed({

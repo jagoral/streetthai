@@ -38,6 +38,8 @@ test("a stranger chooses their polite word, says a line to their neighbour, and 
   await expect(player).toHaveAttribute("data-guarded", "false");
   await page.getByRole("button", { name: "Play", exact: true }).click();
   await expect(title).toHaveText("My name’s …");
+  await page.goBack();
+  await expect(title).toHaveText("Hello!");
   await page.getByRole("button", { name: "Skip" }).click();
   await expect(page.getByRole("navigation", { name: "Main" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 1, name: "StreetThai" })).toBeFocused();

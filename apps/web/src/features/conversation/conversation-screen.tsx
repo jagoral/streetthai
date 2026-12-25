@@ -1,5 +1,6 @@
 import type { FirstConversation, Voice } from "@streetthai/content";
-import { useEffect, useMemo, useRef, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
+import { browserHasShown } from "../../lib/screen-change.ts";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { soundStarts as appSoundStarts, type SoundStart } from "../../audio/sound-start.ts";
@@ -69,12 +70,17 @@ export interface ConversationScreenProps {
   isGreeted?: boolean;
   /** Whether Back leaves from the page with the lines, because a row opened that page. */
   leavesFromLines?: boolean;
+  /** Changes when the browser itself has gone to `firstPlace`. */
+  visit?: string;
   /** Whether the app knows which line the address asks for. The page from the server does not. */
   isSettled?: boolean;
   /** Whether it stands in a window of 64rem or more. */
   isWide?: boolean;
-  onPlace?: ((place: Place) => void) | undefined;
+  /** Hears the open place, and whether the Learner went on to it from another one. */
+  onPlace?: ((place: Place, isNext: boolean) => void) | undefined;
   onChoices?: ((choices: Choices) => void) | undefined;
+  /** Goes one line back in the history of the browser, and returns whether there is one. */
+  onStepBack?: () => boolean;
   /** Hears Back on the first line. */
   onLeave: () => void;
   onSkip: () => void;
@@ -98,10 +104,12 @@ export function ConversationScreen({
   firstChoices = noChoices,
   isGreeted = false,
   leavesFromLines = false,
+  visit = "",
   isSettled = true,
   isWide = false,
   onPlace,
   onChoices = ignore,
+  onStepBack = hasNoLine,
   onLeave,
   onSkip,
   onDone,
@@ -123,6 +131,7 @@ export function ConversationScreen({
     isGreeted,
     leavesFromLines,
     onChoices,
+    onStepBack,
     onLeave,
     onBefore: () => noteBefore.current(),
   });
@@ -178,9 +187,17 @@ export function ConversationScreen({
   const told = useRef<Place | undefined>(undefined);
   useEffect(() => {
     if (told.current !== undefined && isSamePlace(told.current, place)) return;
+    const isNext = told.current !== undefined && run.change.way === "next";
     told.current = place;
-    onPlace?.(place);
-  }, [onPlace, place]);
+    onPlace?.(place, isNext);
+  }, [onPlace, place, run.change.way]);
+
+  const visited = useRef(visit);
+  useLayoutEffect(() => {
+    if (visited.current === visit) return;
+    visited.current = visit;
+    send({ type: "returned", place: firstPlace, isShown: browserHasShown() });
+  }, [firstPlace, send, visit]);
 
   const asks = isAsking(run);
   useStageKeys(
@@ -310,8 +327,12 @@ export function ConversationScreen({
               }
             >
               <Text
-                name={`${placeName}-who`}
-                className={isWide ? "text-ui-lead-lg font-medium" : "text-ui-md font-medium"}
+                name={`${placeName}-who${isListening(run) ? "-waits" : ""}`}
+                className={cn(
+                  "font-medium",
+                  isWide ? "text-ui-lead-lg" : "text-ui-md",
+                  isListening(run) && "invisible",
+                )}
               >
                 {turnLabel(place, step.speaker)}
               </Text>
@@ -483,6 +504,7 @@ export function ConversationScreen({
 
 const theStart: Place = { part: "learn", key: "hello" };
 const ignore = () => {};
+const hasNoLine = () => false;
 
 interface StatusOptions extends Pick<ReturnType<typeof useConversation>, "run" | "step"> {
   readonly voice: Voice;

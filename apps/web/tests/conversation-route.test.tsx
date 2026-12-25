@@ -27,6 +27,59 @@ test("the address keeps the line, and Back on the first line goes where the Lear
   await expect.poll(app.address).toBe("/settings/help");
 });
 
+test("Back of the browser goes one line back, in silence, and then to where the Learner came from", async () => {
+  const app = await mountApp("/hello", { content, before: ["/settings/help"] });
+  await seen("Hello!");
+  await next.click();
+  await seen("My name’s Sam.");
+  await playerOpen();
+  await next.click();
+  await seen("My name’s …");
+  await playerOpen();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await seen("What’s your name?");
+  app.router.history.back();
+  await seen("My name’s …");
+  await expect.poll(app.address).toBe("/hello#2");
+  app.router.history.back();
+  await seen("Hello!");
+  expect(app.audio.started).toEqual([]);
+  app.router.history.back();
+  await expect.poll(app.address).toBe("/settings/help");
+});
+
+test("Back on the page and Back of the browser go through the same lines", async () => {
+  const app = await mountApp("/hello#3", { content });
+  await seen("What’s your name?");
+  await next.click();
+  await seen("My name’s Bee.");
+  await playerOpen();
+  await next.click();
+  await seen("Where are you from?");
+  await page.getByRole("button", { name: "Back" }).click();
+  await seen("My name’s Bee.");
+  app.router.history.back();
+  await seen("What’s your name?");
+  expect(app.router.history.canGoBack()).toBe(false);
+});
+
+test("Skip after a few lines leaves no line behind Home", async () => {
+  const app = await mountApp("/hello", { content, before: ["/settings/help"] });
+  await seen("Hello!");
+  await next.click();
+  await seen("My name’s Sam.");
+  await playerOpen();
+  await next.click();
+  await seen("My name’s …");
+  await playerOpen();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await seen("What’s your name?");
+  await page.getByRole("button", { name: "Skip" }).click();
+  await expect.poll(app.address).toBe("/");
+  app.router.history.back();
+  await expect.poll(app.address).toBe("/settings/help");
+});
+
 test("Skip leads to Home", async () => {
   const app = await mountApp("/hello#4", { content });
   await seen("My name’s Bee.");
@@ -92,6 +145,9 @@ describe("the ways in", () => {
     await expect.element(start).toHaveFocus();
     await start.click();
     await seen("Hello!");
+    await playerOpen();
+    await next.click();
+    await seen("My name’s Sam.");
     await page.getByRole("button", { name: "Skip" }).click();
     await seen("StreetThai");
     expect([app.address(), local.has(startedKey)]).toEqual(["/", true]);

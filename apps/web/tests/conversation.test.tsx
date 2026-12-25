@@ -357,6 +357,18 @@ describe("the name", () => {
   });
 });
 
+test("while Bee speaks from memory only “Listen to Bee.” is there, and then who speaks", async () => {
+  const { audio, motion } = await openConversation({ part: "talk", key: "own-hello" });
+  await press("Next");
+  expect(title()).toBe("Listen to Bee.");
+  expect(speakerLabel()?.checkVisibility({ visibilityProperty: true })).toBe(false);
+  await glide(motion, landing);
+  await act(() => audio.finish());
+  expect(title()).toBe("Hello!");
+  expect(speakerLabel()?.textContent).toBe("Bee says");
+  expect(speakerLabel()?.checkVisibility({ visibilityProperty: true })).toBe(true);
+});
+
 describe("the questions", () => {
   test("a double tap on the arrow skips no line", async () => {
     const { motion } = await openConversation({ part: "learn", key: "hello" });
@@ -590,4 +602,9 @@ function glides(line: string): readonly (string | undefined)[] {
   return [...document.querySelectorAll<HTMLElement>(`main ${line} [data-glide$="-letters"]`)].map(
     ({ dataset }) => dataset["glide"],
   );
+}
+
+/** The words over the title that say who speaks. */
+function speakerLabel(): HTMLElement | null {
+  return document.querySelector<HTMLElement>("main section p");
 }

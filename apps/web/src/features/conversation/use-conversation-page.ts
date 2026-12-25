@@ -1,13 +1,22 @@
 import { useNavigate, useRouteContext, useRouter } from "@tanstack/react-router";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useOpenStep } from "../steps/use-open-step.ts";
 import { addressOf, openPlace } from "./conversation-address.ts";
 import { places, type Place } from "./conversation-run.ts";
 import type { Choices } from "./conversation-steps.ts";
 
+declare module "@tanstack/react-router" {
+  interface HistoryState {
+    /** How many lines of the First Conversation lie under this one in the history of the browser. */
+    linesBefore?: number;
+  }
+}
+
 export interface ConversationPage {
-  /** Changes when the conversation has to start again at `opensAt`. */
+  /** Changes once the browser knows the address. */
   readonly key: string;
+  /** Changes when the browser itself has gone to `opensAt`. */
+  readonly visit: string;
   /** The place that the address asks for, and `undefined` in the page from the server. */
   readonly opensAt: Place | undefined;
   /** Whether the neighbour says the first line at once, because Start has just been pressed. */
@@ -16,8 +25,10 @@ export interface ConversationPage {
   readonly leavesFromLines: boolean;
   /** What the device knows about the Learner. */
   readonly choices: Choices;
-  /** Keeps the open place in the address, without a new entry in the history. */
-  readonly keepPlace: (place: Place) => void;
+  /** Keeps the open place in the address. The next line gets its own entry in the history, for Back. */
+  readonly keepPlace: (place: Place, isNext: boolean) => void;
+  /** Goes to the line before in the history, and returns whether there is one. */
+  readonly stepBack: () => boolean;
   readonly keepChoices: (choices: Choices) => void;
   /** Goes back to where the conversation was opened. It works once. */
   readonly leave: () => void;
@@ -42,18 +53,20 @@ export function useConversationPage(): ConversationPage {
   const [wayIn] = useState(() => conversationStore.takeWayIn());
 
   const keepPlace = useCallback(
-    (place: Place) => {
+    (place: Place, isNext: boolean) => {
       const hash = addressOf(place);
       if (!keep(hash)) return;
+      const { linesBefore = 0 } = history.location.state;
       void navigate({
         to: "/hello",
         hash,
-        replace: true,
+        replace: !isNext,
+        state: { linesBefore: isNext ? linesBefore + 1 : linesBefore },
         resetScroll: false,
         hashScrollIntoView: false,
       });
     },
-    [keep, navigate],
+    [history, keep, navigate],
   );
 
   const keepChoices = useCallback(
@@ -61,13 +74,39 @@ export function useConversationPage(): ConversationPage {
     [conversationStore],
   );
 
+  const isReturning = useRef(false);
+  useEffect(() => {
+    isReturning.current = false;
+  }, [key]);
+
+  function stepBack(): boolean {
+    if (!history.location.state.linesBefore) return false;
+    if (!isReturning.current) history.back();
+    isReturning.current = true;
+    return true;
+  }
+
   function once(go: () => void): void {
     if (isLeaving.current) return;
     isLeaving.current = true;
     go();
   }
 
-  const openHome = () => void navigate({ to: "/", replace: true });
+  const open = () => void navigate({ to: "/", replace: true });
+
+  /** Home takes the place of every line in the history. */
+  function openHome(): void {
+    const { linesBefore = 0 } = history.location.state;
+    if (linesBefore === 0) {
+      open();
+      return;
+    }
+    const forget = history.subscribe(() => {
+      forget();
+      open();
+    });
+    history.go(-linesBefore);
+  }
 
   /** Without a polite word the landing page still comes, because it asks for one. */
   function goHome(isSkipped: boolean): void {
@@ -77,18 +116,23 @@ export function useConversationPage(): ConversationPage {
       conversationStore.noteLeft(isNew && isSkipped ? "skipped" : "finished");
       focusReturn.forget();
       if (isNew) db.learner.start();
-      if (wayIn === "start") history.back();
+      if (wayIn === "start") history.go(-1 - (history.location.state.linesBefore ?? 0));
       else openHome();
     });
   }
 
+  const visit = useRef(key);
+  if (!isLeaving.current) visit.current = key;
+
   return {
-    key,
+    key: opensAt === undefined ? "page" : "conversation",
+    visit: visit.current,
     opensAt: asked && openPlace(asked, choices),
     isGreeted: wayIn === "start",
     leavesFromLines: wayIn === "row",
     choices,
     keepPlace,
+    stepBack,
     keepChoices,
     leave: () => (history.canGoBack() ? once(() => history.back()) : once(openHome)),
     finish: () => goHome(false),

@@ -41,10 +41,12 @@ export interface ConversationOptions {
   firstChoices: Choices;
   /** Whether the neighbour says the first line at once. */
   isGreeted: boolean;
-  /** Whether Back leaves from the page with the lines, as long as nothing else was opened. */
+  /** Whether Back leaves from the page with the lines. */
   leavesFromLines: boolean;
   /** Hears what the Learner said about themselves, to keep it on the device. */
   onChoices: (choices: Choices) => void;
+  /** Goes to the line before in the history of the browser, and returns whether there is one. */
+  onStepBack: () => boolean;
   /** Hears Back on the first line, or on the page with the lines. */
   onLeave: () => void;
   /** Hears every tap and every end of a clip, just before the page changes. */
@@ -86,6 +88,7 @@ export function useConversation({
   isGreeted,
   leavesFromLines,
   onChoices,
+  onStepBack,
   onLeave,
   onBefore,
 }: ConversationOptions): Conversation {
@@ -173,7 +176,8 @@ export function useConversation({
 
   function send(event: ConversationEvent): void {
     const next = conversationRun(run, event);
-    if (next.change !== run.change) onBefore();
+    const isShown = event.type === "returned" && event.isShown;
+    if (next.change !== run.change && !isShown) onBefore();
     const startsSoon = next.saying?.part === "waits" && next.turn !== run.turn;
     if (startsSoon) {
       const url = lineAfter(next, { conversation, voice })?.clip?.url;
@@ -210,9 +214,10 @@ export function useConversation({
     },
     send(event) {
       const isFirst =
-        (place.part === "learn" && key === "hello") ||
-        (place.part === "lines" && leavesFromLines && run.change.way === "at-once");
-      if (event.type === "back" && !run.isWriting && isFirst) {
+        (place.part === "learn" && key === "hello") || (place.part === "lines" && leavesFromLines);
+      const leavesLine = event.type === "back" && !run.isWriting;
+      if (leavesLine && onStepBack()) return;
+      if (leavesLine && isFirst) {
         stop();
         onLeave();
       } else send(event);

@@ -69,7 +69,7 @@ function FirstPage() {
       return;
     }
     conversationStore.noteWayIn("start");
-    opener.onClick();
+    focusReturn.opened("landing-start");
     void router.navigate({ to: "/hello" });
   }
 

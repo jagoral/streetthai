@@ -35,11 +35,13 @@ function Conversation({ isWide }: ConversationProps) {
   const { audio, db, slower } = Route.useRouteContext();
   const {
     key,
+    visit,
     opensAt,
     isGreeted,
     leavesFromLines,
     choices,
     keepPlace,
+    stepBack,
     keepChoices,
     leave,
     finish,
@@ -60,9 +62,11 @@ function Conversation({ isWide }: ConversationProps) {
         : {
             isGreeted,
             leavesFromLines,
+            visit,
             firstPlace: opensAt,
             firstChoices: choices,
             onPlace: keepPlace,
+            onStepBack: stepBack,
             onChoices: keepChoices,
           })}
       onLeave={leave}
