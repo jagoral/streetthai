@@ -8,6 +8,7 @@ import type { StageMemory } from "../../stage/stage-memory.ts";
 import { SignInSheet } from "../account/sign-in-sheet.tsx";
 import type { PhraseSave, SavedHere } from "../saved/use-saved.tsx";
 import { CheckoutPopup } from "./checkout-popup.tsx";
+import type { Places } from "../topics/places.ts";
 import type { OfferCounts } from "./offer.ts";
 import { PaywallDesktop, PaywallDesktopFrame } from "./paywall-desktop.tsx";
 import { PaywallPhone, PaywallPhoneFrame } from "./paywall-phone.tsx";
@@ -19,6 +20,8 @@ export interface PaywallScreenProps extends PaywallOptions {
   readonly topics: readonly TopicSummary[];
   /** All Word Sets, and the locked one that led here. */
   readonly sets: readonly WordSetSummary[];
+  /** Where the Learner is. The list of Topics shows how much of each was opened. */
+  readonly places: Places;
   /** Whether the list of Topics leads to Listen to prices. */
   readonly hasPrices: boolean;
   /** Whether it leads to Listen to answers. */

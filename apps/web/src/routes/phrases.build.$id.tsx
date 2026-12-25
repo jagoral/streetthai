@@ -10,6 +10,7 @@ import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts"
 import { PhraseVoicesProvider, usePhraseVoices } from "../features/phrases/phrase-voices.tsx";
 import { SavedProvider, useSavedHere } from "../features/saved/use-saved.tsx";
 import { buildUpName, phrasesOf } from "../features/topics/topic-words.ts";
+import { usePlaces } from "../features/topics/places.ts";
 import { ByWidth } from "../stage/by-width.tsx";
 import { pageTitle } from "../lib/page-title.ts";
 
@@ -91,7 +92,8 @@ function BuildUpOnPhone() {
 
 function BuildUpOnDesktop() {
   const { buildUp } = Route.useLoaderData();
-  const { access, audio, slower, stage } = Route.useRouteContext();
+  const { access, audio, places, slower, stage } = Route.useRouteContext();
+  const here = usePlaces(places);
   const voices = usePhraseVoices();
   const { save } = useSavedHere();
   const { topic, sceneTitle, key, opensAt, opensWithReply, keepStep, openScene } = useBuildUpPage();
@@ -103,6 +105,7 @@ function BuildUpOnDesktop() {
       buildUp={buildUp}
       topic={topic}
       sceneTitle={sceneTitle}
+      places={here}
       access={known}
       memory={stage}
       audio={audio}

@@ -38,7 +38,7 @@ function PhrasesPage() {
 }
 
 function PhrasesOnPhone() {
-  const { access, content, db, focusReturn, lastAccess, listScroll, saved } =
+  const { access, content, db, focusReturn, lastAccess, listScroll, places, saved } =
     Route.useRouteContext();
   useLayoutEffect(() => listScroll.follow("phrases"), [listScroll]);
   return (
@@ -46,6 +46,7 @@ function PhrasesOnPhone() {
       topics={content.topics}
       voice={useLearnerVoice(db)}
       access={useListAccess(useAccess(access), lastAccess)}
+      places={usePlaces(places)}
       focusReturn={focusReturn}
       savedCount={useSavedRows(saved, content.phrases)?.length}
       sets={content.wordSets}

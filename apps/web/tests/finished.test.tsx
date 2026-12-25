@@ -236,7 +236,7 @@ describe("a finished Topic on a phone", () => {
 
   test("a Topic with a new phrase says nothing of the kind", async () => {
     await open("/topics/greetings", ["how-much", "takeaway"]);
-    await expect.element(link("Start: It was really delicious")).toBeVisible();
+    await expect.element(link("Continue: It was really delicious")).toBeVisible();
     expect(page.getByText(topicDone).elements()).toEqual([]);
     expect(page.getByText("Finished", { exact: true }).elements()).toEqual([]);
   });
@@ -298,7 +298,8 @@ describe("on a desktop", () => {
   test("a finished Topic says so and leads on to the next one", async () => {
     await page.viewport(1280, 800);
     await open("/topics/greetings", greetings);
-    await expect.element(page.getByText("Finished", { exact: true })).toBeVisible();
+    await expect.element(link("The Topic greetings, 3 phrases, finished, open")).toBeVisible();
+    await expect.poll(() => page.getByText("Finished", { exact: true }).elements()).toHaveLength(2);
     const next = link("Next: The Topic first-days");
     await expect.element(next).toBeVisible();
     expect(boxOf(next.element()).height).toBe(64);

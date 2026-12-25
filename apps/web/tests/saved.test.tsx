@@ -135,7 +135,8 @@ test("Back from a phrase opens its Topic at the old place, and after the first s
   const openRow = page.getByRole("link", { name: /^Open: / }).last();
   await expect.element(page.getByRole("button", { name: /^Play: / }).last()).toBeInTheDocument();
   await scrollPage(document.documentElement.scrollHeight);
-  const before = window.scrollY;
+  const isDown = window.scrollY > 300;
+  const before = Math.round(openRow.element().getBoundingClientRect().top);
   openRow.element().dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
   await expect.element(save).toBeVisible();
   await save.click();
@@ -143,7 +144,8 @@ test("Back from a phrase opens its Topic at the old place, and after the first s
 
   await page.getByRole("link", { name: "Back to Home and deliveries" }).click();
   await expect.element(heading("Home and deliveries")).toBeInTheDocument();
-  expect([before > 300, window.scrollY]).toEqual([true, before]);
+  expect(isDown).toBe(true);
+  await expect.poll(() => Math.round(openRow.element().getBoundingClientRect().top)).toBe(before);
   await page.getByRole("link", { name: "Back to Phrases" }).click();
   await expect.element(savedRow("Saved, 1 phrase")).toBeVisible();
   expect(window.scrollY).toBe(0);
@@ -159,9 +161,13 @@ test("a new visit to a Topic or Saved forgets how far an earlier one was scrolle
     await expect.poll(() => window.scrollY).toBe(0);
     await framesPassed();
     await app.router.navigate({ href: list });
-    await page.getByRole("link", { name: `Open: ${first}` }).click();
+    const row = page.getByRole("link", { name: `Open: ${first}` });
+    await expect.element(row).toBeVisible();
+    expect(window.scrollY).toBe(0);
+    row.element().dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
     await page.getByRole("link", { name: back }).click();
-    await expect.element(page.getByRole("link", { name: `Open: ${first}` })).toBeVisible();
+    const opened = list === "/saved" ? "" : " Opened before.";
+    await expect.element(page.getByRole("link", { name: `Open: ${first}${opened}` })).toBeVisible();
     expect(window.scrollY).toBe(0);
   };
   await visit("/topics/first-days", "Not spicy, please.", "Back to First days");
@@ -253,7 +259,7 @@ test("leaving a removed phrase ends the visit: opened again from its Topic, a ne
   await expect.poll(app.stored).toEqual(["pay-cash"]);
   await page.getByRole("link", { name: "Back to First days" }).click();
   await page.getByRole("button", { name: "Play: How much is this?" }).last().click();
-  await page.getByRole("link", { name: "Open: How much is this?" }).click();
+  await page.getByRole("link", { name: "Open: How much is this? Opened before." }).click();
   await save.click();
   await expect.poll(app.stored).toEqual(["how-much", "pay-cash"]);
 });

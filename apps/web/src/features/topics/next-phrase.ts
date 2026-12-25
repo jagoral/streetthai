@@ -4,6 +4,7 @@ import {
   type SceneSummary,
   type TopicSummary,
 } from "@streetthai/content";
+import { openedIds } from "./opened-phrases.ts";
 import { placesAfter, type Places } from "./places.ts";
 
 /** The phrase that comes next for the Learner, and the Scene it stands in. */
@@ -69,7 +70,7 @@ export function topicOpenedLast(
 
 function nextIn(walk: readonly Step[], places: Places): NextPhrase | undefined {
   const step = phraseToOpen(walk, places);
-  return step && { ...step, isRepeat: knownIn(places).has(step.phrase.id) };
+  return step && { ...step, isRepeat: openedIds(places).has(step.phrase.id) };
 }
 
 /**
@@ -82,7 +83,7 @@ function phraseToOpen<Item extends Pick<NextPhrase, "phrase">>(
   places: Places,
 ): Item | undefined {
   const { opened, recent } = places;
-  const known = knownIn(places);
+  const known = openedIds(places);
   const isNew = ({ phrase }: Item) => !known.has(phrase.id);
   return (
     walk.slice(latestIn(walk, opened) + 1).find(isNew) ??
@@ -90,10 +91,6 @@ function phraseToOpen<Item extends Pick<NextPhrase, "phrase">>(
     walk[latestIn(walk, recent) + 1] ??
     walk[0]
   );
-}
-
-function knownIn({ opened }: Places): ReadonlySet<string> {
-  return new Set(opened.map((id) => currentPhraseId(id)));
 }
 
 /** Where the last of `ids` that is in `walk` stands there, or -1. */

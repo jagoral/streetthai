@@ -1,3 +1,4 @@
+import { noPlaces } from "../src/features/topics/places.ts";
 import { designTokens } from "@streetthai/ui";
 import { useParams } from "@tanstack/react-router";
 import { useState, type PropsWithChildren } from "react";
@@ -270,6 +271,7 @@ function mount(
     return (
       <PhrasesDesktop
         topic={topic}
+        places={noPlaces}
         card={{ ...card, ...change }}
         access={access}
         audio={audio}

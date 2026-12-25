@@ -92,11 +92,11 @@ describe("a Topic on a phone", () => {
     expect(app.audio.started).toEqual([]);
   });
 
-  test("Start opens the first phrase that is new, and once all are known the button leads on to the next Topic", async () => {
+  test("Start becomes Continue, which opens the first phrase that is new, and once all are known the button leads on to the next Topic", async () => {
     const app = await open("/topics/greetings");
     for (const [opened, next] of [
-      ["how-much", "Start: I'll take it to go, please"],
-      ["takeaway", "Start: It was really delicious"],
+      ["how-much", "Continue: I'll take it to go, please"],
+      ["takeaway", "Continue: It was really delicious"],
       ["delicious", "Next: The Topic first-days"],
     ] as const) {
       await app.router.navigate({ to: "/phrases/$id", params: { id: opened } });
@@ -237,7 +237,7 @@ describe("a Topic on a phone", () => {
 
   test("the way back from a phrase finds the row that opened it, with its arrow, and Start too", async () => {
     await open("/topics/greetings");
-    const arrow = link("Open: It was really delicious.");
+    const arrow = page.getByRole("link", { name: /^Open: It was really delicious\./ });
     const row = button("Play: It was really delicious.");
     const back = link("Back to The Topic greetings");
     await row.click();
@@ -245,9 +245,9 @@ describe("a Topic on a phone", () => {
     await back.click();
     await expect.element(arrow).toHaveFocus();
     expect(getComputedStyle(arrow.element()).opacity).toBe("1");
-    await page.getByRole("link", { name: /^Start: / }).click();
+    await page.getByRole("link", { name: /^Continue: / }).click();
     await back.click();
-    await expect.element(page.getByRole("link", { name: /^Start: / })).toHaveFocus();
+    await expect.element(page.getByRole("link", { name: /^Continue: / })).toHaveFocus();
   });
 
   test("a swipe goes on in the Topic, and after its last phrase nothing opens", async () => {
@@ -271,8 +271,8 @@ describe("a Topic on a phone", () => {
     const done = link("Done");
     await expect.element(done).toHaveFocus();
     await done.click();
-    await expect.element(link("Open: It was really delicious.")).toHaveFocus();
-    await expect.element(link("Open: It was really delicious.")).toBeInViewport();
+    await expect.element(link("Open: It was really delicious. Opened before.")).toHaveFocus();
+    await expect.element(link("Open: It was really delicious. Opened before.")).toBeInViewport();
     expect(app.address()).toBe("/topics/greetings");
   });
 
@@ -357,7 +357,7 @@ describe("on a desktop", () => {
   test("Phrases opens the Topic the Learner is in, and later the one that was open last", async () => {
     const app = await open("/phrases/pay-cash");
     await app.router.navigate({ to: "/phrases" });
-    await expect.element(link("The Topic first-days, 1 phrase, open")).toBeVisible();
+    await expect.element(link("The Topic first-days, 1 phrase, finished, open")).toBeVisible();
     await link("The Topic shopping, 2 phrases, locked").click();
     await expect.element(heading("The Topic shopping")).toBeVisible();
     await app.router.navigate({ to: "/phrases" });
@@ -408,7 +408,7 @@ describe("on a desktop", () => {
       await framesPassed();
       expect(openStage().scrollTop).toBe(40);
       await link("The Topic first-days, 1 phrase").click();
-      await link("The Topic greetings, 3 phrases").click();
+      await link("The Topic greetings, 3 phrases, 1 opened").click();
       await expect.element(heading("The Topic greetings")).toBeVisible();
       await framesPassed();
       expect(openStage().scrollTop).toBe(0);
@@ -434,9 +434,9 @@ describe("on a desktop", () => {
     await framesPassed();
     expect(openSounds().scrollTop).toBeLessThan(before);
     app.router.history.back();
-    await expect.element(link("First days, 15 phrases, open")).toBeInTheDocument();
+    await expect.element(link("First days, 15 phrases, 1 opened, open")).toBeInTheDocument();
     await framesPassed();
-    const row = boxOf(link("First days, 15 phrases, open").element());
+    const row = boxOf(link("First days, 15 phrases, 1 opened, open").element());
     const box = boxOf(openSounds());
     expect([row.top >= box.top, row.bottom <= box.bottom]).toEqual([true, true]);
   });

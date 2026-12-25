@@ -1,3 +1,4 @@
+import { noPlaces } from "../src/features/topics/places.ts";
 import type { Voice } from "@streetthai/content";
 import { useState } from "react";
 import { expect, test } from "vitest";
@@ -309,6 +310,7 @@ async function open(
                 buildUp={buildUp}
                 topic={topic}
                 sceneTitle="Lek calls out"
+                places={noPlaces}
                 access={free}
                 memory={memory}
                 audio={audio}

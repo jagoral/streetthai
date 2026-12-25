@@ -1,3 +1,4 @@
+import { noPlaces } from "../src/features/topics/places.ts";
 import type { Voice } from "@streetthai/content";
 import { useParams } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
@@ -369,6 +370,7 @@ function Phrases({ id, ...stage }: Omit<ScreenParts, "voice" | "onVoiceChange">)
   return (
     <PhrasesDesktop
       topic={topicOfCards(cards)}
+      places={noPlaces}
       card={cards.find((card) => card.id === id) ?? phraseCard("how-much")}
       access={{ hasPaidAccess: false, passEndedAt: null }}
       voices={usePhraseVoices()}
