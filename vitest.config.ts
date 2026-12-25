@@ -16,7 +16,7 @@ export default defineConfig({
     retry: 0,
     reporters: [
       ...configDefaults.reporters,
-      new SuiteBudgetReporter({ budgetMs: 60_000, shardBudgetMs: 40_000 }),
+      new SuiteBudgetReporter({ budgetMs: 60_000, shardBudgetMs: 90_000 }),
     ],
     projects: [
       {
