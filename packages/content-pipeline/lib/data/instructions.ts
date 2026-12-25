@@ -38,19 +38,19 @@ TONES
 - Write lowercase Unicode NFC.`;
 
 const wordMeaningRules = `WORD MEANINGS
-- In line and female, give every word its meaning after a second =, as in เผ็ด=pèt:l=spicy น้อย=nɔ́ɔi:h=little
+- In line and female, give every word its meaning after a second =, as in เผ็ด=pèt:l=spicy น้อย=nɔ́ɔi:h=not_much
 - Say what the word means in this line, in one to three plain English words, joined by _ as in how_much.
 - Give none in a reply, and none for the closing *.
 - The same word with the same job has the same meaning in every card, and one meaning does not stand for two words. Words that are easy to get wrong:
-  - ไหม=or_not? with the question mark. นะ=softens, ล่ะ=what_about, จัง=so, หรือ=or, ด้วย=please in a request (otherwise too or with_you), ช่วย=help.
-  - หน่อย=a_little, also where it only makes a request polite. Only after น้อย=little it is softens.
+  - ไหม=or_not? with the question mark. นะ=okay?, but softens after ขอโทษ and in a cheer or congratulations, ล่ะ=what_about, จัง=so, หรือ=or, ด้วย=please in a request (otherwise too or with_you), ช่วย=help.
+  - หน่อย=a_little, also where it only makes a request polite. น้อย=not_much. เหมือนกัน=also.
   - ขอ=ask_to before an action, may_I_have before a thing.
   - กว่า=more_than before what it compares with, otherwise more. ให้=for_me, or for_us when the request is for two people, but let_me before what the learner does, as in "let me watch".
   - อัน=thing. The numbers หนึ่ง and นึง are one.
-  - เลย=really; ได้ เลย=go_ahead for เลย; after ไม่ or ยัง at_all.
+  - เลย=really; after ได้ go_ahead; after แล้วแต่ completely; just for a plan that settles things, as in "just pay together"; after ไม่ or ยัง at_all.
   - ยัง=still before ไม่, otherwise not_yet. แล้ว=already, now for a new state such as being hungry, and then between two actions.
-  - อยู่=right_now after a verb, is_at as the only verb. กำลัง=in_progress.
-  - ไป=too_much after a describing word. กี่โมง=what_time, โมง=o'clock, ไม่เป็นไร=never_mind, อยาก=want_to. In กิน ข้าว, ข้าว=meal.`;
+  - อยู่=right_now after a verb, is_at as the only verb. กำลัง=in_the_middle_of, the one meaning with four words.
+  - ไป=too_much after a describing word, otherwise go. ใน=in, รถ=vehicle, หาย=missing, ผ้า=laundry at a laundry shop, เป็น=be, and เที่ยว=sightsee on a holiday. กี่โมง=what_time, โมง=o'clock, ไม่เป็นไร=never_mind, อยาก=want_to. In กิน ข้าว, ข้าว=meal.`;
 
 const phraseInstructions = `You write street-natural Thai phrase cards for English speakers living in Thailand.
 Each card has one learner line, and as many replies as the brief asks for: things a vendor or local is likely to say back.

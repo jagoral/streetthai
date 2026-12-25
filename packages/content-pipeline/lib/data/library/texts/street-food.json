@@ -146,7 +146,7 @@
   "less-ice": {
     "meaning": "Less ice, please.",
     "tip": "Say it as you order, before they fill the glass with ice.",
-    "line": "น้ำแข็ง=nám:h-kɛ̌ng:r=ice น้อย=nɔ́ɔi:h=little *",
+    "line": "น้ำแข็ง=nám:h-kɛ̌ng:r=ice น้อย=nɔ́ɔi:h=not_much *",
     "replies": [
       {
         "meaning": "Is this much okay?",
@@ -162,8 +162,8 @@
   },
   "less-spicy": {
     "meaning": "A bit less spicy, please.",
-    "tip": "The dish will still have some chili. For none at all, say mâi sài prík (no chili).",
-    "line": "เผ็ด=pèt:l=spicy น้อย=nɔ́ɔi:h=little หน่อย=nɔ̀i:l=softens *",
+    "tip": "Nɔ̀i means a little, but here it only softens the request. For no chili at all, say mâi sài prík.",
+    "line": "เผ็ด=pèt:l=spicy น้อย=nɔ́ɔi:h=not_much หน่อย=nɔ̀i:l=a_little *",
     "replies": [
       {
         "meaning": "Sure, I can do that.",

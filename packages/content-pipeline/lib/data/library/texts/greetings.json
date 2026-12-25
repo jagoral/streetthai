@@ -126,7 +126,7 @@
   "im-off-see-you": {
     "meaning": "I'm off, see you!",
     "tip": "Say it to friends just as you leave, and use bpai gɔ̀ɔn ná alone if you do not need the \"see you\".",
-    "line": "ไป=bpai:m=go ก่อน=gɔ̀ɔn:l=first นะ=ná:h=softens _ แล้ว=lɛ́ɛo:h=then เจอ=jəə:m=meet กัน=gan:m=each_other *",
+    "line": "ไป=bpai:m=go ก่อน=gɔ̀ɔn:l=first นะ=ná:h=okay? _ แล้ว=lɛ́ɛo:h=then เจอ=jəə:m=meet กัน=gan:m=each_other *",
     "replies": [
       {
         "meaning": "See you!",
@@ -268,7 +268,7 @@
   "take-care": {
     "meaning": "Have a safe trip!",
     "tip": "Say this to someone leaving on a journey. After ná, women say ká, even when it is not a question.",
-    "line": "เดินทาง=dəən:m-taang:m=travel ปลอดภัย=bplɔ̀ɔt:l-pai:m=safely นะ=ná:h=softens *",
+    "line": "เดินทาง=dəən:m-taang:m=travel ปลอดภัย=bplɔ̀ɔt:l-pai:m=safely นะ=ná:h=okay? *",
     "replies": [
       {
         "meaning": "Thank you, you take care too!",

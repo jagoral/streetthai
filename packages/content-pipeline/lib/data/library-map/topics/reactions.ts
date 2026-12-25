@@ -197,7 +197,7 @@ export const reactions: MapTopic = {
           id: "dont-know",
           meaning: "I don't know.",
           intent: "Say you do not know, politely.",
-          hint: 'The tip explains that mʉ̌an-gan does not mean "too" or "either" here, but makes the line softer. Its Word Meaning is softens, not either.',
+          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Mʉ̌an-gan means also, but here it only makes the line sound softer.",
           sentence: "statement",
           to: "friend",
           verbs: [],

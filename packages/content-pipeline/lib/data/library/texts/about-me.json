@@ -184,7 +184,7 @@
   "on-holiday": {
     "meaning": "I'm here on holiday.",
     "tip": "Say maa tam-ngaan if you came to work, or maa rian if you came to study.",
-    "line": "มา=maa:m=come เที่ยว=tîao:f=travel *",
+    "line": "มา=maa:m=come เที่ยว=tîao:f=sightsee *",
     "replies": [
       {
         "meaning": "Where have you been so far?",
