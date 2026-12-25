@@ -1,0 +1,31 @@
+"""python3 app.py: writes the picture of each dish that the app loads, both drawings in one file, the list of them, and their colours in both themes."""
+import pathlib,re
+from art import dish_art
+APP=pathlib.Path(__file__).resolve().parents[2]/'apps/web/src/features/food/pictures'
+# The dish of the app, the drawing, and what the order of the app names. Boat noodles are missing: the app orders them with pork, and the drawing has beef.
+DISHES={'pad-kra-pao':('holy-basil',{}),'khao-soi':('khao-soi',{}),'som-tam':('papaya-salad',{}),'pad-thai':('pad-thai',{'shrimp':True}),'tom-yum-goong':('tom-yum',{}),'tom-kha-gai':('tom-kha',{}),
+ 'green-curry':('green-curry',{}),'panang-curry':('panang-curry',{}),'gai-yang':('grilled-chicken',{}),'pad-see-ew':('pad-see-ew',{}),'khao-kai-jiao':('omelette-rice',{}),'mango-sticky-rice':('mango-sticky-rice',{})}
+COLOURS={'rim':('#a3b5d0','#6a6a73'),'plate':('#dfe7f2','#2f2f34'),'bowl':('#8197b8','#4d4d55'),'spoon':('#a9bad3','#dcdce4'),'white':('#ffffff','#f6f6f9'),'rice':('#a9bad3','#cfcfd9'),
+ 'rice2':('#e6ebf3','#f3f3f6'),'herb':('#9dae5e','#aebd74'),'sprout':('#fffef2','#f7f6e6'),'sprout2':('#c3c78e','#d9dcb4')}   # light, dark
+SIZES={'large':88,'small':72}   # px on the phone; from 76 down food.py draws the simpler one
+HEX='#[0-9a-fA-F]{6}'
+def drawing(name,size,choices):
+    "the drawing with a variable for each colour that differs by theme"
+    light,dark=(dish_art(name,size,d,**choices) for d in(False,True));assert light and dark,f'{name}: no true picture'
+    parts,colours=re.split(HEX,light),list(zip(re.findall(HEX,light),re.findall(HEX,dark)));assert parts==re.split(HEX,dark),f'{name}: the themes differ in more than colour'
+    names={pair:f'var(--dish-{k})' for k,pair in COLOURS.items()}
+    body=parts[0]+''.join((a if a==b else names[a,b])+rest for (a,b),rest in zip(colours,parts[1:]))
+    return re.sub(' data-n="[^"]*"','',re.sub('^<svg[^>]*>|</svg>$','',body))
+def file(name,choices):
+    return '<svg xmlns="http://www.w3.org/2000/svg">'+''.join(f'<symbol id="{k}" viewBox="0 0 200 200" overflow="visible">{drawing(name,size,choices)}</symbol>' for k,size in SIZES.items())+'</svg>\n'
+def css():
+    block=lambda who,dark:who+' {\n'+''.join(f'  --dish-{k}: {v[dark]};\n' for k,v in COLOURS.items())+'}\n'
+    return '/* Written by tools/food-art/app.py. */\n'+block(':root',0)+'\n'+block('.dark',1)
+def index():
+    word=lambda n:re.sub('-(.)',lambda m:m[1].upper(),n)
+    return '/** Written by tools/food-art/app.py: the file of each dish that has a picture. */\n'+''.join(f'import {word(n)} from "./{n}.svg?url&no-inline";\n' for n in sorted(DISHES))+'\nexport const dishPictureFiles: Readonly<Record<string, string>> = {\n'+''.join(f'  "{n}": {word(n)},\n' for n in sorted(DISHES))+'};\n'
+if __name__=='__main__':
+    APP.mkdir(exist_ok=True)
+    for old in APP.glob('*.svg'):old.unlink()
+    for dish,(name,choices) in DISHES.items():(APP/f'{dish}.svg').write_text(file(name,choices))
+    (APP/'colours.css').write_text(css());(APP/'files.ts').write_text(index())

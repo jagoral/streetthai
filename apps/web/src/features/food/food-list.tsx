@@ -1,9 +1,9 @@
 import type { Dish, Voice } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import { AppShell, BodyText } from "../../components/app-shell.tsx";
-import { Chevron } from "../../components/chevron.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import { DEFAULT_LEARNER_VOICE } from "../learner/use-learner-voice.ts";
+import { DishPicture } from "./dish-picture.tsx";
 import { orderParts } from "./order-parts.ts";
 
 export interface FoodListProps {
@@ -13,7 +13,8 @@ export interface FoodListProps {
 
 /**
  * The Food tab: one row per loaded dish with its name and the dish alone as tone syllables, without how
- * many and the polite word. A row opens its dish page with the order to show the vendor.
+ * many and the polite word, and its picture when there is a true one. A row opens its dish page with the
+ * order to show the vendor.
  */
 export function FoodList({ dishes, voice = DEFAULT_LEARNER_VOICE }: FoodListProps) {
   return (
@@ -21,7 +22,7 @@ export function FoodList({ dishes, voice = DEFAULT_LEARNER_VOICE }: FoodListProp
       {dishes.length === 0 ? (
         <BodyText>No dishes yet.</BodyText>
       ) : (
-        <ul className="-mx-3 flex flex-col gap-1 pt-2">
+        <ul className="@container -mx-3 flex flex-col gap-1 pt-2">
           {dishes.map(({ slug, name, sentences }) => (
             <li key={slug}>
               <Link
@@ -41,7 +42,7 @@ export function FoodList({ dishes, voice = DEFAULT_LEARNER_VOICE }: FoodListProp
                     tune={`food/${slug}`}
                   />
                 </span>
-                <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
+                <DishPicture slug={slug} />
               </Link>
             </li>
           ))}
