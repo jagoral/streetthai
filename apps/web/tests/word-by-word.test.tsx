@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { mountApp, useAppPage } from "./app-harness.tsx";
-import { buildUpCatalog, meantCard } from "./build-up-library.ts";
+import { buildUpCatalog, meantCard, meantReplyCatalog } from "./build-up-library.ts";
 import { boxOf } from "./screen-checks.ts";
 
 useAppPage("streetthai-word-by-word-test");
@@ -23,13 +23,7 @@ test("on a phone the row opens in place, a tap on a word plays it, and the next 
   const said = words.getByRole("button");
   await expect.element(said.first()).toBeVisible();
   expect(isClosed()).toBe(false);
-  expect(said.elements().map((word) => word.lastElementChild?.textContent)).toEqual([
-    "scan",
-    "pay",
-    "can",
-    "or not?",
-    "polite word",
-  ]);
+  expect(meaningsIn(words.element())).toEqual(["scan", "pay", "can", "or not?", "polite word"]);
   await said.first().click();
   const { timing } = meantCard("pay-by-scan").lines.male.clip ?? {};
   expect(audio.parts).toEqual([{ from: 0, to: timing?.ends[1] }]);
@@ -40,6 +34,33 @@ test("on a phone the row opens in place, a tap on a word plays it, and the next 
   await expect.element(page.getByRole("heading", { name: "How much is this?" })).toBeVisible();
   await more.click();
   await expect.element(row).toHaveAttribute("aria-expanded", "true");
+});
+
+test("on the replies More explains the large line, says whose it is, and has no row for a line without meanings", async () => {
+  await page.viewport(390, 844);
+  const { audio } = await mountApp(`${scan}/replies`, { content: meantReplyCatalog });
+  await more.click();
+  await row.click();
+  const theirs = page.getByRole("list", { name: "They may say: You can scan right here" });
+  await expect.element(theirs).toBeVisible();
+  expect(meaningsIn(theirs.element())).toEqual(["scan", "here", "can", "go ahead", "polite word"]);
+  await theirs.getByRole("button").nth(1).click();
+  const [reply] = meantCard("pay-by-scan").replyVariants;
+  const { starts, ends } = reply?.lines.male.clip?.timing ?? {};
+  expect(audio.parts).toEqual([{ from: starts?.[2], to: ends?.[3] }]);
+
+  await userEvent.keyboard("{Escape}");
+  await page.getByRole("button", { name: "Next reply" }).click();
+  await more.click();
+  await expect.element(page.getByRole("button", { name: "Show to Local" })).toBeVisible();
+  await expect.element(row).not.toBeInTheDocument();
+
+  await userEvent.keyboard("{Escape}");
+  await page.getByRole("button", { name: /^Play: Can I pay by scanning/ }).click();
+  await more.click();
+  await expect.element(row).toHaveAttribute("aria-expanded", "true");
+  const yours = page.getByRole("list", { name: "You say: Can I pay by scanning a QR code?" });
+  expect(meaningsIn(yours.element())).toEqual(["scan", "pay", "can", "or not?", "polite word"]);
 });
 
 test("a phrase without Word Meanings has no row, no switch, and W does nothing", async () => {
@@ -116,6 +137,10 @@ test("on a phone a meaning is nearer to its own stroke than to the row of words 
   const toNextRow = (tops[1] ?? 0) - boxOf(meaning).bottom;
   expect(toNextRow).toBeGreaterThan(toStroke);
 });
+
+function meaningsIn(list: Element): readonly (string | null | undefined)[] {
+  return [...list.querySelectorAll("button")].map((word) => word.lastElementChild?.textContent);
+}
 
 function meanings(): readonly (string | null)[] {
   return [...document.querySelectorAll('[data-slot="word-meaning"]')].map((one) => one.textContent);
