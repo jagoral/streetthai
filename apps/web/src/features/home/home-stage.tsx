@@ -110,6 +110,7 @@ export function HomeStage({
       },
     },
   });
+  const openedHere = next?.scene.phrases.filter(({ id }) => opened.has(id)).length ?? 0;
   const player = isWaiting ? { ...openAndPlay, toggle() {} } : openAndPlay;
   const isSilent = card !== undefined && url === undefined;
   useStageKeys({
@@ -188,11 +189,13 @@ export function HomeStage({
             />
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <p className="flex flex-wrap items-center gap-x-3.5 text-ui-sm grand:text-ui-md">
-                {next.isRepeat && <span>Repeat from here</span>}
                 <span className="text-muted-foreground">{next.topic.title}</span>
                 <span>{next.scene.title}</span>
                 <SceneMark scene={next.scene} voice={voice} next={next.index} opened={opened} />
                 <span className="sr-only">{`${next.index + 1} of ${next.scene.phrases.length}`}</span>
+                <span className="text-muted-foreground">
+                  {`${openedHere} of ${next.scene.phrases.length} opened`}
+                </span>
                 {line.clip?.source === "preview" && (
                   <span className="ml-auto text-muted-foreground">Preview Audio</span>
                 )}
@@ -250,7 +253,6 @@ export function HomeStage({
                 type="button"
                 data-practice=""
                 aria-label="Previous phrase"
-                title="Previous phrase"
                 aria-keyshortcuts="ArrowLeft"
                 onMouseDown={keepFocus}
                 onClick={({ currentTarget }) => {
@@ -259,9 +261,10 @@ export function HomeStage({
                   }
                   openPrevious();
                 }}
-                className={cn(wayClassName, "w-13 justify-center")}
+                className={cn(wayClassName, "gap-2 pr-5 pl-4")}
               >
                 <Chevron direction="back" className="size-4.5" />
+                Previous
               </button>
             )}
             <button

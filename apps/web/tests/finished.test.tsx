@@ -253,7 +253,6 @@ describe("on a desktop", () => {
     await open("/", everyFree);
     await expect.element(heading(allFree)).toBeVisible();
     await expect.element(heading("How much is this?")).toBeVisible();
-    await expect.element(page.getByText("Repeat from here", { exact: true })).toBeVisible();
     await expect.element(page.getByRole("button", { name: "Next phrase" })).toBeVisible();
     const main = page.getByRole("main").element();
     await settle(main);

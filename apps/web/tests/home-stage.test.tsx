@@ -77,7 +77,6 @@ test("Next phrase opens and plays the next one, through every free Scene, and st
     await expect.poll(() => audio.started.at(-1)).toBe(phraseCard(id).lines.male.clip?.url);
     expect(places.read().recent.at(-1)).toBe(id);
   }
-  await expect.element(page.getByText("Repeat from here", { exact: true })).toBeVisible();
   expect(audio.started).toHaveLength(inOrder.length);
 });
 
@@ -103,6 +102,7 @@ test("Previous phrase goes back and plays, and Next phrase then leads through th
   expect(boxOf(nextPhrase().element())).toEqual(place);
   expect(places.read().opened).toEqual(opened);
   expect(coloured().slice(0, 4)).toEqual([true, true, true, false]);
+  await expect.element(page.getByText("3 of 5 opened", { exact: true })).toBeVisible();
 
   for (const { meaning } of [second, third, fourth]) {
     await nextPhrase().click();
@@ -169,6 +169,7 @@ test("a phrase that was passed over has a grey stroke, also before the one that 
   mountHome({ opened: ["takeaway"] });
   await expect.element(phrase("Less sweet, please.")).toBeVisible();
   expect(coloured()).toEqual([false, true, false, false, false]);
+  await expect.element(page.getByText("1 of 5 opened", { exact: true })).toBeVisible();
 });
 
 test("the polite word changes the words without playing, and a click on it keeps Space for Play", async () => {
