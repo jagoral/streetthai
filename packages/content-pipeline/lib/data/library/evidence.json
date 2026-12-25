@@ -390,6 +390,7 @@
     "ประจำตัว": [],
     "ประตู": ["bprà-dtuu"],
     "ประมาณ": ["bprà-maan"],
+    "ประเทศ": ["bprà-têet", "bprà-têet-sà-"],
     "ปลอด": ["bplɔ̀ɔt"],
     "ปลอดภัย": ["bplɔ̀ɔt-pai"],
     "ปลั๊ก": ["bplák"],
@@ -849,6 +850,7 @@
     "เต็มที่": ["dtem-tîi"],
     "เต้น": ["dtên"],
     "เทพ": ["têep", "têep-", "têep-pá-"],
+    "เทศ": ["têet", "têet-sà-"],
     "เที่ยง": ["tîiang"],
     "เที่ยงคืน": ["tîiang-kʉʉn"],
     "เที่ยว": ["tîao"],
@@ -1123,6 +1125,11 @@
       "within": 66,
       "commonerOrder": null
     },
+    "กลับแล้วเหรอ": {
+      "whole": 19,
+      "within": 131,
+      "commonerOrder": null
+    },
     "กลัว": {
       "whole": 80,
       "within": 33099,
@@ -1356,6 +1363,11 @@
     "กุ๊ก": {
       "whole": 1,
       "within": 3369,
+      "commonerOrder": null
+    },
+    "ก็เอาร่มไปสิ": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "ก่อน": {
@@ -2638,6 +2650,11 @@
       "within": 5,
       "commonerOrder": null
     },
+    "ตรงไหนยากที่สุด": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "ตลกมาก": {
       "whole": 70,
       "within": 658,
@@ -2886,6 +2903,11 @@
     "ถ้วย": {
       "whole": 13,
       "within": 2243,
+      "commonerOrder": null
+    },
+    "ถ้าฝนตกไม่ไปนะ": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "ถ้ารถติดก็ชั่วโมงหนึ่ง": {
@@ -3428,6 +3450,11 @@
       "within": 13,
       "commonerOrder": null
     },
+    "ประเทศพี่มีอาหารไทยไหม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "ปลั๊กอยู่ริมหน้าต่าง": {
       "whole": 0,
       "within": 0,
@@ -3788,6 +3815,11 @@
       "within": 1,
       "commonerOrder": null
     },
+    "พูดได้เยอะแล้ว": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "พูดไทย": {
       "whole": 0,
       "within": 4,
@@ -3989,6 +4021,11 @@
       "commonerOrder": null
     },
     "มาเที่ยวบ้านเราบ้างนะ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "มาเพราะชอบอาหารไทย": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -4291,6 +4328,11 @@
     "ยาก": {
       "whole": 22,
       "within": 208429,
+      "commonerOrder": null
+    },
+    "ยากแต่สนุก": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "ยาย": {
@@ -7088,6 +7130,11 @@
       "within": 8114,
       "commonerOrder": null
     },
+    "เหนื่อยแล้วกลับก่อนนะ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "เหนื่อยไหม": {
       "whole": 35,
       "within": 111,
@@ -7668,6 +7715,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "โอเคพักเยอะๆนะ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "โอเคเจอกัน": {
       "whole": 13,
       "within": 65,
@@ -7691,6 +7743,11 @@
     "โอเคโอเคขอโทษ": {
       "whole": 1,
       "within": 1,
+      "commonerOrder": null
+    },
+    "โอเคไปวันอื่นกัน": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "โอ๊ยเจ็บ": {

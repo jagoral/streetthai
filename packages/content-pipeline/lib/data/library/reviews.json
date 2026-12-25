@@ -2357,6 +2357,54 @@
       "date": "2026-12-24"
     }
   ],
+  "came-for-the-food": [
+    {
+      "textHash": "0894d6068d543b5906e82d4da1475f083b814e3c49e7cdb9a3c88e78b83bab9b",
+      "backTranslation": {
+        "line": "I came because I like Thai food. (who came and where to is left out; polite, male speaker)",
+        "replies": [
+          "Which dish do you like most?",
+          "Is there Thai food in your country? (addresses the listener as an older brother or sister)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "Reply 1 fits the line, but its word for \"dish\" is the word for a plate, which people use mostly when the plates are on the table. About food in general, a local would simply ask what the learner likes most."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "3b980edffee336a60ac3f92f233f3612aee3ce216ab1b8c595c56a2f6d57b014",
+      "backTranslation": {
+        "line": "I came because I like Thai food. (who came and where to is left out; polite, male speaker)",
+        "replies": [
+          "What do you like most?",
+          "Is there Thai food in your country? (addresses the listener as an older brother or sister)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "came-with-partner": [
     {
       "textHash": "bf1bcb2795cc3aa5957ae108db1054f8764cd148e939c0e81c1084adda43e898",
@@ -3988,6 +4036,27 @@
         "This is meant to be the more polite version, but the opening apology ends only in the softener, with no polite particle of its own. To a stranger or an older vendor that opening sounds casual, like talking to a friend. Put the polite particle on the apology as well."
       ],
       "better": "ขอโทษครับ อันนี้ไม่ได้สั่งครับ",
+      "date": "2026-12-25"
+    }
+  ],
+  "difficult-but-fun": [
+    {
+      "textHash": "fe43b3890c4f5a6c62e577e53088e9302d2be6062a9cec5baa4caf5c53f29427",
+      "backTranslation": {
+        "line": "It's hard but fun. (what is hard is left out, so it needs a topic before it; polite, male speaker)",
+        "replies": ["You can already say a lot.", "Which part is the hardest?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
       "date": "2026-12-25"
     }
   ],
@@ -10603,6 +10672,52 @@
       "date": "2026-12-24"
     }
   ],
+  "not-going-if-it-rains": [
+    {
+      "textHash": "b660ae35bfc47d641c2f529cab568e49e005e6b975d7549c4a45fad899af041c",
+      "backTranslation": {
+        "line": "If it rains, I'm not going, okay? (who is not going is left out, so it could also be \"we\"; polite, male speaker)",
+        "replies": [
+          "Okay, let's go another day.",
+          "Just take an umbrella, then! (a friendly, slightly teasing push, as if the answer were obvious)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "d268982229584db8844e3072e8d387165cdaa2d078895e113b332baa75ad8d76",
+      "backTranslation": {
+        "line": "If it rains, I'm not going, okay? (who is not going is left out, so it could also be \"we\"; polite, male speaker)",
+        "replies": [
+          "Okay, let's go another day.",
+          "Just take an umbrella, then! (a friendly, slightly teasing push)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "not-married-yet": [
     {
       "textHash": "06c41a8b7ee508ace5f5f46fb2ff18466690447899c0437e9234783449d00fa9",
@@ -15811,6 +15926,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "tired-so-going-home": [
+    {
+      "textHash": "67ba20678d5dad7e3f4d4b5868f7f13374ab05e3f0301e3986215d17d2af9cc1",
+      "backTranslation": {
+        "line": "I'm tired now. I'm heading back, okay? (said when leaving before the others; polite, male speaker)",
+        "replies": ["Okay, get plenty of rest.", "You're going back already? (mild surprise)"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "to-hospital": [
