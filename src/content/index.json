@@ -938,6 +938,30 @@
         "status": "generated",
         "meaning": "Can I?",
         "isVoiced": true
+      },
+      {
+        "id": "build-be-at",
+        "status": "generated",
+        "meaning": "is at",
+        "isVoiced": true
+      },
+      {
+        "id": "build-where-is-it",
+        "status": "generated",
+        "meaning": "Where is it?",
+        "isVoiced": true
+      },
+      {
+        "id": "build-put-in",
+        "status": "generated",
+        "meaning": "put in",
+        "isVoiced": true
+      },
+      {
+        "id": "build-leave-out",
+        "status": "generated",
+        "meaning": "leave out",
+        "isVoiced": true
       }
     ],
     "prices": [],
@@ -960,6 +984,44 @@
         "tones": {
           "male": ["falling", "high", "low"],
           "female": ["falling", "high", "low"]
+        }
+      },
+      {
+        "id": "build-up-be-at",
+        "steps": [
+          {
+            "word": "build-be-at"
+          },
+          {
+            "word": "build-where-is-it"
+          },
+          {
+            "phrase": "where-toilet"
+          }
+        ],
+        "meaning": "is at",
+        "tones": {
+          "male": ["low", "rising", "falling"],
+          "female": ["low", "rising", "falling"]
+        }
+      },
+      {
+        "id": "build-up-put-in",
+        "steps": [
+          {
+            "word": "build-put-in"
+          },
+          {
+            "word": "build-leave-out"
+          },
+          {
+            "phrase": "no-chili"
+          }
+        ],
+        "meaning": "put in",
+        "tones": {
+          "male": ["low", "falling", "high"],
+          "female": ["low", "falling", "high"]
         }
       }
     ]
@@ -2942,6 +3004,24 @@
         "status": "generated",
         "meaning": "have sunscreen",
         "isVoiced": true
+      },
+      {
+        "id": "build-pay",
+        "status": "generated",
+        "meaning": "pay",
+        "isVoiced": true
+      },
+      {
+        "id": "build-pay-separately",
+        "status": "generated",
+        "meaning": "pay separately",
+        "isVoiced": true
+      },
+      {
+        "id": "build-can-pay-separately",
+        "status": "generated",
+        "meaning": "can pay separately",
+        "isVoiced": true
       }
     ],
     "prices": [],
@@ -2964,6 +3044,28 @@
         "tones": {
           "male": ["mid", "mid", "high"],
           "female": ["mid", "mid", "high"]
+        }
+      },
+      {
+        "id": "build-up-pay",
+        "steps": [
+          {
+            "word": "build-pay"
+          },
+          {
+            "word": "build-pay-separately"
+          },
+          {
+            "word": "build-can-pay-separately"
+          },
+          {
+            "phrase": "split-bill"
+          }
+        ],
+        "meaning": "pay",
+        "tones": {
+          "male": ["low", "falling", "falling", "high"],
+          "female": ["low", "falling", "falling", "high"]
         }
       }
     ]

@@ -87,6 +87,10 @@
     "characters": 811,
     "credits": 397
   },
+  "first-days 2026-12-25T17:10:00.066Z": {
+    "characters": 192,
+    "credits": 100
+  },
   "foods 2026-12-25T09:45:20.687Z": {
     "characters": 508,
     "credits": 262
@@ -230,6 +234,10 @@
   "opinions 2026-12-25T09:31:32.634Z": {
     "characters": 30,
     "credits": 18
+  },
+  "opinions 2026-12-25T16:43:18.645Z": {
+    "characters": 361,
+    "credits": 176
   },
   "out-and-about 2026-12-25T08:33:55.388Z": {
     "characters": 2490,
@@ -427,8 +435,8 @@
     "characters": 63,
     "credits": 30
   },
-  "opinions 2026-12-25T16:43:18.645Z": {
-    "characters": 361,
-    "credits": 176
+  "shopping 2026-12-25T17:10:10.597Z": {
+    "characters": 156,
+    "credits": 80
   }
 }
