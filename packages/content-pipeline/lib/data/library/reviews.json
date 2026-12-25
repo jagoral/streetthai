@@ -3557,6 +3557,88 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "f545444b4b98cd4df7a630944a8b75858c3df80ec903ed682c1eaff2490a81cc",
+      "backTranslation": {
+        "line": "Do you have sunscreen?",
+        "replies": ["Yes, it's over there.", "Sorry, it's sold out."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The last sentence of the tip is hard to follow. The Word Meaning for the question word is \"or not?\", and the tip then says \"or not?\" can sound impatient, without saying that this is true only of the English words. A learner may think the card contradicts itself. Say plainly that the Thai question word is a neutral way to make a yes-or-no question, and that only the English \"or not?\" can sound impatient."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "261b76aebfa29466e4f8829568e0f29268bf02ab238666584d82370bc5c8fce7",
+      "backTranslation": {
+        "line": "Do you have sunscreen?",
+        "replies": ["Yes, it's over there.", "Sorry, it's sold out."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "6741530386cb39f3ced79181d2a183edb37c43f4662eb3f2ae6e56e30620f29b",
+      "backTranslation": {
+        "line": "Do you have sunscreen?",
+        "replies": ["Yes, it's over there.", "Sorry, it's sold out."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The first tip sentence says the question word 'does not sound impatient' but never says why it might. It should point to the small meaning 'or not?', which sounds impatient in English; without that link a learner may be puzzled."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "dfdc308ee2937832193df0c1b0382f7a564b2b165d96e437ee11498f7e71467e",
+      "backTranslation": {
+        "line": "Do you have sunscreen?",
+        "replies": ["Yes, it's over there.", "Sorry, it's all sold out."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "Both replies sound a little clipped for shop staff: the opening 'yes' and the opening 'sorry' have no polite particle of their own before the pause. Staff would normally put one there as well as at the end."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "have-this-one": [
@@ -7880,6 +7962,87 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "6a9a46d2294b3f9aaf4efd91ed6fcb836a1232cf367c8f71ea39052a609bba02",
+      "backTranslation": {
+        "line": "Could you say that again?",
+        "replies": ["I said, turn left.", "Hold on, I'll write it down for you."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The last sentence of the tip is hard to follow. The Word Meaning for the question word is \"or not?\", and the tip then says \"or not?\" can sound impatient, without saying that this is true only of the English words. A learner may think the card contradicts itself. Say plainly that the Thai question word is a neutral way to make a yes-or-no question, and that only the English \"or not?\" can sound impatient."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "daf59b0a1fd522f0cbe7c271a91967f76113edd4a9d26d66e5073dbcdcf1df45",
+      "backTranslation": {
+        "line": "Could you say that again?",
+        "replies": ["I said turn left.", "I'll write it down for you in a moment."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "2c5409cf8e8c54ad0f4387d0d5bbda4bfb863a20e978b1edf10dcca0c9f34df2",
+      "backTranslation": {
+        "line": "Could you say that again, please?",
+        "replies": ["I said, turn left.", "Hold on, I'll write it down for you."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The first tip sentence says the question word 'does not sound impatient' but never says why it might. It should point to the small meaning 'or not?', which sounds impatient in English; without that link a learner may be puzzled.",
+        "The tip calls this a neutral yes-or-no question, but on this card the last two words together make a polite request ('could you?'). The tip does not say so, and neither reply is a yes or a no."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "90986a5d7d929eb4461b75b562bd2c55a8bbb06ed71656a64485e23334c1f995",
+      "backTranslation": {
+        "line": "Could you say that again?",
+        "replies": ["I said, turn left.", "I'll write it down for you in a moment."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "see-that-one": [
@@ -8604,6 +8767,89 @@
         "consistency": 2
       },
       "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "1b352fb7282478a892400d430dd5c3ecdfc92e91a9d41674bbc3639cb745dba9",
+      "backTranslation": {
+        "line": "Did you sleep well?",
+        "replies": ["I slept very well.", "I didn't sleep very soundly."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The last sentence of the tip is hard to follow. The Word Meaning for the question word is \"or not?\", and the tip then says \"or not?\" can sound impatient, without saying that this is true only of the English words. A learner may think the card contradicts itself. Say plainly that the Thai question word is a neutral way to make a yes-or-no question, and that only the English \"or not?\" can sound impatient."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "a06a7372b4200ed258b5bf86013a6ffeb14be0a91c9d5912ed7ce9d7054f5224",
+      "backTranslation": {
+        "line": "Did you sleep well?",
+        "replies": ["I slept very well.", "I didn't sleep very soundly."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "9d44902c8978248b0360caa89040abd37746ad2691ffaa61c0bc6b031b8dc5d0",
+      "backTranslation": {
+        "line": "Did you sleep well?",
+        "replies": ["I slept very well.", "I didn't sleep very soundly."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The first tip sentence says the question word 'does not sound impatient' but never says why it might. It should point to the small meaning 'or not?', which sounds impatient in English; without that link a learner may be puzzled.",
+        "In the tip, 'Ask it' follows a sentence about the question word, so it is unclear that 'it' means the whole question about sleeping well."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "3b6c6632a141cf6953cc7a51c94703d827265b5d2f94b4d1dc5a53694cfcc236",
+      "backTranslation": {
+        "line": "Did you sleep well?",
+        "replies": ["I slept very well.", "I didn't sleep very soundly."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The second sentence of the tip is too narrow and adds little: hosts and hotel staff also ask guests this, not only people who know each other well, and it does not say that the question belongs to the morning or to just after a journey."
+      ],
       "better": null,
       "date": "2026-12-25"
     }

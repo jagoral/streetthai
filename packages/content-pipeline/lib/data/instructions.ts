@@ -45,7 +45,7 @@ const wordMeaningRules = `WORD MEANINGS
   - ไหม=or_not? with the question mark. นะ=softens, ล่ะ=what_about, จัง=so, หรือ=or, ด้วย=please in a request (otherwise too or with_you), ช่วย=help.
   - หน่อย=a_little, also where it only makes a request polite. Only after น้อย=little it is softens.
   - ขอ=ask_to before an action, may_I_have before a thing.
-  - กว่า=more_than before what it compares with, otherwise more. ให้=for_me, but let_me before what the learner does, as in "let me watch".
+  - กว่า=more_than before what it compares with, otherwise more. ให้=for_me, or for_us when the request is for two people, but let_me before what the learner does, as in "let me watch".
   - อัน=thing. The numbers หนึ่ง and นึง are one.
   - เลย=really; ได้ เลย=go_ahead for เลย; after ไม่ or ยัง at_all.
   - ยัง=still before ไม่, otherwise not_yet. แล้ว=already, now for a new state such as being hungry, and then between two actions.

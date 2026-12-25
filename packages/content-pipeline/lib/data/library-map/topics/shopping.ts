@@ -106,6 +106,7 @@ export const shopping: MapTopic = {
           id: "have-sunscreen",
           meaning: "Do you have sunscreen?",
           intent: "Ask whether a shop sells something.",
+          hint: 'Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Swap kriim-gan-dɛ̀ɛt for anything you need, such as sim (a SIM card). Mái is a neutral question word, not impatient like the English "or not?".',
           sentence: "question",
           to: "shop",
           verbs: ["have"],

@@ -189,7 +189,7 @@ export const firstDays: MapTopic = {
           id: "say-that-again",
           meaning: "Could you say that again?",
           intent: "Ask someone to repeat what they said.",
-          hint: 'Keep the line, the Word Meanings and the replies. The tip, in exactly these words: If they spoke too fast, ask for pûut cháa cháa nɔ̀i (speak slowly). After an action, dâai mái asks "can I?" or "can you?".',
+          hint: 'Keep the line, the Word Meanings and the replies. The tip, in exactly these words: If they spoke too fast, say pûut cháa cháa nɔ̀i (speak slowly). Mái is a neutral question word, not impatient like the English "or not?".',
           sentence: "question",
           to: "stranger",
           verbs: ["speak", "can"],

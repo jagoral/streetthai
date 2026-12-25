@@ -216,7 +216,7 @@ export const gettingAround: MapTopic = {
           intent: "Ask for a helmet to go with the scooter.",
           sentence: "question",
           to: "shop",
-          verbs: ["ask-for"],
+          verbs: ["have"],
           warnings: [],
           replies: ["Of course, try this one.", "One or two?"],
         },
