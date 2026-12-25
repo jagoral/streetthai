@@ -1,4 +1,3 @@
-import { readFile } from "node:fs/promises";
 import firstDays from "../src/content/packs/first-days.json" with { type: "json" };
 import { expect, test } from "./network-guard.ts";
 
@@ -11,16 +10,26 @@ test("a learner goes from Home to Phrases, hears a phrase of the open Topic with
   if (card === undefined) throw new Error("the committed pack lacks the first phrase of the list");
   const title = card.meaning.replace(/\.$/, "");
   const clipUrl = card.lines.male.clip.url;
-  const clip = await readFile(new URL("../src/content/fixtures/fixture-clip.mp3", import.meta.url));
-  await page.route(clipUrl, (route) =>
-    route.fulfill({ status: 200, contentType: "audio/mpeg", body: clip }),
-  );
   await page.addInitScript(() => {
     const started: StartedClip[] = [];
     Object.assign(window, { startedClips: started });
+    const clipOfBlob = new WeakMap<object, string>();
+    const clipOfAddress = new Map<string, string>();
+    const readBlob = Response.prototype.blob;
+    Response.prototype.blob = async function readAndRecord(this: Response) {
+      const blob = await readBlob.call(this);
+      clipOfBlob.set(blob, this.url);
+      return blob;
+    };
+    const createObjectURL = URL.createObjectURL.bind(URL);
+    URL.createObjectURL = (blob) => {
+      const address = createObjectURL(blob);
+      clipOfAddress.set(address, clipOfBlob.get(blob) ?? address);
+      return address;
+    };
     const play = HTMLMediaElement.prototype.play;
     HTMLMediaElement.prototype.play = function playAndRecord(this: HTMLMediaElement) {
-      const entry = { src: this.src, outcome: "pending" };
+      const entry = { src: clipOfAddress.get(this.src) ?? this.src, outcome: "pending" };
       started.push(entry);
       const playing = play.call(this);
       playing.then(

@@ -7,10 +7,16 @@ import { createPartPlayer, type ClipPart, type PartPlayer } from "./part-player.
  */
 export interface AudioPlayer {
   /**
-   * Stops any clip that is playing, then plays the clip at `url`. Resolves when the clip ends or
-   * is stopped (even before it starts). Rejects with a `ClipPlaybackError` when the clip cannot be
-   * loaded or decoded, and with the browser's own error when it refuses to play, as for a blocked
-   * autoplay.
+   * Loads the clip at `url` into memory, so that `play` starts it without waiting for the network.
+   * Call it when a screen shows a clip. It never rejects: a clip that cannot load now is loaded by
+   * `play`.
+   */
+  load(url: string): Promise<void>;
+  /**
+   * Stops any clip that is playing, then plays the clip at `url` from its start. Resolves when the
+   * clip ends or is stopped (even before it starts). Rejects with a `ClipPlaybackError` when the clip
+   * cannot be loaded or decoded, and with the browser's own error when it refuses to play, as for a
+   * blocked autoplay.
    */
   play(url: string, options?: PlayOptions): Promise<void>;
   /**
@@ -66,7 +72,8 @@ export class ClipPlaybackError extends Error {
 
 /**
  * The production player: one lazily created `HTMLAudioElement` shared by every clip, so starting
- * a clip always stops the one before it.
+ * a clip always stops the one before it. A repeat of the clip that the element holds does not load
+ * it again, because on a phone that takes up to a second.
  */
 export function createHtmlAudioPlayer(
   createElement: () => HTMLAudioElement = () => new Audio(),
@@ -75,6 +82,22 @@ export function createHtmlAudioPlayer(
   let element: HTMLAudioElement | undefined;
   let finishCurrent: (() => void) | undefined;
   let currentClip: AbortSignal | undefined;
+  let heldUrl: string | undefined;
+  // SHORTCUT: clips stay in memory until the app closes; drop old ones once a session loads 1,000.
+  const loads = new Map<string, Promise<void>>();
+  const inMemory = new Map<string, string>();
+
+  async function keepInMemory(url: string): Promise<void> {
+    try {
+      const response = await fetch(url, { priority: "low" });
+      if (response.ok) inMemory.set(url, URL.createObjectURL(await response.blob()));
+    } catch {
+      return;
+    } finally {
+      if (!inMemory.has(url)) loads.delete(url);
+    }
+  }
+
   let prepared: PreparedClip | undefined;
 
   function open(url: string, playbackRate: number): HTMLAudioElement {
@@ -85,7 +108,14 @@ export function createHtmlAudioPlayer(
     element.muted = false;
     element.loop = false;
     element.defaultPlaybackRate = playbackRate;
-    element.src = url;
+    const hasSound = element.error === null && element.readyState >= element.HAVE_CURRENT_DATA;
+    if (heldUrl === url && hasSound) {
+      element.playbackRate = playbackRate;
+      element.currentTime = 0;
+    } else {
+      heldUrl = url;
+      element.src = inMemory.get(url) ?? url;
+    }
     return element;
   }
 
@@ -98,6 +128,11 @@ export function createHtmlAudioPlayer(
   }
 
   return {
+    load(url) {
+      const loading = loads.get(url) ?? keepInMemory(url);
+      loads.set(url, loading);
+      return loading;
+    },
     async play(url, { playbackRate = 1 } = {}) {
       const waiting = prepared?.url === url && isRunning(prepared.audio) ? prepared : undefined;
       prepared = undefined;
@@ -108,10 +143,11 @@ export function createHtmlAudioPlayer(
       const finished = new Promise<void>((resolve, reject) => {
         finishCurrent = resolve;
         const end = () => {
-          if (!audio.muted) resolve();
+          if (audio.ended && !audio.muted) resolve();
         };
         audio.addEventListener("ended", end, { signal });
         const pause = () => {
+          if (!audio.paused) return;
           if (waiting === undefined || audio.ended) resolve();
           else reject(new DOMException("The browser paused the clip.", "NotAllowedError"));
         };

@@ -40,6 +40,57 @@ test.concurrent("stop resolves the clip it interrupts, and the next clip reuses 
   expect(audio?.ended).toBe(true);
 });
 
+test.concurrent("a repeat of the same clip sounds whole and does not load it again", async () => {
+  const { player, elements } = recordingPlayer();
+  let loads = 0;
+
+  await tap(() => {
+    const playing = player.play(clipUrl);
+    elements[0]?.addEventListener("loadstart", () => (loads += 1));
+    return playing;
+  });
+  await tap(() => player.play(clipUrl));
+  await tap(async () => {
+    const interrupted = player.play(clipUrl);
+    await nextEvent(elements[0], "playing");
+    player.stop();
+    const repeated = player.play(clipUrl);
+    expect(elements[0]?.currentTime).toBe(0);
+    await Promise.all([interrupted, repeated]);
+  });
+
+  expect(elements[0]?.ended).toBe(true);
+  expect(loads).toBe(1);
+});
+
+test.concurrent("a clip that is held starts without sound, and play then sounds it whole", async () => {
+  const { player, elements } = recordingPlayer();
+
+  await tap(async () => {
+    const interrupted = player.play(clipUrl);
+    await nextEvent(elements[0], "playing");
+    player.prepare(clipUrl);
+    const sounding = player.play(clipUrl);
+    await Promise.all([interrupted, sounding]);
+  });
+
+  expect(elements[0]?.muted).toBe(false);
+  expect(elements[0]?.ended).toBe(true);
+});
+
+test.concurrent("a loaded clip plays from memory, and a missing clip that cannot load is silent", async () => {
+  const { player, elements } = recordingPlayer();
+  await Promise.all([player.load(clipUrl), player.load("/missing-clip.mp3")]);
+
+  await tap(() => player.play(clipUrl));
+  expect(elements[0]?.src).toMatch(/^blob:/);
+  expect(elements[0]?.ended).toBe(true);
+
+  await expect(tap(() => player.play("/missing-clip.mp3"))).rejects.toBeInstanceOf(
+    ClipPlaybackError,
+  );
+});
+
 test.concurrent("a part ends the clip that plays, and a whole clip still plays after it", async () => {
   const { player, elements } = recordingPlayer();
 
@@ -171,7 +222,7 @@ test.concurrent("there is no clip time before a clip's length is known, also rig
     early.push(player.clipTime());
     await nextEvent(elements[0], "playing");
     expect(player.clipTime()).toBeDefined();
-    const second = player.play(clipUrl);
+    const second = player.play(`${clipUrl}#another`);
     early.push(player.clipTime());
     await Promise.all([first, nextEvent(elements[0], "playing")]);
     expect(player.clipTime()).toBeDefined();

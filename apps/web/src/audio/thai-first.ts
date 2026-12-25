@@ -14,6 +14,7 @@ export function putThaiFirst(player: AudioPlayer, sounds: ClickSounds): ThaiFirs
   let current: symbol | undefined;
   return {
     audio: {
+      load: (url) => player.load(url),
       play(url, options) {
         const clip = Symbol(url);
         current = clip;

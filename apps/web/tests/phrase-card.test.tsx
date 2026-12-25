@@ -119,6 +119,14 @@ test("at 200% text the card grows past the screen instead of clipping", async ()
   expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
 });
 
+test("the card loads the learner's clip before the first tap", async () => {
+  const audio = new FakeAudioPlayer();
+  mountCard(cardWithClip("male"), audio);
+
+  await expect.poll(() => audio.loaded).toContain(fixtureClipUrl);
+  expect(audio.started).toEqual([]);
+});
+
 test("the player plays the learner's line, and a preview clip is labelled on the card", async () => {
   const audio = new FakeAudioPlayer();
   mountCard(cardWithClip("male"), audio);

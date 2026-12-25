@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { test as base, expect, type BrowserContext } from "@playwright/test";
 
 export { expect };
@@ -16,8 +17,9 @@ interface SpecFixtures {
 
 /**
  * Playwright `test` whose every browser context aborts requests to non-localhost origins and
- * fails the test when any was attempted. Its device has been started, unless `isNew` is set. Specs
- * import `test` and `expect` from here.
+ * fails the test when any was attempted. Audio Clips, which screens load on their own, are answered
+ * from a local fixture. Its device has been started, unless `isNew` is set. Specs import `test` and
+ * `expect` from here.
  */
 export const test = base.extend<SpecFixtures>({
   isNew: [false, { option: true }],
@@ -39,6 +41,13 @@ export const test = base.extend<SpecFixtures>({
   networkGuard: [
     async ({ context }, use) => {
       const guard = await guardNetwork(context);
+      await context.route("https://audio.streetthai.app/**", (route) =>
+        route.fulfill({
+          contentType: "audio/mpeg",
+          headers: { "access-control-allow-origin": "*" },
+          path: fixtureClip,
+        }),
+      );
       await use(guard);
       guard.assertNoBlockedRequests();
     },
@@ -70,6 +79,9 @@ export async function guardNetwork(context: BrowserContext): Promise<NetworkGuar
   };
 }
 
+const fixtureClip = fileURLToPath(
+  new URL("../src/content/fixtures/fixture-clip.mp3", import.meta.url),
+);
 const localHostnames = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
 function isLocalOrigin(url: URL): boolean {
