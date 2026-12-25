@@ -19,7 +19,7 @@
   "can-i-go-in": {
     "meaning": "Can I go in?",
     "tip": "Say it at the door or gate, before you step inside.",
-    "line": "เข้า=kâo:f=go_in ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "line": "เข้า=kâo:f=go_in ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Yes, please do.",
@@ -36,7 +36,7 @@
   "can-i-sit-here": {
     "meaning": "Can I sit here?",
     "tip": "Point to the seat and wait for the answer before you sit down.",
-    "line": "นั่ง=nâng:f=sit ตรงนี้=dtrong:m-níi:h=here ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "line": "นั่ง=nâng:f=sit ตรงนี้=dtrong:m-níi:h=here ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Yes, go ahead.",
@@ -53,7 +53,7 @@
   "charge-my-phone": {
     "meaning": "Can I charge my phone?",
     "tip": "Hold up your phone or cable as you ask, and staff will see that you need a socket.",
-    "line": "ขอ=kɔ̌ɔ:r=may_I ชาร์จ=cháat:h=charge มือถือ=mʉʉ:m-tʉ̌ʉ:r=phone หน่อย=nɔ̀i:l=softens ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "line": "ขอ=kɔ̌ɔ:r=may_I ชาร์จ=cháat:h=charge มือถือ=mʉʉ:m-tʉ̌ʉ:r=phone หน่อย=nɔ̀i:l=softens ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "The socket is by the window.",
@@ -87,7 +87,7 @@
   "is-the-internet-fast": {
     "meaning": "Is the internet fast here?",
     "tip": "When you look at a room to rent, swap tîi-nîi for nai hɔ̂ng, in the room.",
-    "line": "เน็ต=nét:h=internet ที่นี่=tîi:f-nîi:f=here เร็ว=reo:m=fast ไหม=mái:h=question_word *",
+    "line": "เน็ต=nét:h=internet ที่นี่=tîi:f-nîi:f=here เร็ว=reo:m=fast ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Very fast.",
@@ -121,7 +121,7 @@
   "photo-of-us": {
     "meaning": "Can you take a photo of us?",
     "tip": "Hold out your phone with the camera already open as you ask.",
-    "line": "ถ่าย=tàai:l=take รูป=rûup:f=photo ให้=hâi:f=for_us หน่อย=nɔ̀i:l=softens ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "line": "ถ่าย=tàai:l=take รูป=rûup:f=photo ให้=hâi:f=for_us หน่อย=nɔ̀i:l=softens ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Sure. One, two, three!",
@@ -138,7 +138,7 @@
   "shoes-off-here": {
     "meaning": "Do I take my shoes off here?",
     "tip": "Point at the floor as you say dtrong-níi, so they know which spot you mean.",
-    "line": "ต้อง=dtɔ̂ng:f=have_to ถอด=tɔ̀ɔt:l=take_off รองเท้า=rɔɔng:m-táao:h=shoes ตรงนี้=dtrong:m-níi:h=here ไหม=mái:h=question_word *",
+    "line": "ต้อง=dtɔ̂ng:f=have_to ถอด=tɔ̀ɔt:l=take_off รองเท้า=rɔɔng:m-táao:h=shoes ตรงนี้=dtrong:m-níi:h=here ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Yes, right here.",
@@ -155,7 +155,7 @@
   "take-photo": {
     "meaning": "Can I take a photo here?",
     "tip": "Point to the spot as you say dtrong-níi, so that staff know exactly where you mean.",
-    "line": "ถ่าย=tàai:l=take รูป=rûup:f=photo ตรงนี้=dtrong:m-níi:h=here ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "line": "ถ่าย=tàai:l=take รูป=rûup:f=photo ตรงนี้=dtrong:m-níi:h=here ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Yes, go right ahead.",

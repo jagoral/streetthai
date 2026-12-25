@@ -155,7 +155,7 @@
   "medicine-for-this": {
     "meaning": "Do you have medicine for this?",
     "tip": "Show the sore spot while you say it, or name the problem first and then ask mii yaa mái.",
-    "line": "เป็น=bpen:m=is แบบนี้=bɛ̀ɛp:l-níi:h=like_this _ มี=mii:m=have ยา=yaa:m=medicine ไหม=mái:h=question_word *",
+    "line": "เป็น=bpen:m=is แบบนี้=bɛ̀ɛp:l-níi:h=like_this _ มี=mii:m=have ยา=yaa:m=medicine ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Yes, take this one.",

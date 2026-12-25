@@ -19,7 +19,7 @@
   "have-a-bigger-one": {
     "meaning": "Do you have a bigger one?",
     "tip": "Hold up the one you tried, and swap yài for lék if you need a smaller one.",
-    "line": "มี=mii:m=have ใหญ่=yài:l=big กว่า=gwàa:l=more นี้=níi:h=this ไหม=mái:h=question_word *",
+    "line": "มี=mii:m=have ใหญ่=yài:l=big กว่า=gwàa:l=more นี้=níi:h=this ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Yes, just a moment.",
@@ -36,7 +36,7 @@
   "have-it-in-black": {
     "meaning": "Do you have it in black?",
     "tip": "Point at the thing first, and swap dam for any colour you want.",
-    "line": "มี=mii:m=have สี=sǐi:r=colour ดำ=dam:m=black ไหม=mái:h=question_word *",
+    "line": "มี=mii:m=have สี=sǐi:r=colour ดำ=dam:m=black ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Yes, what size?",
@@ -70,7 +70,7 @@
   "other-colours": {
     "meaning": "Do you have other colours?",
     "tip": "Point at the thing as you ask, and the same line works for clothes, bags or phone cases.",
-    "line": "มี=mii:m=have สี=sǐi:r=colour อื่น=ʉ̀ʉn:l=other ไหม=mái:h=question_word *",
+    "line": "มี=mii:m=have สี=sǐi:r=colour อื่น=ʉ̀ʉn:l=other ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "There's black and white.",
@@ -138,7 +138,7 @@
   "try-it-on": {
     "meaning": "Can I try it on?",
     "tip": "Hold up the clothes as you ask; lɔɔng alone is enough, so you need no word for \"on\".",
-    "line": "ลอง=lɔɔng:m=try ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "line": "ลอง=lɔɔng:m=try ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "The mirror is over there.",

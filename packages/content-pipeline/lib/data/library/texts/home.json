@@ -19,7 +19,7 @@
   "aircon-technician": {
     "meaning": "Can you send a technician?",
     "tip": "Châng is anyone who repairs things, so this works for any fault in your room.",
-    "line": "ส่ง=sòng:l=send ช่าง=châng:f=technician มา=maa:m=come ดู=duu:m=look หน่อย=nɔ̀i:l=softens ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "line": "ส่ง=sòng:l=send ช่าง=châng:f=technician มา=maa:m=come ดู=duu:m=look หน่อย=nɔ̀i:l=softens ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Which room are you in?",
@@ -223,7 +223,7 @@
   "stay-another-month": {
     "meaning": "Can I stay another month?",
     "tip": "Swap dʉan, month, for aa-tít, week, or kʉʉn, night, to ask for a shorter time.",
-    "line": "อยู่=yùu:l=stay ต่อ=dtɔ̀ɔ:l=on อีก=ìik:l=another เดือน=dʉan:m=month ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "line": "อยู่=yùu:l=stay ต่อ=dtɔ̀ɔ:l=on อีก=ìik:l=another เดือน=dʉan:m=month ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Yes, no problem.",
@@ -274,7 +274,7 @@
   "wash-these": {
     "meaning": "Can you wash these for me?",
     "tip": "Fàak means leaving something in someone's care, so say it as you hand over the bag.",
-    "line": "ฝาก=fàak:l=leave_with_you ซัก=sák:h=wash ผ้า=pâa:f=clothes หน่อย=nɔ̀i:l=softens ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "line": "ฝาก=fàak:l=leave_with_you ซัก=sák:h=wash ผ้า=pâa:f=clothes หน่อย=nɔ̀i:l=softens ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Forty baht a kilo.",

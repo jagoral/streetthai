@@ -216,8 +216,8 @@
   },
   "slept-well": {
     "meaning": "Did you sleep well?",
-    "tip": "Ask people you know well or stay with, not a shopkeeper.",
-    "line": "หลับ=làp:l=sleep สบาย=sà:l-baai:m=comfortable ไหม=mái:h=question_word *",
+    "tip": "Ask people you know well. Mái literally asks \"or not?\", but in Thai it is neutral, not impatient as it can be in English.",
+    "line": "หลับ=làp:l=sleep สบาย=sà:l-baai:m=comfortable ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Yes, really well.",

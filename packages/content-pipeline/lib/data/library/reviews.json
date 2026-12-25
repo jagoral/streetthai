@@ -37,6 +37,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "88f262d483f951fda4b94f5974338d69533eaaaed881d4987a8d252ebec3a014",
+      "backTranslation": {
+        "line": "Can I add you on LINE?",
+        "replies": ["Sure, scan this.", "What's the number? (What's your number?)"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "admission-fee": [
@@ -144,6 +163,28 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "67b6179ddd10ada734e55bc941a1a35a632a49eadf08b809fa78af25180ec3b0",
+      "backTranslation": {
+        "line": "Could you send a repairman to take a look, please?",
+        "replies": [
+          "Which room are you in?",
+          "The repairman will come in and look at it for you tomorrow."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "and-you": [
@@ -713,6 +754,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "80b2b880ee218e87bb85ec8b0f4dcd8d6b288f72efa9dd12865b4412fd5af274",
+      "backTranslation": {
+        "line": "Can I borrow some boxing gloves? (The word can also mean a thick quilt, but the replies are about gloves.)",
+        "replies": ["Take this pair.", "How many ounces do you want? (What glove weight?)"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 1,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Asking to borrow with the bare verb is a little blunt. A local would normally open with the word for making a request, and often add a softener."
+      ],
+      "better": "ขอยืมนวมหน่อยได้ไหมครับ",
+      "date": "2026-12-25"
     }
   ],
   "bottle-of-water": [
@@ -857,6 +919,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "ea331c9463d3bd468e172d1b1cf0d3afeced994b4c1ae1ff0eb31226c8727936",
+      "backTranslation": {
+        "line": "Can I? / Can you? / Is that OK? (Bare and without a polite word; what is being asked about depends on the situation.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "build-can-i-pay": [
@@ -878,6 +959,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "348a3faf2007798eaaffb31f519d2e91bbeb4fcbd1f3586aa2a214b54c5305b5",
+      "backTranslation": {
+        "line": "Can I pay? / Can you pay? (Bare and without a polite word; it does not say who pays or how, so it could also mean \"Can you afford it?\")",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 1,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Said on its own, the line does not show who pays or how, and it can be heard as asking whether someone can afford it. It works only as a step towards a longer sentence."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "build-can-speak-thai": [
@@ -1359,6 +1461,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "fd4a827fe6ee5b10aaa1af45543e184a5d12c847ecca1bf558f3400a25619882",
+      "backTranslation": {
+        "line": "Can I go in?",
+        "replies": ["Yes, please come in.", "We're closed today."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "can-i-order": [
@@ -1425,6 +1546,28 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "7c2f8978ea542b5a5310f39699801d5956f461de2d66bca80b6fb8b73f7f6ce0",
+      "backTranslation": {
+        "line": "Can I sit here?",
+        "replies": [
+          "Go ahead, have a seat.",
+          "Someone is already sitting here. (This seat is taken.)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "cant-go-today": [
@@ -1528,6 +1671,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "35e9df5a86054e48c74a27aecac5e508110081c849dab6c4e03bcefba6592536",
+      "backTranslation": {
+        "line": "Do you have change for a thousand-baht note?",
+        "replies": ["Yes, I do.", "Do you have any smaller notes?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "charge-my-phone": [
@@ -1570,6 +1732,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "2fe757441133248024f94c3d1100d78df1090d869190893095990c8446b9a770",
+      "backTranslation": {
+        "line": "Could I charge my phone, please?",
+        "replies": ["The socket is by the window.", "Do you have a cable?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "check-bill": [
@@ -1783,6 +1964,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "cb61bf3f40df8f2cf04c50aff90d45c18a8ac1dc894894de3abc5f699a0d2fd6",
+      "backTranslation": {
+        "line": "Could you peel it and cut it up for me, please?",
+        "replies": ["Sure, just a moment.", "That's ten baht extra."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "delicious": [
@@ -2349,6 +2549,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "2eb6ab26cd739404c66884fe723f7e298278d6d1ee46067723058fcdc2ae3e00",
+      "backTranslation": {
+        "line": "Are you free tonight?",
+        "replies": ["Yes, I'm free.", "I'm not free tonight. How about tomorrow?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "fried-egg": [
@@ -2625,6 +2844,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "29ef95844ece89461f3e7138ab569812c5c8a370e451a4c2f6ecdc576839152a",
+      "backTranslation": {
+        "line": "Do you go to the Old Town? (Said to a driver; to a friend it could mean \"Do you want to go to the Old Town?\")",
+        "replies": ["Yes, hop in.", "No, you need to get on that one over there (that vehicle)."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "green-curry": [
@@ -2667,6 +2905,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "9e17cedb270ca1705c7094d9a8ba760e9afdb25efe8d64fae26e5840d5eaca85",
+      "backTranslation": {
+        "line": "Do you have a bigger one than this?",
+        "replies": ["Yes, just a moment.", "This is the biggest one."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The word by word meaning 'more' is incomplete. The word compares with what follows, so it should be 'more than'; 'big, more, this' can be read as 'more of this'."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "have-a-booking": [
@@ -2749,6 +3008,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "1147f5a2a338cb03b61a195cb7c87539b3feb48567ab9e08429479fc79f963cb",
+      "backTranslation": {
+        "line": "Do you have a helmet?",
+        "replies": ["Yes, try this one on.", "Do you want one or two?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "have-it-in-black": [
@@ -2770,6 +3048,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "5ec911870b308eee359dc4d369535d6dc2721874f56a68a8c32aef000f303b1d",
+      "backTranslation": {
+        "line": "Do you have it in black?",
+        "replies": ["Yes, what size would you like?", "The black ones are sold out."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "have-sunscreen": [
@@ -2791,6 +3088,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "b4fec6d5c5e794af6b7270fd14d8e0c289947481974cf6261c27454911685c80",
+      "backTranslation": {
+        "line": "Do you have sunscreen?",
+        "replies": ["Yes, it's over there.", "Sorry, we're out of it."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "have-this-one": [
@@ -3951,6 +4267,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "779c257eae6a9cf5572874c0a0af716e708966228dae2d77f596203daff2c084",
+      "backTranslation": {
+        "line": "Is it far?",
+        "replies": ["It's not far.", "It's fairly far, you know. You'd better take a taxi."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "is-it-sweet": [
@@ -3972,6 +4307,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "60c36f9fc078c1ad5bae3588ce4121d807db962bc2bb14fa5859efe3ff7ea336",
+      "backTranslation": {
+        "line": "Is it sweet?",
+        "replies": ["It's very sweet.", "It's a little sour."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "is-the-internet-fast": [
@@ -3993,6 +4347,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "654e55c2a8c68d3fda35b9f065a855d847335c44979b067532a6e49a6aa19bc7",
+      "backTranslation": {
+        "line": "Is the internet here fast?",
+        "replies": ["It's very fast.", "It's not very fast in the evening."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "it-hurts-here": [
@@ -4773,6 +5146,65 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "28b56509eb2f318d5dab66810e4dc72c81dc218d16f53e971e4ff812c6ec0ba4",
+      "backTranslation": {
+        "line": "Like this, right?",
+        "replies": ["Yes, exactly.", "Twist your hips more."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "b78617f587691421ac289250f205ecdb810578e10a6653df5d6de5a8880f1abd",
+      "backTranslation": {
+        "line": "Like this, right? / Is this the right way?",
+        "replies": ["Yes, exactly.", "Twist your hips more."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "Word by word gives 'right, or not?', which sounds doubtful or challenging, while the tip says the pair is like a friendly 'right?'. The small meaning of the question word should agree with the tip."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "467a976c67b658ac27675f3f56cede4399a7e80205fa1be93cf40df208b68ae0",
+      "backTranslation": {
+        "line": "Like this, right? (polite, male speaker)",
+        "replies": ["Yes, exactly. (polite, male speaker)", "Twist your hips more."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "live-near-here": [
@@ -4956,6 +5388,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "3b07339dd3198bc6640bca177c86ea071e169ea9cf31857089ed981eff7ce654",
+      "backTranslation": {
+        "line": "Could you lower the price a little?",
+        "replies": ["I'll take twenty baht off for you.", "This is already the lowest price."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "mango-sticky-rice": [
@@ -5061,6 +5512,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "cae01618bfe24cc36f50e1b2a80ed3ffd0588f1725747179158eca50366c8a54",
+      "backTranslation": {
+        "line": "I've got this (I'm like this; showing a symptom). Do you have any medicine for it?",
+        "replies": ["Yes, take this one.", "You should go and see a doctor."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "medium-spicy": [
@@ -5887,6 +6357,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "ac22acecb8c8c146df82cca6d8309f72d42d6193293d3b3469371e06d61b8c48",
+      "backTranslation": {
+        "line": "Do you have other colours?",
+        "replies": ["We have black and white.", "We only have this colour."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "out-for-walk": [
@@ -6078,6 +6567,89 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "18fd02c8f1bea4ee221a33ee1c98addac13d2de3554b945262e57dc016020556",
+      "backTranslation": {
+        "line": "Do you take cards?",
+        "replies": ["Yes, we do.", "We don't take cards."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "4a367b08a0a848dbea05a1981016bcd174f20abeb8d7be88e871c7a79b83876d",
+      "backTranslation": {
+        "line": "Do you take cards?",
+        "replies": ["Yes, we do.", "We don't take cards."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The small meaning 'or not?' suggests that the question word contains 'not', while the tip says that it only asks and that a different word means 'not'. The two work against each other; label it as a yes/no question word."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "d2e6ce300a3b84dcc99b0fdc333a178f91d6e19f6bd31846cb136dcd14e6d74e",
+      "backTranslation": {
+        "line": "Do you take cards? (Said to a customer by staff, it could also mean: would you like a card?)",
+        "replies": ["Yes, we do.", "We don't take cards."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The tip says the word for \"not\" sounds like the question word, but it does not say that only the tone tells them apart (falling for \"not\", high for the question), nor where each one stands. Because the question word is shown as \"or not?\" word by word, \"but it means not\" is confusing. Say that the question word is high and comes at the end, and the word for \"not\" is falling and comes before the verb."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "4ff2159c1b960689ce7f20ee292533f2985ed303e7bd4fe033c2256e3b139187",
+      "backTranslation": {
+        "line": "Do you take cards? (polite, male speaker; without context it could also be heard as 'Would you like a card?')",
+        "replies": [
+          "Yes, we do. (polite, male speaker)",
+          "We don't take cards. (polite, male speaker)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "pay-by-scan": [
@@ -6118,6 +6690,44 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "8acf61bea79e47ab51384a2149758049aa431cdf7d07028268e6ef86c8bfa82b",
+      "backTranslation": {
+        "line": "Can I pay by scanning (a QR code)?",
+        "replies": ["Yes, you can scan right here.", "We only take cash."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "2c80064f47017fb358a9e1b065cb5515705286dd83e6549dda495d73892815a1",
+      "backTranslation": {
+        "line": "Can I pay by scanning (a QR code)?",
+        "replies": ["You can scan right here.", "We only take cash."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "pay-cash": [
@@ -6244,6 +6854,25 @@
       ],
       "better": "ช่วยถ่ายรูปให้หน่อยได้ไหมครับ",
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "731cda36ce67ec1fe53591916b36df6685db46e83bccd484beda4339486dd3ee",
+      "backTranslation": {
+        "line": "Could you take a photo for me, please?",
+        "replies": ["Sure. One, two, three.", "Do you want another one (another photo)?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "pick-them-myself": [
@@ -6268,6 +6897,28 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "caa7c3e5d8c82e51098754fa16383f91642512ff3018d97425a78e577ba44970",
+      "backTranslation": {
+        "line": "Can I choose them myself?",
+        "replies": [
+          "Go ahead and choose.",
+          "I'll pick out some good ones for you (said of fruit or other round things)."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "price-per-kilo": [
@@ -6573,6 +7224,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "cc59f6fdf744af2bab6b17ef1feb75026b5bb422e753284ed0aa47b353251db1",
+      "backTranslation": {
+        "line": "Did I say it right?",
+        "replies": ["That's right, spot on.", "Almost. Say it like this."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "same-again": [
@@ -6615,6 +7285,87 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "248468b3c45b2f68767146de8ade32804ad63cdc219f4b1d508096ceabdc86bf",
+      "backTranslation": {
+        "line": "Could you say that again?",
+        "replies": [
+          "I said turn left. (Or: they said to turn left.)",
+          "Hold on, I'll write it down for you."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "c14cd2578ef167e85f0194e5d00ba359356bba06015d6649f2f6094c71b4f425",
+      "backTranslation": {
+        "line": "Could you say that again?",
+        "replies": ["I said, turn left.", "I'll write it down for you in a moment."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The small meaning 'or not?' makes a polite request look impatient ('can, or not?'), while the tip calls the same word a neutral question. Label it as a yes/no question word."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "6d67f1e67edd6c0dfd69a19eb70ba3c7e169b1b781c97ab533a6fe9dcd0267c6",
+      "backTranslation": {
+        "line": "Can you say that again, please?",
+        "replies": ["I said turn left.", "Hold on, I'll write it down for you."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "b181712d9581598a454f8101bad3081105a407dd1281c6b91aa6fad20ef009d4",
+      "backTranslation": {
+        "line": "Could you say that again, please?",
+        "replies": ["I said turn left.", "Hang on, I'll write it down for you."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "see-that-one": [
@@ -6655,6 +7406,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "50648d0612dd58bdd873ffd78c48fd49cca14f9886dedddb54afc2f0df75dd33",
+      "backTranslation": {
+        "line": "Can I have a look at that one?",
+        "replies": ["This one? (You mean this one?)", "Here you are."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "see-you-tomorrow": [
@@ -6781,6 +7551,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "779e500e298a08215d4fcd683c28dc23898be98a5ef455718bff28ded11d3aab",
+      "backTranslation": {
+        "line": "Do I have to take my shoes off here?",
+        "replies": ["Yes, take them off right here.", "You don't need to take them off."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "short-rest": [
@@ -6842,6 +7631,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "a8de96887790aff49bb791524b8c3477a2f065a84a7aa034394c81e960843a71",
+      "backTranslation": {
+        "line": "Can I/we take a short break?",
+        "replies": ["Sure, go ahead and rest.", "Just a little bit more."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "show-me-again": [
@@ -6863,6 +7671,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "248f53b20f470426d8ace010458f895aaae87eeab88f6a7718a5e915b326ac96",
+      "backTranslation": {
+        "line": "Could you show me one more time (do it again so I can watch)?",
+        "replies": ["Watch, okay?", "Slowly, like this."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "show-me-on-the-map": [
@@ -6905,6 +7732,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "9d8907f2e027316d4cfa9f9e32daa9882c80a4fca90a2f93872efcd3e5d9710f",
+      "backTranslation": {
+        "line": "Could you point it out on the map for me, please?",
+        "replies": ["It's here.", "I don't know it. (I'm not familiar with that place.)"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The tip mostly repeats the situation already given: hold out your phone when the spoken answer is too fast. Only having the map open is new."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "slept-well": [
@@ -6947,6 +7795,128 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "e917694a37e7d7b8b03482e06d81eefbbde5f78793fa12b8a7344a537e9e1202",
+      "backTranslation": {
+        "line": "Did you sleep well? (literally \"did you sleep comfortably?\")",
+        "replies": ["I slept very well.", "I didn't sleep very soundly."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "c5e06bd1938fa4b6e593589d4fee405afee3e3c4fe2e6172ec0a3053ab62d571",
+      "backTranslation": {
+        "line": "Did you sleep well?",
+        "replies": ["I slept very well.", "I didn't sleep very soundly."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The small meaning 'or not?' is one the tip itself says can sound impatient, so the card shows a meaning and then corrects it. A neutral label for a yes/no question would leave the tip free to say something useful about the phrase."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "e42a24523810fe5a187b907c5c64c89ddad013ffa6e0ab2180d4f1df275a443e",
+      "backTranslation": {
+        "line": "Did you sleep well?",
+        "replies": ["I slept very well.", "I didn't sleep very soundly."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "bd1b5c4b655674bf7702e59a18d39da8e0526a4d1dee4a3e23bc901cc7c270f3",
+      "backTranslation": {
+        "line": "Did you sleep well?",
+        "replies": ["I slept very well.", "I didn't sleep very soundly."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "34cbc0510c4428dbeea04649b4e8db1224afbceeefa76e6d7313bb4245f5863d",
+      "backTranslation": {
+        "line": "Did you sleep well? (polite, male speaker)",
+        "replies": [
+          "I slept very well. (polite, male speaker)",
+          "I didn't sleep very soundly. (polite, male speaker)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The tip limits the question to people you know well, but hosts and hotel staff also ask guests this every morning.",
+        "The second sentence of the tip is hard to follow: it defends the small English meaning 'or not?' without saying that this is what it refers to. Say simply that the question word is neutral and does not sound impatient, as 'or not?' can in English."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "50ead683fb03270ca6ddd72dac7bb69999fdbffff8b4d5449552361b2221835d",
+      "backTranslation": {
+        "line": "Did you sleep well?",
+        "replies": ["I slept very well.", "I didn't sleep very soundly."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "so-beautiful": [
@@ -7277,6 +8247,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "4179df3bcb72b737f87a9f562beaeb053bd237dcc887f6b24aaafcb8579cfaea",
+      "backTranslation": {
+        "line": "Can you speak English?",
+        "replies": ["Yes, a little.", "No, I can't, sorry."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "speak-slowly": [
@@ -7359,6 +8348,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "f8f9a5eb5a800ab03b54f77c3acfb30c76bbb6b639f192964604cab5244ee2d7",
+      "backTranslation": {
+        "line": "Can we pay separately?",
+        "replies": ["Yes, you can.", "How many bills do you want to split it into?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "stay-another-month": [
@@ -7380,6 +8388,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "914dbce765379fe9a5f8388e8dda5b8cff1100d50543ff981eec38b6d038a078",
+      "backTranslation": {
+        "line": "Can I stay on for another month?",
+        "replies": ["Sure, no problem.", "Sorry, someone has already booked the room."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "staying-another-month": [
@@ -7653,6 +8680,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "8c95bb6ec56b6eb07f5d7ed6473b6d7778c8fecafb3fe154006ee19367ba7fa3",
+      "backTranslation": {
+        "line": "Can I take photos here?",
+        "replies": ["Sure, go ahead.", "You can't take photos here."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "take-two": [
@@ -8613,6 +9659,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "84f8a87a9549528e0aff400b861ec84d22f11eb65b8505d123b98495e2afe2f6",
+      "backTranslation": {
+        "line": "The yes-or-no question word that goes at the end of a sentence, like \"...?\" or \"do you?\". Said alone it is not a full sentence: it could be heard as a clipped \"Want some? / Want to?\", or as the noun \"silk\".",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "tone-rice": [
@@ -9011,6 +10076,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "3c0768502ab87d1086d3e47bd637ab7ac507aaadf951a714d15848cb17eeb8d8",
+      "backTranslation": {
+        "line": "Can I taste it?",
+        "replies": ["Sure, here you go.", "Sorry, you can't taste this one."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "try-it-on": [
@@ -9032,6 +10116,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "bbd72b61d0b564690b1dc89f25f1da09721146470996d6fa724cebab2f1ac77f",
+      "backTranslation": {
+        "line": "Can I try it (on)?",
+        "replies": ["The mirror is over there.", "Sorry, you can't try it on."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "turn-left-here": [
@@ -9236,6 +10339,68 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "0e0a3b8902fbc1a5446609fdf91275fc86c066c73096f3b55bf6c0dce008fbcb",
+      "backTranslation": {
+        "line": "Do you turn on the meter? (literally \"press the meter?\", asked politely by a man, as to a taxi driver)",
+        "replies": [
+          "Yes, I do. (I turn it on.)",
+          "Can we do a flat fare instead? (a fixed price for the whole ride)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "e0776aeefa498365f2be286253c53a00b463544b73a72e76313eaffa8ab850b7",
+      "backTranslation": {
+        "line": "Will you turn on the meter? (literally: do you press the meter?)",
+        "replies": ["Yes, I'll turn it on.", "Can we do a flat fare instead?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The small meaning 'or not?' sounds impatient in English, and the tip denies that impatience without saying where the idea comes from, which is confusing. Label the word as a yes/no question word and keep the tip about the meter and the flat fare."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "d097ef5c84314591df9c42a60c6a4cf3eaf6cac2d1c934370912d2773a7ce080",
+      "backTranslation": {
+        "line": "Do you use the meter? (Will you turn the meter on?)",
+        "replies": ["Yes, I'll turn it on.", "Can we do a flat fare instead?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "wait-a-moment": [
@@ -9297,6 +10462,89 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "5320a0d8accd054b709014dbdecaa0ec15d37d85219b943af5b3cd13c08d4a32",
+      "backTranslation": {
+        "line": "Do you want to go together? / Do you want to come along with us?",
+        "replies": [
+          "Yes, I'll come along.",
+          "Who else is going? (asks for the names of the people going)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "132eb237895a787e74489d8859ed015b5396d28f143b76fdaf7c53f2f05d3df2",
+      "backTranslation": {
+        "line": "Do you want to go together? / Do you want to come along with us?",
+        "replies": ["Yes, I'll come along.", "Who's going?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The small meaning 'or not?' under the question word reads like an ultimatum in English, and the tip has to spend a sentence taking it back. A neutral label that marks a yes/no question would agree with the tip."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "11322b2ce447d5ca4c1fc45cf95a63064c406e78e0ce90bd1611f217c836de85",
+      "backTranslation": {
+        "line": "Do you want to come along with us/me? (Shall we go together?)",
+        "replies": ["I'll come along.", "Who's going? (Which people are going?)"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "10c9e1b9553cdffeef146ca0fd53aa4c242055cc8c50a01927e846db4342f2cf",
+      "backTranslation": {
+        "line": "Do you want to come along with me/us? (Shall we go together?)",
+        "replies": ["I'll come along too.", "Who's going? (Who all is going?)"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The last sentence of the tip, 'In Thai this is a friendly invitation', does not say what it is correcting. It seems meant to excuse the small meaning 'or not?', which reads as impatient in English, but the tip never mentions that word, so the learner cannot make the link. Say directly that the question word is neutral in Thai."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "want-to-go-to-the-sea": [
@@ -9423,6 +10671,27 @@
       ],
       "better": "ฝากซักหน่อยครับ",
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "320b770c6712f2875393a24d17b8d7feedb47f309191fbaec712cbd1ac46add8",
+      "backTranslation": {
+        "line": "Could I leave some laundry with you to be washed, please?",
+        "replies": ["It's forty baht a kilo.", "It'll be ready tomorrow evening (late afternoon)."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "At a laundry shop, handing over the bag is the normal thing to do, so asking whether it is possible is needless. The softener and a polite word are enough."
+      ],
+      "better": "ฝากซักผ้าหน่อยครับ",
+      "date": "2026-12-25"
     }
   ],
   "watermelon-shake": [

@@ -112,7 +112,7 @@ export const greetings: MapTopic = {
           id: "slept-well",
           meaning: "Did you sleep well?",
           intent: "Ask a friend who just got off the night bus whether they slept well.",
-          hint: 'The second reply says "not so well", not that the person hardly slept.',
+          hint: 'Keep the line, the Word Meanings and the replies. The second reply says "not so well", not that the person hardly slept. The tip, in exactly these words: Ask people you know well. Mái literally asks "or not?", but in Thai it is neutral, not impatient as it can be in English.',
           sentence: "question",
           to: "friend",
           verbs: [],

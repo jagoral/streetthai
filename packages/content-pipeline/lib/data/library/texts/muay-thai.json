@@ -2,7 +2,7 @@
   "borrow-gloves": {
     "meaning": "Can I borrow some gloves?",
     "tip": "To borrow hand wraps, say pâa-pan-mʉʉ in place of nuam.",
-    "line": "ยืม=yʉʉm:m=borrow นวม=nuam:m=gloves ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "line": "ยืม=yʉʉm:m=borrow นวม=nuam:m=gloves ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Take these.",
@@ -120,8 +120,8 @@
   },
   "like-this": {
     "meaning": "Like this?",
-    "tip": "Hold the position while you ask, so the trainer can correct it.",
-    "line": "แบบนี้=bɛ̀ɛp:l-níi:h=like_this ใช่=châi:f=right ไหม=mái:h=question_word *",
+    "tip": "Hold the position while you ask, so that the trainer can correct it. Châi mái together means \"is that right?\".",
+    "line": "แบบนี้=bɛ̀ɛp:l-níi:h=like_this ใช่=châi:f=right ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "That's it!",
@@ -189,7 +189,7 @@
   "short-rest": {
     "meaning": "Can I rest for a moment?",
     "tip": "Say it between rounds. If you feel dizzy, stop and sit down first, then say it.",
-    "line": "พัก=pák:h=rest แป๊บนึง=bpɛ́p:h-nʉng:m=a_moment ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "line": "พัก=pák:h=rest แป๊บนึง=bpɛ́p:h-nʉng:m=a_moment ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Sure, go ahead and rest.",
@@ -206,7 +206,7 @@
   "show-me-again": {
     "meaning": "Can you show me again?",
     "tip": "If the move was too fast, ask for cháa cháa nɔ̀i, a bit slower.",
-    "line": "ทำ=tam:m=do ให้=hâi:f=for_me ดู=duu:m=watch อีก=ìik:l=one_more ที=tii:m=time ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "line": "ทำ=tam:m=do ให้=hâi:f=for_me ดู=duu:m=watch อีก=ìik:l=one_more ที=tii:m=time ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Watch this.",

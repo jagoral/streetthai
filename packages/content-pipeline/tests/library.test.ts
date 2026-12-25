@@ -91,6 +91,21 @@ describe("the committed library", async () => {
     expect(proposals.map(({ id }) => id).filter((id) => !ids.has(id))).toEqual([]);
   });
 
+  test("gives the word that makes a yes-or-no question one meaning", () => {
+    const lines = items.flatMap(({ card }) =>
+      card !== undefined && "lines" in card && !("amount" in card)
+        ? [card.lines.male, card.lines.female]
+        : [],
+    );
+    const meanings = lines.flatMap((line) =>
+      saidWords(line).flatMap(({ thai }, index) =>
+        thai === "ไหม" && line.wordMeanings !== undefined ? [line.wordMeanings[index]] : [],
+      ),
+    );
+    expect(meanings.length).toBeGreaterThan(40);
+    expect(new Set(meanings)).toEqual(new Set(["or not?"]));
+  });
+
   test("has a complete list for the native speaker", () => {
     expect(missingFromNativeList(library)).toEqual([]);
   });
@@ -286,6 +301,25 @@ describe("the blind reviewer's desk", () => {
     expect(request).toContain(answered.line);
   });
 
+  test("shows the reviewer the Word Meanings of a line, once the Thai is translated", async () => {
+    const folder = await emptyFolder();
+    const wordMeanings = ["stop", "or not?"];
+    const phrases = pack.phrases.map((card) => ({
+      ...card,
+      lines: { ...card.lines, male: { ...card.lines.male, wordMeanings } },
+    }));
+    const explained = libraryOf({ ...pack, phrases, prices: [], dishes: [], words: [] });
+    await askReviewer(folder, explained);
+    const [first = ""] = await readdir(folder);
+    const name = first.replace(".translate.md", "");
+    expect(await readFile(join(folder, first), "utf8")).not.toContain("or not?");
+    const translated = { line: "Stop.", replies: ["By the market.", "Here?"] };
+    await writeFile(join(folder, `${name}.translate.json`), JSON.stringify(translated));
+    await askReviewer(folder, explained);
+    const request = await readFile(join(folder, `${name}.score.md`), "utf8");
+    expect(request).toContain("Word Meanings: stop · or not?");
+  });
+
   test("tells the reviewer where a line is said, once the Thai is translated", async () => {
     const folder = await emptyFolder();
     const name = nameOf("baht-40");
@@ -293,6 +327,7 @@ describe("the blind reviewer's desk", () => {
     await askReviewer(folder, start);
     const request = await readFile(join(folder, `${name}.score.md`), "utf8");
     expect(request).toContain("Where it is said: At a stall. A listening drill");
+    expect(request).not.toContain("Word Meanings: ");
   });
 
   test("takes a finished review once, and clears the desk of it", async () => {

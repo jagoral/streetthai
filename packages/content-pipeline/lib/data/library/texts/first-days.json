@@ -22,11 +22,11 @@
   },
   "build-can-i": {
     "meaning": "Can I?",
-    "line": "ได้=dâai:f=can ไหม=mái:h=question_word"
+    "line": "ได้=dâai:f=can ไหม=mái:h=or_not?"
   },
   "build-can-i-pay": {
     "meaning": "Can I pay?",
-    "line": "จ่าย=jàai:l=pay ได้=dâai:f=can ไหม=mái:h=question_word"
+    "line": "จ่าย=jàai:l=pay ได้=dâai:f=can ไหม=mái:h=or_not?"
   },
   "call-an-ambulance": {
     "meaning": "Please call an ambulance!",
@@ -217,8 +217,8 @@
   },
   "pay-by-scan": {
     "meaning": "Can I pay by scanning a QR code?",
-    "tip": "Many foreign bank apps cannot pay a Thai QR code. Test yours first, and carry some cash.",
-    "line": "สแกน=sà:l-gɛɛn:m=scan จ่าย=jàai:l=pay ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "tip": "Many foreign bank apps cannot pay Thai QR codes, so test yours first and carry cash. Thai often leaves out the word for \"I\".",
+    "line": "สแกน=sà:l-gɛɛn:m=scan จ่าย=jàai:l=pay ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "You can scan right here.",
@@ -251,8 +251,8 @@
   },
   "say-that-again": {
     "meaning": "Could you say that again?",
-    "tip": "Use it when you missed the words, and if they came too fast, ask for pûut cháa cháa nɔ̀i instead.",
-    "line": "พูด=pûut:f=speak อีก=ìik:l=one_more ที=tii:m=time ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "tip": "If they spoke too fast, ask for pûut cháa cháa nɔ̀i (speak slowly). After an action, dâai mái asks \"can I?\" or \"can you?\".",
+    "line": "พูด=pûut:f=speak อีก=ìik:l=one_more ที=tii:m=time ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "I said, turn left.",

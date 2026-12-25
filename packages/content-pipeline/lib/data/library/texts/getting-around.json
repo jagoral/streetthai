@@ -93,7 +93,7 @@
   "going-to-old-town": {
     "meaning": "Are you going to the old town?",
     "tip": "Ask the driver before you get on a bus or shared truck, and swap mʉang gào for the place you need.",
-    "line": "ไป=bpai:m=go เมือง=mʉang:m=town เก่า=gào:l=old ไหม=mái:h=question_word *",
+    "line": "ไป=bpai:m=go เมือง=mʉang:m=town เก่า=gào:l=old ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Yes, get on.",
@@ -110,7 +110,7 @@
   "have-a-helmet": {
     "meaning": "Can I have a helmet?",
     "tip": "Ask before you pay, and try the helmet on before you ride off.",
-    "line": "มี=mii:m=have หมวกกันน็อก=mùak:l-gan:m-nɔ́k:h=helmet ไหม=mái:h=question_word *",
+    "line": "มี=mii:m=have หมวกกันน็อก=mùak:l-gan:m-nɔ́k:h=helmet ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Of course, try this one.",
@@ -195,7 +195,7 @@
   "is-it-far": {
     "meaning": "Is it far?",
     "tip": "Point down the road as you ask. Listen carefully: glâi, said with a voice that drops, means near.",
-    "line": "ไกล=glai:m=far ไหม=mái:h=question_word *",
+    "line": "ไกล=glai:m=far ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Not far.",
@@ -229,7 +229,7 @@
   "show-me-on-the-map": {
     "meaning": "Can you show me on the map?",
     "tip": "Hold out your phone with the map already open when the spoken answer is too fast.",
-    "line": "ชี้=chíi:h=point ใน=nai:m=on แผนที่=pɛ̌ɛn:r-tîi:f=map ให้=hâi:f=for_me หน่อย=nɔ̀i:l=softens ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "line": "ชี้=chíi:h=point ใน=nai:m=on แผนที่=pɛ̌ɛn:r-tîi:f=map ให้=hâi:f=for_me หน่อย=nɔ̀i:l=softens ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Here it is.",
@@ -246,7 +246,7 @@
   "speak-english": {
     "meaning": "Do you speak English?",
     "tip": "To stop a passer-by, say pîi (older brother or sister) first, then ask.",
-    "line": "พูด=pûut:f=speak ภาษา=paa:m-sǎa:r=language อังกฤษ=ang:m-grìt:l=English ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "line": "พูด=pûut:f=speak ภาษา=paa:m-sǎa:r=language อังกฤษ=ang:m-grìt:l=English ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "A little.",
@@ -314,7 +314,7 @@
   "use-meter": {
     "meaning": "Will you use the meter?",
     "tip": "Listen for mǎo (a flat fare). If you hear it, agree the price first or take another taxi.",
-    "line": "กด=gòt:l=press มิเตอร์=mí:h-dtə̂ə:f=meter ไหม=mái:h=question_word *",
+    "line": "กด=gòt:l=press มิเตอร์=mí:h-dtə̂ə:f=meter ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Yes, I'll use the meter.",
