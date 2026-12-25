@@ -864,13 +864,22 @@ def jobs_set(lo=False):
     hat=P('M-22 34V8C-38 6 -40 -18 -24 -22C-20 -36 20 -36 24 -22C40 -18 38 6 22 8V34Z','#ffffff')+P('M24 -22C40 -18 38 6 22 8V34H8C12 22 14 10 14 2C24 -4 26 -14 24 -22Z',V('w2'))+R(-23,26,46,12,V('w2'),3)
     hel=P('M-34 14C-34 -14 -18 -26 0 -26S34 -14 34 14Z',YEL)+P('M12 -24C26 -20 34 -8 34 14H18C19 0 18 -14 12 -24Z',YEL2)+P('M-7 -28H7V6H-7Z',YEL2)+R(-42,11,84,10,YEL,5)+R(-42,16,84,5,YEL2,2.500)
     return o+T('translate(47 105) scale(1.120)',hat)+T('translate(111 127) scale(1.080)',hel),'blue'
+def headphones():
+    "the headphones that the thing to listen to wears"
+    o=P('M19 92C17 44 44 9 80 9S143 44 141 92H129C130 52 110 21 80 21S30 52 31 92Z',BLU2)
+    for x,k in((29,1),(131,-1)):o+=T(f'translate({x} 98) scale({k} 1)',R(-14,-25,17,50,BLU2,8)+R(-3,-29,16,58,BLU,8))
+    return o
 def prices_by_ear(lo=False):
     "a large price tag with a question mark on it wears headphones: listen to the price"
     q=T('translate(80 107) scale(.920) translate(-57 -49.500)',P('M34 36C34 22 44 14 57 14C71 14 80 23 80 34C80 44 74 49 68 54C64 57 63 60 63 66H50C50 56 53 51 59 46C64 42 67 39 67 34C67 29 63 26 57 26C51 26 47 30 47 36Z','#6d5139'),R(50,72,13,13,'#6d5139',2))
     o=P('M62 36H98L119 57V143C119 148 116 151 111 151H49C44 151 41 148 41 143V57Z',YEL)+P('M87 36H98L119 57V143C119 148 116 151 111 151H100C105 151 108 148 108 143V59Z',YEL2)+C(80,54,7.500,V('rose'))+q
-    o+=P('M19 92C17 44 44 9 80 9S143 44 141 92H129C130 52 110 21 80 21S30 52 31 92Z',BLU2)
-    for x,k in((29,1),(131,-1)):o+=T(f'translate({x} 98) scale({k} 1)',R(-14,-25,17,50,BLU2,8)+R(-3,-29,16,58,BLU,8))
-    return o,'rose'
+    return o+headphones(),'rose'
+def answers_by_ear(lo=False):
+    "a speech bubble with the wave of a voice in it wears the headphones of the price tag: listen to the answer"
+    o=P('M66 42H94C112 42 122 52 122 70V104C122 120 113 129 97 129H84C79 142 66 151 48 152C56 146 59 137 58 128C45 126 38 117 38 104V70C38 52 48 42 66 42Z','#e9836b')+P('M94 42C112 42 122 52 122 70V104C122 120 113 129 97 129H86C102 129 111 120 111 104V70C111 52 101 42 83 42Z','#cf6650')
+    wave=((-17.500,27),(0,54),(17.500,33)) if lo else ((-23,18),(-11.500,38),(0,56),(11.500,32),(23,18))
+    w=11 if lo else 7.800
+    return o+''.join(R(80+x-w/2,86-h/2,w,h,'#ffffff',w/2) for x,h in wave)+headphones(),'leaf'
 def words_way(lo=False):
     "three picture cards in a fan: a flower, a mango and a duckling"
     c=lambda a,x,y,f,g,*b:T(f'translate({x} {y}) rotate({a})',R(-32,-41,64,88,g,12),R(-32,-45,64,88,f,12),*b)
@@ -879,4 +888,4 @@ def words_way(lo=False):
     return c(-15,44,72,'#e9836b','#cf6650',T('translate(-11 -22) scale(1.050)',flower))+c(15,116,72,BLU,BLU2,T('translate(8 -25) scale(.450)',duck(False,lo)))+c(0,80,92,V('w'),V('w2'),T('translate(1.500 2) rotate(-14) scale(.960)',m)),'blue'
 TOPICS={'weather':weather,'about-me':about_me,'special-days':special_days,'sea':sea,'transport':transport,'hotel':hotel,'free-time':free_time,'visiting':visiting,'errands':errands,'opinions':opinions,'greetings':greetings,'getting-around':getting_around,'shopping':shopping,'first-days':first_days,'introducing-yourself':introducing,'street-food':street_food,'out-and-about':out_and_about,'home':home,'muay-thai':muay_thai,'reactions':reactions,'fruit':fruit_topic,'colours-clothes':clothes,'plans':plans,'health':health}
 WORD_SETS={'fruits':fruit_set,'numbers':numbers_set,'countries':countries_set,'family':family_set,'foods':foods_set,'coffee':coffee_set,'colours':colours_set,'times':times_set,'days':days_set,'question-words':question_set,'joining-words':joining_set,'everyday-actions':actions_set,'speaking-and-thinking':speaking_set,'counting-words':counting_set,'transport-words':tuk_set,'places-in-town':places_set,'where-things-are':where_set,'toiletries':toiletries_set,'size-weight-age-speed':size_set,'good-bad-easy-difficult':good_bad_set,'in-your-room':room_set,'when-and-how-often':when_set,'feelings':feelings_set,'free-time-activities':activities_set,'people':people_set,'weather-and-nature':weather_set,'clothes':clothes_set,'head-and-face':head_set,'arms-legs-back':body_set,'tastes':tastes_set,'thai-dishes':dishes_set,'on-the-table':table_set,'months':months_set,'jobs':jobs_set}
-WAYS_IN={'prices-by-ear':prices_by_ear,'words':words_way}
+WAYS_IN={'prices-by-ear':prices_by_ear,'answers-by-ear':answers_by_ear,'words':words_way}
