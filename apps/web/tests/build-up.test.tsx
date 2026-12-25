@@ -90,13 +90,13 @@ test("a second tap in the glide goes on once more, but nobody leaves before the 
   await glide(motion, 100);
   await press("Next");
   expect(title()).toBe("Can I pay by scanning a QR code?");
-  await press("Next, to the Scene");
+  await press("Next phrase");
   await glide(motion, 600);
-  await press("Next, to the Scene");
+  await press("Next phrase");
   expect(done).toEqual([]);
   await glide(motion, 100);
   expect(names()[0], "it plays").toBe("Stop");
-  await press("Next, to the Scene");
+  await press("Next phrase");
   expect(done).toEqual(["done"]);
 });
 
@@ -107,8 +107,8 @@ test("a whole Build-up works without sound", async () => {
     await glide(motion, 700);
     expect(title()).toBe(next);
   }
-  expect(names()).toEqual(["Play", "Next, to the Scene"]);
-  await press("Next, to the Scene");
+  expect(names()).toEqual(["Play", "Next phrase"]);
+  await press("Next phrase");
   expect(done).toEqual(["done"]);
   expect([audio.started, audio.prepared]).toEqual([[], []]);
 });
@@ -427,7 +427,7 @@ async function open(
             <BuildUpScreen
               buildUp={buildUp}
               topic={{ id: "greetings", title: "Greetings" }}
-              sceneTitle="Lek calls out"
+              following="Where are you off to?"
               audio={audio}
               slower={slower}
               voices={{

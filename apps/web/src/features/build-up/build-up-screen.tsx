@@ -36,8 +36,8 @@ import { useStepLayouts } from "./use-step-layouts.ts";
 export interface BuildUpScreenProps {
   buildUp: LoadedBuildUp;
   topic: Pick<TopicSummary, "id" | "title">;
-  /** The name of the Scene that Next on the last step opens. */
-  sceneTitle: string | undefined;
+  /** The English of the phrase that Next on the last step opens, or `undefined` when it is Done. */
+  following: string | undefined;
   audio: AudioPlayer;
   slower: SlowerStore;
   voices: PhraseVoices;
@@ -52,7 +52,7 @@ export interface BuildUpScreenProps {
   opensWithReply?: boolean;
   /** Hears every step that is shown. */
   onStep?: (step: number) => void;
-  /** Hears Next on the last step, which opens the Scene. */
+  /** Hears Next on the last step. */
   onDone: () => void;
   /** Whether the app knows which step the address asks for. The page from the server does not. */
   isSettled?: boolean;
@@ -63,12 +63,12 @@ export interface BuildUpScreenProps {
  * A Build-up on a phone: one verb becomes a whole sentence, a word or two at a time. Next brings the new
  * word and plays the step. The white arrow and a swipe go on in silence. The strokes at the top lead back.
  * The last step is the Phrase Card of the sentence, with Save, More and the replies. A tap on a reply makes it
- * large in the place of the sentence, and the way on still leads to the Scene.
+ * large in the place of the sentence, and the way on stays the same.
  */
 export function BuildUpScreen({
   buildUp: loaded,
   topic,
-  sceneTitle,
+  following,
   audio,
   slower,
   voices,
@@ -128,7 +128,9 @@ export function BuildUpScreen({
   const buttons = isReply
     ? ({ main: large.playback.status === "playing" ? "stop" : "play", side: "next" } as const)
     : buildUp.buttons;
-  const names = buttonNames(buttons, isLast);
+  const isEnd = isLast && following === undefined;
+  const onward = isLast ? "Next phrase" : "Next";
+  const names = buttonNames(buttons, !isLast ? "step" : isEnd ? "topic" : "phrase");
   const choose = (next: number | undefined, at: number) => {
     if (next === undefined) {
       large.close();
@@ -211,12 +213,14 @@ export function BuildUpScreen({
             <StepPlayer
               buttons={buttons}
               names={names}
+              isEnd={isEnd}
               home={isReply ? "main" : run.player}
               ride={isReply ? large.ride : ride}
               onMain={isReply ? large.playback.toggle : buildUp.pressMain}
               onSide={isReply ? onDone : buildUp.pressSide}
               slower={slower}
-              onwardCaption="Next"
+              onward={onward}
+              onwardCaption={isEnd ? "Done" : onward}
             />
           </>
         }
@@ -233,7 +237,7 @@ export function BuildUpScreen({
             isPlaying={large.playback.status === "playing"}
             ride={large.ride}
             onChoose={choose}
-            foot={<SentenceEnds sceneTitle={sceneTitle} />}
+            foot={playback.status !== "failed" && <SentenceEnds following={following} />}
             steps={{
               last,
               isLast,

@@ -9,6 +9,11 @@ export interface Places {
   readonly opened: readonly string[];
   /** The same ids, in the order they were opened for the last time. */
   readonly recent: readonly string[];
+  /**
+   * The ids of the phrases that a Build-up ended in. They count as opened where the app says what is done, and
+   * never move the place on Home or of Start.
+   */
+  readonly built?: readonly string[] | undefined;
 }
 
 export type OpenedPhrase = Pick<PhraseSummary, "id">;
@@ -24,6 +29,8 @@ export interface PlaceStore {
    * list does not count.
    */
   open(phrase: OpenedPhrase): void;
+  /** Remembers a phrase that stood whole at the end of its Build-up. */
+  build(phrase: OpenedPhrase): void;
   /** Calls `listener` after each change, until the returned function is called. */
   subscribe(listener: () => void): () => void;
 }
@@ -58,25 +65,32 @@ export function createPlaceStore(openStorage: () => SettingStorage): PlaceStore 
 
   const read = () => (places ??= readKept() ?? noPlaces);
 
+  function change(after: (kept: Places) => Places) {
+    const before = read();
+    const kept = (isFull ? undefined : readKept()) ?? before;
+    const next = after(kept);
+    if (next === before) return;
+    places = next;
+    if (next !== kept) {
+      try {
+        const written = JSON.stringify(next);
+        openStorage().setItem(placesKey, written);
+        text = written;
+      } catch {
+        isFull = true;
+      }
+    }
+    for (const listener of listeners) listener();
+  }
+
   return {
     read,
-    open(phrase) {
-      const before = read();
-      const kept = (isFull ? undefined : readKept()) ?? before;
-      const next = placesAfter(kept, phrase);
-      if (next === before) return;
-      places = next;
-      if (next !== kept) {
-        try {
-          const written = JSON.stringify(next);
-          openStorage().setItem(placesKey, written);
-          text = written;
-        } catch {
-          isFull = true;
-        }
-      }
-      for (const listener of listeners) listener();
-    },
+    open: (phrase) => change((kept) => placesAfter(kept, phrase)),
+    build: ({ id }) =>
+      change((kept) => {
+        const { built = [] } = kept;
+        return built.includes(id) ? kept : { ...kept, built: [...built, id] };
+      }),
     subscribe(listener) {
       listeners.add(listener);
       return () => listeners.delete(listener);
@@ -95,6 +109,7 @@ export function placesAfter(places: Places, { id }: OpenedPhrase): Places {
   const isThis = (kept: string) => currentPhraseId(kept) === id;
   if (recent.at(-1) === id) return places;
   return {
+    ...places,
     opened: opened.some(isThis) ? opened : [...opened, id],
     recent: [...recent.filter((kept) => !isThis(kept)), id],
   };
