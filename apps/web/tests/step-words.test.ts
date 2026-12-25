@@ -41,7 +41,7 @@ test("a screen reader hears the meaning, the step, and each word with its tone",
   const words = followWords((await buildUp("can")).steps, "male");
   expect(spokenStep(words, 0)).toBe("Can. Step 1 of 4. dâai, falling tone.");
   expect(spokenStep(words, 2)).toBe(
-    "Can I pay? Step 3 of 4. jàai, new, low tone, pay. dâai, falling tone, can. mái, high tone, question word.",
+    "Can I pay? Step 3 of 4. jàai, new, low tone, pay. dâai, falling tone, can. mái, high tone, or not?.",
   );
   expect(spokenStep(words, 3)).toContain("sà-gɛɛn, new, low, mid tones, scan.");
   expect(spokenStep(words, 3)).toContain("kráp, new, high tone, polite word.");

@@ -302,9 +302,9 @@ async function sizes(id: string, voice: Voice, phone: Phone): Promise<readonly s
   });
 }
 
-/** A meaning is about 7 px a letter at 15 px. The fixture still says “question word” for “or not?”. */
+/** A meaning is about 7 px a letter at 15 px. */
 function widthOf(meaning: string): number {
-  return (meaning === "question word" ? "or not?" : meaning).length * 7;
+  return meaning.length * 7;
 }
 
 async function loaded(id: string): Promise<LoadedBuildUp> {

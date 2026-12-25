@@ -4,6 +4,7 @@ import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import type { SoundStart } from "../../audio/sound-start.ts";
 import { useClipPlayback, type ClipPlayback } from "../../audio/use-clip-playback.ts";
+import { useClipsAhead } from "../../audio/use-clips-ahead.ts";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import { createFrameOrder, type FrameOrder } from "../../ride/frame-order.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
@@ -79,6 +80,8 @@ export function useBuildUp({
   const words = useMemo(() => followWords(steps, voice), [steps, voice]);
   const frames = useMemo(() => createFrameOrder(motion), [motion]);
   const line = steps[run.step]?.lines[voice] ?? noLine;
+  const lines = useMemo(() => steps.map((step) => step.lines[voice]), [steps, voice]);
+  useClipsAhead(audio, lines);
   const isSlower = useSlower(slower);
   const playback = useClipPlayback({
     audio,
