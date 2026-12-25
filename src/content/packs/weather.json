@@ -1,0 +1,3267 @@
+{
+  "id": "weather",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "topic": {
+    "title": "The weather",
+    "access": "pass",
+    "story": "You ask Nat about the weather. It is hot and very sunny, then the sky turns dark. You wait together for the rain to stop, and then it is nice and cool.",
+    "cultureNotes": [],
+    "scenes": [
+      {
+        "id": "whats-the-weather-like",
+        "title": "What's the weather like?",
+        "phrases": [
+          "weather-today",
+          "very-sunny",
+          "very-windy",
+          "hotter-than-yesterday",
+          "like-rainy-season"
+        ]
+      },
+      {
+        "id": "the-rain",
+        "title": "The rain",
+        "phrases": [
+          "rain-today",
+          "going-to-rain",
+          "its-raining",
+          "have-an-umbrella",
+          "wait-until-rain-stops",
+          "rain-has-stopped",
+          "nice-and-cool"
+        ]
+      }
+    ],
+    "bestKnown": "its-raining"
+  },
+  "phrases": [
+    {
+      "id": "weather-today",
+      "status": "generated",
+      "meaning": "What's the weather like today?",
+      "tip": "Listen for rɔ́ɔn, hot, yen, cool, or fǒn dtòk, it's raining, in the answer.",
+      "lines": {
+        "male": {
+          "thai": "วันนี้อากาศเป็นยังไงครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gàat",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpen",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yang",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ngai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["today", "weather", "be", "how"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather/weather-today-male-9cafe5160783.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.42, 1.18, 1.34, 1.62, 1.8, 1.92, 2.12],
+              "ends": [0.42, 1.18, 1.34, 1.62, 1.8, 1.92, 2.12, 2.38],
+              "length": 2.53
+            }
+          }
+        },
+        "female": {
+          "thai": "วันนี้อากาศเป็นยังไงคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gàat",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpen",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yang",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ngai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["today", "weather", "be", "how"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather/weather-today-female-bff5f2a0b8b0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.36, 1.04, 1.2, 1.48, 1.68, 1.78, 2.04],
+              "ends": [0.34, 1.02, 1.2, 1.48, 1.66, 1.78, 2.04, 2.26],
+              "length": 2.48
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "It's very hot.",
+          "lines": {
+            "male": {
+              "thai": "ร้อนมากครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "rɔ́ɔn",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["hot", "very"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/weather-today-reply-1-male-6a0cde233ff1.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.7, 1.14],
+                  "ends": [0.68, 1.14, 1.5],
+                  "length": 1.75
+                }
+              }
+            },
+            "female": {
+              "thai": "ร้อนมากค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "rɔ́ɔn",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["hot", "very"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/weather-today-reply-1-female-dc2fcb7d20e9.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.74, 1.22],
+                  "ends": [0.74, 1.2, 1.52],
+                  "length": 1.8
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "It's nice and cool.",
+          "lines": {
+            "male": {
+              "thai": "เย็นสบายดีครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "yen",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "baai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["cool", "comfortable", "good"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/weather-today-reply-2-male-435e68970831.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.3, 0.64, 0.78, 1.08, 1.26],
+                  "ends": [0.64, 0.72, 1.08, 1.26, 1.6],
+                  "length": 1.83
+                }
+              }
+            },
+            "female": {
+              "thai": "เย็นสบายดีค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "yen",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "baai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["cool", "comfortable", "good"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/weather-today-reply-2-female-5e7cc213b610.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.54, 0.7, 1.02, 1.24],
+                  "ends": [0.54, 0.62, 1.02, 1.24, 1.6],
+                  "length": 1.85
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "very-sunny",
+      "status": "generated",
+      "meaning": "It's very sunny.",
+      "tip": "Dɛ̀ɛt is sunshine. For hot weather, say rɔ́ɔn, hot.",
+      "lines": {
+        "male": {
+          "thai": "แดดแรงมากครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "dɛ̀ɛt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rɛɛng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sunshine", "strong", "very"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather/very-sunny-male-ca5061855842.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.7, 1.18, 1.56],
+              "ends": [0.7, 1.12, 1.56, 1.88],
+              "length": 2.09
+            }
+          }
+        },
+        "female": {
+          "thai": "แดดแรงมากค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "dɛ̀ɛt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rɛɛng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sunshine", "strong", "very"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather/very-sunny-female-d21950742735.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.58, 1.08, 1.54],
+              "ends": [0.58, 1.04, 1.54, 1.84],
+              "length": 2.06
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Yes, and it's very hot.",
+          "lines": {
+            "male": {
+              "thai": "ใช่ ร้อนมากด้วยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "châi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔ́ɔn",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dûai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["right", "hot", "very", "too"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/very-sunny-reply-1-male-f79acc15a132.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 1.56, 1.92, 2.2, 2.4],
+                  "ends": [0.66, 1.92, 2.2, 2.4, 2.72],
+                  "length": 2.82
+                }
+              }
+            },
+            "female": {
+              "thai": "ใช่ ร้อนมากด้วยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "châi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔ́ɔn",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dûai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["right", "hot", "very", "too"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/very-sunny-reply-1-female-8dbac844e9c1.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 1.36, 1.72, 1.98, 2.2],
+                  "ends": [0.68, 1.7, 1.98, 2.2, 2.46],
+                  "length": 2.61
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Let's sit in the shade.",
+          "lines": {
+            "male": {
+              "thai": "ไปนั่งในที่ร่มกันครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nâng",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rôm",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["go", "sit", "in", "place", "shade", "together"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/very-sunny-reply-2-male-ea5cd8f27423.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.4, 0.66, 0.9, 1.16, 1.4, 1.6],
+                  "ends": [0.38, 0.66, 0.9, 1.12, 1.4, 1.6, 1.88],
+                  "length": 2.04
+                }
+              }
+            },
+            "female": {
+              "thai": "ไปนั่งในที่ร่มกันค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nâng",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rôm",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["go", "sit", "in", "place", "shade", "together"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/very-sunny-reply-2-female-4086b1ad92f2.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.28, 0.54, 0.78, 1.04, 1.32, 1.54],
+                  "ends": [0.26, 0.54, 0.76, 1.04, 1.32, 1.54, 1.86],
+                  "length": 2.04
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "very-windy",
+      "status": "generated",
+      "meaning": "It's very windy.",
+      "tip": "For a pleasant, cool wind, say lom yen.",
+      "lines": {
+        "male": {
+          "thai": "ลมแรงมากครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "lom",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rɛɛng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["wind", "strong", "very"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather/very-windy-male-f50c314ca467.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3, 0.58, 1.06, 1.44],
+              "ends": [0.58, 1.02, 1.44, 1.76],
+              "length": 2.06
+            }
+          }
+        },
+        "female": {
+          "thai": "ลมแรงมากค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "lom",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rɛɛng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["wind", "strong", "very"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather/very-windy-female-0c73e48b7fc2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.54, 1.04, 1.48],
+              "ends": [0.54, 1, 1.48, 1.76],
+              "length": 1.96
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Hold on to your hat!",
+          "lines": {
+            "male": {
+              "thai": "จับหมวกไว้นะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "jàp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mùak",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "wái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["hold", "hat", "in place", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/very-windy-reply-1-male-b6658ecb05a5.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.42, 0.78, 1, 1.16],
+                  "ends": [0.42, 0.76, 1, 1.16, 1.52],
+                  "length": 1.78
+                }
+              }
+            },
+            "female": {
+              "thai": "จับหมวกไว้นะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "jàp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mùak",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "wái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["hold", "hat", "in place", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/very-windy-reply-1-female-1f5e7845b254.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.44, 0.78, 0.98, 1.14],
+                  "ends": [0.42, 0.76, 0.98, 1.14, 1.42],
+                  "length": 1.67
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Please close the window.",
+          "lines": {
+            "male": {
+              "thai": "ปิดหน้าต่างหน่อยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "bpìt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nâa",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "dtàang",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["close", "window", "a little"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/very-windy-reply-2-male-f90bdfa060ec.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.4, 0.66, 0.98, 1.24],
+                  "ends": [0.4, 0.66, 0.98, 1.24, 1.58],
+                  "length": 1.8
+                }
+              }
+            },
+            "female": {
+              "thai": "ปิดหน้าต่างหน่อยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "bpìt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nâa",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "dtàang",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["close", "window", "a little"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/very-windy-reply-2-female-705ed4cf76df.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.28, 0.5, 0.82, 1.14],
+                  "ends": [0.28, 0.5, 0.82, 1.14, 1.48],
+                  "length": 1.75
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hotter-than-yesterday",
+      "status": "generated",
+      "meaning": "It's hotter than yesterday.",
+      "tip": "Gwàa, more than, can follow any describing word, as in pɛɛng gwàa, more expensive.",
+      "lines": {
+        "male": {
+          "thai": "ร้อนกว่าเมื่อวานครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "rɔ́ɔn",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gwàa",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mʉ̂a",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "waan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["hot", "more than", "yesterday"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather/hotter-than-yesterday-male-5284e7915249.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.64, 0.84, 1.12, 1.5],
+              "ends": [0.64, 0.84, 1.12, 1.5, 1.8],
+              "length": 2.06
+            }
+          }
+        },
+        "female": {
+          "thai": "ร้อนกว่าเมื่อวานค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "rɔ́ɔn",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gwàa",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mʉ̂a",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "waan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["hot", "more than", "yesterday"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather/hotter-than-yesterday-female-3723ccee2a04.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.58, 0.78, 1.08, 1.52],
+              "ends": [0.58, 0.78, 1.08, 1.52, 1.82],
+              "length": 2.01
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Yes, much hotter.",
+          "lines": {
+            "male": {
+              "thai": "ใช่ ร้อนกว่าเยอะเลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "châi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔ́ɔn",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gwàa",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yə́",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["right", "hot", "more", "a lot", "really"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/hotter-than-yesterday-reply-1-male-2f632cdd61c7.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 1.52, 1.82, 2.04, 2.38, 2.6],
+                  "ends": [0.68, 1.82, 2.04, 2.38, 2.6, 2.86],
+                  "length": 3.03
+                }
+              }
+            },
+            "female": {
+              "thai": "ใช่ ร้อนกว่าเยอะเลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "châi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔ́ɔn",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gwàa",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yə́",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["right", "hot", "more", "a lot", "really"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/hotter-than-yesterday-reply-1-female-8bda2301e797.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 1.38, 1.7, 1.9, 2.18, 2.4],
+                  "ends": [0.76, 1.7, 1.9, 2.18, 2.4, 2.66],
+                  "length": 2.9
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "I think it's the same.",
+          "lines": {
+            "male": {
+              "thai": "เราว่าร้อนเท่ากันนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "rao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "wâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔ́ɔn",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tâo",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["I", "think", "hot", "equal", "each other", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/hotter-than-yesterday-reply-2-male-e5199421ad4c.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.5, 1.42, 1.66, 2.02, 2.24, 2.38],
+                  "ends": [0.48, 1.42, 1.66, 2, 2.24, 2.38, 2.62],
+                  "length": 2.8
+                }
+              }
+            },
+            "female": {
+              "thai": "เราว่าร้อนเท่ากันนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "rao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "wâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔ́ɔn",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tâo",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["I", "think", "hot", "equal", "each other", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/hotter-than-yesterday-reply-2-female-58e0c4632dd7.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.5, 1.46, 1.74, 2.1, 2.3, 2.44],
+                  "ends": [0.48, 1.46, 1.74, 2.1, 2.28, 2.44, 2.7],
+                  "length": 2.9
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "like-rainy-season",
+      "status": "generated",
+      "meaning": "I like the rainy season.",
+      "tip": "Thai often leaves out the word for I. The hot season is nâa rɔ́ɔn, and the cool season is nâa nǎao.",
+      "lines": {
+        "male": {
+          "thai": "ชอบหน้าฝนครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nâa",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "fǒn",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "season", "rain"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather/like-rainy-season-male-44e318feacfe.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.62, 0.98, 1.34],
+              "ends": [0.62, 0.98, 1.32, 1.6],
+              "length": 1.85
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบหน้าฝนค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nâa",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "fǒn",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "season", "rain"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather/like-rainy-season-female-c1340d93a66a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.6, 0.96, 1.38],
+              "ends": [0.58, 0.96, 1.36, 1.7],
+              "length": 1.96
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Me too. It's not hot.",
+          "lines": {
+            "male": {
+              "thai": "ชอบเหมือนกัน ไม่ร้อนดีครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mʉ̌an",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔ́ɔn",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["like", "also", "not", "hot", "good"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/like-rainy-season-reply-1-male-7209ca61495f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.56, 0.84, 1.88, 2.12, 2.36, 2.52],
+                  "ends": [0.56, 0.84, 1.2, 2.04, 2.36, 2.52, 2.8],
+                  "length": 2.93
+                }
+              }
+            },
+            "female": {
+              "thai": "ชอบเหมือนกัน ไม่ร้อนดีค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mʉ̌an",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔ́ɔn",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["like", "also", "not", "hot", "good"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/like-rainy-season-reply-1-female-9bda17d2ee73.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.5, 0.82, 1.8, 2.02, 2.28, 2.52],
+                  "ends": [0.5, 0.82, 1.3, 2, 2.28, 2.52, 2.8],
+                  "length": 2.93
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "I like the cool season more.",
+          "lines": {
+            "male": {
+              "thai": "เราชอบหน้าหนาวมากกว่าครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "rao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gwàa",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["I", "like", "season", "cold", "much", "more"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/like-rainy-season-reply-2-male-45063ba1d10c.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.42, 0.72, 0.98, 1.36, 1.6, 1.9],
+                  "ends": [0.42, 0.72, 0.98, 1.32, 1.6, 1.9, 2.16],
+                  "length": 2.32
+                }
+              }
+            },
+            "female": {
+              "thai": "เราชอบหน้าหนาวมากกว่าค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "rao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gwàa",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["I", "like", "season", "cold", "much", "more"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/like-rainy-season-reply-2-female-9c3337e20f3d.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.42, 0.74, 1, 1.38, 1.66, 2],
+                  "ends": [0.4, 0.74, 1, 1.38, 1.66, 2, 2.24],
+                  "length": 2.4
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rain-today",
+      "status": "generated",
+      "meaning": "Is it going to rain today?",
+      "tip": "To ask about tomorrow, put prûng-níi, tomorrow, in place of wan-níi.",
+      "lines": {
+        "male": {
+          "thai": "วันนี้ฝนจะตกไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "fǒn",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jà",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtòk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["today", "rain", "will", "fall", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather/rain-today-male-ff5778236034.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.52, 1.36, 1.62, 1.82, 2, 2.18],
+              "ends": [0.52, 1.36, 1.62, 1.82, 2, 2.18, 2.46],
+              "length": 2.61
+            }
+          }
+        },
+        "female": {
+          "thai": "วันนี้ฝนจะตกไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "fǒn",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jà",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtòk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["today", "rain", "will", "fall", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather/rain-today-female-a6f13b306491.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.38, 1.06, 1.34, 1.52, 1.72, 1.94],
+              "ends": [0.36, 1.06, 1.32, 1.52, 1.72, 1.94, 2.14],
+              "length": 2.32
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "I don't think so.",
+          "lines": {
+            "male": {
+              "thai": "คิดว่าไม่ตกนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kít",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "wâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtòk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["think", "that", "not", "fall", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/rain-today-reply-1-male-e0e561f57a38.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.6, 1.08, 1.4, 1.66, 1.82],
+                  "ends": [0.58, 0.94, 1.4, 1.66, 1.82, 2.06],
+                  "length": 2.3
+                }
+              }
+            },
+            "female": {
+              "thai": "คิดว่าไม่ตกนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "kít",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "wâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtòk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["think", "that", "not", "fall", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/rain-today-reply-1-female-323b5704f839.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.62, 1.32, 1.62, 1.9, 2.08],
+                  "ends": [0.6, 1, 1.62, 1.88, 2.08, 2.32],
+                  "length": 2.59
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Maybe this evening.",
+          "lines": {
+            "male": {
+              "thai": "อาจจะตกตอนเย็นครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "àat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jà",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtòk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtɔɔn",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "yen",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["may", "will", "fall", "in the evening"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/rain-today-reply-2-male-adf064ee50ed.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.36, 0.56, 0.86, 1.1, 1.48],
+                  "ends": [0.36, 0.56, 0.86, 1.1, 1.46, 1.74],
+                  "length": 1.91
+                }
+              }
+            },
+            "female": {
+              "thai": "อาจจะตกตอนเย็นค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "àat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jà",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtòk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtɔɔn",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "yen",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["may", "will", "fall", "in the evening"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/rain-today-reply-2-female-5272d664960d.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.34, 0.54, 0.8, 1.06, 1.5],
+                  "ends": [0.32, 0.54, 0.8, 1.06, 1.5, 1.76],
+                  "length": 2.01
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "going-to-rain",
+      "status": "generated",
+      "meaning": "It's going to rain.",
+      "tip": "Point at the dark sky as you say it. Once it starts, say fǒn dtòk, it's raining.",
+      "lines": {
+        "male": {
+          "thai": "ฝนจะตกแล้วครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "fǒn",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jà",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtòk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["rain", "will", "fall", "now"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather/going-to-rain-male-13d9677adb4d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.58, 0.8, 1.04, 1.26],
+              "ends": [0.56, 0.78, 1.04, 1.24, 1.58],
+              "length": 1.8
+            }
+          }
+        },
+        "female": {
+          "thai": "ฝนจะตกแล้วค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "fǒn",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jà",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtòk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["rain", "will", "fall", "now"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather/going-to-rain-female-415d678009a7.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.54, 0.78, 1, 1.26],
+              "ends": [0.54, 0.76, 1, 1.26, 1.66],
+              "length": 1.88
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Let's go inside.",
+          "lines": {
+            "male": {
+              "thai": "เข้าข้างในกันครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kâo",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâang",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["enter", "inside", "together"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/going-to-rain-reply-1-male-b6b05f7f107e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.52, 0.74, 1, 1.22],
+                  "ends": [0.52, 0.74, 1, 1.22, 1.54],
+                  "length": 1.78
+                }
+              }
+            },
+            "female": {
+              "thai": "เข้าข้างในกันค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "kâo",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâang",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["enter", "inside", "together"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/going-to-rain-reply-1-female-ddc9cd39c694.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.5, 0.72, 1.02, 1.28],
+                  "ends": [0.5, 0.72, 1.02, 1.26, 1.56],
+                  "length": 1.8
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "It won't be long.",
+          "lines": {
+            "male": {
+              "thai": "ตกไม่นานหรอกครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dtòk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "naan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔ̀ɔk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["fall", "not", "long time", "softens"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/going-to-rain-reply-2-male-533b0c432b97.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.42, 0.66, 0.94, 1.16],
+                  "ends": [0.4, 0.64, 0.92, 1.16, 1.4],
+                  "length": 1.62
+                }
+              }
+            },
+            "female": {
+              "thai": "ตกไม่นานหรอกค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dtòk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "naan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔ̀ɔk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["fall", "not", "long time", "softens"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/going-to-rain-reply-2-female-1ebb218c3798.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.32, 0.56, 0.82, 1.04],
+                  "ends": [0.28, 0.52, 0.82, 1.04, 1.34],
+                  "length": 1.57
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "its-raining",
+      "status": "generated",
+      "meaning": "It's raining.",
+      "tip": "For heavy rain, say fǒn dtòk nàk, it's raining hard.",
+      "lines": {
+        "male": {
+          "thai": "ฝนตกครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "fǒn",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtòk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["rain", "fall"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather/its-raining-male-ca2e0c0234b4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.62, 0.94],
+              "ends": [0.6, 0.92, 1.26],
+              "length": 1.46
+            }
+          }
+        },
+        "female": {
+          "thai": "ฝนตกค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "fǒn",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtòk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["rain", "fall"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather/its-raining-female-1eb8e77135e8.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.64, 1.02],
+              "ends": [0.64, 1, 1.38],
+              "length": 1.62
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Shall we wait a bit?",
+          "lines": {
+            "male": {
+              "thai": "รอแป๊บนึงไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpɛ́p",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nʉng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["wait", "a moment", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/its-raining-reply-1-male-26ef8bbfb740.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.46, 0.82, 0.98, 1.16],
+                  "ends": [0.46, 0.82, 0.98, 1.14, 1.4],
+                  "length": 1.65
+                }
+              }
+            },
+            "female": {
+              "thai": "รอแป๊บนึงไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpɛ́p",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nʉng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["wait", "a moment", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/its-raining-reply-1-female-9a9e99b4ad89.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.46, 0.78, 0.96, 1.16],
+                  "ends": [0.46, 0.78, 0.96, 1.16, 1.4],
+                  "length": 1.62
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Do you have an umbrella?",
+          "lines": {
+            "male": {
+              "thai": "มีร่มไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rôm",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["have", "umbrella", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/its-raining-reply-2-male-89d0bfc22d3f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.36, 0.74, 1, 1.2],
+                  "ends": [0.74, 1, 1.18, 1.5],
+                  "length": 1.7
+                }
+              }
+            },
+            "female": {
+              "thai": "มีร่มไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rôm",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["have", "umbrella", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/its-raining-reply-2-female-b1d3b597d386.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.56, 0.84, 1.08],
+                  "ends": [0.56, 0.84, 1.06, 1.32],
+                  "length": 1.54
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "have-an-umbrella",
+      "status": "generated",
+      "meaning": "Do you have an umbrella?",
+      "tip": "In a shop it asks if they sell umbrellas.",
+      "lines": {
+        "male": {
+          "thai": "มีร่มไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rôm",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["have", "umbrella", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather/have-an-umbrella-male-1decf671cf23.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38, 0.76, 1, 1.2],
+              "ends": [0.76, 1, 1.2, 1.56],
+              "length": 1.72
+            }
+          }
+        },
+        "female": {
+          "thai": "มีร่มไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "mii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rôm",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["have", "umbrella", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather/have-an-umbrella-female-e153a957a644.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.58, 0.84, 1.08],
+              "ends": [0.56, 0.84, 1.06, 1.32],
+              "length": 1.54
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Yes, I do.",
+          "lines": {
+            "male": {
+              "thai": "มีครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["have"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/have-an-umbrella-reply-1-male-98bdf6a5a380.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.36, 0.76],
+                  "ends": [0.76, 1.24],
+                  "length": 1.46
+                }
+              }
+            },
+            "female": {
+              "thai": "มีค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["have"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/have-an-umbrella-reply-1-female-3090ad11ac1a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.74],
+                  "ends": [0.74, 1.1],
+                  "length": 1.31
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "No, but it will stop soon.",
+          "lines": {
+            "male": {
+              "thai": "ไม่มี แต่เดี๋ยวก็หยุดแล้วครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtɛ̀ɛ",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̂ɔ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yùt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["not", "have", "but", "in a moment", "then", "stop", "already"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/have-an-umbrella-reply-2-male-28b2866e3508.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.54, 1.64, 1.8, 2.02, 2.2, 2.38, 2.56],
+                  "ends": [0.54, 0.84, 1.8, 2.02, 2.12, 2.38, 2.56, 2.86],
+                  "length": 3
+                }
+              }
+            },
+            "female": {
+              "thai": "ไม่มี แต่เดี๋ยวก็หยุดแล้วค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtɛ̀ɛ",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̂ɔ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yùt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["not", "have", "but", "in a moment", "then", "stop", "already"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/have-an-umbrella-reply-2-female-b01453be243b.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.48, 1.66, 1.82, 2.08, 2.22, 2.4, 2.6],
+                  "ends": [0.48, 0.92, 1.82, 2.08, 2.22, 2.4, 2.6, 2.86],
+                  "length": 3.03
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wait-until-rain-stops",
+      "status": "generated",
+      "meaning": "Let's wait until the rain stops.",
+      "tip": "To ask your friend instead, say mái in place of ná: shall we wait until the rain stops?",
+      "lines": {
+        "male": {
+          "thai": "รอฝนหยุดก่อนนะครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "rɔɔ",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "fǒn",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yùt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gɔ̀ɔn",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["wait", "rain", "stop", "first", "okay?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather/wait-until-rain-stops-male-40dc3533f23b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.52, 0.76, 1.02, 1.28, 1.44],
+              "ends": [0.38, 0.76, 1.02, 1.28, 1.42, 1.72],
+              "length": 1.96
+            }
+          }
+        },
+        "female": {
+          "thai": "รอฝนหยุดก่อนนะคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "rɔɔ",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "fǒn",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yùt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gɔ̀ɔn",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["wait", "rain", "stop", "first", "okay?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather/wait-until-rain-stops-female-b84d55185510.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.52, 0.76, 1.04, 1.26, 1.42],
+              "ends": [0.38, 0.76, 1.02, 1.26, 1.42, 1.7],
+              "length": 1.96
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Good idea.",
+          "lines": {
+            "male": {
+              "thai": "ดีเหมือนกันครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mʉ̌an",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["good", "also"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/wait-until-rain-stops-reply-1-male-975681f5d0c0.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.38, 0.66, 0.94, 1.24],
+                  "ends": [0.64, 0.94, 1.22, 1.52],
+                  "length": 1.8
+                }
+              }
+            },
+            "female": {
+              "thai": "ดีเหมือนกันค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mʉ̌an",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["good", "also"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/wait-until-rain-stops-reply-1-female-a277ac28e4ae.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.44, 0.74, 1.12],
+                  "ends": [0.42, 0.74, 0.98, 1.38],
+                  "length": 1.65
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "It's about to stop.",
+          "lines": {
+            "male": {
+              "thai": "ใกล้จะหยุดแล้วครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "glâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jà",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yùt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["near", "will", "stop", "now"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/wait-until-rain-stops-reply-2-male-8beb29560c86.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.06, 0.48, 0.68, 0.9, 1.12],
+                  "ends": [0.48, 0.68, 0.9, 1.12, 1.46],
+                  "length": 1.72
+                }
+              }
+            },
+            "female": {
+              "thai": "ใกล้จะหยุดแล้วค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "glâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jà",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yùt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["near", "will", "stop", "now"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/wait-until-rain-stops-reply-2-female-967a927ec477.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.44, 0.58, 0.78, 1.04],
+                  "ends": [0.44, 0.58, 0.78, 1.04, 1.32],
+                  "length": 1.62
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rain-has-stopped",
+      "status": "generated",
+      "meaning": "The rain has stopped.",
+      "tip": "If the rain only gets lighter, say fǒn saa lɛ́ɛo, it's raining less now.",
+      "lines": {
+        "male": {
+          "thai": "ฝนหยุดแล้วครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "fǒn",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yùt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["rain", "stop", "already"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather/rain-has-stopped-male-3c73147ed559.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.64, 0.88, 1.12],
+              "ends": [0.64, 0.88, 1.12, 1.46],
+              "length": 1.7
+            }
+          }
+        },
+        "female": {
+          "thai": "ฝนหยุดแล้วค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "fǒn",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yùt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["rain", "stop", "already"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather/rain-has-stopped-female-a5f55ebadc09.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.56, 0.8, 1.22],
+              "ends": [0.56, 0.8, 1.2, 1.52],
+              "length": 1.78
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Then let's go.",
+          "lines": {
+            "male": {
+              "thai": "งั้นไปกันครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ngán",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["in that case", "go", "together"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/rain-has-stopped-reply-1-male-e35ac8618dc6.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 1.1, 1.34, 1.56],
+                  "ends": [1.1, 1.32, 1.54, 1.86],
+                  "length": 2.04
+                }
+              }
+            },
+            "female": {
+              "thai": "งั้นไปกันค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "ngán",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["in that case", "go", "together"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/rain-has-stopped-reply-1-female-a076b8db94fb.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.96, 1.22, 1.46],
+                  "ends": [0.66, 1.22, 1.46, 1.72],
+                  "length": 1.93
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Great!",
+          "lines": {
+            "male": {
+              "thai": "ดีจังครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["good", "so"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/rain-has-stopped-reply-2-male-e4ecc7126794.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.36, 0.68, 1],
+                  "ends": [0.68, 0.98, 1.36],
+                  "length": 1.72
+                }
+              }
+            },
+            "female": {
+              "thai": "ดีจังค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["good", "so"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/rain-has-stopped-reply-2-female-8bcb5c643beb.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.62, 0.94],
+                  "ends": [0.62, 0.94, 1.3],
+                  "length": 1.59
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "nice-and-cool",
+      "status": "generated",
+      "meaning": "The weather is nice and cool.",
+      "tip": "Say it when the heat is gone, for example after rain. If you feel cold, the word is nǎao, cold.",
+      "lines": {
+        "male": {
+          "thai": "อากาศเย็นสบายครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gàat",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yen",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "baai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["weather", "cool", "comfortable"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather/nice-and-cool-male-2843921159e6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.38, 0.68, 0.98, 1.08, 1.4],
+              "ends": [0.32, 0.68, 0.96, 1.08, 1.4, 1.7],
+              "length": 1.99
+            }
+          }
+        },
+        "female": {
+          "thai": "อากาศเย็นสบายค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gàat",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yen",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "baai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["weather", "cool", "comfortable"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/weather/nice-and-cool-female-f8e9338dbc1b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.28, 0.58, 0.9, 1.04, 1.48],
+              "ends": [0.22, 0.58, 0.9, 1.02, 1.48, 1.74],
+              "length": 1.99
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Yes, it feels good.",
+          "lines": {
+            "male": {
+              "thai": "ใช่ สบายมากครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "châi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "baai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["right", "comfortable", "very"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/nice-and-cool-reply-1-male-7987222e792c.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 1.38, 1.56, 1.9, 2.28],
+                  "ends": [0.68, 1.46, 1.9, 2.28, 2.58],
+                  "length": 2.72
+                }
+              }
+            },
+            "female": {
+              "thai": "ใช่ สบายมากค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "châi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "baai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["right", "comfortable", "very"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/nice-and-cool-reply-1-female-31c1873388b0.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 1.32, 1.46, 1.82, 2.18],
+                  "ends": [0.8, 1.46, 1.8, 2.18, 2.46],
+                  "length": 2.61
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "It's not hot at all.",
+          "lines": {
+            "male": {
+              "thai": "ไม่ร้อนเลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔ́ɔn",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["not", "hot", "at all"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/nice-and-cool-reply-2-male-b8889bd12988.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.62, 0.94, 1.18],
+                  "ends": [0.6, 0.94, 1.16, 1.56],
+                  "length": 1.8
+                }
+              }
+            },
+            "female": {
+              "thai": "ไม่ร้อนเลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔ́ɔn",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["not", "hot", "at all"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/weather/nice-and-cool-reply-2-female-059dc92555c4.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.54, 0.84, 1.1],
+                  "ends": [0.4, 0.84, 1.1, 1.44],
+                  "length": 1.67
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "prices": [],
+  "dishes": [],
+  "words": [],
+  "buildUps": []
+}

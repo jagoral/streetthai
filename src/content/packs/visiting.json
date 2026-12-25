@@ -3541,20 +3541,35 @@
       },
       "replyVariants": [
         {
-          "meaning": "It was my pleasure.",
+          "meaning": "Thank you for coming.",
           "lines": {
             "male": {
-              "thai": "ยินดีครับ",
+              "thai": "ขอบคุณที่มานะครับ",
               "particle": "kráp",
               "syllables": [
                 {
-                  "soundSpelling": "yin",
-                  "tone": "mid",
+                  "soundSpelling": "kɔ̀ɔp",
+                  "tone": "low",
                   "joinsNext": true
                 },
                 {
-                  "soundSpelling": "dii",
+                  "soundSpelling": "kun",
                   "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
                   "joinsNext": false
                 },
                 {
@@ -3563,45 +3578,60 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["happy"],
+              "wordMeanings": ["thank you", "that", "come", "softens"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/greetings/thank-you-reply-1-male-2634ac373876.mp3",
+                "url": "https://audio.streetthai.app/preview/visiting/thank-you-for-today-reply-1-male-d248be619efa.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.34, 0.66, 0.98],
-                  "ends": [0.66, 0.98, 1.44],
-                  "length": 1.7
+                  "starts": [0.22, 0.54, 0.86, 1.02, 1.24, 1.42],
+                  "ends": [0.54, 0.86, 1.02, 1.24, 1.42, 1.7],
+                  "length": 1.96
                 }
               }
             },
             "female": {
-              "thai": "ยินดีค่ะ",
-              "particle": "kâ",
+              "thai": "ขอบคุณที่มานะคะ",
+              "particle": "ká",
               "syllables": [
                 {
-                  "soundSpelling": "yin",
-                  "tone": "mid",
+                  "soundSpelling": "kɔ̀ɔp",
+                  "tone": "low",
                   "joinsNext": true
                 },
                 {
-                  "soundSpelling": "dii",
+                  "soundSpelling": "kun",
                   "tone": "mid",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "kâ",
+                  "soundSpelling": "tîi",
                   "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["happy"],
+              "wordMeanings": ["thank you", "that", "come", "softens"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/greetings/thank-you-reply-1-female-9b41e9b885cc.mp3",
+                "url": "https://audio.streetthai.app/preview/visiting/thank-you-for-today-reply-1-female-e9c779ce63c5.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.22, 0.56, 0.94],
-                  "ends": [0.54, 0.92, 1.32],
-                  "length": 1.54
+                  "starts": [0.12, 0.5, 0.86, 1.08, 1.36, 1.54],
+                  "ends": [0.48, 0.86, 1.06, 1.36, 1.54, 1.86],
+                  "length": 2.14
                 }
               }
             }

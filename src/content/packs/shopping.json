@@ -2,7 +2,7 @@
   "id": "shopping",
   "automatedChecksPassed": true,
   "spotCheck": null,
-  "isWhole": false,
+  "isWhole": true,
   "topic": {
     "title": "Paying and shopping",
     "access": "pass",
@@ -40,6 +40,7 @@
         "phrases": [
           "where-atm",
           "change-for-thousand",
+          "write-it-down",
           "pay-by-card",
           "bill-in-a-restaurant",
           "split-bill",
@@ -3863,6 +3864,212 @@
                   "starts": [0.26, 0.52, 0.88, 1.18, 1.38],
                   "ends": [0.52, 0.76, 1.18, 1.38, 1.64],
                   "length": 1.88
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "write-it-down",
+      "status": "generated",
+      "meaning": "Please write it down for me.",
+      "tip": "Say it when you do not catch a price, a time or a number. Hand over your phone or some paper.",
+      "lines": {
+        "male": {
+          "thai": "เขียนให้หน่อยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kǐan",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "hâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["write", "for me", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/shopping/write-it-down-male-ee70c211dc7e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.6, 0.76, 1.06],
+              "ends": [0.6, 0.76, 1.06, 1.38],
+              "length": 1.59
+            }
+          }
+        },
+        "female": {
+          "thai": "เขียนให้หน่อยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kǐan",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "hâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["write", "for me", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/shopping/write-it-down-female-35880a086850.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.58, 0.74, 1.1],
+              "ends": [0.58, 0.74, 1.1, 1.44],
+              "length": 1.67
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Of course.",
+          "lines": {
+            "male": {
+              "thai": "ได้เลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["can", "go ahead"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/less-sweet-reply-1-male-f22a5a137388.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.54, 0.82],
+                  "ends": [0.54, 0.8, 1.2],
+                  "length": 1.52
+                }
+              }
+            },
+            "female": {
+              "thai": "ได้เลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["can", "go ahead"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/less-sweet-reply-1-female-493c5ab7d756.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.5, 0.8],
+                  "ends": [0.5, 0.8, 1.18],
+                  "length": 1.46
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Here you are.",
+          "lines": {
+            "male": {
+              "thai": "นี่ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "nîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["this"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/shopping/see-that-one-reply-2-male-272589672854.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.72],
+                  "ends": [0.72, 1.12],
+                  "length": 1.52
+                }
+              }
+            },
+            "female": {
+              "thai": "นี่ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "nîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["this"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/shopping/see-that-one-reply-2-female-3aa9bdd359d6.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.68],
+                  "ends": [0.68, 1.02],
+                  "length": 1.31
                 }
               }
             }

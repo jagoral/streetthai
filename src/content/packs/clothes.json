@@ -1,0 +1,597 @@
+{
+  "id": "clothes",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Clothes",
+    "note": "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop.",
+    "endsOn": "try-this-shirt"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-shirt",
+      "status": "generated",
+      "meaning": "shirt",
+      "lines": {
+        "male": {
+          "thai": "เสื้อ",
+          "syllables": [
+            {
+              "soundSpelling": "sʉ̂a",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["shirt"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/clothes/word-shirt-male-56500151963f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.68],
+              "length": 0.97
+            }
+          }
+        },
+        "female": {
+          "thai": "เสื้อ",
+          "syllables": [
+            {
+              "soundSpelling": "sʉ̂a",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["shirt"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/clothes/word-shirt-female-ae89afcb3930.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14],
+              "ends": [0.74],
+              "length": 0.97
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-trousers",
+      "status": "generated",
+      "meaning": "trousers",
+      "lines": {
+        "male": {
+          "thai": "กางเกง",
+          "syllables": [
+            {
+              "soundSpelling": "gaang",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "geeng",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["trousers"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/clothes/word-trousers-male-131427b2f6ac.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.36],
+              "ends": [0.36, 0.92],
+              "length": 1.12
+            }
+          }
+        },
+        "female": {
+          "thai": "กางเกง",
+          "syllables": [
+            {
+              "soundSpelling": "gaang",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "geeng",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["trousers"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/clothes/word-trousers-female-313445573ab4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.3],
+              "ends": [0.3, 0.92],
+              "length": 1.1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-skirt",
+      "status": "generated",
+      "meaning": "skirt",
+      "lines": {
+        "male": {
+          "thai": "กระโปรง",
+          "syllables": [
+            {
+              "soundSpelling": "grà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bproong",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["skirt"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/clothes/word-skirt-male-23dce1f6b527.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.36],
+              "ends": [0.36, 0.9],
+              "length": 1.12
+            }
+          }
+        },
+        "female": {
+          "thai": "กระโปรง",
+          "syllables": [
+            {
+              "soundSpelling": "grà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bproong",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["skirt"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/clothes/word-skirt-female-ada70ef147e2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.28],
+              "ends": [0.24, 0.86],
+              "length": 1.02
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-dress",
+      "status": "generated",
+      "meaning": "dress",
+      "lines": {
+        "male": {
+          "thai": "ชุดกระโปรง",
+          "syllables": [
+            {
+              "soundSpelling": "chút",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "grà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bproong",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["dress"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/clothes/word-dress-male-b44489537173.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.42, 0.6],
+              "ends": [0.42, 0.6, 1.04],
+              "length": 1.23
+            }
+          }
+        },
+        "female": {
+          "thai": "ชุดกระโปรง",
+          "syllables": [
+            {
+              "soundSpelling": "chút",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "grà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bproong",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["dress"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/clothes/word-dress-female-5ab7121ba9e5.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.44, 0.64],
+              "ends": [0.44, 0.64, 1.16],
+              "length": 1.31
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-shoes",
+      "status": "generated",
+      "meaning": "shoes",
+      "lines": {
+        "male": {
+          "thai": "รองเท้า",
+          "syllables": [
+            {
+              "soundSpelling": "rɔɔng",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "táao",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["shoes"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/clothes/word-shoes-male-253d626e673b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.44],
+              "ends": [0.38, 0.98],
+              "length": 1.28
+            }
+          }
+        },
+        "female": {
+          "thai": "รองเท้า",
+          "syllables": [
+            {
+              "soundSpelling": "rɔɔng",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "táao",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["shoes"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/clothes/word-shoes-female-ff9b357b352b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.44],
+              "ends": [0.4, 1.1],
+              "length": 1.25
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-sandals",
+      "status": "generated",
+      "meaning": "sandals",
+      "lines": {
+        "male": {
+          "thai": "รองเท้าแตะ",
+          "syllables": [
+            {
+              "soundSpelling": "rɔɔng",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "táao",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtɛ̀",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sandals"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/clothes/word-sandals-male-ecb75039deaa.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.4, 0.82],
+              "ends": [0.4, 0.72, 1.02],
+              "length": 1.31
+            }
+          }
+        },
+        "female": {
+          "thai": "รองเท้าแตะ",
+          "syllables": [
+            {
+              "soundSpelling": "rɔɔng",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "táao",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtɛ̀",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sandals"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/clothes/word-sandals-female-771e1b18cfe5.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.4, 0.88],
+              "ends": [0.4, 0.78, 1.18],
+              "length": 1.31
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-hat",
+      "status": "generated",
+      "meaning": "hat",
+      "lines": {
+        "male": {
+          "thai": "หมวก",
+          "syllables": [
+            {
+              "soundSpelling": "mùak",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["hat"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/clothes/word-hat-male-3216f9c9cc62.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.64],
+              "length": 0.78
+            }
+          }
+        },
+        "female": {
+          "thai": "หมวก",
+          "syllables": [
+            {
+              "soundSpelling": "mùak",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["hat"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/clothes/word-hat-female-6f3e17276f4c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.74],
+              "length": 0.89
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-bag-to-carry",
+      "status": "generated",
+      "meaning": "bag",
+      "lines": {
+        "male": {
+          "thai": "กระเป๋า",
+          "syllables": [
+            {
+              "soundSpelling": "grà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bpǎo",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["bag"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/clothes/word-bag-to-carry-male-2908a4d7de6a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.34],
+              "ends": [0.34, 0.7],
+              "length": 1.18
+            }
+          }
+        },
+        "female": {
+          "thai": "กระเป๋า",
+          "syllables": [
+            {
+              "soundSpelling": "grà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bpǎo",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["bag"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/clothes/word-bag-to-carry-female-5f33681dc022.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.28],
+              "ends": [0.28, 0.74],
+              "length": 0.97
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-belt",
+      "status": "generated",
+      "meaning": "belt",
+      "lines": {
+        "male": {
+          "thai": "เข็มขัด",
+          "syllables": [
+            {
+              "soundSpelling": "kěm",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kàt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["belt"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/clothes/word-belt-male-0c248f0a1ef4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.56],
+              "ends": [0.56, 0.78],
+              "length": 0.99
+            }
+          }
+        },
+        "female": {
+          "thai": "เข็มขัด",
+          "syllables": [
+            {
+              "soundSpelling": "kěm",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kàt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["belt"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/clothes/word-belt-female-22558104d61f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.5],
+              "ends": [0.48, 0.74],
+              "length": 0.81
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-swimsuit",
+      "status": "generated",
+      "meaning": "swimsuit",
+      "lines": {
+        "male": {
+          "thai": "ชุดว่ายน้ำ",
+          "syllables": [
+            {
+              "soundSpelling": "chút",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "wâai",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "náam",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["swimsuit"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/clothes/word-swimsuit-male-7832aa4a05b1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.48, 0.7],
+              "ends": [0.46, 0.7, 1.06],
+              "length": 1.28
+            }
+          }
+        },
+        "female": {
+          "thai": "ชุดว่ายน้ำ",
+          "syllables": [
+            {
+              "soundSpelling": "chút",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "wâai",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "náam",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["swimsuit"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/clothes/word-swimsuit-female-cb4ef541a6e8.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.48, 0.76],
+              "ends": [0.48, 0.74, 1.22],
+              "length": 1.38
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}
