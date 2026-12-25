@@ -5,7 +5,7 @@ import { topics, wordSets } from "../packages/content-pipeline/library-map.ts";
 
 const pictureDir = join(import.meta.dirname, "../apps/web/src/features/topics/pictures");
 
-const waysIntoPhrases = ["prices-by-ear", "words"];
+const waysIntoPhrases = ["answers-by-ear", "prices-by-ear", "words"];
 
 test("every picture has the id of a Topic, a Word Set or a way in to Phrases, so a wrong name cannot hide it", () => {
   const ids = [...[...topics, ...wordSets].map(({ id }) => id), ...waysIntoPhrases];
