@@ -80,9 +80,11 @@ test("the page of a paid Topic has its text and no Sound Spelling, and no Topic 
     const html = builtFile(`topics/${id}`).toString("utf8");
     const size = Buffer.byteLength(html);
     const tells = access === "pass" && /soundSpelling|data-slot="tone-syllable|\.mp3/.test(html);
-    return html.includes(title) && !tells && size <= ceiling.raw.topic[access]
-      ? []
-      : [`${id}: ${size} bytes`];
+    return [
+      ...(html.includes(asInHtml(title)) ? [] : [`${id}: no title "${title}"`]),
+      ...(tells ? [`${id}: tells the Sound Spelling or a clip`] : []),
+      ...(size <= ceiling.raw.topic[access] ? [] : [`${id}: ${size} bytes`]),
+    ];
   });
   expect(problems).toEqual([]);
 });
@@ -178,4 +180,9 @@ function builtFile(url: string): Buffer {
 
 function total(sizes: readonly number[]): number {
   return sizes.reduce((sum, size) => sum + size, 0);
+}
+
+/** React writes these characters of a text as character references. */
+function asInHtml(text: string): string {
+  return text.replaceAll("&", "&amp;").replaceAll("'", "&#x27;");
 }
