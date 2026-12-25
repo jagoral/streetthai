@@ -40,12 +40,19 @@ export interface ToneSyllablesProps {
   syllables: readonly Syllable[];
   /** The largest size the phrase may take. It steps down until every word fits a row. */
   size?: PhraseSizeName;
+  /** The size that the screen has worked out itself, and the width that breaks the rows. It replaces `size`. */
+  fitted?: FittedPhrase | undefined;
   /** The ball that rides these strokes. Leave it out for a phrase that has no clip. */
   ride?: BallRide | undefined;
   /** Whether a ring waits on the first stroke, as on the one line of several that a screen offers. */
   ring?: boolean;
   /** What the line belongs to, by which it travels to the next screen (`tuneOf`). */
   tune?: string | undefined;
+}
+
+export interface FittedPhrase {
+  readonly size: PhraseSize;
+  readonly width: number | undefined;
 }
 
 /**
@@ -58,6 +65,7 @@ export interface ToneSyllablesProps {
 export function ToneSyllables({
   syllables,
   size: largest = "phrase",
+  fitted,
   ride,
   ring = true,
   tune,
@@ -68,11 +76,12 @@ export function ToneSyllables({
   const phrase = wordsOfLine(syllables);
   const [measured, setMeasured] = useState<PhraseSizeName | undefined>(undefined);
   const sizeName = measured ?? fittingSize(estimatedWidths(phrase), typicalRowWidth, largest);
-  const size = phraseSizes[sizeName];
+  const size = fitted?.size ?? phraseSizes[sizeName];
+  const isFitted = fitted !== undefined;
 
   useLayoutEffect(() => {
     const element = container.current;
-    if (element === null) return;
+    if (element === null || isFitted) return;
     const fit = () => {
       const rowWidth = Number.parseFloat(getComputedStyle(element).width);
       if (!(rowWidth > 0)) return;
@@ -87,7 +96,7 @@ export function ToneSyllables({
     observer.observe(element);
     for (const text of element.querySelectorAll(syllableText)) observer.observe(text);
     return () => observer.disconnect();
-  }, [container, largest, syllables]);
+  }, [container, isFitted, largest, syllables]);
 
   return (
     <div
@@ -95,10 +104,10 @@ export function ToneSyllables({
       ref={container}
       data-slot="tone-syllables"
       data-tune={tune}
-      data-size={sizeName}
+      data-size={isFitted ? size.word : sizeName}
       data-ride={ride?.phase}
       className="tone-line transition-none **:transition-none"
-      style={toneLineStyle(size, phraseGaps)}
+      style={{ ...toneLineStyle(size, phraseGaps), maxWidth: fitted?.width }}
     >
       {phrase.map((word, wordIndex) => (
         <span key={wordIndex} data-slot="tone-word">
@@ -274,7 +283,7 @@ export function RidingBall({ ride, size }: RidingBallProps) {
 
 const wordGap = 0.36;
 const joinGap = 0.215;
-const phraseGaps: ToneGaps = { word: wordGap, join: joinGap };
+export const phraseGaps: ToneGaps = { word: wordGap, join: joinGap };
 const strokeClearance = 2;
 const lineDrawTime = 300;
 const syllableText = '[data-slot="tone-syllable-text"]';

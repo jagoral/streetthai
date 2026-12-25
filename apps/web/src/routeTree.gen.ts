@@ -31,7 +31,6 @@ import { Route as SettingsHelpRouteImport } from './routes/settings.help'
 import { Route as SettingsPassRouteImport } from './routes/settings.pass'
 import { Route as SettingsPoliteRouteImport } from './routes/settings.polite'
 import { Route as TopicsIdRouteImport } from './routes/topics.$id'
-import { Route as PhrasesIdIndexRouteImport } from './routes/phrases.$id.index'
 import { Route as PhrasesIdRepliesRouteImport } from './routes/phrases.$id.replies'
 import { Route as PhrasesBuildIdRouteImport } from './routes/phrases.build.$id'
 import { Route as PhrasesWordsIndexRouteImport } from './routes/phrases.words.index'
@@ -148,11 +147,6 @@ const TopicsIdRoute = TopicsIdRouteImport.update({
   path: '/topics/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PhrasesIdIndexRoute = PhrasesIdIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => PhrasesIdRoute,
-} as any)
 const PhrasesIdRepliesRoute = PhrasesIdRepliesRouteImport.update({
   id: '/replies',
   path: '/replies',
@@ -209,7 +203,6 @@ export interface FileRoutesByFullPath {
   '/phrases/$id/replies': typeof PhrasesIdRepliesRoute
   '/phrases/build/$id': typeof PhrasesBuildIdRouteWithChildren
   '/phrases/words/$id': typeof PhrasesWordsIdRoute
-  '/phrases/$id/': typeof PhrasesIdIndexRoute
   '/phrases/words/': typeof PhrasesWordsIndexRoute
   '/phrases/build/$id/replies': typeof PhrasesBuildIdRepliesRoute
   '/phrases/build/$id/': typeof PhrasesBuildIdIndexRoute
@@ -228,6 +221,7 @@ export interface FileRoutesByTo {
   '/settings': typeof TabsSettingsRoute
   '/api/$': typeof ApiSplatRoute
   '/food/$slug': typeof FoodSlugRoute
+  '/phrases/$id': typeof PhrasesIdRouteWithChildren
   '/phrases/app-shell': typeof PhrasesAppShellRoute
   '/settings/account': typeof SettingsAccountRoute
   '/settings/help': typeof SettingsHelpRoute
@@ -237,7 +231,6 @@ export interface FileRoutesByTo {
   '/': typeof TabsIndexRoute
   '/phrases/$id/replies': typeof PhrasesIdRepliesRoute
   '/phrases/words/$id': typeof PhrasesWordsIdRoute
-  '/phrases/$id': typeof PhrasesIdIndexRoute
   '/phrases/words': typeof PhrasesWordsIndexRoute
   '/phrases/build/$id/replies': typeof PhrasesBuildIdRepliesRoute
   '/phrases/build/$id': typeof PhrasesBuildIdIndexRoute
@@ -269,7 +262,6 @@ export interface FileRoutesById {
   '/phrases/$id/replies': typeof PhrasesIdRepliesRoute
   '/phrases/build/$id': typeof PhrasesBuildIdRouteWithChildren
   '/phrases/words/$id': typeof PhrasesWordsIdRoute
-  '/phrases/$id/': typeof PhrasesIdIndexRoute
   '/phrases/words/': typeof PhrasesWordsIndexRoute
   '/phrases/build/$id/replies': typeof PhrasesBuildIdRepliesRoute
   '/phrases/build/$id/': typeof PhrasesBuildIdIndexRoute
@@ -301,7 +293,6 @@ export interface FileRouteTypes {
     | '/phrases/$id/replies'
     | '/phrases/build/$id'
     | '/phrases/words/$id'
-    | '/phrases/$id/'
     | '/phrases/words/'
     | '/phrases/build/$id/replies'
     | '/phrases/build/$id/'
@@ -320,6 +311,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/api/$'
     | '/food/$slug'
+    | '/phrases/$id'
     | '/phrases/app-shell'
     | '/settings/account'
     | '/settings/help'
@@ -329,7 +321,6 @@ export interface FileRouteTypes {
     | '/'
     | '/phrases/$id/replies'
     | '/phrases/words/$id'
-    | '/phrases/$id'
     | '/phrases/words'
     | '/phrases/build/$id/replies'
     | '/phrases/build/$id'
@@ -360,7 +351,6 @@ export interface FileRouteTypes {
     | '/phrases/$id/replies'
     | '/phrases/build/$id'
     | '/phrases/words/$id'
-    | '/phrases/$id/'
     | '/phrases/words/'
     | '/phrases/build/$id/replies'
     | '/phrases/build/$id/'
@@ -546,13 +536,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TopicsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/phrases/$id/': {
-      id: '/phrases/$id/'
-      path: '/'
-      fullPath: '/phrases/$id/'
-      preLoaderRoute: typeof PhrasesIdIndexRouteImport
-      parentRoute: typeof PhrasesIdRoute
-    }
     '/phrases/$id/replies': {
       id: '/phrases/$id/replies'
       path: '/replies'
@@ -616,12 +599,10 @@ const TabsRouteWithChildren = TabsRoute._addFileChildren(TabsRouteChildren)
 
 interface PhrasesIdRouteChildren {
   PhrasesIdRepliesRoute: typeof PhrasesIdRepliesRoute
-  PhrasesIdIndexRoute: typeof PhrasesIdIndexRoute
 }
 
 const PhrasesIdRouteChildren: PhrasesIdRouteChildren = {
   PhrasesIdRepliesRoute: PhrasesIdRepliesRoute,
-  PhrasesIdIndexRoute: PhrasesIdIndexRoute,
 }
 
 const PhrasesIdRouteWithChildren = PhrasesIdRoute._addFileChildren(

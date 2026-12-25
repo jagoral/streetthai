@@ -278,7 +278,7 @@ describe("a Topic on a phone", () => {
   test("a reaction says when to say it, where others show what they may say", async () => {
     await open("/phrases/delicious");
     await expect.element(page.getByText("You like the food")).toBeVisible();
-    expect(page.getByRole("link", { name: /They may say/ }).query()).toBeNull();
+    expect(page.getByRole("button", { name: /They may say/ }).query()).toBeNull();
   });
 
   test("the old link of a retired phrase leads to the phrase that replaced it, inside its list", async () => {

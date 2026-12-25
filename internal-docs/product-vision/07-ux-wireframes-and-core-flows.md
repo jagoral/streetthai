@@ -133,18 +133,20 @@ Every Home label says what happens when you tap it, in words a first-time learne
 **Back from a phrase leads to its Topic, and Back from a Topic to the list, each at the place where the Learner left it.** This also holds when Home or a link opened the phrase. A phrase opened from Saved goes back to Saved.
 
 ### C. Phrase Card (One Phrase in Focus; Everything Else One Tap Away)
-The Phrase Card fills the screen (`100dvh`) and has one focus: the meaning, the Sound Spelling tone syllables with their strokes, and Play. Slower sits beside Play, and every other control opens from More, so the eye lands on the strokes and the thumb lands on Play. The meaning stands at the top and the phrase is centred in the space under it. The screen has a minimum height, never a fixed one: on a short phone or at 200% text size the player stays whole at the bottom and the rest scrolls.
+The Phrase Card fills the screen (`100dvh`) and has one focus: the large line with its meaning, its Sound Spelling tone syllables and strokes, and Play. The large line is the learner's own when the card opens, and any **Reply Variant** can take its place. Slower and the way on sit beside Play, and every other control opens from More, so the eye lands on the strokes and the thumb lands on Play. The strokes take the largest size at which the title, the strokes and the replies stand on the screen together. The rows of a long line are even, so no word stands alone, and no word is broken while a size fits it. When even the smallest size is too tall, as at 200% text size, the player stays whole at the bottom, the rest scrolls, and its lower edge fades.
 
 ```text
 ┌──────────────────────────────────────────────────────────┐
 │  ‹                                                 [ ⋯ ] │
+│  You say  Preview Audio                                  │
 │  Let's just pay it all together                          │
-│  Preview Audio                                           │
 │                                                          │
 │   jàai    ruam    gan    ləəi    ná     kráp             │
 │    ╲_      ━       ━      ━      ‾╱      ‾╱              │
 │   (low)   (mid)   (mid)  (mid)  (high)  (high)           │
 │                                                          │
+│  They may say  QR scan or cash?                       ▶  │
+│  or            Separate or together?                  ▶  │
 │                                                          │
 │   ( ◷ )                   ( ▶ )                   ( › )  │
 │   Slower                                    Next phrase  │
@@ -156,41 +158,46 @@ The Phrase Card fills the screen (`100dvh`) and has one focus: the meaning, the 
 - **`Next phrase`** is the white key right of Play on a phone. It opens the next phrase of the Topic in silence, on into the next Scene, and the clip that plays stops. After the last phrase it is a tick called `Done`, which leads to the list with the last phrase in sight. In a phrase opened from Saved it goes on inside Saved and passes over locked phrases. Before a locked phrase the list ends: the key never opens the Paywall. A phrase opened from a Word Set has only `Done`, which leads back to that set.
 - **A swipe across the phrase** does the same with a finger, and also goes back. The phrase follows the finger with its neighbour beside it, while Play stays in its place. Where the list ends, and in a phrase opened from a Word Set, it gives way a little and springs back. A swipe that starts at the edge of the screen belongs to the browser. A finger on the screen ends a slide at once, so quick taps on `Next phrase` all count. A screen reader hears the place of the new phrase in its list, and has a link to the phrase before, which shows when it has the focus.
 - **Slower** plays at 0.75x and stays on, also in the next Phrase Card, until it is tapped again or the app reloads. Its name stands under the clock in every player, because a clock alone does not say what it does, and the button turns ink while it is on. A tap while the phrase plays slows the voice and the ball from where they are.
-- **`Preview Audio`** stands under the meaning while the clip is a **Preview Audio** clip.
-- **More (⋯) sheet:** `Show to Local` (the Thai script full screen, at least 48px, with `Play it out loud`), `Voice` (Male or Female, for the learner's line; a tap switches it in place) and the `Tip`. The sheet follows the finger down and closes when it is let go. A clip that plays goes on while the sheet is open.
+- **`Preview Audio`** stands beside `You say` or `They may say`, over the meaning, while the clip is a **Preview Audio** clip.
+- **More (⋯) sheet:** `Show to Local` (the Thai script full screen, at least 48px, with `Play it out loud`), `Voice` (Male or Female, for the learner's line; a tap switches it in place; `Your voice` and `Their voice` on a card with replies) and the `Tip`. The sheet follows the finger down and closes when it is let go. A clip that plays goes on while the sheet is open.
 - **`Word by word`** is the first row of More when the line has **Word Meanings**. It opens in place and shows each word over its meaning, and a tap on a word plays it. It stays open or closed for every phrase while the app is open.
-- **Save** is a bookmark beside More, on a desktop a button left of Show to Local, after `Word by word`. It keeps the phrase in the **Memory Bank** on this device ([ADR-0008](../../docs/adr/0008-better-auth-and-rxdb-sync.md#the-memory-bank-is-one-document-per-saved-phrase-on-the-device-only)). The first save on a device says "Saved on this device" for 4 seconds, and a save that fails says "Couldn't save. Try again." List rows, replies, the exchange, dishes and prices have no Save.
+- **Save** is a bookmark beside More, on a desktop a button left of Show to Local, after `Word by word`. It keeps the phrase in the **Memory Bank** on this device ([ADR-0008](../../docs/adr/0008-better-auth-and-rxdb-sync.md#the-memory-bank-is-one-document-per-saved-phrase-on-the-device-only)). The first save on a device says "Saved on this device" for 4 seconds, and a save that fails says "Couldn't save. Try again." It always keeps the whole phrase, also while a reply is large. List rows, dishes and prices have no Save.
 - **Saved** is the first row of Phrases once a phrase is saved. It opens `/saved` on a phone, and on a desktop a list in the place of the Topics, beside the phrase that was saved last. The last saved phrase stands first. A locked one keeps its place, says "With the Thailand Pass" and opens the Paywall, which then has Save too, so that the phrase can be removed. `?list=saved` in the address keeps Back, the swipe and the arrow keys inside Saved, also after a reload, the replies and buying the Pass.
 - **A reaction has no replies.** It says when to say it, such as "When a friend shows you their new bag", in the place of `They may say`. That line is text and not a button, and on a desktop the keys 1 and 2 rest.
 - **A removed phrase stays open**, and its neighbours stay those of its old place, until another phrase opens. Saving it again before that puts it back in that place. Later it goes first, like any new save.
 - **Only what works is shown.** A feature without its own screen or content has no button and no row. The place to the right of Play belongs to the way on, so the microphone gets its own place when it ships. Then `ChatGPT Voice Roleplay`, the `Audited: Kru Name ✓` badge and `Report` join the More sheet.
 
-A card with a **Reply Variant** has a `They may say` row above the player, with the English of the first one. The row fades out while the phrase plays, keeps its place so nothing moves, and opens the exchange:
+A tap on a reply makes it the large line, on the same screen. The learner's own line then waits in a row at the top:
 
 ```text
 ┌──────────────────────────────────────────────────────────┐
 │  ‹                                                 [ ⋯ ] │
-│  You say  Let's just pay it all together                 │
-│   (tone syllables, strokes, small)                       │
+│  You say  Let's just pay it all together              ▶  │
 │                                                          │
-│  They may say                                       Next │
+│  They may say  Preview Audio                             │
 │  QR scan or cash?                                        │
-│  Preview Audio                                           │
-│   (tone syllables, strokes, large, with the ring)        │
 │                                                          │
-│   ( ◷ )                   ( ▶ )                          │
-│   Slower                                                 │
+│   (tone syllables, strokes, with the ring)               │
+│                                                          │
+│ (They may say  QR scan or cash?                        ) │
+│  or            Separate or together?                  ▶  │
+│                                                          │
+│   ( ◷ )                   ( ▶ )                   ( › )  │
+│   Slower                                    Next phrase  │
 └──────────────────────────────────────────────────────────┘
 ```
 
-- **One player per screen:** the exchange opens with the Reply Variant chosen. Tapping a line chooses it and plays it, and tapping it again stops it. The chosen line is the large one with the ring. Play repeats it, and Slower is the same setting as on the card.
-- **Reply Variant:** one at a time, with its Sound Spelling tone syllables and English meaning, never its Thai script. `Next` goes round the others and stops the clip. A card with a single Reply Variant has no `Next`.
+- **Every line has one place.** The learner's own line is always at the top, as the title or as a row. The replies are always at the bottom, in the same order, and the row of the large one is filled. The rows stay in sight while a clip plays, and they never move when another line becomes large.
+- **A tap on a row** makes its line large and plays it with the ball. A second tap stops it, and the next one plays it again. Play repeats the large line, and Slower is the same setting for every line.
+- **A reply comes from below and the learner's line from above**, while the old line leaves the same way. With reduced motion the new line fades in.
+- **`Next phrase`, the swipe and Back** mean the same whichever line is large. The next phrase opens with the learner's own line.
+- **Reply Variant:** its Sound Spelling tone syllables and English meaning, never its Thai script. The address `/phrases/<id>/replies` opens the card with the first one large, in silence.
 - **Word by word** explains the large line, whoever says it. One line over the words says `You say` or `They may say` and what the sentence means, because the sheet covers the lines. A line without Word Meanings has no such row, and the row never shows the words of another line. The reply itself gets no button.
 - **On a desktop** `Word by word` is a switch over the stage, with the key W. It puts the meanings under the strokes of the large line, whoever says it; the reply cards never show them. While the large line has no Word Meanings the switch is not there, and nothing else moves because it stands first in its row. If it had the focus, Play gets it, or the card just used when there is no clip to play. A large reply of a Build-up shows its meanings without a switch, as its steps do.
-- **Two voices:** in the exchange, More holds `Your voice` and `Their voice`. Their voice is Male until the learner changes it, as in desktop price practice, because the vendor's voice doesn't depend on the learner's polite word. Both choices stay while the learner goes between the card and its exchange.
+- **Two voices:** on a card with replies, More holds `Your voice` and `Their voice`. Their voice is Male until the learner changes it, as in desktop price practice, because the vendor's voice doesn't depend on the learner's polite word. Both choices stay while the app is open, and another voice never plays by itself.
 - **Say it first** opens from the microphone: the Sound Spelling of each syllable is hidden while its tone stroke stays as the hint. The learner says the phrase from the English, can bring the words back, and records with `Hold: A/B` (hold, or tap once to start and again to stop). This recall-then-compare loop is the learning core of the card, and it is what learner personas valued most.
 - **Thai script is not on the default card.** A learner who doesn't read Thai never needs it at the stall, and the vendor sees it through `Show to Local` ([ch.08 Stage 1](./08-progressive-reading-path.md#stage-1--speak-first-mvp-default)).
-- **Visual rules:** every syllable in every state is a ch.06 tone syllable: coloured Sound Spelling at weight 600 with its tone stroke underneath, and no box. Active states fill instead of drawing outlines: Slower and recording turn ink. In the exchange the chosen line grows instead. Type follows [ADR-0006](../../docs/adr/0006-one-focus-per-screen.md).
+- **Visual rules:** every syllable in every state is a ch.06 tone syllable: coloured Sound Spelling at weight 600 with its tone stroke underneath, and no box. Active states fill instead of drawing outlines: Slower and recording turn ink. The row of the large line is filled too. Type follows [ADR-0006](../../docs/adr/0006-one-focus-per-screen.md).
 - **Duration-Gated Pitch-Contour Overlay:** Whole-phrase cards use `Hold: A/B` audio comparison (`Native 1.0x → 0.4s → User`) with no F0 clutter. Tapping core 1–2 syllable words inside `Word-by-Word` opens Pitch Compare against **`102` isolated studio citation words** (`204` clips): **~77 live/long-vowel words AND the gender-critical `kâ`/`ká` pair display the F0 contour** (3-sec calibration, semitone norm against median F0, DTW alignment, 1-line slope cue), while ultra-short stopped syllables (`< 90ms` voiced vowel like `bàt`, `dtàp`, `kráp`) are suppressed via a **duration gate** to `Hold: A/B` + stop cue. Zero server upload, zero fake % score.
 - **Trust Badges:** `[Audited: Kru Name ✓]` appears **only** on studio cards, in the More sheet; custom AI cards are transparently labeled **`Beta Tone Card (auto-generated)`** with yellow `Check tone` chips + `"Ask a Thai friend to verify"` share + **`Practise in ChatGPT Voice`** prompt copy button; synthetic TTS displays an `auto-voice` badge + ID3/C2PA metadata.
 
