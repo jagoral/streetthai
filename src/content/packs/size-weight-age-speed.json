@@ -1,0 +1,487 @@
+{
+  "id": "size-weight-age-speed",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Size, weight, age and speed",
+    "note": "Say mâi in front to make the opposite: mâi yài, not big.",
+    "endsOn": "have-a-bigger-one"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-big",
+      "status": "generated",
+      "meaning": "big",
+      "lines": {
+        "male": {
+          "thai": "ใหญ่",
+          "syllables": [
+            {
+              "soundSpelling": "yài",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["big"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/size-weight-age-speed/word-big-male-1a34a3e9c7dd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.56],
+              "length": 0.81
+            }
+          }
+        },
+        "female": {
+          "thai": "ใหญ่",
+          "syllables": [
+            {
+              "soundSpelling": "yài",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["big"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/size-weight-age-speed/word-big-female-d0301c2e4322.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.62],
+              "length": 0.84
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-small",
+      "status": "generated",
+      "meaning": "small",
+      "lines": {
+        "male": {
+          "thai": "เล็ก",
+          "syllables": [
+            {
+              "soundSpelling": "lék",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["small"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/size-weight-age-speed/word-small-male-ab9f373a46f4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.56],
+              "length": 0.81
+            }
+          }
+        },
+        "female": {
+          "thai": "เล็ก",
+          "syllables": [
+            {
+              "soundSpelling": "lék",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["small"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/size-weight-age-speed/word-small-female-12c66d839d3f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.64],
+              "length": 0.84
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-long-length",
+      "status": "generated",
+      "meaning": "long",
+      "lines": {
+        "male": {
+          "thai": "ยาว",
+          "syllables": [
+            {
+              "soundSpelling": "yaao",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["long"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/size-weight-age-speed/word-long-length-male-a285696ee4ee.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.64],
+              "length": 0.89
+            }
+          }
+        },
+        "female": {
+          "thai": "ยาว",
+          "syllables": [
+            {
+              "soundSpelling": "yaao",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["long"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/size-weight-age-speed/word-long-length-female-f38c06491eb8.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2],
+              "ends": [0.68],
+              "length": 0.89
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-short-length",
+      "status": "generated",
+      "meaning": "short (length, not height)",
+      "lines": {
+        "male": {
+          "thai": "สั้น",
+          "syllables": [
+            {
+              "soundSpelling": "sân",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["short"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/size-weight-age-speed/word-short-length-male-f9ce0a756f10.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.56],
+              "length": 0.71
+            }
+          }
+        },
+        "female": {
+          "thai": "สั้น",
+          "syllables": [
+            {
+              "soundSpelling": "sân",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["short"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/size-weight-age-speed/word-short-length-female-5e4544447e51.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.5],
+              "length": 0.73
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-heavy",
+      "status": "generated",
+      "meaning": "heavy",
+      "lines": {
+        "male": {
+          "thai": "หนัก",
+          "syllables": [
+            {
+              "soundSpelling": "nàk",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["heavy"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/size-weight-age-speed/word-heavy-male-110a654ff292.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.54],
+              "length": 0.73
+            }
+          }
+        },
+        "female": {
+          "thai": "หนัก",
+          "syllables": [
+            {
+              "soundSpelling": "nàk",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["heavy"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/size-weight-age-speed/word-heavy-female-90b608fd3600.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.62],
+              "length": 0.73
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-light-weight",
+      "status": "generated",
+      "meaning": "light (not heavy)",
+      "lines": {
+        "male": {
+          "thai": "เบา",
+          "syllables": [
+            {
+              "soundSpelling": "bao",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["light"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/size-weight-age-speed/word-light-weight-male-1b27a143df33.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.46],
+              "length": 0.81
+            }
+          }
+        },
+        "female": {
+          "thai": "เบา",
+          "syllables": [
+            {
+              "soundSpelling": "bao",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["light"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/size-weight-age-speed/word-light-weight-female-0cdd6798d9de.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.6],
+              "length": 0.86
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-new",
+      "status": "generated",
+      "meaning": "new",
+      "lines": {
+        "male": {
+          "thai": "ใหม่",
+          "syllables": [
+            {
+              "soundSpelling": "mài",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["new"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/size-weight-age-speed/word-new-male-8c7babcdb38e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.5],
+              "length": 0.71
+            }
+          }
+        },
+        "female": {
+          "thai": "ใหม่",
+          "syllables": [
+            {
+              "soundSpelling": "mài",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["new"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/size-weight-age-speed/word-new-female-ec09ab22e7d8.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.64],
+              "length": 0.81
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-old-things",
+      "status": "generated",
+      "meaning": "old (things, not people)",
+      "lines": {
+        "male": {
+          "thai": "เก่า",
+          "syllables": [
+            {
+              "soundSpelling": "gào",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["old"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/size-weight-age-speed/word-old-things-male-756ea8dbc152.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.52],
+              "length": 0.76
+            }
+          }
+        },
+        "female": {
+          "thai": "เก่า",
+          "syllables": [
+            {
+              "soundSpelling": "gào",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["old"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/size-weight-age-speed/word-old-things-female-4fde22243d24.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08],
+              "ends": [0.32],
+              "length": 0.71
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-fast",
+      "status": "generated",
+      "meaning": "fast",
+      "lines": {
+        "male": {
+          "thai": "เร็ว",
+          "syllables": [
+            {
+              "soundSpelling": "reo",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["fast"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/size-weight-age-speed/word-fast-male-a5aa5bed6a3c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.5],
+              "length": 0.73
+            }
+          }
+        },
+        "female": {
+          "thai": "เร็ว",
+          "syllables": [
+            {
+              "soundSpelling": "reo",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["fast"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/size-weight-age-speed/word-fast-female-39c0c2554d05.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.54],
+              "length": 0.71
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-slow",
+      "status": "generated",
+      "meaning": "slow",
+      "lines": {
+        "male": {
+          "thai": "ช้า",
+          "syllables": [
+            {
+              "soundSpelling": "cháa",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["slow"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/size-weight-age-speed/word-slow-male-f8ba88d713c3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.68],
+              "length": 0.97
+            }
+          }
+        },
+        "female": {
+          "thai": "ช้า",
+          "syllables": [
+            {
+              "soundSpelling": "cháa",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["slow"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/size-weight-age-speed/word-slow-female-d57181718513.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.8],
+              "length": 1.07
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

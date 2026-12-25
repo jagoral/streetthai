@@ -303,6 +303,13 @@ const committedPackEntries: readonly PackEntry[] = [
     },
   },
   {
+    id: "size-weight-age-speed",
+    async load() {
+      const module = await import("../../../src/content/packs/size-weight-age-speed.json");
+      return module.default;
+    },
+  },
+  {
     id: "good-bad-easy-difficult",
     async load() {
       const module = await import("../../../src/content/packs/good-bad-easy-difficult.json");
@@ -327,6 +334,20 @@ const committedPackEntries: readonly PackEntry[] = [
     id: "feelings",
     async load() {
       const module = await import("../../../src/content/packs/feelings.json");
+      return module.default;
+    },
+  },
+  {
+    id: "free-time-activities",
+    async load() {
+      const module = await import("../../../src/content/packs/free-time-activities.json");
+      return module.default;
+    },
+  },
+  {
+    id: "people",
+    async load() {
+      const module = await import("../../../src/content/packs/people.json");
       return module.default;
     },
   },

@@ -7817,6 +7817,86 @@
     "buildUps": []
   },
   {
+    "id": "size-weight-age-speed",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Size, weight, age and speed",
+      "note": "Say mâi in front to make the opposite: mâi yài, not big.",
+      "endsOn": "have-a-bigger-one",
+      "saidWordId": "word-big",
+      "hasPreviewAudio": true,
+      "specialLetters": []
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-big",
+        "status": "generated",
+        "meaning": "big",
+        "isVoiced": true
+      },
+      {
+        "id": "word-small",
+        "status": "generated",
+        "meaning": "small",
+        "isVoiced": true
+      },
+      {
+        "id": "word-long-length",
+        "status": "generated",
+        "meaning": "long",
+        "isVoiced": true
+      },
+      {
+        "id": "word-short-length",
+        "status": "generated",
+        "meaning": "short (length, not height)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-heavy",
+        "status": "generated",
+        "meaning": "heavy",
+        "isVoiced": true
+      },
+      {
+        "id": "word-light-weight",
+        "status": "generated",
+        "meaning": "light (not heavy)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-new",
+        "status": "generated",
+        "meaning": "new",
+        "isVoiced": true
+      },
+      {
+        "id": "word-old-things",
+        "status": "generated",
+        "meaning": "old (things, not people)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-fast",
+        "status": "generated",
+        "meaning": "fast",
+        "isVoiced": true
+      },
+      {
+        "id": "word-slow",
+        "status": "generated",
+        "meaning": "slow",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "good-bad-easy-difficult",
     "automatedChecksPassed": true,
     "spotCheck": null,
@@ -8144,6 +8224,158 @@
         "id": "word-full",
         "status": "generated",
         "meaning": "full (after eating)",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
+    "id": "free-time-activities",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Free-time activities",
+      "endsOn": "like-cooking",
+      "saidWordId": "word-cooking",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɔ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-cooking",
+        "status": "generated",
+        "meaning": "cook",
+        "isVoiced": true
+      },
+      {
+        "id": "word-reading",
+        "status": "generated",
+        "meaning": "read",
+        "isVoiced": true
+      },
+      {
+        "id": "word-swim",
+        "status": "generated",
+        "meaning": "swim",
+        "isVoiced": true
+      },
+      {
+        "id": "word-run",
+        "status": "generated",
+        "meaning": "run",
+        "isVoiced": true
+      },
+      {
+        "id": "word-football",
+        "status": "generated",
+        "meaning": "play football",
+        "isVoiced": true
+      },
+      {
+        "id": "word-watching-films",
+        "status": "generated",
+        "meaning": "watch a film",
+        "isVoiced": true
+      },
+      {
+        "id": "word-listening-to-music",
+        "status": "generated",
+        "meaning": "listen to music",
+        "isVoiced": true
+      },
+      {
+        "id": "word-taking-photos",
+        "status": "generated",
+        "meaning": "take photos",
+        "isVoiced": true
+      },
+      {
+        "id": "word-travel",
+        "status": "generated",
+        "meaning": "go out, go on a trip",
+        "isVoiced": true
+      },
+      {
+        "id": "word-sing",
+        "status": "generated",
+        "meaning": "sing",
+        "isVoiced": true
+      },
+      {
+        "id": "word-yoga",
+        "status": "generated",
+        "meaning": "do yoga",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
+    "id": "people",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "People",
+      "note": "You will often hear fà-ràng for a Westerner. It is casual, and usually not meant to be rude.",
+      "endsOn": "came-alone",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-friend",
+        "status": "generated",
+        "meaning": "friend",
+        "isVoiced": true
+      },
+      {
+        "id": "word-man",
+        "status": "generated",
+        "meaning": "man",
+        "isVoiced": true
+      },
+      {
+        "id": "word-woman",
+        "status": "generated",
+        "meaning": "woman",
+        "isVoiced": true
+      },
+      {
+        "id": "word-child-young-person",
+        "status": "generated",
+        "meaning": "child",
+        "isVoiced": true
+      },
+      {
+        "id": "word-foreigner",
+        "status": "generated",
+        "meaning": "foreigner",
+        "isVoiced": true
+      },
+      {
+        "id": "word-neighbour",
+        "status": "generated",
+        "meaning": "neighbour",
+        "isVoiced": true
+      },
+      {
+        "id": "word-boss",
+        "status": "generated",
+        "meaning": "boss",
+        "isVoiced": true
+      },
+      {
+        "id": "word-everyone",
+        "status": "generated",
+        "meaning": "everyone",
         "isVoiced": true
       }
     ],
