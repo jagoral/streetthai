@@ -51,6 +51,16 @@ export function goOnLabel(place: Place, choices: Pick<Choices, "occupation">): s
   return line === 0 ? "Go on" : `Go on from line ${line}`;
 }
 
+/**
+ * The quiet button under it, which opens the first line. After the practice it says which lines come, because
+ * the talk has a line 1 too, and "first" says that the talk still comes after them.
+ */
+export function startAgainLabel(place: Place, choices: Pick<Choices, "occupation">): string {
+  return place.part === "learn"
+    ? "Start again from line 1"
+    : `Practise lines 1 to ${keysOf("learn", choices).length} first`;
+}
+
 /** The English of a line, with the Learner's own word when it stands there. */
 export function meaningOfStep({ key, card }: ConversationStep, choices: Choices): string {
   if (key === "own-name") return choices.name === "" ? "My name’s …" : `My name’s ${choices.name}.`;

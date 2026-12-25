@@ -223,10 +223,10 @@ describe("the ways in", () => {
     await page.getByRole("button", { name: "Back" }).click();
     await seen("Hello!");
     await page.getByRole("button", { name: "Back" }).click();
-    await expect.element(start, { message: "line 1 is no place to go on from" }).toBeVisible();
+    await expect.element(goOn, { message: "the way back stays" }).toBeVisible();
   });
 
-  test("Start again opens line 1, and Skip forgets the place", async () => {
+  test("the lines can be practised again, the way back to Bee stays, and Skip forgets it", async () => {
     const local = new Map([
       [politeWordKey, "krap"],
       [placeKey, "talk own-name"],
@@ -234,12 +234,17 @@ describe("the ways in", () => {
     ]);
     hideTabBar();
     const app = await mountApp("/", { content, local, isNew: true });
-    await expect
-      .element(page.getByRole("button", { name: "Go on with Bee, line 3" }))
-      .toBeVisible();
-    await page.getByRole("button", { name: "Start again from line 1" }).click();
+    const goOn = page.getByRole("button", { name: "Go on with Bee, line 3" });
+    const again = page.getByRole("button", { name: "Practise lines 1 to 10 first" });
+    await expect.element(goOn).toBeVisible();
+    await again.click();
     await seen("Hello!");
     await expect.poll(() => app.audio.started.length).toBe(1);
+    await page.getByRole("button", { name: "Back" }).click();
+    await expect.element(goOn).toBeVisible();
+    await again.click();
+    await seen("Hello!");
+    await expect.poll(() => app.audio.started.length).toBe(2);
     expect(app.address()).toBe("/hello");
     expect(local.get(conversationKey), "the name stays").toContain("Jo");
     await playerOpen();
