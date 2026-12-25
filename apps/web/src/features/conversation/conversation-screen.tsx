@@ -20,6 +20,7 @@ import type { TrailSize } from "../steps/trail.ts";
 import { Answers } from "./answers.tsx";
 import { ballBox, type BallGoal } from "./conversation-ball.ts";
 import {
+  type LetterHelp,
   type Note,
   failedText,
   gapWord,
@@ -222,8 +223,10 @@ export function ConversationScreen({
   const placeName = "key" in place ? `${place.part}-${place.key}` : place.part;
 
   const isHelpOver = !isWide && look.isLow && hidesWords(run);
-  const note = step && (
-    <NoteText run={run} note={noteOf(run, step, voice)} name={placeName} isWide={isWide} />
+  const noteNow = step && noteOf(run, step, voice);
+  const note = <NoteText run={run} note={noteNow} name={placeName} isWide={isWide} />;
+  const letterHelp = noteNow?.letter && (
+    <LetterHelpText help={noteNow.letter} name={`${placeName}-letter`} isWide={isWide} />
   );
   const showWords = hidesWords(run) && (
     <TextButton name={`${placeName}-show`} onClick={() => send({ type: "showed-words" })}>
@@ -392,7 +395,7 @@ export function ConversationScreen({
                   <div
                     onClick={talk.toggle}
                     className={cn(
-                      "cursor-pointer",
+                      "relative cursor-pointer",
                       isWide ? "mt-3" : look.isLow ? "mt-2" : "mt-5.5",
                     )}
                   >
@@ -410,6 +413,7 @@ export function ConversationScreen({
                       hasMeanings={!isListening(run)}
                       meaningClassName={isWide ? "text-[1.25rem] leading-6.75" : "text-ui-note"}
                     />
+                    {isWide && letterHelp}
                   </div>
                 </>
               )}
@@ -418,6 +422,7 @@ export function ConversationScreen({
                   isWide && look.isLow ? "flex flex-wrap items-baseline gap-x-6" : "contents"
                 }
               >
+                {!isWide && !run.isOpen && letterHelp}
                 {!isHelpOver && note}
                 {!isHelpOver && showWords}
                 {step.key === "own-name" &&
@@ -432,6 +437,7 @@ export function ConversationScreen({
                       {choices.name === "" ? "Write your name" : "Change your name"}
                     </TextButton>
                   )}
+                {!isWide && run.isOpen && letterHelp}
               </div>
             </section>
             <span className="min-h-3 flex-1" />
@@ -642,6 +648,42 @@ function NoteText({ run, note, name, isWide }: NoteTextProps) {
         </>
       )}
       {after}
+    </p>
+  );
+}
+
+interface LetterHelpTextProps {
+  help: LetterHelp;
+  name: string;
+  isWide: boolean;
+}
+
+/**
+ * A new letter, large and alone, beside how to say it. It stays while the Learner says the line. A desktop
+ * shows it left of the line, where `conversation-layout.ts` keeps `letterHelpWidth` free.
+ */
+function LetterHelpText({ help, name, isWide }: LetterHelpTextProps) {
+  return (
+    <p
+      data-slot="letter-help"
+      data-glide={name}
+      data-enters="last"
+      className={cn(
+        "z-2 flex items-center text-left text-muted-foreground",
+        isWide
+          ? "absolute top-0 right-full mr-12 w-88 gap-5 text-ui-lead-lg"
+          : "relative gap-3.5 pt-5 text-ui-md",
+      )}
+    >
+      <span
+        className={cn(
+          "-mt-[0.12em] shrink-0 font-sound leading-none font-semibold",
+          isWide ? "text-[3.5rem]" : "text-[2.75rem]",
+        )}
+      >
+        {help.letter}
+      </span>
+      <span>{help.text}</span>
     </p>
   );
 }
