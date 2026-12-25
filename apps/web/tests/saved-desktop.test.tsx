@@ -17,7 +17,7 @@ test("Save is as wide on as off, left of Show to Local, and its message stands u
   await expect.element(save).toHaveTextContent("Save");
   const off = boxOf(save.element());
   const local = boxOf(page.getByRole("button", { name: "Show to Local" }).element());
-  expect([off.width, off.height, local.left - off.right]).toEqual([102, 44, 12]);
+  expect([off.width, off.height, local.left - off.right]).toEqual([102, 44, 8]);
   const title = boxOf(heading("How much is this?").element());
   await save.click();
   await expect.element(save).toHaveTextContent("Saved");
@@ -45,6 +45,19 @@ test.each([1024, 1280, 1440, 1920])(
     expectNoOverlap([...(line?.children ?? [])]);
     expect(boxOf(status.element()).right).toBeLessThanOrEqual(width);
     expect(boxOf(save.element()).width).toBe(width < 1200 ? 44 : 102);
+  },
+);
+
+test.each([1280, 1440, 1920])(
+  "at %i px the message stands under Save, also beside a reply",
+  async (width) => {
+    await page.viewport(width, 800);
+    const app = await mountApp("/phrases/how-much/replies");
+    app.clock.hold();
+    await save.click();
+    await expect.element(status).toHaveTextContent("Saved on this device");
+    const inset = boxOf(status.element()).left - boxOf(save.element()).left;
+    expect(Math.abs(inset - frameInset)).toBeLessThanOrEqual(textWidthGive);
   },
 );
 
