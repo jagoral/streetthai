@@ -22,6 +22,8 @@ interface Script {
   readonly lufs?: number;
   readonly refuseToSpeak?: string;
   readonly silent?: string;
+  /** Words whose doubled clip has no pause to cut at. */
+  readonly withoutPause?: string;
 }
 
 const phraseOnly = parseStudioPack(textPack({ prices: [], dishes: [], words: [] }));
@@ -50,6 +52,11 @@ function recorder(script: Script = {}) {
       const { thai, seed } = JSON.parse(new TextDecoder().decode(mp3));
       return script.hear?.(thai, seed) ?? thai;
     },
+    async firstHalf(mp3) {
+      const { thai, seed } = JSON.parse(new TextDecoder().decode(mp3));
+      if (thai === script.withoutPause) return undefined;
+      return new TextEncoder().encode(JSON.stringify({ thai, seed: seed + 0.5 }));
+    },
     async save(path, content) {
       drafts.set(path, content);
     },
@@ -63,6 +70,20 @@ function recorder(script: Script = {}) {
         adapters,
       ),
   };
+}
+
+/** Hears `whole` in each take of the woman's line, and `half` once such a take is cut. */
+function hears(whole: string, half: string) {
+  return (thai: string, seed: number) => {
+    if (thai !== "ค่ะ") return thai;
+    return Number.isInteger(seed) ? whole : half;
+  };
+}
+
+function bytesOf(drafts: ReadonlyMap<string, string | Uint8Array>, path: string): Uint8Array {
+  const content = drafts.get(path);
+  if (content === undefined || typeof content === "string") throw new TypeError(`no clip ${path}`);
+  return content;
 }
 
 describe("recordPack", () => {
@@ -99,6 +120,31 @@ describe("recordPack", () => {
     expect(takes?.map((take) => take.problems.length)).toEqual([1, 0]);
     expect(drafts.has("rejected/stop-here-female-1.mp3")).toBe(true);
     expect(pack.automatedChecksPassed).toBe(true);
+  });
+
+  test("keeps the first half of a take that says the line twice, once it was heard again", async () => {
+    const { run, spoken, drafts } = recorder({ hear: hears("ค่ะ ค่ะ", "ค่ะ") });
+    const { pack, reports } = await run();
+    expect(spoken.filter((take) => take.startsWith("ค่ะ"))).toEqual(["ค่ะ 1"]);
+    expect(reports[0]?.takes["stop-here-female"]).toEqual([
+      expect.objectContaining({ transcript: "ค่ะ", problems: [], isFirstHalf: true }),
+    ]);
+    expect(new TextDecoder().decode(bytesOf(drafts, "clips/stop-here-female.mp3"))).toContain(
+      "1.5",
+    );
+    expect(pack.automatedChecksPassed).toBe(true);
+  });
+
+  test.each([
+    ["the half says something else", { hear: hears("ค่ะ ค่ะ", "คะ") }],
+    ["there is no pause to cut at", { hear: hears("ค่ะ ค่ะ", "ค่ะ"), withoutPause: "ค่ะ" }],
+    ["the line is not simply said twice", { hear: hears("ค่ะ คะ", "ค่ะ") }],
+    ["the line is said three times", { hear: hears("ค่ะ ค่ะ ค่ะ", "ค่ะ") }],
+  ])("a doubled take stays rejected when %s", async (_why, script) => {
+    const { run } = recorder(script);
+    const { reports } = await run();
+    const takes = reports[0]?.takes["stop-here-female"];
+    expect(takes?.map(({ problems }) => problems.length)).toEqual([1, 1, 1]);
   });
 
   test("keeps an item out of the pack when its clips never pass", async () => {
