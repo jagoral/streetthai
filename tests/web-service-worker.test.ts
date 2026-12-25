@@ -5,6 +5,7 @@ import { createContentCatalog } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { fileURLToPath } from "node:url";
 import { test } from "vitest";
+import { startWorker } from "./fake-worker.ts";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const publicDir = join(repoRoot, "apps/web/.output/public");
@@ -98,6 +99,58 @@ test("the built service worker precaches no /api URL", () => {
     "API responses are never precached",
   );
 });
+
+test("a phone stores the whole app with a few requests, however many files the app has", async () => {
+  const worker = startWorker(publicDir);
+  await worker.install();
+  assert.equal(worker.stored.size, precacheUrls().length);
+  assert.ok(
+    worker.asked.length <= 15,
+    `the install needs ${worker.asked.length} requests, and a browser may send only 3 at a time`,
+  );
+});
+
+test("the built service worker answers every address it stores without a signal, with the file of the build", async () => {
+  const worker = startWorker(publicDir);
+  await worker.install();
+  worker.answerWith(() => Response.error());
+  worker.asked.length = 0;
+  const wrong = await Promise.all(
+    precacheUrls().map(async (url) => {
+      const response = await worker.open(`/${url.replace(/^\//, "")}`);
+      const body = response && Buffer.from(await response.arrayBuffer());
+      const file = readFileSync(join(publicDir, /\.\w+$/.test(url) ? url : `${url}/index.html`));
+      return body?.equals(file) && response?.headers.get("content-type") ? [] : [url];
+    }),
+  );
+  assert.deepEqual(wrong.flat(), []);
+  assert.deepEqual(worker.asked, [], "nothing goes to the network");
+});
+
+test("an install that loses the signal fails, and the next one asks only for what is missing", async () => {
+  const first = startWorker(publicDir);
+  const bundles = globSync("assets/precache-*.json", { cwd: publicDir }).map((file) => `/${file}`);
+  const [kept, ...lost] = bundles.toSorted();
+  assert.ok(kept !== undefined && lost.length > 0);
+  first.answerWith((path) =>
+    path === kept ? new Response(readFileSync(join(publicDir, path))) : Response.error(),
+  );
+  await assert.rejects(first.install(), { name: "StoreError" });
+
+  const second = startWorker(publicDir, new Map(await filesOf(kept)));
+  await second.install();
+  assert.deepEqual(second.asked.toSorted(), lost);
+  assert.equal(second.stored.size, precacheUrls().length);
+});
+
+/** What a phone has when only this bundle arrived. */
+async function filesOf(bundle: string): Promise<[string, Response][]> {
+  const files: Record<string, unknown> = JSON.parse(readFileSync(join(publicDir, bundle), "utf8"));
+  return Object.keys(files).map((key) => [
+    new URL(key, "https://streetthai.test").href,
+    new Response(),
+  ]);
+}
 
 function precacheUrls(): string[] {
   return [...readServiceWorker().matchAll(/url:\s*[`"']([^`"']+)[`"']/g)].map(

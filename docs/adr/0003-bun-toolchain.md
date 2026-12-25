@@ -57,6 +57,11 @@ The owner chose Bun everywhere: one runtime across local, CI and prod. The produ
 
 The PWA plugin is plain `vite-plugin-pwa`, with the service worker generated in Nitro's `vite:compile:before` hook. The plugin's own service worker step runs before Nitro prerenders the HTML, so the hook generates it after the prerender and before the server bundle, pointed at Nitro's output folder. The Workbox options must set `clientsClaim` and `skipWaiting`, or the worker activates without controlling the page, and still need a `manifestTransforms` entry that keys each `index.html` by its route, or an offline `/settings` misses the cache. The hook throws a `ServiceWorkerBuildError` instead of silently skipping when Nitro has not set its output folder yet, and Nitro serves `/sw.js` with `cache-control: no-cache` so browsers always revalidate the worker.
 
+The same hook then puts the files that the worker stores into bundles of about 2 MB (`apps/web/src/service-worker/`). Workbox stores one file after another, and Chromium gives an installing worker only 3 requests at a time, so storing hundreds of files alone took about 90 seconds on a fast line, and a **Learner** who lost the signal before that could not open the app. An install step before Workbox in `sw.js` loads the bundles into Workbox's own cache; Workbox still answers every request and deletes old files. A version is stored completely or not at all.
+
+- **Pages, code, media and icons have bundles of their own.** Pages are nearly the same, so they compress far better together, and an update changes them all. Of the code it changes a part, which the worker loads file by file.
+- **The step uses private names of Workbox:** its cache name and its `__WB_REVISION__` keys. `tests/web-service-worker.test.ts` runs the built worker and fails when a Workbox upgrade changes them, or when an install needs more than 15 requests. `injectManifest` with a worker of our own would avoid the private names, but needs three more Workbox packages and a second build.
+
 ## Consequences
 
 - **Lockfile migrated, not re-resolved:** `bun.lock` was produced by Bun's `pnpm-lock.yaml` migration. A fresh resolve would have moved 39 transitive packages (for example `@babel/*` and `@oozcitak/dom` 2 to 3). Upgrade dependencies deliberately, not as a side effect of the switch.
