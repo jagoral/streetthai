@@ -4,6 +4,7 @@ import { useLayoutEffect, useMemo } from "react";
 import { useAccess } from "../billing/access-store.ts";
 import { useTopicAccess } from "../billing/last-access.ts";
 import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
+import { pricesSet } from "../features/price-drill/prices-words.ts";
 import { readSetSearch } from "../features/saved/list-search.parse.ts";
 import { useSetOrigin } from "../features/saved/use-list-name.ts";
 import { unpackCard } from "../features/topics/packed-cards.ts";
@@ -54,6 +55,7 @@ function OpenWordSet({ set }: OpenWordSetProps) {
       set={set}
       from={from}
       topic={content.topics.find(({ id }) => id === set.topicId)}
+      hasPrices={set.id === pricesSet && content.priceCount > 0}
       words={useSetWords({
         content,
         clock,

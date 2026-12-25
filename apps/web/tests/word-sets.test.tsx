@@ -89,7 +89,7 @@ describe("the ways in", () => {
 
   test("Phrases has a row with the number of sets, and Back leads there again", async () => {
     const app = await open("/phrases");
-    const row = link("Words, 4 sets", true);
+    const row = link("Words. 4 sets, 1 free", true);
     await row.click();
     await expect.poll(app.address).toBe("/phrases/words");
     await link("Back to Phrases").click();

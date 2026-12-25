@@ -1,4 +1,4 @@
-import type { TopicSummary, Voice } from "@streetthai/content";
+import type { TopicSummary, Voice, WordSetSummary } from "@streetthai/content";
 import { Link, useHydrated } from "@tanstack/react-router";
 import { useId } from "react";
 import type { ListAccess } from "../../billing/last-access.ts";
@@ -10,6 +10,7 @@ import { DeviceMarks, hiddenForAccess } from "../../components/device-marks.tsx"
 import { LockIcon } from "../../components/lock-icon.tsx";
 import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
+import { PricesRow } from "../price-drill/prices-row.tsx";
 import { SavedLink } from "../saved/saved-link.tsx";
 import { WordsLink } from "../words/words-link.tsx";
 import { LineStrokes, type StrokeLook } from "./line-strokes.tsx";
@@ -25,8 +26,10 @@ export interface TopicsTabProps {
   focusReturn: FocusReturn;
   /** How many phrases are saved. The row that opens Saved shows from the first one on. */
   savedCount?: number | undefined;
-  /** How many Word Sets there are. The row that opens their list shows from the first one on. */
-  setCount?: number;
+  /** The Word Sets. The row that opens their list shows from the first one on. */
+  sets?: readonly WordSetSummary[];
+  /** Whether there are prices to listen to. */
+  hasPrices?: boolean;
 }
 
 /**
@@ -41,7 +44,8 @@ export function TopicsTab({
   access,
   focusReturn,
   savedCount = 0,
-  setCount = 0,
+  sets = [],
+  hasPrices = false,
 }: TopicsTabProps) {
   const endedAt = access?.passEndedAt ?? null;
   return (
@@ -70,11 +74,24 @@ export function TopicsTab({
             </Link>
           </div>
         )}
-        {(savedCount > 0 || setCount > 0) && (
-          <div className="-mx-3">
-            {savedCount > 0 && <SavedLink count={savedCount} />}
-            {setCount > 0 && <WordsLink count={setCount} focusReturn={focusReturn} />}
-          </div>
+        {(savedCount > 0 || sets.length > 0 || hasPrices) && (
+          <ul className="@container -mx-3">
+            {savedCount > 0 && (
+              <li>
+                <SavedLink count={savedCount} />
+              </li>
+            )}
+            {sets.length > 0 && (
+              <li>
+                <WordsLink sets={sets} access={access} focusReturn={focusReturn} />
+              </li>
+            )}
+            {hasPrices && (
+              <li>
+                <PricesRow access={access} list="topics" focusReturn={focusReturn} />
+              </li>
+            )}
+          </ul>
         )}
         {topics.length === 0 && <BodyText>No phrases yet.</BodyText>}
         {accessSections(topics, access).map(({ heading, items: rows, isPaid }) => (
@@ -134,7 +151,7 @@ function OpenRow({ topic, voice, focusReturn }: OpenRowProps) {
       <Link
         {...linkTo(topic, focusReturn)}
         aria-label={`${topic.title}, ${countWords(topic)}`}
-        className="flex min-h-19 items-center rounded-3xl py-2.5 pl-3 transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-tab-pill"
+        className="flex min-h-19 items-center rounded-3xl py-2.5 pl-3 transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-tab-pill active:duration-0"
       >
         <TopicPicture topic={topic.id} drawing="small" className={rowPicture} />
         <span className="flex min-w-0 flex-1 flex-col gap-1.5">
@@ -168,7 +185,7 @@ function PaidRow({ topic, locked, focusReturn }: PaidRowProps) {
       <Link
         {...linkTo(topic, focusReturn)}
         aria-label={`${topic.title}, ${countWords(topic)}${locked ? ", locked" : ""}`}
-        className="flex min-h-18 items-center rounded-3xl py-2 pl-3 text-ui-lead text-muted-foreground transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-tab-pill"
+        className="flex min-h-18 items-center rounded-3xl py-2 pl-3 text-ui-lead text-muted-foreground transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-tab-pill active:duration-0"
       >
         <TopicPicture topic={topic.id} drawing="small" className={rowPicture} />
         <span className="min-w-0 flex-1">{topic.title}</span>

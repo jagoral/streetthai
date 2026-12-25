@@ -1,20 +1,52 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useHydrated } from "@tanstack/react-router";
 import { PriceDrillScreen } from "../features/price-drill/price-drill-screen.tsx";
 import { PriceDrillStage } from "../features/price-drill/price-drill-stage.tsx";
+import { readPricesSearch } from "../features/price-drill/prices-search.parse.ts";
+import {
+  pricesBack,
+  type PricesExit,
+  type PricesSearch,
+} from "../features/price-drill/prices-search.ts";
+import { phrasesOf } from "../features/topics/topic-words.ts";
+import { wordsOf } from "../features/words/set-words.ts";
+import { useTitleFocusAfter } from "../lib/title-focus.ts";
 import { ByWidth } from "../stage/by-width.tsx";
 
 export const Route = createFileRoute("/prices")({
+  validateSearch: readPricesSearch,
   loader: ({ context }) => context.content.listPrices(),
   component: PriceDrillPage,
 });
 
 function PriceDrillPage() {
   const prices = Route.useLoaderData();
-  const { audio, stage } = Route.useRouteContext();
+  const { audio, listScroll, stage } = Route.useRouteContext();
+  const opened = useOpenedIn();
+  useTitleFocusAfter();
+  const exit: PricesExit = {
+    link: pricesBack(opened),
+    onLeave: () => listScroll.returnTo(listOf(opened)),
+  };
   return (
     <ByWidth
-      phone={<PriceDrillScreen prices={prices} audio={audio} />}
-      desktop={<PriceDrillStage prices={prices} audio={audio} memory={stage} />}
+      phone={<PriceDrillScreen prices={prices} audio={audio} exit={exit} />}
+      desktop={<PriceDrillStage prices={prices} audio={audio} memory={stage} exit={exit} />}
     />
   );
+}
+
+/** Where the exercise was opened, as far as this build has it. The first render does not know it. */
+function useOpenedIn(): PricesSearch {
+  const { content } = Route.useRouteContext();
+  const search = Route.useSearch();
+  const hydrated = useHydrated();
+  if (!hydrated) return {};
+  if (content.wordSets.some(({ id }) => id === search.set)) return search;
+  const topic = content.topics.find(({ id }) => id === search.topic);
+  return topic === undefined ? {} : { topic: topic.id };
+}
+
+function listOf({ set, topic }: PricesSearch): string {
+  if (set !== undefined) return wordsOf(set);
+  return topic === undefined ? "phrases" : phrasesOf(topic);
 }

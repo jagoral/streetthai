@@ -161,6 +161,7 @@ export interface ContentCatalog {
   /** Every Word Set with sound, in the order of the Topics. */
   readonly wordSets: readonly WordSetSummary[];
   readonly dishCount: number;
+  readonly priceCount: number;
   /** Whether this build has every word of the Sound Spelling intro, each with both clips. */
   readonly hasSoundIntro: boolean;
   /** Whether this build has every line that the first conversation needs, each with both clips. */
@@ -336,6 +337,7 @@ export function createContentCatalog(
     phrases: [...phrases.values()],
     wordSets,
     dishCount: admitted.flatMap(({ dishes }) => dishes.filter(shows)).length,
+    priceCount: admitted.flatMap(({ prices }) => prices.filter(shows)).length,
     loadTopic,
     loadWordSet,
     currentId: (id) => currentPhraseId(id, retired),

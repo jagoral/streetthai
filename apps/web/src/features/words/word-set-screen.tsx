@@ -26,6 +26,7 @@ import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import type { RowCard } from "../phrases/phrase-row.tsx";
+import { PricesRow } from "../price-drill/prices-row.tsx";
 import { listSearch, originSearch, type SetOrigin } from "../saved/list-search.ts";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import { hasPicture, TopicPicture } from "../topics/topic-picture.tsx";
@@ -52,6 +53,8 @@ export interface WordSetScreenProps {
   from: SetOrigin | undefined;
   /** The Topic of the set, where Back leads when the set was opened there. */
   topic: Pick<TopicSummary, "id" | "title"> | undefined;
+  /** Whether the set leads to Listen to prices. */
+  hasPrices?: boolean;
   /** The Learner's access, or `undefined` while the app does not know it. */
   access: ListAccess | undefined;
   audio: AudioPlayer;
@@ -72,6 +75,7 @@ export function WordSetScreen({
   words,
   from,
   topic,
+  hasPrices = false,
   access,
   audio,
   clock,
@@ -170,7 +174,9 @@ export function WordSetScreen({
       <div ref={page} className="@container flex flex-1 flex-col px-6">
         <div className="flex min-h-31.5 items-start justify-between gap-4 pb-3.5">
           <div className="flex min-w-0 flex-1 flex-col items-start pt-2.5">
-            <h1 className="text-ui-xl font-medium text-balance">{set.title}</h1>
+            <h1 tabIndex={-1} className="text-ui-xl font-medium text-balance outline-none">
+              {set.title}
+            </h1>
             <p className="flex flex-wrap gap-x-3.5 pt-1.5 text-ui-sm text-muted-foreground">
               {state === "locked" ? (
                 <span className="flex gap-2">
@@ -248,7 +254,19 @@ export function WordSetScreen({
           </ul>
         )}
         {(state === "ready" || state === "loading") && (
-          <ClosingRow set={set} from={from} focusReturn={focusReturn} />
+          <div data-slot="ways-on" className="@container -mx-4 mt-4 flex flex-col gap-2">
+            <ClosingRow set={set} from={from} focusReturn={focusReturn} />
+            {hasPrices && (
+              <div className="px-1">
+                <PricesRow
+                  access={access}
+                  list={wordsOf(set.id)}
+                  search={{ set: set.id, ...originSearch(from) }}
+                  focusReturn={focusReturn}
+                />
+              </div>
+            )}
+          </div>
         )}
       </div>
     </ScreenFrame>
@@ -452,7 +470,7 @@ function ClosingRow({ set, from, focusReturn }: ClosingRowProps) {
       search={listSearch(undefined, { id: set.id, ...originSearch(from) })}
       {...opener}
       data-slot="closing-row"
-      className="-mx-4 mt-4 flex min-h-18.5 scroll-mt-20 scroll-mb-32 items-center gap-3 rounded-3xl bg-card py-3.5 pr-2 pl-4 text-card-foreground transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-muted"
+      className="flex min-h-18.5 scroll-mt-20 scroll-mb-32 items-center gap-3 rounded-3xl bg-card py-3.5 pr-2 pl-4 text-card-foreground transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-muted"
     >
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="text-ui-lead font-medium">{closingTitle(set)}</span>{" "}

@@ -7,6 +7,7 @@ import { PriceDrillScreen } from "../src/features/price-drill/price-drill-screen
 import { centreOf, expectNear, mountPaths, slot, useRidePage } from "./ball-ride-harness.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
+import { toPhrases } from "./prices-exit.ts";
 import { packPrices, seedPrices } from "./price-content.ts";
 import {
   boxOf,
@@ -154,7 +155,9 @@ test("the results play a missed price, and Try again asks it in the other voice 
   expect(audio.started.at(-1)).toBe(clipOf(1, "female"));
   await expect.element(heading("1 of 1 heard right")).toBeVisible();
   expect(heardRight()).toEqual([true, true, true, true]);
-  await expect.element(page.getByRole("link", { name: "Done" })).toHaveAttribute("href", "/");
+  await expect
+    .element(page.getByRole("link", { name: "Done" }))
+    .toHaveAttribute("href", "/phrases");
 
   const started = audio.started.length;
   await page.getByRole("button", { name: "Go again" }).click();
@@ -176,7 +179,9 @@ test("a clean run says all were heard right, and a double tap on the last Next s
 test("without a playable price the screen says so and can be closed", async () => {
   mountDrill({ items: seedPrices() });
   await expect.element(page.getByText("No prices to practise in this voice yet.")).toBeVisible();
-  await expect.element(page.getByRole("link", { name: "Close" })).toHaveAttribute("href", "/");
+  await expect
+    .element(page.getByRole("link", { name: "Close" }))
+    .toHaveAttribute("href", "/phrases");
 });
 
 test.each([
@@ -238,11 +243,11 @@ function mountDrill({
   isStrict = false,
 }: MountOptions = {}): MountedDrill {
   const audio = new FakeAudioPlayer();
-  const drill = <PriceDrillScreen prices={items} audio={audio} motion={motion} />;
+  const drill = <PriceDrillScreen prices={items} audio={audio} exit={toPhrases} motion={motion} />;
   mountPaths({
     initialPath: "/prices",
     routes: [
-      { path: "/", component: () => <p>the home page</p> },
+      { path: "/phrases", component: () => <p>Phrases</p> },
       {
         path: "/prices",
         component: () => (isStrict ? <StrictMode>{drill}</StrictMode> : drill),

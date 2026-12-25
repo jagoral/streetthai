@@ -1,5 +1,6 @@
 import type { SpecialLetter, Syllable, WordSetSummary } from "@streetthai/content";
 import { lineWidth, phraseSizes, spokenWords, type Tone } from "@streetthai/ui";
+import type { ListAccess } from "../../billing/last-access.ts";
 import type { RowCard } from "../phrases/phrase-row.tsx";
 import { swatches } from "./swatches.ts";
 
@@ -17,6 +18,17 @@ export function wordsOf(setId: string): string {
 /** "11 words" */
 export function countSetWords({ words }: Pick<WordSetSummary, "words">): string {
   return `${words.length} ${words.length === 1 ? "word" : "words"}`;
+}
+
+/** "34 sets, 7 free". How many are free matters only to a Learner who may lack the Thailand Pass. */
+export function countSetsAndFree(
+  sets: readonly Pick<WordSetSummary, "access">[],
+  access: ListAccess | undefined,
+): string {
+  const count = `${sets.length} ${sets.length === 1 ? "set" : "sets"}`;
+  const free = sets.filter((set) => set.access === "free").length;
+  const isMixed = free > 0 && free < sets.length;
+  return isMixed && access?.hasPaidAccess !== true ? `${count}, ${free} free` : count;
 }
 
 /** The row at the end of a set. It names the word that the phrase says, when there is one. */
