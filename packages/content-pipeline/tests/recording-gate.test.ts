@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { parseStudioPack } from "@streetthai/content";
@@ -12,7 +12,9 @@ import {
   DoubleTextError,
   libraryFiles,
   LibraryFileError,
+  parseSpending,
   readLibrary,
+  RecordingInProgressError,
   recordTopic,
   refreshedPacks,
   textsFolder,
@@ -328,25 +330,46 @@ describe("recording reads only what the owner merged", () => {
     expect(reports.map(({ id }) => id)).toContain("baht-40");
   });
 
-  test("a Topic that could pass the credit limit is not started, and one that fits is", async () => {
+  test("what main and an unmerged run spent stops the next one before it builds a recorder", async () => {
     const { root, commit, push } = await repository();
     await writeLibrary(root, complete);
-    const spend = async (credits: number) => {
-      const spending = { earlier: { characters: credits, credits } };
-      await writeFile(join(root, libraryFiles.spending), JSON.stringify(spending));
-      commit();
-      push();
-    };
-    await spend(creditLimit - 10);
+    const spending = join(root, libraryFiles.spending);
+    await writeFile(spending, JSON.stringify({ earlier: { characters: 5, credits: 5 } }));
+    commit();
+    push();
+    await writeFile(spending, "{}");
+    const credits = creditLimit - 10;
+    const first = await recordTopic(root, runOf("draft"), async (meter) => {
+      const spoken = async () => ({ value: "spoken", credits: null });
+      await meter.pay("speech", { characters: credits, credits }, spoken);
+      return fakeRecorder().create();
+    });
+    expect(first.credits.spent).toBe(creditLimit - 5);
+    const counted = parseSpending(await readFile(spending, "utf8"));
+    expect(Object.keys(counted)).toEqual(["draft 2027-01-05T09:00:00Z", "earlier"]);
+    await writeFile(spending, "{}");
     const recorder = fakeRecorder();
     await expect(recordTopic(root, runOf("draft"), recorder.create)).rejects.toBeInstanceOf(
       CreditLimitError,
     );
     expect(recorder.built).toEqual([]);
-    await spend(1000);
-    const { credits } = await recordTopic(root, runOf("draft"), recorder.create);
-    expect(credits.estimated).toBeGreaterThan(0);
-    expect(recorder.built).toEqual(["recorder"]);
+  });
+
+  test("two recordings never run at once, and one that ended leaves the way free", async () => {
+    const { root, commit, push } = await repository();
+    await writeLibrary(root, complete);
+    commit();
+    push();
+    await recordTopic(root, runOf("draft"), async () => {
+      const second = recordTopic(root, runOf("draft"), fakeRecorder().create);
+      await expect(second).rejects.toBeInstanceOf(RecordingInProgressError);
+      return fakeRecorder().create();
+    });
+    const failing = recordTopic(root, runOf("draft"), async () => {
+      throw new TypeError("no key");
+    });
+    await expect(failing).rejects.toThrow("no key");
+    await recordTopic(root, runOf("draft"), fakeRecorder().create);
   });
 
   test("an unknown Topic builds no recorder", async () => {
@@ -388,9 +411,11 @@ async function writeLibrary(root: string, library: Library): Promise<void> {
     [libraryFiles.manifest]: library.manifest,
     [libraryFiles.reviews]: library.reviews,
     [libraryFiles.nativeList]: library.nativeList,
+    [libraryFiles.secondReads]: library.secondReads,
     [libraryFiles.nativeVerdicts]: library.nativeVerdicts,
     [libraryFiles.decisions]: library.decisions,
     [libraryFiles.aiApprovals]: library.aiApprovals,
+    [libraryFiles.evidence]: library.evidence,
     [libraryFiles.spotChecks]: library.spotChecks,
     [libraryFiles.spending]: {},
     "src/content/packs/draft.json": library.published[0],
@@ -411,7 +436,7 @@ function withBuildUp(published = start.published): Library {
 }
 
 function runOf(topicId: string): RecordingRun {
-  return { topicId, startedAt: "2027-01-05T09:00:00Z", saveSpending: async () => {} };
+  return { topicId, startedAt: "2027-01-05T09:00:00Z" };
 }
 
 function fakeRecorder() {

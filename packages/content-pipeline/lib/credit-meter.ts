@@ -1,8 +1,6 @@
 import type { StudioPack } from "@streetthai/content";
-import type { LibrarySource } from "./library-source.ts";
-import { LibraryFileError, libraryFiles } from "./library.ts";
 import { mapPackLines } from "./map-lines.ts";
-import { parseSpending, type Spending } from "./parse/spending.ts";
+import type { Spending } from "./parse/spending.ts";
 
 /** What the owner allows the library to cost in ElevenLabs credits, all Topics and runs together. */
 export const creditLimit = 20_000;
@@ -17,6 +15,14 @@ export class CreditLimitError extends Error {
   }
 }
 
+/** What a call is booked for before it is sent. */
+export interface Price {
+  /** What is spoken, or 0 for a call that only listens. */
+  readonly characters: number;
+  /** The most we expect it to cost. */
+  readonly credits: number;
+}
+
 /** A call that costs credits. `credits` is null when the vendor does not say what it cost. */
 export type PaidCall<Value> = () => Promise<{
   readonly value: Value;
@@ -24,9 +30,10 @@ export type PaidCall<Value> = () => Promise<{
 }>;
 
 /**
- * Counts what every ElevenLabs call costs and stops before the limit. Every call books its highest cost
- * first and settles it afterwards, so calls at the same time cannot pass the limit together. A call that
- * failed keeps its booking, because the vendor may have charged it.
+ * Counts what every ElevenLabs call costs and stops at the limit. Every call books what we expect it to
+ * cost at most and settles it afterwards, so calls at the same time see each other. Only a vendor that
+ * charges more than the booking can pass the limit, and then by those few calls. A call that failed
+ * without an answer keeps its booking, because the vendor may have charged it.
  */
 export class CreditMeter {
   readonly #before: Spending;
@@ -53,15 +60,15 @@ export class CreditMeter {
     if (this.spent + wanted > creditLimit) throw new CreditLimitError(what, wanted, this.spent);
   }
 
-  /** Makes a call that says `characters`, or none when it only listens. */
-  async pay<Value>(what: string, characters: number, call: PaidCall<Value>): Promise<Value> {
-    const booked = Math.max(listeningCredits, characters);
+  /** Makes a call when its price still fits. */
+  async pay<Value>(what: string, price: Price, call: PaidCall<Value>): Promise<Value> {
+    const { characters, credits: booked } = price;
     this.check(what, booked);
     this.#credits += booked;
     await this.#keep();
     const { value, credits } = await call();
     this.#credits += (credits ?? booked) - booked;
-    this.#characters += characters;
+    if (credits !== 0) this.#characters += characters;
     await this.#keep();
     return value;
   }
@@ -75,36 +82,24 @@ export class CreditMeter {
 }
 
 /**
- * What was spent before, on `main` and in this working copy together. A run that both know counts once,
- * with its higher count.
+ * What the clips that `pack` still lacks will cost. What a character cost so far holds its share of the
+ * transcripts and alignments, so those count apart only before the first run and for a clip that is only
+ * timed again.
  */
-export async function earlierSpending(sources: readonly LibrarySource[]): Promise<Spending> {
-  const runs = new Map<string, Spending[string]>();
-  for (const source of sources) {
-    const file = await source.read(libraryFiles.spending);
-    if (file === undefined) throw new LibraryFileError(libraryFiles.spending);
-    for (const [run, count] of Object.entries(parseSpending(file))) {
-      const known = runs.get(run);
-      if (known === undefined || known.credits < count.credits) runs.set(run, count);
-    }
-  }
-  return Object.fromEntries([...runs].toSorted(([one], [other]) => (one < other ? -1 : 1)));
-}
-
-/** What the clips that `pack` still lacks will cost, by what a character cost so far. */
 export async function estimatedCredits(pack: StudioPack, spent: Spending): Promise<number> {
   let characters = 0;
-  let calls = 0;
+  let clips = 0;
+  let timings = 0;
   await mapPackLines(pack, async (line, { rides }) => {
     if (line.clip === undefined) {
-      characters += spokenCharacters(line.thai);
-      calls += rides ? 2 : 1;
-    } else if (rides && line.clip.timing === undefined) calls += 1;
+      characters += speechPrice(line.thai).characters;
+      clips += 1;
+    } else if (rides && line.clip.timing === undefined) timings += 1;
     return line;
   });
   const said = Object.values(spent).reduce((total, run) => total + run.characters, 0);
-  const each = said === 0 ? 1 : creditsOf(spent) / said;
-  return Math.ceil(characters * each) + calls * listeningCredits;
+  const speech = said === 0 ? characters + 2 * clips : (characters * creditsOf(spent)) / said;
+  return Math.ceil(speech) + timings;
 }
 
 export function creditsOf(spending: Spending): number {
@@ -114,10 +109,13 @@ export function creditsOf(spending: Spending): number {
 /** The tag every line is sent with, which costs credits like the line itself. */
 export const delivery = "[slowly]";
 
-/** What a line is billed for: its characters and the delivery tag before them. */
-export function spokenCharacters(thai: string): number {
-  return `${delivery} ${thai}`.length;
+/** What speaking a line costs at most: a credit for each character, the delivery tag included. */
+export function speechPrice(thai: string): Price {
+  const characters = `${delivery} ${thai}`.length;
+  return { characters, credits: characters };
 }
 
-/** What a transcript or an alignment of one short clip costs at most. */
-const listeningCredits = 1;
+/** What a transcript or an alignment costs at most: a credit for every two seconds begun. */
+export function listeningPrice(seconds: number): Price {
+  return { characters: 0, credits: Math.max(1, Math.ceil(seconds / 2)) };
+}

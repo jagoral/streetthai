@@ -45,7 +45,13 @@ describe("an AI approval", () => {
       risk: "low",
       reasons: [],
       scores: fullScores,
-      reviewers: ["Text and tone checks", "Blind reviewer (Claude)"],
+      reviewers: [
+        "Text and tone checks",
+        "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+        "Blind reviewer (Claude Opus)",
+        "Street reader (Claude Sonnet 5.6)",
+        "Blind reader (Gemini 4 Neon)",
+      ],
       date: day,
     });
     expect([decisions, nativeVerdicts, spotChecks]).toEqual([{}, [], {}]);
@@ -53,6 +59,7 @@ describe("an AI approval", () => {
 
   test("is not made for a text nobody reviewed, or an item the owner held or cut", () => {
     expect(aiApprovals(start, day)).toEqual({});
+    expect(aiApprovals({ ...reviewed(start), secondReads: {} }, day)).toEqual({});
     const ready = decided(decided(reviewed(start), "hold", ["joke"]), "cut", ["baht-40"]);
     expect(Object.keys(aiApprovals(ready, day))).toEqual(["politely", "stop-here"]);
   });

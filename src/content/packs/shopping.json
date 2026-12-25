@@ -10,11 +10,6 @@
     "cultureNotes": [],
     "scenes": [
       {
-        "id": "at-the-market",
-        "title": "At the market",
-        "phrases": ["change-for-thousand"]
-      },
-      {
         "id": "at-the-7-eleven",
         "title": "At the 7-Eleven",
         "phrases": ["card-minimum", "no-bag", "pay-with-qr"]
@@ -22,262 +17,12 @@
       {
         "id": "who-is-paying",
         "title": "Who is paying?",
-        "phrases": ["where-atm", "pay-by-card", "split-bill", "pay-together"]
+        "phrases": ["where-atm", "change-for-thousand", "pay-by-card", "split-bill", "pay-together"]
       }
     ],
-    "bestKnown": "change-for-thousand"
+    "bestKnown": "card-minimum"
   },
   "phrases": [
-    {
-      "id": "change-for-thousand",
-      "status": "generated",
-      "meaning": "Do you have change for a thousand baht?",
-      "tip": "Hold up the bill as you ask; bɛ́ng pan puts the thousand-baht note up front, followed by mii tɔɔn mái (do you have change?).",
-      "lines": {
-        "male": {
-          "thai": "แบงก์พันมีทอนไหมครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "bɛ́ng",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "pan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mii",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "tɔɔn",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mái",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/change-for-thousand-male-7746253503a2.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.2, 0.58, 1.32, 1.54, 1.8, 1.96],
-              "ends": [0.58, 1.32, 1.54, 1.8, 1.96, 2.24],
-              "length": 2.43
-            }
-          }
-        },
-        "female": {
-          "thai": "แบงก์พันมีทอนไหมคะ",
-          "particle": "ká",
-          "syllables": [
-            {
-              "soundSpelling": "bɛ́ng",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "pan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mii",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "tɔɔn",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mái",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ká",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/change-for-thousand-female-9dc30aeb85c5.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.6, 1.04, 1.24, 1.56, 1.74],
-              "ends": [0.58, 1.02, 1.24, 1.56, 1.74, 1.96],
-              "length": 2.17
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "Yes, I have change.",
-          "lines": {
-            "male": {
-              "thai": "มีอยู่ครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "mii",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "yùu",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/thin-slice/change-for-thousand-reply-1-male-d7b4cfee9920.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.38, 0.72, 1.04],
-                  "ends": [0.72, 1.04, 1.42],
-                  "length": 1.65
-                }
-              }
-            },
-            "female": {
-              "thai": "มีอยู่ค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "mii",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "yùu",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/thin-slice/change-for-thousand-reply-1-female-952bceca6922.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.24, 0.62, 1.06],
-                  "ends": [0.6, 1.06, 1.36],
-                  "length": 1.52
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "Do you have smaller bills?",
-          "lines": {
-            "male": {
-              "thai": "มีแบงก์ย่อยไหมครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "mii",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bɛ́ng",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "yɔ̂i",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/thin-slice/change-for-thousand-reply-2-male-2cb2ead79a33.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.32, 0.62, 1.06, 1.36, 1.56],
-                  "ends": [0.62, 1.06, 1.36, 1.56, 1.88],
-                  "length": 2.14
-                }
-              }
-            },
-            "female": {
-              "thai": "มีแบงก์ย่อยไหมคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "mii",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bɛ́ng",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "yɔ̂i",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/thin-slice/change-for-thousand-reply-2-female-1da2533d39c1.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.28, 0.58, 1, 1.28, 1.5],
-                  "ends": [0.52, 1, 1.28, 1.5, 1.76],
-                  "length": 1.99
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
     {
       "id": "card-minimum",
       "status": "generated",
@@ -1301,6 +1046,256 @@
                   "starts": [0.1, 0.5, 1.14, 1.42, 1.72],
                   "ends": [0.5, 0.92, 1.38, 1.72, 2.02],
                   "length": 2.22
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "change-for-thousand",
+      "status": "generated",
+      "meaning": "Do you have change for a thousand baht?",
+      "tip": "Hold up the bill as you ask; bɛ́ng pan puts the thousand-baht note up front, followed by mii tɔɔn mái (do you have change?).",
+      "lines": {
+        "male": {
+          "thai": "แบงก์พันมีทอนไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "bɛ́ng",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tɔɔn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/change-for-thousand-male-7746253503a2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.58, 1.32, 1.54, 1.8, 1.96],
+              "ends": [0.58, 1.32, 1.54, 1.8, 1.96, 2.24],
+              "length": 2.43
+            }
+          }
+        },
+        "female": {
+          "thai": "แบงก์พันมีทอนไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "bɛ́ng",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tɔɔn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/change-for-thousand-female-9dc30aeb85c5.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.6, 1.04, 1.24, 1.56, 1.74],
+              "ends": [0.58, 1.02, 1.24, 1.56, 1.74, 1.96],
+              "length": 2.17
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Yes, I have change.",
+          "lines": {
+            "male": {
+              "thai": "มีอยู่ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yùu",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/change-for-thousand-reply-1-male-d7b4cfee9920.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.38, 0.72, 1.04],
+                  "ends": [0.72, 1.04, 1.42],
+                  "length": 1.65
+                }
+              }
+            },
+            "female": {
+              "thai": "มีอยู่ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yùu",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/change-for-thousand-reply-1-female-952bceca6922.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.62, 1.06],
+                  "ends": [0.6, 1.06, 1.36],
+                  "length": 1.52
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Do you have smaller bills?",
+          "lines": {
+            "male": {
+              "thai": "มีแบงก์ย่อยไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bɛ́ng",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yɔ̂i",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/change-for-thousand-reply-2-male-2cb2ead79a33.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.32, 0.62, 1.06, 1.36, 1.56],
+                  "ends": [0.62, 1.06, 1.36, 1.56, 1.88],
+                  "length": 2.14
+                }
+              }
+            },
+            "female": {
+              "thai": "มีแบงก์ย่อยไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bɛ́ng",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yɔ̂i",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/change-for-thousand-reply-2-female-1da2533d39c1.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.58, 1, 1.28, 1.5],
+                  "ends": [0.52, 1, 1.28, 1.5, 1.76],
+                  "length": 1.99
                 }
               }
             }

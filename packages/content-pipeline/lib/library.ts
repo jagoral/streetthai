@@ -14,6 +14,8 @@ import {
   type Review,
   type SpotCheckRecord,
 } from "./parse/library-records.ts";
+import { parseEvidence, type Evidence } from "./parse/evidence.ts";
+import { secondReadsSchema, type SecondRead } from "./parse/second-reads.ts";
 import { parseLibraryTexts, type LibraryTexts } from "./parse/library-texts.ts";
 import { parseManifest, type Manifest } from "./parse/manifest.ts";
 
@@ -24,11 +26,14 @@ export interface Library {
   /** The packs the app has now. */
   readonly published: readonly StudioPack[];
   readonly reviews: Readonly<Record<string, readonly Review[]>>;
+  /** What the second readers said, apart from the blind review. */
+  readonly secondReads: Readonly<Record<string, readonly SecondRead[]>>;
   readonly nativeList: NativeList;
   readonly nativeVerdicts: readonly NativeVerdict[];
   readonly decisions: Readonly<Record<string, Decision>>;
   /** What AI decided for testers, apart from what people decided. It opens no live build. */
   readonly aiApprovals: Readonly<Record<string, AiApproval>>;
+  readonly evidence: Evidence;
   readonly spotChecks: Readonly<Record<string, SpotCheckRecord>>;
 }
 
@@ -37,10 +42,12 @@ export const libraryFolder = "packages/content-pipeline/lib/data/library";
 export const libraryFiles = {
   manifest: `${libraryFolder}/manifest.json`,
   reviews: `${libraryFolder}/reviews.json`,
+  secondReads: `${libraryFolder}/second-reads.json`,
   nativeList: `${libraryFolder}/native-list.json`,
   nativeVerdicts: `${libraryFolder}/native-verdicts.json`,
   decisions: `${libraryFolder}/decisions.json`,
   aiApprovals: `${libraryFolder}/ai-approvals.json`,
+  evidence: `${libraryFolder}/evidence.json`,
   spotChecks: `${libraryFolder}/spot-checks.json`,
   spending: `${libraryFolder}/spending.json`,
 } as const;
@@ -73,27 +80,42 @@ export async function readLibrary(source: LibrarySource): Promise<Library> {
     const files = (await source.list(folder)).filter((file) => file.endsWith(".json"));
     return Promise.all(files.map((file) => read(`${folder}/${file}`)));
   };
-  const [manifest, reviews, nativeList, nativeVerdicts, decisions, ai, spotChecks, texts, packs] =
-    await Promise.all([
-      read(libraryFiles.manifest),
-      read(libraryFiles.reviews),
-      read(libraryFiles.nativeList),
-      read(libraryFiles.nativeVerdicts),
-      read(libraryFiles.decisions),
-      read(libraryFiles.aiApprovals),
-      read(libraryFiles.spotChecks),
-      readAll(textsFolder),
-      readAll(packsFolder),
-    ]);
+  const [
+    manifest,
+    reviews,
+    secondReads,
+    nativeList,
+    nativeVerdicts,
+    decisions,
+    ai,
+    evidence,
+    spotChecks,
+    texts,
+    packs,
+  ] = await Promise.all([
+    read(libraryFiles.manifest),
+    read(libraryFiles.reviews),
+    read(libraryFiles.secondReads),
+    read(libraryFiles.nativeList),
+    read(libraryFiles.nativeVerdicts),
+    read(libraryFiles.decisions),
+    read(libraryFiles.aiApprovals),
+    read(libraryFiles.evidence),
+    read(libraryFiles.spotChecks),
+    readAll(textsFolder),
+    readAll(packsFolder),
+  ]);
   return {
     manifest: parseManifest(manifest),
     texts: oneTextEach(texts.flatMap((topic) => [...parseLibraryTexts(topic)])),
     published: packs.map((pack) => parseStudioPack(JSON.parse(pack))),
     reviews: reviewsSchema.parse(JSON.parse(reviews)),
+    secondReads: secondReadsSchema.parse(JSON.parse(secondReads)),
     nativeList: nativeListSchema.parse(JSON.parse(nativeList)),
     nativeVerdicts: nativeVerdictsSchema.parse(JSON.parse(nativeVerdicts)),
     decisions: decisionsSchema.parse(JSON.parse(decisions)),
     aiApprovals: aiApprovalsSchema.parse(JSON.parse(ai)),
+    evidence: parseEvidence(evidence),
     spotChecks: spotChecksSchema.parse(JSON.parse(spotChecks)),
   };
 }

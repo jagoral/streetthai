@@ -1,14 +1,15 @@
 import { parseStudioPack } from "@streetthai/content";
 import { describe, expect, test } from "vitest";
 import {
+  createElevenLabsAligner,
   createElevenLabsSpeaker,
+  createElevenLabsTranscriber,
   creditLimit,
   CreditLimitError,
   CreditMeter,
-  earlierSpending,
+  ElevenLabsError,
   estimatedCredits,
-  LibraryFileError,
-  type LibrarySource,
+  listeningPrice,
   type Spending,
 } from "../index.ts";
 import { generatedPack, textPack } from "./builders.ts";
@@ -26,9 +27,9 @@ describe("the credit meter", () => {
         saved.push(each);
       },
     );
-    await meter.pay("speech", 20, async () => ({ value: "spoken", credits: 9 }));
-    await meter.pay("speech", 20, async () => ({ value: "spoken", credits: null }));
-    await meter.pay("transcript", 0, async () => ({ value: "heard", credits: null }));
+    await meter.pay("speech", speaking(20), async () => ({ value: "spoken", credits: 9 }));
+    await meter.pay("speech", speaking(20), async () => ({ value: "spoken", credits: null }));
+    await meter.pay("transcript", listening, async () => ({ value: "heard", credits: null }));
     expect(meter.spent).toBe(7 + 9 + 20 + 1);
     expect(saved.at(-1)).toEqual({
       earlier: { characters: 5, credits: 7 },
@@ -43,16 +44,18 @@ describe("the credit meter", () => {
       return { value: "spoken", credits: null };
     };
     const meter = new CreditMeter(nearLimit, "taxi", async () => {});
-    await expect(meter.pay("speech", 11, call)).rejects.toBeInstanceOf(CreditLimitError);
+    await expect(meter.pay("speech", speaking(11), call)).rejects.toBeInstanceOf(CreditLimitError);
     expect(calls).toBe(0);
-    expect(await meter.pay("speech", 10, call)).toBe("spoken");
+    expect(await meter.pay("speech", speaking(10), call)).toBe("spoken");
     expect(meter.spent).toBe(creditLimit);
-    await expect(meter.pay("transcript", 0, call)).rejects.toBeInstanceOf(CreditLimitError);
+    await expect(meter.pay("transcript", listening, call)).rejects.toBeInstanceOf(CreditLimitError);
   });
 
   test("calls at the same time cannot pass the limit together", async () => {
     const meter = new CreditMeter(nearLimit, "taxi", async () => {});
-    const calls = await Promise.allSettled([1, 2, 3].map(() => meter.pay("speech", 5, free)));
+    const calls = await Promise.allSettled(
+      [1, 2, 3].map(() => meter.pay("speech", speaking(5), free)),
+    );
     expect(calls.map(({ status }) => status)).toEqual(["fulfilled", "fulfilled", "rejected"]);
   });
 
@@ -65,7 +68,7 @@ describe("the credit meter", () => {
       expect(saved.at(-1)?.["taxi"]?.credits).toBe(20);
       throw new TypeError("the line went dead");
     };
-    await expect(meter.pay("speech", 20, failing)).rejects.toThrow("the line went dead");
+    await expect(meter.pay("speech", speaking(20), failing)).rejects.toThrow("the line went dead");
     expect(meter.spent).toBe(20);
   });
 
@@ -78,54 +81,96 @@ describe("the credit meter", () => {
       calls += 1;
       return { value: "spoken", credits: 1 };
     };
-    await expect(meter.pay("speech", 20, call)).rejects.toThrow("the disk is full");
+    await expect(meter.pay("speech", speaking(20), call)).rejects.toThrow("the disk is full");
     expect(calls).toBe(0);
   });
 
   test("stands before every ElevenLabs call", async () => {
-    let requests = 0;
-    const fetch = Object.assign(
-      async () => {
-        requests += 1;
-        return new Response();
-      },
-      { preconnect: () => {} },
-    );
-    const meter = new CreditMeter(nearLimit, "taxi", async () => {});
-    const speak = createElevenLabsSpeaker({ apiKey: "key", fetch, meter });
-    await expect(speak("จอดตรงนี้ครับ", "male", 1)).rejects.toBeInstanceOf(CreditLimitError);
-    expect(requests).toBe(0);
-  });
-});
-
-describe("the credits spent before", () => {
-  test("are those of main and of the working copy, each run once with its higher count", async () => {
-    const main = holding({ a: count(10), b: count(20) });
-    const here = holding({ b: count(25), c: count(1) });
-    const spent = await earlierSpending([main, here]);
-    expect(spent).toEqual({ a: count(10), b: count(25), c: count(1) });
+    const vendor = answering(() => new Response());
+    const full = { earlier: count(creditLimit) };
+    const options = { apiKey: "key", fetch: vendor.fetch, meter: meterAfter(full) };
+    const mp3 = new Uint8Array([1]);
+    for (const call of [
+      () => createElevenLabsSpeaker(options)("จอดครับ", "male", 1),
+      () => createElevenLabsTranscriber(options)(mp3),
+      () => createElevenLabsAligner(options)("จอด", mp3),
+    ]) {
+      await expect(call()).rejects.toBeInstanceOf(CreditLimitError);
+    }
+    expect(vendor.requests).toBe(0);
   });
 
-  test("are an error when the file is missing, not nothing", async () => {
-    const missing = { read: async () => undefined, list: async () => [] };
-    await expect(earlierSpending([missing])).rejects.toBeInstanceOf(LibraryFileError);
+  test.each(["0", "-50", "1,234", "", "free"])(
+    "keeps the booking when the vendor reports a cost of %j",
+    async (cost) => {
+      const headers = { "character-cost": cost };
+      const vendor = answering(() => new Response(new Uint8Array([1]), { headers }));
+      const meter = meterAfter({});
+      await createElevenLabsSpeaker({ apiKey: "key", fetch: vendor.fetch, meter })(
+        "จอด",
+        "male",
+        1,
+      );
+      expect(meter.spent).toBe("[slowly] จอด".length);
+    },
+  );
+
+  test("counts nothing for a refused request, and the booking for a broken one", async () => {
+    expect(await spentAfter(401)).toBe(0);
+    expect(await spentAfter(429)).toBe(0);
+    expect(await spentAfter(500)).toBeGreaterThan(0);
+  });
+
+  test("books a long clip higher than a short one", () => {
+    expect([0.8, 2, 4.4].map((seconds) => listeningPrice(seconds).credits)).toEqual([1, 1, 3]);
   });
 });
 
 test("a Topic is estimated by its missing clips and by what a character cost so far", async () => {
-  const text = parseStudioPack(textPack());
-  const first = await estimatedCredits(text, {});
-  const half = await estimatedCredits(text, { earlier: { characters: 1000, credits: 500 } });
-  expect(first).toBeGreaterThan(half);
-  expect(half).toBeGreaterThan(first / 2);
+  const { words, ...text } = parseStudioPack(textPack());
+  const one = { ...text, words, phrases: [], prices: [], dishes: [] };
+  const characters = "[slowly] ครับ".length + "[slowly] ค่ะ".length;
+  expect(await estimatedCredits(one, {})).toBe(characters + 4);
+  const known = { earlier: { characters: 1000, credits: 500 } };
+  expect(await estimatedCredits(one, known)).toBe(Math.ceil(characters / 2));
   const recorded = parseStudioPack(generatedPack());
   expect(await estimatedCredits({ ...recorded, phrases: [], dishes: [], words: [] }, {})).toBe(0);
+  expect(await estimatedCredits({ ...recorded, phrases: [], dishes: [] }, {})).toBe(2);
 });
+
+const listening = { characters: 0, credits: 1 };
+
+function speaking(characters: number) {
+  return { characters, credits: characters };
+}
 
 function count(credits: number) {
   return { characters: credits, credits };
 }
 
-function holding(spending: Spending): LibrarySource {
-  return { read: async () => JSON.stringify(spending), list: async () => [] };
+function meterAfter(spent: Spending) {
+  return new CreditMeter(spent, "taxi", async () => {});
+}
+
+function answering(respond: () => Response) {
+  const vendor = {
+    requests: 0,
+    fetch: Object.assign(
+      async () => {
+        vendor.requests += 1;
+        return respond();
+      },
+      { preconnect: () => {} },
+    ),
+  };
+  return vendor;
+}
+
+/** What is counted after one spoken line that the vendor answers with an error. */
+async function spentAfter(status: number): Promise<number> {
+  const vendor = answering(() => new Response("no", { status }));
+  const meter = meterAfter({});
+  const speak = createElevenLabsSpeaker({ apiKey: "key", fetch: vendor.fetch, meter });
+  await expect(speak("จอด", "male", 1)).rejects.toBeInstanceOf(ElevenLabsError);
+  return meter.spent;
 }

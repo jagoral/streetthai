@@ -1,11 +1,11 @@
 import type { StudioPack } from "@streetthai/content";
 import type { RecordingAdapters } from "./adapters.ts";
-import { CreditMeter, earlierSpending, estimatedCredits } from "./credit-meter.ts";
+import { openSpendingBook } from "./spending-book.ts";
+import { CreditMeter, estimatedCredits } from "./credit-meter.ts";
 import { mergedMain, workingCopy } from "./library-source.ts";
 import type { EarlierReport } from "./parse/item-report.ts";
 import { recordPack, type RecordedPack } from "./record-pack.ts";
 import { reuseClips } from "./reuse-clips.ts";
-import type { Spending } from "./parse/spending.ts";
 import { approvedOnMain, RecordingRefusedError, type HeldItem } from "./recording-gate.ts";
 
 /** Everything that can spend credits. It is built only after the gate has passed. */
@@ -26,7 +26,6 @@ export interface RecordingRun {
   readonly topicId: string;
   /** When the run started, which names it in the count of credits. */
   readonly startedAt: string;
-  readonly saveSpending: (spending: Spending) => Promise<void>;
 }
 
 /**
@@ -36,7 +35,7 @@ export interface RecordingRun {
  */
 export async function recordTopic(
   root: string,
-  { topicId, startedAt, saveSpending }: RecordingRun,
+  { topicId, startedAt }: RecordingRun,
   createRecorder: (meter: CreditMeter) => Promise<Recorder>,
 ): Promise<RecordedTopic> {
   const library = await approvedOnMain(root);
@@ -48,19 +47,24 @@ export async function recordTopic(
       ...held.map(({ id, reasons }) => `${id}: ${reasons.join(" ")}`),
     ]);
   }
-  const spent = await earlierSpending([await mergedMain(root), workingCopy(root)]);
-  const meter = new CreditMeter(spent, `${topicId} ${startedAt}`, saveSpending);
-  const estimated = await estimatedCredits(
-    await reuseClips(library.packOf(topicId), library.published),
-    spent,
-  );
-  meter.check(`The Topic ${topicId}`, estimated);
-  const { adapters, time, earlierReports } = await createRecorder(meter);
-  const { pack, reports } = await recordPack(
-    { library, topicId, maxAttempts: 3, earlierReports },
-    adapters,
-  );
-  const timed = await time(pack);
-  await adapters.save("pack.json", `${JSON.stringify(timed, null, 2)}\n`);
-  return { pack: timed, reports, held, credits: { estimated, spent: meter.spent } };
+  const book = await openSpendingBook(root, [await mergedMain(root), workingCopy(root)]);
+  try {
+    const { spent } = book;
+    const meter = new CreditMeter(spent, `${topicId} ${startedAt}`, book.save);
+    const estimated = await estimatedCredits(
+      await reuseClips(library.packOf(topicId), library.published),
+      spent,
+    );
+    meter.check(`The Topic ${topicId}`, estimated);
+    const { adapters, time, earlierReports } = await createRecorder(meter);
+    const { pack, reports } = await recordPack(
+      { library, topicId, maxAttempts: 3, earlierReports },
+      adapters,
+    );
+    const timed = await time(pack);
+    await adapters.save("pack.json", `${JSON.stringify(timed, null, 2)}\n`);
+    return { pack: timed, reports, held, credits: { estimated, spent: meter.spent } };
+  } finally {
+    await book.close();
+  }
 }

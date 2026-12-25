@@ -695,7 +695,8 @@
             "The line means: I'm retired.",
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
             "They may reply: You don't look it!",
-            "They may reply: So you have plenty of free time."
+            "They may reply: So you have plenty of free time.",
+            "From an earlier review: Keep the line, the Word Meanings and the tip. The first reply says in full that you do not look old enough to have retired, because the short one does not say what cannot be seen. The second reply is a guess, so it ends the way Thais end a guess before the polite particle."
           ]
         }
       ],
@@ -1451,7 +1452,7 @@
             "They may reply: Do you have a partner?",
             "They may reply: Me neither!",
             "How locals use it: Your answer when someone asks, which happens often.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip: before an action, mâi dâai means did not; after it, it means cannot. If you are married, the answer is dtɛ̀ng-ngaan lɛ́ɛo."
+            "From an earlier review: Say it with yang mâi and marry only, without dâai. The tip, in exactly these words: If you are married, say dtɛ̀ng-ngaan lɛ́ɛo, I'm married."
           ]
         },
         {
@@ -1489,7 +1490,7 @@
           "kind": "phrase",
           "id": "not-that-good-yet",
           "situation": "About me, Your Thai",
-          "intent": "The modest answer when someone praises your Thai, which happens daily.",
+          "intent": "The modest answer when someone praises your Thai, which happens daily. Three short words: still, not, skilled.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
@@ -1498,7 +1499,7 @@
             "They may reply: You are, really!",
             "They may reply: Keep practising!",
             "A word-for-word translation goes wrong here.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip: when someone praises your Thai, say kɔ̀ɔp-kun first, then this with a smile."
+            "From an earlier review: The tip, in exactly these words: When someone praises your Thai, say kɔ̀ɔp-kun, thank you, first and then this with a smile."
           ]
         },
         {
@@ -1600,6 +1601,7 @@
               "can-eat-spicy",
               "fried-egg",
               "no-coriander",
+              "holy-basil-and-egg",
               "order-holy-basil",
               "medium-spicy",
               "thats-all"
@@ -1613,7 +1615,14 @@
           {
             "id": "at-the-table",
             "title": "At the table",
-            "phrases": ["food-not-here", "no-ice", "too-spicy", "didnt-order-this", "so-full"]
+            "phrases": [
+              "food-not-here",
+              "no-ice",
+              "too-spicy",
+              "not-my-order",
+              "didnt-order-this",
+              "so-full"
+            ]
           }
         ],
         "bestKnown": "less-spicy"
@@ -1639,18 +1648,18 @@
           "kind": "phrase",
           "id": "can-i-order",
           "situation": "Street food and drinks, Sit down and choose",
-          "intent": "Get the cook's attention and ask to order. Call with the family word and the polite ending, never a bare \"hey\".",
+          "intent": "Tell the stall that you are ready to order, in three short words: order, food, and the softening nɔ̀i.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: Excuse me, can I order?",
+            "The line means: I'd like to order, please.",
             "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: Coming!",
             "They may reply: What would you like?",
             "A word-for-word translation goes wrong here.",
             "The wrong register can offend or mislead here.",
-            "How locals use it: Call out the family word, usually older sibling. A raised hand and eye contact work too.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The line is a polite statement, not a question. The tip, in exactly these words: Pîi, older sibling, politely calls the vendor; with kɔ̌ɔ you ask to order. Nɔ̀i means a little, but here it only softens the request."
+            "How locals use it: People often call out the family word first. A raised hand and eye contact work too.",
+            "From an earlier review: The tip, in exactly these words: Call the vendor first with pîi, older sibling, and your polite word. Nɔ̀i means a little, but here it only softens the request."
           ]
         },
         {
@@ -1760,8 +1769,23 @@
         },
         {
           "kind": "phrase",
-          "id": "order-holy-basil",
+          "id": "holy-basil-and-egg",
           "situation": "Street food and drinks, Order it your way",
+          "intent": "Order the best-known lunch in Thailand the way locals do: only the names, holy basil, minced pork, fried egg. No word for stir-fry, no opening request word and no count.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Holy basil with minced pork and a fried egg, please.",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: How spicy?",
+            "They may reply: Eat here or take away?",
+            "From an earlier review: The tip, in exactly these words: It usually comes spicy. If you do not want that, add mâi pèt, not spicy."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "order-holy-basil",
+          "situation": "Street food and drinks, Order it your way. The longer or more polite version of: Holy basil with minced pork and a fried egg, please.",
           "intent": "Ordering a whole dish with changes, in one sentence, at a street food stall. Say \"Holy basil stir-fry with minced pork, no chili, and a fried egg, please.\" as one order: the dish, then no chili, then add a fried egg, with no opening request word and no count.",
           "sentence": "statement",
           "replies": 2,
@@ -1885,32 +1909,49 @@
           "kind": "phrase",
           "id": "too-spicy",
           "situation": "Street food and drinks, At the table",
-          "intent": "Say with good humour that the dish is hotter than you can eat.",
+          "intent": "Say kindly that a dish is hotter than you like. The same pattern as \"It is a bit expensive\": the word, too much, a little.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: This is too spicy for me!",
+            "The line means: It's a bit too spicy.",
             "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: Would you like some water?",
-            "They may reply: I only put in one chili!"
+            "They may reply: I only put in one chili!",
+            "From an earlier review: The tip, in exactly these words: Pèt bpai means too spicy. To order it milder, say pèt nɔ́ɔi nɔ̀i instead, which means a bit less spicy."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "not-my-order",
+          "situation": "Street food and drinks, At the table",
+          "intent": "Say that a wrong dish has arrived, in the short everyday line: this thing, did not order. Nothing else.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I didn't order this.",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Oh, sorry about that!",
+            "They may reply: What did you order?",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: The tip, in exactly these words: Point at the dish and do not start eating it."
           ]
         },
         {
           "kind": "phrase",
           "id": "didnt-order-this",
-          "situation": "Street food and drinks, At the table",
+          "situation": "Street food and drinks, At the table. The longer or more polite version of: I didn't order this.",
           "intent": "Say kindly that a wrong dish has arrived, without blaming anyone. Open softly, with the everyday \"excuse me\". Beware: the word that means \"can\" after a verb means \"did\" before one.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: I didn't order this.",
+            "The line means: Excuse me, I didn't order this.",
             "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: Oh, sorry! What did you order?",
             "They may reply: It's for the next table.",
             "A word-for-word translation goes wrong here.",
             "The wrong register can offend or mislead here.",
             "How locals use it: Said with a smile, it is a small mix-up and nobody loses face.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip: point at the dish and do not start eating it. Before an action, mâi dâai means did not; after it, it means cannot."
+            "From an earlier review: The tip says that this is the more polite version, because it starts with excuse me. It keeps the note on mâi dâai from the current card."
           ]
         },
         {
@@ -1972,11 +2013,11 @@
             "title": "At the market",
             "phrases": [
               "just-looking",
+              "have-a-look",
               "see-that-one",
               "bit-expensive",
               "lower-the-price",
               "take-two",
-              "change-for-thousand",
               "no-thank-you"
             ]
           },
@@ -1995,7 +2036,14 @@
           {
             "id": "who-is-paying",
             "title": "Who is paying?",
-            "phrases": ["where-atm", "pay-by-card", "split-bill", "pay-together"]
+            "phrases": [
+              "where-atm",
+              "change-for-thousand",
+              "pay-by-card",
+              "bill-in-a-restaurant",
+              "split-bill",
+              "pay-together"
+            ]
           }
         ],
         "bestKnown": "lower-the-price"
@@ -2019,8 +2067,23 @@
         },
         {
           "kind": "phrase",
-          "id": "see-that-one",
+          "id": "have-a-look",
           "situation": "Paying and shopping, At the market",
+          "intent": "Point at something behind the counter or on a high shelf and ask to see it. Three short words: ask to, look, a little.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Can I have a look?",
+            "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: This one?",
+            "They may reply: Of course.",
+            "From an earlier review: The tip, in exactly these words: Point at the exact thing as you say it. Nɔ̀i means a little, but here it only softens the request."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "see-that-one",
+          "situation": "Paying and shopping, At the market. The longer or more polite version of: Can I have a look?",
           "intent": "Ask to look at something behind the counter or on a high shelf.",
           "sentence": "question",
           "replies": 2,
@@ -2029,7 +2092,7 @@
             "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: This one?",
             "They may reply: Here you are.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: With kɔ̌ɔ you ask if you may do something. When the thing is right beside you, say níi, this, instead of nán, that."
+            "From an earlier review: The tip says to use this one when several things lie together, and to point."
           ]
         },
         {
@@ -2053,16 +2116,17 @@
           "kind": "phrase",
           "id": "lower-the-price",
           "situation": "Paying and shopping, At the market",
-          "intent": "Ask for a small discount, with a smile.",
+          "intent": "Bargain at a market, once and with a smile. Three short words: lower, can, or not.",
           "sentence": "question",
           "replies": 2,
           "notes": [
-            "The line means: Can you lower the price a bit?",
+            "The line means: Can you lower the price?",
             "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: I can take off twenty baht.",
             "They may reply: That's the best price.",
             "The wrong register can offend or mislead here.",
-            "How locals use it: For markets. Ask once or twice, with a smile, then decide."
+            "How locals use it: For markets. Ask once or twice, with a smile, then decide.",
+            "From an earlier review: The tip says to ask once, with a smile, and only at markets."
           ]
         },
         {
@@ -2079,21 +2143,6 @@
             "They may reply: Would you like a bag?",
             "A word-for-word translation goes wrong here.",
             "From an earlier review: The tip has no grammar: sǎam, three, to swap in, and dtua in place of an for clothes. The Word Meaning of an is things here."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "change-for-thousand",
-          "situation": "Paying and shopping, At the market",
-          "intent": "Paying at a street stall with a one-thousand-baht note from the ATM. Ask whether they have change for a thousand baht.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: Do you have change for a thousand baht?",
-            "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
-            "They may reply: Yes, I have change.",
-            "They may reply: Do you have smaller bills?",
-            "From an earlier review: The tip says to hold up the note and to ask before you order, because small stalls often cannot change it. Say note, not bill, also in the reply."
           ]
         },
         {
@@ -2208,6 +2257,21 @@
         },
         {
           "kind": "phrase",
+          "id": "change-for-thousand",
+          "situation": "Paying and shopping, Who is paying?",
+          "intent": "Paying at a small stall with a big note in your hand. Three short words: have, change, or not. The learner shows the note, so the line does not name it.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Do you have change?",
+            "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Yes, I have change.",
+            "They may reply: Do you have a hundred?",
+            "From an earlier review: The tip, in exactly these words: Hold up your thousand-baht note and ask before you order, because small stalls often cannot change it."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "pay-by-card",
           "situation": "Paying and shopping, Who is paying?",
           "intent": "Paying at a cafe, restaurant or shop with a foreign Visa or Mastercard. Ask whether they take credit or debit cards.",
@@ -2219,6 +2283,21 @@
             "They may reply: Yes, we take them.",
             "They may reply: No, we don't take cards.",
             "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Staff answer ráp (yes) or mâi ráp (no). Mâi with a falling voice means not, while mái with a high voice asks the question."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "bill-in-a-restaurant",
+          "situation": "Paying and shopping, Who is paying?. The longer or more polite version of: The bill, please.",
+          "intent": "Ask a waiter for the bill in a restaurant with table service. The short line chék bin with an opening kɔ̌ɔ and a closing nɔ̀i.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Could I have the bill, please?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: One moment, please.",
+            "They may reply: Will you pay in cash or by scanning?",
+            "From an earlier review: The tip, in exactly these words: Use it in a restaurant where a waiter comes to your table. At a stall, chék bin is enough."
           ]
         },
         {
@@ -2438,16 +2517,16 @@
           "kind": "phrase",
           "id": "cut-it-for-me",
           "situation": "Fruit, Buy by the kilo",
-          "intent": "Ask the seller to peel and cut the fruit.",
-          "sentence": "question",
+          "intent": "Ask the seller to peel the fruit you have bought. Three short words: peel, for me, a little. Sellers usually cut it up too.",
+          "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: Can you cut it for me?",
+            "The line means: Please peel it for me.",
             "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: Sure, one moment.",
             "They may reply: Ten baht more.",
             "A word-for-word translation goes wrong here.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: For fruit that needs no peeling, such as guava, start with hàn, cut up. Nɔ̀i means a little, but here it only softens the request."
+            "From an earlier review: The tip, in exactly these words: Hand over the fruit as you ask. To have it cut up, say hàn hâi nɔ̀i."
           ]
         },
         {
@@ -2699,7 +2778,7 @@
               "is-it-far",
               "how-long-to-get-there",
               "going-to-old-town",
-              "how-much-to-station"
+              "how-much-to-this-place"
             ]
           },
           {
@@ -2710,6 +2789,7 @@
               "use-meter",
               "go-straight",
               "turn-left-here",
+              "turn-left-up-ahead",
               "turn-right-ahead",
               "drive-slower"
             ]
@@ -2737,7 +2817,7 @@
           "kind": "phrase",
           "id": "speak-english",
           "situation": "Getting around, Which way?",
-          "intent": "Ask politely whether someone speaks English.",
+          "intent": "Ask politely whether someone speaks English. Leave out the word for language: speak, English, can, or not.",
           "sentence": "question",
           "replies": 2,
           "notes": [
@@ -2745,7 +2825,7 @@
             "Said to: A stranger. Address: Older sibling when you need to get their attention.",
             "They may reply: A little.",
             "They may reply: No, sorry.",
-            "From an earlier review: The tip gives the English of pîi: older brother or sister."
+            "From an earlier review: The tip, in exactly these words: Smile as you ask. To call a stranger politely, say pîi, older brother or sister, first."
           ]
         },
         {
@@ -2768,15 +2848,15 @@
           "kind": "phrase",
           "id": "show-me-on-the-map",
           "situation": "Getting around, Which way?",
-          "intent": "Hold out your phone and ask someone to point, when the spoken answer is too fast.",
+          "intent": "Hold out your phone with a map and ask someone to point, when the spoken answer is too fast. Five short words: point, let me, see, a little, can or not. Leave out the word for map, because the learner holds it out.",
           "sentence": "question",
           "replies": 2,
           "notes": [
-            "The line means: Can you show me on the map?",
+            "The line means: Can you point and show me?",
             "Said to: A stranger. Address: Older sibling when you need to get their attention.",
             "They may reply: Here it is.",
             "They may reply: I don't know this place.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: If the spoken answer is too fast, hold out an open map. Nɔ̀i means a little, but here it only softens the request."
+            "From an earlier review: In this line hâi duu means let me see. The tip, in exactly these words: Hold out your phone with the map open. The words nɔ̀i and dâai mái both make the request more polite."
           ]
         },
         {
@@ -2828,18 +2908,18 @@
         },
         {
           "kind": "phrase",
-          "id": "how-much-to-station",
+          "id": "how-much-to-this-place",
           "situation": "Getting around, Which way?",
-          "intent": "Agree the fare with a tuk-tuk, a shared truck or a motorbike taxi before you get in. Not for a taxi with a meter.",
+          "intent": "Agree the fare with a tuk-tuk, a shared truck or a motorbike taxi before you get in. The learner shows the place on the phone: go, here, how much.",
           "sentence": "question",
           "replies": 2,
           "notes": [
-            "The line means: How much to the station?",
+            "The line means: How much to this place?",
             "Said to: A driver. Address: Older sibling, or uncle or aunt for an older driver.",
             "They may reply: A hundred baht.",
             "They may reply: How many people?",
-            "What a Learner swaps in: any place",
-            "From an earlier review: The tip separates vehicles: agree the fare first with a tuk-tuk or motorbike taxi, and in a taxi with a meter ask gòt mí-dtə̂ə mái (will you use the meter?) instead."
+            "What a Learner swaps in: any place name",
+            "From an earlier review: The tip, in exactly these words: Point at the place on your phone and agree the price first. In a taxi with a meter, ask gòt mí-dtə̂ə mái (will you use the meter?)."
           ]
         },
         {
@@ -2890,29 +2970,45 @@
           "kind": "phrase",
           "id": "turn-left-here",
           "situation": "Getting around, In the taxi",
-          "intent": "Directing a taxi or motorbike driver. Tell the driver to turn left up ahead.",
+          "intent": "Directing a taxi or motorbike driver. Two short words: turn, left.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Turn left, please.",
+            "Said to: A driver. Address: Older sibling, or uncle or aunt for an older driver.",
+            "They may reply: Sure.",
+            "They may reply: At this lane?",
+            "From an earlier review: The tip, in exactly these words: Say it when the turn is close, and point with your hand as well."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "turn-left-up-ahead",
+          "situation": "Getting around, In the taxi. The longer or more polite version of: Turn left, please.",
+          "intent": "Tell the driver early that a left turn is coming, so that there is time to change lanes: up ahead, turn, left, and the softening ná.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
             "The line means: Turn left up ahead, please.",
             "Said to: A driver. Address: Older sibling, or uncle or aunt for an older driver.",
             "They may reply: Sure.",
-            "They may reply: The next alley, right?",
-            "From an earlier review: The tip spells kâang-nâa with its hyphen, or leaves it out, and has no word order. The second reply says lane, not alley."
+            "They may reply: The next lane, right?",
+            "From an earlier review: The tip, in exactly these words: Say this one early, while the turn is still some way off. Then the driver has time to change lanes."
           ]
         },
         {
           "kind": "phrase",
           "id": "turn-right-ahead",
           "situation": "Getting around, In the taxi",
-          "intent": "Tell the driver to turn right. The partner of \"Turn left up ahead\".",
+          "intent": "Tell the driver to turn right. The partner of \"Turn left\". Two short words: turn, right.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: Turn right up ahead.",
+            "The line means: Turn right, please.",
             "Said to: A driver. Address: Older sibling, or uncle or aunt for an older driver.",
             "They may reply: At this lane?",
-            "They may reply: OK."
+            "They may reply: OK.",
+            "From an earlier review: The tip, in exactly these words: For an early warning, start with kâang-nâa, up ahead. Ná at the end makes the line softer."
           ]
         },
         {
@@ -3060,21 +3156,24 @@
               "admission-fee",
               "two-tickets",
               "take-photo",
+              "photo-please",
               "photo-of-us"
             ]
           },
           {
             "id": "cafe-and-massage",
-            "title": "Cafe and massage",
+            "title": "At a cafe",
             "phrases": [
               "can-i-sit-here",
               "wifi-password",
               "is-the-internet-fast",
-              "charge-my-phone",
-              "whats-this-in-thai",
-              "what-time-close",
-              "one-hour-massage"
+              "charge-my-phone"
             ]
+          },
+          {
+            "id": "massage-shop",
+            "title": "At the massage shop",
+            "phrases": ["whats-this", "whats-this-in-thai", "what-time-close", "one-hour-massage"]
           },
           {
             "id": "between-cities",
@@ -3110,11 +3209,11 @@
           "kind": "phrase",
           "id": "shoes-off-here",
           "situation": "Out and about, Temple and museum",
-          "intent": "Check whether to remove your shoes at this spot.",
+          "intent": "Check at the door whether to remove your shoes: have to, take off, shoes, or not.",
           "sentence": "question",
           "replies": 2,
           "notes": [
-            "The line means: Do I take my shoes off here?",
+            "The line means: Do I take my shoes off?",
             "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
             "They may reply: Yes, right here.",
             "They may reply: No need.",
@@ -3156,36 +3255,51 @@
           "kind": "phrase",
           "id": "take-photo",
           "situation": "Out and about, Temple and museum",
-          "intent": "At a market or temple. Ask whether you can take a photo here.",
+          "intent": "At a market or temple. Ask whether photos are allowed. Four short words: take, photo, can, or not.",
           "sentence": "question",
           "replies": 2,
           "notes": [
-            "The line means: Can I take a photo here?",
+            "The line means: Can I take a photo?",
             "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
             "They may reply: Yes, go right ahead.",
             "They may reply: You can't take photos here.",
-            "From an earlier review: The tip spells dtrong-níi with its hyphen."
+            "From an earlier review: The tip, in exactly these words: Point with an open hand at what you want to photograph, keep your phone down, and wait for the answer."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "photo-please",
+          "situation": "Out and about, Temple and museum",
+          "intent": "Hold out your phone and ask someone to take a photo of you and a friend: take, photo, for us, a little.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Please take a photo of us.",
+            "Said to: A stranger. Address: Older sibling when you need to get their attention.",
+            "They may reply: Sure. One, two, three!",
+            "They may reply: Is this OK?",
+            "From an earlier review: The tip, in exactly these words: Say kɔ̌ɔ-tôot, excuse me, first, then hold out your phone. Hâi means for us, and nɔ̀i, a little, only softens the request."
           ]
         },
         {
           "kind": "phrase",
           "id": "photo-of-us",
-          "situation": "Out and about, Temple and museum",
+          "situation": "Out and about, Temple and museum. The longer or more polite version of: Please take a photo of us.",
           "intent": "Ask a stranger to take a photo of you and a friend.",
           "sentence": "question",
           "replies": 2,
           "notes": [
-            "The line means: Can you take a photo of us?",
+            "The line means: Could you take a photo of us, please?",
             "Said to: A stranger. Address: Older sibling when you need to get their attention.",
             "They may reply: Sure. One, two, three!",
             "They may reply: One more?",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Hold out your phone with the camera already open as you ask. Nɔ̀i means a little, but here it only softens the request."
+            "From an earlier review: The tip, in exactly these words: This is the more polite version, good for a stranger. Hold out your phone with the camera already open."
           ]
         },
         {
           "kind": "phrase",
           "id": "can-i-sit-here",
-          "situation": "Out and about, Cafe and massage",
+          "situation": "Out and about, At a cafe",
           "intent": "Ask whether a seat is free.",
           "sentence": "question",
           "replies": 2,
@@ -3199,7 +3313,7 @@
         {
           "kind": "phrase",
           "id": "wifi-password",
-          "situation": "Out and about, Cafe and massage",
+          "situation": "Out and about, At a cafe",
           "intent": "In a cafe. Ask what the Wi-Fi password is.",
           "sentence": "question",
           "replies": 2,
@@ -3214,7 +3328,7 @@
         {
           "kind": "phrase",
           "id": "is-the-internet-fast",
-          "situation": "Out and about, Cafe and massage",
+          "situation": "Out and about, At a cafe",
           "intent": "Ask before you sit down to work or rent a room.",
           "sentence": "question",
           "replies": 2,
@@ -3229,22 +3343,37 @@
         {
           "kind": "phrase",
           "id": "charge-my-phone",
-          "situation": "Out and about, Cafe and massage",
-          "intent": "Ask to use a socket.",
+          "situation": "Out and about, At a cafe",
+          "intent": "Ask to use a socket. Four short words: charge, phone, can, or not.",
           "sentence": "question",
           "replies": 2,
           "notes": [
             "The line means: Can I charge my phone?",
             "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
             "They may reply: The socket is by the window.",
-            "They may reply: Do you have a cable?",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: With kɔ̌ɔ you ask if you may do something. Nɔ̀i means a little, but here it only softens the request."
+            "They may reply: Yes, go ahead.",
+            "From an earlier review: The tip, in exactly these words: Show your cable as you ask. In a cafe, order something first."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "whats-this",
+          "situation": "Out and about, At the massage shop",
+          "intent": "Point at anything you do not know, such as a dish, a fruit or a sign. Three short words: thing, this, what.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: What's this?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: It's ginger tea.",
+            "They may reply: It's massage oil.",
+            "From an earlier review: The tip, in exactly these words: Point with an open hand, then repeat the name you hear. Use it only for things, not for people."
           ]
         },
         {
           "kind": "phrase",
           "id": "whats-this-in-thai",
-          "situation": "Out and about, Cafe and massage",
+          "situation": "Out and about, At the massage shop. The longer or more polite version of: What's this?",
           "intent": "Point at anything and learn its name.",
           "sentence": "question",
           "replies": 2,
@@ -3252,13 +3381,14 @@
             "The line means: What's this called in Thai?",
             "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
             "They may reply: It's called a fan.",
-            "They may reply: What do you call it in English?"
+            "They may reply: What do you call it in English?",
+            "From an earlier review: The tip, in exactly these words: Use this when you want to learn the Thai word. To ask only what something is, an níi à-rai is enough."
           ]
         },
         {
           "kind": "phrase",
           "id": "what-time-close",
-          "situation": "Out and about, Cafe and massage",
+          "situation": "Out and about, At the massage shop",
           "intent": "Ask when the place closes today.",
           "sentence": "question",
           "replies": 2,
@@ -3273,7 +3403,7 @@
         {
           "kind": "phrase",
           "id": "one-hour-massage",
-          "situation": "Out and about, Cafe and massage",
+          "situation": "Out and about, At the massage shop",
           "intent": "Ask for one hour of Thai massage at the front desk of a massage shop.",
           "sentence": "statement",
           "replies": 2,
@@ -3447,16 +3577,16 @@
           "kind": "phrase",
           "id": "send-me-a-message",
           "situation": "Home and deliveries, The rider is here",
-          "intent": "Rescue a phone call that is too fast for you: ask the rider or driver to write.",
-          "sentence": "statement",
+          "intent": "Rescue a phone call that is too fast for you: ask the rider or driver to write instead. Four short words: type, to me, can, or not.",
+          "sentence": "question",
           "replies": 2,
           "notes": [
-            "The line means: Please send me a message instead.",
+            "The line means: Could you text me?",
             "Said to: A delivery rider. Address: Older sibling, even when they look about your age.",
             "They may reply: OK, I'll text you.",
-            "They may reply: I'm downstairs now.",
+            "They may reply: Sure, one moment.",
             "A word-for-word translation goes wrong here.",
-            "From an earlier review: In the second reply the rider first agrees, then says that he is downstairs now. The tip has one idea: say it when a phone call is too fast for you, then let the phone translate the message."
+            "From an earlier review: The tip, in exactly these words: Say it when a phone call is too fast for you, then let your phone translate the message."
           ]
         },
         {
@@ -3520,15 +3650,15 @@
           "kind": "phrase",
           "id": "aircon-technician",
           "situation": "Home and deliveries, Something is broken",
-          "intent": "Ask politely for someone to come and fix any fault, not only the air conditioner.",
-          "sentence": "question",
+          "intent": "Ask the condo office to get someone who can fix any fault: call, technician, for me, a little. No opening word for help.",
+          "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: Can you send a technician?",
+            "The line means: Please call a technician for me.",
             "Said to: The condo office, a technician or your landlord. Address: Older sibling, also in messages.",
             "They may reply: Which room are you in?",
             "They may reply: The technician will come and take a look tomorrow.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Châng is a skilled worker, here a repairer, so this works for most faults. Nɔ̀i means a little, but here it only softens the request."
+            "From an earlier review: The tip, in exactly these words: Châng is a skilled worker, here a repairer. To be more polite, put chûai, help, in front."
           ]
         },
         {
@@ -3581,16 +3711,16 @@
           "kind": "phrase",
           "id": "stay-another-month",
           "situation": "Home and deliveries, Rent, keys and laundry",
-          "intent": "Ask the condo office or landlord to extend your stay.",
+          "intent": "Ask the condo office or landlord to extend your stay. Four short words: stay, on, can, or not.",
           "sentence": "question",
           "replies": 2,
           "notes": [
-            "The line means: Can I stay another month?",
+            "The line means: Can I stay longer?",
             "Said to: The condo office, a technician or your landlord. Address: Older sibling, also in messages.",
             "They may reply: Yes, no problem.",
-            "They may reply: Sorry, the room is already booked.",
+            "They may reply: How much longer?",
             "A word-for-word translation goes wrong here.",
-            "What a Learner swaps in: another week, another night"
+            "From an earlier review: The tip, in exactly these words: They will ask how long. For one more month, say ìik dʉan; for one more week, ìik aa-tít."
           ]
         },
         {
@@ -3629,15 +3759,15 @@
           "kind": "phrase",
           "id": "wash-these",
           "situation": "Home and deliveries, Rent, keys and laundry",
-          "intent": "Hand over a bag of clothes at a laundry shop.",
-          "sentence": "question",
+          "intent": "Hand over a bag of clothes at a laundry shop: leave with you, wash, laundry, a little.",
+          "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: Can you wash these for me?",
+            "The line means: Please wash these for me.",
             "Said to: Shop or rental staff. Address: Usually no word for \"you\". Older sibling when you need one.",
             "They may reply: Forty baht a kilo.",
             "They may reply: Ready tomorrow evening.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Fàak means leaving something with someone, so hand over the bag as you ask. Nɔ̀i means a little, but here it only softens the request."
+            "From an earlier review: The tip, in exactly these words: Fàak means leaving something with someone, so hand over the bag as you ask."
           ]
         },
         {
@@ -3674,7 +3804,8 @@
               "lets-go-eat",
               "cant-go-today",
               "where-shall-we-meet",
-              "what-time"
+              "what-time",
+              "see-you-at-seven"
             ]
           },
           {
@@ -3795,6 +3926,23 @@
             "They may reply: Whenever you like.",
             "A word-for-word translation goes wrong here.",
             "From an earlier review: The tip gives gìi-moong gɔ̂ɔ dâai (any time is fine). The evening hours are taught on another card."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "see-you-at-seven",
+          "situation": "Plans with friends, Nat texts",
+          "intent": "Fix the time for meeting tonight, after a friend has asked what time. Meet, each other, seven in the evening, in the way Thais count evening hours.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: See you at seven in the evening.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: OK, see you there.",
+            "They may reply: I may be a little late.",
+            "A word-for-word translation goes wrong here.",
+            "What a Learner swaps in: any time from the Clock times Word Set",
+            "From an earlier review: The tip, in exactly these words: Evening hours count from seven: nʉ̀ng tûm is seven, sɔ̌ɔng tûm is eight."
           ]
         },
         {
@@ -3922,13 +4070,13 @@
           "sentence": "question",
           "replies": 2,
           "notes": [
-            "The line means: Can I add you on LINE?",
+            "The line means: Can I have your LINE?",
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
             "They may reply: Sure, scan this.",
             "They may reply: What's your phone number?",
             "The wrong register can offend or mislead here.",
             "How locals use it: LINE is the chat app almost everyone uses here. Give a reason, such as the trip. Without one it can sound like asking for a date.",
-            "From an earlier review: The name of the app has a long vowel, laai, as in the word for online on another card. Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Give a reason, such as the trip, or it can sound like asking for a date. With kɔ̌ɔ you ask if you may do something."
+            "From an earlier review: Four words: ask for, LINE, can, or not. Here kɔ̌ɔ stands before a thing. The name of the app has a long vowel, laai. The tip, in exactly these words: Give a reason, such as the trip, or it can sound like asking for a date."
           ]
         },
         {
@@ -4282,15 +4430,15 @@
           "kind": "phrase",
           "id": "show-me-again",
           "situation": "Muay Thai, On the pads",
-          "intent": "Ask the trainer to demonstrate once more.",
-          "sentence": "question",
+          "intent": "Ask the trainer to demonstrate once more. Four short words: ask to, watch, one more, time.",
+          "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: Can you show me again?",
+            "The line means: Can I see it one more time?",
             "Said to: Your Muay Thai trainer. Address: The word for teacher, which every trainer is called.",
             "They may reply: Watch this.",
             "They may reply: Slowly, like this.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Hâi duu means let me watch; elsewhere hâi often means for me. If it was too fast, say cháa cháa nɔ̀i, a little slower."
+            "From an earlier review: The tip, in exactly these words: Use it for a move you want to see. For words you did not hear, say kɔ̌ɔ ìik tii."
           ]
         },
         {
@@ -4366,15 +4514,15 @@
           "kind": "phrase",
           "id": "get-some-water",
           "situation": "Muay Thai, Catch your breath",
-          "intent": "Tell the trainer you are stepping out for a drink.",
+          "intent": "Ask the trainer to let you leave the mat for a drink: ask to, go, drink, water, and the softening ná. Start with the request word kɔ̌ɔ.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: I'm going to get some water.",
+            "The line means: Can I go and get some water?",
             "Said to: Your Muay Thai trainer. Address: The word for teacher, which every trainer is called.",
             "They may reply: Go ahead.",
             "They may reply: Hurry back!",
-            "From an earlier review: The tip says that gin means eat, but in everyday Thai also drink."
+            "From an earlier review: The tip, in exactly these words: Call the trainer kruu, teacher, before you say it."
           ]
         },
         {
@@ -4411,16 +4559,16 @@
           "kind": "phrase",
           "id": "come-again-on-thursday",
           "situation": "Muay Thai, Catch your breath",
-          "intent": "Say when you will be back, which every trainer asks.",
+          "intent": "Say goodbye to the trainer and name the day you will be back: meet, each other, Thursday, and the softening ná.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: I'll come again on Thursday.",
+            "The line means: See you on Thursday.",
             "Said to: Your Muay Thai trainer. Address: The word for teacher, which every trainer is called.",
             "They may reply: See you on Thursday!",
             "They may reply: Morning or afternoon?",
             "What a Learner swaps in: any day, from the Days Word Set",
-            "From an earlier review: Put jà before the verb, so that nobody hears it as telling the trainer to come."
+            "From an earlier review: Never say it as \"come back on Thursday\", which sounds like an order. The tip says to swap in the day of your next class."
           ]
         },
         {

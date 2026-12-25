@@ -17,7 +17,6 @@ import {
   recordTopic,
   repoRoot,
   requiredEnv,
-  writeJson,
   type CreditMeter,
   type EarlierReport,
   type Recorder,
@@ -31,20 +30,16 @@ if (topicId === undefined) {
 const folder = draftDir(topicId);
 const { pack, reports, held, credits } = await recordTopic(
   repoRoot,
-  {
-    topicId,
-    startedAt: new Date().toISOString(),
-    saveSpending: (spending) => writeJson(libraryFiles.spending, spending),
-  },
+  { topicId, startedAt: new Date().toISOString() },
   createRecorder,
-);
+).finally(() => console.log(`Commit ${libraryFiles.spending}: it counts the credits.`));
 for (const { id, failure } of reports) {
   if (failure !== null) console.log(`FAIL ${id}: ${failure}`);
 }
 for (const { id, reasons } of held) console.log([`HELD ${id}`, ...reasons].join("\n  - "));
 console.log(`Recorded ${reports.length} items of ${topicId}: ${folder}`);
 console.log(
-  `Expected ${credits.estimated} credits. All runs together cost ${credits.spent} of ${creditLimit}. Commit ${libraryFiles.spending}.`,
+  `Expected ${credits.estimated} credits. All runs together cost ${credits.spent} of ${creditLimit}.`,
 );
 if (!pack.automatedChecksPassed) process.exitCode = 1;
 

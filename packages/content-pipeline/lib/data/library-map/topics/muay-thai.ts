@@ -64,12 +64,13 @@ export const muayThai: MapTopic = {
       phrases: [
         {
           id: "show-me-again",
-          meaning: "Can you show me again?",
-          intent: "Ask the trainer to demonstrate once more.",
-          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Hâi duu means let me watch; elsewhere hâi often means for me. If it was too fast, say cháa cháa nɔ̀i, a little slower.",
-          sentence: "question",
+          meaning: "Can I see it one more time?",
+          intent:
+            "Ask the trainer to demonstrate once more. Four short words: ask to, watch, one more, time.",
+          hint: "The tip, in exactly these words: Use it for a move you want to see. For words you did not hear, say kɔ̌ɔ ìik tii.",
+          sentence: "statement",
           to: "trainer",
-          verbs: ["do", "look"],
+          verbs: ["look", "ask-for"],
           warnings: [],
           replies: ["Watch this.", "Slowly, like this."],
         },
@@ -129,9 +130,10 @@ export const muayThai: MapTopic = {
         },
         {
           id: "get-some-water",
-          meaning: "I'm going to get some water.",
-          intent: "Tell the trainer you are stepping out for a drink.",
-          hint: "The tip says that gin means eat, but in everyday Thai also drink.",
+          meaning: "Can I go and get some water?",
+          intent:
+            "Ask the trainer to let you leave the mat for a drink: ask to, go, drink, water, and the softening ná. Start with the request word kɔ̌ɔ.",
+          hint: "The tip, in exactly these words: Call the trainer kruu, teacher, before you say it.",
           sentence: "statement",
           to: "trainer",
           verbs: ["go", "eat"],
@@ -162,9 +164,10 @@ export const muayThai: MapTopic = {
         },
         {
           id: "come-again-on-thursday",
-          meaning: "I'll come again on Thursday.",
-          intent: "Say when you will be back, which every trainer asks.",
-          hint: "Put jà before the verb, so that nobody hears it as telling the trainer to come.",
+          meaning: "See you on Thursday.",
+          intent:
+            "Say goodbye to the trainer and name the day you will be back: meet, each other, Thursday, and the softening ná.",
+          hint: 'Never say it as "come back on Thursday", which sounds like an order. The tip says to swap in the day of your next class.',
           sentence: "statement",
           to: "trainer",
           verbs: ["come"],

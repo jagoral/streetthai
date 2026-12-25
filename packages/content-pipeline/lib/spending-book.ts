@@ -1,0 +1,87 @@
+import { execFile } from "node:child_process";
+import { existsSync } from "node:fs";
+import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { join, resolve } from "node:path";
+import { promisify } from "node:util";
+import type { LibrarySource } from "./library-source.ts";
+import { LibraryFileError, libraryFiles } from "./library.ts";
+import { parseSpending, type Spending } from "./parse/spending.ts";
+
+/** Thrown when another recording runs on this computer, because two would not see each other's cost. */
+export class RecordingInProgressError extends Error {
+  constructor(lock: string) {
+    super(`Another recording is running. If none is, delete ${lock}.`);
+    this.name = "RecordingInProgressError";
+  }
+}
+
+/** What every run cost, open for one recording at a time. */
+export interface SpendingBook {
+  readonly spent: Spending;
+  /** Writes the count to the file to commit and to the one all worktrees share. */
+  readonly save: (spending: Spending) => Promise<void>;
+  readonly close: () => Promise<void>;
+}
+
+/**
+ * Opens the count of credits. It adds up the committed files of `sources` and a copy in the git folder
+ * that all worktrees and branches of this computer share, so a run counts before it is merged and after
+ * its worktree is gone. Another computer knows only what is on `main`.
+ */
+export async function openSpendingBook(
+  root: string,
+  sources: readonly LibrarySource[],
+): Promise<SpendingBook> {
+  const folder = join(await sharedGitFolder(root), "content-spending");
+  const shared = join(folder, "spending.json");
+  const lock = join(folder, "lock");
+  await mkdir(folder, { recursive: true });
+  await writeFile(lock, "", { flag: "wx" }).catch((error: unknown) => {
+    throw existsSync(lock) ? new RecordingInProgressError(lock) : error;
+  });
+  const close = () => rm(lock, { force: true });
+  try {
+    const files = await Promise.all(sources.map(async (source) => committed(source)));
+    if (existsSync(shared)) files.push(await readFile(shared, "utf8"));
+    return {
+      spent: allRuns(files.map(parseSpending)),
+      close,
+      async save(spending) {
+        const text = `${JSON.stringify(spending, null, 2)}\n`;
+        await writeWhole(shared, text);
+        await writeWhole(join(root, libraryFiles.spending), text);
+      },
+    };
+  } catch (error) {
+    await close();
+    throw error;
+  }
+}
+
+async function committed(source: LibrarySource): Promise<string> {
+  const file = await source.read(libraryFiles.spending);
+  if (file === undefined) throw new LibraryFileError(libraryFiles.spending);
+  return file;
+}
+
+/** A run that several files know counts once, with its highest count. */
+function allRuns(files: readonly Spending[]): Spending {
+  const runs = new Map<string, Spending[string]>();
+  for (const [run, count] of files.flatMap((file) => Object.entries(file))) {
+    const known = runs.get(run);
+    if (known === undefined || known.credits < count.credits) runs.set(run, count);
+  }
+  return Object.fromEntries([...runs].toSorted(([one], [other]) => (one < other ? -1 : 1)));
+}
+
+/** Replaces a file at once, so a crash leaves the old count and never half a file. */
+async function writeWhole(file: string, text: string): Promise<void> {
+  await writeFile(`${file}.new`, text);
+  await rename(`${file}.new`, file);
+}
+
+async function sharedGitFolder(root: string): Promise<string> {
+  const args = ["-C", root, "rev-parse", "--git-common-dir"];
+  const { stdout } = await promisify(execFile)("git", args);
+  return resolve(root, stdout.trim());
+}

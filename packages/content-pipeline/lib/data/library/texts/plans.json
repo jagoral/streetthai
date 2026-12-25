@@ -1,8 +1,8 @@
 {
   "add-on-line": {
-    "meaning": "Can I add you on LINE?",
-    "tip": "Give a reason, such as the trip, or it can sound like asking for a date. With kɔ̌ɔ you ask if you may do something.",
-    "line": "ขอ=kɔ̌ɔ:r=ask_to แอด=ɛ̀ɛt:l=add ไลน์=laai:m=LINE ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "meaning": "Can I have your LINE?",
+    "tip": "Give a reason, such as the trip, or it can sound like asking for a date.",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have ไลน์=laai:m=LINE ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Sure, scan this.",
@@ -112,6 +112,23 @@
         "meaning": "How many more minutes?",
         "question": true,
         "line": "อีก=ìik:l กี่=gìi:l นาที=naa:m-tii:m *"
+      }
+    ]
+  },
+  "see-you-at-seven": {
+    "meaning": "See you at seven in the evening.",
+    "tip": "Evening hours count from seven: nʉ̀ng tûm is seven, sɔ̌ɔng tûm is eight.",
+    "line": "เจอ=jəə:m=meet กัน=gan:m=each_other หนึ่ง=nʉ̀ng:l=one ทุ่ม=tûm:f=evening_hour *",
+    "replies": [
+      {
+        "meaning": "OK, see you there.",
+        "question": false,
+        "line": "โอเค=oo:m-kee:m _ เจอ=jəə:m กัน=gan:m *"
+      },
+      {
+        "meaning": "I may be a little late.",
+        "question": false,
+        "line": "อาจ=àat:l จะ=jà:l สาย=sǎai:r นิด=nít:h นึง=nʉng:m นะ=ná:h *"
       }
     ]
   },

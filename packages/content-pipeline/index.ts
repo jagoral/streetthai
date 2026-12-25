@@ -4,9 +4,15 @@ export {
   creditLimit,
   CreditLimitError,
   CreditMeter,
-  earlierSpending,
   estimatedCredits,
+  listeningPrice,
 } from "./lib/credit-meter.ts";
+export {
+  openSpendingBook,
+  RecordingInProgressError,
+  type SpendingBook,
+} from "./lib/spending-book.ts";
+export { parseSpending } from "./lib/parse/spending.ts";
 export type { Spending } from "./lib/parse/spending.ts";
 export { createDraftAligner } from "./lib/draft-aligner.ts";
 export { briefedItem, briefedItems, type BriefedItem } from "./lib/briefed-items.ts";
@@ -99,6 +105,17 @@ export {
   type Recorder,
   type RecordingRun,
 } from "./lib/record-library.ts";
+export { gatherEvidence, type EvidenceSources } from "./lib/gather-evidence.ts";
+export { secondReaders, secondReadRules } from "./lib/data/second-readers.ts";
+export {
+  linesToRead,
+  SharedCodeError,
+  takeSecondReads,
+  type LineToRead,
+} from "./lib/second-reads.ts";
+export { saidWords, type SaidWord } from "./lib/said-words.ts";
+export { countedLine, evidenceDoubts } from "./lib/word-evidence.ts";
+export type { Evidence } from "./lib/parse/evidence.ts";
 export { aiApprovals } from "./lib/ai-approvals.ts";
 export { toneEvidence } from "./lib/data/tone-evidence.ts";
 export { safetyDoubts } from "./lib/safety.ts";
@@ -127,3 +144,4 @@ export { accessChanges, LostCardError, refreshedPacks, waitingCuts } from "./lib
 export { confirmedNotes, cultureNoteHash, StaleConfirmationError } from "./lib/culture-notes.ts";
 export { nativeVerdicts, ownerDecisions } from "./lib/verdicts.ts";
 export { aiApprovalsSchema, ExportRefusedError } from "./lib/parse/library-records.ts";
+export { secondReadsSchema } from "./lib/parse/second-reads.ts";

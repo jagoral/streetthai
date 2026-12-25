@@ -115,8 +115,8 @@
   },
   "not-married-yet": {
     "meaning": "I'm not married yet.",
-    "tip": "Before an action, mâi dâai means did not; after it, it means cannot. If you are married, the answer is dtɛ̀ng-ngaan lɛ́ɛo.",
-    "line": "ยัง=yang:m=still ไม่=mâi:f=not ได้=dâai:f=did แต่งงาน=dtɛ̀ng:l-ngaan:m=marry *",
+    "tip": "If you are married, say dtɛ̀ng-ngaan lɛ́ɛo, I'm married.",
+    "line": "ยัง=yang:m=still ไม่=mâi:f=not แต่งงาน=dtɛ̀ng:l-ngaan:m=marry *",
     "replies": [
       {
         "meaning": "Do you have a partner?",
@@ -132,8 +132,8 @@
   },
   "not-that-good-yet": {
     "meaning": "I'm not that good yet!",
-    "tip": "When someone praises your Thai, say kɔ̀ɔp-kun (thank you) first, then this with a smile.",
-    "line": "ยัง=yang:m=still ไม่=mâi:f=not เก่ง=gèng:l=skilled เลย=ləəi:m=at_all *",
+    "tip": "When someone praises your Thai, say kɔ̀ɔp-kun, thank you, first and then this with a smile.",
+    "line": "ยัง=yang:m=still ไม่=mâi:f=not เก่ง=gèng:l=skilled *",
     "replies": [
       {
         "meaning": "You are, really!",

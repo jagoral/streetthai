@@ -81,6 +81,19 @@ export const plans: MapTopic = {
           warnings: ["word-for-word"],
           replies: ["Half past eight.", "Whenever you like."],
         },
+        {
+          id: "see-you-at-seven",
+          meaning: "See you at seven in the evening.",
+          intent:
+            "Fix the time for meeting tonight, after a friend has asked what time. Meet, each other, seven in the evening, in the way Thais count evening hours.",
+          hint: "The tip, in exactly these words: Evening hours count from seven: nʉ̀ng tûm is seven, sɔ̌ɔng tûm is eight.",
+          sentence: "statement",
+          to: "friend",
+          verbs: [],
+          warnings: ["word-for-word"],
+          replies: ["OK, see you there.", "I may be a little late."],
+          swapIn: "any time from the Clock times Word Set",
+        },
       ],
     },
     {
@@ -181,10 +194,10 @@ export const plans: MapTopic = {
         },
         {
           id: "add-on-line",
-          meaning: "Can I add you on LINE?",
+          meaning: "Can I have your LINE?",
           intent:
             "Swap contacts in LINE, the chat app of Thailand, with someone you have a reason to write to.",
-          hint: "The name of the app has a long vowel, laai, as in the word for online on another card. Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Give a reason, such as the trip, or it can sound like asking for a date. With kɔ̌ɔ you ask if you may do something.",
+          hint: "Four words: ask for, LINE, can, or not. Here kɔ̌ɔ stands before a thing. The name of the app has a long vowel, laai. The tip, in exactly these words: Give a reason, such as the trip, or it can sound like asking for a date.",
           sentence: "question",
           to: "new-friend",
           verbs: ["ask-for"],
