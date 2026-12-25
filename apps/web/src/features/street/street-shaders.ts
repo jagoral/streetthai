@@ -8,14 +8,18 @@ void main() {
 /** Adds the pictures of the lights, each with its own strength, colour and pool. */
 const lane = (lights: number) => `
 precision highp float;
+precision highp int;
 precision highp sampler2DArray;
-uniform sampler2DArray whole, part;
-uniform sampler2D wholeHue, partHue;
-uniform vec4 partAt, view;
+uniform sampler2DArray whole, close, served, stolen;
+uniform sampler2D wholeHue, closeHue, servedHue, stolenHue;
+uniform vec4 closeAt, servedAt, stolenAt, view;
 uniform vec4 light[${lights}];
 uniform vec4 pool[${lights}];
-uniform vec4 wok;
-uniform float served, shape, time;
+uniform int closeLayer[${lights}];
+uniform vec4 wok, head;
+uniform vec4 eyes[2];
+uniform vec2 state;
+uniform float shape, time, lid, words;
 float hash(vec2 p) {
   vec3 q = fract(p.xyx * .1031);
   q += dot(q, q.yzx + 33.33);
@@ -30,40 +34,81 @@ float bright(float c) {
   c = pow(c, 2.2);
   return c / (1.004 - c);
 }
+vec2 inBox(vec2 u, vec4 box) {
+  return clamp((u - box.xy) / (box.zw - box.xy), 0., 1.);
+}
+float share(vec2 u, vec4 box) {
+  vec2 at = (u - box.xy) / (box.zw - box.xy);
+  vec2 edge = smoothstep(vec2(0), vec2(.03), at) * smoothstep(vec2(0), vec2(.03), 1. - at);
+  return edge.x * edge.y;
+}
+vec3 shares;
+float lash;
+float lit(vec2 u, int i) {
+  float a = 0.;
+  if (shares.y < 1.) {
+    float near = closeLayer[i] < 0 ? 0. : shares.x;
+    if (near < 1.) a = bright(texture(whole, vec3(u, i)).r);
+    if (near > 0.) a = mix(a, bright(texture(close, vec3(inBox(u, closeAt), closeLayer[i])).r), near);
+  }
+  if (shares.y > 0.) {
+    float b = shares.z < 1. ? bright(texture(served, vec3(inBox(u, servedAt), i)).r) : 0.;
+    if (shares.z > 0.) b = mix(b, bright(texture(stolen, vec3(inBox(u, stolenAt), i)).r), shares.z);
+    a = mix(a, b, shares.y);
+  }
+  return a;
+}
+vec3 hueAt(vec2 u) {
+  vec3 c = texture(wholeHue, u).rgb;
+  if (shares.x > 0.) c = mix(c, texture(closeHue, inBox(u, closeAt)).rgb, shares.x);
+  if (shares.y > 0.) {
+    vec3 b = texture(servedHue, inBox(u, servedAt)).rgb;
+    if (shares.z > 0.) b = mix(b, texture(stolenHue, inBox(u, stolenAt)).rgb, shares.z);
+    c = mix(c, b, shares.y);
+  }
+  return c * c * 2.6;
+}
+vec2 catAt(vec2 u) {
+  vec2 from = (u - head.xy) * vec2(shape, 1);
+  float turn = head.w * exp(-pow(dot(from, from) / (head.z * head.z), 2.));
+  from = mat2(cos(turn), sin(turn), -sin(turn), cos(turn)) * from;
+  u = head.xy + from / vec2(shape, 1);
+  lash = 0.;
+  for (int i = 0; i < 2; i++) {
+    vec2 d = (u - eyes[i].xy) * vec2(shape, 1) / eyes[i].z;
+    float rim = lid * 2.4 - 1.2 - .35 * d.x * d.x;
+    if (lid > .1 && abs(d.x) < 1.15) lash = max(lash, smoothstep(.26, .10, abs(d.y - rim)));
+    if (dot(d, d) < 1.7 && d.y < rim) u.y -= eyes[i].z * 2.3;
+  }
+  return u;
+}
 vec3 laneAt(vec2 u) {
-  vec2 inPart = (u - partAt.xy) / (partAt.zw - partAt.xy);
-  vec2 edge = smoothstep(vec2(0), vec2(.03), inPart) * smoothstep(vec2(0), vec2(.03), 1. - inPart);
-  float share = served * edge.x * edge.y;
+  shares = vec3(share(u, closeAt), state.x * share(u, servedAt), state.y * share(u, stolenAt));
   vec2 fromWok = (u - wok.xy + vec2(0, wok.z * .4)) * vec2(shape, 1) / wok.z;
-  float fire = smoothstep(1., .35, length(fromWok * vec2(1.7, 1.)));
+  float fire = smoothstep(1., .35, length(fromWok * vec2(3.1, 1.)));
   vec3 sum = vec3(0), flames = vec3(0);
   for (int i = 0; i < ${lights}; i++) {
     if (light[i].x + light[i].y + light[i].z < .003) continue;
-    vec2 at = u;
+    float a = lit(u, i);
     if (i == int(wok.w)) {
       float up = clamp((wok.y - u.y) / wok.z, 0., 1.) * fire;
-      at.x += (noise(vec2(u.x * 26., u.y * 34. + time * 7.)) - .5) * .034 * up / shape;
-      at.y += (noise(vec2(u.x * 19. + 7., time * 5.)) - .5) * .05 * up;
-    }
-    float a = share < 1. ? bright(texture(whole, vec3(at, i)).r) : 0.;
-    if (share > 0.) a = mix(a, bright(texture(part, vec3(clamp(inPart, 0., 1.), i)).r), share);
-    vec2 d = (u - pool[i].xy) * vec2(shape, 1);
-    float round = exp(-dot(d, d) / (pool[i].z * pool[i].z));
-    if (i == int(wok.w)) {
-      float still = share < 1. ? bright(texture(whole, vec3(u, i)).r) : 0.;
-      if (share > 0.) still = mix(still, bright(texture(part, vec3(clamp(inPart, 0., 1.), i)).r), share);
-      float heat = a * light[i].r * fire;
+      vec2 at = u + vec2((noise(vec2(u.x * 26., u.y * 34. + time * 7.)) - .5) * .034 / shape, (noise(vec2(u.x * 19. + 7., time * 5.)) - .5) * .05) * up;
+      float heat = lit(at, i) * light[i].r * fire;
       float h = clamp(log(max(heat, 1.)) / 3.2, 0., 1.);
       vec3 tongue = vec3(1.5 + 1.6 * h, .30 + 1.35 * pow(h, 1.4), .03 + .5 * h * h * h);
       if (heat > 1.2) flames = tongue * min(1., light[i].r * 1.6);
-      else sum += light[i].rgb * min(still, .6);
+      else sum += light[i].rgb * min(a, .6);
       continue;
     }
+    vec2 d = (u - pool[i].xy) * vec2(shape, 1);
+    float round = exp(-dot(d, d) / (pool[i].z * pool[i].z));
     sum += light[i].rgb * a * mix(1., round, light[i].a);
   }
-  vec3 hue = share < 1. ? pow(texture(wholeHue, u).rgb, vec3(2.)) * 2.6 : vec3(0);
-  if (share > 0.) hue = mix(hue, pow(texture(partHue, clamp(inPart, 0., 1.)).rgb, vec3(2.)) * 2.6, share);
-  return (sum * hue + flames) * mix(.26, 1., pow(clamp((u.y - .09) / .16, 0., 1.), 1.5));
+  return sum * hueAt(u) + flames;
+}
+vec3 behindWords(vec3 c, float y) {
+  c *= mix(.24, 1., smoothstep(.05, .27, y));
+  return mix(min(c * .07, vec3(.03)), c, smoothstep(words - .02, words + .13, y));
 }`;
 
 /** The lane small and without detail, for the glow around bright things. */
@@ -72,8 +117,9 @@ ${lane(lights)}
 uniform vec2 size;
 out vec4 colour;
 void main() {
-  vec2 u = view.xy + (vec2(gl_FragCoord.x, size.y - gl_FragCoord.y) / size - .5) * view.zw;
-  colour = vec4(sqrt(clamp(laneAt(u) / 5., 0., 1.)), 1);
+  vec2 s = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y) / size;
+  vec2 u = view.xy + (s - .5) * view.zw;
+  colour = vec4(sqrt(clamp(behindWords(laneAt(catAt(u)), s.y) / 5., 0., 1.)), 1);
 }`;
 
 export const blurFragment = `#version 300 es
@@ -98,13 +144,13 @@ ${lane(lights)}
 uniform sampler2D near, far;
 uniform vec2 size;
 uniform vec4 steam[3];
-uniform vec4 eyes[2];
 uniform vec3 ball;
 out vec4 colour;
 void main() {
   vec2 s = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y);
   vec2 u = view.xy + (s / size - .5) * view.zw;
-  vec3 c = laneAt(u);
+  vec2 cat = catAt(u);
+  vec3 c = behindWords(laneAt(cat) * (1. - .85 * lash), s.y / size.y);
   vec2 g = gl_FragCoord.xy / size;
   vec3 close = texture(near, g).rgb, wide = texture(far, g).rgb;
   close *= close * 5.;
@@ -129,7 +175,7 @@ void main() {
   c = pow(clamp(c, 0., 1.), vec3(1. / 2.2));
   c = mix(c, c * c * (3. - 2. * c), .28);
   for (int i = 0; i < 2; i++) {
-    vec2 d = (u - eyes[i].xy) * vec2(shape, 1) / eyes[i].z;
+    vec2 d = (cat - eyes[i].xy) * vec2(shape, 1) / eyes[i].z;
     float open = exp(-pow(length(d), 4.));
     c += vec3(.72, .95, .5) * eyes[i].w * (open * .85 * smoothstep(.10, .30, abs(d.x)) + .13 * exp(-dot(d, d) * .14));
   }

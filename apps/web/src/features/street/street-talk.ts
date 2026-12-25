@@ -38,6 +38,18 @@ export async function loadStreetTalks(
   return male === undefined || female === undefined ? undefined : { male, female };
 }
 
+/** The syllables of a line, word by word. */
+export function streetWords({ syllables }: Pick<StreetLine, "syllables">): readonly StreetWord[] {
+  const words: StreetSyllable[][] = [[]];
+  for (const syllable of syllables) {
+    words.at(-1)?.push(syllable);
+    if (!syllable.joinsNext) words.push([]);
+  }
+  return words.filter((word) => word.length > 0);
+}
+
+export type StreetWord = readonly StreetSyllable[];
+
 const sources = {
   eaten: {
     by: "lek",

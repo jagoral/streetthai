@@ -1,4 +1,4 @@
-import type { Sounding } from "./street-glow.ts";
+import type { LinePart, Sounding } from "./street-glow.ts";
 import type { StreetLine } from "./street-talk.ts";
 
 /** Plays the lines of the lane, and tells on each frame where the voice is. */
@@ -8,10 +8,10 @@ export interface StreetSound {
   /** Call it inside a tap: phones let sound start only there. */
   unlock(): void;
   /**
-   * Says a line and settles as it ends or is stopped. The line before it ends. Rejects with a
+   * Says a line, or only one word of it, and settles as it ends or is stopped. The line before it ends. Rejects with a
    * `StreetSoundError` when the clip cannot be loaded.
    */
-  say(line: StreetLine): Promise<void>;
+  say(line: StreetLine, part?: LinePart): Promise<void>;
   /** The line that is heard now, or `undefined` in silence. */
   heard(): Sounding | undefined;
   /** The noise of hot oil, made by the browser, 0 to 1. */
@@ -75,7 +75,7 @@ export function createStreetSound({
       const { context } = opened();
       if (context.state !== "running") context.resume().catch(() => {});
     },
-    async say(line) {
+    async say(line, part) {
       stop();
       const asked = Symbol(line.id);
       const waiting: Playing = { asked, line, startsAt: Number.POSITIVE_INFINITY, finish() {} };
@@ -85,8 +85,11 @@ export function createStreetSound({
       const { context, voices } = opened();
       const source = new AudioBufferSourceNode(context, { buffer: sound });
       const side = new StereoPannerNode(context, { pan: line.by === "lek" ? -0.35 : 0.1 });
-      source.connect(side).connect(voices);
-      const startsAt = context.currentTime + 0.05;
+      const edge = new GainNode(context);
+      source.connect(edge).connect(side).connect(voices);
+      const opensAt = context.currentTime + 0.05;
+      const from = part === undefined ? 0 : Math.max(0, part.from - 0.03);
+      const startsAt = opensAt - from;
       const finished = Promise.withResolvers<void>();
       source.addEventListener("ended", () => {
         if (playing?.asked === asked) playing = undefined;
@@ -98,12 +101,21 @@ export function createStreetSound({
         line,
         startsAt,
         loudness,
+        ...(part !== undefined && { part }),
         finish() {
           source.stop();
           finished.resolve();
         },
       };
-      source.start(startsAt);
+      if (part === undefined) source.start(opensAt);
+      else {
+        const length = part.to - from + 0.05;
+        edge.gain.setValueAtTime(0, opensAt);
+        edge.gain.linearRampToValueAtTime(1, opensAt + 0.02);
+        edge.gain.setValueAtTime(1, opensAt + length - 0.05);
+        edge.gain.linearRampToValueAtTime(0, opensAt + length);
+        source.start(opensAt, from, length);
+      }
       await finished.promise;
     },
     heard() {
@@ -111,9 +123,10 @@ export function createStreetSound({
       const { context } = room;
       const at = context.currentTime - (context.outputLatency || context.baseLatency || 0);
       const seconds = at - playing.startsAt;
-      if (seconds < 0) return undefined;
+      const { line, part } = playing;
+      if (seconds < (part?.from ?? 0)) return undefined;
       const loudness = playing.loudness[Math.floor(seconds * 100)] ?? 0;
-      return { line: playing.line, at: seconds, loudness };
+      return { line, at: seconds, loudness, ...(part !== undefined && { part }) };
     },
     sizzle(level) {
       const { context, oil } = opened();
@@ -137,6 +150,7 @@ interface Playing {
   readonly asked: symbol;
   readonly line: StreetLine;
   readonly startsAt: number;
+  readonly part?: LinePart;
   /** For each 10 ms, 0 to 1. Without it, the clip still loads. */
   readonly loudness?: readonly number[];
   finish(): void;

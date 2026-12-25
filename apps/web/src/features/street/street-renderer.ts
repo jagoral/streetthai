@@ -1,22 +1,39 @@
 import { blurFragment, coverVertex, laneFragment, smallFragment } from "./street-shaders.ts";
 import type { Glow } from "./street-glow.ts";
 import { streetLamps, streetLights, type StreetLight } from "./street-lights.ts";
-import { streetPlaces, type StreetPlace, type StreetPlaceName } from "./street-places.ts";
+import {
+  streetPlaces,
+  type StreetPartName,
+  type StreetPlace,
+  type StreetPlaceName,
+} from "./street-places.ts";
 
 /** Everything the lane shows on one frame. */
 export interface StreetFrame {
   readonly glows: ReadonlyMap<StreetLight, Glow>;
   /** 0 before the food is there, 1 after it. */
   readonly served: number;
+  /** 1 once the cat has the egg. */
+  readonly stolen: number;
   /** The middle of what is seen, 0 to 1 of the picture, and how much larger than the window it is. */
   readonly look: StreetLook;
-  /** How far the eyes of the cat are open in the dark, 0 to 1. */
-  readonly eyes: number;
+  readonly cat: StreetCat;
   /** Steam over the rice, the wok and the plate, 0 to 1. */
   readonly steam: readonly [rice: number, wok: number, plate: number];
+  /** How far down the words hang, 0 to 1 of the window. The lane is dark behind them. */
+  readonly words: number;
   /** The ball in CSS px from the top left. */
   readonly ball: BallPlace;
   readonly seconds: number;
+}
+
+export interface StreetCat {
+  /** How much its eyes shine in the dark, 0 to 1. */
+  readonly shine: number;
+  /** How far its eyelids are down, 0 to 1. */
+  readonly lid: number;
+  /** How far it tilts its head, in radians. */
+  readonly tilt: number;
 }
 
 export interface StreetLook {
@@ -36,8 +53,8 @@ export interface StreetRenderer {
   readonly place: StreetPlace;
   /** Loads the pictures of these lights. Asking again for one costs nothing. */
   load(lights: readonly StreetLight[]): Promise<void>;
-  /** Loads what changes when the food comes. */
-  loadServed(): Promise<void>;
+  /** Loads the pictures of a part. */
+  loadPart(part: StreetPartName, lights: readonly StreetLight[]): Promise<void>;
   draw(frame: StreetFrame): void;
   resize(): void;
   /** Where a point of the picture is in the window, in CSS px. */
@@ -70,8 +87,15 @@ export function createStreetRenderer(
   const blur = programOf(gl, blurFragment);
   const full = programOf(gl, laneFragment(count));
   const whole = layersOf(gl, place.size, count);
-  const hues = { whole: pictureOf(gl), part: pictureOf(gl) };
-  let part: WebGLTexture | undefined;
+  const wholeHue = pictureOf(gl);
+  const parts: Readonly<Record<StreetPartName, Part>> = {
+    close: { file: "c", hue: pictureOf(gl), layerOf: place.closeLights },
+    served: { file: "b", hue: pictureOf(gl), layerOf: everyLight },
+    stolen: { file: "e", hue: pictureOf(gl), layerOf: everyLight },
+  };
+  const closeLayer = new Int32Array(
+    streetLights.map((_, index) => place.closeLights.indexOf(index)),
+  );
   const targets = [targetOf(gl), targetOf(gl), targetOf(gl), targetOf(gl)] as const;
   const loads = new Map<string, Promise<void>>();
   const listening = new AbortController();
@@ -107,20 +131,46 @@ export function createStreetRenderer(
     gl.useProgram(program.program);
     const at = program.at;
     bind(gl, 0, gl.TEXTURE_2D_ARRAY, whole);
-    bind(gl, 1, gl.TEXTURE_2D_ARRAY, part ?? whole);
-    bind(gl, 2, gl.TEXTURE_2D, hues.whole);
-    bind(gl, 3, gl.TEXTURE_2D, hues.part);
     gl.uniform1i(at("whole"), 0);
-    gl.uniform1i(at("part"), 1);
-    gl.uniform1i(at("wholeHue"), 2);
-    gl.uniform1i(at("partHue"), 3);
-    gl.uniform4fv(at("partAt"), place.part);
+    bind(gl, 1, gl.TEXTURE_2D, wholeHue);
+    gl.uniform1i(at("wholeHue"), 1);
+    for (const [index, id] of partNames.entries()) {
+      const { hue, layers } = parts[id];
+      bind(gl, 2 + index * 2, gl.TEXTURE_2D_ARRAY, layers ?? whole);
+      gl.uniform1i(at(id), 2 + index * 2);
+      bind(gl, 3 + index * 2, gl.TEXTURE_2D, hue);
+      gl.uniform1i(at(`${id}Hue`), 3 + index * 2);
+      gl.uniform4fv(
+        at(`${id}At`),
+        isWhole(parts[id]) || id !== "close" ? place.parts[id] : nowhere,
+      );
+    }
+    gl.uniform1iv(at("closeLayer"), closeLayer);
     gl.uniform4fv(at("view"), view);
     gl.uniform4fv(at("light"), light);
     gl.uniform4fv(at("pool"), pool);
     gl.uniform4f(at("wok"), place.wok[0], place.wok[1], 0.16, flame);
-    gl.uniform1f(at("served"), part === undefined ? 0 : frame.served);
+    gl.uniform2f(
+      at("state"),
+      isWhole(parts.served) ? frame.served : 0,
+      isWhole(parts.stolen) ? frame.stolen : 0,
+    );
+    const eyes = place.eyes[frame.stolen > 0.5 ? "thief" : frame.served > 0.5 ? "stool" : "floor"];
+    const [[leftX, leftY], [rightX, rightY]] = eyes;
+    gl.uniform4f(
+      at("head"),
+      (leftX + rightX) / 2,
+      (leftY + rightY) / 2,
+      place.eye * 7,
+      frame.cat.tilt,
+    );
+    gl.uniform4fv(
+      at("eyes"),
+      eyes.flatMap(([x, y]) => [x, y, place.eye, frame.cat.shine]),
+    );
+    gl.uniform1f(at("lid"), frame.cat.lid);
     gl.uniform1f(at("shape"), shape);
+    gl.uniform1f(at("words"), frame.words);
     gl.uniform1f(at("time"), frame.seconds % 600);
   };
 
@@ -134,18 +184,23 @@ export function createStreetRenderer(
           putLayer(gl, whole, layer, picture);
         });
       });
-      const hue = once("a-hue", (picture) => putPicture(gl, hues.whole, picture));
+      const hue = once("a-hue", (picture) => putPicture(gl, wholeHue, picture));
       await Promise.all([hue, ...pictures]);
     },
-    async loadServed() {
-      const layers = streetLights.map((_, layer) =>
-        once(`b-${String(layer).padStart(2, "0")}`, (picture) => {
-          part ??= layersOf(gl, [picture.width, picture.height], count);
-          putLayer(gl, part, layer, picture);
-        }),
-      );
-      const hue = once("b-hue", (picture) => putPicture(gl, hues.part, picture));
-      await Promise.all([hue, ...layers]);
+    async loadPart(which, lights) {
+      const part = parts[which];
+      const pictures = lights.flatMap((id) => {
+        const index = streetLights.indexOf(id);
+        const layer = part.layerOf.indexOf(index);
+        if (layer < 0) return [];
+        return once(`${part.file}-${String(index).padStart(2, "0")}`, (picture) => {
+          part.layers ??= layersOf(gl, [picture.width, picture.height], part.layerOf.length);
+          putLayer(gl, part.layers, layer, picture);
+        });
+      });
+      const hue = once(`${part.file}-hue`, (picture) => putPicture(gl, part.hue, picture));
+      await Promise.all([hue, ...pictures]);
+      part.isLoaded = true;
     },
     resize() {
       scale = Math.min(devicePixelRatio, canvas.clientWidth < 700 ? 2 : 1.5);
@@ -167,7 +222,7 @@ export function createStreetRenderer(
         const glow = frame.glows.get(id);
         const [x, y] = place.at[index] ?? [0.5, 0.5];
         const [r, g, b] = glow?.colour ?? [0, 0, 0];
-        const level = glow?.level ?? 0;
+        const level = (glow?.level ?? 0) * (glow?.power ?? 1);
         light.set([r * level, g * level, b * level, glow?.pool ?? 0], index * 4);
         pool.set([x, y + (glow?.lift ?? 0), streetLamps[id].reach, 0], index * 4);
       }
@@ -190,12 +245,12 @@ export function createStreetRenderer(
         drawTo(gl, to.frame, smallSize);
       }
       setLane(full, frame, view);
-      bind(gl, 4, gl.TEXTURE_2D, third.texture);
-      bind(gl, 5, gl.TEXTURE_2D, fourth.texture);
-      gl.uniform1i(full.at("near"), 4);
-      gl.uniform1i(full.at("far"), 5);
+      bind(gl, 8, gl.TEXTURE_2D, third.texture);
+      bind(gl, 9, gl.TEXTURE_2D, fourth.texture);
+      gl.uniform1i(full.at("near"), 8);
+      gl.uniform1i(full.at("far"), 9);
       gl.uniform2f(full.at("size"), ...size);
-      const { rice, wok, plate, eyes } = place;
+      const { rice, wok, plate } = place;
       gl.uniform4fv(full.at("steam"), [
         ...rice,
         0.16,
@@ -207,10 +262,6 @@ export function createStreetRenderer(
         0.13,
         frame.steam[2],
       ]);
-      gl.uniform4fv(
-        full.at("eyes"),
-        eyes.flatMap(([x, y]) => [x, y, place.eye, frame.eyes]),
-      );
       const { ball } = frame;
       gl.uniform3f(full.at("ball"), ball.x * scale, ball.y * scale, ball.radius * scale);
       drawTo(gl, null, size);
@@ -224,7 +275,8 @@ export function createStreetRenderer(
     },
     end() {
       listening.abort();
-      for (const texture of [whole, part, hues.whole, hues.part]) gl.deleteTexture(texture ?? null);
+      const pictures = Object.values(parts).flatMap(({ hue, layers }) => [hue, layers ?? null]);
+      for (const texture of [whole, wholeHue, ...pictures]) gl.deleteTexture(texture);
       for (const { texture, frame } of targets) {
         gl.deleteTexture(texture);
         gl.deleteFramebuffer(frame);
@@ -237,6 +289,28 @@ export function createStreetRenderer(
 /** The middle of a view of `length` that stays inside the picture. */
 function within(middle: number, length: number): number {
   return Math.min(1 - length / 2, Math.max(length / 2, middle));
+}
+
+/** A part of the picture with pictures of its own. */
+interface Part {
+  /** The letter in the names of its files. */
+  readonly file: string;
+  readonly hue: WebGLTexture;
+  /** Which light each of its layers shows. */
+  readonly layerOf: readonly number[];
+  layers?: WebGLTexture;
+  isLoaded?: boolean;
+}
+
+const partNames = ["close", "served", "stolen"] as const satisfies readonly StreetPartName[];
+
+const everyLight = streetLights.map((_, index) => index);
+
+/** A box outside of the picture. */
+const nowhere = [-2, -2, -1, -1] as const;
+
+function isWhole({ isLoaded = false }: Part): boolean {
+  return isLoaded;
 }
 
 interface Program {

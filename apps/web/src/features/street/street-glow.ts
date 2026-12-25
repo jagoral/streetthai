@@ -10,6 +10,8 @@ export interface Glow {
   pool: number;
   /** How far the voice has moved the pool from its thing, in heights of the picture, down is more. */
   lift: number;
+  /** 0 while the light has failed, 1 otherwise. */
+  power: number;
 }
 
 /** What sounds on this frame: the line, where its voice is in seconds, and how loud it is, 0 to 1. */
@@ -17,6 +19,14 @@ export interface Sounding {
   readonly line: StreetLine;
   readonly at: number;
   readonly loudness: number;
+  /** Which word sounds, when it is not the whole line. */
+  readonly part?: LinePart;
+}
+
+/** From where to where in the clip, in seconds. */
+export interface LinePart {
+  readonly from: number;
+  readonly to: number;
 }
 
 /** The lights of the lane, moved on by each frame. */
@@ -57,7 +67,13 @@ export function createStreetGlow({ moves }: StreetGlowOptions): StreetGlow {
   const glows = new Map<StreetLight, Glow>(
     streetLights.map((light) => [
       light,
-      { level: 0, colour: streetLamps[light].colour, pool: streetLamps[light].pool, lift: 0 },
+      {
+        level: 0,
+        colour: streetLamps[light].colour,
+        pool: streetLamps[light].pool,
+        lift: 0,
+        power: 1,
+      },
     ]),
   );
   const said = new Set<StreetLight>();
@@ -78,7 +94,7 @@ export function createStreetGlow({ moves }: StreetGlowOptions): StreetGlow {
           said.add(light);
           const { from, to, tone } = syllable;
           const progress = (sounding.at - from) / Math.max(0.01, to - from);
-          const loud = 0.6 + 0.85 * sounding.loudness;
+          const loud = (0.6 + 0.85 * sounding.loudness) * lamp.gain;
           glow.level += (loud - glow.level) * eased(seconds, loud > glow.level ? 70 : 14);
           glow.colour = mixed(
             glow.colour,

@@ -1,8 +1,8 @@
 import { toneStrokePath } from "@streetthai/ui";
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { cn } from "../../lib/utils.ts";
 import { toneText } from "../../components/tone-syllables.tsx";
-import type { StreetLine, StreetSyllable } from "./street-talk.ts";
+import { streetWords, type StreetLine, type StreetWord } from "./street-talk.ts";
 
 export interface StreetToneLineProps {
   line: StreetLine;
@@ -13,6 +13,8 @@ export interface StreetToneLineProps {
   isWaiting?: boolean;
   /** Tells on each frame how far a syllable was heard, 0 to 1. The strokes follow it. */
   follow?: ((draw: StrokeDrawer) => () => void) | undefined;
+  /** Makes each word a button that hears it alone. */
+  onWord?: (word: number) => void;
 }
 
 /** Shows how much of each syllable was heard, in the order of the line. Empty while the line is silent. */
@@ -28,6 +30,7 @@ export function StreetToneLine({
   hasWords,
   isWaiting = false,
   follow,
+  onWord,
 }: StreetToneLineProps) {
   const row = useRef<HTMLSpanElement>(null);
   const wasHeard = useRef(!isWaiting);
@@ -50,7 +53,7 @@ export function StreetToneLine({
     });
   }, [follow, line]);
 
-  const words = wordsOf(line.syllables);
+  const words = streetWords(line);
   const rows = size === "large" ? rowsOf(words) : [words];
   const widths = rows.map((of) => widthOf(of, hasWords));
   const room: LineRoom = {
@@ -59,11 +62,21 @@ export function StreetToneLine({
   };
 
   return (
-    <span ref={row} aria-hidden className="street-line" data-size={size} style={room}>
+    <span
+      ref={row}
+      aria-hidden={onWord === undefined}
+      className="street-line"
+      data-size={size}
+      style={room}
+    >
       {rows.map((of) => (
         <span key={of[0]?.[0]?.from} className="flex">
           {of.map((word) => (
-            <span key={word[0]?.from} className="street-line-word flex">
+            <Word
+              key={word[0]?.from}
+              label={spokenWord(word)}
+              onHear={onWord && (() => onWord(words.indexOf(word)))}
+            >
               {word.map(({ spelling, tone, joinsNext, from }) => (
                 <span key={from} className={cn("flex flex-col", toneText[tone])}>
                   {hasWords && (
@@ -83,7 +96,7 @@ export function StreetToneLine({
                   </svg>
                 </span>
               ))}
-            </span>
+            </Word>
           ))}
         </span>
       ))}
@@ -92,13 +105,35 @@ export function StreetToneLine({
 }
 
 /** A line as text for a screen reader, without the hyphens of the page. */
-export function spokenLine({ syllables }: StreetLine): string {
-  return wordsOf(syllables)
-    .map((word) => word.map(({ spelling }) => spelling).join(""))
-    .join(" ");
+export function spokenLine(line: StreetLine): string {
+  return streetWords(line).map(spokenWord).join(" ");
 }
 
-type Word = readonly StreetSyllable[];
+interface WordProps {
+  label: string;
+  onHear: (() => void) | undefined;
+  children: ReactNode;
+}
+
+function Word({ label, onHear, children }: WordProps) {
+  return onHear === undefined ? (
+    <span className="street-line-word flex">{children}</span>
+  ) : (
+    <button
+      type="button"
+      lang="th-Latn"
+      aria-label={label}
+      className="street-line-word street-tap flex"
+      onClick={onHear}
+    >
+      {children}
+    </button>
+  );
+}
+
+function spokenWord(word: StreetWord): string {
+  return word.map(({ spelling }) => spelling).join("");
+}
 
 /** The width of the widest row, and of all rows side by side, in sizes of the letters. */
 interface LineRoom extends CSSProperties {
@@ -107,7 +142,7 @@ interface LineRoom extends CSSProperties {
 }
 
 /** One row, or two for a line of more than five syllables. */
-function rowsOf(words: readonly Word[]): readonly (readonly Word[])[] {
+function rowsOf(words: readonly StreetWord[]): readonly (readonly StreetWord[])[] {
   if (words.flat().length <= 5) return [words];
   const breaks = words.slice(1).map((_, index) => {
     const rows = [words.slice(0, index + 1), words.slice(index + 1)] as const;
@@ -117,7 +152,7 @@ function rowsOf(words: readonly Word[]): readonly (readonly Word[])[] {
 }
 
 /** About how wide words are, in sizes of their letters. */
-function widthOf(words: readonly Word[], hasWords: boolean): number {
+function widthOf(words: readonly StreetWord[], hasWords: boolean): number {
   const syllables = words.flat();
   const letters = syllables.reduce(
     (sum, { spelling, joinsNext }) =>
@@ -134,13 +169,4 @@ function strokeWidth(spelling: string): number {
 
 function lettersOf(spelling: string): number {
   return spelling.normalize("NFD").replaceAll(/\p{M}/gu, "").length;
-}
-
-function wordsOf(syllables: readonly StreetSyllable[]): StreetSyllable[][] {
-  const words: StreetSyllable[][] = [[]];
-  for (const syllable of syllables) {
-    words.at(-1)?.push(syllable);
-    if (!syllable.joinsNext) words.push([]);
-  }
-  return words.filter((word) => word.length > 0);
 }

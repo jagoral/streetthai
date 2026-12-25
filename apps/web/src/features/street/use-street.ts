@@ -12,11 +12,17 @@ import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import type { StrokeDrawer } from "./street-line.tsx";
 import { createStreetGlow, type Sounding } from "./street-glow.ts";
 import { streetLights, type StreetLight } from "./street-lights.ts";
-import { streetPlaceFor } from "./street-places.ts";
+import { streetPlaceFor, type StreetPlace, type StreetPlaceName } from "./street-places.ts";
 import { createStreetRenderer, type StreetLook, type StreetRenderer } from "./street-renderer.ts";
 import { createStreetSound } from "./street-sound.ts";
-import { createStreetStory, type StreetAct, type StreetView } from "./street-story.ts";
-import type { StreetTalk } from "./street-talk.ts";
+import {
+  createStreetStory,
+  type StreetAct,
+  type StreetGaze,
+  type StreetTable,
+  type StreetView,
+} from "./street-story.ts";
+import { streetWords, type StreetLineId, type StreetTalk } from "./street-talk.ts";
 
 export interface StreetOptions {
   readonly talks: Readonly<Record<Voice, StreetTalk>>;
@@ -69,6 +75,8 @@ export function useStreet({ talks, voice, clock, random }: StreetOptions): Stree
         random,
         signal: closing.signal,
         ballAt: () => ball.current?.getBoundingClientRect(),
+        wordsEnd: () =>
+          picture.parentElement?.querySelector(".street-top")?.getBoundingClientRect().bottom ?? 0,
         drawn: (sounding) => {
           for (const [draw, line] of drawers.current)
             draw(sounding?.line.id === line ? sharesOf(sounding) : heardNothing);
@@ -115,6 +123,8 @@ interface LaneOptions {
   readonly random: () => number;
   readonly signal: AbortSignal;
   readonly ballAt: () => DOMRect | undefined;
+  /** Where the words over the lane end, in CSS px from the top. */
+  readonly wordsEnd: () => number;
   readonly drawn: (sounding: Sounding | undefined) => void;
   readonly ready: () => void;
   readonly fail: () => void;
@@ -133,27 +143,35 @@ const firstLights: readonly StreetLight[] = [
 ];
 
 function openLane(options: LaneOptions): Lane {
-  const { picture, talk, clock, random, signal, ballAt, drawn, ready, fail } = options;
+  const { picture, talk, clock, random, signal, ballAt, wordsEnd, drawn, ready, fail } = options;
   const isStill = prefersReducedMotion();
   const glow = createStreetGlow({ moves: !isStill });
   const sound = createStreetSound({ random });
   let renderer = createStreetRenderer(picture, streetPlaceFor(innerWidth, innerHeight));
+  let table: StreetTable = "empty";
   let served = 0;
-  let servedTarget = 0;
   let cooking = 0;
   let cookingTarget = 0;
-  let eyes = 0;
+  let shine = 0;
+  let tilt = 0;
+  let words = 0;
+  let wordsTarget = 0;
+  let frames = 0;
+  let power = 1;
+  let isOut = false;
+  let turning: Turning | undefined;
   let look: StreetLook = { x: 0.5, y: 0.5, zoom: 1 };
-  let lookTarget: LookName = "lane";
+  let lookTarget: StreetGaze = "lane";
   let last: number | undefined;
 
   const open = async (chosen: StreetRenderer) => {
     chosen.resize();
-    await chosen.load(firstLights);
+    await Promise.all([chosen.load(firstLights), chosen.loadPart("close", firstLights)]);
     if (signal.aborted || chosen !== renderer) return;
     ready();
-    await chosen.load(streetLights);
-    await chosen.loadServed();
+    await Promise.all([chosen.load(streetLights), chosen.loadPart("close", streetLights)]);
+    await chosen.loadPart("served", streetLights);
+    await chosen.loadPart("stolen", streetLights);
   };
   open(renderer).catch(fail);
   const lines = Object.values(talk);
@@ -165,21 +183,37 @@ function openLane(options: LaneOptions): Lane {
 
   const story = createStreetStory(
     {
-      say: (line) => sound.say(talk[line]).catch(fail),
+      async say(line, next) {
+        const end = talk[line].syllables.at(-1);
+        turning =
+          next === undefined || end === undefined ? undefined : { next, line, at: end.from };
+        await sound.say(talk[line]).catch(fail);
+        if (next !== undefined && turning?.line === line) lookTarget = next;
+      },
+      async sayWord(line, word) {
+        const part = streetWords(talk[line])[word];
+        const [first, end] = [part?.at(0), part?.at(-1)];
+        if (first !== undefined && end !== undefined)
+          await sound.say(talk[line], { from: first.from, to: end.to }).catch(fail);
+      },
       stopVoice: sound.stop,
       sleep: clock.sleep,
       dimTo: glow.dimTo,
       forget: (line) => glow.forget(talk[line]),
       darken: glow.darken,
-      cook(isCooking) {
-        cookingTarget = isCooking ? 1 : 0;
-        glow.hold("flame", isCooking ? 0.95 : 0);
-        sound.sizzle(cookingTarget);
+      cook(fire) {
+        cookingTarget = fire;
+        glow.hold("flame", fire);
+        sound.sizzle(fire);
       },
-      serve(isServed) {
-        servedTarget = isServed ? 1 : 0;
+      setTable(next) {
+        table = next;
+      },
+      blackOut(next) {
+        isOut = next;
       },
       lookAt(what) {
+        turning = undefined;
         lookTarget = what;
       },
     },
@@ -195,6 +229,10 @@ function openLane(options: LaneOptions): Lane {
     const sounding = sound.heard();
     glow.step(seconds, sounding);
     drawn(sounding);
+    if (turning !== undefined && sounding?.line.id === turning.line && sounding.at >= turning.at) {
+      lookTarget = turning.next;
+      turning = undefined;
+    }
     const { stage } = story.view();
     const isDark = stage === "dark" || stage === "dark-again" || stage === "your-turn";
     const fire = glow.glows.get("flame");
@@ -205,19 +243,32 @@ function openLane(options: LaneOptions): Lane {
       ballGlow.pool = 1;
       ballGlow.level = isDark ? 0.1 + (isStill ? 0 : 0.025 * Math.sin(now / 760)) : 0.05;
     }
-    served += (servedTarget - served) * share(seconds, 7);
+    served += ((table === "empty" ? 0 : 1) - served) * share(seconds, 7);
+    power += ((isOut ? 0 : 1) - power) * share(seconds, isOut ? 26 : 9);
+    for (const lamp of glow.glows.values()) lamp.power = power;
     cooking += (cookingTarget - cooking) * share(seconds, 2.4);
-    const isBlink = now % 4300 < 130 || now % 7900 < 110;
-    eyes +=
-      ((isDark && served < 0.5 && !isBlink ? 1 : 0) - eyes) * share(seconds, isBlink ? 40 : 9);
-    look = moved(look, looks[lookTarget](renderer.place.plate), isStill ? 1 : share(seconds, 1.7));
+    const sinceBlink = (now % 4700) / 1000;
+    const lid = Math.max(0, 1 - Math.abs(sinceBlink - 0.17) / 0.17);
+    const isShining = (isDark && table === "empty") || isOut;
+    shine += ((isShining ? 1 : 0) - shine) * share(seconds, 9);
+    const isCalled = sounding !== undefined && stage !== "choose" && isAboutCat(sounding);
+    const calm = isStill ? 0 : 0.03 * Math.sin(now / 1300);
+    tilt += ((isCalled && !isStill ? 0.24 : calm) - tilt) * share(seconds, isCalled ? 7 : 1.6);
+    look = moved(
+      look,
+      looks[lookTarget](renderer.place, renderer.name),
+      isStill ? 1 : share(seconds, 2.1),
+    );
+    if (frames++ % 5 === 0) wordsTarget = wordsEnd() / Math.max(1, innerHeight);
+    words += (wordsTarget - words) * share(seconds, 5);
     const place = ballAt();
     const warm = Math.min(1, (glow.glows.get("tube")?.level ?? 0) * 2);
     renderer.draw({
       glows: glow.glows,
       served,
       look: isStill ? look : drifted(look, now / 1000),
-      eyes,
+      stolen: table === "robbed" ? 1 : 0,
+      cat: { shine: shine * (1 - lid), lid: isStill ? 0 : lid, tilt },
       steam: isStill ? [0, 0, 0] : [0.55 * warm + 0.2, cooking, served * 0.8],
       ball:
         place === undefined
@@ -227,6 +278,7 @@ function openLane(options: LaneOptions): Lane {
               y: place.top + place.height / 2,
               radius: place.width / 2,
             },
+      words,
       seconds: isStill ? 0 : now / 1000,
     });
   };
@@ -258,16 +310,37 @@ function openLane(options: LaneOptions): Lane {
   };
 }
 
-type LookName = keyof typeof looks;
+/** Where the look goes, and at which moment of a line. */
+interface Turning {
+  readonly next: StreetGaze;
+  readonly line: StreetLineId;
+  readonly at: number;
+}
 
-const looks = {
-  lane: (): StreetLook => ({ x: 0.5, y: 0.5, zoom: 1 }),
-  plate: ([x, y]: readonly [number, number]): StreetLook => ({
-    x: x - 0.06,
-    y: y - 0.06,
-    zoom: 1.65,
+/** A thing from near stands a little under the middle, because the words hang over it. */
+const looks: Readonly<
+  Record<StreetGaze, (place: StreetPlace, name: StreetPlaceName) => StreetLook>
+> = {
+  lane: () => ({ x: 0.5, y: 0.5, zoom: 1 }),
+  food: ({ rice, wok }, name) =>
+    name === "phone"
+      ? { x: (rice[0] + wok[0]) / 2 - 0.05, y: rice[1] - 0.085, zoom: 1.9 }
+      : { x: rice[0] + 0.01, y: rice[1] - 0.06, zoom: 2 },
+  cat: ({ eyes: { floor } }, name) => ({
+    x: floor[0][0] + (name === "phone" ? 0.14 : 0.07),
+    y: floor[0][1],
+    zoom: name === "phone" ? 1.9 : 2,
+  }),
+  plate: ({ eyes: { stool }, plate }, name) => ({
+    x: (stool[0][0] + plate[0]) / 2,
+    y: plate[1] + (name === "phone" ? 0.015 : -0.08),
+    zoom: name === "phone" ? 2.1 : 2.3,
   }),
 };
+
+function isAboutCat({ line, at }: Sounding): boolean {
+  return line.syllables.some(({ light, from, to }) => light === "cat" && at >= from && at < to);
+}
 
 /** A breath of movement, as if somebody stood there. */
 function drifted({ x, y, zoom }: StreetLook, seconds: number): StreetLook {
@@ -287,8 +360,11 @@ function share(seconds: number, speed: number): number {
   return 1 - Math.exp(-seconds * speed);
 }
 
-function sharesOf({ line, at }: Sounding): readonly number[] {
+/** How much of each syllable was heard. Beside a word that sounds alone, the others stay whole. */
+function sharesOf({ line, at, part }: Sounding): readonly number[] {
   return line.syllables.map(({ from, to }) =>
-    Math.min(1, Math.max(0, (at - from) / Math.max(0.12, to - from))),
+    part !== undefined && (to <= part.from || from >= part.to)
+      ? 1
+      : Math.min(1, Math.max(0, (at - from) / Math.max(0.12, to - from))),
   );
 }

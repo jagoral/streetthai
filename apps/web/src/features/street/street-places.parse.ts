@@ -8,13 +8,18 @@ export function readStreetPlace(value: unknown): StreetPlace {
 
 const point = z.tuple([z.number(), z.number()]);
 
+const box = z.tuple([z.number(), z.number(), z.number(), z.number()]);
+
+const eyes = z.tuple([point, point]);
+
 const placeSchema = z.object({
   size: point,
-  part: z.tuple([z.number(), z.number(), z.number(), z.number()]),
+  parts: z.object({ close: box, served: box, stolen: box }),
+  closeLights: z.array(z.number()),
   at: z.array(point),
   wok: point,
   rice: point,
   plate: point,
-  eyes: z.array(point),
+  eyes: z.object({ floor: eyes, stool: eyes, thief: eyes }),
   eye: z.number(),
 });

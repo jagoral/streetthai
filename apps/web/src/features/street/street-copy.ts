@@ -11,7 +11,7 @@ export const ballWords: Readonly<Record<StreetBall, string>> = {
   thank: "Thank Lek",
   begin: "Begin",
   say: "Say it aloud, then touch the ball",
-  restart: "Start again",
+  restart: "Once more in the dark",
 };
 
 /** Why an answer did not fit. */
@@ -41,9 +41,11 @@ export function headingOf(
       return {
         title: asked,
         text:
-          answers.length > 1
-            ? "Listen to both answers. Then tap the one that fits."
-            : "Listen to the other answer. Then tap it.",
+          answers.length === 1
+            ? "Tap the other answer."
+            : line === undefined
+              ? "Tap the answer that fits."
+              : "Listen to both answers.",
       };
     case "dark-again":
       return {
@@ -53,6 +55,8 @@ export function headingOf(
     case "your-turn":
       if (line === undefined) return undefined;
       return { ...(asked !== undefined && { before: asked }), title: talk[line].meaning };
+    case "theft":
+      return { title: "The cat was hungry, too." };
     default:
       return undefined;
   }

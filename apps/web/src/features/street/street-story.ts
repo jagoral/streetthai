@@ -26,6 +26,7 @@ export type StreetStage =
   | "dark-again"
   | "your-turn"
   | "lit"
+  | "theft"
   | "end";
 
 export type StreetBall = "start" | "again" | "on" | "thank" | "begin" | "say" | "restart";
@@ -34,24 +35,36 @@ export type StreetBall = "start" | "again" | "on" | "thank" | "begin" | "say" | 
 export type StreetAct =
   | { readonly type: "ball" }
   | { readonly type: "answer"; readonly id: StreetLineId }
-  /** Hears a line on the page again. */
-  | { readonly type: "hear"; readonly id: StreetLineId }
+  /** Hears a line on the page again, or one of its words. */
+  | { readonly type: "hear"; readonly id: StreetLineId; readonly word?: number }
   /** Asks for the words of the own line in the dark. */
   | { readonly type: "help" };
 
 /** What the story needs from the lane. Tests pass their own. */
 export interface StreetScene {
-  say(line: StreetLineId): Promise<void>;
+  /** Says a line. As its last syllable sounds, the look goes to `next`. */
+  say(line: StreetLineId, next?: StreetGaze): Promise<void>;
+  /** Says one word of a line. */
+  sayWord(line: StreetLineId, word: number): Promise<void>;
   stopVoice(): void;
   sleep(milliseconds: number): Promise<void>;
   /** How bright the things of earlier lines stay, 0 to 1. */
   dimTo(level: number): void;
   forget(line: StreetLineId): void;
   darken(): void;
-  cook(isCooking: boolean): void;
-  serve(isServed: boolean): void;
-  lookAt(what: "lane" | "plate"): void;
+  /** How high the fire burns under the wok, 0 to 1. */
+  cook(fire: number): void;
+  setTable(table: StreetTable): void;
+  /** Switches every light off or on at once. */
+  blackOut(isOut: boolean): void;
+  lookAt(what: StreetGaze): void;
 }
+
+/** Where the Learner looks: at the whole lane, or at one thing from near. */
+export type StreetGaze = "lane" | "food" | "cat" | "plate";
+
+/** `robbed` once the cat has taken the egg. */
+export type StreetTable = "empty" | "served" | "robbed";
 
 export interface StreetStory {
   readonly view: () => StreetView;
@@ -66,6 +79,14 @@ const turns = {
   hungry: { answers: ["hungry", "bill"], fits: "hungry" },
   order: { answers: ["delicious", "order"], fits: "order" },
 } as const satisfies Readonly<Record<string, Turn>>;
+
+/** What a line is about, where that is one thing. */
+const gazes: Partial<Record<StreetLineId, StreetGaze>> = {
+  eaten: "food",
+  hungry: "cat",
+  order: "food",
+  here: "plate",
+};
 
 interface Turn {
   readonly answers: readonly StreetLineId[];
@@ -94,7 +115,8 @@ export function createStreetStory(
   const ball = async () => {
     for (;;) {
       const act = await nextAct();
-      if (act.type === "hear") void lane.say(act.id);
+      if (act.type === "hear")
+        void (act.word === undefined ? lane.say(act.id) : lane.sayWord(act.id, act.word));
       if (act.type === "help") show({ ...view, isRead: true });
       if (act.type !== "ball") continue;
       lane.stopVoice();
@@ -102,11 +124,14 @@ export function createStreetStory(
     }
   };
 
-  async function lekSays(line: StreetLineId, dim: number) {
-    show({ ...quiet, stage: "listen", line });
+  /** Goes near to what a line is about, in the dark. The polite word at its end shows the lane again. */
+  async function says(line: StreetLineId, dim: number, more: Partial<StreetView> = {}) {
+    const near = gazes[line];
     lane.dimTo(dim);
-    await lane.sleep(260);
-    await lane.say(line);
+    lane.lookAt(near ?? "lane");
+    show({ ...quiet, ...more, stage: "listen", line });
+    await lane.sleep(near === undefined ? 260 : 900);
+    await lane.say(line, line === "order" || line === "here" ? undefined : "lane");
   }
 
   /** Plays answers one after the other, or until the Learner does something. */
@@ -137,19 +162,18 @@ export function createStreetStory(
     for (;;) {
       const hearing = new AbortController();
       const next = nextAct();
-      lane.dimTo(0.3);
+      lane.lookAt("lane");
+      lane.dimTo(0.07);
       void hearAnswers(offered, unheard, hearing.signal);
       const act = await next;
       hearing.abort();
       lane.stopVoice();
       unheard = offered.answers;
-      if (act.type === "ball") await lekSays(asked, 0.45);
+      if (act.type === "ball") await says(asked, 0.3);
       if (act.type === "hear") unheard = [act.id];
       if (act.type !== "answer") continue;
       lane.forget(act.id);
-      show({ ...quiet, stage: "listen", line: act.id, isRead: act.id !== fits });
-      lane.dimTo(0.14);
-      await lane.say(act.id);
+      await says(act.id, 0.025, { isRead: act.id !== fits });
       if (act.id === fits) return;
       const missed = act.id;
       show({ ...quiet, stage: "read", line: missed, isRead: true, missed, ball: "again" });
@@ -157,52 +181,54 @@ export function createStreetStory(
       lane.forget(missed);
       offered = { ...offered, answers: [fits] };
       unheard = [fits];
-      await lekSays(asked, 0.45);
+      await says(asked, 0.3);
     }
   }
 
-  async function read(line: StreetLineId, answered: StreetLineId, isFirst = false) {
-    lane.dimTo(0.7);
-    show({ ...quiet, stage: "read", line, answered, isRead: true, isFirst, ball: "on" });
+  async function read(line: StreetLineId, more: Partial<StreetView> = {}) {
+    show({ ...quiet, stage: "read", line, isRead: true, ball: "on", ...more });
     await ball();
   }
 
   async function theTalk() {
-    await lekSays("eaten", 0.5);
+    await says("eaten", 0.5, { isFirst: true });
+    await lane.sleep(800);
     await choose("eaten", turns.hungry);
-    await read("hungry", "eaten", true);
-    await lekSays("what", 0.14);
+    lane.dimTo(0.7);
+    await read("hungry", { isFirst: true });
+    await says("what", 0.06);
     await choose("what", turns.order);
-    lane.cook(true);
+    lane.cook(1);
     show({ ...quiet, stage: "cook", line: "order", isRead: true });
-    await lane.sleep(3600);
-    lane.cook(false);
-    lane.dimTo(0.1);
+    await lane.sleep(2600);
+    lane.cook(0.5);
+    lane.dimTo(0.3);
+    await read("order");
+    lane.cook(0);
+    lane.dimTo(0.08);
     show({ ...quiet, stage: "listen" });
     await lane.sleep(900);
-    lane.serve(true);
-    lane.lookAt("plate");
-    await lekSays("here", 0.22);
-    show({ ...quiet, stage: "read", line: "here", isRead: true, ball: "thank" });
-    await ball();
-    lane.lookAt("lane");
-    show({ ...quiet, stage: "listen", line: "thanks" });
-    lane.dimTo(0.3);
-    await lane.say("thanks");
-    await read("thanks", "here");
+    lane.setTable("served");
+    await says("here", 0.08);
+    lane.dimTo(0.4);
+    await read("here", { ball: "thank" });
+    await says("thanks", 0.12);
+    lane.dimTo(0.7);
+    await read("thanks");
   }
 
   async function theTalkAgain(order: readonly StreetLineId[]) {
     lane.darken();
-    lane.serve(false);
+    lane.setTable("empty");
+    lane.lookAt("lane");
     show({ ...quiet, stage: "dark-again", ball: "begin" });
     await ball();
     let answered: StreetLineId | undefined;
     for (const line of order) {
-      if (line === "here") lane.serve(true);
+      if (line === "here") lane.setTable("served");
       if (lines[line].by === "lek") {
         answered = line;
-        await lekSays(line, 0.5);
+        await says(line, 0.5);
         continue;
       }
       lane.dimTo(0.04);
@@ -214,22 +240,37 @@ export function createStreetStory(
         ...(answered !== undefined && { answered }),
       });
       await ball();
-      show({ ...quiet, stage: "listen", line, isRead: true });
-      lane.dimTo(0.5);
-      await lane.say(line);
+      await says(line, 0.06, { isRead: true });
       if (line === "order") {
-        lane.cook(true);
+        lane.cook(1);
         await lane.sleep(1500);
-        lane.cook(false);
+        lane.cook(0);
       }
       await lane.sleep(420);
     }
-    lane.dimTo(1);
-    show({ ...quiet, stage: "lit" });
-    await lane.sleep(3400);
-    lane.dimTo(0.45);
+    await theTheft();
     show({ ...quiet, stage: "end", ball: "restart" });
     await ball();
+  }
+
+  /** The whole lane is lit. The light fails for a moment, and the egg is gone. */
+  async function theTheft() {
+    lane.dimTo(1);
+    lane.lookAt("lane");
+    show({ ...quiet, stage: "lit" });
+    await lane.sleep(2800);
+    lane.blackOut(true);
+    await lane.sleep(420);
+    lane.setTable("robbed");
+    lane.lookAt("plate");
+    await lane.sleep(1100);
+    lane.dimTo(0.3);
+    lane.blackOut(false);
+    show({ ...quiet, stage: "theft" });
+    await lane.sleep(4200);
+    lane.lookAt("lane");
+    lane.dimTo(0.6);
+    await lane.sleep(900);
   }
 
   return {
@@ -247,10 +288,8 @@ export function createStreetStory(
       while (!signal.aborted) {
         await ball();
         await theTalk();
-        await theTalkAgain(["eaten", "hungry", "what", "order", "here", "thanks"]);
-        lane.darken();
-        lane.serve(false);
-        show({ ...quiet, ball: "start" });
+        while (!signal.aborted)
+          await theTalkAgain(["eaten", "hungry", "what", "order", "here", "thanks"]);
       }
     },
   };
