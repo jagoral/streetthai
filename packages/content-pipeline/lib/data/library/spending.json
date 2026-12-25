@@ -3,9 +3,17 @@
     "characters": 1975,
     "credits": 947
   },
+  "errands 2026-12-25T09:27:22.011Z": {
+    "characters": 1859,
+    "credits": 897
+  },
   "first-days 2026-12-25T07:57:11.453Z": {
     "characters": 811,
     "credits": 397
+  },
+  "free-time 2026-12-25T09:28:16.814Z": {
+    "characters": 2100,
+    "credits": 1025
   },
   "fruit 2026-12-25T08:38:18.309Z": {
     "characters": 1573,
@@ -59,6 +67,14 @@
     "characters": 23,
     "credits": 13
   },
+  "numbers 2026-12-25T09:22:39.410Z": {
+    "characters": 23,
+    "credits": 12
+  },
+  "opinions 2026-12-25T09:26:06.954Z": {
+    "characters": 1975,
+    "credits": 966
+  },
   "out-and-about 2026-12-25T08:33:55.388Z": {
     "characters": 2490,
     "credits": 1185
@@ -74,6 +90,10 @@
   "reactions 2026-12-25T09:06:16.193Z": {
     "characters": 795,
     "credits": 391
+  },
+  "sea 2026-12-25T09:29:11.910Z": {
+    "characters": 2047,
+    "credits": 980
   },
   "shopping 2026-12-25T08:28:18.477Z": {
     "characters": 1643,
@@ -99,16 +119,28 @@
     "characters": 440,
     "credits": 236
   },
+  "special-days 2026-12-25T09:30:53.672Z": {
+    "characters": 1519,
+    "credits": 726
+  },
   "street-food 2026-12-25T08:26:54.687Z": {
     "characters": 2338,
     "credits": 1109
+  },
+  "street-food 2026-12-25T09:25:55.409Z": {
+    "characters": 192,
+    "credits": 98
   },
   "transport 2026-12-25T09:06:48.228Z": {
     "characters": 1785,
     "credits": 857
   },
-  "numbers 2026-12-25T09:22:39.410Z": {
-    "characters": 23,
-    "credits": 12
+  "visiting 2026-12-25T09:30:09.153Z": {
+    "characters": 1874,
+    "credits": 895
+  },
+  "opinions 2026-12-25T09:31:32.634Z": {
+    "characters": 30,
+    "credits": 18
   }
 }

@@ -1471,7 +1471,7 @@
     "id": "street-food",
     "automatedChecksPassed": true,
     "spotCheck": null,
-    "isWhole": false,
+    "isWhole": true,
     "topic": {
       "title": "Street food and drinks",
       "access": "pass",
@@ -1479,19 +1479,47 @@
       "cultureNotes": [],
       "scenes": [
         {
+          "id": "sit-down-and-choose",
+          "title": "Sit down and choose",
+          "phrases": [
+            "eat-here",
+            "menu-please",
+            "can-i-order",
+            "whats-good",
+            "want-to-try-this",
+            "have-this-one"
+          ]
+        },
+        {
           "id": "order-it-your-way",
           "title": "Order it your way",
-          "phrases": ["less-spicy", "fried-egg", "no-coriander", "order-holy-basil", "medium-spicy"]
+          "phrases": [
+            "less-spicy",
+            "can-eat-spicy",
+            "fried-egg",
+            "no-coriander",
+            "holy-basil-and-egg",
+            "order-holy-basil",
+            "medium-spicy",
+            "thats-all"
+          ]
         },
         {
           "id": "coffee-and-cold-drinks",
           "title": "Coffee and cold drinks",
-          "phrases": ["no-sugar", "less-ice"]
+          "phrases": ["iced-coffee", "no-sugar", "less-ice", "same-again"]
         },
         {
           "id": "at-the-table",
           "title": "At the table",
-          "phrases": ["no-ice"]
+          "phrases": [
+            "food-not-here",
+            "no-ice",
+            "too-spicy",
+            "not-my-order",
+            "didnt-order-this",
+            "so-full"
+          ]
         }
       ],
       "bestKnown": "less-spicy",
@@ -1537,12 +1565,82 @@
     },
     "phrases": [
       {
+        "id": "eat-here",
+        "status": "generated",
+        "meaning": "We'll eat here.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "menu-please",
+        "status": "generated",
+        "meaning": "Can I have the menu, please?",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "can-i-order",
+        "status": "generated",
+        "meaning": "I'd like to order, please.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "whats-good",
+        "status": "generated",
+        "meaning": "What's good here?",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "want-to-try-this",
+        "status": "generated",
+        "meaning": "I want to try this.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "have-this-one",
+        "status": "generated",
+        "meaning": "I'll have this one.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
         "id": "less-spicy",
         "status": "generated",
         "meaning": "A bit less spicy, please.",
         "tones": {
           "male": "low",
           "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "can-eat-spicy",
+        "status": "generated",
+        "meaning": "I can eat spicy food.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
         },
         "replies": 2
       },
@@ -1567,6 +1665,16 @@
         "replies": 2
       },
       {
+        "id": "holy-basil-and-egg",
+        "status": "generated",
+        "meaning": "Holy basil with minced pork and a fried egg, please.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
         "id": "order-holy-basil",
         "status": "generated",
         "meaning": "Holy basil stir-fry with minced pork, no chili, and a fried egg, please.",
@@ -1583,6 +1691,26 @@
         "tones": {
           "male": "low",
           "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "thats-all",
+        "status": "generated",
+        "meaning": "That's all, thanks.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "iced-coffee",
+        "status": "generated",
+        "meaning": "One iced coffee, please.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
         },
         "replies": 2
       },
@@ -1607,6 +1735,26 @@
         "replies": 2
       },
       {
+        "id": "same-again",
+        "status": "generated",
+        "meaning": "Same again, please.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "food-not-here",
+        "status": "generated",
+        "meaning": "My food hasn't come yet.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
         "id": "no-ice",
         "status": "generated",
         "meaning": "No ice, please.",
@@ -1615,12 +1763,85 @@
           "female": "falling"
         },
         "replies": 2
+      },
+      {
+        "id": "too-spicy",
+        "status": "generated",
+        "meaning": "It's a bit too spicy.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "not-my-order",
+        "status": "generated",
+        "meaning": "I didn't order this.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "didnt-order-this",
+        "status": "generated",
+        "meaning": "Excuse me, I didn't order this.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "so-full",
+        "status": "generated",
+        "meaning": "I'm so full!",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
       }
     ],
-    "words": [],
+    "words": [
+      {
+        "id": "build-want",
+        "status": "generated",
+        "meaning": "want to",
+        "isVoiced": true
+      },
+      {
+        "id": "build-want-to-try",
+        "status": "generated",
+        "meaning": "want to try",
+        "isVoiced": true
+      }
+    ],
     "prices": [],
     "dishes": [],
-    "buildUps": []
+    "buildUps": [
+      {
+        "id": "build-up-want",
+        "steps": [
+          {
+            "word": "build-want"
+          },
+          {
+            "word": "build-want-to-try"
+          },
+          {
+            "phrase": "want-to-try-this"
+          }
+        ],
+        "meaning": "want to",
+        "tones": {
+          "male": ["low", "mid", "mid"],
+          "female": ["low", "mid", "mid"]
+        }
+      }
+    ]
   },
   {
     "id": "shopping",
