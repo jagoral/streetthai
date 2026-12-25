@@ -17,6 +17,7 @@ import {
   rings,
   swipe,
   title,
+  toRepeat,
   tops,
   wordOf,
   wordsArea,
@@ -40,6 +41,7 @@ test("Play says both words with a pause of 400 ms, and the line bends over in it
   expect(letters("intro-white")).toBeCloseTo(0.12);
   await act(() => audio.finish());
   await glide(motion, 200);
+  expect(toRepeat(), "nobody is asked to repeat here").toEqual([]);
   expect(ghost()).not.toBeNull();
   expect(ball("intro-white"), "its ball is not there yet").toBe(false);
   await glide(motion, 120);
@@ -250,10 +252,12 @@ test.for([
     await act(() => audio.finish());
     await glide(motion, 1850);
     expect([ball(first), ball(second), names()[0]]).toEqual([true, false, "Stop"]);
+    expect(toRepeat(), "its ball rings once").toEqual([first]);
     expect(ballLeft(first), "it does not go back").toBeGreaterThanOrEqual(end);
     expect(rings()).toBe(0);
     await glide(motion, 100);
     expect([ball(second), audio.started.length], "the next one comes near").toEqual([true, 1]);
+    expect(toRepeat()).toEqual([]);
     await glide(motion, 100);
     expect([ball(first), audio.started.length]).toEqual([false, 2]);
   },

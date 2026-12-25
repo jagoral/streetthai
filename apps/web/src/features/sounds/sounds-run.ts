@@ -25,8 +25,8 @@ export interface Saying {
   readonly word: number;
   /**
    * `repeat` after a word that the Learner is asked to repeat, also after the last one, when the screen
-   * already counts as heard. `pause` before the next word of any other
-   * list, `near` in the end of both, when the ball comes to the next word.
+   * already counts as heard. `pause` before the next word of any other list, `near` in the end of both,
+   * when the ball comes to the next word.
    */
   readonly part: "repeat" | "pause" | "near" | "sounds";
   /** How long the time to repeat the word is, in ms. */

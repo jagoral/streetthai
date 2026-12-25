@@ -55,7 +55,7 @@ export const soundScreens: readonly SoundScreen[] = [
   {
     title: "Similar consonants",
     text: [
-      { text: "Repeat, and say bp, dt and g without a puff of air, as in s" },
+      { text: "Listen and repeat. Say bp, dt and g with no puff of air, as in s" },
       { text: "p", look: "under" },
       { text: "ot, s" },
       { text: "t", look: "under" },

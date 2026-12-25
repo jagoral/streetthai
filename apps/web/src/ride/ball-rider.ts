@@ -30,8 +30,8 @@ export interface BallRiderOptions {
   /**
    * Where the ball comes from and goes. `home`: the Play button. `word`: it fades in on the first stroke as
    * soon as it is asked to play, also before the sound, rests at the end while the clip is over but the
-   * word still counts as playing, and fades out where it is. Asked again on its way,
-   * it fades out there and in at the start. `home` without it.
+   * word still counts as playing, and fades out where it is. Asked again on its way, it fades out there and
+   * in at the start. `home` without it.
    */
   readonly from?: BallHome;
   /** The learner carried the ball into this syllable. */

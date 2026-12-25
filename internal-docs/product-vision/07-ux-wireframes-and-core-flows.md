@@ -225,7 +225,7 @@ A **Build-up** starts with one Thai verb and adds a word or two at each step, un
 The rules live in [`build-up-run.ts`](../../apps/web/src/features/build-up/build-up-run.ts) (what each button does), [`step-glide.ts`](../../apps/web/src/features/build-up/step-glide.ts) (the motion) and [`step-layout.ts`](../../packages/ui/lib/step-layout.ts) (sizes and rows).
 
 ### F. How to Read the Sounds (Four Screens on Sound Spelling)
-`/sounds` teaches how to read Sound Spelling in about a minute, before the quizzes of Lesson 0. Its four screens are Tone changes meaning, Short and long vowels, Similar consonants, and Four new vowel letters. Each has one sentence and two to five words, 13 in all. Play says the words of a screen one after another in the Learner's voice, and a tap on a word says only that word.
+`/sounds` teaches how to read Sound Spelling in about a minute, before the quizzes of Lesson 0. Its four screens are Tone changes meaning, Short and long vowels, Similar consonants, and Four new vowel letters. Each has one or two short sentences and two to five words, 13 in all. Play says the words of a screen one after another in the Learner's voice, and a tap on a word says only that word.
 
 - **It opens from** the landing page, a quiet row on Home (a link on a desktop), the sheet More, the Tip on a desktop, and the first row of Help. It closes to where it was opened. The row on Home goes away for good on this device after Done or its cross.
 - **All or nothing:** while one of the 26 clips is missing, or the pack may not show in this build, every way in is hidden and `/sounds` opens Home.
