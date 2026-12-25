@@ -24,7 +24,8 @@ export interface Saying {
   readonly kind: "list" | "one";
   readonly word: number;
   /**
-   * `repeat` after a word that the Learner is asked to repeat, `pause` before the next word of any other
+   * `repeat` after a word that the Learner is asked to repeat, also after the last one, when the screen
+   * already counts as heard. `pause` before the next word of any other
    * list, `near` in the end of both, when the ball comes to the next word.
    */
   readonly part: "repeat" | "pause" | "near" | "sounds";
@@ -54,7 +55,7 @@ export type SoundsEvent =
       /** From `repeatTimeOf`, on a screen that asks the Learner to repeat its words. */
       readonly repeatTime?: number | undefined;
     }
-  | { readonly type: "neared" }
+  | { readonly type: "neared"; readonly words: number }
   | { readonly type: "started" }
   /** A finger took the words, which ends what is said. */
   | { readonly type: "moved" };
@@ -130,24 +131,19 @@ export function soundsRun(run: SoundsRun, event: SoundsEvent): SoundsRun {
       const hasFailed = run.hasFailed || event.failed;
       if (saying.kind === "one") return { ...run, saying: undefined, hasFailed };
       const hasSounded = run.hasSounded || !event.failed;
-      if (saying.word + 1 >= event.words) {
-        const heard = hasSounded ? withHeard(run) : run.heard;
-        return { ...run, saying: undefined, hasFailed, hasSounded, heard };
-      }
+      const isLast = saying.word + 1 >= event.words;
+      const heard = isLast && hasSounded ? withHeard(run) : run.heard;
+      const next = { ...run, hasFailed, hasSounded, heard };
       const { repeatTime } = event;
-      return {
-        ...run,
-        hasFailed,
-        hasSounded,
-        saying:
-          event.failed || repeatTime === undefined
-            ? { kind: "list", word: saying.word + 1, part: "pause" }
-            : { kind: "list", word: saying.word, part: "repeat", repeatTime },
-      };
+      if (repeatTime !== undefined && !event.failed)
+        return { ...next, saying: { ...saying, part: "repeat", repeatTime } };
+      if (isLast) return { ...next, saying: undefined };
+      return { ...next, saying: { kind: "list", word: saying.word + 1, part: "pause" } };
     }
     case "neared":
       if (saying?.part === "pause") return { ...run, saying: { ...saying, part: "near" } };
       if (saying?.part !== "repeat") return run;
+      if (saying.word + 1 >= event.words) return { ...run, saying: undefined };
       return { ...run, saying: { kind: "list", word: saying.word + 1, part: "near" } };
     case "started":
       return saying === undefined ? run : { ...run, saying: { ...saying, part: "sounds" } };

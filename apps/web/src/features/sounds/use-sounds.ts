@@ -56,6 +56,8 @@ export interface SaidWord {
    * asked to repeat the word, it rests at the end of the line for that time.
    */
   readonly playback: Pick<ClipPlayback, "status" | "clipTime">;
+  /** Whether the Learner is to repeat the word now. */
+  readonly isToRepeat: boolean;
   /** Another number means that the word is said again from its start. */
   readonly turn: number;
 }
@@ -156,10 +158,12 @@ export function useSounds({
   const silence = saying?.repeatTime ?? pauseTime;
   useEffect(() => {
     if (part === "pause" || part === "repeat")
-      return afterTime(motion, silence - nearTime, () => send({ type: "neared" }));
+      return afterTime(motion, silence - nearTime, () =>
+        send({ type: "neared", words: words.length }),
+      );
     if (part === "near") return afterTime(motion, nearTime, () => send({ type: "started" }));
     return undefined;
-  }, [motion, part, saying?.word, silence]);
+  }, [motion, part, saying?.word, silence, words.length]);
 
   const isReady = useRested(isLast && run.isStill, motion);
   const beganReady = useRef<boolean | undefined>(undefined);
@@ -167,8 +171,8 @@ export function useSounds({
   const heardNow = useRef<HeardNow>({ line: undefined, clipTime: playback.clipTime });
   useLayoutEffect(() => {
     heardNow.current = {
-      line: sounds ? words[saying.word] : undefined,
-      clipTime: playback.clipTime,
+      line: sounds || part === "repeat" ? words[saying?.word ?? 0] : undefined,
+      clipTime: part === "repeat" ? atItsEnd(clip?.timing?.length) : playback.clipTime,
     };
   });
   const clocks = useMemo(
@@ -224,6 +228,7 @@ export function useSounds({
             at === screen && saying?.word === index && saying.part !== "pause" ? "playing" : "idle",
           clipTime: clocks[at]?.[index] ?? never,
         },
+        isToRepeat: at === screen && saying?.word === index && saying.part === "repeat",
         turn: run.turn,
       })),
     ),
@@ -288,6 +293,11 @@ function namesOf({ main, side }: StepButtons, isLast: boolean): ButtonNames {
     main: main === "next" ? (isLast ? "Done" : "Next") : names[main],
     side: side === "next" ? (isLast ? "Done" : "Next, without playing") : names[side],
   };
+}
+
+/** The reading of a clip that is over. */
+function atItsEnd(length: number | undefined): ClipPlayback["clipTime"] {
+  return () => (length === undefined ? undefined : { position: length, length, speed: 0 });
 }
 
 const never = () => undefined;

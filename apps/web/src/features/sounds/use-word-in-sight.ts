@@ -4,7 +4,8 @@ import type { SoundsRun } from "./sounds-run.ts";
 
 /**
  * On a screen too low for all words, scrolls the one that is said, or comes next, clear of the player. When
- * the first two have room together, both come into sight at once, so that nothing scrolls between them. It
+ * the first two have room together, both come into sight at once, so that nothing scrolls between them. In
+ * the time to repeat a word, the next one comes into sight at once if this one can stay there too. It
  * goes back to the top with every new screen, and at the end when a clip failed, because the top says so.
  */
 export function useWordInSight(
@@ -15,6 +16,7 @@ export function useWordInSight(
   const shown = useRef(screen);
   const word = saying?.word;
   const kind = saying?.kind;
+  const isToRepeat = saying?.part === "repeat";
   useEffect(() => {
     const behavior = motion.reduced() ? "auto" : "smooth";
     if (shown.current !== screen) {
@@ -26,10 +28,10 @@ export function useWordInSight(
       return;
     }
     const words = page.current?.querySelectorAll(`[data-screen="${screen}"] [data-word]`);
-    const [first, second] = words ?? [];
-    const isPair = kind === "list" && word === 0 && hasRoomFor(first, second);
-    (isPair ? second : words?.item(word))?.scrollIntoView({ block: "nearest", behavior });
-  }, [hasFailed, kind, motion, page, screen, turn, word]);
+    const [said, next] = [words?.[word], words?.[word + 1]];
+    const isPair = kind === "list" && (word === 0 || isToRepeat) && hasRoomFor(said, next);
+    (isPair ? next : said)?.scrollIntoView({ block: "nearest", behavior });
+  }, [hasFailed, isToRepeat, kind, motion, page, screen, turn, word]);
 }
 
 function hasRoomFor(first: Element | undefined, second: Element | undefined): boolean {

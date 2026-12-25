@@ -29,7 +29,8 @@ export interface BallRiderOptions {
   readonly onPhase: (phase: BallPhase) => void;
   /**
    * Where the ball comes from and goes. `home`: the Play button. `word`: it fades in on the first stroke as
-   * soon as it is asked to play, also before the sound, and fades out where it is. Asked again on its way,
+   * soon as it is asked to play, also before the sound, rests at the end while the clip is over but the
+   * word still counts as playing, and fades out where it is. Asked again on its way,
    * it fades out there and in at the start. `home` without it.
    */
   readonly from?: BallHome;
@@ -107,9 +108,11 @@ export function createBallRider({
       followFinger(view, carried, time);
       return;
     }
-    const heard = playing ? momentAt(clock.at(time)) : undefined;
+    const clip = playing ? clock.at(time) : undefined;
+    const heard = momentAt(clip);
     if (comesFrom === "word") {
-      fadeOnWord(view, heard, time);
+      const isOver = clip !== undefined && clip.position >= clip.length;
+      fadeOnWord(view, { heard, isOver }, time);
       return;
     }
     if (heard !== undefined) {
@@ -121,7 +124,7 @@ export function createBallRider({
     if (phase === "returning") flyHome(view, time);
   }
 
-  function fadeOnWord(view: RideView, heard: SyllableMoment | undefined, time: number): void {
+  function fadeOnWord(view: RideView, { heard, isOver }: HeardOnWord, time: number): void {
     const change = (time - (lastFrame ?? time)) / wordFadeTime;
     lastFrame = time;
     if (startsAgain) {
@@ -147,7 +150,7 @@ export function createBallRider({
       enter("riding");
     }
     view.fill((index) => strokePath(syllables, voice, index));
-    place(view, view.on(voice.index, reduced ? 0.5 : voice.progress));
+    place(view, view.on(voice.index, reduced && !isOver ? 0.5 : voice.progress));
   }
 
   function momentAt(clip: ClipTime | undefined): SyllableMoment | undefined {
@@ -372,6 +375,11 @@ interface Carried {
   entered?: number;
   frame?: number;
   freeAt?: number;
+}
+
+interface HeardOnWord {
+  readonly heard: SyllableMoment | undefined;
+  readonly isOver: boolean;
 }
 
 interface Step {

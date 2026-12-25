@@ -259,6 +259,39 @@ test.for([
   },
 );
 
+test("the last word is repeated too, while Next is there at once", async () => {
+  const { audio, motion } = await open(2);
+  await press("Play");
+  for (let word = 1; word < 5; word += 1) {
+    await act(() => audio.finish());
+    await glide(motion, 2050);
+  }
+  await act(() => audio.finish());
+  await glide(motion, 1500);
+  expect([names()[0], ball("intro-egg"), rings()]).toEqual(["Next", true, 0]);
+  await glide(motion, 700);
+  expect([ball("intro-egg"), rings()]).toEqual([false, 1]);
+  await press("Next");
+  expect(title()).toBe("Four new vowel letters");
+});
+
+test("with less motion the ball stands at the end of a full line while the word is repeated", async () => {
+  const { audio, motion } = await open(3, { motion: new FakeRideMotion(true) });
+  await press("Play");
+  await sound(audio, motion, 900);
+  const middle = ballLeft("intro-return");
+  await act(() => audio.finish());
+  await glide(motion, 100);
+  const line = wordOf("intro-return")?.querySelector('[data-slot="tone-stroke"]');
+  const { right } = line?.getBoundingClientRect() ?? new DOMRect();
+  expect(middle).toBeLessThan(right - 30);
+  expect(Math.abs(ballLeft("intro-return") - right)).toBeLessThan(15);
+  const [whole, filled] = ["path", '[data-slot="tone-fill"]'].map((part) =>
+    line?.querySelector(part)?.getAttribute("d"),
+  );
+  expect(filled).toBe(whole);
+});
+
 test("a word said with Slower leaves more time to repeat it", async () => {
   const { audio, motion } = await open(3);
   await press("Slower");

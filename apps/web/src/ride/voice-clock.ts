@@ -5,7 +5,7 @@ import type { ClipReading } from "../audio/audio-player.ts";
 export interface VoiceClock {
   /**
    * Reads the clip on the frame drawn at `time`, in ms. `undefined` until the clip really runs, then
-   * a position that never goes back.
+   * a position that never goes back. A clip at its end needs no smoothing.
    */
   at(time: number): ClipTime | undefined;
   /** A clip starts from its beginning: forgets the one before. */
@@ -27,6 +27,7 @@ export function createVoiceClock(read: () => ClipReading | undefined): VoiceCloc
       const reading = read();
       if (reading === undefined || reading.position <= 0) return undefined;
       const { position, length } = reading;
+      if (position >= length) return { position: length, length };
       firstSound ??= position;
       if (voice === undefined) {
         if (position - firstSound < runningAfter) return undefined;
