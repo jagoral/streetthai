@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useChildMatches, useLocation } from "@tanstack/react-router";
 import { useSpring, useTransform, useVelocity } from "motion/react";
 import { useCallback, useEffect, useRef, useState, type ReactNode, type Ref } from "react";
 import { isRendered } from "../lib/is-rendered.ts";
@@ -16,7 +16,7 @@ import { NavGlyph, navItems, useCurrentNavIndex } from "./nav-items.tsx";
  * one act. It starts again on every tap, also on the open tab, and never without one.
  */
 export function TabBar() {
-  const current = useCurrentNavIndex();
+  const current = useTabIndex();
   const [act, setAct] = useState<TabAct | undefined>(undefined);
   const nav = useRef<HTMLElement>(null);
 
@@ -34,6 +34,7 @@ export function TabBar() {
     <nav
       ref={nav}
       aria-label="Main"
+      data-slot="tab-bar"
       className="landing:hidden @container fixed right-(--tab-inset-right) bottom-(--tab-bottom) left-(--tab-inset-left) z-40 mx-auto flex min-h-(--tab-bar-h) max-w-105 rounded-full bg-tab-glass p-1.5 shadow-[inset_0_1px_0_#ffffff,0_0_0_1px_#112d4e0f,0_8px_24px_#112d4e1a,0_1px_3px_#112d4e0f] backdrop-blur-[24px] backdrop-saturate-150 lg:hidden dark:shadow-[inset_0_1px_0_#ffffff1a,inset_0_0_0_1px_#ffffff0f,0_12px_32px_#00000080,0_2px_6px_#00000059]"
     >
       <div className="group/tabs relative flex min-w-0 flex-1">
@@ -54,6 +55,21 @@ export function TabBar() {
       </div>
     </nav>
   );
+}
+
+/**
+ * The tab that the lens marks. It answers a tap on a tab at once. When a screen without the bar opens, it
+ * stays, so the bar leaves with its own tab still marked.
+ */
+function useTabIndex(): number {
+  const owner = useCurrentNavIndex();
+  const ahead = indexOfTab(useLocation({ select: ({ pathname }) => pathname }));
+  const here = indexOfTab(useChildMatches({ select: ([match]) => match?.fullPath }));
+  return [ahead, here].find((index) => index >= 0) ?? owner;
+}
+
+function indexOfTab(path: string | undefined): number {
+  return navItems.findIndex(({ to }) => to === path);
 }
 
 interface TabAct {

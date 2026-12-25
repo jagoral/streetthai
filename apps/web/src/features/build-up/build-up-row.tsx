@@ -3,7 +3,6 @@ import { Link } from "@tanstack/react-router";
 import { Chevron } from "../../components/chevron.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import type { FocusReturn } from "../../lib/focus-return.ts";
-import { fadeChange } from "../../lib/screen-change.ts";
 import { useOpener } from "../../lib/use-opener.ts";
 import { cn } from "../../lib/utils.ts";
 import { buildUpLink, buildUpName } from "../topics/topic-words.ts";
@@ -31,7 +30,6 @@ export function BuildUpRow({ buildUp, gate, opener: name, focusReturn }: BuildUp
     <li data-slot="build-up-row">
       <Link
         {...buildUpLink(buildUp, isLocked)}
-        viewTransition={fadeChange}
         {...opener}
         aria-label={isLocked ? `${buildUpName(buildUp)}, with the Thailand Pass` : undefined}
         className={cn(

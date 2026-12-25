@@ -6,7 +6,7 @@ import { LogoMark } from "../../components/logo-mark.tsx";
 import { NavGlyph } from "../../components/nav-items.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
-import { carryChange, fadeChange } from "../../lib/screen-change.ts";
+import { carryChange } from "../../lib/screen-change.ts";
 import { useOpener } from "../../lib/use-opener.ts";
 import { cn } from "../../lib/utils.ts";
 import type { SceneSeen, StageMemory } from "../../stage/stage-memory.ts";
@@ -51,7 +51,6 @@ export function HomeScreen({ voice, memory, focusReturn, ...source }: HomeScreen
           <Link
             key={to}
             to={to}
-            viewTransition={fadeChange}
             className="group/shortcut flex min-w-19 flex-col items-center gap-2 text-ui-xs text-muted-foreground touch-control"
           >
             <span className="flex size-14 items-center justify-center rounded-full bg-card text-card-foreground transition-[scale] duration-120 ease-settle group-active/shortcut:scale-96 motion-reduce:group-active/shortcut:scale-100">

@@ -10,7 +10,6 @@ import { LockIcon } from "../../components/lock-icon.tsx";
 import { PlaySurface } from "../../components/play-surface.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import { asTitle } from "../../lib/as-title.ts";
-import { fadeChange } from "../../lib/screen-change.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
@@ -59,7 +58,6 @@ export function PlainRow({ phrase: { id, meaning }, list }: PlainRowProps) {
         to="/phrases/$id"
         params={{ id }}
         search={listSearch(list)}
-        viewTransition={fadeChange}
         aria-label={`Open: ${meaning}`}
         className="touch-control flex min-w-0 flex-1 flex-col gap-1.5 text-ui-lead"
       >
@@ -139,6 +137,7 @@ export const PhraseRow = memo(function PhraseRow({
           <ToneSyllables
             syllables={line.syllables}
             size="list"
+            tune={`phrases/${card.id}`}
             ride={active && playable ? ride : undefined}
           />
         </div>
@@ -148,7 +147,6 @@ export const PhraseRow = memo(function PhraseRow({
         to="/phrases/$id"
         params={{ id: card.id }}
         search={listSearch(list)}
-        viewTransition={fadeChange}
         ref={arrow.ref}
         onClick={() => {
           arrow.onClick();

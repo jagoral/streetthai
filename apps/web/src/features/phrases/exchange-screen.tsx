@@ -11,7 +11,6 @@ import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import { asTitle } from "../../lib/as-title.ts";
-import { carryChange } from "../../lib/screen-change.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide, type BallRide } from "../../ride/use-ball-ride.ts";
@@ -72,7 +71,6 @@ export function ExchangeScreen({
               to="/phrases/$id"
               params={{ id: card.id }}
               search={listSearch(list)}
-              viewTransition={carryChange}
               aria-label="Back to the phrase"
               className={iconButtonClassName}
             >
@@ -107,6 +105,7 @@ export function ExchangeScreen({
         <ExchangeLine
           {...yours}
           who="You say"
+          tune={`phrases/${card.id}`}
           meaning={card.meaning}
           chosen={chosen === "yours"}
           onChoose={() => setChosen("yours")}
@@ -167,6 +166,8 @@ function useRiddenLine({ audio, line, playbackRate, motion }: RiddenLineOptions)
 }
 
 interface ExchangeLineProps extends RiddenLine {
+  /** What the line belongs to, by which it travels between screens. */
+  tune?: string;
   who: string;
   meaning: string;
   chosen: boolean;
@@ -183,6 +184,7 @@ function ExchangeLine({
   chosen,
   onChoose,
   besideWho,
+  tune,
 }: ExchangeLineProps) {
   const soundId = useId();
   const { clip, syllables } = line;
@@ -222,6 +224,7 @@ function ExchangeLine({
         )}
         <div id={soundId} aria-hidden={clip !== undefined}>
           <ToneSyllables
+            tune={tune}
             syllables={syllables}
             size={chosen ? "long" : "list"}
             ride={chosen && clip !== undefined ? ride : undefined}

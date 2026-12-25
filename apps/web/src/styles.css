@@ -428,6 +428,11 @@
   }
 }
 
+/** The solid strip under the status bar. A utility of its own keeps every page small. */
+@utility status-ground {
+  @apply pointer-events-none fixed inset-x-0 top-0 z-20 h-[env(safe-area-inset-top,0px)] bg-background;
+}
+
 /** The one solid shape that travels when the screen changes, such as Start that becomes Play. */
 @utility screen-act {
   html:active-view-transition-type(carry) & {
@@ -435,25 +440,217 @@
   }
 }
 
+/**
+ * What a screen change looks like in each theme: the lower screen darkens on light, and sinks into the
+ * ground on dark, where the upper one needs a lit edge instead of a shadow.
+ */
+:root {
+  --screen-ground: #000000;
+  --screen-under: 0.88;
+  --screen-edge: -8px 0 24px #0000001f;
+  --screen-ease: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+:root.dark {
+  --screen-ground: var(--background);
+  --screen-under: 0.5;
+  --screen-edge: -1px 0 0 #ffffff14;
+}
+
+:root:active-view-transition-type(tune) {
+  --screen-ground: var(--background);
+}
+
 ::view-transition {
   pointer-events: none;
+  background: var(--screen-ground);
 }
 
-::view-transition-old(root) {
-  animation: screen-out 90ms linear both;
-}
-
+::view-transition-old(root),
 ::view-transition-new(root) {
-  animation: scroll-fade-in 150ms 90ms linear both;
+  animation-name: none;
+  animation-duration: 350ms;
+  animation-timing-function: var(--screen-ease);
+  animation-fill-mode: both;
+  mix-blend-mode: normal;
+}
+
+html:active-view-transition-type(push) {
+  &::view-transition-old(root) {
+    animation-name: screen-go-under;
+  }
+
+  &::view-transition-new(root) {
+    animation-name: screen-come-over;
+    box-shadow: var(--screen-edge);
+  }
+}
+
+html:active-view-transition-type(pop) {
+  &::view-transition-old(root) {
+    z-index: 1;
+    animation-name: screen-go-off;
+    box-shadow: var(--screen-edge);
+  }
+
+  &::view-transition-new(root) {
+    animation-name: screen-come-back;
+  }
+}
+
+/** The lower screen makes room for the tune that flies over it. */
+html:active-view-transition-type(tune) {
+  &:active-view-transition-type(push)::view-transition-old(root) {
+    animation-name: screen-go-under, screen-out;
+    animation-duration: 350ms, 120ms;
+    animation-timing-function: var(--screen-ease), linear;
+  }
+
+  &:active-view-transition-type(pop):not(:active-view-transition-type(home))::view-transition-new(
+      root
+    ) {
+    animation-name: screen-come-back-clear;
+  }
+}
+
+@keyframes screen-come-over {
+  from {
+    box-shadow: 0 0 0 transparent;
+    transform: translateX(100%);
+  }
+}
+
+@keyframes screen-go-under {
+  to {
+    opacity: var(--screen-under);
+    transform: translateX(-30%);
+  }
+}
+
+@keyframes screen-go-off {
+  to {
+    box-shadow: 0 0 0 transparent;
+    transform: translateX(100%);
+  }
+}
+
+@keyframes screen-come-back {
+  from {
+    opacity: var(--screen-under);
+    transform: translateX(-30%);
+  }
+}
+
+@keyframes screen-come-back-clear {
+  from {
+    opacity: 0.2;
+    transform: translateX(-30%);
+  }
+  25% {
+    opacity: 0.2;
+  }
+  75% {
+    opacity: 1;
+  }
+}
+
+/** One word, one stroke or the ball of the tune that travels. Its two pictures cross early, so it stays sharp. */
+[data-tune-part] {
+  html:active-view-transition-type(tune) & {
+    view-transition-name: var(--tune);
+    view-transition-class: tune;
+  }
+}
+
+::view-transition-group(.tune) {
+  z-index: 2;
+  animation-duration: 340ms;
+  animation-delay: calc(var(--tune-step) * 8);
+  animation-timing-function: cubic-bezier(0.3, 1.18, 0.5, 1);
+  animation-fill-mode: both;
+}
+
+::view-transition-group(tune-word-0),
+::view-transition-group(tune-stroke-0),
+::view-transition-group(tune-ball-0) {
+  animation-delay: 0ms;
+}
+
+::view-transition-group(tune-word-1),
+::view-transition-group(tune-stroke-1) {
+  animation-delay: calc(var(--tune-step) * 1);
+}
+
+::view-transition-group(tune-word-2),
+::view-transition-group(tune-stroke-2) {
+  animation-delay: calc(var(--tune-step) * 2);
+}
+
+::view-transition-group(tune-word-3),
+::view-transition-group(tune-stroke-3) {
+  animation-delay: calc(var(--tune-step) * 3);
+}
+
+::view-transition-group(tune-word-4),
+::view-transition-group(tune-stroke-4) {
+  animation-delay: calc(var(--tune-step) * 4);
+}
+
+::view-transition-group(tune-word-5),
+::view-transition-group(tune-stroke-5) {
+  animation-delay: calc(var(--tune-step) * 5);
+}
+
+::view-transition-group(tune-word-6),
+::view-transition-group(tune-stroke-6) {
+  animation-delay: calc(var(--tune-step) * 6);
+}
+
+::view-transition-group(tune-word-7),
+::view-transition-group(tune-stroke-7) {
+  animation-delay: calc(var(--tune-step) * 7);
+}
+
+::view-transition-old(.tune),
+::view-transition-new(.tune) {
+  height: 100%;
+  animation-duration: 80ms;
+  animation-delay: 0ms;
+  animation-timing-function: linear;
+}
+
+/** The ball lands on Home before its ride there starts. */
+html:active-view-transition-type(home)::view-transition-group(tune-ball-0) {
+  animation-duration: 260ms;
+}
+
+/** A part without a place on the next screen leaves with its own screen. */
+::view-transition-old(.tune):only-child {
+  animation: screen-out 80ms linear both;
+}
+
+html:active-view-transition-type(pop)::view-transition-old(.tune):only-child {
+  animation: tune-go-off 350ms var(--screen-ease) both;
+}
+
+/** A ring that the last screen did not have shows when its stroke has landed. */
+::view-transition-new(.tune):only-child {
+  animation: scroll-fade-in 100ms 260ms linear both;
+}
+
+@keyframes tune-go-off {
+  to {
+    transform: translateX(100vw);
+  }
 }
 
 ::view-transition-group(screen-act) {
+  z-index: 2;
   overflow: clip;
   border-radius: 9999px;
   background: var(--primary);
-  animation-duration: 250ms;
-  animation-delay: 60ms;
-  animation-timing-function: cubic-bezier(0.35, 0.9, 0.4, 1);
+  animation-duration: 350ms;
+  animation-timing-function: var(--screen-ease);
 }
 
 ::view-transition-image-pair(screen-act) {
@@ -468,11 +665,30 @@
 }
 
 ::view-transition-old(screen-act) {
-  animation: screen-out 90ms linear both;
+  animation: screen-out 70ms linear both;
 }
 
 ::view-transition-new(screen-act) {
-  animation: scroll-fade-in 150ms 160ms linear both;
+  animation: scroll-fade-in 120ms 70ms linear both;
+}
+
+/** A button that the next screen does not have leaves without the pill it would become. */
+html[data-act-alone] {
+  &::view-transition-group(screen-act) {
+    background: none;
+  }
+}
+
+/** Play stays Play between a phrase and its replies. */
+html:not([data-act-alone]):active-view-transition-type(same-act) {
+  &::view-transition-old(screen-act) {
+    animation: none;
+    opacity: 0;
+  }
+
+  &::view-transition-new(screen-act) {
+    animation: none;
+  }
 }
 
 @keyframes screen-out {

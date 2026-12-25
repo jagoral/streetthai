@@ -313,6 +313,49 @@ test("the rail stays on pushed screens and marks the tab that owns them", async 
   }
 });
 
+test.each([
+  { from: "/", to: "Settings", shift: 16 },
+  { from: "/settings", to: "Phrases", shift: -16 },
+])("from $from the $to screen comes in from its side", async ({ from, to, shift }) => {
+  await allowMotion();
+  mountShell(from);
+  const link = page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("link", { name: to, exact: true });
+  await expect.element(link).toBeVisible();
+  const screen = document.querySelector('[data-slot="tab-screen"]');
+  if (screen === null) throw new Error("the shell has no tab screen");
+  expect(screen.getAnimations()).toEqual([]);
+  const { animate } = screen;
+  const starts: unknown[] = [];
+  screen.animate = (frames, options) => {
+    starts.push(Array.isArray(frames) ? frames[0] : frames);
+    return animate.call(screen, frames, options);
+  };
+
+  await link.click();
+
+  await expect.element(page.getByRole("heading", { level: 1, name: to })).toBeVisible();
+  expect(starts).toEqual([{ opacity: 0.4, transform: `translateX(${shift}px)` }]);
+});
+
+test("a solid ground fills the status bar, so iOS does not blur the top of a screen", async () => {
+  mountShell("/settings");
+  await expect.element(page.getByRole("navigation", { name: "Main" })).toBeVisible();
+  const ground = document.querySelector('[data-slot="status-bar-ground"]');
+  if (ground === null) throw new Error("the status bar has no ground");
+  expect(ground.getBoundingClientRect().height).toBe(0);
+
+  await cdp().send("Emulation.setSafeAreaInsetsOverride", { insets: { top: 47 } });
+
+  await expect.poll(() => ground.getBoundingClientRect().height).toBe(47);
+  expect(ground.getBoundingClientRect().width).toBe(document.documentElement.clientWidth);
+  expect(getComputedStyle(ground)).toMatchObject({
+    position: "fixed",
+    backgroundColor: rgb(designTokens.light.color.background),
+  });
+});
+
 test("at 360px the tab bar floats inside the safe areas without overflow", async () => {
   await page.viewport(360, 740);
   await cdp().send("Emulation.setSafeAreaInsetsOverride", {

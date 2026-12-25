@@ -10,7 +10,6 @@ import { ClipError } from "../../components/play-button.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { TextRuler } from "../../components/text-ruler.tsx";
 import { asTitle } from "../../lib/as-title.ts";
-import { carryChange, fadeChange } from "../../lib/screen-change.ts";
 import { cn } from "../../lib/utils.ts";
 import { browserMotion, type RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
@@ -127,7 +126,6 @@ export function BuildUpScreen({
             <Link
               to="/topics/$id"
               params={{ id: topic.id }}
-              viewTransition={fadeChange}
               resetScroll={false}
               onClick={(event) => {
                 if (isPlainClick(event)) onBack?.();
@@ -237,7 +235,6 @@ export function BuildUpScreen({
               <Link
                 to="/phrases/build/$id/replies"
                 params={{ id: summary.id }}
-                viewTransition={carryChange}
                 className={cn(
                   "flex min-h-13 items-center gap-3 rounded-3xl px-3 py-2 transition-[opacity,background-color] duration-120 ease-settle touch-control active:bg-muted",
                   (!isQuiet || takesReplies) &&

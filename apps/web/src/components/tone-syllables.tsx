@@ -42,6 +42,8 @@ export interface ToneSyllablesProps {
   size?: PhraseSizeName;
   /** The ball that rides these strokes. Leave it out for a phrase that has no clip. */
   ride?: BallRide | undefined;
+  /** What the line belongs to, by which it travels to the next screen (`tuneOf`). */
+  tune?: string | undefined;
 }
 
 /**
@@ -51,7 +53,12 @@ export interface ToneSyllablesProps {
  * a row at every size. With a `ride`, a ring waits on the first stroke until the clip sounds, then the
  * ball rides: strokes ahead dim and fill as it passes, and the words never move.
  */
-export function ToneSyllables({ syllables, size: largest = "phrase", ride }: ToneSyllablesProps) {
+export function ToneSyllables({
+  syllables,
+  size: largest = "phrase",
+  ride,
+  tune,
+}: ToneSyllablesProps) {
   const voiced = useVoiced();
   const ownContainer = useRef<HTMLDivElement>(null);
   const container = ride?.phrase ?? ownContainer;
@@ -84,6 +91,7 @@ export function ToneSyllables({ syllables, size: largest = "phrase", ride }: Ton
       {...voiced}
       ref={container}
       data-slot="tone-syllables"
+      data-tune={tune}
       data-size={sizeName}
       data-ride={ride?.phase}
       className="relative flex min-w-0 flex-wrap items-start font-sound font-semibold transition-none **:transition-none"

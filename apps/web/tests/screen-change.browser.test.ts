@@ -1,0 +1,100 @@
+import { afterEach, expect, test } from "vitest";
+import { cdp, page } from "vitest/browser";
+import {
+  browserHasShown,
+  carryChange,
+  createScreenChange,
+  landScreen,
+  screenChangeTypes,
+  type ScreenChange,
+} from "../src/lib/screen-change.ts";
+
+afterEach(async () => {
+  await page.viewport(414, 896);
+  await setMotion("reduce");
+});
+
+test.each([
+  ["/", "/settings", false],
+  ["/settings", "/phrases", false],
+  ["/settings", "/settings/help", ["push"]],
+  ["/settings/help", "/settings", ["pop"]],
+  ["/settings/help", "/privacy", ["push"]],
+  ["/phrases", "/topics/food", ["push"]],
+  ["/topics/food", "/phrases/hello", ["push"]],
+  ["/phrases/hello", "/topics/food", ["pop", "carry"]],
+  ["/phrases/hello", "/", ["pop", "carry"]],
+  ["/phrases/hello", "/phrases/hello/replies", ["push", "carry", "same-act"]],
+  ["/phrases/hello/replies", "/phrases/hello", ["pop", "carry", "same-act"]],
+  ["/phrases/hello", "/phrases/thanks", false],
+  ["/phrases/hello", "/saved", ["pop"]],
+  ["/topics/food", "/phrases/build/want", ["push"]],
+  ["/phrases/build/want", "/topics/food", ["pop", "carry"]],
+  ["/phrases/build/want", "/phrases/build/want/replies", ["push", "carry", "same-act"]],
+  ["/phrases/build/want/replies", "/phrases/build/want", ["pop", "carry", "same-act"]],
+  ["/phrases/build/want", "/phrases/hello", false],
+  ["/topics/food", "/plans", ["push"]],
+  ["/plans", "/terms", ["push"]],
+  ["/terms", "/plans", ["pop"]],
+] as const)("from %s to %s the types are %j", (from, to, types) => {
+  expect(screenChangeTypes(from, to)).toEqual(types);
+});
+
+test("a phone changes screens with motion, and a link can carry its button along", async () => {
+  await setMotion("no-preference");
+  expect(typesOf(createScreenChange(window))).toEqual(["push"]);
+  expect(typesOf(carryChange)).toEqual(["push"]);
+
+  const start = document.createElement("button");
+  start.className = "screen-act";
+  document.body.append(start);
+  expect(typesOf(carryChange)).toEqual(["push", "carry"]);
+  start.remove();
+});
+
+test("a new screen says whether the button that was carried is alone", () => {
+  landScreen();
+  expect(document.documentElement.hasAttribute("data-act-alone")).toBe(true);
+
+  const play = document.createElement("button");
+  play.className = "screen-act";
+  document.body.append(play);
+  landScreen();
+  expect(document.documentElement.hasAttribute("data-act-alone")).toBe(false);
+  play.remove();
+});
+
+test("reduced motion and desktop have no screen change", async () => {
+  expect(typesOf(createScreenChange(window))).toBe(false);
+  await setMotion("no-preference");
+  await page.viewport(1280, 800);
+  expect(typesOf(createScreenChange(window))).toBe(false);
+  expect(typesOf(carryChange)).toBe(false);
+});
+
+test("after a swipe that the browser has animated, only the next change moves again", async () => {
+  await setMotion("no-preference");
+  const change = createScreenChange(window);
+
+  window.dispatchEvent(new PopStateEvent("popstate", { hasUAVisualTransition: true }));
+  expect(typesOf(change)).toBe(false);
+  expect(browserHasShown()).toBe(true);
+  expect(typesOf(change)).toEqual(["push"]);
+  expect(browserHasShown()).toBe(false);
+
+  window.dispatchEvent(new PopStateEvent("popstate"));
+  expect(typesOf(change)).toEqual(["push"]);
+});
+
+function typesOf(change: ScreenChange | undefined) {
+  return change?.types({
+    fromLocation: { pathname: "/settings" },
+    toLocation: { pathname: "/settings/help" },
+  });
+}
+
+async function setMotion(value: "reduce" | "no-preference") {
+  await cdp().send("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-reduced-motion", value }],
+  });
+}

@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { Chevron } from "../../components/chevron.tsx";
-import { fadeChange } from "../../lib/screen-change.ts";
 import { Bookmark } from "./bookmark.tsx";
 import { savedTitle } from "./saved-words.ts";
 
@@ -14,7 +13,6 @@ export function SavedLink({ count }: SavedLinkProps) {
   return (
     <Link
       to="/saved"
-      viewTransition={fadeChange}
       aria-label={savedLabel(count)}
       className="flex min-h-13 items-center gap-3 rounded-3xl pl-2 transition-colors duration-120 ease-settle touch-control active:bg-muted"
     >

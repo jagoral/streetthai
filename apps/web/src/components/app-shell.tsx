@@ -1,7 +1,9 @@
-import { Outlet } from "@tanstack/react-router";
-import { useEffect, type AriaRole, type ReactNode } from "react";
+import { Outlet, useChildMatches } from "@tanstack/react-router";
+import { useEffect, useRef, type AriaRole, type ReactNode } from "react";
 import { watchPointerFocus } from "../lib/pointer-focus.ts";
+import { useTabChange } from "../lib/use-tab-change.ts";
 import { cn } from "../lib/utils.ts";
+import { navItems } from "./nav-items.tsx";
 import { SideRail } from "./side-rail.tsx";
 import { TabBar } from "./tab-bar.tsx";
 
@@ -30,6 +32,7 @@ export function AppFrame({ foot, children }: AppFrameProps) {
   useEffect(() => watchPointerFocus(document), []);
   return (
     <>
+      <StatusBarGround />
       <SideRail foot={foot} />
       <div className="lg:pl-24 landing:pl-0">{children}</div>
     </>
@@ -41,12 +44,22 @@ export function AppFrame({ foot, children }: AppFrameProps) {
  * `<Outlet />`, above the floating tab bar on phones and tablets. The screen fades out behind the bar.
  */
 export function LearnerShell() {
+  const screen = useRef<HTMLDivElement>(null);
+  const path = useChildMatches({ select: ([match]) => match?.fullPath });
+  useTabChange(
+    screen,
+    navItems.findIndex(({ to }) => to === path),
+  );
   return (
     <div
       data-learner-shell=""
       className="group/shell lg:[--tab-clear:--spacing(8)] landing:[--tab-clear:0px]"
     >
-      <Outlet />
+      <div className="overflow-x-clip">
+        <div ref={screen} data-slot="tab-screen">
+          <Outlet />
+        </div>
+      </div>
       <div
         aria-hidden="true"
         data-slot="tab-fade"
@@ -85,4 +98,12 @@ export function BodyText({ role, children }: BodyTextProps) {
       {children}
     </p>
   );
+}
+
+/**
+ * The solid ground of the status bar in the installed app, which screens scroll under. Without a fixed,
+ * opaque element at the top edge, iOS 26 and later blur and shade the top of every screen.
+ */
+function StatusBarGround() {
+  return <div aria-hidden="true" data-slot="status-bar-ground" className="status-ground" />;
 }

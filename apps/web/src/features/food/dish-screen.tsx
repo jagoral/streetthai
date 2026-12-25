@@ -7,7 +7,6 @@ import { Chevron } from "../../components/chevron.tsx";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
-import { fadeChange } from "../../lib/screen-change.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { StageChoice } from "../../stage/stage-controls.tsx";
@@ -38,12 +37,7 @@ export function DishScreen({ dish, audio, voice, onVoiceChange, motion }: DishSc
       slot="dish-page"
       headerClassName="px-3"
       header={
-        <Link
-          to="/food"
-          viewTransition={fadeChange}
-          aria-label="Back to Food"
-          className={iconButtonClassName}
-        >
+        <Link to="/food" aria-label="Back to Food" className={iconButtonClassName}>
           <Chevron direction="back" className="size-5.5" />
         </Link>
       }
@@ -78,6 +72,7 @@ export function DishScreen({ dish, audio, voice, onVoiceChange, motion }: DishSc
         <div className="flex flex-1 flex-col justify-center py-6">
           <ToneSyllables
             syllables={sentence.syllables}
+            tune={`food/${dish.slug}`}
             ride={sentence.clip === undefined ? undefined : ride}
           />
         </div>

@@ -26,6 +26,7 @@ import { createSavedStore } from "./features/saved/saved-store.ts";
 import { createPlaceStore } from "./features/topics/places.ts";
 import { createFocusReturn } from "./lib/focus-return.ts";
 import { createListScroll } from "./lib/list-scroll.ts";
+import { createScreenChange, landScreen } from "./lib/screen-change.ts";
 import { routeTree } from "./routeTree.gen.ts";
 import { createStageMemory } from "./stage/stage-memory.ts";
 import type { RouterContext } from "./routes/__root.tsx";
@@ -79,13 +80,17 @@ export function getRouter() {
     listScroll: createListScroll(),
     stage: createStageMemory(),
   };
-  return createRouter({
+  const screenChange = typeof window === "undefined" ? undefined : createScreenChange(window);
+  const router = createRouter({
     routeTree,
     context,
     scrollRestoration: true,
+    ...(screenChange && { defaultViewTransition: screenChange }),
     defaultErrorComponent: AppErrorView,
     defaultNotFoundComponent: PageNotFound,
   });
+  if (screenChange) router.subscribe("onRendered", landScreen);
+  return router;
 }
 
 declare module "@tanstack/react-router" {

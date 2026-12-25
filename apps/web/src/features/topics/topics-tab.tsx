@@ -9,7 +9,6 @@ import { Chevron } from "../../components/chevron.tsx";
 import { DeviceMarks, hiddenForAccess } from "../../components/device-marks.tsx";
 import { LockIcon } from "../../components/lock-icon.tsx";
 import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
-import { fadeChange } from "../../lib/screen-change.ts";
 import { cn } from "../../lib/utils.ts";
 import { SavedLink } from "../saved/saved-link.tsx";
 import { LineStrokes, type StrokeLook } from "./line-strokes.tsx";
@@ -133,7 +132,11 @@ function OpenRow({ topic, voice, focusReturn }: OpenRowProps) {
           </span>
         </span>
         <span className="block pr-11">
-          <LineStrokes strokes={topic.bestKnown.strokes[voice]} look={rowStrokes} />
+          <LineStrokes
+            strokes={topic.bestKnown.strokes[voice]}
+            look={rowStrokes}
+            tune={`topics/${topic.id}`}
+          />
         </span>
       </Link>
     </li>
@@ -178,7 +181,6 @@ function linkTo({ id }: TopicSummary, focusReturn: FocusReturn) {
   return {
     to: "/topics/$id",
     params: { id },
-    viewTransition: fadeChange,
     ref: (element: HTMLAnchorElement | null) => focusReturn.returnFocus(opener, element),
     onClick: () => focusReturn.opened(opener),
   } as const;
