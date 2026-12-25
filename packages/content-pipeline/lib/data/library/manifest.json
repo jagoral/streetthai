@@ -12361,7 +12361,7 @@
           "kind": "dish",
           "id": "boat-noodles",
           "name": "Boat noodles",
-          "description": "Noodle soup with pork in a dark, spiced broth, usually thickened with blood"
+          "description": "Noodle soup with pork in a dark, spiced broth, usually with pork balls and thickened with blood"
         },
         {
           "kind": "dish",
@@ -12427,7 +12427,7 @@
           "kind": "dish",
           "id": "thai-iced-tea",
           "name": "Thai iced tea",
-          "description": "Iced milk tea, sweet and orange"
+          "description": "Iced milk tea, sweet and orange in colour"
         }
       ],
       "buildUps": []

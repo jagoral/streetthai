@@ -9698,7 +9698,7 @@
         "slug": "boat-noodles",
         "status": "generated",
         "name": "Boat noodles",
-        "description": "Noodle soup with pork in a dark, spiced broth, usually thickened with blood"
+        "description": "Noodle soup with pork in a dark, spiced broth, usually with pork balls and thickened with blood"
       },
       {
         "slug": "khao-mok-gai",
@@ -9764,7 +9764,7 @@
         "slug": "thai-iced-tea",
         "status": "generated",
         "name": "Thai iced tea",
-        "description": "Iced milk tea, sweet and orange"
+        "description": "Iced milk tea, sweet and orange in colour"
       }
     ],
     "buildUps": []
