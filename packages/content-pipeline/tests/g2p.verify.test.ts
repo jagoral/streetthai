@@ -225,9 +225,7 @@ describe("tones derived from the Thai letters", () => {
             .map((tone) => `${line.thai} ${syllable.soundSpelling} ${tone}`),
         ),
       );
-    expect(new Set(missed.map((miss) => miss.split(" ").slice(-2).join(" ")))).toEqual(
-      new Set(["mái rising"]),
-    );
+    expect(missed).toEqual([]);
   });
 
   test("the golden corpus agrees, except in the spoken forms it records on purpose", () => {
