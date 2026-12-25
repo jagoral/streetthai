@@ -1,7 +1,10 @@
-/** The lists besides Phrases that a phrase can be opened from. */
-export const phraseListNames = ["saved"] as const;
+/** The lists besides Phrases that a phrase can be opened from: Saved, and what "Find a word" found. */
+export const phraseListNames = ["saved", "words"] as const;
 
-/** Where a phrase was opened: Back, swipes and the arrow keys stay inside that list. */
+/**
+ * Where a phrase was opened, and where Back leads. Swipes and the arrow keys stay inside Saved. A phrase that
+ * was found stands alone.
+ */
 export type PhraseListName = (typeof phraseListNames)[number];
 
 /** Where a Word Set was opened, when Back does not lead to the list of them: in its Topic. */

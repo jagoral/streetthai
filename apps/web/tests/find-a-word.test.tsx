@@ -4,6 +4,7 @@ import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { beforeEach, expect, onTestFinished, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { placesKey } from "../src/features/topics/places.ts";
 import { WordField } from "../src/features/words/word-field.tsx";
 import { mountApp, useAppPage, type AppSetup, type MountedApp } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
@@ -68,7 +69,7 @@ test("nothing found says so, and Clear and Escape bring the list back", async ()
   await field().fill("elephant");
   await expect
     .element(page.getByRole("status"))
-    .toHaveTextContent("No word found. Try another English word.");
+    .toHaveTextContent("Nothing found. Try another English word.");
   expect(headings()).toEqual([]);
   await page.getByRole("button", { name: "Clear" }).click();
   await expect.element(field()).toHaveFocus();
@@ -196,6 +197,74 @@ test("a tap on a found word puts the keyboard of a phone away", async () => {
   await page.getByRole("button", { name: /^mango,/ }).click();
   await expect.element(field()).not.toHaveFocus();
   expect(audio.started).toHaveLength(1);
+});
+
+const twoOfUs = "There are two of us, Greetings and small talk";
+
+test("a phrase is found, opens large, and Back leads to what was looked for", async () => {
+  const app = await open({ content: manySetsCatalog });
+  await field().fill("two of");
+  await expect.element(page.getByRole("status")).toHaveTextContent("1 phrase");
+  expect(headings()).toEqual(["Phrases"]);
+  await page.getByRole("link", { name: twoOfUs }).click();
+  await expect.element(page.getByRole("button", { name: "Play your line" })).toBeVisible();
+  expect(app.address()).toBe("/phrases/table-for-two?list=words");
+  await expect.element(page.getByRole("link", { name: /^Next/ })).not.toBeInTheDocument();
+  await page.getByRole("link", { name: "Back to Words" }).click();
+  await expect.element(field()).toHaveValue("two of");
+  await expect.element(page.getByRole("link", { name: twoOfUs })).toHaveFocus();
+});
+
+test("Done leads back to what was looked for too", async () => {
+  const app = await open({ content: manySetsCatalog });
+  await field().fill("two of");
+  await page.getByRole("link", { name: twoOfUs }).click();
+  await page.getByRole("link", { name: /^Done/ }).click();
+  await expect.element(page.getByRole("link", { name: twoOfUs })).toHaveFocus();
+  expect(app.address()).toBe("/phrases/words");
+});
+
+test("a phrase that was found does not move the Learner's place", async () => {
+  const local = new Map([[placesKey, JSON.stringify({ opened: [], recent: [] })]]);
+  await open({ content: manySetsCatalog, local });
+  await field().fill("two of");
+  await page.getByRole("link", { name: twoOfUs }).click();
+  await expect.element(page.getByRole("button", { name: "Play your line" })).toBeVisible();
+  expect(local.get(placesKey)).not.toContain("table-for-two");
+});
+
+test("a locked phrase says so, opens the Thailand Pass page, and Back gives the focus to it", async () => {
+  const app = await open({ content: manySetsCatalog });
+  await field().fill("mango best");
+  const mango = page.getByRole("link", { name: /^I like mango best, .*, locked$/ });
+  await mango.click();
+  await expect.poll(app.address).toBe("/plans?phrase=like-mango-best&list=words");
+  app.router.history.back();
+  await expect.element(mango).toHaveFocus();
+});
+
+test("words stand first, then sets, then phrases", async () => {
+  await open({ content: manySetsCatalog });
+  await field().fill("mango");
+  await expect.element(page.getByRole("status")).toHaveTextContent("2 words, 1 phrase");
+  expect(headings()).toEqual(["Words", "Phrases"]);
+});
+
+test("on a desktop a found phrase plays beside its Topic, and Escape leads back to the search", async () => {
+  await page.viewport(1280, 800);
+  const { audio, address } = await open({ content: manySetsCatalog });
+  await field().fill("two of");
+  await userEvent.keyboard("{Enter}");
+  const found = page.getByRole("link", { name: twoOfUs });
+  await expect.element(found).toHaveFocus();
+  await userEvent.keyboard("{Enter}");
+  await expect.poll(address).toBe("/phrases/table-for-two?list=words");
+  await expect.poll(() => audio.started).toHaveLength(1);
+  await expect.element(page.getByRole("link", { name: "Back to Words" })).toBeVisible();
+  await userEvent.keyboard("{Escape}");
+  await expect.poll(address).toBe("/phrases/words");
+  await expect.element(field()).toHaveValue("two of");
+  await expect.element(found).toHaveFocus();
 });
 
 test("with fewer than 20 sets there is no field", async () => {
@@ -354,7 +423,7 @@ function heights(slot: string): number[] {
 }
 
 function foundHeights(): number[] {
-  return [...document.querySelectorAll('[aria-label$=", Fruit"]')].map(
+  return [...document.querySelectorAll('button[aria-label$=", Fruit"]')].map(
     (word) => boxOf(word.closest("li") ?? word).height,
   );
 }

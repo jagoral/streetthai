@@ -96,11 +96,13 @@ function Paywall() {
       ? ({ to: "/phrases/$id", params: { id: simple.id }, search: simple.search } as const)
       : saved.list === "saved"
         ? ({ to: "/saved" } as const)
-        : topic === undefined
-          ? ({ to: "/settings" } as const)
-          : set !== undefined
-            ? ({ to: "/phrases/words/$id", params: { id: set.id } } as const)
-            : ({ to: "/topics/$id", params: { id: topic.id } } as const);
+        : saved.list === "words"
+          ? ({ to: "/phrases/words" } as const)
+          : topic === undefined
+            ? ({ to: "/settings" } as const)
+            : set !== undefined
+              ? ({ to: "/phrases/words/$id", params: { id: set.id } } as const)
+              : ({ to: "/topics/$id", params: { id: topic.id } } as const);
 
   function goBack() {
     if (visit !== undefined && left.current === visit) return;

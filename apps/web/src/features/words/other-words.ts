@@ -1,0 +1,61 @@
+/**
+ * What else the field "Find a word" looks for, because a Learner may use another English word for the same
+ * thing than the app does. Only words with the same meaning stand here, so that nobody learns a wrong one.
+ */
+export function otherWordsFor(wanted: string): readonly string[] {
+  return sameMeaning.flatMap(([others, own]) =>
+    others.some((other) => other === wanted || (wanted.length >= 4 && other.startsWith(wanted)))
+      ? own
+      : [],
+  );
+}
+
+/** What people look for, and then what the app says, both in small letters without signs. */
+const sameMeaning: readonly (readonly [others: readonly string[], own: readonly string[]])[] = [
+  [["toilet", "bathroom", "washroom", "loo", "wc"], ["restroom"]],
+  [["wifi"], ["wi fi"]],
+  [["hi"], ["hello"]],
+  [["bye", "goodbye"], ["see you"]],
+  [["thanks"], ["thank you"]],
+  [["check"], ["bill"]],
+  [["cheap", "cheaper", "discount"], ["lower the price"]],
+  [["cost"], ["how much"]],
+  [["takeaway", "take away", "takeout", "take out"], ["take it to go"]],
+  [["tasty", "yummy"], ["delicious"]],
+  [["smoothie"], ["shake"]],
+  [["prawn", "prawns"], ["shrimp"]],
+  [["cilantro"], ["coriander"]],
+  [["veggies"], ["vegetables"]],
+  [["ill", "sick", "unwell"], ["feel well"]],
+  [["pain", "ache"], ["hurts"]],
+  [["slowly"], ["slower"]],
+  [["repeat"], ["say that again"]],
+  [["reservation"], ["booking"]],
+  [["luggage", "baggage", "suitcase"], ["bag"]],
+  [["cab"], ["taxi"]],
+  [["bike"], ["bicycle", "motorbike", "scooter"]],
+  [
+    ["motorcycle", "motorbike"],
+    ["motorbike", "scooter"],
+  ],
+  [["airplane", "aeroplane"], ["plane"]],
+  [["gas", "gasoline"], ["petrol"]],
+  [["mobile", "cell phone", "cellphone"], ["phone"]],
+  [["ac", "aircon"], ["air conditioner"]],
+  [["package"], ["parcel"]],
+  [["store"], ["shop"]],
+  [["mum", "mom"], ["mother"]],
+  [["dad"], ["father"]],
+  [["kid", "kids"], ["child"]],
+  [
+    ["movie", "movies"],
+    ["film", "films"],
+  ],
+  [["soccer"], ["football"]],
+  [["vacation"], ["holiday"]],
+  [["pants"], ["trousers"]],
+  [["color", "colors"], ["colour"]],
+  [["large"], ["big"]],
+  [["pretty"], ["beautiful"]],
+  [["scared"], ["afraid"]],
+];

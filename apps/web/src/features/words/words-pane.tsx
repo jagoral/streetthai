@@ -59,7 +59,7 @@ export function WordsPane({
   const placeBefore = useRef<number>(undefined);
   const [text, setText] = useState(() => memory.findText);
   const hasField = source !== undefined && sets.length >= manySets;
-  const found = hasField ? findWords(sets, text) : undefined;
+  const found = hasField ? findWords({ sets, ...source.content }, text) : undefined;
   const isFinding = found !== undefined;
   const sections = wordSections(sets, topics, access);
   const rows = sections.flatMap((section) => section.sets);

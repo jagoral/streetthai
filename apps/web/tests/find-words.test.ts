@@ -3,7 +3,7 @@ import { countFound, findWords } from "../src/features/words/find-words.ts";
 import { wordSections } from "../src/features/words/word-sections.ts";
 import { manySetsCatalog, wordSetCatalog } from "./word-set-library.ts";
 
-const { wordSets: sets, topics } = wordSetCatalog;
+const { wordSets: sets, phrases, topics } = wordSetCatalog;
 
 test("it looks from the second letter, at the start of any word, in words and in names", () => {
   expect(find("c")).toBeUndefined();
@@ -27,7 +27,7 @@ test("a word that begins with the letters comes first, and one that fits only in
     id: meaning,
     meaning,
   }));
-  const found = fruits && findWords([{ ...fruits, words }], "co");
+  const found = fruits && findWords({ sets: [{ ...fruits, words }], phrases: [], topics }, "co");
   expect(found?.words.map(({ word }) => word.meaning)).toEqual([
     "coconut",
     "black coffee",
@@ -43,6 +43,51 @@ test("the count leaves out a part without a result", () => {
     "1 word, 1 set",
     "",
   ]);
+});
+
+test("it finds phrases too, each with its Topic, the ones that begin with the letters first", () => {
+  const [first, second] = phrases;
+  const [topic] = topics.filter(({ id }) => id === first?.topicId);
+  if (first === undefined || second === undefined) throw new Error("the library has no phrases");
+  const some = [
+    { ...first, id: "booking", meaning: "I have a booking." },
+    { ...first, id: "book", meaning: "Book a table, please" },
+    { ...first, id: "shake", meaning: "One watermelon shake, please." },
+    { ...first, id: "gone", meaning: "Booked out", topicId: "a Topic that is not here" },
+  ];
+  const look = (text: string) => findWords({ sets: [], phrases: some, topics }, text);
+  expect(look("book")?.phrases.map(({ phrase }) => phrase.id)).toEqual(["book", "booking"]);
+  expect(look("booking")?.phrases).toEqual([{ phrase: some[0], topic }]);
+  expect(look("shake")?.phrases.map(({ phrase }) => phrase.id)).toEqual(["shake"]);
+  expect(look("b")).toBeUndefined();
+  expect(["shake", "book"].map((text) => countFound(look(text) ?? nothing))).toEqual([
+    "1 phrase",
+    "2 phrases",
+  ]);
+});
+
+test("another English word for the same thing finds it too, after what has the word itself", () => {
+  const [first] = phrases;
+  if (first === undefined) throw new Error("the library has no phrases");
+  const look = (text: string, meanings: readonly string[]) =>
+    findWords(
+      { sets: [], phrases: meanings.map((meaning) => ({ ...first, meaning })), topics },
+      text,
+    )?.phrases.map(({ phrase }) => phrase.meaning);
+  const rooms = ["Where is the restroom?", "The toilet is blocked."];
+  expect(look("toilet", rooms)).toEqual(rooms.toReversed());
+  const paid = { ...first, meaning: "The toilet is blocked.", access: "pass" as const };
+  const free = { ...first, meaning: "Where is the restroom?", access: "free" as const };
+  const found = findWords({ sets: [], phrases: [paid, free], topics }, "toilet");
+  expect(found?.phrases.map(({ phrase }) => phrase)).toEqual([free, paid]);
+  expect(look("bath", rooms)).toEqual(["Where is the restroom?"]);
+  expect(look("bat", rooms)).toEqual([]);
+  expect(look("wifi", ["What is the Wi-Fi password?"])).toHaveLength(1);
+  expect(look("ill", ["I'll take it to go, please.", "I don't feel well."])).toEqual([
+    "I don't feel well.",
+  ]);
+  expect(look("i'll", ["I'll take it to go, please.", "I don't feel well."])).toHaveLength(1);
+  expect(look("im", ["I'm lost."])).toHaveLength(1);
 });
 
 test("from 20 sets the names of the Topics stand over them, the free ones first, for everybody", () => {
@@ -64,7 +109,7 @@ test("from 20 sets the names of the Topics stand over them, the free ones first,
 });
 
 function find(text: string) {
-  const found = findWords(sets, text);
+  const found = findWords({ sets, phrases: [], topics }, text);
   return (
     found && {
       words: found.words.map(({ word }) => word.meaning),
@@ -73,6 +118,8 @@ function find(text: string) {
   );
 }
 
+const nothing = { words: [], sets: [], phrases: [] };
+
 function count(text: string): string {
-  return countFound(findWords(sets, text) ?? { words: [], sets: [] });
+  return countFound(findWords({ sets, phrases: [], topics }, text) ?? nothing);
 }

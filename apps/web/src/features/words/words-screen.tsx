@@ -34,7 +34,7 @@ export interface WordsScreenProps {
 
 /**
  * Every Word Set on a phone. Sets that need the Thailand Pass have a lock, and open too. When there are many,
- * they stand under their Topics, and a field finds a word in all of them.
+ * they stand under their Topics, and a field finds a word in all of them, and in the phrases.
  */
 export function WordsScreen({
   sets,
@@ -47,7 +47,7 @@ export function WordsScreen({
 }: WordsScreenProps) {
   const [text, setText] = useState(() => memory.findText);
   const hasField = sets.length >= manySets;
-  const found = hasField ? findWords(sets, text) : undefined;
+  const found = hasField ? findWords({ sets, ...source.content }, text) : undefined;
   const row = (set: WordSetSummary) => (
     <SetRow
       key={set.id}

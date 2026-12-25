@@ -4,23 +4,28 @@ import {
   type Voice,
   type WordSetSummary,
 } from "@streetthai/content";
-import { Link } from "@tanstack/react-router";
+import { Link, type LinkProps } from "@tanstack/react-router";
 import { useCallback, useId, useRef, useState, type ReactNode, type Ref } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { Clock } from "../../billing/clock.ts";
 import type { ListAccess } from "../../billing/last-access.ts";
 import { LockIcon } from "../../components/lock-icon.tsx";
+import { Chevron } from "../../components/chevron.tsx";
+import { asTitle } from "../../lib/as-title.ts";
 import { openerIn, useOpener, type FocusReturn } from "../../lib/focus-return.ts";
+import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
+import { isPlainClick } from "../../stage/list-stage.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
-import { countFound, type Found, type FoundWord } from "./find-words.ts";
+import { phraseLink } from "../phrases/phrase-link.ts";
+import { countFound, type Found, type FoundPhrase } from "./find-words.ts";
 import { hasLanes, wordsList } from "./set-words.ts";
 import { useFoundCards } from "./use-found-cards.ts";
 import { WaitingWordRow, WordRow } from "./word-row.tsx";
 
 /** What the words that were found need to show their Thai and to play. */
 export interface FoundWordsSource {
-  readonly content: Pick<ContentCatalog, "loadWordSet">;
+  readonly content: Pick<ContentCatalog, "loadWordSet" | "phrases" | "topics">;
   readonly memory: StageMemory;
   readonly focusReturn: FocusReturn;
   readonly clock: Pick<Clock, "sleep">;
@@ -39,8 +44,9 @@ export interface FoundWordsProps {
 }
 
 /**
- * The result of the field "Find a word": the words, which play in place and say which set they are from, and
- * then the sets. A locked word shows no Thai and leads to the Thailand Pass.
+ * The result of the field "Find a word": the words, which play in place and say which set they are from, then
+ * the sets, and then the phrases, which open and say which Topic they are from. What is locked shows no Thai and
+ * leads to the Thailand Pass.
  */
 export function FoundWords({ found, source, children }: FoundWordsProps) {
   const { content, memory, focusReturn, clock, access, ...row } = source;
@@ -84,12 +90,19 @@ export function FoundWords({ found, source, children }: FoundWordsProps) {
             {found.words.map(({ set, word }, index) => {
               const card = cards.get(word.id);
               if (!isOpen(set) || failed.has(set.id)) {
+                const isLocked = phraseGate(set, access) === "locked";
                 return (
                   <SilentRow
                     key={word.id}
-                    set={set}
-                    word={word}
-                    isLocked={phraseGate(set, access) === "locked"}
+                    way={
+                      isLocked
+                        ? { to: "/plans", search: { set: set.id } }
+                        : { to: "/phrases/words/$id", params: { id: set.id } }
+                    }
+                    name={`word/${word.id}`}
+                    title={word.meaning}
+                    from={set.title}
+                    isLocked={isLocked}
                     focusReturn={focusReturn}
                   />
                 );
@@ -115,6 +128,22 @@ export function FoundWords({ found, source, children }: FoundWordsProps) {
         </FoundPart>
       )}
       {found.sets.length > 0 && <FoundPart heading="Sets">{children}</FoundPart>}
+      {found.phrases.length > 0 && (
+        <FoundPart heading="Phrases">
+          <ul>
+            {found.phrases.map(({ phrase, topic }) => (
+              <PhraseFound
+                key={phrase.id}
+                phrase={phrase}
+                topic={topic}
+                isLocked={phraseGate(phrase, access) === "locked"}
+                memory={memory}
+                focusReturn={focusReturn}
+              />
+            ))}
+          </ul>
+        </FoundPart>
+      )}
     </>
   );
 }
@@ -126,10 +155,10 @@ export interface FoundStatusProps {
 
 /** Says what was found. It stands under the field all the time, because a new line is often not read. */
 export function FoundStatus({ found }: FoundStatusProps) {
-  const isNothing = found !== undefined && found.words.length + found.sets.length === 0;
+  const isNothing = found !== undefined && countFound(found) === "";
   return (
     <p role="status" className={isNothing ? "pt-3.5 text-ui-lead text-pretty" : "sr-only"}>
-      {isNothing ? "No word found. Try another English word." : found && countFound(found)}
+      {isNothing ? "Nothing found. Try another English word." : found && countFound(found)}
     </p>
   );
 }
@@ -170,31 +199,70 @@ function FoundPart({ heading, ref, children }: FoundPartProps) {
   );
 }
 
-interface SilentRowProps extends FoundWord {
+interface PhraseFoundProps extends FoundPhrase {
   isLocked: boolean;
+  memory: StageMemory;
   focusReturn: FocusReturn;
 }
 
-/** A word without its Thai. A locked one leads to the Thailand Pass, any other to its set. */
-function SilentRow({ set, word, isLocked, focusReturn }: SilentRowProps) {
-  const opener = useOpener(focusReturn, openerIn(wordsList, `word/${word.id}`));
+/** A phrase that was found. It opens large, and Back leads here again. */
+function PhraseFound({ phrase, topic, isLocked, memory, focusReturn }: PhraseFoundProps) {
+  return (
+    <SilentRow
+      way={phraseLink(phrase.id, isLocked, wordsList)}
+      name={`phrase/${phrase.id}`}
+      title={asTitle(phrase.meaning)}
+      from={topic.title}
+      isLocked={isLocked}
+      focusReturn={focusReturn}
+      {...(!isLocked && { onOpen: () => memory.playNext(phrase.id) })}
+    />
+  );
+}
+
+interface SilentRowProps {
+  way: SilentWay;
+  /** Its name in the list, under which it takes the focus back. */
+  name: string;
+  title: string;
+  /** The set or the Topic it is from. */
+  from: string;
+  isLocked: boolean;
+  focusReturn: FocusReturn;
+  /** Hears a plain click on a phrase, which opens. A row with it has an arrow. */
+  onOpen?: () => void;
+}
+
+type SilentWay = Pick<LinkProps, "to" | "params" | "search">;
+
+/** A row without Thai: a word whose Thai is not here, or a phrase. A locked one leads to the Thailand Pass. */
+function SilentRow({ way, name, title, from, isLocked, focusReturn, onOpen }: SilentRowProps) {
+  const opener = useOpener(focusReturn, openerIn(wordsList, name));
   return (
     <li data-slot="silent-word-row">
       <Link
-        {...(isLocked
-          ? ({ to: "/plans", search: { set: set.id } } as const)
-          : ({ to: "/phrases/words/$id", params: { id: set.id } } as const))}
-        {...opener}
-        aria-label={[word.meaning, set.title, ...(isLocked ? ["locked"] : [])].join(", ")}
+        {...way}
+        ref={opener.ref}
+        onClick={(event) => {
+          opener.onClick(event);
+          if (isPlainClick(event)) onOpen?.();
+        }}
+        aria-label={[title, from, ...(isLocked ? ["locked"] : [])].join(", ")}
         className="flex min-h-16 items-center rounded-[20px] py-2 pl-4 transition-colors duration-120 ease-settle wrap-anywhere touch-control hover:bg-muted active:bg-tab-pill"
       >
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className="text-ui-lead text-muted-foreground">{word.meaning}</span>
-          <span className="text-ui-sm text-muted-foreground">{set.title}</span>
+          <span className={cn("text-ui-lead", onOpen === undefined && "text-muted-foreground")}>
+            {title}
+          </span>
+          <span className="text-ui-sm text-muted-foreground">{from}</span>
         </span>
-        {isLocked && (
+        {(isLocked || onOpen !== undefined) && (
           <span className="flex size-11 shrink-0 items-center justify-center text-muted-foreground">
-            <LockIcon className="size-4.5" />
+            {isLocked ? (
+              <LockIcon className="size-4.5" />
+            ) : (
+              <Chevron direction="forward" className="size-5.5" />
+            )}
           </span>
         )}
       </Link>
