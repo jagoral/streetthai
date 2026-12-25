@@ -16012,6 +16012,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "111f56fd13f07c5a9285fc8bf60ddb6b802da0e5e3ee0d5f9e17ade68a01bfa4",
+      "backTranslation": {
+        "line": "It's too small.",
+        "replies": ["Try a bigger one than this and see.", "The fabric can stretch, you know."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "top-up": [

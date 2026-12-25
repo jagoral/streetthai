@@ -8,7 +8,7 @@ export const coloursClothes: MapTopic = {
   promise: "Get the colour and the size you want.",
   bestKnown: "have-a-bigger-one",
   story:
-    "Two rows on, you and Nat both need a shirt for the temple. You cannot agree on a colour. The first one is too tight, and the red one wins.",
+    "Two rows on, you and Nat both need a shirt for the temple. You cannot agree on a colour. The first one is too small, and the red one wins.",
   cultureNotes: [],
   scenes: [
     {
@@ -103,9 +103,10 @@ export const coloursClothes: MapTopic = {
         },
         {
           id: "too-tight",
-          meaning: "It's too tight.",
-          intent: "Say a piece of clothing does not fit because it is too small.",
-          hint: "Keep the line, the Word Meanings, the tip and the second reply. The first reply: try, piece of clothing, bigger than this. Do not use the loanword for size: nobody can confirm its tone. The Word Meaning of bpai is too_much. The tip says that bpai here means too much, not go, and gives lǔam, loose, to swap in.",
+          meaning: "It's too small.",
+          intent:
+            "Say that a piece of clothing does not fit because it is too small: small, too much. The shortest everyday line.",
+          hint: "Do not use the word for tight: the recorded voice makes it sound like the word for drive. Use the plain word for small. The Word Meaning of the last word is too_much. The tip says that bpai here means too much, not go, and gives yài, big, to swap in. The first reply: try, piece of clothing, bigger than this. Keep the second reply. Do not use the loanword for size: nobody can confirm its tone.",
           sentence: "statement",
           to: "seller",
           verbs: [],
