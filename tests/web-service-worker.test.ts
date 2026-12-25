@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { createContentCatalog } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { fileURLToPath } from "node:url";
+import { brotliDecompressSync } from "node:zlib";
 import { test } from "vitest";
 import { startWorker } from "./fake-worker.ts";
 
@@ -108,6 +109,22 @@ test("a phone stores the whole app with a few requests, however many files the a
     worker.asked.length <= 15,
     `the install needs ${worker.asked.length} requests, and a browser may send only 3 at a time`,
   );
+});
+
+test("every bundle has a Brotli file of the same content, and the pages take a tenth of their size", () => {
+  const bundles = globSync("assets/precache-*.json", { cwd: publicDir });
+  assert.ok(bundles.length > 0);
+  let pages = 0;
+  let compressed = 0;
+  for (const bundle of bundles) {
+    const file = readFileSync(join(publicDir, bundle));
+    const brotli = readFileSync(join(publicDir, `${bundle}.br`));
+    assert.ok(brotliDecompressSync(brotli).equals(file), `${bundle}.br differs from its bundle`);
+    if (!file.includes('"type":"text/html')) continue;
+    pages += file.length;
+    compressed += brotli.length;
+  }
+  assert.ok(compressed * 10 <= pages, `${compressed} bytes of ${pages}`);
 });
 
 test("the built service worker answers every address it stores without a signal, with the file of the build", async () => {

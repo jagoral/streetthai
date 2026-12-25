@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { extname, join } from "node:path";
+import { brotliCompressSync, constants } from "node:zlib";
 import type { Bundle, BundledFile } from "./store-bundles.ts";
 
 /**
@@ -19,6 +20,7 @@ export async function writePrecacheBundles(publicDir: string): Promise<void> {
     const hash = createHash("sha256").update(json).digest("hex").slice(0, 8);
     const address = `/assets/precache-${index}-${hash}.json`;
     writeFileSync(join(publicDir, address), json);
+    writeFileSync(join(publicDir, `${address}.br`), inBrotli(json));
     return { address, keys: bundled.map(({ key }) => key) };
   });
   const built = await Bun.build({
@@ -30,6 +32,19 @@ export async function writePrecacheBundles(publicDir: string): Promise<void> {
   const [install] = built.outputs;
   if (install === undefined) throw new PrecacheBundleError("the install code did not build");
   writeFileSync(swPath, `${await install.text()}\n${worker}`);
+}
+
+/**
+ * The server sends this file to every browser that reads Brotli. The hosts in front of it only use gzip,
+ * which looks back 32 kB and so never sees that one page is nearly the same as the last.
+ */
+function inBrotli(json: string): Buffer {
+  return brotliCompressSync(json, {
+    params: {
+      [constants.BROTLI_PARAM_QUALITY]: 9,
+      [constants.BROTLI_PARAM_LGWIN]: constants.BROTLI_MAX_WINDOW_BITS,
+    },
+  });
 }
 
 /** Bundles stay small enough that a phone reads one with ease, and that a lost signal costs little. */
