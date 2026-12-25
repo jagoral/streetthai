@@ -453,7 +453,7 @@ interface ToneForm {
 }
 
 /** Words whose spoken tone the letters do not show and no chapter or corpus entry fixes. */
-const awaitingNativeVerdict = ["คลาส", "ชาร์จ", "ตำรวจ", "พาสปอร์ต", "มิเตอร์", "สลิป"];
+const awaitingNativeVerdict = ["คลาส", "ชาร์จ", "ตำรวจ", "พาสปอร์ต", "มังสวิรัติ", "มิเตอร์", "สลิป"];
 
 const packsDir = join(import.meta.dirname, "../../../src/content/packs");
 const committedLines: readonly ToneLine[] = readdirSync(packsDir)

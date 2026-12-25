@@ -1695,7 +1695,7 @@
     "id": "about-me",
     "automatedChecksPassed": true,
     "spotCheck": null,
-    "isWhole": false,
+    "isWhole": true,
     "topic": {
       "title": "About me",
       "access": "pass",
@@ -1710,7 +1710,13 @@
         {
           "id": "getting-to-know-you",
           "title": "Getting to know you",
-          "phrases": ["im-thirty", "came-with-partner", "not-married-yet", "younger-brother"]
+          "phrases": [
+            "im-thirty",
+            "came-with-partner",
+            "what-to-call-you",
+            "not-married-yet",
+            "younger-brother"
+          ]
         },
         {
           "id": "your-thai",
@@ -1721,6 +1727,11 @@
             "said-that-right",
             "like-thailand"
           ]
+        },
+        {
+          "id": "what-you-eat",
+          "title": "What you eat",
+          "phrases": ["dont-eat-meat", "dont-eat-pork", "dont-eat-beef", "vegetarian", "eat-jee"]
         }
       ],
       "bestKnown": "speak-a-little-thai",
@@ -1842,6 +1853,16 @@
         "replies": 2
       },
       {
+        "id": "what-to-call-you",
+        "status": "generated",
+        "meaning": "What should I call you?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
         "id": "not-married-yet",
         "status": "generated",
         "meaning": "I'm not married yet.",
@@ -1898,6 +1919,56 @@
         "tones": {
           "male": "falling",
           "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "dont-eat-meat",
+        "status": "generated",
+        "meaning": "I don't eat meat.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "dont-eat-pork",
+        "status": "generated",
+        "meaning": "I don't eat pork.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "dont-eat-beef",
+        "status": "generated",
+        "meaning": "I don't eat beef.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "vegetarian",
+        "status": "generated",
+        "meaning": "I'm vegetarian.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "eat-jee",
+        "status": "generated",
+        "meaning": "I eat strict vegan food (jee).",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
         },
         "replies": 2
       }
