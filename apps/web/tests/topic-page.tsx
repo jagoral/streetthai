@@ -71,6 +71,7 @@ export function topicOfCards(phrases: readonly TopicPhrase[]): TopicSummary {
           },
           replies: replyVariants.length,
         })),
+        buildUps: [],
       },
     ],
     bestKnown: {

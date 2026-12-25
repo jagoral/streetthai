@@ -1,6 +1,7 @@
 import type { BuildMode } from "./build-mode.ts";
 import { freeTopics } from "./data/free-topics.ts";
 import { notYetLive } from "./data/not-yet-live.ts";
+import { stepId } from "./library-index.ts";
 import { isLiveReady, missingForLive } from "./live-ready.ts";
 import type { StudioPack } from "./schema.ts";
 
@@ -16,9 +17,10 @@ export class LibraryError extends Error {
 }
 
 /**
- * Refuses to build a library that breaks a rule. In every build each id is used once and exactly the
- * `freeTopics` are free. A live build also shows phrases in both free Topics, sells some, and leaves out no pack
- * that is not on the `waiting` list, so a Topic somebody paid for never disappears unnoticed.
+ * Refuses to build a library that breaks a rule. In every build each id is used once, a Build-up says only
+ * lines that the library has, and exactly the `freeTopics` are free. A live build also shows phrases in both
+ * free Topics, sells some, and leaves out no pack that is not on the `waiting` list, so a Topic somebody
+ * paid for never disappears unnoticed.
  */
 export function checkLibrary(
   mode: BuildMode,
@@ -32,6 +34,7 @@ export function checkLibrary(
       (id) => `The Scene ${id} is there twice.`,
     ),
     ...packs.flatMap(accessProblems),
+    ...lostSteps(packs),
     ...(mode === "live" ? liveProblems(packs, waiting) : []),
   ];
   if (problems.length > 0) throw new LibraryError(problems);
@@ -42,6 +45,20 @@ function itemIds({ phrases, prices, dishes, words, buildUps }: StudioPack): read
     ...[...phrases, ...prices, ...words, ...buildUps].map(({ id }) => id),
     ...dishes.map(({ slug }) => slug),
   ];
+}
+
+function lostSteps(packs: readonly StudioPack[]): readonly string[] {
+  const said = new Set(
+    packs.flatMap(({ words, phrases }) => [...words, ...phrases].map(({ id }) => id)),
+  );
+  return packs
+    .flatMap(({ buildUps }) => buildUps)
+    .flatMap(({ id, steps }) =>
+      steps
+        .map(stepId)
+        .filter((step) => !said.has(step))
+        .map((step) => `The Build-up ${id} says ${step}, which no pack has.`),
+    );
 }
 
 function accessProblems({ id, topic }: StudioPack): readonly string[] {

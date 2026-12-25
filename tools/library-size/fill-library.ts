@@ -2,13 +2,20 @@ import { readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import {
   indexOf,
+  lineWords,
   parseStudioPack,
   type PhraseCard,
   type PhraseLine,
   type StudioPack,
   type Voice,
+  type WordCard,
 } from "../../packages/content/index.ts";
-import { topics, type MapPhrase } from "../../packages/content-pipeline/library-map.ts";
+import {
+  buildUps,
+  topics,
+  type MapPhrase,
+  type MapWord,
+} from "../../packages/content-pipeline/library-map.ts";
 
 /** Thrown when the command would overwrite the packs of the working copy it runs in. */
 class WorkingCopyError extends Error {
@@ -22,13 +29,15 @@ class WorkingCopyError extends Error {
 
 /**
  * Fills a checkout with a pack for every Topic of the library map, so its build has the size the app
- * will have. Each phrase of the map gets its own id, meaning and clip addresses and the lines of a
- * published card, so nothing here is new Thai. The result is measured and never committed.
+ * will have. Each phrase of the map, and each step of its Build-ups, gets its own id, meaning and clip
+ * addresses and the lines of a published card, so nothing here is new Thai. Every word gets a Word
+ * Meaning of usual length. The result is measured and never committed.
  */
 const repoRoot = resolve(import.meta.dirname, "../..");
 const root = resolve(process.argv[2] ?? repoRoot);
 if (root === repoRoot && process.env["CI"] !== "true") throw new WorkingCopyError();
 
+const usualMeanings = ["or not?", "scan", "holy basil", "pay"];
 const packsFolder = join(root, "src/content/packs");
 const names = (await readdir(packsFolder)).toSorted();
 const published = await Promise.all(
@@ -51,6 +60,12 @@ console.log(
 );
 
 function packOf({ id, title, access, story, scenes, bestKnown }: (typeof topics)[number]) {
+  const phrases = scenes.flatMap((scene) => scene.phrases);
+  const own = buildUps.filter(({ steps }) =>
+    steps.some(
+      (step) => "phraseId" in step && phrases.some((phrase) => phrase.id === step.phraseId),
+    ),
+  );
   return parseStudioPack({
     id,
     automatedChecksPassed: true,
@@ -68,10 +83,23 @@ function packOf({ id, title, access, story, scenes, bestKnown }: (typeof topics)
       })),
       bestKnown,
     },
-    phrases: scenes.flatMap(({ phrases }) => phrases).map(cardOf),
+    phrases: phrases.map(cardOf),
     prices: [],
     dishes: [],
+    words: own.flatMap(({ steps }) =>
+      steps.flatMap((step, index) => ("id" in step ? [wordOf(step, index)] : [])),
+    ),
+    buildUps: own.map(({ verb, steps }) => ({
+      id: `build-up-${verb}`,
+      steps: steps.map((step) => ("id" in step ? { word: step.id } : { phrase: step.phraseId })),
+    })),
   });
+}
+
+function wordOf({ id, meaning }: MapWord, index: number): WordCard {
+  const model = cards[(id.length + index) % cards.length];
+  if (model === undefined) throw new TypeError("the packs have no phrase");
+  return { id, status: "generated", meaning, lines: withMeanings(linesOf(model.lines, id)) };
 }
 
 function cardOf(phrase: MapPhrase, index: number): PhraseCard {
@@ -81,7 +109,7 @@ function cardOf(phrase: MapPhrase, index: number): PhraseCard {
     ...model,
     id: phrase.id,
     meaning: phrase.meaning,
-    lines: linesOf(model.lines, phrase.id),
+    lines: withMeanings(linesOf(model.lines, phrase.id)),
     replyVariants: model.replyVariants.map((reply, at) => ({
       ...reply,
       lines: linesOf(reply.lines, `${phrase.id}-reply-${at + 1}`),
@@ -97,6 +125,15 @@ function linesOf<Line extends ClippedLine>(
     male: lineOf(lines.male, `${name}-male`),
     female: lineOf(lines.female, `${name}-female`),
   };
+}
+
+function withMeanings(lines: Readonly<Record<Voice, PhraseLine>>): Record<Voice, PhraseLine> {
+  return { male: explained(lines.male), female: explained(lines.female) };
+}
+
+function explained(line: PhraseLine): PhraseLine {
+  const words = lineWords(line).filter(({ isParticle }) => !isParticle);
+  return { ...line, wordMeanings: words.map((_word, index) => usualMeanings[index % 4] ?? "") };
 }
 
 function lineOf<Line extends ClippedLine>(line: Line, name: string): Line {

@@ -12,16 +12,20 @@ export {
   createContentCatalog,
   libraryFrom,
   type BestKnownLine,
+  type BuildUpSummary,
   type ContentCatalog,
+  type LoadedBuildUp,
   type LoadedTopic,
   type PhraseSummary,
   type SceneSummary,
+  type StepCard,
   type TopicPhrase,
   type TopicSummary,
 } from "./lib/loader.ts";
 export { particleScript } from "./lib/data/particles.ts";
 export type { PackEntry, PackLibrary } from "./lib/packs.ts";
 export { indexOf, type LibraryIndex, type Stroke } from "./lib/library-index.ts";
+export { lineWords, matchWords, type LineWord, type WordedLine } from "./lib/line-words.ts";
 export { parseStudioPack, StudioPackError } from "./lib/parse/studio-pack.ts";
 export { phraseGate, type PaidAccess, type PhraseGate } from "./lib/phrase-gate.ts";
 export { politeWords, type PoliteWord } from "./lib/data/polite-words.ts";

@@ -185,6 +185,7 @@ function topicOf(
         tones: { male: "mid", female: "mid" },
         replies: 0,
       })),
+      buildUps: [],
     })),
     bestKnown: { id, meaning: id, strokes: { male: [], female: [] } },
   };
