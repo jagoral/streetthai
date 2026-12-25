@@ -84,8 +84,7 @@ describe("the ways in", () => {
     const place = window.scrollY;
     await numbers.click();
     await page.getByRole("link", { name: /in a phrase/ }).click();
-    await page.getByRole("link", { name: /They may say/ }).click();
-    await link("Back to the phrase").click();
+    await page.getByRole("button", { name: /^They may say: / }).click();
     await link("Back to Numbers").click();
     await link(`Back to ${title}`).click();
     await expect.poll(app.address).toBe(`/topics/${id}`);
@@ -183,12 +182,12 @@ describe("one set", () => {
     const place = window.scrollY;
     await last.click();
     await expect.element(heading("I like mango best")).toBeVisible();
-    await page.getByRole("link", { name: /They may say/ }).click();
-    await page.getByRole("link", { name: "Back to the phrase" }).click();
+    await page.getByRole("button", { name: /^They may say: / }).click();
     for (const way of ["Back to Fruit", "Done"]) {
+      const title = page.getByRole("heading", { level: 1 }).element().textContent;
       swipeToNext();
       await framesPassed();
-      await expect.element(heading("I like mango best")).toBeVisible();
+      await expect.element(heading(title ?? "")).toBeVisible();
       await page.getByRole("link", { name: way, exact: true }).click();
       await expect.element(heading("Fruit")).toBeInTheDocument();
       expect(app.address()).toBe("/phrases/words/fruits");

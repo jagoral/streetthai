@@ -145,26 +145,6 @@ test("the player plays the learner's line, and a preview clip is labelled on the
   await expect.element(play).toHaveAttribute("aria-pressed", "false");
 });
 
-test("the card offers only Back, More, They may say, Slower, Play and the way on", async () => {
-  const card = await longestCard();
-  const [reply] = card.replyVariants;
-  if (reply === undefined) throw new Error("the card has no Reply Variants");
-  mountCard(card, new FakeAudioPlayer());
-  await expect.element(page.getByRole("button", { name: "Play your line" })).toBeVisible();
-
-  const controls = [...document.querySelectorAll("a, button")];
-  expect(
-    controls.map((control) => control.getAttribute("aria-label") ?? control.textContent),
-  ).toEqual([
-    "Back to First days",
-    "More",
-    `They may say ${asTitle(reply.meaning)}`,
-    "Slower",
-    "Play your line",
-    "Done",
-  ]);
-});
-
 test("Slower stays on until tapped again and fills instead of drawing an outline", async () => {
   const audio = new FakeAudioPlayer();
   mountCard(cardWithClip("male"), audio);
@@ -291,8 +271,8 @@ test("the voice chosen in More is the one the card shows and plays", async () =>
   mountCard(card, audio);
   await page.getByRole("button", { name: "Slower" }).click();
   await page.getByRole("button", { name: "More" }).click();
-  await page.getByRole("button", { name: "Voice Male" }).click();
-  await expect.element(page.getByRole("button", { name: "Voice Female" })).toBeVisible();
+  await page.getByRole("button", { name: "Your voice Male" }).click();
+  await expect.element(page.getByRole("button", { name: "Your voice Female" })).toBeVisible();
   await userEvent.keyboard("{Escape}");
   await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
 

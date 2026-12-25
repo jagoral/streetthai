@@ -1,18 +1,13 @@
 import { phraseGate, type TopicPhrase } from "@streetthai/content";
-import {
-  Navigate,
-  Outlet,
-  createFileRoute,
-  notFound,
-  redirect,
-  useLocation,
-} from "@tanstack/react-router";
+import { Navigate, createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useAccess } from "../billing/access-store.ts";
 import { ScreenFrame } from "../components/screen-frame.tsx";
 import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
+import { PhrasePageOnPhone } from "../features/phrases/phrase-page-on-phone.tsx";
 import { PhraseVoicesProvider, usePhraseVoices } from "../features/phrases/phrase-voices.tsx";
 import { PhrasesDesktop } from "../features/phrases/phrases-desktop.tsx";
+import { useAtReplies } from "../features/phrases/use-at-replies.ts";
 import { readListSearch } from "../features/saved/list-search.parse.ts";
 import { listSearch, originSearch } from "../features/saved/list-search.ts";
 import { useListName, useSetBehind } from "../features/saved/use-list-name.ts";
@@ -83,7 +78,7 @@ function PhraseOnPhone() {
   if (gate === "locked") {
     return <Navigate to="/plans" search={{ phrase: card.id, ...listSearch(list) }} replace />;
   }
-  return <Outlet />;
+  return <PhrasePageOnPhone />;
 }
 
 function PhraseOnDesktop() {
@@ -94,7 +89,7 @@ function PhraseOnDesktop() {
   const voices = usePhraseVoices();
   const saved = useSavedHere();
   const set = useSetBehind(content.wordSets);
-  const opensReplies = useLocation({ select: ({ pathname }) => pathname.endsWith("/replies") });
+  const opensReplies = useAtReplies();
   if (phraseGate(card, access) === "locked") {
     return <Navigate to="/plans" search={{ phrase: card.id, ...listSearch(saved.list) }} replace />;
   }

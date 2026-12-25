@@ -14,7 +14,7 @@ useAppPage("streetthai-word-by-word-test");
 const scan = "/phrases/pay-by-scan";
 const row = page.getByRole("button", { name: "Word by word" });
 const more = page.getByRole("button", { name: "More" });
-const words = page.getByRole("list", { name: "Word by word" });
+const words = page.getByRole("list", { name: /^(?:Word by word$|You say: )/ });
 
 test("on a phone the row opens in place, a tap on a word plays it, and the next phrase keeps it open", async () => {
   await page.viewport(390, 844);
@@ -41,7 +41,7 @@ test("on a phone the row opens in place, a tap on a word plays it, and the next 
   await expect.element(row).toHaveAttribute("aria-expanded", "true");
 });
 
-test("on the replies More explains the large line, says whose it is, and has no row for a line without meanings", async () => {
+test("More explains the large line, also a reply, says whose it is, and has no row for a line without meanings", async () => {
   await page.viewport(390, 844);
   const { audio } = await mountApp(`${scan}/replies`, { content: meantReplyCatalog });
   await more.click();
@@ -55,13 +55,13 @@ test("on the replies More explains the large line, says whose it is, and has no 
   expect(audio.parts).toEqual([{ from: starts?.[2], to: ends?.[3] }]);
 
   await userEvent.keyboard("{Escape}");
-  await page.getByRole("button", { name: "Next reply" }).click();
+  await page.getByRole("button", { name: /^or: / }).click();
   await more.click();
   await expect.element(page.getByRole("button", { name: "Show to Local" })).toBeVisible();
   await expect.element(row).not.toBeInTheDocument();
 
   await userEvent.keyboard("{Escape}");
-  await page.getByRole("button", { name: /^Play: Can I pay by scanning/ }).click();
+  await page.getByRole("button", { name: /^You say: Can I pay by scanning/ }).click();
   await more.click();
   await expect.element(row).toHaveAttribute("aria-expanded", "true");
   const yours = page.getByRole("list", { name: "You say: Can I pay by scanning a QR code?" });

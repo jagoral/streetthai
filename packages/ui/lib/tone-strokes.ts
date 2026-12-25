@@ -76,6 +76,30 @@ export const phraseSizes = {
   },
 } as const satisfies Readonly<Record<string, PhraseSize>>;
 
+/** The size of a phrase with words of `word` px, between those of `phraseSizes`. */
+export function phraseSizeAt(word: number): PhraseSize {
+  const [larger, smaller] =
+    word >= phraseSizes.long.word
+      ? [phraseSizes.phrase, phraseSizes.long]
+      : [phraseSizes.long, phraseSizes.list];
+  const share = (word - smaller.word) / (larger.word - smaller.word);
+  const at = (length: keyof PhraseSize) =>
+    smaller[length] + (larger[length] - smaller[length]) * share;
+  return {
+    word,
+    wordLineHeight: at("wordLineHeight"),
+    high: at("high"),
+    stroke: at("stroke"),
+    rowHeight: at("rowHeight"),
+    strokesTop: at("strokesTop"),
+    wordsTop: at("wordsTop"),
+    ring: at("ring"),
+    ringLine: at("ringLine"),
+    ball: at("ball"),
+    ballEdge: at("ballEdge"),
+  };
+}
+
 /**
  * The SVG path of a tone's stroke, in `ToneStrokePoint` units. With `progress` it stops at
  * `toneStrokePoint(tone, progress)`.

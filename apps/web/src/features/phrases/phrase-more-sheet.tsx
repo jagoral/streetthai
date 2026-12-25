@@ -29,9 +29,9 @@ export interface PhraseMoreSheetProps {
   playback: ClipPlayback;
   voice: Voice;
   onVoiceChange: (voice: Voice) => void;
-  /** The voice of the Reply Variants, on a screen that plays them. */
+  /** The voice of the Reply Variants, for a card that has them. */
   reply?: VoiceSetting;
-  /** The line that Word by word explains, on a screen with more lines than the learner's own. */
+  /** The large line, which Word by word explains, for a card with more lines than the learner's own. */
   explained?: ExplainedLine;
 }
 
@@ -46,7 +46,7 @@ export interface VoiceSetting {
 
 /**
  * The More button of a Phrase Card and its sheet: the line word by word, Show to Local, which opens the Thai full screen, the
- * voice of the learner's line, in the exchange also the voice of the other person, and the Tip. A tap on
+ * voice of the learner's line, on a card with replies also the voice of the other person, and the Tip. A tap on
  * a voice switches it in place. A clip that plays goes on while the sheet is open. Closing either sheet
  * gives the focus back to the button, and Show to Local keeps it while it is open.
  */

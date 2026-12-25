@@ -202,15 +202,18 @@ test("Saved says nothing about being empty until the saves are read", async () =
   await expect.element(page.getByRole("button", { name: "Play: How much is this?" })).toBeVisible();
 });
 
-test("a phrase opened from Saved goes back to Saved, also after its replies and a reload", async () => {
-  const app = await mountApp("/phrases/how-much/replies?list=saved", { saved: ["how-much"] });
-  await page.getByRole("link", { name: "Back to the phrase" }).click();
+test("the address of the replies opens the phrase with the first one large, and stays inside Saved", async () => {
+  const app = await mountApp("/phrases/pay-cash/replies?list=saved", {
+    saved: ["how-much", "pay-cash"],
+  });
+  const reply = page.getByRole("button", { name: /^They may say: / });
+  await expect.element(reply).toHaveAttribute("aria-current", "true");
+  expect(app.audio.started).toEqual([]);
   await expect.element(save).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("link", { name: "Next phrase", exact: true }).click();
+  await expect.element(heading("How much is this?")).toBeVisible();
   expect(app.address()).toBe("/phrases/how-much?list=saved");
-  await page.getByRole("link", { name: /^They may say/ }).click();
-  await expect.element(page.getByRole("link", { name: "Back to the phrase" })).toBeVisible();
-  expect(app.address()).toBe("/phrases/how-much/replies?list=saved");
-  await page.getByRole("link", { name: "Back to the phrase" }).click();
+  await expect.element(reply).not.toHaveAttribute("aria-current");
   await page.getByRole("link", { name: "Back to Saved" }).click();
   await expect.element(heading("Saved")).toBeVisible();
 });

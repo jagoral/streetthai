@@ -3,6 +3,7 @@ import { committedLibrary } from "@streetthai/content/committed";
 import {
   designTokens,
   designTokensCss,
+  phraseSizeAt,
   phraseSizes,
   tones,
   toneStrokePath,
@@ -178,7 +179,7 @@ describe("every line of the frozen pack, and the extremes of newer content, at 3
     await zoomText(zoom);
     for (const { name, screen } of screens) {
       await mountScreen(screen);
-      const rowWidth = cssWidth(phraseElement());
+      const rowWidth = roomOf(phraseElement());
       for (const word of brokenWords()) {
         const widths = [...word.children].map(cssWidth);
         expect(
@@ -285,6 +286,14 @@ function cssWidth(element: Element): number {
   return Number.parseFloat(getComputedStyle(element).width);
 }
 
+/** The width that a row may take, also when the phrase is set narrower to make its rows even. */
+function roomOf(phrase: Element): number {
+  const column = phrase.parentElement;
+  if (column === null) return cssWidth(phrase);
+  const { paddingLeft, paddingRight } = getComputedStyle(column);
+  return cssWidth(column) - Number.parseFloat(paddingLeft) - Number.parseFloat(paddingRight);
+}
+
 function expectNothingCut(name = ""): void {
   expect(document.documentElement.scrollWidth, `${name}: page width`).toBeLessThanOrEqual(
     window.innerWidth,
@@ -301,10 +310,10 @@ function expectNothingCut(name = ""): void {
 }
 
 function expectStrokesApart(name: string): void {
-  const strokeWidth = Object.entries(phraseSizes).find(
-    ([key]) => key === sizeOf(phraseElement()),
-  )?.[1].stroke;
-  if (strokeWidth === undefined) throw new Error("the phrase has no known size");
+  const size = sizeOf(phraseElement());
+  const named = Object.entries(phraseSizes).find(([key]) => key === size)?.[1];
+  const { stroke: strokeWidth } = named ?? phraseSizeAt(Number(size));
+  expect(strokeWidth, `${name}: known size`).toBeGreaterThan(0);
   const zoom = Number(document.documentElement.style.getPropertyValue("zoom") || "1");
   const lines = toneElements().map((element) => {
     const tone = tones.find((candidate) => candidate === element.dataset["tone"]);

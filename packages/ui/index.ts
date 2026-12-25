@@ -9,6 +9,7 @@ export {
   type TokenGroup,
 } from "./lib/design-tokens.ts";
 export {
+  phraseSizeAt,
   phraseSizes,
   toneStrokePath,
   toneStrokePoint,

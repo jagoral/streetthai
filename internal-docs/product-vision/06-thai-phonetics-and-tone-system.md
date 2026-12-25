@@ -58,9 +58,11 @@ Doubled letters always signal a long vowel (~2× duration):
 
   | Size | Used for |
   | :--- | :--- |
-  | `phrase` | The Phrase Card, the dish page |
-  | `long` | Long phrases, the chosen line of an exchange |
-  | `list` | The Phrases list, the other line of an exchange, price answers, words too wide for `long` |
+  | `phrase` | The Phrase Card on a desktop, the dish page |
+  | `long` | Long phrases |
+  | `list` | The Phrases list, price answers, words too wide for `long` |
+
+  The large line of a Phrase Card on a phone takes a size of its own between 48 and 23 px, the largest at which the whole card stands on the screen ([`card-fit.ts`](../../apps/web/src/features/phrases/card-fit.ts)). `phraseSizeAt` gives its stroke in the same proportion.
 
 - **Rows break between words:** syllables of one word join with a hyphen in `foreground`. A row breaks after a hyphen only when the word is wider than a row at every size, which happens at 150% and 200% text. A syllable is never split.
 - **Mid is ink:** the mid tone uses the body `foreground` colour, mirroring the romanisation, where mid has no diacritic. Only the four marked tones get a hue.
