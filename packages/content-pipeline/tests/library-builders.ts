@@ -236,7 +236,7 @@ export function gateProblems(library: Library): readonly string[] {
 function briefsOf(pack: StudioPack): ManifestItem[] {
   const spoken = { situation: "In a taxi", intent: "Say it.", sentence: "statement" } as const;
   return cardsOf(pack).map(([id, card]): ManifestItem => {
-    if ("slug" in card) return { kind: "dish", id, name: card.name, description: "A dish" };
+    if ("slug" in card) return { kind: "dish", id, name: card.name, description: card.description };
     if ("amount" in card) {
       return { kind: "price", id, amount: card.amount, reading: "full", situation: "At a stall" };
     }

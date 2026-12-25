@@ -54,6 +54,7 @@ export {
   clipSchema,
   clipSources,
   clipTimingSchema,
+  dishDescriptionSchema,
   dishSchema,
   dishSentenceSchema,
   mostReplies,

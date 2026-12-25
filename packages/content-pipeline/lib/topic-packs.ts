@@ -118,6 +118,12 @@ interface WaitingCut {
   readonly waitsFor: string;
 }
 
+/** A dish with the description the manifest has now, which needs no new clip. */
+function described(card: LibraryCard, item: Topic["items"][number]): LibraryCard {
+  if (item.kind !== "dish" || !("slug" in card)) return card;
+  return { ...card, description: item.description };
+}
+
 interface Published {
   readonly library: Library;
   /** Every published card that nobody cut. */
@@ -126,9 +132,10 @@ interface Published {
 
 function refreshedPack(topic: Topic, { library, cards }: Published): StudioPack | undefined {
   const { decisions, aiApprovals, published } = library;
-  const own = topic.items.flatMap(({ id, kind }) => {
-    const card = cards.get(id);
-    return card === undefined ? [] : [{ id, kind, card }];
+  const own = topic.items.flatMap((item) => {
+    const card = cards.get(item.id);
+    const { id, kind } = item;
+    return card === undefined ? [] : [{ id, kind, card: described(card, item) }];
   });
   if (own.length === 0) return undefined;
   const ofKind = (wanted: string) =>

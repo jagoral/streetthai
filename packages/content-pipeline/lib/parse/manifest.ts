@@ -1,5 +1,6 @@
 import {
   buildUpSchema,
+  dishDescriptionSchema,
   mostReplies,
   packTopicSchema,
   packWordSetSchema,
@@ -170,12 +171,12 @@ const priceSchema = z.strictObject({
   situation: english,
 });
 
-/** A dish to order. Learners see `name`; `description` tells the writer which dish it is. */
+/** A dish to order. Learners see `name` and `description`, which also tells the writer which dish it is. */
 const dishSchema = z.strictObject({
   kind: z.literal("dish"),
   id,
   name: english,
-  description: english,
+  description: dishDescriptionSchema,
 });
 
 const itemSchema = z.discriminatedUnion("kind", [
