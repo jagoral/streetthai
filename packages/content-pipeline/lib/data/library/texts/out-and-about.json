@@ -67,6 +67,23 @@
       }
     ]
   },
+  "harder-please": {
+    "meaning": "Harder, please.",
+    "tip": "Say it during the massage, not before it. When it is strong enough, say dii lɛ́ɛo, it's good now.",
+    "line": "แรง=rɛɛng:m=strong อีก=ìik:l=some_more หน่อย=nɔ̀i:l=a_little *",
+    "replies": [
+      {
+        "meaning": "Like this?",
+        "question": true,
+        "line": "แบบนี้=bɛ̀ɛp:l-níi:h ใช่=châi:f ไหม=mái:h *"
+      },
+      {
+        "meaning": "Is it strong enough?",
+        "question": true,
+        "line": "แรง=rɛɛng:m พอ=pɔɔ:m ไหม=mái:h *"
+      }
+    ]
+  },
   "have-a-booking": {
     "meaning": "I have a booking.",
     "tip": "Have your booking open on your phone, because the next question is often about the name.",
@@ -152,6 +169,23 @@
       }
     ]
   },
+  "please-stop": {
+    "meaning": "Please stop.",
+    "tip": "Say this to make them stop at once. To end the massage, say pɔɔ lɛ́ɛo, that's enough.",
+    "line": "หยุด=yùt:l=stop ก่อน=gɔ̀ɔn:l=first *",
+    "replies": [
+      {
+        "meaning": "Sorry! Are you OK?",
+        "question": true,
+        "line": "ขอโทษ=kɔ̌ɔ:r-tôot:f _ เป็น=bpen:m อะไร=à:l-rai:m ไหม=mái:h *"
+      },
+      {
+        "meaning": "OK, we will take a break.",
+        "question": false,
+        "line": "โอเค=oo:m-kee:m _ พัก=pák:h ก่อน=gɔ̀ɔn:l นะ=ná:h *"
+      }
+    ]
+  },
   "shoes-off-here": {
     "meaning": "Do I take my shoes off?",
     "tip": "Ask at the door and point at your shoes. If you hear mâi dtɔ̂ng (no need), keep them on.",
@@ -166,6 +200,23 @@
         "meaning": "No need.",
         "question": false,
         "line": "ไม่=mâi:f ต้อง=dtɔ̂ng:f ถอด=tɔ̀ɔt:l *"
+      }
+    ]
+  },
+  "softer-please": {
+    "meaning": "Softer, please.",
+    "tip": "Say it during the massage, as soon as you want less force.",
+    "line": "เบา=bao:m=gently ลง=long:m=down หน่อย=nɔ̀i:l=a_little *",
+    "replies": [
+      {
+        "meaning": "Is this OK?",
+        "question": true,
+        "line": "แบบนี้=bɛ̀ɛp:l-níi:h ได้=dâai:f ไหม=mái:h *"
+      },
+      {
+        "meaning": "Tell me if it is too strong.",
+        "question": false,
+        "line": "แรง=rɛɛng:m ไป=bpai:m บอก=bɔ̀ɔk:l นะ=ná:h *"
       }
     ]
   },

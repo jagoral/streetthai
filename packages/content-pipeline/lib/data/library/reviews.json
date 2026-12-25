@@ -554,6 +554,49 @@
       "date": "2026-12-25"
     }
   ],
+  "any-free-table": [
+    {
+      "textHash": "b3fc2aadc9e00a8565bc52ceb1c6327f4cd00cd7465d099a43a7c20d6ee989b0",
+      "backTranslation": {
+        "line": "Do you have a free table? (polite, male speaker)",
+        "replies": ["Yes. How many people?", "We're full. Can you wait?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "3e2bf7f4ed18750cf663f39057e4b100c8b77a97abfb5570262f9ab3907a0172",
+      "backTranslation": {
+        "line": "Do you have a free table? (polite, male speaker)",
+        "replies": [
+          "How many of you are there? (literally \"come how many people\")",
+          "We are full. Can you wait?"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "are-we-going-now": [
     {
       "textHash": "afa8373db289a95a10d167690e762ba283027fd1e0a852e1cc9179d992fe1ba6",
@@ -1474,6 +1517,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "book-a-table": [
+    {
+      "textHash": "d30568eecbd52dc94550d43e933a613030b1f55be0b66395bc8d0d1b893030b7",
+      "backTranslation": {
+        "line": "I'd like to book a table. (polite, male speaker)",
+        "replies": ["Which day?", "What name is the booking under?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "borrow-gloves": [
@@ -4759,6 +4823,27 @@
       "date": "2026-12-24"
     }
   ],
+  "for-four-people": [
+    {
+      "textHash": "155908987b69f047b1f46bab8926aee9b4b6f0c1b35d8e5a82e8ee3daecc2f2b",
+      "backTranslation": {
+        "line": "Four people. (polite, male speaker)",
+        "replies": ["Inside or outside?", "Okay, see you tonight."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "for-one-month": [
     {
       "textHash": "f03a0d333c02e93a6d25990e1027a51292b3f474fac9646b1fced2f0dd1ff260",
@@ -4824,6 +4909,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "for-tonight": [
+    {
+      "textHash": "60372f067a213ac0b800dcb14ee7e05b780e0960a472b8eb4e2cd0f549b8f53d",
+      "backTranslation": {
+        "line": "Tonight. (polite, male speaker)",
+        "replies": ["What time?", "Tonight is full. Is tomorrow okay?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "free-tonight": [
@@ -5658,6 +5764,27 @@
       "backTranslation": {
         "line": "Happy Songkran (Thai New Year).",
         "replies": ["Happy Songkran.", "Let's go out and have fun together, OK?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "harder-please": [
+    {
+      "textHash": "1952001dc0ae014347c44a23978bec9ba1034c874a587986d240934e12f7877e",
+      "backTranslation": {
+        "line": "A bit harder, please. (more force, as in a massage; polite, male speaker)",
+        "replies": ["Like this, right?", "Is it strong enough?"]
       },
       "scores": {
         "meaning": 2,
@@ -11903,6 +12030,52 @@
       "date": "2026-12-25"
     }
   ],
+  "please-stop": [
+    {
+      "textHash": "29aee0faa3f399858a0ad01e9b6bbd7bce2705347d13099964e3e9cafe541bb4",
+      "backTranslation": {
+        "line": "Stop for a moment, please. (literally \"stop first\"; polite, male speaker)",
+        "replies": [
+          "Sorry, are you all right?",
+          "Okay, let's take a break first. (or \"have a rest first\")"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "81fa42b9e157840778d5203e73c757e2b87c3478eb2873b67d3e38abd9f14c66",
+      "backTranslation": {
+        "line": "Stop for a moment, please. (literally \"stop first\"; polite, male speaker)",
+        "replies": [
+          "Sorry, are you all right?",
+          "Okay, let us take a break first. (or \"have a rest first\")"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "price-per-kilo": [
     {
       "textHash": "9583202aa05208d7d00ddec519e58bc4ddc7c2cae338a0bac3969a5543ffd791",
@@ -14025,6 +14198,30 @@
       "date": "2026-12-24"
     }
   ],
+  "softer-please": [
+    {
+      "textHash": "1e72b0a14bcfdbe0e9f029dede71216d08b858ef7431d1149376bf7b889ee3c2",
+      "backTranslation": {
+        "line": "A bit softer, please. (less force, or less loud; polite, male speaker)",
+        "replies": [
+          "Is this okay?",
+          "Tell me if it's too hard, okay? (literally \"too hard, tell me\", with \"if\" left out)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "som-tam": [
     {
       "textHash": "508158b52684d9b0391b02cb1fa62551e102e963f8cee2f0d2323bc848145c4d",
@@ -15293,6 +15490,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "that-hurts": [
+    {
+      "textHash": "1706ae15c3e687a5f060e8565cdc260e0dc06e5cc36f5088b01c49ee51697424",
+      "backTranslation": {
+        "line": "Ouch, that hurts! (polite, male speaker)",
+        "replies": ["Sorry, I'll go softer for you.", "Where does it hurt?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "that-was-fun": [

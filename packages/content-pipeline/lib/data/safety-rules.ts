@@ -322,4 +322,52 @@ export const factChecks: readonly FactCheck[] = [
     ],
     date: "2026-12-25",
   },
+  {
+    id: "softer-please",
+    textHash: "1e72b0a14bcfdbe0e9f029dede71216d08b858ef7431d1149376bf7b889ee3c2",
+    facts: [
+      {
+        claim:
+          "The line asks for less force in a massage. Neither it nor the tip says what a massage does or for whom it is safe.",
+        source: null,
+      },
+    ],
+    date: "2026-12-26",
+  },
+  {
+    id: "harder-please",
+    textHash: "1952001dc0ae014347c44a23978bec9ba1034c874a587986d240934e12f7877e",
+    facts: [
+      {
+        claim:
+          "The line asks for more force in a massage. Neither it nor the tip says what a massage does or for whom it is safe.",
+        source: null,
+      },
+    ],
+    date: "2026-12-26",
+  },
+  {
+    id: "please-stop",
+    textHash: "81fa42b9e157840778d5203e73c757e2b87c3478eb2873b67d3e38abd9f14c66",
+    facts: [
+      {
+        claim:
+          "The line asks somebody to stop, and the tip how to end a massage. Neither says anything about health.",
+        source: null,
+      },
+    ],
+    date: "2026-12-26",
+  },
+  {
+    id: "that-hurts",
+    textHash: "1706ae15c3e687a5f060e8565cdc260e0dc06e5cc36f5088b01c49ee51697424",
+    facts: [
+      {
+        claim:
+          "The line says that something hurts now, and the tip how to show the place. Neither says why it hurts or what to do about it.",
+        source: null,
+      },
+    ],
+    date: "2026-12-26",
+  },
 ];

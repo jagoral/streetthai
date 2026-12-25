@@ -145,6 +145,18 @@ export const health: MapTopic = {
           replies: ["What happened?", "I'm calling them now."],
           localUse: "The tourist police answer in English on 1155.",
         },
+        {
+          id: "that-hurts",
+          meaning: "Ow, that hurts!",
+          intent:
+            "Say it at once when something that somebody does to you hurts, such as a strong massage.",
+          hint: "It is a cry and still polite. The tip says only when to say it.",
+          sentence: "statement",
+          to: "staff",
+          verbs: [],
+          warnings: [],
+          replies: ["Sorry! I will be gentler.", "Where does it hurt?"],
+        },
       ],
     },
   ],

@@ -995,6 +995,7 @@
     "โอ": ["oo"],
     "โอน": ["oon"],
     "โอเค": ["oo-kee"],
+    "โอ๊ย": [],
     "ใกล้": ["glâi"],
     "ใคร": ["krai"],
     "ใจ": ["jai"],
@@ -1406,6 +1407,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "ขอจองโต๊ะ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "ขอดูพาสปอร์ตหน่อยได้ไหม": {
       "whole": 0,
       "within": 0,
@@ -1591,6 +1597,16 @@
       "within": 0,
       "commonerOrder": null
     },
+    "ขอโทษเดี๋ยวเบาให้นะ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": "ขอโทษ เดี๋ยว ให้ เบา นะ"
+    },
+    "ขอโทษเป็นอะไรไหม": {
+      "whole": 1,
+      "within": 1,
+      "commonerOrder": null
+    },
     "ขอไปกินน้ำนะ": {
       "whole": 0,
       "within": 0,
@@ -1669,6 +1685,11 @@
     "ข้างใน": {
       "whole": 63,
       "within": 9100,
+      "commonerOrder": null
+    },
+    "ข้างในหรือข้างนอก": {
+      "whole": 0,
+      "within": 4,
       "commonerOrder": null
     },
     "ข้างๆ": {
@@ -1846,9 +1867,19 @@
       "within": 57077,
       "commonerOrder": null
     },
+    "คืนนี้": {
+      "whole": 285,
+      "within": 15766,
+      "commonerOrder": null
+    },
     "คืนนี้ว่างไหม": {
       "whole": 7,
       "within": 10,
+      "commonerOrder": null
+    },
+    "คืนนี้เต็มแล้วพรุ่งนี้ได้ไหม": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "คืนนี้ไม่ว่างพรุ่งนี้ได้ไหม": {
@@ -4041,6 +4072,11 @@
       "within": 90,
       "commonerOrder": null
     },
+    "มีโต๊ะว่างไหม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "มีใครอยู่ไหม": {
       "whole": 299,
       "within": 385,
@@ -4691,6 +4727,11 @@
       "within": 1108,
       "commonerOrder": null
     },
+    "วันไหน": {
+      "whole": 9,
+      "within": 345,
+      "commonerOrder": null
+    },
     "วางไว้ตรงโต๊ะได้ไหม": {
       "whole": 0,
       "within": 0,
@@ -5081,6 +5122,11 @@
       "within": 15243,
       "commonerOrder": null
     },
+    "สี่คน": {
+      "whole": 4,
+      "within": 653,
+      "commonerOrder": null
+    },
     "สี่ป้าย": {
       "whole": 0,
       "within": 0,
@@ -5299,6 +5345,11 @@
     "หมูปิ้งห้าไม้": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "หยุดก่อน": {
+      "whole": 594,
+      "within": 1638,
       "commonerOrder": null
     },
     "หรือ": {
@@ -6391,6 +6442,11 @@
       "within": 4100,
       "commonerOrder": null
     },
+    "เต็มแล้วรอได้ไหม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "เที่ยง": {
       "whole": 1,
       "within": 3427,
@@ -6459,6 +6515,11 @@
     "เบา": {
       "whole": 24,
       "within": 5401,
+      "commonerOrder": null
+    },
+    "เบาลงหน่อย": {
+      "whole": 0,
+      "within": 6,
       "commonerOrder": null
     },
     "เบาๆหน่อย": {
@@ -7276,6 +7337,21 @@
       "within": 0,
       "commonerOrder": null
     },
+    "แรงพอไหม": {
+      "whole": 0,
+      "within": 2,
+      "commonerOrder": null
+    },
+    "แรงอีกหน่อย": {
+      "whole": 2,
+      "within": 25,
+      "commonerOrder": null
+    },
+    "แรงไปบอกนะ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "แลก": {
       "whole": 3,
       "within": 4732,
@@ -7426,9 +7502,19 @@
       "within": 0,
       "commonerOrder": null
     },
+    "โอเคพักก่อนนะ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "โอเคเจอกัน": {
       "whole": 13,
       "within": 65,
+      "commonerOrder": null
+    },
+    "โอเคเจอกันคืนนี้นะ": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "โอเคเดี๋ยวพิมพ์ไปนะ": {
@@ -7444,6 +7530,11 @@
     "โอเคโอเคขอโทษ": {
       "whole": 1,
       "within": 1,
+      "commonerOrder": null
+    },
+    "โอ๊ยเจ็บ": {
+      "whole": 49,
+      "within": 136,
       "commonerOrder": null
     },
     "ใกล้": {

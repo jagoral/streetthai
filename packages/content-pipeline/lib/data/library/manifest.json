@@ -4971,7 +4971,15 @@
           {
             "id": "massage-shop",
             "title": "At the massage shop",
-            "phrases": ["whats-this", "whats-this-in-thai", "what-time-close", "one-hour-massage"]
+            "phrases": [
+              "whats-this",
+              "whats-this-in-thai",
+              "what-time-close",
+              "one-hour-massage",
+              "softer-please",
+              "harder-please",
+              "please-stop"
+            ]
           },
           {
             "id": "between-cities",
@@ -5216,6 +5224,51 @@
             "They may reply: Can you wait ten minutes?",
             "A word-for-word translation goes wrong here.",
             "From an earlier review: The tip teaches the answer to the first reply: nàk for strong, bao for gentle."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "softer-please",
+          "situation": "Out and about, At the massage shop",
+          "intent": "During a massage, ask the massage therapist to press with less force.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Softer, please.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Is this OK?",
+            "They may reply: Tell me if it is too strong.",
+            "From an earlier review: The tip says only when to say it. Claim nothing about the body or about health."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "harder-please",
+          "situation": "Out and about, At the massage shop",
+          "intent": "During a massage, ask the massage therapist to press with more force.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Harder, please.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Like this?",
+            "They may reply: Is it strong enough?",
+            "From an earlier review: The tip says only when to say it. Claim nothing about the body or about health."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "please-stop",
+          "situation": "Out and about, At the massage shop",
+          "intent": "During a massage or a treatment, ask somebody to stop now, politely and clearly.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Please stop.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Sorry! Are you OK?",
+            "They may reply: OK, we will take a break.",
+            "From an earlier review: The shortest line that is understood at once and is not rude. The tip says that it stops them at once, and that to end the massage you say pɔɔ lɛ́ɛo, that's enough. It claims nothing about health."
           ]
         },
         {
@@ -5958,6 +6011,11 @@
             ]
           },
           {
+            "id": "a-table-for-tonight",
+            "title": "A table for tonight",
+            "phrases": ["any-free-table", "book-a-table", "for-tonight", "for-four-people"]
+          },
+          {
             "id": "at-dinner",
             "title": "At dinner",
             "phrases": [
@@ -6093,6 +6151,66 @@
             "A word-for-word translation goes wrong here.",
             "What a Learner swaps in: any time from the Clock times Word Set",
             "From an earlier review: The tip, in exactly these words: Evening hours count from seven: nʉ̀ng tûm is seven, sɔ̌ɔng tûm is eight."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "any-free-table",
+          "situation": "Plans with friends, A table for tonight",
+          "intent": "At the door of a restaurant, or on the phone, ask whether there is a table.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Do you have a free table?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: How many of you?",
+            "They may reply: We are full. Can you wait?"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "book-a-table",
+          "situation": "Plans with friends, A table for tonight",
+          "intent": "Book a table at a restaurant, on the phone or at the door.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'd like to book a table.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: For what day?",
+            "They may reply: What name, please?"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "for-tonight",
+          "situation": "Plans with friends, A table for tonight",
+          "intent": "Answer the question for which day the table is.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: For tonight, please.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: What time?",
+            "They may reply: Tonight is full. Is tomorrow OK?",
+            "What a Learner swaps in: Another day, such as tomorrow.",
+            "From an earlier review: A short answer. It must work on its own after the question."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "for-four-people",
+          "situation": "Plans with friends, A table for tonight",
+          "intent": "Answer the question how many people are coming.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: For four people, please.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Inside or outside?",
+            "They may reply: OK, see you tonight.",
+            "What a Learner swaps in: Another number.",
+            "From an earlier review: A short answer: the number and the counting word for people."
           ]
         },
         {
@@ -7005,7 +7123,13 @@
           {
             "id": "when-it-goes-wrong",
             "title": "When it goes wrong",
-            "phrases": ["lost-my-phone", "leave-me-alone", "fell-off-scooter", "call-the-police"]
+            "phrases": [
+              "lost-my-phone",
+              "leave-me-alone",
+              "fell-off-scooter",
+              "call-the-police",
+              "that-hurts"
+            ]
           }
         ],
         "bestKnown": "dont-feel-well"
@@ -7183,6 +7307,21 @@
             "They may reply: I'm calling them now.",
             "How locals use it: The tourist police answer in English on 1155.",
             "From an earlier review: The tip gives both numbers: tourist police 1155, who speak English, and police 191."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "that-hurts",
+          "situation": "Health and help, When it goes wrong",
+          "intent": "Say it at once when something that somebody does to you hurts, such as a strong massage.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Ow, that hurts!",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Sorry! I will be gentler.",
+            "They may reply: Where does it hurt?",
+            "From an earlier review: It is a cry and still polite. The tip says only when to say it."
           ]
         }
       ],
