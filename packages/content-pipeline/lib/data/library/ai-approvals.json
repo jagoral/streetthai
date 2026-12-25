@@ -24,11 +24,453 @@
     ],
     "date": "2026-12-25"
   },
+  "awesome": {
+    "textHash": "8a13bbf6ba860d6c5af380ada22b45b441b0f6e8d84aebc328c18a106c5129bf",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"เยี่ยมเลย\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "bottle-of-water": {
+    "textHash": "9d6c3d0f9f170cf6549aba8f0e863914940d4553cb964f267cdaa7478ba07a61",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["No dictionary we have knows \"นึง\", which we spell nʉng."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "build-can": {
+    "textHash": "af2df966a1444dee460dbbba0b03ef56cfcbf212de9ee49d00a0ab896d2c80d7",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "build-can-i": {
+    "textHash": "ea331c9463d3bd468e172d1b1cf0d3afeced994b4c1ae1ff0eb31226c8727936",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "build-eat": {
+    "textHash": "80a400d1ad53dacb87c6f631122e3b85283b1bcb7be0ecad36dc6855f640b8a4",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "build-eat-a-meal": {
+    "textHash": "3ca06862fe74f186fe060926f802daa11bddccc5982f7ccfddb6639f6ce842b8",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "build-go": {
+    "textHash": "5822e59efe12b1a63f0832f78104baaa6237f4fd41d189cd82f48612df3c9f5e",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "build-go-walking": {
+    "textHash": "fbe1585514ff9c3ffb4939c0483f5a0ad59e186be420ddc62931afc4831bfede",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "Heard alone it sounds unfinished: a listener expects a place to follow. It works as a step only if the next step adds the place; for a walk in general, people add the word that makes it a stroll.",
+      "Street reader (Claude Sonnet 5.6) would say \"ไปเดินเล่น\".",
+      "Blind reader (Gemini 4 Neon), line: ไปเดิน feels incomplete on its own in everyday Thai without เล่น or a destination or purpose."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 1,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "call-an-ambulance": {
+    "textHash": "0ec067b781ddbb8b87f0bebfa9789df1a5b604b54e1d6c1de746a7ec7f1a5810",
+    "verdict": "hold",
+    "risk": "high",
+    "reasons": [
+      "It is about health, medicine or danger, and nobody checked its facts against an official source.",
+      "Street reader (Claude Sonnet 5.6) would say \"ช่วยเรียกรถพยาบาลหน่อยครับ\".",
+      "Blind reader (Gemini 4 Neon), reply 1: Combining กำลัง and แล้ว is slightly awkward; รถกำลังมา or รถมาแล้ว is cleaner."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "check-bill": {
+    "textHash": "eeb23401aec7f97868c6f034d91a813dda7a28787749adc615f5d600dd1694df",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "The dictionary says \"บ้าง\" as bâng, and we spell \"บ้าง\" bâang: its letters write a long vowel, and the dictionary gives the short one of fast speech.",
+      "Street reader (Claude Sonnet 5.6) would say \"เก็บตังค์ครับ\".",
+      "Blind reader (Gemini 4 Neon), reply 2: Without ไป (ทานอะไรไปบ้าง), this sounds more like taking an order than asking what you ate."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "delicious": {
+    "textHash": "c41eb6fb9b332a2588721661bd19612eeed7571ffa45a9c23e1209c4586129ae",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "dont-understand": {
+    "textHash": "86ef7dd5cab4df55a40b4b5f466d0fa40fd995179498d50487945536b98ae456",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "eaten-already": {
+    "textHash": "bdd975a1d4cef90a583e13d29da4b4f031153b8d574c8bdcccfc45dd26c2df1c",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "The word for 'rice' can go: the shortest everyday answer is just 'eaten already' with the polite ending.",
+      "Street reader (Claude Sonnet 5.6) would say \"กินแล้วครับ\".",
+      "Blind reader (Gemini 4 Neon), reply 2: Jumping straight from bare ดีแล้ว to ไปไหน without a particle or connector sounds slightly abrupt."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 1,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "eaten-yet": {
+    "textHash": "bdbc70cb7ef2c2001fcd1c28effc16a7659c94191f7e3837cc081479d12a0678",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "A shorter form is also very common in speech: the same line without the word for \"or\", with the polite word kept at the end. It is a little more casual, so the present line is still a good choice for an older listener.",
+      "Street reader (Claude Sonnet 5.6) would say \"กินข้าวยังครับ\"."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 1,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
   "from-uk": {
     "textHash": "e7a9d233884404ed5e7d243976f390e41e42655671a0d013aa882f118433dfd4",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "hello": {
+    "textHash": "265eac93939aac5ed0a2db78d6e228887a4f8570817b696bec1d04977eaf3b7c",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "Street reader (Claude Sonnet 5.6), reply 2: The word แล้ว is padding in this passing greeting, where people simply say กินข้าวหรือยัง or กินข้าวยัง.",
+      "Blind reader (Gemini 4 Neon), reply 1: Leaving สวัสดี without ครับ/ค่ะ before a polite question sounds clipped in spoken Thai.",
+      "Blind reader (Gemini 4 Neon), reply 2: Leaving สวัสดี without ครับ/ค่ะ before a polite question sounds clipped in spoken Thai."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "help-me": {
+    "textHash": "1d522fb3bf4135fcb334b832342e891bb161a9ba9617a6bd3a6aba1e50358717",
+    "verdict": "hold",
+    "risk": "high",
+    "reasons": [
+      "It is about health, medicine or danger, and nobody checked its facts against an official source.",
+      "Street reader (Claude Sonnet 5.6), reply 2: Someone nearby who hears a cry for help shouts that they are here (มาแล้ว), while กำลังไป sounds like telling someone on the phone that you are on your way."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "how-much": {
+    "textHash": "0b042cc8bc55387b1b7c5886059e4bfb9b98552cc9387c1467cd50a23e515b67",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "hows-it-going": {
+    "textHash": "49aa32df0520f161af00dfd9227ca5788b02d8e88bf92a70c4759f2da1a57808",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "The dictionary says \"บ้าง\" as bâng, and we spell \"บ้าง\" bâang: its letters write a long vowel, and the dictionary gives the short one of fast speech."
+    ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -60,6 +502,82 @@
       "brevity": 2,
       "replies": 2,
       "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "im-good": {
+    "textHash": "292e395df0461ef4a3cf83f4c667c632b02609b9a3388050a3783de98f87be72",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "The second reply opens with 'but', which sounds abrupt as a whole reply on its own. A friend would simply remark that you look a bit tired, without the 'but'."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 1,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "im-lost": {
+    "textHash": "96fbb4bc22074631b7286da0b151f6b9ab0fa82ea40e6d782fc1de77d8540f2d",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "Film subtitles have these words far more often in the order \"เดี๋ยว มา พา ไป\".",
+      "Street reader (Claude Sonnet 5.6) would say \"ผมหลงทางครับ\"."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "im-off-see-you": {
+    "textHash": "b2651c4cad4550e37e847f493cb521e3197967fc821173009388034889d774fb",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "The Word Meaning \"okay?\" for the softening particle makes the line look like a request for permission, while the card's meaning is a plain announcement, \"I'm off!\". Describe it as a word that softens the line."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 1
     },
     "reviewers": [
       "Text and tone checks",
@@ -403,6 +921,52 @@
     ],
     "date": "2026-12-25"
   },
+  "learning-thai": {
+    "textHash": "02e2cb59d2fc7fc75f12bb01d7cf30e1a3d5a92863759c658920b5e565946c63",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ผมกำลังเรียนภาษาไทยครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "less-sweet": {
+    "textHash": "b897df93b114171950f8322b2240174fd01fe54996f5859b7b748bf4a6049069",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"หวานน้อยครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
   "live-here": {
     "textHash": "3e9b62cf237bb5ac4e99f5793597c3eb0401f85942214a7205fcd7c2f6f76fd3",
     "verdict": "approve",
@@ -414,6 +978,32 @@
     ],
     "scores": {
       "meaning": 1,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "long-time-no-see": {
+    "textHash": "3116a2765627aac9a35c3b075453c987179a799da39525c5103e72ce152899df",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "Film subtitles have these words far more often in the order \"สิ นั่น นาน มาก เลย\".",
+      "Street reader (Claude Sonnet 5.6) would say \"ไม่เจอกันนานเลยนะ\"."
+    ],
+    "scores": {
+      "meaning": 2,
       "naturalness": 2,
       "wordOrder": 2,
       "register": 2,
@@ -476,6 +1066,75 @@
     ],
     "date": "2026-12-25"
   },
+  "no-chili": {
+    "textHash": "2b572b660affd5a9ecafddc2cb53854371d06b3d7e22b0dee62885f326efe6c8",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "not-spicy": {
+    "textHash": "5f8d5b5f10dc1ee8b299865b2d8eb677b69f69af83479e921c259f40ebfe8971",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "not-yet-hungry": {
+    "textHash": "86c2371b4c4f807eadbc6a7247617b60840167a5c6dfdc68ba3849bbbe97e44b",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ยังเลย หิวมาก\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
   "on-holiday": {
     "textHash": "f7c205ed2ffbd2562c545fb0aa3baf88279b0e373b14e0b07f39c3e0abf425e7",
     "verdict": "approve",
@@ -483,6 +1142,102 @@
     "reasons": [
       "The dictionary says \"บ้าง\" as bâng, and we spell \"บ้าง\" bâang: its letters write a long vowel, and the dictionary gives the short one of fast speech."
     ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "out-for-walk": {
+    "textHash": "9e773d71101946fade6d4f09ae56e89290c4ce312112377fe21cc982201190de",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "Street reader (Claude Sonnet 5.6) would say \"ไปเที่ยวครับ\".",
+      "Street reader (Claude Sonnet 5.6), reply 2: The word แล้ว is padding in this passing greeting, where people simply say กินข้าวหรือยัง or กินข้าวยัง.",
+      "Blind reader (Gemini 4 Neon), reply 1: Giving friendly advice with bare ครับ/ค่ะ instead of นะครับ/นะคะ sounds slightly abrupt."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "pay-by-scan": {
+    "textHash": "3bf4d230a72a9cff0905ce4f246a39b981e6fff7d04104aa4a156511da683c21",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "pay-cash": {
+    "textHash": "40d785eabc1a4f7111611e5f0a9ea1213f4131c08cffcc09635921b74869bd9e",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"จ่ายสดครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "really-really-delicious": {
+    "textHash": "3d4079dcb2e80cc97f9f2b0605ff49890b1bb23367f96703c517b59e9305bbc3",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"อร่อยมากกก\"."],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -527,12 +1282,334 @@
     ],
     "date": "2026-12-25"
   },
+  "say-that-again": {
+    "textHash": "b800a42bb1d3389d1c56ed1f55fa7308a71574a821a86d533c9f19caf9c87a81",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "Film subtitles have these words far more often in the order \"เดี๋ยว ให้ เขียน นะ\"."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "slept-well": {
+    "textHash": "a06a7372b4200ed258b5bf86013a6ffeb14be0a91c9d5912ed7ce9d7054f5224",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "Film subtitles have these words far more often in the order \"ไม่ค่อย หลับ สนิท\"."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "so-hot-today": {
+    "textHash": "6410cd4fe82029fcf0e636298ccfd6c2a1ebaa747a8f42c8f182f8e1ba7d41e5",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "The feeling word runs straight into the polite ending and sounds a little clipped. Locals usually add the small intensifier after it when making small talk."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 1,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "sorry": {
+    "textHash": "7fc547e48d968fe84807496f484455294ed187c94d760c39d4060d08bfbde336",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "Both replies open with the same words and say nearly the same thing, so the second adds little. Make one of them clearly different, such as asking whether the learner is all right."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 1,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "sorry-what": {
+    "textHash": "42f87fbea7a91e4923f7b40aecec8c5cedea77f7e148bb18c8b2decfd8f49c6f",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "The Word Meaning \"again?\" for the second word is not exact. That word is a softening particle that here signals \"tell me once more\"; it does not mean \"again\", and a learner could wrongly reuse it with that meaning.",
+      "Blind reader (Gemini 4 Neon), line: อะไรนะ on its own can sound a bit blunt to strangers or elders without ขอโทษ."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 1
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "speak-slowly": {
+    "textHash": "ce5f82b542f2a28c63503ee2dbc80364d507ae7379b9af601f85546274b5bbb1",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "Blind reader (Gemini 4 Neon), line: Sounds a bit blunt to a stranger; adding ช่วย or ได้ไหม makes the request more polite.",
+      "Blind reader (Gemini 4 Neon), reply 1: พูดช้าลง without ให้ sounds slightly literal; เดี๋ยวพูดให้ช้าลงนะ or เดี๋ยวพูดช้าๆ นะ is more natural."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "stop-here": {
+    "textHash": "5292e629b21bb9549ce984377be49a71938f0aa6046cbb619642236d8b1052d7",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"จอดตรงนี้ครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
   "studying": {
     "textHash": "5b4e46fbd42c39fb4ebe1d2e2dffc688c69c2d8e33e350c6fce726398047b833",
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
       "Street reader (Claude Sonnet 5.6), reply 2: เรียนปีไหน is usually เรียนปีอะไรแล้ว or อยู่ปีไหน; a small wording point."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "table-for-two": {
+    "textHash": "bb1fc4b5ae6ff4675d5e45af21a46d950f840692e8e282f8a8e3d3f184d51577",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "take-care": {
+    "textHash": "a6929e9e6b175d460516240869d593281bec9e839825765765001471d3977d62",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "Blind reader (Gemini 4 Neon), reply 1: Leaving ขอบคุณ without ครับ/ค่ะ or นะ before a polite clause sounds slightly clipped."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "takeaway": {
+    "textHash": "7c74450525713b4546bb28492f6d0bc630a889d4436318deda346d80ffb9eff0",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "The last sentence of the tip is unclear: it says to keep the first word when you start the order yourself, but never says that the word may be dropped when you are answering the vendor's question.",
+      "No dictionary we have knows \"แป๊บนึง\", which we spell bpɛ́p-nʉng.",
+      "Street reader (Claude Sonnet 5.6) would say \"ใส่ถุงครับ\"."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 1
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "thank-you": {
+    "textHash": "4e06f6e4696fa849976030aadf0e24e6b5e62061a904ef2d9d8c6a20c622358a",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "thank-you-so-much": {
+    "textHash": "85a19a2103aec9dad40c5afe0f2bed1991239d1d0402513b0c4fb3e9382f05a3",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ขอบคุณมากครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "to-hospital": {
+    "textHash": "99e678196c3aca03a378f95b1ebb52f4ee6880d1124b0e403707c384320df967",
+    "verdict": "hold",
+    "risk": "high",
+    "reasons": [
+      "It is about health, medicine or danger, and nobody checked its facts against an official source.",
+      "Street reader (Claude Sonnet 5.6) would say \"ไปโรงพยาบาลด่วนเลยครับ\"."
     ],
     "scores": {
       "meaning": 2,
@@ -605,6 +1682,52 @@
     "verdict": "approve",
     "risk": "medium",
     "reasons": ["Street reader (Claude Sonnet 5.6) would say \"มาจากไหนครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "where-off-to": {
+    "textHash": "55b0b88a603bb5b9a30b8e5a69696d4ec32151fcf84967fc6a6eb7b7b8c90dae",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "where-toilet": {
+    "textHash": "bde673c69b1125bf159fe267db7c7907bc4edf5eb33d5824f0f3b163749fd1d2",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
     "scores": {
       "meaning": 2,
       "naturalness": 2,

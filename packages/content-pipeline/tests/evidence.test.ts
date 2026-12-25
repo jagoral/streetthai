@@ -35,15 +35,10 @@ describe("the dictionary", () => {
   });
 
   test("holds a compound it spells otherwise as a whole, although its parts agree", () => {
-    const doubts = (water: string, whole: readonly string[]) =>
-      evidenceDoubts(dishSaying("น้ำแข็ง=nám:h-kɛ̌ng:r *"), {
-        words: { น้ำ: [water], แข็ง: ["kɛ̌ng"], ครับ: ["kráp"], ค่ะ: ["kâ"], น้ำแข็ง: whole },
-        lines: uncounted("น้ำแข็ง"),
-      });
-    expect(doubts("náam", ["nám-kɛ̌ng"])).toEqual({ serious: [], small: [] });
-    expect(doubts("nám", ["náam-kɛ̌ng"]).serious).toHaveLength(1);
-    expect(doubts("nám", [])).toEqual({ serious: [], small: [] });
-    expect(doubts("náam", []).serious).toEqual([
+    expect(iceDoubts("náam", ["nám-kɛ̌ng"])).toEqual({ serious: [], small: [] });
+    expect(iceDoubts("nám", ["náam-kɛ̌ng"]).serious).toHaveLength(1);
+    expect(iceDoubts("nám", [])).toEqual({ serious: [], small: [] });
+    expect(iceDoubts("náam", []).serious).toEqual([
       'The dictionary says "น้ำ" as náam and "แข็ง" as kɛ̌ng, and we spell "น้ำแข็ง" nám-kɛ̌ng.',
     ]);
   });
@@ -263,4 +258,12 @@ async function orderSaid(times: number) {
   const said = Array.from({ length: times }, () => "ตลาดจอด");
   const sources = { dictionary: linesOf([]), subtitles: linesOf(["จอดตลาด", ...said]) };
   return (await gatherEvidence(market, sources)).lines["จอดตลาด"]?.commonerOrder;
+}
+
+/** What the dictionary holds against our word for ice, by how it says "water" and the whole word. */
+function iceDoubts(water: string, whole: readonly string[]) {
+  return evidenceDoubts(dishSaying("น้ำแข็ง=nám:h-kɛ̌ng:r *"), {
+    words: { น้ำ: [water], แข็ง: ["kɛ̌ng"], ครับ: ["kráp"], ค่ะ: ["kâ"], น้ำแข็ง: whole },
+    lines: uncounted("น้ำแข็ง"),
+  });
 }

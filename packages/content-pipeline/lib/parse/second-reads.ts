@@ -45,8 +45,8 @@ const answerSchema = z.strictObject({
 export type SecondReadAnswer = z.infer<typeof answerSchema>;
 
 /** How many points a line lost of the two for each digit. */
-export function lostPoints(marks: string): number {
-  return [...marks].reduce((lost, mark) => lost + 2 - Number(mark), 0);
+export function lostPoints(digits: string): number {
+  return [...digits].reduce((lost, mark) => lost + 2 - Number(mark), 0);
 }
 
 /** The readings as they are stored, or `ExportRefusedError` for one that breaks a rule. */
