@@ -69,8 +69,8 @@ test("nothing found says so, and Clear and Escape bring the list back", async ()
   await field().fill("elephant");
   await expect
     .element(page.getByRole("status"))
-    .toHaveTextContent("The app does not have “elephant”. Try a simpler English word.");
-  expect(headings()).toEqual([]);
+    .toHaveTextContent("The app does not have “elephant”. Try another word.");
+  expect(headings().length).toBeGreaterThan(1);
   await page.getByRole("button", { name: "Clear" }).click();
   await expect.element(field()).toHaveFocus();
   await expect.element(field()).toHaveValue("");
@@ -243,6 +243,52 @@ test("a locked phrase says so, opens the Thailand Pass page, and Back gives the 
   await expect.element(mango).toHaveFocus();
 });
 
+test("on a desktop the found row takes the focus back, also when the open set was found too", async () => {
+  await page.viewport(1280, 800);
+  const app = await open({ content: manySetsCatalog });
+  await page.getByRole("link", { name: /^Fruit, \d+ words/ }).click();
+  await expect.poll(app.address).toBe("/phrases/words/fruits");
+  app.router.history.back();
+  await field().fill("fru");
+  await expect.element(page.getByRole("link", { name: /^Fruit, \d+ words/ })).toBeVisible();
+  const orange = page.getByRole("link", { name: "orange (fruit), Fruit, locked" });
+  await orange.click();
+  await expect.poll(app.address).toBe("/plans?set=fruits");
+  app.router.history.back();
+  await expect.element(orange).toHaveFocus();
+});
+
+test("on a desktop the open set steps back while it is not a result, and is clear once it is one", async () => {
+  await page.viewport(1280, 800);
+  await open(withPass);
+  expect(stageOpacity()).toBe(1);
+  await field().fill("mango");
+  await expect.poll(stageOpacity).toBeLessThan(0.5);
+  await field().fill("elephant");
+  await expect.poll(stageOpacity).toBe(1);
+  await field().fill("colours");
+  await expect.poll(stageOpacity).toBeLessThan(0.5);
+  await page.getByRole("link", { name: /^Colours, 10 words/ }).click();
+  await expect.element(page.getByRole("heading", { name: "Colours" }).first()).toBeVisible();
+  await expect.poll(stageOpacity).toBe(1);
+});
+
+test("on a phone, Close of the Thailand Pass page leads back to the locked phrase", async () => {
+  const app = await open({ content: manySetsCatalog });
+  await field().fill("mango best");
+  const mango = page.getByRole("link", { name: /^I like mango best, .*, locked$/ });
+  await mango.click();
+  await page.getByRole("button", { name: "Close" }).click();
+  await expect.element(mango).toHaveFocus();
+  expect(app.address()).toBe("/phrases/words");
+});
+
+test("the address of a found phrase leads back to Words after a reload", async () => {
+  await mountApp("/phrases/table-for-two?list=words", { content: manySetsCatalog });
+  await page.getByRole("link", { name: "Back to Words" }).click();
+  await expect.element(field()).toHaveValue("");
+});
+
 test("an open phrase stands over locked words, and one line says what the lock means", async () => {
   const content: ContentCatalog = {
     ...manySetsCatalog,
@@ -251,7 +297,7 @@ test("an open phrase stands over locked words, and one line says what the lock m
     ),
   };
   await open({ content });
-  const lock = page.getByText("What has a lock needs the paid Thailand Pass.");
+  const lock = page.getByText("Phrases with a lock need the paid Thailand Pass.");
   await field().fill("for us");
   await expect.element(page.getByRole("link", { name: /^A mango for us/ })).toBeVisible();
   await expect.element(lock).not.toBeInTheDocument();
@@ -403,7 +449,13 @@ async function open(setup: AppSetup): Promise<MountedApp> {
 }
 
 function field() {
-  return page.getByRole("searchbox", { name: "Find a word" });
+  return page.getByRole("searchbox", { name: "Find a word or phrase" });
+}
+
+function stageOpacity(): number {
+  const stage = document.querySelector("main")?.lastElementChild;
+  if (!(stage instanceof HTMLElement)) throw new Error("there is no stage");
+  return Number(getComputedStyle(stage).opacity);
 }
 
 function headings(): (string | null)[] {

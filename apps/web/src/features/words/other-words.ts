@@ -3,11 +3,9 @@
  * thing than the app does. Only words with the same meaning stand here, so that nobody learns a wrong one.
  */
 export function otherWordsFor(wanted: string): readonly string[] {
-  return sameMeaning.flatMap(([others, own]) =>
-    others.some((other) => other === wanted || (wanted.length >= 4 && other.startsWith(wanted)))
-      ? own
-      : [],
-  );
+  const isMeant = (other: string) =>
+    [other, `${other}s`].includes(wanted) || (wanted.length >= 5 && other.startsWith(wanted));
+  return sameMeaning.flatMap(([others, own]) => (others.some(isMeant) ? own : []));
 }
 
 /** What people look for, and then what the app says, both in small letters without signs. */
@@ -23,7 +21,7 @@ const sameMeaning: readonly (readonly [others: readonly string[], own: readonly 
   [["takeaway", "take away", "takeout", "take out"], ["take it to go"]],
   [["tasty", "yummy"], ["delicious"]],
   [["smoothie"], ["shake"]],
-  [["prawn", "prawns"], ["shrimp"]],
+  [["prawn"], ["shrimp"]],
   [["cilantro"], ["coriander"]],
   [["veggies"], ["vegetables"]],
   [["ill", "sick", "unwell"], ["feel well"]],
@@ -31,7 +29,7 @@ const sameMeaning: readonly (readonly [others: readonly string[], own: readonly 
   [["slowly"], ["slower"]],
   [["repeat"], ["say that again"]],
   [["reservation"], ["booking"]],
-  [["luggage", "baggage", "suitcase"], ["bag"]],
+  [["luggage", "baggage", "suitcase"], ["my bag"]],
   [["cab"], ["taxi"]],
   [["bike"], ["bicycle", "motorbike", "scooter"]],
   [
@@ -46,15 +44,12 @@ const sameMeaning: readonly (readonly [others: readonly string[], own: readonly 
   [["store"], ["shop"]],
   [["mum", "mom"], ["mother"]],
   [["dad"], ["father"]],
-  [["kid", "kids"], ["child"]],
-  [
-    ["movie", "movies"],
-    ["film", "films"],
-  ],
+  [["kid"], ["child"]],
+  [["movie"], ["film"]],
   [["soccer"], ["football"]],
   [["vacation"], ["holiday"]],
   [["pants"], ["trousers"]],
-  [["color", "colors"], ["colour"]],
+  [["color"], ["colour"]],
   [["large"], ["big"]],
   [["pretty"], ["beautiful"]],
   [["scared"], ["afraid"]],

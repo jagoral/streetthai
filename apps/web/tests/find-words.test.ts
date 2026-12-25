@@ -86,8 +86,12 @@ test("another English word for the same thing finds it too, after what has the w
   const free = { ...first, meaning: "Where is the restroom?", access: "free" as const };
   const found = findWords({ sets: [], phrases: [paid, free], topics }, "toilet");
   expect(found?.phrases.map(({ phrase }) => phrase)).toEqual([free, paid]);
-  expect(look("bath", rooms)).toEqual(["Where is the restroom?"]);
+  expect(look("bathr", rooms)).toEqual(["Where is the restroom?"]);
   expect(look("bat", rooms)).toEqual([]);
+  expect(look("toilets", rooms)).toEqual(["Where is the restroom?"]);
+  expect(look("good", ["See you tomorrow."])).toEqual([]);
+  expect(look("goodbye", ["See you tomorrow."])).toHaveLength(1);
+  expect(look("i'l", ["I'll take two."])).toHaveLength(1);
   expect(look("wifi", ["What is the Wi-Fi password?"])).toHaveLength(1);
   expect(look("ill", ["I'll take it to go, please.", "I don't feel well."])).toEqual([
     "I don't feel well.",

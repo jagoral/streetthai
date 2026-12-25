@@ -11,7 +11,7 @@ import { cn } from "../../lib/utils.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { ListSection } from "../topics/topics-tab.tsx";
-import { findWords } from "./find-words.ts";
+import { findWords, isNothing } from "./find-words.ts";
 import { FoundStatus, FoundWords, type FoundWordsSource } from "./found-words.tsx";
 import { SetRow } from "./set-row.tsx";
 import { wordsList, wordsTitle } from "./set-words.ts";
@@ -95,7 +95,7 @@ export function WordsScreen({
             <FoundStatus found={found} text={text} />
           </div>
         )}
-        {found === undefined ? (
+        {found === undefined || isNothing(found) ? (
           wordSections(sets, topics, access).map(({ key, heading, sets: items }) => (
             <ListSection key={key} heading={heading} hasGaps={false}>
               {items.map(row)}

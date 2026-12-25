@@ -18,7 +18,7 @@ import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { phraseLink } from "../phrases/phrase-link.ts";
-import { countFound, type Found, type FoundPhrase } from "./find-words.ts";
+import { countFound, isNothing, type Found, type FoundPhrase } from "./find-words.ts";
 import { hasLanes, wordsList } from "./set-words.ts";
 import { useFoundCards } from "./use-found-cards.ts";
 import { WaitingWordRow, WordRow } from "./word-row.tsx";
@@ -39,6 +39,8 @@ export interface FoundWordsSource {
 export interface FoundWordsProps {
   found: Found;
   source: FoundWordsSource;
+  /** Whether an open phrase plays at once when it opens, as on a desktop. */
+  playsPhrases?: boolean;
   /** The rows of the sets that were found. */
   children: ReactNode;
 }
@@ -46,10 +48,10 @@ export interface FoundWordsProps {
 /**
  * The result of the field "Find a word": the words, which play in place and say which set they are from, then
  * the sets, and then the phrases, which open and say which Topic they are from. The phrases go first when one of
- * them is open and no word is. What is locked shows no Thai and leads to the Thailand Pass, and a line at the end
- * says so.
+ * them is open and no word is. What is locked shows no Thai and leads to the Thailand Pass, and a line under the
+ * first part with a lock says so.
  */
-export function FoundWords({ found, source, children }: FoundWordsProps) {
+export function FoundWords({ found, source, playsPhrases = false, children }: FoundWordsProps) {
   const { content, memory, focusReturn, clock, access, ...row } = source;
   const heading = useRef<HTMLHeadingElement>(null);
   const [last, setLast] = useState<string | undefined>(undefined);
@@ -70,12 +72,17 @@ export function FoundWords({ found, source, children }: FoundWordsProps) {
 
   const phraseGates = found.phrases.map(({ phrase }) => phraseGate(phrase, access));
   const phrasesFirst = phraseGates.includes("open") && openSets.size === 0;
-  const hasLock = [
-    ...phraseGates,
-    ...[...found.words.map(({ set }) => set), ...found.sets].map((set) => phraseGate(set, access)),
-  ].includes("locked");
+  const isAnyLocked = (sets: readonly WordSetSummary[]) =>
+    sets.some((set) => phraseGate(set, access) === "locked");
+  const locks = [
+    ["Phrases", phrasesFirst && phraseGates.includes("locked")],
+    ["Words", isAnyLocked(found.words.map(({ set }) => set))],
+    ["Sets", isAnyLocked(found.sets)],
+    ["Phrases", phraseGates.includes("locked")],
+  ] as const;
+  const firstLocked = locks.find(([, isLocked]) => isLocked)?.[0];
   const phrases = found.phrases.length > 0 && (
-    <FoundPart heading="Phrases">
+    <FoundPart heading="Phrases" explainsLock={firstLocked === "Phrases"}>
       <ul>
         {found.phrases.map(({ phrase, topic }) => (
           <PhraseFound
@@ -83,8 +90,8 @@ export function FoundWords({ found, source, children }: FoundWordsProps) {
             phrase={phrase}
             topic={topic}
             isLocked={phraseGate(phrase, access) === "locked"}
-            memory={memory}
             focusReturn={focusReturn}
+            {...(playsPhrases && { onOpen: () => memory.playNext(phrase.id) })}
           />
         ))}
       </ul>
@@ -95,7 +102,7 @@ export function FoundWords({ found, source, children }: FoundWordsProps) {
     <>
       {phrasesFirst && phrases}
       {found.words.length > 0 && (
-        <FoundPart heading="Words" ref={heading}>
+        <FoundPart heading="Words" ref={heading} explainsLock={firstLocked === "Words"}>
           {failed.size > 0 && (
             <div role="alert" className="flex flex-col items-start px-4 pb-2 text-ui-sm">
               <p>The Thai words did not load.</p>
@@ -152,13 +159,12 @@ export function FoundWords({ found, source, children }: FoundWordsProps) {
           </ul>
         </FoundPart>
       )}
-      {found.sets.length > 0 && <FoundPart heading="Sets">{children}</FoundPart>}
-      {!phrasesFirst && phrases}
-      {hasLock && (
-        <p className="shrink-0 px-4 pt-4.5 text-ui-sm text-pretty text-muted-foreground">
-          What has a lock needs the paid Thailand Pass.
-        </p>
+      {found.sets.length > 0 && (
+        <FoundPart heading="Sets" explainsLock={firstLocked === "Sets"}>
+          {children}
+        </FoundPart>
       )}
+      {!phrasesFirst && phrases}
     </>
   );
 }
@@ -172,11 +178,11 @@ export interface FoundStatusProps {
 
 /** Says what was found. It stands under the field all the time, because a new line is often not read. */
 export function FoundStatus({ found, text }: FoundStatusProps) {
-  const isNothing = found !== undefined && countFound(found) === "";
+  const hasNothing = found !== undefined && isNothing(found);
   return (
-    <p role="status" className={isNothing ? "pt-3.5 text-ui-lead text-pretty" : "sr-only"}>
-      {isNothing
-        ? `The app does not have “${text.trim()}”. Try a simpler English word.`
+    <p role="status" className={hasNothing ? "pt-3.5 text-ui-lead text-pretty" : "sr-only"}>
+      {hasNothing
+        ? `The app does not have “${text.trim()}”. Try another word.`
         : found && countFound(found)}
     </p>
   );
@@ -195,10 +201,12 @@ interface FoundPartProps {
   heading: string;
   /** The heading, which takes the focus from a button that goes. */
   ref?: Ref<HTMLHeadingElement>;
+  /** Whether a line under the rows says what a lock means. */
+  explainsLock: boolean;
   children: ReactNode;
 }
 
-function FoundPart({ heading, ref, children }: FoundPartProps) {
+function FoundPart({ heading, ref, explainsLock, children }: FoundPartProps) {
   const headingId = useId();
   return (
     <section
@@ -214,18 +222,24 @@ function FoundPart({ heading, ref, children }: FoundPartProps) {
         {heading}
       </h2>
       {children}
+      {explainsLock && (
+        <p className="px-4 pt-1.5 pb-1 text-ui-sm text-pretty text-muted-foreground">
+          {heading} with a lock need the paid Thailand Pass.
+        </p>
+      )}
     </section>
   );
 }
 
 interface PhraseFoundProps extends FoundPhrase {
   isLocked: boolean;
-  memory: StageMemory;
   focusReturn: FocusReturn;
+  /** Hears a plain click that opens the phrase. */
+  onOpen?: () => void;
 }
 
 /** A phrase that was found. It opens large, and Back leads here again. */
-function PhraseFound({ phrase, topic, isLocked, memory, focusReturn }: PhraseFoundProps) {
+function PhraseFound({ phrase, topic, isLocked, focusReturn, onOpen }: PhraseFoundProps) {
   return (
     <SilentRow
       way={phraseLink(phrase.id, isLocked, wordsList)}
@@ -234,7 +248,8 @@ function PhraseFound({ phrase, topic, isLocked, memory, focusReturn }: PhraseFou
       from={topic.title}
       isLocked={isLocked}
       focusReturn={focusReturn}
-      {...(!isLocked && { onOpen: () => memory.playNext(phrase.id) })}
+      hasArrow={!isLocked}
+      {...(!isLocked && onOpen !== undefined && { onOpen })}
     />
   );
 }
@@ -248,14 +263,24 @@ interface SilentRowProps {
   from: string;
   isLocked: boolean;
   focusReturn: FocusReturn;
-  /** Hears a plain click on a phrase, which opens. A row with it has an arrow. */
+  /** Whether it opens a phrase. */
+  hasArrow?: boolean;
   onOpen?: () => void;
 }
 
 type SilentWay = Pick<LinkProps, "to" | "params" | "search">;
 
 /** A row without Thai: a word whose Thai is not here, or a phrase. A locked one leads to the Thailand Pass. */
-function SilentRow({ way, name, title, from, isLocked, focusReturn, onOpen }: SilentRowProps) {
+function SilentRow({
+  way,
+  name,
+  title,
+  from,
+  isLocked,
+  focusReturn,
+  hasArrow = false,
+  onOpen,
+}: SilentRowProps) {
   const opener = useOpener(focusReturn, openerIn(wordsList, name));
   return (
     <li data-slot="silent-word-row">
@@ -270,12 +295,10 @@ function SilentRow({ way, name, title, from, isLocked, focusReturn, onOpen }: Si
         className="flex min-h-16 items-center rounded-[20px] py-2 pl-4 transition-colors duration-120 ease-settle wrap-anywhere touch-control hover:bg-muted active:bg-tab-pill"
       >
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className={cn("text-ui-lead", onOpen === undefined && "text-muted-foreground")}>
-            {title}
-          </span>
+          <span className={cn("text-ui-lead", !hasArrow && "text-muted-foreground")}>{title}</span>
           <span className="text-ui-sm text-muted-foreground">{from}</span>
         </span>
-        {(isLocked || onOpen !== undefined) && (
+        {(isLocked || hasArrow) && (
           <span className="flex size-11 shrink-0 items-center justify-center text-muted-foreground">
             {isLocked ? (
               <LockIcon className="size-4.5" />

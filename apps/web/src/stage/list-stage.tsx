@@ -17,10 +17,13 @@ export interface ListStageProps {
   children: ReactNode;
 }
 
-/** The desktop frame of Phrases, an open dish and Settings: a list with its own scroll, and the stage. */
+/**
+ * The desktop frame of Phrases, an open dish and Settings: a list with its own scroll, and the stage. While the
+ * list shows what the Learner looked for, the stage steps back, because it is not the result.
+ */
 export function ListStage({ list, children }: ListStageProps) {
   return (
-    <main className="flex h-dvh bg-background text-foreground">
+    <main className="group/list-stage flex h-dvh bg-background text-foreground">
       {list}
       {children}
     </main>
@@ -44,6 +47,8 @@ export interface ListPaneProps {
   openId: string | undefined;
   memory: StageMemory;
   scroller?: RefObject<HTMLDivElement | null>;
+  /** Whether a row that has the focus keeps it, and its place, when the open row stands in the list too. */
+  keepsFocus?: boolean;
   children: ReactNode;
 }
 
@@ -63,6 +68,7 @@ export function ListPane({
   openId,
   memory,
   scroller,
+  keepsFocus = false,
   children,
 }: ListPaneProps) {
   const own = useRef<HTMLDivElement>(null);
@@ -96,11 +102,12 @@ export function ListPane({
   useLayoutEffect(() => {
     const row = list.current?.querySelector<HTMLElement>("[data-open]");
     if (row === undefined || row === null) return;
+    if (keepsFocus && list.current?.contains(document.activeElement) === true) return;
     if (memory.leftList === undefined) {
       row.scrollIntoView({ block: isFarOff(row, list.current) ? "center" : "nearest" });
     }
     if (takesFocus(document.activeElement, list.current)) row.focus({ preventScroll: true });
-  }, [list, memory, openId]);
+  }, [list, memory, openId, keepsFocus]);
 
   return (
     <div className="relative flex w-70 shrink-0 flex-col pl-5 snug:w-80.5 roomy:w-84 grand:w-96">

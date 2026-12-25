@@ -65,6 +65,10 @@ export function findWords({ sets, phrases, topics }: FindIn, text: string): Foun
   };
 }
 
+export function isNothing(found: Found): boolean {
+  return countFound(found) === "";
+}
+
 /** "1 word, 4 sets, 2 phrases", and nothing for a part without a result. */
 export function countFound({ words, sets, phrases }: Found): string {
   return [...count(words, "word"), ...count(sets, "set"), ...count(phrases, "phrase")].join(", ");
@@ -87,7 +91,7 @@ function count(items: readonly unknown[], one: string): readonly string[] {
 function plain(text: string): string {
   return text
     .normalize("NFD")
-    .replaceAll(/['’](?=ll\b)/gu, " ")
+    .replaceAll(/['’](?=ll?\b)/gu, " ")
     .replaceAll(/[\p{M}'’]/gu, "")
     .toLowerCase()
     .replaceAll(/[^\p{L}\p{N}]+/gu, " ")

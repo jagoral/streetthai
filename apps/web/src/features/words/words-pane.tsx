@@ -10,7 +10,7 @@ import { KeyHint } from "../../stage/stage-controls.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { phrasesOf } from "../topics/topic-words.ts";
-import { findWords } from "./find-words.ts";
+import { findWords, isNothing } from "./find-words.ts";
 import { FoundStatus, FoundWords, type FoundWordsSource } from "./found-words.tsx";
 import { SetPicture } from "./set-picture.tsx";
 import { countSetWords, wordsList, wordsTitle } from "./set-words.ts";
@@ -60,7 +60,8 @@ export function WordsPane({
   const [text, setText] = useState(() => memory.findText);
   const hasField = source !== undefined && sets.length >= manySets;
   const found = hasField ? findWords({ sets, ...source.content }, text) : undefined;
-  const isFinding = found !== undefined;
+  const isFinding = found !== undefined && !isNothing(found);
+  const isElsewhere = isFinding && !found.sets.some(({ id }) => id === openId);
   const sections = wordSections(sets, topics, access);
   const rows = sections.flatMap((section) => section.sets);
   const step = useRowSteps(
@@ -195,6 +196,7 @@ export function WordsPane({
       openId={openId}
       memory={memory}
       scroller={scroller}
+      keepsFocus={isFinding}
     >
       <DeviceMarks />
       <div
@@ -209,9 +211,9 @@ export function WordsPane({
         }}
         className={cn("flex shrink-0 flex-col", hiddenForAccess)}
       >
-        {found !== undefined && source !== undefined ? (
-          <div className="-mx-0.5">
-            <FoundWords found={found} source={source}>
+        {isFinding && source !== undefined ? (
+          <div data-finding={isElsewhere ? "" : undefined} className="-mx-0.5">
+            <FoundWords found={found} source={source} playsPhrases>
               <div className="flex flex-col px-0.5">{found.sets.map(row)}</div>
             </FoundWords>
           </div>
