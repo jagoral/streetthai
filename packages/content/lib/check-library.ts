@@ -19,7 +19,7 @@ export class LibraryError extends Error {
 /**
  * Refuses to build a library that breaks a rule. In every build each id is used once, a Build-up says only
  * lines that the library has, and exactly the `freeTopics` are free. A live build also shows phrases in both
- * free Topics, sells some, and leaves out no pack that is not on the `waiting` list, so a Topic somebody
+ * free Topics, sells more than it gives away, and leaves out no pack that is not on the `waiting` list, so a Topic somebody
  * paid for never disappears unnoticed.
  */
 export function checkLibrary(
@@ -72,7 +72,8 @@ function accessProblems({ id, topic }: StudioPack): readonly string[] {
 
 function liveProblems(packs: readonly StudioPack[], waiting: readonly string[]): readonly string[] {
   const live = packs.filter((pack) => isLiveReady(pack, waiting));
-  const sells = live.some((pack) => pack.topic?.access === "pass" && showsPhrases(pack));
+  const free = shownPhrases(live, "free");
+  const sold = shownPhrases(live, "pass");
   return [
     ...freeTopics
       .filter((id) => !packs.some((pack) => pack.id === id))
@@ -88,8 +89,18 @@ function liveProblems(packs: readonly StudioPack[], waiting: readonly string[]):
       .filter(hasSomethingToShow)
       .filter((pack) => !live.includes(pack) && !waiting.includes(pack.id))
       .map((pack) => `The pack ${pack.id} cannot go live: ${missingForLive(pack).join(", ")}.`),
-    ...(sells ? [] : ["There is no phrase for the Thailand Pass to open."]),
+    ...(sold === 0 ? ["There is no phrase for the Thailand Pass to open."] : []),
+    ...(sold > 0 && sold <= free
+      ? [`The Thailand Pass opens ${sold} phrases, which is not more than the ${free} free ones.`]
+      : []),
   ];
+}
+
+function shownPhrases(packs: readonly StudioPack[], access: "free" | "pass"): number {
+  return packs
+    .filter(({ topic }) => topic?.access === access)
+    .flatMap(({ phrases }) => phrases)
+    .filter(({ status }) => status !== "placeholder").length;
 }
 
 /** A live build hides placeholders, so a Topic of placeholders is an empty one. */

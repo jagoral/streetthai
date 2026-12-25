@@ -24,11 +24,30 @@ test("the index is made from the packs, so run content:topics after a change to 
   expect(index).toEqual(indexOf(packs));
 });
 
-test("exactly these everyday phrases are free, and the Thailand Pass opens more than it gives away", () => {
+test("exactly these everyday phrases are free, and the Thailand Pass opens others", () => {
   const free = phrases.filter((card) => card.access === "free");
   const pass = phrases.filter((card) => card.access === "pass");
   expect(new Set(free.map((card) => card.id))).toEqual(
     new Set([
+      "hello",
+      "eaten-yet",
+      "eaten-already",
+      "not-yet-hungry",
+      "where-off-to",
+      "out-for-walk",
+      "long-time-no-see",
+      "slept-well",
+      "hows-it-going",
+      "im-good",
+      "table-for-two",
+      "so-hot-today",
+      "sorry",
+      "thank-you",
+      "thank-you-so-much",
+      "really-really-delicious",
+      "awesome",
+      "im-off-see-you",
+      "take-care",
       "not-spicy",
       "no-chili",
       "takeaway",
@@ -46,7 +65,7 @@ test("exactly these everyday phrases are free, and the Thailand Pass opens more 
       "learning-thai",
     ]),
   );
-  expect(pass.length).toBeGreaterThan(free.length);
+  expect(pass.length).toBeGreaterThan(0);
 });
 
 test("a live build loads nothing until a native spot-check passes", async () => {

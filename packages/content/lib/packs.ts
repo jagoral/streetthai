@@ -16,6 +16,13 @@ export interface PackLibrary {
 /** The committed Studio Packs, in the order of the library map, which is the order of the Topics. */
 const committedPackEntries: readonly PackEntry[] = [
   {
+    id: "greetings",
+    async load() {
+      const module = await import("../../../src/content/packs/greetings.json");
+      return module.default;
+    },
+  },
+  {
     id: "first-days",
     async load() {
       const module = await import("../../../src/content/packs/first-days.json");

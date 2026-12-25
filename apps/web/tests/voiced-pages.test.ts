@@ -11,8 +11,9 @@ const sayings = [
   'aria-label="Polite word"',
 ];
 
-/** The sentence that names both words. */
-const bothWords = /Men usually say.*?women usually say.*?<\/span>/gs;
+/** The sentences that name both words. */
+const bothWords =
+  /Men usually say.*?women usually say.*?<\/span>|men end a line with kráp and women with kâ/gs;
 
 test("every page hides the Learner's words from somebody who says kâ until the app runs", () => {
   const bare = prerenderedRoutes.flatMap((route) => {
