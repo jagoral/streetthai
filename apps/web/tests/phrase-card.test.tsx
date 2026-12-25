@@ -170,12 +170,12 @@ test("Slower stays on until tapped again and fills instead of drawing an outline
   const play = page.getByRole("button", { name: "Play your line" });
   const slower = page.getByRole("button", { name: "Slower" });
   await expect.element(slower).toHaveAttribute("aria-pressed", "false");
-  await expect.element(page.getByText("0.75x")).not.toBeInTheDocument();
+  await expect.element(page.getByText("Slower", { exact: true })).toBeVisible();
 
   await slower.click();
 
   await expect.element(slower).toHaveAttribute("aria-pressed", "true");
-  await expect.element(page.getByText("0.75x")).toBeVisible();
+  await expect.element(page.getByText("Slower", { exact: true })).toBeVisible();
   await settle(slower.element());
   const style = getComputedStyle(slower.element());
   expect(style.backgroundColor).toBe(rgb(designTokens.light.color.primary));
@@ -352,7 +352,7 @@ describe.each(["light", "dark"] as const)("in %s, the longest phrase at 360px", 
     expectNoHorizontalOverflow(main);
     expectTargets(main);
     expectReadable(main);
-    expectNoOverlap([...main.querySelectorAll('section button, [data-slot="speed"]')]);
+    expectNoOverlap([...main.querySelectorAll('section button, [data-slot="key-caption"]')]);
     const footer = main.querySelector('[data-slot="screen-footer"]');
     if (footer === null) throw new Error("the card has no player");
     for (const top of [0, document.documentElement.scrollHeight]) {

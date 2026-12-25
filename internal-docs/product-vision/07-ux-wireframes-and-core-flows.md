@@ -146,14 +146,15 @@ The Phrase Card fills the screen (`100dvh`) and has one focus: the meaning, the 
 │   (low)   (mid)   (mid)  (mid)  (high)  (high)           │
 │                                                          │
 │                                                          │
-│   ( ◷ ) 0.75x             ( ▶ )                          │
+│   ( ◷ )                   ( ▶ )                          │
+│   Slower                                                 │
 └──────────────────────────────────────────────────────────┘
 ```
 
 - **Play** is the ball that rides the strokes with the voice ([ch.06 §2](./06-thai-phonetics-and-tone-system.md#2-tone-syllables-colour-diacritic-and-tone-stroke-wcag-2x-verified)). A second tap stops the clip. When a clip fails, one line above the player says so until the next try. A line without an **Audio Clip** shows its strokes and no player.
 - **A finger can carry the ball** on the Phrase Card and the dish page of a phone. It takes the waiting ring, and the ball follows it along the strokes at the learner's own speed. Each syllable sounds as the ball enters it, cut from the phrase's own clip by its measured times. A fast finger never skips a syllable: each takes the ball at least 0.12 s, and each sounds whole, one after another. Let go, and the ball waits 0.5 s, fades, and the ring is back. Once on a device the ring leans along its stroke to show this. Carrying is an extra: Play still does everything, also for a keyboard and a screen reader.
 - **A swipe across the phrase** opens the one beside it in its Topic, on a phone. The phrase follows the finger with its neighbour beside it, while Play stays in its place. At the first and the last phrase, and before a locked one, it gives way a little and springs back. In a phrase opened from Saved, the swipe stays inside Saved and passes over locked phrases. A keyboard and a screen reader have a link to each neighbour, which shows when it has the focus.
-- **Slower** plays at 0.75x and stays on, also in the next Phrase Card, until it is tapped again or the app reloads. While it is on, the button turns ink and `0.75x` stands beside it, or under it when the row is too narrow. A tap while the phrase plays slows the voice and the ball from where they are.
+- **Slower** plays at 0.75x and stays on, also in the next Phrase Card, until it is tapped again or the app reloads. Its name stands under the clock in every player, because a clock alone does not say what it does, and the button turns ink while it is on. A tap while the phrase plays slows the voice and the ball from where they are.
 - **`Preview Audio`** stands under the meaning while the clip is a **Preview Audio** clip.
 - **More (⋯) sheet:** `Show to Local` (the Thai script full screen, at least 48px, with `Play it out loud`), `Voice` (Male or Female, for the learner's line; a tap switches it in place) and the `Tip`. The sheet follows the finger down and closes when it is let go. A clip that plays goes on while the sheet is open.
 - **`Word by word`** is the first row of More when the line has **Word Meanings**. It opens in place and shows each word over its meaning, and a tap on a word plays it. It stays open or closed for every phrase while the app is open.
@@ -176,7 +177,8 @@ A card with a **Reply Variant** has a `They may say` row above the player, with 
 │  Preview Audio                                           │
 │   (tone syllables, strokes, large, with the ring)        │
 │                                                          │
-│   ( ◷ ) 0.75x             ( ▶ )                          │
+│   ( ◷ )                   ( ▶ )                          │
+│   Slower                                                 │
 └──────────────────────────────────────────────────────────┘
 ```
 

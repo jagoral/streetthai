@@ -46,7 +46,7 @@ export function StepPlayer({
     <section aria-label="Player" className="@container mx-auto max-w-[390px]">
       <div className="flex flex-col gap-3 px-2 @min-[320px]:px-6">
         <div className="flex min-h-23 items-center justify-between @max-[200px]:flex-wrap @max-[200px]:gap-3">
-          <SlowerToggle slower={isSlower} onSlowerChange={slower.set} speedIsUnder />
+          <SlowerToggle slower={isSlower} onSlowerChange={slower.set} />
           <button
             ref={isHome ? ride.home : undefined}
             type="button"
