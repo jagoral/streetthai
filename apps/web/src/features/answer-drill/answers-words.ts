@@ -41,11 +41,37 @@ export function spokenResult(meaning: string, pick: string): string {
     : `Not quite. They answered: ${meaning} You picked: ${pick}`;
 }
 
-/** The title of the end. */
-export function endTitle(missed: number, total: number): string {
-  if (missed === 0) return `You understood all ${inWords(total)}`;
-  return `${asTitle(inWords(missed))} to hear again`;
+/** How a run went, in numbers of answers. */
+export interface RunCounts {
+  readonly total: number;
+  /** Not understood yet. */
+  readonly missed: number;
+  /** Not understood at the first try, whatever came after it. */
+  readonly comeBack: number;
 }
+
+/**
+ * The title of the end. An answer that was understood only after its meaning stood on the screen does not
+ * count as understood.
+ */
+export function endTitle({ total, missed, comeBack }: RunCounts): string {
+  if (missed > 0) return `${asTitle(inWords(missed))} to hear again`;
+  if (comeBack === 0) return `You understood all ${inWords(total)}`;
+  if (comeBack === total) return `You heard all ${inWords(total)} again`;
+  return `You understood ${inWords(total - comeBack)} at the first try`;
+}
+
+/** What happens to the answers that were missed at the first try, or `undefined` when there are none. */
+export function comeBackNote({ total, comeBack }: RunCounts): string | undefined {
+  if (comeBack === 0) return undefined;
+  if (comeBack === total) return "They come back next time.";
+  return comeBack === 1
+    ? "The one you missed comes back next time."
+    : `The ${inWords(comeBack)} you missed come back next time.`;
+}
+
+/** Starts another run. The questions are not the same. */
+export const moreAnswers = "More answers";
 
 function inWords(count: number): string {
   return countWords[count - 1] ?? `${count}`;

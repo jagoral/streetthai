@@ -1,9 +1,12 @@
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { browserMotion } from "../../ride/ride-motion.ts";
+import { KeyHint } from "../../stage/stage-controls.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
+import { afterTime } from "../price-drill/after-time.ts";
 import { ExitLink } from "../price-drill/exit-link.tsx";
 import type { AnswerEndProps } from "./answer-end-screen.tsx";
-import { lineOf, missedAnswers } from "./answer-run.ts";
-import { endTitle } from "./answers-words.ts";
+import { countsOf, lineOf, missedAnswers } from "./answer-run.ts";
+import { comeBackNote, endTitle, moreAnswers } from "./answers-words.ts";
 import { keepOnDoubleTap, MissedAnswers, RunBars, unlessDoubleTap } from "./missed-answers.tsx";
 
 export interface AnswerEndStageProps extends AnswerEndProps {
@@ -11,7 +14,10 @@ export interface AnswerEndStageProps extends AnswerEndProps {
   onClose: () => void;
 }
 
-/** The end of a run on a desktop, with the missed answers as cards that play. */
+/**
+ * The end of a run on a desktop, with the missed answers as cards that play. Enter presses the filled button,
+ * but not at once: the second press of a quick double press on the last Next must do nothing.
+ */
 export function AnswerEndStage({
   run,
   audio,
@@ -19,36 +25,42 @@ export function AnswerEndStage({
   onRetry,
   onAgain,
   onClose,
-  motion,
+  motion = browserMotion,
 }: AnswerEndStageProps) {
   const titleId = useId();
   const title = useRef<HTMLHeadingElement>(null);
   const missed = missedAnswers(run);
   const isUnderstood = missed.length === 0;
+  const counts = countsOf(run);
+  const note = comeBackNote(counts);
 
   useEffect(() => title.current?.focus({ preventScroll: true }), []);
-  useStageKeys({ Escape: onClose });
+  const [takesEnter, setTakesEnter] = useState(false);
+  useEffect(() => afterTime(motion, doublePress, () => setTakesEnter(true)), [motion]);
+  const enter = isUnderstood ? onClose : onRetry;
+  useStageKeys({ Escape: onClose, Enter: takesEnter ? enter : undefined });
 
   const done = (
     <ExitLink
       exit={exit}
       onClick={keepOnDoubleTap}
       className={isUnderstood ? stagePill : stageQuiet}
+      {...(isUnderstood && { "aria-keyshortcuts": "Enter" })}
     >
       Done
+      {isUnderstood && <KeyHint>Enter</KeyHint>}
     </ExitLink>
   );
   return (
     <main className="flex h-dvh scroll-pb-36 flex-col overflow-y-auto bg-background px-10 pt-22 text-foreground snug:px-14 grand:px-22">
       <div className="flex w-full max-w-415 flex-1 shrink-0 flex-col">
         <h1 ref={title} id={titleId} tabIndex={-1} className={stageTitle}>
-          {endTitle(missed.length, run.questions.length)}
+          {endTitle(counts)}
         </h1>
-        <RunBars
-          total={run.questions.length}
-          missed={missed}
-          className="mt-8 h-5 gap-4 grand:h-6"
-        />
+        {note !== undefined && (
+          <p className="pt-2 text-ui-lead text-muted-foreground grand:text-ui-lead-lg">{note}</p>
+        )}
+        <RunBars run={run} className="mt-8 h-5 gap-4 grand:h-6" />
         {!isUnderstood && (
           <div className="flex flex-1 shrink-0 flex-col justify-center py-8">
             <p className="min-h-5 pb-3 text-ui-sm text-muted-foreground grand:text-ui-md">
@@ -78,9 +90,11 @@ export function AnswerEndStage({
             type="button"
             data-practice=""
             onClick={unlessDoubleTap(onRetry)}
+            aria-keyshortcuts="Enter"
             className={stagePill}
           >
             Try {missed.length} again
+            <KeyHint>Enter</KeyHint>
           </button>
         )}
         {done}
@@ -91,13 +105,16 @@ export function AnswerEndStage({
             onClick={unlessDoubleTap(onAgain)}
             className={stageQuiet}
           >
-            Go again
+            {moreAnswers}
           </button>
         )}
       </div>
     </main>
   );
 }
+
+/** In ms. */
+const doublePress = 500;
 
 /** The type of the title on a desktop. */
 export const stageTitle =

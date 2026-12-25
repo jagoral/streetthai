@@ -7,7 +7,7 @@ import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { useOneOfMany } from "../price-drill/use-one-of-many.ts";
-import { lineOf, type MissedAnswer } from "./answer-run.ts";
+import { lineOf, type AnswerRun, type MissedAnswer } from "./answer-run.ts";
 import { AnswerWords } from "./answer-words.tsx";
 
 export interface MissedAnswersProps {
@@ -54,23 +54,21 @@ export function MissedAnswers({
 }
 
 export interface RunBarsProps {
-  total: number;
-  missed: readonly MissedAnswer[];
+  run: AnswerRun;
   className: string;
 }
 
-/** The run as one bar for each answer, paler for a missed one. */
-export function RunBars({ total, missed, className }: RunBarsProps) {
-  const paler = new Set(missed.map(({ index }) => index));
+/** The run as one bar for each answer, paler for one that was not understood at the first try. */
+export function RunBars({ run: { questions, comeBack }, className }: RunBarsProps) {
   return (
     <div aria-hidden="true" data-slot="run-bars" className={cn("flex shrink-0", className)}>
-      {Array.from({ length: total }, (_, index) => (
+      {questions.map(({ id }) => (
         <span
-          key={index}
-          data-understood={!paler.has(index)}
+          key={id}
+          data-understood={!comeBack.has(id)}
           className={cn(
             "h-full flex-1 rounded-full",
-            paler.has(index) ? "bg-stroke-locked" : "bg-foreground",
+            comeBack.has(id) ? "bg-stroke-locked" : "bg-foreground",
           )}
         />
       ))}

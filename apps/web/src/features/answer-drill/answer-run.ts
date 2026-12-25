@@ -1,5 +1,6 @@
 import type { VendorLine, Voice } from "@streetthai/content";
 import type { StageMemory } from "../../stage/stage-memory.ts";
+import type { RunCounts } from "./answers-words.ts";
 import type { Missed } from "./missed-store.ts";
 import {
   shuffled,
@@ -19,6 +20,8 @@ export interface AnswerRun {
   readonly questions: readonly AskedAnswer[];
   /** The meaning that was picked last for each answer, by the id of its phrase. */
   readonly lastPicks: ReadonlyMap<string, string>;
+  /** The ids of the answers that were not understood at the first try. They come back in the next run. */
+  readonly comeBack: ReadonlySet<string>;
   /** The answers asked now: all of them, or the missed ones again. */
   readonly round: AnswerRound;
 }
@@ -46,6 +49,7 @@ export function startRun(questions: readonly AnswerQuestion[]): AnswerRun {
       voice: index % 2 === 0 ? "female" : "male",
     })),
     lastPicks: new Map(),
+    comeBack: new Set(),
     round: { ids: questions.map(({ id }) => id), index: 0 },
   };
 }
@@ -63,8 +67,10 @@ export function lineOf({ lines, voice }: AskedAnswer): VendorLine {
 export function pickMeaning(run: AnswerRun, meaning: string): AnswerRun {
   const question = openAnswer(run);
   if (question === undefined || run.round.pick !== undefined) return run;
+  const isMissedAtFirst = !run.lastPicks.has(question.id) && meaning !== question.meaning;
   return {
     ...run,
+    comeBack: isMissedAtFirst ? new Set(run.comeBack).add(question.id) : run.comeBack,
     lastPicks: new Map(run.lastPicks).set(question.id, meaning),
     round: { ...run.round, pick: meaning },
   };
@@ -75,11 +81,11 @@ export function nextAnswer({ round: { ids, index }, ...run }: AnswerRun): Answer
 }
 
 /** Leaves the open answer out of the run. One that was missed before stays missed. */
-export function skipAnswer({ questions, lastPicks, round }: AnswerRun): AnswerRun {
+export function skipAnswer({ questions, round, ...run }: AnswerRun): AnswerRun {
   const skipped = round.ids[round.index];
   return {
-    lastPicks,
-    questions: questions.filter(({ id }) => id !== skipped || lastPicks.has(id)),
+    ...run,
+    questions: questions.filter(({ id }) => id !== skipped || run.lastPicks.has(id)),
     round: { ids: round.ids.filter((id) => id !== skipped), index: round.index },
   };
 }
@@ -113,6 +119,15 @@ export function missedAnswers({ questions, lastPicks }: AnswerRun): readonly Mis
     const picked = lastPicks.get(question.id);
     return picked === undefined || picked === question.meaning ? [] : [{ index, question, picked }];
   });
+}
+
+/** The numbers that the end tells. */
+export function countsOf(run: AnswerRun): RunCounts {
+  return {
+    total: run.questions.length,
+    missed: missedAnswers(run).length,
+    comeBack: run.comeBack.size,
+  };
 }
 
 /** What was asked in this visit, the oldest first, and every missed answer that the device keeps. */

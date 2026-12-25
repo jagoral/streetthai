@@ -161,14 +161,16 @@ test("the end lists the missed answers, plays them, and asks only them again in 
   await next().click();
   await answer(mounted);
   await next().click();
-  await expect.element(heading("You understood all six")).toHaveFocus();
+  await expect.element(heading("You understood four at the first try")).toHaveFocus();
+  await expect.element(page.getByText("The two you missed come back next time.")).toBeVisible();
+  expect(understood()).toEqual([true, false, true, true, false, true]);
   expect(missed.read().size).toBe(2);
   await expect
     .element(page.getByRole("link", { name: "Done" }))
     .toHaveAttribute("href", "/phrases");
 
   const started = audio.started.length;
-  await page.getByRole("button", { name: "Go again" }).click();
+  await page.getByRole("button", { name: "More answers" }).click();
   await expect.element(page.getByText("1 of 6")).toBeVisible();
   expect(audio.started).toHaveLength(started);
 });
