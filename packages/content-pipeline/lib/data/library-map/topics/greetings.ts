@@ -144,6 +144,17 @@ export const greetings: MapTopic = {
           warnings: [],
           replies: ["Good to hear!", "You look tired, though."],
         },
+        {
+          id: "table-for-two",
+          meaning: "There are two of us.",
+          intent: "Tell the staff how many people need a table.",
+          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Swap in your own number, such as sǎam kon for three people. If you are alone, say kon diao.",
+          sentence: "statement",
+          to: "vendor",
+          verbs: [],
+          warnings: ["word-for-word"],
+          replies: ["Sit anywhere you like.", "Can you wait a little?"],
+        },
       ],
     },
     {

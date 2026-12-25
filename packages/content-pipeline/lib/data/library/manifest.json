@@ -23,7 +23,13 @@
           {
             "id": "nat-is-back",
             "title": "Nat is back",
-            "phrases": ["long-time-no-see", "slept-well", "hows-it-going", "im-good"]
+            "phrases": [
+              "long-time-no-see",
+              "slept-well",
+              "hows-it-going",
+              "im-good",
+              "table-for-two"
+            ]
           },
           {
             "id": "new-neighbour",
@@ -194,6 +200,22 @@
             "They may reply: Good to hear!",
             "They may reply: You look tired, though.",
             "From an earlier review: The Word Meaning of sà-baai is well, the opposite of the card I don't feel well. The tip: use it to answer bpen ngai bâang (How's it going?), then ask how your friend is."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "table-for-two",
+          "situation": "Greetings and small talk, Nat is back",
+          "intent": "Tell the staff how many people need a table.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: There are two of us.",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Sit anywhere you like.",
+            "They may reply: Can you wait a little?",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Swap in your own number, such as sǎam kon for three people. If you are alone, say kon diao."
           ]
         },
         {
@@ -392,7 +414,14 @@
           {
             "id": "your-name",
             "title": "Your name",
-            "phrases": ["my-name-sam", "and-you", "whats-your-name", "nice-to-meet-you"]
+            "phrases": [
+              "my-name-sam",
+              "and-you",
+              "whats-your-name",
+              "sorry-what",
+              "say-that-again",
+              "nice-to-meet-you"
+            ]
           },
           {
             "id": "where-are-you-from",
@@ -465,6 +494,38 @@
             "The wrong register can offend or mislead here.",
             "How locals use it: People give a nickname. Asking an older person works better after you have said your own name.",
             "From an earlier review: Keep the line, the tip and the Word Meanings. The nickname in both replies is Bee, bii, which men and women both have."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "sorry-what",
+          "situation": "Introducing yourself, Your name",
+          "intent": "You did not hear what somebody said. The short question that Thai people ask all day in this moment: what, then the softening ná.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Sorry, what was that?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: It's one hundred baht.",
+            "They may reply: Where are you going?",
+            "The wrong register can offend or mislead here.",
+            "How locals use it: Everybody says it. With its polite word it is fine to a stranger too.",
+            "From an earlier review: Keep the line and the replies. The Word Meaning of ná is again? here, because it asks the person to repeat. The tip, in exactly these words: Say this when you missed a word. Keep the polite word at the end, because without it the line can sound annoyed."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "say-that-again",
+          "situation": "Introducing yourself, Your name",
+          "intent": "Ask someone to repeat what they said, in three short words: ask to have, one more, time. It is soft because of the opening kɔ̌ɔ, so it needs no question at the end.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Could you say that again?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: I said, turn left.",
+            "They may reply: I'll write it down.",
+            "From an earlier review: Keep the line, the Word Meanings and the first reply. The tip, in exactly these words: Say this to hear all of it again. If they spoke too fast, say pûut cháa cháa nɔ̀i, speak slowly."
           ]
         },
         {
@@ -651,14 +712,7 @@
           {
             "id": "first-breakfast",
             "title": "Breakfast at Lek's",
-            "phrases": [
-              "table-for-two",
-              "not-spicy",
-              "no-chili",
-              "bottle-of-water",
-              "delicious",
-              "check-bill"
-            ]
+            "phrases": ["not-spicy", "no-chili", "bottle-of-water", "delicious", "check-bill"]
           },
           {
             "id": "tea-and-a-snack",
@@ -672,8 +726,6 @@
               "learning-thai",
               "dont-understand",
               "speak-slowly",
-              "sorry-what",
-              "say-that-again",
               "where-toilet",
               "stop-here"
             ]
@@ -689,22 +741,6 @@
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
-        {
-          "kind": "phrase",
-          "id": "table-for-two",
-          "situation": "First days, Breakfast at Lek's",
-          "intent": "Tell the staff how many people need a table.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: There are two of us.",
-            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
-            "They may reply: Sit anywhere you like.",
-            "They may reply: Can you wait a little?",
-            "A word-for-word translation goes wrong here.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Swap in your own number, such as sǎam kon for three people. If you are alone, say kon diao."
-          ]
-        },
         {
           "kind": "phrase",
           "id": "not-spicy",
@@ -900,38 +936,6 @@
             "They may reply: I'll speak slower.",
             "They may reply: Can you keep up?",
             "From an earlier review: The tip says that nɔ̀i means a little and also makes a request polite, so you need no word for please."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "sorry-what",
-          "situation": "First days, Finding your way",
-          "intent": "You did not hear what somebody said. The short question that Thai people ask all day in this moment: what, then the softening ná.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: Sorry, what was that?",
-            "Said to: A stranger. Address: Older sibling when you need to get their attention.",
-            "They may reply: It's one hundred baht.",
-            "They may reply: Where are you going?",
-            "The wrong register can offend or mislead here.",
-            "How locals use it: Everybody says it. With its polite word it is fine to a stranger too.",
-            "From an earlier review: Keep the line and the replies. The Word Meaning of ná is again? here, because it asks the person to repeat. The tip, in exactly these words: Say this when you missed a word. Keep the polite word at the end, because without it the line can sound annoyed."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "say-that-again",
-          "situation": "First days, Finding your way",
-          "intent": "Ask someone to repeat what they said, in three short words: ask to have, one more, time. It is soft because of the opening kɔ̌ɔ, so it needs no question at the end.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: Could you say that again?",
-            "Said to: A stranger. Address: Older sibling when you need to get their attention.",
-            "They may reply: I said, turn left.",
-            "They may reply: I'll write it down.",
-            "From an earlier review: Keep the line, the Word Meanings and the first reply. The tip, in exactly these words: Say this to hear all of it again. If they spoke too fast, say pûut cháa cháa nɔ̀i, speak slowly."
           ]
         },
         {

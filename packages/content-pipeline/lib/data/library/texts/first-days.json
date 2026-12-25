@@ -245,40 +245,6 @@
       }
     ]
   },
-  "say-that-again": {
-    "meaning": "Could you say that again?",
-    "tip": "Say this to hear all of it again. If they spoke too fast, say pûut cháa cháa nɔ̀i, speak slowly.",
-    "line": "ขอ=kɔ̌ɔ:r=may_I_have อีก=ìik:l=one_more ที=tii:m=time *",
-    "replies": [
-      {
-        "meaning": "I said, turn left.",
-        "question": false,
-        "line": "บอก=bɔ̀ɔk:l ว่า=wâa:f เลี้ยว=líao:h ซ้าย=sáai:h *"
-      },
-      {
-        "meaning": "I'll write it down.",
-        "question": false,
-        "line": "เดี๋ยว=dǐao:r เขียน=kǐan:r ให้=hâi:f นะ=ná:h *"
-      }
-    ]
-  },
-  "sorry-what": {
-    "meaning": "Sorry, what was that?",
-    "tip": "Say this when you missed a word. Keep the polite word at the end, because without it the line can sound annoyed.",
-    "line": "อะไร=à:l-rai:m=what นะ=ná:h=again? *",
-    "replies": [
-      {
-        "meaning": "It's one hundred baht.",
-        "question": false,
-        "line": "ร้อย=rɔ́ɔi:h บาท=bàat:l *"
-      },
-      {
-        "meaning": "Where are you going?",
-        "question": true,
-        "line": "ไป=bpai:m ไหน=nǎi:r *"
-      }
-    ]
-  },
   "speak-slowly": {
     "meaning": "Please speak a bit slower.",
     "tip": "Here nɔ̀i means a little and also makes the request polite, so you need no word for please.",
@@ -310,23 +276,6 @@
         "meaning": "Is just ahead okay?",
         "question": true,
         "line": "ข้างหน้า=kâang:f-nâa:f ได้=dâai:f ไหม=mái:h *"
-      }
-    ]
-  },
-  "table-for-two": {
-    "meaning": "There are two of us.",
-    "tip": "Swap in your own number, such as sǎam kon for three people. If you are alone, say kon diao.",
-    "line": "สอง=sɔ̌ɔng:r=two คน=kon:m=people *",
-    "replies": [
-      {
-        "meaning": "Sit anywhere you like.",
-        "question": false,
-        "line": "นั่ง=nâng:f ตรงไหน=dtrong:m-nǎi:r ก็=gɔ̂ɔ:f ได้=dâai:f เลย=ləəi:m *"
-      },
-      {
-        "meaning": "Can you wait a little?",
-        "question": true,
-        "line": "รอ=rɔɔ:m หน่อย=nɔ̀i:l ได้=dâai:f ไหม=mái:h *"
       }
     ]
   },

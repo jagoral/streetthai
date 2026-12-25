@@ -25,17 +25,6 @@ export const firstDays: MapTopic = {
       title: "Breakfast at Lek's",
       phrases: [
         {
-          id: "table-for-two",
-          meaning: "There are two of us.",
-          intent: "Tell the staff how many people need a table.",
-          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Swap in your own number, such as sǎam kon for three people. If you are alone, say kon diao.",
-          sentence: "statement",
-          to: "vendor",
-          verbs: [],
-          warnings: ["word-for-word"],
-          replies: ["Sit anywhere you like.", "Can you wait a little?"],
-        },
-        {
           id: "not-spicy",
           meaning: "Not spicy, please.",
           intent:
@@ -197,31 +186,6 @@ export const firstDays: MapTopic = {
           verbs: ["speak"],
           warnings: [],
           replies: ["I'll speak slower.", "Can you keep up?"],
-        },
-        {
-          id: "sorry-what",
-          meaning: "Sorry, what was that?",
-          intent:
-            "You did not hear what somebody said. The short question that Thai people ask all day in this moment: what, then the softening ná.",
-          hint: "Keep the line and the replies. The Word Meaning of ná is again? here, because it asks the person to repeat. The tip, in exactly these words: Say this when you missed a word. Keep the polite word at the end, because without it the line can sound annoyed.",
-          sentence: "question",
-          to: "stranger",
-          verbs: [],
-          warnings: ["register"],
-          replies: ["It's one hundred baht.", "Where are you going?"],
-          localUse: "Everybody says it. With its polite word it is fine to a stranger too.",
-        },
-        {
-          id: "say-that-again",
-          meaning: "Could you say that again?",
-          intent:
-            "Ask someone to repeat what they said, in three short words: ask to have, one more, time. It is soft because of the opening kɔ̌ɔ, so it needs no question at the end.",
-          hint: "Keep the line, the Word Meanings and the first reply. The tip, in exactly these words: Say this to hear all of it again. If they spoke too fast, say pûut cháa cháa nɔ̀i, speak slowly.",
-          sentence: "statement",
-          to: "stranger",
-          verbs: ["ask-for"],
-          warnings: [],
-          replies: ["I said, turn left.", "I'll write it down."],
         },
         {
           id: "where-toilet",

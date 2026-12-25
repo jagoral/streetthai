@@ -49,12 +49,13 @@ test("the Sound Spelling intro has the words of its screens, and those that left
   expect(ids).toEqual(soundIntroScreens.flat());
 });
 
-test("Topics hold 10-22 phrases in Scenes of 4-7", () => {
+test("free Topics hold 10-19 phrases, Pass Topics 10-22, in Scenes of 4-7", () => {
   const sizes = topics.map((topic) => ({
     id: topic.id,
+    most: topic.access === "free" ? 19 : 22,
     size: topic.scenes.reduce((sum, scene) => sum + scene.phrases.length, 0),
   }));
-  expect(sizes.filter(({ size }) => size < 10 || size > 22)).toEqual([]);
+  expect(sizes.filter(({ size, most }) => size < 10 || size > most)).toEqual([]);
   const wrongScenes = scenes.filter(({ phrases: { length } }) => length < 4 || length > 7);
   expect(wrongScenes.map(({ id }) => id)).toEqual([]);
 });
@@ -79,7 +80,7 @@ test("only the first three Topics are free", () => {
   ]);
 });
 
-test("Greetings and small talk holds the 18 agreed phrases", () => {
+test("Greetings and small talk holds the 19 agreed phrases", () => {
   expect(idsIn("greetings").toSorted()).toEqual(
     [
       "hello",
@@ -90,6 +91,7 @@ test("Greetings and small talk holds the 18 agreed phrases", () => {
       "out-for-walk",
       "hows-it-going",
       "im-good",
+      "table-for-two",
       "slept-well",
       "long-time-no-see",
       "thank-you",
@@ -110,6 +112,8 @@ test("Introducing yourself holds the lines of the first conversation", () => {
     "my-name-sam",
     "and-you",
     "whats-your-name",
+    "sorry-what",
+    "say-that-again",
     "nice-to-meet-you",
     "where-from",
     "from-uk",
@@ -133,7 +137,7 @@ test("a fuller version comes after its simple phrase, which is not a fuller vers
   expect(wrong.map(({ id }) => id)).toEqual([]);
 });
 
-test("First days holds today's free phrases the emergency lines the owner made free, and two short everyday lines", () => {
+test("First days holds today's free phrases and the emergency lines the owner made free", () => {
   const freeToday = existing
     .filter(({ topic }) => topic?.access === "free")
     .flatMap((pack) => pack.phrases);
@@ -143,10 +147,7 @@ test("First days holds today's free phrases the emergency lines the owner made f
       "help-me",
       "to-hospital",
       "im-lost",
-      "say-that-again",
       "call-an-ambulance",
-      "sorry-what",
-      "table-for-two",
     ].toSorted(),
   );
 });

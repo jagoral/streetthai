@@ -231,6 +231,23 @@
       }
     ]
   },
+  "table-for-two": {
+    "meaning": "There are two of us.",
+    "tip": "Swap in your own number, such as sǎam kon for three people. If you are alone, say kon diao.",
+    "line": "สอง=sɔ̌ɔng:r=two คน=kon:m=people *",
+    "replies": [
+      {
+        "meaning": "Sit anywhere you like.",
+        "question": false,
+        "line": "นั่ง=nâng:f ตรงไหน=dtrong:m-nǎi:r ก็=gɔ̂ɔ:f ได้=dâai:f เลย=ləəi:m *"
+      },
+      {
+        "meaning": "Can you wait a little?",
+        "question": true,
+        "line": "รอ=rɔɔ:m หน่อย=nɔ̀i:l ได้=dâai:f ไหม=mái:h *"
+      }
+    ]
+  },
   "take-care": {
     "meaning": "Have a safe trip!",
     "tip": "Say this to someone leaving on a journey. After ná, women say ká, even when it is not a question.",
