@@ -185,5 +185,22 @@
         "line": "ท้องเสีย=tɔ́ɔng:h-sǐa:r ไหม=mái:h *"
       }
     ]
+  },
+  "that-hurts": {
+    "meaning": "Ow, that hurts!",
+    "tip": "Say it at once, while it hurts. If they ask where, point to the place and say dtrong-níi, here.",
+    "line": "โอ๊ย=óoi:h=ow _ เจ็บ=jèp:l=hurts *",
+    "replies": [
+      {
+        "meaning": "Sorry! I will be gentler.",
+        "question": false,
+        "line": "ขอโทษ=kɔ̌ɔ:r-tôot:f _ เดี๋ยว=dǐao:r เบา=bao:m ให้=hâi:f นะ=ná:h *"
+      },
+      {
+        "meaning": "Where does it hurt?",
+        "question": true,
+        "line": "เจ็บ=jèp:l ตรงไหน=dtrong:m-nǎi:r *"
+      }
+    ]
   }
 }
