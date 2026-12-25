@@ -299,6 +299,7 @@ function TopicButton({ topic, gate, act, focusReturn }: TopicButtonProps) {
   const opener = useOpener(
     focusReturn,
     openerIn(phrasesOf(topic.id), gate === "locked" ? "pass" : "start"),
+    act && openerIn(phrasesOf(topic.id), act.phrase.id),
   );
   const hydrated = useHydrated();
   if (act !== undefined) {
