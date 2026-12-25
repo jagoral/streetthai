@@ -55,6 +55,7 @@ import times from "./times.svg?url&no-inline";
 import toiletries from "./toiletries.svg?url&no-inline";
 import transport from "./transport.svg?url&no-inline";
 import transportWords from "./transport-words.svg?url&no-inline";
+import usefulVerbs from "./useful-verbs.svg?url&no-inline";
 import visiting from "./visiting.svg?url&no-inline";
 import weather from "./weather.svg?url&no-inline";
 import weatherAndNature from "./weather-and-nature.svg?url&no-inline";
@@ -119,6 +120,7 @@ export const pictureFiles: Readonly<Record<string, string>> = {
   toiletries,
   transport,
   "transport-words": transportWords,
+  "useful-verbs": usefulVerbs,
   visiting,
   weather,
   "weather-and-nature": weatherAndNature,

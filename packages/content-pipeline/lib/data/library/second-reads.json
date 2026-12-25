@@ -21991,32 +21991,6 @@
       "date": "2026-12-25"
     }
   ],
-  "word-do-fly": [
-    {
-      "textHash": "3644f1949327b51af4cca0ac597c09247a3bebc25917f888dc0cf3aff2f2c22e",
-      "reader": "street",
-      "lines": [
-        {
-          "first": "บิน",
-          "marks": "22222",
-          "problem": null
-        }
-      ],
-      "date": "2026-12-25"
-    },
-    {
-      "textHash": "3644f1949327b51af4cca0ac597c09247a3bebc25917f888dc0cf3aff2f2c22e",
-      "reader": "gemini",
-      "lines": [
-        {
-          "first": "to fly",
-          "marks": "22222",
-          "problem": null
-        }
-      ],
-      "date": "2026-12-25"
-    }
-  ],
   "word-do-forget": [
     {
       "textHash": "475e5cbc2987a4b674782371e579e887326d354fbfdba517961947baeb8faece",

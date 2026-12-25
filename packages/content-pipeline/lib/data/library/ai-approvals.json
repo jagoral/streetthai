@@ -12411,29 +12411,6 @@
     ],
     "date": "2026-12-25"
   },
-  "word-do-fly": {
-    "textHash": "3644f1949327b51af4cca0ac597c09247a3bebc25917f888dc0cf3aff2f2c22e",
-    "verdict": "approve",
-    "risk": "low",
-    "reasons": [],
-    "scores": {
-      "meaning": 2,
-      "naturalness": 2,
-      "wordOrder": 2,
-      "register": 2,
-      "brevity": 2,
-      "replies": 2,
-      "consistency": 2
-    },
-    "reviewers": [
-      "Text and tone checks",
-      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
-      "Blind reviewer (Claude Opus)",
-      "Street reader (Claude Sonnet 5.6)",
-      "Blind reader (Gemini 4 Neon)"
-    ],
-    "date": "2026-12-26"
-  },
   "word-do-forget": {
     "textHash": "475e5cbc2987a4b674782371e579e887326d354fbfdba517961947baeb8faece",
     "verdict": "approve",

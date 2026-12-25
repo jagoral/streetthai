@@ -8905,16 +8905,6 @@
           "notes": [
             "Can goes after the verb: pûut dâai, can speak. Want to goes before it: yàak bpai, want to go."
           ]
-        },
-        {
-          "kind": "word",
-          "id": "word-do-fly",
-          "situation": "The Word Set \"The most useful verbs\"",
-          "intent": "Say \"fly\" on its own.",
-          "sentence": "statement",
-          "notes": [
-            "Can goes after the verb: pûut dâai, can speak. Want to goes before it: yàak bpai, want to go."
-          ]
         }
       ],
       "buildUps": [],

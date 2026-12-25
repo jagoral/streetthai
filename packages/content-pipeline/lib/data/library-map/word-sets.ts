@@ -245,7 +245,6 @@ export const wordSets: readonly MapWordSet[] = [
       { id: "word-do-use", meaning: "use" },
       { id: "word-do-open", meaning: "open, turn on" },
       { id: "word-do-close", meaning: "close, turn off" },
-      { id: "word-do-fly", meaning: "fly" },
     ],
   },
   {
