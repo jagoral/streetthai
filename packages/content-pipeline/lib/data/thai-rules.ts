@@ -43,6 +43,17 @@ export const spokenVariants: readonly (readonly [heard: string, written: string]
 ];
 
 /**
+ * Pronouns said high, although their letters say rising, each with the spelling people use for the sound
+ * they say. The voice reads letters, so it gets the second one when the word stands alone. The card
+ * keeps the first. Wiktionary has both pairs, in the pronunciation of ฉัน and of เขา.
+ * A card for the other เขา, a mountain, is said rising and must not be read this way.
+ */
+export const spokenSpellings: ReadonlyMap<string, string> = new Map([
+  ["ฉัน", "ชั้น"],
+  ["เขา", "เค้า"],
+]);
+
+/**
  * What the voice says before a single word, so that the word is spoken once and can be recognised:
  * "the word …". No Learner hears it, because the recorder cuts it off.
  */
