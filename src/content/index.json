@@ -2479,6 +2479,197 @@
     "buildUps": []
   },
   {
+    "id": "hotel",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": false,
+    "topic": {
+      "title": "At a hotel",
+      "access": "pass",
+      "story": "You arrive in a small town after dark, without a booking. You look at a room first, then ask for a quieter one. In the morning you leave your bag at the desk.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "is-there-a-room",
+          "title": "Is there a room?",
+          "phrases": [
+            "have-a-room",
+            "two-nights",
+            "how-much-a-night",
+            "see-the-room",
+            "breakfast-included"
+          ]
+        },
+        {
+          "id": "in-the-room",
+          "title": "In the room",
+          "phrases": ["a-towel", "very-noisy", "clean-the-room", "change-rooms"]
+        },
+        {
+          "id": "leaving",
+          "title": "Leaving",
+          "phrases": ["leave-bag-here", "call-a-taxi"]
+        }
+      ],
+      "bestKnown": "have-a-room",
+      "strokes": {
+        "male": [
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ]
+      },
+      "hasPreviewAudio": true
+    },
+    "phrases": [
+      {
+        "id": "have-a-room",
+        "status": "generated",
+        "meaning": "Do you have a room?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "two-nights",
+        "status": "generated",
+        "meaning": "Two nights, please.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "how-much-a-night",
+        "status": "generated",
+        "meaning": "How much is it per night?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "see-the-room",
+        "status": "generated",
+        "meaning": "Can I see the room?",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "breakfast-included",
+        "status": "generated",
+        "meaning": "Is breakfast included?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "a-towel",
+        "status": "generated",
+        "meaning": "A towel, please.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "very-noisy",
+        "status": "generated",
+        "meaning": "It's very noisy.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "clean-the-room",
+        "status": "generated",
+        "meaning": "Please clean the room.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "change-rooms",
+        "status": "generated",
+        "meaning": "Can I change rooms?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "leave-bag-here",
+        "status": "generated",
+        "meaning": "Can I leave my bag here?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "call-a-taxi",
+        "status": "generated",
+        "meaning": "Please call a taxi for me.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      }
+    ],
+    "words": [],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "out-and-about",
     "automatedChecksPassed": true,
     "spotCheck": null,
