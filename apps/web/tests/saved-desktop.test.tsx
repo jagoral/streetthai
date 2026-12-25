@@ -314,9 +314,7 @@ function row(name: string) {
 }
 
 function labels(): readonly (string | null)[] {
-  return [...document.querySelectorAll("main a[data-stage-keys]")].map(
-    ({ ariaLabel }) => ariaLabel,
-  );
+  return [...document.querySelectorAll("main a.stage-list-row")].map(({ ariaLabel }) => ariaLabel);
 }
 
 /** The names of the links in the list where Tab stops. */
