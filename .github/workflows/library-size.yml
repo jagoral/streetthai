@@ -60,7 +60,7 @@ jobs:
       - run: bun tools/library-size/fill-library.ts
       - run: echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - run: bun x turbo run typecheck lint build
-      # These four compare the committed library with the map, and the filled one is not that library.
+      # These three compare the committed library with the map, and the filled one is not that library.
       - run: >-
           bun tools/bun/suite-budget.ts --test-name-pattern
           '^(?!.*(exactly these everyday phrases are free|Learners have every item from before the map|has a complete list for the native speaker)).*$'
