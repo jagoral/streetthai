@@ -20,8 +20,8 @@ import { usePhraseCards } from "./use-phrase-cards.ts";
 
 /**
  * The open phrase on a phone. The address of its replies opens the same card with the first reply large. Every
- * phrase opens in this one page, so the player stays while the Learner goes on. Back then leads to the row of the
- * phrase that is open now.
+ * phrase opens in this one page, so the player stays while the Learner goes on. When the list opened
+ * the page, Back leads to the row of the phrase that is open now.
  */
 export function PhrasePageOnPhone() {
   const { card } = phrase.useLoaderData();
@@ -53,7 +53,10 @@ export function PhrasePageOnPhone() {
   const standsAlone = list === "words" || set !== undefined || simple !== undefined;
   const hasMoved = useRef(false);
   useEffect(() => {
-    if (standsAlone) return;
+    if (standsAlone) {
+      hasMoved.current = false;
+      return;
+    }
     const wasMoved = hasMoved.current;
     hasMoved.current = focusReturn.follow(listName, card.id);
     if (!hasMoved.current && !wasMoved) return;
