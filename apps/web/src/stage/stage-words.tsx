@@ -11,7 +11,12 @@ import {
 import { useLayoutEffect, useRef, useState } from "react";
 import { useVoiced } from "../components/device-marks.tsx";
 import { TextRuler } from "../components/text-ruler.tsx";
-import { RidingBall, ToneSyllable, type OpeningPart } from "../components/tone-syllables.tsx";
+import {
+  RidingBall,
+  ToneSyllable,
+  toneLineStyle,
+  type OpeningPart,
+} from "../components/tone-syllables.tsx";
 import { cn } from "../lib/utils.ts";
 import type { BallRide } from "../ride/use-ball-ride.ts";
 import { useStageWindow } from "./stage-window.ts";
@@ -195,8 +200,7 @@ export function WordRow({
       data-slot="stage-row"
       className="flex items-start font-sound font-semibold whitespace-nowrap"
       style={{
-        fontSize: size.word,
-        lineHeight: `${size.wordLineHeight}px`,
+        ...toneLineStyle(size, gaps),
         paddingBottom: meanings && meaningHeight * meanings.scale,
       }}
     >

@@ -1,7 +1,7 @@
 import type { Stroke } from "@streetthai/content";
 import { toneStrokePath, toneStrokePoint, type Tone } from "@streetthai/ui";
 import { useVoiced } from "../../components/device-marks.tsx";
-import { RidingBall } from "../../components/tone-syllables.tsx";
+import { RidingBall, type ToneLineStyle } from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { BallRide } from "../../ride/use-ball-ride.ts";
 
@@ -40,6 +40,13 @@ export function LineStrokes({ strokes, look, locked = false, ride, tune }: LineS
   const high = look.high === undefined ? `clamp(44px, 1.35 * ${each}, 78px)` : `${look.high}px`;
   const filling = ride?.phase === "leaving" || ride?.phase === "riding";
   const [first] = strokes;
+  const style: ToneLineStyle = {
+    gap,
+    padding: width / 2,
+    "--line-high": high,
+    "--line-stroke": `${width}px`,
+    "--line-flex": length === undefined ? "1 1 0" : `0 1 ${length}px`,
+  };
 
   return (
     <span
@@ -49,40 +56,20 @@ export function LineStrokes({ strokes, look, locked = false, ride, tune }: LineS
       data-tune={tune}
       className="@container block w-full"
     >
-      <span
-        ref={ride?.phrase}
-        data-ride={ride?.phase}
-        className="relative flex"
-        style={{ gap, padding: width / 2 }}
-      >
+      <span ref={ride?.phrase} data-ride={ride?.phase} className="relative flex" style={style}>
         {strokes.map(({ tone }, index) => (
           <span
             key={index}
             data-tone={tone}
-            className={cn("relative block min-w-0", locked ? "text-stroke-locked" : toneText[tone])}
-            style={{ height: high, flex: length === undefined ? "1 1 0" : `0 1 ${length}px` }}
+            className={cn("line-stroke", locked ? "text-stroke-locked" : toneText[tone])}
           >
-            <svg
-              data-slot="tone-stroke"
-              viewBox="0 0 1 1"
-              preserveAspectRatio="none"
-              className="absolute -top-[4%] left-0 size-full overflow-visible"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={width}
-              strokeLinecap="round"
-            >
+            <svg data-slot="tone-stroke" viewBox="0 0 1 1" preserveAspectRatio="none">
               <path
                 d={toneStrokePath(tone)}
-                vectorEffect="non-scaling-stroke"
-                className={cn(filling && "opacity-75 dark:opacity-56")}
+                className={filling ? "opacity-75 dark:opacity-56" : undefined}
               />
               {ride !== undefined && (
-                <path
-                  data-slot="tone-fill"
-                  vectorEffect="non-scaling-stroke"
-                  className={cn(!filling && "hidden")}
-                />
+                <path data-slot="tone-fill" className={filling ? undefined : "hidden"} />
               )}
             </svg>
             {ring !== undefined && ride !== undefined && index === 0 && first !== undefined && (
