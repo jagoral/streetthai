@@ -9,15 +9,15 @@ import {
 import type { Library } from "./library.ts";
 import type { AiApproval } from "./parse/library-records.ts";
 import { secondReaders } from "./data/second-readers.ts";
-import { safetyDoubts } from "./safety.ts";
+import { isAboutAllergy, safetyDoubts } from "./safety.ts";
 import { secondReadDoubts } from "./second-reads.ts";
 import { evidenceDoubts } from "./word-evidence.ts";
 
 /**
  * Decides for testers about every text that nobody held or cut, from what the checks and the AI
  * reviewers found. A doubt that can be wrong Thai holds the item, and every smaller one is kept as a
- * reason for the native speaker. It never writes a decision or a verdict of a person. A record that
- * would say the same again keeps its date.
+ * reason for the native speaker. A text that waits for a reader gets no record. It never writes a
+ * decision or a verdict of a person. A record that would say the same again keeps its date.
  */
 export function aiApprovals(library: Library, date: string): Library["aiApprovals"] {
   const decided = libraryItems(library)
@@ -58,6 +58,10 @@ export function aiBlockers(item: LibraryItem): readonly string[] {
 function approvalOf(item: LibraryItem, date: string): AiApproval | undefined {
   const { card, hash, review, tones, wasRefused, secondReads, evidence } = item;
   if (card === undefined || hash === undefined || review === undefined) return undefined;
+  const isRead = Object.keys(secondReaders).every((id) =>
+    secondReads.some(({ reader }) => reader === id),
+  );
+  if (!isRead && !isAboutAllergy(card)) return undefined;
   const blockers = [...humanObjections(item), ...aiBlockers(item)];
   const doubts = [
     ...(wasRefused ? ["It is a new text for one the native speaker refused."] : []),
@@ -79,7 +83,7 @@ function approvalOf(item: LibraryItem, date: string): AiApproval | undefined {
     reviewers: [
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
-      "Blind reviewer (Claude Opus 5.6)",
+      "Blind reviewer (Claude Opus)",
       ...secondReads.map(({ reader }) => secondReaders[reader].name),
     ],
     date,

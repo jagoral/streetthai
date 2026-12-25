@@ -43,4 +43,17 @@ export interface CheckedFact {
 }
 
 /** The lines on health, medicine or danger that AI may approve, because their facts are checked. */
-export const factChecks: readonly FactCheck[] = [];
+export const factChecks: readonly FactCheck[] = [
+  {
+    id: "what-do-you-do",
+    textHash: "75f72e1aff06921835ea75ba99cfef14bdfc168ad553b62c9d4504bae21ca7f6",
+    facts: [{ claim: "A reply says that somebody works as a nurse.", source: null }],
+    date: "2026-12-25",
+  },
+  {
+    id: "im-a-teacher",
+    textHash: "f7a309ab15d162aeac74af4167f636793976506fb1f431ea899583903579dbe7",
+    facts: [{ claim: "The tip gives the words for the jobs doctor and nurse.", source: null }],
+    date: "2026-12-25",
+  },
+];

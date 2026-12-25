@@ -1,6 +1,6 @@
 # AI writes and approves the library for testers, and only the owner and a native speaker open it to everybody else
 
-The library is everything StreetThai gives a voice: **Phrase Cards**, **Reply Variants**, **Build-up** steps, **Word Set** words, prices and dishes. Opus subagents write it as text, code checks it, a second Opus subagent reads it blind, and an **AI Approval** lets ElevenLabs `eleven_v4` record **Preview Audio** for family and friends. Sound still comes after text, because a clip costs credits and a wrong word is cheap to fix as text and expensive to fix as sound. A live build, which strangers can open, loads a pack only after the owner approved each text, a native Thai speaker read the required list, and the native spot-check of its sound passed. Tone, Sound Spelling and polite-particle errors are a kill-condition, so the automated checks run on every item in both cases. No native speaker reads before the end of January 2027, and nothing for testers waits for one.
+The library is everything StreetThai gives a voice: **Phrase Cards**, **Reply Variants**, **Build-up** steps, **Word Set** words, prices and dishes. Opus subagents write it as text, code checks it, a second Opus subagent reads it blind, a dictionary and film subtitles are compared with it, two readers from other models judge it again, and an **AI Approval** lets ElevenLabs `eleven_v4` record **Preview Audio** for family and friends. Sound still comes after text, because a clip costs credits and a wrong word is cheap to fix as text and expensive to fix as sound. A live build, which strangers can open, loads a pack only after the owner approved each text, a native Thai speaker read the required list, and the native spot-check of its sound passed. Tone, Sound Spelling and polite-particle errors are a kill-condition, so the automated checks run on every item in both cases. No native speaker reads before the end of January 2027, and nothing for testers waits for one.
 
 ```mermaid
 flowchart LR
@@ -10,7 +10,8 @@ flowchart LR
   K -->|pass| T["Checked text, committed in packages/content-pipeline"]
   T --> B["Blind reviewer: translates back, then scores"]
   B -->|problems listed| W
-  B --> A{"AI Approval"}
+  B --> D["Dictionary, film subtitles and two more readers"]
+  D --> A{"AI Approval"}
   A -->|doubt| H["Held with its reasons, stops nothing else"]
   A -->|approve| G{"Recording gate reads origin/main"}
   G --> V["ElevenLabs records, transcribes and aligns"]
@@ -41,11 +42,39 @@ The manifest lists every item of the approved library map with its brief. `conte
 
 **What people decide and what AI decides are never in one file.** `content:review` builds a page that shows every item with its verdicts. The page exports the owner's decisions as a file, and `content:decide` is the only code that turns such a file into decisions. The export carries a fingerprint of the page it came from, so decisions made on a page that no longer matches the library are refused. The decision, native-verdict and spot-check files change only in a pull request the owner merges.
 
+## Two sources that are no language model, and two readers who are not the writer, check every text
+
+The writer and the blind reviewer are one model and can share a mistake. `content:evidence` therefore asks two sources that are no language model and stores only what they say about our words in `evidence.json`. The downloaded files stay in the gitignored `.content-drafts/`.
+
+| Source | What it checks | Its weight | Licence |
+| :--- | :--- | :--- | :--- |
+| Wiktionary, as [Wiktextract data from kaikki.org](https://kaikki.org/dictionary/Thai/) | Tone and vowel length of every word, or of the words a compound is made of | Another reading holds the item. A word it lacks is a small doubt | [CC BY-SA 4.0 and GFDL](https://en.wiktionary.org/wiki/Wiktionary:Copyrights): the readings in `evidence.json` stay under it and name the source |
+| [OpenSubtitles v2018](https://opus.nlpl.eu/OpenSubtitles-v2018.php) of OPUS, 9.1 million Thai lines | How often a line is said, and whether its words are far more common in another order | A small doubt only. Subtitles are often translated, so they are a sign and no proof | OPUS names no licence. It asks for a link to [opensubtitles.org](http://www.opensubtitles.org/) and to cite Lison and Tiedemann, 2016, "OpenSubtitles2016". We store counts and our own words, never a subtitle |
+
+A word whose spelling differs from the dictionary on purpose stands with its reason in `lib/data/settled-readings.ts`.
+
+`content:second-read` then gives each line to two more readers, and stores their marks for meaning, correctness, real use, simplicity and respect in `second-reads.json`, tied to the exact text:
+
+- **The street reader** (Claude Sonnet) first writes the shortest respectful line Thais would say in the situation, and only then sees ours.
+- **Gemini 4 Neon**, a model of another company, translates the Thai back before it sees the meaning. It gets only the Thai, the English meaning, the situation and neutral instructions: no project name, no code, nothing personal and never a line on allergies. It is still a language model and no native speaker, and it is used only through the owner's subscription.
+
+**One reader is enough to hold a text.** A 0, or two points lost on one line, holds the item, whatever the others say. The text is written again through the pipeline or stays held; readers who disagree are never settled by a majority. A single point lost stays as a reason for the native speaker.
+
+**We measured the checks with planted errors** (25 December 2026). The errors were written by Claude, so real ones can be of kinds nobody planted.
+
+| Planted | Caught |
+| :--- | :--- |
+| 3,508 wrong tones | 99.9% by the letters and the dictionary |
+| 798 wrong vowel lengths | 96.5% with the dictionary, 76.2% without |
+| 523 pairs of words changed over | 54% by the subtitles alone, with 4 false alarms in 234 lines |
+| 64 lines with a wrong order, particle, meaning, register or word, or with padding, most of them small | Claude's two readers 63, Gemini 63, all three 64 |
+| 67 lines without a planted error | 1 held, by the street reader |
+
 ## An AI Approval opens an item for testers, and nothing else
 
 `content:approve` writes `ai-approvals.json`: for each item the hash of its text, approve or hold, a risk level, every reason, the scores, the reviewers and the date. The hash ties it to the exact text, so one changed tone mark takes the approval away.
 
-**A doubt holds one item.** AI holds a text that the blind reviewer failed, one with a tone that neither its letters nor a dictionary explain, one the map proposes to hold or cut, and one on health, medicine or danger whose facts nobody checked against an official source. It never approves a line on allergies. A list of English and Thai words finds these lines (`lib/data/safety-rules.ts`), so a danger that the list does not name gets through. A line that claims nothing gets a fact check that says so, without a source. A text nobody reviewed has no AI Approval, and the gate holds it. A smaller doubt, such as a loanword with an irregular tone, gives a medium risk and is kept as a reason, so that a native speaker can start with the riskiest items. The gate asks the same questions again when it opens, so an approval from before a stricter rule does not count. Any thread may run `content:approve`, and its file needs no merge by the owner.
+**A doubt holds one item.** AI holds a text that the blind reviewer failed, one with a tone that neither its letters nor a dictionary explain, one the map proposes to hold or cut, and one on health, medicine or danger whose facts nobody checked against an official source. It never approves a line on allergies. A list of English and Thai words finds these lines (`lib/data/safety-rules.ts`), so a danger that the list does not name gets through. A line that claims nothing gets a fact check that says so, without a source. A text that one of the readers has not read has no AI Approval, and the gate holds it. A smaller doubt, such as a loanword with an irregular tone, gives a medium risk and is kept as a reason, so that a native speaker can start with the riskiest items. The gate asks the same questions again when it opens, so an approval from before a stricter rule does not count. Any thread may run `content:approve`, and its file needs no merge by the owner.
 
 **A person always outranks it.** The owner's Hold and Cut stand whatever AI says, and a Change stands until there is another text. A native "no" to any part holds the text. A "no" to the Thai or the Sound Spelling stands while the main line stays the same, also with another tip or reply, until the native speaker reads it again. It takes the published card out with the next `content:topics`; the item comes back under its own id once a new text is recorded, so a saved phrase finds it again.
 
@@ -131,10 +160,10 @@ Preview Audio ships without the 80-clip blind test against Azure; the ASR round-
 
 ## Consequences
 
-- **Testers can meet wrong Thai.** No person has read an AI-approved text, and the writer and the reviewers are one model that can share a mistake. The owner accepts this for family and friends.
+- **Testers can meet wrong Thai.** No person has read an AI-approved text. The dictionary knows words and not sentences, and three language models can still share a mistake. The owner accepts this for family and friends.
 - **Some audio is bought twice.** A text the native speaker changes later is recorded again.
 - **Up to 80% of the paid phrases are read by no native speaker.** The per-item checks, the blind reviewer, the rule that one error adds the whole **Topic**, and the flag queue bound that risk. AI reviewers cannot confirm natural Thai or a claim about culture; only the native speaker can.
 - **The gate protects against mistakes, not against an agent that edits the gate.** The gate reads the library only from `origin/main`, but its code runs from the working copy, so agents must follow the rule about the keys.
 - **What was published before the gate needs people too.** Each of the 49 phrases, 16 prices and 30 dishes needs the owner's approval before a live build.
 - **Owner-side doc updates:** the chapter 04 vendor table gains ElevenLabs and Anthropic, and the chapter 02 TFL budget moves the review cost to the native read and the spot-checks, both before launch. Those chapters are Linear documents, outside this repo.
-- **Subagents see only briefs and writing rules.** Request files hold no learner data. This decision covers the content pipeline only, not the learner text that [chapter 09](../../internal-docs/product-vision/09-nlp-pipeline-and-qa-eval.md) processes at runtime.
+- **Subagents and Gemini see only briefs, texts and rules.** Request files hold no learner data. This decision covers the content pipeline only, not the learner text that [chapter 09](../../internal-docs/product-vision/09-nlp-pipeline-and-qa-eval.md) processes at runtime.

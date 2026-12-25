@@ -195,7 +195,7 @@ function latestReads(
   hash: string | undefined,
 ): readonly SecondRead[] {
   const latest = new Map(
-    reads.filter(({ textHash }) => textHash === hash).map((read) => [read.reader, read]),
+    reads.filter((read) => read.textHash === hash).map((read) => [read.reader, read]),
   );
   return [...latest.values()];
 }

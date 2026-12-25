@@ -119,6 +119,270 @@
       "date": "2026-12-25"
     }
   ],
+  "intro-already": [
+    {
+      "textHash": "b64f8d80d9234f99f6e8f19d2b2facc285b9a48f30cb10bb8c5d19e4c777b37b",
+      "reader": "gemini",
+      "lines": [
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "b64f8d80d9234f99f6e8f19d2b2facc285b9a48f30cb10bb8c5d19e4c777b37b",
+      "reader": "street",
+      "lines": [
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "intro-baht": [
+    {
+      "textHash": "f218c635f9a0382dcd8b2ecef308ca16bf6e70ec4b30b310ef3964851bbc5724",
+      "reader": "gemini",
+      "lines": [
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "f218c635f9a0382dcd8b2ecef308ca16bf6e70ec4b30b310ef3964851bbc5724",
+      "reader": "street",
+      "lines": [
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "intro-card": [
+    {
+      "textHash": "84d868c89d69fa7b7c9a57f236131aa5d8a1756469a7df8d9f786e3509e654a3",
+      "reader": "gemini",
+      "lines": [
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "84d868c89d69fa7b7c9a57f236131aa5d8a1756469a7df8d9f786e3509e654a3",
+      "reader": "street",
+      "lines": [
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "intro-cut-as-in-surgery": [
+    {
+      "textHash": "56dc54f81428d62075d3f5ab9ad9418ead1e77237d3bc7b9a76627356d9ba4a8",
+      "reader": "gemini",
+      "lines": [
+        {
+          "marks": "12222",
+          "problem": "On its own ผ่า primarily means to split or cut open (like fruit or wood), whereas surgery is normally ผ่าตัด and only shortened to ผ่า in context."
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "56dc54f81428d62075d3f5ab9ad9418ead1e77237d3bc7b9a76627356d9ba4a8",
+      "reader": "street",
+      "lines": [
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "intro-exchange": [
+    {
+      "textHash": "59af0b202ac2033a2b9b55a2b7e1ed428659a742a0e1205a7776b3142adc2e15",
+      "reader": "gemini",
+      "lines": [
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "59af0b202ac2033a2b9b55a2b7e1ed428659a742a0e1205a7776b3142adc2e15",
+      "reader": "street",
+      "lines": [
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "intro-forest": [
+    {
+      "textHash": "f9bbadbdcd19eaa72bb2a4c323a1097dc9b373bc5f525b1a1f44cbadc1876530",
+      "reader": "gemini",
+      "lines": [
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "f9bbadbdcd19eaa72bb2a4c323a1097dc9b373bc5f525b1a1f44cbadc1876530",
+      "reader": "street",
+      "lines": [
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "intro-return": [
+    {
+      "textHash": "72d7bf9cd818e74b8b1cec839aae7323e96c0ea2f263c22394e65f7acaa67464",
+      "reader": "gemini",
+      "lines": [
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "72d7bf9cd818e74b8b1cec839aae7323e96c0ea2f263c22394e65f7acaa67464",
+      "reader": "street",
+      "lines": [
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "intro-shoulder": [
+    {
+      "textHash": "a0f2827ca33c49a1e5c36476888e5e3117f4222dc6f47ea06b4c940cebc19fe6",
+      "reader": "gemini",
+      "lines": [
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "a0f2827ca33c49a1e5c36476888e5e3117f4222dc6f47ea06b4c940cebc19fe6",
+      "reader": "street",
+      "lines": [
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "intro-tell": [
+    {
+      "textHash": "030d945bb0e2bfa39a670112c44443813c431684c1cff64922fdc164e6bd4528",
+      "reader": "gemini",
+      "lines": [
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "030d945bb0e2bfa39a670112c44443813c431684c1cff64922fdc164e6bd4528",
+      "reader": "street",
+      "lines": [
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "intro-white": [
+    {
+      "textHash": "550fbc5c2f836dcfb644d35697a5e62c64c25834f28999ba8fbfebec95b801e7",
+      "reader": "gemini",
+      "lines": [
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "550fbc5c2f836dcfb644d35697a5e62c64c25834f28999ba8fbfebec95b801e7",
+      "reader": "street",
+      "lines": [
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "intro-you-to-a-close-friend": [
+    {
+      "textHash": "9ee61b1d230ad9fa85397be44a630979025a01879406b0b4a081f0f24483b525",
+      "reader": "gemini",
+      "lines": [
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "9ee61b1d230ad9fa85397be44a630979025a01879406b0b4a081f0f24483b525",
+      "reader": "street",
+      "lines": [
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
   "live-here": [
     {
       "textHash": "3e9b62cf237bb5ac4e99f5793597c3eb0401f85942214a7205fcd7c2f6f76fd3",
@@ -317,6 +581,44 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "8c37f7499194dddbb344099ccb780c821fef0c3459b272e04aca4ef7c083c0a1",
+      "reader": "street",
+      "lines": [
+        {
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "8c37f7499194dddbb344099ccb780c821fef0c3459b272e04aca4ef7c083c0a1",
+      "reader": "gemini",
+      "lines": [
+        {
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "marks": "22122",
+          "problem": "Leaving out ยัง makes this sound slightly unnatural in everyday speech, where Thai people would more naturally say ดูยังไม่ถึงวัยเกษียณเลย or ดูไม่เหมือนคนวัยเกษียณเลย."
+        },
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
     }
   ],
   "studying": [
@@ -471,6 +773,78 @@
           "marks": "22222",
           "problem": null
         },
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "word-chicken": [
+    {
+      "textHash": "d7e86e0dea3399f5fd9f8c4a48f399ee6be29710431a27a1a479e657ad0329d2",
+      "reader": "gemini",
+      "lines": [
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "d7e86e0dea3399f5fd9f8c4a48f399ee6be29710431a27a1a479e657ad0329d2",
+      "reader": "street",
+      "lines": [
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "word-egg": [
+    {
+      "textHash": "9ca1f37d975e06df7f43c20788cd3a5b226ad04c043ba6d082e5bdc483da3e80",
+      "reader": "gemini",
+      "lines": [
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "9ca1f37d975e06df7f43c20788cd3a5b226ad04c043ba6d082e5bdc483da3e80",
+      "reader": "street",
+      "lines": [
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "word-rice": [
+    {
+      "textHash": "02d625411d37378e8f48ee924c6bdce7bbf66cf09c9cf9622ed111a2ca610f85",
+      "reader": "gemini",
+      "lines": [
+        {
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "02d625411d37378e8f48ee924c6bdce7bbf66cf09c9cf9622ed111a2ca610f85",
+      "reader": "street",
+      "lines": [
         {
           "marks": "22222",
           "problem": null

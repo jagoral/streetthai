@@ -187,6 +187,7 @@ export const introducingYourself: MapTopic = {
           meaning: "I'm retired.",
           intent:
             "Answer the question about your job when you have stopped working because of your age.",
+          hint: "Keep the line, the Word Meanings and the tip. The first reply says in full that you do not look old enough to have retired, because the short one does not say what cannot be seen. The second reply is a guess, so it ends the way Thais end a guess before the polite particle.",
           sentence: "statement",
           to: "new-friend",
           verbs: [],

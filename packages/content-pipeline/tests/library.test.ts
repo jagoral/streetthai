@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { parseStudioPack, thaiWords, type PhraseCard, type StudioPack } from "@streetthai/content";
 import { afterEach, describe, expect, test } from "vitest";
 import {
+  aiApprovals,
   askReviewer,
   beforeTheMap,
   cardLines,
@@ -58,6 +59,11 @@ describe("the committed library", async () => {
     const published = library.published.flatMap(cardsOf).map(([id]) => id);
     expect(published.filter((id) => !briefed.has(id))).toEqual([]);
     expect(items.filter(({ textProblems }) => textProblems.length > 0)).toEqual([]);
+  });
+
+  test("has the AI approvals that today's rules would make", () => {
+    const [{ date } = { date: day }] = Object.values(library.aiApprovals);
+    expect(aiApprovals(library, date)).toEqual(library.aiApprovals);
   });
 
   test("has every item of the library map, as the map has it", () => {

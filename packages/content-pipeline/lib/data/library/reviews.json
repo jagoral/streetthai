@@ -8265,6 +8265,30 @@
       ],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "8c37f7499194dddbb344099ccb780c821fef0c3459b272e04aca4ef7c083c0a1",
+      "backTranslation": {
+        "line": "I'm retired. (said by a man, politely; literally \"[I've] retired already\")",
+        "replies": [
+          "You don't look old enough to be retired at all.",
+          "Then you must have lots of free time, right?"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The Word Meaning \"now\" for the second word is loose: the word marks a completed change and is usually glossed \"already\". A learner could take it for the time word \"now\"."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "ripe-for-today": [
