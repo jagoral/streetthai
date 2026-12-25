@@ -15,6 +15,8 @@ import {
   expectBeside,
   swipeToNext,
 } from "./screen-checks.ts";
+import { frozenCatalog } from "./frozen-pack.ts";
+import { asTitle } from "../src/lib/as-title.ts";
 import { topicCatalog, topicLibrary, topicOf } from "./topic-library.ts";
 import { zoomText } from "./zoom-text.ts";
 
@@ -27,6 +29,11 @@ const afterPass: AppSetup = {
   serve: (server) => server.free(daysAfter(-20)),
 };
 const unknown: AppSetup = { signedInAs: learner, neverAnswers: true };
+
+/** The phrases of "First days", as the list on a desktop shows them. */
+const free = (frozenCatalog.topics.find(({ id }) => id === "first-days")?.scenes ?? [])
+  .flatMap(({ phrases }) => phrases)
+  .map(({ id, meaning }) => ({ id, title: asTitle(meaning) }));
 
 useAppPage("topics-test", [390, 844]);
 
@@ -479,6 +486,29 @@ describe("on a desktop", () => {
       .element(page.getByRole("link", { name: /^I'll take it to go.* Opened/ }))
       .toHaveFocus();
     expect(app.address()).toBe("/topics/greetings");
+  });
+
+  test("the browser's way back brings a phrase far down the Topic into sight", async () => {
+    await page.viewport(1280, 380);
+    const app = await mountApp("/topics/first-days");
+    const [first, last] = [free.at(0), free.at(-1)];
+    if (first === undefined || last === undefined) throw new Error("the Topic has no phrases");
+    await expect.element(page.getByRole("link", { name: first.title, exact: true })).toBeVisible();
+    openStage().scrollTo({ top: 60, behavior: "instant" });
+    await framesPassed();
+    await page.getByRole("link", { name: first.title, exact: true }).click();
+    await expect.poll(app.address).toBe(`/phrases/${first.id}`);
+    for (const { id } of free.slice(1)) {
+      await userEvent.keyboard("{ArrowDown}");
+      await expect.poll(app.address).toBe(`/phrases/${id}`);
+    }
+    app.router.history.back();
+    const row = page.getByRole("link", { name: `${last.title}`, exact: false }).last();
+    await expect.element(row).toHaveFocus();
+    await framesPassed();
+    const foot = document.querySelector('[data-slot="screen-footer"]') ?? document.body;
+    expect(boxOf(row.element()).top).toBeGreaterThanOrEqual(0);
+    expect(boxOf(row.element()).bottom).toBeLessThanOrEqual(boxOf(foot).top);
   });
 
   test("the line about new phrases leads back to the row of the phrase that it opened", async () => {

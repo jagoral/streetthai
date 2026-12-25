@@ -3,7 +3,8 @@ import type { StageMemory } from "./stage-memory.ts";
 
 /**
  * Opens a stage where the Learner left it when they go back to it from a screen it opened. `list` names the
- * Topic or the Word Set on it. Any other way to the stage starts at the top, or where the focus is.
+ * Topic or the Word Set on it. Any other way to the stage starts at the top, and the way back of the browser
+ * where the router puts it. What has the focus then comes into sight, after the router has scrolled.
  */
 export function useStageScroll(
   list: string,
@@ -18,10 +19,7 @@ export function useStageScroll(
     if (place !== undefined) stage.scrollTop = place;
     else {
       memory.scrolled.delete(name);
-      const { activeElement } = document;
-      if (stage.contains(activeElement)) {
-        activeElement?.scrollIntoView({ block: "nearest", behavior: "instant" });
-      }
+      requestAnimationFrame(() => showFocus(stage));
     }
     queueMicrotask(() => {
       memory.backTo = undefined;
@@ -36,4 +34,10 @@ export function useStageScroll(
 /** The name under which `StageMemory.scrolled` keeps the place of the stage that `list` names. */
 export function stagePlace(list: string): string {
   return `stage/${list}`;
+}
+
+function showFocus(stage: HTMLElement): void {
+  const { activeElement } = document;
+  if (!stage.contains(activeElement)) return;
+  activeElement?.scrollIntoView({ block: "nearest", behavior: "instant" });
 }
