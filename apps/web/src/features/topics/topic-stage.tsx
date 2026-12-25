@@ -13,6 +13,7 @@ import { StageFrame, headingTop } from "../../stage/stage-frame.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
+import { BuildUpRow } from "../build-up/build-up-row.tsx";
 import { lockedLabel, type RowCard } from "../phrases/phrase-row.tsx";
 import { VoiceSwitch } from "../phrases/voice-switch.tsx";
 import { BestLine, useBestLine, type BestLineSource } from "./best-line.tsx";
@@ -21,7 +22,7 @@ import type { StrokeLook } from "./line-strokes.tsx";
 import { startOfTopic } from "./next-phrase.ts";
 import type { Places } from "./places.ts";
 import { TopicSize } from "./topic-size.tsx";
-import { phrasesOf, seePass } from "./topic-words.ts";
+import { buildUpKey, phrasesOf, seePass } from "./topic-words.ts";
 
 export interface TopicStageProps {
   topic: TopicSummary;
@@ -181,8 +182,26 @@ export function TopicStage({
           topic.scenes.length === 3 && "snug:grid-cols-3",
         )}
       >
-        {topic.scenes.map(({ id, title, phrases }) => (
-          <SceneColumn key={id} title={title}>
+        {topic.scenes.map(({ id, title, phrases, buildUps }) => (
+          <SceneColumn
+            key={id}
+            title={title}
+            before={
+              buildUps.length > 0 && (
+                <ul className="-mx-4 flex flex-col gap-2 pb-6">
+                  {buildUps.map((buildUp) => (
+                    <BuildUpRow
+                      key={buildUp.id}
+                      buildUp={buildUp}
+                      gate={gate}
+                      opener={openerIn(phrasesOf(topic.id), buildUpKey(buildUp))}
+                      focusReturn={focusReturn}
+                    />
+                  ))}
+                </ul>
+              )
+            }
+          >
             {phrases.map((phrase) => (
               <li key={phrase.id}>{row(phrase)}</li>
             ))}
@@ -224,13 +243,16 @@ function useStageScroll(
 
 interface SceneColumnProps {
   title: string;
+  /** What stands over the title. */
+  before: ReactNode;
   children: ReactNode;
 }
 
-function SceneColumn({ title, children }: SceneColumnProps) {
+function SceneColumn({ title, before, children }: SceneColumnProps) {
   const headingId = useId();
   return (
     <section aria-labelledby={headingId}>
+      {before}
       <h3 id={headingId} className="pb-1 text-ui-lead font-medium grand:text-ui-lead-lg">
         {title}
       </h3>

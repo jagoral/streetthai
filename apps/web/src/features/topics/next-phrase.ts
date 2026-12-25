@@ -53,6 +53,18 @@ export function startOfTopic(topic: TopicSummary, places: Places): NextPhrase | 
   return phraseAfterPlace(topic, places) ?? phraseAt(topic, 0);
 }
 
+/**
+ * What a Build-up opens in the Scene it belongs to: the phrase after the Learner's place when both are in
+ * this Scene, else its first one.
+ */
+export function startOfScene(
+  { phrases }: SceneSummary,
+  opened: string | undefined,
+): PhraseSummary | undefined {
+  const at = phrases.findIndex(({ id }) => opened !== undefined && id === currentPhraseId(opened));
+  return at === -1 ? phrases[0] : (phrases[at + 1] ?? phrases[0]);
+}
+
 /** The next phrase of a Topic, or nothing when its last phrase was opened last. */
 function phraseAfterPlace(topic: TopicSummary, { opened }: Places): NextPhrase | undefined {
   const kept = opened[topic.id];

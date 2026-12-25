@@ -77,6 +77,21 @@ export function PhrasesDesktop({
   );
 }
 
+export interface WaitingStageProps {
+  title: string;
+}
+
+/** The title alone, until the app knows whether the phrase or the Build-up is open to the Learner. */
+export function WaitingStage({ title }: WaitingStageProps) {
+  const window = useStageWindow();
+  return (
+    <StageFrame>
+      <div style={{ height: `${(headingTop(window) + 24) / 16}rem` }} className="shrink-0" />
+      <StageHeading label={null} title={title} />
+    </StageFrame>
+  );
+}
+
 interface OpenPhraseProps extends Omit<PhrasesDesktopProps, "topic" | "access" | "saved"> {
   onPlayback: (playback: StagePlayback) => void;
   save: PhraseSave | undefined;
@@ -85,19 +100,4 @@ interface OpenPhraseProps extends Omit<PhrasesDesktopProps, "topic" | "access" |
 function OpenPhrase({ memory, ...stage }: OpenPhraseProps) {
   const [playAtOnce] = useState(() => memory.takePlay(stage.card.id));
   return <PhraseStage playAtOnce={playAtOnce} memory={memory} {...stage} />;
-}
-
-interface WaitingStageProps {
-  title: string;
-}
-
-/** The title alone, until the app knows whether the phrase is open to the Learner. */
-function WaitingStage({ title }: WaitingStageProps) {
-  const window = useStageWindow();
-  return (
-    <StageFrame>
-      <div style={{ height: `${(headingTop(window) + 24) / 16}rem` }} className="shrink-0" />
-      <StageHeading label={null} title={title} />
-    </StageFrame>
-  );
 }

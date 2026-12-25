@@ -47,7 +47,9 @@ export function viewOf(stage: RideStage): RideView | undefined {
   const box = phrase.getBoundingClientRect();
   const zoom = box.width / Number.parseFloat(getComputedStyle(phrase).width);
   if (!(zoom > 0)) return undefined;
-  const syllables = [...phrase.querySelectorAll<HTMLElement>("[data-tone]")];
+  const syllables = [...phrase.querySelectorAll<HTMLElement>("[data-tone]")].filter(
+    (syllable) => syllable.closest(asideSelector) === null,
+  );
   const ballWidth = Number.parseFloat(getComputedStyle(ball).width);
   const play = stage.home();
   const local = (x: number, y: number): Point => ({
@@ -91,6 +93,8 @@ export function viewOf(stage: RideStage): RideView | undefined {
       ball.style.opacity = opacity === 1 ? "" : `${opacity}`;
     },
     sameRow(index, other) {
+      const row = rowOf(syllables[index]);
+      if (row !== undefined) return row === rowOf(syllables[other]);
       const top = syllables[index]?.getBoundingClientRect().top;
       const otherTop = syllables[other]?.getBoundingClientRect().top;
       return top !== undefined && otherTop !== undefined && Math.abs(top - otherTop) < 1;
@@ -132,12 +136,19 @@ export function viewOf(stage: RideStage): RideView | undefined {
 
 const strokeSelector = '[data-slot="tone-stroke"]';
 const fillSelector = '[data-slot="tone-fill"]';
+/** Words that are not part of the line that is said, such as one that fades out. */
+const asideSelector = "[data-aside]";
 const scrollerSelector = "[data-ride-scroller]";
 const dockSelector = '[data-slot="screen-footer"]';
 
 function pageScrollPaddingBottom(): number {
   const { scrollPaddingBottom } = getComputedStyle(document.documentElement);
   return Number.parseFloat(scrollPaddingBottom) || 0;
+}
+
+/** The row that a moving line says a syllable is in. Its place on the screen may still be another one. */
+function rowOf(syllable: HTMLElement | undefined): string | undefined {
+  return syllable?.closest<HTMLElement>("[data-row]")?.dataset["row"];
 }
 
 function centreOf(

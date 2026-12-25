@@ -11,10 +11,12 @@ export interface MeantWord extends LineWord {
  */
 export function meantWords(line: PhraseLine | WordLine): readonly MeantWord[] {
   if (line.wordMeanings === undefined) return [];
-  return lineWords(line).map((word) => ({
-    ...word,
-    meaning: word.isParticle ? politeWord : (word.meaning ?? ""),
-  }));
+  return lineWords(line).map((word) => ({ ...word, meaning: meaningOf(word) }));
+}
+
+/** What the app shows under a word. */
+export function meaningOf({ isParticle, meaning = "" }: LineWord): string {
+  return isParticle ? politeWord : meaning;
 }
 
 const politeWord = "polite word";

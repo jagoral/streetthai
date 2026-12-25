@@ -30,6 +30,9 @@ import { Route as SettingsPoliteRouteImport } from './routes/settings.polite'
 import { Route as TopicsIdRouteImport } from './routes/topics.$id'
 import { Route as PhrasesIdIndexRouteImport } from './routes/phrases.$id.index'
 import { Route as PhrasesIdRepliesRouteImport } from './routes/phrases.$id.replies'
+import { Route as PhrasesBuildIdRouteImport } from './routes/phrases.build.$id'
+import { Route as PhrasesBuildIdIndexRouteImport } from './routes/phrases.build.$id.index'
+import { Route as PhrasesBuildIdRepliesRouteImport } from './routes/phrases.build.$id.replies'
 
 const TabsRoute = TabsRouteImport.update({
   id: '/_tabs',
@@ -135,6 +138,21 @@ const PhrasesIdRepliesRoute = PhrasesIdRepliesRouteImport.update({
   path: '/replies',
   getParentRoute: () => PhrasesIdRoute,
 } as any)
+const PhrasesBuildIdRoute = PhrasesBuildIdRouteImport.update({
+  id: '/phrases/build/$id',
+  path: '/phrases/build/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PhrasesBuildIdIndexRoute = PhrasesBuildIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PhrasesBuildIdRoute,
+} as any)
+const PhrasesBuildIdRepliesRoute = PhrasesBuildIdRepliesRouteImport.update({
+  id: '/replies',
+  path: '/replies',
+  getParentRoute: () => PhrasesBuildIdRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof TabsIndexRoute
@@ -156,7 +174,10 @@ export interface FileRoutesByFullPath {
   '/settings/polite': typeof SettingsPoliteRoute
   '/topics/$id': typeof TopicsIdRoute
   '/phrases/$id/replies': typeof PhrasesIdRepliesRoute
+  '/phrases/build/$id': typeof PhrasesBuildIdRouteWithChildren
   '/phrases/$id/': typeof PhrasesIdIndexRoute
+  '/phrases/build/$id/replies': typeof PhrasesBuildIdRepliesRoute
+  '/phrases/build/$id/': typeof PhrasesBuildIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/plans': typeof PlansRoute
@@ -178,6 +199,8 @@ export interface FileRoutesByTo {
   '/': typeof TabsIndexRoute
   '/phrases/$id/replies': typeof PhrasesIdRepliesRoute
   '/phrases/$id': typeof PhrasesIdIndexRoute
+  '/phrases/build/$id/replies': typeof PhrasesBuildIdRepliesRoute
+  '/phrases/build/$id': typeof PhrasesBuildIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -201,7 +224,10 @@ export interface FileRoutesById {
   '/topics/$id': typeof TopicsIdRoute
   '/_tabs/': typeof TabsIndexRoute
   '/phrases/$id/replies': typeof PhrasesIdRepliesRoute
+  '/phrases/build/$id': typeof PhrasesBuildIdRouteWithChildren
   '/phrases/$id/': typeof PhrasesIdIndexRoute
+  '/phrases/build/$id/replies': typeof PhrasesBuildIdRepliesRoute
+  '/phrases/build/$id/': typeof PhrasesBuildIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -225,7 +251,10 @@ export interface FileRouteTypes {
     | '/settings/polite'
     | '/topics/$id'
     | '/phrases/$id/replies'
+    | '/phrases/build/$id'
     | '/phrases/$id/'
+    | '/phrases/build/$id/replies'
+    | '/phrases/build/$id/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/plans'
@@ -247,6 +276,8 @@ export interface FileRouteTypes {
     | '/'
     | '/phrases/$id/replies'
     | '/phrases/$id'
+    | '/phrases/build/$id/replies'
+    | '/phrases/build/$id'
   id:
     | '__root__'
     | '/_tabs'
@@ -269,7 +300,10 @@ export interface FileRouteTypes {
     | '/topics/$id'
     | '/_tabs/'
     | '/phrases/$id/replies'
+    | '/phrases/build/$id'
     | '/phrases/$id/'
+    | '/phrases/build/$id/replies'
+    | '/phrases/build/$id/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -288,6 +322,7 @@ export interface RootRouteChildren {
   SettingsPassRoute: typeof SettingsPassRoute
   SettingsPoliteRoute: typeof SettingsPoliteRoute
   TopicsIdRoute: typeof TopicsIdRoute
+  PhrasesBuildIdRoute: typeof PhrasesBuildIdRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -439,6 +474,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PhrasesIdRepliesRouteImport
       parentRoute: typeof PhrasesIdRoute
     }
+    '/phrases/build/$id': {
+      id: '/phrases/build/$id'
+      path: '/phrases/build/$id'
+      fullPath: '/phrases/build/$id'
+      preLoaderRoute: typeof PhrasesBuildIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/phrases/build/$id/': {
+      id: '/phrases/build/$id/'
+      path: '/'
+      fullPath: '/phrases/build/$id/'
+      preLoaderRoute: typeof PhrasesBuildIdIndexRouteImport
+      parentRoute: typeof PhrasesBuildIdRoute
+    }
+    '/phrases/build/$id/replies': {
+      id: '/phrases/build/$id/replies'
+      path: '/replies'
+      fullPath: '/phrases/build/$id/replies'
+      preLoaderRoute: typeof PhrasesBuildIdRepliesRouteImport
+      parentRoute: typeof PhrasesBuildIdRoute
+    }
   }
 }
 
@@ -472,6 +528,20 @@ const PhrasesIdRouteWithChildren = PhrasesIdRoute._addFileChildren(
   PhrasesIdRouteChildren,
 )
 
+interface PhrasesBuildIdRouteChildren {
+  PhrasesBuildIdRepliesRoute: typeof PhrasesBuildIdRepliesRoute
+  PhrasesBuildIdIndexRoute: typeof PhrasesBuildIdIndexRoute
+}
+
+const PhrasesBuildIdRouteChildren: PhrasesBuildIdRouteChildren = {
+  PhrasesBuildIdRepliesRoute: PhrasesBuildIdRepliesRoute,
+  PhrasesBuildIdIndexRoute: PhrasesBuildIdIndexRoute,
+}
+
+const PhrasesBuildIdRouteWithChildren = PhrasesBuildIdRoute._addFileChildren(
+  PhrasesBuildIdRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   TabsRoute: TabsRouteWithChildren,
   PlansRoute: PlansRoute,
@@ -488,6 +558,7 @@ const rootRouteChildren: RootRouteChildren = {
   SettingsPassRoute: SettingsPassRoute,
   SettingsPoliteRoute: SettingsPoliteRoute,
   TopicsIdRoute: TopicsIdRoute,
+  PhrasesBuildIdRoute: PhrasesBuildIdRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

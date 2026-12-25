@@ -1,4 +1,4 @@
-import type { TopicSummary } from "@streetthai/content";
+import type { BuildUpSummary, TopicSummary } from "@streetthai/content";
 
 /** How many phrases a Topic has. */
 export function phrasesIn({ scenes }: TopicSummary): number {
@@ -24,4 +24,21 @@ export const topicsList = "topics";
 /** The name of the list of phrases of one Topic, for its scroll, its last row and the way back to it. */
 export function phrasesOf(topicId: string): string {
   return `topic/${topicId}`;
+}
+
+/** Where a row of a Build-up leads: to its first step, or to the Thailand Pass page when it is locked. */
+export function buildUpLink({ id, topicId }: BuildUpSummary, locked: boolean) {
+  return locked
+    ? ({ to: "/plans", search: { topic: topicId } } as const)
+    : ({ to: "/phrases/build/$id", params: { id } } as const);
+}
+
+/** The name of a Build-up's row in a list that also has phrases. */
+export function buildUpKey({ id }: Pick<BuildUpSummary, "id">): string {
+  return `build/${id}`;
+}
+
+/** What the rows of a Build-up are called, such as “Build a sentence with “can””. */
+export function buildUpName({ meaning }: Pick<BuildUpSummary, "meaning">): string {
+  return `Build a sentence with “${meaning}”`;
 }

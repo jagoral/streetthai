@@ -56,6 +56,11 @@ export function keepFocus(event: MouseEvent): void {
 
 const pressesControls = new Set([" ", "Enter"]);
 
+/** Give it to a button that must not work again and again while its key is held, as `onKeyDown`. */
+export function ignoreHeldKey(event: Pick<KeyboardEvent, "repeat" | "preventDefault">): void {
+  if (event.repeat) event.preventDefault();
+}
+
 function isForStage(event: KeyboardEvent): boolean {
   if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey) return false;
   if (document.querySelector('[role="dialog"]:not([data-stage-keys])') !== null) return false;

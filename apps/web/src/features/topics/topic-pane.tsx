@@ -10,21 +10,23 @@ import { KeyHint } from "../../stage/stage-controls.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { phraseLink } from "../phrases/phrase-link.ts";
-import { topicsList } from "./topic-words.ts";
+import { buildUpKey, buildUpLink, buildUpName, topicsList } from "./topic-words.ts";
 
 export interface TopicPaneProps {
   topic: TopicSummary;
+  /** The id of the open phrase, or the `buildUpKey` of the open Build-up. */
   openId: string | undefined;
   access: ListAccess | undefined;
   memory: StageMemory;
-  /** Whether the open phrase plays. */
+  /** Whether the open phrase or Build-up plays. */
   playing?: boolean;
-  /** Plays or stops the open phrase, as a click on its own row does. */
+  /** Plays or stops what is open, as a click on its own row does. */
   onReplay?: (() => void) | undefined;
 }
 
 /**
- * The phrases of one Topic beside the open one, under the names of their Scenes. A click opens a phrase
+ * The phrases of one Topic beside the open one, under the names of their Scenes. A Build-up stands over the
+ * Scene that it ends in. A click opens a phrase
  * and plays it. Up and Down open the next one silently and stay in the Topic. Escape and the arrow go
  * back to the Topics.
  */
@@ -37,16 +39,22 @@ export function TopicPane({
   onReplay,
 }: TopicPaneProps) {
   const navigate = useNavigate();
-  const phrases = topic.scenes.flatMap((scene) => scene.phrases);
   const locked = phraseGate(topic, access) === "locked";
+  const rows = topic.scenes.flatMap(({ buildUps, phrases }) => [
+    ...buildUps.map((buildUp) => ({
+      key: buildUpKey(buildUp),
+      link: buildUpLink(buildUp, locked),
+    })),
+    ...phrases.map(({ id }) => ({ key: id, link: phraseLink(id, locked) })),
+  ]);
   const back = { to: "/topics/$id", params: { id: topic.id }, resetScroll: false } as const;
   const goBack = () => {
     memory.backToTopic = topic.id;
   };
   const step = useRowSteps(
-    phrases,
-    phrases.findIndex(({ id }) => id === openId),
-    ({ id }) => void navigate({ ...phraseLink(id, locked), replace: true, resetScroll: false }),
+    rows,
+    rows.findIndex(({ key }) => key === openId),
+    ({ link }) => void navigate({ ...link, replace: true, resetScroll: false }),
   );
   useEffect(() => {
     memory.lastOpen.set(topicsList, topic.id);
@@ -84,10 +92,29 @@ export function TopicPane({
     >
       {topic.scenes.map((scene, index) => (
         <Fragment key={scene.id}>
+          {scene.buildUps.map((buildUp) => {
+            const key = buildUpKey(buildUp);
+            return (
+              <div key={key} className={cn("flex shrink-0 flex-col pb-1", index > 0 && "pt-3")}>
+                <ListRow
+                  link={buildUpLink(buildUp, locked)}
+                  title={buildUpName(buildUp)}
+                  open={key === openId}
+                  locked={locked}
+                  playing={key === openId && playing}
+                  onOpen={(event) => {
+                    if (key !== openId || onReplay === undefined) return;
+                    event.preventDefault();
+                    onReplay();
+                  }}
+                />
+              </div>
+            );
+          })}
           <h2
             className={cn(
               "shrink-0 px-3.5 pb-1 text-ui-sm text-muted-foreground grand:text-ui-md",
-              index > 0 && "pt-4",
+              (index > 0 || scene.buildUps.length > 0) && "pt-4",
             )}
           >
             {scene.title}

@@ -12,12 +12,13 @@ import { BUILD_MODE } from "./src/build-mode.ts";
 
 const catalog = await loadBuildContent(BUILD_MODE);
 const { phrases, topics } = catalog;
+const buildUps = topics.flatMap(({ scenes }) => scenes.flatMap((scene) => scene.buildUps));
 const dishes = await catalog.listDishes();
 
 /**
  * Routes prerendered to static HTML so the service worker can precache them as the offline shell:
  * the root tabs, the Settings screens, one page per Topic, one Phrase Card per phrase, with its exchange,
- * Saved, and one dish page per dish this build loads, the price drill, and the legal pages.
+ * one page per Build-up and one for its replies, Saved, and one dish page per dish this build loads, the price drill, and the legal pages.
  */
 export const prerenderedRoutes: readonly string[] = [
   "/",
@@ -25,6 +26,10 @@ export const prerenderedRoutes: readonly string[] = [
   ...topics.map(({ id }) => `/topics/${id}`),
   ...phrases.map(({ id }) => `/phrases/${id}`),
   ...phrases.filter(({ replies }) => replies > 0).map(({ id }) => `/phrases/${id}/replies`),
+  ...buildUps.map(({ id }) => `/phrases/build/${id}`),
+  ...buildUps
+    .filter(({ phrase }) => phrase.replies > 0)
+    .map(({ id }) => `/phrases/build/${id}/replies`),
   "/saved",
   "/food",
   ...dishes.map(({ slug }) => `/food/${slug}`),

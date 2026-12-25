@@ -11,19 +11,21 @@ const publicDir = join(import.meta.dirname, "../.output/public");
  * What one install may download, in bytes. Each phrase may add its two pages and its part of a pack, each
  * Topic its page, and everything else is fixed, so the ceiling does not move when the library grows. The
  * numbers are up to 5% over the build of 24 December 2026 with all 223 phrases and 14 Topics of the
- * library map, which may take 36 MB, or 6.7 MB compressed. A new kind of page gets an allowance of its
- * own; `fixed` stays.
+ * library map, which may take 38 MB, or 7 MB compressed. A new kind of page gets an allowance of its
+ * own, as a Build-up has for its two pages and its row in the lists of its Topic; `fixed` stays.
  */
 const ceiling = {
   raw: {
     fixed: 6_800_000,
     phrase: { free: 185_000, pass: 113_000 },
     topic: { free: 216_000, pass: 75_000 },
+    buildUp: { free: 278_000, pass: 171_000 },
   },
   compressed: {
     fixed: 1_600_000,
     phrase: { free: 28_000, pass: 21_000 },
     topic: { free: 21_200, pass: 11_000 },
+    buildUp: { free: 44_000, pass: 31_300 },
   },
 } as const;
 
@@ -37,6 +39,7 @@ const largestPage: Readonly<Record<PhraseAccess, number>> = {
 const idInPage = /(?:phrases\/|phrase=|\bid:")([a-z0-9-]+)/g;
 
 const { phrases, topics } = createContentCatalog("internal", committedLibrary);
+const buildUps = topics.flatMap(({ scenes }) => scenes.flatMap((scene) => scene.buildUps));
 const pages = phrases.flatMap(({ id, access, replies }) =>
   [`phrases/${id}`, ...(replies > 0 ? [`phrases/${id}/replies`] : [])].map((route) => ({
     id,
@@ -79,10 +82,11 @@ test("no phrase page is larger than its ceiling, however many phrases there are"
 
 test("the app a Learner installs stays under its ceiling", () => {
   const files = precachedUrls().map(builtFile);
-  const allowed = ({ fixed, phrase, topic }: Allowance) =>
+  const allowed = ({ fixed, phrase, topic, buildUp }: Allowance) =>
     fixed +
     total(phrases.map(({ access }) => phrase[access])) +
-    total(topics.map(({ access }) => topic[access]));
+    total(topics.map(({ access }) => topic[access])) +
+    total(buildUps.map(({ access }) => buildUp[access]));
   const size = {
     raw: total(files.map((file) => file.length)),
     compressed: total(files.map((file) => gzipSync(file).length)),
@@ -98,6 +102,7 @@ interface Allowance {
   readonly fixed: number;
   readonly phrase: Readonly<Record<PhraseAccess, number>>;
   readonly topic: Readonly<Record<PhraseAccess, number>>;
+  readonly buildUp: Readonly<Record<PhraseAccess, number>>;
 }
 
 function precachedUrls(): readonly string[] {

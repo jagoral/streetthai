@@ -112,13 +112,16 @@ test("the app runs in the build mode whose content was checked, whatever an env 
   });
 });
 
-test("the four root tabs, the Settings screens, every Topic page, loaded Phrase Card, exchange and dish page, the price drill and the legal pages are prerendered through both Nitro routeRules and tanstackStart pages", async () => {
+test("the four root tabs, the Settings screens, every Topic page, loaded Phrase Card, exchange, Build-up and dish page, the price drill and the legal pages are prerendered through both Nitro routeRules and tanstackStart pages", async () => {
   const catalog = createContentCatalog(BUILD_MODE, committedLibrary);
   const topicPages = catalog.topics.map(({ id }) => `/topics/${id}`);
   const phraseCards = catalog.phrases.map(({ id }) => `/phrases/${id}`);
   const exchanges = catalog.phrases
     .filter(({ replies }) => replies > 0)
     .map(({ id }) => `/phrases/${id}/replies`);
+  const buildUps = catalog.topics.flatMap(({ scenes }) =>
+    scenes.flatMap((scene) => scene.buildUps),
+  );
   const dishPages = (await catalog.listDishes()).map(({ slug }) => `/food/${slug}`);
   for (const pages of [topicPages, phraseCards, exchanges, dishPages]) {
     expect(pages.length).toBeGreaterThan(0);
@@ -129,6 +132,10 @@ test("the four root tabs, the Settings screens, every Topic page, loaded Phrase 
     ...topicPages,
     ...phraseCards,
     ...exchanges,
+    ...buildUps.map(({ id }) => `/phrases/build/${id}`),
+    ...buildUps
+      .filter(({ phrase }) => phrase.replies > 0)
+      .map(({ id }) => `/phrases/build/${id}/replies`),
     "/saved",
     "/food",
     ...dishPages,

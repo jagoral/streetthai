@@ -12,6 +12,7 @@ export {
   phraseSizes,
   toneStrokePath,
   toneStrokePoint,
+  toneStrokeBottom,
   toneStrokeTop,
   type PhraseSize,
   type PhraseSizeName,
@@ -42,3 +43,10 @@ export {
   wordByWordSize,
   type WordByWordOptions,
 } from "./lib/word-by-word-size.ts";
+export {
+  layOutSteps,
+  stepSize,
+  type PlacedWord,
+  type StepLayout,
+  type StepRoom,
+} from "./lib/step-layout.ts";
