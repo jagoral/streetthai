@@ -515,6 +515,20 @@ def numbers_set(lo=False):
             x=32+k*w if k<=m else 128-(n-k)*w
             o+=E(x+w/2,y,w/2-.6,10 if not lo else 13.500,c)+('' if lo else P(f'M{x+w*.62:.1f} {y-9.600:.1f}C{x+w*1.050:.1f} {y-6:.1f} {x+w*1.050:.1f} {y+6:.1f} {x+w*.62:.1f} {y+9.600:.1f}C{x+w*.8:.1f} {y+4:.1f} {x+w*.8:.1f} {y-4:.1f} {x+w*.62:.1f} {y-9.600:.1f}Z',c1))
     return o,'blue'
+def building_set(lo=False):
+    "toy bricks: three towers of ten and five loose ones with a duckling on top: three tens and five"
+    w,d,rise,n=22,6.500,4.200,10 if not lo else 6;h=114/n
+    studs=lambda x,t,c,c1:''.join(R(x+u,t-rise-4.500,8.500,7,c,1.200)+('' if lo else R(x+u+6,t-rise-4.500,2.500,7,c1,1)) for u in(4,15.500))
+    def brick(x,t,hh,c,c1,c2):
+        return P(f'M{x} {t:.1f}l{d} {-rise}h{w}l{-d} {rise}Z',c2)+R(x,t,w,hh,c)+P(f'M{x+w} {t:.1f}l{d} {-rise}v{hh:.1f}l{-d} {rise}Z',c1)
+    def ten(x,c,c1,c2,c3):
+        g=1.600 if not lo else 2.600
+        front=''.join(f'M{x} {145-k*h-.8:.1f}h{w}v{g}h{-w}Z' for k in range(1,n));side=''.join(f'M{x+w} {145-k*h-.8:.1f}l{d} {-rise}v{g}l{-d} {rise}Z' for k in range(1,n))
+        return brick(x,31,114,c,c1,c2)+studs(x,31,c,c1)+P(front,c1)+P(side,c3)
+    o=floor(130)+E(80,146,68,5,V('sh'))+ten(15,YEL,YEL2,'#fbe08f','#c4a91c')+ten(45,BLU,BLU2,BLU3,'#3f5a80')+ten(75,RED,RED2,'#f0988a','#9c3222')
+    ones=((110,0),(112.500,1),(109.500,2),(112,3),(110.500,4)) if not lo else ((110,0),(111.500,1),(110,2))
+    for x,k in ones:o+=brick(x,145-(k+1)*h,h,GRN3 if k%2==0 else '#b9cf7a','#8aa548' if k%2==0 else '#9db55a','#c6d98f')
+    return o+studs(ones[-1][0],145-len(ones)*h,GRN3,'#8aa548')+T(f'translate({123 if not lo else 122} {68 if not lo else 66}) scale({.540 if not lo else .600})',duck(False,lo)),'lilac'
 def countries_set(lo=False):
     "a globe on its stand, and a plane that flies round it"
     o=''
@@ -887,5 +901,5 @@ def words_way(lo=False):
     flower=''.join(E(0,-9,6,8,YEL).replace('/>',f' transform="rotate({a})"/>') for a in range(0,360,72))+C(0,0,5.500,'#ffffff')
     return c(-15,44,72,'#e9836b','#cf6650',T('translate(-11 -22) scale(1.050)',flower))+c(15,116,72,BLU,BLU2,T('translate(8 -25) scale(.450)',duck(False,lo)))+c(0,80,92,V('w'),V('w2'),T('translate(1.500 2) rotate(-14) scale(.960)',m)),'blue'
 TOPICS={'weather':weather,'about-me':about_me,'special-days':special_days,'sea':sea,'transport':transport,'hotel':hotel,'free-time':free_time,'visiting':visiting,'errands':errands,'opinions':opinions,'greetings':greetings,'getting-around':getting_around,'shopping':shopping,'first-days':first_days,'introducing-yourself':introducing,'street-food':street_food,'out-and-about':out_and_about,'home':home,'muay-thai':muay_thai,'reactions':reactions,'fruit':fruit_topic,'colours-clothes':clothes,'plans':plans,'health':health}
-WORD_SETS={'fruits':fruit_set,'numbers':numbers_set,'countries':countries_set,'family':family_set,'foods':foods_set,'coffee':coffee_set,'colours':colours_set,'times':times_set,'days':days_set,'question-words':question_set,'joining-words':joining_set,'everyday-actions':actions_set,'speaking-and-thinking':speaking_set,'counting-words':counting_set,'transport-words':tuk_set,'places-in-town':places_set,'where-things-are':where_set,'toiletries':toiletries_set,'size-weight-age-speed':size_set,'good-bad-easy-difficult':good_bad_set,'in-your-room':room_set,'when-and-how-often':when_set,'feelings':feelings_set,'free-time-activities':activities_set,'people':people_set,'weather-and-nature':weather_set,'clothes':clothes_set,'head-and-face':head_set,'arms-legs-back':body_set,'tastes':tastes_set,'thai-dishes':dishes_set,'on-the-table':table_set,'months':months_set,'jobs':jobs_set}
+WORD_SETS={'fruits':fruit_set,'numbers':numbers_set,'building-numbers':building_set,'countries':countries_set,'family':family_set,'foods':foods_set,'coffee':coffee_set,'colours':colours_set,'times':times_set,'days':days_set,'question-words':question_set,'joining-words':joining_set,'everyday-actions':actions_set,'speaking-and-thinking':speaking_set,'counting-words':counting_set,'transport-words':tuk_set,'places-in-town':places_set,'where-things-are':where_set,'toiletries':toiletries_set,'size-weight-age-speed':size_set,'good-bad-easy-difficult':good_bad_set,'in-your-room':room_set,'when-and-how-often':when_set,'feelings':feelings_set,'free-time-activities':activities_set,'people':people_set,'weather-and-nature':weather_set,'clothes':clothes_set,'head-and-face':head_set,'arms-legs-back':body_set,'tastes':tastes_set,'thai-dishes':dishes_set,'on-the-table':table_set,'months':months_set,'jobs':jobs_set}
 WAYS_IN={'prices-by-ear':prices_by_ear,'answers-by-ear':answers_by_ear,'words':words_way}

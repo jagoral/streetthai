@@ -2,6 +2,7 @@
 import aboutMe from "./about-me.svg?url&no-inline";
 import answersByEar from "./answers-by-ear.svg?url&no-inline";
 import armsLegsBack from "./arms-legs-back.svg?url&no-inline";
+import buildingNumbers from "./building-numbers.svg?url&no-inline";
 import clothes from "./clothes.svg?url&no-inline";
 import coffee from "./coffee.svg?url&no-inline";
 import colours from "./colours.svg?url&no-inline";
@@ -65,6 +66,7 @@ export const pictureFiles: Readonly<Record<string, string>> = {
   "about-me": aboutMe,
   "answers-by-ear": answersByEar,
   "arms-legs-back": armsLegsBack,
+  "building-numbers": buildingNumbers,
   clothes,
   coffee,
   colours,
