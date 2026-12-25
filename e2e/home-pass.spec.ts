@@ -15,7 +15,7 @@ test("a Learner with the Pass never sees another Scene first", async ({ page }) 
     );
     localStorage.setItem(
       "streetthai.places.v2",
-      JSON.stringify({ opened: ["how-much", "use-meter"], last: "use-meter" }),
+      JSON.stringify({ opened: ["how-much", "use-meter"], recent: ["how-much", "use-meter"] }),
     );
   });
   await recordScenes(page);

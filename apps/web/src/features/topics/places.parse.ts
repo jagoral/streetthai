@@ -13,5 +13,5 @@ export function parsePlaces(kept: string | null): Places | undefined {
 
 const placesSchema = z.object({
   opened: z.array(z.string()),
-  last: z.string().optional(),
+  recent: z.array(z.string()),
 });

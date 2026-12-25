@@ -74,7 +74,7 @@ test("Next phrase opens and plays the next one, through every free Scene, and st
     await next.click();
     await expect.element(phrase(meaning)).toBeVisible();
     await expect.poll(() => audio.started.at(-1)).toBe(phraseCard(id).lines.male.clip?.url);
-    expect(places.read().last).toBe(id);
+    expect(places.read().recent.at(-1)).toBe(id);
   }
   expect(audio.started).toHaveLength(inOrder.length);
 });

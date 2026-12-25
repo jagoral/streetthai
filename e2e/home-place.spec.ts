@@ -36,13 +36,10 @@ test("Start and Play on Home lead to a clip, and Home goes on after the last ope
     page.getByRole("link", { name: `Start: ${titleOf(first.phrases[1])}` }),
   ).toBeVisible();
 
-  const places = {
-    opened: [...first.phrases, ...second.phrases.slice(0, 1)],
-    last: second.phrases[0],
-  };
+  const opened = [...first.phrases, ...second.phrases.slice(0, 1)];
   await page.evaluate(
     (kept) => localStorage.setItem("streetthai.places.v2", kept),
-    JSON.stringify(places),
+    JSON.stringify({ opened, recent: opened }),
   );
   await recordScenes(page);
   await page.reload();

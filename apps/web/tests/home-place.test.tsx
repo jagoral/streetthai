@@ -10,7 +10,7 @@ useAppPage("streetthai-home-place-test");
 
 const inTaxi: Places = {
   opened: ["how-much", "use-meter"],
-  last: "use-meter",
+  recent: ["how-much", "use-meter"],
 };
 
 test("Start, a phrase and Back: Home stands at the phrase after it, also on the next visit", async () => {
@@ -22,7 +22,7 @@ test("Start, a phrase and Back: Home stands at the phrase after it, also on the 
   await expect.element(page.getByRole("link", { name: "Start: No chili, please" })).toBeVisible();
   expect(JSON.parse(local.get(placesKey) ?? "")).toEqual({
     opened: ["not-spicy"],
-    last: "not-spicy",
+    recent: ["not-spicy"],
   });
 });
 
@@ -34,13 +34,13 @@ test.each([
   async ({ width, height }) => {
     await page.viewport(width, height);
     const opened = ["not-spicy", "no-chili", "bottle-of-water", "delicious", "check-bill"];
-    const local = new Map([[placesKey, JSON.stringify({ opened, last: "check-bill" })]]);
+    const local = new Map([[placesKey, JSON.stringify({ opened, recent: opened })]]);
     const { router } = await mountApp("/", { local });
     await expect.element(page.getByText("Iced tea and a snack")).toBeVisible();
     await router.navigate({ to: "/phrases/$id", params: { id: "not-spicy" } });
     await expect
       .poll(() => JSON.parse(local.get(placesKey) ?? ""))
-      .toEqual({ opened, last: "not-spicy" });
+      .toEqual({ opened, recent: [...opened.slice(1), "not-spicy"] });
     await router.navigate({ to: "/" });
     await expect.element(page.getByText("Iced tea and a snack")).toBeVisible();
     await expect.element(page.getByText("Breakfast at Lek's")).not.toBeInTheDocument();

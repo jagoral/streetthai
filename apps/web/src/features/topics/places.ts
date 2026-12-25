@@ -1,4 +1,4 @@
-import type { PhraseSummary } from "@streetthai/content";
+import { currentPhraseId, type PhraseSummary } from "@streetthai/content";
 import { useSyncExternalStore } from "react";
 import type { SettingStorage } from "../../audio/click-sounds-setting.ts";
 import { parsePlaces } from "./places.parse.ts";
@@ -7,8 +7,8 @@ import { parsePlaces } from "./places.parse.ts";
 export interface Places {
   /** The ids of these phrases, each once, in the order they were opened for the first time. */
   readonly opened: readonly string[];
-  /** The id of the phrase that was opened last, also when that was not the first time. */
-  readonly last?: string | undefined;
+  /** The same ids, in the order they were opened for the last time. */
+  readonly recent: readonly string[];
 }
 
 export type OpenedPhrase = Pick<PhraseSummary, "id">;
@@ -19,7 +19,10 @@ export type OpenedPhrase = Pick<PhraseSummary, "id">;
  */
 export interface PlaceStore {
   read(): Places;
-  /** Remembers a phrase that stands large. A row that plays in a list does not count. */
+  /**
+   * Remembers a phrase that stands large, on top of what another tab has kept since. A row that plays in a
+   * list does not count.
+   */
   open(phrase: OpenedPhrase): void;
   /** Calls `listener` after each change, until the returned function is called. */
   subscribe(listener: () => void): () => void;
@@ -29,7 +32,7 @@ export interface PlaceStore {
 export const placesKey = "streetthai.places.v2";
 
 /** A Learner who has not opened a phrase yet. */
-export const noPlaces: Places = { opened: [] };
+export const noPlaces: Places = { opened: [], recent: [] };
 
 /**
  * Keeps the places in the storage that `openStorage` returns, read when they are first asked for. When
@@ -39,20 +42,20 @@ export function createPlaceStore(openStorage: () => SettingStorage): PlaceStore 
   const listeners = new Set<() => void>();
   let places: Places | undefined;
 
-  function readKept(): Places {
+  function readKept(): Places | undefined {
     try {
-      return parsePlaces(openStorage().getItem(placesKey)) ?? noPlaces;
+      return parsePlaces(openStorage().getItem(placesKey));
     } catch {
-      return noPlaces;
+      return undefined;
     }
   }
 
-  const read = () => (places ??= readKept());
+  const read = () => (places ??= readKept() ?? noPlaces);
 
   return {
     read,
     open(phrase) {
-      const before = read();
+      const before = readKept() ?? read();
       const next = placesAfter(before, phrase);
       if (next === before) return;
       places = next;
@@ -77,8 +80,11 @@ export function usePlaces({ read, subscribe }: PlaceStore): Places {
 
 /** The places once `phrase` was opened, or the same object when that changes nothing. */
 export function placesAfter(places: Places, { id }: OpenedPhrase): Places {
-  const { opened, last } = places;
-  const isKnown = opened.includes(id);
-  if (isKnown && last === id) return places;
-  return { opened: isKnown ? opened : [...opened, id], last: id };
+  const { opened, recent } = places;
+  const isThis = (kept: string) => currentPhraseId(kept) === id;
+  if (recent.at(-1) === id) return places;
+  return {
+    opened: opened.some(isThis) ? opened : [...opened, id],
+    recent: [...recent.filter((kept) => !isThis(kept)), id],
+  };
 }

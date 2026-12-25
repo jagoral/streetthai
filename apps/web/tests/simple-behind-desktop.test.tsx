@@ -120,7 +120,7 @@ test("a fuller version leaves the place on Home at the simple phrase", async () 
   await expect.element(link("Back to The Topic greetings")).toBeVisible();
   await expect
     .poll(() => JSON.parse(local.get(placesKey) ?? "{}"))
-    .toEqual({ opened: ["how-much"], last: "how-much" });
+    .toEqual({ opened: ["how-much"], recent: ["how-much"] });
   expect(local.get(placesKey)).not.toContain("pay-by-card");
 });
 

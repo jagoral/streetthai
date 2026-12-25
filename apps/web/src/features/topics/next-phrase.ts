@@ -57,31 +57,36 @@ export function startOfScene({ phrases }: SceneSummary, places: Places): PhraseS
 /** The Topic of the phrase that was opened last. */
 export function topicOpenedLast(
   topics: readonly TopicSummary[],
-  { last }: Places,
+  { recent }: Places,
 ): TopicSummary | undefined {
-  if (last === undefined) return undefined;
-  const id = currentPhraseId(last);
-  return topics.find((topic) => phrasesIn(topic).some(({ phrase }) => phrase.id === id));
+  const walk = topics.flatMap(phrasesIn);
+  return walk[latestIn(walk, recent)]?.topic;
 }
 
 /**
  * The first phrase of `walk` that was not opened yet, after the newest one that was, or else from its start.
- * When all were opened, it is the one after the phrase that was opened last, and after the end the first.
+ * When all were opened, it is the one after the phrase of `walk` that was opened last, and after the end the
+ * first.
  */
 function phraseToOpen<Item extends Pick<NextPhrase, "phrase">>(
   walk: readonly Item[],
-  { opened, last }: Places,
+  { opened, recent }: Places,
 ): Item | undefined {
-  const known = opened.map((id) => currentPhraseId(id));
-  const isNew = ({ phrase }: Item) => !known.includes(phrase.id);
-  const indexIn = (id: string | undefined) => walk.findIndex(({ phrase }) => phrase.id === id);
-  const newest = indexIn(known.findLast((id) => indexIn(id) !== -1));
+  const known = new Set(opened.map((id) => currentPhraseId(id)));
+  const isNew = ({ phrase }: Item) => !known.has(phrase.id);
   return (
-    walk.slice(newest + 1).find(isNew) ??
+    walk.slice(latestIn(walk, opened) + 1).find(isNew) ??
     walk.find(isNew) ??
-    walk[indexIn(last && currentPhraseId(last)) + 1] ??
+    walk[latestIn(walk, recent) + 1] ??
     walk[0]
   );
+}
+
+/** Where the last of `ids` that is in `walk` stands there, or -1. */
+function latestIn(walk: readonly Pick<NextPhrase, "phrase">[], ids: readonly string[]): number {
+  const indexes = new Map(walk.map(({ phrase }, index) => [phrase.id, index]));
+  const latest = ids.findLast((id) => indexes.has(currentPhraseId(id)));
+  return latest === undefined ? -1 : (indexes.get(currentPhraseId(latest)) ?? -1);
 }
 
 function phrasesIn(topic: TopicSummary): readonly NextPhrase[] {

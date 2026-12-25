@@ -123,18 +123,24 @@ test("Start of a Topic opens the phrase after its place, and the first one after
   expect(shown(startOfTopic(taxi, store.read()))).toBe("taxi/ride/meter 1");
 });
 
+test("a Topic that is gone through again keeps its place there, also after a phrase of another one", () => {
+  const store = placeStore();
+  for (const id of ["water", "bill", "stop", "meter", "stop", "hi"]) open(store, id);
+  expect(shown(startOfTopic(taxi, store.read()))).toBe("taxi/ride/meter 1");
+});
+
 test("a Build-up opens its Scene after the place in it, or from the start", () => {
   const { scenes } = topicOf("market", "free", { fruit: ["ripe", "sweet", "cut"] });
   const [scene] = scenes;
   if (scene === undefined) throw new Error("the Topic has no Scene");
   const opens = [[], ["ripe"], ["ripe", "sweet"], ["ripe", "sweet", "cut"], ["elsewhere"]].map(
-    (opened) => startOfScene(scene, { opened, last: opened.at(-1) })?.id,
+    (opened) => startOfScene(scene, { opened, recent: opened })?.id,
   );
   expect(opens).toEqual(["ripe", "sweet", "cut", "ripe", "ripe"]);
 });
 
 test("a phrase that this build does not have counts for nothing", () => {
-  const places = { opened: ["gone"], last: "gone" };
+  const places = { opened: ["gone"], recent: ["gone"] };
   expect(shown(nextOnHome(topics, places, false))).toBe("greetings/hello/hi 0");
   expect(nextOnHome([], places, false)).toBeUndefined();
 });
@@ -155,8 +161,18 @@ test("the device keeps the places, tells who listens, and says nothing when noth
   expect(changes).toBe(2);
   expect(placeStore(device).read()).toEqual({
     opened: ["hi", "stop", "price"],
-    last: "price",
+    recent: ["hi", "stop", "price"],
   });
+});
+
+test("a second tab with an older view takes nothing away from the first", () => {
+  const device = new Map<string, string>();
+  const [one, two] = [placeStore(device), placeStore(device)];
+  open(one, "hi");
+  two.read();
+  open(one, "bye");
+  open(two, "hi");
+  expect(placeStore(device).read()).toEqual({ opened: ["hi", "bye"], recent: ["bye", "hi"] });
 });
 
 test("blocked storage keeps the places until a reload, and an unreadable value counts as none", () => {
@@ -166,7 +182,14 @@ test("blocked storage keeps the places until a reload, and an unreadable value c
   expect(blocked.read()).toEqual(noPlaces);
   open(blocked, "hi");
   expect(blocked.read().opened).toEqual(["hi"]);
-  for (const kept of ["", "{", "[]", '{"opened":{"greetings":"hi"}}', '{"opened":[3]}', '"hi"']) {
+  for (const kept of [
+    "",
+    "{",
+    "[]",
+    '{"opened":{"greetings":"hi"}}',
+    '{"opened":["hi"]}',
+    '"hi"',
+  ]) {
     expect(parsePlaces(kept)).toBeUndefined();
     expect(placeStore(new Map([[placesKey, kept]])).read()).toEqual(noPlaces);
   }
