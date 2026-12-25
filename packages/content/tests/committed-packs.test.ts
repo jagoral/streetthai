@@ -109,7 +109,7 @@ test("exactly these everyday phrases are free, and the Thailand Pass opens other
 
 test("a live build loads nothing until a native spot-check passes", async () => {
   const live = createContentCatalog("live", committedLibrary);
-  expect([live.topics, live.phrases, live.dishCount, live.priceCount]).toEqual([[], [], 0, 0]);
+  expect([live.topics, live.phrases, live.dishes, live.priceCount]).toEqual([[], [], [], 0]);
   expect(await live.listPrices()).toEqual([]);
 });
 

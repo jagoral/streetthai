@@ -40,7 +40,7 @@ export function WordField({ text, onChange, onKeyDown, onEnter, ref }: WordField
         id={id}
         type="search"
         aria-label={fieldName}
-        placeholder={fieldName}
+        placeholder="Word, phrase or dish"
         enterKeyHint="search"
         autoComplete="off"
         autoCapitalize="off"
@@ -80,7 +80,7 @@ export function WordField({ text, onChange, onKeyDown, onEnter, ref }: WordField
   );
 }
 
-const fieldName = "Find a word or phrase";
+const fieldName = "Find a word, phrase or dish";
 
 /** What stands in the field of the page from the server, before the app takes it over. */
 function typedBefore(id: string): string {

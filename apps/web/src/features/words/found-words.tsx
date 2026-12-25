@@ -25,7 +25,7 @@ import { WaitingWordRow, WordRow } from "./word-row.tsx";
 
 /** What the words that were found need to show their Thai and to play. */
 export interface FoundWordsSource {
-  readonly content: Pick<ContentCatalog, "loadWordSet" | "phrases" | "topics">;
+  readonly content: Pick<ContentCatalog, "loadWordSet" | "phrases" | "topics" | "dishes">;
   readonly memory: StageMemory;
   readonly focusReturn: FocusReturn;
   readonly clock: Pick<Clock, "sleep">;
@@ -47,9 +47,10 @@ export interface FoundWordsProps {
 
 /**
  * The result of the field "Find a word": the words, which play in place and say which set they are from, then
- * the sets, and then the phrases, which open and say which Topic they are from. The sets go before the words
- * when no word has the text itself. The phrases go first when one of them is open and nothing over them is. What is locked shows no Thai and leads to the Thailand Pass, and a line under the
- * first part with a lock says so.
+ * the sets, the phrases, which open and say which Topic they are from, and the dishes of Food. The sets go
+ * before the words when no word has the text itself. When nothing over them is open, the open phrases go
+ * first and then the dishes, which are all free. What is locked shows no Thai and leads to the Thailand Pass,
+ * and a line under the first part with a lock says so.
  */
 export function FoundWords({ found, source, playsPhrases = false, children }: FoundWordsProps) {
   const { content, memory, focusReturn, clock, access, ...row } = source;
@@ -72,8 +73,8 @@ export function FoundWords({ found, source, playsPhrases = false, children }: Fo
 
   const phraseGates = found.phrases.map(({ phrase }) => phraseGate(phrase, access));
   const setsFirst = found.setsFirst && found.sets.length > 0;
-  const phrasesFirst =
-    phraseGates.includes("open") && openSets.size === 0 && !(setsFirst && found.sets.some(isOpen));
+  const isLockedAbove = openSets.size === 0 && !(setsFirst && found.sets.some(isOpen));
+  const phrasesFirst = phraseGates.includes("open") && isLockedAbove;
   const isAnyLocked = (sets: readonly WordSetSummary[]) =>
     sets.some((set) => phraseGate(set, access) === "locked");
   const locked = [
@@ -106,6 +107,24 @@ export function FoundWords({ found, source, playsPhrases = false, children }: Fo
       </ul>
     </FoundPart>
   );
+  const dishes = found.dishes.length > 0 && (
+    <FoundPart heading="Food" note={undefined}>
+      <ul>
+        {found.dishes.map(({ slug, name, description }) => (
+          <SilentRow
+            key={slug}
+            way={{ to: "/food/$slug", params: { slug }, search: { list: wordsList } }}
+            name={`dish/${slug}`}
+            title={name}
+            from={description}
+            isLocked={false}
+            focusReturn={focusReturn}
+            hasArrow
+          />
+        ))}
+      </ul>
+    </FoundPart>
+  );
   const sets = found.sets.length > 0 && (
     <FoundPart heading="Sets" note={firstLocked === "sets" ? lockLine : undefined}>
       {children}
@@ -115,6 +134,7 @@ export function FoundWords({ found, source, playsPhrases = false, children }: Fo
   return (
     <>
       {phrasesFirst && phrases}
+      {isLockedAbove && dishes}
       {setsFirst && sets}
       {found.words.length > 0 && (
         <FoundPart
@@ -180,6 +200,7 @@ export function FoundWords({ found, source, playsPhrases = false, children }: Fo
       )}
       {!setsFirst && sets}
       {!phrasesFirst && phrases}
+      {!isLockedAbove && dishes}
     </>
   );
 }
@@ -198,7 +219,7 @@ export function FoundStatus({ found, text }: FoundStatusProps) {
     <p role="status" className={hasNothing ? "pt-3.5 pb-2 text-ui-lead text-pretty" : "sr-only"}>
       {hasNothing ? (
         <>
-          No word or phrase for “{text.trim()}” here.{" "}
+          No word, phrase or dish for “{text.trim()}” here.{" "}
           <span className="inline-block">Try another word.</span>
         </>
       ) : (
@@ -283,14 +304,14 @@ interface SilentRowProps {
   from: string;
   isLocked: boolean;
   focusReturn: FocusReturn;
-  /** Whether it opens a phrase. */
+  /** Whether it opens a phrase or a dish. */
   hasArrow?: boolean;
   onOpen?: () => void;
 }
 
 type SilentWay = Pick<LinkProps, "to" | "params" | "search">;
 
-/** A row without Thai: a word whose Thai is not here, or a phrase. A locked one leads to the Thailand Pass. */
+/** A row without Thai: a word whose Thai is not here, a phrase or a dish. A locked one leads to the Thailand Pass. */
 function SilentRow({
   way,
   name,

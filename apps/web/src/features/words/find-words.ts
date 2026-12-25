@@ -1,4 +1,10 @@
-import type { PhraseSummary, TopicSummary, WordSetSummary, WordSummary } from "@streetthai/content";
+import type {
+  DishSummary,
+  PhraseSummary,
+  TopicSummary,
+  WordSetSummary,
+  WordSummary,
+} from "@streetthai/content";
 import { extraWords } from "./extra-words.ts";
 import { endsInNo, exact, matchText, matchWords, type Matching } from "./matching.ts";
 
@@ -19,6 +25,7 @@ export interface Found {
   /** Whether a set has the text as a whole word in its name and no word has it, so that the set is the answer. */
   readonly setsFirst: boolean;
   readonly phrases: readonly FoundPhrase[];
+  readonly dishes: readonly DishSummary[];
 }
 
 /** Where the field "Find a word" looks. */
@@ -27,6 +34,7 @@ export interface FindIn {
   readonly phrases: readonly PhraseSummary[];
   /** The Topics of the phrases. A phrase without its Topic here is not found. */
   readonly topics: readonly Pick<TopicSummary, "id" | "title">[];
+  readonly dishes: readonly DishSummary[];
 }
 
 /**
@@ -52,19 +60,26 @@ export function isNothing(found: Found): boolean {
   return countFound(found) === "";
 }
 
-/** "1 word, 4 sets, 2 phrases", and nothing for a part without a result. */
-export function countFound({ words, sets, phrases }: Omit<Found, "setsFirst">): string {
-  return [...count(words, "word"), ...count(sets, "set"), ...count(phrases, "phrase")].join(", ");
+/** "1 word, 4 sets, 2 phrases, 1 dish", and nothing for a part without a result. */
+export function countFound({ words, sets, phrases, dishes }: Omit<Found, "setsFirst">): string {
+  return [
+    ...count(words, "word"),
+    ...count(sets, "set"),
+    ...count(phrases, "phrase"),
+    ...count(dishes, "dish", "dishes"),
+  ].join(", ");
 }
 
 function look(
-  { sets, phrases, topics }: FindIn,
+  { sets, phrases, topics, dishes }: FindIn,
   { fits, isNamed, isAside, rank, hasPhrases }: Matching,
 ): Found {
   const order = (one: Ranked, other: Ranked) =>
     Number(rank(one.meaning) !== exact) - Number(rank(other.meaning) !== exact) ||
     Number(one.access !== "free") - Number(other.access !== "free") ||
     rank(one.meaning) - rank(other.meaning);
+  const rankOf = ({ name, description }: DishSummary) =>
+    fits(name) ? rank(name) : behindNames + rank(description);
   const words = sets
     .flatMap((set) => set.words.map((word) => ({ set, word })))
     .filter(({ word }) => fits(word.meaning))
@@ -81,7 +96,27 @@ function look(
         const topic = topics.find(({ id }) => id === phrase.topicId);
         return topic === undefined ? [] : [{ phrase, topic }];
       }),
+    dishes: dishes
+      .filter(
+        (dish) =>
+          hasPhrases &&
+          fits(textOf(dish), [asOneWord(dish.name), ...(extraWords[dish.slug] ?? [])]),
+      )
+      .toSorted((one, other) => rankOf(one) - rankOf(other)),
   };
+}
+
+/** A dish with the text in its name goes before every dish that has it in its description. */
+const behindNames = 100;
+
+/** "Som tam. Sweet, sour and spicy green papaya salad" */
+function textOf({ name, description }: DishSummary): string {
+  return `${name}. ${description}`;
+}
+
+/** "somtam", as many people type the name of a dish. */
+function asOneWord(name: string): string {
+  return name.toLowerCase().replaceAll(" ", "");
 }
 
 type Ranked = Pick<PhraseSummary, "access" | "meaning">;
@@ -90,6 +125,6 @@ function rankedWord({ set: { access }, word: { meaning } }: FoundWord): Ranked {
   return { access, meaning };
 }
 
-function count(items: readonly unknown[], one: string): readonly string[] {
-  return items.length === 0 ? [] : [`${items.length} ${items.length === 1 ? one : `${one}s`}`];
+function count(items: readonly unknown[], one: string, many = `${one}s`): readonly string[] {
+  return items.length === 0 ? [] : [`${items.length} ${items.length === 1 ? one : many}`];
 }

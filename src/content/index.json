@@ -9588,123 +9588,183 @@
     "dishes": [
       {
         "slug": "pad-kra-pao",
-        "status": "generated"
+        "status": "generated",
+        "name": "Pad kra pao",
+        "description": "Minced pork stir-fried with chili and holy basil, over rice"
       },
       {
         "slug": "khao-soi",
-        "status": "generated"
+        "status": "generated",
+        "name": "Khao soi",
+        "description": "Northern coconut curry soup with egg noodles and chicken"
       },
       {
         "slug": "som-tam",
-        "status": "generated"
+        "status": "generated",
+        "name": "Som tam",
+        "description": "Sweet, sour and spicy green papaya salad"
       },
       {
         "slug": "pad-thai",
-        "status": "generated"
+        "status": "generated",
+        "name": "Pad Thai",
+        "description": "Stir-fried rice noodles with fresh shrimp"
       },
       {
         "slug": "tom-yum-goong",
-        "status": "generated"
+        "status": "generated",
+        "name": "Tom yum goong",
+        "description": "Hot and sour soup with shrimp"
       },
       {
         "slug": "tom-kha-gai",
-        "status": "generated"
+        "status": "generated",
+        "name": "Tom kha gai",
+        "description": "Coconut soup with chicken and galangal"
       },
       {
         "slug": "green-curry",
-        "status": "generated"
+        "status": "generated",
+        "name": "Green curry",
+        "description": "Green coconut curry with chicken"
       },
       {
         "slug": "massaman-curry",
-        "status": "generated"
+        "status": "generated",
+        "name": "Massaman curry",
+        "description": "Mild, rich coconut curry with chicken"
       },
       {
         "slug": "panang-curry",
-        "status": "generated"
+        "status": "generated",
+        "name": "Panang curry",
+        "description": "Thick, creamy coconut curry with pork"
       },
       {
         "slug": "khao-man-gai",
-        "status": "generated"
+        "status": "generated",
+        "name": "Khao man gai",
+        "description": "Poached chicken on rice cooked in chicken fat"
       },
       {
         "slug": "khao-pad",
-        "status": "generated"
+        "status": "generated",
+        "name": "Khao pad",
+        "description": "Fried rice with pork"
       },
       {
         "slug": "khao-kha-moo",
-        "status": "generated"
+        "status": "generated",
+        "name": "Khao kha moo",
+        "description": "Stewed pork leg on rice"
       },
       {
         "slug": "moo-ping",
-        "status": "generated"
+        "status": "generated",
+        "name": "Moo ping",
+        "description": "Grilled pork skewers, five sticks"
       },
       {
         "slug": "gai-yang",
-        "status": "generated"
+        "status": "generated",
+        "name": "Gai yang",
+        "description": "Grilled chicken"
       },
       {
         "slug": "larb-moo",
-        "status": "generated"
+        "status": "generated",
+        "name": "Larb moo",
+        "description": "Spicy minced pork salad from Isan"
       },
       {
         "slug": "nam-tok-moo",
-        "status": "generated"
+        "status": "generated",
+        "name": "Nam tok moo",
+        "description": "Spicy grilled pork salad from Isan"
       },
       {
         "slug": "pad-see-ew",
-        "status": "generated"
+        "status": "generated",
+        "name": "Pad see ew",
+        "description": "Wide noodles stir-fried with dark soy sauce and pork"
       },
       {
         "slug": "rad-na",
-        "status": "generated"
+        "status": "generated",
+        "name": "Rad na",
+        "description": "Wide noodles in thick gravy with pork"
       },
       {
         "slug": "boat-noodles",
-        "status": "generated"
+        "status": "generated",
+        "name": "Boat noodles",
+        "description": "Noodle soup with pork in a dark, spiced broth, usually thickened with blood"
       },
       {
         "slug": "khao-mok-gai",
-        "status": "generated"
+        "status": "generated",
+        "name": "Khao mok gai",
+        "description": "Spiced yellow rice with chicken"
       },
       {
         "slug": "khao-kai-jiao",
-        "status": "generated"
+        "status": "generated",
+        "name": "Khao kai jiao",
+        "description": "Thai omelette on rice"
       },
       {
         "slug": "pad-pak-boong",
-        "status": "generated"
+        "status": "generated",
+        "name": "Pad pak boong",
+        "description": "Morning glory stir-fried with garlic and chili in a savoury sauce"
       },
       {
         "slug": "mango-sticky-rice",
-        "status": "generated"
+        "status": "generated",
+        "name": "Mango sticky rice",
+        "description": "Ripe mango with sweet sticky rice in coconut cream"
       },
       {
         "slug": "sticky-rice",
-        "status": "generated"
+        "status": "generated",
+        "name": "Sticky rice",
+        "description": "Plain sticky rice, one small pack"
       },
       {
         "slug": "sai-krok-isan",
-        "status": "generated"
+        "status": "generated",
+        "name": "Sai krok Isan",
+        "description": "Sour, fermented sausage from Isan, usually pork"
       },
       {
         "slug": "hoi-tod",
-        "status": "generated"
+        "status": "generated",
+        "name": "Hoi tod",
+        "description": "Crispy pan-fried batter with mussels and egg"
       },
       {
         "slug": "joke",
-        "status": "generated"
+        "status": "generated",
+        "name": "Joke",
+        "description": "Rice porridge with minced pork"
       },
       {
         "slug": "kana-moo-krob",
-        "status": "generated"
+        "status": "generated",
+        "name": "Kana moo krob",
+        "description": "Chinese kale stir-fried with crispy pork"
       },
       {
         "slug": "tom-yum-noodles",
-        "status": "generated"
+        "status": "generated",
+        "name": "Tom yum noodles",
+        "description": "Hot and sour noodle soup with pork"
       },
       {
         "slug": "thai-iced-tea",
-        "status": "generated"
+        "status": "generated",
+        "name": "Thai iced tea",
+        "description": "Iced milk tea, sweet and orange"
       }
     ],
     "buildUps": []

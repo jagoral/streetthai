@@ -1,5 +1,5 @@
 /**
- * English words that somebody types when they need this phrase, though its meaning does not say them: "taxi"
+ * English words that somebody types when they need this phrase or dish, though its English does not say them: "taxi"
  * for what is said to the driver. They are only searched and never shown, because they are no translation. A
  * phrase on allergies never stands here, and neither does the word: nobody may take a result for an answer.
  */
@@ -49,6 +49,8 @@ export const extraWords: Readonly<Record<string, readonly string[]>> = {
   "bill-in-a-restaurant": ["pay"],
   "food-not-here": ["waiting", "order"],
   "a-haircut": ["barber", "hairdresser"],
+  "thai-iced-tea": ["thai tea", "milk tea"],
+  joke: ["congee"],
   "send-this": ["post office", "mail"],
   "wash-these": ["laundry"],
   "aircon-technician": ["repair", "broken", "air con"],

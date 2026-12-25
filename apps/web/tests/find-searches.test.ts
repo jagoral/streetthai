@@ -4,7 +4,12 @@ import { expect, test } from "vitest";
 import { extraWords } from "../src/features/words/extra-words.ts";
 import { findWords, isNothing } from "../src/features/words/find-words.ts";
 
-const { wordSets: sets, phrases, topics } = createContentCatalog("internal", committedLibrary);
+const {
+  wordSets: sets,
+  phrases,
+  topics,
+  dishes,
+} = createContentCatalog("internal", committedLibrary);
 
 /** What beginners type, most of it from the learner tests, and the phrase that has to come first. */
 const searches: readonly (readonly [typed: string, phraseId: string])[] = [
@@ -58,6 +63,30 @@ test.each(searches)("“%s” finds %s first", (typed, id) => {
   expect(phraseIds(typed)[0]).toBe(id);
 });
 
+test.each([
+  ["som tam", "som-tam"],
+  ["somtam", "som-tam"],
+  ["papaya salad", "som-tam"],
+  ["pad thai", "pad-thai"],
+  ["fried rice", "khao-pad"],
+  ["chicken rice", "khao-man-gai"],
+  ["i want to eat noodles", "boat-noodles"],
+  ["sticky rice", "sticky-rice"],
+  ["thai tea", "thai-iced-tea"],
+  ["congee", "joke"],
+])("“%s” finds the dish %s first", (typed, slug) => {
+  expect(slugs(typed)[0]).toBe(slug);
+});
+
+test("every dish is the first dish for its own name", () => {
+  expect(dishes.filter(({ name, slug }) => slugs(name)[0] !== slug)).toEqual([]);
+});
+
+test("noodles find every dish with noodles", () => {
+  const withNoodles = dishes.filter((dish) => /noodle/i.test(`${dish.name} ${dish.description}`));
+  expect(slugs("noodles").toSorted()).toEqual(withNoodles.map(({ slug }) => slug).toSorted());
+});
+
 test("every phrase is the first result for its own meaning", () => {
   const missed = phrases.filter(
     ({ meaning }) => find(meaning).phrases[0]?.phrase.meaning !== meaning,
@@ -65,9 +94,11 @@ test("every phrase is the first result for its own meaning", () => {
   expect(missed.map(({ meaning }) => meaning)).toEqual([]);
 });
 
-test("every extra word finds its phrase", () => {
+test("every extra word finds its phrase or dish", () => {
   const missed = Object.entries(extraWords).flatMap(([id, words]) =>
-    words.filter((word) => !phraseIds(word).includes(id)).map((word) => `${word}: ${id}`),
+    words
+      .filter((word) => ![...phraseIds(word), ...slugs(word)].includes(id))
+      .map((word) => `${word}: ${id}`),
   );
   expect(missed).toEqual([]);
 });
@@ -112,18 +143,22 @@ test("a question about what is in the food finds words, and no phrase that looks
     "is this pork",
     "is there egg",
   ];
-  expect(typed.flatMap(phraseIds)).toEqual([]);
+  expect(typed.flatMap((text) => [...phraseIds(text), ...slugs(text)])).toEqual([]);
   expect(find("does this have egg").words.map(({ word }) => word.meaning)).toContain("egg");
 });
 
 function find(text: string) {
-  const found = findWords({ sets, phrases, topics }, text);
+  const found = findWords({ sets, phrases, topics, dishes }, text);
   if (found === undefined) throw new Error(`"${text}" is too short to look for`);
   return found;
 }
 
 function phraseIds(text: string): readonly string[] {
   return find(text).phrases.map(({ phrase }) => phrase.id);
+}
+
+function slugs(text: string): readonly string[] {
+  return find(text).dishes.map(({ slug }) => slug);
 }
 
 function isEmpty(text: string): boolean {

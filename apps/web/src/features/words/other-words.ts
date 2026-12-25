@@ -42,6 +42,8 @@ const sameMeaning: readonly (readonly [others: readonly string[], own: readonly 
   [["gas", "gasoline"], ["petrol"]],
   [["mobile", "cell phone", "cellphone"], ["phone"]],
   [["ac", "aircon"], ["air conditioner"]],
+  [["chemist", "drugstore"], ["pharmacy"]],
+  [["coke", "soda", "pop"], ["soft drink"]],
   [["package"], ["parcel"]],
   [["store"], ["shop"]],
   [["mum", "mom"], ["mother"]],
