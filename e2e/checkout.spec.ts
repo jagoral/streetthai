@@ -35,7 +35,6 @@ test("a locked phrase opens the Paywall, and buying the Thailand Pass opens the 
   await page.getByLabel("Email").fill("buyer@example.com");
   await page.getByRole("button", { name: "Send 6-digit code" }).click();
   await page.getByLabel("6-digit code").fill(issuedCode);
-  await page.getByRole("button", { name: "Continue" }).click();
 
   await expect(
     page.getByRole("heading", { level: 2, name: "Your 90-Day Thailand Pass is on" }),
