@@ -14,7 +14,7 @@ export const Route = createFileRoute("/street")({
     return { talks };
   },
   head: () => ({
-    meta: [{ title: pageTitle(streetTitle) }],
+    ...pageTitle(streetTitle),
     links: [{ rel: "stylesheet", href: streetStyles }],
   }),
   staleTime: Number.POSITIVE_INFINITY,
