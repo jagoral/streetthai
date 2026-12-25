@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { afterEach, beforeAll, beforeEach, expect, test } from "vitest";
 import { cdp, page } from "vitest/browser";
 import { ToneSyllables } from "../src/components/tone-syllables.tsx";
-import { createScreenChange, landScreen } from "../src/lib/screen-change.ts";
+import { createScreenChange, finishScreenChange, landScreen } from "../src/lib/screen-change.ts";
 import { landWithTune, leaveWithTune, settleTune, tuneOf } from "../src/lib/tune-travel.ts";
 import globalCss from "../src/styles.css?inline";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
@@ -22,7 +22,7 @@ beforeEach(async () => {
 });
 
 afterEach(async () => {
-  document.activeViewTransition?.skipTransition();
+  finishScreenChange();
   settleTune();
   for (const routes of mounted.splice(0)) routes.unmount();
   for (const screen of screens.splice(0)) screen.remove();
@@ -153,6 +153,24 @@ test("a touch ends the change at once, so the tap reaches the button under the f
   document.documentElement.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
 
   expect(underFinger()).toBe(back);
+});
+
+test("a touch before the first frame of a change leaves no error behind", async () => {
+  await setMotion("no-preference");
+  mountScreens("/topics/t", ["/topics/t", "/phrases/p"]);
+  const errors: unknown[] = [];
+  const note = (event: PromiseRejectionEvent) => {
+    event.preventDefault();
+    errors.push(event.reason);
+  };
+  window.addEventListener("unhandledrejection", note);
+  const change = document.startViewTransition(() => {});
+  document.documentElement.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+  await change.finished;
+  await new Promise((resolve) => requestAnimationFrame(resolve));
+  await new Promise((resolve) => requestAnimationFrame(resolve));
+  window.removeEventListener("unhandledrejection", note);
+  expect(errors).toEqual([]);
 });
 
 /** Stops every view transition on its first frame until the test finishes it. */
