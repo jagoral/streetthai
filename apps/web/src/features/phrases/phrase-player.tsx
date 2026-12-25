@@ -23,7 +23,7 @@ export function PhrasePlayer({ playback, label, ride, slower, onward }: PhrasePl
   const isSlower = useSlower(slower);
   return (
     <section aria-label="Player" className="@container mx-auto max-w-[390px]">
-      <div className="flex flex-col gap-3 px-2 @min-[320px]:px-6">
+      <div className="flex flex-col gap-3 px-2 @max-[172px]:px-0.5 @min-[320px]:px-6">
         <ClipError playback={playback} />
         <div className="grid grid-cols-[1fr_auto_1fr] items-center">
           <SlowerToggle slower={isSlower} onSlowerChange={slower.set} />

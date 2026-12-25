@@ -171,10 +171,19 @@ describe.each([
   });
 });
 
-test("with text at 200% the row wraps and covers nothing", async () => {
-  await page.viewport(360, 740);
+test.each([
+  [360, 740],
+  [320, 640],
+])("at %i x %i with text at 200% nothing is cut or covered", async (width, height) => {
+  await page.viewport(width, height);
   await zoomText(2);
   await expectRowApart();
+  const player = page.getByRole("region", { name: "Player" }).element();
+  expectNoHorizontalOverflow(player);
+  const names = [...player.querySelectorAll('[data-slot="key-caption"]')];
+  expect(names.map(({ textContent }) => textContent)).toEqual(["Slower", "Next phrase"]);
+  expectNoOverlap([...names, page.getByRole("button", { name: /^Play/ }).element()]);
+  for (const name of names) expect(boxOf(name).left).toBeGreaterThanOrEqual(0);
   expect(boxOf(locked.element()).height).toBeGreaterThan(2 * 44);
 });
 
