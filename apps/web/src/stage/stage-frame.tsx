@@ -15,6 +15,10 @@ export interface StageFrameProps {
   children: ReactNode;
 }
 
+/** For a bar that stays while cards scroll under it. They stand out 16 px on both sides of the stage. */
+export const coversCardsClassName =
+  "bg-background after:absolute after:inset-y-0 after:-inset-x-4 after:-z-10 after:bg-background";
+
 /** The three slots of a stage. They never move when another row opens. */
 export function StageFrame({
   controls,
@@ -41,9 +45,10 @@ export function StageFrame({
         <div
           data-slot="screen-footer"
           className={cn(
-            "sticky bottom-0 z-10 w-full max-w-310 shrink-0 bg-background pt-5.5 pb-9 snug:pt-7",
+            coversCardsClassName,
+            "sticky bottom-0 z-10 w-full max-w-310 shrink-0 pt-5.5 pb-9 snug:pt-7",
             fades &&
-              "pt-2 before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-16 before:bg-linear-to-b before:from-transparent before:to-background snug:pt-2",
+              "pt-2 before:pointer-events-none before:absolute before:-inset-x-4 before:bottom-full before:h-16 before:bg-linear-to-b before:from-transparent before:to-background snug:pt-2",
           )}
         >
           {foot}

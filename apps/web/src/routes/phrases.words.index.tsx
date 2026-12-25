@@ -3,9 +3,10 @@ import { useLayoutEffect } from "react";
 import { useAccess } from "../billing/access-store.ts";
 import { useListAccess } from "../billing/last-access.ts";
 import type { RowCard } from "../features/phrases/phrase-row.tsx";
-import { accessSections } from "../features/topics/access-sections.ts";
 import { WordSetOnDesktop } from "../features/words/word-set-on-desktop.tsx";
 import { wordsList } from "../features/words/set-words.ts";
+import { useFoundWordsSource } from "../features/words/use-found-words-source.ts";
+import { wordSections } from "../features/words/word-sections.ts";
 import { WordsScreen } from "../features/words/words-screen.tsx";
 import { ByWidth } from "../stage/by-width.tsx";
 
@@ -24,7 +25,7 @@ function WordsPage() {
 function WordsOnDesktop() {
   const { access, content, lastAccess, stage } = Route.useRouteContext();
   const known = useListAccess(useAccess(access), lastAccess);
-  const [first] = accessSections(content.wordSets, known).flatMap(({ items }) => items);
+  const [first] = wordSections(content.wordSets, content.topics, known).flatMap(({ sets }) => sets);
   const last = stage.lastOpen.get(wordsList);
   const set = content.wordSets.find(({ id }) => id === last) ?? first;
   return set && <WordSetOnDesktop key={set.id} set={set} first={noWords} />;
@@ -33,12 +34,15 @@ function WordsOnDesktop() {
 const noWords: readonly RowCard[] = [];
 
 function WordsOnPhone() {
-  const { access, content, focusReturn, lastAccess, listScroll } = Route.useRouteContext();
+  const { access, content, focusReturn, lastAccess, listScroll, stage } = Route.useRouteContext();
   useLayoutEffect(() => listScroll.follow(wordsList), [listScroll]);
   return (
     <WordsScreen
       sets={content.wordSets}
       access={useListAccess(useAccess(access), lastAccess)}
+      topics={content.topics}
+      memory={stage}
+      source={useFoundWordsSource()}
       focusReturn={focusReturn}
       onBack={() => listScroll.returnTo("phrases")}
     />

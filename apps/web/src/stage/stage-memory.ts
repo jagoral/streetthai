@@ -16,6 +16,8 @@ export interface StageMemory {
   backTo: string | undefined;
   /** Which list the Learner has just left for Phrases, and how, for the moment in which Phrases opens. */
   leftList: LeftList | undefined;
+  /** What the Learner looks for in the field "Find a word". It is empty again after they leave Words. */
+  findText: string;
   /** Whether the words of a phrase stand over their meanings. Off when the app opens. */
   wordByWord: boolean;
   /** The Build-up whose replies were open last, so that its last step counts as heard on the way back. */
@@ -52,6 +54,7 @@ export function createStageMemory(): StageMemory {
     lastOpen: new Map(),
     backTo: undefined,
     leftList: undefined,
+    findText: "",
     wordByWord: false,
     repliesOf: undefined,
     home: undefined,
