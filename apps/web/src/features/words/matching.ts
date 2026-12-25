@@ -170,7 +170,7 @@ const smallWords: ReadonlySet<string> = new Set(
     "is are am was were be do does did have has had can could will would shall should may must",
     "what where when who which how much many",
     "want need like get find go look looking take bring give show make buy eat drink",
-    "nearest closest near nearby please one two three four",
+    "nearest closest near nearby please",
   ].flatMap((line) => line.split(" ")),
 );
 

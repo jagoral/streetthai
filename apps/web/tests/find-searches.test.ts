@@ -99,6 +99,11 @@ test("every dish is the first dish for its own name", () => {
   expect(dishes.filter(({ name, slug }) => slugs(name)[0] !== slug)).toEqual([]);
 });
 
+test("a number is left out for a dish, and never for a phrase", () => {
+  expect(slugs("two fried rice")[0]).toBe("khao-pad");
+  expect(["three nights", "table for four"].flatMap(phraseIds)).toEqual([]);
+});
+
 test("noodles find every dish with noodles", () => {
   const withNoodles = dishes.filter((dish) => /noodle/i.test(`${dish.name} ${dish.description}`));
   expect(slugs("noodles").toSorted()).toEqual(withNoodles.map(({ slug }) => slug).toSorted());

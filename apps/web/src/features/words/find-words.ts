@@ -53,7 +53,8 @@ export function findWords(where: FindIn, text: string): Found | undefined {
   const found = look(where, asTyped);
   const isExact = found.phrases.some(({ phrase }) => asTyped.rank(phrase.meaning) === exact);
   if (wordByWord !== undefined && endsInNo(text) && !isExact) return look(where, wordByWord);
-  return wordByWord !== undefined && isNothing(found) ? look(where, wordByWord) : found;
+  if (wordByWord === undefined || !isNothing(found)) return found;
+  return { ...look(where, wordByWord), dishes: dishesFor(where, matchWords(withoutNumbers(text))) };
 }
 
 export function isNothing(found: Found): boolean {
@@ -70,16 +71,12 @@ export function countFound({ words, sets, phrases, dishes }: Omit<Found, "setsFi
   ].join(", ");
 }
 
-function look(
-  { sets, phrases, topics, dishes }: FindIn,
-  { fits, isNamed, isAside, rank, hasPhrases, hasDishes }: Matching,
-): Found {
+function look({ sets, phrases, topics, dishes }: FindIn, matching: Matching): Found {
+  const { fits, isNamed, isAside, rank, hasPhrases } = matching;
   const order = (one: Ranked, other: Ranked) =>
     Number(rank(one.meaning) !== exact) - Number(rank(other.meaning) !== exact) ||
     Number(one.access !== "free") - Number(other.access !== "free") ||
     rank(one.meaning) - rank(other.meaning);
-  const rankOf = ({ name, description }: DishSummary) =>
-    fits(name) ? rank(name) : behindNames + rank(description);
   const words = sets
     .flatMap((set) => set.words.map((word) => ({ set, word })))
     .filter(({ word }) => fits(word.meaning))
@@ -96,14 +93,28 @@ function look(
         const topic = topics.find(({ id }) => id === phrase.topicId);
         return topic === undefined ? [] : [{ phrase, topic }];
       }),
-    dishes: dishes
-      .filter(
-        (dish) =>
-          hasDishes &&
-          fits(textOf(dish), [asOneWord(dish.name), ...(extraDishWords[dish.slug] ?? [])]),
-      )
-      .toSorted((one, other) => rankOf(one) - rankOf(other)),
+    dishes: dishesFor({ dishes }, matching),
   };
+}
+
+function dishesFor(
+  { dishes }: Pick<FindIn, "dishes">,
+  matching: Matching | undefined,
+): readonly DishSummary[] {
+  if (matching?.hasDishes !== true) return [];
+  const { fits, rank } = matching;
+  const rankOf = ({ name, description }: DishSummary) =>
+    fits(name) ? rank(name) : behindNames + rank(description);
+  return dishes
+    .filter((dish) =>
+      fits(textOf(dish), [asOneWord(dish.name), ...(extraDishWords[dish.slug] ?? [])]),
+    )
+    .toSorted((one, other) => rankOf(one) - rankOf(other));
+}
+
+/** "Two pad thai" is about the dish, but "three nights" is not about two. */
+function withoutNumbers(text: string): string {
+  return text.replaceAll(/\b(?:one|two|three|four|\d+)\b/gi, " ");
 }
 
 /** A dish with the text in its name goes before every dish that has it in its description. */
