@@ -3729,6 +3729,246 @@
     "buildUps": []
   },
   {
+    "id": "errands",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "topic": {
+      "title": "At the shop, bank and hairdresser's",
+      "access": "pass",
+      "story": "Your phone needs a Thai SIM card, a parcel has to go home, and your hair is too long. You do all three in one morning, on the same street.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "a-new-sim-card",
+          "title": "A new SIM card",
+          "phrases": ["sim-card", "for-one-month", "top-up", "doesnt-work", "set-it-up"]
+        },
+        {
+          "id": "at-the-bank-and-the-post-office",
+          "title": "At the bank and the post office",
+          "phrases": [
+            "what-time-open",
+            "where-to-queue",
+            "change-money",
+            "send-this",
+            "where-to-sign",
+            "need-my-passport"
+          ]
+        },
+        {
+          "id": "at-the-hairdressers",
+          "title": "At the hairdresser's",
+          "phrases": [
+            "a-haircut",
+            "just-a-trim",
+            "like-this-photo",
+            "a-bit-shorter",
+            "not-too-short"
+          ]
+        }
+      ],
+      "bestKnown": "a-haircut",
+      "strokes": {
+        "male": [
+          {
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ]
+      },
+      "hasPreviewAudio": true
+    },
+    "phrases": [
+      {
+        "id": "sim-card",
+        "status": "generated",
+        "meaning": "I'd like to buy a SIM card.",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "for-one-month",
+        "status": "generated",
+        "meaning": "For one month.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "top-up",
+        "status": "generated",
+        "meaning": "I'd like to top up my phone.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "doesnt-work",
+        "status": "generated",
+        "meaning": "It doesn't work.",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "set-it-up",
+        "status": "generated",
+        "meaning": "Please set it up for me.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "what-time-open",
+        "status": "generated",
+        "meaning": "What time do you open?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "where-to-queue",
+        "status": "generated",
+        "meaning": "Where do I queue?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "change-money",
+        "status": "generated",
+        "meaning": "I'd like to change money.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "send-this",
+        "status": "generated",
+        "meaning": "I'd like to send this.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "where-to-sign",
+        "status": "generated",
+        "meaning": "Where do I sign?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "need-my-passport",
+        "status": "generated",
+        "meaning": "Do you need my passport?",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "a-haircut",
+        "status": "generated",
+        "meaning": "I'd like a haircut.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "just-a-trim",
+        "status": "generated",
+        "meaning": "Just a trim, please.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "like-this-photo",
+        "status": "generated",
+        "meaning": "Like this, please.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "a-bit-shorter",
+        "status": "generated",
+        "meaning": "A bit shorter, please.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "not-too-short",
+        "status": "generated",
+        "meaning": "Not too short, please.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      }
+    ],
+    "words": [],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "plans",
     "automatedChecksPassed": true,
     "spotCheck": null,

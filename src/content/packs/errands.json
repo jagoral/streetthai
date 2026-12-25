@@ -1,0 +1,4045 @@
+{
+  "id": "errands",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "topic": {
+    "title": "At the shop, bank and hairdresser's",
+    "access": "pass",
+    "story": "Your phone needs a Thai SIM card, a parcel has to go home, and your hair is too long. You do all three in one morning, on the same street.",
+    "cultureNotes": [],
+    "scenes": [
+      {
+        "id": "a-new-sim-card",
+        "title": "A new SIM card",
+        "phrases": ["sim-card", "for-one-month", "top-up", "doesnt-work", "set-it-up"]
+      },
+      {
+        "id": "at-the-bank-and-the-post-office",
+        "title": "At the bank and the post office",
+        "phrases": [
+          "what-time-open",
+          "where-to-queue",
+          "change-money",
+          "send-this",
+          "where-to-sign",
+          "need-my-passport"
+        ]
+      },
+      {
+        "id": "at-the-hairdressers",
+        "title": "At the hairdresser's",
+        "phrases": ["a-haircut", "just-a-trim", "like-this-photo", "a-bit-shorter", "not-too-short"]
+      }
+    ],
+    "bestKnown": "a-haircut"
+  },
+  "phrases": [
+    {
+      "id": "sim-card",
+      "status": "generated",
+      "meaning": "I'd like to buy a SIM card.",
+      "tip": "Bring your passport, because the shop has to register the card.",
+      "lines": {
+        "male": {
+          "thai": "ซื้อซิมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "sʉ́ʉ",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sim",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["buy", "SIM card"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/sim-card-male-98bdbc1473d9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.32, 0.74, 1.12],
+              "ends": [0.74, 1.12, 1.48],
+              "length": 1.7
+            }
+          }
+        },
+        "female": {
+          "thai": "ซื้อซิมค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "sʉ́ʉ",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sim",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["buy", "SIM card"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/sim-card-female-f941d5b18050.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.66, 1.06],
+              "ends": [0.66, 1.06, 1.36],
+              "length": 1.54
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "For how many days?",
+          "lines": {
+            "male": {
+              "thai": "ใช้กี่วันครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "chái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "wan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/sim-card-reply-1-male-cc609cae6e47.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.76, 1.04, 1.38],
+                  "ends": [0.76, 1.04, 1.38, 1.68],
+                  "length": 1.91
+                }
+              }
+            },
+            "female": {
+              "thai": "ใช้กี่วันคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "chái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "wan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/sim-card-reply-1-female-3ce6cb1b695a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.82, 1.12, 1.42],
+                  "ends": [0.8, 1.08, 1.42, 1.7],
+                  "length": 1.96
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Can I see your passport?",
+          "lines": {
+            "male": {
+              "thai": "ขอดูพาสปอร์ตหน่อยได้ไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "duu",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "páat",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "bpɔ̀ɔt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/getting-around/for-three-days-reply-1-male-d6183169831e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.56, 0.8, 0.98, 1.22, 1.54, 1.8, 1.98, 2.14],
+                  "ends": [0.54, 0.8, 0.98, 1.2, 1.54, 1.8, 1.98, 2.14, 2.4],
+                  "length": 2.48
+                }
+              }
+            },
+            "female": {
+              "thai": "ขอดูพาสปอร์ตหน่อยได้ไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "duu",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "páat",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "bpɔ̀ɔt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/getting-around/for-three-days-reply-1-female-b2a902edecef.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.46, 0.74, 0.94, 1.14, 1.44, 1.7, 1.88, 2.06],
+                  "ends": [0.46, 0.72, 0.94, 1.14, 1.44, 1.68, 1.88, 2.06, 2.28],
+                  "length": 2.48
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "for-one-month",
+      "status": "generated",
+      "meaning": "For one month.",
+      "tip": "You will also hear dʉan nʉng, one month. For days, say the number and then wan: jèt wan, seven days.",
+      "lines": {
+        "male": {
+          "thai": "หนึ่งเดือนครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dʉan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["one", "month"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/for-one-month-male-32f3ad05ed72.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.62, 1.08],
+              "ends": [0.62, 1.08, 1.38],
+              "length": 1.59
+            }
+          }
+        },
+        "female": {
+          "thai": "หนึ่งเดือนค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dʉan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["one", "month"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/for-one-month-female-6ecf45580887.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.52, 1.02],
+              "ends": [0.52, 1.02, 1.3],
+              "length": 1.49
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Three hundred baht.",
+          "lines": {
+            "male": {
+              "thai": "สามร้อยบาทครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sǎam",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔ́ɔi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/how-much-a-class-reply-1-male-c0cddbba3c13.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.6, 0.9, 1.26],
+                  "ends": [0.58, 0.88, 1.24, 1.58],
+                  "length": 1.83
+                }
+              }
+            },
+            "female": {
+              "thai": "สามร้อยบาทค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "sǎam",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔ́ɔi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/how-much-a-class-reply-1-female-bc693bd0e92f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.58, 0.9, 1.3],
+                  "ends": [0.58, 0.9, 1.3, 1.6],
+                  "length": 1.8
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "This package is good.",
+          "lines": {
+            "male": {
+              "thai": "โปรนี้ดีนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "bproo",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/for-one-month-reply-2-male-04869a860d17.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.54, 1.3, 1.56, 1.72],
+                  "ends": [0.54, 1.3, 1.56, 1.72, 1.98],
+                  "length": 2.17
+                }
+              }
+            },
+            "female": {
+              "thai": "โปรนี้ดีนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "bproo",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/for-one-month-reply-2-female-01c394da6080.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.42, 1.02, 1.26, 1.46],
+                  "ends": [0.42, 1.02, 1.26, 1.46, 1.74],
+                  "length": 2.01
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "top-up",
+      "status": "generated",
+      "meaning": "I'd like to top up my phone.",
+      "tip": "Show your phone number on the screen. In a shop, dtəəm ngən, top up, is often enough.",
+      "lines": {
+        "male": {
+          "thai": "เติมเงินมือถือครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "dtəəm",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ngən",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mʉʉ",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tʉ̌ʉ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["top up", "money", "phone"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/top-up-male-4179479dc4b3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.38, 0.76, 1.02, 1.38],
+              "ends": [0.38, 0.76, 1.02, 1.38, 1.68],
+              "length": 1.83
+            }
+          }
+        },
+        "female": {
+          "thai": "เติมเงินมือถือค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "dtəəm",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ngən",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mʉʉ",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tʉ̌ʉ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["top up", "money", "phone"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/top-up-female-8142ed99a21f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.38, 0.74, 1.04, 1.46],
+              "ends": [0.38, 0.74, 1.04, 1.46, 1.76],
+              "length": 1.93
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "What's your number?",
+          "lines": {
+            "male": {
+              "thai": "เบอร์อะไรครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "bəə",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/top-up-reply-1-male-3442231581ae.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.38, 1.02, 1.12, 1.38],
+                  "ends": [1.02, 1.12, 1.38, 1.68],
+                  "length": 1.91
+                }
+              }
+            },
+            "female": {
+              "thai": "เบอร์อะไรคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "bəə",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/top-up-reply-1-female-dca1b42e93c8.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.7, 0.8, 1.08],
+                  "ends": [0.7, 0.8, 1.08, 1.32],
+                  "length": 1.54
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Which network?",
+          "lines": {
+            "male": {
+              "thai": "ค่ายไหนครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/top-up-reply-2-male-230bbcec9a83.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.66, 1],
+                  "ends": [0.66, 1, 1.36],
+                  "length": 1.59
+                }
+              }
+            },
+            "female": {
+              "thai": "ค่ายไหนคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "kâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/top-up-reply-2-female-d6cd9d947203.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.6, 0.98],
+                  "ends": [0.6, 0.98, 1.24],
+                  "length": 1.44
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "doesnt-work",
+      "status": "generated",
+      "meaning": "It doesn't work.",
+      "tip": "Point at the thing as you say it.",
+      "lines": {
+        "male": {
+          "thai": "ใช้ไม่ได้ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["use", "not", "can"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/doesnt-work-male-9d1c7dfee411.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.6, 0.84, 1.3],
+              "ends": [0.6, 0.84, 1.28, 1.62],
+              "length": 1.83
+            }
+          }
+        },
+        "female": {
+          "thai": "ใช้ไม่ได้ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["use", "not", "can"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/doesnt-work-female-376e86ca9632.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.52, 0.74, 1.2],
+              "ends": [0.52, 0.74, 1.18, 1.46],
+              "length": 1.72
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Let me have a look.",
+          "lines": {
+            "male": {
+              "thai": "ขอดูหน่อยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "duu",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/getting-around/brakes-not-right-reply-1-male-d84995a36daf.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.68, 0.92, 1.2],
+                  "ends": [0.68, 0.92, 1.2, 1.54],
+                  "length": 1.78
+                }
+              }
+            },
+            "female": {
+              "thai": "ขอดูหน่อยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "duu",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/getting-around/brakes-not-right-reply-1-female-4104afdc80d7.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.6, 0.86, 1.24],
+                  "ends": [0.6, 0.84, 1.22, 1.62],
+                  "length": 1.85
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Try turning it off and on.",
+          "lines": {
+            "male": {
+              "thai": "ลองปิดแล้วเปิดใหม่ดูนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "lɔɔng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpìt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpə̀ət",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mài",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "duu",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/home/internet-down-reply-2-male-2e7ea1f5a438.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.68, 1.04, 1.32, 1.6, 1.88, 2.02, 2.16],
+                  "ends": [0.68, 1.04, 1.32, 1.6, 1.88, 2, 2.16, 2.4],
+                  "length": 2.56
+                }
+              }
+            },
+            "female": {
+              "thai": "ลองปิดแล้วเปิดใหม่ดูนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "lɔɔng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpìt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpə̀ət",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mài",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "duu",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/home/internet-down-reply-2-female-c11ea6692a9a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.58, 0.82, 1.1, 1.4, 1.72, 1.86, 2.02],
+                  "ends": [0.56, 0.82, 1.04, 1.4, 1.72, 1.86, 2.02, 2.24],
+                  "length": 2.43
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "set-it-up",
+      "status": "generated",
+      "meaning": "Please set it up for me.",
+      "tip": "Unlock your phone first and point at the screen. To be more polite, start with chûai, help.",
+      "lines": {
+        "male": {
+          "thai": "ตั้งค่าให้หน่อยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "dtâng",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kâa",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "hâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["set up", "for me", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/set-it-up-male-c838316aa6f7.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.46, 0.8, 0.96, 1.26],
+              "ends": [0.46, 0.8, 0.96, 1.26, 1.6],
+              "length": 1.83
+            }
+          }
+        },
+        "female": {
+          "thai": "ตั้งค่าให้หน่อยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "dtâng",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kâa",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "hâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["set up", "for me", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/set-it-up-female-0d8d10f9b39d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.46, 0.78, 0.94, 1.28],
+              "ends": [0.44, 0.78, 0.94, 1.28, 1.58],
+              "length": 1.8
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Sure, one moment.",
+          "lines": {
+            "male": {
+              "thai": "ได้ รอแป๊บนึงนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpɛ́p",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nʉng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/hotel/a-towel-reply-1-male-ff075944408b.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 1.44, 1.62, 1.86, 2.02, 2.16],
+                  "ends": [0.76, 1.62, 1.86, 2.02, 2.14, 2.42],
+                  "length": 2.56
+                }
+              }
+            },
+            "female": {
+              "thai": "ได้ รอแป๊บนึงนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpɛ́p",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nʉng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/hotel/a-towel-reply-1-female-510b97b5da0e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 1.42, 1.6, 1.84, 2, 2.14],
+                  "ends": [0.74, 1.6, 1.84, 2, 2.14, 2.4],
+                  "length": 2.61
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "It's ready.",
+          "lines": {
+            "male": {
+              "thai": "เสร็จแล้วครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sèt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/laundry-ready-reply-1-male-fd208dcd6584.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.54, 0.9],
+                  "ends": [0.54, 0.9, 1.28],
+                  "length": 1.54
+                }
+              }
+            },
+            "female": {
+              "thai": "เสร็จแล้วค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "sèt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/laundry-ready-reply-1-female-6a3a1a1f9087.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.54, 0.96],
+                  "ends": [0.54, 0.96, 1.32],
+                  "length": 1.57
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "what-time-open",
+      "status": "generated",
+      "meaning": "What time do you open?",
+      "tip": "Listen for the number before moong, o'clock. To ask when they close, say bpìt gìi-moong.",
+      "lines": {
+        "male": {
+          "thai": "เปิดกี่โมงครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "bpə̀ət",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gìi",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "moong",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["open", "what time"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/what-time-open-male-d57631fbd79f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.06, 0.42, 0.58, 0.98],
+              "ends": [0.42, 0.58, 0.96, 1.26],
+              "length": 1.46
+            }
+          }
+        },
+        "female": {
+          "thai": "เปิดกี่โมงคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "bpə̀ət",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gìi",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "moong",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["open", "what time"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/what-time-open-female-d84cc255f21d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.42, 0.62, 1.04],
+              "ends": [0.42, 0.62, 1.02, 1.28],
+              "length": 1.52
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "At nine in the morning.",
+          "lines": {
+            "male": {
+              "thai": "เก้าโมงเช้าครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "gâao",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "moong",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "cháao",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/what-time-open-reply-1-male-8dd3be832a69.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.36, 0.72, 1.2],
+                  "ends": [0.36, 0.72, 1.2, 1.5],
+                  "length": 1.67
+                }
+              }
+            },
+            "female": {
+              "thai": "เก้าโมงเช้าค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "gâao",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "moong",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "cháao",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/what-time-open-reply-1-female-538446708afb.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.4, 0.7, 1.22],
+                  "ends": [0.36, 0.68, 1.22, 1.48],
+                  "length": 1.7
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "We're closed on Sundays.",
+          "lines": {
+            "male": {
+              "thai": "วันอาทิตย์ปิดครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "wan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "aa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tít",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpìt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/what-time-open-reply-2-male-65190ac5f70e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.44, 0.62, 1.32, 1.66],
+                  "ends": [0.44, 0.6, 1.32, 1.64, 1.96],
+                  "length": 2.09
+                }
+              }
+            },
+            "female": {
+              "thai": "วันอาทิตย์ปิดค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "wan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "aa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tít",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpìt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/what-time-open-reply-2-female-0253d8fd5826.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.38, 0.54, 1.2, 1.52],
+                  "ends": [0.38, 0.52, 1.2, 1.52, 1.82],
+                  "length": 2.04
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "where-to-queue",
+      "status": "generated",
+      "meaning": "Where do I queue?",
+      "tip": "Dtɔ̀ɔ kiu together means join the queue. In a bank, look for a machine near the door that gives you a number.",
+      "lines": {
+        "male": {
+          "thai": "ต่อคิวตรงไหนครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "dtɔ̀ɔ",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kiu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtrong",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["join", "queue", "where"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/where-to-queue-male-b7787c4ccf33.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.42, 0.78, 0.96, 1.28],
+              "ends": [0.4, 0.78, 0.96, 1.26, 1.52],
+              "length": 1.65
+            }
+          }
+        },
+        "female": {
+          "thai": "ต่อคิวตรงไหนคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "dtɔ̀ɔ",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kiu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtrong",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["join", "queue", "where"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/where-to-queue-female-f9fa0d501a7e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.46, 0.84, 1.04, 1.38],
+              "ends": [0.44, 0.84, 1.04, 1.38, 1.62],
+              "length": 1.88
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Please take a number.",
+          "lines": {
+            "male": {
+              "thai": "รับบัตรคิวก่อนนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ráp",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kiu",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̀ɔn",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/where-to-queue-reply-1-male-15f0d5f4efd7.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.5, 0.8, 1.16, 1.42, 1.54],
+                  "ends": [0.48, 0.8, 1.14, 1.42, 1.54, 1.9],
+                  "length": 2.06
+                }
+              }
+            },
+            "female": {
+              "thai": "รับบัตรคิวก่อนนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "ráp",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kiu",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̀ɔn",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/where-to-queue-reply-1-female-acde6d285fe5.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.46, 0.74, 1.08, 1.36, 1.54],
+                  "ends": [0.44, 0.74, 1.08, 1.36, 1.54, 1.82],
+                  "length": 2.06
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Over here.",
+          "lines": {
+            "male": {
+              "thai": "ทางนี้เลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "taang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/where-to-queue-reply-2-male-89f71734848a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.6, 0.82, 1.06],
+                  "ends": [0.58, 0.82, 1.06, 1.46],
+                  "length": 1.59
+                }
+              }
+            },
+            "female": {
+              "thai": "ทางนี้เลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "taang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/where-to-queue-reply-2-female-5dbeb0f28eb6.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.52, 0.74, 1.04],
+                  "ends": [0.5, 0.74, 1.02, 1.38],
+                  "length": 1.62
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "change-money",
+      "status": "generated",
+      "meaning": "I'd like to change money.",
+      "tip": "Show the note you want to change as you say it.",
+      "lines": {
+        "male": {
+          "thai": "แลกเงินหน่อยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "lɛ̂ɛk",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ngən",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["exchange", "money", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/change-money-male-cfbf93b655f5.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.54, 0.82, 1.1],
+              "ends": [0.54, 0.82, 1.1, 1.52],
+              "length": 1.75
+            }
+          }
+        },
+        "female": {
+          "thai": "แลกเงินหน่อยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "lɛ̂ɛk",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ngən",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["exchange", "money", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/change-money-female-1d20bd0cb1ed.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.54, 0.82, 1.16],
+              "ends": [0.52, 0.82, 1.16, 1.44],
+              "length": 1.67
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Which currency?",
+          "lines": {
+            "male": {
+              "thai": "เงินอะไรครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ngən",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/change-money-reply-1-male-a76158dc60d1.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.8, 0.88, 1.14],
+                  "ends": [0.8, 0.88, 1.14, 1.52],
+                  "length": 1.83
+                }
+              }
+            },
+            "female": {
+              "thai": "เงินอะไรคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "ngən",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/change-money-reply-1-female-a365e3547006.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.66, 0.74, 1.06],
+                  "ends": [0.66, 0.74, 1.04, 1.28],
+                  "length": 1.52
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Can I see your passport?",
+          "lines": {
+            "male": {
+              "thai": "ขอดูพาสปอร์ตหน่อยได้ไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "duu",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "páat",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "bpɔ̀ɔt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/getting-around/for-three-days-reply-1-male-d6183169831e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.56, 0.8, 0.98, 1.22, 1.54, 1.8, 1.98, 2.14],
+                  "ends": [0.54, 0.8, 0.98, 1.2, 1.54, 1.8, 1.98, 2.14, 2.4],
+                  "length": 2.48
+                }
+              }
+            },
+            "female": {
+              "thai": "ขอดูพาสปอร์ตหน่อยได้ไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "duu",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "páat",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "bpɔ̀ɔt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/getting-around/for-three-days-reply-1-female-b2a902edecef.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.46, 0.74, 0.94, 1.14, 1.44, 1.7, 1.88, 2.06],
+                  "ends": [0.46, 0.72, 0.94, 1.14, 1.44, 1.68, 1.88, 2.06, 2.28],
+                  "length": 2.48
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "send-this",
+      "status": "generated",
+      "meaning": "I'd like to send this.",
+      "tip": "Have the full address open on your phone, so that you can copy it.",
+      "lines": {
+        "male": {
+          "thai": "ส่งอันนี้หน่อยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "sòng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "an",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["send", "thing", "this", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/send-this-male-3caf37a9f894.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.52, 0.74, 1, 1.32],
+              "ends": [0.52, 0.74, 1, 1.32, 1.78],
+              "length": 2.04
+            }
+          }
+        },
+        "female": {
+          "thai": "ส่งอันนี้หน่อยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "sòng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "an",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["send", "thing", "this", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/send-this-female-e7e35c814650.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3, 0.62, 0.82, 1.04, 1.4],
+              "ends": [0.62, 0.82, 1.04, 1.4, 1.78],
+              "length": 2.01
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Where to?",
+          "lines": {
+            "male": {
+              "thai": "ส่งไปไหนครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sòng",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/send-this-reply-1-male-ce6eb4a62197.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.58, 0.8, 1.16],
+                  "ends": [0.58, 0.8, 1.14, 1.42],
+                  "length": 1.54
+                }
+              }
+            },
+            "female": {
+              "thai": "ส่งไปไหนคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "sòng",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/send-this-reply-1-female-64ae2f354eae.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.34, 0.64, 0.88, 1.26],
+                  "ends": [0.64, 0.88, 1.24, 1.52],
+                  "length": 1.78
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Please write the address here.",
+          "lines": {
+            "male": {
+              "thai": "เขียนที่อยู่ตรงนี้นะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kǐan",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "yùu",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/send-this-reply-2-male-b8099aca00db.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.66, 0.86, 1.16, 1.42, 1.64, 1.8],
+                  "ends": [0.66, 0.86, 1.14, 1.42, 1.64, 1.8, 2.08],
+                  "length": 2.14
+                }
+              }
+            },
+            "female": {
+              "thai": "เขียนที่อยู่ตรงนี้นะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "kǐan",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "yùu",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/send-this-reply-2-female-c3d01b1c5cda.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.7, 0.92, 1.16, 1.46, 1.7, 1.88],
+                  "ends": [0.7, 0.92, 1.16, 1.44, 1.7, 1.88, 2.16],
+                  "length": 2.4
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "where-to-sign",
+      "status": "generated",
+      "meaning": "Where do I sign?",
+      "tip": "At a bank, sign the same way as in your passport.",
+      "lines": {
+        "male": {
+          "thai": "เซ็นตรงไหนครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "sen",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtrong",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sign", "where"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/where-to-sign-male-078a7f97db39.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.7, 0.92, 1.26],
+              "ends": [0.7, 0.9, 1.26, 1.56],
+              "length": 1.78
+            }
+          }
+        },
+        "female": {
+          "thai": "เซ็นตรงไหนคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "sen",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtrong",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sign", "where"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/where-to-sign-female-b7dd8e36d035.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.76, 1, 1.38],
+              "ends": [0.76, 1, 1.36, 1.64],
+              "length": 1.88
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Sign here.",
+          "lines": {
+            "male": {
+              "thai": "เซ็นตรงนี้ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sen",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/where-to-sign-reply-1-male-db5bae86cf5c.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.66, 0.9, 1.22],
+                  "ends": [0.66, 0.9, 1.2, 1.52],
+                  "length": 1.62
+                }
+              }
+            },
+            "female": {
+              "thai": "เซ็นตรงนี้ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "sen",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/where-to-sign-reply-1-female-03335af811ef.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.68, 0.98, 1.36],
+                  "ends": [0.68, 0.98, 1.36, 1.64],
+                  "length": 1.85
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Two places.",
+          "lines": {
+            "male": {
+              "thai": "สองที่ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sɔ̌ɔng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/where-to-sign-reply-2-male-5e6591be77ef.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.64, 1.06],
+                  "ends": [0.64, 1.06, 1.34],
+                  "length": 1.46
+                }
+              }
+            },
+            "female": {
+              "thai": "สองที่ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "sɔ̌ɔng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/where-to-sign-reply-2-female-134adca7cc1d.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.7, 1.12],
+                  "ends": [0.68, 1.12, 1.4],
+                  "length": 1.59
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "need-my-passport",
+      "status": "generated",
+      "meaning": "Do you need my passport?",
+      "tip": "Chái means use, and here it asks if they need it. If you hear mâi dtɔ̂ng, no need, leave it in your bag.",
+      "lines": {
+        "male": {
+          "thai": "ใช้พาสปอร์ตไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "páat",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bpɔ̀ɔt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["use", "passport", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/need-my-passport-male-a5891d70f825.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.7, 0.88, 1.12, 1.42, 1.6],
+              "ends": [0.7, 0.88, 1.12, 1.42, 1.6, 1.9],
+              "length": 2.14
+            }
+          }
+        },
+        "female": {
+          "thai": "ใช้พาสปอร์ตไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "chái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "páat",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bpɔ̀ɔt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["use", "passport", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/need-my-passport-female-eba1fc477172.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.62, 0.82, 1, 1.3, 1.5],
+              "ends": [0.62, 0.82, 1, 1.3, 1.5, 1.74],
+              "length": 1.96
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Yes, please.",
+          "lines": {
+            "male": {
+              "thai": "ใช้ ขอดูหน่อยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "chái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "duu",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/need-my-passport-reply-1-male-8fa90dc2ae5a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 1.56, 1.86, 2.02, 2.26],
+                  "ends": [0.6, 1.84, 2.02, 2.26, 2.58],
+                  "length": 2.69
+                }
+              }
+            },
+            "female": {
+              "thai": "ใช้ ขอดูหน่อยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "chái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "duu",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/need-my-passport-reply-1-female-e6287e58acf9.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 1.62, 1.94, 2.12, 2.42],
+                  "ends": [0.94, 1.94, 2.12, 2.42, 2.74],
+                  "length": 2.93
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "No, you don't need it.",
+          "lines": {
+            "male": {
+              "thai": "ไม่ต้องใช้ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtɔ̂ng",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "chái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/need-my-passport-reply-2-male-1d34b8d99f5d.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.3, 0.58, 0.84, 1.38],
+                  "ends": [0.58, 0.84, 1.36, 1.72],
+                  "length": 1.88
+                }
+              }
+            },
+            "female": {
+              "thai": "ไม่ต้องใช้ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtɔ̂ng",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "chái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/need-my-passport-reply-2-female-b7fb4cad1070.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.48, 0.74, 1.26],
+                  "ends": [0.48, 0.74, 1.26, 1.52],
+                  "length": 1.78
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-haircut",
+      "status": "generated",
+      "meaning": "I'd like a haircut.",
+      "tip": "Say it as you walk in. Here pǒm means hair, but it is also the word a man uses for I.",
+      "lines": {
+        "male": {
+          "thai": "ตัดผมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "dtàt",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "pǒm",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["cut hair"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/a-haircut-male-f1a4ebd6f927.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.46, 0.88],
+              "ends": [0.46, 0.88, 1.18],
+              "length": 1.46
+            }
+          }
+        },
+        "female": {
+          "thai": "ตัดผมค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "dtàt",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "pǒm",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["cut hair"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/a-haircut-female-bc3f136cc32a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.5, 0.98],
+              "ends": [0.5, 0.96, 1.34],
+              "length": 1.62
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Have a seat.",
+          "lines": {
+            "male": {
+              "thai": "เชิญนั่งครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "chəən",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nâng",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/a-haircut-reply-1-male-f956f8c27af3.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.4, 0.84, 1.18],
+                  "ends": [0.84, 1.18, 1.52],
+                  "length": 1.83
+                }
+              }
+            },
+            "female": {
+              "thai": "เชิญนั่งค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "chəən",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nâng",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/a-haircut-reply-1-female-3e1149da6c4c.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.52, 0.88],
+                  "ends": [0.52, 0.88, 1.16],
+                  "length": 1.33
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Would you like a wash too?",
+          "lines": {
+            "male": {
+              "thai": "สระด้วยไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dûai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/a-haircut-reply-2-male-72ff8dd18c1e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.76, 1.02, 1.2],
+                  "ends": [0.4, 1.02, 1.2, 1.52],
+                  "length": 1.67
+                }
+              }
+            },
+            "female": {
+              "thai": "สระด้วยไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dûai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/a-haircut-reply-2-female-a854bf91a279.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.76, 1.02, 1.24],
+                  "ends": [0.76, 1.02, 1.24, 1.52],
+                  "length": 1.75
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "just-a-trim",
+      "status": "generated",
+      "meaning": "Just a trim, please.",
+      "tip": "Show with your fingers how much to cut off.",
+      "lines": {
+        "male": {
+          "thai": "เล็มนิดหน่อยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "lem",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nít",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["trim", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/just-a-trim-male-c06943171bc0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.7, 0.96, 1.3],
+              "ends": [0.7, 0.94, 1.3, 1.58],
+              "length": 1.78
+            }
+          }
+        },
+        "female": {
+          "thai": "เล็มนิดหน่อยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "lem",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nít",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["trim", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/just-a-trim-female-ed8be33c75bf.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.58, 0.82, 1.22],
+              "ends": [0.56, 0.82, 1.22, 1.5],
+              "length": 1.78
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "This much?",
+          "lines": {
+            "male": {
+              "thai": "แค่นี้ใช่ไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kɛ̂ɛ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "châi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/just-a-trim-reply-1-male-2fd58f69cdef.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.66, 1.34, 1.6, 1.82],
+                  "ends": [0.66, 1.34, 1.6, 1.82, 2.16],
+                  "length": 2.4
+                }
+              }
+            },
+            "female": {
+              "thai": "แค่นี้ใช่ไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "kɛ̂ɛ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "châi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/just-a-trim-reply-1-female-3c7c39f4689b.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.54, 1.2, 1.46, 1.68],
+                  "ends": [0.52, 0.96, 1.46, 1.68, 1.94],
+                  "length": 2.14
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "OK.",
+          "lines": {
+            "male": {
+              "thai": "ได้ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/turn-left-here-reply-1-male-0b006adf0a67.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.66],
+                  "ends": [0.64, 1.06],
+                  "length": 1.41
+                }
+              }
+            },
+            "female": {
+              "thai": "ได้ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/turn-left-here-reply-1-female-1f6883a32e2d.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.7],
+                  "ends": [0.68, 1.02],
+                  "length": 1.33
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "like-this-photo",
+      "status": "generated",
+      "meaning": "Like this, please.",
+      "tip": "Hold out a photo of the haircut you want as you say it.",
+      "lines": {
+        "male": {
+          "thai": "เอาแบบนี้ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "ao",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bɛ̀ɛp",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["take", "like this"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/like-this-photo-male-5df077d74d29.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.42, 0.74, 1.04],
+              "ends": [0.42, 0.72, 1.04, 1.3],
+              "length": 1.49
+            }
+          }
+        },
+        "female": {
+          "thai": "เอาแบบนี้ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "ao",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bɛ̀ɛp",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["take", "like this"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/like-this-photo-female-d3f25fca1906.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.32, 0.62, 0.94],
+              "ends": [0.3, 0.62, 0.94, 1.24],
+              "length": 1.46
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Sure, I can do that.",
+          "lines": {
+            "male": {
+              "thai": "ได้ ทำได้ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tam",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/like-this-photo-reply-1-male-c66a2201b125.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 1.42, 1.66, 2],
+                  "ends": [0.76, 1.66, 2, 2.28],
+                  "length": 2.35
+                }
+              }
+            },
+            "female": {
+              "thai": "ได้ ทำได้ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tam",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/like-this-photo-reply-1-female-2725c3f20d86.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 1.42, 1.68, 2.08],
+                  "ends": [0.74, 1.68, 2.08, 2.32],
+                  "length": 2.46
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "It will look good on you.",
+          "lines": {
+            "male": {
+              "thai": "น่าจะเหมาะนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "nâa",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "jà",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mɔ̀",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/like-this-photo-reply-2-male-3d6bfac10193.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.58, 0.7, 1.18, 1.34],
+                  "ends": [0.58, 0.7, 1.18, 1.32, 1.6],
+                  "length": 1.83
+                }
+              }
+            },
+            "female": {
+              "thai": "น่าจะเหมาะนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "nâa",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "jà",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mɔ̀",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/like-this-photo-reply-2-female-43ea7071e7a4.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.54, 0.7, 1.04, 1.2],
+                  "ends": [0.54, 0.7, 1.04, 1.2, 1.5],
+                  "length": 1.83
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-bit-shorter",
+      "status": "generated",
+      "meaning": "A bit shorter, please.",
+      "tip": "Look in the mirror first, then point to the place that is still too long.",
+      "lines": {
+        "male": {
+          "thai": "สั้นอีกหน่อยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "sân",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ìik",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["short", "some more", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/a-bit-shorter-male-01e1a20017cd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.68, 0.88, 1.22],
+              "ends": [0.68, 0.88, 1.22, 1.6],
+              "length": 1.99
+            }
+          }
+        },
+        "female": {
+          "thai": "สั้นอีกหน่อยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "sân",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ìik",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["short", "some more", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/a-bit-shorter-female-298cb6777954.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3, 0.6, 0.8, 1.2],
+              "ends": [0.6, 0.78, 1.2, 1.44],
+              "length": 1.7
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Is this enough?",
+          "lines": {
+            "male": {
+              "thai": "แค่นี้พอไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kɛ̂ɛ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/less-ice-reply-1-male-123927a7e294.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.56, 1.34, 1.6, 1.8],
+                  "ends": [0.54, 1.34, 1.6, 1.8, 2.08],
+                  "length": 2.3
+                }
+              }
+            },
+            "female": {
+              "thai": "แค่นี้พอไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "kɛ̂ɛ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/less-ice-reply-1-female-2d1ba97602c3.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.54, 1.22, 1.5, 1.72],
+                  "ends": [0.54, 1.22, 1.5, 1.72, 1.96],
+                  "length": 2.19
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Here too?",
+          "lines": {
+            "male": {
+              "thai": "ตรงนี้ด้วยไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dûai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/a-bit-shorter-reply-2-male-e7baae3467ec.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.42, 0.78, 0.98, 1.16],
+                  "ends": [0.4, 0.76, 0.98, 1.14, 1.46],
+                  "length": 1.67
+                }
+              }
+            },
+            "female": {
+              "thai": "ตรงนี้ด้วยไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dûai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/a-bit-shorter-reply-2-female-833da4e94cc9.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.4, 0.8, 0.98, 1.18],
+                  "ends": [0.4, 0.78, 0.98, 1.18, 1.42],
+                  "length": 1.75
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "not-too-short",
+      "status": "generated",
+      "meaning": "Not too short, please.",
+      "tip": "Say it before the first cut. Mâi ao means I don't want, and ná makes it a friendly wish.",
+      "lines": {
+        "male": {
+          "thai": "ไม่เอาสั้นมากนะครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ao",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sân",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not", "take", "short", "very", "okay?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/not-too-short-male-4bbe192c5943.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.46, 0.96, 1.38, 1.74, 1.9],
+              "ends": [0.46, 0.94, 1.38, 1.74, 1.88, 2.22],
+              "length": 2.3
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่เอาสั้นมากนะคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ao",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sân",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not", "take", "short", "very", "okay?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/errands/not-too-short-female-0e8a1362d469.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.4, 0.82, 1.24, 1.52, 1.7],
+              "ends": [0.4, 0.82, 1.22, 1.52, 1.7, 1.96],
+              "length": 2.22
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Don't worry.",
+          "lines": {
+            "male": {
+              "thai": "ไม่ต้องห่วงครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtɔ̂ng",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hùang",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/not-too-short-reply-1-male-394f7273b692.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.5, 0.8, 1.24],
+                  "ends": [0.5, 0.8, 1.22, 1.52],
+                  "length": 1.67
+                }
+              }
+            },
+            "female": {
+              "thai": "ไม่ต้องห่วงค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtɔ̂ng",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hùang",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/not-too-short-reply-1-female-94ee6e035b27.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.42, 0.72, 1.14],
+                  "ends": [0.42, 0.7, 1.14, 1.48],
+                  "length": 1.72
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "About this long?",
+          "lines": {
+            "male": {
+              "thai": "ยาวประมาณนี้ไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "yaao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bprà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "maan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/not-too-short-reply-2-male-147cd05d20ce.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.8, 0.96, 1.26, 1.4, 1.58],
+                  "ends": [0.8, 0.96, 1.26, 1.4, 1.58, 1.82],
+                  "length": 1.96
+                }
+              }
+            },
+            "female": {
+              "thai": "ยาวประมาณนี้ไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "yaao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bprà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "maan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/errands/not-too-short-reply-2-female-7ddf9a907e61.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.6, 0.78, 1.06, 1.22, 1.42],
+                  "ends": [0.6, 0.78, 1.06, 1.22, 1.42, 1.66],
+                  "length": 1.91
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "prices": [],
+  "dishes": [],
+  "words": [],
+  "buildUps": []
+}

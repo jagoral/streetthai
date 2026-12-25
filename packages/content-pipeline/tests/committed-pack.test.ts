@@ -1,4 +1,4 @@
-import { freeTopics, parseStudioPack, voices } from "@streetthai/content";
+import { freeTopics, parseStudioPack, voices, type PhraseLine } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import frozenLibrary from "../../../src/content/fixtures/frozen-library.json";
@@ -9,6 +9,7 @@ import {
   readLibrary,
   refreshedPacks,
   repoRoot,
+  saidWords,
   soundSpellingProblems,
   unlisted,
   workingCopy,
@@ -91,11 +92,17 @@ test("kept lines end with the particle of their voice, high after a softener or 
   expect(wrong.map(({ thai }) => thai)).toEqual([]);
 });
 
-test("kept lines hold no allergy copy, and no woman says ผม", () => {
-  const wrong = spoken.filter(
-    ({ thai, voice }) => thai.includes("แพ้") || (voice === "female" && thai.includes("ผม")),
-  );
-  expect(wrong).toEqual([]);
+test("kept lines hold no allergy copy", () => {
+  expect(spoken.filter(({ thai }) => thai.includes("แพ้"))).toEqual([]);
+});
+
+test("no woman says ผม for herself, and she may say it in the word for a haircut", () => {
+  const hair = { soundSpelling: "pǒm", tone: "rising", joinsNext: false } as const;
+  const go = { soundSpelling: "bpai", tone: "mid", joinsNext: false } as const;
+  const cut = { soundSpelling: "dtàt", tone: "low", joinsNext: true } as const;
+  expect(saysPronoun({ thai: "ผมไป", syllables: [hair, go] })).toBe(true);
+  expect(saysPronoun({ thai: "ตัดผม", syllables: [cut, hair] })).toBe(false);
+  expect(spoken.filter((line) => line.voice === "female" && saysPronoun(line))).toEqual([]);
 });
 
 test("kept prices still say their amount", () => {
@@ -107,6 +114,10 @@ test("kept prices still say their amount", () => {
   });
   expect(wrong.map(({ id }) => id)).toEqual([]);
 });
+
+function saysPronoun(line: Pick<PhraseLine, "thai" | "syllables">): boolean {
+  return saidWords(line).some(({ thai }) => thai === "ผม");
+}
 
 function byId(packs: Library["published"]) {
   return new Map(packs.map((one) => [one.id, one]));
