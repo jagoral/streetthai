@@ -1526,6 +1526,7 @@
       "status": "generated",
       "name": "Pad kra pao",
       "description": "Minced pork stir-fried with chili and holy basil, over rice",
+      "note": "The fried egg in the picture is usually extra, and this sentence does not order one.",
       "sentences": {
         "male": {
           "thai": "กะเพราหมูสับราดข้าวหนึ่งจานครับ",

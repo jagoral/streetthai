@@ -123,10 +123,12 @@ interface WaitingCut {
   readonly waitsFor: string;
 }
 
-/** A dish with the description the manifest has now, which needs no new clip. */
+/** A dish with the description and the note the manifest has now, which need no new clip. */
 function described(card: LibraryCard, item: Topic["items"][number]): LibraryCard {
   if (item.kind !== "dish" || !("slug" in card)) return card;
-  return { ...card, description: item.description };
+  const { note: _before, ...dish } = card;
+  const { description, note } = item;
+  return { ...dish, description, ...(note === undefined ? {} : { note }) };
 }
 
 /**
