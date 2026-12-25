@@ -46,6 +46,8 @@ The manifest lists every item of the approved library map with its brief. `conte
 
 **The owner may also cut a phrase in a chat.** `content:decide --chat` records it with the date, the thread, the question and the owner's exact words, and only after the owner was asked about that phrase by name. The record says that the owner read no text, so nobody can take it for a decision on the review page. A phrase the owner wants to keep needs no record, because an undecided one stays. A chat can do nothing else: no approval of a text, no native check, nothing on Allergy Cards, and no limit on credits, size or time. The code refuses every decision but a cut, and everything that is no phrase.
 
+**The coordinator thread may merge a pull request that only removes phrases cut this way.** The owner allowed it in the same chat on 25 December 2026. The question was "May I merge the removal of your five old phrases (PR 254), and later ones like it?", and the answer "yes to all". Such a pull request holds the record of each cut, the refreshed packs and lists, and where a saved phrase and an old link lead. With anything else in it, the owner merges it. Native verdicts, spot-checks, the owner's approvals, Allergy Card copy, and limits on credits, size or time always need the owner's own merge.
+
 ## Two sources that are no language model, and two readers who are not the writer, check every line
 
 The writer and the blind reviewer are one model and can share a mistake. `content:evidence` therefore asks two sources that are no language model and stores only what they say about our words in `evidence.json`. The downloaded files stay in the gitignored `.content-drafts/`.
