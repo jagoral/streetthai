@@ -205,8 +205,8 @@
   },
   "show-me-again": {
     "meaning": "Can you show me again?",
-    "tip": "If the move was too fast, ask for cháa cháa nɔ̀i, a bit slower.",
-    "line": "ทำ=tam:m=do ให้=hâi:f=for_me ดู=duu:m=watch อีก=ìik:l=one_more ที=tii:m=time ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "tip": "Hâi duu means let me watch; elsewhere hâi often means for me. If it was too fast, say cháa cháa nɔ̀i, a little slower.",
+    "line": "ทำ=tam:m=do ให้=hâi:f=let_me ดู=duu:m=watch อีก=ìik:l=one_more ที=tii:m=time ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Watch this.",

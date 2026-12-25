@@ -29,6 +29,7 @@ export const shopping: MapTopic = {
           id: "see-that-one",
           meaning: "Can I see that one?",
           intent: "Ask to look at something behind the counter or on a high shelf.",
+          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: With kɔ̌ɔ you ask if you may do something. When the thing is right beside you, say níi, this, instead of nán, that.",
           sentence: "question",
           to: "seller",
           verbs: ["look", "ask-for"],

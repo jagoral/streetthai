@@ -26,8 +26,8 @@
   },
   "can-i-order": {
     "meaning": "Excuse me, may I order, please?",
-    "tip": "Here pîi, older brother or sister, suits almost any vendor. Use bpâa (aunt) or lung (uncle) only for someone clearly older than your parents.",
-    "line": "พี่=pîi:f=older_sibling _ ขอ=kɔ̌ɔ:r=may_I สั่ง=sàng:l=order อาหาร=aa:m-hǎan:r=food หน่อย=nɔ̀i:l=softens *",
+    "tip": "Pîi, older sibling, politely calls the vendor; with kɔ̌ɔ you ask to order. Nɔ̀i means a little, but here it only softens the request.",
+    "line": "พี่=pîi:f=older_sibling _ ขอ=kɔ̌ɔ:r=ask_to สั่ง=sàng:l=order อาหาร=aa:m-hǎan:r=food หน่อย=nɔ̀i:l=a_little *",
     "replies": [
       {
         "meaning": "Coming!",

@@ -1,8 +1,8 @@
 {
   "add-on-line": {
     "meaning": "Can I add you on LINE?",
-    "tip": "Give a reason first, such as the trip, because without one it can sound like asking for a date.",
-    "line": "ขอ=kɔ̌ɔ:r=may_I แอด=ɛ̀ɛt:l=add ไลน์=laai:m=LINE ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "tip": "Give a reason, such as the trip, or it can sound like asking for a date. With kɔ̌ɔ you ask if you may do something.",
+    "line": "ขอ=kɔ̌ɔ:r=ask_to แอด=ɛ̀ɛt:l=add ไลน์=laai:m=LINE ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Sure, scan this.",

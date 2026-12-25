@@ -56,6 +56,89 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "d1a5e04cb259d6dd5c581a662b11431be410f2deea310a70e78fe8fd0440b203",
+      "backTranslation": {
+        "line": "Can I add you on LINE?",
+        "replies": ["Sure, scan this one.", "What's your number?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "b95d2b6889f6e26523708615545cbec7cbaa50e6ccf70f4bda0c6de3d0c7af67",
+      "backTranslation": {
+        "line": "Can I add you on LINE?",
+        "replies": ["Sure, go ahead. Scan this one.", "What's the number?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "Reply 2 only says \"What number?\". It is understandable, because LINE can find people by phone number, but it is a less usual answer to a request to add someone on LINE. Asking for the LINE ID, or offering to scan the learner's code, would fit better."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "8868afe14d9f0ed40b734d442703e5306d3d2f8ceb2568b5d10f2d59d2a04acb",
+      "backTranslation": {
+        "line": "Can I add you on LINE?",
+        "replies": [
+          "Sure, scan this one.",
+          "What's your number? (literally just \"What number?\", most likely the phone number)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "The second reply is only \"What number?\" when heard aloud. After a question about LINE it is a little abrupt and leaves open which number is meant. Asking for the LINE ID, or naming the phone number, would be clearer."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "a20139d115d24240f93d4b2c0c85c0610e322945789ef033488a37bd5b7a87ef",
+      "backTranslation": {
+        "line": "Can I add you on LINE?",
+        "replies": ["Sure, go ahead. Scan this one.", "What's the number?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "admission-fee": [
@@ -168,6 +251,76 @@
       "textHash": "67b6179ddd10ada734e55bc941a1a35a632a49eadf08b809fa78af25180ec3b0",
       "backTranslation": {
         "line": "Could you send a repairman to take a look, please?",
+        "replies": [
+          "Which room are you in?",
+          "The repairman will come in and look at it for you tomorrow."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "abf579e7a68577a46a392066f95cac1e47ffd5aa5b3553870aba81860bd8e07f",
+      "backTranslation": {
+        "line": "Could you send a repairman to come and have a look, please?",
+        "replies": [
+          "Which room are you in?",
+          "The repairman will come in and have a look at it for you tomorrow."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The Word Meaning 'a little' is the literal sense of the last word before the ending, but here that word only softens the request, like 'please' or 'just'. Read word by word, the card seems to ask the technician to look only a little."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "826af976c884859cc41fc932dd3a1cda7bdedf735ae7944ecf976c3ce4f2422b",
+      "backTranslation": {
+        "line": "Could you send a repairman to have a look, please?",
+        "replies": [
+          "Which room are you in?",
+          "The repairman will come in and have a look at it for you tomorrow."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The card's meaning leaves out part of the line: the Thai and the Word Meanings say 'come' and 'look', but the English only says 'send a technician'. 'Can you send a technician to take a look?' would match."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "f56a9585941a81d818be51b26e97de5c1ea32ab182cb4e74480b6a630d0ff360",
+      "backTranslation": {
+        "line": "Could you send a repairman to come and have a look, please?",
         "replies": [
           "Which room are you in?",
           "The repairman will come in and look at it for you tomorrow."
@@ -1525,6 +1678,109 @@
       ],
       "better": "พี่ครับ สั่งอาหารหน่อยครับ",
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "5ae0e8e7000174deaf92b59bc52f24caebb82f56c5a8ea80706adf8ceee23364",
+      "backTranslation": {
+        "line": "Excuse me (to an older sibling-type person), I'd like to order some food, please.",
+        "replies": ["Coming! / Here I am.", "What would you like to have?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The Word Meaning 'a little' is the literal sense of the last word before the ending, but here that word only softens the request, like 'please' or 'just'. Read word by word, the card seems to say 'order a little food'."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "367eadf7743bfe4c1649d181f58ac432f4d4204ad4297220dcd1253f759d6828",
+      "backTranslation": {
+        "line": "Excuse me (to a waiter, literally 'older brother/sister'), I'd like to order some food, please.",
+        "replies": ["Coming! / Here I am.", "What would you like?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The opening 'ask to' can go: at a food stall people usually call the vendor and go straight to 'order food' with the softener. The line is correct, only a little long."
+      ],
+      "better": "พี่ สั่งอาหารหน่อยครับ",
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "a8c0b0ec588fec32645bfcf2310eb6440f52a3b5fece9f46d62347857b9aee44",
+      "backTranslation": {
+        "line": "Excuse me (calling the staff member \"older brother/sister\"), I'd like to order some food, please.",
+        "replies": ["Coming! / I'm here now.", "What would you like to have?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "3ade93054a690ba98bed5e1173f6b361230fe92c6b0e46f24b580149eb8ec867",
+      "backTranslation": {
+        "line": "Excuse me (to a slightly older person, such as a waiter), I'd like to order some food, please.",
+        "replies": ["Coming! / Here I am.", "What would you like to have?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The first word is shown as \"older sibling\", but the tip only says that it calls the vendor. It never says that this is the family word for someone a little older than you, used politely to strangers, so a learner cannot connect the two or know when it does not fit."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "fe04a1e12198293182296b43ad55aabe5b7fa72c86c93af5d2ac13a3adf8de73",
+      "backTranslation": {
+        "line": "Hey (to a slightly older server), I'd like to order some food, please.",
+        "replies": ["Coming! / Here I am.", "What would you like?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The line softens the request twice, with the opening 'ask to' word and again with the closing 'a little' word. At a street stall the opening one can go, and the line stays polite."
+      ],
+      "better": "พี่ สั่งอาหารหน่อยครับ",
+      "date": "2026-12-25"
     }
   ],
   "can-i-sit-here": [
@@ -1737,6 +1993,84 @@
       "textHash": "2fe757441133248024f94c3d1100d78df1090d869190893095990c8446b9a770",
       "backTranslation": {
         "line": "Could I charge my phone, please?",
+        "replies": ["The socket is by the window.", "Do you have a cable?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "226eb98c59fea17ec5016a2eedde47de56920cf7609cd672a4075f3c4ef5474c",
+      "backTranslation": {
+        "line": "Could I charge my phone, please?",
+        "replies": ["The socket is by the window.", "Do you have a cable?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The Word Meaning 'a little' is the literal sense of the last word before the ending, but here that word only softens the request, like 'please' or 'just'. Read word by word, the card seems to ask to charge the phone only a little."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "7f3675b32b6db144a462fad6e077c918a1697c205429e85362db3be0078c1414",
+      "backTranslation": {
+        "line": "Could I charge my phone, please?",
+        "replies": ["The socket is by the window.", "Do you have a cable?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "bc6cf219a88259f3a83ca4c7e35c6cf70025097c144d3c7d031ce0b3547502b1",
+      "backTranslation": {
+        "line": "Could I charge my phone, please?",
+        "replies": ["The socket is by the window.", "Do you have a cable?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "1fea4820045d0508d267808d431ee5346a1ee2e8b6c31f4e5ae7de7a4e6f6741",
+      "backTranslation": {
+        "line": "Could I charge my phone for a bit, please?",
         "replies": ["The socket is by the window.", "Do you have a cable?"]
       },
       "scores": {
@@ -1967,6 +2301,65 @@
     },
     {
       "textHash": "cb61bf3f40df8f2cf04c50aff90d45c18a8ac1dc894894de3abc5f699a0d2fd6",
+      "backTranslation": {
+        "line": "Could you peel it and cut it up for me, please?",
+        "replies": ["Sure, just a moment.", "That's ten baht extra."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "7a5127733e49bcd222a8c571a8f3355c38b87d5517e0e7b18e0c67d10407c4a6",
+      "backTranslation": {
+        "line": "Could you peel it and cut it up for me, please?",
+        "replies": ["Sure, just a moment.", "That's ten baht extra."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The Word Meaning 'a little' is the literal sense of the last word before the ending, but here that word only softens the request, like 'please' or 'just'. Read word by word, the card seems to ask for the fruit to be cut only a little."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "f9cb08eace49de6dc027b2fcbfa66f4d815a5310609e89c6fb4acc200093aead",
+      "backTranslation": {
+        "line": "Could you peel it and cut it up for me, please?",
+        "replies": ["Sure, just a moment.", "That's ten baht extra."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "f23b74f609c60ba5c61f1f4f8c4f74b3f80ac269781c98211d9621009a9492c5",
       "backTranslation": {
         "line": "Could you peel it and cut it up for me, please?",
         "replies": ["Sure, just a moment.", "That's ten baht extra."]
@@ -2926,6 +3319,44 @@
       ],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "c2034619d083a03ad22a5b1891914fea1535bf5f6fba985aed04020d8d59db86",
+      "backTranslation": {
+        "line": "Do you have a bigger one than this?",
+        "replies": ["Yes, just a moment.", "This is the biggest one already."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "d50b2584d16ac6669fd41289d2382545f50d5f8df570788708e4acf05858ac26",
+      "backTranslation": {
+        "line": "Do you have a bigger one than this?",
+        "replies": ["Yes, we do. Just a moment.", "This is the biggest one already."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "have-a-booking": [
@@ -3025,6 +3456,25 @@
         "consistency": 2
       },
       "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "f26972c06e5a1f9436bada369e854b6372056142c85d65583d0935e2271ce809",
+      "backTranslation": {
+        "line": "Do you have a helmet?",
+        "replies": ["Yes, try this one on.", "Do you want just one or two?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": ["Minor, no points taken: the first reply says plain 'Yes', not 'Of course'."],
       "better": null,
       "date": "2026-12-25"
     }
@@ -4938,6 +5388,28 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "be503a467f03afb51ffb0ffcccc69ef0ea98f9622faa81c2942210da15c05303",
+      "backTranslation": {
+        "line": "Just a little spicy, please.",
+        "replies": ["OK, can do.", "Do you want it not spicy at all?"]
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The Thai asks for a low spice level, 'only mildly spicy'. The card's 'a bit less spicy' sounds like a small step down from the usual level.",
+        "The Word Meanings 'little' and 'a little' stand side by side and look like the same word twice. The first sets the low spice level; the second only softens the request."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "less-sweet": [
@@ -6873,6 +7345,48 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "7cceab5122a3498c4c82b4a10d3c6293ad61858f9a4af590c7caffb42f554fba",
+      "backTranslation": {
+        "line": "Could you take a photo for me, please?",
+        "replies": ["Sure. One, two, three.", "Do you want another picture?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The Word Meaning 'a little' is the literal sense of the last word before the ending, but here that word only softens the request, like 'please' or 'just'. Nothing is photographed 'a little'."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "348fab7fda43035bb3f979f70aa3b2259a43c4994c088231f5675958a36415f4",
+      "backTranslation": {
+        "line": "Could you take a photo for me, please?",
+        "replies": ["Sure. One, two, three.", "Would you like another one?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "The second reply, 'One more?', does not answer the request. It is only said after the first photo has been taken."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "pick-them-myself": [
@@ -7425,6 +7939,63 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "d733858de77471b7d3f5e18bb09c716090adb34a90852faba4da1e8b8ec02641",
+      "backTranslation": {
+        "line": "Can I have a look at that one, please?",
+        "replies": ["This one?", "Here you are."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "06c06be324b20932b31471ba26165898f3162caf298af946dbe655ba51269f36",
+      "backTranslation": {
+        "line": "Could I have a look at that one, please?",
+        "replies": ["This one?", "Here you are."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "a027eb5717d7a0ff05c5445b33c122cc439b8a8f7e710ea6a37eae15cd81be56",
+      "backTranslation": {
+        "line": "Could I have a look at that one, please?",
+        "replies": ["This one?", "Here you are."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "see-you-tomorrow": [
@@ -7690,6 +8261,84 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "f18054f5bcf9076fb2bb85355cf1df1c050fabaef6a17bdf0cf11956a81cccf3",
+      "backTranslation": {
+        "line": "Could you show me how to do it one more time, please?",
+        "replies": ["Watch.", "Slowly, like this."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "1137ffe9c888d649ab3856ab57bbba28204b135f0d9e87855791c1ef0b3b8ffa",
+      "backTranslation": {
+        "line": "Could you do it once more to show me, please?",
+        "replies": ["Watch, okay?", "Slowly, like this."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "6557557db01bfbedb0b4f43bb983b87361c7d3be1b3ddf2488d63ea2f0bb3aca",
+      "backTranslation": {
+        "line": "Could you do it one more time to show me, please?",
+        "replies": ["Watch. / Look.", "Slowly, like this."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "31972cc0e24211774e160ebcf7e5f46f2153c6c0ebf2b3ae85c8caf1653cd1c7",
+      "backTranslation": {
+        "line": "Could you show me how to do it one more time?",
+        "replies": ["Watch, okay?", "Slowly, like this."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The tip says that the word glossed 'let me' often means 'for me' elsewhere. That is too narrow: the word means 'for' or 'give', and who it is for comes from the context, so a learner may wrongly think 'me' is part of the word."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "show-me-on-the-map": [
@@ -7751,6 +8400,46 @@
       "problems": [
         "The tip mostly repeats the situation already given: hold out your phone when the spoken answer is too fast. Only having the map open is new."
       ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "10b26577becb14d3ccdd465156c19ead72fe52740ad8ca16aea80486a870ea5e",
+      "backTranslation": {
+        "line": "Could you point it out on the map for me, please?",
+        "replies": ["It's right here.", "I don't know it. (I'm not familiar with that place.)"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The Word Meaning 'a little' is the literal sense of the last word before the ending, but here that word only softens the request, like 'please' or 'just'. Nothing is pointed at 'a little'."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "c942c46828b81faa6a2edb7c7e172788fcce343dad4de072dcab1d3cc40f1edc",
+      "backTranslation": {
+        "line": "Could you point it out on the map for me, please?",
+        "replies": ["It's right here.", "I don't know it (I'm not familiar with that place)."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
       "better": null,
       "date": "2026-12-25"
     }
@@ -8550,6 +9239,65 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "1ebe0450306d627a26116eb1173353385a1af8ff066090ba1b44fccbb5fe6e5b",
+      "backTranslation": {
+        "line": "Please stop here. (said to a driver)",
+        "replies": ["Sure.", "Could I stop a bit further ahead? / Is up ahead OK?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The Word Meaning 'a little' is the literal sense of the last word before the ending, but here that word only softens the request, like 'please' or 'just'. Read word by word, the card seems to say 'stop here for a little while'."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "4c8807fb38a1bd90c9d7092415d0e3157cffdc2065ba3815142ba31b4fe39581",
+      "backTranslation": {
+        "line": "Please stop (park) right here.",
+        "replies": ["Sure, no problem.", "Is up ahead OK?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "5292e629b21bb9549ce984377be49a71938f0aa6046cbb619642236d8b1052d7",
+      "backTranslation": {
+        "line": "Please stop (park) right here.",
+        "replies": ["Sure, no problem.", "Is up ahead OK?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "suits-you": [
@@ -9027,6 +9775,65 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "45325e68d21a38a07ee74ccdc833a3dae00b5c423be8c8b2db618189a55d26e8",
+      "backTranslation": {
+        "line": "Please take me to the hospital.",
+        "replies": ["Which hospital?", "Get in the car quickly, right now."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The Word Meaning 'a little' is the literal sense of the last word before the ending, but here that word only softens the request, like 'please' or 'just'. Read word by word, 'take to hospital a little' makes no sense."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "5c8c983f1b1c8ee3a065cee54ad6b77de3cac959b04945a3567974261c13d01b",
+      "backTranslation": {
+        "line": "Please take me to a hospital.",
+        "replies": ["Which hospital?", "Quick, get in the car right away."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "a80aa502ca103f82151fe60846aeb284111541f4a410d0b5144a20ede9ec558b",
+      "backTranslation": {
+        "line": "Please take me to a hospital.",
+        "replies": ["Which hospital?", "Hurry, get in the car right away."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "to-this-place": [
@@ -10689,6 +11496,48 @@
       },
       "problems": [
         "At a laundry shop, handing over the bag is the normal thing to do, so asking whether it is possible is needless. The softener and a polite word are enough."
+      ],
+      "better": "ฝากซักผ้าหน่อยครับ",
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "fcc928596a069c2d32e74255817d9648f36ed07c72e93875deee8c748d7e7417",
+      "backTranslation": {
+        "line": "Could I leave some laundry with you to be washed, please?",
+        "replies": ["It's forty baht per kilo.", "It'll be done tomorrow evening."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The Word Meaning 'a little' is the literal sense of the last word before the ending, but here that word only softens the request, like 'please' or 'just'. Read word by word, the card seems to ask for only a little washing."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "1fa98b23b048d718e189682c3e701e1a7c6f025ad7cb7f991391f3b283cc233e",
+      "backTranslation": {
+        "line": "Could I leave some laundry with you to be washed, please?",
+        "replies": ["It's forty baht a kilo.", "It'll be ready tomorrow evening."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The closing 'can you?' question is not needed at a laundry shop, where washing clothes is the service on sale. The request with the softener and the polite ending is enough."
       ],
       "better": "ฝากซักผ้าหน่อยครับ",
       "date": "2026-12-25"

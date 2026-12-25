@@ -18,8 +18,8 @@
   },
   "aircon-technician": {
     "meaning": "Can you send a technician?",
-    "tip": "Châng is anyone who repairs things, so this works for any fault in your room.",
-    "line": "ส่ง=sòng:l=send ช่าง=châng:f=technician มา=maa:m=come ดู=duu:m=look หน่อย=nɔ̀i:l=softens ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "tip": "Châng is a skilled worker, here a repairer, so this works for most faults. Nɔ̀i means a little, but here it only softens the request.",
+    "line": "ส่ง=sòng:l=send ช่าง=châng:f=technician มา=maa:m=come ดู=duu:m=look หน่อย=nɔ̀i:l=a_little ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Which room are you in?",
@@ -273,8 +273,8 @@
   },
   "wash-these": {
     "meaning": "Can you wash these for me?",
-    "tip": "Fàak means leaving something in someone's care, so say it as you hand over the bag.",
-    "line": "ฝาก=fàak:l=leave_with_you ซัก=sák:h=wash ผ้า=pâa:f=clothes หน่อย=nɔ̀i:l=softens ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "tip": "Fàak means leaving something with someone, so hand over the bag as you ask. Nɔ̀i means a little, but here it only softens the request.",
+    "line": "ฝาก=fàak:l=leave_with_you ซัก=sák:h=wash ผ้า=pâa:f=clothes หน่อย=nɔ̀i:l=a_little ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Forty baht a kilo.",

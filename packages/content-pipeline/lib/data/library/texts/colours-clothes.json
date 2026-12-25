@@ -18,8 +18,8 @@
   },
   "have-a-bigger-one": {
     "meaning": "Do you have a bigger one?",
-    "tip": "Hold up the one you tried, and swap yài for lék if you need a smaller one.",
-    "line": "มี=mii:m=have ใหญ่=yài:l=big กว่า=gwàa:l=more นี้=níi:h=this ไหม=mái:h=or_not? *",
+    "tip": "Gwàa níi means more than this. Hold up the one you tried, and swap yài, big, for lék, small, if you need a smaller one.",
+    "line": "มี=mii:m=have ใหญ่=yài:l=big กว่า=gwàa:l=more_than นี้=níi:h=this ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Yes, just a moment.",

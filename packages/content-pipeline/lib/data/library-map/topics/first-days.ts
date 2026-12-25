@@ -212,7 +212,7 @@ export const firstDays: MapTopic = {
           meaning: "Please pull over right here.",
           intent:
             "In the back of a taxi, close to the destination. Ask the driver to pull over right here.",
-          hint: "The tip explains pîi: older brother or sister, a polite way to call the driver, said in front of the line. No remark about nɔ̀i.",
+          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: To call the driver politely, say pîi (older brother or sister) first. Nɔ̀i means a little, but here it only softens the request.",
           sentence: "statement",
           to: "driver",
           verbs: [],
@@ -251,7 +251,7 @@ export const firstDays: MapTopic = {
           id: "to-hospital",
           meaning: "Please take me to hospital.",
           intent: "Ask a driver or a passer-by to take you to a hospital now.",
-          hint: "The first reply asks which hospital, and a hurt newcomer has no answer. The tip gives one: tîi glâi tîi-sùt, the nearest.",
+          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: If they ask which hospital, say tîi glâi tîi-sùt, the nearest. Nɔ̀i means a little, but here it only softens the request.",
           sentence: "statement",
           to: "driver",
           verbs: ["go"],
