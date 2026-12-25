@@ -10,10 +10,9 @@ import { Link, useHydrated } from "@tanstack/react-router";
 import { Fragment, useId, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ListAccess } from "../../billing/last-access.ts";
-import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { DeviceMarks, hiddenForPlace } from "../../components/device-marks.tsx";
-import { ScreenFrame } from "../../components/screen-frame.tsx";
+import { ScreenFrame, stayingHeaderClassName } from "../../components/screen-frame.tsx";
 import { cn } from "../../lib/utils.ts";
 import { asTitle } from "../../lib/as-title.ts";
 import { openerIn, type FocusReturn, useOpener } from "../../lib/focus-return.ts";
@@ -66,9 +65,9 @@ export interface TopicScreenProps {
 
 /**
  * A Topic on a phone, a pushed screen: the line it is best known by, its story, its culture notes and its
- * Scenes, whose phrases play in place. Start opens the next phrase. In a locked Topic everything can be
- * read and nothing plays; its rows and its button lead to the Thailand Pass. While the app does not know
- * the Learner's access, a paid Topic shows its text alone.
+ * Scenes, whose phrases play in place. The way back to Phrases stays at the top. Start opens the next
+ * phrase. In a locked Topic everything can be read and nothing plays; its rows and its button lead to the
+ * Thailand Pass. While the app does not know the Learner's access, a paid Topic shows its text alone.
  */
 export function TopicScreen({
   topic,
@@ -130,7 +129,7 @@ export function TopicScreen({
   return (
     <ScreenFrame
       slot="topic"
-      headerClassName="px-3"
+      headerClassName={cn(stayingHeaderClassName, "px-3")}
       header={
         <Link
           to="/phrases"
@@ -139,9 +138,10 @@ export function TopicScreen({
             if (isPlainClick(event)) onBack?.();
           }}
           aria-label="Back to Phrases"
-          className={iconButtonClassName}
+          className="flex min-h-11 items-center gap-1 rounded-full pr-4 pl-2.75 text-ui-lead font-medium touch-control transition-[scale,background-color] duration-120 ease-settle active:scale-96 active:bg-muted motion-reduce:active:scale-100"
         >
-          <Chevron direction="back" className="size-5.5" />
+          <Chevron direction="back" className="size-5.5 shrink-0" />
+          Phrases
         </Link>
       }
       footerClassName="pointer-events-none bg-linear-to-b from-transparent to-background to-30% pt-11 pr-[max(24px,env(safe-area-inset-right,0px))] pb-[max(24px,env(safe-area-inset-bottom,0px))] pl-[max(24px,env(safe-area-inset-left,0px))]"

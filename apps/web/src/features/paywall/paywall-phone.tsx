@@ -15,7 +15,7 @@ import {
 } from "../../components/action-class.ts";
 import { CloseIcon } from "../../components/close-icon.tsx";
 import { LockIcon } from "../../components/lock-icon.tsx";
-import { ScreenFrame } from "../../components/screen-frame.tsx";
+import { ScreenFrame, stayingHeaderClassName } from "../../components/screen-frame.tsx";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "../../components/ui/sheet.tsx";
 import type { DbConnection } from "../../db/use-street-thai-db.ts";
 import { paywallRefundLine } from "../../legal/refund.ts";
@@ -285,8 +285,7 @@ export function PaywallPhoneFrame({ onClose }: PaywallPhoneFrameProps) {
   );
 }
 
-const headerClassName =
-  "sticky top-[env(safe-area-inset-top,0px)] z-10 gap-3 bg-background pr-6 pl-3 scroll-fade-top before:absolute before:inset-x-0 before:bottom-full before:h-[env(safe-area-inset-top,0px)] before:bg-background";
+const headerClassName = cn(stayingHeaderClassName, "gap-3 pr-6 pl-3");
 const priceLine = `${PASS_PRICE} ${priceTerms.join(" ")}`;
 
 interface CloseButtonProps {
