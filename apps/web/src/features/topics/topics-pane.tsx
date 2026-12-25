@@ -19,6 +19,7 @@ import { Bookmark } from "../saved/bookmark.tsx";
 import { savedLabel } from "../saved/saved-link.tsx";
 import { savedTitle } from "../saved/saved-words.ts";
 import { LineStrokes, type StrokeLook } from "./line-strokes.tsx";
+import { TopicPicture } from "./topic-picture.tsx";
 import { topicSections } from "./topic-sections.ts";
 import { countWords, phrasesIn } from "./topic-words.ts";
 
@@ -138,10 +139,17 @@ export function TopicsPane({
                 key={topic.id}
                 link={{ to: "/topics/$id", params: { id: topic.id } }}
                 title={topic.title}
+                picture={
+                  <TopicPicture
+                    topic={topic.id}
+                    drawing="small"
+                    className="mr-1 size-[44px] rounded-[12px]"
+                  />
+                }
                 count={{ number: phrasesIn(topic), words: countWords(topic) }}
                 tune={
                   isPaid ? undefined : (
-                    <span className="block pt-1.75">
+                    <span className="block pt-1">
                       <LineStrokes strokes={topic.bestKnown.strokes[voice]} look={rowStrokes} />
                     </span>
                   )

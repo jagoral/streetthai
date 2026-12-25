@@ -14,3 +14,7 @@ playwright-report/
 
 .content-drafts/
 .pr-media/
+
+# Python tools
+__pycache__/
+tools/topic-art/sheet.html

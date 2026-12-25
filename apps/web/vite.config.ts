@@ -94,7 +94,7 @@ export const pwaOptions = {
     ],
   },
   workbox: {
-    globPatterns: ["**/*.{js,css,html,png,woff2,mp3}"],
+    globPatterns: ["**/*.{js,css,html,png,svg,woff2,mp3}"],
     navigateFallback: null,
     ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^list$/],
     clientsClaim: true,
