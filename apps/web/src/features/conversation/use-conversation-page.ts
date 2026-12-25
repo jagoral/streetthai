@@ -52,9 +52,16 @@ export function useConversationPage(): ConversationPage {
   const isLeaving = useRef(false);
   const [wayIn] = useState(() => conversationStore.takeWayIn());
 
+  /** Somebody new with a polite word. Without one the landing page still comes, because it asks for it. */
+  const isNew = useCallback(() => {
+    const { hasStarted, voice } = db.learner.read();
+    return !hasStarted && voice !== undefined;
+  }, [db]);
+
   const keepPlace = useCallback(
     (place: Place, isNext: boolean) => {
       conversationStore.keepPlace(place);
+      if (place.part === "done" && isNew()) db.learner.start();
       const hash = addressOf(place);
       if (!keep(hash)) return;
       const { linesBefore = 0 } = history.location.state;
@@ -67,7 +74,7 @@ export function useConversationPage(): ConversationPage {
         hashScrollIntoView: false,
       });
     },
-    [conversationStore, history, keep, navigate],
+    [conversationStore, db, history, isNew, keep, navigate],
   );
 
   const keepChoices = useCallback(
@@ -109,15 +116,13 @@ export function useConversationPage(): ConversationPage {
     history.go(-linesBefore);
   }
 
-  /** Without a polite word the landing page still comes, because it asks for one. */
   function goHome(isSkipped: boolean): void {
     once(() => {
-      const { hasStarted, voice } = db.learner.read();
-      const isNew = !hasStarted && voice !== undefined;
-      conversationStore.noteLeft(isNew && isSkipped ? "skipped" : "finished");
+      const isFirstTime = isNew();
+      conversationStore.noteLeft(isFirstTime && isSkipped ? "skipped" : "finished");
       conversationStore.forgetPlace();
       focusReturn.forget();
-      if (isNew) db.learner.start();
+      if (isFirstTime) db.learner.start();
       if (wayIn === "start" || wayIn === "resume")
         history.go(-1 - (history.location.state.linesBefore ?? 0));
       else openHome();

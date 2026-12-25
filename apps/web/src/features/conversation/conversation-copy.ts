@@ -52,13 +52,23 @@ export function goOnLabel(place: Place, choices: Pick<Choices, "occupation">): s
 }
 
 /**
- * The quiet button under it, which opens the first line. After the practice it says which lines come, because
- * the talk has a line 1 too, and "first" says that the talk still comes after them.
+ * The quiet button under it, which opens the first line, or the line where a practice was left. After these
+ * lines it says how many come, because the talk has a line 1 too. "Again" says that the Learner knows them,
+ * and "first" that the talk still comes after them.
  */
-export function startAgainLabel(place: Place, choices: Pick<Choices, "occupation">): string {
+export function startAgainLabel(
+  place: Place,
+  choices: Pick<Choices, "occupation">,
+  practice?: Place,
+): string {
+  const lines = keysOf("learn", choices);
+  if (practice !== undefined && "key" in practice) {
+    const line = lines.indexOf(practice.key) + 1;
+    return line === 0 ? "Go on practising" : `Go on practising, line ${line}`;
+  }
   return place.part === "learn"
     ? "Start again from line 1"
-    : `Practise lines 1 to ${keysOf("learn", choices).length} first`;
+    : `Practise all ${lines.length} lines again first`;
 }
 
 /** The English of a line, with the Learner's own word when it stands there. */

@@ -125,6 +125,7 @@ function LandingStates({ content, startRef, onStart, onResume }: LandingStatesPr
   const choices = conversationStore.read();
   const kept = hydrated && onResume !== undefined ? conversationStore.readPlace() : undefined;
   const left = kept && openPlace(kept, choices);
+  const practice = left?.part === "learn" ? undefined : conversationStore.readPractice();
   const { voice, isKnown } = useLearner(db);
   const [painted] = useState(() => db.learner.read().voice);
 
@@ -148,8 +149,9 @@ function LandingStates({ content, startRef, onStart, onResume }: LandingStatesPr
             left &&
             onResume && {
               label: goOnLabel(left, choices),
-              startAgain: startAgainLabel(left, choices),
+              startAgain: startAgainLabel(left, choices, practice),
               onResume: () => void onResume(left),
+              onStartAgain: practice === undefined ? onStart : () => void onResume(practice),
             }
           }
           startRef={startRef}

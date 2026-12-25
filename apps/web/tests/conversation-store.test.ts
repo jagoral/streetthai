@@ -60,6 +60,43 @@ test("who starts again keeps the farthest place, until they come farther", () =>
   expect(store.readPlace()).toEqual({ part: "talk", key: "own-name" });
 });
 
+test("a practice that starts at the first line has its own place, until the lines are done", () => {
+  const local = storage();
+  const store = createConversationStore(() => local);
+  const reopened = () => createConversationStore(() => local);
+  store.keepPlace({ part: "talk", key: "own-name" });
+  store.keepPlace({ part: "lines" });
+  store.keepPlace({ part: "learn", key: "nice" });
+  expect(reopened().readPractice(), "a step back is no practice").toBeUndefined();
+  store.keepPlace({ part: "learn", key: "hello" });
+  expect(reopened().readPractice(), "the first line opens anyway").toBeUndefined();
+  store.keepPlace({ part: "learn", key: "own-name" });
+  store.keepPlace({ part: "learn", key: "name" });
+  store.keepPlace({ part: "learn", key: "ask-name" });
+  store.keepPlace({ part: "learn", key: "hello" });
+  expect(reopened().readPractice()).toEqual({ part: "learn", key: "name" });
+  expect(reopened().readPlace()).toEqual({ part: "talk", key: "own-name" });
+  store.keepPlace({ part: "lines" });
+  expect(reopened().readPractice()).toBeUndefined();
+  expect(reopened().readPlace()).toEqual({ part: "talk", key: "own-name" });
+});
+
+test("the first time through the lines is no practice, and the end forgets one", () => {
+  const local = storage();
+  const store = createConversationStore(() => local);
+  store.keepPlace({ part: "learn", key: "hello" });
+  store.keepPlace({ part: "learn", key: "name" });
+  expect(store.readPractice()).toBeUndefined();
+  for (const end of [() => store.forgetPlace(), () => store.keepPlace({ part: "done" })]) {
+    store.keepPlace({ part: "talk", key: "hello" });
+    store.keepPlace({ part: "learn", key: "hello" });
+    store.keepPlace({ part: "learn", key: "own-name" });
+    expect(store.readPractice()).toEqual({ part: "learn", key: "own-name" });
+    end();
+    expect([store.readPractice(), store.readPlace()]).toEqual([undefined, undefined]);
+  }
+});
+
 test("without storage the place lasts until the app is closed, and an unknown one counts as nothing", () => {
   const blocked = createConversationStore(() => {
     throw new Error("blocked");

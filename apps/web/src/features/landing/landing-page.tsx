@@ -60,9 +60,10 @@ export interface LandingPageProps {
 export interface Resume {
   /** What the button says, such as "Go on from line 3". */
   readonly label: string;
-  /** What the quiet button under it says, which opens the first line. */
+  /** What the quiet button under it says, which opens the first line or goes on with a practice. */
   readonly startAgain: string;
   readonly onResume: () => void;
+  readonly onStartAgain: () => void;
 }
 
 /** `data-early` of a control that can be pressed before the app runs. */
@@ -449,7 +450,7 @@ function LandingStart({ state, hasSounds, onStart, resume, startRef }: LandingSt
         ) : (
           <button
             type="button"
-            onClick={onStart}
+            onClick={resume.onStartAgain}
             className="touch-control -mt-1 -mb-1.5 flex min-h-11 items-center justify-center text-ui-md underline-offset-4 hover:underline max-lg:active:opacity-60 lg:my-0"
           >
             {resume.startAgain}
