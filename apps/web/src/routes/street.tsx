@@ -5,6 +5,7 @@ import { streetTitle } from "../features/street/street-copy.ts";
 import { StreetScreen } from "../features/street/street-screen.tsx";
 import streetStyles from "../features/street/street.css?url";
 import { loadStreetTalks } from "../features/street/street-talk.ts";
+import { pageTitle } from "../lib/page-title.ts";
 
 export const Route = createFileRoute("/street")({
   loader: async ({ context: { content } }) => {
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/street")({
     return { talks };
   },
   head: () => ({
-    meta: [{ title: streetTitle }],
+    meta: [{ title: pageTitle(streetTitle) }],
     links: [{ rel: "stylesheet", href: streetStyles }],
   }),
   staleTime: Number.POSITIVE_INFINITY,
