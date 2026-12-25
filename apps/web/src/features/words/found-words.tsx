@@ -5,20 +5,24 @@ import {
   type WordSetSummary,
 } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
-import { useCallback, useId, useState, type ReactNode } from "react";
+import { useCallback, useId, useRef, useState, type ReactNode, type Ref } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { Clock } from "../../billing/clock.ts";
 import type { ListAccess } from "../../billing/last-access.ts";
 import { LockIcon } from "../../components/lock-icon.tsx";
+import { openerIn, useOpener, type FocusReturn } from "../../lib/focus-return.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
+import type { StageMemory } from "../../stage/stage-memory.ts";
 import { countFound, type Found, type FoundWord } from "./find-words.ts";
-import { hasLanes } from "./set-words.ts";
+import { hasLanes, wordsList } from "./set-words.ts";
 import { useFoundCards } from "./use-found-cards.ts";
 import { WaitingWordRow, WordRow } from "./word-row.tsx";
 
 /** What the words that were found need to show their Thai and to play. */
 export interface FoundWordsSource {
   readonly content: Pick<ContentCatalog, "loadWordSet">;
+  readonly memory: StageMemory;
+  readonly focusReturn: FocusReturn;
   readonly clock: Pick<Clock, "sleep">;
   readonly audio: AudioPlayer;
   readonly voice: Voice;
@@ -39,32 +43,37 @@ export interface FoundWordsProps {
  * then the sets. A locked word shows no Thai and leads to the Thailand Pass.
  */
 export function FoundWords({ found, source, children }: FoundWordsProps) {
-  const { content, clock, access, ...row } = source;
+  const { content, memory, focusReturn, clock, access, ...row } = source;
+  const heading = useRef<HTMLHeadingElement>(null);
   const [last, setLast] = useState<string | undefined>(undefined);
   const isOpen = (set: WordSetSummary) => phraseGate(set, access) === "open";
   const openSets = new Set(found.words.filter(({ set }) => isOpen(set)).map(({ set }) => set.id));
-  const { cards, failed, retry } = useFoundCards({ content, clock, setIds: [...openSets] });
+  const { cards, late, failed, retry } = useFoundCards({
+    content,
+    clock,
+    memory,
+    setIds: [...openSets],
+  });
   const shown = found.words.flatMap(({ word }) => cards.get(word.id) ?? []);
   const lanes = hasLanes(shown);
   const tap = useCallback((_index: number, id: string) => {
     setLast(id);
     return false;
   }, []);
-  const isNothing = found.words.length + found.sets.length === 0;
 
   return (
     <>
-      <p role="status" className={isNothing ? "px-4 pt-3 text-ui-lead text-pretty" : "sr-only"}>
-        {isNothing ? "No word found. Try another English word." : countFound(found)}
-      </p>
       {found.words.length > 0 && (
-        <FoundPart heading="Words">
+        <FoundPart heading="Words" ref={heading}>
           {failed.size > 0 && (
             <div role="alert" className="flex flex-col items-start px-4 pb-2 text-ui-sm">
               <p>The Thai words did not load.</p>
               <button
                 type="button"
-                onClick={retry}
+                onClick={() => {
+                  heading.current?.focus({ preventScroll: true });
+                  retry();
+                }}
                 className="-ml-3 min-h-11 rounded-full px-3 font-medium touch-control active:bg-muted"
               >
                 Try again
@@ -81,6 +90,7 @@ export function FoundWords({ found, source, children }: FoundWordsProps) {
                     set={set}
                     word={word}
                     isLocked={phraseGate(set, access) === "locked"}
+                    focusReturn={focusReturn}
                   />
                 );
               }
@@ -95,7 +105,7 @@ export function FoundWords({ found, source, children }: FoundWordsProps) {
                   isLast={word.id === last}
                   onTap={tap}
                   lanes={lanes}
-                  isLate
+                  isLate={late.has(set.id)}
                   {...alone}
                   {...row}
                 />
@@ -106,6 +116,21 @@ export function FoundWords({ found, source, children }: FoundWordsProps) {
       )}
       {found.sets.length > 0 && <FoundPart heading="Sets">{children}</FoundPart>}
     </>
+  );
+}
+
+export interface FoundStatusProps {
+  /** `undefined` while the Learner looks for nothing. */
+  found: Found | undefined;
+}
+
+/** Says what was found. It stands under the field all the time, because a new line is often not read. */
+export function FoundStatus({ found }: FoundStatusProps) {
+  const isNothing = found !== undefined && found.words.length + found.sets.length === 0;
+  return (
+    <p role="status" className={isNothing ? "pt-3.5 text-ui-lead text-pretty" : "sr-only"}>
+      {isNothing ? "No word found. Try another English word." : found && countFound(found)}
+    </p>
   );
 }
 
@@ -120,14 +145,24 @@ const alone = {
 
 interface FoundPartProps {
   heading: string;
+  /** The heading, which takes the focus from a button that goes. */
+  ref?: Ref<HTMLHeadingElement>;
   children: ReactNode;
 }
 
-function FoundPart({ heading, children }: FoundPartProps) {
+function FoundPart({ heading, ref, children }: FoundPartProps) {
   const headingId = useId();
   return (
-    <section aria-labelledby={headingId} className="shrink-0 pt-3.5">
-      <h2 id={headingId} className="px-4 pb-1 text-ui-sm font-medium text-muted-foreground">
+    <section
+      aria-labelledby={headingId}
+      className="shrink-0 pt-4.5 lg:pt-3.5 lg:first-of-type:pt-0"
+    >
+      <h2
+        ref={ref}
+        id={headingId}
+        tabIndex={-1}
+        className="px-4 pb-1 text-ui-sm font-medium text-muted-foreground outline-none"
+      >
         {heading}
       </h2>
       {children}
@@ -137,16 +172,19 @@ function FoundPart({ heading, children }: FoundPartProps) {
 
 interface SilentRowProps extends FoundWord {
   isLocked: boolean;
+  focusReturn: FocusReturn;
 }
 
 /** A word without its Thai. A locked one leads to the Thailand Pass, any other to its set. */
-function SilentRow({ set, word, isLocked }: SilentRowProps) {
+function SilentRow({ set, word, isLocked, focusReturn }: SilentRowProps) {
+  const opener = useOpener(focusReturn, openerIn(wordsList, `word/${word.id}`));
   return (
     <li data-slot="silent-word-row">
       <Link
         {...(isLocked
           ? ({ to: "/plans", search: { set: set.id } } as const)
           : ({ to: "/phrases/words/$id", params: { id: set.id } } as const))}
+        {...opener}
         aria-label={[word.meaning, set.title, ...(isLocked ? ["locked"] : [])].join(", ")}
         className="flex min-h-16 items-center rounded-[20px] py-2 pl-4 transition-colors duration-120 ease-settle wrap-anywhere touch-control hover:bg-muted active:bg-tab-pill"
       >

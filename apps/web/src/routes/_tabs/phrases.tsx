@@ -26,6 +26,10 @@ export const Route = createFileRoute("/_tabs/phrases")({
 });
 
 function PhrasesPage() {
+  const { stage } = Route.useRouteContext();
+  useEffect(() => {
+    stage.findText = "";
+  }, [stage]);
   return <ByWidth phone={<PhrasesOnPhone />} desktop={<PhrasesOnDesktop />} />;
 }
 

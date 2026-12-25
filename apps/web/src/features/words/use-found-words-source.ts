@@ -6,9 +6,12 @@ import type { FoundWordsSource } from "./found-words.tsx";
 
 /** What "Find a word" needs, from the context of the app. */
 export function useFoundWordsSource(): FoundWordsSource {
-  const { access, audio, clock, content, db, lastAccess } = root.useRouteContext();
+  const { access, audio, clock, content, db, focusReturn, lastAccess, stage } =
+    root.useRouteContext();
   return {
     content,
+    memory: stage,
+    focusReturn,
     clock,
     audio,
     voice: useLearnerVoice(db),

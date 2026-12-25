@@ -21,12 +21,16 @@ test("large letters, accents, brackets and spaces make no difference", () => {
   expect(find("()")).toBeUndefined();
 });
 
-test("a word that fits only in its explanation comes last", () => {
+test("a word that begins with the letters comes first, and one that fits only in its explanation last", () => {
   const [fruits] = sets.filter(({ id }) => id === "fruits");
-  const words = ["person (for counting)", "coconut"].map((meaning) => ({ id: meaning, meaning }));
+  const words = ["person (for counting)", "black coffee", "coconut"].map((meaning) => ({
+    id: meaning,
+    meaning,
+  }));
   const found = fruits && findWords([{ ...fruits, words }], "co");
   expect(found?.words.map(({ word }) => word.meaning)).toEqual([
     "coconut",
+    "black coffee",
     "person (for counting)",
   ]);
 });

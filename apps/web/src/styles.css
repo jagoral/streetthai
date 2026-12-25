@@ -998,7 +998,7 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
     }
 
     .word-lanes-named {
-      @apply pb-3;
+      @apply min-h-24.5 pb-3;
     }
 
     .word-row-play {

@@ -13,8 +13,8 @@ export interface Found {
 
 /**
  * What stands under `text` in the English words and in the names of the sets, at the start of any word, or
- * `undefined` before the second letter. Both keep the order of `sets`, but a word that fits only in its
- * explanation, such as "person (for counting)", comes after the others.
+ * `undefined` before the second letter. Words that begin with `text` come first, and those that fit only in
+ * their explanation, such as "person (for counting)", come last. Otherwise both keep the order of `sets`.
  */
 export function findWords(sets: readonly WordSetSummary[], text: string): Found | undefined {
   const wanted = plain(text);
@@ -23,9 +23,12 @@ export function findWords(sets: readonly WordSetSummary[], text: string): Found 
   const words = sets.flatMap((set) =>
     set.words.filter(({ meaning }) => fits(meaning)).map((word) => ({ set, word })),
   );
-  const fitsItself = ({ word }: FoundWord) => fits(word.meaning.replaceAll(/\(.*?\)/g, ""));
+  const rank = ({ word: { meaning } }: FoundWord) => {
+    if (plain(meaning).startsWith(wanted)) return 0;
+    return fits(meaning.replaceAll(/\(.*?\)/g, "")) ? 1 : 2;
+  };
   return {
-    words: [...words.filter(fitsItself), ...words.filter((found) => !fitsItself(found))],
+    words: words.toSorted((one, other) => rank(one) - rank(other)),
     sets: sets.filter(({ title }) => fits(title)),
   };
 }

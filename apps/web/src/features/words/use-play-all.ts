@@ -202,7 +202,7 @@ export function usePlayAll({
     document.addEventListener(
       "click",
       ({ target }) => {
-        const row = target instanceof Element ? target.closest('[data-slot="word-row"]') : null;
+        const row = target instanceof Element ? target.closest(".word-row-play") : null;
         if (row !== null && page.current?.contains(row) === false) send({ type: "stop" });
       },
       { signal },

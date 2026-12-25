@@ -12,7 +12,7 @@ import { isPlainClick } from "../../stage/list-stage.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { ListSection } from "../topics/topics-tab.tsx";
 import { findWords } from "./find-words.ts";
-import { FoundWords, type FoundWordsSource } from "./found-words.tsx";
+import { FoundStatus, FoundWords, type FoundWordsSource } from "./found-words.tsx";
 import { SetRow } from "./set-row.tsx";
 import { wordsList, wordsTitle } from "./set-words.ts";
 import { WordField } from "./word-field.tsx";
@@ -67,9 +67,7 @@ export function WordsScreen({
           to="/phrases"
           resetScroll={false}
           onClick={(event) => {
-            if (!isPlainClick(event)) return;
-            memory.findText = "";
-            onBack?.();
+            if (isPlainClick(event)) onBack?.();
           }}
           aria-label="Back to Phrases"
           className={iconButtonClassName}
@@ -94,6 +92,7 @@ export function WordsScreen({
               }}
               onEnter={(field) => field.blur()}
             />
+            <FoundStatus found={found} />
           </div>
         )}
         {found === undefined ? (
@@ -103,7 +102,7 @@ export function WordsScreen({
             </ListSection>
           ))
         ) : (
-          <div className="-mx-4">
+          <div className="-mx-4" onClick={putKeyboardAway}>
             <FoundWords found={found} source={source}>
               <ul className="@container flex flex-col px-1">{found.sets.map(row)}</ul>
             </FoundWords>
@@ -112,4 +111,10 @@ export function WordsScreen({
       </div>
     </ScreenFrame>
   );
+}
+
+/** A word that plays leaves the focus where it was, and the keyboard would hide half of the words. */
+function putKeyboardAway(): void {
+  const { activeElement } = document;
+  if (activeElement instanceof HTMLInputElement) activeElement.blur();
 }

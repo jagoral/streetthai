@@ -1,6 +1,6 @@
 import { phraseGate } from "@streetthai/content";
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { useLayoutEffect, useMemo } from "react";
+import { useEffect, useLayoutEffect, useMemo } from "react";
 import { useAccess } from "../billing/access-store.ts";
 import { useListAccess, useTopicAccess } from "../billing/last-access.ts";
 import { useLearnerVoice, useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
@@ -26,6 +26,10 @@ export const Route = createFileRoute("/topics/$id")({
 });
 
 function TopicPage() {
+  const { stage } = Route.useRouteContext();
+  useEffect(() => {
+    stage.findText = "";
+  }, [stage]);
   return <ByWidth phone={<TopicOnPhone />} desktop={<TopicOnDesktop />} />;
 }
 

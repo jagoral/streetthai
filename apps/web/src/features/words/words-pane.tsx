@@ -1,6 +1,6 @@
 import type { TopicSummary, WordSetSummary } from "@streetthai/content";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Fragment, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { ListAccess } from "../../billing/last-access.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { DeviceMarks, hiddenForAccess } from "../../components/device-marks.tsx";
@@ -11,7 +11,7 @@ import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { phrasesOf } from "../topics/topic-words.ts";
 import { findWords } from "./find-words.ts";
-import { FoundWords, type FoundWordsSource } from "./found-words.tsx";
+import { FoundStatus, FoundWords, type FoundWordsSource } from "./found-words.tsx";
 import { SetPicture } from "./set-picture.tsx";
 import { countSetWords, wordsList, wordsTitle } from "./set-words.ts";
 import { WordField } from "./word-field.tsx";
@@ -56,6 +56,7 @@ export function WordsPane({
   const navigate = useNavigate();
   const scroller = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLDivElement>(null);
+  const placeBefore = useRef<number>(undefined);
   const [text, setText] = useState(() => memory.findText);
   const hasField = source !== undefined && sets.length >= manySets;
   const found = hasField ? findWords(sets, text) : undefined;
@@ -78,7 +79,6 @@ export function WordsPane({
       ? ({ to: "/phrases", resetScroll: false } as const)
       : ({ to: "/topics/$id", params: { id: topicBehind.id }, resetScroll: false } as const);
   const goBack = (by: "key" | "click") => {
-    memory.findText = "";
     if (topicBehind === undefined) memory.leftList = { name: "words", by };
     else memory.backTo = phrasesOf(topicBehind.id);
   };
@@ -103,10 +103,19 @@ export function WordsPane({
   );
 
   const find = (next: string) => {
+    if (!isFinding) placeBefore.current = scroller.current?.scrollTop;
     memory.findText = next;
     setText(next);
-    scroller.current?.scrollTo({ top: 0, behavior: "instant" });
   };
+  const isListed = useRef(!isFinding);
+  useLayoutEffect(() => {
+    const { current: list } = scroller;
+    if (list === null || isListed.current === !isFinding) return;
+    isListed.current = !isFinding;
+    if (isFinding) list.scrollTop = 0;
+    else if (placeBefore.current !== undefined) list.scrollTop = placeBefore.current;
+    else list.querySelector("[data-open]")?.scrollIntoView({ block: "center" });
+  }, [isFinding]);
   const moveFocus = (event: KeyboardEvent, by: 1 | -1) => {
     const stops = [
       ...(field.current?.querySelectorAll<HTMLElement>("input") ?? []),
@@ -128,6 +137,7 @@ export function WordsPane({
         detail={countSetWords(set)}
         picture={<SetPicture setId={set.id} className="mr-2.5 size-11 rounded-xl" />}
         open={set.id === openId}
+        takesStageKeys={!isFinding}
         tabStop={isFinding || set.id === openId}
         locked={isPaid && access !== undefined}
         quiet={isPaid}
@@ -163,18 +173,23 @@ export function WordsPane({
       hint={isOffer ? undefined : <KeyHint>Esc</KeyHint>}
       field={
         hasField && (
-          <WordField
-            ref={field}
-            text={text}
-            onChange={find}
-            onEnter={() => {
-              if (isFinding) scroller.current?.querySelector<HTMLElement>("a, button")?.focus();
-            }}
-            onKeyDown={(event) => {
-              if (event.key === "ArrowDown") moveFocus(event, 1);
-              else if (event.key === "Escape") event.currentTarget.blur();
-            }}
-          />
+          <>
+            <WordField
+              ref={field}
+              text={text}
+              onChange={find}
+              onEnter={() => {
+                if (isFinding) scroller.current?.querySelector<HTMLElement>("a, button")?.focus();
+              }}
+              onKeyDown={(event) => {
+                if (event.key === "ArrowDown") moveFocus(event, 1);
+                else if (event.key === "Escape") event.currentTarget.blur();
+              }}
+            />
+            <div className="px-3.5">
+              <FoundStatus found={found} />
+            </div>
+          </>
         )
       }
       openId={openId}
@@ -187,6 +202,10 @@ export function WordsPane({
           if (!isFinding) return;
           if (event.key === "ArrowDown") moveFocus(event, 1);
           else if (event.key === "ArrowUp") moveFocus(event, -1);
+          else if (event.key === "Escape") {
+            event.preventDefault();
+            field.current?.querySelector("input")?.focus();
+          }
         }}
         className={cn("flex shrink-0 flex-col", hiddenForAccess)}
       >
