@@ -882,6 +882,36 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
     @apply absolute inset-0 rounded-3xl transition-colors duration-120 ease-settle select-none active:bg-tab-pill;
   }
 
+  .word-row-play {
+    @apply absolute inset-x-0 inset-y-0.75 rounded-[20px] transition-colors duration-140 ease-settle touch-control select-none active:bg-muted active:duration-0 aria-current:bg-card aria-current:active:bg-muted;
+  }
+
+  /** A word of a Word Set, English above Thai. With lanes they stand side by side where the text has room. */
+  .word-lanes {
+    @apply pointer-events-none relative flex min-h-23 flex-col gap-0.5 pt-2.75 pb-4;
+  }
+
+  /** Under a single word the strokes stand closer, so that a low one belongs to its own word and not to the next. */
+  .word-lanes [data-slot="tone-stroke"] {
+    margin-top: -4px;
+  }
+
+  @container (min-width: 264px) {
+    .word-lanes-beside {
+      @apply grid grid-cols-[104px_minmax(0,1fr)] items-start gap-3 pt-2.75 pb-1.5 *:nth-1:pt-1;
+    }
+
+    .word-lanes-beside.word-lanes-swatch {
+      @apply grid-cols-[32px_96px_minmax(0,1fr)] *:nth-1:pt-0 *:nth-2:pt-1;
+    }
+  }
+
+  @container (min-width: 342px) {
+    .word-lanes-beside:not(.word-lanes-swatch) {
+      @apply grid-cols-[124px_minmax(0,1fr)];
+    }
+  }
+
   .phrase-row {
     @apply relative flex items-center gap-1 pt-2.5 pb-1.5 pl-3 wrap-anywhere;
   }

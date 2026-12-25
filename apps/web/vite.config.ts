@@ -13,7 +13,7 @@ import { BUILD_MODE } from "./src/build-mode.ts";
 import { tokensInStylesheet } from "./src/tokens-in-stylesheet.ts";
 
 const catalog = await loadBuildContent(BUILD_MODE);
-const { phrases, topics } = catalog;
+const { phrases, topics, wordSets } = catalog;
 const buildUps = topics.flatMap(({ scenes }) => scenes.flatMap((scene) => scene.buildUps));
 const dishes = await catalog.listDishes();
 
@@ -23,8 +23,9 @@ const appShell = "phrases/app-shell";
 /**
  * Routes prerendered to static HTML, which the service worker precaches except for `pagesLeftOut`:
  * the root tabs, the Settings screens, one page per Topic, one Phrase Card per phrase, with its exchange,
- * one page per Build-up and one for its replies, the Sound Spelling intro when it is complete, Saved, and
- * one dish page per dish this build loads, the price drill, and the legal pages.
+ * one page per Build-up and one for its replies, the list of Word Sets and one page per set, the Sound
+ * Spelling intro when it is complete, Saved, and one dish page per dish this build loads, the price drill,
+ * and the legal pages.
  */
 export const prerenderedRoutes: readonly string[] = [
   "/",
@@ -37,6 +38,8 @@ export const prerenderedRoutes: readonly string[] = [
   ...buildUps
     .filter(({ phrase }) => phrase.replies > 0)
     .map(({ id }) => `/phrases/build/${id}/replies`),
+  ...(wordSets.length === 0 ? [] : ["/phrases/words"]),
+  ...wordSets.map(({ id }) => `/phrases/words/${id}`),
   ...(catalog.hasSoundIntro ? ["/sounds"] : []),
   "/saved",
   "/food",
@@ -53,13 +56,14 @@ export const prerenderedRoutes: readonly string[] = [
 ];
 
 /**
- * The pages of Pass phrases, which the phone does not store: they are most of a large library, and their
+ * The pages of Pass phrases and Pass Word Sets, which the phone does not store: they are most of a large library, and their
  * card data, which it does store, is far smaller.
  */
 const pagesLeftOut: ReadonlySet<string> = new Set(
   [
     ...phrases.filter(({ access }) => access === "pass").map(({ id }) => `phrases/${id}`),
     ...buildUps.filter(({ access }) => access === "pass").map(({ id }) => `phrases/build/${id}`),
+    ...wordSets.filter(({ access }) => access === "pass").map(({ id }) => `phrases/words/${id}`),
   ].flatMap((route) => [route, `${route}/replies`]),
 );
 
@@ -86,8 +90,11 @@ export const tanstackStartOptions = {
   prerender: {
     enabled: true,
     crawlLinks: false,
-    /** The build finds every address without a parameter, also this one, which leads to Home without its words. */
-    filter: ({ path }) => path !== "/sounds" || catalog.hasSoundIntro,
+    /** The build finds every address without a parameter, also those that lead elsewhere without their words. */
+    filter: ({ path }) =>
+      path === "/sounds"
+        ? catalog.hasSoundIntro
+        : !/^\/phrases\/words\/?$/.test(path) || wordSets.length > 0,
   },
   pages: prerenderedRoutes.map((path) => ({ path })),
 } satisfies Parameters<typeof tanstackStart>[0];
@@ -121,7 +128,7 @@ export const pwaOptions = {
     globPatterns: ["**/*.{js,css,html,png,svg,woff2,mp3}"],
     navigateFallback: appShell,
     navigateFallbackAllowlist: [phrasePages],
-    ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^list$/],
+    ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^list$/, /^set$/],
     clientsClaim: true,
     skipWaiting: true,
     // PLATFORM: workbox-build@7.4.1 precaches a/b/index.html as `a/b/index.html` and only resolves

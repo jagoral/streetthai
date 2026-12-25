@@ -8,27 +8,39 @@ export const soundsTitle = "How to read the sounds";
 export interface SoundsLinkProps {
   /** Names the link, so that it takes the focus back when the intro closes. */
   name: string;
+  /** What a screen reader says, when the words on the link do not say where it leads. */
+  label?: string;
   className: string;
   children: ReactNode;
 }
 
 /** A way in to the Sound Spelling intro. It shows nothing while a clip of the intro is missing. */
-export function SoundsLink({ name, className, children }: SoundsLinkProps) {
+export function SoundsLink({ name, label, className, children }: SoundsLinkProps) {
   const opener = useSoundsOpener(name);
-  return opener && <OpensSounds {...opener} className={className} children={children} />;
+  return (
+    opener && (
+      <OpensSounds
+        {...opener}
+        {...(label === undefined ? {} : { label })}
+        className={className}
+        children={children}
+      />
+    )
+  );
 }
 
 export interface OpensSoundsProps {
   ref?: Ref<HTMLAnchorElement>;
   onClick: MouseEventHandler;
+  label?: string;
   className: string;
   children: ReactNode;
 }
 
 /** The link itself, for a control that gives the focus to something else on the way back. */
-export function OpensSounds({ ref, onClick, className, children }: OpensSoundsProps) {
+export function OpensSounds({ ref, onClick, label, className, children }: OpensSoundsProps) {
   return (
-    <Link ref={ref} to="/sounds" onClick={onClick} className={className}>
+    <Link ref={ref} to="/sounds" onClick={onClick} aria-label={label} className={className}>
       {children}
     </Link>
   );

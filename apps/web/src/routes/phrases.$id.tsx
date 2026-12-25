@@ -14,21 +14,21 @@ import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts"
 import { PhraseVoicesProvider, usePhraseVoices } from "../features/phrases/phrase-voices.tsx";
 import { PhrasesDesktop } from "../features/phrases/phrases-desktop.tsx";
 import { readListSearch } from "../features/saved/list-search.parse.ts";
-import { listSearch, type PhraseListName } from "../features/saved/list-search.ts";
+import { listSearch } from "../features/saved/list-search.ts";
 import { useListName } from "../features/saved/use-list-name.ts";
 import { SavedProvider, useSavedHere } from "../features/saved/use-saved.tsx";
 import { ByWidth } from "../stage/by-width.tsx";
 
 export const Route = createFileRoute("/phrases/$id")({
   validateSearch: readListSearch,
-  loaderDeps: ({ search: { list } }) => ({ list }),
+  loaderDeps: ({ search: { list, set } }) => ({ list, set }),
   loader: async ({ params, deps, context: { content } }) => {
     const id = content.currentId(params.id);
     if (id !== params.id) {
       throw redirect({
         to: "/phrases/$id",
         params: { id },
-        search: listSearch(deps.list),
+        search: listSearch(deps.list, deps.set),
         replace: true,
       });
     }
@@ -43,7 +43,8 @@ function PhrasePages() {
   const { card } = Route.useLoaderData();
   const { content, db, stage, saved, firstSave, clock, listScroll } = Route.useRouteContext();
   const list = useListName();
-  useRememberPlace(card, Route.useSearch().list);
+  const { list: from, set } = Route.useSearch();
+  useRememberPlace(card, from === undefined && set === undefined);
   return (
     <PhraseVoicesProvider learner={useLearnerVoiceChoice(db)} memory={stage}>
       <SavedProvider
@@ -61,10 +62,10 @@ function PhrasePages() {
   );
 }
 
-/** An open phrase is the Learner's new place in its Topic, unless they are in Saved or it is locked. */
-function useRememberPlace(card: TopicPhrase, list: PhraseListName | undefined): void {
+/** An open phrase is the Learner's new place in its Topic, unless they came from another list or it is locked. */
+function useRememberPlace(card: TopicPhrase, isInTopic: boolean): void {
   const { access, places } = Route.useRouteContext();
-  const counts = phraseGate(card, useAccess(access)) === "open" && list === undefined;
+  const counts = phraseGate(card, useAccess(access)) === "open" && isInTopic;
   useEffect(() => {
     if (counts) places.open(card);
   }, [card, counts, places]);
