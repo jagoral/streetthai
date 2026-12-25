@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useLayoutEffect } from "react";
+import { dishListName } from "../../features/food/dish-desktop.tsx";
 import { FoodList } from "../../features/food/food-list.tsx";
 import { FoodMenu } from "../../features/food/food-menu.tsx";
 import { useLearnerVoice } from "../../features/learner/use-learner-voice.ts";
@@ -23,6 +25,7 @@ function FoodPage() {
 }
 
 function FoodOnPhone() {
-  const { db } = Route.useRouteContext();
+  const { db, listScroll } = Route.useRouteContext();
+  useLayoutEffect(() => listScroll.follow(dishListName), [listScroll]);
   return <FoodList dishes={Route.useLoaderData()} voice={useLearnerVoice(db)} />;
 }

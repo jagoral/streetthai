@@ -1,0 +1,208 @@
+import { afterEach, expect, test } from "vitest";
+import { page, userEvent } from "vitest/browser";
+import { notEverything } from "../src/features/food/dish-words.ts";
+import { mountApp, useAppPage } from "./app-harness.tsx";
+import { worstCaseDish } from "./dish-content.ts";
+import { frozenCatalog } from "./frozen-pack.ts";
+import { boxOf, expectNoHorizontalOverflow, expectReadable } from "./screen-checks.ts";
+import { resetZoom, zoomText } from "./zoom-text.ts";
+import { manySetsCatalog } from "./word-set-library.ts";
+
+const content = {
+  ...manySetsCatalog,
+  getDish: frozenCatalog.getDish,
+  listDishes: frozenCatalog.listDishes,
+};
+
+useAppPage("dish-page-test", [390, 844]);
+
+afterEach(resetZoom);
+
+test.each([
+  ["?list=words", "Back to Words", "/phrases/words"],
+  ["", "Back to Food", "/food"],
+  ["?list=saved", "Back to Food", "/food"],
+])("on a phone, Back on /food/khao-soi%s is %s", async (search, name, address) => {
+  const app = await mountApp(`/food/khao-soi${search}`, { content });
+  await page.getByRole("link", { name, exact: true }).click();
+  await expect.poll(app.address).toBe(address);
+});
+
+test("on a desktop, the arrow and Escape lead back to the search, also from the next dish", async () => {
+  await page.viewport(1280, 800);
+  const app = await mountApp("/food/khao-soi?list=words", { content });
+  const back = page.getByRole("link", { name: "Back to Words", exact: true });
+  await expect.element(back).toBeVisible();
+  await userEvent.keyboard("{ArrowDown}");
+  await expect.poll(app.address).toMatch(/^\/food\/(?!khao-soi).*\?list=words$/);
+  await expect.element(back).toBeVisible();
+  await userEvent.keyboard("{Escape}");
+  await expect.poll(app.address).toMatch(/^\/phrases\/words/);
+});
+
+test("on a desktop, Escape on a dish from the menu leads to Food", async () => {
+  await page.viewport(1280, 800);
+  const app = await mountApp("/food/khao-soi", { content });
+  await expect.element(page.getByRole("link", { name: "Back to Food", exact: true })).toBeVisible();
+  await userEvent.keyboard("{Escape}");
+  await expect.poll(app.address).toBe("/food");
+});
+
+test.each([
+  [390, "Show the vendor"],
+  [1280, "Show the vendor"],
+  [1280, /^In Thai/],
+])("at %i px the browser's Back closes %s and stays on the dish", async (width, name) => {
+  await page.viewport(width, 800);
+  const app = await mountApp("/food/khao-soi", { content, before: ["/food"] });
+  const trigger = page.getByRole("button", { name }).first();
+  const shown = page.getByRole("dialog");
+  await trigger.click();
+  await expect.element(shown).toBeVisible();
+  expect(app.address()).toBe("/food/khao-soi");
+  app.router.history.back();
+  await expect.element(shown).not.toBeInTheDocument();
+  expect(app.address()).toBe("/food/khao-soi");
+  await expect.element(trigger).toHaveFocus();
+  app.router.history.back();
+  await expect.poll(app.address).toBe("/food");
+});
+
+test.each(["Close", "{Escape}"])(
+  "after %s, the browser's Back leads from the dish to Food at once",
+  async (way) => {
+    const app = await mountApp("/food/khao-soi", { content, before: ["/food"] });
+    await page.getByRole("button", { name: "Show the vendor" }).click();
+    const shown = page.getByRole("dialog");
+    await expect.element(shown).toBeVisible();
+    if (way === "Close") await shown.getByRole("button", { name: way }).click();
+    else await userEvent.keyboard(way);
+    await expect.element(shown).not.toBeInTheDocument();
+    await expect.poll(() => app.router.history.location.state.shownOver).toBeUndefined();
+    expect(app.address()).toBe("/food/khao-soi");
+    app.router.history.back();
+    await expect.poll(app.address).toBe("/food");
+  },
+);
+
+test.each([390, 1280])(
+  "at %i px a dish says what it is, there and for the vendor",
+  async (width) => {
+    await page.viewport(width, 800);
+    await mountApp("/food/khao-soi", { content });
+    const dish = await frozenCatalog.getDish("khao-soi");
+    if (dish === undefined) throw new Error("the pack has no Khao soi");
+    await expect.element(page.getByRole("main").getByText(dish.description)).toBeVisible();
+    await expect.element(page.getByText(notEverything)).toBeVisible();
+    expect(document.querySelector('main [data-slot="dish-picture"]')).not.toBeNull();
+    await page.getByRole("button", { name: "Show the vendor" }).first().click();
+    await expect.element(page.getByRole("dialog").getByText(dish.description)).toBeVisible();
+    await expect.element(page.getByRole("dialog").getByText(notEverything)).toBeVisible();
+  },
+);
+
+test("on a phone the arrow leads back to the place in Food where the dish was opened", async () => {
+  await page.viewport(390, 640);
+  const app = await mountApp("/food", { content });
+  const row = page.getByRole("link", { name: "Boat noodles", exact: true });
+  await expect.element(row).toBeInTheDocument();
+  const scrolled = new Promise((resolve) => {
+    document.addEventListener("scroll", () => requestAnimationFrame(resolve), { once: true });
+  });
+  row.element().scrollIntoView({ block: "center" });
+  await scrolled;
+  const place = window.scrollY;
+  expect(place).toBeGreaterThan(300);
+  row.element().dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+  await page.getByRole("link", { name: "Back to Food", exact: true }).click();
+  await expect.poll(app.address).toBe("/food");
+  await expect.poll(() => window.scrollY).toBe(place);
+});
+
+test.each([
+  [320, 568, 1],
+  [360, 740, 2],
+  [1024, 768, 1],
+  [1280, 800, 1],
+])(
+  "at %i x %i and zoom %i the longest line about a dish is all there",
+  async (width, height, zoom) => {
+    await page.viewport(width, height);
+    const { description } = worstCaseDish();
+    const getDish: typeof frozenCatalog.getDish = async (slug) => {
+      const dish = await frozenCatalog.getDish(slug);
+      return dish && { ...dish, description };
+    };
+    await mountApp("/food/pad-kra-pao", { content: { ...content, getDish } });
+    const line = page.getByRole("main").getByText(description);
+    await expect.element(line).toBeVisible();
+    if (zoom > 1) await zoomText(zoom);
+    const main = page.getByRole("main").element();
+    if (width < 1000) expectNoHorizontalOverflow(main);
+    expectReadable(main);
+    const words = document.querySelector(
+      'main [data-slot="tone-syllables"], main [data-slot="stage-row"]',
+    );
+    if (words === null) throw new Error("the page has no order");
+    expect(boxOf(words).top).toBeGreaterThanOrEqual(
+      boxOf(page.getByText(notEverything).element()).bottom,
+    );
+    expect(
+      document.querySelector('main [data-slot="dish-picture"]:not([aria-hidden="true"])'),
+    ).toBeNull();
+  },
+);
+
+test.each([
+  [320, 568, "pad-kra-pao"],
+  [320, 568, "boat-noodles"],
+  [360, 640, "pad-kra-pao"],
+  [375, 667, "pad-kra-pao"],
+])(
+  "at %i x %i the whole order of %s stands above the buttons, and Back works",
+  async (width, height, slug) => {
+    await page.viewport(width, height);
+    const app = await mountApp(`/food/${slug}`, { content });
+    await expect.element(page.getByText(notEverything)).toBeVisible();
+    const lastWord = [...document.querySelectorAll('main [data-slot="tone-syllables"] *')]
+      .filter((part) => part.childElementCount === 0 && part.textContent !== "")
+      .at(-1);
+    const footer = document.querySelector('[data-slot="screen-footer"]');
+    if (lastWord === undefined || footer === null) throw new Error("the page has no order");
+    expect(boxOf(lastWord).bottom).toBeLessThanOrEqual(boxOf(footer).top);
+    await page.getByRole("link", { name: "Back to Food", exact: true }).click();
+    await expect.poll(app.address).toBe("/food");
+  },
+);
+
+test.each([
+  [320, 568],
+  [390, 844],
+  [1280, 720],
+  [1280, 800],
+])(
+  "at %i x %i the note about the order is on the page, not for the vendor",
+  async (width, height) => {
+    await page.viewport(width, height);
+    const note = "A fried egg is usually not included, so ask for one and pay a little more.";
+    const dishes = (await frozenCatalog.listDishes()).map((dish) => ({ ...dish, note }));
+    const noted = {
+      ...content,
+      listDishes: async () => dishes,
+      getDish: async (slug: string) => dishes.find((dish) => dish.slug === slug),
+    };
+    await mountApp("/food/pad-kra-pao", { content: noted });
+    await expect.element(page.getByRole("main").getByText(note, { exact: false })).toBeVisible();
+    const words = document.querySelector(
+      'main [data-slot="tone-syllables"], main [data-slot="stage-row"]',
+    );
+    if (words === null) throw new Error("the page has no order");
+    const above = page.getByText(note, { exact: false }).element();
+    expect(boxOf(above).bottom).toBeLessThanOrEqual(boxOf(words).top);
+    await page.getByRole("button", { name: "Show the vendor" }).first().click();
+    await expect.element(page.getByRole("dialog")).toBeVisible();
+    await expect
+      .element(page.getByRole("dialog").getByText(note, { exact: false }))
+      .not.toBeInTheDocument();
+  },
+);
