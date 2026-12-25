@@ -1,7 +1,7 @@
 import { createContentCatalog } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
-import { extraWords } from "../src/features/words/extra-words.ts";
+import { extraDishWords, extraWords } from "../src/features/words/extra-words.ts";
 import { findWords, isNothing } from "../src/features/words/find-words.ts";
 
 const {
@@ -70,12 +70,29 @@ test.each([
   ["pad thai", "pad-thai"],
   ["fried rice", "khao-pad"],
   ["chicken rice", "khao-man-gai"],
+  ["can i have fried rice", "khao-pad"],
+  ["one fried rice please", "khao-pad"],
   ["i want to eat noodles", "boat-noodles"],
   ["sticky rice", "sticky-rice"],
   ["thai tea", "thai-iced-tea"],
   ["congee", "joke"],
 ])("“%s” finds the dish %s first", (typed, slug) => {
   expect(slugs(typed)[0]).toBe(slug);
+});
+
+test("a question about what is there finds no dish, because a description does not name everything", () => {
+  const typed = [
+    "what is in pad thai",
+    "is there soy",
+    "is there garlic",
+    "are there eggs",
+    "is there coconut",
+    "noodles without shrimp",
+    "pad thai no egg",
+    "peanuts",
+  ];
+  expect(typed.flatMap(slugs)).toEqual([]);
+  expect(phraseIds("is there wifi")).toEqual(["wifi-password"]);
 });
 
 test("every dish is the first dish for its own name", () => {
@@ -95,12 +112,8 @@ test("every phrase is the first result for its own meaning", () => {
 });
 
 test("every extra word finds its phrase or dish", () => {
-  const missed = Object.entries(extraWords).flatMap(([id, words]) =>
-    words
-      .filter((word) => ![...phraseIds(word), ...slugs(word)].includes(id))
-      .map((word) => `${word}: ${id}`),
-  );
-  expect(missed).toEqual([]);
+  expect(missed(extraWords, phraseIds)).toEqual([]);
+  expect(missed(extraDishWords, slugs)).toEqual([]);
 });
 
 test("a search about an allergy finds nothing, because no result is an answer to it", () => {
@@ -146,6 +159,15 @@ test("a question about what is in the food finds words, and no phrase that looks
   expect(typed.flatMap((text) => [...phraseIds(text), ...slugs(text)])).toEqual([]);
   expect(find("does this have egg").words.map(({ word }) => word.meaning)).toContain("egg");
 });
+
+function missed(
+  lists: Readonly<Record<string, readonly string[]>>,
+  idsOf: (text: string) => readonly string[],
+): readonly string[] {
+  return Object.entries(lists).flatMap(([id, words]) =>
+    words.filter((word) => !idsOf(word).includes(id)).map((word) => `${word}: ${id}`),
+  );
+}
 
 function find(text: string) {
   const found = findWords({ sets, phrases, topics, dishes }, text);

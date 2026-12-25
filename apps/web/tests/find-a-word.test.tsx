@@ -77,7 +77,7 @@ test("nothing found says so, and Clear and Escape bring the list back", async ()
   await field().fill("elephant");
   await expect
     .element(page.getByRole("status"))
-    .toHaveTextContent("No word, phrase or dish for “elephant” here. Try another word.");
+    .toHaveTextContent("Nothing found for “elephant”. Try another word.");
   expect(headings().length).toBeGreaterThan(1);
   await page.getByRole("button", { name: "Clear" }).click();
   await expect.element(field()).toHaveFocus();
@@ -106,8 +106,8 @@ test.each([390, 1280])(
 );
 
 test.each([
-  ["over locked words", {}, ["Order food", "Words"]],
-  ["under words that are open", withPass, ["Words", "Order food"]],
+  ["over locked words", {}, ["How to order", "Words"]],
+  ["under words that are open", withPass, ["Words", "How to order"]],
 ])("dishes stand %s", async (_where, setup, order) => {
   await open({ ...setup, content: withDishes });
   await field().fill("coconut");

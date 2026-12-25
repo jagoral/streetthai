@@ -8,6 +8,8 @@ export interface Matching {
   isNamed(english: string): boolean;
   /** Whether a phrase may be a result, which it may not when it would look like an answer. */
   readonly hasPhrases: boolean;
+  /** Whether a dish may be a result, which it may not for a question about what is there or in the food. */
+  readonly hasDishes: boolean;
   /** Whether the text fits only in its explanation, or through another English word. */
   isAside(english: string): boolean;
   /** The lower, the better. `exact` is the best. */
@@ -48,6 +50,7 @@ export function matchText(text: string): Matching | undefined {
     isNamed: (english) =>
       [...forms, ...others.flatMap(withPlurals)].some((form) => hasWhole(english, form)),
     hasPhrases: true,
+    hasDishes: true,
     isAside: (english) => rank(english) >= onlyExplained,
     rank,
   };
@@ -95,9 +98,13 @@ export function matchWords(text: string): Matching | undefined {
     fits,
     isNamed: (english) => fits(english),
     hasPhrases: !asksWhatIsInside.test(typed.join(" ")),
+    hasDishes: !asksWhatIsInside.test(typed.join(" ")) && !asksWhatIsThere.test(typed.join(" ")),
     isAside: (english) => !fits(english.replaceAll(/\(.*?\)/g, "")),
-    rank: (english) =>
-      typed.filter((word) => !clausesOf(english).some((clause) => isIn(clause, word))).length,
+    rank(english) {
+      const missing = typed.filter((word) => !clausesOf(english).some((one) => isIn(one, word)));
+      if (looked.length === 1 || !hasWhole(english, whole)) return missing.length;
+      return missing.length - (plain(english).startsWith(whole) ? 0.75 : 0.5);
+    },
   };
 }
 
@@ -124,7 +131,10 @@ const no = "no";
 
 /** "Is there pork in this", "does it have egg" and "is it safe": only a person who knows the food can say. */
 const asksWhatIsInside =
-  /\bin (?:this|it|that|these|here)\b|\b(?:this|it|that|these|dish|food) (?:have|has|contain|contains)\b|\bsafe\b|\bis (?:this|it|that|there) (?:any )?(?:pork|beef|meat|chicken|eggs?|fish|shrimps?|prawns?|milk)\b/;
+  /\bin (?:this|it|that|these|here)\b|\b(?:this|it|that|these|dish|food) (?:have|has|contain|contains)\b|\bsafe\b|\bwhat is in\b|\b(?:is|are) (?:this|it|that|there|these) (?:any )?(?:pork|beef|meat|chicken|eggs?|fish|shrimps?|prawns?|milk)\b/;
+
+/** "Are there eggs" and "is there soy": the description of a dish does not name everything in it. */
+const asksWhatIsThere = /\b(?:is|are) there\b|\b(?:is|are) (?:this|it|that|these)\b/;
 
 const fullForms: ReadonlyMap<string, readonly string[]> = new Map([
   ["not", [no]],
@@ -160,7 +170,7 @@ const smallWords: ReadonlySet<string> = new Set(
     "is are am was were be do does did have has had can could will would shall should may must",
     "what where when who which how much many",
     "want need like get find go look looking take bring give show make buy eat drink",
-    "nearest closest near nearby please",
+    "nearest closest near nearby please one two three four",
   ].flatMap((line) => line.split(" ")),
 );
 

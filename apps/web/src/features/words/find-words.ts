@@ -5,7 +5,7 @@ import type {
   WordSetSummary,
   WordSummary,
 } from "@streetthai/content";
-import { extraWords } from "./extra-words.ts";
+import { extraDishWords, extraWords } from "./extra-words.ts";
 import { endsInNo, exact, matchText, matchWords, type Matching } from "./matching.ts";
 
 export interface FoundWord {
@@ -72,7 +72,7 @@ export function countFound({ words, sets, phrases, dishes }: Omit<Found, "setsFi
 
 function look(
   { sets, phrases, topics, dishes }: FindIn,
-  { fits, isNamed, isAside, rank, hasPhrases }: Matching,
+  { fits, isNamed, isAside, rank, hasPhrases, hasDishes }: Matching,
 ): Found {
   const order = (one: Ranked, other: Ranked) =>
     Number(rank(one.meaning) !== exact) - Number(rank(other.meaning) !== exact) ||
@@ -99,8 +99,8 @@ function look(
     dishes: dishes
       .filter(
         (dish) =>
-          hasPhrases &&
-          fits(textOf(dish), [asOneWord(dish.name), ...(extraWords[dish.slug] ?? [])]),
+          hasDishes &&
+          fits(textOf(dish), [asOneWord(dish.name), ...(extraDishWords[dish.slug] ?? [])]),
       )
       .toSorted((one, other) => rankOf(one) - rankOf(other)),
   };

@@ -109,7 +109,7 @@ export function FoundWords({ found, source, playsPhrases = false, children }: Fo
     </FoundPart>
   );
   const dishes = found.dishes.length > 0 && (
-    <FoundPart heading="Order food" note={undefined}>
+    <FoundPart heading="How to order" note="A description does not name everything in a dish.">
       <ul className="@container">
         {found.dishes.map(({ slug, name, description }) => (
           <SilentRow
@@ -221,8 +221,7 @@ export function FoundStatus({ found, text }: FoundStatusProps) {
     <p role="status" className={hasNothing ? "pt-3.5 pb-2 text-ui-lead text-pretty" : "sr-only"}>
       {hasNothing ? (
         <>
-          No word, phrase or dish for “{text.trim()}” here.{" "}
-          <span className="inline-block">Try another word.</span>
+          Nothing found for “{text.trim()}”. <span className="inline-block">Try another word.</span>
         </>
       ) : (
         found && countFound(found)
