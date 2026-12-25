@@ -28,6 +28,7 @@ export function libraryOf(pack: StudioPack, overrides: Partial<Library> = {}): L
     published: [pack],
     reviews: {},
     secondReads: {},
+    replyMeanings: {},
     nativeList: { seed: 1, required: {} },
     nativeVerdicts: [],
     decisions: {},

@@ -25,7 +25,7 @@ export {
   ElevenLabsError,
   voiceIds,
 } from "./lib/elevenlabs.ts";
-export { storeLibraryTexts } from "./lib/library-files.ts";
+export { storeLibraryTexts, storeReplyMeanings } from "./lib/library-files.ts";
 export { limited } from "./lib/limit.ts";
 export { aiVoiceTags, createCutter, createMaster, type RunFfmpeg } from "./lib/mastering.ts";
 export { parseItemReport, type EarlierReport } from "./lib/parse/item-report.ts";
@@ -146,3 +146,11 @@ export { confirmedNotes, cultureNoteHash, StaleConfirmationError } from "./lib/c
 export { nativeVerdicts, ownerDecisions } from "./lib/verdicts.ts";
 export { aiApprovalsSchema, ExportRefusedError } from "./lib/parse/library-records.ts";
 export { secondReadsSchema } from "./lib/parse/second-reads.ts";
+export {
+  repliesWithoutMeanings,
+  replyHash,
+  storedMeanings,
+  type OpenReply,
+} from "./lib/reply-meanings.ts";
+export { deskOfReplies } from "./lib/reply-desk.ts";
+export type { ReplyMeanings } from "./lib/parse/reply-meanings.ts";

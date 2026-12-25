@@ -384,6 +384,7 @@ async function writeLibrary(root: string, library: Library): Promise<void> {
     [libraryFiles.reviews]: library.reviews,
     [libraryFiles.nativeList]: library.nativeList,
     [libraryFiles.secondReads]: library.secondReads,
+    [libraryFiles.replyMeanings]: library.replyMeanings,
     [libraryFiles.nativeVerdicts]: library.nativeVerdicts,
     [libraryFiles.decisions]: library.decisions,
     [libraryFiles.aiApprovals]: library.aiApprovals,

@@ -1,12 +1,14 @@
 import { createHash } from "node:crypto";
+import type { ReplyVariant } from "@streetthai/content";
 import type { LibraryCard } from "./map-lines.ts";
 
 /**
  * A hash of everything a Learner reads or hears in an item. Where it stands, whether it is free, its
- * layout and its clips are left out, so moving or recording a phrase keeps every verdict on its text.
+ * layout and its clips are left out, so moving or recording a phrase keeps every verdict on its text. So
+ * are the Word Meanings of its replies, which have a check of their own.
  */
 export function textHash(card: LibraryCard): string {
-  return hashOf(card, new Set(["id", "slug", "status", "firstRow", "clip"]));
+  return hashOf(withoutReplyMeanings(card), new Set(["id", "slug", "status", "firstRow", "clip"]));
 }
 
 /**
@@ -18,9 +20,9 @@ export function spokenHash(card: LibraryCard): string {
   return hashOf([male, female].map((line) => ({ thai: line?.thai, syllables: line?.syllables })));
 }
 
-/** A hash of the text and the clips of a card, which a spot-check is tied to. */
+/** A hash of the text and the clips of a card, which a spot-check is tied to. Nobody hears Word Meanings of a reply. */
 export function heardHash(card: LibraryCard): string {
-  return hashOf(card, new Set(["status", "firstRow"]));
+  return hashOf(withoutReplyMeanings(card), new Set(["status", "firstRow"]));
 }
 
 export function hashOf(value: object, leftOut: ReadonlySet<string> = new Set()): string {
@@ -32,4 +34,16 @@ export function hashOf(value: object, leftOut: ReadonlySet<string> = new Set()):
     );
   });
   return createHash("sha256").update(text).digest("hex");
+}
+
+/** A reply without the Word Meanings of either voice. */
+export function withoutMeanings(reply: ReplyVariant): ReplyVariant {
+  const { wordMeanings: _his, ...male } = reply.lines.male;
+  const { wordMeanings: _hers, ...female } = reply.lines.female;
+  return { ...reply, lines: { male, female } };
+}
+
+function withoutReplyMeanings(card: LibraryCard): LibraryCard {
+  if (!("replyVariants" in card)) return card;
+  return { ...card, replyVariants: card.replyVariants.map(withoutMeanings) };
 }
