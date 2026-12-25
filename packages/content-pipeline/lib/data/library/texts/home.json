@@ -175,14 +175,14 @@
     "line": "พัสดุ=pát:h-sà:l-dù:l=parcel มา=maa:m=come หรือ=rʉ̌ʉ:r=or ยัง=yang:m=not_yet *",
     "replies": [
       {
-        "meaning": "Yes, sign here.",
-        "question": false,
-        "line": "มา=maa:m แล้ว=lɛ́ɛo:h _ เซ็น=sen:m ตรงนี้=dtrong:m-níi:h เลย=ləəi:m *"
-      },
-      {
         "meaning": "Not yet.",
         "question": false,
         "line": "ยัง=yang:m ไม่=mâi:f มา=maa:m เลย=ləəi:m *"
+      },
+      {
+        "meaning": "Yes, sign here.",
+        "question": false,
+        "line": "มา=maa:m แล้ว=lɛ́ɛo:h _ เซ็น=sen:m ตรงนี้=dtrong:m-níi:h เลย=ləəi:m *"
       }
     ]
   },
@@ -192,14 +192,14 @@
     "line": "โอน=oon:m=transfer แล้ว=lɛ́ɛo:h=already นะ=ná:h=okay? *",
     "replies": [
       {
-        "meaning": "Send me the slip too, please.",
-        "question": false,
-        "line": "ส่ง=sòng:l สลิป=sà:l-líp:h มา=maa:m ด้วย=dûai:f นะ=ná:h *"
-      },
-      {
         "meaning": "The money's in, thank you.",
         "question": false,
         "line": "เงิน=ngən:m เข้า=kâo:f แล้ว=lɛ́ɛo:h _ ขอบคุณ=kɔ̀ɔp:l-kun:m *"
+      },
+      {
+        "meaning": "Send me the slip too, please.",
+        "question": false,
+        "line": "ส่ง=sòng:l สลิป=sà:l-líp:h มา=maa:m ด้วย=dûai:f นะ=ná:h *"
       }
     ]
   },
@@ -277,14 +277,14 @@
     "line": "ส้วม=sûam:f=toilet ตัน=dtan:m=blocked *",
     "replies": [
       {
-        "meaning": "I'll come and look.",
-        "question": false,
-        "line": "เดี๋ยว=dǐao:r ขึ้น=kʉ̂n:f ไป=bpai:m ดู=duu:m ให้=hâi:f นะ=ná:h *"
-      },
-      {
         "meaning": "Which room are you in?",
         "question": true,
         "line": "อยู่=yùu:l ห้อง=hɔ̂ng:f ไหน=nǎi:r *"
+      },
+      {
+        "meaning": "I'll come and look.",
+        "question": false,
+        "line": "เดี๋ยว=dǐao:r ขึ้น=kʉ̂n:f ไป=bpai:m ดู=duu:m ให้=hâi:f นะ=ná:h *"
       }
     ]
   },

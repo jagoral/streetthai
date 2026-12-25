@@ -927,7 +927,7 @@
     "date": "2026-12-25"
   },
   "brought-you-something": {
-    "textHash": "0652f6b2a50caa1d355575274a1705031ef48c376b6481f1ed62bfa177e96167",
+    "textHash": "499facf201eafd845f91c2f29adbabefb6b19345f4901abddf1df15b2c16434a",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -944,10 +944,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "build-be-at": {
     "textHash": "dd7ac9c4c6d44369dbd2da3c483e7f8dd1761522b6c73755b673913514f44a9e",
@@ -1814,10 +1814,10 @@
     "date": "2026-12-25"
   },
   "cant-go-today": {
-    "textHash": "63dc030f3ed254ea079285ad64539c433689f389d12e2fd38cb7dbb63f641d36",
+    "textHash": "e22e8c3858ed53eb56075a2002d16175876bbf8888bb3fd6585dbb97a70ebcaf",
     "verdict": "approve",
-    "risk": "medium",
-    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"วันนี้ไม่ได้ครับ\"."],
+    "risk": "low",
+    "reasons": [],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -1831,10 +1831,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "change-for-thousand": {
     "textHash": "ab17fa71bb2ddcedff47cbf56e3416cf4a73ba7097766b9af3f57e16dca0acb8",
@@ -2840,7 +2840,7 @@
     "date": "2026-12-25"
   },
   "food-not-here": {
-    "textHash": "a435b5056db014a4d0a2c95f7da7ed5e2c408483dc1ef1c43460e447e71e1652",
+    "textHash": "6a29a9a01f77c4bbd0b3c94c827a49025f90d3284598b656ed7395e85e825bce",
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
@@ -2860,10 +2860,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "for-four-people": {
     "textHash": "155908987b69f047b1f46bab8926aee9b4b6f0c1b35d8e5a82e8ee3daecc2f2b",
@@ -4679,34 +4679,30 @@
     "date": "2026-12-25"
   },
   "im-thirty": {
-    "textHash": "a90a4c32883f7b38964c31318a392d40f8289c2d3d30ce3f2f793765cfa4b6c0",
+    "textHash": "5655fc3a0c9d50f74dc77f95d8f643d9969395a63a00b8a5900b25b957cfadf6",
     "verdict": "approve",
-    "risk": "medium",
-    "reasons": [
-      "Reply 1 is a little awkward: the casual word for 'me' sits oddly with the polite ending, and the connecting words make it heavy. A shorter 'so you're older than me' would sound more natural.",
-      "Street reader (Claude Sonnet 5.6) would say \"ผมอายุสามสิบครับ\".",
-      "Street reader (Claude Sonnet 5.6), reply 1: Comparing ages, a Thai would more likely say the other person is then the older sibling, with a particle such as สิ, so this flat sentence sounds like a textbook."
-    ],
+    "risk": "low",
+    "reasons": [],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
       "wordOrder": 2,
       "register": 2,
       "brevity": 2,
-      "replies": 1,
+      "replies": 2,
       "consistency": 2
     },
     "reviewers": [
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "in-front-of-7-eleven": {
-    "textHash": "cffe3295e22f1c2ea71617112e4b4b85e0cd755a2a70e96571f1dcbf61da6535",
+    "textHash": "38b499213566ae886bb3c68c285d3df14a2d9c6612612138069e46abed582ef0",
     "verdict": "approve",
     "risk": "medium",
     "reasons": ["No dictionary we have knows \"เซเว่น\", which we spell see-wên."],
@@ -4723,10 +4719,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "internet-down": {
     "textHash": "f476408330297383f2bce7dca8a4ddd877abfdabf944ffe71b4148ea024b1d81",
@@ -7175,7 +7171,7 @@
     "date": "2026-12-25"
   },
   "order-holy-basil": {
-    "textHash": "dc9f44c50121c3477d13a978f0bc5e1bbe1675e30adb72ddaf3ae29aa8c4fc53",
+    "textHash": "9cdd93315f39a679f82b5749eea146b6606ca61d28435e22098fdb693b0cdf62",
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
@@ -7195,10 +7191,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "other-colours": {
     "textHash": "ac22acecb8c8c146df82cca6d8309f72d42d6193293d3b3469371e06d61b8c48",
@@ -7277,10 +7273,10 @@
     "date": "2026-12-25"
   },
   "parcel-arrived": {
-    "textHash": "461eef48d13df78e06590f4c64c462dae8251a5a25cbd2f0a76d7a89e569c784",
+    "textHash": "81bb64bef1478f56a50417f68ca16b3e406b3134d01c8aebcbbf1ef78039c337",
     "verdict": "approve",
     "risk": "medium",
-    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"มีพัสดุของผมไหมครับ\"."],
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"มีพัสดุมาส่งไหมครับ\"."],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -7294,10 +7290,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "pay-by-card": {
     "textHash": "4ff2159c1b960689ce7f20ee292533f2985ed303e7bd4fe033c2256e3b139187",
@@ -7690,7 +7686,7 @@
     "date": "2026-12-25"
   },
   "rent-transferred": {
-    "textHash": "5d5c5cad6df0fed90cee3f51dac004c546d1c6ca8d0da0913318af5bfca2ede2",
+    "textHash": "49dadf24c7e7b38ccbf002c429c7d38bd3e160bee66f497302c3029639658151",
     "verdict": "approve",
     "risk": "medium",
     "reasons": ["\"สลิป\" is said high, although its letters say low."],
@@ -7707,10 +7703,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "retired": {
     "textHash": "8c37f7499194dddbb344099ccb780c821fef0c3459b272e04aca4ef7c083c0a1",
@@ -9403,11 +9399,12 @@
     "date": "2026-12-25"
   },
   "toilet-blocked": {
-    "textHash": "796715903ddbc7eb918c39e8b9d4d011000bcf84d7bf4aa80858f1a539db6ca4",
+    "textHash": "838ad4683d00621093e1f73685ef614a1bfcb9d453bdf347564217926c1c52b8",
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
-      "Film subtitles have these words far more often in the order \"ขึ้น เดี๋ยว ไป ดู ให้ นะ\"."
+      "Film subtitles have these words far more often in the order \"ขึ้น เดี๋ยว ไป ดู ให้ นะ\".",
+      "Blind reader (Gemini 4 Neon), line: Understandable everyday Thai, though ส้วม sounds a bit blunt/earthy at a condo front desk where residents normally say ชักโครกตัน."
     ],
     "scores": {
       "meaning": 2,
@@ -9422,10 +9419,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "too-spicy": {
     "textHash": "546c26b68438b6c99a87417ca09b999d965f0a8bbf44c3bbc9bdd3811e1ea942",

@@ -1751,6 +1751,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "499facf201eafd845f91c2f29adbabefb6b19345f4901abddf1df15b2c16434a",
+      "backTranslation": {
+        "line": "I've brought you a little something. (a small gift, often from a trip; polite, male speaker)",
+        "replies": ["Thank you so much!", "You really didn't have to bring anything!"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "build-be-at": [
@@ -2915,6 +2934,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "e22e8c3858ed53eb56075a2002d16175876bbf8888bb3fd6585dbb97a70ebcaf",
+      "backTranslation": {
+        "line": "I can't go today. (could also be \"I can't come today\", as said to somebody who expects you; polite, male speaker)",
+        "replies": ["What a pity!", "Never mind. Next time, then."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "card-minimum": [
@@ -4914,6 +4952,28 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "6a29a9a01f77c4bbd0b3c94c827a49025f90d3284598b656ed7395e85e825bce",
+      "backTranslation": {
+        "line": "My food hasn't come yet. (polite, male speaker)",
+        "replies": [
+          "What did you order?",
+          "I'm very sorry. Please wait a moment. (polite, as from staff)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "for-four-people": [
@@ -7677,6 +7737,28 @@
       ],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "5655fc3a0c9d50f74dc77f95d8f643d9969395a63a00b8a5900b25b957cfadf6",
+      "backTranslation": {
+        "line": "I'm thirty. (polite, male speaker)",
+        "replies": [
+          "You look so young!",
+          "So you're older than me. (the word for \"I\" is the casual one that also means \"we\")"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "in-front-of-7-eleven": [
@@ -7717,6 +7799,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "38b499213566ae886bb3c68c285d3df14a2d9c6612612138069e46abed582ef0",
+      "backTranslation": {
+        "line": "I'm in front of the 7-Eleven. (polite, male speaker)",
+        "replies": ["Which 7-Eleven?", "Wait there, okay? I'm on my way."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "internet-down": [
@@ -11502,6 +11603,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "9cdd93315f39a679f82b5749eea146b6606ca61d28435e22098fdb693b0cdf62",
+      "backTranslation": {
+        "line": "Stir-fried holy basil with minced pork, no chilli, with an extra fried egg, please. (an order; polite, male speaker)",
+        "replies": ["Sure, just a moment.", "No chilli at all, right?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "other-colours": [
@@ -11712,6 +11832,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "81bb64bef1478f56a50417f68ca16b3e406b3134d01c8aebcbbf1ef78039c337",
+      "backTranslation": {
+        "line": "Has the parcel come yet? (polite, male speaker)",
+        "replies": ["It hasn't come yet.", "It's here. Please sign here."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "pay-by-card": [
@@ -12571,6 +12710,28 @@
       "backTranslation": {
         "line": "I've transferred the money.",
         "replies": ["Please send me the transfer slip too.", "The money has come in. Thank you."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "49dadf24c7e7b38ccbf002c429c7d38bd3e160bee66f497302c3029639658151",
+      "backTranslation": {
+        "line": "I've transferred the money. (money is left out; polite, male speaker)",
+        "replies": [
+          "The money has come in. Thank you.",
+          "Please send me the slip too. (the picture that proves the transfer)"
+        ]
       },
       "scores": {
         "meaning": 2,
@@ -16187,6 +16348,25 @@
           "I'll come up and have a look at it for you in a moment.",
           "Which room are you in?"
         ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "838ad4683d00621093e1f73685ef614a1bfcb9d453bdf347564217926c1c52b8",
+      "backTranslation": {
+        "line": "The toilet is blocked. (polite, male speaker)",
+        "replies": ["Which room are you in?", "I'll come up and have a look for you."]
       },
       "scores": {
         "meaning": 2,

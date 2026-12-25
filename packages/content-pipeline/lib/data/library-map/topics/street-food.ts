@@ -153,7 +153,7 @@ export const streetFood: MapTopic = {
           to: "vendor",
           verbs: ["put-in"],
           warnings: [],
-          replies: ["No chili at all, right?", "Sure, just a moment."],
+          replies: ["Sure, just a moment.", "No chili at all, right?"],
         },
         {
           id: "thats-all",
@@ -226,12 +226,12 @@ export const streetFood: MapTopic = {
           id: "food-not-here",
           meaning: "My food hasn't come yet.",
           intent: "Say politely that you are still waiting, without blaming anyone.",
-          hint: "The first reply is a full, polite apology from restaurant staff.",
+          hint: "The reply that says sorry is a full, polite apology from restaurant staff.",
           sentence: "statement",
           to: "vendor",
           verbs: [],
           warnings: [],
-          replies: ["Sorry, just a moment.", "What did you order?"],
+          replies: ["What did you order?", "Sorry, just a moment."],
         },
         {
           id: "too-spicy",

@@ -170,14 +170,14 @@
     "line": "อายุ=aa:m-yú:h=age สามสิบ=sǎam:r-sìp:l=thirty *",
     "replies": [
       {
-        "meaning": "So you're older than me.",
-        "question": false,
-        "line": "งั้น=ngán:h ก็=gɔ̂ɔ:f อายุ=aa:m-yú:h มาก=mâak:f กว่า=gwàa:l เรา=rao:m *"
-      },
-      {
         "meaning": "You look younger!",
         "question": false,
         "line": "หน้า=nâa:f เด็ก=dèk:l จัง=jang:m *"
+      },
+      {
+        "meaning": "So you're older than me.",
+        "question": false,
+        "line": "งั้น=ngán:h ก็=gɔ̂ɔ:f อายุ=aa:m-yú:h มาก=mâak:f กว่า=gwàa:l เรา=rao:m *"
       }
     ]
   },

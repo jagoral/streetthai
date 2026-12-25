@@ -49,7 +49,7 @@ export const visiting: MapTopic = {
           to: "friend",
           verbs: [],
           warnings: [],
-          replies: ["Oh, you didn't have to!", "Thank you so much."],
+          replies: ["Thank you so much.", "Oh, you didn't have to!"],
         },
         {
           id: "this-is-my-friend",
