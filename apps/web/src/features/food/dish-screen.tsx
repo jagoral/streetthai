@@ -9,7 +9,9 @@ import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
+import { isPlainClick } from "../../stage/list-stage.tsx";
 import { StageChoice } from "../../stage/stage-controls.tsx";
+import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import { ShowTheVendor } from "./show-the-vendor.tsx";
 
 export interface DishScreenProps {
@@ -18,6 +20,10 @@ export interface DishScreenProps {
   voice: Voice;
   onVoiceChange: (voice: Voice) => void;
   motion?: RideMotion | undefined;
+  /** Where the dish was opened. Back leads there. */
+  search?: DishSearch;
+  /** Hears that Back leads away. */
+  onBack?: () => void;
 }
 
 /**
@@ -27,7 +33,16 @@ export interface DishScreenProps {
  * Each polite word has its own stored sentence and clip; the page never splices a particle onto a
  * shared stem. The Thai script is only in Show the vendor.
  */
-export function DishScreen({ dish, audio, voice, onVoiceChange, motion }: DishScreenProps) {
+export function DishScreen({
+  dish,
+  audio,
+  voice,
+  onVoiceChange,
+  motion,
+  search = {},
+  onBack,
+}: DishScreenProps) {
+  const back = dishWayBack(search);
   const sentence = dish.sentences[voice];
   const playback = useClipPlayback({ audio, url: sentence.clip?.url });
   const ride = useBallRide({ playback, line: sentence, motion, carry: audio });
@@ -37,7 +52,14 @@ export function DishScreen({ dish, audio, voice, onVoiceChange, motion }: DishSc
       slot="dish-page"
       headerClassName="px-3"
       header={
-        <Link to="/food" aria-label="Back to Food" className={iconButtonClassName}>
+        <Link
+          {...back.link}
+          onClick={(event) => {
+            if (isPlainClick(event)) onBack?.();
+          }}
+          aria-label={`Back to ${back.name}`}
+          className={iconButtonClassName}
+        >
           <Chevron direction="back" className="size-5.5" />
         </Link>
       }
