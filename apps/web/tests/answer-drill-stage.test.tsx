@@ -75,7 +75,7 @@ test("a wrong pick is marked, and the title, choices and Play keep their places"
   expect(choiceStates().toSorted()).toEqual(["out", "picked", "right"]);
 });
 
-test("Slower comes after the pick, plays the answer slowly at once, and is off again at the next one", async () => {
+test("Slower comes after the pick, plays the answer slowly at once, and goes off when it ends", async () => {
   const mounted = mountAnswers({ onStage: true });
   const { audio } = mounted;
   const slower = page.getByRole("button", { name: "Slower" });
@@ -94,13 +94,17 @@ test("Slower comes after the pick, plays the answer slowly at once, and is off a
   expect(audio.speed).toBe(0.75);
   expect(audio.started.slice(heard)).toEqual([clip, clip]);
   audio.finish();
+  await expect.element(slower).toHaveAttribute("aria-pressed", "false");
+  await play().click();
+  expect(audio.speed).toBe(1);
+  audio.finish();
   await next().click();
   await answer(mounted, true);
   expect(audio.speed).toBe(1);
   await expect.element(slower).toHaveAttribute("aria-pressed", "false");
 });
 
-test("after Slower another voice waits for Play, and Slower stays on for it", async () => {
+test("after Slower another voice waits for Play and speaks at its real speed", async () => {
   const mounted = mountAnswers({ onStage: true });
   const { audio } = mounted;
   await answer(mounted);
@@ -113,7 +117,7 @@ test("after Slower another voice waits for Play, and Slower stays on for it", as
   expect(audio.started).toHaveLength(started);
   await other.click();
   expect(audio.started).toHaveLength(started + 1);
-  expect(audio.speed).toBe(0.75);
+  expect(audio.speed).toBe(1);
 });
 
 test("the other voice says the same answer", async () => {

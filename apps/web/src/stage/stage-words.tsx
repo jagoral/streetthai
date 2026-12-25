@@ -35,6 +35,8 @@ export interface StageWordsProps {
   look?: LineLook;
   /** The meaning of each word, on one line under the strokes of its row. */
   meanings?: readonly string[] | undefined;
+  /** The words whose meaning stands out, by their place in the line, such as the number in a price. */
+  marked?: ReadonlySet<number> | undefined;
   /** The ball that rides these strokes. Leave it out for a line that has no clip. */
   ride?: BallRide | undefined;
   /** Stands the line in the middle of its space instead of at the top. */
@@ -58,6 +60,7 @@ export function StageWords({
   firstRow,
   look = "stage",
   meanings,
+  marked,
   ride,
   centred = false,
   restsAtEnd = false,
@@ -133,7 +136,11 @@ export function StageWords({
               </li>
             ))}
           </ul>
-          <TextRuler texts={meanings} className={meaningType} onWidths={setMeaningWidths} />
+          <TextRuler
+            texts={meanings}
+            className={marked === undefined ? meaningType : markedType}
+            onWidths={setMeaningWidths}
+          />
         </>
       )}
       {line !== undefined && (
@@ -156,7 +163,7 @@ export function StageWords({
               openings={openings.slice(from, to)}
               meanings={
                 meanings && {
-                  ...meaningsOf(syllables, { from, to }, meanings, meaningWidths),
+                  ...meaningsOf(syllables, { from, to }, meanings, meaningWidths, marked),
                   scale,
                 }
               }
@@ -188,6 +195,8 @@ export interface RowMeanings {
   readonly texts: readonly string[];
   /** The width of each text in px. A wide one moves the next word on. */
   readonly widths: readonly number[];
+  /** Whether each text stands out. */
+  readonly marks?: readonly boolean[];
   /** How much larger than usual the learner reads text. */
   readonly scale: number;
 }
@@ -240,7 +249,9 @@ export function WordRow({
               data-slot="word-meaning"
               className={cn(
                 "absolute left-0 font-interface text-muted-foreground motion-safe:animate-meaning-in",
-                meaningType,
+                meanings.marks?.[starts.indexOf(index)] === true
+                  ? cn(markedType, "text-foreground")
+                  : meaningType,
               )}
               style={{ top: size.rowHeight + meaningTop * meanings.scale }}
             >
@@ -255,6 +266,7 @@ export function WordRow({
 
 const gaps = { word: lineWordGap, join: lineJoinGap } as const;
 const meaningType = "text-ui-md font-normal";
+const markedType = "text-ui-md font-medium";
 const meaningGap = 14;
 const meaningTop = 10;
 const meaningHeight = 32;
@@ -284,10 +296,15 @@ function meaningsOf(
   { from, to }: RowPart,
   texts: readonly string[],
   widths: readonly number[],
-): Pick<RowMeanings, "texts" | "widths"> {
+  marked: ReadonlySet<number> | undefined,
+): Omit<RowMeanings, "scale"> {
   const first = spokenWords(syllables.slice(0, from)).length;
   const last = first + spokenWords(syllables.slice(from, to)).length;
-  return { texts: texts.slice(first, last), widths: widths.slice(first, last) };
+  return {
+    texts: texts.slice(first, last),
+    widths: widths.slice(first, last),
+    marks: texts.slice(first, last).map((_text, place) => marked?.has(first + place) === true),
+  };
 }
 
 interface RowPart {

@@ -1,7 +1,9 @@
+import { numberWords, type PriceItem } from "@streetthai/content";
 import {
   useEffect,
   useId,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   type MouseEvent,
@@ -12,19 +14,26 @@ import { iconButtonClassName } from "../../components/action-class.ts";
 import { CloseIcon } from "../../components/close-icon.tsx";
 import { PlayButton } from "../../components/play-button.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
+import { SlowerToggle } from "../../components/slower-toggle.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
 import { browserMotion, type RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
+import { AnswerWords } from "../answer-drill/answer-words.tsx";
+import { useSlowerEnd, useSlowReplay } from "../answer-drill/use-slow-replay.ts";
 import { AmountTiles } from "./amount-tiles.tsx";
 import { bendLine } from "./bend-line.ts";
 import { ExitLink } from "./exit-link.tsx";
+import { numberSum } from "./number-sum.ts";
+import { PriceSum } from "./price-sum.tsx";
 import type { PricesExit } from "./prices-search.ts";
 import type { PriceQuestion } from "./price-questions.ts";
 import { SoundLine, soundLineSize } from "./sound-line.tsx";
 import { useFirstHearing } from "./use-first-hearing.ts";
 
 export interface PriceQuestionScreenProps {
+  /** Every price, which gives the full form of a number that was said short. */
+  prices: readonly PriceItem[];
   question: PriceQuestion;
   position: number;
   total: number;
@@ -43,10 +52,12 @@ export interface PriceQuestionScreenProps {
 /**
  * One price on a phone. Before the pick the vendor's line is a thin straight line, and its words and
  * strokes are not in the page at all. The amounts wait until the clip was heard once. After the pick
- * the line bends into the strokes, Play opens into Next with a small Play beside it, and the amounts
+ * the line bends into the strokes, each word shows its meaning, one line says how the number words make the
+ * amount, on a crowded page above the words, Play opens into Next with a small Play beside it, and the amounts
  * keep their places. Key it by the question.
  */
 export function PriceQuestionScreen({
+  prices,
   question: { amount, line, clipUrl, options, voice },
   position,
   total,
@@ -60,12 +71,17 @@ export function PriceQuestionScreen({
   motion = browserMotion,
 }: PriceQuestionScreenProps) {
   const [isTight, setIsTight] = useState(false);
+  const slow = useSlowReplay();
   const { playback, sound, isHeard, play } = useFirstHearing({
     audio,
     url: clipUrl,
     playsByItself,
+    replay: slow.options,
     motion,
   });
+  useSlowerEnd(slow, playback.status);
+  const sum = useMemo(() => numberSum(line, amount, prices), [amount, line, prices]);
+  const numbers = useMemo(() => new Set(numberWords(line).map(({ from }) => from)), [line]);
   const ride = useBallRide({ playback, line, motion });
   const area = useRef<HTMLElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
@@ -111,10 +127,16 @@ export function PriceQuestionScreen({
             <QuietButton onClick={onSkip}>Skip</QuietButton>
           </div>
         ) : isAnswered ? (
-          <div key="answered" className="flex items-center gap-3 pt-6.5 pb-1.5">
+          <div
+            key="answered"
+            className="scroll-fade-bottom flex items-center gap-3 pt-6.5 pb-1.5 @max-[10rem]:gap-2"
+          >
             <PillButton onClick={onNext} className="min-w-0 flex-1 animate-ball-to-pill">
               Next
             </PillButton>
+            <div className="@max-[13rem]:hidden">
+              <SlowerToggle slower={slow.isSlower} onSlowerChange={slow.onSlowerChange} />
+            </div>
             <div className="motion-safe:animate-in motion-safe:duration-260 motion-safe:ease-settle motion-safe:fade-in-0 motion-safe:zoom-in-75">
               {status === "failed" ? (
                 <TryAgainButton onClick={play} />
@@ -176,6 +198,11 @@ export function PriceQuestionScreen({
             <div role="alert" className="flex flex-col gap-3.5">
               <SoundOffIcon />
               <p className="text-ui-lead-lg">{couldNotPlay}</p>
+            </div>
+          ) : isAnswered && sum !== undefined ? (
+            <div className="flex flex-col pt-3 pb-4">
+              <AnswerWords line={line} largest={isTight ? 19 : 30} ride={ride} marked={numbers} />
+              <PriceSum sum={sum} className={isTight ? "order-first pb-5" : "pt-3"} />
             </div>
           ) : isAnswered ? (
             <ToneSyllables

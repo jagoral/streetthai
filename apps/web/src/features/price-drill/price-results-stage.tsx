@@ -13,6 +13,8 @@ import { WordRow } from "../../stage/stage-words.tsx";
 import { StageClipError } from "../phrases/phrase-stage.tsx";
 import { ExitLink } from "./exit-link.tsx";
 import type { PricesExit } from "./prices-search.ts";
+import { numberSum, type NumberSum } from "./number-sum.ts";
+import { PriceSum } from "./price-sum.tsx";
 import { Baht } from "./baht.tsx";
 import { formatBaht } from "./price-format.ts";
 import { useOneOfMany } from "./use-one-of-many.ts";
@@ -154,6 +156,7 @@ export function PriceResultsStage({
                   <MissedCard
                     price={price}
                     line={price.line}
+                    sum={numberSum(price.line, price.question.amount, prices)}
                     word={Math.min(shared, words[place] ?? shared)}
                     playback={playbackOf(price.question.id)}
                     onToggle={() => toggle(price.question.id, price.line.clip?.url)}
@@ -259,6 +262,7 @@ function Score({ correct, total, size, text, gap, heading }: ScoreProps) {
 interface MissedCardProps {
   price: MissedPrice;
   line: SpokenLine;
+  sum: NumberSum | undefined;
   /** The word size in px. */
   word: number;
   playback: ClipPlayback;
@@ -269,6 +273,7 @@ interface MissedCardProps {
 function MissedCard({
   price: { question, picked },
   line,
+  sum,
   word,
   playback,
   onToggle,
@@ -281,7 +286,7 @@ function MissedCard({
     <button
       type="button"
       data-practice=""
-      aria-label={`Play: It was ${question.amount} baht. You picked ${picked} baht.`}
+      aria-label={`Play: It was ${question.amount} baht. You picked ${picked} baht.${sum === undefined ? "" : ` ${sum.parts} = ${sum.amount}.`}`}
       aria-pressed={isPlaying}
       onClick={onToggle}
       className="flex w-full flex-col rounded-[1.75rem] bg-card px-5.5 pt-4.5 pb-3 text-left text-card-foreground transition-[scale,background-color] duration-120 ease-settle [--background:var(--card)] active:scale-98 snug:px-6.5 snug:pt-5.5 snug:pb-4 roomy:px-7 roomy:pt-6 roomy:pb-4.5 grand:px-8.5 grand:pt-7.5 grand:pb-6 focus-visible:-outline-offset-2 motion-reduce:active:scale-100"
@@ -320,6 +325,7 @@ function MissedCard({
         <WordRow syllables={line.syllables} size={size} ride={ride} isFirst={false} />
         <RidingBall ride={ride} size={size} />
       </span>
+      {sum !== undefined && <PriceSum sum={sum} className="pt-1" />}
     </button>
   );
 }

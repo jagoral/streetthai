@@ -4,6 +4,7 @@ import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { PriceDrillScreen } from "../src/features/price-drill/price-drill-screen.tsx";
+import { createStageMemory, type StageMemory } from "../src/stage/stage-memory.ts";
 import { centreOf, expectNear, mountPaths, slot, useRidePage } from "./ball-ride-harness.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
@@ -235,15 +236,25 @@ interface MountOptions {
   items?: readonly PriceItem[];
   motion?: FakeRideMotion;
   isStrict?: boolean;
+  memory?: StageMemory;
 }
 
 function mountDrill({
   items = prices,
   motion = new FakeRideMotion(),
   isStrict = false,
+  memory = createStageMemory(),
 }: MountOptions = {}): MountedDrill {
   const audio = new FakeAudioPlayer();
-  const drill = <PriceDrillScreen prices={items} audio={audio} exit={toPhrases} motion={motion} />;
+  const drill = (
+    <PriceDrillScreen
+      prices={items}
+      audio={audio}
+      memory={memory}
+      exit={toPhrases}
+      motion={motion}
+    />
+  );
   mountPaths({
     initialPath: "/prices",
     routes: [

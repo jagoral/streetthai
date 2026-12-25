@@ -1,3 +1,4 @@
+import type { PriceItem } from "@streetthai/content";
 import { useEffect, useId, useRef, type MouseEvent } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
@@ -9,6 +10,8 @@ import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { ExitLink } from "./exit-link.tsx";
 import type { PricesExit } from "./prices-search.ts";
+import { numberSum, type NumberSum } from "./number-sum.ts";
+import { PriceSum } from "./price-sum.tsx";
 import { formatBaht } from "./price-format.ts";
 import { PillButton, pillLook, QuietButton, quietLook } from "./price-question-screen.tsx";
 import type { MissedPrice } from "./price-run.ts";
@@ -18,6 +21,7 @@ import { useOneOfMany } from "./use-one-of-many.ts";
 
 export interface PriceResultsScreenProps {
   turns: PriceTurns;
+  prices: readonly PriceItem[];
   audio: AudioPlayer;
   exit: PricesExit;
   /** Asks the missed prices again. */
@@ -33,6 +37,7 @@ export interface PriceResultsScreenProps {
  */
 export function PriceResultsScreen({
   turns,
+  prices,
   audio,
   exit,
   onRetry,
@@ -107,6 +112,7 @@ export function PriceResultsScreen({
                 <MissedRow
                   key={price.question.id}
                   price={price}
+                  sum={numberSum(price.question.line, price.question.amount, prices)}
                   playback={playbackOf(price.question.id)}
                   isActive={price.question.id === activeId}
                   onToggle={() => toggle(price.question.id, price.question.clipUrl)}
@@ -124,6 +130,7 @@ export function PriceResultsScreen({
 
 interface MissedRowProps {
   price: MissedPrice;
+  sum: NumberSum | undefined;
   playback: ClipPlayback;
   /** Whether the ring waits on this row. */
   isActive: boolean;
@@ -133,6 +140,7 @@ interface MissedRowProps {
 
 function MissedRow({
   price: { question, picked },
+  sum,
   playback,
   isActive,
   onToggle,
@@ -141,7 +149,7 @@ function MissedRow({
   const soundId = useId();
   const ride = useBallRide({ playback, line: question.line, motion });
   return (
-    <li data-slot="missed-price" className="relative px-3 py-1.5">
+    <li data-slot="missed-price" className="relative px-3 py-2.5">
       <PlaySurface
         playback={playback}
         meaning={`It was ${question.amount} baht. You picked ${picked} baht.`}
@@ -159,6 +167,7 @@ function MissedRow({
             size="list"
             ride={isActive ? ride : undefined}
           />
+          {sum !== undefined && <PriceSum sum={sum} className="pt-1" />}
         </div>
         <ClipError playback={playback} className="text-left" />
       </div>
