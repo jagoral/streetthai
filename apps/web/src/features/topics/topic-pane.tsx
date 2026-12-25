@@ -6,7 +6,13 @@ import { Chevron } from "../../components/chevron.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import type { FocusReturn } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
-import { ListPane, ListRow, isPlainClick, useRowSteps } from "../../stage/list-stage.tsx";
+import {
+  ListPane,
+  ListRow,
+  isPlainClick,
+  takesEnterOnOpenRow,
+  useRowSteps,
+} from "../../stage/list-stage.tsx";
 import { KeyHint } from "../../stage/stage-controls.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
@@ -44,7 +50,8 @@ export interface TopicPaneProps {
 /**
  * The phrases of one Topic beside the open one, under the names of their Scenes. A Build-up stands over the
  * Scene that it ends in. A click opens a phrase
- * and plays it. Up and Down open the next one silently and stay in the Topic. Escape and the arrow go
+ * and plays it. Up and Down open the next one silently and stay in the Topic. Enter on the row of the open
+ * phrase goes on as Down does, and plays the last one. Escape and the arrow go
  * back to the Topic, or to the Word Set or the simple phrase that opened the phrase. In the Topic the focus
  * is on what opened the phrase, or on the row of the phrase that the Learner has moved on to.
  */
@@ -94,22 +101,29 @@ export function TopicPane({
   useEffect(() => {
     if (leadsToTopic && openId !== undefined) focusReturn.follow(phrasesOf(topic.id), openId);
   }, [focusReturn, leadsToTopic, openId, topic.id]);
+  const at = rows.findIndex(({ key }) => key === openId);
   const step = useRowSteps(
     rows,
-    rows.findIndex(({ key }) => key === openId),
+    at,
     ({ link }) => void navigate({ ...link, replace: true, resetScroll: false }),
   );
   useEffect(() => {
     memory.lastOpen.set(topicsList, topic.id);
   }, [memory, topic.id]);
-  useStageKeys({
-    ArrowDown: () => step(1),
-    ArrowUp: () => step(-1),
-    Escape: () => {
-      goBack();
-      void navigate(back);
+  const isPhrase = topic.scenes.some(({ phrases }) => phrases.some(({ id }) => id === openId));
+  const goOn = at === rows.length - 1 ? () => onReplay?.() : () => step(1);
+  useStageKeys(
+    {
+      ArrowDown: () => step(1),
+      ArrowUp: () => step(-1),
+      Enter: isPhrase ? goOn : undefined,
+      Escape: () => {
+        goBack();
+        void navigate(back);
+      },
     },
-  });
+    takesEnterOnOpenRow,
+  );
 
   return (
     <ListPane

@@ -9,6 +9,7 @@ import {
   ListRow,
   isPlainClick,
   takesFocus,
+  takesEnterOnOpenRow,
   useRowSteps,
 } from "../../stage/list-stage.tsx";
 import { KeyHint } from "../../stage/stage-controls.tsx";
@@ -37,7 +38,8 @@ export interface SavedPaneProps {
 /**
  * Saved on a desktop. The open phrase stays on the stage, also when it is not saved or was just removed.
  * Then Tab stops at the row in its old place, or at the first one.
- * Up and Down go through locked phrases too. Escape and the arrow go back to Phrases.
+ * Up and Down go through locked phrases too. Enter on the open row goes on as Down does, and plays the last
+ * phrase. Escape and the arrow go back to Phrases.
  */
 export function SavedPane({
   saved: { rows, walk },
@@ -65,11 +67,13 @@ export function SavedPane({
       : {
           ArrowDown: () => step(1),
           ArrowUp: () => step(-1),
+          Enter: at === walk.length - 1 ? () => onReplay?.() : () => step(1),
           Escape: () => {
             memory.leftList = { name: "saved", by: "key" };
             void navigate({ to: "/phrases", resetScroll: false });
           },
         },
+    takesEnterOnOpenRow,
   );
 
   const hasOpenRow = rows?.some(({ id }) => id === openId) === true;
