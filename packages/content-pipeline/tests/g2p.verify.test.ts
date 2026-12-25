@@ -449,7 +449,7 @@ interface ToneForm {
 }
 
 /** Loanwords whose spoken tone no letter shows and no chapter or corpus entry fixes. */
-const awaitingNativeVerdict = ["พาสปอร์ต", "มิเตอร์", "สลิป"];
+const awaitingNativeVerdict = ["ชาร์จ", "พาสปอร์ต", "มิเตอร์", "สลิป"];
 
 const packsDir = join(import.meta.dirname, "../../../src/content/packs");
 const committedLines: readonly ToneLine[] = readdirSync(packsDir)
