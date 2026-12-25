@@ -38,10 +38,11 @@ function topicPack(id: string, access: PhraseAccess, overrides: Record<string, u
 }
 
 const greetings = topicPack("greetings", "free");
+const introducingYourself = topicPack("introducing-yourself", "free");
 const firstDays = topicPack("first-days", "free");
 const shopping = topicPack("shopping", "pass");
 const priceAndDish = parseStudioPack(pack({ id: "thin-slice", spotCheck: passed, phrases: [] }));
-const library = [greetings, firstDays, shopping, priceAndDish];
+const library = [greetings, introducingYourself, firstDays, shopping, priceAndDish];
 
 function problems(
   mode: BuildMode,
@@ -57,7 +58,7 @@ function problems(
   }
 }
 
-test("a whole, spot-checked library with both free Topics passes in every build", () => {
+test("a whole, spot-checked library with all free Topics passes in every build", () => {
   for (const mode of buildModes) expect(problems(mode, library)).toEqual([]);
 });
 
@@ -138,7 +139,7 @@ describe("every build refuses", () => {
 
 describe("a live build refuses", () => {
   test("a missing free Topic, which other builds may lack", () => {
-    const without = [firstDays, shopping, priceAndDish];
+    const without = [introducingYourself, firstDays, shopping, priceAndDish];
     expect(problems("live", without)).toEqual([
       "The free Topic greetings is missing from packages/content/lib/packs.ts.",
     ]);
@@ -172,7 +173,7 @@ describe("a live build refuses", () => {
     ],
   ])("a free Topic with %s", (_name, overrides) => {
     const empty = topicPack("greetings", "free", overrides);
-    expect(problems("live", [empty, firstDays, shopping])).toEqual([
+    expect(problems("live", [empty, introducingYourself, firstDays, shopping])).toEqual([
       "The Topic greetings has no phrase to show.",
     ]);
   });
@@ -183,13 +184,13 @@ describe("a live build refuses", () => {
   });
 
   test("a library with nothing to sell", () => {
-    expect(problems("live", [greetings, firstDays, priceAndDish])).toEqual([
+    expect(problems("live", [greetings, introducingYourself, firstDays, priceAndDish])).toEqual([
       "There is no phrase for the Thailand Pass to open.",
     ]);
     const hidden = topicPack("shopping", "pass", {
       phrases: [phraseCard({ id: "shopping-phrase", status: "placeholder" })],
     });
-    expect(problems("live", [greetings, firstDays, hidden])).toEqual([
+    expect(problems("live", [greetings, introducingYourself, firstDays, hidden])).toEqual([
       "The Topic shopping has no phrase to show.",
       "There is no phrase for the Thailand Pass to open.",
     ]);
@@ -204,7 +205,12 @@ describe("a live build refuses", () => {
     const ready = [...library, topicPack("fruit", "pass")];
     const live = createContentCatalog("live", libraryFrom(ready), ["fruit"]);
     const topics = live.phrases.map(({ topicId }) => topicId);
-    expect(topics.toSorted()).toEqual(["first-days", "greetings", "shopping"]);
+    expect(topics.toSorted()).toEqual([
+      "first-days",
+      "greetings",
+      "introducing-yourself",
+      "shopping",
+    ]);
     expect(problems("live", library, ["greetings"])).toContain(
       "The free Topic greetings cannot wait.",
     );

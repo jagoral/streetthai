@@ -1,21 +1,4 @@
 {
-  "and-you": {
-    "meaning": "And you?",
-    "tip": "Here pîi, older brother or sister, is a friendly \"you\" for someone a little older. With a friend, use the nickname instead.",
-    "line": "แล้ว=lɛ́ɛo:h=and พี่=pîi:f=you ล่ะ=lâ:f=what_about *",
-    "replies": [
-      {
-        "meaning": "I'm good too.",
-        "question": false,
-        "line": "สบาย=sà:l-baai:m ดี=dii:m เหมือนกัน=mʉ̌an:r-gan:m *"
-      },
-      {
-        "meaning": "A bit tired.",
-        "question": false,
-        "line": "เหนื่อย=nʉ̀ai:l นิดหน่อย=nít:h-nɔ̀i:l *"
-      }
-    ]
-  },
   "awesome": {
     "meaning": "Awesome!",
     "tip": "Say it when a friend shares good news, and choose something calmer for an official or a much older person.",
@@ -157,23 +140,6 @@
       }
     ]
   },
-  "my-name-sam": {
-    "meaning": "My name's Sam.",
-    "tip": "Put your own first name or nickname in place of sɛɛm.",
-    "line": "ชื่อ=chʉ̂ʉ:f=name แซม=sɛɛm:m=Sam *",
-    "replies": [
-      {
-        "meaning": "Sam? Nice to meet you.",
-        "question": false,
-        "line": "แซม=sɛɛm:m เหรอ=rə̌ə:r _ ยินดี=yin:m-dii:m ที่=tîi:f ได้=dâai:f รู้จัก=rúu:h-jàk:l *"
-      },
-      {
-        "meaning": "Where are you from?",
-        "question": true,
-        "line": "มา=maa:m จาก=jàak:l ไหน=nǎi:r *"
-      }
-    ]
-  },
   "not-yet-hungry": {
     "meaning": "Not yet. I'm hungry!",
     "tip": "Here lɛ́ɛo shows a change: you were not hungry before, and now you are. If you are not hungry, stop after yang ləəi.",
@@ -282,6 +248,23 @@
       }
     ]
   },
+  "thank-you": {
+    "meaning": "Thank you.",
+    "tip": "When someone does more for you, say kɔ̀ɔp-kun mâak, thank you very much.",
+    "line": "ขอบคุณ=kɔ̀ɔp:l-kun:m=thank_you *",
+    "replies": [
+      {
+        "meaning": "You're welcome.",
+        "question": false,
+        "line": "ยินดี=yin:m-dii:m *"
+      },
+      {
+        "meaning": "It's nothing.",
+        "question": false,
+        "line": "ไม่เป็นไร=mâi:f-bpen:m-rai:m *"
+      }
+    ]
+  },
   "thank-you-so-much": {
     "meaning": "Thank you so much.",
     "tip": "For something small, kɔ̀ɔp-kun is enough without mâak ləəi.",
@@ -296,23 +279,6 @@
         "meaning": "If you need anything, just ask any time.",
         "question": false,
         "line": "มี=mii:m อะไร=à:l-rai:m ก็=gɔ̂ɔ:f บอก=bɔ̀ɔk:l ได้=dâai:f ตลอด=dtà:l-lɔ̀ɔt:l นะ=ná:h *"
-      }
-    ]
-  },
-  "whats-your-name": {
-    "meaning": "What's your name?",
-    "tip": "With someone older, say your own name first and then ask.",
-    "line": "ชื่อ=chʉ̂ʉ:f=name อะไร=à:l-rai:m=what *",
-    "replies": [
-      {
-        "meaning": "My name's Mint.",
-        "question": false,
-        "line": "ชื่อ=chʉ̂ʉ:f มิ้นท์=mín:h *"
-      },
-      {
-        "meaning": "I'm Mint. And you?",
-        "question": true,
-        "line": "ชื่อ=chʉ̂ʉ:f มิ้นท์=mín:h _ แล้ว=lɛ́ɛo:h พี่=pîi:f ล่ะ=lâ:f *"
       }
     ]
   },

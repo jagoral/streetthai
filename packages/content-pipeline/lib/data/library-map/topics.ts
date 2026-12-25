@@ -1,4 +1,5 @@
 import { greetings } from "./topics/greetings.ts";
+import { introducingYourself } from "./topics/introducing-yourself.ts";
 import { firstDays } from "./topics/first-days.ts";
 import { reactions } from "./topics/reactions.ts";
 import { aboutMe } from "./topics/about-me.ts";
@@ -17,6 +18,7 @@ import type { MapTopic } from "./types.ts";
 /** The Topics in the order Learners see them (TOM-109 R10). */
 export const topics: readonly MapTopic[] = [
   greetings,
+  introducingYourself,
   firstDays,
   reactions,
   aboutMe,
