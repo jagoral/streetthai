@@ -962,6 +962,254 @@
     ]
   },
   {
+    "id": "reactions",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": false,
+    "topic": {
+      "title": "Everyday reactions",
+      "access": "pass",
+      "story": "Nat is awake and comes over for coffee. First the photos: a puppy, a beach, a bad haircut. Then the news: lost sunglasses, a driving test, a new baby. Then your plans for today.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "nats-photos",
+          "title": "Nat's photos",
+          "phrases": ["so-cute", "so-beautiful", "so-funny", "so-good-at-this", "really"]
+        },
+        {
+          "id": "nats-news",
+          "title": "Nat's news",
+          "phrases": ["oh-no", "what-a-pity", "no-worries", "you-can-do-it", "congratulations"]
+        },
+        {
+          "id": "making-up-your-minds",
+          "title": "Making up your minds",
+          "phrases": ["thats-right", "it-isnt", "me-too", "ok-can-do", "up-to-you", "dont-know"]
+        }
+      ],
+      "bestKnown": "so-cute",
+      "strokes": {
+        "male": [
+          {
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ]
+      },
+      "hasPreviewAudio": true
+    },
+    "phrases": [
+      {
+        "id": "so-cute",
+        "status": "generated",
+        "meaning": "So cute!",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 0,
+        "cue": "Nat shows you a photo of a new puppy."
+      },
+      {
+        "id": "so-beautiful",
+        "status": "generated",
+        "meaning": "So beautiful!",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 0,
+        "cue": "Nat shows you a photo of a quiet beach at sunset."
+      },
+      {
+        "id": "so-funny",
+        "status": "generated",
+        "meaning": "So funny!",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 0,
+        "cue": "Nat shows you a photo of a very bad haircut."
+      },
+      {
+        "id": "so-good-at-this",
+        "status": "generated",
+        "meaning": "You're so good at this!",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 0,
+        "cue": "You find out that Nat took all these photos."
+      },
+      {
+        "id": "really",
+        "status": "generated",
+        "meaning": "Really?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 0,
+        "cue": "Nat says the haircut cost two thousand baht."
+      },
+      {
+        "id": "oh-no",
+        "status": "generated",
+        "meaning": "Oh no!",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 0,
+        "cue": "Nat's sunglasses fell into the sea."
+      },
+      {
+        "id": "what-a-pity",
+        "status": "generated",
+        "meaning": "What a pity!",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 0,
+        "cue": "Your favourite noodle shop has closed for good."
+      },
+      {
+        "id": "no-worries",
+        "status": "generated",
+        "meaning": "No worries!",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 0,
+        "cue": "Nat spills a little coffee and says sorry."
+      },
+      {
+        "id": "you-can-do-it",
+        "status": "generated",
+        "meaning": "You can do it!",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 0,
+        "cue": "Nat has a driving test this week."
+      },
+      {
+        "id": "congratulations",
+        "status": "generated",
+        "meaning": "Congratulations!",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 0,
+        "cue": "Nat's sister has a new baby."
+      },
+      {
+        "id": "thats-right",
+        "status": "generated",
+        "meaning": "That's right!",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 0,
+        "cue": "Nat asks, \"You're learning Thai, right?\""
+      },
+      {
+        "id": "it-isnt",
+        "status": "generated",
+        "meaning": "No, it isn't.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "me-too",
+        "status": "generated",
+        "meaning": "Me too!",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 0,
+        "cue": "Nat says, \"I'm hungry.\""
+      },
+      {
+        "id": "ok-can-do",
+        "status": "generated",
+        "meaning": "OK, no problem.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 0,
+        "cue": "Nat asks, \"Shall we have lunch at one?\""
+      },
+      {
+        "id": "up-to-you",
+        "status": "generated",
+        "meaning": "Up to you.",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "dont-know",
+        "status": "generated",
+        "meaning": "I don't know.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      }
+    ],
+    "words": [],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "about-me",
     "automatedChecksPassed": true,
     "spotCheck": null,
