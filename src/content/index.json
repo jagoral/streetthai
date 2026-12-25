@@ -5568,6 +5568,438 @@
     "buildUps": []
   },
   {
+    "id": "family",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Family",
+      "note": "Bpâa and lung also address people older than your parents. If you are not sure, say pîi.",
+      "endsOn": "younger-brother",
+      "saidWordId": "word-younger-brother",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɛ", "ɔ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-mother",
+        "status": "generated",
+        "meaning": "mother",
+        "isVoiced": true
+      },
+      {
+        "id": "word-father",
+        "status": "generated",
+        "meaning": "father",
+        "isVoiced": true
+      },
+      {
+        "id": "word-older-brother",
+        "status": "generated",
+        "meaning": "older brother",
+        "isVoiced": true
+      },
+      {
+        "id": "word-older-sister",
+        "status": "generated",
+        "meaning": "older sister",
+        "isVoiced": true
+      },
+      {
+        "id": "word-younger-brother",
+        "status": "generated",
+        "meaning": "younger brother",
+        "isVoiced": true
+      },
+      {
+        "id": "word-younger-sister",
+        "status": "generated",
+        "meaning": "younger sister",
+        "isVoiced": true
+      },
+      {
+        "id": "word-husband",
+        "status": "generated",
+        "meaning": "husband",
+        "isVoiced": true
+      },
+      {
+        "id": "word-wife",
+        "status": "generated",
+        "meaning": "wife",
+        "isVoiced": true
+      },
+      {
+        "id": "word-partner",
+        "status": "generated",
+        "meaning": "partner",
+        "isVoiced": true
+      },
+      {
+        "id": "word-child",
+        "status": "generated",
+        "meaning": "child (son or daughter)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-aunt",
+        "status": "generated",
+        "meaning": "aunt (older than your parent)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-uncle",
+        "status": "generated",
+        "meaning": "uncle (older than your parent)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-mothers-mother",
+        "status": "generated",
+        "meaning": "grandmother (mother's side)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-mothers-father",
+        "status": "generated",
+        "meaning": "grandfather (mother's side)",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
+    "id": "foods",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Common foods",
+      "endsOn": "holy-basil-and-egg",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɛ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-rice",
+        "status": "generated",
+        "meaning": "rice",
+        "isVoiced": true
+      },
+      {
+        "id": "word-sticky-rice",
+        "status": "generated",
+        "meaning": "sticky rice",
+        "isVoiced": true
+      },
+      {
+        "id": "word-noodles",
+        "status": "generated",
+        "meaning": "noodles",
+        "isVoiced": true
+      },
+      {
+        "id": "word-egg",
+        "status": "generated",
+        "meaning": "egg",
+        "isVoiced": true
+      },
+      {
+        "id": "word-pork",
+        "status": "generated",
+        "meaning": "pork",
+        "isVoiced": true
+      },
+      {
+        "id": "word-chicken",
+        "status": "generated",
+        "meaning": "chicken",
+        "isVoiced": true
+      },
+      {
+        "id": "word-beef",
+        "status": "generated",
+        "meaning": "beef",
+        "isVoiced": true
+      },
+      {
+        "id": "word-fish",
+        "status": "generated",
+        "meaning": "fish",
+        "isVoiced": true
+      },
+      {
+        "id": "word-shrimp",
+        "status": "generated",
+        "meaning": "shrimp",
+        "isVoiced": true
+      },
+      {
+        "id": "word-vegetables",
+        "status": "generated",
+        "meaning": "vegetables",
+        "isVoiced": true
+      },
+      {
+        "id": "word-curry",
+        "status": "generated",
+        "meaning": "curry",
+        "isVoiced": true
+      },
+      {
+        "id": "word-bread",
+        "status": "generated",
+        "meaning": "bread",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
+    "id": "coffee",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Coffee and tea",
+      "endsOn": "iced-coffee",
+      "saidWordId": "word-iced",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɛ", "ɔ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-hot",
+        "status": "generated",
+        "meaning": "hot",
+        "isVoiced": true
+      },
+      {
+        "id": "word-iced",
+        "status": "generated",
+        "meaning": "iced",
+        "isVoiced": true
+      },
+      {
+        "id": "word-blended",
+        "status": "generated",
+        "meaning": "blended",
+        "isVoiced": true
+      },
+      {
+        "id": "word-black-coffee",
+        "status": "generated",
+        "meaning": "black coffee",
+        "isVoiced": true
+      },
+      {
+        "id": "word-latte",
+        "status": "generated",
+        "meaning": "latte",
+        "isVoiced": true
+      },
+      {
+        "id": "word-thai-tea",
+        "status": "generated",
+        "meaning": "Thai tea",
+        "isVoiced": true
+      },
+      {
+        "id": "word-green-tea",
+        "status": "generated",
+        "meaning": "green tea",
+        "isVoiced": true
+      },
+      {
+        "id": "word-fresh-milk",
+        "status": "generated",
+        "meaning": "fresh milk",
+        "isVoiced": true
+      },
+      {
+        "id": "word-condensed-milk",
+        "status": "generated",
+        "meaning": "condensed milk",
+        "isVoiced": true
+      },
+      {
+        "id": "word-sugar",
+        "status": "generated",
+        "meaning": "sugar",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
+    "id": "fruits",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Fruit",
+      "endsOn": "like-mango-best",
+      "saidWordId": "word-mango",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɛ", "ɔ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-mango",
+        "status": "generated",
+        "meaning": "mango",
+        "isVoiced": true
+      },
+      {
+        "id": "word-banana",
+        "status": "generated",
+        "meaning": "banana",
+        "isVoiced": true
+      },
+      {
+        "id": "word-pineapple",
+        "status": "generated",
+        "meaning": "pineapple",
+        "isVoiced": true
+      },
+      {
+        "id": "word-watermelon",
+        "status": "generated",
+        "meaning": "watermelon",
+        "isVoiced": true
+      },
+      {
+        "id": "word-coconut",
+        "status": "generated",
+        "meaning": "coconut",
+        "isVoiced": true
+      },
+      {
+        "id": "word-papaya",
+        "status": "generated",
+        "meaning": "papaya",
+        "isVoiced": true
+      },
+      {
+        "id": "word-mangosteen",
+        "status": "generated",
+        "meaning": "mangosteen",
+        "isVoiced": true
+      },
+      {
+        "id": "word-rambutan",
+        "status": "generated",
+        "meaning": "rambutan",
+        "isVoiced": true
+      },
+      {
+        "id": "word-durian",
+        "status": "generated",
+        "meaning": "durian",
+        "isVoiced": true
+      },
+      {
+        "id": "word-guava",
+        "status": "generated",
+        "meaning": "guava",
+        "isVoiced": true
+      },
+      {
+        "id": "word-orange-fruit",
+        "status": "generated",
+        "meaning": "orange (fruit)",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
+    "id": "times",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Clock times",
+      "note": "Thais count the hours in their own way, so learn each time as one phrase.",
+      "endsOn": "see-you-at-seven",
+      "saidWordId": "word-seven-in-the-evening",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɔ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-seven-in-the-morning",
+        "status": "generated",
+        "meaning": "seven in the morning",
+        "isVoiced": true
+      },
+      {
+        "id": "word-ten-in-the-morning",
+        "status": "generated",
+        "meaning": "ten in the morning",
+        "isVoiced": true
+      },
+      {
+        "id": "word-noon",
+        "status": "generated",
+        "meaning": "noon",
+        "isVoiced": true
+      },
+      {
+        "id": "word-one-in-the-afternoon",
+        "status": "generated",
+        "meaning": "one in the afternoon",
+        "isVoiced": true
+      },
+      {
+        "id": "word-four-in-the-afternoon",
+        "status": "generated",
+        "meaning": "four in the afternoon",
+        "isVoiced": true
+      },
+      {
+        "id": "word-seven-in-the-evening",
+        "status": "generated",
+        "meaning": "seven in the evening",
+        "isVoiced": true
+      },
+      {
+        "id": "word-eight-in-the-evening",
+        "status": "generated",
+        "meaning": "eight in the evening",
+        "isVoiced": true
+      },
+      {
+        "id": "word-half-past-eight-in-the-evening",
+        "status": "generated",
+        "meaning": "half past eight in the evening",
+        "isVoiced": true
+      },
+      {
+        "id": "word-midnight",
+        "status": "generated",
+        "meaning": "midnight",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "question-words",
     "automatedChecksPassed": true,
     "spotCheck": null,
@@ -5727,6 +6159,91 @@
     "buildUps": []
   },
   {
+    "id": "speaking-and-thinking",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Verbs for speaking and thinking",
+      "endsOn": "ive-forgotten",
+      "saidWordId": "word-do-forget",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɔ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-do-know",
+        "status": "generated",
+        "meaning": "know (a fact)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-think",
+        "status": "generated",
+        "meaning": "think",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-understand",
+        "status": "generated",
+        "meaning": "understand",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-remember",
+        "status": "generated",
+        "meaning": "remember",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-forget",
+        "status": "generated",
+        "meaning": "forget",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-ask",
+        "status": "generated",
+        "meaning": "ask",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-answer",
+        "status": "generated",
+        "meaning": "answer",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-tell",
+        "status": "generated",
+        "meaning": "tell",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-listen",
+        "status": "generated",
+        "meaning": "listen",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-read",
+        "status": "generated",
+        "meaning": "read",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-write",
+        "status": "generated",
+        "meaning": "write",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "counting-words",
     "automatedChecksPassed": true,
     "spotCheck": null,
@@ -5793,6 +6310,277 @@
         "id": "word-count-kilos",
         "status": "generated",
         "meaning": "kilo",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
+    "id": "places-in-town",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Places in town",
+      "endsOn": "where-bus-stop",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɛ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-market",
+        "status": "generated",
+        "meaning": "market",
+        "isVoiced": true
+      },
+      {
+        "id": "word-temple",
+        "status": "generated",
+        "meaning": "temple",
+        "isVoiced": true
+      },
+      {
+        "id": "word-restaurant",
+        "status": "generated",
+        "meaning": "restaurant",
+        "isVoiced": true
+      },
+      {
+        "id": "word-shop",
+        "status": "generated",
+        "meaning": "shop",
+        "isVoiced": true
+      },
+      {
+        "id": "word-bank",
+        "status": "generated",
+        "meaning": "bank",
+        "isVoiced": true
+      },
+      {
+        "id": "word-post-office",
+        "status": "generated",
+        "meaning": "post office",
+        "isVoiced": true
+      },
+      {
+        "id": "word-school",
+        "status": "generated",
+        "meaning": "school",
+        "isVoiced": true
+      },
+      {
+        "id": "word-hotel",
+        "status": "generated",
+        "meaning": "hotel",
+        "isVoiced": true
+      },
+      {
+        "id": "word-airport",
+        "status": "generated",
+        "meaning": "airport",
+        "isVoiced": true
+      },
+      {
+        "id": "word-train-station",
+        "status": "generated",
+        "meaning": "train station",
+        "isVoiced": true
+      },
+      {
+        "id": "word-bus-stop",
+        "status": "generated",
+        "meaning": "bus stop",
+        "isVoiced": true
+      },
+      {
+        "id": "word-beach",
+        "status": "generated",
+        "meaning": "beach",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
+    "id": "where-things-are",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Where things are",
+      "endsOn": "in-front-of-7-eleven",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɔ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-here",
+        "status": "generated",
+        "meaning": "here (this exact spot)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-over-there",
+        "status": "generated",
+        "meaning": "over there",
+        "isVoiced": true
+      },
+      {
+        "id": "word-left-side",
+        "status": "generated",
+        "meaning": "left",
+        "isVoiced": true
+      },
+      {
+        "id": "word-right-side",
+        "status": "generated",
+        "meaning": "right",
+        "isVoiced": true
+      },
+      {
+        "id": "word-in-front",
+        "status": "generated",
+        "meaning": "in front; up ahead",
+        "isVoiced": true
+      },
+      {
+        "id": "word-behind",
+        "status": "generated",
+        "meaning": "behind",
+        "isVoiced": true
+      },
+      {
+        "id": "word-next-to",
+        "status": "generated",
+        "meaning": "next to",
+        "isVoiced": true
+      },
+      {
+        "id": "word-opposite",
+        "status": "generated",
+        "meaning": "opposite",
+        "isVoiced": true
+      },
+      {
+        "id": "word-inside",
+        "status": "generated",
+        "meaning": "inside",
+        "isVoiced": true
+      },
+      {
+        "id": "word-outside",
+        "status": "generated",
+        "meaning": "outside",
+        "isVoiced": true
+      },
+      {
+        "id": "word-upstairs",
+        "status": "generated",
+        "meaning": "upstairs",
+        "isVoiced": true
+      },
+      {
+        "id": "word-downstairs",
+        "status": "generated",
+        "meaning": "downstairs",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
+    "id": "in-your-room",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "In your room",
+      "endsOn": "a-towel",
+      "saidWordId": "word-towel",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɛ", "ɔ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-bed",
+        "status": "generated",
+        "meaning": "bed",
+        "isVoiced": true
+      },
+      {
+        "id": "word-pillow",
+        "status": "generated",
+        "meaning": "pillow",
+        "isVoiced": true
+      },
+      {
+        "id": "word-towel",
+        "status": "generated",
+        "meaning": "towel",
+        "isVoiced": true
+      },
+      {
+        "id": "word-table",
+        "status": "generated",
+        "meaning": "table",
+        "isVoiced": true
+      },
+      {
+        "id": "word-chair",
+        "status": "generated",
+        "meaning": "chair",
+        "isVoiced": true
+      },
+      {
+        "id": "word-door",
+        "status": "generated",
+        "meaning": "door",
+        "isVoiced": true
+      },
+      {
+        "id": "word-window",
+        "status": "generated",
+        "meaning": "window",
+        "isVoiced": true
+      },
+      {
+        "id": "word-lamp",
+        "status": "generated",
+        "meaning": "light (lamp)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-fan",
+        "status": "generated",
+        "meaning": "fan",
+        "isVoiced": true
+      },
+      {
+        "id": "word-air-conditioner",
+        "status": "generated",
+        "meaning": "air conditioner",
+        "isVoiced": true
+      },
+      {
+        "id": "word-fridge",
+        "status": "generated",
+        "meaning": "fridge",
+        "isVoiced": true
+      },
+      {
+        "id": "word-key",
+        "status": "generated",
+        "meaning": "key",
         "isVoiced": true
       }
     ],
@@ -5878,6 +6666,142 @@
         "id": "word-not-yet-word",
         "status": "generated",
         "meaning": "not yet",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
+    "id": "tastes",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Tastes",
+      "note": "Delicious is always praise. To the cook, some of the others can sound like a complaint.",
+      "endsOn": "too-spicy",
+      "saidWordId": "word-spicy",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɔ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-spicy",
+        "status": "generated",
+        "meaning": "spicy",
+        "isVoiced": true
+      },
+      {
+        "id": "word-sweet",
+        "status": "generated",
+        "meaning": "sweet",
+        "isVoiced": true
+      },
+      {
+        "id": "word-sour",
+        "status": "generated",
+        "meaning": "sour",
+        "isVoiced": true
+      },
+      {
+        "id": "word-salty",
+        "status": "generated",
+        "meaning": "salty",
+        "isVoiced": true
+      },
+      {
+        "id": "word-bitter",
+        "status": "generated",
+        "meaning": "bitter",
+        "isVoiced": true
+      },
+      {
+        "id": "word-bland",
+        "status": "generated",
+        "meaning": "bland",
+        "isVoiced": true
+      },
+      {
+        "id": "word-oily",
+        "status": "generated",
+        "meaning": "oily, rich",
+        "isVoiced": true
+      },
+      {
+        "id": "word-tasty",
+        "status": "generated",
+        "meaning": "delicious",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
+    "id": "on-the-table",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "On the table",
+      "note": "People eat rice with a spoon and a fork. A large bowl for noodles is chaam.",
+      "endsOn": "less-ice",
+      "saidWordId": "word-ice",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɛ", "ɔ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-spoon",
+        "status": "generated",
+        "meaning": "spoon",
+        "isVoiced": true
+      },
+      {
+        "id": "word-fork",
+        "status": "generated",
+        "meaning": "fork",
+        "isVoiced": true
+      },
+      {
+        "id": "word-chopsticks",
+        "status": "generated",
+        "meaning": "chopsticks",
+        "isVoiced": true
+      },
+      {
+        "id": "word-knife",
+        "status": "generated",
+        "meaning": "knife",
+        "isVoiced": true
+      },
+      {
+        "id": "word-bowl",
+        "status": "generated",
+        "meaning": "small bowl",
+        "isVoiced": true
+      },
+      {
+        "id": "word-straw",
+        "status": "generated",
+        "meaning": "straw",
+        "isVoiced": true
+      },
+      {
+        "id": "word-fish-sauce",
+        "status": "generated",
+        "meaning": "fish sauce",
+        "isVoiced": true
+      },
+      {
+        "id": "word-ice",
+        "status": "generated",
+        "meaning": "ice",
         "isVoiced": true
       }
     ],

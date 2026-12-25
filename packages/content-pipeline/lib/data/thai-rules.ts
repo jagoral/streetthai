@@ -39,6 +39,7 @@ export const spokenVariants: readonly (readonly [heard: string, written: string]
   ["เช็ค", "เช็ก"],
   ["ชลแก้ว", "ชนแก้ว"],
   ["ก้าว", "เก้า"],
+  ["ซ่อม", "ส้อม"],
 ];
 
 /**
@@ -59,4 +60,9 @@ export const otherWordOpenings: ReadonlyMap<string, string> = new Map([
   ["โล", "หนึ่ง"],
   ["ชิ้น", "หนึ่ง"],
   ["ยัง", "หรือ"],
+  ["ตา", "ยาย"],
+  ["เนื้อ", "หมู"],
+  ["ขม", "เปรี้ยว หวาน"],
+  ["ซ้าย", "ขวา"],
+  ["แอร์", "เปิด"],
 ]);

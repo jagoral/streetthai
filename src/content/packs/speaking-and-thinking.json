@@ -1,0 +1,543 @@
+{
+  "id": "speaking-and-thinking",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Verbs for speaking and thinking",
+    "endsOn": "ive-forgotten"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-do-know",
+      "status": "generated",
+      "meaning": "know (a fact)",
+      "lines": {
+        "male": {
+          "thai": "รู้",
+          "syllables": [
+            {
+              "soundSpelling": "rúu",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["know"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/speaking-and-thinking/word-do-know-male-d408db0072b5.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46],
+              "ends": [0.88],
+              "length": 1.12
+            }
+          }
+        },
+        "female": {
+          "thai": "รู้",
+          "syllables": [
+            {
+              "soundSpelling": "rúu",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["know"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/speaking-and-thinking/word-do-know-female-f6b75fe95651.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22],
+              "ends": [0.64],
+              "length": 0.84
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-do-think",
+      "status": "generated",
+      "meaning": "think",
+      "lines": {
+        "male": {
+          "thai": "คิด",
+          "syllables": [
+            {
+              "soundSpelling": "kít",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["think"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/speaking-and-thinking/word-do-think-male-922360a9eb84.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4],
+              "ends": [0.76],
+              "length": 0.97
+            }
+          }
+        },
+        "female": {
+          "thai": "คิด",
+          "syllables": [
+            {
+              "soundSpelling": "kít",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["think"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/speaking-and-thinking/word-do-think-female-ae45174d552a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14],
+              "ends": [0.4],
+              "length": 0.63
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-do-understand",
+      "status": "generated",
+      "meaning": "understand",
+      "lines": {
+        "male": {
+          "thai": "เข้าใจ",
+          "syllables": [
+            {
+              "soundSpelling": "kâo",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "jai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["understand"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/speaking-and-thinking/word-do-understand-male-d97b1c06fc27.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42, 0.7],
+              "ends": [0.7, 1.06],
+              "length": 1.28
+            }
+          }
+        },
+        "female": {
+          "thai": "เข้าใจ",
+          "syllables": [
+            {
+              "soundSpelling": "kâo",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "jai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["understand"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/speaking-and-thinking/word-do-understand-female-151e70898a68.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.4],
+              "ends": [0.4, 0.8],
+              "length": 1.04
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-do-remember",
+      "status": "generated",
+      "meaning": "remember",
+      "lines": {
+        "male": {
+          "thai": "จำ",
+          "syllables": [
+            {
+              "soundSpelling": "jam",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["remember"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/speaking-and-thinking/word-do-remember-male-52412262f7ef.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.44],
+              "ends": [0.76],
+              "length": 0.99
+            }
+          }
+        },
+        "female": {
+          "thai": "จำ",
+          "syllables": [
+            {
+              "soundSpelling": "jam",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["remember"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/speaking-and-thinking/word-do-remember-female-8e4645342fad.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12],
+              "ends": [0.5],
+              "length": 0.73
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-do-forget",
+      "status": "generated",
+      "meaning": "forget",
+      "lines": {
+        "male": {
+          "thai": "ลืม",
+          "syllables": [
+            {
+              "soundSpelling": "lʉʉm",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["forget"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/speaking-and-thinking/word-do-forget-male-5d251588822a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.48],
+              "ends": [0.92],
+              "length": 1.12
+            }
+          }
+        },
+        "female": {
+          "thai": "ลืม",
+          "syllables": [
+            {
+              "soundSpelling": "lʉʉm",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["forget"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/speaking-and-thinking/word-do-forget-female-00e046ffa3a9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26],
+              "ends": [0.8],
+              "length": 0.99
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-do-ask",
+      "status": "generated",
+      "meaning": "ask",
+      "lines": {
+        "male": {
+          "thai": "ถาม",
+          "syllables": [
+            {
+              "soundSpelling": "tǎam",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ask"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/speaking-and-thinking/word-do-ask-male-8284d95fece2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46],
+              "ends": [0.94],
+              "length": 1.2
+            }
+          }
+        },
+        "female": {
+          "thai": "ถาม",
+          "syllables": [
+            {
+              "soundSpelling": "tǎam",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ask"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/speaking-and-thinking/word-do-ask-female-f29ca8df1a9b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14],
+              "ends": [0.68],
+              "length": 0.84
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-do-answer",
+      "status": "generated",
+      "meaning": "answer",
+      "lines": {
+        "male": {
+          "thai": "ตอบ",
+          "syllables": [
+            {
+              "soundSpelling": "dtɔ̀ɔp",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["answer"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/speaking-and-thinking/word-do-answer-male-5665928ad03f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46],
+              "ends": [0.94],
+              "length": 1.1
+            }
+          }
+        },
+        "female": {
+          "thai": "ตอบ",
+          "syllables": [
+            {
+              "soundSpelling": "dtɔ̀ɔp",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["answer"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/speaking-and-thinking/word-do-answer-female-f49d9399a78d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1],
+              "ends": [0.5],
+              "length": 0.63
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-do-tell",
+      "status": "generated",
+      "meaning": "tell",
+      "lines": {
+        "male": {
+          "thai": "บอก",
+          "syllables": [
+            {
+              "soundSpelling": "bɔ̀ɔk",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["tell"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-tell-male-047d3a84989d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46],
+              "ends": [0.9],
+              "length": 1.07
+            }
+          }
+        },
+        "female": {
+          "thai": "บอก",
+          "syllables": [
+            {
+              "soundSpelling": "bɔ̀ɔk",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["tell"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-tell-female-ddbdbeade75c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24],
+              "ends": [0.78],
+              "length": 0.89
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-do-listen",
+      "status": "generated",
+      "meaning": "listen",
+      "lines": {
+        "male": {
+          "thai": "ฟัง",
+          "syllables": [
+            {
+              "soundSpelling": "fang",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["listen"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/speaking-and-thinking/word-do-listen-male-9e4aff74ee82.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.52],
+              "ends": [0.96],
+              "length": 1.25
+            }
+          }
+        },
+        "female": {
+          "thai": "ฟัง",
+          "syllables": [
+            {
+              "soundSpelling": "fang",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["listen"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/speaking-and-thinking/word-do-listen-female-12541fdf6f0b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.34],
+              "ends": [0.72],
+              "length": 0.97
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-do-read",
+      "status": "generated",
+      "meaning": "read",
+      "lines": {
+        "male": {
+          "thai": "อ่าน",
+          "syllables": [
+            {
+              "soundSpelling": "àan",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["read"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/speaking-and-thinking/word-do-read-male-691abcabb296.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.54],
+              "ends": [0.96],
+              "length": 1.1
+            }
+          }
+        },
+        "female": {
+          "thai": "อ่าน",
+          "syllables": [
+            {
+              "soundSpelling": "àan",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["read"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/speaking-and-thinking/word-do-read-female-e70a89c51f15.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12],
+              "ends": [0.58],
+              "length": 0.71
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-do-write",
+      "status": "generated",
+      "meaning": "write",
+      "lines": {
+        "male": {
+          "thai": "เขียน",
+          "syllables": [
+            {
+              "soundSpelling": "kǐan",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["write"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/speaking-and-thinking/word-do-write-male-fb48d53eef99.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38],
+              "ends": [0.96],
+              "length": 1.23
+            }
+          }
+        },
+        "female": {
+          "thai": "เขียน",
+          "syllables": [
+            {
+              "soundSpelling": "kǐan",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["write"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/speaking-and-thinking/word-do-write-female-7b35809697ae.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12],
+              "ends": [0.68],
+              "length": 0.84
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}
