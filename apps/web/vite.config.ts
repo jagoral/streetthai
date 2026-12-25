@@ -128,7 +128,7 @@ export const pwaOptions = {
     globPatterns: ["**/*.{js,css,html,png,svg,woff2,mp3}"],
     navigateFallback: appShell,
     navigateFallbackAllowlist: [phrasePages],
-    ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^list$/, /^set$/],
+    ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^list$/, /^set$/, /^from$/],
     clientsClaim: true,
     skipWaiting: true,
     // PLATFORM: workbox-build@7.4.1 precaches a/b/index.html as `a/b/index.html` and only resolves

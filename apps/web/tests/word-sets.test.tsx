@@ -1,4 +1,4 @@
-import type { ContentCatalog } from "@streetthai/content";
+import type { ContentCatalog, TopicSummary } from "@streetthai/content";
 import { beforeEach, describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
@@ -54,6 +54,94 @@ describe("the list of sets", () => {
       content: catalogOf(wordSetPacks.filter(({ wordSet }) => wordSet === undefined)),
     });
     await expect.poll(app.address).toBe("/phrases");
+  });
+});
+
+describe("the ways in", () => {
+  test("Home has a third shortcut, and Back leads Home again, also from a phrase", async () => {
+    const app = await open("/");
+    const words = link("Words", true);
+    await words.click();
+    await expect.element(heading("Words")).toBeVisible();
+    await link("Numbers, 14 words").click();
+    await page.getByRole("link", { name: /in a phrase/ }).click();
+    await link("Back to Numbers").click();
+    await link("Back to Words").click();
+    await link("Back to Home").click();
+    await expect.poll(app.address).toBe("/");
+    await expect.element(words).toHaveFocus();
+  });
+
+  test("Back leads to the same place on Home when the text is large", async () => {
+    await page.viewport(360, 640);
+    await zoomText(1.3);
+    await open("/");
+    const words = link("Words", true);
+    await expect.element(words).toBeVisible();
+    words.element().scrollIntoView({ block: "center" });
+    await expect.poll(() => window.scrollY).toBeGreaterThan(50);
+    const place = window.scrollY;
+    await words.click();
+    await link("Back to Home").click();
+    await expect.element(words).toBeInTheDocument();
+    await expect.poll(() => Math.abs(window.scrollY - place)).toBeLessThan(2);
+  });
+
+  test("Phrases has a row with the number of sets, and Back leads there again", async () => {
+    const app = await open("/phrases");
+    const row = link("Words, 4 sets", true);
+    await row.click();
+    await expect.poll(app.address).toBe("/phrases/words");
+    await link("Back to Phrases").click();
+    await expect.element(row).toHaveFocus();
+  });
+
+  test("a Topic shows its sets before its first Scene, and Back leads to the Topic, also from a phrase", async () => {
+    await page.viewport(390, 640);
+    const { id, title } = topicOf("numbers");
+    const app = await open(`/topics/${id}`);
+    const numbers = link("Numbers, 14 words", true);
+    await expect.element(numbers).toBeVisible();
+    expect(headings(2)[0]).toBe("Words");
+    numbers.element().scrollIntoView({ block: "center" });
+    await expect.poll(() => window.scrollY).toBeGreaterThan(20);
+    const place = window.scrollY;
+    await numbers.click();
+    await page.getByRole("link", { name: /in a phrase/ }).click();
+    await page.getByRole("link", { name: /They may say/ }).click();
+    await link("Back to the phrase").click();
+    await link("Back to Numbers").click();
+    await link(`Back to ${title}`).click();
+    await expect.poll(app.address).toBe(`/topics/${id}`);
+    await expect.element(numbers).toHaveFocus();
+    await expect.poll(() => Math.abs(window.scrollY - place)).toBeLessThan(2);
+  });
+
+  test.each([
+    ["Fruit, 11 words, locked", {}],
+    ["Fruit, 11 words", withPass],
+  ])("in a paid Topic the set is called %s", async (name, setup) => {
+    await open(`/topics/${topicOf("fruits").id}`, setup);
+    await expect.element(link(name, true)).toBeVisible();
+  });
+
+  test("a Topic without sets, and an app without sets, show no way in", async () => {
+    const setup = { content: catalogOf(wordSetPacks.filter(({ wordSet }) => !wordSet)) };
+    const app = await open("/phrases", setup);
+    await expect.element(link(topicOf("numbers").title).first()).toBeVisible();
+    await expect.element(link("Words")).not.toBeInTheDocument();
+    await app.router.navigate({ to: "/topics/$id", params: { id: topicOf("numbers").id } });
+    await expect.element(heading(topicOf("numbers").title)).toBeVisible();
+    expect(headings(2)).not.toContain("Words");
+    await app.router.navigate({ to: "/" });
+    await expect.element(link("Prices", true)).toBeVisible();
+    await expect.element(link("Words")).not.toBeInTheDocument();
+  });
+
+  test("a set whose picture is not drawn has the sign of Word Sets in the lists", async () => {
+    await open("/phrases/words");
+    await expect.element(link("Numbers, 14 words")).toBeVisible();
+    expect(document.querySelectorAll('[data-slot="set-sign"] svg')).toHaveLength(4);
   });
 });
 
@@ -265,6 +353,38 @@ describe.each([
   });
 });
 
+describe.each([
+  ["/", 360, 1],
+  ["/", 360, 2],
+  ["/", 320, 2],
+  ["/phrases", 360, 2],
+  ["/phrases", 320, 2],
+  ["/topics/greetings", 360, 2],
+] as const)("the way in on %s at %s px and zoom %s", (path, width, zoom) => {
+  test("nothing is cut, and it can be read in both themes", async () => {
+    await page.viewport(width, 640);
+    await zoomText(zoom);
+    await open(path);
+    await expect
+      .element(link(path.startsWith("/topics") ? "Numbers" : "Words").first())
+      .toBeVisible();
+    const main = page.getByRole("main").element();
+    await settle(main);
+    expectNoHorizontalOverflow(main);
+    expectTargets(main);
+    expectReadable(main);
+    document.documentElement.classList.add("dark");
+    expectReadable(main);
+  });
+});
+
+test("on a small phone Home shows all three shortcuts without scrolling", async () => {
+  await page.viewport(360, 640);
+  await open("/");
+  await expect.element(link("Words", true)).toBeVisible();
+  expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(640);
+});
+
 test("the names of the sets stay whole words with text twice as large", async () => {
   await page.viewport(360, 740);
   await zoomText(2);
@@ -281,6 +401,15 @@ test("the names of the sets stay whole words with text twice as large", async ()
 
 async function open(path: string, setup: AppSetup = {}) {
   return mountApp(path, { content: wordSetCatalog, ...setup });
+}
+
+/** The Topic that a Word Set belongs to. */
+function topicOf(setId: string): TopicSummary {
+  const { wordSets, topics } = wordSetCatalog;
+  const set = wordSets.find(({ id }) => id === setId);
+  const topic = topics.find(({ id }) => id === set?.topicId);
+  if (topic === undefined) throw new Error(`no Topic has the Word Set ${setId}`);
+  return topic;
 }
 
 function link(name: string, exact = false) {

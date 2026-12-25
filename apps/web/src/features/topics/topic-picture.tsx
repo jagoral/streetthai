@@ -28,6 +28,11 @@ export function TopicPicture({ topic, drawing, className }: TopicPictureProps) {
   );
 }
 
+/** Whether the picture of a Topic or a Word Set is drawn. */
+export function hasPicture(id: string): boolean {
+  return pictureFiles[id] !== undefined;
+}
+
 function plainGround(topic: string): string {
   return plainGrounds.find(({ topics }) => topics.includes(topic))?.className ?? "bg-picture-blue";
 }
