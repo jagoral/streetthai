@@ -1,0 +1,274 @@
+{
+  "brought-you-something": {
+    "meaning": "I've brought you something.",
+    "tip": "Say it as you give fruit or something sweet, and hold it with both hands.",
+    "line": "มี=mii:m=have ของ=kɔ̌ɔng:r=something มา=maa:m=come ฝาก=fàak:l=as_a_gift *",
+    "replies": [
+      {
+        "meaning": "Oh, you didn't have to!",
+        "question": false,
+        "line": "ไม่=mâi:f เห็น=hěn:r ต้อง=dtɔ̂ng:f เอา=ao:m มา=maa:m เลย=ləəi:m *"
+      },
+      {
+        "meaning": "Thank you so much.",
+        "question": false,
+        "line": "ขอบคุณ=kɔ̀ɔp:l-kun:m มาก=mâak:f เลย=ləəi:m *"
+      }
+    ]
+  },
+  "can-i-help": {
+    "meaning": "Can I help?",
+    "tip": "Hâi, let me, makes it clear that you offer help and do not ask for it.",
+    "line": "ให้=hâi:f=let_me ช่วย=chûai:f=help ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "No need. Sit down.",
+        "question": false,
+        "line": "ไม่=mâi:f ต้อง=dtɔ̂ng:f _ นั่ง=nâng:f เลย=ləəi:m *"
+      },
+      {
+        "meaning": "Thank you. Please take the plates to the table.",
+        "question": false,
+        "line": "ขอบคุณ=kɔ̀ɔp:l-kun:m _ ยก=yók:h จาน=jaan:m ไป=bpai:m ที่=tîi:f โต๊ะ=dtó:h หน่อย=nɔ̀i:l *"
+      }
+    ]
+  },
+  "come-and-visit-me": {
+    "meaning": "Come and visit me too!",
+    "tip": "Say it to your friend. Bâang here means that it is their turn to visit you.",
+    "line": "มา=maa:m=come เที่ยว=tîao:f=visit บ้าน=bâan:f=home เรา=rao:m=my บ้าง=bâang:f=in_turn นะ=ná:h=okay? *",
+    "replies": [
+      {
+        "meaning": "Yes, I will!",
+        "question": false,
+        "line": "ไป=bpai:m แน่นอน=nɛ̂ɛ:f-nɔɔn:m *"
+      },
+      {
+        "meaning": "When are you free?",
+        "question": true,
+        "line": "ว่าง=wâang:f วัน=wan:m ไหน=nǎi:r *"
+      }
+    ]
+  },
+  "get-home-safely": {
+    "meaning": "Get home safely!",
+    "tip": "Dii dii together means safely here. Say it to friends at the end of an evening.",
+    "line": "กลับ=glàp:l=go_back บ้าน=bâan:f=home ดี=dii:m=good ๆ=dii:m=good _ นะ=ná:h=okay? *",
+    "replies": [
+      {
+        "meaning": "Thank you. You too!",
+        "question": false,
+        "line": "ขอบคุณ=kɔ̀ɔp:l-kun:m _ เช่นกัน=chên:f-gan:m นะ=ná:h *"
+      },
+      {
+        "meaning": "See you!",
+        "question": false,
+        "line": "แล้ว=lɛ́ɛo:h เจอ=jəə:m กัน=gan:m *"
+      }
+    ]
+  },
+  "have-to-go-now": {
+    "meaning": "I have to go now.",
+    "tip": "Say it to your friend. To your friend's parents, say kɔ̌ɔ dtua gɔ̀ɔn, may I leave now.",
+    "line": "ต้อง=dtɔ̂ng:f=have_to ไป=bpai:m=go แล้ว=lɛ́ɛo:h=now *",
+    "replies": [
+      {
+        "meaning": "So soon?",
+        "question": true,
+        "line": "ไป=bpai:m แล้ว=lɛ́ɛo:h เหรอ=rə̌ə:r *"
+      },
+      {
+        "meaning": "Come again!",
+        "question": false,
+        "line": "มา=maa:m อีก=ìik:l นะ=ná:h *"
+      }
+    ]
+  },
+  "im-here": {
+    "meaning": "I'm here.",
+    "tip": "Send it as a message from the gate, or say it on the phone.",
+    "line": "ถึง=tʉ̌ng:r=reach แล้ว=lɛ́ɛo:h=already *",
+    "replies": [
+      {
+        "meaning": "I'm coming down.",
+        "question": false,
+        "line": "กำลัง=gam:m-lang:m ลง=long:m ไป=bpai:m *"
+      },
+      {
+        "meaning": "Come in, the door is open.",
+        "question": false,
+        "line": "เข้า=kâo:f มา=maa:m เลย=ləəi:m _ ประตู=bprà:l-dtuu:m เปิด=bpə̀ət:l อยู่=yùu:l *"
+      }
+    ]
+  },
+  "is-anyone-home": {
+    "meaning": "Is anyone home?",
+    "tip": "Call it from the door or the gate, and wait for an answer. If your friend's parents are at home, greet them first: sà-wàt-dii, hello.",
+    "line": "มี=mii:m=there_is ใคร=krai:m=anyone อยู่=yùu:l=at_home ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "Yes! Come in.",
+        "question": false,
+        "line": "อยู่=yùu:l _ เข้า=kâo:f มา=maa:m เลย=ləəi:m *"
+      },
+      {
+        "meaning": "One moment, please.",
+        "question": false,
+        "line": "รอ=rɔɔ:m แป๊บนึง=bpɛ́p:h-nʉng:m นะ=ná:h *"
+      }
+    ]
+  },
+  "just-a-little": {
+    "meaning": "Just a little, please.",
+    "tip": "Say it before the plate is full. If you want more later, say kɔ̌ɔ ìik nɔ̀i, could I have some more.",
+    "line": "นิดเดียว=nít:h-diao:m=just_a_little พอ=pɔɔ:m=enough *",
+    "replies": [
+      {
+        "meaning": "Is this enough?",
+        "question": true,
+        "line": "แค่=kɛ̂ɛ:f นี้=níi:h พอ=pɔɔ:m ไหม=mái:h *"
+      },
+      {
+        "meaning": "Have some more!",
+        "question": false,
+        "line": "กิน=gin:m อีก=ìik:l สิ=sì:l *"
+      }
+    ]
+  },
+  "lovely-home": {
+    "meaning": "You have a lovely home.",
+    "tip": "You can praise a room too: put hɔ̂ng, room, in place of bâan, home.",
+    "line": "บ้าน=bâan:f=home น่าอยู่=nâa:f-yùu:l=pleasant จัง=jang:m=so *",
+    "replies": [
+      {
+        "meaning": "Thank you.",
+        "question": false,
+        "line": "ขอบคุณ=kɔ̀ɔp:l-kun:m *"
+      },
+      {
+        "meaning": "Sit down, please.",
+        "question": false,
+        "line": "เชิญ=chəən:m นั่ง=nâng:f *"
+      }
+    ]
+  },
+  "made-this-yourself": {
+    "meaning": "Did you make this yourself?",
+    "tip": "Say hɔ̌ɔm mâak, it smells so good, first. Then this sounds like praise, not like doubt.",
+    "line": "ทำ=tam:m=make เอง=eeng:m=yourself เลย=ləəi:m=really เหรอ=rə̌ə:r=is_it *",
+    "replies": [
+      {
+        "meaning": "Yes, I did.",
+        "question": false,
+        "line": "ใช่=châi:f _ ทำ=tam:m เอง=eeng:m *"
+      },
+      {
+        "meaning": "No, I bought it at the market.",
+        "question": false,
+        "line": "เปล่า=bplàao:l _ ซื้อ=sʉ́ʉ:h มา=maa:m จาก=jàak:l ตลาด=dtà:l-làat:l *"
+      }
+    ]
+  },
+  "smells-so-good": {
+    "meaning": "It smells so good!",
+    "tip": "Say it when you come into the kitchen, or when the food arrives at the table.",
+    "line": "หอม=hɔ̌ɔm:r=smells_good มาก=mâak:f=very *",
+    "replies": [
+      {
+        "meaning": "It's ready!",
+        "question": false,
+        "line": "เสร็จ=sèt:l แล้ว=lɛ́ɛo:h *"
+      },
+      {
+        "meaning": "Let's eat.",
+        "question": false,
+        "line": "กิน=gin:m กัน=gan:m เลย=ləəi:m *"
+      }
+    ]
+  },
+  "some-more-please": {
+    "meaning": "Could I have some more?",
+    "tip": "Hold out your plate or point at the dish as you say it.",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have อีก=ìik:l=some_more หน่อย=nɔ̀i:l=a_little *",
+    "replies": [
+      {
+        "meaning": "Of course!",
+        "question": false,
+        "line": "ได้=dâai:f เลย=ləəi:m *"
+      },
+      {
+        "meaning": "Have as much as you like.",
+        "question": false,
+        "line": "กิน=gin:m เต็มที่=dtem:m-tîi:f เลย=ləəi:m *"
+      }
+    ]
+  },
+  "thank-you-for-today": {
+    "meaning": "Thank you so much for today.",
+    "tip": "Say it at the door as you leave. After a meal, add à-rɔ̀i mâak, it was delicious.",
+    "line": "วันนี้=wan:m-níi:h=today ขอบคุณ=kɔ̀ɔp:l-kun:m=thank_you มาก=mâak:f=very_much นะ=ná:h=softens *",
+    "replies": [
+      {
+        "meaning": "It was my pleasure.",
+        "question": false,
+        "line": "ยินดี=yin:m-dii:m *"
+      },
+      {
+        "meaning": "Come again any time.",
+        "question": false,
+        "line": "มา=maa:m อีก=ìik:l ได้=dâai:f ตลอด=dtà:l-lɔ̀ɔt:l นะ=ná:h *"
+      }
+    ]
+  },
+  "thats-enough": {
+    "meaning": "That's enough, thank you.",
+    "tip": "Smile, and add à-rɔ̀i mâak, it was delicious. You can also say ìm lɛ́ɛo, I'm full.",
+    "line": "พอ=pɔɔ:m=enough แล้ว=lɛ́ɛo:h=already _ ขอบคุณ=kɔ̀ɔp:l-kun:m=thank_you *",
+    "replies": [
+      {
+        "meaning": "Are you sure?",
+        "question": true,
+        "line": "แน่ใจ=nɛ̂ɛ:f-jai:m เหรอ=rə̌ə:r *"
+      },
+      {
+        "meaning": "You only ate a little!",
+        "question": false,
+        "line": "กิน=gin:m นิดเดียว=nít:h-diao:m เอง=eeng:m *"
+      }
+    ]
+  },
+  "this-is-my-friend": {
+    "meaning": "This is my friend.",
+    "tip": "You can add the name at the end: nîi pʉ̂an rao chʉ̂ʉ bii, this is my friend Bee.",
+    "line": "นี่=nîi:f=this เพื่อน=pʉ̂an:f=friend เรา=rao:m=my *",
+    "replies": [
+      {
+        "meaning": "Hello! Come in.",
+        "question": false,
+        "line": "สวัสดี=sà:l-wàt:l-dii:m _ เข้า=kâo:f มา=maa:m เลย=ləəi:m *"
+      },
+      {
+        "meaning": "Nice to meet you.",
+        "question": false,
+        "line": "ยินดี=yin:m-dii:m ที่=tîi:f ได้=dâai:f รู้จัก=rúu:h-jàk:l *"
+      }
+    ]
+  },
+  "what-dish-is-this": {
+    "meaning": "What is this dish called?",
+    "tip": "Point with an open hand, then repeat the name you hear.",
+    "line": "อัน=an:m=thing นี้=níi:h=this เรียก=rîak:f=called ว่า=wâa:f=as อะไร=à:l-rai:m=what *",
+    "replies": [
+      {
+        "meaning": "It's green curry.",
+        "question": false,
+        "line": "แกง=gɛɛng:m เขียว=kǐao:r หวาน=wǎan:r *"
+      },
+      {
+        "meaning": "It's called khao soi.",
+        "question": false,
+        "line": "เรียก=rîak:f ว่า=wâa:f ข้าวซอย=kâao:f-sɔɔi:m *"
+      }
+    ]
+  }
+}

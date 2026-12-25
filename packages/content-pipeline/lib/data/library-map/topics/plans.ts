@@ -142,6 +142,19 @@ export const plans: MapTopic = {
           replies: ["No worries, I just got here.", "Was there traffic?"],
         },
         {
+          id: "one-pad-thai",
+          meaning: "One pad thai, please.",
+          intent:
+            "Order one plate of a dish by its name, the same way as the iced coffee line: pad thai, plate, one. No word for ask for.",
+          hint: "The tip, in exactly these words: Put another dish in place of pàt-tai. For a curry use tûai, bowl, and for khao soi use chaam, noodle bowl.",
+          sentence: "statement",
+          to: "vendor",
+          verbs: [],
+          warnings: [],
+          replies: ["Is that all?", "Shrimp or pork?"],
+          swapIn: "another dish from the Word Set Thai dishes",
+        },
+        {
           id: "cheers",
           meaning: "Cheers!",
           intent: "Said when glasses touch.",

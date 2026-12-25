@@ -97,7 +97,7 @@ export const coloursClothes: MapTopic = {
           to: "seller",
           verbs: [],
           warnings: [],
-          replies: ["Sure, over there.", "Yes. What size do you wear?"],
+          replies: ["Sure, over there.", "Of course. There is a mirror here."],
           swapIn: "trousers, a skirt or a dress",
         },
         {

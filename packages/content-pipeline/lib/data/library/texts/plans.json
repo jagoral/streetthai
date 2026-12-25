@@ -115,6 +115,23 @@
       }
     ]
   },
+  "one-pad-thai": {
+    "meaning": "One pad thai, please.",
+    "tip": "Put another dish in place of pàt-tai. For a curry use tûai, bowl, and for khao soi use chaam, noodle bowl.",
+    "line": "ผัดไทย=pàt:l-tai:m=pad_thai จาน=jaan:m=plate นึง=nʉng:m=one *",
+    "replies": [
+      {
+        "meaning": "Is that all?",
+        "question": true,
+        "line": "แค่=kɛ̂ɛ:f นี้=níi:h ใช่=châi:f ไหม=mái:h *"
+      },
+      {
+        "meaning": "Shrimp or pork?",
+        "question": true,
+        "line": "กุ้ง=gûng:f หรือ=rʉ̌ʉ:r หมู=mǔu:r *"
+      }
+    ]
+  },
   "see-you-at-seven": {
     "meaning": "See you at seven in the evening.",
     "tip": "Evening hours count from seven: nʉ̀ng tûm is seven, sɔ̌ɔng tûm is eight.",
