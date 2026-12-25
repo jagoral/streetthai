@@ -1,0 +1,240 @@
+{
+  "and-you": {
+    "meaning": "And you?",
+    "tip": "Here pîi, older brother or sister, is a friendly \"you\" for someone a little older. With a friend, use the nickname instead.",
+    "line": "แล้ว=lɛ́ɛo:h=and พี่=pîi:f=you ล่ะ=lâ:f=what_about *",
+    "replies": [
+      {
+        "meaning": "My name's Bee.",
+        "question": false,
+        "line": "ชื่อ=chʉ̂ʉ:f บี=bii:m *"
+      },
+      {
+        "meaning": "I'm from Chiang Mai.",
+        "question": false,
+        "line": "เป็น=bpen:m คน=kon:m เชียงใหม่=chiang:m-mài:l *"
+      }
+    ]
+  },
+  "from-uk": {
+    "meaning": "I'm from the UK.",
+    "tip": "Put your own country after jàak: à-mee-rí-gaa (the US), ɔ́t-dtree-lia (Australia) or yəə-rá-man (Germany). Ang-grìt covers England and the whole UK.",
+    "line": "มา=maa:m=come จาก=jàak:l=from อังกฤษ=ang:m-grìt:l=the_UK *",
+    "replies": [
+      {
+        "meaning": "Is it cold there?",
+        "question": true,
+        "line": "ที่นั่น=tîi:f-nân:f หนาว=nǎao:r ไหม=mái:h *"
+      },
+      {
+        "meaning": "Have you been here long?",
+        "question": true,
+        "line": "มา=maa:m อยู่=yùu:l นาน=naan:m หรือ=rʉ̌ʉ:r ยัง=yang:m *"
+      }
+    ]
+  },
+  "im-a-teacher": {
+    "meaning": "I'm a teacher.",
+    "tip": "Swap kruu for your own job, such as mɔ̌ɔ for a doctor or pá-yaa-baan for a nurse.",
+    "line": "เป็น=bpen:m=be ครู=kruu:m=teacher *",
+    "replies": [
+      {
+        "meaning": "What do you teach?",
+        "question": true,
+        "line": "สอน=sɔ̌ɔn:r อะไร=à:l-rai:m *"
+      },
+      {
+        "meaning": "Do you teach in Thailand?",
+        "question": true,
+        "line": "สอน=sɔ̌ɔn:r ที่=tîi:f เมือง=mʉang:m ไทย=tai:m เหรอ=rə̌ə:r *"
+      }
+    ]
+  },
+  "live-here": {
+    "meaning": "I live here.",
+    "tip": "Say it when someone thinks you are a tourist. It is clearer with the city: yùu chiang-mài, I live in Chiang Mai.",
+    "line": "อยู่=yùu:l=live ที่นี่=tîi:f-nîi:f=here *",
+    "replies": [
+      {
+        "meaning": "Oh, how long have you lived here?",
+        "question": true,
+        "line": "อ๋อ=ɔ̌ɔ:r _ อยู่=yùu:l มา=maa:m นาน=naan:m แค่ไหน=kɛ̂ɛ:f-nǎi:r แล้ว=lɛ́ɛo:h *"
+      },
+      {
+        "meaning": "Do you like it here?",
+        "question": true,
+        "line": "ชอบ=chɔ̂ɔp:f ที่นี่=tîi:f-nîi:f ไหม=mái:h *"
+      }
+    ]
+  },
+  "my-name-sam": {
+    "meaning": "My name's Sam.",
+    "tip": "Put your own first name or nickname in place of sɛɛm.",
+    "line": "ชื่อ=chʉ̂ʉ:f=name แซม=sɛɛm:m=Sam *",
+    "replies": [
+      {
+        "meaning": "Sam? Nice to meet you.",
+        "question": false,
+        "line": "แซม=sɛɛm:m เหรอ=rə̌ə:r _ ยินดี=yin:m-dii:m ที่=tîi:f ได้=dâai:f รู้จัก=rúu:h-jàk:l *"
+      },
+      {
+        "meaning": "Where are you from?",
+        "question": true,
+        "line": "มา=maa:m จาก=jàak:l ไหน=nǎi:r *"
+      }
+    ]
+  },
+  "nice-to-meet-you": {
+    "meaning": "Nice to meet you.",
+    "tip": "It is more formal than in English, so a smile and a hello often do the job.",
+    "line": "ยินดี=yin:m-dii:m=happy ที่=tîi:f=that ได้=dâai:f=get_to รู้จัก=rúu:h-jàk:l=know *",
+    "replies": [
+      {
+        "meaning": "Nice to meet you too.",
+        "question": false,
+        "line": "เช่นกัน=chên:f-gan:m *"
+      },
+      {
+        "meaning": "Is this your first time in Thailand?",
+        "question": true,
+        "line": "มา=maa:m เมือง=mʉang:m ไทย=tai:m ครั้ง=kráng:h แรก=rɛ̂ɛk:f เหรอ=rə̌ə:r *"
+      }
+    ]
+  },
+  "on-holiday": {
+    "meaning": "I'm here on holiday.",
+    "tip": "Say maa tam-ngaan if you came to work, or maa rian if you came to study.",
+    "line": "มา=maa:m=come เที่ยว=tîao:f=sightsee *",
+    "replies": [
+      {
+        "meaning": "Where have you been so far?",
+        "question": true,
+        "line": "ไป=bpai:m ไหน=nǎi:r มา=maa:m บ้าง=bâang:f แล้ว=lɛ́ɛo:h *"
+      },
+      {
+        "meaning": "When do you go home?",
+        "question": true,
+        "line": "กลับ=glàp:l เมื่อไหร่=mʉ̂a:f-rài:l *"
+      }
+    ]
+  },
+  "retired": {
+    "meaning": "I'm retired.",
+    "tip": "To add your old job, say kəəi bpen and the job: kəəi bpen kruu means \"I used to be a teacher\".",
+    "line": "เกษียณ=gà:l-sǐan:r=retired แล้ว=lɛ́ɛo:h=now *",
+    "replies": [
+      {
+        "meaning": "You don't look it!",
+        "question": false,
+        "line": "ดู=duu:m ไม่=mâi:f ออก=ɔ̀ɔk:l เลย=ləəi:m *"
+      },
+      {
+        "meaning": "So you have plenty of free time.",
+        "question": false,
+        "line": "งั้น=ngán:h ก็=gɔ̂ɔ:f มี=mii:m เวลา=wee:m-laa:m ว่าง=wâang:f เยอะ=yə́:h เลย=ləəi:m *"
+      }
+    ]
+  },
+  "studying": {
+    "meaning": "I'm studying.",
+    "tip": "If they ask which year you are in, say bpii and the number, such as bpii sɔ̌ɔng for second year.",
+    "line": "เรียน=rian:m=learn อยู่=yùu:l=right_now *",
+    "replies": [
+      {
+        "meaning": "What are you studying?",
+        "question": true,
+        "line": "เรียน=rian:m อะไร=à:l-rai:m *"
+      },
+      {
+        "meaning": "Which year are you in?",
+        "question": true,
+        "line": "เรียน=rian:m ปี=bpii:m ไหน=nǎi:r *"
+      }
+    ]
+  },
+  "what-do-you-do": {
+    "meaning": "What do you do?",
+    "tip": "Tell them your own work first, then ask, because the question is personal for some people.",
+    "line": "ทำงาน=tam:m-ngaan:m=work อะไร=à:l-rai:m=what *",
+    "replies": [
+      {
+        "meaning": "I'm a nurse.",
+        "question": false,
+        "line": "เป็น=bpen:m พยาบาล=pá:h-yaa:m-baan:m *"
+      },
+      {
+        "meaning": "I sell clothes at the market.",
+        "question": false,
+        "line": "ขาย=kǎai:r เสื้อผ้า=sʉ̂a:f-pâa:f ที่=tîi:f ตลาด=dtà:l-làat:l *"
+      }
+    ]
+  },
+  "whats-your-name": {
+    "meaning": "What's your name?",
+    "tip": "With someone older, say your own name first and then ask.",
+    "line": "ชื่อ=chʉ̂ʉ:f=name อะไร=à:l-rai:m=what *",
+    "replies": [
+      {
+        "meaning": "My name's Bee.",
+        "question": false,
+        "line": "ชื่อ=chʉ̂ʉ:f บี=bii:m *"
+      },
+      {
+        "meaning": "I'm Bee. And you?",
+        "question": true,
+        "line": "ชื่อ=chʉ̂ʉ:f บี=bii:m _ แล้ว=lɛ́ɛo:h พี่=pîi:f ล่ะ=lâ:f *"
+      }
+    ]
+  },
+  "where-from": {
+    "meaning": "Where are you from?",
+    "tip": "Use this for someone's home, because maa jàak nǎi can also ask where they have just been.",
+    "line": "เป็น=bpen:m=be คน=kon:m=person ที่ไหน=tîi:f-nǎi:r=where *",
+    "replies": [
+      {
+        "meaning": "I'm from Chiang Mai.",
+        "question": false,
+        "line": "เป็น=bpen:m คน=kon:m เชียงใหม่=chiang:m-mài:l *"
+      },
+      {
+        "meaning": "I'm from Bangkok. And you?",
+        "question": true,
+        "line": "เป็น=bpen:m คน=kon:m กรุงเทพ=grung:m-têep:f _ แล้ว=lɛ́ɛo:h พี่=pîi:f ล่ะ=lâ:f *"
+      }
+    ]
+  },
+  "work-at-a-company": {
+    "meaning": "I work at a company.",
+    "tip": "Say this for a job in a private company. If you work at a hotel, say tam-ngaan roong-rɛɛm.",
+    "line": "ทำงาน=tam:m-ngaan:m=work บริษัท=bɔɔ:m-rí:h-sàt:l=company *",
+    "replies": [
+      {
+        "meaning": "What does the company do?",
+        "question": true,
+        "line": "บริษัท=bɔɔ:m-rí:h-sàt:l ทำ=tam:m เกี่ยวกับ=gìao:l-gàp:l อะไร=à:l-rai:m *"
+      },
+      {
+        "meaning": "Whereabouts is your company?",
+        "question": true,
+        "line": "บริษัท=bɔɔ:m-rí:h-sàt:l อยู่=yùu:l แถวไหน=tɛ̌ɛo:r-nǎi:r *"
+      }
+    ]
+  },
+  "work-online": {
+    "meaning": "I work online.",
+    "tip": "If they ask what kind of work you do, name your job, as in bpen kruu, I'm a teacher.",
+    "line": "ทำงาน=tam:m-ngaan:m=work ออนไลน์=ɔɔn:m-laai:m=online *",
+    "replies": [
+      {
+        "meaning": "That's great, you can work anywhere!",
+        "question": false,
+        "line": "ดี=dii:m จัง=jang:m _ ทำ=tam:m ที่ไหน=tîi:f-nǎi:r ก็=gɔ̂ɔ:f ได้=dâai:f *"
+      },
+      {
+        "meaning": "What kind of work?",
+        "question": true,
+        "line": "งาน=ngaan:m แบบ=bɛ̀ɛp:l ไหน=nǎi:r *"
+      }
+    ]
+  }
+}

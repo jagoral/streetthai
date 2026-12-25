@@ -380,6 +380,27 @@
       ],
       "better": "แล้วนัทล่ะครับ",
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "df4eda4993d7113d322eb730d5b8a3c23b54ab3fb521cff90133ea293548d6ff",
+      "backTranslation": {
+        "line": "And you? (said politely to someone a little older than the speaker)",
+        "replies": ["My name is Bee.", "I'm from Chiang Mai."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "The card is set in the part about your name, but the second reply says where the person is from. It fits only if the question just asked was about home, so in this scene it does not answer the line."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "awesome": [
@@ -3147,6 +3168,68 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "3c0a2fd9a8bb736eaf90ac734f5da32f4ef3236d07aeff909af81ae18e607cbe",
+      "backTranslation": {
+        "line": "I'm from England. (polite, male speaker; in everyday speech this can also mean Britain in general)",
+        "replies": ["Is it cold there?", "Have you been here long?"]
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The country word strictly means England. In everyday speech it also covers the whole UK, but the card says only 'the UK', and the tip does not say that the word is also the one for England.",
+        "When someone has just asked where you are from, the country name with the polite particle is a common, respectful and shorter answer. The full form is still natural."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "1339de1748120d0c32eb302c834dc02c29f7ebbe7c3152c9f2d142fa37c6072a",
+      "backTranslation": {
+        "line": "I'm from England. (polite, male speaker; in everyday speech this can also mean Britain in general)",
+        "replies": ["Is it cold there?", "Have you been here long?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "When someone has just asked where you are from, the country name with the polite particle is a common, respectful and shorter answer. The full form is still natural."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "e7a9d233884404ed5e7d243976f390e41e42655671a0d013aa882f118433dfd4",
+      "backTranslation": {
+        "line": "I'm from England. (also commonly understood as the UK)",
+        "replies": ["Is it cold there?", "Have you been here long?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "gai-yang": [
@@ -4370,6 +4453,27 @@
       ],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "im-a-teacher": [
+    {
+      "textHash": "f7a309ab15d162aeac74af4167f636793976506fb1f431ea899583903579dbe7",
+      "backTranslation": {
+        "line": "I'm a teacher. (polite, male speaker)",
+        "replies": ["What do you teach?", "Oh, do you teach in Thailand?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "im-good": [
@@ -5974,6 +6078,50 @@
       },
       "problems": [],
       "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "live-here": [
+    {
+      "textHash": "40c37c71d382ed17c2123aa32c5653e9bd392512d59f68757d19fcc8f7586ff0",
+      "backTranslation": {
+        "line": "I live here. (Without context it can also mean \"I'm here\" or \"It's here\".)",
+        "replies": ["Oh, I see. How long have you lived here?", "Do you like it here?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Said with no context, the line can also be heard as \"I'm here\" or \"It's here\". It is clear as an answer to someone who takes you for a tourist, and the tip explains this, so it costs no point."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "3e9b62cf237bb5ac4e99f5793597c3eb0401f85942214a7205fcd7c2f6f76fd3",
+      "backTranslation": {
+        "line": "I'm here. / I live here. (Said alone, it can mean either being at this place now or living here; the Thai does not say which.)",
+        "replies": ["Oh, how long have you been living here?", "Do you like it here?"]
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Said on its own, the line can also mean only \"I'm here\" (present at this spot now). It means \"I live here\" only when the conversation is already about tourists or where someone lives. Naming the country or the city would remove the doubt."
+      ],
+      "better": "อยู่เมืองไทยครับ",
       "date": "2026-12-25"
     }
   ],
@@ -8070,6 +8218,32 @@
       "date": "2026-12-25"
     }
   ],
+  "retired": [
+    {
+      "textHash": "de07d561ecff0e7190af181768765f25039392c96cae2fbc02f9764f0e9b4d6a",
+      "backTranslation": {
+        "line": "I'm retired. (I've already retired.)",
+        "replies": [
+          "I couldn't tell at all. (You don't look it.)",
+          "Then you must have a lot of free time."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Reply 2 is a guess about the learner's life, but it ends as a flat statement. A local would more likely add a small particle that marks a guess before the polite particle. The learner's own line is fine."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "ripe-for-today": [
     {
       "textHash": "e1b54428dcdf558dd62b7902496e2a9aeccbdec95213ad7c06f60c4a1eef99a4",
@@ -9956,6 +10130,46 @@
       "date": "2026-12-25"
     }
   ],
+  "studying": [
+    {
+      "textHash": "093af818365f0f6309733986f659e10a92664599a4056e0b2cee10c77b30922d",
+      "backTranslation": {
+        "line": "I'm studying. (I'm still a student.)",
+        "replies": ["What are you studying?", "What year are you in now?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "5b4e46fbd42c39fb4ebe1d2e2dffc688c69c2d8e33e350c6fce726398047b833",
+      "backTranslation": {
+        "line": "I'm studying. / I'm still a student. (polite, male speaker)",
+        "replies": ["What are you studying?", "What year are you in?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "suits-you": [
     {
       "textHash": "12920924eefceab92caade31a2a9358f21af89236d821405df971843e6f6def8",
@@ -10247,6 +10461,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "thank-you": [
+    {
+      "textHash": "4e06f6e4696fa849976030aadf0e24e6b5e62061a904ef2d9d8c6a20c622358a",
+      "backTranslation": {
+        "line": "Thank you.",
+        "replies": ["You're welcome. (My pleasure.)", "No problem. (It's nothing.)"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "thank-you-so-much": [
@@ -12461,6 +12696,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "75f72e1aff06921835ea75ba99cfef14bdfc168ad553b62c9d4504bae21ca7f6",
+      "backTranslation": {
+        "line": "What work do you do? (polite, male speaker)",
+        "replies": ["I'm a nurse.", "I sell clothes at the market."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "what-time": [
@@ -12656,6 +12910,30 @@
       ],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "b36631836637a645e79e607a868c31319e3963e545e67a8f205dd9253022f918",
+      "backTranslation": {
+        "line": "What's your name?",
+        "replies": [
+          "My name is Bee.",
+          "My name is Bee. And you? (addressing the other person politely as someone a little older)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 1,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The learner wants a warm question for a new neighbour. The bare question is polite and very common, but it can sound a little direct as a first question to a stranger, above all an older one. A softening question word before the polite particle makes it friendlier. The tip helps only with older people."
+      ],
+      "better": "ชื่ออะไรเหรอครับ",
+      "date": "2026-12-25"
     }
   ],
   "where-are-you-now": [
@@ -15107,6 +15385,69 @@
       "date": "2026-12-24"
     }
   ],
+  "work-at-a-company": [
+    {
+      "textHash": "d1b3a6effe9fd5ca9ff17d55aba364a5fd03699278df90b41dcc60d339b8baf0",
+      "backTranslation": {
+        "line": "I work at a company. (I have an office job.)",
+        "replies": ["What does the company do?", "Whereabouts is the company?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The swap in the tip works well for a hotel. With a school, many locals would put the word for \"at\" before the place, so that version can sound a little clipped, though it is understood. The learner's own line is fine."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "703ad948755623edd1ce92284d7c7013d8bc60b366748dbb90d26a65ee69b3f3",
+      "backTranslation": {
+        "line": "I work for a company. (polite, male speaker; an ordinary office or company job)",
+        "replies": ["What does the company do?", "Whereabouts is the company?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The tip says the line fits any office job, but it fits only a job at a private company. A person in a government office, a school office or a charity would not say this."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "9ea86a2432110e4685bb8b0585dc00606d0f8b5c0c7b7d2ca527b0b2283eacbf",
+      "backTranslation": {
+        "line": "I work for a company. (polite, male speaker; an ordinary office or company job)",
+        "replies": ["What does the company do?", "Whereabouts is the company?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "work-online": [
     {
       "textHash": "d7bbb42f47888fb407fd3e5cb4200d15aa2eff544534c3132f8da0dc0505fdc0",
@@ -15145,6 +15486,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "254688e5e2a7bca9af540e9b6f0fa3c11ede519a54dc742e7a6c72acb9e406ad",
+      "backTranslation": {
+        "line": "I work online.",
+        "replies": ["That's nice. You can work from anywhere.", "What kind of work is it?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "worn-out": [

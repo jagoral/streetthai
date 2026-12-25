@@ -45,23 +45,6 @@
       }
     ]
   },
-  "from-uk": {
-    "meaning": "I'm from the UK.",
-    "tip": "Put your own country after jàak; ang-grìt covers both England and the whole UK.",
-    "line": "มา=maa:m=come จาก=jàak:l=from อังกฤษ=ang:m-grìt:l=the_UK *",
-    "replies": [
-      {
-        "meaning": "Is it cold there?",
-        "question": true,
-        "line": "ที่นั่น=tîi:f-nân:f หนาว=nǎao:r ไหม=mái:h *"
-      },
-      {
-        "meaning": "Have you been here long?",
-        "question": true,
-        "line": "มา=maa:m อยู่=yùu:l นาน=naan:m หรือ=rʉ̌ʉ:r ยัง=yang:m *"
-      }
-    ]
-  },
   "here-a-week": {
     "meaning": "I've been here a week.",
     "tip": "Put your own time after dâai, such as sɔ̌ɔng dʉan for two months.",
@@ -130,23 +113,6 @@
       }
     ]
   },
-  "nice-to-meet-you": {
-    "meaning": "Nice to meet you.",
-    "tip": "It is more formal than in English, so a smile and a hello often do the job.",
-    "line": "ยินดี=yin:m-dii:m=happy ที่=tîi:f=that ได้=dâai:f=get_to รู้จัก=rúu:h-jàk:l=know *",
-    "replies": [
-      {
-        "meaning": "Nice to meet you too.",
-        "question": false,
-        "line": "เช่นกัน=chên:f-gan:m *"
-      },
-      {
-        "meaning": "Is this your first time in Thailand?",
-        "question": true,
-        "line": "มา=maa:m เมือง=mʉang:m ไทย=tai:m ครั้ง=kráng:h แรก=rɛ̂ɛk:f เหรอ=rə̌ə:r *"
-      }
-    ]
-  },
   "not-married-yet": {
     "meaning": "I'm not married yet.",
     "tip": "Before an action, mâi dâai means did not; after it, it means cannot. If you are married, the answer is dtɛ̀ng-ngaan lɛ́ɛo.",
@@ -178,23 +144,6 @@
         "meaning": "Keep practising!",
         "question": false,
         "line": "ฝึก=fʉ̀k:l ไป=bpai:m เรื่อย=rʉ̂ai:f ๆ=rʉ̂ai:f _ นะ=ná:h *"
-      }
-    ]
-  },
-  "on-holiday": {
-    "meaning": "I'm here on holiday.",
-    "tip": "Say maa tam-ngaan if you came to work, or maa rian if you came to study.",
-    "line": "มา=maa:m=come เที่ยว=tîao:f=sightsee *",
-    "replies": [
-      {
-        "meaning": "Where have you been so far?",
-        "question": true,
-        "line": "ไป=bpai:m ไหน=nǎi:r มา=maa:m บ้าง=bâang:f แล้ว=lɛ́ɛo:h *"
-      },
-      {
-        "meaning": "When do you go home?",
-        "question": true,
-        "line": "กลับ=glàp:l เมื่อไหร่=mʉ̂a:f-rài:l *"
       }
     ]
   },
@@ -246,57 +195,6 @@
         "meaning": "Where will you go next?",
         "question": true,
         "line": "แล้ว=lɛ́ɛo:h ไป=bpai:m ไหน=nǎi:r ต่อ=dtɔ̀ɔ:l *"
-      }
-    ]
-  },
-  "what-do-you-do": {
-    "meaning": "What do you do?",
-    "tip": "If they ask you back, say bpen and your job, such as bpen kruu for a teacher.",
-    "line": "ทำงาน=tam:m-ngaan:m=work อะไร=à:l-rai:m=what *",
-    "replies": [
-      {
-        "meaning": "I'm a nurse.",
-        "question": false,
-        "line": "เป็น=bpen:m พยาบาล=pá:h-yaa:m-baan:m *"
-      },
-      {
-        "meaning": "I sell clothes at the market.",
-        "question": false,
-        "line": "ขาย=kǎai:r เสื้อผ้า=sʉ̂a:f-pâa:f ที่=tîi:f ตลาด=dtà:l-làat:l *"
-      }
-    ]
-  },
-  "where-from": {
-    "meaning": "Where are you from?",
-    "tip": "Use this for someone's home, because maa jàak nǎi can also ask where they have just been.",
-    "line": "เป็น=bpen:m=be คน=kon:m=person ที่ไหน=tîi:f-nǎi:r=where *",
-    "replies": [
-      {
-        "meaning": "I'm from Chiang Mai.",
-        "question": false,
-        "line": "เป็น=bpen:m คน=kon:m เชียงใหม่=chiang:m-mài:l *"
-      },
-      {
-        "meaning": "I'm from Bangkok. And you?",
-        "question": true,
-        "line": "เป็น=bpen:m คน=kon:m กรุงเทพ=grung:m-têep:f _ แล้ว=lɛ́ɛo:h พี่=pîi:f ล่ะ=lâ:f *"
-      }
-    ]
-  },
-  "work-online": {
-    "meaning": "I work online.",
-    "tip": "To say where you work instead, use tîi, at: tam-ngaan tîi bâan means I work at home.",
-    "line": "ทำงาน=tam:m-ngaan:m=work ออนไลน์=ɔɔn:m-laai:m=online *",
-    "replies": [
-      {
-        "meaning": "That's great, you can work anywhere!",
-        "question": false,
-        "line": "ดี=dii:m จัง=jang:m _ ทำ=tam:m ที่ไหน=tîi:f-nǎi:r ก็=gɔ̂ɔ:f ได้=dâai:f *"
-      },
-      {
-        "meaning": "What kind of work?",
-        "question": true,
-        "line": "งาน=ngaan:m แบบ=bɛ̀ɛp:l ไหน=nǎi:r *"
       }
     ]
   },

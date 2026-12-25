@@ -11,8 +11,8 @@ export const reviewRules = `You translated this Thai without knowing its intent.
 1. meaning: your own translation matches what the learner wants to say.
 2. naturalness: a Bangkok local would say it aloud.
 3. wordOrder: no English word order and no needless pronoun.
-4. register: it fits the person and the place.
-5. brevity: no word can go.
+4. register: it fits the person and the place. Imagine the listener, such as a stall owner, a taxi driver or an older neighbour: with its polite particle, the line does not sound like an order or a complaint.
+5. brevity: it is the shortest line that a Bangkok local would say here and that the listener finds respectful. Score 1 when a shorter respectful line is common, and 0 when the line is twice as long as it needs to be. When the card is the longer or more polite version of another line, judge whether it adds only what that needs.
 6. replies: each reply answers this line, and two replies differ. Score 2 when there are none.
 7. consistency: the card's meaning, tip, Word Meanings and Thai agree with one another.
 

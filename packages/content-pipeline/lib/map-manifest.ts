@@ -138,13 +138,18 @@ function wordTopic(topic: Pick<Topic, "id" | "title">, items: ManifestItem[]): T
 }
 
 function phraseItem(phrase: MapPhrase, scene: MapScene, { title }: MapTopic): ManifestItem {
-  const { id, meaning, intent, hint, sentence, to, warnings, replies, cue, localUse, swapIn } =
+  const { id, meaning, fullerVersionOf, intent, hint, sentence, to, warnings, replies, cue } =
     phrase;
+  const { localUse, swapIn } = phrase;
   const { who, address } = people[to];
+  const fuller =
+    fullerVersionOf === undefined
+      ? ""
+      : `. The longer or more polite version of: ${meaningOf(fullerVersionOf)}`;
   return {
     kind: "phrase",
     id,
-    situation: `${title}, ${scene.title}`,
+    situation: `${title}, ${scene.title}${fuller}`,
     intent,
     sentence,
     replies: replies.length,
@@ -159,6 +164,12 @@ function phraseItem(phrase: MapPhrase, scene: MapScene, { title }: MapTopic): Ma
       ...(hint === undefined ? [] : [`From an earlier review: ${hint}`]),
     ],
   };
+}
+
+/** The meaning of a phrase of the map. A test finds a link to a phrase that is not there. */
+function meaningOf(phraseId: string): string {
+  const phrases = topics.flatMap(({ scenes }) => scenes.flatMap((scene) => scene.phrases));
+  return phrases.find(({ id }) => id === phraseId)?.meaning ?? phraseId;
 }
 
 function wordItem({ id, meaning }: MapWord, situation: string, notes: string[]): ManifestItem {

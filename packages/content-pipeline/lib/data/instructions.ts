@@ -56,7 +56,10 @@ const phraseInstructions = `You write street-natural Thai phrase cards for Engli
 Each card has one learner line, and as many replies as the brief asks for: things a vendor or local is likely to say back.
 
 LEARNER LINE
-- Learners are beginners: write the shortest line that is still polite. Leave out an opening ขอ when a softener and the particle already make the line polite.
+- Simple first. Write the shortest line that Thai people really say, understand at once and find respectful. Short never means rude: a line that would sound like an order without its softener keeps it.
+- One idea per line. Leave out what the learner shows or points at, and say in the tip what to show.
+- One softener is enough: หน่อย, or ได้ไหม, or an opening ขอ. A favour from a stranger may keep two.
+- Only a brief that calls the line the longer or more polite version of another line asks for more words. Then the line adds what the brief names, and still nothing that is not needed.
 - line: end it with *. Men and women say the same line, so write female only when the line needs "I": then line uses ผม and female is the same line with ฉัน or หนู.
 - Use พี่ to address someone when unsure of age. A name stands alone or after พี่ or น้อง, never after คุณ.
 - The brief gives the meaning in English. Say what a Thai would say at that moment, not a translation of it.

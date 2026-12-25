@@ -8,6 +8,8 @@ import type { verbFamilies } from "./verb-families.ts";
 export interface MapPhrase {
   readonly id: string;
   readonly meaning: string;
+  /** The id of the simple phrase for the same need. This one is longer or more polite and comes after it. */
+  readonly fullerVersionOf?: string;
   /** The brief for the Thai writer, in the role `PhraseBrief.intent` plays for the thin slice. */
   readonly intent: string;
   /** What a reviewer found, so that the next version avoids it. Only the writer reads it. */

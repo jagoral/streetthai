@@ -23,18 +23,12 @@
           {
             "id": "nat-is-back",
             "title": "Nat is back",
-            "phrases": ["long-time-no-see", "slept-well", "hows-it-going", "im-good", "and-you"]
+            "phrases": ["long-time-no-see", "slept-well", "hows-it-going", "im-good"]
           },
           {
             "id": "new-neighbour",
             "title": "A new neighbour",
-            "phrases": [
-              "whats-your-name",
-              "my-name-sam",
-              "so-hot-today",
-              "sorry",
-              "thank-you-so-much"
-            ]
+            "phrases": ["so-hot-today", "sorry", "thank-you", "thank-you-so-much"]
           },
           {
             "id": "off-you-go",
@@ -204,55 +198,6 @@
         },
         {
           "kind": "phrase",
-          "id": "and-you",
-          "situation": "Greetings and small talk, Nat is back",
-          "intent": "Return the question just asked. It must work without a cold word for \"you\".",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: And you?",
-            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: I'm good too.",
-            "They may reply: A bit tired.",
-            "A word-for-word translation goes wrong here.",
-            "The wrong register can offend or mislead here.",
-            "How locals use it: Most people put the other person's nickname or a family word where English says \"you\".",
-            "From an earlier review: The tip explains pîi: it means older brother or sister, and is a friendly \"you\" for someone a little older. With a friend, use the nickname instead."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "whats-your-name",
-          "situation": "Greetings and small talk, A new neighbour",
-          "intent": "Ask a new neighbour's name in a warm, everyday way. Nicknames are what people give.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: What's your name?",
-            "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
-            "They may reply: My name's Mint.",
-            "They may reply: I'm Mint. And you?",
-            "The wrong register can offend or mislead here.",
-            "How locals use it: People give a nickname. Asking an older person works better after you have said your own name."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "my-name-sam",
-          "situation": "Greetings and small talk, A new neighbour",
-          "intent": "Give your first name or nickname.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: My name's Sam.",
-            "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
-            "They may reply: Nice to meet you, Sam.",
-            "They may reply: Where are you from?",
-            "What a Learner swaps in: your first name or nickname"
-          ]
-        },
-        {
-          "kind": "phrase",
           "id": "so-hot-today",
           "situation": "Greetings and small talk, A new neighbour",
           "intent": "The safest small talk in Thailand: today's heat.",
@@ -284,8 +229,22 @@
         },
         {
           "kind": "phrase",
-          "id": "thank-you-so-much",
+          "id": "thank-you",
           "situation": "Greetings and small talk, A new neighbour",
+          "intent": "The plain thank you for every day, said to anyone. One word is enough.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Thank you.",
+            "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
+            "They may reply: You're welcome.",
+            "They may reply: It's nothing."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "thank-you-so-much",
+          "situation": "Greetings and small talk, A new neighbour. The longer or more polite version of: Thank you.",
           "intent": "Thank someone warmly for help or a small gift.",
           "sentence": "statement",
           "replies": 2,
@@ -420,6 +379,265 @@
           ]
         }
       ]
+    },
+    {
+      "id": "introducing-yourself",
+      "title": "Introducing yourself",
+      "about": {
+        "access": "free",
+        "story": "The new neighbour, Bee, sits down at Lek's too. You tell each other your names and where you are from. Then Bee asks what you do.",
+        "cultureNotes": [],
+        "scenes": [
+          {
+            "id": "your-name",
+            "title": "Your name",
+            "phrases": ["my-name-sam", "and-you", "whats-your-name", "nice-to-meet-you"]
+          },
+          {
+            "id": "where-are-you-from",
+            "title": "Where are you from?",
+            "phrases": ["where-from", "from-uk", "on-holiday", "live-here"]
+          },
+          {
+            "id": "what-do-you-do",
+            "title": "What do you do?",
+            "phrases": [
+              "what-do-you-do",
+              "work-online",
+              "im-a-teacher",
+              "work-at-a-company",
+              "studying",
+              "retired"
+            ]
+          }
+        ],
+        "bestKnown": "whats-your-name"
+      },
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "my-name-sam",
+          "situation": "Introducing yourself, Your name",
+          "intent": "Give your first name or nickname.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: My name's Sam.",
+            "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
+            "They may reply: Nice to meet you, Sam.",
+            "They may reply: Where are you from?",
+            "What a Learner swaps in: your first name or nickname"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "and-you",
+          "situation": "Introducing yourself, Your name",
+          "intent": "Return the question just asked. It must work without a cold word for \"you\".",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: And you?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: My name's Bee.",
+            "They may reply: I'm from Chiang Mai.",
+            "A word-for-word translation goes wrong here.",
+            "The wrong register can offend or mislead here.",
+            "How locals use it: Most people put the other person's nickname or a family word where English says \"you\".",
+            "From an earlier review: Keep the line, the tip and the Word Meanings. The learner has just said their own name and asks the same back, so the replies give a name and a home. The nickname is Bee, bii."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "whats-your-name",
+          "situation": "Introducing yourself, Your name",
+          "intent": "Ask a new neighbour's name in a warm, everyday way. Nicknames are what people give.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: What's your name?",
+            "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
+            "They may reply: My name's Bee.",
+            "They may reply: I'm Bee. And you?",
+            "The wrong register can offend or mislead here.",
+            "How locals use it: People give a nickname. Asking an older person works better after you have said your own name.",
+            "From an earlier review: Keep the line, the tip and the Word Meanings. The nickname in both replies is Bee, bii, which men and women both have."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "nice-to-meet-you",
+          "situation": "Introducing yourself, Your name",
+          "intent": "Say you are pleased to meet someone, once names are known.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Nice to meet you.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Nice to meet you too.",
+            "They may reply: Is this your first time in Thailand?",
+            "The wrong register can offend or mislead here.",
+            "How locals use it: More formal than in English. A smile and a hello often do the job."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "where-from",
+          "situation": "Introducing yourself, Where are you from?",
+          "intent": "Ask which country or province someone comes from.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Where are you from?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: I'm from Chiang Mai.",
+            "They may reply: I'm from Bangkok. And you?",
+            "A word-for-word translation goes wrong here."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "from-uk",
+          "situation": "Introducing yourself, Where are you from?",
+          "intent": "Say your country.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'm from the UK.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Is it cold there?",
+            "They may reply: Have you been here long?",
+            "What a Learner swaps in: your country, from the Countries Word Set",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Put your own country after jàak: à-mee-rí-gaa (the US), ɔ́t-dtree-lia (Australia) or yəə-rá-man (Germany). Ang-grìt covers England and the whole UK."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "on-holiday",
+          "situation": "Introducing yourself, Where are you from?",
+          "intent": "Say why you came to Thailand: to travel.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'm here on holiday.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Where have you been so far?",
+            "They may reply: When do you go home?",
+            "What a Learner swaps in: work, or to study"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "live-here",
+          "situation": "Introducing yourself, Where are you from?",
+          "intent": "Say that you live in this place and are not a tourist. The opposite of being here on holiday.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I live here.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Oh, how long have you lived here?",
+            "They may reply: Do you like it here?",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Say it when someone thinks you are a tourist. It is clearer with the city: yùu chiang-mài, I live in Chiang Mai."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "what-do-you-do",
+          "situation": "Introducing yourself, What do you do?",
+          "intent": "Ask about someone's job.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: What do you do?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: I'm a nurse.",
+            "They may reply: I sell clothes at the market.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip says one thing: tell them your own work first, then ask, because the question is personal for some people."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "work-online",
+          "situation": "Introducing yourself, What do you do?",
+          "intent": "Say you work on your laptop over the internet.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I work online.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: That's great, you can work anywhere!",
+            "They may reply: What kind of work?",
+            "What a Learner swaps in: your job",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: If they ask what kind of work you do, name your job, as in bpen kruu, I'm a teacher."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "im-a-teacher",
+          "situation": "Introducing yourself, What do you do?",
+          "intent": "Answer the question about your job with the name of the job: be, then the job.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'm a teacher.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: What do you teach?",
+            "They may reply: Do you teach in Thailand?",
+            "A word-for-word translation goes wrong here.",
+            "What a Learner swaps in: your job",
+            "From an earlier review: The tip gives two more jobs to swap in, each with its English beside it."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "work-at-a-company",
+          "situation": "Introducing yourself, What do you do?",
+          "intent": "Answer the question about your job when you are employed in an office. Two words are enough: work and company.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I work at a company.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: What does the company do?",
+            "They may reply: Whereabouts is your company?",
+            "What a Learner swaps in: the place you work at",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Say this for a job in a private company. If you work at a hotel, say tam-ngaan roong-rɛɛm."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "studying",
+          "situation": "Introducing yourself, What do you do?",
+          "intent": "Answer the question about your job when you are a student. Say only that you are studying at the moment, in two short words, without the subject.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'm studying.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: What are you studying?",
+            "They may reply: Which year are you in?",
+            "From an earlier review: The Word Meaning of rian is learn, as on the card about learning Thai. The second reply asks with rian bpii nǎi. Keep the rest of the first version: rian and yùu, and the tip about the year."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "retired",
+          "situation": "Introducing yourself, What do you do?",
+          "intent": "Answer the question about your job when you have stopped working because of your age.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'm retired.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: You don't look it!",
+            "They may reply: So you have plenty of free time."
+          ]
+        }
+      ],
+      "buildUps": []
     },
     {
       "id": "first-days",
@@ -1056,39 +1274,23 @@
       "title": "About me",
       "about": {
         "access": "pass",
-        "story": "Two of Nat's friends join you. They want to know where you are from, how long you are staying, who you came with and what you do. You ask them back.",
+        "story": "Two of Nat's friends join you. They want to know how long you are staying, how old you are and who you came with. Then they praise your Thai.",
         "cultureNotes": [],
         "scenes": [
           {
-            "id": "where-are-you-from",
-            "title": "Where are you from?",
-            "phrases": [
-              "nice-to-meet-you",
-              "where-from",
-              "from-uk",
-              "here-a-week",
-              "staying-another-month",
-              "on-holiday"
-            ]
+            "id": "your-stay",
+            "title": "Your stay in Thailand",
+            "phrases": ["here-a-week", "staying-another-month", "live-near-here", "came-alone"]
           },
           {
             "id": "getting-to-know-you",
             "title": "Getting to know you",
-            "phrases": [
-              "im-thirty",
-              "came-alone",
-              "came-with-partner",
-              "not-married-yet",
-              "younger-brother"
-            ]
+            "phrases": ["im-thirty", "came-with-partner", "not-married-yet", "younger-brother"]
           },
           {
-            "id": "what-do-you-do",
-            "title": "What do you do?",
+            "id": "your-thai",
+            "title": "Your Thai",
             "phrases": [
-              "what-do-you-do",
-              "work-online",
-              "live-near-here",
               "speak-a-little-thai",
               "not-that-good-yet",
               "said-that-right",
@@ -1096,62 +1298,15 @@
             ]
           }
         ],
-        "bestKnown": "where-from"
+        "bestKnown": "speak-a-little-thai"
       },
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
         {
           "kind": "phrase",
-          "id": "nice-to-meet-you",
-          "situation": "About me, Where are you from?",
-          "intent": "Say you are pleased to meet someone, once names are known.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: Nice to meet you.",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: Nice to meet you too.",
-            "They may reply: Is this your first time in Thailand?",
-            "The wrong register can offend or mislead here.",
-            "How locals use it: More formal than in English. A smile and a hello often do the job."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "where-from",
-          "situation": "About me, Where are you from?",
-          "intent": "Ask which country or province someone comes from.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: Where are you from?",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: I'm from Chiang Mai.",
-            "They may reply: I'm from Bangkok. And you?",
-            "A word-for-word translation goes wrong here."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "from-uk",
-          "situation": "About me, Where are you from?",
-          "intent": "Say your country.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: I'm from the UK.",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: Is it cold there?",
-            "They may reply: How long have you been here?",
-            "What a Learner swaps in: your country, from the Countries Word Set",
-            "From an earlier review: The second reply asks \"Have you been here long?\", so its English says that."
-          ]
-        },
-        {
-          "kind": "phrase",
           "id": "here-a-week",
-          "situation": "About me, Where are you from?",
+          "situation": "About me, Your stay in Thailand",
           "intent": "Say how long you have been in Thailand so far.",
           "sentence": "statement",
           "replies": 2,
@@ -1167,7 +1322,7 @@
         {
           "kind": "phrase",
           "id": "staying-another-month",
-          "situation": "About me, Where are you from?",
+          "situation": "About me, Your stay in Thailand",
           "intent": "Answer \"How long are you staying?\" with the time still to come.",
           "sentence": "statement",
           "replies": 2,
@@ -1183,17 +1338,33 @@
         },
         {
           "kind": "phrase",
-          "id": "on-holiday",
-          "situation": "About me, Where are you from?",
-          "intent": "Say why you came to Thailand: to travel.",
+          "id": "live-near-here",
+          "situation": "About me, Your stay in Thailand",
+          "intent": "Say you live close by, without giving an address.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: I'm here on holiday.",
+            "The line means: I live near here.",
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: Where have you been so far?",
-            "They may reply: When do you go home?",
-            "What a Learner swaps in: work, or to study"
+            "They may reply: Which lane?",
+            "They may reply: Me too!",
+            "From an earlier review: The tip teaches something new, such as a landmark to add, and does not repeat why the answer is vague."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "came-alone",
+          "situation": "About me, Your stay in Thailand",
+          "intent": "Say you are travelling by yourself.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I came alone.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: You're brave!",
+            "They may reply: Is it fun on your own?",
+            "How locals use it: To a stranger at night you can say that a friend is waiting for you.",
+            "What a Learner swaps in: use this line or the next one, whichever is true"
           ]
         },
         {
@@ -1212,22 +1383,6 @@
             "How locals use it: Your answer to \"How old are you?\", a normal question here, because age decides what people call each other. If you ask it back, ask people of about your own age.",
             "What a Learner swaps in: your age",
             "From an earlier review: The first reply says clearly who is older: older than me."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "came-alone",
-          "situation": "About me, Getting to know you",
-          "intent": "Say you are travelling by yourself.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: I came alone.",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: You're brave!",
-            "They may reply: Is it fun on your own?",
-            "How locals use it: To a stranger at night you can say that a friend is waiting for you.",
-            "What a Learner swaps in: use this line or the next one, whichever is true"
           ]
         },
         {
@@ -1281,53 +1436,8 @@
         },
         {
           "kind": "phrase",
-          "id": "what-do-you-do",
-          "situation": "About me, What do you do?",
-          "intent": "Ask about someone's job.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: What do you do?",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: I'm a nurse.",
-            "They may reply: I sell clothes at the market."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "work-online",
-          "situation": "About me, What do you do?",
-          "intent": "Say you work on your laptop over the internet.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: I work online.",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: That's great, you can work anywhere!",
-            "They may reply: What kind of work?",
-            "What a Learner swaps in: your job",
-            "From an earlier review: The tip says how to tell where you work, as in tam-ngaan tîi bâan, at home, and not the same as the card What do you do?."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "live-near-here",
-          "situation": "About me, What do you do?",
-          "intent": "Say you live close by, without giving an address.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: I live near here.",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: Which lane?",
-            "They may reply: Me too!",
-            "From an earlier review: The tip teaches something new, such as a landmark to add, and does not repeat why the answer is vague."
-          ]
-        },
-        {
-          "kind": "phrase",
           "id": "speak-a-little-thai",
-          "situation": "About me, What do you do?",
+          "situation": "About me, Your Thai",
           "intent": "Say modestly that you can speak a little Thai.",
           "sentence": "statement",
           "replies": 2,
@@ -1342,7 +1452,7 @@
         {
           "kind": "phrase",
           "id": "not-that-good-yet",
-          "situation": "About me, What do you do?",
+          "situation": "About me, Your Thai",
           "intent": "The modest answer when someone praises your Thai, which happens daily.",
           "sentence": "statement",
           "replies": 2,
@@ -1358,7 +1468,7 @@
         {
           "kind": "phrase",
           "id": "said-that-right",
-          "situation": "About me, What do you do?",
+          "situation": "About me, Your Thai",
           "intent": "Ask someone friendly to check your Thai.",
           "sentence": "question",
           "replies": 2,
@@ -1374,7 +1484,7 @@
         {
           "kind": "phrase",
           "id": "like-thailand",
-          "situation": "About me, What do you do?",
+          "situation": "About me, Your Thai",
           "intent": "Say how much you like it here.",
           "sentence": "statement",
           "replies": 2,

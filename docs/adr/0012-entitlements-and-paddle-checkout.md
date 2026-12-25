@@ -23,7 +23,7 @@ Each **Thailand Pass** purchase adds 90 days to `max(now, currentExpiresAt)`, ca
 
 Every **Topic** carries one access label, `free` or `pass`, so a **Learner** can tell what is free by its name. The loader stamps the label on each **Phrase Card** of the **Topic**, and one shared function combines it with the **Learner**'s **Entitlement** to decide whether the phrase is open. The owner sets the label in the library map, and a phrase becomes free or paid only by moving to another **Topic**. A free phrase includes its **Reply Variants**; dishes and the price drill have no **Topic** because they are always free.
 
-**No build shows a wrong label or an incomplete offer.** The web build refuses phrases without a labelled **Topic**, an id used twice, and any label that differs from the list of free **Topics**, "Greetings and small talk" and "First days". A live build also refuses to start when:
+**No build shows a wrong label or an incomplete offer.** The web build refuses phrases without a labelled **Topic**, an id used twice, and any label that differs from the list of free **Topics**, "Greetings and small talk", "Introducing yourself" and "First days". A live build also refuses to start when:
 
 - a free **Topic** is missing or has no phrase to show;
 - any pack with a phrase, price or dish is not whole, failed its automated checks or has no passed native spot-check, unless it is on the short list of packs that wait, `packages/content/lib/data/not-yet-live.ts`. A free **Topic** cannot wait. A paid one that was live must not, because buyers would lose it; no code knows what was live, so the owner checks that when merging a change to the list;
