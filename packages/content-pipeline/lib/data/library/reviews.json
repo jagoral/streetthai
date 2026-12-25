@@ -5362,6 +5362,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "4e66a8648ff630597310695acc9f097da6f54dca07cccd65b27e6ffe96361dd7",
+      "backTranslation": {
+        "line": "Do you have it in black? / Do you have black?",
+        "replies": ["Yes, here it is.", "The black ones are sold out."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "have-sunscreen": [
@@ -12268,6 +12287,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "f9c9feeb9afc57ac948babb37598ec5579953acb537d88aad313c28ad806cf9f",
+      "backTranslation": {
+        "line": "Can I take a short break?",
+        "replies": ["Sure, go ahead and rest.", "Train just a little bit more first, okay?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The tip says to say it between rounds, but between rounds you are already resting. The line, and the reply that asks for a little more training first, fit the middle of training, when you are out of breath."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "show-me-again": [
@@ -15757,6 +15797,28 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "e50c6531e10ed1b1be20de4d896747c501af354d90312abbda916d37c04f9584",
+      "backTranslation": {
+        "line": "It's too tight.",
+        "replies": [
+          "Try a bigger one than this.",
+          "The fabric is stretchy, you know. (It can stretch.)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "top-up": [

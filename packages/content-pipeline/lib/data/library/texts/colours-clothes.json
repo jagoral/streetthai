@@ -39,9 +39,9 @@
     "line": "มี=mii:m=have สี=sǐi:r=colour ดำ=dam:m=black ไหม=mái:h=or_not? *",
     "replies": [
       {
-        "meaning": "Yes, what size?",
-        "question": true,
-        "line": "มี=mii:m _ เอา=ao:m ไซส์=sái:h ไหน=nǎi:r *"
+        "meaning": "Yes, here you are.",
+        "question": false,
+        "line": "มี=mii:m _ นี่=nîi:f *"
       },
       {
         "meaning": "Black is sold out.",
@@ -126,7 +126,7 @@
       {
         "meaning": "Try a bigger one.",
         "question": false,
-        "line": "ลอง=lɔɔng:m ไซส์=sái:h ใหญ่=yài:l กว่า=gwàa:l นี้=níi:h ดู=duu:m *"
+        "line": "ลอง=lɔɔng:m ตัว=dtua:m ใหญ่=yài:l กว่า=gwàa:l นี้=níi:h ดู=duu:m *"
       },
       {
         "meaning": "It stretches.",
