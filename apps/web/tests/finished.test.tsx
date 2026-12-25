@@ -24,7 +24,7 @@ const withPass: AppSetup = {
 };
 const allFree = "You have finished all the free phrases";
 const all = "You have finished all the phrases";
-const topicDone = "You have finished this Topic. You can repeat it at any time.";
+const topicDone = "You have finished “The Topic greetings”.";
 
 useAppPage("finished-test", [390, 844]);
 
@@ -36,7 +36,7 @@ describe("Home on a phone, once every phrase was opened", () => {
     await expect.element(heading(allFree)).toBeVisible();
     const main = page.getByRole("main").element();
     expect(main.textContent).toContain(
-      "You can repeat them, Topic by Topic. For the other Topics, you need the Thailand Pass.",
+      "You can repeat them at any time. For the other Topics, you need the paid Thailand Pass.",
     );
     expect(slots("path-stroke-done")).toBe(slots("path-stroke"));
     await expect.element(link("Repeat: How much is this?")).toBeVisible();
@@ -133,10 +133,19 @@ describe("a finished Topic on a phone", () => {
     expect(app.address()).toBe("/phrases/pay-cash");
   });
 
-  test("repeats once no Topic has anything new", async () => {
-    await open("/topics/greetings", everyFree);
+  test("says that all is finished once no Topic has anything new, and repeats", async () => {
+    const app = await open("/topics/greetings", everyFree);
     await expect.element(link("Repeat: How much is this?")).toBeVisible();
+    await expect.element(heading(allFree)).toBeVisible();
+    await link("the other Topics").click();
+    await expect.element(link("The Topic shopping, 2 phrases, locked")).toBeVisible();
+    expect(app.address()).toBe("/phrases");
+  });
+
+  test("while the access is not known it says nothing about all phrases", async () => {
+    await open("/topics/greetings", everyFree, { signedInAs: learner, neverAnswers: true });
     await expect.element(page.getByText(topicDone)).toBeVisible();
+    expect(heading(allFree).elements()).toEqual([]);
   });
 
   test("a Topic with a new phrase says nothing of the kind", async () => {
@@ -173,6 +182,14 @@ describe("on a desktop", () => {
     const next = link("Next: The Topic first-days");
     await expect.element(next).toBeVisible();
     expect(boxOf(next.element()).height).toBe(64);
+    expect(heading(allFree).elements()).toEqual([]);
+  });
+
+  test("the last Topic says that all is finished", async () => {
+    await page.viewport(1280, 800);
+    await open("/topics/first-days", everyFree);
+    await expect.element(heading(allFree)).toBeVisible();
+    await expect.element(page.getByRole("link", { name: /^Repeat: / })).toBeVisible();
   });
 });
 

@@ -27,6 +27,7 @@ import { lockedLabel, type RowCard } from "../phrases/phrase-row.tsx";
 import { VoiceSwitch } from "../phrases/voice-switch.tsx";
 import { PricesLine } from "../price-drill/prices-row.tsx";
 import { SetRow } from "../words/set-row.tsx";
+import { FinishedNote } from "../home/finished-note.tsx";
 import { wordsTitle } from "../words/set-words.ts";
 import { BestLine, useBestLine, type BestLineSource } from "./best-line.tsx";
 import { CultureNotes } from "./culture-notes.tsx";
@@ -176,6 +177,17 @@ export function TopicStage({
               {topic.title}
             </h2>
             <p className="pt-2.5 text-ui-lead text-pretty grand:text-ui-lead-lg">{topic.story}</p>
+            {open?.isAllFinished === true && (
+              <FinishedNote
+                topics={topics}
+                hasPaidAccess={access?.hasPaidAccess === true}
+                focusReturn={focusReturn}
+                from={phrasesOf(topic.id)}
+                className="pt-4"
+                titleClassName="text-ui-lead font-medium grand:text-ui-lead-lg"
+                textClassName="pt-0.5 text-ui-md"
+              />
+            )}
           </div>
         </div>
         <BestLine

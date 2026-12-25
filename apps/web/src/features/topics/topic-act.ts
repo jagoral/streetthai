@@ -12,6 +12,8 @@ export interface TopicAct {
   readonly name: string;
   /** Whether the Learner has opened every phrase of this Topic. */
   readonly isFinished: boolean;
+  /** Whether nothing new is left in any Topic that the Learner may open. Never while that is not known. */
+  readonly isAllFinished: boolean;
 }
 
 export interface TopicActSource {
@@ -36,13 +38,15 @@ export function topicAct({
   const start = gate === "open" ? startOfTopic(topic, places) : undefined;
   if (start === undefined) return undefined;
   const { phrase, isRepeat: isFinished } = start;
-  if (!isFinished) return act(phrase, "Start", isFinished);
+  if (!isFinished) return { ...act(phrase, "Start"), isFinished, isAllFinished: false };
   const onward = nextOnHome(topics, places, access?.hasPaidAccess === true);
-  if (onward === undefined || onward.isRepeat) return act(phrase, "Repeat", isFinished);
+  if (onward === undefined || onward.isRepeat) {
+    return { ...act(phrase, "Repeat"), isFinished, isAllFinished: access !== undefined };
+  }
   const text = `Next: ${onward.topic.title}`;
-  return { phrase: onward.phrase, text, name: text, isFinished };
+  return { phrase: onward.phrase, text, name: text, isFinished, isAllFinished: false };
 }
 
-function act(phrase: PhraseSummary, text: string, isFinished: boolean): TopicAct {
-  return { phrase, text, name: `${text}: ${asTitle(phrase.meaning)}`, isFinished };
+function act(phrase: PhraseSummary, text: string) {
+  return { phrase, text, name: `${text}: ${asTitle(phrase.meaning)}` };
 }

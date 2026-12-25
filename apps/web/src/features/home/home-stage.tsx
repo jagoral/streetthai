@@ -147,13 +147,13 @@ export function HomeStage({
       {hasSkipped && <SkippedNote />}
       {next?.isRepeat === true && (
         <FinishedNote
-          id="home-finished"
           topics={content.topics}
           hasPaidAccess={hasPaidAccess}
           focusReturn={focusReturn}
-          className="pt-3"
-          titleClassName="text-ui-lead-lg font-medium"
-          textClassName="pt-0.5 text-ui-md grand:text-ui-lead"
+          from="home"
+          className="pt-4"
+          titleClassName="text-ui-xl font-normal grand:text-ui-xl-wide grand:font-normal"
+          textClassName="pt-1 text-ui-lead"
         />
       )}
       {next !== undefined && (
@@ -173,6 +173,7 @@ export function HomeStage({
             />
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <p className="flex flex-wrap items-center gap-x-3.5 text-ui-sm grand:text-ui-md">
+                {next.isRepeat && <span className="font-medium">Repeat</span>}
                 <span className="text-muted-foreground">{next.topic.title}</span>
                 <span>{next.scene.title}</span>
                 <SceneMark
@@ -207,13 +208,17 @@ export function HomeStage({
           </div>
         </>
       )}
-      <p className="mb-7 shrink-0 text-ui-md text-muted-foreground tall:mb-10 grand:text-ui-lead-lg">
-        Each line shows how your voice moves. Each colour is one of the five tones.{" "}
-        <SoundsLink name={openerIn("home", "sounds")} className={soundsClassName}>
-          {soundsTitle}
-          <Chevron direction="forward" className="size-4" />
-        </SoundsLink>
-      </p>
+      {next?.isRepeat === true ? (
+        <div className="h-7 shrink-0" />
+      ) : (
+        <p className="mb-7 shrink-0 text-ui-md text-muted-foreground tall:mb-10 grand:text-ui-lead-lg">
+          Each line shows how your voice moves. Each colour is one of the five tones.{" "}
+          <SoundsLink name={openerIn("home", "sounds")} className={soundsClassName}>
+            {soundsTitle}
+            <Chevron direction="forward" className="size-4" />
+          </SoundsLink>
+        </p>
+      )}
       {next !== undefined && (
         <div className="flex shrink-0 items-center justify-between gap-4">
           <StagePlayer

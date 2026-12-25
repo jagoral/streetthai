@@ -25,6 +25,8 @@ import { BuildUpRow } from "../build-up/build-up-row.tsx";
 import { PhraseRow, PlainRow, lockedLabel, type RowCard } from "../phrases/phrase-row.tsx";
 import { PricesRow } from "../price-drill/prices-row.tsx";
 import { SetRow } from "../words/set-row.tsx";
+import { FinishedNote } from "../home/finished-note.tsx";
+import { Tick } from "../steps/step-player.tsx";
 import { wordsTitle } from "../words/set-words.ts";
 import { BestLine, useBestLine, type BestLineSource } from "./best-line.tsx";
 import { CultureNotes } from "./culture-notes.tsx";
@@ -218,10 +220,30 @@ export function TopicScreen({
             </Section>
           </Fragment>
         ))}
-        {isFinished && (
-          <p data-slot="topic-finished" className="pt-6 text-ui-lead">
-            You have finished this Topic. You can repeat it at any time.
-          </p>
+        {act?.isFinished === true && (
+          <div data-slot="topic-finished" className="flex items-start gap-2.5 pt-6">
+            <Tick className="size-6 shrink-0" />
+            {act.isAllFinished ? (
+              <FinishedNote
+                topics={topics}
+                hasPaidAccess={access?.hasPaidAccess === true}
+                focusReturn={focusReturn}
+                from={list}
+                className="min-w-0 flex-1"
+                titleClassName="text-ui-lead font-medium"
+                textClassName="pt-1 text-ui-md"
+              />
+            ) : (
+              <div className="min-w-0 flex-1">
+                <p className="text-ui-lead font-medium text-pretty">
+                  You have finished “{topic.title}”.
+                </p>
+                <p className="pt-1 text-ui-md text-muted-foreground">
+                  You can repeat it at any time.
+                </p>
+              </div>
+            )}
+          </div>
         )}
       </div>
     </ScreenFrame>

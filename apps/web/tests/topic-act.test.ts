@@ -19,6 +19,7 @@ test("Start opens the next new phrase of a Topic that is not finished", () => {
     name: "Start: I'll take it to go, please",
     opens: "takeaway",
     isFinished: false,
+    isAllFinished: false,
   });
 });
 
@@ -28,6 +29,7 @@ test("a finished Topic leads on to where Home goes on, by the name of that Topic
     name: "Next: The Topic first-days",
     opens: "pay-cash",
     isFinished: true,
+    isAllFinished: false,
   });
   expect(actOf("first-days", everyFree, paid)).toMatchObject({
     text: "Next: The Topic shopping",
@@ -36,10 +38,15 @@ test("a finished Topic leads on to where Home goes on, by the name of that Topic
 });
 
 test("a finished Topic repeats when nothing new is left that the Learner may open", () => {
-  const repeat = { text: "Repeat", name: "Repeat: How much is this?", opens: "how-much" };
-  expect(actOf("greetings", everyFree, free)).toEqual({ ...repeat, isFinished: true });
-  expect(actOf("greetings", everyFree, undefined)).toEqual({ ...repeat, isFinished: true });
-  expect(actOf("greetings", everyPhrase, paid)).toEqual({ ...repeat, isFinished: true });
+  const repeat = {
+    text: "Repeat",
+    name: "Repeat: How much is this?",
+    opens: "how-much",
+    isFinished: true,
+  };
+  expect(actOf("greetings", everyFree, free)).toEqual({ ...repeat, isAllFinished: true });
+  expect(actOf("greetings", everyPhrase, paid)).toEqual({ ...repeat, isAllFinished: true });
+  expect(actOf("greetings", everyFree, undefined)).toEqual({ ...repeat, isAllFinished: false });
 });
 
 test("a locked Topic, and one with unknown access, have no way on here", () => {

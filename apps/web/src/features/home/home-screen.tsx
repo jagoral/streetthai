@@ -129,6 +129,7 @@ function SceneOnHome({
             topics={topics}
             hasPaidAccess={hasPaidAccess}
             focusReturn={focusReturn}
+            from="home"
             className="pt-2 short:pt-0 sideways:flex-3 sideways:pt-0 tall:pt-4"
             titleClassName="text-ui-xl font-normal short:text-[20px] short:leading-[28px] sideways:text-ui-lead-lg sideways:font-medium tall:text-ui-scene"
             textClassName="pt-2 text-ui-lead short:text-ui-md sideways:pt-0.5 sideways:text-ui-sm"
