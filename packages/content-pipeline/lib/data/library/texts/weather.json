@@ -1,0 +1,206 @@
+{
+  "going-to-rain": {
+    "meaning": "It's going to rain.",
+    "tip": "Point at the dark sky as you say it. Once it starts, say fǒn dtòk, it's raining.",
+    "line": "ฝน=fǒn:r=rain จะ=jà:l=will ตก=dtòk:l=fall แล้ว=lɛ́ɛo:h=now *",
+    "replies": [
+      {
+        "meaning": "Let's go inside.",
+        "question": false,
+        "line": "เข้า=kâo:f ข้างใน=kâang:f-nai:m กัน=gan:m *"
+      },
+      {
+        "meaning": "It won't be long.",
+        "question": false,
+        "line": "ตก=dtòk:l ไม่=mâi:f นาน=naan:m หรอก=rɔ̀ɔk:l *"
+      }
+    ]
+  },
+  "have-an-umbrella": {
+    "meaning": "Do you have an umbrella?",
+    "tip": "In a shop it asks if they sell umbrellas.",
+    "line": "มี=mii:m=have ร่ม=rôm:f=umbrella ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "Yes, I do.",
+        "question": false,
+        "line": "มี=mii:m *"
+      },
+      {
+        "meaning": "No, but it will stop soon.",
+        "question": false,
+        "line": "ไม่=mâi:f มี=mii:m _ แต่=dtɛ̀ɛ:l เดี๋ยว=dǐao:r ก็=gɔ̂ɔ:f หยุด=yùt:l แล้ว=lɛ́ɛo:h *"
+      }
+    ]
+  },
+  "hotter-than-yesterday": {
+    "meaning": "It's hotter than yesterday.",
+    "tip": "Gwàa, more than, can follow any describing word, as in pɛɛng gwàa, more expensive.",
+    "line": "ร้อน=rɔ́ɔn:h=hot กว่า=gwàa:l=more_than เมื่อวาน=mʉ̂a:f-waan:m=yesterday *",
+    "replies": [
+      {
+        "meaning": "Yes, much hotter.",
+        "question": false,
+        "line": "ใช่=châi:f _ ร้อน=rɔ́ɔn:h กว่า=gwàa:l เยอะ=yə́:h เลย=ləəi:m *"
+      },
+      {
+        "meaning": "I think it's the same.",
+        "question": false,
+        "line": "เรา=rao:m ว่า=wâa:f ร้อน=rɔ́ɔn:h เท่า=tâo:f กัน=gan:m นะ=ná:h *"
+      }
+    ]
+  },
+  "its-raining": {
+    "meaning": "It's raining.",
+    "tip": "For heavy rain, say fǒn dtòk nàk, it's raining hard.",
+    "line": "ฝน=fǒn:r=rain ตก=dtòk:l=fall *",
+    "replies": [
+      {
+        "meaning": "Shall we wait a bit?",
+        "question": true,
+        "line": "รอ=rɔɔ:m แป๊บนึง=bpɛ́p:h-nʉng:m ไหม=mái:h *"
+      },
+      {
+        "meaning": "Do you have an umbrella?",
+        "question": true,
+        "line": "มี=mii:m ร่ม=rôm:f ไหม=mái:h *"
+      }
+    ]
+  },
+  "like-rainy-season": {
+    "meaning": "I like the rainy season.",
+    "tip": "Thai often leaves out the word for I. The hot season is nâa rɔ́ɔn, and the cool season is nâa nǎao.",
+    "line": "ชอบ=chɔ̂ɔp:f=like หน้า=nâa:f=season ฝน=fǒn:r=rain *",
+    "replies": [
+      {
+        "meaning": "Me too. It's not hot.",
+        "question": false,
+        "line": "ชอบ=chɔ̂ɔp:f เหมือนกัน=mʉ̌an:r-gan:m _ ไม่=mâi:f ร้อน=rɔ́ɔn:h ดี=dii:m *"
+      },
+      {
+        "meaning": "I like the cool season more.",
+        "question": false,
+        "line": "เรา=rao:m ชอบ=chɔ̂ɔp:f หน้า=nâa:f หนาว=nǎao:r มาก=mâak:f กว่า=gwàa:l *"
+      }
+    ]
+  },
+  "nice-and-cool": {
+    "meaning": "The weather is nice and cool.",
+    "tip": "Say it when the heat is gone, for example after rain. If you feel cold, the word is nǎao, cold.",
+    "line": "อากาศ=aa:m-gàat:l=weather เย็น=yen:m=cool สบาย=sà:l-baai:m=comfortable *",
+    "replies": [
+      {
+        "meaning": "Yes, it feels good.",
+        "question": false,
+        "line": "ใช่=châi:f _ สบาย=sà:l-baai:m มาก=mâak:f *"
+      },
+      {
+        "meaning": "It's not hot at all.",
+        "question": false,
+        "line": "ไม่=mâi:f ร้อน=rɔ́ɔn:h เลย=ləəi:m *"
+      }
+    ]
+  },
+  "rain-has-stopped": {
+    "meaning": "The rain has stopped.",
+    "tip": "If the rain only gets lighter, say fǒn saa lɛ́ɛo, it's raining less now.",
+    "line": "ฝน=fǒn:r=rain หยุด=yùt:l=stop แล้ว=lɛ́ɛo:h=already *",
+    "replies": [
+      {
+        "meaning": "Then let's go.",
+        "question": false,
+        "line": "งั้น=ngán:h ไป=bpai:m กัน=gan:m *"
+      },
+      {
+        "meaning": "Great!",
+        "question": false,
+        "line": "ดี=dii:m จัง=jang:m *"
+      }
+    ]
+  },
+  "rain-today": {
+    "meaning": "Is it going to rain today?",
+    "tip": "To ask about tomorrow, put prûng-níi, tomorrow, in place of wan-níi.",
+    "line": "วันนี้=wan:m-níi:h=today ฝน=fǒn:r=rain จะ=jà:l=will ตก=dtòk:l=fall ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "I don't think so.",
+        "question": false,
+        "line": "คิด=kít:h ว่า=wâa:f ไม่=mâi:f ตก=dtòk:l นะ=ná:h *"
+      },
+      {
+        "meaning": "Maybe this evening.",
+        "question": false,
+        "line": "อาจ=àat:l จะ=jà:l ตก=dtòk:l ตอนเย็น=dtɔɔn:m-yen:m *"
+      }
+    ]
+  },
+  "very-sunny": {
+    "meaning": "It's very sunny.",
+    "tip": "Dɛ̀ɛt is sunshine. For hot weather, say rɔ́ɔn, hot.",
+    "line": "แดด=dɛ̀ɛt:l=sunshine แรง=rɛɛng:m=strong มาก=mâak:f=very *",
+    "replies": [
+      {
+        "meaning": "Yes, and it's very hot.",
+        "question": false,
+        "line": "ใช่=châi:f _ ร้อน=rɔ́ɔn:h มาก=mâak:f ด้วย=dûai:f *"
+      },
+      {
+        "meaning": "Let's sit in the shade.",
+        "question": false,
+        "line": "ไป=bpai:m นั่ง=nâng:f ใน=nai:m ที่=tîi:f ร่ม=rôm:f กัน=gan:m *"
+      }
+    ]
+  },
+  "very-windy": {
+    "meaning": "It's very windy.",
+    "tip": "To ask if the boat still goes, say rʉa bpai mái.",
+    "line": "ลม=lom:m=wind แรง=rɛɛng:m=strong มาก=mâak:f=very *",
+    "replies": [
+      {
+        "meaning": "Hold on to your hat!",
+        "question": false,
+        "line": "จับ=jàp:l หมวก=mùak:l ไว้=wái:h นะ=ná:h *"
+      },
+      {
+        "meaning": "The boat may not go.",
+        "question": false,
+        "line": "เรือ=rʉa:m อาจ=àat:l จะ=jà:l ไม่=mâi:f ออก=ɔ̀ɔk:l นะ=ná:h *"
+      }
+    ]
+  },
+  "wait-until-rain-stops": {
+    "meaning": "Let's wait until the rain stops.",
+    "tip": "To ask your friend instead, say mái in place of ná: shall we wait until the rain stops?",
+    "line": "รอ=rɔɔ:m=wait ฝน=fǒn:r=rain หยุด=yùt:l=stop ก่อน=gɔ̀ɔn:l=first นะ=ná:h=okay? *",
+    "replies": [
+      {
+        "meaning": "Good idea.",
+        "question": false,
+        "line": "ดี=dii:m เหมือนกัน=mʉ̌an:r-gan:m *"
+      },
+      {
+        "meaning": "It's about to stop.",
+        "question": false,
+        "line": "ใกล้=glâi:f จะ=jà:l หยุด=yùt:l แล้ว=lɛ́ɛo:h *"
+      }
+    ]
+  },
+  "weather-today": {
+    "meaning": "What's the weather like today?",
+    "tip": "Listen for rɔ́ɔn, hot, yen, cool, or fǒn dtòk, it's raining, in the answer.",
+    "line": "วันนี้=wan:m-níi:h=today อากาศ=aa:m-gàat:l=weather เป็น=bpen:m=be ยังไง=yang:m-ngai:m=how *",
+    "replies": [
+      {
+        "meaning": "It's very hot.",
+        "question": false,
+        "line": "ร้อน=rɔ́ɔn:h มาก=mâak:f *"
+      },
+      {
+        "meaning": "It's nice and cool.",
+        "question": false,
+        "line": "เย็น=yen:m สบาย=sà:l-baai:m ดี=dii:m *"
+      }
+    ]
+  }
+}
