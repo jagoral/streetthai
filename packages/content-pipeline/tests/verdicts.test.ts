@@ -1,6 +1,8 @@
 import { parseStudioPack } from "@streetthai/content";
 import { describe, expect, test } from "vitest";
 import {
+  chatCuts,
+  decisionsSchema,
   ExportRefusedError,
   libraryItems,
   missingFromNativeList,
@@ -112,6 +114,51 @@ describe("the owner's decisions", () => {
     const file = decisionFile(ready, "approve", ["joke"]);
     const decisions = [...file.decisions, ...file.decisions];
     expect(() => decide(ready, { ...file, decisions })).toThrow(/there twice/);
+  });
+});
+
+describe("what the owner cut in a chat", () => {
+  const said = { thread: "Plans", question: "May this phrase go?", answer: "Ok" };
+  const file = (changes: object = {}) =>
+    JSON.stringify({ kind: "owner-chat", date: day, ...said, cut: ["stop-here"], ...changes });
+  const record = {
+    decision: "cut",
+    textHash: null,
+    note: null,
+    said: null,
+    date: day,
+    chat: said,
+  } as const;
+
+  test("is recorded in their own words, and never as a page they read", () => {
+    const { decisions } = decided(ready, "hold", ["joke"]);
+    const cut = chatCuts({ ...ready, decisions }, file());
+    expect(cut).toEqual({ joke: decisions["joke"], "stop-here": record });
+    expect(decisionsSchema.parse(cut)).toEqual(cut);
+    const [topic] = nativePage({ ...ready, decisions: cut }).topics;
+    expect(topic?.items.map(({ id }) => id)).not.toContain("stop-here");
+  });
+
+  test("can be nothing but a cut, of a phrase of the library", () => {
+    expect(() => chatCuts(ready, file({ cut: ["joke"] }))).toThrow(/joke is no phrase/);
+    expect(() => chatCuts(ready, file({ cut: ["nobody-knows"] }))).toThrow(/is no phrase/);
+    expect(() => chatCuts(ready, file({ decision: "approve" }))).toThrow(ExportRefusedError);
+    expect(() => chatCuts(ready, file({ answer: " " }))).toThrow(ExportRefusedError);
+    expect(() => chatCuts(ready, JSON.stringify(decisionFile(ready, "cut")))).toThrow(
+      ExportRefusedError,
+    );
+    expect(() => decide(ready, JSON.parse(file()))).toThrow(ExportRefusedError);
+  });
+
+  test.each([
+    { decision: "approve" },
+    { decision: "hold" },
+    { textHash: "a".repeat(64) },
+    { said: ["Meaning: Stop"] },
+  ])("is refused in the records when somebody writes %o by hand", (change) => {
+    expect(decisionsSchema.safeParse({ "stop-here": { ...record, ...change } }).success).toBe(
+      false,
+    );
   });
 });
 

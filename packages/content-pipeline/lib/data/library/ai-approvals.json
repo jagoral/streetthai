@@ -1176,32 +1176,6 @@
     ],
     "date": "2026-12-25"
   },
-  "card-minimum": {
-    "textHash": "5da54a3a71f44127361ca4808d2e9b180991ea95c429ff1b0397ca6d63f9aa6d",
-    "verdict": "hold",
-    "risk": "high",
-    "reasons": [
-      "The library map proposes: Cut. The map replaced it with have-sunscreen. Rarely asked. \"Do you have ...?\" works in every shop.",
-      "Street reader (Claude Sonnet 5.6) would say \"รูดบัตรขั้นต่ำเท่าไหร่ครับ\"."
-    ],
-    "scores": {
-      "meaning": 2,
-      "naturalness": 2,
-      "wordOrder": 2,
-      "register": 2,
-      "brevity": 2,
-      "replies": 2,
-      "consistency": 2
-    },
-    "reviewers": [
-      "Text and tone checks",
-      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
-      "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
-    ],
-    "date": "2026-12-25"
-  },
   "change-for-thousand": {
     "textHash": "ab17fa71bb2ddcedff47cbf56e3416cf4a73ba7097766b9af3f57e16dca0acb8",
     "verdict": "approve",
@@ -2598,35 +2572,6 @@
       "brevity": 2,
       "replies": 2,
       "consistency": 2
-    },
-    "reviewers": [
-      "Text and tone checks",
-      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
-      "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
-    ],
-    "date": "2026-12-25"
-  },
-  "go-harder": {
-    "textHash": "bfcffbd9c7e5290d0330ed0fc1b9986fc7513cf687e63d33dfd657c844c83c49",
-    "verdict": "hold",
-    "risk": "high",
-    "reasons": [
-      "The library map proposes: Cut. The map replaced it with get-some-water. Beginners rarely want it harder.",
-      "The line can be heard as asking the trainer to hit or press harder, while both replies order the learner to strike, so they do not clearly answer the request.",
-      "The tip does not say who should go harder or what the request is about, so the learner cannot tell what will happen.",
-      "Film subtitles have these words far more often in the order \"เตะ ที อีก\".",
-      "Street reader (Claude Sonnet 5.6) would say \"แรงๆ หน่อยครับ\"."
-    ],
-    "scores": {
-      "meaning": 2,
-      "naturalness": 2,
-      "wordOrder": 2,
-      "register": 2,
-      "brevity": 2,
-      "replies": 1,
-      "consistency": 1
     },
     "reviewers": [
       "Text and tone checks",
@@ -5471,32 +5416,6 @@
     ],
     "date": "2026-12-25"
   },
-  "medium-spicy": {
-    "textHash": "f2afe3154e46d05bc0ab6732c4096562b559a3386aa7a5118d79315c9a99aa26",
-    "verdict": "hold",
-    "risk": "high",
-    "reasons": [
-      "The library map proposes: Cut. The map replaced it with thats-all. A fourth spice level. Every order needs an ending.",
-      "It sounds like a menu option read out. In speech people double the word for 'medium'."
-    ],
-    "scores": {
-      "meaning": 2,
-      "naturalness": 1,
-      "wordOrder": 2,
-      "register": 2,
-      "brevity": 2,
-      "replies": 2,
-      "consistency": 2
-    },
-    "reviewers": [
-      "Text and tone checks",
-      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
-      "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
-    ],
-    "date": "2026-12-25"
-  },
   "menu-please": {
     "textHash": "cffda64924dbd017caa85e58fd9e4b6e540f1aec0242ac0d0e217bceaab62e2f",
     "verdict": "approve",
@@ -5827,32 +5746,6 @@
       "brevity": 2,
       "replies": 2,
       "consistency": 2
-    },
-    "reviewers": [
-      "Text and tone checks",
-      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
-      "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
-    ],
-    "date": "2026-12-25"
-  },
-  "no-ice": {
-    "textHash": "1548311aa0535bc5eeec50c2c2cb8d029405af2afdcb562ff7d7b3f0d621ec3f",
-    "verdict": "hold",
-    "risk": "high",
-    "reasons": [
-      "The library map proposes: Cut. The map replaced it with too-spicy. A fourth \"no ...\" card. This one saves a meal.",
-      "The tip tells the learner to swap the last word, but the last word of the line is the polite particle. It should name the word for ice as the one to swap."
-    ],
-    "scores": {
-      "meaning": 2,
-      "naturalness": 2,
-      "wordOrder": 2,
-      "register": 2,
-      "brevity": 2,
-      "replies": 2,
-      "consistency": 1
     },
     "reviewers": [
       "Text and tone checks",
@@ -6548,32 +6441,6 @@
       "wordOrder": 2,
       "register": 2,
       "brevity": 1,
-      "replies": 2,
-      "consistency": 2
-    },
-    "reviewers": [
-      "Text and tone checks",
-      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
-      "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
-    ],
-    "date": "2026-12-25"
-  },
-  "pay-with-qr": {
-    "textHash": "2b1748f4e1339d426a45a375cc691f9f0e754af921cf2440b1e93795cbd72f1e",
-    "verdict": "hold",
-    "risk": "high",
-    "reasons": [
-      "The library map proposes: Cut. The map replaced it with paid-already. Repeats \"Can I pay by scanning a QR code?\".",
-      "\"สลิป\" is said high, although its letters say low."
-    ],
-    "scores": {
-      "meaning": 2,
-      "naturalness": 2,
-      "wordOrder": 2,
-      "register": 2,
-      "brevity": 2,
       "replies": 2,
       "consistency": 2
     },

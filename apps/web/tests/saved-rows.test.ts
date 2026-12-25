@@ -1,3 +1,4 @@
+import { retiredPhrases } from "@streetthai/content";
 import { expect, test } from "vitest";
 import type { PhraseListItem } from "../src/features/phrases/phrase-rows.ts";
 import { readListSearch } from "../src/features/saved/list-search.parse.ts";
@@ -17,6 +18,19 @@ test("a retired phrase shows as its replacement, once, and keeps everything that
   const rows = savedRows(saved, items, (id) => (id === "price" ? "how-much" : id));
   expect(rows.map(({ id }) => id)).toEqual(["pay-cash", "how-much"]);
   expect(rows[1]?.stored).toEqual([stored("price", 2), stored("how-much", 1)]);
+});
+
+test("somebody who saved one of the phrases that were cut finds the nearest one", () => {
+  const cut = ["medium-spicy", "no-ice", "go-harder", "card-minimum", "pay-with-qr"];
+  const near = ["less-spicy", "less-ice", "one-more-round", "pay-by-card", "pay-by-scan"];
+  expect([...retiredPhrases.keys()]).toEqual(expect.arrayContaining(cut));
+  const all = near.map((id) => ({ id, meaning: id, access: "free" }) as const);
+  const rows = savedRows(
+    cut.map((id, index) => stored(id, 9 - index)),
+    all,
+  );
+  expect(rows.map(({ id }) => id)).toEqual(near);
+  expect(rows.map(({ stored: [first] }) => first?.id)).toEqual(cut);
 });
 
 test("a phrase that this version does not know is left out", () => {
