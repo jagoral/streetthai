@@ -1,5 +1,5 @@
 import type { LoadedBuildUp, TopicSummary } from "@streetthai/content";
-import { Link } from "@tanstack/react-router";
+import { Link, linkOptions } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { SlowerStore } from "../../audio/slower-store.ts";
@@ -40,6 +40,8 @@ export interface BuildUpScreenProps {
   topic: Pick<TopicSummary, "id" | "title">;
   /** The English of the phrase that Next on the last step opens, or `undefined` when it is Done. */
   following: string | undefined;
+  /** Whether its phrase opened it. Back then leads there, and not to the Topic. */
+  isFromPhrase?: boolean;
   audio: AudioPlayer;
   slower: SlowerStore;
   voices: PhraseVoices;
@@ -71,6 +73,7 @@ export function BuildUpScreen({
   buildUp: loaded,
   topic,
   following,
+  isFromPhrase = false,
   audio,
   slower,
   voices,
@@ -153,13 +156,17 @@ export function BuildUpScreen({
         header={
           <>
             <Link
-              to="/topics/$id"
-              params={{ id: topic.id }}
-              resetScroll={false}
+              {...(isFromPhrase
+                ? linkOptions({ to: "/phrases/$id", params: { id: card.id } })
+                : linkOptions({
+                    to: "/topics/$id",
+                    params: { id: topic.id },
+                    resetScroll: false,
+                  }))}
               onClick={(event) => {
                 if (isPlainClick(event)) onBack?.();
               }}
-              aria-label={`Back to ${topic.title}`}
+              aria-label={`Back to ${isFromPhrase ? asTitle(card.meaning) : topic.title}`}
               className={iconButtonClassName}
             >
               <Chevron direction="back" className="size-5.5" />

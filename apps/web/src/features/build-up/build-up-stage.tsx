@@ -40,7 +40,10 @@ import { TrailBar } from "../steps/trail-bar.tsx";
 import { useBuildUp } from "./use-build-up.ts";
 import { stageMeanings, useStageSteps } from "./use-stage-steps.ts";
 
-export interface BuildUpStageProps extends Omit<BuildUpScreenProps, "topic" | "onBack"> {
+export interface BuildUpStageProps extends Omit<
+  BuildUpScreenProps,
+  "topic" | "onBack" | "isFromPhrase"
+> {
   /** Which Reply Variant stands in the large place first, on the last step. */
   startWithReply?: number | undefined;
   /** Hears whether a clip plays, and how to play or stop it. */
