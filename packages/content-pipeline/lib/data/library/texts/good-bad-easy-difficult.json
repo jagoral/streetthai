@@ -1,0 +1,34 @@
+{
+  "word-bad": {
+    "meaning": "bad",
+    "line": "ไม่=mâi:f=not ดี=dii:m=good"
+  },
+  "word-clean": {
+    "meaning": "clean",
+    "line": "สะอาด=sà:l-àat:l=clean"
+  },
+  "word-closed-now": {
+    "meaning": "closed",
+    "line": "ปิด=bpìt:l=close"
+  },
+  "word-difficult": {
+    "meaning": "difficult",
+    "line": "ยาก=yâak:f=difficult"
+  },
+  "word-dirty": {
+    "meaning": "dirty",
+    "line": "สกปรก=sòk:l-gà:l-bpròk:l=dirty"
+  },
+  "word-easy": {
+    "meaning": "easy",
+    "line": "ง่าย=ngâai:f=easy"
+  },
+  "word-good": {
+    "meaning": "good",
+    "line": "ดี=dii:m=good"
+  },
+  "word-open-now": {
+    "meaning": "open",
+    "line": "เปิด=bpə̀ət:l=open"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "word-battery": {
+    "meaning": "battery (such as AA)",
+    "line": "ถ่าน=tàan:l=battery"
+  },
+  "word-charger": {
+    "meaning": "charger",
+    "line": "ที่ชาร์จ=tîi:f-cháat:h=charger"
+  },
+  "word-shampoo": {
+    "meaning": "shampoo",
+    "line": "แชมพู=chɛɛm:m-puu:m=shampoo"
+  },
+  "word-sim-card": {
+    "meaning": "SIM card",
+    "line": "ซิม=sim:m=SIM_card"
+  },
+  "word-soap": {
+    "meaning": "soap",
+    "line": "สบู่=sà:l-bùu:l=soap"
+  },
+  "word-sunscreen": {
+    "meaning": "sunscreen",
+    "line": "ครีมกันแดด=kriim:m-gan:m-dɛ̀ɛt:l=sunscreen"
+  },
+  "word-tissues": {
+    "meaning": "tissues",
+    "line": "ทิชชู่=tít:h-chûu:f=tissues"
+  },
+  "word-toothbrush": {
+    "meaning": "toothbrush",
+    "line": "แปรงสีฟัน=bprɛɛng:m-sǐi:r-fan:m=toothbrush"
+  },
+  "word-toothpaste": {
+    "meaning": "toothpaste",
+    "line": "ยาสีฟัน=yaa:m-sǐi:r-fan:m=toothpaste"
+  },
+  "word-umbrella": {
+    "meaning": "umbrella",
+    "line": "ร่ม=rôm:f=umbrella"
+  }
+}

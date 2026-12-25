@@ -1,4 +1,46 @@
 {
+  "a-bit-shorter": [
+    {
+      "textHash": "3fcf64ad73191b32c77154b8cbbe203b1b558d7219cb32e9bbf338d0f8ad00af",
+      "backTranslation": {
+        "line": "A little shorter, please.",
+        "replies": ["Is this much enough?", "Here too?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "a-haircut": [
+    {
+      "textHash": "3e18cb398a30c84d24cd8003ad0a80c7e976dcf8755b05d24cd47bb94e304d04",
+      "backTranslation": {
+        "line": "A haircut, please.",
+        "replies": ["Please have a seat.", "Would you like a (hair) wash too?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "add-on-line": [
     {
       "textHash": "f88f76922be5395f239c5dd479495d87065a750b8e843f603b6f3fc427136a10",
@@ -2118,6 +2160,27 @@
       "date": "2026-12-25"
     }
   ],
+  "change-money": [
+    {
+      "textHash": "2cd1380b74c65ea10a8ae78e3f44c350b1d95909416cd03fe9e6ae8aeea79955",
+      "backTranslation": {
+        "line": "I'd like to exchange some money, please.",
+        "replies": ["What currency?", "Could I see your passport, please?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "charge-my-phone": [
     {
       "textHash": "c5a470886135857f478f4000b187c2039cc38d0f09cbe874a357e3bc7d7dd045",
@@ -2911,6 +2974,27 @@
       "date": "2026-12-25"
     }
   ],
+  "doesnt-work": [
+    {
+      "textHash": "687af97bc20e7ae284fa6647b340a9b5d446f42881dd13e0545134ea3d1d6b92",
+      "backTranslation": {
+        "line": "It doesn't work. (It can't be used.)",
+        "replies": ["Let me have a look, please.", "Try turning it off and on again."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "dont-eat-beef": [
     {
       "textHash": "6494d0dc3182c84ef1af4e4e82af18103b13089836345f7d15508945ecfb2f2b",
@@ -3589,6 +3673,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "for-one-month": [
+    {
+      "textHash": "f03a0d333c02e93a6d25990e1027a51292b3f474fac9646b1fced2f0dd1ff260",
+      "backTranslation": {
+        "line": "One month.",
+        "replies": ["Three hundred baht.", "This promotion (package deal) is good."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "for-three-days": [
@@ -6311,6 +6416,27 @@
       "date": "2026-12-24"
     }
   ],
+  "just-a-trim": [
+    {
+      "textHash": "5508a5747abe602a7d9b12d01b5fb0c2421d6fb3121cbed8384326dfec9e4334",
+      "backTranslation": {
+        "line": "Just a little trim, please.",
+        "replies": ["Just this much, right?", "Sure, can do."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "just-joking": [
     {
       "textHash": "bd761d195c6f07857d888200c34528c39d798508e6a6ea70ccb562b5380e4fef",
@@ -7248,6 +7374,27 @@
       "date": "2026-12-25"
     }
   ],
+  "like-this-photo": [
+    {
+      "textHash": "6b32682b765ece7c8710e79528c7601d0349f312499673a134280fbcb7e61e77",
+      "backTranslation": {
+        "line": "I'd like it like this, please. / I'll have this kind.",
+        "replies": ["Yes, I can do that.", "It should suit you, I think."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "live-here": [
     {
       "textHash": "40c37c71d382ed17c2123aa32c5653e9bd392512d59f68757d19fcc8f7586ff0",
@@ -7873,6 +8020,29 @@
       "date": "2026-12-24"
     }
   ],
+  "need-my-passport": [
+    {
+      "textHash": "c8e6b631fb586a2ec6557008ded4eba4b858af5520127bb524efbb76b0bd8da8",
+      "backTranslation": {
+        "line": "Do you need a passport? / Is a passport used?",
+        "replies": ["Yes, let me see it, please.", "No, it isn't needed."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The English of the first reply, \"Yes, please.\", leaves out what the Thai says: \"Yes, let me have a look at it, please.\" The learner would not know that the clerk is asking to see the passport."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "never-eaten-durian": [
     {
       "textHash": "afb108e2885e05cd1869fa972345f91b3e6c887128cf7544bf3a9f8134fee511",
@@ -8439,6 +8609,27 @@
       "backTranslation": {
         "line": "They're not the same. / It's different.",
         "replies": ["How are they different?", "Yes, that's right."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "not-too-short": [
+    {
+      "textHash": "cc9f593e6db3c53dca8f925766f314f561c2f78c7c630dea6632e85527199ba1",
+      "backTranslation": {
+        "line": "I don't want it very short, okay?",
+        "replies": ["Don't worry.", "About this long?"]
       },
       "scores": {
         "meaning": 2,
@@ -10531,6 +10722,48 @@
       "date": "2026-12-25"
     }
   ],
+  "send-this": [
+    {
+      "textHash": "d94277add688ec92aa21f060834f0c2098436844434d3f3d22471830a68ac609",
+      "backTranslation": {
+        "line": "I'd like to send this, please.",
+        "replies": ["Where are you sending it to?", "Write the address here, please."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "set-it-up": [
+    {
+      "textHash": "cab7f0cc2d88b2097f595375f44f5085140510cbb519eeed6699d0316f14e1bd",
+      "backTranslation": {
+        "line": "Could you set it up for me, please?",
+        "replies": ["Sure, just a moment.", "It's done."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "shoes-off-here": [
     {
       "textHash": "19cf97d7cf2b89d36748fc106d7023ec7263b4858031fadedc47f3b29f012d8f",
@@ -11006,6 +11239,27 @@
         "A shorter respectful line is common: the same request without \"can or not\" at the end. The softener \"a little\" and the polite particle already make it polite."
       ],
       "better": "ชี้ให้ดูหน่อยครับ",
+      "date": "2026-12-25"
+    }
+  ],
+  "sim-card": [
+    {
+      "textHash": "0f03ed339a71370e7cbbde3e0cdac1abd3a0e2429928ff1a68382aff8c1eba4f",
+      "backTranslation": {
+        "line": "I'd like to buy a SIM card. (short and direct: \"Buying a SIM.\")",
+        "replies": ["How many days will you use it?", "Could I see your passport, please?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
       "date": "2026-12-25"
     }
   ],
@@ -13922,6 +14176,29 @@
       "date": "2026-12-24"
     }
   ],
+  "top-up": [
+    {
+      "textHash": "28c17559595818a11658f7e6aedb984f00ac89b63557c7474677a6d3ec2b2985",
+      "backTranslation": {
+        "line": "I'd like to top up my mobile phone credit, please.",
+        "replies": ["What's the number?", "Which network (mobile operator)?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The word for phone is not needed at a phone shop or a convenience store counter. The tip itself says that the shorter line, top up plus the polite particle, is often enough."
+      ],
+      "better": "เติมเงินครับ",
+      "date": "2026-12-25"
+    }
+  ],
   "try-a-piece": [
     {
       "textHash": "3269c70a8e1cb09153f77a06401ce6c19e2c3fa5d1bc9288a36df556eaf8cf75",
@@ -15144,6 +15421,27 @@
       "date": "2026-12-24"
     }
   ],
+  "what-time-open": [
+    {
+      "textHash": "4835544dc521ac86b650016225f192ab956c7867387c2572755ceb47353a4fdc",
+      "backTranslation": {
+        "line": "What time do you open?",
+        "replies": ["Nine in the morning.", "We're closed on Sundays."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "what-to-call-you": [
     {
       "textHash": "85959cfbf9a688fd86a8d002b37c9801039ed2a6642bb2b86efb40a2ab27cf32",
@@ -15620,6 +15918,48 @@
       "date": "2026-12-24"
     }
   ],
+  "where-to-queue": [
+    {
+      "textHash": "99e893d0b6b7abbd198c5c64ed4c3c3f52fb004f52a07036423c882719b80be6",
+      "backTranslation": {
+        "line": "Where do I queue?",
+        "replies": ["Please take a queue ticket first.", "Right this way."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "where-to-sign": [
+    {
+      "textHash": "7592a2f56081abd634eebaf8511cf7b3e9251b0f2c1046a6d14aa2ecdd0fd6cc",
+      "backTranslation": {
+        "line": "Where do I sign?",
+        "replies": ["Sign here.", "In two places."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "where-toilet": [
     {
       "textHash": "bf5f4c8b79e24d3178c95e2d061144bea20f7d7c7914267cfe646480859dc908",
@@ -15892,6 +16232,27 @@
       "date": "2026-12-25"
     }
   ],
+  "word-aunt": [
+    {
+      "textHash": "463cd99e4018e3c16842ea6b4126beef1a25102ee80e81cc1e8f76bb45868dd0",
+      "backTranslation": {
+        "line": "Aunt (older sister of one's mother or father); also used to address an older woman",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-australia": [
     {
       "textHash": "f80d432b2485a9a6f356e99641254784e0fcd0b0668b01e264138a9045f3aa32",
@@ -15932,6 +16293,27 @@
       "date": "2026-12-24"
     }
   ],
+  "word-bad": [
+    {
+      "textHash": "e735a949573b277fe149f9cc1de18d2587b4b002eed0ac655d1e290c21b1b975",
+      "backTranslation": {
+        "line": "Not good, bad",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-banana": [
     {
       "textHash": "8e433449407530f1994fec4a5b5c7201b6705610576c4eaa0fb124cbd8eb4d81",
@@ -15958,6 +16340,27 @@
       "textHash": "a477b5b1eae64b9924b87a642d6f1b495b52b5095105247434a2ec80d12a6a7a",
       "backTranslation": {
         "line": "bank",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-battery": [
+    {
+      "textHash": "0a0e162a3a54c8004b8e6d3c1b9d119d4b3954ab2e867957e2543e8d07ed1fbc",
+      "backTranslation": {
+        "line": "Battery (the small replaceable kind); it can also mean charcoal.",
         "replies": []
       },
       "scores": {
@@ -16063,6 +16466,27 @@
       "textHash": "95756bbecc5ca077ee807fe86342fcd93a92395665b4d81fe79780b35da9fea2",
       "backTranslation": {
         "line": "bicycle",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-big": [
+    {
+      "textHash": "59ad230363708f32ae4ec509f4589dd5319fe8094c00f4159083fbf7f7be50c0",
+      "backTranslation": {
+        "line": "Big, large",
         "replies": []
       },
       "scores": {
@@ -16291,6 +16715,27 @@
       "date": "2026-12-25"
     }
   ],
+  "word-charger": [
+    {
+      "textHash": "ced72c16d7bac75c021dc485b58ee3dc5fcade0c8051a48e2fd311aca1e3ab4f",
+      "backTranslation": {
+        "line": "Charger",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-chicken": [
     {
       "textHash": "d7e86e0dea3399f5fd9f8c4a48f399ee6be29710431a27a1a479e657ad0329d2",
@@ -16352,6 +16797,50 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-clean": [
+    {
+      "textHash": "8de06548a013f38f71e2a1e2dd45bb5cf49ab1e9a637d828bf43b4c1f754bbb2",
+      "backTranslation": {
+        "line": "Clean",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-closed-now": [
+    {
+      "textHash": "2ee993c3e58f1a759b9ae38f2fd27438328797bbfd57654057b24f914c861721",
+      "backTranslation": {
+        "line": "Closed; to close; to turn off",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The card says \"closed\" but the Word Meaning says \"close\", which can also be read as \"near\". Use \"closed\" in both places."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-coconut": [
@@ -16628,6 +17117,48 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-difficult": [
+    {
+      "textHash": "370a90192c40fd2be7033317c2821d386dd8d417594b647731636bc26214a013",
+      "backTranslation": {
+        "line": "Difficult, hard",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-dirty": [
+    {
+      "textHash": "b30ad1f40cc1353da9838421fcbaa8ed4afeb9236275087106143b6d26a8890b",
+      "backTranslation": {
+        "line": "Dirty",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-do-answer": [
@@ -17136,6 +17667,27 @@
       "date": "2026-12-24"
     }
   ],
+  "word-easy": [
+    {
+      "textHash": "0d62ee21cdfab0c17d2366c19e0420123e52a3b65bc585dfe866d353c86101c3",
+      "backTranslation": {
+        "line": "Easy",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-egg": [
     {
       "textHash": "9ca1f37d975e06df7f43c20788cd3a5b226ad04c043ba6d082e5bdc483da3e80",
@@ -17197,6 +17749,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-fast": [
+    {
+      "textHash": "35c72ffc8175513ae6e95d01e0498a989e1b584fbbe5bf002df52331120409ff",
+      "backTranslation": {
+        "line": "Fast, quick",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-father": [
@@ -17407,6 +17980,27 @@
       "date": "2026-12-24"
     }
   ],
+  "word-good": [
+    {
+      "textHash": "ed3762cda9d93d66f1a8651ed7ec72e56812a30b6b1cac4171ac301444cfcd96",
+      "backTranslation": {
+        "line": "Good",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-green": [
     {
       "textHash": "6414bf41230c587836d3a73ee0f7877cafcdebc64b6c4d12b728591d3d1df0a8",
@@ -17472,6 +18066,27 @@
       "date": "2026-12-24"
     }
   ],
+  "word-half": [
+    {
+      "textHash": "399a84e704029fc2279f53e543b93c25697a15af8710fd4af9a46448cebb8f56",
+      "backTranslation": {
+        "line": "Half",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-half-past-eight-in-the-evening": [
     {
       "textHash": "fca72704bc5349516e6fe17bd82f22376ee5ecad6e8243c43888edb9ede5933b",
@@ -17491,6 +18106,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-heavy": [
+    {
+      "textHash": "8b7424f4a1f5c4aa32faddcd7c43db0f9966a17a1ce8adf53f6948021a414dcb",
+      "backTranslation": {
+        "line": "Heavy",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-here": [
@@ -17810,6 +18446,48 @@
       "date": "2026-12-25"
     }
   ],
+  "word-light-weight": [
+    {
+      "textHash": "af62ae03285e80ec3dd0fa1b3d593b7d15cbac087b8897ece52fd2bd655491f8",
+      "backTranslation": {
+        "line": "Light (in weight); also soft or quiet",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-long-length": [
+    {
+      "textHash": "c38a46eb580b073f925c40129e41daed0220026adee413fb886dc681f7090233",
+      "backTranslation": {
+        "line": "Long",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-mango": [
     {
       "textHash": "9a68b19da66e6b2bd0af89ed845bf668ff05a1d5617224fa4ef222cf61d1f2aa",
@@ -17936,6 +18614,48 @@
       "date": "2026-12-24"
     }
   ],
+  "word-mothers-father": [
+    {
+      "textHash": "13e4c16addef009430fbbbe910377200037bb8d51c6e6a2b0fe6933f30a206e9",
+      "backTranslation": {
+        "line": "Eye; also grandfather (mother's father). On its own it is not clear which.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-mothers-mother": [
+    {
+      "textHash": "d8ff558d2a074e0fea38c9e0f1ba8ce82d708064bdb3c7fac063743b6eb6ff42",
+      "backTranslation": {
+        "line": "Grandmother (mother's mother); also used for an old woman",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-motorbike-taxi": [
     {
       "textHash": "77c128e14bd4d65ead508344edb08c6d34bb31f529d6f9a4540ddae2e094732d",
@@ -17955,6 +18675,27 @@
       "problems": [
         "On its own this names the stand, or the group of riders who wait there, as much as the motorbike taxi itself. The card should say so, for example \"motorbike taxi (at a stand)\"."
       ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-new": [
+    {
+      "textHash": "dd54ee195ee9406229ac36eccc6cbac7a1423e39c6d3ede5a0898e076ad1c2ae",
+      "backTranslation": {
+        "line": "New; also again",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
       "better": null,
       "date": "2026-12-25"
     }
@@ -18043,6 +18784,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-old-things": [
+    {
+      "textHash": "0c9b5eb8b65d645bb1aa331b82035b9f6d99d7259ee91c3e6ce60469e293e46d",
+      "backTranslation": {
+        "line": "Old (of things, not of people's age)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-older-brother": [
@@ -18146,6 +18908,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-open-now": [
+    {
+      "textHash": "3c99d87e7a2ca8c5992836708565ac484ea19ac5b10e9d205d8011943125e968",
+      "backTranslation": {
+        "line": "Open; to open; to turn on",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-opposite": [
@@ -18692,11 +19475,53 @@
       "date": "2026-12-24"
     }
   ],
+  "word-shampoo": [
+    {
+      "textHash": "6f0cee2637786aef4c3ad0692177a3ef0413836277fb555ade53a32319c7c7d2",
+      "backTranslation": {
+        "line": "Shampoo",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-shop": [
     {
       "textHash": "d2874e0871fe33330b5f8636f63869bfc62bbedb63bdc90a5c3c571841ad29bb",
       "backTranslation": {
         "line": "shop; a place that sells things or food",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-short-length": [
+    {
+      "textHash": "1317da9042c62437a389c3f4827e90e56abb62934b8592ff493c3970702d405a",
+      "backTranslation": {
+        "line": "Short (in length)",
         "replies": []
       },
       "scores": {
@@ -18732,6 +19557,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-sim-card": [
+    {
+      "textHash": "713c818fb1d8bfdf14d45c689f4aad8bdf1fcbfae26fc941692d4b225de7831a",
+      "backTranslation": {
+        "line": "SIM card",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-six": [
@@ -18795,6 +19641,69 @@
       "problems": [
         "The word covers every electric city train, the underground metro too, not only the skytrain. The card's meaning is too narrow."
       ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-slow": [
+    {
+      "textHash": "62efa1f38fdcbdf1f2bfadd2882f2aca6fc7f240a582bfc43b712a4ea46540a7",
+      "backTranslation": {
+        "line": "Slow",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-small": [
+    {
+      "textHash": "806d53ac7981f2d8a2def9ae41de21aff339911db7a7b4e8e3bd3d6472072759",
+      "backTranslation": {
+        "line": "Small, little",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-soap": [
+    {
+      "textHash": "a4a2f0d6f71eea590fed51f78bc1058d3d24129e56fc3ca42cdf5d475762ddd0",
+      "backTranslation": {
+        "line": "Soap",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
       "better": null,
       "date": "2026-12-25"
     }
@@ -18881,6 +19790,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-sunscreen": [
+    {
+      "textHash": "61d1de2fe1238f7fbad5fbd132d190588d2e9a51a77850981f39fa1299be0260",
+      "backTranslation": {
+        "line": "Sunscreen",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-taxi": [
@@ -18984,6 +19914,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-ten-thousand": [
+    {
+      "textHash": "1bc40c620d4a690bd5181909edd8c1997428204fbf184fbc5c3351b5da4255e7",
+      "backTranslation": {
+        "line": "Ten thousand",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-thai-tea": [
@@ -19158,6 +20109,27 @@
       "date": "2026-12-24"
     }
   ],
+  "word-tissues": [
+    {
+      "textHash": "e44d0c1325ac103b81de6e076f3cbae1003e373dd77ff63ac3aed5ed4aacc14d",
+      "backTranslation": {
+        "line": "Tissue, tissue paper",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-today": [
     {
       "textHash": "2024f965ffa9613f55d15bdfe4b3ccd9c7fa0d88df28c02fc7676eb4865f9813",
@@ -19198,6 +20170,48 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-toothbrush": [
+    {
+      "textHash": "b2c54b7464610dee9976b4311c3ff19420e19860b5e2b95da3145ae8e4fe9fa8",
+      "backTranslation": {
+        "line": "Toothbrush",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-toothpaste": [
+    {
+      "textHash": "805b731aff0011175d77a2fcbbf7189c416485f73175b0b63391c5b5a97b676b",
+      "backTranslation": {
+        "line": "Toothpaste",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-train": [
@@ -19324,6 +20338,48 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-umbrella": [
+    {
+      "textHash": "5ec6b418b5fd468194132529612c0949ea4d5a865d3ea338cc2365de354f2a6a",
+      "backTranslation": {
+        "line": "Umbrella; also shade, shady",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-uncle": [
+    {
+      "textHash": "4ade3de68baed211b8b4695f17d30619621e2f2b6b6c87ef7a4d5d35918f654f",
+      "backTranslation": {
+        "line": "Uncle (older brother of one's mother or father); also used to address an older man",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-upstairs": [

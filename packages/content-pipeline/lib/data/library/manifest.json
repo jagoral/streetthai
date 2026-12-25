@@ -4695,6 +4695,289 @@
       "buildUps": []
     },
     {
+      "id": "errands",
+      "title": "At the shop, bank and hairdresser's",
+      "about": {
+        "access": "pass",
+        "story": "Your phone needs a Thai SIM card, a parcel has to go home, and your hair is too long. You do all three in one morning, on the same street.",
+        "cultureNotes": [],
+        "scenes": [
+          {
+            "id": "a-new-sim-card",
+            "title": "A new SIM card",
+            "phrases": ["sim-card", "for-one-month", "top-up", "doesnt-work", "set-it-up"]
+          },
+          {
+            "id": "at-the-bank-and-the-post-office",
+            "title": "At the bank and the post office",
+            "phrases": [
+              "what-time-open",
+              "where-to-queue",
+              "change-money",
+              "send-this",
+              "where-to-sign",
+              "need-my-passport"
+            ]
+          },
+          {
+            "id": "at-the-hairdressers",
+            "title": "At the hairdresser's",
+            "phrases": [
+              "a-haircut",
+              "just-a-trim",
+              "like-this-photo",
+              "a-bit-shorter",
+              "not-too-short"
+            ]
+          }
+        ],
+        "bestKnown": "a-haircut"
+      },
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "sim-card",
+          "situation": "At the shop, bank and hairdresser's, A new SIM card",
+          "intent": "Buy a SIM card in a phone shop or at a convenience store. Two short words: buy, SIM. Asking for one instead could sound like asking for a free one.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'd like to buy a SIM card.",
+            "Said to: Shop or rental staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: For how many days?",
+            "They may reply: Can I see your passport?",
+            "From an earlier review: The tip, in exactly these words: Bring your passport, because the shop has to register the card."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "for-one-month",
+          "situation": "At the shop, bank and hairdresser's, A new SIM card",
+          "intent": "Answer how long you need the SIM card or a package: one, month.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: For one month.",
+            "Said to: Shop or rental staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Three hundred baht.",
+            "They may reply: This package is good.",
+            "What a Learner swaps in: another length of time",
+            "From an earlier review: The tip, in exactly these words: You will also hear dʉan nʉng, one month. For days, say the number and then wan: jèt wan, seven days."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "top-up",
+          "situation": "At the shop, bank and hairdresser's, A new SIM card",
+          "intent": "Add credit to a phone at a shop or a convenience store: top up, money, phone. As short as people say it.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'd like to top up my phone.",
+            "Said to: Shop or rental staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: What's your number?",
+            "They may reply: Which network?",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: The tip, in exactly these words: Show your phone number on the screen. In a shop, dtəəm ngən, top up, is often enough."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "doesnt-work",
+          "situation": "At the shop, bank and hairdresser's, A new SIM card",
+          "intent": "Say that a SIM card, a charger or a machine does not work: use, cannot.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: It doesn't work.",
+            "Said to: Shop or rental staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Let me have a look.",
+            "They may reply: Try turning it off and on.",
+            "From an earlier review: The tip, in exactly these words: Point at the thing as you say it."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "set-it-up",
+          "situation": "At the shop, bank and hairdresser's, A new SIM card",
+          "intent": "Hand over your phone and ask the shop to set up the SIM card: help, set up or do, for me, a little.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Please set it up for me.",
+            "Said to: Shop or rental staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Sure, one moment.",
+            "They may reply: It's ready.",
+            "From an earlier review: The line is dtâng-kâa hâi nɔ̀i. The tip, in exactly these words: Unlock your phone first and point at the screen. To be more polite, start with chûai, help."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "what-time-open",
+          "situation": "At the shop, bank and hairdresser's, At the bank and the post office",
+          "intent": "Ask when a shop, a bank or an office opens. The partner of 'What time do you close?'.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: What time do you open?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: At nine in the morning.",
+            "They may reply: We're closed on Sundays."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "where-to-queue",
+          "situation": "At the shop, bank and hairdresser's, At the bank and the post office",
+          "intent": "Ask where the queue starts or where to get a queue number: queue, where.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Where do I queue?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Please take a number.",
+            "They may reply: Over here.",
+            "From an earlier review: The tip, in exactly these words: Dtɔ̀ɔ kiu together means join the queue. In a bank, look for a machine near the door that gives you a number."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "change-money",
+          "situation": "At the shop, bank and hairdresser's, At the bank and the post office",
+          "intent": "Exchange foreign money at a counter: exchange, money, a little.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'd like to change money.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Which currency?",
+            "They may reply: Can I see your passport?",
+            "From an earlier review: The tip, in exactly these words: Show the note you want to change as you say it."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "send-this",
+          "situation": "At the shop, bank and hairdresser's, At the bank and the post office",
+          "intent": "Hand over a parcel or a letter at the post office: send, this, a little.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'd like to send this.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Where to?",
+            "They may reply: Please write the address here."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "where-to-sign",
+          "situation": "At the shop, bank and hairdresser's, At the bank and the post office",
+          "intent": "Ask where your signature goes on a form: sign, where. The everyday word that offices use.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Where do I sign?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Sign here.",
+            "They may reply: Two places."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "need-my-passport",
+          "situation": "At the shop, bank and hairdresser's, At the bank and the post office",
+          "intent": "Ask before you look for your passport: use, passport, or not.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Do you need my passport?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Yes, please.",
+            "They may reply: No, you don't need it.",
+            "From an earlier review: The tip, in exactly these words: Chái means use, and here it asks if they need it. If you hear mâi dtɔ̂ng, no need, leave it in your bag."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "a-haircut",
+          "situation": "At the shop, bank and hairdresser's, At the hairdresser's",
+          "intent": "Say why you have come in: cut, hair. As short as people say it.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'd like a haircut.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Have a seat.",
+            "They may reply: Would you like a wash too?"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "just-a-trim",
+          "situation": "At the shop, bank and hairdresser's, At the hairdresser's",
+          "intent": "Ask for only a little to be cut off. The everyday line for a trim.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Just a trim, please.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: This much?",
+            "They may reply: OK.",
+            "From an earlier review: The tip, in exactly these words: Show with your fingers how much to cut off."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "like-this-photo",
+          "situation": "At the shop, bank and hairdresser's, At the hairdresser's",
+          "intent": "Show a photo of the haircut you want, in two short words: take, like this. Leave out the word for photo, because the learner holds it out.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Like this, please.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Sure, I can do that.",
+            "They may reply: It will look good on you.",
+            "From an earlier review: The tip, in exactly these words: Hold out a photo of the haircut you want as you say it."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "a-bit-shorter",
+          "situation": "At the shop, bank and hairdresser's, At the hairdresser's",
+          "intent": "Ask for more to be cut off after a look in the mirror: short, more, a little.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: A bit shorter, please.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Is this enough?",
+            "They may reply: Here too?",
+            "From an earlier review: The tip, in exactly these words: Look in the mirror first, then point to the place that is still too long."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "not-too-short",
+          "situation": "At the shop, bank and hairdresser's, At the hairdresser's",
+          "intent": "Say it before the hairdresser starts: not want, too, short.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Not too short, please.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Don't worry.",
+            "They may reply: About this long?",
+            "From an earlier review: The tip, in exactly these words: Say it before the first cut. Mâi ao means I don't want, and ná makes it a friendly wish."
+          ]
+        }
+      ],
+      "buildUps": []
+    },
+    {
       "id": "plans",
       "title": "Plans with friends",
       "about": {
@@ -5642,6 +5925,26 @@
           "notes": [
             "Bigger numbers are built from these: 52 is “five ten two”, but 20 has its own word."
           ]
+        },
+        {
+          "kind": "word",
+          "id": "word-ten-thousand",
+          "situation": "The Word Set \"Numbers\"",
+          "intent": "Say \"ten thousand\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Bigger numbers are built from these: 52 is “five ten two”, but 20 has its own word."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-half",
+          "situation": "The Word Set \"Numbers\"",
+          "intent": "Say \"half\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Bigger numbers are built from these: 52 is “five ten two”, but 20 has its own word."
+          ]
         }
       ],
       "buildUps": [],
@@ -5743,74 +6046,145 @@
           "id": "word-mother",
           "situation": "The Word Set \"Family\"",
           "intent": "Say \"mother\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Bpâa and lung also address people older than your parents. If you are not sure, say pîi."
+          ]
         },
         {
           "kind": "word",
           "id": "word-father",
           "situation": "The Word Set \"Family\"",
           "intent": "Say \"father\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Bpâa and lung also address people older than your parents. If you are not sure, say pîi."
+          ]
         },
         {
           "kind": "word",
           "id": "word-older-brother",
           "situation": "The Word Set \"Family\"",
           "intent": "Say \"older brother\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Bpâa and lung also address people older than your parents. If you are not sure, say pîi."
+          ]
         },
         {
           "kind": "word",
           "id": "word-older-sister",
           "situation": "The Word Set \"Family\"",
           "intent": "Say \"older sister\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Bpâa and lung also address people older than your parents. If you are not sure, say pîi."
+          ]
         },
         {
           "kind": "word",
           "id": "word-younger-brother",
           "situation": "The Word Set \"Family\"",
           "intent": "Say \"younger brother\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Bpâa and lung also address people older than your parents. If you are not sure, say pîi."
+          ]
         },
         {
           "kind": "word",
           "id": "word-younger-sister",
           "situation": "The Word Set \"Family\"",
           "intent": "Say \"younger sister\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Bpâa and lung also address people older than your parents. If you are not sure, say pîi."
+          ]
         },
         {
           "kind": "word",
           "id": "word-husband",
           "situation": "The Word Set \"Family\"",
           "intent": "Say \"husband\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Bpâa and lung also address people older than your parents. If you are not sure, say pîi."
+          ]
         },
         {
           "kind": "word",
           "id": "word-wife",
           "situation": "The Word Set \"Family\"",
           "intent": "Say \"wife\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Bpâa and lung also address people older than your parents. If you are not sure, say pîi."
+          ]
         },
         {
           "kind": "word",
           "id": "word-partner",
           "situation": "The Word Set \"Family\"",
           "intent": "Say \"partner\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Bpâa and lung also address people older than your parents. If you are not sure, say pîi."
+          ]
         },
         {
           "kind": "word",
           "id": "word-child",
           "situation": "The Word Set \"Family\"",
           "intent": "Say \"child (son or daughter)\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Bpâa and lung also address people older than your parents. If you are not sure, say pîi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-aunt",
+          "situation": "The Word Set \"Family\"",
+          "intent": "Say \"aunt (older than your parent)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Bpâa and lung also address people older than your parents. If you are not sure, say pîi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-uncle",
+          "situation": "The Word Set \"Family\"",
+          "intent": "Say \"uncle (older than your parent)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Bpâa and lung also address people older than your parents. If you are not sure, say pîi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-mothers-mother",
+          "situation": "The Word Set \"Family\"",
+          "intent": "Say \"grandmother (mother's side)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Bpâa and lung also address people older than your parents. If you are not sure, say pîi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-mothers-father",
+          "situation": "The Word Set \"Family\"",
+          "intent": "Say \"grandfather (mother's side)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Bpâa and lung also address people older than your parents. If you are not sure, say pîi."
+          ]
         }
       ],
       "buildUps": [],
       "wordSet": {
+        "note": "Bpâa and lung also address people older than your parents. If you are not sure, say pîi.",
         "endsOn": "younger-brother"
       }
     },
@@ -7097,6 +7471,274 @@
       "buildUps": [],
       "wordSet": {
         "endsOn": "in-front-of-7-eleven"
+      }
+    },
+    {
+      "id": "toiletries",
+      "title": "Toiletries and small things",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-soap",
+          "situation": "The Word Set \"Toiletries and small things\"",
+          "intent": "Say \"soap\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-shampoo",
+          "situation": "The Word Set \"Toiletries and small things\"",
+          "intent": "Say \"shampoo\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-toothpaste",
+          "situation": "The Word Set \"Toiletries and small things\"",
+          "intent": "Say \"toothpaste\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-toothbrush",
+          "situation": "The Word Set \"Toiletries and small things\"",
+          "intent": "Say \"toothbrush\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-tissues",
+          "situation": "The Word Set \"Toiletries and small things\"",
+          "intent": "Say \"tissues\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-sunscreen",
+          "situation": "The Word Set \"Toiletries and small things\"",
+          "intent": "Say \"sunscreen\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-umbrella",
+          "situation": "The Word Set \"Toiletries and small things\"",
+          "intent": "Say \"umbrella\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-battery",
+          "situation": "The Word Set \"Toiletries and small things\"",
+          "intent": "Say \"battery (such as AA)\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-charger",
+          "situation": "The Word Set \"Toiletries and small things\"",
+          "intent": "Say \"charger\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-sim-card",
+          "situation": "The Word Set \"Toiletries and small things\"",
+          "intent": "Say \"SIM card\" on its own.",
+          "sentence": "statement"
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "endsOn": "have-sunscreen"
+      }
+    },
+    {
+      "id": "size-weight-age-speed",
+      "title": "Size, weight, age and speed",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-big",
+          "situation": "The Word Set \"Size, weight, age and speed\"",
+          "intent": "Say \"big\" on its own.",
+          "sentence": "statement",
+          "notes": ["Say mâi in front to make the opposite: mâi yài, not big."]
+        },
+        {
+          "kind": "word",
+          "id": "word-small",
+          "situation": "The Word Set \"Size, weight, age and speed\"",
+          "intent": "Say \"small\" on its own.",
+          "sentence": "statement",
+          "notes": ["Say mâi in front to make the opposite: mâi yài, not big."]
+        },
+        {
+          "kind": "word",
+          "id": "word-long-length",
+          "situation": "The Word Set \"Size, weight, age and speed\"",
+          "intent": "Say \"long\" on its own.",
+          "sentence": "statement",
+          "notes": ["Say mâi in front to make the opposite: mâi yài, not big."]
+        },
+        {
+          "kind": "word",
+          "id": "word-short-length",
+          "situation": "The Word Set \"Size, weight, age and speed\"",
+          "intent": "Say \"short (length, not height)\" on its own.",
+          "sentence": "statement",
+          "notes": ["Say mâi in front to make the opposite: mâi yài, not big."]
+        },
+        {
+          "kind": "word",
+          "id": "word-heavy",
+          "situation": "The Word Set \"Size, weight, age and speed\"",
+          "intent": "Say \"heavy\" on its own.",
+          "sentence": "statement",
+          "notes": ["Say mâi in front to make the opposite: mâi yài, not big."]
+        },
+        {
+          "kind": "word",
+          "id": "word-light-weight",
+          "situation": "The Word Set \"Size, weight, age and speed\"",
+          "intent": "Say \"light (not heavy)\" on its own.",
+          "sentence": "statement",
+          "notes": ["Say mâi in front to make the opposite: mâi yài, not big."]
+        },
+        {
+          "kind": "word",
+          "id": "word-new",
+          "situation": "The Word Set \"Size, weight, age and speed\"",
+          "intent": "Say \"new\" on its own.",
+          "sentence": "statement",
+          "notes": ["Say mâi in front to make the opposite: mâi yài, not big."]
+        },
+        {
+          "kind": "word",
+          "id": "word-old-things",
+          "situation": "The Word Set \"Size, weight, age and speed\"",
+          "intent": "Say \"old (things, not people)\" on its own.",
+          "sentence": "statement",
+          "notes": ["Say mâi in front to make the opposite: mâi yài, not big."]
+        },
+        {
+          "kind": "word",
+          "id": "word-fast",
+          "situation": "The Word Set \"Size, weight, age and speed\"",
+          "intent": "Say \"fast\" on its own.",
+          "sentence": "statement",
+          "notes": ["Say mâi in front to make the opposite: mâi yài, not big."]
+        },
+        {
+          "kind": "word",
+          "id": "word-slow",
+          "situation": "The Word Set \"Size, weight, age and speed\"",
+          "intent": "Say \"slow\" on its own.",
+          "sentence": "statement",
+          "notes": ["Say mâi in front to make the opposite: mâi yài, not big."]
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "note": "Say mâi in front to make the opposite: mâi yài, not big.",
+        "endsOn": "have-a-bigger-one"
+      }
+    },
+    {
+      "id": "good-bad-easy-difficult",
+      "title": "Good, bad, easy, difficult",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-good",
+          "situation": "The Word Set \"Good, bad, easy, difficult\"",
+          "intent": "Say \"good\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "For something that is only a little bad, people say mâi-kɔ̂i dii, not very good."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-bad",
+          "situation": "The Word Set \"Good, bad, easy, difficult\"",
+          "intent": "Say \"bad\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "For something that is only a little bad, people say mâi-kɔ̂i dii, not very good."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-easy",
+          "situation": "The Word Set \"Good, bad, easy, difficult\"",
+          "intent": "Say \"easy\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "For something that is only a little bad, people say mâi-kɔ̂i dii, not very good."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-difficult",
+          "situation": "The Word Set \"Good, bad, easy, difficult\"",
+          "intent": "Say \"difficult\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "For something that is only a little bad, people say mâi-kɔ̂i dii, not very good."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-clean",
+          "situation": "The Word Set \"Good, bad, easy, difficult\"",
+          "intent": "Say \"clean\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "For something that is only a little bad, people say mâi-kɔ̂i dii, not very good."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-dirty",
+          "situation": "The Word Set \"Good, bad, easy, difficult\"",
+          "intent": "Say \"dirty\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "For something that is only a little bad, people say mâi-kɔ̂i dii, not very good."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-open-now",
+          "situation": "The Word Set \"Good, bad, easy, difficult\"",
+          "intent": "Say \"open\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "For something that is only a little bad, people say mâi-kɔ̂i dii, not very good."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-closed-now",
+          "situation": "The Word Set \"Good, bad, easy, difficult\"",
+          "intent": "Say \"closed\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "For something that is only a little bad, people say mâi-kɔ̂i dii, not very good."
+          ]
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "note": "For something that is only a little bad, people say mâi-kɔ̂i dii, not very good.",
+        "endsOn": "its-easy"
       }
     },
     {
