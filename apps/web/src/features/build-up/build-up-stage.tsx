@@ -24,6 +24,7 @@ import {
 import { VoiceSwitch } from "../phrases/voice-switch.tsx";
 import { useWordMeanings } from "../phrases/word-meanings.ts";
 import { SaveMessage, StageSave } from "../saved/save-button.tsx";
+import { SentenceEnds } from "./sentence-ends.tsx";
 import { fromTheStart } from "../steps/use-open-step.ts";
 import type { BuildUpScreenProps } from "./build-up-screen.tsx";
 import type { StepButtons } from "../steps/step-buttons.ts";
@@ -52,6 +53,7 @@ export interface BuildUpStageProps extends Omit<BuildUpScreenProps, "topic" | "o
 export function BuildUpStage({
   buildUp: loaded,
   audio,
+  sceneTitle,
   slower,
   voices,
   save,
@@ -175,6 +177,13 @@ export function BuildUpStage({
     style: { visibility: isLast ? undefined : "hidden" },
   } as const;
   const note = previewNote(reply?.line ?? buildUp.line);
+  const ends = isLast && save.message === undefined && playback.status !== "failed" && (
+    <SentenceEnds
+      sceneTitle={isWide ? sceneTitle : undefined}
+      hasList
+      className={isWide ? "ml-4 min-w-0" : "-my-2.5 ml-auto min-w-0 text-right text-ui-sm"}
+    />
+  );
 
   return (
     <div ref={page} className="contents">
@@ -224,6 +233,7 @@ export function BuildUpStage({
               main={main}
             />
             {isWide && <StageClipError playback={playback} />}
+            {isWide && ends}
           </div>
         }
       >
@@ -252,6 +262,7 @@ export function BuildUpStage({
             ) : (
               note !== undefined && <span className="shrink-0">{note}</span>
             )}
+            {!isWide && ends}
             <SaveMessage save={save} className="ml-auto min-w-0 text-right" />
           </div>
           <div className="grid">

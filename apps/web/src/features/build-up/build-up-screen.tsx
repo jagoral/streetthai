@@ -20,6 +20,7 @@ import type { StageMemory } from "../../stage/stage-memory.ts";
 import type { PhraseVoices } from "../phrases/phrase-voices.tsx";
 import { SaveButton, SaveMessage } from "../saved/save-button.tsx";
 import type { PhraseSave } from "../saved/use-saved.tsx";
+import { SentenceEnds } from "./sentence-ends.tsx";
 import { StepPlayer } from "../steps/step-player.tsx";
 import { buttonNames } from "./build-up-run.ts";
 import { fromTheStart, type OpenStep } from "../steps/use-open-step.ts";
@@ -35,6 +36,8 @@ import { useStepLayouts } from "./use-step-layouts.ts";
 export interface BuildUpScreenProps {
   buildUp: LoadedBuildUp;
   topic: Pick<TopicSummary, "id" | "title">;
+  /** The name of the Scene that Next on the last step opens. */
+  sceneTitle: string | undefined;
   audio: AudioPlayer;
   slower: SlowerStore;
   voices: PhraseVoices;
@@ -65,6 +68,7 @@ export interface BuildUpScreenProps {
 export function BuildUpScreen({
   buildUp: loaded,
   topic,
+  sceneTitle,
   audio,
   slower,
   voices,
@@ -229,6 +233,7 @@ export function BuildUpScreen({
             isPlaying={large.playback.status === "playing"}
             ride={large.ride}
             onChoose={choose}
+            foot={<SentenceEnds sceneTitle={sceneTitle} />}
             steps={{
               last,
               isLast,

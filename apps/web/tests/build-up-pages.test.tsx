@@ -334,3 +334,21 @@ function press(key: string): void {
 function click(element: Element): void {
   if (element instanceof HTMLElement) element.click();
 }
+
+test.each([
+  { width: 390, says: "The sentence is complete. Next: the phrases of “Iced tea and a snack”" },
+  { width: 1024, says: "The sentence is complete." },
+  { width: 1280, says: "The sentence is complete. Next: “Iced tea and a snack”" },
+])("at $width px the last step says: $says", async ({ width, says }) => {
+  await page.viewport(width, 844);
+  await mountApp("/phrases/build/can#4", { content });
+  const ends = page.getByText(says, { exact: true });
+  await expect.element(ends).toBeVisible();
+  expect(ends.element().getBoundingClientRect().height).toBeLessThan(50);
+});
+
+test("before the last step nobody sees or hears that the sentence is complete", async () => {
+  await mountApp("/phrases/build/can#3", { content });
+  await expect.element(page.getByRole("button", { name: /^Next/ }).first()).toBeVisible();
+  await expect.element(page.getByText(/^The sentence is complete/)).not.toBeVisible();
+});

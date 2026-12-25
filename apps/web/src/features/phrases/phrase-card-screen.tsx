@@ -1,6 +1,6 @@
-import type { PhraseCard, TopicSummary, WordSetSummary } from "@streetthai/content";
+import type { PhraseCard, TopicSummary, Voice, WordSetSummary } from "@streetthai/content";
 import { Link, linkOptions } from "@tanstack/react-router";
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { SlowerStore } from "../../audio/slower-store.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
@@ -19,6 +19,8 @@ import {
 } from "../saved/list-search.ts";
 import { SaveButton, SaveMessage } from "../saved/save-button.tsx";
 import type { SavedHere } from "../saved/use-saved.tsx";
+import { TrailBar } from "../steps/trail-bar.tsx";
+import type { TrailSize } from "../steps/trail.ts";
 import { wordsTitle } from "../words/set-words.ts";
 import { CardBody } from "./card-body.tsx";
 import { OnwardKey } from "./onward-key.tsx";
@@ -26,6 +28,7 @@ import { PhraseMoreSheet } from "./phrase-more-sheet.tsx";
 import { PhrasePlayer } from "./phrase-player.tsx";
 import { PhraseSwipe, type PhraseNeighbours, type PhraseSwipeHand } from "./phrase-swipe.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
+import type { ScenePlace } from "./scene-place.ts";
 import { useLargeLine } from "./use-large-line.ts";
 
 export interface PhraseCardScreenProps {
@@ -42,6 +45,8 @@ export interface PhraseCardScreenProps {
   nextId?: string | undefined;
   /** Where the phrase stands in its list, which a screen reader hears when another one opens. */
   place?: PhrasePlace | undefined;
+  /** Where the phrase stands in its Scene. Without it the page says nothing of a Scene. */
+  scenePlace?: ScenePlace | undefined;
   onOpen?: (card: PhraseCard) => void;
   /** What Save shows and does, and the list to go back to. Without it there is no Save. */
   saved?: SavedHere | undefined;
@@ -55,6 +60,8 @@ export interface PhraseCardScreenProps {
   opensWithReply?: boolean;
   /** What stands under the title of a card while the learner's own line is large, such as a `LineRowParts`. */
   also?: ((card: PhraseCard) => ReactNode) | undefined;
+  /** What stands at the foot of a card, such as the name of the Scene that ends with it. */
+  foot?: ((card: PhraseCard) => ReactNode) | undefined;
   /** Hears a tap on the arrow back to the list. */
   onBack?: () => void;
   /** Hears a tap on Done, which leads to the list too. */
@@ -86,6 +93,7 @@ export function PhraseCardScreen({
   neighbours = noNeighbours,
   nextId,
   place,
+  scenePlace,
   onOpen = () => {},
   saved,
   topic,
@@ -93,6 +101,7 @@ export function PhraseCardScreen({
   simple,
   opensWithReply = false,
   also,
+  foot,
   onBack,
   onDone,
 }: PhraseCardScreenProps) {
@@ -149,6 +158,9 @@ export function PhraseCardScreen({
           >
             <Chevron direction="back" className="size-5.5" />
           </Link>
+          {scenePlace !== undefined && saved?.save.message === undefined && (
+            <SceneTrail {...scenePlace} voice={voices.voice} />
+          )}
           <div key={card.id} className="flex min-w-0 items-center">
             {saved !== undefined && (
               <>
@@ -208,7 +220,9 @@ export function PhraseCardScreen({
           playback.stop();
           ride.endNow();
         }}
-        drawn={(other) => <CardBody card={other} voices={voices} also={also?.(other)} />}
+        drawn={(other) => (
+          <CardBody card={other} voices={voices} also={also?.(other)} foot={foot?.(other)} />
+        )}
       >
         <CardBody
           card={card}
@@ -218,6 +232,7 @@ export function PhraseCardScreen({
           ride={ride}
           onChoose={choose}
           also={also?.(card)}
+          foot={foot?.(card)}
         />
       </PhraseSwipe>
       <p aria-live="polite" className="sr-only">
@@ -228,6 +243,34 @@ export function PhraseCardScreen({
     </ScreenFrame>
   );
 }
+
+interface SceneTrailProps extends Pick<ScenePlace, "scene" | "at"> {
+  voice: Voice;
+}
+
+/**
+ * The phrases of the open Scene as one line of strokes. The open one has its colour too, with the ball at its
+ * end, so the line is full on the last phrase.
+ */
+function SceneTrail({ scene, at, voice }: SceneTrailProps) {
+  const steps = useMemo(
+    () => scene.phrases.map(({ meaning, tones }) => ({ name: meaning, tone: tones[voice] })),
+    [scene, voice],
+  );
+  return (
+    <TrailBar
+      label={`${scene.title}, phrase ${at + 1} of ${steps.length}`}
+      steps={steps}
+      size={sceneTrail}
+      step={at}
+      isHeard
+      className="relative shrink-0"
+    />
+  );
+}
+
+/** Seven phrases fit between Back and Save on the narrowest phone. */
+const sceneTrail: TrailSize = { stroke: 16, gap: 6, high: 10 };
 
 type BackProps = Pick<PhraseCardScreenProps, "topic" | "set" | "simple"> & Pick<SavedHere, "list">;
 
