@@ -70,7 +70,10 @@ test.each(["/phrases/how-much", "/phrases/build/can#4"])(
     await userEvent.keyboard("1");
     await expect.element(page.getByText("They may say").first()).toBeVisible();
     await expect.element(save).not.toBeInTheDocument();
-    expect(document.activeElement).not.toBe(document.body);
+    expect(document.activeElement?.ariaLabel).toMatch(/^(Play|Stop)/);
+    const address = app.address();
+    await userEvent.keyboard(" ");
+    expect(app.address()).toBe(address);
     await expect.element(page.getByRole("button", { name: /^You say: .+ Saved\.$/ })).toBeVisible();
     expect(boxOf(local.element())).toEqual(before);
     await userEvent.keyboard("1");
@@ -79,6 +82,16 @@ test.each(["/phrases/how-much", "/phrases/build/can#4"])(
     expect(await app.stored()).toEqual([id]);
   },
 );
+
+test("beside a reply a phrase that is not saved shows no mark", async () => {
+  await mountApp("/phrases/how-much");
+  await expect.element(save).toHaveAttribute("aria-pressed", "false");
+  await userEvent.keyboard("1");
+  const own = page.getByRole("button", { name: /^You say: / });
+  await expect.element(own).toBeVisible();
+  expect(own.element().ariaLabel).not.toContain("Saved");
+  expect(own.element().querySelector('[data-slot="bookmark"]')).toBeNull();
+});
 
 test("a mouse click on Save leaves the focus on the row, so Space still plays", async () => {
   const { audio } = await mountApp("/phrases/how-much");

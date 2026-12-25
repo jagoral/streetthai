@@ -150,7 +150,7 @@ export function BuildUpStage({
     if (!isLast || picked === undefined) return;
     if (reply === undefined && (sounds || run.waits !== undefined)) buildUp.stop();
     if (document.activeElement?.matches(`[data-slot="${saveSlot}"]`) === true) {
-      main.current?.focus({ preventScroll: true });
+      playsReply(main.current)?.focus({ preventScroll: true });
     }
     trade(index);
     setChosen(picked.reply);
@@ -363,6 +363,11 @@ export function BuildUpStage({
       />
     </div>
   );
+}
+
+/** The small button right of the large one. It plays a reply, while the large one leaves the page. */
+function playsReply(main: HTMLElement | null): HTMLElement | undefined {
+  return main?.parentElement?.querySelectorAll("button")[1];
 }
 
 const noLine = { syllables: [] };
