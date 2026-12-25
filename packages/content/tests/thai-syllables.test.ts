@@ -30,6 +30,7 @@ test.each([
   ["the same with a bare opening vowel", "เอร็ด", "à rèt", "เอ|ร็ด"],
   ["an unwritten long vowel before ร", "บริการ", "bɔɔ rí gaan", "บ|ริ|การ"],
   ["the letter ฤ", "อังกฤษพฤหัส", "ang grìt pá rʉ́ hàt", "อัง|กฤษ|พ|ฤ|หัส"],
+  ["กร said as gra", "จักรยาน", "jàk grà yaan", "จัก|ร|ยาน"],
   [
     "a silent ร์ before the closing consonant",
     "ชาร์จพาสปอร์ต",

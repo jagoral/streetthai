@@ -1777,6 +1777,11 @@
               "said-that-right",
               "like-thailand"
             ]
+          },
+          {
+            "id": "what-you-eat",
+            "title": "What you eat",
+            "phrases": ["dont-eat-meat", "dont-eat-pork", "dont-eat-beef", "vegetarian", "eat-jee"]
           }
         ],
         "bestKnown": "speak-a-little-thai"
@@ -1989,6 +1994,84 @@
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
             "They may reply: What do you like most?",
             "They may reply: You should stay longer!"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "dont-eat-meat",
+          "situation": "About me, What you eat",
+          "intent": "Tell friends or a vendor what you do not eat: not, eat, meat. The word for the meat of any animal.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I don't eat meat.",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: What about egg?",
+            "They may reply: No problem.",
+            "From an earlier review: This is about what you choose to eat. Say nothing about health, illness or safety, and give no reason, in the tip and in the replies. The tip, in exactly these words: Nʉ́a-sàt is the meat of any animal. If a friend invites you home, say it before the day, not at the table."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "dont-eat-pork",
+          "situation": "About me, What you eat",
+          "intent": "Tell a vendor before you order: not, eat, pork.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I don't eat pork.",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Would you like chicken?",
+            "They may reply: No problem.",
+            "From an earlier review: This is about what you choose to eat. Say nothing about health, illness or safety, and give no reason, in the tip and in the replies. The tip, in exactly these words: Say it before you order, because many dishes come with pork."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "dont-eat-beef",
+          "situation": "About me, What you eat",
+          "intent": "Tell a vendor before you order: not, eat, beef, with the word that can only mean beef.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I don't eat beef.",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Would you like pork?",
+            "They may reply: No problem.",
+            "From an earlier review: This is about what you choose to eat. Say nothing about health, illness or safety, and give no reason, in the tip and in the replies."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "vegetarian",
+          "situation": "About me, What you eat",
+          "intent": "Say it the everyday way: eat, vegetarian food.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'm vegetarian.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Do you eat eggs?",
+            "They may reply: There is a vegetarian place near here.",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: This is about what people choose to eat. Say nothing about health, illness or safety, give no personal reason, and never say what a dish contains or is free of. The tip, in exactly these words: Some people who say this still eat egg and milk. Eating jee is stricter: gin jee, I eat strict vegan food."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "eat-jee",
+          "situation": "About me, What you eat",
+          "intent": "Order or explain strict Thai vegan food: eat, jee.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I eat strict vegan food (jee).",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: The jee shop is over there.",
+            "They may reply: We don't have jee food.",
+            "The wrong register can offend or mislead here.",
+            "How locals use it: Jee follows a Chinese Buddhist custom. Food stalls with jee food show a yellow flag or sign.",
+            "From an earlier review: This is about what people choose to eat. Say nothing about health, illness or safety, give no personal reason, and never say what a dish contains or is free of. The Word Meaning of the second word is: strict_vegan. The tip, in exactly these words: Jee is a Buddhist way of eating. People who eat jee avoid meat, egg and milk, and also garlic and onion."
           ]
         },
         {
@@ -3640,6 +3723,260 @@
             "The line means: Be careful!",
             "Said to: A Thai friend, such as Nat. Address: Their nickname.",
             "From an earlier review: The line keeps its polite ending, so the tip must not say to drop it. Teach what to add after rá-wang instead, such as rót for a car or scooter."
+          ]
+        }
+      ],
+      "buildUps": []
+    },
+    {
+      "id": "transport",
+      "title": "Buses, trains and boats",
+      "about": {
+        "access": "pass",
+        "story": "You go to the old town by bus, without Nat. You find the stop, give your seat to an older woman and get off at the right place. Then you plan a longer trip.",
+        "cultureNotes": [],
+        "scenes": [
+          {
+            "id": "finding-your-bus-or-boat",
+            "title": "Finding your bus or boat",
+            "phrases": [
+              "where-bus-stop",
+              "which-bus-old-town",
+              "where-buy-ticket",
+              "how-many-stops",
+              "when-next-one"
+            ]
+          },
+          {
+            "id": "on-the-way",
+            "title": "On the way",
+            "phrases": [
+              "get-past",
+              "take-my-seat",
+              "getting-off-here",
+              "there-yet",
+              "tell-me-when-there"
+            ]
+          },
+          {
+            "id": "tickets",
+            "title": "Tickets",
+            "phrases": ["return-ticket", "window-seat", "missed-my-bus", "how-long-stop"]
+          }
+        ],
+        "bestKnown": "getting-off-here"
+      },
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "where-bus-stop",
+          "situation": "Buses, trains and boats, Finding your bus or boat",
+          "intent": "Ask a passer-by the way: bus stop, be at, where. Use the same short word for where as the lines for the restroom and the ATM.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Where is the bus stop?",
+            "Said to: A stranger. Address: Older sibling when you need to get their attention.",
+            "They may reply: Over there, in front of the market.",
+            "They may reply: It's not far.",
+            "What a Learner swaps in: any place from the Word Set Places in town",
+            "From an earlier review: The tip, in exactly these words: Put any other place in front of yùu nǎi to ask for it."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "which-bus-old-town",
+          "situation": "Buses, trains and boats, Finding your bus or boat",
+          "intent": "Ask at the bus stop which one to take: route, which, go, old town. Leave out the word for bus, because everybody at the stop waits for one.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Which bus goes to the old town?",
+            "Said to: A stranger. Address: Older sibling when you need to get their attention.",
+            "They may reply: Number three.",
+            "They may reply: That red one.",
+            "From an earlier review: The tip, in exactly these words: Ask this at a bus stop. When a bus has already stopped, just ask bpai mʉang gào mái, are you going to the old town?"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "where-buy-ticket",
+          "situation": "Buses, trains and boats, Finding your bus or boat",
+          "intent": "Ask staff at a station or a pier: buy, ticket, where.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Where do I buy a ticket?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Over there.",
+            "They may reply: On the bus."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "how-many-stops",
+          "situation": "Buses, trains and boats, Finding your bus or boat",
+          "intent": "Ask how many stops it is to your place, which you show on your phone: how many, stop.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: How many stops?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Four stops.",
+            "They may reply: The next stop.",
+            "From an earlier review: The tip, in exactly these words: Show the place on your phone as you ask. On a train or the skytrain, ask gìi sà-tǎa-nii, how many stations."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "when-next-one",
+          "situation": "Buses, trains and boats, Finding your bus or boat",
+          "intent": "Ask when the next bus, train or boat leaves. Short, with the everyday words for next one and what time.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: When is the next one?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: In ten minutes.",
+            "They may reply: At three in the afternoon.",
+            "From an earlier review: The tip, in exactly these words: Here tîao means one trip of a bus, train or boat. It is for services with a timetable."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "get-past",
+          "situation": "Buses, trains and boats, On the way",
+          "intent": "Get through a crowd to the door: ask to, way, a little. The set everyday line.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Excuse me, can I get past?",
+            "Said to: A stranger. Address: Older sibling when you need to get their attention.",
+            "They may reply: Of course.",
+            "They may reply: Sorry.",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: The tip, in exactly these words: Say it softly and lower your head a little as you go past."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "take-my-seat",
+          "situation": "Buses, trains and boats, On the way",
+          "intent": "Offer your seat to an older person or a parent with a child: please, sit.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Please take my seat.",
+            "Said to: A stranger. Address: Older sibling when you need to get their attention.",
+            "They may reply: Thank you so much.",
+            "They may reply: It's all right, I get off soon.",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: The tip, in exactly these words: Stand up first, then point to the seat with an open hand. If they say mâi-bpen-rai, smile and do not insist."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "getting-off-here",
+          "situation": "Buses, trains and boats, On the way",
+          "intent": "Tell the driver or conductor that this is your stop: get off, here.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'm getting off here.",
+            "Said to: A driver. Address: Older sibling, or uncle or aunt for an older driver.",
+            "They may reply: OK.",
+            "They may reply: Mind the step.",
+            "From an earlier review: The tip, in exactly these words: Say it as your stop comes into view. In a van, say it earlier, because the driver needs time to pull over."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "there-yet",
+          "situation": "Buses, trains and boats, On the way",
+          "intent": "Ask whether you have reached your stop: reach, or not yet.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Are we there yet?",
+            "Said to: A driver. Address: Older sibling, or uncle or aunt for an older driver.",
+            "They may reply: Not yet.",
+            "They may reply: Nearly there.",
+            "From an earlier review: The tip, in exactly these words: Ask once, with a smile. The answer for no is yang, not yet."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "tell-me-when-there",
+          "situation": "Buses, trains and boats, On the way",
+          "intent": "Show the driver or conductor your stop on the phone and ask for help: reach, already, tell, and then dûai and ná, as people usually end this favour.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Please tell me when we get there.",
+            "Said to: A driver. Address: Older sibling, or uncle or aunt for an older driver.",
+            "They may reply: Sure.",
+            "They may reply: It's still far.",
+            "From an earlier review: The tip, in exactly these words: Show the name of your stop on your phone. Word for word it means: once we have arrived, please tell me."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "return-ticket",
+          "situation": "Buses, trains and boats, Tickets",
+          "intent": "Buy a ticket there and back at a counter: ask for, ticket, go and come back.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: A return ticket, please.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Which day do you come back?",
+            "They may reply: Four hundred baht."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "window-seat",
+          "situation": "Buses, trains and boats, Tickets",
+          "intent": "Ask for a seat by the window: ask for, next to, window.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: A window seat, please.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: All right.",
+            "They may reply: There are only aisle seats left."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "missed-my-bus",
+          "situation": "Buses, trains and boats, Tickets",
+          "intent": "Tell the staff that your bus has gone: miss (a bus), already. Not the word for falling.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I've missed my bus.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: The next one is at five.",
+            "They may reply: You can change your ticket.",
+            "A word-for-word translation goes wrong here."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "how-long-stop",
+          "situation": "Buses, trains and boats, Tickets",
+          "intent": "Ask at a rest stop on a long bus ride: stop, how many minutes.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: How long do we stop here?",
+            "Said to: A driver. Address: Older sibling, or uncle or aunt for an older driver.",
+            "They may reply: Twenty minutes.",
+            "They may reply: Not long.",
+            "From an earlier review: The tip, in exactly these words: Take a photo of your bus and its number before you walk away."
           ]
         }
       ],
@@ -5743,7 +6080,7 @@
           "intent": "Say \"black\" on its own.",
           "sentence": "statement",
           "notes": [
-            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, colour."
+            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”."
           ]
         },
         {
@@ -5753,7 +6090,7 @@
           "intent": "Say \"white\" on its own.",
           "sentence": "statement",
           "notes": [
-            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, colour."
+            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”."
           ]
         },
         {
@@ -5763,7 +6100,7 @@
           "intent": "Say \"red\" on its own.",
           "sentence": "statement",
           "notes": [
-            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, colour."
+            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”."
           ]
         },
         {
@@ -5773,7 +6110,7 @@
           "intent": "Say \"dark blue\" on its own.",
           "sentence": "statement",
           "notes": [
-            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, colour."
+            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”."
           ]
         },
         {
@@ -5783,7 +6120,7 @@
           "intent": "Say \"sky blue\" on its own.",
           "sentence": "statement",
           "notes": [
-            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, colour."
+            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”."
           ]
         },
         {
@@ -5793,7 +6130,7 @@
           "intent": "Say \"green\" on its own.",
           "sentence": "statement",
           "notes": [
-            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, colour."
+            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”."
           ]
         },
         {
@@ -5803,7 +6140,7 @@
           "intent": "Say \"yellow\" on its own.",
           "sentence": "statement",
           "notes": [
-            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, colour."
+            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”."
           ]
         },
         {
@@ -5813,7 +6150,7 @@
           "intent": "Say \"orange (colour)\" on its own.",
           "sentence": "statement",
           "notes": [
-            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, colour."
+            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”."
           ]
         },
         {
@@ -5823,7 +6160,7 @@
           "intent": "Say \"pink\" on its own.",
           "sentence": "statement",
           "notes": [
-            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, colour."
+            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”."
           ]
         },
         {
@@ -5833,13 +6170,13 @@
           "intent": "Say \"purple\" on its own.",
           "sentence": "statement",
           "notes": [
-            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, colour."
+            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”."
           ]
         }
       ],
       "buildUps": [],
       "wordSet": {
-        "note": "The colours show how your voice moves, not the meaning. Every name starts with sǐi, colour.",
+        "note": "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”.",
         "endsOn": "the-red-one"
       }
     },
@@ -6369,6 +6706,397 @@
       "buildUps": [],
       "wordSet": {
         "endsOn": "ive-forgotten"
+      }
+    },
+    {
+      "id": "counting-words",
+      "title": "Counting words",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-count-people",
+          "situation": "The Word Set \"Counting words\"",
+          "intent": "Say \"person (for counting)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-count-things",
+          "situation": "The Word Set \"Counting words\"",
+          "intent": "Say \"thing (for counting)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-count-glasses",
+          "situation": "The Word Set \"Counting words\"",
+          "intent": "Say \"glass (of a drink)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-count-bottles",
+          "situation": "The Word Set \"Counting words\"",
+          "intent": "Say \"bottle\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-count-plates",
+          "situation": "The Word Set \"Counting words\"",
+          "intent": "Say \"plate (of food)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-count-tickets",
+          "situation": "The Word Set \"Counting words\"",
+          "intent": "Say \"ticket or bag (for counting)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-count-pieces",
+          "situation": "The Word Set \"Counting words\"",
+          "intent": "Say \"piece (of something cut)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-count-times",
+          "situation": "The Word Set \"Counting words\"",
+          "intent": "Say \"time (once, twice)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-count-kilos",
+          "situation": "The Word Set \"Counting words\"",
+          "intent": "Say \"kilo\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets."
+          ]
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "note": "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets.",
+        "endsOn": "bottle-of-water"
+      }
+    },
+    {
+      "id": "transport-words",
+      "title": "Transport",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-taxi",
+          "situation": "The Word Set \"Transport\"",
+          "intent": "Say \"taxi\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-tuk-tuk",
+          "situation": "The Word Set \"Transport\"",
+          "intent": "Say \"tuk-tuk\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-motorbike-taxi",
+          "situation": "The Word Set \"Transport\"",
+          "intent": "Say \"motorbike taxi\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-songthaew",
+          "situation": "The Word Set \"Transport\"",
+          "intent": "Say \"shared pickup truck\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-bus",
+          "situation": "The Word Set \"Transport\"",
+          "intent": "Say \"bus\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-van",
+          "situation": "The Word Set \"Transport\"",
+          "intent": "Say \"van\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-train",
+          "situation": "The Word Set \"Transport\"",
+          "intent": "Say \"train\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-skytrain",
+          "situation": "The Word Set \"Transport\"",
+          "intent": "Say \"skytrain\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-boat",
+          "situation": "The Word Set \"Transport\"",
+          "intent": "Say \"boat\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-plane",
+          "situation": "The Word Set \"Transport\"",
+          "intent": "Say \"plane\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-car",
+          "situation": "The Word Set \"Transport\"",
+          "intent": "Say \"car\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-bicycle",
+          "situation": "The Word Set \"Transport\"",
+          "intent": "Say \"bicycle\" on its own.",
+          "sentence": "statement"
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "endsOn": "which-bus-old-town"
+      }
+    },
+    {
+      "id": "places-in-town",
+      "title": "Places in town",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-market",
+          "situation": "The Word Set \"Places in town\"",
+          "intent": "Say \"market\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-temple",
+          "situation": "The Word Set \"Places in town\"",
+          "intent": "Say \"temple\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-restaurant",
+          "situation": "The Word Set \"Places in town\"",
+          "intent": "Say \"restaurant\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-shop",
+          "situation": "The Word Set \"Places in town\"",
+          "intent": "Say \"shop\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-bank",
+          "situation": "The Word Set \"Places in town\"",
+          "intent": "Say \"bank\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-post-office",
+          "situation": "The Word Set \"Places in town\"",
+          "intent": "Say \"post office\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-school",
+          "situation": "The Word Set \"Places in town\"",
+          "intent": "Say \"school\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-hotel",
+          "situation": "The Word Set \"Places in town\"",
+          "intent": "Say \"hotel\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-airport",
+          "situation": "The Word Set \"Places in town\"",
+          "intent": "Say \"airport\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-train-station",
+          "situation": "The Word Set \"Places in town\"",
+          "intent": "Say \"train station\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-bus-stop",
+          "situation": "The Word Set \"Places in town\"",
+          "intent": "Say \"bus stop\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-beach",
+          "situation": "The Word Set \"Places in town\"",
+          "intent": "Say \"beach\" on its own.",
+          "sentence": "statement"
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "endsOn": "where-bus-stop"
+      }
+    },
+    {
+      "id": "where-things-are",
+      "title": "Where things are",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-here",
+          "situation": "The Word Set \"Where things are\"",
+          "intent": "Say \"here (this exact spot)\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-over-there",
+          "situation": "The Word Set \"Where things are\"",
+          "intent": "Say \"over there\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-left-side",
+          "situation": "The Word Set \"Where things are\"",
+          "intent": "Say \"left\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-right-side",
+          "situation": "The Word Set \"Where things are\"",
+          "intent": "Say \"right\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-in-front",
+          "situation": "The Word Set \"Where things are\"",
+          "intent": "Say \"in front; up ahead\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-behind",
+          "situation": "The Word Set \"Where things are\"",
+          "intent": "Say \"behind\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-next-to",
+          "situation": "The Word Set \"Where things are\"",
+          "intent": "Say \"next to\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-opposite",
+          "situation": "The Word Set \"Where things are\"",
+          "intent": "Say \"opposite\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-inside",
+          "situation": "The Word Set \"Where things are\"",
+          "intent": "Say \"inside\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-outside",
+          "situation": "The Word Set \"Where things are\"",
+          "intent": "Say \"outside\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-upstairs",
+          "situation": "The Word Set \"Where things are\"",
+          "intent": "Say \"upstairs\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-downstairs",
+          "situation": "The Word Set \"Where things are\"",
+          "intent": "Say \"downstairs\" on its own.",
+          "sentence": "statement"
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "endsOn": "in-front-of-7-eleven"
       }
     },
     {
