@@ -68,20 +68,35 @@ test("after another try the end lists the same answers, and says which were righ
 
 test("an answer missed in the run before is held back for one run", () => {
   const memory = createStageMemory();
-  const missed = new Map([["b", "right b"]]);
+  const missed = [["b", "right b"]] as const;
   const heldBack = () => heardBefore(memory, missed).get("b")?.isHeld;
   expect(heldBack()).toBe(false);
   const end = played(startRun(questions), ["right a", "wrong", "right c"]);
   keepRun(memory, end);
-  expect([wasJustMissed(memory, "b"), wasJustMissed(memory, "a"), heldBack()]).toEqual([
-    true,
-    false,
-    true,
-  ]);
+  expect([
+    wasJustMissed(memory, question("b", "right b")),
+    wasJustMissed(memory, question("a", "right a")),
+    heldBack(),
+  ]).toEqual([true, false, true]);
   keepRun(memory, startRun(questions));
   expect(heldBack()).toBe(true);
   keepRun(memory, played(startRun(questions), ["right a", "right b", "right c"]));
   expect(heldBack()).toBe(false);
+});
+
+test("of two missed answers to a phrase the older one comes back first, unless it has to wait", () => {
+  const memory = createStageMemory();
+  const both = [
+    ["b", "older"],
+    ["b", "right b"],
+  ] as const;
+  expect(heardBefore(memory, both).get("b")).toMatchObject({ meaning: "older", isHeld: false });
+  keepRun(memory, played(startRun(questions), ["right a", "wrong", "right c"]));
+  expect(heardBefore(memory, both).get("b")).toMatchObject({ meaning: "older", isHeld: false });
+  expect(heardBefore(memory, both.toReversed()).get("b")).toMatchObject({
+    meaning: "older",
+    isHeld: false,
+  });
 });
 
 test("a skipped answer leaves the run, unless it was missed before", () => {
@@ -107,12 +122,12 @@ test("what was asked is remembered for the visit, the oldest first, with the mis
   const memory = createStageMemory();
   for (const one of questions) keepAsked(memory, one);
   keepAsked(memory, question("a", "other a"));
-  expect([...heardBefore(memory, new Map([["c", "missed c"]]))]).toEqual([
+  expect([...heardBefore(memory, [["c", "missed c"]])]).toEqual([
     ["b", { meaning: "right b", isMissed: false }],
     ["c", { meaning: "missed c", isMissed: true, isHeld: false }],
     ["a", { meaning: "other a", isMissed: false }],
   ]);
-  expect([...heardBefore(createStageMemory(), new Map())]).toEqual([]);
+  expect([...heardBefore(createStageMemory(), [])]).toEqual([]);
 });
 
 const line: VendorLine = { thai: "", syllables: [] };

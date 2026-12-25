@@ -64,9 +64,9 @@ export function endTitle({ total, missed, comeBack }: RunCounts): string {
 /** What happens to the answers that needed another try, or `undefined` when there are none or some are missed. */
 export function comeBackNote({ total, missed, comeBack }: RunCounts): string | undefined {
   if (comeBack === 0 || missed > 0) return undefined;
-  if (comeBack === 1) return "That one comes back later, to check.";
-  const which = comeBack === total ? "They" : `The ${inWords(comeBack)}`;
-  return `${which} come back later, to check.`;
+  const which =
+    comeBack === total ? "them" : comeBack === 1 ? "this one" : `these ${inWords(comeBack)}`;
+  return `You will hear ${which} again later.`;
 }
 
 /** Starts another run. The questions are not the same. */

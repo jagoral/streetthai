@@ -100,7 +100,7 @@ test("a wrong pick says what they answered and what was picked", async () => {
   expect(choiceNames()).toContain(`${picked} Your pick, not right`);
   await expect.element(page.getByText("You picked", { exact: true })).toBeVisible();
   await expect.element(page.getByText("They answered", { exact: true })).toBeVisible();
-  expect([...mounted.missed.read()]).toEqual([["where-toilet", meaning]]);
+  expect(mounted.missed.read()).toEqual([["where-toilet", meaning]]);
 });
 
 test("Slower comes after the pick, plays the answer slowly at once, and is off again at the next one", async () => {
@@ -145,7 +145,7 @@ test("the end lists the missed answers, plays them, and asks only them again in 
   const { audio, missed } = mounted;
   const meanings = await finishRound(mounted, 6, new Set([1, 4]));
   await expect.element(heading("Two to hear again")).toHaveFocus();
-  expect(missed.read().size).toBe(2);
+  expect(missed.read().length).toBe(2);
   expect(document.querySelectorAll('[data-slot="missed-answer"]')).toHaveLength(2);
   expect(answerStates()).toEqual(statesWith("missed"));
   const row = page.getByRole("button", { name: new RegExp(`^Play: ${escaped(meanings[1])}`) });
@@ -162,9 +162,9 @@ test("the end lists the missed answers, plays them, and asks only them again in 
   await answer(mounted);
   await next().click();
   await expect.element(heading("You got all six, two after another try")).toHaveFocus();
-  await expect.element(page.getByText("The two come back later, to check.")).toBeVisible();
+  await expect.element(page.getByText("You will hear these two again later.")).toBeVisible();
   expect(answerStates()).toEqual(statesWith("later"));
-  expect(missed.read().size).toBe(2);
+  expect(missed.read().length).toBe(2);
   await expect
     .element(page.getByRole("link", { name: "Done" }))
     .toHaveAttribute("href", "/phrases");
@@ -187,7 +187,12 @@ test("More answers after a bad run asks other answers, and the missed ones stay 
   const second = await finishRound(mounted, 6);
   expect(second.filter((meaning) => first.includes(meaning))).toEqual([]);
   await expect.element(heading("You understood all six")).toHaveFocus();
-  expect([...missed.read().values()].toSorted()).toEqual(first.toSorted());
+  expect(
+    missed
+      .read()
+      .map(([, meaning]) => meaning)
+      .toSorted(),
+  ).toEqual(first.toSorted());
 });
 
 test("a double tap on the last Next stays at the end", async () => {

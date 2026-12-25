@@ -135,14 +135,21 @@ export function countsOf(run: AnswerRun): RunCounts {
   };
 }
 
-/** What was asked in this visit, the oldest first, and every missed answer that the device keeps. */
+/**
+ * What was asked in this visit, the oldest first, and the missed answers that the device keeps. Of two for one
+ * phrase it takes the older one, unless that has to wait.
+ */
 export function heardBefore(memory: StageMemory, missed: Missed): ReadonlyMap<string, HeardAnswer> {
   const all = new Map<string, HeardAnswer>();
   for (const [id, meaning] of askedBefore.get(memory) ?? []) {
     all.set(id, { meaning, isMissed: false });
   }
   for (const [id, meaning] of missed) {
-    all.set(id, { meaning, isMissed: true, isHeld: wasJustMissed(memory, id) });
+    const isHeld = wasJustMissed(memory, { id, meaning });
+    const before = all.get(id);
+    if (before?.isMissed !== true || (before.isHeld === true && !isHeld)) {
+      all.set(id, { meaning, isMissed: true, isHeld });
+    }
   }
   return all;
 }
@@ -165,12 +172,19 @@ export function keepRun(memory: StageMemory, run: AnswerRun): void {
     return;
   }
   keptRuns.delete(memory);
-  justMissed.set(memory, run.comeBack);
+  justMissed.set(
+    memory,
+    run.questions.filter(({ id }) => run.comeBack.has(id)),
+  );
 }
 
 /** Whether the run that ended last missed this answer. Picking it right now would only show a good memory. */
-export function wasJustMissed(memory: StageMemory, id: string): boolean {
-  return justMissed.get(memory)?.has(id) === true;
+export function wasJustMissed(
+  memory: StageMemory,
+  { id, meaning }: Pick<AnswerQuestion, "id" | "meaning">,
+): boolean {
+  const missed = justMissed.get(memory) ?? [];
+  return missed.some((one) => one.id === id && one.meaning === meaning);
 }
 
 export function keptRun(memory: StageMemory): AnswerRun | undefined {
@@ -180,4 +194,4 @@ export function keptRun(memory: StageMemory): AnswerRun | undefined {
 const otherVoice = { female: "male", male: "female" } as const satisfies Record<Voice, Voice>;
 const askedBefore = new WeakMap<StageMemory, ReadonlyMap<string, string>>();
 const keptRuns = new WeakMap<StageMemory, AnswerRun>();
-const justMissed = new WeakMap<StageMemory, ReadonlySet<string>>();
+const justMissed = new WeakMap<StageMemory, readonly AnswerQuestion[]>();

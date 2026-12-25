@@ -12,6 +12,7 @@ import {
 import type { PricesExit } from "../price-drill/prices-search.ts";
 import { answersToHear, countsOf, lineOf, missedAnswers, type AnswerRun } from "./answer-run.ts";
 import { comeBackNote, endTitle, moreAnswers } from "./answers-words.ts";
+import { usePeek } from "./use-peek.ts";
 import { keepOnDoubleTap, MissedAnswers, RunBars, unlessDoubleTap } from "./missed-answers.tsx";
 
 export interface AnswerEndProps {
@@ -32,6 +33,8 @@ export interface AnswerEndProps {
 export function AnswerEndScreen({ run, audio, exit, onRetry, onAgain, motion }: AnswerEndProps) {
   const titleId = useId();
   const title = useRef<HTMLHeadingElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  const shift = usePeek(list);
   const missed = missedAnswers(run);
   const isUnderstood = missed.length === 0;
   const answers = answersToHear(run);
@@ -69,17 +72,20 @@ export function AnswerEndScreen({ run, audio, exit, onRetry, onAgain, motion }: 
         )
       }
     >
-      <div className="flex flex-1 flex-col px-6 pt-17">
+      <div
+        className="flex flex-1 flex-col px-6"
+        style={{ paddingTop: `calc(4.25rem - ${shift}px)` }}
+      >
         <h1 ref={title} id={titleId} tabIndex={-1} className="text-ui-xl font-medium outline-none">
           {endTitle(counts)}
         </h1>
         {note !== undefined && <p className="pt-1 text-ui-md text-muted-foreground">{note}</p>}
-        <p className="min-h-5 pt-1 text-ui-sm text-muted-foreground">
-          {answers.some((answer) => lineOf(answer).clip?.source === "preview") && "Preview Audio"}
-        </p>
         <RunBars run={run} className="mt-6 h-2 gap-2" />
         {answers.length > 0 && (
-          <div className="flex flex-1 flex-col justify-center py-6">
+          <div ref={list} className="flex flex-1 flex-col justify-center py-6">
+            {answers.some((answer) => lineOf(answer).clip?.source === "preview") && (
+              <p className="pb-2 text-ui-sm text-muted-foreground">Preview Audio</p>
+            )}
             <MissedAnswers labelledBy={titleId} answers={answers} audio={audio} motion={motion} />
           </div>
         )}

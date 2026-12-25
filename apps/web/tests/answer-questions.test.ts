@@ -102,6 +102,17 @@ test("an answer that was missed a moment ago waits, and is never asked with the 
   }
 });
 
+test("a run opens with a phrase that was not asked before, while there is one", () => {
+  const heard = new Map(
+    library.slice(1).map(({ id }) => [id, { meaning: "Another", isMissed: false }]),
+  );
+  const [fresh] = library;
+  for (let seed = 1; seed <= 20; seed += 1) {
+    const [opening] = answerQuestions({ met: library, starters: [], heard }, randomFrom(seed));
+    expect(opening?.id).toBe(fresh?.id);
+  }
+});
+
 test("a missed first phrase of the library comes back also when the Learner met enough by then", () => {
   const [missed] = library.slice(12);
   const id = missed?.id ?? "";

@@ -5,7 +5,7 @@ import type { Missed } from "./missed-store.ts";
 export function parseMissed(kept: string | null): Missed | undefined {
   if (kept === null) return undefined;
   try {
-    return new Map(z.array(z.tuple([z.string(), z.string()])).parse(JSON.parse(kept)));
+    return z.array(z.tuple([z.string(), z.string()])).parse(JSON.parse(kept));
   } catch {
     return undefined;
   }

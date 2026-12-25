@@ -109,7 +109,7 @@ function Drill({
     if (!run.lastPicks.has(question.id)) {
       keepAsked(memory, question);
       const isRight = meaning === question.meaning;
-      if (!isRight || !wasJustMissed(memory, question.id)) {
+      if (!isRight || !wasJustMissed(memory, question)) {
         missed.record(question.id, question.meaning, isRight);
       }
     }

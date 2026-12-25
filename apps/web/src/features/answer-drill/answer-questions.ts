@@ -44,11 +44,11 @@ export interface HeardAnswer {
 }
 
 /**
- * The questions of one run. A missed answer of an earlier run comes back first, but not in the run right
- * after it. After it come phrases with
- * two clearly different answers, because both of them fit the phrase and only the ear can tell which one it
- * was. `starters`, in the
- * order of the library, fill a run that the phrases the Learner met cannot fill. When none of them is
+ * The questions of one run. It takes the missed answers of earlier runs first, but not those of the run right
+ * before it. After them come phrases with two clearly different answers, because both of them fit the phrase
+ * and only the ear can tell which one it was. `starters`, in the order of the library, fill a run that the
+ * phrases the Learner met cannot fill. A run opens with a new phrase, so that it does not look like the last
+ * one. When none of them is
  * new any more, the new phrases with one answer take turns with the understood ones that have two, so that
  * a run never is only guessing. A phrase that comes back gets its other answer.
  */
@@ -61,7 +61,7 @@ export function answerQuestions(
     const last = heard.get(id);
     return last?.isMissed === true && last.isHeld !== true;
   };
-  const isNew = ({ id }: AskedPhrase) => !heard.has(id);
+  const isNew = ({ id }: Pick<AskedPhrase, "id">) => !heard.has(id);
   const isEnough = met.filter(hasTwoAnswers).length >= runLength;
   const rest = starters.filter((it) => !metIds.has(it.id) && (!isEnough || isMissed(it)));
   const pool = [...met, ...rest].flatMap(answersOf);
@@ -93,7 +93,9 @@ export function answerQuestions(
       if (question !== undefined) questions.push(question);
     }
   }
-  return shuffled(questions, random);
+  const inRun = shuffled(questions, random);
+  const opening = inRun.find(isNew);
+  return opening === undefined ? inRun : [opening, ...inRun.filter((one) => one !== opening)];
 }
 
 /** Whether both answers to a phrase can stand side by side, so that the ear has to decide. */
