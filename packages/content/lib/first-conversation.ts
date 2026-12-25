@@ -1,0 +1,117 @@
+import {
+  conversationCountries,
+  conversationOccupations,
+  conversationPhrases,
+  conversationReplies,
+} from "./data/first-conversation.ts";
+import { lineWords } from "./line-words.ts";
+import { voices, type PhraseCard, type Voice, type WordCard, type WordLine } from "./schema.ts";
+
+/** One line of the first conversation, with both clips and its Word Meanings. */
+export interface ConversationCard {
+  readonly id: string;
+  readonly meaning: string;
+  readonly lines: Readonly<Record<Voice, WordLine>>;
+}
+
+/** What the Learner and the neighbour say to each other when they meet. */
+export interface FirstConversation {
+  readonly lines: Readonly<Record<ConversationLineId, ConversationCard>>;
+  /** The countries that the Learner may choose. The example country is always one of them. */
+  readonly countries: readonly ConversationCard[];
+  /** What the Learner may say about their work. There is at least one. */
+  readonly occupations: readonly ConversationCard[];
+}
+
+export interface ConversationSource {
+  readonly phrases: readonly PhraseCard[];
+  readonly words: readonly WordCard[];
+}
+
+/**
+ * Puts the conversation together, or returns `undefined` while a line that it needs is missing.
+ * A placeholder counts as missing, because only an internal build shows it.
+ */
+export function firstConversationFrom(source: ConversationSource): FirstConversation | undefined {
+  const phrases = source.phrases.filter(isReal);
+  const words = source.words.filter(isReal);
+  const phrase = (id: string) => voiced(phrases.find((card) => card.id === id));
+  const said = (id: string) => phrase(id) ?? voiced(words.find((card) => card.id === id));
+  const reply = ({ to, place, wordMeanings }: NeighbourLine) => {
+    const variant = phrases.find(({ id }) => id === to)?.replyVariants[place];
+    if (variant === undefined || !fits(variant.lines, wordMeanings)) return undefined;
+    return voiced({
+      id: `${to} ${place + 1}`,
+      meaning: variant.meaning,
+      lines: {
+        male: { ...variant.lines.male, wordMeanings: [...wordMeanings] },
+        female: { ...variant.lines.female, wordMeanings: [...wordMeanings] },
+      },
+    });
+  };
+  const hello = phrase(conversationPhrases.hello);
+  const myName = phrase(conversationPhrases.myName);
+  const askName = phrase(conversationPhrases.askName);
+  const askWork = phrase(conversationPhrases.askWork);
+  const niceToMeetYou = phrase(conversationPhrases.niceToMeetYou);
+  const exampleCountry = phrase(conversationPhrases.exampleCountry);
+  const beeName = reply(conversationReplies.beeName);
+  const askCountry = reply(conversationReplies.askCountry);
+  const niceToMeetYouToo = reply(conversationReplies.niceToMeetYouToo);
+  const occupations = conversationOccupations.flatMap((id) => phrase(id) ?? []);
+  if (
+    hello === undefined ||
+    myName === undefined ||
+    askName === undefined ||
+    askWork === undefined ||
+    niceToMeetYou === undefined ||
+    exampleCountry === undefined ||
+    beeName === undefined ||
+    askCountry === undefined ||
+    niceToMeetYouToo === undefined ||
+    occupations.length === 0
+  )
+    return undefined;
+  return {
+    lines: {
+      hello,
+      myName,
+      askName,
+      beeName,
+      askCountry,
+      exampleCountry,
+      askWork,
+      niceToMeetYou,
+      niceToMeetYouToo,
+    },
+    countries: conversationCountries.flatMap((id) => said(id) ?? []),
+    occupations,
+  };
+}
+
+type ConversationLineId = keyof typeof conversationPhrases | keyof typeof conversationReplies;
+
+interface NeighbourLine {
+  readonly to: string;
+  readonly place: number;
+  readonly wordMeanings: readonly string[];
+}
+
+function isReal({ status }: Pick<PhraseCard, "status">): boolean {
+  return status !== "placeholder";
+}
+
+function voiced(card: ConversationCard | undefined): ConversationCard | undefined {
+  if (card === undefined || voices.some((voice) => card.lines[voice].clip === undefined))
+    return undefined;
+  const { id, meaning, lines } = card;
+  return { id, meaning, lines };
+}
+
+/** Whether every word of the line but the polite one has a meaning. */
+function fits(lines: ConversationCard["lines"], wordMeanings: readonly string[]): boolean {
+  return voices.every((voice) => {
+    const words = lineWords(lines[voice]).filter(({ isParticle }) => !isParticle);
+    return words.length === wordMeanings.length;
+  });
+}

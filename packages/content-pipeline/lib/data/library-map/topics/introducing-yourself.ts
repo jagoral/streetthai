@@ -117,6 +117,16 @@ export const introducingYourself: MapTopic = {
           warnings: [],
           replies: ["Is it cold there?", "Have you been here long?"],
           swapIn: "your country, from the Countries Word Set",
+          variants: [
+            { id: "from-australia", meaning: "I'm from Australia." },
+            { id: "from-canada", meaning: "I'm from Canada." },
+            { id: "from-france", meaning: "I'm from France." },
+            { id: "from-germany", meaning: "I'm from Germany." },
+            { id: "from-india", meaning: "I'm from India." },
+            { id: "from-japan", meaning: "I'm from Japan." },
+            { id: "from-poland", meaning: "I'm from Poland." },
+            { id: "from-the-us", meaning: "I'm from the US." },
+          ],
         },
         {
           id: "on-holiday",

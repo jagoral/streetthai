@@ -124,6 +124,7 @@ function phraseTopic(topic: MapTopic, replacedIn: ReplacedIn): Topic {
     isTestOnly: false,
     items: [
       ...scenes.flatMap(({ items }) => items),
+      ...topic.scenes.flatMap(({ phrases }) => phrases.flatMap(variantItems)),
       ...own.flatMap(({ verb, steps }) =>
         steps.flatMap((step) =>
           "id" in step ? [wordItem(step, `A step of the Build-up for "${verb}"`, [])] : [],
@@ -182,6 +183,15 @@ function wordItem({ id, meaning }: MapWord, situation: string, notes: string[]):
     sentence: "statement",
     ...(notes.length === 0 ? {} : { notes }),
   };
+}
+
+function variantItems({ meaning, variants = [], to }: MapPhrase): readonly ManifestItem[] {
+  return variants.map((variant) =>
+    wordItem(variant, `The phrase "${meaning}" with another word in it`, [
+      `It is a whole sentence, said to: ${people[to].who}. End the line with *.`,
+      "Everything but that one word is the same as in the phrase.",
+    ]),
+  );
 }
 
 function buildUp({ verb, steps }: MapBuildUp): Topic["buildUps"][number] {

@@ -49,6 +49,7 @@ export const libraryFiles = {
   aiApprovals: `${libraryFolder}/ai-approvals.json`,
   evidence: `${libraryFolder}/evidence.json`,
   spotChecks: `${libraryFolder}/spot-checks.json`,
+  spending: `${libraryFolder}/spending.json`,
 } as const;
 export const textsFolder = `${libraryFolder}/texts`;
 export const packsFolder = "src/content/packs";

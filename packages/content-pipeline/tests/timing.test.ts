@@ -8,6 +8,7 @@ import {
   ClipDownloadError,
   ClipTimingError,
   createClipTimer,
+  CreditMeter,
   createDraftAligner,
   timeClips,
   type Align,
@@ -137,11 +138,12 @@ test("commands that time clips share one folder of paid alignments", async () =>
     { preconnect: () => {} },
   );
 
-  const generated = await createClipTimer({ apiKey: "key", fetch, folder })(pack);
+  const meter = new CreditMeter({}, "taxi", async () => {});
+  const generated = await createClipTimer({ apiKey: "key", fetch, folder, meter })(pack);
   expect(generated.phrases[0]?.lines.male.clip?.timing).toBeDefined();
   const bought = paid.length;
   expect(bought).toBeGreaterThan(0);
-  expect(await createClipTimer({ apiKey: "key", fetch, folder })(pack)).toEqual(generated);
+  expect(await createClipTimer({ apiKey: "key", fetch, folder, meter })(pack)).toEqual(generated);
   expect(paid).toHaveLength(bought);
 });
 

@@ -3614,6 +3614,176 @@
       "date": "2026-12-24"
     }
   ],
+  "from-australia": [
+    {
+      "textHash": "f48abece38e7075f07f855377e55dc8da5ae9caa50430a7ef2d884d88f92c2e6",
+      "backTranslation": {
+        "line": "I'm from Australia. (polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "from-canada": [
+    {
+      "textHash": "3d8c442a53997956f489d715e11285bcef423a4d213b4f83c0c9af72d32e6e31",
+      "backTranslation": {
+        "line": "I'm from Canada. (polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "from-france": [
+    {
+      "textHash": "28ad79830a450372b1451d0f21e1e4568a46d6e6a50d1001ef9f59f7b30bf0bd",
+      "backTranslation": {
+        "line": "I'm from France. (polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "from-germany": [
+    {
+      "textHash": "b025ab66c89c860c3181273648cb0a19d8c6d936a60adfcdfe3692c094c2fb27",
+      "backTranslation": {
+        "line": "I'm from Germany. (polite, male speaker; uses the everyday short form that also means 'German')",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The country word is the everyday spoken form, which also means 'German' (the language or the people). The formal name of the country is a different word, and the card glosses this one only as 'Germany' without saying so. The line itself is natural in speech."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "from-india": [
+    {
+      "textHash": "0441e327a7e3a42f985b3de64ff8f7923634409f40a14c1c108c653d71aa5870",
+      "backTranslation": {
+        "line": "I'm from India. (polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "from-japan": [
+    {
+      "textHash": "f63bfc0eb5208185247b669a859ba251d32cdbf140d5a8c50e5175ec246e788a",
+      "backTranslation": {
+        "line": "I'm from Japan. (polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "from-poland": [
+    {
+      "textHash": "17f550a467a73c3bed8e3caf365b9a51109a8054282e6d792835cc14f0ab2389",
+      "backTranslation": {
+        "line": "I'm from Poland. (polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "from-the-us": [
+    {
+      "textHash": "7d2ec4d557dfe59b3ebefb5c492f60f3fd06911cfb6b49e0c95f5cc9af1a129e",
+      "backTranslation": {
+        "line": "I'm from America. (polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "from-uk": [
     {
       "textHash": "e3835a5484e94aa0e2a4bb48d945229b044d8ab2bf786b649105aa819f2f325b",
