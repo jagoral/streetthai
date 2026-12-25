@@ -150,6 +150,19 @@ test.each(["{Enter}", "{ArrowLeft}"])(
   },
 );
 
+test("Enter held down on Previous goes back once", async () => {
+  mountHome();
+  const [, second, third] = freeTopicPhrases();
+  if (!second || !third) throw new Error("the free Topics are too short");
+  await nextPhrase().click();
+  await nextPhrase().click();
+  await expect.element(phrase(third.meaning)).toBeVisible();
+  previousPhrase().element().focus();
+  await userEvent.keyboard("{Enter>5/}");
+  await expect.element(phrase(second.meaning)).toBeVisible();
+  await expect.element(previousPhrase()).toHaveFocus();
+});
+
 test("a phrase counts as opened once it plays, and the ball stays with it", async () => {
   const { places } = mountHome();
   await expect.element(phrase("Not spicy, please.")).toBeVisible();

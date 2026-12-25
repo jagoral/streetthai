@@ -18,7 +18,7 @@ import {
   StageSlower,
   politeOptions,
 } from "../../stage/stage-controls.tsx";
-import { keepFocus, useStageKeys } from "../../stage/stage-keys.ts";
+import { ignoreHeldKey, keepFocus, useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
 import { useCardPlayback } from "../phrases/use-card-playback.ts";
@@ -262,6 +262,7 @@ export function HomeStage({
               type="button"
               data-practice=""
               aria-keyshortcuts="ArrowRight"
+              onKeyDown={ignoreHeldKey}
               onMouseDown={keepFocus}
               onClick={openNext}
               className={cn(wayClassName, "bg-card pr-4 pl-5 text-card-foreground")}
@@ -308,6 +309,7 @@ function PreviousKey({ onPress, onLeave }: PreviousKeyProps) {
       data-practice=""
       aria-label="Previous phrase"
       aria-keyshortcuts="ArrowLeft"
+      onKeyDown={ignoreHeldKey}
       onMouseDown={keepFocus}
       onClick={onPress}
       className={cn(wayClassName, "pr-5 pl-4 text-foreground")}
