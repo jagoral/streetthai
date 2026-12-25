@@ -32,6 +32,17 @@ export function createScreenChange(page: Window): ScreenChange | undefined {
   return { types: phoneTypes };
 }
 
+/**
+ * Ends a running screen change at once. A touch does, because browsers give every tap during a view
+ * transition to the page and not to the button under the finger. A change that has not drawn its first frame
+ * answers with an `AbortError`, which is what was asked for.
+ */
+export function finishScreenChange(): void {
+  const change = document.activeViewTransition;
+  change?.ready.catch(() => {});
+  change?.skipTransition();
+}
+
 /** Prepares a new screen for its picture. Call it on the router's `onRendered`. */
 export function landScreen(): void {
   landWithTune();
@@ -86,14 +97,6 @@ function isPhrase(path: string): boolean {
 
 function isReplies(path: string): boolean {
   return /^\/phrases\/(build\/)?[^/]+\/replies$/.test(path);
-}
-
-/**
- * Ends a running screen change at once. A touch does, because browsers give every tap during a view
- * transition to the page and not to the button under the finger.
- */
-function finishScreenChange(): void {
-  document.activeViewTransition?.skipTransition();
 }
 
 const tabs: readonly string[] = navItems.map(({ to }) => to);
