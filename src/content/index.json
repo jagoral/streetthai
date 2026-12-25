@@ -3149,7 +3149,13 @@
         {
           "id": "taste-first",
           "title": "Taste first",
-          "phrases": ["is-it-sweet", "try-a-piece", "never-eaten-durian", "like-mango-best"]
+          "phrases": [
+            "is-it-sweet",
+            "try-a-piece",
+            "want-to-try-some",
+            "never-eaten-durian",
+            "like-mango-best"
+          ]
         },
         {
           "id": "buy-by-the-kilo",
@@ -3229,6 +3235,16 @@
         "id": "try-a-piece",
         "status": "generated",
         "meaning": "Can I try a piece?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "want-to-try-some",
+        "status": "generated",
+        "meaning": "Do you want to try some?",
         "tones": {
           "male": "mid",
           "female": "mid"
@@ -3925,6 +3941,7 @@
           "phrases": [
             "get-past",
             "take-my-seat",
+            "help-you-carry",
             "getting-off-here",
             "there-yet",
             "tell-me-when-there"
@@ -4049,6 +4066,16 @@
         "replies": 2
       },
       {
+        "id": "help-you-carry",
+        "status": "generated",
+        "meaning": "Can I help you carry that?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
         "id": "getting-off-here",
         "status": "generated",
         "meaning": "I'm getting off here.",
@@ -4142,6 +4169,7 @@
             "have-a-room",
             "two-nights",
             "how-much-a-night",
+            "a-cheaper-one",
             "see-the-room",
             "breakfast-included"
           ]
@@ -4154,7 +4182,13 @@
         {
           "id": "leaving",
           "title": "Leaving",
-          "phrases": ["checkout-time", "checking-out", "leave-bag-here", "call-a-taxi"]
+          "phrases": [
+            "checkout-time",
+            "leaving-tomorrow",
+            "checking-out",
+            "leave-bag-here",
+            "call-a-taxi"
+          ]
         }
       ],
       "bestKnown": "have-a-room",
@@ -4230,6 +4264,16 @@
         "replies": 2
       },
       {
+        "id": "a-cheaper-one",
+        "status": "generated",
+        "meaning": "Do you have a cheaper one?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
         "id": "see-the-room",
         "status": "generated",
         "meaning": "Can I see the room?",
@@ -4296,6 +4340,16 @@
         "tones": {
           "male": "mid",
           "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "leaving-tomorrow",
+        "status": "generated",
+        "meaning": "I'm leaving tomorrow.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
         },
         "replies": 2
       },
@@ -6082,6 +6136,7 @@
             "my-birthday-in-may",
             "this-is-a-present",
             "hope-you-like-it",
+            "my-treat",
             "photo-together"
           ]
         }
@@ -6233,6 +6288,16 @@
         "tones": {
           "male": "rising",
           "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "my-treat",
+        "status": "generated",
+        "meaning": "This one's on me.",
+        "tones": {
+          "male": "high",
+          "female": "high"
         },
         "replies": 2
       },

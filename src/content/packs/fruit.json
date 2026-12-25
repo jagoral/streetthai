@@ -12,7 +12,13 @@
       {
         "id": "taste-first",
         "title": "Taste first",
-        "phrases": ["is-it-sweet", "try-a-piece", "never-eaten-durian", "like-mango-best"]
+        "phrases": [
+          "is-it-sweet",
+          "try-a-piece",
+          "want-to-try-some",
+          "never-eaten-durian",
+          "like-mango-best"
+        ]
       },
       {
         "id": "buy-by-the-kilo",
@@ -526,6 +532,242 @@
                   "starts": [0.14, 0.32, 0.8, 1.84, 2.02, 2.5, 2.72, 2.88, 3.24],
                   "ends": [0.32, 0.78, 1.18, 2, 2.5, 2.72, 2.88, 3.22, 3.46],
                   "length": 3.6
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "want-to-try-some",
+      "status": "generated",
+      "meaning": "Do you want to try some?",
+      "tip": "Hold out the food as you ask. The natural way to say no is mâi-bpen-rai, kɔ̀ɔp-kun, no, thank you.",
+      "lines": {
+        "male": {
+          "thai": "ลองหน่อยไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "lɔɔng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["try", "a little", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/want-to-try-some-male-f1f0ce7cca8e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.58, 0.8, 0.98],
+              "ends": [0.58, 0.8, 0.98, 1.28],
+              "length": 1.44
+            }
+          }
+        },
+        "female": {
+          "thai": "ลองหน่อยไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "lɔɔng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["try", "a little", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/want-to-try-some-female-3877926d0b95.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.52, 0.72, 0.92],
+              "ends": [0.52, 0.72, 0.92, 1.18],
+              "length": 1.41
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Yes, please!",
+          "lines": {
+            "male": {
+              "thai": "เอาครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["take"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/want-to-try-some-reply-1-male-2d79ed248c39.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.46],
+                  "ends": [0.46, 0.88],
+                  "length": 1.23
+                }
+              }
+            },
+            "female": {
+              "thai": "เอาค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["take"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/want-to-try-some-reply-1-female-89db3f1321bd.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.5],
+                  "ends": [0.5, 0.92],
+                  "length": 1.18
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "No, thank you, I'm full.",
+          "lines": {
+            "male": {
+              "thai": "ไม่เป็นไร อิ่มแล้วครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "bpen",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ìm",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["never mind", "full", "now"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/want-to-try-some-reply-2-male-0782bd93384c.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.3, 0.46, 0.66, 1.68, 1.84, 2.04],
+                  "ends": [0.46, 0.66, 1.04, 1.84, 2.04, 2.3],
+                  "length": 2.46
+                }
+              }
+            },
+            "female": {
+              "thai": "ไม่เป็นไร อิ่มแล้วค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "bpen",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ìm",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["never mind", "full", "now"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/want-to-try-some-reply-2-female-91d22eb47688.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.3, 0.48, 0.7, 1.92, 2.12, 2.36],
+                  "ends": [0.48, 0.7, 1.16, 2.12, 2.36, 2.6],
+                  "length": 2.8
                 }
               }
             }
