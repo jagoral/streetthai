@@ -16,6 +16,7 @@ import { layOutDesktopScreens, widestRow } from "./intro-layout.ts";
 import { hiddenForRoom } from "./room-mark.tsx";
 import { Copy, SoundWord } from "./sound-word.tsx";
 import { labelOf, screenTrail, soundScreens, spokenScreen } from "./sound-screens.ts";
+import { ToneKey } from "./tone-key.tsx";
 import type { SoundsScreenProps } from "./sounds-screen.tsx";
 import { useSoundsMotion } from "./use-sounds-motion.ts";
 import { useScreenFocus } from "./use-screen-focus.ts";
@@ -140,6 +141,12 @@ export function SoundsStage({
                   <p className="pt-2 text-[1.25rem] leading-7 text-muted-foreground">
                     <Copy parts={text} />
                   </p>
+                  {index === 0 && (
+                    <ToneKey
+                      className="absolute top-3 right-0 gap-5"
+                      itemClassName="min-w-12 flex-col items-center gap-2 text-[1rem]"
+                    />
+                  )}
                 </div>
               );
             })}

@@ -116,7 +116,7 @@ export function noteOf(
           voice === "male"
             ? `Women usually say ${female}, and men say ${male}.`
             : `Men usually say ${male}, and women say ${female}.`
-        } The lines show how the voice moves.`,
+        } The line and its colour show the tone of each syllable. Another tone can make another word.`,
       };
     case "own-name":
       return run.isOpen

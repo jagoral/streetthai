@@ -34,7 +34,11 @@ export interface SoundScreen {
 export const soundScreens: readonly SoundScreen[] = [
   {
     title: "Tone changes meaning",
-    text: [{ text: "Thai has five tones, and the line shows how your voice moves." }],
+    text: [
+      {
+        text: "The line and its colour show one of five tones. A rising tone dips first.",
+      },
+    ],
     tone: "falling",
     isRepeated: false,
     labels: {

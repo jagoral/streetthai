@@ -19,6 +19,7 @@ import { hiddenForRoom } from "./room-mark.tsx";
 import { layOutPhoneScreens } from "./intro-layout.ts";
 import { Copy, SoundWord } from "./sound-word.tsx";
 import { labelOf, screenTrail, soundScreens, spokenScreen } from "./sound-screens.ts";
+import { ToneKey } from "./tone-key.tsx";
 import { usePhoneRoom } from "./use-phone-room.ts";
 import { useScreenFocus } from "./use-screen-focus.ts";
 import { useSounds } from "./use-sounds.ts";
@@ -240,6 +241,13 @@ export function SoundsScreen({
                       />
                     );
                   })}
+                  {index === 0 && (
+                    <ToneKey
+                      className="gap-x-6 gap-y-2 max-[19rem]:order-first max-[19rem]:grid max-[19rem]:w-full max-[19rem]:grid-cols-2 max-[19rem]:pb-6 min-[19rem]:absolute min-[19rem]:right-0 min-[19rem]:flex-col sideways:gap-0"
+                      style={{ top: look?.top }}
+                      itemClassName="items-center gap-3 text-[0.875rem]"
+                    />
+                  )}
                 </div>
               );
             })}
