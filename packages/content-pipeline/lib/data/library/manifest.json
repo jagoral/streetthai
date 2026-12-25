@@ -167,7 +167,7 @@
             "They may reply: Not really.",
             "A word-for-word translation goes wrong here.",
             "How locals use it: Asked to people you know well or stay with, not to a shopkeeper.",
-            "From an earlier review: The second reply says \"not so well\", not that the person hardly slept."
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The second reply says \"not so well\", not that the person hardly slept. The tip, in exactly these words: Ask people you know well. Mái literally asks \"or not?\", but in Thai it is neutral, not impatient as it can be in English."
           ]
         },
         {
@@ -596,7 +596,7 @@
             "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: You can scan right here.",
             "They may reply: I only take cash.",
-            "From an earlier review: The tip warns that many foreign bank apps cannot pay a Thai QR code, so test yours first and carry some cash."
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip: many foreign bank apps cannot pay Thai QR codes, so test yours first and carry cash. Then, in exactly these words: Thai often leaves out the word for \"I\"."
           ]
         },
         {
@@ -670,7 +670,8 @@
             "The line means: Could you say that again?",
             "Said to: A stranger. Address: Older sibling when you need to get their attention.",
             "They may reply: I said, turn left.",
-            "They may reply: I'll write it down."
+            "They may reply: I'll write it down.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: If they spoke too fast, ask for pûut cháa cháa nɔ̀i (speak slowly). After an action, dâai mái asks \"can I?\" or \"can you?\"."
           ]
         },
         {
@@ -2084,7 +2085,8 @@
             "The line means: Do you take cards?",
             "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
             "They may reply: Yes, we take them.",
-            "They may reply: No, we don't take cards."
+            "They may reply: No, we don't take cards.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Staff answer ráp (yes) or mâi ráp (no). Mâi with a falling voice means not, while mái with a high voice asks the question."
           ]
         },
         {
@@ -4166,7 +4168,8 @@
             "The line means: Like this?",
             "Said to: Your Muay Thai trainer. Address: The word for teacher, which every trainer is called.",
             "They may reply: That's it!",
-            "They may reply: Turn your hip more."
+            "They may reply: Turn your hip more.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Hold the position while you ask, so that the trainer can correct it. Châi mái together means \"is that right?\"."
           ]
         },
         {
@@ -5345,7 +5348,7 @@
           "kind": "word",
           "id": "tone-question-word",
           "situation": "A blind test of the voice, one word at a time",
-          "intent": "Say \"question word\" on its own.",
+          "intent": "Say \"or not? (makes a yes-or-no question)\" on its own.",
           "sentence": "statement",
           "notes": ["Its tone is high.", "Its Sound Spelling is mái."]
         },

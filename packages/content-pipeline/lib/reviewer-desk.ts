@@ -155,6 +155,7 @@ function scoreRequest(
     ["Said when", cue],
     ["Tip", tip],
     ["Thai", line?.thai],
+    ["Word Meanings", line?.wordMeanings.join(" · ") || undefined],
     ["A woman says", female?.thai],
     ["You translated it as", translation.line],
     ...replies.flatMap(({ thai, meaning: replyMeaning }, index) => [

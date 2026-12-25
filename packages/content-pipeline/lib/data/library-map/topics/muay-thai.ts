@@ -76,6 +76,7 @@ export const muayThai: MapTopic = {
           id: "like-this",
           meaning: "Like this?",
           intent: "Copy a movement and ask whether it is right.",
+          hint: 'Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Hold the position while you ask, so that the trainer can correct it. Châi mái together means "is that right?".',
           sentence: "question",
           to: "trainer",
           verbs: [],

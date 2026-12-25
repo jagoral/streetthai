@@ -201,7 +201,7 @@
   "said-that-right": {
     "meaning": "Did I say that right?",
     "tip": "Friends may say yes to be kind, so ask them to say it once more and copy them.",
-    "line": "พูด=pûut:f=speak ถูก=tùuk:l=correct ไหม=mái:h=question_word *",
+    "line": "พูด=pûut:f=speak ถูก=tùuk:l=correct ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Yes, perfect!",

@@ -2,7 +2,7 @@
   "add-on-line": {
     "meaning": "Can I add you on LINE?",
     "tip": "Give a reason first, such as the trip, because without one it can sound like asking for a date.",
-    "line": "ขอ=kɔ̌ɔ:r=may_I แอด=ɛ̀ɛt:l=add ไลน์=laai:m=LINE ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "line": "ขอ=kɔ̌ɔ:r=may_I แอด=ɛ̀ɛt:l=add ไลน์=laai:m=LINE ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Sure, scan this.",
@@ -50,7 +50,7 @@
   "free-tonight": {
     "meaning": "Are you free tonight?",
     "tip": "Fine with friends, but to someone you have just met it can sound like asking for a date.",
-    "line": "คืนนี้=kʉʉn:m-níi:h=tonight ว่าง=wâang:f=free ไหม=mái:h=question_word *",
+    "line": "คืนนี้=kʉʉn:m-níi:h=tonight ว่าง=wâang:f=free ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "I'm free.",
@@ -141,7 +141,7 @@
   "want-to-come-along": {
     "meaning": "Want to come along?",
     "tip": "Use bpai, go, and not maa, come, because you will be going there together.",
-    "line": "ไป=bpai:m=go ด้วยกัน=dûai:f-gan:m=together ไหม=mái:h=question_word *",
+    "line": "ไป=bpai:m=go ด้วยกัน=dûai:f-gan:m=together ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Yes, I'll come!",

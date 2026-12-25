@@ -96,8 +96,8 @@
     "line": "ที่=tîi:f=at"
   },
   "tone-question-word": {
-    "meaning": "question word",
-    "line": "ไหม=mái:h=question_word"
+    "meaning": "or not? (makes a yes-or-no question)",
+    "line": "ไหม=mái:h=or_not?"
   },
   "tone-rice": {
     "meaning": "rice",

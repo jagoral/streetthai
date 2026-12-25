@@ -10,7 +10,7 @@
   "cut-it-for-me": {
     "meaning": "Can you peel and cut it for me?",
     "tip": "For fruit that needs no peeling, such as guava, leave out bpɔ̀ɔk lɛ́ɛo and start with hàn.",
-    "line": "ปอก=bpɔ̀ɔk:l=peel แล้ว=lɛ́ɛo:h=then หั่น=hàn:l=cut_up ให้=hâi:f=for_me หน่อย=nɔ̀i:l=softens ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "line": "ปอก=bpɔ̀ɔk:l=peel แล้ว=lɛ́ɛo:h=then หั่น=hàn:l=cut_up ให้=hâi:f=for_me หน่อย=nɔ̀i:l=softens ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Sure, one moment.",
@@ -27,7 +27,7 @@
   "is-it-sweet": {
     "meaning": "Is it sweet?",
     "tip": "To ask whether it is sour, swap wǎan for bprîao.",
-    "line": "หวาน=wǎan:r=sweet ไหม=mái:h=question_word *",
+    "line": "หวาน=wǎan:r=sweet ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Very sweet!",
@@ -95,7 +95,7 @@
   "pick-them-myself": {
     "meaning": "Can I pick them myself?",
     "tip": "Ask this before you start touching the fruit.",
-    "line": "เลือก=lʉ̂ak:f=choose เอง=eeng:m=myself ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "line": "เลือก=lʉ̂ak:f=choose เอง=eeng:m=myself ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Go ahead.",
@@ -146,7 +146,7 @@
   "try-a-piece": {
     "meaning": "Can I try a piece?",
     "tip": "Point at the fruit you mean, and use chim only for a small taste, not a whole portion.",
-    "line": "ชิม=chim:m=taste ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "line": "ชิม=chim:m=taste ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Of course, here.",

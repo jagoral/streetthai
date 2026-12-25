@@ -27,7 +27,7 @@
   "change-for-thousand": {
     "meaning": "Do you have change for a thousand baht?",
     "tip": "Hold up the note and ask before you order, because small stalls often cannot change it.",
-    "line": "แบงก์=bɛ́ng:h=banknote พัน=pan:m=thousand มี=mii:m=have ทอน=tɔɔn:m=change ไหม=mái:h=question_word *",
+    "line": "แบงก์=bɛ́ng:h=banknote พัน=pan:m=thousand มี=mii:m=have ทอน=tɔɔn:m=change ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Yes, I have change.",
@@ -44,7 +44,7 @@
   "have-sunscreen": {
     "meaning": "Do you have sunscreen?",
     "tip": "Swap kriim-gan-dɛ̀ɛt for anything you need, such as sim (a SIM card).",
-    "line": "มี=mii:m=have ครีมกันแดด=kriim:m-gan:m-dɛ̀ɛt:l=sunscreen ไหม=mái:h=question_word *",
+    "line": "มี=mii:m=have ครีมกันแดด=kriim:m-gan:m-dɛ̀ɛt:l=sunscreen ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Yes, over there.",
@@ -95,7 +95,7 @@
   "lower-the-price": {
     "meaning": "Can you lower the price a bit?",
     "tip": "Use it only at markets, and ask once or twice with a smile before you decide.",
-    "line": "ลด=lót:h=lower_price หน่อย=nɔ̀i:l=a_little ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "line": "ลด=lót:h=lower_price หน่อย=nɔ̀i:l=a_little ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "I can take off twenty baht.",
@@ -162,8 +162,8 @@
   },
   "pay-by-card": {
     "meaning": "Do you take cards?",
-    "tip": "Use bàt on its own for either a credit or debit card, and expect staff to reply with ráp for yes or mâi ráp for no.",
-    "line": "รับ=ráp:h=take บัตร=bàt:l=card ไหม=mái:h=question_word *",
+    "tip": "Staff answer ráp (yes) or mâi ráp (no). Mâi with a falling voice means not, while mái with a high voice asks the question.",
+    "line": "รับ=ráp:h=take บัตร=bàt:l=card ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Yes, we take them.",
@@ -197,7 +197,7 @@
   "see-that-one": {
     "meaning": "Can I see that one?",
     "tip": "Point as you ask. When the thing is right beside you, say níi, this, instead of nán.",
-    "line": "ขอ=kɔ̌ɔ:r=may_I ดู=duu:m=look_at อัน=an:m=thing นั้น=nán:h=that ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "line": "ขอ=kɔ̌ɔ:r=may_I ดู=duu:m=look_at อัน=an:m=thing นั้น=nán:h=that ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "This one?",
@@ -214,7 +214,7 @@
   "split-bill": {
     "meaning": "Can we pay separately?",
     "tip": "Ask when you call for the bill, before the staff add everything up.",
-    "line": "แยก=yɛ̂ɛk:f=separately จ่าย=jàai:l=pay ได้=dâai:f=can ไหม=mái:h=question_word *",
+    "line": "แยก=yɛ̂ɛk:f=separately จ่าย=jàai:l=pay ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Yes, you can.",

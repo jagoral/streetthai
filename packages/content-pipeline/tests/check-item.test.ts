@@ -152,6 +152,22 @@ describe("checkPhrase", () => {
     });
   });
 
+  test("reads a Word Meaning of two words with its question mark", () => {
+    const check = checkPhrase(
+      questionBrief,
+      generated({ line: "ได้=dâai:f=can ไหม=mái:h=or_not? *" }),
+    );
+    expect(check).toMatchObject({
+      ok: true,
+      item: {
+        lines: {
+          male: { wordMeanings: ["can", "or not?"] },
+          female: { wordMeanings: ["can", "or not?"] },
+        },
+      },
+    });
+  });
+
   test.each([
     [0, []],
     [1, [vendorReply]],

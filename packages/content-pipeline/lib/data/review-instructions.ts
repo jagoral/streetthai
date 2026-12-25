@@ -14,7 +14,7 @@ export const reviewRules = `You translated this Thai without knowing its intent.
 4. register: it fits the person and the place.
 5. brevity: no word can go.
 6. replies: each reply answers this line, and two replies differ. Score 2 when there are none.
-7. consistency: the card's meaning, tip and Thai agree with one another.
+7. consistency: the card's meaning, tip, Word Meanings and Thai agree with one another.
 
 Any 0, or fewer than 12 of 14 points, fails the card. Do not soften a score because the card looks finished. List what is wrong in plain English, so that a writer who sees only your problems can write a better line. Do not write Thai in "problems". Give the line you would say yourself in "better", or null when you would say this one.
 

@@ -42,7 +42,7 @@ const wordMeaningRules = `WORD MEANINGS
 - Say what the word means in this line, in one to three plain English words, joined by _ as in how_much.
 - Give none in a reply, and none for the closing *.
 - The same word with the same job has the same meaning in every card, and one meaning does not stand for two words. Words that are easy to get wrong:
-  - ไหม=question_word, นะ=softens, ล่ะ=what_about, จัง=so, หรือ=or, ด้วย=please in a request (otherwise too or with_you), ช่วย=help.
+  - ไหม=or_not? with the question mark. นะ=softens, ล่ะ=what_about, จัง=so, หรือ=or, ด้วย=please in a request (otherwise too or with_you), ช่วย=help.
   - หน่อย=softens in a request, and a_little where the amount is small, as in "a bit cheaper" or "slower".
   - อัน=thing. The numbers หนึ่ง and นึง are one.
   - เลย=really; ได้ เลย=go_ahead for เลย; after ไม่ or ยัง at_all.
@@ -69,7 +69,7 @@ ENGLISH
 - tip: one or two short sentences in plain English, at most 25 words together, that help a learner say or use this exact line. Never suggest adding a word the line already has. Any Thai in it is in Sound Spelling, never Thai script.
 - The tip gives what the card does not show: the moment to say it, a word to swap in, or a trap. It states a habit of Thai people only when the brief does.
 - When the line holds a fixed example, such as a name, an age, a country or a time, the tip says to swap in your own.
-- The reader knows no Thai, no Thai letters and no grammar. Never write about tones, vowels, verbs, classifiers, word order or endings such as "mid tone". Say what to do: what to say, show, point at or listen for.
+- The reader knows no Thai, no Thai letters and no grammar. Never write about tones, vowels, verbs, classifiers, word order or endings such as "mid tone". One exception: you may say how the voice tells apart two words that a learner mixes up, such as mái and mâi. Say what to do: what to say, show, point at or listen for.
 - Every Thai word in a tip has its English beside it, unless this line already explains it. It is spelled as in the lines, with the same hyphens.
 - Plain English that a careful second-language reader follows: no idioms such as "touts" or "lose face". "Chili", "lane" and "note" (money) are the words we use.
 - When a reply asks the learner to choose, the most useful tip is how to answer it.

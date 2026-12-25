@@ -167,6 +167,7 @@ export const shopping: MapTopic = {
           meaning: "Do you take cards?",
           intent:
             "Paying at a cafe, restaurant or shop with a foreign Visa or Mastercard. Ask whether they take credit or debit cards.",
+          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Staff answer ráp (yes) or mâi ráp (no). Mâi with a falling voice means not, while mái with a high voice asks the question.",
           sentence: "question",
           to: "staff",
           verbs: [],
