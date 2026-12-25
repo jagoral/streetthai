@@ -4,17 +4,17 @@ Every picture is drawn in Python and written as SVG, so it stays sharp at every 
 
 | File | What it is |
 |---|---|
-| `pictures.py` | The drawings. `TOPICS` and `WORD_SETS` name them by id. |
+| `pictures.py` | The drawings. `TOPICS`, `WORD_SETS` and `WAYS_IN` (the ways in to Phrases: Prices by ear and Words) name them by id. |
 | `parts.py` | The colours that differ by theme, the four grounds and short names for SVG shapes. |
 | `check.py` | The rules a picture must keep. |
 | `sheet.py` | Writes `sheet.html`: every picture at the sizes of the app, light and dark. |
-| `export.py` | Writes one file per Topic and Word Set, `files.ts` and `colours.css` into the app. |
+| `export.py` | Writes one file per picture, `files.ts` and `colours.css` into the app. |
 
 ## Draw the next picture in six steps
 
 1. **Pick one scene that a newcomer names without the title.** One large thing and at most two helpers. Compare the idea with the pictures that exist, so no two have the same outline.
 2. **Look at three or more real photos first,** and never trace one. Most mistakes in the first pictures came from drawing a Thai thing from memory.
-3. **Write a function in `pictures.py`** that returns the drawing and its ground. It takes `lo=True` for the small drawing: leave out details, make what stays larger, and keep the same scene. Add it to `TOPICS` or `WORD_SETS` under its id.
+3. **Write a function in `pictures.py`** that returns the drawing and its ground. It takes `lo=True` for the small drawing: leave out details, make what stays larger, and keep the same scene. Add it to `TOPICS`, `WORD_SETS` or `WAYS_IN` under its id.
 4. **Run `python3 check.py`, then `python3 sheet.py`** and open the sheet. Look at 44 px first: a picture that needs 112 px to be understood is not done. Compare it with all the others.
 5. **Score it with the `expert-loop` skill:** average 9.0, no score under 8.5, and one reader who has not seen the titles.
 6. **Run `python3 export.py`.** It also lists the new file in `files.ts`, so no other code changes. A Topic without a file shows a plain coloured square, and a Word Set shows the sign of Word Sets.

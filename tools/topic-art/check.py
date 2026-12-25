@@ -2,7 +2,7 @@
 import re,sys,math,gzip
 from export import file
 from parts import colours,whole
-from pictures import TOPICS,WORD_SETS
+from pictures import TOPICS,WAYS_IN,WORD_SETS
 T={1:dict(low='#87a9ff',falling='#fbb53f',high='#7ae399',rising='#da85c9'),0:dict(low='#384da9',falling='#643404',high='#2a753f',rising='#9e478f')}
 def lab(h):
     c=[int(h[i:i+2],16)/255 for i in(1,3,5)];c=[v/12.92 if v<=.04045 else((v+.055)/1.055)**2.4 for v in c]
@@ -10,7 +10,7 @@ def lab(h):
     f=lambda t:t**(1/3) if t>.008856 else 7.787*t+16/116
     return 116*f(y)-16,500*(f(x)-f(y)),200*(f(y)-f(z))
 LARGEST=dict(raw=12_500,gzip=2_600)   # as in apps/web/tests/precache-size.test.ts
-bad=[];drawn={**TOPICS,**WORD_SETS}
+bad=[];drawn={**TOPICS,**WORD_SETS,**WAYS_IN}
 for name,picture in drawn.items():
     s=file(picture).encode();size=dict(raw=len(s),gzip=len(gzip.compress(s,9)))
     print(f"{name:16} {size['raw']:6} bytes, {size['gzip']} compressed")
