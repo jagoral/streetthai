@@ -39,6 +39,7 @@ const searches: readonly (readonly [typed: string, phraseId: string])[] = [
   ["doctor", "to-hospital"],
   ["i need a doctor", "to-hospital"],
   ["emergency", "help-me"],
+  ["i am sick", "dont-feel-well"],
   ["i'm lost", "im-lost"],
   ["i cannot", "i-cant"],
   ["i do not understand", "dont-understand"],
@@ -55,6 +56,13 @@ const searches: readonly (readonly [typed: string, phraseId: string])[] = [
 
 test.each(searches)("“%s” finds %s first", (typed, id) => {
   expect(phraseIds(typed)[0]).toBe(id);
+});
+
+test("every phrase is the first result for its own meaning", () => {
+  const missed = phrases.filter(
+    ({ meaning }) => find(meaning).phrases[0]?.phrase.meaning !== meaning,
+  );
+  expect(missed.map(({ meaning }) => meaning)).toEqual([]);
 });
 
 test("every extra word finds its phrase", () => {
@@ -101,6 +109,8 @@ test("a question about what is in the food finds words, and no phrase that looks
     "does this have egg",
     "does it contain shrimp",
     "is it safe to eat",
+    "is this pork",
+    "is there egg",
   ];
   expect(typed.flatMap(phraseIds)).toEqual([]);
   expect(find("does this have egg").words.map(({ word }) => word.meaning)).toContain("egg");

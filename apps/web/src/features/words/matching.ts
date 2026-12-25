@@ -124,7 +124,7 @@ const no = "no";
 
 /** "Is there pork in this", "does it have egg" and "is it safe": only a person who knows the food can say. */
 const asksWhatIsInside =
-  /\bin (?:this|it|that|these|here)\b|\b(?:this|it|that|these|dish|food) (?:have|has|contain|contains)\b|\bsafe\b/;
+  /\bin (?:this|it|that|these|here)\b|\b(?:this|it|that|these|dish|food) (?:have|has|contain|contains)\b|\bsafe\b|\bis (?:this|it|that|there) (?:any )?(?:pork|beef|meat|chicken|eggs?|fish|shrimps?|prawns?|milk)\b/;
 
 const fullForms: ReadonlyMap<string, readonly string[]> = new Map([
   ["not", [no]],

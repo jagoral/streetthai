@@ -42,8 +42,9 @@ export function findWords(where: FindIn, text: string): Found | undefined {
   const asTyped = matchText(text);
   if (asTyped === undefined) return undefined;
   const wordByWord = matchWords(text);
-  if (wordByWord !== undefined && endsInNo(text)) return look(where, wordByWord);
   const found = look(where, asTyped);
+  const isExact = found.phrases.some(({ phrase }) => asTyped.rank(phrase.meaning) === exact);
+  if (wordByWord !== undefined && endsInNo(text) && !isExact) return look(where, wordByWord);
   return wordByWord !== undefined && isNothing(found) ? look(where, wordByWord) : found;
 }
 
