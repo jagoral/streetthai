@@ -16,6 +16,7 @@ import { health } from "./topics/health.ts";
 import { muayThai } from "./topics/muay-thai.ts";
 import { transport } from "./topics/transport.ts";
 import { errands } from "./topics/errands.ts";
+import { hotel } from "./topics/hotel.ts";
 import type { MapTopic } from "./types.ts";
 
 /** The Topics in the order Learners see them (TOM-109 R10). */
@@ -32,6 +33,7 @@ export const topics: readonly MapTopic[] = [
   coloursClothes,
   gettingAround,
   transport,
+  hotel,
   outAndAbout,
   home,
   errands,

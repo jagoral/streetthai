@@ -1,0 +1,46 @@
+{
+  "word-after-word": {
+    "meaning": "after",
+    "line": "หลัง=lǎng:r=after"
+  },
+  "word-again": {
+    "meaning": "again, one more",
+    "line": "อีก=ìik:l=again"
+  },
+  "word-already-word": {
+    "meaning": "already",
+    "line": "แล้ว=lɛ́ɛo:h=already"
+  },
+  "word-always": {
+    "meaning": "always, all the time",
+    "line": "ตลอด=dtà:l-lɔ̀ɔt:l=always"
+  },
+  "word-before-word": {
+    "meaning": "before, first",
+    "line": "ก่อน=gɔ̀ɔn:l=before"
+  },
+  "word-never": {
+    "meaning": "never (up to now)",
+    "line": "ไม่=mâi:f=not เคย=kəəi:m=ever"
+  },
+  "word-not-yet-word": {
+    "meaning": "not yet",
+    "line": "ยัง=yang:m=not_yet"
+  },
+  "word-now": {
+    "meaning": "now",
+    "line": "ตอนนี้=dtɔɔn:m-níi:h=now"
+  },
+  "word-often": {
+    "meaning": "often",
+    "line": "บ่อย=bɔ̀i:l=often ๆ=bɔ̀i:l=often"
+  },
+  "word-sometimes": {
+    "meaning": "sometimes",
+    "line": "บางครั้ง=baang:m-kráng:h=sometimes"
+  },
+  "word-soon-word": {
+    "meaning": "in a moment",
+    "line": "เดี๋ยว=dǐao:r=in_a_moment"
+  }
+}
