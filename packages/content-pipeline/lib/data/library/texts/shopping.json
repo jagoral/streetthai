@@ -43,7 +43,7 @@
   },
   "have-sunscreen": {
     "meaning": "Do you have sunscreen?",
-    "tip": "Swap kriim-gan-dɛ̀ɛt for anything you need, such as sim (a SIM card).",
+    "tip": "Swap kriim-gan-dɛ̀ɛt for anything you need, such as sim (a SIM card). Mái is a neutral question word, not impatient like the English \"or not?\".",
     "line": "มี=mii:m=have ครีมกันแดด=kriim:m-gan:m-dɛ̀ɛt:l=sunscreen ไหม=mái:h=or_not? *",
     "replies": [
       {
@@ -196,8 +196,8 @@
   },
   "see-that-one": {
     "meaning": "Can I see that one?",
-    "tip": "Point as you ask. When the thing is right beside you, say níi, this, instead of nán.",
-    "line": "ขอ=kɔ̌ɔ:r=may_I ดู=duu:m=look_at อัน=an:m=thing นั้น=nán:h=that ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "tip": "With kɔ̌ɔ you ask if you may do something. When the thing is right beside you, say níi, this, instead of nán, that.",
+    "line": "ขอ=kɔ̌ɔ:r=ask_to ดู=duu:m=look_at อัน=an:m=thing นั้น=nán:h=that ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "This one?",

@@ -43,7 +43,7 @@ export const gettingAround: MapTopic = {
           meaning: "Can you show me on the map?",
           intent:
             "Hold out your phone and ask someone to point, when the spoken answer is too fast.",
-          hint: 'In the second reply, say only "I don\'t know it", without the word for here. Add the word for "for me", hâi, before nɔ̀i.',
+          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: If the spoken answer is too fast, hold out an open map. Nɔ̀i means a little, but here it only softens the request.",
           sentence: "question",
           to: "stranger",
           verbs: ["can"],
@@ -212,11 +212,11 @@ export const gettingAround: MapTopic = {
         },
         {
           id: "have-a-helmet",
-          meaning: "Can I have a helmet?",
+          meaning: "Do you have a helmet?",
           intent: "Ask for a helmet to go with the scooter.",
           sentence: "question",
           to: "shop",
-          verbs: ["ask-for"],
+          verbs: ["have"],
           warnings: [],
           replies: ["Of course, try this one.", "One or two?"],
         },

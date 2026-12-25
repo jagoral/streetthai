@@ -116,6 +116,7 @@ export const home: MapTopic = {
           meaning: "Can you send a technician?",
           intent:
             "Ask politely for someone to come and fix any fault, not only the air conditioner.",
+          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Châng is a skilled worker, here a repairer, so this works for most faults. Nɔ̀i means a little, but here it only softens the request.",
           sentence: "question",
           to: "condo",
           verbs: ["can"],
@@ -202,7 +203,7 @@ export const home: MapTopic = {
           id: "wash-these",
           meaning: "Can you wash these for me?",
           intent: "Hand over a bag of clothes at a laundry shop.",
-          hint: "Say what customers say at a laundry shop: they leave the clothes to be washed (fàak sák).",
+          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Fàak means leaving something with someone, so hand over the bag as you ask. Nɔ̀i means a little, but here it only softens the request.",
           sentence: "question",
           to: "shop",
           verbs: ["can"],

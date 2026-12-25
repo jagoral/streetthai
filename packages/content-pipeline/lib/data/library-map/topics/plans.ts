@@ -184,7 +184,7 @@ export const plans: MapTopic = {
           meaning: "Can I add you on LINE?",
           intent:
             "Swap contacts in LINE, the chat app of Thailand, with someone you have a reason to write to.",
-          hint: "The name of the app has a long vowel, laai, as in the word for online on another card. Keep everything else.",
+          hint: "The name of the app has a long vowel, laai, as in the word for online on another card. Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Give a reason, such as the trip, or it can sound like asking for a date. With kɔ̌ɔ you ask if you may do something.",
           sentence: "question",
           to: "new-friend",
           verbs: ["ask-for"],

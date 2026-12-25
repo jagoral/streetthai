@@ -40,7 +40,7 @@ export const streetFood: MapTopic = {
           meaning: "Excuse me, can I order?",
           intent:
             'Get the cook\'s attention and ask to order. Call with the family word and the polite ending, never a bare "hey".',
-          hint: 'Ask softly to order, as in "may I order, please", not whether ordering is possible. The line is a polite statement, not a question: pîi, then may I order, please. The tip says that pîi, older brother or sister, is safe for almost any vendor, and that bpâa (aunt) or lung (uncle) is only for someone clearly older than your parents.',
+          hint: "Keep the line, the Word Meanings and the replies. The line is a polite statement, not a question. The tip, in exactly these words: Pîi, older sibling, politely calls the vendor; with kɔ̌ɔ you ask to order. Nɔ̀i means a little, but here it only softens the request.",
           sentence: "statement",
           to: "vendor",
           verbs: ["can"],

@@ -66,6 +66,7 @@ export const muayThai: MapTopic = {
           id: "show-me-again",
           meaning: "Can you show me again?",
           intent: "Ask the trainer to demonstrate once more.",
+          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Hâi duu means let me watch; elsewhere hâi often means for me. If it was too fast, say cháa cháa nɔ̀i, a little slower.",
           sentence: "question",
           to: "trainer",
           verbs: ["do", "look"],
