@@ -225,7 +225,7 @@ export function ConversationScreen({
   const tune = place.part === "learn" && place.key === "hello" ? "hello" : undefined;
   const placeName = "key" in place ? `${place.part}-${place.key}` : place.part;
 
-  const isHelpOver = look.isLow && hidesWords(run);
+  const isHelpOver = !isWide && look.isLow && hidesWords(run);
   const note = step && (
     <NoteText run={run} note={noteOf(run, step, voice)} name={placeName} isWide={isWide} />
   );
@@ -256,7 +256,8 @@ export function ConversationScreen({
         <header
           className={cn(
             "grid shrink-0 grid-cols-[1fr_auto_1fr] items-center",
-            isWide ? "-mx-3 min-h-22" : "-mx-3 min-h-13",
+            "-mx-3",
+            isWide ? (look.isLow ? "min-h-16" : "min-h-22") : "min-h-13",
           )}
         >
           <button
@@ -307,6 +308,7 @@ export function ConversationScreen({
               before={before}
               names={wordNames?.before ?? []}
               isWide={isWide}
+              isLow={look.isLow}
               clipTime={talk.clipTime}
               motion={motion}
               onSay={() => send({ type: "tapped", what: "before" })}
@@ -415,20 +417,26 @@ export function ConversationScreen({
                   </div>
                 </>
               )}
-              {!isHelpOver && note}
-              {!isHelpOver && showWords}
-              {step.key === "own-name" &&
-                run.isOpen &&
-                !run.isWriting &&
-                place.part === "learn" && (
-                  <TextButton
-                    name={`${placeName}-write`}
-                    onClick={() => send({ type: "writes" })}
-                    slot="write-name"
-                  >
-                    {choices.name === "" ? "Write your name" : "Change your name"}
-                  </TextButton>
-                )}
+              <div
+                className={
+                  isWide && look.isLow ? "flex flex-wrap items-baseline gap-x-6" : "contents"
+                }
+              >
+                {!isHelpOver && note}
+                {!isHelpOver && showWords}
+                {step.key === "own-name" &&
+                  run.isOpen &&
+                  !run.isWriting &&
+                  place.part === "learn" && (
+                    <TextButton
+                      name={`${placeName}-write`}
+                      onClick={() => send({ type: "writes" })}
+                      slot="write-name"
+                    >
+                      {choices.name === "" ? "Write your name" : "Change your name"}
+                    </TextButton>
+                  )}
+              </div>
             </section>
             <span className="min-h-3 flex-1" />
             {asks ? (
@@ -454,10 +462,12 @@ export function ConversationScreen({
                 className={cn(
                   "relative grid shrink-0 items-center",
                   look.isLow ? "min-h-25" : "min-h-30",
-                  isWide ? "z-2 justify-center" : cn("z-3", footerClassName),
+                  "z-3",
+                  footerClassName,
+                  isWide && "justify-center",
                   look.hasFixedButtons && "sticky bottom-0",
                 )}
-                style={isWide ? undefined : { marginInline: -look.pad }}
+                style={{ marginInline: -look.pad }}
               >
                 {isWide ? (
                   <StepStagePlayer

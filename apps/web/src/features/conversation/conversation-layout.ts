@@ -17,7 +17,7 @@ export interface ConversationLayout {
   readonly trail: TrailSize | undefined;
   /** Whether the player, and the buttons under the Learner's lines, stay at the bottom while the page scrolls. */
   readonly hasFixedButtons: boolean;
-  /** Whether the page has to save room, and what helps the Learner remember stands over the line. */
+  /** Whether the page has to save room. */
   readonly isLow: boolean;
 }
 
@@ -108,19 +108,23 @@ interface WideOptions extends Pick<LayoutOptions, "run" | "step"> {
 function wideLayout({ width, height, scale, asks, run, step }: WideOptions): ConversationLayout {
   const pad = width < 1200 ? 48 : 88;
   const column = width - 2 * pad;
-  const room = height - 88 - 84 - 120;
-  const besides =
-    268 +
-    (step?.key === "hello" ? 30 : 0) +
-    (step?.key === "own-name" || run.place.part === "talk" ? 46 : 0);
-  const tall = Math.min(126, Math.max(56, (room - besides) / 2.95));
+  const isLow = height < 860 * scale;
+  const besidesLow =
+    besidesLowLine({ run, step, hasTwoRows: asks && column < 1060 * scale }) * scale;
+  const lineRoom = isLow
+    ? height - besidesLow - Math.min(48, Math.max(0, height - 600) * 0.3)
+    : height - besidesHighLine(run, step);
+  const tall = Math.min(isLow ? 88 : 126, Math.max(26, lineRoom / wideRowShare));
+  const inTwoRows = Math.min(72, Math.max(28, (lineRoom - 14 - 40 * scale) / (2 * wideRowShare)));
   return {
     pad,
     spaceAround(line) {
       const rows = line?.rows ?? 1;
       const usual = step?.key === "hello" ? 460 : 430;
       const taken = rows > 1 ? 112 + 74 + (line?.height ?? 0) : usual;
-      const free = Math.max(0, height - 88 - 84 - 120 - taken);
+      const free = isLow
+        ? Math.max(0, height - besidesLow + 40 * scale - (line?.height ?? 0))
+        : Math.max(0, height - 88 - 84 - 120 - taken);
       return {
         above: Math.round(free * 0.3),
         between: Math.min(20, 6 + Math.round(free * 0.2)),
@@ -129,17 +133,46 @@ function wideLayout({ width, height, scale, asks, run, step }: WideOptions): Con
     line: {
       width: column,
       largest: asks ? Math.min(tall, 68) : tall,
-      largestInTwoRows: 72,
-      smallest: asks ? 20 : 60,
+      largestInTwoRows: inTwoRows,
+      smallest: asks ? 20 : Math.min(60, tall, inTwoRows),
       least: 19,
       meaningHeight: 40 * scale,
     },
-    ownLine: ownRoom(Math.min(560, column - 516), 27),
+    ownLine: ownRoom(
+      Math.min(560, column - 516),
+      isLow ? Math.min(27, Math.max(17, (height - 108 * scale) / 5 / 2.95 - 16.5 * scale)) : 27,
+    ),
     meaningSize: 20 * scale,
     trail: wideTrail,
-    hasFixedButtons: false,
-    isLow: false,
+    hasFixedButtons: height >= 420 * scale,
+    isLow,
   };
+}
+
+/** How high a row of a line is on a desktop without its meanings, for each px of its letters. */
+const wideRowShare = 2.95;
+
+interface LowLineOptions extends Pick<LayoutOptions, "run" | "step"> {
+  /** Whether the answers about the work need a second row. */
+  readonly hasTwoRows: boolean;
+}
+
+/** What stands over and under a line in a low window, where the page draws together. */
+function besidesLowLine({ run, step, hasTwoRows }: LowLineOptions): number {
+  if (step?.key === "ask-work" && hasTwoRows) return 526;
+  if (step?.key === "own-hello" && run.place.part === "talk") return 486;
+  return step?.key === "hello" ? 476 : 468;
+}
+
+function besidesHighLine(run: ConversationRun, step: ConversationStep | undefined): number {
+  return (
+    88 +
+    84 +
+    120 +
+    268 +
+    (step?.key === "hello" ? 30 : 0) +
+    (step?.key === "own-name" || run.place.part === "talk" ? 46 : 0)
+  );
 }
 
 function ownRoom(width: number, largest: number): LineRoom {

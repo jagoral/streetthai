@@ -14,14 +14,24 @@ export interface SmallLineProps {
   /** The name under which each word glides here from the large line. */
   names: readonly string[];
   isWide: boolean;
+  isLow: boolean;
   clipTime: ClipPlayback["clipTime"];
   motion: RideMotion;
   onSay: () => void;
 }
 
 /** The line that was said before, small and grey on the side of its speaker. The whole of it plays it again. */
-export function SmallLine({ run, before, names, isWide, clipTime, motion, onSay }: SmallLineProps) {
-  const height = isWide ? "min-h-21" : "min-h-16.5";
+export function SmallLine({
+  run,
+  before,
+  names,
+  isWide,
+  isLow,
+  clipTime,
+  motion,
+  onSay,
+}: SmallLineProps) {
+  const height = isWide && !isLow ? "min-h-21" : "min-h-16.5";
   const isPlaying = run.saying?.what === "before";
   const sounding = useSoundingWord(isPlaying ? before : undefined, { clipTime, motion });
   if (before === undefined) return <div className={cn("shrink-0", height)} />;
