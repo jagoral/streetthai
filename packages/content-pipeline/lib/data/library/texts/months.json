@@ -1,0 +1,50 @@
+{
+  "word-april": {
+    "meaning": "April",
+    "line": "เมษายน=mee:m-sǎa:r-yon:m=April"
+  },
+  "word-august": {
+    "meaning": "August",
+    "line": "สิงหาคม=sǐng:r-hǎa:r-kom:m=August"
+  },
+  "word-december": {
+    "meaning": "December",
+    "line": "ธันวาคม=tan:m-waa:m-kom:m=December"
+  },
+  "word-february": {
+    "meaning": "February",
+    "line": "กุมภาพันธ์=gum:m-paa:m-pan:m=February"
+  },
+  "word-january": {
+    "meaning": "January",
+    "line": "มกราคม=má:h-gà:l-raa:m-kom:m=January"
+  },
+  "word-july": {
+    "meaning": "July",
+    "line": "กรกฎาคม=gà:l-rá:h-gà:l-daa:m-kom:m=July"
+  },
+  "word-june": {
+    "meaning": "June",
+    "line": "มิถุนายน=mí:h-tù:l-naa:m-yon:m=June"
+  },
+  "word-march": {
+    "meaning": "March",
+    "line": "มีนาคม=mii:m-naa:m-kom:m=March"
+  },
+  "word-may": {
+    "meaning": "May",
+    "line": "พฤษภาคม=prʉ́t:h-sà:l-paa:m-kom:m=May"
+  },
+  "word-november": {
+    "meaning": "November",
+    "line": "พฤศจิกายน=prʉ́t:h-sà:l-jì:l-gaa:m-yon:m=November"
+  },
+  "word-october": {
+    "meaning": "October",
+    "line": "ตุลาคม=dtù:l-laa:m-kom:m=October"
+  },
+  "word-september": {
+    "meaning": "September",
+    "line": "กันยายน=gan:m-yaa:m-yon:m=September"
+  }
+}

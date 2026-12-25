@@ -3,9 +3,17 @@
     "meaning": "beef",
     "line": "เนื้อ=nʉ́a:h=beef"
   },
+  "word-bread": {
+    "meaning": "bread",
+    "line": "ขนมปัง=kà:l-nǒm:r-bpang:m=bread"
+  },
   "word-chicken": {
     "meaning": "chicken",
     "line": "ไก่=gài:l=chicken"
+  },
+  "word-curry": {
+    "meaning": "curry",
+    "line": "แกง=gɛɛng:m=curry"
   },
   "word-egg": {
     "meaning": "egg",
