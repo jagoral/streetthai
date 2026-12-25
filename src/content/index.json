@@ -2054,22 +2054,35 @@
         {
           "id": "the-rider-is-here",
           "title": "The rider is here",
-          "phrases": ["leave-at-lobby", "wait-a-moment", "coming-down"]
+          "phrases": [
+            "leave-at-lobby",
+            "wait-a-moment",
+            "coming-down",
+            "send-me-a-message",
+            "parcel-arrived"
+          ]
         },
         {
           "id": "something-is-broken",
           "title": "Something is broken",
-          "phrases": ["aircon-not-cold"]
+          "phrases": ["aircon-not-cold", "no-hot-water", "internet-down"]
         },
         {
           "id": "getting-it-repaired",
           "title": "Getting it repaired",
-          "phrases": ["aircon-technician", "time-tomorrow"]
+          "phrases": ["aircon-technician", "room-512", "time-tomorrow"]
         },
         {
           "id": "rent-keys-laundry",
           "title": "Rent, keys and laundry",
-          "phrases": ["rent-transferred", "laundry-ready"]
+          "phrases": [
+            "how-much-a-month",
+            "stay-another-month",
+            "rent-transferred",
+            "lost-my-key",
+            "wash-these",
+            "laundry-ready"
+          ]
         }
       ],
       "bestKnown": "leave-at-lobby",
@@ -2169,10 +2182,30 @@
       {
         "id": "coming-down",
         "status": "generated",
-        "meaning": "Coming down now, 5 minutes.",
+        "meaning": "I'm coming down now.",
         "tones": {
           "male": "mid",
           "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "send-me-a-message",
+        "status": "generated",
+        "meaning": "Could you text me?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "parcel-arrived",
+        "status": "generated",
+        "meaning": "Has my parcel arrived?",
+        "tones": {
+          "male": "high",
+          "female": "high"
         },
         "replies": 2
       },
@@ -2187,12 +2220,42 @@
         "replies": 2
       },
       {
+        "id": "no-hot-water",
+        "status": "generated",
+        "meaning": "There's no hot water.",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "internet-down",
+        "status": "generated",
+        "meaning": "The internet is down.",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
         "id": "aircon-technician",
         "status": "generated",
-        "meaning": "The AC isn't cold; could you send a technician?",
+        "meaning": "Please call a technician for me.",
         "tones": {
-          "male": "mid",
-          "female": "mid"
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "room-512",
+        "status": "generated",
+        "meaning": "I'm in room 512.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
         },
         "replies": 2
       },
@@ -2207,12 +2270,52 @@
         "replies": 2
       },
       {
-        "id": "rent-transferred",
+        "id": "how-much-a-month",
         "status": "generated",
-        "meaning": "I've transferred the rent already.",
+        "meaning": "How much is it per month?",
         "tones": {
           "male": "mid",
           "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "stay-another-month",
+        "status": "generated",
+        "meaning": "Can I stay longer?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "rent-transferred",
+        "status": "generated",
+        "meaning": "I've transferred it already.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "lost-my-key",
+        "status": "generated",
+        "meaning": "I've lost my key.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "wash-these",
+        "status": "generated",
+        "meaning": "Please wash these for me.",
+        "tones": {
+          "male": "low",
+          "female": "low"
         },
         "replies": 2
       },
