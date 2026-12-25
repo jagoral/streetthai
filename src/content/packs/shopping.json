@@ -25,7 +25,7 @@
       {
         "id": "at-the-7-eleven",
         "title": "At the 7-Eleven",
-        "phrases": ["have-sunscreen", "no-bag", "paid-already", "heat-it-up"]
+        "phrases": ["have-sunscreen", "no-bag", "paid-already", "receipt-please", "heat-it-up"]
       },
       {
         "id": "who-is-paying",
@@ -2571,6 +2571,232 @@
                   "starts": [0.14, 1.36, 1.64, 1.9],
                   "ends": [0.76, 1.64, 1.9, 2.3],
                   "length": 2.48
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "receipt-please",
+      "status": "generated",
+      "meaning": "Can I have a receipt, please?",
+      "tip": "Ask right after you pay. Staff may ask first: ráp bai-sèt mái, would you like a receipt?",
+      "lines": {
+        "male": {
+          "thai": "ขอใบเสร็จครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bai",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sèt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["may I have", "receipt"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/shopping/receipt-please-male-0509de2cec94.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.46, 0.68, 1.06],
+              "ends": [0.42, 0.68, 1.06, 1.38],
+              "length": 1.62
+            }
+          }
+        },
+        "female": {
+          "thai": "ขอใบเสร็จค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bai",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sèt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["may I have", "receipt"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/shopping/receipt-please-female-be8108310da3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.46, 0.74, 1.2],
+              "ends": [0.46, 0.74, 1.18, 1.54],
+              "length": 1.78
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Here you are.",
+          "lines": {
+            "male": {
+              "thai": "นี่ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "nîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["this"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/shopping/see-that-one-reply-2-male-272589672854.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.72],
+                  "ends": [0.72, 1.12],
+                  "length": 1.52
+                }
+              }
+            },
+            "female": {
+              "thai": "นี่ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "nîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["this"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/shopping/see-that-one-reply-2-female-3aa9bdd359d6.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.68],
+                  "ends": [0.68, 1.02],
+                  "length": 1.31
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "One moment, please.",
+          "lines": {
+            "male": {
+              "thai": "รอแป๊บนึงนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpɛ́p",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nʉng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["wait", "a moment", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/takeaway-reply-1-male-94bf554cd1cc.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.42, 0.78, 0.96, 1.1],
+                  "ends": [0.42, 0.76, 0.96, 1.1, 1.4],
+                  "length": 1.65
+                }
+              }
+            },
+            "female": {
+              "thai": "รอแป๊บนึงนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpɛ́p",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nʉng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["wait", "a moment", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/takeaway-reply-1-female-c4a09d552aef.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.46, 0.76, 0.96, 1.12],
+                  "ends": [0.46, 0.76, 0.96, 1.12, 1.4],
+                  "length": 1.7
                 }
               }
             }
