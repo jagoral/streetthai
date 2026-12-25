@@ -144,9 +144,9 @@ export function ConversationScreen({
     [look.line, ruler, run, step],
   );
   const wordNames = useMemo(() => {
-    const isFirst = before !== undefined && openAt === 0;
-    return nameWords(isFirst ? [before, ...all] : all)[isFirst ? 1 : openAt];
-  }, [all, before, openAt]);
+    const greeting = place.part === "learn" ? own.slice(0, 1) : [];
+    return nameWords([...greeting, ...all])[greeting.length + openAt];
+  }, [all, openAt, own, place.part]);
   const saidRow = typeof saying?.what === "number" ? saying.what : undefined;
   const ownFits = useMemo(
     () =>
@@ -207,6 +207,12 @@ export function ConversationScreen({
   const status = saying === undefined ? statusNow({ run, step, voice }) : "";
   const tune = place.part === "learn" && place.key === "hello" ? "hello" : undefined;
   const placeName = "key" in place ? `${place.part}-${place.key}` : place.part;
+
+  const showWords = hidesWords(run) && (
+    <TextButton name={`${placeName}-show`} onClick={() => send({ type: "showed-words" })}>
+      Show the words
+    </TextButton>
+  );
 
   return (
     <div
@@ -347,6 +353,7 @@ export function ConversationScreen({
                   Preview Audio
                 </Text>
               )}
+              {look.isLow && showWords}
               {run.isWriting ? (
                 <NameField
                   name={choices.name}
@@ -385,14 +392,7 @@ export function ConversationScreen({
                 name={placeName}
                 isWide={isWide}
               />
-              {hidesWords(run) && (
-                <TextButton
-                  name={`${placeName}-show`}
-                  onClick={() => send({ type: "showed-words" })}
-                >
-                  Show the words
-                </TextButton>
-              )}
+              {!look.isLow && showWords}
               {step.key === "own-name" &&
                 run.isOpen &&
                 !run.isWriting &&

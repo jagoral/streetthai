@@ -205,7 +205,7 @@ export function useConversation({
     },
     toggle: () => send({ type: "pressed" }),
     goOn() {
-      if (isAsking(run) || (isGuarded && buttons.main === "next")) return;
+      if (isNewLine || isAsking(run) || (isGuarded && buttons.main === "next")) return;
       send({ type: "next" });
     },
     send(event) {

@@ -381,6 +381,13 @@ describe("the questions", () => {
     expect(title()).toBe("I’m from India.");
   });
 
+  test("every word that the first line shares with the small one over the second keeps its name", async () => {
+    await openConversation({ part: "learn", key: "hello" });
+    const large = glides("section");
+    await press("Next, without playing");
+    expect(glides("[data-small]")).toEqual(large);
+  });
+
   test("the answers stay in sight when Bee stops speaking", async () => {
     const faded: Element[] = [];
     const wordMotion: LandingMotion = {
@@ -512,11 +519,14 @@ describe("on a desktop", () => {
   });
 
   test("a key that is pressed twice in a hurry does not skip a line", async () => {
-    await openConversation({ part: "talk", key: "own-hello" }, wide);
+    const { motion } = await openConversation({ part: "talk", key: "own-hello" }, wide);
     blur();
     await userEvent.keyboard("{Enter}{Enter}");
     expect(title()).toBe("Listen to Bee.");
     expect(document.activeElement?.ariaLabel).toBe("Stop");
+    await key("ArrowRight");
+    expect(title()).toBe("Listen to Bee.");
+    await glide(motion, 450);
     await key("ArrowRight");
     expect(title()).toBe("My name’s …");
   });
@@ -573,4 +583,11 @@ function section(): HTMLElement | null {
 
 function blur(): void {
   if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+}
+
+/** The names under which the words of a line glide. */
+function glides(line: string): readonly (string | undefined)[] {
+  return [...document.querySelectorAll<HTMLElement>(`main ${line} [data-glide$="-letters"]`)].map(
+    ({ dataset }) => dataset["glide"],
+  );
 }

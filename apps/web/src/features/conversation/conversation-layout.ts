@@ -17,6 +17,8 @@ export interface ConversationLayout {
   readonly trail: TrailSize | undefined;
   /** Whether the player, and the buttons under the Learner's lines, stay at the bottom while the page scrolls. */
   readonly hasFixedButtons: boolean;
+  /** Whether what stands under the line could be out of sight. */
+  readonly isLow: boolean;
 }
 
 export interface Space {
@@ -59,7 +61,7 @@ export function conversationLayout(
       width: column,
       largest,
       largestInTwoRows: Math.round(Math.min(46, Math.max(32, 46 - (760 - height) * 0.07))),
-      smallest: asks ? 20 : 34,
+      smallest: step?.key === "ask-country" || step?.key === "ask-work" ? 20 : 34,
       least: 19,
       meaningHeight: 26,
     },
@@ -67,6 +69,7 @@ export function conversationLayout(
     meaningSize: 15,
     trail: trailFor(column + 24 - 2 * 58 - 24),
     hasFixedButtons: height >= 540,
+    isLow: height < 640,
   };
 }
 
@@ -110,6 +113,7 @@ function wideLayout({ width, height, scale, asks, run, step }: WideOptions): Con
     meaningSize: 20 * scale,
     trail: wideTrail,
     hasFixedButtons: false,
+    isLow: false,
   };
 }
 
