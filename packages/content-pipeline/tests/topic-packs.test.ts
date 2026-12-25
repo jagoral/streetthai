@@ -163,6 +163,11 @@ test.each([
   expect(pack).toEqual(market);
 });
 
+test("a pair goes when its simple phrase in another Topic is cut", () => {
+  const named = withFullerVersion(library(), "market", "how-much", "go");
+  expect(refreshed(decided(named, "cut", ["go"]), "market")).toEqual(market);
+});
+
 test("a phrase the map moves takes its clips along and gets the access of its new Topic", () => {
   const moved = library([
     topicPack("taxi", "free", { start: ["go", "turn"], end: ["stop", "how-much"] }),

@@ -64,19 +64,23 @@ function lostSteps(packs: readonly StudioPack[]): readonly string[] {
 }
 
 function fullerVersionProblems(packs: readonly StudioPack[]): readonly string[] {
-  const pairs = packs.flatMap(({ id, topic, phrases }) =>
+  const pairs = packs.flatMap(({ id: topicId, topic, phrases }) =>
     Object.entries(topic?.fullerVersions ?? {}).map(([fuller, simple]) => ({
+      topicId,
       fuller,
       simple,
-      problem: phrases.some((phrase) => phrase.id === fuller)
-        ? undefined
-        : `The Topic ${id} has no phrase ${fuller}, which it calls a fuller version.`,
+      isInTopic: phrases.some(({ id }) => id === fuller),
     })),
   );
   const said = new Set(packs.flatMap(({ phrases }) => phrases.map(({ id }) => id)));
   const fullerIds = new Set(pairs.map(({ fuller }) => fuller));
   return [
-    ...pairs.flatMap(({ problem }) => problem ?? []),
+    ...pairs
+      .filter(({ isInTopic }) => !isInTopic)
+      .map(
+        ({ topicId, fuller }) =>
+          `The Topic ${topicId} has no phrase ${fuller}, which it calls a fuller version.`,
+      ),
     ...pairs
       .filter(({ simple }) => !said.has(simple))
       .map(

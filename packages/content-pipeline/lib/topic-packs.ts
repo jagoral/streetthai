@@ -61,8 +61,8 @@ export function waitingCuts({ manifest, published, decisions }: Library): readon
 }
 
 /**
- * What a Topic says about itself in a pack that holds only the phrases in `held`, when Learners have the
- * items in `known`. A fuller version is named only together with its simple phrase.
+ * What a Topic says about itself in a pack that holds only the phrases in `held`. It names a fuller version
+ * only when the simple phrase, which may be in another Topic, is in `known`.
  */
 export function packTopic(
   { title, about }: Topic,

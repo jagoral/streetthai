@@ -170,6 +170,10 @@ test("a fuller version comes after its simple phrase, which is not a fuller vers
   expect(wrong.map(({ id }) => id)).toEqual([]);
 });
 
+test("a simple phrase has one fuller version at most", () => {
+  expect(repeated(phrases.flatMap(({ fullerVersionOf }) => fullerVersionOf ?? []))).toEqual([]);
+});
+
 test("First days holds today's free phrases and the emergency lines the owner made free", () => {
   const freeToday = existing
     .filter(({ topic }) => topic?.access === "free")
