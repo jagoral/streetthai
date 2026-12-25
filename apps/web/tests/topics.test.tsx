@@ -516,6 +516,17 @@ describe("on a desktop", () => {
     },
   );
 
+  test("Escape on the consent box of the Pass page returns too, and Space still ticks the box", async () => {
+    const app = await open("/plans?topic=shopping");
+    const consent = page.getByRole("checkbox");
+    await consent.click();
+    await expect.element(consent).toHaveFocus();
+    await userEvent.keyboard(" ");
+    await expect.element(consent).not.toBeChecked();
+    await userEvent.keyboard("{Escape}");
+    await expect.poll(app.address).toBe("/topics/shopping");
+  });
+
   test("after a reload of the offer, buying still leads back to the Topic that led there", async () => {
     const app = await open("/plans?topic=shopping", {
       before: ["/phrases"],
