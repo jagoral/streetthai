@@ -39,7 +39,5 @@ function plainGround(topic: string): string {
 
 /** The Topics whose picture is not drawn yet: each has another colour than the Topics beside it in the list. */
 const plainGrounds: readonly { className: string; topics: readonly string[] }[] = [
-  { className: "bg-picture-leaf", topics: ["opinions", "transport"] },
-  { className: "bg-picture-rose", topics: ["hotel", "errands", "visiting"] },
-  { className: "bg-picture-lilac", topics: ["about-me", "sea"] },
+  { className: "bg-picture-lilac", topics: ["about-me", "special-days"] },
 ];
