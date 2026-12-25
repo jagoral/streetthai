@@ -13,4 +13,10 @@ export const proposals: readonly Proposal[] = [
     decision: "Cut",
     reason: "The pair of the item above. Any question said by the female voice ends in it.",
   },
+  {
+    id: "intro-exchange",
+    decision: "Cut",
+    reason:
+      'The Sound Spelling intro says "already" in its place. That word has the same vowel, brings in the high tone, and is needed every day.',
+  },
 ];

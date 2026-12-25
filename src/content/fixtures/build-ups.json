@@ -6688,14 +6688,14 @@
         }
       },
       {
-        "id": "intro-exchange",
+        "id": "intro-already",
         "status": "generated",
-        "meaning": "exchange",
+        "meaning": "already",
         "lines": {
           "male": {
-            "thai": "แลก",
-            "syllables": [{ "soundSpelling": "lɛ̂ɛk", "tone": "falling", "joinsNext": false }],
-            "wordMeanings": ["exchange"],
+            "thai": "แล้ว",
+            "syllables": [{ "soundSpelling": "lɛ́ɛo", "tone": "high", "joinsNext": false }],
+            "wordMeanings": ["already"],
             "clip": {
               "url": "/fixture-clip.mp3",
               "source": "preview",
@@ -6703,9 +6703,9 @@
             }
           },
           "female": {
-            "thai": "แลก",
-            "syllables": [{ "soundSpelling": "lɛ̂ɛk", "tone": "falling", "joinsNext": false }],
-            "wordMeanings": ["exchange"],
+            "thai": "แล้ว",
+            "syllables": [{ "soundSpelling": "lɛ́ɛo", "tone": "high", "joinsNext": false }],
+            "wordMeanings": ["already"],
             "clip": {
               "url": "/fixture-clip.mp3",
               "source": "preview",

@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import {
   soundsButtons,
   openSounds,
+  repeatTimeOf,
   soundsRun,
   type SoundsEvent,
   type SoundsRun,
@@ -30,6 +31,28 @@ test("a word that cannot play goes on to the next, and says so to the end", () =
   run = after(run, { type: "started" }, said);
   expect([run.hasFailed, run.heard.has(0)]).toEqual([true, true]);
   expect(after(run, { type: "asked" }).hasFailed).toBe(false);
+});
+
+test("a word to repeat stays the word of the list until the next one comes near", () => {
+  let run = after(openSounds(3), { type: "asked" }, { ...said, repeatTime: 1800 });
+  expect(run.saying).toEqual({ kind: "list", word: 0, part: "repeat", repeatTime: 1800 });
+  expect(soundsButtons(run), "Stop says that the list goes on").toEqual({
+    main: "stop",
+    side: "next",
+  });
+  expect(after(run, { type: "stopped" }).heard.has(3)).toBe(true);
+  run = after(run, { type: "neared" });
+  expect(run.saying).toEqual({ kind: "list", word: 1, part: "near" });
+});
+
+test("nobody has to repeat a word that did not sound", () => {
+  const run = after(openSounds(3), { type: "asked" }, { ...said, failed: true, repeatTime: 1800 });
+  expect(run.saying).toEqual({ kind: "list", word: 1, part: "pause" });
+});
+
+test("the time to repeat a word is as long as the word took, and 0.8 s more", () => {
+  expect(repeatTimeOf(1.2, 1)).toBeCloseTo(2000);
+  expect(repeatTimeOf(1.2, 0.75)).toBeCloseTo(2400);
 });
 
 test("a list in which no word could play does not count as heard", () => {

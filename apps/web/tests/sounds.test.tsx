@@ -237,6 +237,55 @@ test("Slower slows the clip that sounds and the ones after it", async () => {
   expect([audio.started.length, audio.speed < 1]).toEqual([2, true]);
 });
 
+test.for([
+  [2, "intro-shoulder", "intro-forest"],
+  [3, "intro-return", "intro-already"],
+] as const)(
+  "screen %i leaves time to repeat a word, and its ball rests there meanwhile",
+  async ([screen, first, second]) => {
+    const { audio, motion } = await open(screen);
+    await press("Play");
+    await sound(audio, motion, 1100);
+    const end = ballLeft(first);
+    await act(() => audio.finish());
+    await glide(motion, 1850);
+    expect([ball(first), ball(second), names()[0]]).toEqual([true, false, "Stop"]);
+    expect(ballLeft(first), "it does not go back").toBeGreaterThanOrEqual(end);
+    expect(rings()).toBe(0);
+    await glide(motion, 100);
+    expect([ball(second), audio.started.length], "the next one comes near").toEqual([true, 1]);
+    await glide(motion, 100);
+    expect([ball(first), audio.started.length]).toEqual([false, 2]);
+  },
+);
+
+test("a word said with Slower leaves more time to repeat it", async () => {
+  const { audio, motion } = await open(3);
+  await press("Slower");
+  await press("Play");
+  await act(() => audio.finish());
+  await glide(motion, 2350);
+  expect(audio.started).toHaveLength(1);
+  await glide(motion, 100);
+  expect(audio.started).toHaveLength(2);
+});
+
+test("Stop, or a tap on the word, ends the time to repeat it at once", async () => {
+  const { audio, motion } = await open(3);
+  await press("Play");
+  await act(() => audio.finish());
+  await glide(motion, 500);
+  await press("lɛ́ɛo, high tone, already");
+  expect(audio.started).toHaveLength(2);
+  await act(() => audio.finish());
+  await press("Play");
+  await act(() => audio.finish());
+  await glide(motion, 500);
+  await press("Stop");
+  await glide(motion, 3000);
+  expect([audio.started.length, ball("intro-return"), names()[0]]).toEqual([3, false, "Done"]);
+});
+
 test("the female voice says and shows her own lines", async () => {
   const lines: string[] = [];
   const { audio } = await open(0, {
@@ -317,7 +366,7 @@ test("a screen reader hears each word with what it teaches and its tone", async 
       "gài, g as in sky, low tone, chicken",
       "kài, k as in kiss, low tone, egg",
       "kʉʉn, mid tone, give back",
-      "lɛ̂ɛk, falling tone, exchange",
+      "lɛ́ɛo, high tone, already",
       "bɔ̀ɔk, low tone, tell",
       "təə, mid tone, you (to a close friend)",
     ]

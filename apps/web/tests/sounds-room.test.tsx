@@ -90,7 +90,7 @@ test.for([
     for (const word of wordsOf(2)) {
       expect(covered(word), `${word.dataset["word"]} is said`).toBeLessThanOrEqual(2);
       await act(() => audio.finish());
-      await glide(motion, 450);
+      await glide(motion, 2050);
     }
     for (const word of wordsOf(2)) {
       window.scrollTo(0, 0);
