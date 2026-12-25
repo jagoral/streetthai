@@ -6,7 +6,7 @@ export const soundIntroScreens = [
   ["intro-rice", "intro-white"],
   ["intro-card", "intro-baht"],
   ["intro-shoulder", "intro-forest", "intro-cut-as-in-surgery", "intro-chicken", "intro-egg"],
-  ["intro-return", "intro-exchange", "intro-tell", "intro-you-to-a-close-friend"],
+  ["intro-return", "intro-already", "intro-tell", "intro-you-to-a-close-friend"],
 ] as const;
 
 export type SoundIntroWordId = (typeof soundIntroScreens)[number][number];

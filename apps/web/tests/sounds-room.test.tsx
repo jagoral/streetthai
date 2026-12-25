@@ -90,7 +90,7 @@ test.for([
     for (const word of wordsOf(2)) {
       expect(covered(word), `${word.dataset["word"]} is said`).toBeLessThanOrEqual(2);
       await act(() => audio.finish());
-      await glide(motion, 450);
+      await glide(motion, 2050);
     }
     for (const word of wordsOf(2)) {
       window.scrollTo(0, 0);
@@ -140,6 +140,20 @@ test.for([
     expect(dataset["room"], "a script that fails shows them").toBeUndefined();
   },
 );
+
+test("on a low screen the next word comes into sight as soon as the time to repeat begins", async () => {
+  await page.viewport(320, 480);
+  const { audio, motion } = await open(2, { motion: new FakeRideMotion(true) });
+  await press("Play");
+  const words = wordsOf(2);
+  for (const [index, next] of words.slice(1).entries()) {
+    await act(() => audio.finish());
+    await glide(motion, 1800);
+    expect(covered(next), `${next.dataset["word"]} comes next`).toBeLessThanOrEqual(2);
+    expect(covered(words[index] ?? next), "the word to repeat stays").toBeLessThanOrEqual(2);
+    await glide(motion, 250);
+  }
+});
 
 test("when a clip failed on a low screen, the page ends at the top, where it says so", async () => {
   await page.viewport(320, 568);

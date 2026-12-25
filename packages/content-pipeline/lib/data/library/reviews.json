@@ -4706,6 +4706,29 @@
       "date": "2026-12-24"
     }
   ],
+  "intro-already": [
+    {
+      "textHash": "b64f8d80d9234f99f6e8f19d2b2facc285b9a48f30cb10bb8c5d19e4c777b37b",
+      "backTranslation": {
+        "line": "Already. (Said alone, it is a fragment: it can mean \"already / done\", or \"and then...?\" / \"and...\" leading into something else. Unclear without context.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 1,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The word is correct for \"already\", but locals rarely say it alone: it normally follows a verb, and on its own it can also sound like \"and then?\". It works as a single-word sound example, not as a complete spoken line."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "intro-baht": [
     {
       "textHash": "f218c635f9a0382dcd8b2ecef308ca16bf6e70ec4b30b310ef3964851bbc5724",

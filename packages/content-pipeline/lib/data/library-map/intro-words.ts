@@ -1,6 +1,6 @@
 import type { IntroWord } from "./types.ts";
 
-/** The words of the Sound Spelling intro, all from chapter 07 Lesson 0. */
+/** The words of the Sound Spelling intro. `proposals` has the ones that left it, because ids are permanent. */
 export const introWords: readonly IntroWord[] = [
   { id: "intro-rice", screen: "Tone changes meaning", meaning: "rice", soundSpelling: "kâao" },
   { id: "intro-white", screen: "Tone changes meaning", meaning: "white", soundSpelling: "kǎao" },
@@ -33,10 +33,10 @@ export const introWords: readonly IntroWord[] = [
     soundSpelling: "kʉʉn",
   },
   {
-    id: "intro-exchange",
+    id: "intro-already",
     screen: "Four new vowel letters",
-    meaning: "exchange",
-    soundSpelling: "lɛ̂ɛk",
+    meaning: "already",
+    soundSpelling: "lɛ́ɛo",
   },
   { id: "intro-tell", screen: "Four new vowel letters", meaning: "tell", soundSpelling: "bɔ̀ɔk" },
   {
@@ -44,5 +44,11 @@ export const introWords: readonly IntroWord[] = [
     screen: "Four new vowel letters",
     meaning: "you, to a close friend",
     soundSpelling: "təə",
+  },
+  {
+    id: "intro-exchange",
+    screen: "Four new vowel letters",
+    meaning: "exchange",
+    soundSpelling: "lɛ̂ɛk",
   },
 ];

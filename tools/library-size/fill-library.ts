@@ -10,6 +10,7 @@ import {
   type Voice,
   type WordCard,
   soundIntroPack,
+  soundIntroScreens,
 } from "../../packages/content/index.ts";
 import {
   buildUps,
@@ -107,7 +108,9 @@ function introPack() {
     phrases: [],
     prices: [],
     dishes: [],
-    words: introWords.map(wordOf),
+    words: introWords
+      .filter(({ id }) => soundIntroScreens.flat().some((shown) => shown === id))
+      .map(wordOf),
   });
 }
 

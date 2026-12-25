@@ -57,7 +57,12 @@ export function SoundWord({
         aria-hidden="true"
         data-slot="sound-word"
         data-ride={ride.phase}
-        className="relative flex w-fit items-start font-sound font-semibold transition-none **:data-tone:transition-none"
+        data-to-repeat={said.isToRepeat}
+        className={cn(
+          "relative flex w-fit items-start font-sound font-semibold transition-none **:data-tone:transition-none",
+          "**:data-[slot=ball]:after:absolute **:data-[slot=ball]:after:inset-0 **:data-[slot=ball]:after:rounded-full **:data-[slot=ball]:after:bg-foreground **:data-[slot=ball]:after:opacity-0",
+          "motion-safe:data-[to-repeat=true]:**:data-[slot=ball]:after:animate-your-turn",
+        )}
         style={{ fontSize: size.word, lineHeight: `${size.wordLineHeight}px` }}
       >
         {syllables.map((syllable, index) => (

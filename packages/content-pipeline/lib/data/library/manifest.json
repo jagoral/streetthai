@@ -5325,11 +5325,11 @@
         },
         {
           "kind": "word",
-          "id": "intro-exchange",
+          "id": "intro-already",
           "situation": "The Sound Spelling intro, on the screen \"Four new vowel letters\"",
-          "intent": "Say \"exchange\" on its own.",
+          "intent": "Say \"already\" on its own.",
           "sentence": "statement",
-          "notes": ["Its Sound Spelling is lɛ̂ɛk."]
+          "notes": ["Its Sound Spelling is lɛ́ɛo."]
         },
         {
           "kind": "word",
@@ -5346,6 +5346,14 @@
           "intent": "Say \"you, to a close friend\" on its own.",
           "sentence": "statement",
           "notes": ["Its Sound Spelling is təə."]
+        },
+        {
+          "kind": "word",
+          "id": "intro-exchange",
+          "situation": "The Sound Spelling intro, on the screen \"Four new vowel letters\"",
+          "intent": "Say \"exchange\" on its own.",
+          "sentence": "statement",
+          "notes": ["Its Sound Spelling is lɛ̂ɛk."]
         }
       ],
       "buildUps": []

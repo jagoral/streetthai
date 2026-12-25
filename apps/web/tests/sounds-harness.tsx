@@ -132,6 +132,13 @@ export function ghost(): Element | null {
   return document.querySelector('[data-slot="tone-ghost"]');
 }
 
+/** The words that the Learner is to repeat now. */
+export function toRepeat(): readonly (string | undefined)[] {
+  return [...document.querySelectorAll<HTMLElement>("[data-word]")]
+    .filter((word) => word.querySelector('[data-to-repeat="true"]') !== null)
+    .map((word) => word.dataset["word"]);
+}
+
 export function rings(): number {
   return [
     ...document.querySelectorAll('[data-screen]:not([aria-hidden="true"]) [data-slot="ring"]'),

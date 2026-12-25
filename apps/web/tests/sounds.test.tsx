@@ -17,6 +17,7 @@ import {
   rings,
   swipe,
   title,
+  toRepeat,
   tops,
   wordOf,
   wordsArea,
@@ -40,6 +41,7 @@ test("Play says both words with a pause of 400 ms, and the line bends over in it
   expect(letters("intro-white")).toBeCloseTo(0.12);
   await act(() => audio.finish());
   await glide(motion, 200);
+  expect(toRepeat(), "nobody is asked to repeat here").toEqual([]);
   expect(ghost()).not.toBeNull();
   expect(ball("intro-white"), "its ball is not there yet").toBe(false);
   await glide(motion, 120);
@@ -237,6 +239,90 @@ test("Slower slows the clip that sounds and the ones after it", async () => {
   expect([audio.started.length, audio.speed < 1]).toEqual([2, true]);
 });
 
+test.for([
+  [2, "intro-shoulder", "intro-forest"],
+  [3, "intro-return", "intro-already"],
+] as const)(
+  "screen %i leaves time to repeat a word, and its ball rests there meanwhile",
+  async ([screen, first, second]) => {
+    const { audio, motion } = await open(screen);
+    await press("Play");
+    await sound(audio, motion, 1100);
+    const end = ballLeft(first);
+    await act(() => audio.finish());
+    await glide(motion, 1850);
+    expect([ball(first), ball(second), names()[0]]).toEqual([true, false, "Stop"]);
+    expect(toRepeat(), "its ball rings once").toEqual([first]);
+    expect(ballLeft(first), "it does not go back").toBeGreaterThanOrEqual(end);
+    expect(rings()).toBe(0);
+    await glide(motion, 100);
+    expect([ball(second), audio.started.length], "the next one comes near").toEqual([true, 1]);
+    expect(toRepeat()).toEqual([]);
+    await glide(motion, 100);
+    expect([ball(first), audio.started.length]).toEqual([false, 2]);
+  },
+);
+
+test("the last word is repeated too, while Next is there at once", async () => {
+  const { audio, motion } = await open(2);
+  await press("Play");
+  for (let word = 1; word < 5; word += 1) {
+    await act(() => audio.finish());
+    await glide(motion, 2050);
+  }
+  await act(() => audio.finish());
+  await glide(motion, 1500);
+  expect([names()[0], ball("intro-egg"), rings()]).toEqual(["Next", true, 0]);
+  await glide(motion, 700);
+  expect([ball("intro-egg"), rings()]).toEqual([false, 1]);
+  await press("Next");
+  expect(title()).toBe("Four new vowel letters");
+});
+
+test("with less motion the ball stands at the end of a full line while the word is repeated", async () => {
+  const { audio, motion } = await open(3, { motion: new FakeRideMotion(true) });
+  await press("Play");
+  await sound(audio, motion, 900);
+  const middle = ballLeft("intro-return");
+  await act(() => audio.finish());
+  await glide(motion, 100);
+  const line = wordOf("intro-return")?.querySelector('[data-slot="tone-stroke"]');
+  const { right } = line?.getBoundingClientRect() ?? new DOMRect();
+  expect(middle).toBeLessThan(right - 30);
+  expect(Math.abs(ballLeft("intro-return") - right)).toBeLessThan(15);
+  const [whole, filled] = ["path", '[data-slot="tone-fill"]'].map((part) =>
+    line?.querySelector(part)?.getAttribute("d"),
+  );
+  expect(filled).toBe(whole);
+});
+
+test("a word said with Slower leaves more time to repeat it", async () => {
+  const { audio, motion } = await open(3);
+  await press("Slower");
+  await press("Play");
+  await act(() => audio.finish());
+  await glide(motion, 2350);
+  expect(audio.started).toHaveLength(1);
+  await glide(motion, 100);
+  expect(audio.started).toHaveLength(2);
+});
+
+test("Stop, or a tap on the word, ends the time to repeat it at once", async () => {
+  const { audio, motion } = await open(3);
+  await press("Play");
+  await act(() => audio.finish());
+  await glide(motion, 500);
+  await press("lɛ́ɛo, high tone, already");
+  expect(audio.started).toHaveLength(2);
+  await act(() => audio.finish());
+  await press("Play");
+  await act(() => audio.finish());
+  await glide(motion, 500);
+  await press("Stop");
+  await glide(motion, 3000);
+  expect([audio.started.length, ball("intro-return"), names()[0]]).toEqual([3, false, "Done"]);
+});
+
 test("the female voice says and shows her own lines", async () => {
   const lines: string[] = [];
   const { audio } = await open(0, {
@@ -317,7 +403,7 @@ test("a screen reader hears each word with what it teaches and its tone", async 
       "gài, g as in sky, low tone, chicken",
       "kài, k as in kiss, low tone, egg",
       "kʉʉn, mid tone, give back",
-      "lɛ̂ɛk, falling tone, exchange",
+      "lɛ́ɛo, high tone, already",
       "bɔ̀ɔk, low tone, tell",
       "təə, mid tone, you (to a close friend)",
     ]
