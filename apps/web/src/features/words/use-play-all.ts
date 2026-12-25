@@ -11,10 +11,10 @@ import {
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import type { Clock } from "../../billing/clock.ts";
-import { useDeviceSwitch } from "../../lib/device-switch.ts";
+import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import { browserMotion, type RideMotion } from "../../ride/ride-motion.ts";
 import type { RowCard } from "../phrases/phrase-row.tsx";
-import type { EnglishFirst } from "./english-first.tsx";
+import type { EnglishFirst } from "./english-first.ts";
 import { distanceInto, GLIDE_MS, glideScroll } from "./glide-scroll.ts";
 import {
   noPlayAll,

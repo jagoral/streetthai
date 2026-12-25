@@ -24,7 +24,7 @@ import { createFirstSave } from "./features/saved/first-save.ts";
 import { createSavedStore } from "./features/saved/saved-store.ts";
 import { createSoundsMark } from "./features/sounds/sounds-mark.ts";
 import { createPlaceStore } from "./features/topics/places.ts";
-import { createEnglishFirst } from "./features/words/english-first.tsx";
+import { createEnglishFirst } from "./features/words/english-first.ts";
 import { createFocusReturn } from "./lib/focus-return.ts";
 import { createListScroll } from "./lib/list-scroll.ts";
 import { createScreenChange, landScreen } from "./lib/screen-change.ts";

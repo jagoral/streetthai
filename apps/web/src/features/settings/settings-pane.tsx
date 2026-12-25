@@ -1,9 +1,6 @@
 import { politeWords } from "@streetthai/content";
 import { useNavigate, type LinkProps } from "@tanstack/react-router";
-import {
-  useClickSoundsSetting,
-  type ClickSoundsSetting,
-} from "../../audio/click-sounds-setting.ts";
+import type { ClickSoundsSetting } from "../../audio/click-sounds-setting.ts";
 import type { BillingApiClient } from "../../billing/api-client.ts";
 import type { Clock } from "../../billing/clock.ts";
 import {
@@ -16,6 +13,7 @@ import {
 } from "../../billing/use-entitlement.ts";
 import { SwitchTrack } from "../../components/switch-track.tsx";
 import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.ts";
+import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import { cn } from "../../lib/utils.ts";
 import { ListPane, ListRow, listStageRowClassName, useRowSteps } from "../../stage/list-stage.tsx";
 import { keepFocus, useStageKeys } from "../../stage/stage-keys.ts";
@@ -109,7 +107,7 @@ interface ClickSoundsSwitchProps {
 }
 
 function ClickSoundsSwitch({ setting }: ClickSoundsSwitchProps) {
-  const isOn = useClickSoundsSetting(setting);
+  const isOn = useDeviceSwitch(setting);
   return (
     <button
       type="button"

@@ -1,26 +1,8 @@
 import { SwitchTrack } from "../../components/switch-track.tsx";
-import {
-  createDeviceSwitch,
-  useDeviceSwitch,
-  type DeviceSwitch,
-  type SettingStorage,
-} from "../../lib/device-switch.ts";
+import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import { cn } from "../../lib/utils.ts";
 import { ignoreHeldKey } from "../../stage/stage-keys.ts";
-
-/**
- * Whether a screen reader says the English of each word before Play all plays its Thai, off until the
- * Learner turns it on. Injected from the composition root (`router.tsx`) through the router context key
- * `englishFirst`.
- */
-export type EnglishFirst = DeviceSwitch;
-
-export function createEnglishFirst(openStorage: () => SettingStorage): EnglishFirst {
-  return createDeviceSwitch(openStorage, {
-    key: "streetthai.english-first.v1",
-    isOnAtFirst: false,
-  });
-}
+import type { EnglishFirst } from "./english-first.ts";
 
 export interface EnglishFirstSwitchProps {
   setting: EnglishFirst;

@@ -17,7 +17,7 @@ import { createDbConnection } from "../src/db/use-street-thai-db.ts";
 import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createFirstSave } from "../src/features/saved/first-save.ts";
 import { createSavedStore } from "../src/features/saved/saved-store.ts";
-import { createEnglishFirst } from "../src/features/words/english-first.tsx";
+import { createEnglishFirst } from "../src/features/words/english-first.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createListScroll } from "../src/lib/list-scroll.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";

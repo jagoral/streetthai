@@ -17,7 +17,7 @@ import { useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { hasPicture, TopicPicture } from "../topics/topic-picture.tsx";
 import { seePass } from "../topics/topic-words.ts";
-import { EnglishFirstSwitch } from "./english-first.tsx";
+import { EnglishFirstSwitch } from "./english-first-switch.tsx";
 import { PlayAllButton } from "./play-all-button.tsx";
 import { countSetWords, wordsOf, wordsTitle } from "./set-words.ts";
 import { rowsOf, usePlayAll, type PlayAllHere } from "./use-play-all.ts";

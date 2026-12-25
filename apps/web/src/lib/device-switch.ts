@@ -1,5 +1,3 @@
-import { useSyncExternalStore } from "react";
-
 /** A choice between on and off that belongs to the device, not to the account. */
 export interface DeviceSwitch {
   /** What it is until the Learner changes it. The server and the first render show it. */
@@ -55,8 +53,4 @@ export function createDeviceSwitch(
       return () => listeners.delete(listener);
     },
   };
-}
-
-export function useDeviceSwitch({ isOn, subscribe, isOnAtFirst }: DeviceSwitch): boolean {
-  return useSyncExternalStore(subscribe, isOn, () => isOnAtFirst);
 }
