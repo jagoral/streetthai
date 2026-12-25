@@ -1,8 +1,10 @@
+import type { ContentCatalog } from "@streetthai/content";
 import { afterEach, describe, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { placesKey } from "../src/features/topics/places.ts";
 import { mountApp, useAppPage, type AppSetup } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
+import { frozenCatalog } from "./frozen-pack.ts";
 import {
   boxOf,
   expectNoHorizontalOverflow,
@@ -97,11 +99,17 @@ test.each([
   [390, 844],
   [360, 640],
   [320, 568],
-])("at %i x %i the finished Home needs no scrolling", async (width, height) => {
+  [844, 390],
+  [667, 375],
+])("at %i x %i Repeat stands above the tab bar, without scrolling", async (width, height) => {
   await page.viewport(width, height);
-  await open("/", everyFree);
-  await expect.element(link("Repeat: How much is this?")).toBeVisible();
+  await open("/", freeIds(frozenCatalog), { content: frozenCatalog });
+  const repeat = page.getByRole("link", { name: /^Repeat: / });
+  await expect.element(repeat).toBeVisible();
+  expect(slots("path-stroke")).toBeGreaterThan(3);
   expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(height);
+  const bar = page.getByRole("navigation").element().getBoundingClientRect();
+  expect(boxOf(repeat.element()).bottom).toBeLessThanOrEqual(bar.top);
 });
 
 test("a finger hits the link in the sentence 22 px over and under its middle", async () => {
@@ -172,6 +180,10 @@ describe("on a desktop", () => {
 function open(path: string, opened: readonly string[], setup: AppSetup = {}) {
   const local = new Map([[placesKey, JSON.stringify({ opened, recent: opened })]]);
   return mountApp(path, { content: topicCatalog, local, ...setup });
+}
+
+function freeIds({ phrases }: ContentCatalog): readonly string[] {
+  return phrases.filter(({ access }) => access === "free").map(({ id }) => id);
 }
 
 function slots(name: string): number {

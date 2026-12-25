@@ -123,17 +123,17 @@ function SceneOnHome({
       )}
     >
       {isRepeat ? (
-        <>
+        <div className="shrink-0 sideways:flex sideways:gap-8">
           <FinishedNote
             id="home-scene"
             topics={topics}
             hasPaidAccess={hasPaidAccess}
             focusReturn={focusReturn}
-            className="pt-2 tall:pt-4"
-            titleClassName="text-ui-xl font-normal tall:text-ui-scene"
-            textClassName="pt-2 text-ui-lead"
+            className="pt-2 short:pt-0 sideways:flex-3 sideways:pt-0 tall:pt-4"
+            titleClassName="text-ui-xl font-normal short:text-[20px] short:leading-[28px] sideways:text-ui-lead-lg sideways:font-medium tall:text-ui-scene"
+            textClassName="pt-2 text-ui-lead short:text-ui-md sideways:pt-0.5 sideways:text-ui-sm"
           />
-          <div className="flex shrink-0 items-center gap-x-3 pt-5 tall:pt-8">
+          <div className="flex items-center gap-x-3 pt-5 short:pt-3 sideways:flex-2 sideways:pt-0 tall:pt-8">
             <TopicPicture
               topic={topic.id}
               drawing="small"
@@ -146,7 +146,7 @@ function SceneOnHome({
               </p>
             </div>
           </div>
-        </>
+        </div>
       ) : (
         <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 pt-2 tall:pt-4">
           <TopicPicture
@@ -162,7 +162,9 @@ function SceneOnHome({
           </div>
         </div>
       )}
-      <p className="shrink-0 pt-3 text-ui-sm sideways:pt-1 tall:pt-5">
+      <p
+        className={cn("shrink-0 pt-3 text-ui-sm sideways:pt-1 tall:pt-5", isRepeat && "short:pt-2")}
+      >
         <span aria-hidden="true">
           <span className="text-muted-foreground">{lead}</span> {meaning}
         </span>
