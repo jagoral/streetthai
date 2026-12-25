@@ -127,6 +127,17 @@ describe("gathering the evidence", () => {
     expect(lines["จอดตลาด"]).toEqual({ whole: 1, within: 2, commonerOrder: null });
   });
 
+  test("finds the count of a line whose last word ends like a particle", async () => {
+    const yoga = "เล่น=lên:f โยคะ=yoo:m-ká:h *";
+    const library = { ...start, texts: new Map([["joke", generatedDish({ line: yoga })]]) };
+    const evidence = await gatherEvidence(library, {
+      dictionary: linesOf([]),
+      subtitles: linesOf(["เล่นโยคะ"]),
+    });
+    expect(evidence.lines["เล่นโยคะ"]).toMatchObject({ whole: 1, within: 1 });
+    expect(JSON.stringify(evidenceDoubts(dishSaying(yoga), evidence))).not.toContain("counted");
+  });
+
   test("names another order only when it is said often and far more often", async () => {
     expect(await orderSaid(19)).toBeNull();
     expect(await orderSaid(20)).toBe("ตลาด จอด");

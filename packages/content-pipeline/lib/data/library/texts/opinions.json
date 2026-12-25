@@ -10,9 +10,9 @@
         "line": "อ๋อ=ɔ̌ɔ:r _ เข้าใจ=kâo:f-jai:m แล้ว=lɛ́ɛo:h *"
       },
       {
-        "meaning": "Really?",
-        "question": true,
-        "line": "จริง=jing:m เหรอ=rə̌ə:r *"
+        "meaning": "I want to try it.",
+        "question": false,
+        "line": "อยาก=yàak:l ลอง=lɔɔng:m ดู=duu:m *"
       }
     ]
   },
@@ -73,9 +73,9 @@
     "line": "ง่าย=ngâai:f=easy *",
     "replies": [
       {
-        "meaning": "Really?",
-        "question": true,
-        "line": "จริง=jing:m เหรอ=rə̌ə:r *"
+        "meaning": "It's difficult for me.",
+        "question": false,
+        "line": "เรา=rao:m ว่า=wâa:f ยาก=yâak:f นะ=ná:h *"
       },
       {
         "meaning": "You're good at it.",
@@ -95,9 +95,9 @@
         "line": "คิด=kít:h เหมือนกัน=mʉ̌an:r-gan:m *"
       },
       {
-        "meaning": "Really?",
-        "question": true,
-        "line": "จริง=jing:m เหรอ=rə̌ə:r *"
+        "meaning": "I want to go and see it.",
+        "question": false,
+        "line": "อยาก=yàak:l ไป=bpai:m ดู=duu:m *"
       }
     ]
   },

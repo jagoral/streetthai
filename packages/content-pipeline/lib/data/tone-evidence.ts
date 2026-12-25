@@ -45,6 +45,21 @@ export const toneEvidence: readonly ProvenTone[] = [
     source: wiktionary("จักรยาน", "jàk-grà-yaan"),
   },
   { word: "แล้วก็", tones: ["high", "falling"], source: wiktionary("แล้วก็", "lɛ́ɛo-gɔ̂ɔ") },
+  {
+    word: "วิศวกร",
+    tones: ["high", "low", "high", "mid"],
+    source: wiktionary("วิศวกร", "wít-sà-wá-gɔɔn"),
+  },
+  {
+    word: "กรกฎาคม",
+    tones: ["low", "high", "low", "mid", "mid"],
+    source: wiktionary("กรกฎาคม", "gà-rá-gà-daa-kom"),
+  },
+  {
+    word: "โปรแกรมเมอร์",
+    tones: ["mid", "mid", "falling"],
+    source: wiktionary("โปรแกรมเมอร์", "bproo-grɛm-mə̂ə"),
+  },
 ];
 
 function wiktionary(word: string, reading: string): ToneSource {
