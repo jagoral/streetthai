@@ -204,6 +204,16 @@ test("the number of opened phrases has the one that stands on Home, and goes up 
   await expect.element(count).toHaveTextContent("3 of 5 opened");
 });
 
+test("a sentence that a Build-up ended in counts as opened, and does not move Home", async () => {
+  const { places } = mountHome({ opened: ["how-much"] });
+  await expect.element(phrase("I'll take it to go, please.")).toBeVisible();
+  await expect.element(page.getByText("2 of 5 opened", { exact: true })).toBeVisible();
+  places.build({ id: "pay-by-scan" });
+  await expect.element(page.getByText("3 of 5 opened", { exact: true })).toBeVisible();
+  expect(coloured()).toEqual([true, true, false, true, false]);
+  await expect.element(phrase("I'll take it to go, please.")).toBeVisible();
+});
+
 test("Next phrase counts the phrase it leaves, also one that never played", async () => {
   const { places } = mountHome({ opened: ["how-much"] });
   const [, left, shown] = freeTopicPhrases().slice(

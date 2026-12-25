@@ -172,6 +172,7 @@ export function CardBody({
         isPlaying={isPlaying}
         onChoose={choose}
         steps={steps}
+        isAfterFoot={isInSteps && fit.isTall}
       />
       {card.cue !== undefined && (
         <div className={cn(lineRowsClassName, afterFootClassName)}>
@@ -215,10 +216,20 @@ interface ReplyRowsProps {
   isPlaying: boolean;
   onChoose: (reply: number, at: number) => void;
   steps?: Pick<StepsInCard, "last" | "isLast"> | undefined;
+  /** Whether they stand under the foot, because the page of steps is taller than the screen. */
+  isAfterFoot: boolean;
 }
 
 /** What they may say back, one row for each Reply Variant. The row of the large one is filled. */
-function ReplyRows({ card, voice, reply, isPlaying, onChoose, steps }: ReplyRowsProps) {
+function ReplyRows({
+  card,
+  voice,
+  reply,
+  isPlaying,
+  onChoose,
+  steps,
+  isAfterFoot,
+}: ReplyRowsProps) {
   if (card.replyVariants.length === 0) return null;
   const isAway = steps !== undefined && !steps.isLast;
   return (
@@ -231,6 +242,7 @@ function ReplyRows({ card, voice, reply, isPlaying, onChoose, steps }: ReplyRows
       className={cn(
         lineRowsClassName,
         afterFootClassName,
+        isAfterFoot && "order-1",
         isAway && "pointer-events-none invisible absolute inset-x-6 bottom-0",
       )}
     >

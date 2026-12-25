@@ -68,14 +68,14 @@ function BuildUpOnPhone() {
   const { audio, listScroll, slower, stage } = Route.useRouteContext();
   const voices = usePhraseVoices();
   const { save } = useSavedHere();
-  const { topic, sceneTitle, key, opensAt, opensWithReply, keepStep, openScene } = useBuildUpPage();
+  const { topic, following, key, opensAt, opensWithReply, keepStep, goOn } = useBuildUpPage();
   if (topic === undefined) return null;
   return (
     <BuildUpScreen
       key={key}
       buildUp={buildUp}
       topic={topic}
-      sceneTitle={sceneTitle}
+      following={following}
       audio={audio}
       slower={slower}
       voices={voices}
@@ -84,7 +84,10 @@ function BuildUpOnPhone() {
       save={save}
       isSettled={opensAt !== undefined}
       {...(opensAt === undefined ? {} : { opensAt, onStep: keepStep })}
-      onDone={openScene}
+      onDone={() => {
+        if (following === undefined) listScroll.returnTo(phrasesOf(topic.id));
+        goOn();
+      }}
       onBack={() => listScroll.returnTo(phrasesOf(topic.id))}
     />
   );
@@ -96,7 +99,7 @@ function BuildUpOnDesktop() {
   const here = usePlaces(places);
   const voices = usePhraseVoices();
   const { save } = useSavedHere();
-  const { topic, sceneTitle, key, opensAt, opensWithReply, keepStep, openScene } = useBuildUpPage();
+  const { topic, following, key, opensAt, opensWithReply, keepStep, goOn } = useBuildUpPage();
   const known = useAccess(access);
   if (topic === undefined) return null;
   return (
@@ -104,7 +107,7 @@ function BuildUpOnDesktop() {
       key={key}
       buildUp={buildUp}
       topic={topic}
-      sceneTitle={sceneTitle}
+      following={following}
       places={here}
       access={known}
       memory={stage}
@@ -116,7 +119,7 @@ function BuildUpOnDesktop() {
       startWithReply={opensWithReply ? 0 : undefined}
       isSettled={opensAt !== undefined}
       {...(opensAt === undefined ? {} : { opensAt, onStep: keepStep })}
-      onDone={openScene}
+      onDone={goOn}
     />
   );
 }

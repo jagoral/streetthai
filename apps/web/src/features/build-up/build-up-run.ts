@@ -106,10 +106,13 @@ export function canGoOn(run: BuildUpRun, steps: number): boolean {
   return run.step < steps - 1 || run.words === "still";
 }
 
+/** Where Next leads: to another step, to a phrase, or back to the Topic as Done. */
+export type OnwardTo = "step" | "phrase" | "topic";
+
 /** What the two buttons are called. On the last step Next leaves the Build-up, and says so. */
-export function buttonNames({ main, side }: StepButtons, isLast: boolean): ButtonNames {
+export function buttonNames({ main, side }: StepButtons, to: OnwardTo): ButtonNames {
   const names = { play: "Play", stop: "Stop" } as const;
-  const next = isLast ? "Next, to the Scene" : undefined;
+  const next = { step: undefined, phrase: "Next phrase", topic: "Done" }[to];
   return {
     main: main === "next" ? (next ?? "Next") : names[main],
     side: side === "next" ? (next ?? "Next, without playing") : names[side],

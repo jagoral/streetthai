@@ -63,12 +63,28 @@ export function startOfTopic(topic: TopicSummary, places: Places): NextPhrase | 
   return nextIn(phrasesIn(topic), places);
 }
 
-/** What a Build-up opens in the Scene it belongs to. It goes through the Scene as Home goes through all. */
-export function startOfScene({ phrases }: SceneSummary, places: Places): PhraseSummary | undefined {
-  return phraseToOpen(
-    phrases.map((phrase) => ({ phrase })),
-    places,
-  )?.phrase;
+/**
+ * What Next opens after the last step of a Build-up: a phrase that was not opened yet, in the Scene that the
+ * Build-up belongs to, or else in its Topic. The sentence that was just built is not new any more. `undefined`
+ * when every phrase of the Topic was opened.
+ */
+export function phraseAfterBuildUp(
+  topic: Pick<TopicSummary, "scenes">,
+  built: Pick<PhraseSummary, "id">,
+  places: Places,
+): PhraseSummary | undefined {
+  const scene = topic.scenes.find(({ phrases }) => phrases.some(({ id }) => id === built.id));
+  const known = placesAfter(places, built);
+  const walks = [scene?.phrases ?? [], topic.scenes.flatMap(({ phrases }) => phrases)];
+  for (const walk of walks) {
+    const next = newPhraseIn(
+      walk.map((phrase) => ({ phrase })),
+      places,
+      known,
+    );
+    if (next !== undefined) return next.phrase;
+  }
+  return undefined;
 }
 
 /** The Topic of the phrase that was opened last. */
@@ -80,9 +96,12 @@ export function topicOpenedLast(
   return walk[latestIn(walk, recent)]?.topic;
 }
 
+/** A sentence that was only built is never passed by, so a Build-up does not move the place. */
 function nextIn(walk: readonly Step[], places: Places): NextPhrase | undefined {
-  const step = phraseToOpen(walk, places);
-  return step && { ...step, isRepeat: openedIds(places).has(step.phrase.id) };
+  const { opened, recent } = places;
+  const step = phraseToOpen(walk, { opened, recent });
+  const known = openedIds(places);
+  return step && { ...step, isRepeat: walk.every(({ phrase }) => known.has(phrase.id)) };
 }
 
 /**
@@ -94,15 +113,18 @@ function phraseToOpen<Item extends Pick<NextPhrase, "phrase">>(
   walk: readonly Item[],
   places: Places,
 ): Item | undefined {
-  const { opened, recent } = places;
-  const known = openedIds(places);
-  const isNew = ({ phrase }: Item) => !known.has(phrase.id);
-  return (
-    walk.slice(latestIn(walk, opened) + 1).find(isNew) ??
-    walk.find(isNew) ??
-    walk[latestIn(walk, recent) + 1] ??
-    walk[0]
-  );
+  return newPhraseIn(walk, places) ?? walk[latestIn(walk, places.recent) + 1] ?? walk[0];
+}
+
+/** The first phrase of `walk` that is not in `known`, after the newest one that was opened, or from its start. */
+function newPhraseIn<Item extends Pick<NextPhrase, "phrase">>(
+  walk: readonly Item[],
+  places: Places,
+  known = places,
+): Item | undefined {
+  const ids = openedIds(known);
+  const isNew = ({ phrase }: Item) => !ids.has(phrase.id);
+  return walk.slice(latestIn(walk, places.opened) + 1).find(isNew) ?? walk.find(isNew);
 }
 
 /** Where the last of `ids` that is in `walk` stands there, or -1. */
