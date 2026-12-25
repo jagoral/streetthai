@@ -1,9 +1,11 @@
 import { useEffect, useId, useRef } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { PlayButton } from "../../components/play-button.tsx";
+import { SlowerToggle } from "../../components/slower-toggle.tsx";
 import { browserMotion, type RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { cn } from "../../lib/utils.ts";
+import { StageSlower } from "../../stage/stage-controls.tsx";
 import { bendLine } from "../price-drill/bend-line.ts";
 import type { PricesExit } from "../price-drill/prices-search.ts";
 import {
@@ -19,6 +21,7 @@ import { AnswerChoices, PickNow } from "./answer-choices.tsx";
 import { lineOf, type AskedAnswer } from "./answer-run.ts";
 import { AnswerWords } from "./answer-words.tsx";
 import { asks, couldNotPlay, howItWorks, leadIn, spokenResult } from "./answers-words.ts";
+import { useSlowReplay } from "./use-slow-replay.ts";
 
 export interface AnswerQuestionScreenProps {
   question: AskedAnswer;
@@ -59,7 +62,15 @@ export function AnswerQuestionScreen({
   const { said, meaning, choices, voice } = question;
   const line = lineOf(question);
   const url = line.clip?.url ?? "";
-  const { playback, sound, isHeard, play } = useFirstHearing({ audio, url, playsByItself, motion });
+  const isAnswered = pick !== undefined;
+  const slow = useSlowReplay();
+  const { playback, sound, isHeard, play } = useFirstHearing({
+    audio,
+    url,
+    playsByItself,
+    playbackRate: slow.playbackRate,
+    motion,
+  });
   const ride = useBallRide({ playback, line, motion });
   const area = useRef<HTMLElement>(null);
   const result = useRef<HTMLParagraphElement>(null);
@@ -69,10 +80,13 @@ export function AnswerQuestionScreen({
   const bend = useRef<(() => void) | undefined>(undefined);
   const titleId = useId();
   const taskId = useId();
-  const isAnswered = pick !== undefined;
   const isFailed = playback.status === "failed";
   const isSilent = isFailed && !isAnswered;
   const playLabel = `Play the answer, ${voice} voice`;
+  const slower = {
+    slower: slow.isSlower,
+    onSlowerChange: (isSlower: boolean) => slow.turn(isSlower, playback),
+  };
 
   useEffect(() => {
     (isAnswered ? result : area).current?.focus({ preventScroll: true });
@@ -145,10 +159,13 @@ export function AnswerQuestionScreen({
           >
             <PillButton
               onClick={onNext}
-              className="min-w-0 flex-1 animate-ball-to-pill @max-[10rem]:px-1"
+              className="min-w-0 flex-1 animate-ball-to-pill @max-[15rem]:px-1"
             >
               Next
             </PillButton>
+            <div className="@max-[13rem]:hidden">
+              <SlowerToggle {...slower} />
+            </div>
             <div className="motion-safe:animate-in motion-safe:duration-260 motion-safe:ease-settle motion-safe:fade-in-0 motion-safe:zoom-in-75">
               {isFailed ? (
                 <TryAgainButton onClick={play} />
@@ -213,6 +230,11 @@ export function AnswerQuestionScreen({
               </>
             )}
           </p>
+        )}
+        {isAnswered && (
+          <div className="-mx-2 hidden pt-3 @max-[13rem]:block">
+            <StageSlower {...slower} />
+          </div>
         )}
         <div
           ref={answered}

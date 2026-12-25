@@ -11,7 +11,7 @@ import {
 import { cn } from "../../lib/utils.ts";
 import type { BallRide } from "../../ride/use-ball-ride.ts";
 import { meantWords } from "../phrases/word-meanings.ts";
-import { answerWordSize, meaningGap } from "./answer-word-size.ts";
+import { answerWordSize, meaningGap, spaceBeforeLastTwo } from "./answer-word-size.ts";
 
 export interface AnswerWordsProps {
   line: VendorLine;
@@ -43,9 +43,9 @@ export function AnswerWords({ line, largest, ride, ring = true }: AnswerWordsPro
     return () => observer.disconnect();
   }, [phrase]);
 
-  const size = phraseSizeAt(
-    answerWordSize({ syllables: line.syllables, meanings: widths, width, largest }),
-  );
+  const row = { syllables: line.syllables, meanings: widths, width };
+  const size = phraseSizeAt(answerWordSize({ ...row, largest }));
+  const space = spaceBeforeLastTwo(row, size.word);
 
   return (
     <div ref={phrase} data-slot="answer-words" data-ride={ride.phase} className="relative">
@@ -59,7 +59,7 @@ export function AnswerWords({ line, largest, ride, ring = true }: AnswerWordsPro
         style={toneLineStyle(size, gaps)}
       >
         {words.map(({ from, syllables, meaning }, index) => (
-          <li key={from}>
+          <li key={from} style={{ marginRight: index === words.length - 3 ? space : undefined }}>
             <span
               className="flex flex-wrap"
               style={{ paddingRight: index < words.length - 1 ? `${gaps.word}em` : undefined }}

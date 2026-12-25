@@ -103,6 +103,31 @@ test("a wrong pick says what they answered and what was picked", async () => {
   expect([...mounted.missed.read()]).toEqual([["where-toilet", meaning]]);
 });
 
+test("Slower comes after the pick, plays the answer slowly at once, and is off again at the next one", async () => {
+  const mounted = mountAnswers();
+  const { audio } = mounted;
+  const slower = page.getByRole("button", { name: "Slower" });
+  await expect.element(play()).toBeVisible();
+  await expect.element(slower).not.toBeInTheDocument();
+  await answer(mounted);
+  const heard = audio.started.length;
+  const clip = audio.started.at(-1);
+  await slower.click();
+  await expect.element(slower).toHaveAttribute("aria-pressed", "true");
+  expect(audio.started.slice(heard)).toEqual([clip]);
+  expect(audio.speed).toBe(0.75);
+  await slower.click();
+  expect(audio.speed).toBe(1);
+  await slower.click();
+  expect(audio.speed).toBe(0.75);
+  expect(audio.started.slice(heard)).toEqual([clip, clip]);
+  audio.finish();
+  await next().click();
+  await answer(mounted, true);
+  expect(audio.speed).toBe(1);
+  await expect.element(slower).toHaveAttribute("aria-pressed", "false");
+});
+
 test("a clip that cannot load offers Try again and Skip, and a skipped answer leaves the count", async () => {
   const { audio } = mountAnswers();
   await play().click();
