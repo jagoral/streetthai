@@ -4,6 +4,7 @@ import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { PriceDrillScreen } from "../src/features/price-drill/price-drill-screen.tsx";
+import { createStageMemory, type StageMemory } from "../src/stage/stage-memory.ts";
 import { centreOf, expectNear, mountPaths, slot, useRidePage } from "./ball-ride-harness.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
@@ -210,6 +211,23 @@ test.each([
   expectTargets(mainOf());
 });
 
+test("a tap on Play just after the clip started by itself does not stop it", async () => {
+  const { audio, motion } = mountDrill();
+  await hear(audio, "female");
+  await page.getByRole("button", { name: "20 baht" }).click();
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect.element(page.getByText("2 of 15")).toBeVisible();
+  motion.advance();
+  motion.advance(700);
+  await expect.element(play("male")).toHaveAttribute("aria-pressed", "true");
+  const { stops } = audio;
+  await play("male").click();
+  expect([audio.started.length, audio.stops]).toEqual([2, stops]);
+  await expect.element(play("male")).toHaveAttribute("aria-pressed", "true");
+  audio.finish();
+  await expect.poll(tileStates).toEqual(["live", "live", "live", "live"]);
+});
+
 test("in StrictMode, which runs effects twice, the next clip starts once and Play stops it", async () => {
   const { audio, motion } = mountDrill({ isStrict: true });
   await hear(audio, "female");
@@ -220,6 +238,8 @@ test("in StrictMode, which runs effects twice, the next clip starts once and Pla
   motion.advance(700);
   await expect.element(play("male")).toHaveAttribute("aria-pressed", "true");
   expect(audio.started).toHaveLength(2);
+  motion.advance();
+  motion.advance(700);
   await play("male").click();
   await expect.element(play("male")).toHaveAttribute("aria-pressed", "false");
 });
@@ -235,15 +255,25 @@ interface MountOptions {
   items?: readonly PriceItem[];
   motion?: FakeRideMotion;
   isStrict?: boolean;
+  memory?: StageMemory;
 }
 
 function mountDrill({
   items = prices,
   motion = new FakeRideMotion(),
   isStrict = false,
+  memory = createStageMemory(),
 }: MountOptions = {}): MountedDrill {
   const audio = new FakeAudioPlayer();
-  const drill = <PriceDrillScreen prices={items} audio={audio} exit={toPhrases} motion={motion} />;
+  const drill = (
+    <PriceDrillScreen
+      prices={items}
+      audio={audio}
+      memory={memory}
+      exit={toPhrases}
+      motion={motion}
+    />
+  );
   mountPaths({
     initialPath: "/prices",
     routes: [

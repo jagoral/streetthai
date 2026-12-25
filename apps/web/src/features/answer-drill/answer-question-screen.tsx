@@ -21,7 +21,7 @@ import { AnswerChoices, PickNow } from "./answer-choices.tsx";
 import { lineOf, type AskedAnswer } from "./answer-run.ts";
 import { AnswerWords } from "./answer-words.tsx";
 import { asks, couldNotPlay, howItWorks, leadIn, spokenResult } from "./answers-words.ts";
-import { useSlowReplay } from "./use-slow-replay.ts";
+import { useSlowerEnd, useSlowReplay } from "./use-slow-replay.ts";
 
 export interface AnswerQuestionScreenProps {
   question: AskedAnswer;
@@ -71,6 +71,7 @@ export function AnswerQuestionScreen({
     replay: slow.options,
     motion,
   });
+  useSlowerEnd(slow, playback.status);
   const ride = useBallRide({ playback, line, motion });
   const area = useRef<HTMLElement>(null);
   const result = useRef<HTMLParagraphElement>(null);

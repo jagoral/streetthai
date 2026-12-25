@@ -1,4 +1,5 @@
 import type { PriceItem } from "@streetthai/content";
+import type { StageMemory } from "../../stage/stage-memory.ts";
 import { inOtherVoice, questionsInTurns, type PriceQuestion } from "./price-questions.ts";
 import { missedPrices, type MissedPrice, type PriceRound } from "./price-run.ts";
 
@@ -80,3 +81,21 @@ export function scoreOf(turns: PriceTurns): PriceScore {
       : [questions.length, stillMissed(turns).length];
   return { heard: of - missed, of };
 }
+
+/** Keeps an unfinished run for this visit. A finished one is forgotten, so the next starts at 1. */
+export function keepTurns(memory: StageMemory, turns: PriceTurns): void {
+  if (turns.round.index < turns.round.questions.length) keptRuns.set(memory, turns);
+  else keptRuns.delete(memory);
+}
+
+/** The unfinished run of this visit, unless one of its prices is not among `prices` any more. */
+export function keptTurns(
+  memory: StageMemory,
+  prices: readonly PriceItem[],
+): PriceTurns | undefined {
+  const ids = new Set(prices.map(({ id }) => id));
+  const kept = keptRuns.get(memory);
+  return kept?.questions.every(({ id }) => ids.has(id)) === true ? kept : undefined;
+}
+
+const keptRuns = new WeakMap<StageMemory, PriceTurns>();
