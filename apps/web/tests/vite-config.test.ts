@@ -105,9 +105,9 @@ test("the service worker build fails loudly when Nitro has not set its public ou
   ).toThrow(expect.objectContaining({ name: "ServiceWorkerBuildError" }));
 });
 
-test("a live build stops while a free Topic is missing, and other builds load the committed packs", async () => {
+test("a live build stops until a native speaker has checked the sound, and other builds load the committed packs", async () => {
   await expect(loadBuildContent("live")).rejects.toThrow(
-    "The free Topic introducing-yourself is missing",
+    "The pack introducing-yourself cannot go live: no native speaker has checked its sound.",
   );
   for (const mode of ["internal", "user-testing"] as const) {
     const content = await loadBuildContent(mode);

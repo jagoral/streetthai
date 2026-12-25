@@ -346,6 +346,305 @@
     ]
   },
   {
+    "id": "introducing-yourself",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "topic": {
+      "title": "Introducing yourself",
+      "access": "free",
+      "story": "The new neighbour, Bee, sits down at Lek's too. You tell each other your names and where you are from. Then Bee asks what you do.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "your-name",
+          "title": "Your name",
+          "phrases": [
+            "my-name-sam",
+            "and-you",
+            "whats-your-name",
+            "sorry-what",
+            "say-that-again",
+            "nice-to-meet-you"
+          ]
+        },
+        {
+          "id": "where-are-you-from",
+          "title": "Where are you from?",
+          "phrases": ["where-from", "from-uk", "on-holiday", "live-here"]
+        },
+        {
+          "id": "what-do-you-do",
+          "title": "What do you do?",
+          "phrases": [
+            "what-do-you-do",
+            "work-online",
+            "im-a-teacher",
+            "work-at-a-company",
+            "studying",
+            "retired"
+          ]
+        }
+      ],
+      "bestKnown": "whats-your-name",
+      "strokes": {
+        "male": [
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ]
+      },
+      "hasPreviewAudio": true
+    },
+    "phrases": [
+      {
+        "id": "my-name-sam",
+        "status": "generated",
+        "meaning": "My name's Sam.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "and-you",
+        "status": "generated",
+        "meaning": "And you?",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "whats-your-name",
+        "status": "generated",
+        "meaning": "What's your name?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "sorry-what",
+        "status": "generated",
+        "meaning": "Sorry, what was that?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "say-that-again",
+        "status": "generated",
+        "meaning": "Could you say that again?",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "nice-to-meet-you",
+        "status": "generated",
+        "meaning": "Nice to meet you.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "where-from",
+        "status": "generated",
+        "meaning": "Where are you from?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "from-uk",
+        "status": "generated",
+        "meaning": "I'm from the UK.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "on-holiday",
+        "status": "generated",
+        "meaning": "I'm here on holiday.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "live-here",
+        "status": "generated",
+        "meaning": "I live here.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "what-do-you-do",
+        "status": "generated",
+        "meaning": "What do you do?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "work-online",
+        "status": "generated",
+        "meaning": "I work online.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "im-a-teacher",
+        "status": "generated",
+        "meaning": "I'm a teacher.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "work-at-a-company",
+        "status": "generated",
+        "meaning": "I work at a company.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "studying",
+        "status": "generated",
+        "meaning": "I'm studying.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "retired",
+        "status": "generated",
+        "meaning": "I'm retired.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      }
+    ],
+    "words": [
+      {
+        "id": "from-australia",
+        "status": "generated",
+        "meaning": "I'm from Australia.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-canada",
+        "status": "generated",
+        "meaning": "I'm from Canada.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-france",
+        "status": "generated",
+        "meaning": "I'm from France.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-germany",
+        "status": "generated",
+        "meaning": "I'm from Germany.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-india",
+        "status": "generated",
+        "meaning": "I'm from India.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-japan",
+        "status": "generated",
+        "meaning": "I'm from Japan.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-poland",
+        "status": "generated",
+        "meaning": "I'm from Poland.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-the-us",
+        "status": "generated",
+        "meaning": "I'm from the US.",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "holdsFirstConversation": true,
+    "buildUps": []
+  },
+  {
     "id": "first-days",
     "automatedChecksPassed": true,
     "spotCheck": null,
