@@ -73,7 +73,8 @@ test("Next phrase opens and plays the next one, through every free Scene, and st
   const next = page.getByRole("button", { name: "Next phrase" });
   for (const { id, meaning } of [...inOrder.slice(1), ...inOrder.slice(0, 1)]) {
     await next.click();
-    await expect.element(phrase(meaning)).toBeVisible();
+    const isAgain = id === inOrder[0]?.id;
+    await expect.element(phrase(isAgain ? `Repeat from ${meaning}` : meaning)).toBeVisible();
     await expect.poll(() => audio.started.at(-1)).toBe(phraseCard(id).lines.male.clip?.url);
     expect(places.read().recent.at(-1)).toBe(id);
   }
@@ -89,6 +90,19 @@ test("a phrase counts as opened once it plays, and the ball stays with it", asyn
   expect(places.read().opened).toEqual(["not-spicy"]);
   await expect.element(phrase("Not spicy, please.")).toBeVisible();
   await expect.element(page.getByText("1 of 5")).toBeInTheDocument();
+});
+
+test("Next phrase counts the phrase it leaves, also one that never played", async () => {
+  const { places } = mountHome({ opened: ["how-much"] });
+  const [, left, shown] = freeTopicPhrases().slice(
+    freeTopicPhrases().findIndex(({ id }) => id === "how-much"),
+  );
+  if (left === undefined || shown === undefined) throw new Error("the Topic has no more phrases");
+  await expect.element(phrase(left.meaning)).toBeVisible();
+  expect(places.read().opened).toEqual(["how-much"]);
+  await page.getByRole("button", { name: "Next phrase" }).click();
+  await expect.element(phrase(shown.meaning)).toBeVisible();
+  expect(places.read().opened).toEqual(["how-much", left.id, shown.id]);
 });
 
 test("Home goes on where the Learner was, with the strokes before it in colour", async () => {

@@ -46,8 +46,8 @@ export interface HomeStageProps extends HomeSource, HomeContent {
 
 /**
  * Home on a desktop: the next phrase of the Learner's Scene as large as the window allows, ready to play.
- * It counts as opened once it plays. Next phrase opens the one after it and plays it, on into the next
- * Scene and Topic. The polite word is the learner's saved one. Play and Slower stand on the left, and
+ * It counts as opened once it plays, or once the Learner goes on from it. Next phrase opens the one after it
+ * and plays it, on into the next Scene and Topic. The polite word is the learner's saved one. Play and Slower stand on the left, and
  * Next phrase keeps its place on the right margin, also while a sound error shows.
  */
 export function HomeStage({
