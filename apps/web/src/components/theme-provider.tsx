@@ -1,3 +1,4 @@
+import { designTokens } from "@streetthai/ui";
 import { ScriptOnce } from "@tanstack/react-router";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
@@ -19,6 +20,8 @@ export interface ThemeProviderProps {
 export interface ThemeState {
   theme: Theme;
   setTheme: (theme: Theme) => void;
+  /** Whether the stored choice has been read. Until then `theme` is the default. */
+  isRead: boolean;
 }
 
 /**
@@ -58,7 +61,7 @@ export function ThemeProvider({
   };
 
   return (
-    <ThemeContext value={{ theme, setTheme }}>
+    <ThemeContext value={{ theme, setTheme, isRead: mounted }}>
       <ScriptOnce>{themeScript(storageKey, defaultTheme) + beforePaint}</ScriptOnce>
       {children}
     </ThemeContext>
@@ -79,7 +82,11 @@ export function shownTheme(): PaintedTheme {
 
 const darkQuery = "(prefers-color-scheme: dark)";
 
-const ThemeContext = createContext<ThemeState>({ theme: "system", setTheme: () => {} });
+const ThemeContext = createContext<ThemeState>({
+  theme: "system",
+  setTheme: () => {},
+  isRead: false,
+});
 
 function themeScript(storageKey: string, defaultTheme: Theme): string {
   const key = JSON.stringify(storageKey);
@@ -93,9 +100,24 @@ function applyTheme(theme: Theme): void {
   const resolved =
     theme === "system" ? (window.matchMedia(darkQuery).matches ? "dark" : "light") : theme;
   const root = document.documentElement;
-  root.classList.remove("light", "dark");
-  root.classList.add(resolved);
+  if (!root.classList.contains(resolved)) {
+    root.dataset.themeChange = "";
+    root.classList.remove("light", "dark");
+    root.classList.add(resolved);
+    void getComputedStyle(document.body).backgroundColor;
+    delete root.dataset.themeChange;
+  }
   root.style.colorScheme = resolved;
+  paintBrowserBar(resolved);
+}
+
+/** Gives the browser bar the colour of the page, before the tags in the head that follow the device. */
+function paintBrowserBar(theme: PaintedTheme): void {
+  const own = document.head.querySelector<HTMLMetaElement>('meta[name="theme-color"]:not([media])');
+  const bar = own ?? document.createElement("meta");
+  bar.name = "theme-color";
+  bar.content = designTokens[theme].color.background;
+  if (own === null) document.head.prepend(bar);
 }
 
 function readTheme(storageKey: string): string | null {

@@ -20,6 +20,7 @@ import { ListPane, ListRow, listStageRowClassName, useRowSteps } from "../../sta
 import { keepFocus, useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useLearnerVoice } from "../learner/use-learner-voice.ts";
+import { ThemeChoice } from "./theme-choice.tsx";
 
 export type SettingsPage = "account" | "pass" | "polite" | "help";
 
@@ -36,7 +37,7 @@ export interface SettingsPaneProps {
 
 /**
  * The Settings list left of the stage: the account, the Learner's access, the polite word and help, then
- * the switch for the click sounds.
+ * the theme and the switch for the click sounds.
  */
 export function SettingsPane({
   connection,
@@ -91,6 +92,11 @@ export function SettingsPane({
             }}
           />
         ))}
+        <ThemeChoice
+          device="device"
+          className="shrink-0 items-start py-2.5 pr-3 pl-3.5 text-ui-md grand:text-ui-lead-lg"
+          detailClassName="grand:text-ui-md grand:leading-5"
+        />
         <ClickSoundsSwitch setting={clickSoundsSetting} />
       </div>
     </ListPane>

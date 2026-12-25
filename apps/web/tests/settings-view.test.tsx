@@ -26,7 +26,10 @@ describe("the list", () => {
     await expect.element(row("Polite word Not set")).toBeVisible();
     await expect.element(row("Help and legal")).toHaveAttribute("href", "/settings/help");
     const main = page.getByRole("main").element();
-    expect(main.querySelectorAll("a, button")).toHaveLength(4);
+    const theme = page.getByRole("group", { name: "Theme" });
+    await expect.element(theme).toBeVisible();
+    expect(theme.element().querySelectorAll("button")).toHaveLength(3);
+    expect(main.querySelectorAll("a, button")).toHaveLength(4 + 3);
     expect(main.textContent).not.toMatch(/\bPro\b|\bplans?\b|monthly|annual|offline/i);
   });
 

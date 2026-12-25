@@ -21,6 +21,7 @@ import { SignInSteps } from "../account/sign-in-sheet.tsx";
 import type { SignIn } from "../account/use-sign-in.ts";
 import { useLearner } from "../learner/use-learner-voice.ts";
 import { PoliteWordRow } from "./polite-word-sheet.tsx";
+import { ThemeChoice } from "./theme-choice.tsx";
 import {
   SettingsExternalRow,
   SettingsLinkRow,
@@ -44,7 +45,7 @@ export interface SettingsViewProps {
 
 /**
  * The Settings tab: a plain list of rows that each show their value and open a screen or a sheet. It
- * lists only what exists today: the account, the Learner's access, the polite word, and help.
+ * lists only what exists today: the account, the Learner's access, the polite word, the theme, and help.
  */
 export function SettingsView(props: SettingsViewProps) {
   return (
@@ -109,6 +110,13 @@ function SettingsRows({
             onChoose={connection.learner.choose}
             sample={sample}
             motion={motion}
+          />
+        </li>
+        <li>
+          <ThemeChoice
+            device="phone"
+            className="min-h-14 py-2.5 pr-4.5 pl-3 text-ui-lead"
+            detailClassName="mt-0.5"
           />
         </li>
         <li className="pt-4.5">
