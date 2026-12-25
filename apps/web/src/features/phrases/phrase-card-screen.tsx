@@ -20,7 +20,6 @@ import {
 import { SaveButton, SaveMessage } from "../saved/save-button.tsx";
 import type { SavedHere } from "../saved/use-saved.tsx";
 import { TrailBar } from "../steps/trail-bar.tsx";
-import type { TrailSize } from "../steps/trail.ts";
 import { wordsTitle } from "../words/set-words.ts";
 import { CardBody } from "./card-body.tsx";
 import { OnwardKey } from "./onward-key.tsx";
@@ -28,7 +27,7 @@ import { PhraseMoreSheet } from "./phrase-more-sheet.tsx";
 import { PhrasePlayer } from "./phrase-player.tsx";
 import { PhraseSwipe, type PhraseNeighbours, type PhraseSwipeHand } from "./phrase-swipe.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
-import type { ScenePlace } from "./scene-place.ts";
+import { sceneTrail, type ScenePlace } from "./scene-place.ts";
 import { useLargeLine } from "./use-large-line.ts";
 
 export interface PhraseCardScreenProps {
@@ -47,6 +46,8 @@ export interface PhraseCardScreenProps {
   place?: PhrasePlace | undefined;
   /** Where the phrase stands in its Scene. Without it the page says nothing of a Scene. */
   scenePlace?: ScenePlace | undefined;
+  /** What a screen reader hears of the Scene when another phrase opens. */
+  sceneText?: string | undefined;
   onOpen?: (card: PhraseCard) => void;
   /** What Save shows and does, and the list to go back to. Without it there is no Save. */
   saved?: SavedHere | undefined;
@@ -94,6 +95,7 @@ export function PhraseCardScreen({
   nextId,
   place,
   scenePlace,
+  sceneText,
   onOpen = () => {},
   saved,
   topic,
@@ -160,7 +162,7 @@ export function PhraseCardScreen({
           </Link>
           {scenePlace !== undefined && saved?.save.message === undefined && (
             <div className="@container flex min-w-0 flex-1 justify-center">
-              <SceneTrail {...scenePlace} voice={voices.voice} />
+              <SceneTrail key={scenePlace.scene.id} {...scenePlace} voice={voices.voice} />
             </div>
           )}
           <div key={card.id} className="flex min-w-0 items-center">
@@ -241,6 +243,7 @@ export function PhraseCardScreen({
         {hasMoved &&
           place !== undefined &&
           `Phrase ${place.at} of ${place.of}: ${asTitle(card.meaning)}`}
+        {hasMoved && sceneText !== undefined && `. ${sceneText}`}
       </p>
     </ScreenFrame>
   );
@@ -270,9 +273,6 @@ function SceneTrail({ scene, at, voice }: SceneTrailProps) {
     />
   );
 }
-
-/** Seven phrases fit between Back and Save on the narrowest phone. Larger text takes the place of the line. */
-const sceneTrail: TrailSize = { stroke: 16, gap: 6, high: 10 };
 
 type BackProps = Pick<PhraseCardScreenProps, "topic" | "set" | "simple"> & Pick<SavedHere, "list">;
 

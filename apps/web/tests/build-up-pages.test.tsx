@@ -338,6 +338,7 @@ function click(element: Element): void {
 test.each([
   { width: 390, says: "The sentence is complete. Next: the phrases of “Iced tea and a snack”" },
   { width: 1024, says: "The sentence is complete." },
+  { width: 1200, says: "The sentence is complete." },
   { width: 1280, says: "The sentence is complete. Next: the phrases of “Iced tea and a snack”" },
 ])("at $width px the last step says: $says", async ({ width, says }) => {
   await page.viewport(width, 844);

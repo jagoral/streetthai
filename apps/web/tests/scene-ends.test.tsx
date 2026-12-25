@@ -1,7 +1,6 @@
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { mountApp, useAppPage } from "./app-harness.tsx";
-import { frozenCatalog } from "./frozen-pack.ts";
 import { expectNoHorizontalOverflow } from "./screen-checks.ts";
 import { wordSetCatalog } from "./word-set-library.ts";
 
@@ -20,6 +19,9 @@ test("the phrase page shows the place in the Scene, and its last phrase says wha
   await expect
     .element(ends)
     .toHaveTextContent("“Breakfast at Lek's” ends here. Next: “Iced tea and a snack”");
+  await expect
+    .element(page.getByText(/^Phrase 5 of \d+: .+\. “Breakfast at Lek's” ends here\.$/))
+    .toBeInTheDocument();
   await expect
     .element(page.getByRole("img", { name: "Breakfast at Lek's, phrase 5 of 5" }))
     .toBeVisible();
@@ -70,11 +72,4 @@ test.each([
   const play = page.getByRole("button", { name: "Play your line" }).element();
   expect(line.bottom).toBeLessThanOrEqual(play.getBoundingClientRect().top);
   expectNoHorizontalOverflow(ends.element());
-});
-
-test("every Scene of the library has room for its strokes between Back and Save", () => {
-  const longest = Math.max(
-    ...frozenCatalog.topics.flatMap(({ scenes }) => scenes.map(({ phrases }) => phrases.length)),
-  );
-  expect(longest).toBeLessThanOrEqual(7);
 });

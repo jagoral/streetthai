@@ -12,7 +12,7 @@ import { useReturnToRow } from "./also-say.tsx";
 import { PhraseCardScreen, type PhraseCardScreenProps } from "./phrase-card-screen.tsx";
 import { usePhraseVoices } from "./phrase-voices.tsx";
 import { SceneLine } from "./scene-line.tsx";
-import { scenePlaceOf } from "./scene-place.ts";
+import { sceneNews, scenePlaceOf } from "./scene-place.ts";
 import { useAtReplies } from "./use-at-replies.ts";
 import { usePhraseCards } from "./use-phrase-cards.ts";
 
@@ -53,6 +53,7 @@ export function PhrasePageOnPhone() {
   return (
     <PhraseCardScreen
       scenePlace={isInTopic ? scenePlaceOf(topic, card) : undefined}
+      sceneText={isInTopic ? sceneNews(topic, card)?.text : undefined}
       foot={isInTopic ? (other) => <SceneLine topic={topic} card={other} /> : undefined}
       card={card}
       topic={topic}

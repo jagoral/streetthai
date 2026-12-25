@@ -111,6 +111,8 @@ export function BuildUpStage({
   const shownButtons: StepButtons =
     reply === undefined ? buttons : { main: "next", side: sounds ? "stop" : "play" };
   const isWide = window.width >= 1200;
+  /** Whether there is room for a sentence of two or three lines between Next and Slower. */
+  const hasRoom = window.width >= 1280;
   const cardWord = cardWordSize(lines, window, reply === undefined ? card.firstRow : undefined);
 
   function toggle() {
@@ -179,8 +181,10 @@ export function BuildUpStage({
   const note = previewNote(reply?.line ?? buildUp.line);
   const ends = isLast && save.message === undefined && playback.status !== "failed" && (
     <SentenceEnds
-      sceneTitle={isWide ? sceneTitle : undefined}
-      className={isWide ? "min-w-0" : "-my-2.5 ml-auto min-w-0 text-right text-ui-sm"}
+      sceneTitle={hasRoom ? sceneTitle : undefined}
+      className={
+        hasRoom ? "ml-2 min-w-0" : "-my-2.5 ml-auto min-w-0 text-right text-ui-sm text-foreground"
+      }
     />
   );
 
@@ -234,7 +238,7 @@ export function BuildUpStage({
                 beside: (
                   <>
                     <StageClipError playback={playback} />
-                    {ends}
+                    {hasRoom && ends}
                   </>
                 ),
               })}
@@ -267,8 +271,11 @@ export function BuildUpStage({
             ) : (
               note !== undefined && <span className="shrink-0">{note}</span>
             )}
-            {!isWide && ends}
-            <SaveMessage save={save} className="ml-auto min-w-0 text-right" />
+            {!hasRoom && ends}
+            <SaveMessage
+              save={save}
+              className={cn("min-w-0 text-right", (hasRoom || !ends) && "ml-auto")}
+            />
           </div>
           <div className="grid">
             {steps.map(({ meaning }, index) => {

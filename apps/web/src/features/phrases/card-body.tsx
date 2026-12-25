@@ -182,7 +182,7 @@ export function CardBody({
           data-slot="card-foot"
           data-arrives={steps?.last}
           className={cn(
-            "pt-2 text-center empty:hidden",
+            "pt-5 text-center empty:hidden",
             steps !== undefined &&
               !steps.isLast &&
               "pointer-events-none invisible absolute inset-x-6 bottom-0",
