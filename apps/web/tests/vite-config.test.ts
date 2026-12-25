@@ -142,7 +142,7 @@ test("the app runs in the build mode whose content was checked, whatever an env 
   });
 });
 
-test("the four root tabs, the page that stands in for others, the Settings screens, every Topic page, loaded Phrase Card, exchange, Build-up, Word Set and dish page, the complete Sound Spelling intro, the price drill and the legal pages are prerendered through both Nitro routeRules and tanstackStart pages", async () => {
+test("the four root tabs, the page that stands in for others, the Settings screens, every Topic page, loaded Phrase Card, exchange, Build-up, Word Set and dish page, the complete Sound Spelling intro and First Conversation, the price drill and the legal pages are prerendered through both Nitro routeRules and tanstackStart pages", async () => {
   const catalog = createContentCatalog(BUILD_MODE, committedLibrary);
   const topicPages = catalog.topics.map(({ id }) => `/topics/${id}`);
   const phraseCards = catalog.phrases.map(({ id }) => `/phrases/${id}`);
@@ -170,6 +170,7 @@ test("the four root tabs, the page that stands in for others, the Settings scree
     ...(catalog.wordSets.length === 0 ? [] : ["/phrases/words"]),
     ...catalog.wordSets.map(({ id }) => `/phrases/words/${id}`),
     ...(catalog.hasSoundIntro ? ["/sounds"] : []),
+    ...(catalog.hasFirstConversation ? ["/hello"] : []),
     "/saved",
     "/food",
     ...dishPages,
@@ -191,6 +192,7 @@ test("the four root tabs, the page that stands in for others, the Settings scree
   const { filter } = tanstackStartOptions.prerender;
   expect(filter({ path: "/sounds" })).toBe(catalog.hasSoundIntro);
   expect(filter({ path: "/phrases/words/" })).toBe(catalog.wordSets.length > 0);
+  expect(filter({ path: "/hello" })).toBe(catalog.hasFirstConversation);
   expect(filter({ path: "/plans" })).toBe(true);
   expect(nitroOptions.routeRules).toEqual({
     ...indexingRules(BUILD_MODE),

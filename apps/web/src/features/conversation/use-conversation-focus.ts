@@ -1,0 +1,55 @@
+import { useEffect, useLayoutEffect, useRef, type RefObject } from "react";
+import { isAsking, type ConversationRun } from "./conversation-run.ts";
+
+export interface FocusOptions {
+  root: RefObject<HTMLElement | null>;
+  main: RefObject<HTMLButtonElement | null>;
+  run: ConversationRun;
+  isSettled: boolean;
+}
+
+export interface FocusPlaces {
+  readonly heading: RefObject<HTMLHeadingElement | null>;
+  /** The text of the line for a screen reader. */
+  readonly words: RefObject<HTMLParagraphElement | null>;
+}
+
+/**
+ * Gives the focus to the control that comes next: the main button after every step and every Play. Under a question of Bee it
+ * waits on the small Play button while Bee speaks, so that nothing is read over the clip, and goes to
+ * the title after that.
+ */
+export function useConversationFocus({ root, main, run, isSettled }: FocusOptions): FocusPlaces {
+  const heading = useRef<HTMLHeadingElement>(null);
+  const words = useRef<HTMLParagraphElement>(null);
+  const last = useRef(run);
+
+  useEffect(() => {
+    if (isSettled) (main.current ?? heading.current)?.focus({ preventScroll: true });
+  }, [isSettled, main]);
+
+  useLayoutEffect(() => {
+    const before = last.current;
+    last.current = run;
+    if (before === run) return;
+    const { activeElement, body } = document;
+    const isLost = activeElement === null || activeElement === body || before.place !== run.place;
+    const isAsked = run.turn !== before.turn && run.saying?.what === "line";
+    const isPassed = run.isOpen && !before.isOpen && before.saying === undefined;
+    const small = root.current?.querySelector<HTMLElement>('[data-slot="small-play"]') ?? null;
+    const focus = (element: HTMLElement | null | undefined) =>
+      element?.focus({ preventScroll: true });
+    if (!("key" in run.place)) {
+      if ("key" in before.place || run.place.part !== before.place.part) focus(heading.current);
+    } else if (run.showsWords && !before.showsWords) focus(words.current);
+    else if (before.isWriting && !run.isWriting && before.place === run.place) {
+      focus(root.current?.querySelector<HTMLElement>('[data-slot="write-name"]'));
+    } else if (isAsking(run)) {
+      if (isLost) focus(run.saying === undefined ? heading.current : small);
+      else if (activeElement === small && before.saying !== undefined && run.saying === undefined)
+        focus(heading.current);
+    } else if ((isLost || isAsked || isPassed) && !run.isWriting) focus(main.current);
+  }, [main, root, run]);
+
+  return { heading, words };
+}

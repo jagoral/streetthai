@@ -1,0 +1,643 @@
+import type { FirstConversation, Voice } from "@streetthai/content";
+import { useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
+import type { AudioPlayer } from "../../audio/audio-player.ts";
+import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
+import { soundStarts as appSoundStarts, type SoundStart } from "../../audio/sound-start.ts";
+import { iconButtonClassName } from "../../components/action-class.ts";
+import { Chevron } from "../../components/chevron.tsx";
+import { useVoiced } from "../../components/device-marks.tsx";
+import { cn } from "../../lib/utils.ts";
+import { browserMotion, type RideMotion } from "../../ride/ride-motion.ts";
+import { KeyHint } from "../../stage/stage-controls.tsx";
+import { useStageKeys } from "../../stage/stage-keys.ts";
+import { useStageWindow } from "../../stage/stage-window.ts";
+import { browserLandingMotion, type LandingMotion } from "../landing/landing-motion.ts";
+import { hiddenForStep } from "../steps/place-mark.tsx";
+import { StepPlayer } from "../steps/step-player.tsx";
+import { StepStagePlayer } from "../steps/step-stage-player.tsx";
+import { TrailBar } from "../steps/trail-bar.tsx";
+import type { TrailSize } from "../steps/trail.ts";
+import { Answers } from "./answers.tsx";
+import { ballBox, type BallGoal } from "./conversation-ball.ts";
+import {
+  type Note,
+  failedText,
+  gapWord,
+  hiddenLine,
+  hintsOf,
+  noteId,
+  noteOf,
+  spokenLine,
+  statusOf,
+  titleOfStep,
+  turnLabel,
+} from "./conversation-copy.ts";
+import { ConversationLine } from "./conversation-line.tsx";
+import { conversationLayout } from "./conversation-layout.ts";
+import {
+  hidesWords,
+  isAsking,
+  isListening,
+  isSamePlace,
+  type ConversationRun,
+  type Place,
+} from "./conversation-run.ts";
+import { noChoices, type Choices } from "./conversation-steps.ts";
+import { fitConversationLine } from "./line-fit.ts";
+import { NameButtons, NameField } from "./name-field.tsx";
+import { OwnLines } from "./own-lines.tsx";
+import { SmallLine } from "./small-line.tsx";
+import { SmallPlayer } from "./small-player.tsx";
+import { useConversationFocus } from "./use-conversation-focus.ts";
+import { useConversationMotion } from "./use-conversation-motion.ts";
+import { useConversation } from "./use-conversation.ts";
+import { usePageRoom } from "./use-page-room.ts";
+import { useTextRuler } from "./use-text-ruler.ts";
+import { nameWords } from "./word-names.ts";
+
+export interface ConversationScreenProps {
+  conversation: FirstConversation;
+  voice: Voice;
+  audio: AudioPlayer;
+  slower: SlowerStore;
+  motion?: RideMotion | undefined;
+  wordMotion?: LandingMotion | undefined;
+  soundStarts?: SoundStart;
+  firstPlace?: Place;
+  firstChoices?: Choices;
+  /** Whether the app knows which line the address asks for. The page from the server does not. */
+  isSettled?: boolean;
+  /** Whether it stands in a window of 64rem or more. */
+  isWide?: boolean;
+  onPlace?: ((place: Place) => void) | undefined;
+  onChoices?: ((choices: Choices) => void) | undefined;
+  /** Hears Back on the first line. */
+  onLeave: () => void;
+  onSkip: () => void;
+  /** Hears Go to Home. */
+  onDone: () => void;
+}
+
+/**
+ * The First Conversation. The Learner and their neighbour pass one ball to each other, and whoever has it
+ * speaks. A phone shows it in a column, and a desktop over the whole window with the same parts.
+ */
+export function ConversationScreen({
+  conversation,
+  voice,
+  audio,
+  slower,
+  motion = browserMotion,
+  wordMotion = browserLandingMotion,
+  soundStarts = appSoundStarts,
+  firstPlace = theStart,
+  firstChoices = noChoices,
+  isSettled = true,
+  isWide = false,
+  onPlace,
+  onChoices = ignore,
+  onLeave,
+  onSkip,
+  onDone,
+}: ConversationScreenProps) {
+  const root = useRef<HTMLDivElement>(null);
+  const layer = useRef<HTMLDivElement>(null);
+  const ball = useRef<HTMLSpanElement>(null);
+  const main = useRef<HTMLButtonElement>(null);
+  const noteBefore = useRef<() => void>(ignore);
+  const talk = useConversation({
+    conversation,
+    voice,
+    audio,
+    slower,
+    motion,
+    soundStarts,
+    firstPlace,
+    firstChoices,
+    onChoices,
+    onLeave,
+    onBefore: () => noteBefore.current(),
+  });
+  const { run, step, before, own, all, buttons, names, send } = talk;
+  const { place, saying, choices } = run;
+  const voiced = useVoiced();
+  const window = useStageWindow();
+  const isSlower = useSlower(slower);
+  const look = conversationLayout(usePageRoom(root, isWide), {
+    isWide,
+    scale: isWide ? window.scale : 1,
+    run,
+    step,
+  });
+  const openAt = all.findIndex(({ key }) => key === step?.key);
+  const ruler = useTextRuler(look.meaningSize);
+  const fitted = useMemo(
+    () => step && fitConversationLine(step, run, look.line, ruler),
+    [look.line, ruler, run, step],
+  );
+  const wordNames = useMemo(() => {
+    const isFirst = before !== undefined && openAt === 0;
+    return nameWords(isFirst ? [before, ...all] : all)[isFirst ? 1 : openAt];
+  }, [all, before, openAt]);
+  const saidRow = typeof saying?.what === "number" ? saying.what : undefined;
+  const ownFits = useMemo(
+    () =>
+      step === undefined
+        ? own.map((one, row) =>
+            fitConversationLine(one, { choices, isOpen: row !== saidRow }, look.ownLine, ruler),
+          )
+        : [],
+    [choices, look.ownLine, own, ruler, saidRow, step],
+  );
+
+  const space = look.spaceAround(fitted);
+
+  const goal = goalOf({ run, step, fitted, own, ownFits });
+  useLayoutEffect(() => {
+    globalThis.window.scrollTo({ top: 0, behavior: "instant" });
+  }, [place]);
+  noteBefore.current = useConversationMotion({
+    root,
+    layer,
+    ball,
+    goal,
+    clipTime: talk.clipTime,
+    change: run.change,
+    motion,
+    wordMotion,
+    onLanded: () => send({ type: "landed" }),
+  });
+  const { heading, words } = useConversationFocus({ root, main, run, isSettled });
+
+  const told = useRef<Place | undefined>(undefined);
+  useEffect(() => {
+    if (told.current !== undefined && isSamePlace(told.current, place)) return;
+    told.current = place;
+    onPlace?.(place);
+  }, [onPlace, place]);
+
+  const asks = isAsking(run);
+  useStageKeys(
+    !isWide || step === undefined || run.isWriting
+      ? {}
+      : {
+          " ": talk.toggle,
+          Enter: talk.goOn,
+          ArrowRight: talk.goOn,
+          ArrowLeft: () => send({ type: "back" }),
+          Escape: onSkip,
+          ...(step.key === "ask-work" &&
+            asks &&
+            Object.fromEntries(
+              conversation.occupations.map(({ id }, at) => [
+                `${at + 1}`,
+                () => send({ type: "chose-occupation", occupation: id }),
+              ]),
+            )),
+        },
+    takesKey,
+  );
+
+  const status = saying === undefined ? statusNow({ run, step, voice }) : "";
+  const placeName = "key" in place ? `${place.part}-${place.key}` : place.part;
+
+  return (
+    <div
+      ref={root}
+      {...voiced}
+      data-slot="conversation"
+      data-settled={isSettled}
+      className={cn(
+        "relative isolate mx-auto w-full text-foreground",
+        isWide ? "max-w-354" : "max-w-120",
+      )}
+    >
+      <main
+        className={cn(
+          "flex min-h-dvh flex-col pt-[env(safe-area-inset-top,0px)] pb-[max(8px,env(safe-area-inset-bottom,0px))]",
+          hiddenForStep,
+        )}
+        style={{ paddingInline: look.pad }}
+      >
+        <header
+          className={cn(
+            "grid shrink-0 grid-cols-[1fr_auto_1fr] items-center",
+            isWide ? "-mx-3 min-h-22" : "-mx-3 min-h-13",
+          )}
+        >
+          <button
+            type="button"
+            aria-label="Back"
+            aria-keyshortcuts={isWide ? "ArrowLeft" : undefined}
+            onClick={() => send({ type: "back" })}
+            className={cn(iconButtonClassName, "relative z-2")}
+          >
+            <Chevron direction="back" className="size-5.5" />
+          </button>
+          {step === undefined || look.trail === undefined ? (
+            <span />
+          ) : (
+            <Trail run={run} all={all} at={openAt} size={look.trail} isSettled={isSettled} />
+          )}
+          {step !== undefined && (
+            <button
+              type="button"
+              aria-keyshortcuts={isWide ? "Escape" : undefined}
+              onClick={onSkip}
+              className="relative z-2 flex min-h-11 touch-control items-center gap-3 justify-self-end px-3 text-ui-md text-muted-foreground transition-colors duration-120 hover:text-foreground max-lg:active:opacity-60"
+            >
+              Skip
+              {isWide && <KeyHint>Esc</KeyHint>}
+            </button>
+          )}
+        </header>
+        {step === undefined || fitted === undefined ? (
+          <OwnLines
+            isAfterTalk={place.part === "done"}
+            steps={own}
+            fits={ownFits}
+            run={run}
+            heading={heading}
+            isWide={isWide}
+            hasFixedButtons={look.hasFixedButtons}
+            onSay={(row) => send({ type: "tapped", what: row })}
+            onTalk={() => send({ type: "talks" })}
+            onDone={onDone}
+          />
+        ) : (
+          <>
+            <span className="shrink-0" style={{ height: space.above }} />
+            <SmallLine
+              key={`before-${placeName}`}
+              run={run}
+              before={before}
+              names={wordNames?.before ?? []}
+              isWide={isWide}
+              clipTime={talk.clipTime}
+              motion={motion}
+              onSay={() => send({ type: "tapped", what: "before" })}
+            />
+            <span className="shrink-0" style={{ height: space.between }} />
+            <section
+              key={placeName}
+              data-leaves=""
+              data-question={asks || undefined}
+              className={cn(
+                "flex shrink-0 flex-col",
+                step.speaker === "you" && (isWide ? "max-w-full self-end" : "items-end text-right"),
+              )}
+              style={
+                isWide && step.speaker === "you"
+                  ? { width: Math.max(fitted.width, Math.min(460, look.line.width)) }
+                  : undefined
+              }
+            >
+              <Text
+                name={`${placeName}-who`}
+                className={isWide ? "text-ui-lead-lg font-medium" : "text-ui-md font-medium"}
+              >
+                {turnLabel(place, step.speaker)}
+              </Text>
+              <div
+                className={cn(
+                  "flex w-full flex-wrap items-center gap-3",
+                  isWide ? "gap-5" : "min-h-9 justify-between",
+                  step.speaker === "you" && !isWide && "justify-end",
+                )}
+              >
+                <h1
+                  ref={heading}
+                  tabIndex={-1}
+                  data-glide={`${placeName}-${titleOfStep(run, step)}`}
+                  data-enters=""
+                  key={titleOfStep(run, step)}
+                  className={cn(
+                    "relative z-2 wrap-anywhere outline-none",
+                    asks && !isWide && "min-w-0 flex-[1_1_7.5rem]",
+                    isWide
+                      ? "text-[2.25rem] leading-11 font-medium tracking-[-0.02em]"
+                      : asks
+                        ? "text-ui-heading"
+                        : "text-ui-xl",
+                  )}
+                >
+                  {titleOfStep(run, step)}
+                </h1>
+                {asks && (
+                  <SmallPlayer
+                    isPlaying={saying?.what === "line"}
+                    isSlower={isSlower}
+                    onSlowerChange={slower.set}
+                    onPress={talk.toggle}
+                  />
+                )}
+              </div>
+              {!run.isWriting && step.line.clip?.source === "preview" && (
+                <Text
+                  name={`${placeName}-audio`}
+                  className="pt-0.5 text-ui-sm text-muted-foreground"
+                >
+                  Preview Audio
+                </Text>
+              )}
+              {run.isWriting ? (
+                <NameField
+                  name={choices.name}
+                  onDone={(name) => send({ type: "wrote", name })}
+                  onCancel={() => send({ type: "cancelled" })}
+                />
+              ) : (
+                <>
+                  <p ref={words} tabIndex={-1} className="sr-only">
+                    {hidesWords(run) ? hiddenLine(step) : spokenLine(run, step)}
+                  </p>
+                  <div
+                    onClick={talk.toggle}
+                    className={cn("cursor-pointer", isWide ? "mt-3" : "mt-5.5")}
+                  >
+                    <ConversationLine
+                      line={fitted}
+                      name={placeName}
+                      names={(wordNames?.line ?? []).map((name, index) =>
+                        run.isOpen && step.words[index]?.isGap === true
+                          ? `${name}-${gapWord(step.key, choices)}`
+                          : name,
+                      )}
+                      isFilling={saying?.what === "line" && saying.part === "sounds"}
+                      shown={hidesWords(run) ? hintsOf(step.key) : undefined}
+                      hasMeanings={!isListening(run)}
+                      meaningClassName={isWide ? "text-[1.25rem] leading-6.75" : "text-ui-note"}
+                    />
+                  </div>
+                </>
+              )}
+              <NoteText
+                run={run}
+                note={noteOf(run, step, voice)}
+                name={placeName}
+                isWide={isWide}
+              />
+              {hidesWords(run) && (
+                <TextButton
+                  name={`${placeName}-show`}
+                  onClick={() => send({ type: "showed-words" })}
+                >
+                  Show the words
+                </TextButton>
+              )}
+              {step.key === "own-name" &&
+                run.isOpen &&
+                !run.isWriting &&
+                place.part === "learn" && (
+                  <TextButton
+                    name={`${placeName}-write`}
+                    onClick={() => send({ type: "writes" })}
+                    slot="write-name"
+                  >
+                    {choices.name === "" ? "Write your name" : "Change your name"}
+                  </TextButton>
+                )}
+            </section>
+            <span className="min-h-3 flex-1" />
+            {asks ? (
+              <Answers
+                asksCountry={step.key === "ask-country"}
+                conversation={conversation}
+                isWide={isWide}
+                onCountry={(country) => send({ type: "chose-country", country })}
+                onOccupation={(occupation) => send({ type: "chose-occupation", occupation })}
+              />
+            ) : run.isWriting ? (
+              <NameButtons
+                name={choices.name}
+                isWide={isWide}
+                onDone={(name) => send({ type: "wrote", name })}
+                onCancel={() => send({ type: "cancelled" })}
+              />
+            ) : (
+              <div
+                data-slot="conversation-player"
+                className={cn(
+                  "relative z-2 grid min-h-30 shrink-0 items-center",
+                  isWide && "justify-center",
+                )}
+                style={isWide ? undefined : { marginInline: -look.pad }}
+              >
+                {isWide ? (
+                  <StepStagePlayer
+                    buttons={buttons}
+                    names={names}
+                    home="main"
+                    ride={{ ballIsOut: false, home: main }}
+                    onMain={talk.pressMain}
+                    onSide={talk.pressSide}
+                    slower={slower}
+                    main={main}
+                  />
+                ) : (
+                  <div>
+                    <StepPlayer
+                      buttons={buttons}
+                      names={names}
+                      home="main"
+                      ride={{ ballIsOut: false, home: main }}
+                      onMain={talk.pressMain}
+                      onSide={talk.pressSide}
+                      slower={slower}
+                    />
+                  </div>
+                )}
+              </div>
+            )}
+          </>
+        )}
+      </main>
+      <Ball ball={ball} />
+      <div
+        ref={layer}
+        aria-hidden="true"
+        inert
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      />
+      <p role="status" data-slot="conversation-voice" className="sr-only">
+        {status}
+      </p>
+    </div>
+  );
+}
+
+const theStart: Place = { part: "learn", key: "hello" };
+const ignore = () => {};
+
+interface StatusOptions extends Pick<ReturnType<typeof useConversation>, "run" | "step"> {
+  readonly voice: Voice;
+}
+
+function statusNow({ run, step, voice }: StatusOptions): string {
+  if (step === undefined) return run.hasFailed ? failedText : "";
+  return statusOf(run, step, voice);
+}
+
+/** The numbers choose an answer only while the focus is in the question. */
+function takesKey(key: string): boolean {
+  return !/^\d$/u.test(key) || Boolean(document.activeElement?.closest("[data-question]"));
+}
+
+interface GoalOptions extends Pick<ReturnType<typeof useConversation>, "run" | "step" | "own"> {
+  readonly fitted: BallGoal["fitted"] | undefined;
+  readonly ownFits: readonly BallGoal["fitted"][];
+}
+
+/** Where the ball belongs: at the start of a line that nobody has said yet, and at its end after that. */
+function goalOf({ run, step, fitted, own, ownFits }: GoalOptions): BallGoal | undefined {
+  const { saying, place } = run;
+  if (run.isWriting) return undefined;
+  if (step === undefined || fitted === undefined) {
+    const row = typeof saying?.what === "number" ? saying.what : 0;
+    const [spoken, line] = [own[row], ownFits[row]];
+    if (spoken === undefined || line === undefined) return undefined;
+    return {
+      line: `own-${spoken.key}`,
+      fitted: line,
+      spoken: spoken.line,
+      stroke: 0,
+      progress: 0,
+      isRing: saying === undefined,
+      isRiding: saying?.part === "sounds",
+      isWaiting: saying?.part === "waits",
+      holder: "the page of lines",
+      isBack: false,
+    };
+  }
+  const isSaid = saying?.what === "line";
+  const gap = run.isOpen ? fitted.strokes.findIndex(({ tone }) => tone === undefined) : -1;
+  const isOver = run.isHeard && gap === -1 && !isSaid;
+  return {
+    line: "key" in place ? `${place.part}-${place.key}` : place.part,
+    fitted,
+    spoken: step.line,
+    stroke: isOver ? fitted.strokes.length - 1 : Math.max(0, gap),
+    progress: isOver ? 1 : 0,
+    isRing: step.speaker === "you" && !isOver && !isSaid,
+    isRiding: isSaid && saying.part === "sounds",
+    isWaiting: isSaid && saying.part === "waits",
+    holder: step.speaker,
+    isBack: run.change.way === "back",
+  };
+}
+
+interface TrailProps extends Pick<ReturnType<typeof useConversation>, "run" | "all"> {
+  at: number;
+  size: TrailSize;
+  isSettled: boolean;
+}
+
+function Trail({ run, all, at, size, isSettled }: TrailProps) {
+  const steps = useMemo(
+    () =>
+      all.map(({ words, card }, index) => ({
+        name: `Line ${index + 1}, ${card.meaning}`,
+        tone: words[0]?.syllables[0]?.tone ?? "mid",
+      })),
+    [all],
+  );
+  return (
+    <TrailBar
+      label={`Line ${at + 1} of ${all.length}`}
+      steps={steps}
+      size={size}
+      step={at}
+      isHeard={run.isHeard}
+      isSettled={isSettled}
+      className="relative z-2 shrink-0"
+    />
+  );
+}
+
+interface TextProps {
+  name: string;
+  className: string;
+  children: ReactNode;
+}
+
+function Text({ name, className, children }: TextProps) {
+  return (
+    <p data-glide={name} data-enters="" className={cn("relative z-2", className)}>
+      {children}
+    </p>
+  );
+}
+
+interface NoteTextProps {
+  run: ConversationRun;
+  note: Note | undefined;
+  name: string;
+  isWide: boolean;
+}
+
+function NoteText({ run, note, name, isWide }: NoteTextProps) {
+  if (note === undefined) return null;
+  const { now, text, sound, after } = note;
+  return (
+    <p
+      key={`${now}${text}`}
+      id={noteId}
+      data-glide={`${name}-${now}${text}`}
+      data-enters="last"
+      className={cn(
+        "relative z-2 pt-3.5 text-balance",
+        isWide ? "max-w-[44em] text-ui-lead-lg" : "max-w-[34em] text-ui-md",
+        run.hasFailed ? "text-destructive" : "text-muted-foreground",
+      )}
+    >
+      {now !== undefined && <span className="font-medium text-foreground">{now} </span>}
+      {text}
+      {sound !== undefined && (
+        <>
+          {" "}
+          <span className="font-sound whitespace-nowrap">{sound}</span>
+        </>
+      )}
+      {after}
+    </p>
+  );
+}
+
+interface TextButtonProps {
+  name: string;
+  slot?: string;
+  onClick: () => void;
+  children: ReactNode;
+}
+
+function TextButton({ name, slot, onClick, children }: TextButtonProps) {
+  return (
+    <button
+      type="button"
+      data-glide={name}
+      data-enters="last"
+      data-slot={slot}
+      onClick={onClick}
+      className="relative z-2 flex min-h-11 w-fit touch-control items-center text-ui-md font-medium underline decoration-1 underline-offset-4"
+    >
+      {children}
+    </button>
+  );
+}
+
+interface BallProps {
+  ball: React.Ref<HTMLSpanElement>;
+}
+
+/** The one ball. Its hole opens into the ring on the Learner's turn. */
+function Ball({ ball }: BallProps) {
+  return (
+    <span
+      ref={ball}
+      aria-hidden="true"
+      data-slot="ball"
+      className="conversation-ball pointer-events-none absolute top-0 left-0 z-1 rounded-full bg-foreground forced-colors:bg-[CanvasText]"
+      style={{ width: ballBox, height: ballBox, visibility: "hidden" }}
+    />
+  );
+}

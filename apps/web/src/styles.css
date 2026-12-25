@@ -894,6 +894,47 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
     }
   }
 
+  /** Letters over the ball keep an edge in the colour of the page, which shows only on the ball. */
+  .word-edge {
+    text-shadow:
+      2px 0 var(--background),
+      -2px 0 var(--background),
+      0 2px var(--background),
+      0 -2px var(--background),
+      1.4px 1.4px var(--background),
+      -1.4px 1.4px var(--background),
+      1.4px -1.4px var(--background),
+      -1.4px -1.4px var(--background);
+  }
+
+  /** The hole that opens the ball into a ring has the size `--hole`, from 0 to 1. */
+  .conversation-ball {
+    box-shadow: 0 0 0 4px var(--background);
+
+    &::before {
+      @apply absolute inset-[17.5%] rounded-full bg-background content-[""];
+      scale: var(--hole, 0);
+    }
+
+    &::after {
+      @apply absolute inset-0 rounded-full border-3 border-foreground opacity-0 content-[""];
+    }
+
+    &[data-ripple]::after {
+      animation: ball-ripple 360ms var(--ease-settle);
+    }
+  }
+
+  @keyframes ball-ripple {
+    from {
+      opacity: 0.35;
+    }
+    to {
+      opacity: 0;
+      scale: 1.5;
+    }
+  }
+
   .play-surface {
     @apply absolute inset-0 rounded-3xl transition-colors duration-120 ease-settle select-none active:bg-tab-pill;
   }

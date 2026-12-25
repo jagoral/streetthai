@@ -45,7 +45,7 @@ export function StepPlayer({
   return (
     <section aria-label="Player" className="@container mx-auto max-w-[390px]">
       <div className="flex flex-col gap-3 px-2 @min-[320px]:px-6">
-        <div className="flex min-h-23 items-center justify-between">
+        <div className="flex min-h-23 items-center justify-between @max-[200px]:flex-wrap @max-[200px]:gap-3">
           <SlowerToggle slower={isSlower} onSlowerChange={slower.set} speedIsUnder />
           <button
             ref={isHome ? ride.home : undefined}
@@ -60,7 +60,10 @@ export function StepPlayer({
             onClick={onMain}
             className={cn(
               "screen-act relative shrink-0 rounded-full forced-colors:outline-1 forced-colors:focus-visible:outline-3 transition-[width,height,scale,background-color] duration-260 ease-settle touch-control active:scale-96 motion-reduce:transition-none motion-reduce:active:scale-100",
-              isNext ? "h-16 w-[calc(100%-112px)] @min-[320px]:w-[calc(100%-144px)]" : "size-23",
+              "@max-[200px]:order-first",
+              isNext
+                ? "h-16 w-[calc(100%-112px)] @max-[200px]:w-full @min-[320px]:w-[calc(100%-144px)]"
+                : "size-23 @max-[200px]:mx-[calc(50%-46px)]",
               isAway && isHome && !isNext
                 ? "text-foreground inset-ring-[2.5px] inset-ring-secondary"
                 : "bg-primary text-primary-foreground",

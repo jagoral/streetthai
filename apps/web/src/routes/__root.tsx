@@ -27,6 +27,7 @@ import type { DbConnection } from "../db/use-street-thai-db.ts";
 import { RailAccount } from "../features/account/rail-account.tsx";
 import { landingPhrases } from "../features/landing/landing-content.ts";
 import { landingPaths } from "../features/landing/landing-marks.tsx";
+import type { ConversationStore } from "../features/conversation/conversation-store.ts";
 import { useLearner } from "../features/learner/use-learner-voice.ts";
 import type { FirstSave } from "../features/saved/first-save.ts";
 import type { SavedStore } from "../features/saved/saved-store.ts";
@@ -60,6 +61,7 @@ export interface RouterContext {
   listScroll: ListScroll;
   stage: StageMemory;
   soundsMark: SoundsMark;
+  conversationStore: ConversationStore;
 }
 
 export const Route = createRootRouteWithContext<RouterContext>()({
@@ -147,7 +149,8 @@ function RootComponent() {
     [clickSounds, clickSoundsSetting],
   );
   const isWhole = useChildMatches({
-    select: (matches) => matches.some(({ routeId }) => routeId === "/sounds"),
+    select: (matches) =>
+      matches.some(({ routeId }) => routeId === "/sounds" || routeId === "/hello"),
   });
   return (
     <AppFrame

@@ -24,8 +24,8 @@ const appShell = "phrases/app-shell";
  * Routes prerendered to static HTML, which the service worker precaches except for `pagesLeftOut`:
  * the root tabs, the Settings screens, one page per Topic, one Phrase Card per phrase, with its exchange,
  * one page per Build-up and one for its replies, the list of Word Sets and one page per set, the Sound
- * Spelling intro when it is complete, Saved, and one dish page per dish this build loads, the price drill,
- * and the legal pages.
+ * Spelling intro and the First Conversation when they are complete, Saved, and one dish page per dish this
+ * build loads, the price drill, and the legal pages.
  */
 export const prerenderedRoutes: readonly string[] = [
   "/",
@@ -41,6 +41,7 @@ export const prerenderedRoutes: readonly string[] = [
   ...(wordSets.length === 0 ? [] : ["/phrases/words"]),
   ...wordSets.map(({ id }) => `/phrases/words/${id}`),
   ...(catalog.hasSoundIntro ? ["/sounds"] : []),
+  ...(catalog.hasFirstConversation ? ["/hello"] : []),
   "/saved",
   "/food",
   ...dishes.map(({ slug }) => `/food/${slug}`),
@@ -92,9 +93,9 @@ export const tanstackStartOptions = {
     crawlLinks: false,
     /** The build finds every address without a parameter, also those that lead elsewhere without their words. */
     filter: ({ path }) =>
-      path === "/sounds"
-        ? catalog.hasSoundIntro
-        : !/^\/phrases\/words\/?$/.test(path) || wordSets.length > 0,
+      (path !== "/sounds" || catalog.hasSoundIntro) &&
+      (path !== "/hello" || catalog.hasFirstConversation) &&
+      (!/^\/phrases\/words\/?$/.test(path) || wordSets.length > 0),
   },
   pages: prerenderedRoutes.map((path) => ({ path })),
 } satisfies Parameters<typeof tanstackStart>[0];
@@ -202,8 +203,32 @@ const pwaPlugins = VitePWA(pwaOptions).map(withoutCloseBundleServiceWorker);
 
 const pwaApi = findPwaApi(pwaPlugins);
 
+/**
+ * Keeps small files together that pages need together anyway. A page names each file it needs, so a small
+ * one that splits off, because one more screen uses only a part, makes every phrase page larger.
+ */
+const filesTogether = [
+  {
+    name: "every-page",
+    test: /\/src\/(?:components\/(?:action-class|backdrop-class|close-icon|logo-mark|ui\/modal-backdrop|warning-icon)|lib\/(?:logo-paths|reduced-motion)|ride\/ride-motion)\.tsx?$/,
+    includeDependenciesRecursively: false,
+  },
+  {
+    name: "playback",
+    test: /\/src\/(?:components\/(?:play-button|tone-syllables)|audio\/use-clip-playback|ride\/voice-clock)\.tsx?$/,
+    includeDependenciesRecursively: false,
+  },
+];
+
 export default defineConfig({
   define: buildModeDefine,
+  environments: {
+    client: {
+      build: {
+        rolldownOptions: { output: { codeSplitting: { groups: filesTogether } } },
+      },
+    },
+  },
   resolve: { tsconfigPaths: true },
   plugins: [
     tokensInStylesheet(),

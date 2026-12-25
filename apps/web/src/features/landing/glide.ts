@@ -24,6 +24,8 @@ export interface ArriveOptions {
   readonly layer: HTMLElement;
   readonly duration: number;
   readonly fade: number;
+  /** How far up a copy moves while it fades, in px. */
+  readonly rise?: number;
   /** The name of a part that moves sideways at once and up only after 100 ms. */
   readonly sideFirst?: string | undefined;
 }
@@ -48,7 +50,7 @@ export function createGlide(motion: LandingMotion): Glide {
       const leaving = [...page.querySelectorAll<HTMLElement>(`[data-leaves]${notCopied}`)];
       return { places, copies: leaving.flatMap(copyOf) };
     },
-    arrive(page, { places, copies }, { layer, duration, fade, sideFirst }) {
+    arrive(page, { places, copies }, { layer, duration, fade, sideFirst, rise = 0 }) {
       for (const { animation } of running.values()) animation.cancel();
       running.clear();
       const parts = gliding(page);
@@ -58,10 +60,14 @@ export function createGlide(motion: LandingMotion): Glide {
           if (names.has(part.dataset["glide"])) part.style.visibility = "hidden";
         }
         layer.append(copy);
-        const gone = motion.animate(copy, [{ opacity: 1 }, { opacity: 0 }], {
-          duration: fade,
-          fill: "forwards",
-        });
+        const gone = motion.animate(
+          copy,
+          [
+            { opacity: 1, translate: "0 0" },
+            { opacity: 0, translate: `0 ${-rise}px` },
+          ],
+          { duration: fade, fill: "forwards" },
+        );
         const remove = () => copy.remove();
         gone.finished.then(remove, remove);
       }

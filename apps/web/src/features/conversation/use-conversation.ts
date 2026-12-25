@@ -1,0 +1,266 @@
+import type { FirstConversation, SpokenLine, Voice } from "@streetthai/content";
+import { useEffect, useLayoutEffect, useMemo, useReducer, useRef } from "react";
+import type { AudioPlayer } from "../../audio/audio-player.ts";
+import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
+import type { SoundStart } from "../../audio/sound-start.ts";
+import { useClipPlayback, type ClipPlayback } from "../../audio/use-clip-playback.ts";
+import { useClipsAhead } from "../../audio/use-clips-ahead.ts";
+import { slowerRate } from "../../components/slower-toggle.tsx";
+import type { RideMotion } from "../../ride/ride-motion.ts";
+import { afterTime } from "../price-drill/after-time.ts";
+import { useButtonGuard, type ButtonNames, type StepButtons } from "../steps/step-buttons.ts";
+import {
+  conversationButtons,
+  conversationRun,
+  isAsking,
+  keyBefore,
+  keyOf,
+  openConversation,
+  type ConversationEvent,
+  type ConversationRun,
+  type Place,
+  type Saying,
+} from "./conversation-run.ts";
+import {
+  keysOf,
+  knownChoices,
+  ownKeys,
+  stepOf,
+  type Choices,
+  type ConversationStep,
+} from "./conversation-steps.ts";
+
+export interface ConversationOptions {
+  conversation: FirstConversation;
+  voice: Voice;
+  audio: AudioPlayer;
+  slower: SlowerStore;
+  motion: RideMotion;
+  soundStarts: SoundStart;
+  firstPlace: Place;
+  firstChoices: Choices;
+  /** Hears what the Learner said about themselves, to keep it on the device. */
+  onChoices: (choices: Choices) => void;
+  /** Hears Back on the first line. */
+  onLeave: () => void;
+  /** Hears every tap and every end of a clip, just before the page changes. */
+  onBefore: () => void;
+}
+
+/** The first conversation as a page shows it. Every function may be called at any moment. */
+export interface Conversation {
+  readonly run: ConversationRun;
+  /** The open line, and `undefined` on a page with the Learner's lines. */
+  readonly step: ConversationStep | undefined;
+  /** The line that was said before it. */
+  readonly before: ConversationStep | undefined;
+  /** What the Learner says, for the page with their lines. */
+  readonly own: readonly ConversationStep[];
+  /** Every line of this part, for the strokes at the top. */
+  readonly all: readonly ConversationStep[];
+  readonly buttons: StepButtons;
+  readonly names: ButtonNames;
+  readonly clipTime: ClipPlayback["clipTime"];
+  readonly pressMain: () => void;
+  readonly pressSide: () => void;
+  readonly toggle: () => void;
+  readonly goOn: () => void;
+  readonly send: (event: ConversationEvent) => void;
+}
+
+export function useConversation({
+  conversation,
+  voice,
+  audio,
+  slower,
+  motion,
+  soundStarts,
+  firstPlace,
+  firstChoices,
+  onChoices,
+  onLeave,
+  onBefore,
+}: ConversationOptions): Conversation {
+  const [run, dispatch] = useReducer(conversationRun, undefined, () =>
+    openConversation(firstPlace, knownChoices(conversation, firstChoices)),
+  );
+  const { choices, saying, place } = run;
+  const key = keyOf(run);
+  const keyOfBefore = keyBefore(run);
+  const step = useMemo(
+    () => key && stepOf(conversation, key, { voice, choices }),
+    [choices, conversation, key, voice],
+  );
+  const before = useMemo(
+    () => keyOfBefore && stepOf(conversation, keyOfBefore, { voice, choices }),
+    [choices, conversation, keyOfBefore, voice],
+  );
+  const own = useMemo(
+    () => ownKeys(choices).map((one) => stepOf(conversation, one, { voice, choices })),
+    [choices, conversation, voice],
+  );
+  const part = place.part === "talk" ? "talk" : "learn";
+  const all = useMemo(
+    () => keysOf(part, choices).map((one) => stepOf(conversation, one, { voice, choices })),
+    [choices, conversation, part, voice],
+  );
+  useClipsAhead(
+    audio,
+    useMemo(() => all.map(({ line }) => line), [all]),
+  );
+
+  const said = lineOf(saying?.what, { step, before, own });
+  const isSlower = useSlower(slower);
+  const isSounding = saying?.part === "sounds";
+  const { status, clipTime, prepare, stop } = useClipPlayback({
+    audio,
+    url: said?.clip?.url,
+    autoPlay: isSounding,
+    turn: run.turn,
+    playbackRate: isSlower ? slowerRate : 1,
+    onEnd: () => send({ type: "said", failed: false }),
+  });
+
+  const last = useRef({ status, turn: run.turn });
+  useEffect(() => {
+    const lately = last.current;
+    last.current = { status, turn: run.turn };
+    if (!isSounding || lately.status !== "playing" || lately.turn !== run.turn) return;
+    if (status === "failed") send({ type: "said", failed: true });
+    if (status === "idle") send({ type: "stopped" });
+  }, [isSounding, run.turn, status]);
+
+  const inTheTap = soundStarts === "in-the-tap";
+  const waits = saying?.part === "waits";
+  useLayoutEffect(() => {
+    if (waits && inTheTap) dispatch({ type: "landed" });
+  }, [inTheTap, run.turn, waits]);
+
+  const pauses = isSounding && saying.what === "line" && key === "nice" && !run.hasPaused;
+  const pauseAt = pauses && part === "learn" ? firstWordEnd(step) : undefined;
+  useEffect(
+    () =>
+      pauseAt === undefined
+        ? undefined
+        : pauseClip({
+            audio,
+            motion,
+            clipTime,
+            pauseAt,
+            onPaused: () => dispatch({ type: "paused" }),
+          }),
+    [audio, clipTime, motion, pauseAt, run.turn],
+  );
+
+  useEffect(() => onChoices(choices), [choices, onChoices]);
+
+  const buttons = conversationButtons(run);
+  const isGuarded = useButtonGuard(buttons.main === "next" ? "next" : "stop", motion);
+
+  function send(event: ConversationEvent): void {
+    const next = conversationRun(run, event);
+    if (next.change !== run.change) onBefore();
+    const startsSoon = next.saying?.part === "waits" && next.turn !== run.turn;
+    if (startsSoon) {
+      const url = lineAfter(next, { conversation, voice })?.clip?.url;
+      if (url !== undefined && !inTheTap) prepare(url);
+    } else if (next.saying === undefined && event.type !== "said") stop();
+    dispatch(event);
+  }
+
+  function press(button: StepButtons["main"]): void {
+    send({ type: button === "next" ? "next" : "pressed" });
+  }
+
+  return {
+    run,
+    step,
+    before,
+    own,
+    all,
+    buttons,
+    names: namesOf(buttons),
+    clipTime,
+    pressMain() {
+      if (!isGuarded || buttons.main === "play") press(buttons.main);
+    },
+    pressSide: () => press(buttons.side),
+    toggle: () => send({ type: "pressed" }),
+    goOn() {
+      if (isAsking(run) || (isGuarded && buttons.main === "next")) return;
+      send({ type: "next" });
+    },
+    send(event) {
+      if (event.type === "back" && !run.isWriting && place.part === "learn" && key === "hello") {
+        stop();
+        onLeave();
+      } else send(event);
+    },
+  };
+}
+
+interface Lines {
+  readonly step: ConversationStep | undefined;
+  readonly before: ConversationStep | undefined;
+  readonly own: readonly ConversationStep[];
+}
+
+function lineOf(
+  what: Saying["what"] | undefined,
+  { step, before, own }: Lines,
+): SpokenLine | undefined {
+  if (what === undefined || what === "line") return step?.line;
+  return what === "before" ? before?.line : own[what]?.line;
+}
+
+/** The line that will be said once the ball has landed. */
+function lineAfter(
+  run: ConversationRun,
+  { conversation, voice }: Pick<ConversationOptions, "conversation" | "voice">,
+): SpokenLine | undefined {
+  const { saying, choices } = run;
+  const key = typeof saying?.what === "number" ? ownKeys(choices)[saying.what] : keyOf(run);
+  return key && stepOf(conversation, key, { voice, choices }).line;
+}
+
+/** When the first word of a line ends, in seconds. */
+function firstWordEnd(step: ConversationStep | undefined): number | undefined {
+  const syllables = step?.words[0]?.syllables.length ?? 0;
+  return step?.line.clip?.timing?.ends[syllables - 1];
+}
+
+interface PauseOptions {
+  readonly audio: AudioPlayer;
+  readonly motion: RideMotion;
+  readonly clipTime: ClipPlayback["clipTime"];
+  readonly pauseAt: number;
+  /** Hears that the clip has waited, once this line is over. */
+  readonly onPaused: () => void;
+}
+
+/** Holds the clip once it reaches `pauseAt`, so that the Learner can repeat the first word. */
+function pauseClip({ audio, motion, clipTime, pauseAt, onPaused }: PauseOptions): () => void {
+  let cancel: () => void;
+  let hasWaited = false;
+  const look = () => {
+    if ((clipTime()?.position ?? 0) < pauseAt) {
+      cancel = motion.nextFrame(look);
+      return;
+    }
+    audio.hold();
+    hasWaited = true;
+    cancel = afterTime(motion, pauseTime, () => audio.goOn());
+  };
+  cancel = motion.nextFrame(look);
+  return () => {
+    cancel();
+    if (hasWaited) onPaused();
+  };
+}
+
+const pauseTime = 1400;
+
+function namesOf({ main, side }: StepButtons): ButtonNames {
+  const names = { play: "Play", stop: "Stop", next: "Next" } as const;
+  return { main: names[main], side: side === "next" ? "Next, without playing" : names[side] };
+}

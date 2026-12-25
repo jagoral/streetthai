@@ -1,0 +1,138 @@
+import type { TrailSize } from "../steps/trail.ts";
+import { isAsking, type ConversationRun } from "./conversation-run.ts";
+import type { ConversationStep } from "./conversation-steps.ts";
+import type { FittedConversationLine, LineRoom } from "./line-fit.ts";
+import type { PageRoom } from "./use-page-room.ts";
+
+/** Lengths of the page for the window it stands in. All in px. */
+export interface ConversationLayout {
+  readonly pad: number;
+  /** The space that a line leaves. A line of one row stands where every other line of one row does. */
+  readonly spaceAround: (line: FittedConversationLine | undefined) => Space;
+  readonly line: LineRoom;
+  /** The room of a line on the page with the Learner's lines. */
+  readonly ownLine: LineRoom;
+  readonly meaningSize: number;
+  /** `undefined` where the page is too narrow for the strokes. */
+  readonly trail: TrailSize | undefined;
+  /** Whether the buttons under the Learner's lines stay at the bottom while the lines scroll. */
+  readonly hasFixedButtons: boolean;
+}
+
+export interface Space {
+  /** Over the small line, in px. */
+  readonly above: number;
+  /** Between the small line and the large one, in px. */
+  readonly between: number;
+}
+
+export interface LayoutOptions {
+  readonly isWide: boolean;
+  /** How many px a desktop frame px is, which grows with the browser's font size. */
+  readonly scale: number;
+  readonly run: ConversationRun;
+  readonly step: ConversationStep | undefined;
+}
+
+/** Lays the page out. One column of at most 480 px, or the window of a desktop. */
+export function conversationLayout(
+  { width, height }: PageRoom,
+  { isWide, scale, run, step }: LayoutOptions,
+): ConversationLayout {
+  const asks = isAsking(run);
+  if (isWide) return wideLayout({ width, height, scale, asks, run, step });
+  const pad = width < 360 ? 20 : 24;
+  const column = width - 2 * pad;
+  const largest = height < 700 ? 44 : 60;
+  return {
+    pad,
+    spaceAround(line) {
+      const rows = line?.rows ?? 1;
+      const taken = rows > 1 ? 104 + 72 + (line?.height ?? 0) : 350;
+      const free = Math.max(0, height - 52 - 66 - 120 - taken);
+      return {
+        above: asks ? (height >= 800 ? 27 : 0) : Math.round(free * 0.34),
+        between: Math.min(22, 6 + Math.round(free * 0.2)),
+      };
+    },
+    line: {
+      width: column,
+      largest,
+      largestInTwoRows: 46,
+      smallest: asks ? 20 : 34,
+      least: 19,
+      meaningHeight: 26,
+    },
+    ownLine: ownRoom(column, 20),
+    meaningSize: 15,
+    trail: trailFor(column + 24 - 2 * 58 - 24),
+    hasFixedButtons: height >= 540,
+  };
+}
+
+interface WideOptions extends Pick<LayoutOptions, "run" | "step"> {
+  readonly width: number;
+  readonly height: number;
+  readonly scale: number;
+  readonly asks: boolean;
+}
+
+function wideLayout({ width, height, scale, asks, run, step }: WideOptions): ConversationLayout {
+  const pad = width < 1200 ? 48 : 88;
+  const column = width - 2 * pad;
+  const room = height - 88 - 84 - 120;
+  const besides = 268 + (step?.key === "own-name" || run.place.part === "talk" ? 46 : 0);
+  const tall = Math.min(126, Math.max(56, (room - besides) / 2.95));
+  return {
+    pad,
+    spaceAround(line) {
+      const rows = line?.rows ?? 1;
+      const usual = step?.key === "hello" ? 460 : 430;
+      const taken = rows > 1 ? 112 + 74 + (line?.height ?? 0) : usual;
+      const free = Math.max(0, height - 88 - 84 - 120 - taken);
+      return {
+        above: Math.round(free * 0.3),
+        between: Math.min(20, 6 + Math.round(free * 0.2)),
+      };
+    },
+    line: {
+      width: column,
+      largest: asks ? Math.min(tall, 68) : tall,
+      largestInTwoRows: 72,
+      smallest: asks ? 20 : 60,
+      least: 19,
+      meaningHeight: 40 * scale,
+    },
+    ownLine: ownRoom(Math.min(560, column - 516), 27),
+    meaningSize: 20 * scale,
+    trail: wideTrail,
+    hasFixedButtons: false,
+  };
+}
+
+function ownRoom(width: number, largest: number): LineRoom {
+  return {
+    width,
+    largest,
+    largestInTwoRows: 24,
+    smallest: 16,
+    least: 16,
+    meaningHeight: 0,
+  };
+}
+
+const wideTrail: TrailSize = { stroke: 26, gap: 8, high: 12 };
+const phoneTrail: TrailSize = { stroke: 20, gap: 6, high: 10 };
+const most = 11;
+
+/** Kept by width, because the strokes are drawn again only for another object. */
+const narrow = new Map<number, TrailSize>();
+
+function trailFor(free: number): TrailSize | undefined {
+  if (most * 26 - 6 <= free) return phoneTrail;
+  const stroke = Math.floor((free - 4 * (most - 1)) / most);
+  if (stroke < 6) return undefined;
+  const kept = narrow.get(stroke) ?? { stroke, gap: 4, high: 10 };
+  narrow.set(stroke, kept);
+  return kept;
+}
