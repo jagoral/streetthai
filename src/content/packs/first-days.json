@@ -22,12 +22,7 @@
       {
         "id": "finding-your-way",
         "title": "Finding your way",
-        "phrases": ["learning-thai", "dont-understand", "speak-slowly", "where-toilet"]
-      },
-      {
-        "id": "finding-help",
-        "title": "Finding help",
-        "phrases": ["stop-here"]
+        "phrases": ["learning-thai", "dont-understand", "speak-slowly", "where-toilet", "stop-here"]
       }
     ],
     "bestKnown": "how-much"
