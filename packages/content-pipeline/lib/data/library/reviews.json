@@ -1665,6 +1665,27 @@
       "date": "2026-12-25"
     }
   ],
+  "build-be-at": [
+    {
+      "textHash": "dd7ac9c4c6d44369dbd2da3c483e7f8dd1761522b6c73755b673913514f44a9e",
+      "backTranslation": {
+        "line": "Be somewhere. / Live, stay. (the verb alone; as an answer it can mean \"I'm here\" or \"I'm in\")",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "build-can": [
     {
       "textHash": "af2df966a1444dee460dbbba0b03ef56cfcbf212de9ee49d00a0ab896d2c80d7",
@@ -1710,6 +1731,27 @@
       "textHash": "ea331c9463d3bd468e172d1b1cf0d3afeced994b4c1ae1ff0eb31226c8727936",
       "backTranslation": {
         "line": "Can I? / Can you? / Is that OK? (Bare and without a polite word; what is being asked about depends on the situation.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "build-can-pay-separately": [
+    {
+      "textHash": "46dc6b44e6c56842a4675bd824c37782e511252cc8e8b611b347a4d1c0e173b9",
+      "backTranslation": {
+        "line": "Can pay separately. (a statement that paying separately is possible, not a question)",
         "replies": []
       },
       "scores": {
@@ -1917,6 +1959,27 @@
       "date": "2026-12-24"
     }
   ],
+  "build-leave-out": [
+    {
+      "textHash": "8f072f6f6ad92f1caf4325662ce9fb2a0327a343f451c52b899efe22b4d75c88",
+      "backTranslation": {
+        "line": "Not put in. / Don't put it in. (what is left out is not said; it can also mean not wearing something)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "build-like": [
     {
       "textHash": "749383d48ed695b2e3529a7dbbd4c3a6d6784e7dd28f53995d689ecd1ff28ed4",
@@ -1957,6 +2020,69 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "build-pay": [
+    {
+      "textHash": "1872856383018cb43cb88372d586ff065b07a25056d5e5362a092d6027a93284",
+      "backTranslation": {
+        "line": "Pay. (the verb alone; who pays and what for is left out)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "build-pay-separately": [
+    {
+      "textHash": "269a78d91097f07eec427680464543371474fcb988c2882546801af9f48b13ca",
+      "backTranslation": {
+        "line": "Pay separately. / Split the bill. (casual without a polite ending)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "build-put-in": [
+    {
+      "textHash": "5d933386662f5df9b649a003f54e668bcca1aa8e18c7a0301b29fe84700c4324",
+      "backTranslation": {
+        "line": "Put in. / Put on. (the verb alone: to add something to food, or to wear something)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "build-speak": [
@@ -2041,6 +2167,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "build-where-is-it": [
+    {
+      "textHash": "1ee35807c3e28aa0949350c0c7d669f98a95f8ad5d91cba9738079afb96978fe",
+      "backTranslation": {
+        "line": "Where is it? / Where are you? (who or what is left out; casual without a polite ending)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "call-a-taxi": [

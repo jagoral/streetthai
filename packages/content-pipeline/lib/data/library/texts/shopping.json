@@ -33,6 +33,10 @@
       }
     ]
   },
+  "build-can-pay-separately": {
+    "meaning": "can pay separately",
+    "line": "แยก=yɛ̂ɛk:f=separately จ่าย=jàai:l=pay ได้=dâai:f=can"
+  },
   "build-have": {
     "meaning": "have",
     "line": "มี=mii:m=have"
@@ -40,6 +44,14 @@
   "build-have-sunscreen": {
     "meaning": "have sunscreen",
     "line": "มี=mii:m=have ครีมกันแดด=kriim:m-gan:m-dɛ̀ɛt:l=sunscreen"
+  },
+  "build-pay": {
+    "meaning": "pay",
+    "line": "จ่าย=jàai:l=pay"
+  },
+  "build-pay-separately": {
+    "meaning": "pay separately",
+    "line": "แยก=yɛ̂ɛk:f=separately จ่าย=jàai:l=pay"
   },
   "change-for-thousand": {
     "meaning": "Do you have change?",

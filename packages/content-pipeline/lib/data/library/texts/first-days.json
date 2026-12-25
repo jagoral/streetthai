@@ -16,6 +16,10 @@
       }
     ]
   },
+  "build-be-at": {
+    "meaning": "is at",
+    "line": "อยู่=yùu:l=is_at"
+  },
   "build-can": {
     "meaning": "can",
     "line": "ได้=dâai:f=can"
@@ -23,6 +27,18 @@
   "build-can-i": {
     "meaning": "Can I?",
     "line": "ได้=dâai:f=can ไหม=mái:h=or_not?"
+  },
+  "build-leave-out": {
+    "meaning": "leave out",
+    "line": "ไม่=mâi:f=not ใส่=sài:l=put_in"
+  },
+  "build-put-in": {
+    "meaning": "put in",
+    "line": "ใส่=sài:l=put_in"
+  },
+  "build-where-is-it": {
+    "meaning": "Where is it?",
+    "line": "อยู่=yùu:l=is_at ไหน=nǎi:r=where"
   },
   "call-an-ambulance": {
     "meaning": "Please call an ambulance!",

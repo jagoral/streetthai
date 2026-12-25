@@ -1385,6 +1385,32 @@
       "date": "2026-12-25"
     }
   ],
+  "build-be-at": [
+    {
+      "textHash": "dd7ac9c4c6d44369dbd2da3c483e7f8dd1761522b6c73755b673913514f44a9e",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อยู่",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "dd7ac9c4c6d44369dbd2da3c483e7f8dd1761522b6c73755b673913514f44a9e",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "to be at / be located / live / stay (also marks an ongoing action after a verb); fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
   "build-can": [
     {
       "textHash": "af2df966a1444dee460dbbba0b03ef56cfcbf212de9ee49d00a0ab896d2c80d7",
@@ -1430,6 +1456,32 @@
       "lines": [
         {
           "first": "Can (I/you/it)? / Is it okay?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "build-can-pay-separately": [
+    {
+      "textHash": "46dc6b44e6c56842a4675bd824c37782e511252cc8e8b611b347a4d1c0e173b9",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "แยกจ่ายได้",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "46dc6b44e6c56842a4675bd824c37782e511252cc8e8b611b347a4d1c0e173b9",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "can pay separately; fine.",
           "marks": "22222",
           "problem": null
         }
@@ -1671,6 +1723,32 @@
       "date": "2026-12-25"
     }
   ],
+  "build-leave-out": [
+    {
+      "textHash": "8f072f6f6ad92f1caf4325662ce9fb2a0327a343f451c52b899efe22b4d75c88",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ใส่",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "8f072f6f6ad92f1caf4325662ce9fb2a0327a343f451c52b899efe22b4d75c88",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "without / don't put [it] in / not adding [it]; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
   "build-like": [
     {
       "textHash": "749383d48ed695b2e3529a7dbbd4c3a6d6784e7dd28f53995d689ecd1ff28ed4",
@@ -1716,6 +1794,84 @@
       "lines": [
         {
           "first": "ผมชอบมะม่วง",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "build-pay": [
+    {
+      "textHash": "1872856383018cb43cb88372d586ff065b07a25056d5e5362a092d6027a93284",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "จ่าย",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "1872856383018cb43cb88372d586ff065b07a25056d5e5362a092d6027a93284",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "pay; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "build-pay-separately": [
+    {
+      "textHash": "269a78d91097f07eec427680464543371474fcb988c2882546801af9f48b13ca",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "แยกจ่าย",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "269a78d91097f07eec427680464543371474fcb988c2882546801af9f48b13ca",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "pay separately / split the payment; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "build-put-in": [
+    {
+      "textHash": "5d933386662f5df9b649a003f54e668bcca1aa8e18c7a0301b29fe84700c4324",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ใส่",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "5d933386662f5df9b649a003f54e668bcca1aa8e18c7a0301b29fe84700c4324",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "put in / add (also: wear); fine.",
           "marks": "22222",
           "problem": null
         }
@@ -1820,6 +1976,32 @@
       "lines": [
         {
           "first": "อยากลอง",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "build-where-is-it": [
+    {
+      "textHash": "1ee35807c3e28aa0949350c0c7d669f98a95f8ad5d91cba9738079afb96978fe",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อยู่ไหน",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "1ee35807c3e28aa0949350c0c7d669f98a95f8ad5d91cba9738079afb96978fe",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Where is [it/someone]? / Where are [you]?; fine.",
           "marks": "22222",
           "problem": null
         }

@@ -2056,6 +2056,11 @@
       "within": 395,
       "commonerOrder": null
     },
+    "จ่าย": {
+      "whole": 6,
+      "within": 16494,
+      "commonerOrder": null
+    },
     "จ่ายรวมกันเลย": {
       "whole": 0,
       "within": 0,
@@ -5506,6 +5511,11 @@
       "within": 95,
       "commonerOrder": null
     },
+    "อยู่": {
+      "whole": 166,
+      "within": 443798,
+      "commonerOrder": null
+    },
     "อยู่ชั้นสอง": {
       "whole": 2,
       "within": 38,
@@ -5594,6 +5604,11 @@
     "อยู่แถวนี้เหมือนกัน": {
       "whole": 0,
       "within": 8,
+      "commonerOrder": null
+    },
+    "อยู่ไหน": {
+      "whole": 180,
+      "within": 15492,
       "commonerOrder": null
     },
     "อย่าขยับนะ": {
@@ -7226,6 +7241,16 @@
       "within": 0,
       "commonerOrder": null
     },
+    "แยกจ่าย": {
+      "whole": 0,
+      "within": 1,
+      "commonerOrder": null
+    },
+    "แยกจ่ายได้": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": "แยก ได้ จ่าย"
+    },
     "แยกจ่ายได้ไหม": {
       "whole": 0,
       "within": 0,
@@ -7494,6 +7519,11 @@
     "ใบนี้หนึ่งร้อยห้าสิบบาท": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "ใส่": {
+      "whole": 13,
+      "within": 35764,
       "commonerOrder": null
     },
     "ใส่ต้นหอมได้ไหม": {
@@ -8164,6 +8194,11 @@
     "ไม่ใช่": {
       "whole": 2368,
       "within": 124899,
+      "commonerOrder": null
+    },
+    "ไม่ใส่": {
+      "whole": 1,
+      "within": 1389,
       "commonerOrder": null
     },
     "ไม่ใส่น้ำตาล": {
