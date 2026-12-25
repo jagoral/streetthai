@@ -20,11 +20,12 @@ export const introducingYourself: MapTopic = {
           id: "my-name-sam",
           meaning: "My name's Sam.",
           intent: "Give your first name or nickname.",
+          hint: "Keep the line, the tip, the Word Meanings and the second reply. The first reply is the plain polite line for meeting somebody, in the words of the card 'Nice to meet you.', without the name and without the question word rə̌ə, because the voice says that word with another vowel.",
           sentence: "statement",
           to: "neighbour",
           verbs: [],
           warnings: [],
-          replies: ["Nice to meet you, Sam.", "Where are you from?"],
+          replies: ["Nice to meet you.", "Where are you from?"],
           swapIn: "your first name or nickname",
         },
         {
