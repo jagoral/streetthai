@@ -15,6 +15,10 @@
     "characters": 1473,
     "credits": 695
   },
+  "colours-clothes 2026-12-25T10:23:14.475Z": {
+    "characters": 155,
+    "credits": 83
+  },
   "counting-words 2026-12-25T09:39:25.056Z": {
     "characters": 507,
     "credits": 253
@@ -215,6 +219,10 @@
     "characters": 61,
     "credits": 33
   },
+  "plans 2026-12-25T10:23:37.820Z": {
+    "characters": 95,
+    "credits": 47
+  },
   "question-words 2026-12-25T09:38:51.548Z": {
     "characters": 438,
     "credits": 230
@@ -222,6 +230,10 @@
   "reactions 2026-12-25T09:06:16.193Z": {
     "characters": 795,
     "credits": 391
+  },
+  "reactions 2026-12-25T10:23:30.625Z": {
+    "characters": 142,
+    "credits": 69
   },
   "sea 2026-12-25T09:29:11.910Z": {
     "characters": 2047,
@@ -303,9 +315,17 @@
     "characters": 87,
     "credits": 42
   },
+  "transport-words 2026-12-25T10:07:05.780Z": {
+    "characters": 31,
+    "credits": 16
+  },
   "visiting 2026-12-25T09:30:09.153Z": {
     "characters": 1874,
     "credits": 895
+  },
+  "visiting 2026-12-25T10:23:47.179Z": {
+    "characters": 50,
+    "credits": 24
   },
   "weather-and-nature 2026-12-25T10:04:14.422Z": {
     "characters": 618,
@@ -331,8 +351,8 @@
     "characters": 63,
     "credits": 30
   },
-  "transport-words 2026-12-25T10:07:05.780Z": {
-    "characters": 31,
-    "credits": 16
+  "muay-thai 2026-12-25T10:23:52.935Z": {
+    "characters": 66,
+    "credits": 31
   }
 }

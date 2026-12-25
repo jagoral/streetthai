@@ -2879,6 +2879,215 @@
     ]
   },
   {
+    "id": "colours-clothes",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "topic": {
+      "title": "Colours and clothes",
+      "access": "pass",
+      "story": "Two rows on, you and Nat both need a shirt for the temple. You cannot agree on a colour. The first one is too small, and the red one wins.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "pick-a-colour",
+          "title": "Pick a colour",
+          "phrases": [
+            "which-looks-better",
+            "dont-like-this-colour",
+            "like-the-blue-one",
+            "other-colours",
+            "have-it-in-black"
+          ]
+        },
+        {
+          "id": "try-it-on",
+          "title": "Try it on",
+          "phrases": [
+            "try-it-on",
+            "try-this-shirt",
+            "too-tight",
+            "have-a-bigger-one",
+            "suits-you",
+            "the-red-one"
+          ]
+        }
+      ],
+      "bestKnown": "have-a-bigger-one",
+      "strokes": {
+        "male": [
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ]
+      },
+      "hasPreviewAudio": true
+    },
+    "phrases": [
+      {
+        "id": "which-looks-better",
+        "status": "generated",
+        "meaning": "Which one looks better?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "dont-like-this-colour",
+        "status": "generated",
+        "meaning": "I don't like this colour.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "like-the-blue-one",
+        "status": "generated",
+        "meaning": "I like the blue one.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "other-colours",
+        "status": "generated",
+        "meaning": "Do you have other colours?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "have-it-in-black",
+        "status": "generated",
+        "meaning": "Do you have it in black?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "try-it-on",
+        "status": "generated",
+        "meaning": "Can I try it on?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "try-this-shirt",
+        "status": "generated",
+        "meaning": "Can I try this shirt on?",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "too-tight",
+        "status": "generated",
+        "meaning": "It's too small.",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "have-a-bigger-one",
+        "status": "generated",
+        "meaning": "Do you have a bigger one?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "suits-you",
+        "status": "generated",
+        "meaning": "It suits you!",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "the-red-one",
+        "status": "generated",
+        "meaning": "The red one, please.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      }
+    ],
+    "words": [],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "getting-around",
     "automatedChecksPassed": true,
     "spotCheck": null,
@@ -6181,6 +6390,7 @@
       "title": "Colours",
       "note": "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”.",
       "endsOn": "the-red-one",
+      "saidWordId": "word-red",
       "hasPreviewAudio": true,
       "specialLetters": ["ʉ", "ɛ", "ə"]
     },

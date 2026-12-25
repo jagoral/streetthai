@@ -1,0 +1,2916 @@
+{
+  "id": "colours-clothes",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "topic": {
+    "title": "Colours and clothes",
+    "access": "pass",
+    "story": "Two rows on, you and Nat both need a shirt for the temple. You cannot agree on a colour. The first one is too small, and the red one wins.",
+    "cultureNotes": [],
+    "scenes": [
+      {
+        "id": "pick-a-colour",
+        "title": "Pick a colour",
+        "phrases": [
+          "which-looks-better",
+          "dont-like-this-colour",
+          "like-the-blue-one",
+          "other-colours",
+          "have-it-in-black"
+        ]
+      },
+      {
+        "id": "try-it-on",
+        "title": "Try it on",
+        "phrases": [
+          "try-it-on",
+          "try-this-shirt",
+          "too-tight",
+          "have-a-bigger-one",
+          "suits-you",
+          "the-red-one"
+        ]
+      }
+    ],
+    "bestKnown": "have-a-bigger-one"
+  },
+  "phrases": [
+    {
+      "id": "which-looks-better",
+      "status": "generated",
+      "meaning": "Which one looks better?",
+      "tip": "Hold up both things as you ask. For clothes you can also say dtua nǎi, which piece, instead of an nǎi.",
+      "lines": {
+        "male": {
+          "thai": "อันไหนสวยกว่าครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "an",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sǔai",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gwàa",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["thing", "which", "beautiful", "more"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours-clothes/which-looks-better-male-3368865584ca.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.3, 0.78, 1.08, 1.4],
+              "ends": [0.3, 0.76, 1.08, 1.4, 1.66],
+              "length": 1.85
+            }
+          }
+        },
+        "female": {
+          "thai": "อันไหนสวยกว่าคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "an",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sǔai",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gwàa",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["thing", "which", "beautiful", "more"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours-clothes/which-looks-better-female-9e9380c432a3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.32, 0.74, 1.06, 1.36],
+              "ends": [0.32, 0.72, 1.06, 1.34, 1.6],
+              "length": 1.85
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "The blue one.",
+          "lines": {
+            "male": {
+              "thai": "สีน้ำเงินครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sǐi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nám",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "ngən",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/which-looks-better-reply-1-male-5edd4857c0b5.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.54, 0.7, 1.2],
+                  "ends": [0.52, 0.7, 1.18, 1.46],
+                  "length": 1.65
+                }
+              }
+            },
+            "female": {
+              "thai": "สีน้ำเงินค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "sǐi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nám",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "ngən",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/which-looks-better-reply-1-female-e9fd83be988b.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.52, 0.72, 1.18],
+                  "ends": [0.52, 0.72, 1.18, 1.46],
+                  "length": 1.67
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "They're both nice!",
+          "lines": {
+            "male": {
+              "thai": "สวยทั้งคู่เลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sǔai",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "táng",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kûu",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/which-looks-better-reply-2-male-9497223f3234.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.6, 0.86, 1.18, 1.4],
+                  "ends": [0.6, 0.86, 1.18, 1.4, 1.72],
+                  "length": 1.93
+                }
+              }
+            },
+            "female": {
+              "thai": "สวยทั้งคู่เลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "sǔai",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "táng",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kûu",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/which-looks-better-reply-2-female-150c18eb9f4c.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.3, 0.64, 0.96, 1.24, 1.5],
+                  "ends": [0.64, 0.94, 1.24, 1.5, 1.8],
+                  "length": 2.04
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dont-like-this-colour",
+      "status": "generated",
+      "meaning": "I don't like this colour.",
+      "tip": "Keep this for a friend; to a seller, ask mii sǐi ʉ̀ʉn mái (do you have other colours?) instead.",
+      "lines": {
+        "male": {
+          "thai": "ไม่ชอบสีนี้ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not", "like", "colour", "this"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours-clothes/dont-like-this-colour-male-994fa0cc56d2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.56, 1, 1.24, 1.54],
+              "ends": [0.54, 1, 1.24, 1.54, 1.88],
+              "length": 2.17
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่ชอบสีนี้ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not", "like", "colour", "this"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours-clothes/dont-like-this-colour-female-29a87b7c82c8.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.46, 0.88, 1.12, 1.44],
+              "ends": [0.42, 0.88, 1.12, 1.44, 1.74],
+              "length": 1.99
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "How about blue?",
+          "lines": {
+            "male": {
+              "thai": "สีน้ำเงินล่ะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sǐi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nám",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "ngən",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/dont-like-this-colour-reply-1-male-490d98832141.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.34, 0.6, 0.78, 1.18, 1.34],
+                  "ends": [0.6, 0.78, 1.18, 1.34, 1.7],
+                  "length": 1.88
+                }
+              }
+            },
+            "female": {
+              "thai": "สีน้ำเงินล่ะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "sǐi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nám",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "ngən",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/dont-like-this-colour-reply-1-female-e80581f41823.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.54, 0.74, 1.1, 1.26],
+                  "ends": [0.52, 0.74, 1.08, 1.26, 1.52],
+                  "length": 1.75
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "I like it!",
+          "lines": {
+            "male": {
+              "thai": "เราชอบนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "rao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/opinions/dont-think-so-reply-2-male-3a60e8152041.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.44, 0.88, 1.02],
+                  "ends": [0.44, 0.88, 1.02, 1.38],
+                  "length": 1.67
+                }
+              }
+            },
+            "female": {
+              "thai": "เราชอบนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "rao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/opinions/dont-think-so-reply-2-female-d363d2659569.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.54, 0.94, 1.12],
+                  "ends": [0.52, 0.94, 1.12, 1.46],
+                  "length": 1.72
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "like-the-blue-one",
+      "status": "generated",
+      "meaning": "I like the blue one.",
+      "tip": "Swap in any colour after sǐi; nám-ngən is only dark blue, so for light blue say fáa.",
+      "lines": {
+        "male": {
+          "thai": "ชอบอันสีน้ำเงินครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "an",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nám",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ngən",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "thing", "colour", "dark blue"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours-clothes/like-the-blue-one-male-44d3174307a1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.9, 1.2, 1.34, 1.48, 1.86],
+              "ends": [0.9, 1.2, 1.34, 1.48, 1.84, 2.12],
+              "length": 2.3
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบอันสีน้ำเงินค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "an",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nám",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ngən",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "thing", "colour", "dark blue"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours-clothes/like-the-blue-one-female-2d3d2993850b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.68, 0.94, 1.1, 1.3, 1.74],
+              "ends": [0.66, 0.94, 1.1, 1.3, 1.72, 2.06],
+              "length": 2.27
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "This one?",
+          "lines": {
+            "male": {
+              "thai": "อันนี้เหรอครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "an",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rə̌ə",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/shopping/have-a-look-reply-1-male-0d6564cfeda3.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.4, 0.7, 0.9],
+                  "ends": [0.38, 0.7, 0.9, 1.22],
+                  "length": 1.46
+                }
+              }
+            },
+            "female": {
+              "thai": "อันนี้เหรอคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "an",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rə̌ə",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/shopping/have-a-look-reply-1-female-becfaff0cb27.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.38, 0.68, 0.98],
+                  "ends": [0.36, 0.68, 0.98, 1.28],
+                  "length": 1.57
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "It's pretty!",
+          "lines": {
+            "male": {
+              "thai": "สวยดีนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sǔai",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/like-the-blue-one-reply-2-male-dfc4eafb0ae7.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.58, 0.82, 0.96],
+                  "ends": [0.56, 0.82, 0.96, 1.24],
+                  "length": 1.46
+                }
+              }
+            },
+            "female": {
+              "thai": "สวยดีนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "sǔai",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/like-the-blue-one-reply-2-female-0e672176832c.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.62, 0.82, 1],
+                  "ends": [0.6, 0.82, 1, 1.3],
+                  "length": 1.57
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "other-colours",
+      "status": "generated",
+      "meaning": "Do you have other colours?",
+      "tip": "Point at the thing as you ask, and the same line works for clothes, bags or phone cases.",
+      "lines": {
+        "male": {
+          "thai": "มีสีอื่นไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ʉ̀ʉn",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["have", "colour", "other", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours-clothes/other-colours-male-1839afd55c82.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.54, 0.84, 1.12, 1.28],
+              "ends": [0.52, 0.84, 1.12, 1.28, 1.6],
+              "length": 1.78
+            }
+          }
+        },
+        "female": {
+          "thai": "มีสีอื่นไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "mii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ʉ̀ʉn",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["have", "colour", "other", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours-clothes/other-colours-female-f7fbf5c259ad.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.52, 0.84, 1.08, 1.28],
+              "ends": [0.52, 0.84, 1.08, 1.26, 1.5],
+              "length": 1.72
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "There's black and white.",
+          "lines": {
+            "male": {
+              "thai": "มีสีดำกับสีขาวครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sǐi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dam",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gàp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sǐi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kǎao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/other-colours-reply-1-male-59f891008506.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.52, 0.82, 1.22, 1.46, 1.74, 2.12],
+                  "ends": [0.52, 0.8, 1.22, 1.46, 1.72, 2.12, 2.4],
+                  "length": 2.59
+                }
+              }
+            },
+            "female": {
+              "thai": "มีสีดำกับสีขาวค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sǐi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dam",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gàp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sǐi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kǎao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/other-colours-reply-1-female-222f6b3cf53d.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.48, 0.78, 1.22, 1.46, 1.76, 2.2],
+                  "ends": [0.48, 0.78, 1.22, 1.46, 1.76, 2.2, 2.46],
+                  "length": 2.64
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Just this one.",
+          "lines": {
+            "male": {
+              "thai": "มีแค่สีนี้ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kɛ̂ɛ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sǐi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/other-colours-reply-2-male-7b8b8eb16683.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.54, 0.98, 1.26, 1.58],
+                  "ends": [0.54, 0.96, 1.26, 1.58, 1.88],
+                  "length": 1.99
+                }
+              }
+            },
+            "female": {
+              "thai": "มีแค่สีนี้ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kɛ̂ɛ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sǐi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/other-colours-reply-2-female-0f3dd024ba37.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.42, 0.8, 1.1, 1.44],
+                  "ends": [0.42, 0.8, 1.1, 1.42, 1.7],
+                  "length": 1.93
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "have-it-in-black",
+      "status": "generated",
+      "meaning": "Do you have it in black?",
+      "tip": "Point at the thing first, and swap dam for any colour you want.",
+      "lines": {
+        "male": {
+          "thai": "มีสีดำไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dam",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["have", "colour", "black", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours-clothes/have-it-in-black-male-30abb140af69.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.6, 0.9, 1.14, 1.32],
+              "ends": [0.6, 0.88, 1.14, 1.32, 1.64],
+              "length": 1.78
+            }
+          }
+        },
+        "female": {
+          "thai": "มีสีดำไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "mii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dam",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["have", "colour", "black", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours-clothes/have-it-in-black-female-feced12cdc3d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.52, 0.78, 1.04, 1.26],
+              "ends": [0.52, 0.78, 1.04, 1.24, 1.48],
+              "length": 1.75
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Yes, we do.",
+          "lines": {
+            "male": {
+              "thai": "มีครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/have-it-in-black-reply-1-male-11c9695dcad2.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.3, 0.74],
+                  "ends": [0.74, 1.22],
+                  "length": 1.52
+                }
+              }
+            },
+            "female": {
+              "thai": "มีค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/have-it-in-black-reply-1-female-86f119f57773.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.68],
+                  "ends": [0.68, 1.02],
+                  "length": 1.25
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Black is sold out.",
+          "lines": {
+            "male": {
+              "thai": "สีดำหมดแล้วครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sǐi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dam",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mòt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/have-it-in-black-reply-2-male-0093a7ea5ab1.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.56, 1.2, 1.5, 1.82],
+                  "ends": [0.56, 1.2, 1.48, 1.82, 2.16],
+                  "length": 2.3
+                }
+              }
+            },
+            "female": {
+              "thai": "สีดำหมดแล้วค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "sǐi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dam",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mòt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/have-it-in-black-reply-2-female-b741b74563e4.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.6, 0.98, 1.28, 1.72],
+                  "ends": [0.6, 0.98, 1.28, 1.7, 2],
+                  "length": 2.22
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "try-it-on",
+      "status": "generated",
+      "meaning": "Can I try it on?",
+      "tip": "Hold up the clothes as you ask; lɔɔng alone is enough, so you need no word for \"on\".",
+      "lines": {
+        "male": {
+          "thai": "ลองได้ไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "lɔɔng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["try", "can", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours-clothes/try-it-on-male-865956835095.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.58, 0.82, 1.02],
+              "ends": [0.58, 0.82, 1, 1.32],
+              "length": 1.54
+            }
+          }
+        },
+        "female": {
+          "thai": "ลองได้ไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "lɔɔng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["try", "can", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours-clothes/try-it-on-female-a49bd4bf28c9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3, 0.62, 0.86, 1.06],
+              "ends": [0.62, 0.84, 1.06, 1.32],
+              "length": 1.57
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "The mirror is over there.",
+          "lines": {
+            "male": {
+              "thai": "กระจกอยู่ตรงนั้นครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "grà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "jòk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yùu",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nán",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/try-it-on-reply-1-male-b28ac6f91eff.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.34, 0.7, 0.92, 1.18, 1.46],
+                  "ends": [0.26, 0.68, 0.92, 1.16, 1.46, 1.72],
+                  "length": 1.88
+                }
+              }
+            },
+            "female": {
+              "thai": "กระจกอยู่ตรงนั้นค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "grà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "jòk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yùu",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nán",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/try-it-on-reply-1-female-38575ebb83cc.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.38, 0.66, 0.88, 1.18, 1.56],
+                  "ends": [0.36, 0.66, 0.88, 1.16, 1.54, 1.8],
+                  "length": 2.01
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Sorry, you can't try it on.",
+          "lines": {
+            "male": {
+              "thai": "ขอโทษด้วย ลองไม่ได้ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tôot",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dûai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɔɔng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/try-it-on-reply-2-male-9edf66ef0771.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.36, 0.78, 1.92, 2.1, 2.26, 2.52],
+                  "ends": [0.36, 0.78, 1.18, 2.1, 2.26, 2.52, 2.8],
+                  "length": 2.87
+                }
+              }
+            },
+            "female": {
+              "thai": "ขอโทษด้วย ลองไม่ได้ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tôot",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dûai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɔɔng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/try-it-on-reply-2-female-d8caf391da36.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.32, 0.82, 1.96, 2.16, 2.3, 2.68],
+                  "ends": [0.32, 0.82, 1.36, 2.16, 2.3, 2.68, 2.92],
+                  "length": 3.11
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "try-this-shirt",
+      "status": "generated",
+      "meaning": "Can I try this shirt on?",
+      "tip": "You can say it for trousers and skirts too: put gaang-geeng or grà-bproong in place of sʉ̂a.",
+      "lines": {
+        "male": {
+          "thai": "ขอลองเสื้อตัวนี้ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lɔɔng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sʉ̂a",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtua",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ask to", "try", "shirt", "piece of clothing", "this"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours-clothes/try-this-shirt-male-ffaba6e1e572.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.52, 0.88, 1.22, 1.4, 1.7],
+              "ends": [0.44, 0.88, 1.22, 1.4, 1.7, 1.98],
+              "length": 2.19
+            }
+          }
+        },
+        "female": {
+          "thai": "ขอลองเสื้อตัวนี้ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lɔɔng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sʉ̂a",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtua",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ask to", "try", "shirt", "piece of clothing", "this"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours-clothes/try-this-shirt-female-e0e3036991bd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.54, 0.86, 1.18, 1.36, 1.66],
+              "ends": [0.52, 0.8, 1.18, 1.36, 1.66, 1.96],
+              "length": 2.17
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Sure, over there.",
+          "lines": {
+            "male": {
+              "thai": "ได้ ลองตรงนั้นครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɔɔng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nán",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/try-this-shirt-reply-1-male-17f9a9d9bea1.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 1.58, 1.82, 2, 2.24],
+                  "ends": [0.74, 1.82, 1.98, 2.24, 2.48],
+                  "length": 2.61
+                }
+              }
+            },
+            "female": {
+              "thai": "ได้ ลองตรงนั้นค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɔɔng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nán",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/try-this-shirt-reply-1-female-e5323bbf8376.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 1.5, 1.76, 1.94, 2.22],
+                  "ends": [0.72, 1.74, 1.94, 2.22, 2.5],
+                  "length": 2.66
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Of course. There is a mirror here.",
+          "lines": {
+            "male": {
+              "thai": "ได้เลย ตรงนี้มีกระจกครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "grà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "jòk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/try-this-shirt-reply-2-male-25a62e6726b6.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.52, 1.58, 1.82, 2.32, 2.48, 2.68, 2.92],
+                  "ends": [0.52, 0.92, 1.82, 2.32, 2.48, 2.68, 2.92, 3.16],
+                  "length": 3.29
+                }
+              }
+            },
+            "female": {
+              "thai": "ได้เลย ตรงนี้มีกระจกค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "grà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "jòk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/try-this-shirt-reply-2-female-3ad526d01edc.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.46, 1.6, 1.86, 2.3, 2.52, 2.74, 3.04],
+                  "ends": [0.46, 0.94, 1.86, 2.3, 2.52, 2.74, 3.02, 3.28],
+                  "length": 3.42
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "too-tight",
+      "status": "generated",
+      "meaning": "It's too small.",
+      "tip": "Here bpai means too much, not go. If it is too big instead, say yài, big, in place of lék.",
+      "lines": {
+        "male": {
+          "thai": "เล็กไปครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "lék",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["small", "too much"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours-clothes/too-tight-male-cdb19e6afdb0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.32, 0.68, 0.98],
+              "ends": [0.62, 0.96, 1.4],
+              "length": 1.72
+            }
+          }
+        },
+        "female": {
+          "thai": "เล็กไปค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "lék",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["small", "too much"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours-clothes/too-tight-female-e94aa5948727.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.56, 0.92],
+              "ends": [0.56, 0.92, 1.28],
+              "length": 1.52
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Try a bigger one.",
+          "lines": {
+            "male": {
+              "thai": "ลองตัวใหญ่กว่านี้ดูครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "lɔɔng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtua",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yài",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gwàa",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "duu",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/too-tight-reply-1-male-23df49acafc8.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.58, 0.8, 1.12, 1.3, 1.54, 1.74],
+                  "ends": [0.58, 0.8, 1.1, 1.3, 1.54, 1.74, 2.1],
+                  "length": 2.38
+                }
+              }
+            },
+            "female": {
+              "thai": "ลองตัวใหญ่กว่านี้ดูค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "lɔɔng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtua",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yài",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gwàa",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "duu",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/too-tight-reply-1-female-443a6b774d27.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.6, 0.84, 1.16, 1.32, 1.56, 1.82],
+                  "ends": [0.6, 0.84, 1.14, 1.32, 1.54, 1.82, 2.12],
+                  "length": 2.32
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "It stretches.",
+          "lines": {
+            "male": {
+              "thai": "ผ้ายืดได้นะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "pâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yʉ̂ʉt",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/too-tight-reply-2-male-ee7c2ef873dd.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.58, 1.02, 1.44, 1.62],
+                  "ends": [0.56, 1.02, 1.42, 1.6, 1.94],
+                  "length": 2.09
+                }
+              }
+            },
+            "female": {
+              "thai": "ผ้ายืดได้นะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "pâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yʉ̂ʉt",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/too-tight-reply-2-female-2d8ae9d5c8a0.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.54, 0.92, 1.34, 1.5],
+                  "ends": [0.54, 0.92, 1.32, 1.5, 1.76],
+                  "length": 2.01
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "have-a-bigger-one",
+      "status": "generated",
+      "meaning": "Do you have a bigger one?",
+      "tip": "Gwàa níi means more than this. Hold up the one you tried, and swap yài, big, for lék, small, if you need a smaller one.",
+      "lines": {
+        "male": {
+          "thai": "มีใหญ่กว่านี้ไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gwàa",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["have", "big", "more than", "this", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours-clothes/have-a-bigger-one-male-5dbff32c332f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.58, 0.9, 1.1, 1.34, 1.54],
+              "ends": [0.58, 0.9, 1.1, 1.34, 1.52, 1.86],
+              "length": 1.99
+            }
+          }
+        },
+        "female": {
+          "thai": "มีใหญ่กว่านี้ไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "mii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gwàa",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["have", "big", "more than", "this", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours-clothes/have-a-bigger-one-female-03f3974a26d1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.5, 0.82, 1.02, 1.26, 1.46],
+              "ends": [0.5, 0.82, 1.02, 1.26, 1.46, 1.7],
+              "length": 1.96
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Yes, just a moment.",
+          "lines": {
+            "male": {
+              "thai": "มี รอแป๊บนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpɛ́p",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/have-a-bigger-one-reply-1-male-3843e22d1d29.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.34, 1.54, 1.7, 2.08, 2.22],
+                  "ends": [0.6, 1.7, 2.08, 2.22, 2.56],
+                  "length": 2.72
+                }
+              }
+            },
+            "female": {
+              "thai": "มี รอแป๊บนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpɛ́p",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/have-a-bigger-one-reply-1-female-22e8cdac9a2c.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 1.28, 1.46, 1.8, 1.96],
+                  "ends": [0.78, 1.46, 1.8, 1.96, 2.2],
+                  "length": 2.4
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "This is the biggest.",
+          "lines": {
+            "male": {
+              "thai": "นี่ใหญ่สุดแล้วครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "nîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yài",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sùt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/have-a-bigger-one-reply-2-male-3cb32dd820ca.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.82, 1.22, 1.44, 1.64],
+                  "ends": [0.82, 1.22, 1.44, 1.64, 2],
+                  "length": 2.19
+                }
+              }
+            },
+            "female": {
+              "thai": "นี่ใหญ่สุดแล้วค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "nîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yài",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sùt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/have-a-bigger-one-reply-2-female-78c54575ee8f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.62, 1.08, 1.3, 1.56],
+                  "ends": [0.62, 1.08, 1.3, 1.54, 1.84],
+                  "length": 2.06
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "suits-you",
+      "status": "generated",
+      "meaning": "It suits you!",
+      "tip": "Say it about clothes when someone tries them on or wears them, also to people you do not know well.",
+      "lines": {
+        "male": {
+          "thai": "เหมาะมากเลยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mɔ̀",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ləəi",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["suits", "very", "really"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours-clothes/suits-you-male-6ed550560889.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.74, 1.04, 1.24],
+              "ends": [0.7, 1.04, 1.24, 1.58],
+              "length": 1.96
+            }
+          }
+        },
+        "female": {
+          "thai": "เหมาะมากเลยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mɔ̀",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ləəi",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["suits", "very", "really"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours-clothes/suits-you-female-897a30c274dd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.64, 0.96, 1.22],
+              "ends": [0.64, 0.96, 1.22, 1.54],
+              "length": 1.8
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Thank you!",
+          "lines": {
+            "male": {
+              "thai": "ขอบคุณครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̀ɔp",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kun",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/thank-you-male-be670d876822.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.6, 0.88],
+                  "ends": [0.58, 0.88, 1.3],
+                  "length": 1.65
+                }
+              }
+            },
+            "female": {
+              "thai": "ขอบคุณค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̀ɔp",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kun",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/thank-you-female-48b868ba198f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.52, 0.9],
+                  "ends": [0.52, 0.88, 1.36],
+                  "length": 1.59
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Then I'll take it!",
+          "lines": {
+            "male": {
+              "thai": "งั้นเอาตัวนี้เลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ngán",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtua",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/suits-you-reply-2-male-d7937adb03c9.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 1.06, 1.3, 1.48, 1.66, 1.86],
+                  "ends": [0.54, 1.3, 1.48, 1.66, 1.86, 2.12],
+                  "length": 2.25
+                }
+              }
+            },
+            "female": {
+              "thai": "งั้นเอาตัวนี้เลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "ngán",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtua",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/suits-you-reply-2-female-0ec96cb0b611.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 1, 1.26, 1.44, 1.6, 1.82],
+                  "ends": [0.5, 1.26, 1.44, 1.6, 1.82, 2.08],
+                  "length": 2.27
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-red-one",
+      "status": "generated",
+      "meaning": "The red one, please.",
+      "tip": "Swap in any colour, but use this only to buy, because ao means you are taking it.",
+      "lines": {
+        "male": {
+          "thai": "เอาสีแดงครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "ao",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dɛɛng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["take", "colour", "red"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours-clothes/the-red-one-male-6d15983a5296.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.44, 0.7, 1.16],
+              "ends": [0.42, 0.7, 1.16, 1.48],
+              "length": 1.67
+            }
+          }
+        },
+        "female": {
+          "thai": "เอาสีแดงค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "ao",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dɛɛng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["take", "colour", "red"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/colours-clothes/the-red-one-female-fd72885f3f3f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.36, 0.6, 1.06],
+              "ends": [0.34, 0.58, 1.06, 1.38],
+              "length": 1.62
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Just one?",
+          "lines": {
+            "male": {
+              "thai": "ตัวเดียวใช่ไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dtua",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "diao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "châi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/the-red-one-reply-1-male-0f111d99926c.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.34, 0.94, 1.2, 1.4],
+                  "ends": [0.34, 0.94, 1.2, 1.4, 1.72],
+                  "length": 1.88
+                }
+              }
+            },
+            "female": {
+              "thai": "ตัวเดียวใช่ไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "dtua",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "diao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "châi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/colours-clothes/the-red-one-reply-1-female-b4ee357ee6c7.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.36, 0.8, 0.96, 1.18],
+                  "ends": [0.26, 0.8, 0.96, 1.18, 1.42],
+                  "length": 1.67
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Two hundred baht.",
+          "lines": {
+            "male": {
+              "thai": "สองร้อยบาทครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sɔ̌ɔng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔ́ɔi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/card-minimum-reply-1-male-d6bbc950b754.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.56, 0.9, 1.3],
+                  "ends": [0.56, 0.9, 1.3, 1.58],
+                  "length": 1.7
+                }
+              }
+            },
+            "female": {
+              "thai": "สองร้อยบาทค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "sɔ̌ɔng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔ́ɔi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/card-minimum-reply-1-female-8288508df01a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.56, 0.86, 1.26],
+                  "ends": [0.54, 0.86, 1.26, 1.56],
+                  "length": 1.72
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "prices": [],
+  "dishes": [],
+  "words": [],
+  "buildUps": []
+}
