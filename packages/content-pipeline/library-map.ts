@@ -8,3 +8,4 @@ export type * from "./lib/data/library-map/types.ts";
 export { verbFamilies } from "./lib/data/library-map/verb-families.ts";
 export { verdicts } from "./lib/data/library-map/verdicts.ts";
 export { wordSets } from "./lib/data/library-map/word-sets.ts";
+export { fullerVersionsOf } from "./lib/fuller-versions.ts";

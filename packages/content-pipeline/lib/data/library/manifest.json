@@ -42,7 +42,10 @@
             "phrases": ["really-really-delicious", "awesome", "im-off-see-you", "take-care"]
           }
         ],
-        "bestKnown": "hello"
+        "bestKnown": "hello",
+        "fullerVersions": {
+          "thank-you-so-much": "thank-you"
+        }
       },
       "nativeReads": "sample",
       "isTestOnly": false,
@@ -2686,7 +2689,11 @@
             ]
           }
         ],
-        "bestKnown": "less-spicy"
+        "bestKnown": "less-spicy",
+        "fullerVersions": {
+          "order-holy-basil": "holy-basil-and-egg",
+          "didnt-order-this": "not-my-order"
+        }
       },
       "nativeReads": "sample",
       "isTestOnly": false,
@@ -3123,7 +3130,11 @@
             ]
           }
         ],
-        "bestKnown": "lower-the-price"
+        "bestKnown": "lower-the-price",
+        "fullerVersions": {
+          "see-that-one": "have-a-look",
+          "bill-in-a-restaurant": "check-bill"
+        }
       },
       "nativeReads": "sample",
       "isTestOnly": false,
@@ -3715,7 +3726,10 @@
             ]
           }
         ],
-        "bestKnown": "have-a-bigger-one"
+        "bestKnown": "have-a-bigger-one",
+        "fullerVersions": {
+          "try-this-shirt": "try-it-on"
+        }
       },
       "nativeReads": "sample",
       "isTestOnly": false,
@@ -3941,7 +3955,10 @@
             ]
           }
         ],
-        "bestKnown": "use-meter"
+        "bestKnown": "use-meter",
+        "fullerVersions": {
+          "turn-left-up-ahead": "turn-left-here"
+        }
       },
       "nativeReads": "sample",
       "isTestOnly": false,
@@ -4805,7 +4822,11 @@
             ]
           }
         ],
-        "bestKnown": "take-photo"
+        "bestKnown": "take-photo",
+        "fullerVersions": {
+          "photo-of-us": "photo-please",
+          "whats-this-in-thai": "whats-this"
+        }
       },
       "nativeReads": "sample",
       "isTestOnly": false,

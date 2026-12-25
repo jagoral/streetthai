@@ -246,6 +246,27 @@ describe("the manifest", () => {
       "The Topic a has no phrase go",
     ],
     [
+      "a fuller version of nothing",
+      [
+        {
+          ...topic("a", [phrase]),
+          about: { ...about({ phrases: ["stop-here"] }), fullerVersions: { "stop-here": "stop" } },
+        },
+      ],
+      "stop-here is a fuller version of stop, which is no phrase",
+    ],
+    [
+      "a fuller version of another Topic",
+      [
+        {
+          ...topic("a", [phrase]),
+          about: { ...about({ phrases: ["stop-here"] }), fullerVersions: { go: "stop-here" } },
+        },
+        topic("b", [{ ...phrase, id: "go" }]),
+      ],
+      "The Topic a has no phrase go, which it calls a fuller version",
+    ],
+    [
       "a phrase replaced by nothing",
       [topic("a", [{ ...phrase, replacedBy: "go" }])],
       "replaced by go, which is no phrase",

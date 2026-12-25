@@ -18,6 +18,25 @@ test("invited testers get phrases, prices and dishes, each generated and under i
   expect(new Set(statuses)).toEqual(new Set(["generated"]));
 });
 
+test("a simple phrase leads to its longer or more polite version, in another Topic too", () => {
+  const pairs = catalog.phrases.flatMap(({ id }) => {
+    const fuller = catalog.fullerVersion(id);
+    return fuller === undefined ? [] : [[id, fuller.id]];
+  });
+  expect(Object.fromEntries(pairs)).toEqual({
+    "thank-you": "thank-you-so-much",
+    "holy-basil-and-egg": "order-holy-basil",
+    "not-my-order": "didnt-order-this",
+    "have-a-look": "see-that-one",
+    "check-bill": "bill-in-a-restaurant",
+    "try-it-on": "try-this-shirt",
+    "turn-left-here": "turn-left-up-ahead",
+    "photo-please": "photo-of-us",
+    "whats-this": "whats-this-in-thai",
+  });
+  expect(catalog.fullerVersion("check-bill")?.access).toBe("pass");
+});
+
 test("the index is made from the packs, so run content:topics after a change to one", async () => {
   const { index, entries } = committedLibrary;
   const packs = await Promise.all(entries.map(async ({ load }) => parseStudioPack(await load())));

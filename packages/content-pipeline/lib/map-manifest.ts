@@ -14,6 +14,7 @@ import type {
 import { verdicts } from "./data/library-map/verdicts.ts";
 import { wordSets } from "./data/library-map/word-sets.ts";
 import { confirmedNotes } from "./culture-notes.ts";
+import { fullerVersionsOf } from "./fuller-versions.ts";
 import type { Manifest, ManifestItem, Topic } from "./parse/manifest.ts";
 
 /** The Topic of the prices and dishes, which were recorded before the map. */
@@ -119,6 +120,7 @@ function phraseTopic(topic: MapTopic, replacedIn: ReplacedIn): Topic {
         phrases: items.map(({ id }) => id),
       })),
       bestKnown: topic.bestKnown,
+      ...fullerVersionsOf(topic),
     },
     nativeReads: "sample",
     isTestOnly: false,

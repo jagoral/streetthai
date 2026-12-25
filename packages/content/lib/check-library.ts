@@ -18,9 +18,10 @@ export class LibraryError extends Error {
 
 /**
  * Refuses to build a library that breaks a rule. In every build each id is used once, a Build-up says only
- * lines that the library has, and exactly the `freeTopics` are free. A live build also shows phrases in both
- * free Topics, sells more than it gives away, and leaves out no pack that is not on the `waiting` list, so a Topic somebody
- * paid for never disappears unnoticed.
+ * lines that the library has, a fuller version belongs to one simple phrase of the library, and exactly the
+ * `freeTopics` are free. A live build also shows phrases in both free Topics, sells more than it gives away,
+ * and leaves out no pack that is not on the `waiting` list, so a Topic somebody paid for never disappears
+ * unnoticed.
  */
 export function checkLibrary(
   mode: BuildMode,
@@ -35,6 +36,7 @@ export function checkLibrary(
     ),
     ...packs.flatMap(accessProblems),
     ...lostSteps(packs),
+    ...fullerVersionProblems(packs),
     ...(mode === "live" ? liveProblems(packs, waiting) : []),
   ];
   if (problems.length > 0) throw new LibraryError(problems);
@@ -59,6 +61,41 @@ function lostSteps(packs: readonly StudioPack[]): readonly string[] {
         .filter((step) => !said.has(step))
         .map((step) => `The Build-up ${id} says ${step}, which no pack has.`),
     );
+}
+
+function fullerVersionProblems(packs: readonly StudioPack[]): readonly string[] {
+  const pairs = packs.flatMap(({ id: topicId, topic, phrases }) =>
+    Object.entries(topic?.fullerVersions ?? {}).map(([fuller, simple]) => ({
+      topicId,
+      fuller,
+      simple,
+      isInTopic: phrases.some(({ id }) => id === fuller),
+    })),
+  );
+  const said = new Set(packs.flatMap(({ phrases }) => phrases.map(({ id }) => id)));
+  const fullerIds = new Set(pairs.map(({ fuller }) => fuller));
+  return [
+    ...pairs
+      .filter(({ isInTopic }) => !isInTopic)
+      .map(
+        ({ topicId, fuller }) =>
+          `The Topic ${topicId} has no phrase ${fuller}, which it calls a fuller version.`,
+      ),
+    ...pairs
+      .filter(({ simple }) => !said.has(simple))
+      .map(
+        ({ fuller, simple }) => `${fuller} is a fuller version of ${simple}, which no pack has.`,
+      ),
+    ...pairs
+      .filter(({ simple }) => fullerIds.has(simple))
+      .map(
+        ({ fuller, simple }) =>
+          `${fuller} is a fuller version of ${simple}, which is a fuller version itself.`,
+      ),
+    ...repeated(pairs.map(({ simple }) => simple)).map(
+      (simple) => `The phrase ${simple} has more than one fuller version.`,
+    ),
+  ];
 }
 
 function accessProblems({ id, topic }: StudioPack): readonly string[] {

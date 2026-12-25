@@ -39,6 +39,9 @@
         }
       ],
       "bestKnown": "hello",
+      "fullerVersions": {
+        "thank-you-so-much": "thank-you"
+      },
       "strokes": {
         "male": [
           {
@@ -2316,6 +2319,10 @@
         }
       ],
       "bestKnown": "less-spicy",
+      "fullerVersions": {
+        "order-holy-basil": "holy-basil-and-egg",
+        "didnt-order-this": "not-my-order"
+      },
       "strokes": {
         "male": [
           {
@@ -2687,6 +2694,10 @@
         }
       ],
       "bestKnown": "lower-the-price",
+      "fullerVersions": {
+        "see-that-one": "have-a-look",
+        "bill-in-a-restaurant": "check-bill"
+      },
       "strokes": {
         "male": [
           {
@@ -3232,6 +3243,9 @@
         }
       ],
       "bestKnown": "have-a-bigger-one",
+      "fullerVersions": {
+        "try-this-shirt": "try-it-on"
+      },
       "strokes": {
         "male": [
           {
@@ -3457,6 +3471,9 @@
         }
       ],
       "bestKnown": "use-meter",
+      "fullerVersions": {
+        "turn-left-up-ahead": "turn-left-here"
+      },
       "strokes": {
         "male": [
           {
@@ -4202,6 +4219,10 @@
         }
       ],
       "bestKnown": "take-photo",
+      "fullerVersions": {
+        "photo-of-us": "photo-please",
+        "whats-this-in-thai": "whats-this"
+      },
       "strokes": {
         "male": [
           {
