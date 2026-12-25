@@ -162,6 +162,40 @@ describe("recordPack", () => {
       expect(spoken).toEqual(["สี่ ห้า ... หก 1", "สี่ ห้า ... หก 1"]);
     });
 
+    describe("that people say by another spelling", () => {
+      const high = { soundSpelling: "chán", tone: "high", joinsNext: false } as const;
+      const [politely] = oneOfEach.words;
+      if (politely === undefined) throw new TypeError("no word");
+      const line = { thai: "ฉัน", syllables: [high] };
+      const own = { ...oneOfEach, words: [{ ...politely, lines: { male: line, female: line } }] };
+
+      test.each(["ชั้น", "ฉัน"])("is read by that spelling, and may be heard as %s", async (heard) => {
+        const { run, spoken } = recorder({ hear: () => `คำว่า ${heard}` });
+        const { pack, reports } = await run({ ...wordOnly, pack: own });
+        expect(spoken).toEqual(["คำว่า ... ชั้น 1", "คำว่า ... ชั้น 1"]);
+        expect(pack.automatedChecksPassed).toBe(true);
+        expect(pack.words[0]?.lines.male.thai).toBe("ฉัน");
+        expect(reports[0]?.takes["politely-male"]?.[0]?.thai).toBe("ฉัน");
+      });
+
+      test("is still rejected when another word is heard", async () => {
+        const { run } = recorder({ hear: () => "คำว่า ช้าน" });
+        const { pack } = await run({ ...wordOnly, pack: own });
+        expect(pack.words).toEqual([]);
+      });
+
+      test("lets no other card be heard by it", async () => {
+        const phrase = recorder({ hear: (thai) => thai.replace("ฉัน", "ชั้น") });
+        const come = { soundSpelling: "maa", tone: "mid", joinsNext: false } as const;
+        const polite = { soundSpelling: "kráp", tone: "high", joinsNext: false } as const;
+        const { pack } = await phrase.run({ pack: saying("ฉันมาครับ", [high, come, polite]) });
+        expect(phrase.spoken).toContain("ฉันมาครับ 1");
+        expect(pack.phrases).toEqual([]);
+        const other = recorder({ hear: () => "คำว่า ชั้น" });
+        expect((await other.run(wordOnly)).pack.words).toEqual([]);
+      });
+    });
+
     test.each([
       ["the sentence was heard with another word", { hear: () => "คำว่า อื่น" }],
       ["there is no pause before it", { pause: 0.05 }],
