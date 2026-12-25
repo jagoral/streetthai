@@ -5489,6 +5489,403 @@
     "buildUps": []
   },
   {
+    "id": "countries",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Countries",
+      "endsOn": "from-uk",
+      "saidWordId": "word-the-uk",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɛ", "ɔ", "ə"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-the-uk",
+        "status": "generated",
+        "meaning": "the UK",
+        "isVoiced": true
+      },
+      {
+        "id": "word-the-us",
+        "status": "generated",
+        "meaning": "the US",
+        "isVoiced": true
+      },
+      {
+        "id": "word-australia",
+        "status": "generated",
+        "meaning": "Australia",
+        "isVoiced": true
+      },
+      {
+        "id": "word-canada",
+        "status": "generated",
+        "meaning": "Canada",
+        "isVoiced": true
+      },
+      {
+        "id": "word-germany",
+        "status": "generated",
+        "meaning": "Germany",
+        "isVoiced": true
+      },
+      {
+        "id": "word-france",
+        "status": "generated",
+        "meaning": "France",
+        "isVoiced": true
+      },
+      {
+        "id": "word-poland",
+        "status": "generated",
+        "meaning": "Poland",
+        "isVoiced": true
+      },
+      {
+        "id": "word-india",
+        "status": "generated",
+        "meaning": "India",
+        "isVoiced": true
+      },
+      {
+        "id": "word-japan",
+        "status": "generated",
+        "meaning": "Japan",
+        "isVoiced": true
+      },
+      {
+        "id": "word-thailand",
+        "status": "generated",
+        "meaning": "Thailand",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
+    "id": "question-words",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Question words",
+      "note": "The question word often stands at the end. After “how many”, add a counting word.",
+      "endsOn": "where-toilet",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-what",
+        "status": "generated",
+        "meaning": "what",
+        "isVoiced": true
+      },
+      {
+        "id": "word-where",
+        "status": "generated",
+        "meaning": "where",
+        "isVoiced": true
+      },
+      {
+        "id": "word-when",
+        "status": "generated",
+        "meaning": "when",
+        "isVoiced": true
+      },
+      {
+        "id": "word-who",
+        "status": "generated",
+        "meaning": "who",
+        "isVoiced": true
+      },
+      {
+        "id": "word-why-question",
+        "status": "generated",
+        "meaning": "why",
+        "isVoiced": true
+      },
+      {
+        "id": "word-how",
+        "status": "generated",
+        "meaning": "how",
+        "isVoiced": true
+      },
+      {
+        "id": "word-how-much",
+        "status": "generated",
+        "meaning": "how much",
+        "isVoiced": true
+      },
+      {
+        "id": "word-how-many",
+        "status": "generated",
+        "meaning": "how many (before a counting word)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-which-one",
+        "status": "generated",
+        "meaning": "which one",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
+    "id": "everyday-actions",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Everyday actions",
+      "note": "A Thai verb never changes. For drinks, people often say gin too.",
+      "endsOn": "out-for-walk",
+      "saidWordId": "word-do-walk",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɔ", "ə"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-do-go",
+        "status": "generated",
+        "meaning": "go",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-come",
+        "status": "generated",
+        "meaning": "come",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-eat",
+        "status": "generated",
+        "meaning": "eat",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-drink",
+        "status": "generated",
+        "meaning": "drink",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-buy",
+        "status": "generated",
+        "meaning": "buy",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-sit",
+        "status": "generated",
+        "meaning": "sit",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-walk",
+        "status": "generated",
+        "meaning": "walk",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-sleep",
+        "status": "generated",
+        "meaning": "sleep",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-wake-up",
+        "status": "generated",
+        "meaning": "wake up",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-work",
+        "status": "generated",
+        "meaning": "work",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-wait",
+        "status": "generated",
+        "meaning": "wait",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
+    "id": "counting-words",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Counting words",
+      "note": "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets.",
+      "endsOn": "bottle-of-water",
+      "saidWordId": "word-count-bottles",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɛ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-count-people",
+        "status": "generated",
+        "meaning": "person (for counting)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-count-things",
+        "status": "generated",
+        "meaning": "thing (for counting)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-count-glasses",
+        "status": "generated",
+        "meaning": "glass (of a drink)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-count-bottles",
+        "status": "generated",
+        "meaning": "bottle",
+        "isVoiced": true
+      },
+      {
+        "id": "word-count-plates",
+        "status": "generated",
+        "meaning": "plate (of food)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-count-tickets",
+        "status": "generated",
+        "meaning": "ticket or bag (for counting)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-count-pieces",
+        "status": "generated",
+        "meaning": "piece (of something cut)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-count-times",
+        "status": "generated",
+        "meaning": "time (once, twice)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-count-kilos",
+        "status": "generated",
+        "meaning": "kilo",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
+    "id": "when-and-how-often",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "When and how often",
+      "endsOn": "not-yet-hungry",
+      "saidWordId": "word-not-yet-word",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɛ", "ɔ", "ə"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-now",
+        "status": "generated",
+        "meaning": "now",
+        "isVoiced": true
+      },
+      {
+        "id": "word-soon-word",
+        "status": "generated",
+        "meaning": "in a moment",
+        "isVoiced": true
+      },
+      {
+        "id": "word-before-word",
+        "status": "generated",
+        "meaning": "before, first",
+        "isVoiced": true
+      },
+      {
+        "id": "word-after-word",
+        "status": "generated",
+        "meaning": "after",
+        "isVoiced": true
+      },
+      {
+        "id": "word-always",
+        "status": "generated",
+        "meaning": "always, all the time",
+        "isVoiced": true
+      },
+      {
+        "id": "word-often",
+        "status": "generated",
+        "meaning": "often",
+        "isVoiced": true
+      },
+      {
+        "id": "word-sometimes",
+        "status": "generated",
+        "meaning": "sometimes",
+        "isVoiced": true
+      },
+      {
+        "id": "word-never",
+        "status": "generated",
+        "meaning": "never (up to now)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-again",
+        "status": "generated",
+        "meaning": "again, one more",
+        "isVoiced": true
+      },
+      {
+        "id": "word-already-word",
+        "status": "generated",
+        "meaning": "already",
+        "isVoiced": true
+      },
+      {
+        "id": "word-not-yet-word",
+        "status": "generated",
+        "meaning": "not yet",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "sound-spelling-intro",
     "automatedChecksPassed": true,
     "spotCheck": null,

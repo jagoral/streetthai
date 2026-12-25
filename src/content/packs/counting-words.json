@@ -1,0 +1,440 @@
+{
+  "id": "counting-words",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Counting words",
+    "note": "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets.",
+    "endsOn": "bottle-of-water"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-count-people",
+      "status": "generated",
+      "meaning": "person (for counting)",
+      "lines": {
+        "male": {
+          "thai": "คน",
+          "syllables": [
+            {
+              "soundSpelling": "kon",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["person"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/counting-words/word-count-people-male-af6fb178c04f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.5],
+              "ends": [0.9],
+              "length": 1.15
+            }
+          }
+        },
+        "female": {
+          "thai": "คน",
+          "syllables": [
+            {
+              "soundSpelling": "kon",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["person"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/counting-words/word-count-people-female-8829e0cb78a5.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.6],
+              "length": 0.81
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-count-things",
+      "status": "generated",
+      "meaning": "thing (for counting)",
+      "lines": {
+        "male": {
+          "thai": "อัน",
+          "syllables": [
+            {
+              "soundSpelling": "an",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["thing"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/counting-words/word-count-things-male-433a8d691b62.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.44],
+              "ends": [0.76],
+              "length": 1.1
+            }
+          }
+        },
+        "female": {
+          "thai": "อัน",
+          "syllables": [
+            {
+              "soundSpelling": "an",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["thing"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/counting-words/word-count-things-female-6a6987b2b49f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12],
+              "ends": [0.5],
+              "length": 0.73
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-count-glasses",
+      "status": "generated",
+      "meaning": "glass (of a drink)",
+      "lines": {
+        "male": {
+          "thai": "แก้ว",
+          "syllables": [
+            {
+              "soundSpelling": "gɛ̂ɛo",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["glass"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/counting-words/word-count-glasses-male-8b2ac61caa2e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46],
+              "ends": [0.9],
+              "length": 1.1
+            }
+          }
+        },
+        "female": {
+          "thai": "แก้ว",
+          "syllables": [
+            {
+              "soundSpelling": "gɛ̂ɛo",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["glass"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/counting-words/word-count-glasses-female-dc54a3d66deb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08],
+              "ends": [0.66],
+              "length": 0.78
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-count-bottles",
+      "status": "generated",
+      "meaning": "bottle",
+      "lines": {
+        "male": {
+          "thai": "ขวด",
+          "syllables": [
+            {
+              "soundSpelling": "kùat",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["bottle"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/counting-words/word-count-bottles-male-cf8146b67dcc.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.48],
+              "ends": [0.88],
+              "length": 1.02
+            }
+          }
+        },
+        "female": {
+          "thai": "ขวด",
+          "syllables": [
+            {
+              "soundSpelling": "kùat",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["bottle"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/counting-words/word-count-bottles-female-e305a0827989.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.76],
+              "length": 0.89
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-count-plates",
+      "status": "generated",
+      "meaning": "plate (of food)",
+      "lines": {
+        "male": {
+          "thai": "จาน",
+          "syllables": [
+            {
+              "soundSpelling": "jaan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["plate"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/counting-words/word-count-plates-male-35a5c4de19eb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46],
+              "ends": [1],
+              "length": 1.23
+            }
+          }
+        },
+        "female": {
+          "thai": "จาน",
+          "syllables": [
+            {
+              "soundSpelling": "jaan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["plate"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/counting-words/word-count-plates-female-9e78e082d145.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14],
+              "ends": [0.7],
+              "length": 0.89
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-count-tickets",
+      "status": "generated",
+      "meaning": "ticket or bag (for counting)",
+      "lines": {
+        "male": {
+          "thai": "ใบ",
+          "syllables": [
+            {
+              "soundSpelling": "bai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["piece"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/counting-words/word-count-tickets-male-e3ca13ade5d6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.5],
+              "ends": [0.86],
+              "length": 1.2
+            }
+          }
+        },
+        "female": {
+          "thai": "ใบ",
+          "syllables": [
+            {
+              "soundSpelling": "bai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["piece"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/counting-words/word-count-tickets-female-50637337dd7e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24],
+              "ends": [0.7],
+              "length": 0.91
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-count-pieces",
+      "status": "generated",
+      "meaning": "piece (of something cut)",
+      "lines": {
+        "male": {
+          "thai": "ชิ้น",
+          "syllables": [
+            {
+              "soundSpelling": "chín",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["cut piece"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/counting-words/word-count-pieces-male-751016a3f0ae.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42],
+              "ends": [0.84],
+              "length": 1.07
+            }
+          }
+        },
+        "female": {
+          "thai": "ชิ้น",
+          "syllables": [
+            {
+              "soundSpelling": "chín",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["cut piece"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/counting-words/word-count-pieces-female-dc619e81abb9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28],
+              "ends": [0.7],
+              "length": 0.91
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-count-times",
+      "status": "generated",
+      "meaning": "time (once, twice)",
+      "lines": {
+        "male": {
+          "thai": "ครั้ง",
+          "syllables": [
+            {
+              "soundSpelling": "kráng",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["time"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/counting-words/word-count-times-male-4573eb7b5d5b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36],
+              "ends": [0.86],
+              "length": 1.15
+            }
+          }
+        },
+        "female": {
+          "thai": "ครั้ง",
+          "syllables": [
+            {
+              "soundSpelling": "kráng",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["time"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/counting-words/word-count-times-female-7b0c81f01ac6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14],
+              "ends": [0.66],
+              "length": 0.86
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-count-kilos",
+      "status": "generated",
+      "meaning": "kilo",
+      "lines": {
+        "male": {
+          "thai": "โล",
+          "syllables": [
+            {
+              "soundSpelling": "loo",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["kilo"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/counting-words/word-count-kilos-male-69677534495d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36],
+              "ends": [0.46],
+              "length": 1.12
+            }
+          }
+        },
+        "female": {
+          "thai": "โล",
+          "syllables": [
+            {
+              "soundSpelling": "loo",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["kilo"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/counting-words/word-count-kilos-female-7845ee8a6019.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2],
+              "ends": [0.32],
+              "length": 0.94
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

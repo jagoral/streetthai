@@ -47,5 +47,16 @@ export const spokenVariants: readonly (readonly [heard: string, written: string]
  */
 export const wordOpening = "คำว่า";
 
-/** Words the voice says wrongly after that opening, and the one it says them right after. */
-export const otherWordOpenings: ReadonlyMap<string, string> = new Map([["หก", "สี่ ห้า"]]);
+/**
+ * Words the voice says wrongly after that opening, or the transcriber mishears there, and an opening
+ * they are often said after. It helps the transcriber too, so listen to these with more care.
+ */
+export const otherWordOpenings: ReadonlyMap<string, string> = new Map([
+  ["หก", "สี่ ห้า"],
+  ["มา", "ไป"],
+  ["รอ", "เดี๋ยว"],
+  ["ซื้อ", "ขาย"],
+  ["โล", "หนึ่ง"],
+  ["ชิ้น", "หนึ่ง"],
+  ["ยัง", "หรือ"],
+]);

@@ -1,0 +1,544 @@
+{
+  "id": "everyday-actions",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Everyday actions",
+    "note": "A Thai verb never changes. For drinks, people often say gin too.",
+    "endsOn": "out-for-walk"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-do-go",
+      "status": "generated",
+      "meaning": "go",
+      "lines": {
+        "male": {
+          "thai": "ไป",
+          "syllables": [
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["go"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/greetings/build-go-male-e86f491a659d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08],
+              "ends": [0.44],
+              "length": 0.91
+            }
+          }
+        },
+        "female": {
+          "thai": "ไป",
+          "syllables": [
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["go"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/greetings/build-go-female-1be6772fabd7.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08],
+              "ends": [0.46],
+              "length": 0.91
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-do-come",
+      "status": "generated",
+      "meaning": "come",
+      "lines": {
+        "male": {
+          "thai": "มา",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/everyday-actions/word-do-come-male-d1942348ae4d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46],
+              "ends": [0.76],
+              "length": 1.18
+            }
+          }
+        },
+        "female": {
+          "thai": "มา",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/everyday-actions/word-do-come-female-bb2b19c98242.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26],
+              "ends": [0.68],
+              "length": 1.02
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-do-eat",
+      "status": "generated",
+      "meaning": "eat",
+      "lines": {
+        "male": {
+          "thai": "กิน",
+          "syllables": [
+            {
+              "soundSpelling": "gin",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["eat"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/greetings/build-eat-male-4642662c284a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1],
+              "ends": [0.46],
+              "length": 0.94
+            }
+          }
+        },
+        "female": {
+          "thai": "กิน",
+          "syllables": [
+            {
+              "soundSpelling": "gin",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["eat"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/greetings/build-eat-female-df5b0739bde2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1],
+              "ends": [0.6],
+              "length": 0.86
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-do-drink",
+      "status": "generated",
+      "meaning": "drink",
+      "lines": {
+        "male": {
+          "thai": "ดื่ม",
+          "syllables": [
+            {
+              "soundSpelling": "dʉ̀ʉm",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["drink"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/everyday-actions/word-do-drink-male-54e8059bea5d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.48],
+              "ends": [0.92],
+              "length": 1.1
+            }
+          }
+        },
+        "female": {
+          "thai": "ดื่ม",
+          "syllables": [
+            {
+              "soundSpelling": "dʉ̀ʉm",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["drink"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/everyday-actions/word-do-drink-female-78324c2ea38e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2],
+              "ends": [0.72],
+              "length": 0.86
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-do-buy",
+      "status": "generated",
+      "meaning": "buy",
+      "lines": {
+        "male": {
+          "thai": "ซื้อ",
+          "syllables": [
+            {
+              "soundSpelling": "sʉ́ʉ",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["buy"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/everyday-actions/word-do-buy-male-e107080dbc09.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36],
+              "ends": [0.84],
+              "length": 1.12
+            }
+          }
+        },
+        "female": {
+          "thai": "ซื้อ",
+          "syllables": [
+            {
+              "soundSpelling": "sʉ́ʉ",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["buy"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/everyday-actions/word-do-buy-female-19c91f87b718.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28],
+              "ends": [0.8],
+              "length": 0.97
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-do-sit",
+      "status": "generated",
+      "meaning": "sit",
+      "lines": {
+        "male": {
+          "thai": "นั่ง",
+          "syllables": [
+            {
+              "soundSpelling": "nâng",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sit"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/everyday-actions/word-do-sit-male-44b1732a3fe6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.44],
+              "ends": [0.82],
+              "length": 1.07
+            }
+          }
+        },
+        "female": {
+          "thai": "นั่ง",
+          "syllables": [
+            {
+              "soundSpelling": "nâng",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sit"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/everyday-actions/word-do-sit-female-9c95e604e17d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22],
+              "ends": [0.66],
+              "length": 0.86
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-do-walk",
+      "status": "generated",
+      "meaning": "walk",
+      "lines": {
+        "male": {
+          "thai": "เดิน",
+          "syllables": [
+            {
+              "soundSpelling": "dəən",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["walk"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/everyday-actions/word-do-walk-male-491da8193924.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4],
+              "ends": [0.88],
+              "length": 1.1
+            }
+          }
+        },
+        "female": {
+          "thai": "เดิน",
+          "syllables": [
+            {
+              "soundSpelling": "dəən",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["walk"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/everyday-actions/word-do-walk-female-e5b1e379fa31.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.76],
+              "length": 0.89
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-do-sleep",
+      "status": "generated",
+      "meaning": "sleep",
+      "lines": {
+        "male": {
+          "thai": "นอน",
+          "syllables": [
+            {
+              "soundSpelling": "nɔɔn",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sleep"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/everyday-actions/word-do-sleep-male-9f9cc28e448f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38],
+              "ends": [0.82],
+              "length": 1.04
+            }
+          }
+        },
+        "female": {
+          "thai": "นอน",
+          "syllables": [
+            {
+              "soundSpelling": "nɔɔn",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sleep"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/everyday-actions/word-do-sleep-female-01a0ce102823.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26],
+              "ends": [0.82],
+              "length": 0.99
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-do-wake-up",
+      "status": "generated",
+      "meaning": "wake up",
+      "lines": {
+        "male": {
+          "thai": "ตื่น",
+          "syllables": [
+            {
+              "soundSpelling": "dtʉ̀ʉn",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["wake up"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/everyday-actions/word-do-wake-up-male-82b4c3e9e6be.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4],
+              "ends": [0.84],
+              "length": 0.94
+            }
+          }
+        },
+        "female": {
+          "thai": "ตื่น",
+          "syllables": [
+            {
+              "soundSpelling": "dtʉ̀ʉn",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["wake up"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/everyday-actions/word-do-wake-up-female-a5ba7c1ca4bf.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1],
+              "ends": [0.56],
+              "length": 0.71
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-do-work",
+      "status": "generated",
+      "meaning": "work",
+      "lines": {
+        "male": {
+          "thai": "ทำงาน",
+          "syllables": [
+            {
+              "soundSpelling": "tam",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ngaan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["work"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/everyday-actions/word-do-work-male-681a586a13e7.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4, 0.72],
+              "ends": [0.72, 1.14],
+              "length": 1.36
+            }
+          }
+        },
+        "female": {
+          "thai": "ทำงาน",
+          "syllables": [
+            {
+              "soundSpelling": "tam",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ngaan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["work"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/everyday-actions/word-do-work-female-64bce87067f0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.48],
+              "ends": [0.46, 0.98],
+              "length": 1.12
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-do-wait",
+      "status": "generated",
+      "meaning": "wait",
+      "lines": {
+        "male": {
+          "thai": "รอ",
+          "syllables": [
+            {
+              "soundSpelling": "rɔɔ",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["wait"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/everyday-actions/word-do-wait-male-e098edd66fa2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4],
+              "ends": [0.74],
+              "length": 0.99
+            }
+          }
+        },
+        "female": {
+          "thai": "รอ",
+          "syllables": [
+            {
+              "soundSpelling": "rɔɔ",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["wait"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/everyday-actions/word-do-wait-female-c7d7cbdc0a99.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24],
+              "ends": [0.7],
+              "length": 0.91
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}
