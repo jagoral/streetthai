@@ -1,6 +1,7 @@
 import { parseStudioPack, type StudioPack } from "@streetthai/content";
 import { expect, test } from "vitest";
 import {
+  aiApprovals,
   ApprovedLibrary,
   createR2Uploader,
   PublishError,
@@ -8,8 +9,8 @@ import {
   recordSpotCheck,
   type ManifestItem,
 } from "../index.ts";
-import { generatedPack, textPack } from "./builders.ts";
-import { approvedOf, libraryOf, settled } from "./library-builders.ts";
+import { generatedDish, generatedPack, textPack } from "./builders.ts";
+import { approvedOf, libraryOf, listed, read, reviewed, settled } from "./library-builders.ts";
 
 const baseUrl = "https://audio.streetthai.test";
 
@@ -142,14 +143,40 @@ test("a spot-check stays while the pack does, and is cleared when a clip changes
   const draft = parseStudioPack(generatedPack());
   const heard = await publishing().publish(draft);
   const result = { passed: true, reviewer: "AB", date: "2027-02-01" };
+  const ready = settled(libraryOf(parseStudioPack(textPack())));
   const library = ApprovedLibrary.open({
-    ...settled(libraryOf(parseStudioPack(textPack()))),
-    spotChecks: { draft: recordSpotCheck(heard, result) },
+    ...ready,
+    spotChecks: { draft: recordSpotCheck(heard, ready, result) },
   });
   const again = await publishing({}, library).publish(draft);
   expect(again.spotCheck).toEqual(result);
   const retaken = { "clips/joke-male.mp3": "a new take" };
   expect((await publishing(retaken, library).publish(draft)).spotCheck).toBeNull();
+});
+
+test("a corrected card replaces the one the native speaker refused, in one publish", async () => {
+  const start = libraryOf(parseStudioPack(generatedPack()));
+  const refused = read(listed(reviewed(start)), { refused: ["joke"] });
+  const texts = new Map([["joke", generatedDish()]]);
+  const corrected = reviewed({ ...refused, texts });
+  const library = ApprovedLibrary.open({
+    ...corrected,
+    aiApprovals: aiApprovals(corrected, "2027-02-01"),
+  });
+  const draft = parseStudioPack({
+    ...library.packOf("draft"),
+    dishes: library.packOf("draft").dishes.map((dish) => ({
+      ...dish,
+      sentences: Object.fromEntries(
+        Object.entries(dish.sentences).map(([voice, line]) => [
+          voice,
+          { ...line, clip: { url: `clips/joke-${voice}.mp3`, source: "preview" } },
+        ]),
+      ),
+    })),
+  });
+  const { publish } = publishing({}, library);
+  expect((await publish(draft)).dishes.map(({ slug }) => slug)).toEqual(["joke"]);
 });
 
 test("puts a clip in the EU bucket as an immutable MP3", async () => {

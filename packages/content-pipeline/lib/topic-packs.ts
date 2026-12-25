@@ -1,5 +1,5 @@
 import { parseStudioPack, type PackTopic, type StudioPack } from "@streetthai/content";
-import { cardsOf } from "./library-item.ts";
+import { cardsOf, refusedCards } from "./library-item.ts";
 import type { Library } from "./library.ts";
 import type { LibraryCard } from "./map-lines.ts";
 import type { Topic } from "./parse/manifest.ts";
@@ -17,7 +17,8 @@ export class LostCardError extends Error {
 /**
  * The published packs as the manifest and the owner's decisions have them now. It moves each card to its
  * Topic with its clips and leaves held ones as Learners have them. A cut card goes, but one with a
- * replacement stays until Learners have the replacement, or until that is cut too. It writes no text and records nothing, so a new
+ * replacement stays until Learners have the replacement, or until that is cut too. A card whose Thai the
+ * native speaker refused goes at once. It writes no text and records nothing, so a new
  * label, story or place needs no audio. A Topic without a published card has no pack.
  */
 export function refreshedPacks(library: Library): readonly StudioPack[] {
@@ -29,6 +30,7 @@ export function refreshedPacks(library: Library): readonly StudioPack[] {
   for (const { id } of items) {
     if (library.decisions[id]?.decision === "cut" && !waiting.has(id)) cards.delete(id);
   }
+  for (const id of refusedCards(library)) cards.delete(id);
   return library.manifest.topics.flatMap((topic) => {
     const pack = refreshedPack(topic, { library, cards });
     return pack === undefined ? [] : [pack];
@@ -94,7 +96,7 @@ interface Published {
 }
 
 function refreshedPack(topic: Topic, { library, cards }: Published): StudioPack | undefined {
-  const { decisions, published, spotChecks } = library;
+  const { decisions, aiApprovals, published, spotChecks } = library;
   const own = topic.items.flatMap(({ id, kind }) => {
     const card = cards.get(id);
     return card === undefined ? [] : [{ id, kind, card }];
@@ -106,10 +108,12 @@ function refreshedPack(topic: Topic, { library, cards }: Published): StudioPack 
   const sources = published.filter((pack) => cardsOf(pack).some(([id]) => held.has(id)));
   const buildUps = published.flatMap((pack) => pack.buildUps);
   const isWhole = topic.items.every(({ id }) => {
-    const { decision, textHash: approved } = decisions[id] ?? {};
+    const { decision, textHash: byOwner } = decisions[id] ?? {};
     if (decision === "hold" || decision === "cut") return true;
     const card = cards.get(id);
-    return card !== undefined && (decision !== "approve" || textHash(card) === approved);
+    const byAi = aiApprovals[id]?.verdict === "approve" ? aiApprovals[id].textHash : undefined;
+    const approved = decision === "approve" ? byOwner : byAi;
+    return card !== undefined && (approved === undefined || textHash(card) === approved);
   });
   const pack = parseStudioPack({
     id: topic.id,

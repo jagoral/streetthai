@@ -73,6 +73,7 @@
     "test:e2e": "playwright test",
     "verify:entitlements": "bun tools/tla/run-tlc.ts specs/tla/Entitlements.tla && vitest run --project verify entitlements.verify.test.ts",
     "verify:g2p": "vitest run --project verify g2p.verify.test.ts",
+    "content:approve": "bun packages/content-pipeline/approve.ts",
     "content:brief": "bun packages/content-pipeline/brief.ts",
     "content:check": "bun packages/content-pipeline/check.ts",
     "content:decide": "bun packages/content-pipeline/decide.ts",

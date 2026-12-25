@@ -38,10 +38,13 @@ const pack = library.published.find(({ id }) => id === topicId);
 if (pack === undefined) throw new UnknownTopicError(topicId);
 const spotChecks = {
   ...library.spotChecks,
-  [topicId]: recordSpotCheck(pack, { passed: result === "passed", reviewer, date }),
+  [topicId]: recordSpotCheck(pack, library, { passed: result === "passed", reviewer, date }),
 };
 await writeJson(libraryFiles.spotChecks, spotChecks);
-await writeJson(packFile(topicId), { ...pack, spotCheck: spotCheckOf(pack, spotChecks) });
+await writeJson(packFile(topicId), {
+  ...pack,
+  spotCheck: spotCheckOf(pack, spotChecks),
+});
 await writeIndex();
 console.log(
   `Recorded the spot-check of ${topicId}. Run bun fmt, then open a PR: it counts once the owner merges it.`,

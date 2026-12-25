@@ -1,5 +1,6 @@
 import type { StudioPack } from "@streetthai/content";
 import {
+  aiApprovals,
   ApprovedLibrary,
   cardsOf,
   libraryItems,
@@ -25,6 +26,7 @@ export function libraryOf(pack: StudioPack, overrides: Partial<Library> = {}): L
     nativeList: { seed: 1, required: {} },
     nativeVerdicts: [],
     decisions: {},
+    aiApprovals: {},
     spotChecks: {},
     ...overrides,
   };
@@ -133,15 +135,22 @@ export function settled(library: Library): Library {
   return decided(read(listed(reviewed(library))));
 }
 
+/** A library AI approved for testers. No person read or decided anything. */
+export function aiApproved(library: Library): Library {
+  const ready = listed(reviewed(library));
+  return { ...ready, aiApprovals: aiApprovals(ready, day) };
+}
+
 export function approvedOf(pack: StudioPack): ApprovedLibrary {
   return ApprovedLibrary.open(settled(libraryOf(pack)));
 }
 
-/** The problems the gate finds, or none when it opens. */
+/** What the gate holds with its reasons, or why it refuses the whole library. */
 export function gateProblems(library: Library): readonly string[] {
   try {
-    ApprovedLibrary.open(library);
-    return [];
+    return ApprovedLibrary.open(library).held.map(
+      ({ id, reasons }) => `${id}: ${reasons.join(" ")}`,
+    );
   } catch (error) {
     if (error instanceof Error && "problems" in error && Array.isArray(error.problems)) {
       return error.problems.map(String);

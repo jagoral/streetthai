@@ -90,6 +90,16 @@ export function nativePage(library: Library): ReviewPageData {
   return pageOf(library, "native", unread);
 }
 
+/** What the library map proposes instead of recording an item, or null. */
+export function proposalOf(id: string): string | null {
+  const verdict = verdicts.find((each) => each.id === id);
+  if (verdict?.verdict === "replace") {
+    return `Cut. The map replaced it with ${verdict.replacedBy}. ${verdict.reason}`;
+  }
+  const proposal = proposals.find((each) => each.id === id);
+  return proposal === undefined ? null : `${proposal.decision}. ${proposal.reason}`;
+}
+
 /** Everything a Learner reads of an item, one labelled row each, to show beside a later change. */
 export function saidText(card: LibraryCard): SaidText {
   const { male, female } = "slug" in card ? card.sentences : card.lines;
@@ -170,15 +180,6 @@ function oldTextOf({ card, hash, decision, published }: LibraryItem): SaidText |
   const decided = decision?.textHash === hash ? null : (decision?.said ?? null);
   const live = published === undefined ? null : saidText(published);
   return [decided, live].find((old) => old !== null && JSON.stringify(old) !== now) ?? null;
-}
-
-function proposalOf(id: string): string | null {
-  const verdict = verdicts.find((each) => each.id === id);
-  if (verdict?.verdict === "replace") {
-    return `Cut. The map replaced it with ${verdict.replacedBy}. ${verdict.reason}`;
-  }
-  const proposal = proposals.find((each) => each.id === id);
-  return proposal === undefined ? null : `${proposal.decision}. ${proposal.reason}`;
 }
 
 function meaningOf(card: LibraryCard): string {

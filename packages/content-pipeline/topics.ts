@@ -6,6 +6,7 @@ import {
   packFile,
   readLibrary,
   refreshedPacks,
+  refusedCards,
   repoRoot,
   waitingCuts,
   writeIndex,
@@ -24,6 +25,9 @@ for (const { id } of library.published.filter((pack) => !kept.has(pack.id))) {
   );
 }
 await writeIndex();
+for (const id of refusedCards(library)) {
+  console.log(`${id} left the app, because the native speaker refused its Thai.`);
+}
 for (const { id, waitsFor } of waitingCuts(library)) {
   console.log(
     `${id} is cut and stays until ${waitsFor} is published. If it is wrong, set leavesAtOnce in the map and run content:manifest first.`,

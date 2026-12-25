@@ -1,11 +1,13 @@
 import { parseStudioPack, type StudioPack } from "@streetthai/content";
 import type { LibrarySource } from "./library-source.ts";
 import {
+  aiApprovalsSchema,
   decisionsSchema,
   nativeListSchema,
   nativeVerdictsSchema,
   reviewsSchema,
   spotChecksSchema,
+  type AiApproval,
   type Decision,
   type NativeList,
   type NativeVerdict,
@@ -25,6 +27,8 @@ export interface Library {
   readonly nativeList: NativeList;
   readonly nativeVerdicts: readonly NativeVerdict[];
   readonly decisions: Readonly<Record<string, Decision>>;
+  /** What AI decided for testers, apart from what people decided. It opens no live build. */
+  readonly aiApprovals: Readonly<Record<string, AiApproval>>;
   readonly spotChecks: Readonly<Record<string, SpotCheckRecord>>;
 }
 
@@ -36,6 +40,7 @@ export const libraryFiles = {
   nativeList: `${libraryFolder}/native-list.json`,
   nativeVerdicts: `${libraryFolder}/native-verdicts.json`,
   decisions: `${libraryFolder}/decisions.json`,
+  aiApprovals: `${libraryFolder}/ai-approvals.json`,
   spotChecks: `${libraryFolder}/spot-checks.json`,
 } as const;
 export const textsFolder = `${libraryFolder}/texts`;
@@ -67,13 +72,14 @@ export async function readLibrary(source: LibrarySource): Promise<Library> {
     const files = (await source.list(folder)).filter((file) => file.endsWith(".json"));
     return Promise.all(files.map((file) => read(`${folder}/${file}`)));
   };
-  const [manifest, reviews, nativeList, nativeVerdicts, decisions, spotChecks, texts, packs] =
+  const [manifest, reviews, nativeList, nativeVerdicts, decisions, ai, spotChecks, texts, packs] =
     await Promise.all([
       read(libraryFiles.manifest),
       read(libraryFiles.reviews),
       read(libraryFiles.nativeList),
       read(libraryFiles.nativeVerdicts),
       read(libraryFiles.decisions),
+      read(libraryFiles.aiApprovals),
       read(libraryFiles.spotChecks),
       readAll(textsFolder),
       readAll(packsFolder),
@@ -86,6 +92,7 @@ export async function readLibrary(source: LibrarySource): Promise<Library> {
     nativeList: nativeListSchema.parse(JSON.parse(nativeList)),
     nativeVerdicts: nativeVerdictsSchema.parse(JSON.parse(nativeVerdicts)),
     decisions: decisionsSchema.parse(JSON.parse(decisions)),
+    aiApprovals: aiApprovalsSchema.parse(JSON.parse(ai)),
     spotChecks: spotChecksSchema.parse(JSON.parse(spotChecks)),
   };
 }

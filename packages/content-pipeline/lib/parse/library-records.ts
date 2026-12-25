@@ -21,6 +21,12 @@ export const nativeMarkKinds = ["ok", "no"] as const;
 /** What the owner can say about an item. `change` asks for a new text, with a note. */
 export const decisionKinds = ["approve", "hold", "change", "cut"] as const;
 
+/** What the AI approval says about an item. There is no Change or Cut: only the owner says those. */
+export const aiVerdicts = ["approve", "hold"] as const;
+
+/** How likely an item is wrong, for the order in which the native speaker reads. */
+export const riskLevels = ["low", "medium", "high"] as const;
+
 const twice = "An item is there twice.";
 
 const hash = z.string().regex(/^[0-9a-f]{64}$/);
@@ -97,6 +103,8 @@ export type NativeList = z.infer<typeof nativeListSchema>;
 
 export type Decision = z.infer<typeof decisionSchema>;
 
+export type AiApproval = z.infer<typeof aiApprovalSchema>;
+
 export type SpotCheckRecord = z.infer<typeof spotCheckRecordSchema>;
 
 const reviewSchema = z.strictObject({
@@ -119,6 +127,8 @@ const nativeMarks = {
 
 const nativeVerdictSchema = z.strictObject({
   ...nativeMarks,
+  /** The main line that was read, so a "no" to it outlives another tip or reply. */
+  spokenHash: hash,
   /** Words whose tones the native speaker confirmed although their letters say otherwise. */
   confirmedTones: z
     .array(z.strictObject({ word: text, tones: z.array(z.enum(tones)).readonly() }))
@@ -145,6 +155,26 @@ const decisionSchema = z.strictObject({
   said: z.array(text).readonly().nullable(),
   date,
 });
+
+/** What the automated checks and the AI reviewers decided. It is never a decision of the owner. */
+const aiApprovalSchema = z
+  .strictObject({
+    textHash: hash,
+    verdict: z.enum(aiVerdicts),
+    risk: z.enum(riskLevels),
+    /** Every doubt, in words for the native speaker. */
+    reasons: z.array(text).readonly(),
+    scores: scoresSchema,
+    /** Who and what looked at the text. */
+    reviewers: z.array(text).min(1).readonly(),
+    date,
+  })
+  .refine(({ verdict, risk }) => verdict === "hold" || risk !== "high", {
+    message: "A high risk is held.",
+  })
+  .refine(({ verdict, reasons }) => verdict === "approve" || reasons.length > 0, {
+    message: "A hold needs a reason.",
+  });
 
 /** What the review page exports when the owner has decided. */
 const decisionExportSchema = z.strictObject({
@@ -190,6 +220,9 @@ export const nativeVerdictsSchema = z.array(nativeVerdictSchema);
 
 /** The owner's latest decision on each item, by id. */
 export const decisionsSchema = z.record(id, decisionSchema);
+
+/** The latest AI approval of each item, by id. */
+export const aiApprovalsSchema = z.record(id, aiApprovalSchema);
 
 /** The latest spot-check of each pack, by pack id. */
 export const spotChecksSchema = z.record(id, spotCheckRecordSchema);

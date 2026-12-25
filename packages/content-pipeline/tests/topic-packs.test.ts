@@ -15,7 +15,15 @@ import {
   type Topic,
 } from "../index.ts";
 import { generated, generatedPack, textPack } from "./builders.ts";
-import { decided, libraryOf, listed, read, reviewed, topicBase } from "./library-builders.ts";
+import {
+  decided,
+  libraryOf,
+  listed,
+  read,
+  reviewed,
+  settled,
+  topicBase,
+} from "./library-builders.ts";
 
 const [card] = parseStudioPack(generatedPack()).phrases;
 if (card === undefined) throw new TypeError("the fixture has no phrase");
@@ -23,6 +31,9 @@ if (card === undefined) throw new TypeError("the fixture has no phrase");
 const passed = { passed: true, reviewer: "AB", date: "2027-02-01" };
 const taxi = topicPack("taxi", "free", { start: ["go", "turn"], end: ["stop"] });
 const market = topicPack("market", "pass", { stall: ["how-much"] });
+
+/** Everything a pass needs from people, for both packs. */
+const people = settled(library());
 
 function phrase(id: string) {
   return { ...card, id };
@@ -224,8 +235,11 @@ describe("a pack is whole", () => {
 
 describe("a spot-check", () => {
   const heard = {
-    ...library(),
-    spotChecks: { taxi: recordSpotCheck(taxi, passed), market: recordSpotCheck(market, passed) },
+    ...people,
+    spotChecks: {
+      taxi: recordSpotCheck(taxi, people, passed),
+      market: recordSpotCheck(market, people, passed),
+    },
   };
 
   test("survives a cut and a move between packs that passed", () => {
@@ -238,13 +252,32 @@ describe("a spot-check", () => {
     expect(refreshed(moved, "taxi").spotCheck).toEqual(passed);
   });
 
+  test.each(["hold", "change"])(
+    "survives an owner's later %s, which leaves the card",
+    (decision) => {
+      const { spotCheck, phrases } = refreshed(decided(heard, decision, ["stop"]), "taxi");
+      expect(spotCheck).toEqual(passed);
+      expect(phrases.map(({ id }) => id)).toContain("stop");
+    },
+  );
+
+  test("survives the approval of a newer text that is not recorded yet", () => {
+    const newer = reviewed({ ...heard, texts: new Map([["go", generated()]]) });
+    expect(refreshed(decided(newer, "approve", ["go"]), "taxi").spotCheck).toEqual(passed);
+  });
+
+  test("survives a cut phrase that waits for its replacement", () => {
+    const cut = decided(withReplacement(heard), "cut", ["turn"]);
+    expect(refreshed(cut, "taxi").spotCheck).toEqual(passed);
+  });
+
   test("is cleared by a card nobody has heard, and a failed one never passes for a move", () => {
     const added = topicPack("taxi", "free", { start: ["go", "turn", "new"], end: ["stop"] });
     expect(refreshed({ ...library([added]), spotChecks: heard.spotChecks }, "taxi").spotCheck).toBe(
       null,
     );
     const failed = { ...passed, passed: false };
-    const spotChecks = { ...heard.spotChecks, taxi: recordSpotCheck(taxi, failed) };
+    const spotChecks = { ...heard.spotChecks, taxi: recordSpotCheck(taxi, people, failed) };
     expect(refreshed({ ...heard, spotChecks }, "taxi").spotCheck).toEqual(failed);
   });
 });
@@ -254,16 +287,16 @@ test("a card from a pack that failed its spot-check clears the check of the pack
     .manifest.topics;
   if (topic === undefined) throw new TypeError("the library has no Topic");
   const spotChecks = {
-    taxi: recordSpotCheck(taxi, passed),
-    market: recordSpotCheck(market, { ...passed, passed: false }),
+    taxi: recordSpotCheck(taxi, people, passed),
+    market: recordSpotCheck(market, people, { ...passed, passed: false }),
   };
   const moved = { ...library(), spotChecks, manifest: { topics: [topic] } };
   expect(refreshed(moved, "taxi").spotCheck).toBeNull();
 });
 
 test("a failed spot-check of an older pack does not turn into a pass", () => {
-  const heardElsewhere = recordSpotCheck(taxi, passed);
-  const failedBefore = recordSpotCheck(market, { ...passed, passed: false });
+  const heardElsewhere = recordSpotCheck(taxi, people, passed);
+  const failedBefore = recordSpotCheck(market, people, { ...passed, passed: false });
   const spotChecks = { taxi: failedBefore, fruit: heardElsewhere };
   expect(refreshed({ ...library(), spotChecks }, "taxi").spotCheck).toBeNull();
 });

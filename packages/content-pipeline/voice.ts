@@ -25,10 +25,11 @@ if (topicId === undefined) {
   throw new PipelineSetupError("Name a Topic: bun run content:voice <topic>");
 }
 const folder = draftDir(topicId);
-const { pack, reports } = await recordTopic(repoRoot, topicId, createRecorder);
+const { pack, reports, held } = await recordTopic(repoRoot, topicId, createRecorder);
 for (const { id, failure } of reports) {
   if (failure !== null) console.log(`FAIL ${id}: ${failure}`);
 }
+for (const { id, reasons } of held) console.log([`HELD ${id}`, ...reasons].join("\n  - "));
 console.log(`Recorded ${reports.length} items of ${topicId}: ${folder}`);
 if (!pack.automatedChecksPassed) process.exitCode = 1;
 

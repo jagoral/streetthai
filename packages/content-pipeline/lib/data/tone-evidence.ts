@@ -1,0 +1,45 @@
+import type { ToneException } from "./tone-rules.ts";
+
+/** A dictionary that writes out how a word is said. */
+export interface ToneSource {
+  readonly name: string;
+  readonly url: string;
+  /** How the dictionary says it, in its own Paiboon spelling. */
+  readonly reading: string;
+}
+
+/** A word said with another tone than its letters give, with a dictionary that says so. */
+export interface ProvenTone extends ToneException {
+  readonly source: ToneSource;
+}
+
+/**
+ * Settles a tone mismatch for testers only. The word stays on the native speaker's list, and the
+ * owner still cannot approve it before a native verdict (ADR-0009).
+ */
+export const toneEvidence: readonly ProvenTone[] = [
+  { word: "แบงก์", tones: ["high"], source: wiktionary("แบงก์", "bɛ́ng") },
+  { word: "สลิป", tones: ["low", "high"], source: wiktionary("สลิป", "sà-líp") },
+  { word: "มิเตอร์", tones: ["high", "falling"], source: wiktionary("มิเตอร์", "mí-dtə̂ə") },
+  {
+    word: "พาสปอร์ต",
+    tones: ["high", "low", "low"],
+    source: wiktionary("พาสปอร์ต", "páat-sà-bpɔ̀ɔt"),
+  },
+  { word: "ชาร์จ", tones: ["high"], source: wiktionary("ชาร์จ", "cháat") },
+  { word: "ตำรวจ", tones: ["mid", "low"], source: wiktionary("ตำรวจ", "dtam-rùuat") },
+  { word: "คลาส", tones: ["high"], source: wiktionary("คลาส", "kláas") },
+  {
+    word: "ออสเตรเลีย",
+    tones: ["high", "mid", "mid"],
+    source: wiktionary("ออสเตรเลีย", "ɔ́s-dtree-liia"),
+  },
+];
+
+function wiktionary(word: string, reading: string): ToneSource {
+  return {
+    name: "Wiktionary",
+    url: `https://en.wiktionary.org/wiki/${encodeURIComponent(word)}#Thai`,
+    reading,
+  };
+}

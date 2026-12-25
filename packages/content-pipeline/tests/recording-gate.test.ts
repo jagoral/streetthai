@@ -5,12 +5,14 @@ import { dirname, join } from "node:path";
 import { parseStudioPack } from "@streetthai/content";
 import { afterEach, describe, expect, test } from "vitest";
 import {
+  aiApprovals,
   ApprovedLibrary,
   DoubleTextError,
   libraryFiles,
   LibraryFileError,
   readLibrary,
   recordTopic,
+  refreshedPacks,
   textsFolder,
   UnknownTopicError,
   workingCopy,
@@ -23,11 +25,16 @@ import {
   generatedDish,
   generatedPack,
   generatedPrice,
+  questionReply,
   textPack,
+  vendorReply,
 } from "./builders.ts";
 import {
+  aiApproved,
   approvedOf,
+  day,
   decided,
+  fullScores,
   gateProblems,
   libraryOf,
   listed,
@@ -42,83 +49,138 @@ const ready = listed(reviewed(start));
 const complete = settled(start);
 const ids = ["stop-here", "baht-40", "politely", "joke"];
 
+const noApproval = "AI has not approved this text.";
+
 describe("the recording gate", () => {
-  test("opens for a library in which everything is settled", () => {
+  test("holds nothing in a library the owner and the native speaker settled", () => {
     expect(gateProblems(complete)).toEqual([]);
   });
 
-  test("names every undecided item", () => {
-    expect(gateProblems(ready)).toEqual(ids.map((id) => `${id} is undecided.`));
-    expect(gateProblems(decided(read(ready), "approve", ids.slice(1)))).toEqual([
-      "stop-here is undecided.",
-    ]);
+  test("holds every item nobody approved, and lets the others through", () => {
+    expect(gateProblems(ready)).toEqual(ids.map((id) => `${id}: ${noApproval}`));
+    const library = decided(read(ready), "approve", ids.slice(1));
+    expect(gateProblems(library)).toEqual([`stop-here: ${noApproval}`]);
   });
 
-  test("an item the owner wants changed is still undecided", () => {
-    expect(gateProblems(decided(complete, "change", ["joke"]))).toEqual(["joke is undecided."]);
-  });
-
-  test("names an item whose text changed after its approval", () => {
+  test("keeps a held item as Learners have it, and leaves out one they never had", () => {
+    const { phrases } = ApprovedLibrary.open(ready).packOf("draft");
+    expect(phrases).toEqual(pack.phrases);
     const texts = new Map([["joke", generatedDish()]]);
-    expect(gateProblems({ ...complete, texts })).toEqual([
-      "joke changed after the owner approved it.",
+    const unheard = { ...aiApproved(start), texts, published: [{ ...pack, dishes: [] }] };
+    expect(gateProblems(unheard)).toEqual([`joke: ${noApproval}`]);
+    const { dishes, prices } = ApprovedLibrary.open(unheard).packOf("draft");
+    expect([dishes, prices]).toEqual([[], pack.prices]);
+  });
+
+  test("accepts an AI approval in place of the owner and the native speaker", () => {
+    const library = aiApproved(start);
+    expect(library.decisions).toEqual({});
+    expect(library.nativeVerdicts).toEqual([]);
+    expect(gateProblems(library)).toEqual([]);
+  });
+
+  test.each([
+    ["hold", "The owner holds it."],
+    ["change", "The owner wants another text: As agreed."],
+  ])("an owner's %s wins over an AI approval", (decision, reason) => {
+    expect(gateProblems(decided(aiApproved(start), decision, ["joke"]))).toEqual([
+      `joke: ${reason}`,
     ]);
   });
 
-  test.each(["hold", "cut"])(
-    "skips an item the owner chose to %s, whatever else is wrong",
-    (decision) => {
-      const refused = read(ready, { refused: ["joke"] });
-      const others = decided(
-        refused,
-        "approve",
-        ids.filter((id) => id !== "joke"),
-      );
-      expect(gateProblems(decided(others, decision, ["joke"]))).toEqual([]);
-    },
-  );
+  test("an owner's cut wins over an AI approval", () => {
+    const library = decided(aiApproved(start), "cut", ["joke"]);
+    expect(gateProblems(library)).toEqual([]);
+    expect(ApprovedLibrary.open(library).packOf("draft").dishes).toEqual([]);
+  });
 
-  test("refuses a text the native speaker refused, even one approved before", () => {
+  test("a native no wins over an AI approval and over the owner's, whichever came first", () => {
+    const refusal = "joke: The native speaker refused this text.";
+    const refused = read(listed(reviewed(start)), { refused: ["joke"] });
+    const approvals = { aiApprovals: aiApproved(start).aiApprovals };
+    expect(gateProblems({ ...refused, ...approvals })).toEqual([refusal]);
     const [joke] = complete.nativeVerdicts.filter(({ id }) => id === "joke");
     if (joke === undefined) throw new TypeError("nobody read the dish");
     const no = { ...joke, marks: { ...joke.marks, thai: "no" as const } };
-    const refused = { ...complete, nativeVerdicts: [...complete.nativeVerdicts, no] };
-    expect(gateProblems(refused)).toEqual(["joke was refused by the native speaker."]);
+    const later = { ...complete, ...approvals, nativeVerdicts: [...complete.nativeVerdicts, no] };
+    expect(gateProblems(later)).toEqual([refusal]);
   });
 
-  test("refuses an unread rewrite of a text the native speaker refused", () => {
-    const refused = read(ready, { refused: ["joke"] });
-    const rewritten = { ...refused, texts: new Map([["joke", generatedDish()]]) };
-    const { required, ...list } = rewritten.nativeList;
-    const { joke: _joke, ...rest } = required;
-    const unlisted = { ...rewritten, nativeList: { ...list, required: rest } };
-    expect(gateProblems(decided(reviewed(unlisted)))).toContain(
-      "joke is a rewrite of a text the native speaker refused, and is unread.",
+  test("an AI approval of another text counts for nothing", () => {
+    const texts = new Map([["joke", generatedDish()]]);
+    expect(gateProblems({ ...aiApproved(start), texts })).toEqual([`joke: ${noApproval}`]);
+    expect(gateProblems({ ...complete, texts })).toEqual([`joke: ${noApproval}`]);
+  });
+
+  test("a stored AI approval is checked again, so a rule that got stricter holds the item", () => {
+    const library = aiApproved(start);
+    expect(gateProblems({ ...library, reviews: {} })).toEqual(
+      ids.map((id) => `${id}: The blind reviewer has not read this text.`),
     );
   });
 
-  test("refuses an unread item of the native speaker's list", () => {
+  test("an item AI holds keeps its reasons and stops no other", () => {
+    const weak = reviewed(start, { ...fullScores, meaning: 0 });
+    const library = { ...weak, aiApprovals: aiApprovals(weak, day) };
+    expect(gateProblems(library)).toEqual(ids.map((id) => `${id}: The blind reviewer failed it.`));
+  });
+
+  test.each(["hold", "cut"])("an owner who says %s settles an item with any fault", (decision) => {
+    const refused = read(ready, { refused: ["joke"] });
+    const others = decided(
+      refused,
+      "approve",
+      ids.filter((id) => id !== "joke"),
+    );
+    const held = gateProblems(decided(others, decision, ["joke"]));
+    expect(held).toEqual(decision === "hold" ? ["joke: The owner holds it."] : []);
+  });
+
+  test("the owner's approval alone still needs the native speaker where they must read", () => {
     const unread = decided(read(ready, { only: ids.slice(1) }));
     expect(gateProblems(unread)).toEqual([
-      "stop-here must be read by the native speaker, and is unread.",
+      `stop-here: The native speaker has not read it. ${noApproval}`,
     ]);
   });
 
-  test("refuses a list that lacks an item the code would put on it", () => {
+  test("the owner's approval counts the native list that the code draws, not only the stored one", () => {
     const { "stop-here": _dropped, ...required } = complete.nativeList.required;
-    const shorter = { ...complete, nativeList: { ...complete.nativeList, required } };
+    const unread = decided(read(ready, { only: ids.slice(1) }));
+    const shorter = { ...unread, nativeList: { ...unread.nativeList, required } };
     expect(gateProblems(shorter)).toEqual([
-      "stop-here is missing from the native speaker's list. Run content:native.",
+      `stop-here: The native speaker has not read it. ${noApproval}`,
     ]);
   });
 
-  test("refuses an approval of a text the blind reviewer has not read", () => {
-    expect(gateProblems({ ...complete, reviews: {} })).toEqual(
-      ids.map((id) => `${id} was not read by the blind reviewer.`),
+  test("a native no to the Thai outlives a change of the tip and of the replies", () => {
+    const written = { ...start, texts: new Map([["stop-here", generated()]]) };
+    const refused = read(listed(reviewed(written)), { refused: ["stop-here"] });
+    const texts = new Map([
+      ["stop-here", generated({ tip: "Another tip.", replies: [questionReply, vendorReply] })],
+    ]);
+    const other = reviewed({ ...refused, texts });
+    const library = { ...other, aiApprovals: aiApprovals(other, day) };
+    expect(library.aiApprovals["stop-here"]?.verdict).toBe("hold");
+    expect(gateProblems(library)).toContain("stop-here: The native speaker refused this text.");
+    const line = explain("ตลาด=dtà:l-làat:l *");
+    const rewritten = reviewed({ ...other, texts: new Map([["stop-here", generated({ line })]]) });
+    const approved = { ...rewritten, aiApprovals: aiApprovals(rewritten, day) };
+    expect(approved.aiApprovals["stop-here"]).toMatchObject({ verdict: "approve", risk: "medium" });
+    expect(gateProblems(approved)).toEqual([]);
+    expect(gateProblems(decided(rewritten, "approve", ["stop-here"]))).toContain(
+      `stop-here: The native speaker has not read it. ${noApproval}`,
     );
   });
 
-  test("refuses an item that left the manifest", () => {
+  test("a Topic from which AI holds an unpublished item is not whole", () => {
+    const texts = new Map([["joke", generatedDish()]]);
+    const missing = { ...aiApproved(start), texts, published: [{ ...pack, dishes: [] }] };
+    expect(ApprovedLibrary.open(missing).packOf("draft").isWhole).toBe(false);
+    const held = decided(missing, "hold", ["joke"]);
+    expect(ApprovedLibrary.open(held).packOf("draft").isWhole).toBe(true);
+  });
+
+  test("refuses a library that lost an item", () => {
     const topics = complete.manifest.topics.map((topic) => ({
       ...topic,
       items: topic.items.filter(({ id }) => id !== "joke"),
@@ -137,11 +199,9 @@ describe("the recording gate", () => {
     expect(gateProblems(empty)).toEqual(["The manifest has no items."]);
   });
 
-  test("refuses an approved text that no longer passes the checks", () => {
+  test("holds an approved text that no longer passes the checks", () => {
     const texts = new Map([["stop-here", generated({ line: explain("จอด=jɔ̀ɔt:l") })]]);
-    expect(gateProblems({ ...complete, texts })).toEqual([
-      "stop-here changed after the owner approved it.",
-    ]);
+    expect(gateProblems({ ...complete, texts })).toEqual([`stop-here: ${noApproval}`]);
   });
 });
 
@@ -176,15 +236,13 @@ describe("the pack of a Topic", () => {
     expect(ApprovedLibrary.open(held).packOf("draft").buildUps).toEqual([]);
   });
 
-  test("cannot be made while a step of a Build-up is undecided or changed after its approval", () => {
-    const library = settled(withBuildUp());
-    const { politely, ...others } = library.decisions;
-    if (politely === undefined) throw new TypeError("nobody decided about the step");
-    expect(gateProblems({ ...library, decisions: others })).toEqual(["politely is undecided."]);
-    const decisions = { ...others, politely: { ...politely, textHash: "another-text" } };
-    expect(gateProblems({ ...library, decisions })).toEqual([
-      "politely changed after the owner approved it.",
-    ]);
+  test("leaves out a published card whose Thai the native speaker refused", () => {
+    const refused = decided(read(ready, { refused: ["joke"] }), "approve", ids.slice(0, 3));
+    const library = ApprovedLibrary.open(refused);
+    const drafted = library.packOf("draft");
+    expect(drafted.dishes).toEqual([]);
+    expect(library.draftProblems(drafted)).toEqual([]);
+    expect(refreshedPacks(refused).flatMap(({ dishes }) => dishes)).toEqual([]);
   });
 });
 
@@ -210,7 +268,8 @@ describe("recording reads only what the owner merged", () => {
     expect(recorder.built).toEqual([]);
 
     push();
-    const { pack: recorded } = await recordTopic(root, "draft", recorder.create);
+    const { pack: recorded, held } = await recordTopic(root, "draft", recorder.create);
+    expect(held).toEqual([]);
     expect(recorder.built).toEqual(["recorder"]);
     expect(recorded.phrases[0]?.lines.male.clip?.url).toBe("clips/stop-here-male.mp3");
   });
@@ -249,6 +308,21 @@ describe("recording reads only what the owner merged", () => {
       LibraryFileError,
     );
     expect(recorder.built).toEqual([]);
+  });
+
+  test("a Topic with one doubtful item is recorded without it, and the item is named", async () => {
+    const { root, commit, push } = await repository();
+    const approved = aiApproved({ ...start, published: [{ ...pack, dishes: [] }] });
+    await writeLibrary(root, decided(approved, "hold", ["stop-here"]));
+    commit();
+    push();
+    const { reports, held } = await recordTopic(root, "draft", fakeRecorder().create);
+    expect(held).toContainEqual({
+      id: "stop-here",
+      topicId: "draft",
+      reasons: ["The owner holds it."],
+    });
+    expect(reports.map(({ id }) => id)).toContain("baht-40");
   });
 
   test("an unknown Topic builds no recorder", async () => {
@@ -292,6 +366,7 @@ async function writeLibrary(root: string, library: Library): Promise<void> {
     [libraryFiles.nativeList]: library.nativeList,
     [libraryFiles.nativeVerdicts]: library.nativeVerdicts,
     [libraryFiles.decisions]: library.decisions,
+    [libraryFiles.aiApprovals]: library.aiApprovals,
     [libraryFiles.spotChecks]: library.spotChecks,
     "src/content/packs/draft.json": library.published[0],
   };
