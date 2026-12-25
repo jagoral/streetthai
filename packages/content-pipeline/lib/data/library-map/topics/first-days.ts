@@ -276,7 +276,7 @@ export const firstDays: MapTopic = {
           verbs: [],
           warnings: ["register"],
           replies: [],
-          cue: "Your friend Nat tells you about a new job.",
+          cue: "Your friend Nat has just got a new job.",
           localUse:
             "Slang for friends. Say something calmer to an official or a much older person.",
         },

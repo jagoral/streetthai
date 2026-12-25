@@ -307,6 +307,29 @@
     ],
     "date": "2026-12-25"
   },
+  "awesome": {
+    "textHash": "b4d85b67442dc94ad03ea47e134601a33e47beeb25428caa95a9d1a6e89f4fbb",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ดีใจด้วยครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
   "baht-100": {
     "textHash": "505e3dd287e862a46589eae34e73e6131f78433529fb9523c086fba14b03b980",
     "verdict": "approve",
@@ -7622,6 +7645,29 @@
       "Street reader (Claude Sonnet 5.6)"
     ],
     "date": "2026-12-25"
+  },
+  "really-really-delicious": {
+    "textHash": "7f3f62c800d64f7eadb26e3f2cb37e56d48a88de7f76d99b9a28299841593b58",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"อร่อยมาก ๆ เลยครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
   },
   "receipt-please": {
     "textHash": "14955ad5f001fdc10214e17d5368210df9fc4de83cd62b9bdc156f7620d9b925",

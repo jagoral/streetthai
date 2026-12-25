@@ -743,6 +743,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "b4d85b67442dc94ad03ea47e134601a33e47beeb25428caa95a9d1a6e89f4fbb",
+      "backTranslation": {
+        "line": "That is awesome! / Amazing! (strong praise for a person, a result or a thing; polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "baht-100": [
@@ -13511,6 +13530,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "7f3f62c800d64f7eadb26e3f2cb37e56d48a88de7f76d99b9a28299841593b58",
+      "backTranslation": {
+        "line": "This is so delicious! (the strongest everyday praise for food; polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "receipt-please": [

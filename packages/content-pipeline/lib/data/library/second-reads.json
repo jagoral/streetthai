@@ -753,6 +753,30 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "b4d85b67442dc94ad03ea47e134601a33e47beeb25428caa95a9d1a6e89f4fbb",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ดีใจด้วยครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "b4d85b67442dc94ad03ea47e134601a33e47beeb25428caa95a9d1a6e89f4fbb",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Awesome! / Amazing! / Top-notch!; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "baht-100": [
@@ -16179,6 +16203,30 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "7f3f62c800d64f7eadb26e3f2cb37e56d48a88de7f76d99b9a28299841593b58",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อร่อยมาก ๆ เลยครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "7f3f62c800d64f7eadb26e3f2cb37e56d48a88de7f76d99b9a28299841593b58",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Absolutely delicious! / Really, really delicious!; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "receipt-please": [
