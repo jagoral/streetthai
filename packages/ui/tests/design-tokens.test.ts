@@ -172,7 +172,7 @@ describe("designTokens", () => {
 });
 
 describe("designTokensCss", () => {
-  const { root, dark, desktop } = themeBlocks(designTokensCss);
+  const { root, light, dark, desktop } = themeBlocks(designTokensCss);
 
   test("declares --st-* token properties on :root and only differing dark values on .dark", () => {
     expect(root.get("--st-color-background")).toBe("#f9f7f7");
@@ -187,6 +187,14 @@ describe("designTokensCss", () => {
     expect(dark.get("--st-tone-low")).toBe("#87a9ff");
     expect(dark.has("--st-space-4")).toBe(false);
     expect(dark.has("--st-font-interface")).toBe(false);
+  });
+
+  test("a .light part of a dark page has every colour that .dark changes, and no sizes", () => {
+    expect(tokensOf(light).map(([property]) => property)).toEqual(
+      tokensOf(dark).map(([property]) => property),
+    );
+    for (const [property, value] of tokensOf(light)) expect(root.get(property)).toBe(value);
+    expect(semanticEntries(light)).toEqual(semanticEntries(dark));
   });
 
   test("from 64rem type and spacing follow the browser's font size", () => {
@@ -272,19 +280,24 @@ function tokenPaths(tree: TokenTree, prefix = ""): string[] {
 interface ThemeBlocks {
   desktop: Map<string, string>;
   root: Map<string, string>;
+  light: Map<string, string>;
   dark: Map<string, string>;
 }
 
 function themeBlocks(css: string): ThemeBlocks {
-  const match = /^:root\{(.*)\}\.dark\{(.*)\}@media \(width >= 64rem\)\{:root\{(.*)\}\}$/.exec(css);
+  const match =
+    /^:root\{(.*)\}\.light\{(.*)\}\.dark\{(.*)\}@media \(width >= 64rem\)\{:root\{(.*)\}\}$/.exec(
+      css,
+    );
   expect(
     match,
-    "designTokensCss is a :root block, a .dark block and a desktop block",
+    "designTokensCss is a :root block, a .light block, a .dark block and a desktop block",
   ).not.toBeNull();
   return {
     root: declarationMap(match?.[1] ?? ""),
-    dark: declarationMap(match?.[2] ?? ""),
-    desktop: declarationMap(match?.[3] ?? ""),
+    light: declarationMap(match?.[2] ?? ""),
+    dark: declarationMap(match?.[3] ?? ""),
+    desktop: declarationMap(match?.[4] ?? ""),
   };
 }
 
@@ -302,6 +315,10 @@ function declarationMap(body: string): Map<string, string> {
 
 function resolveIn(theme: Map<string, string>, name: string): string | undefined {
   return theme.get(/^var\((.+)\)$/.exec(theme.get(name) ?? "")?.[1] ?? "");
+}
+
+function tokensOf(block: Map<string, string>): [string, string][] {
+  return [...block].filter(([name]) => name.startsWith("--st-"));
 }
 
 function semanticEntries(block: Map<string, string>): [string, string][] {

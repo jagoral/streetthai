@@ -6,8 +6,10 @@ import { FakeRideMotion } from "./fake-ride-motion.ts";
 import {
   alert,
   buyWords,
+  checkout,
   consent,
   mountDesktopPaywall,
+  paysByCard,
   usePaywallPage,
   type MountedDesktopPaywall,
   type PaywallSetup,
@@ -61,13 +63,21 @@ describe("the offer of a locked phrase", () => {
   });
 
   test("the list rests while a payment runs", async () => {
-    const { paddle, router } = await openCheckout({ phrase: locked });
-    await expect.element(page.getByRole("button", { name: "Opening checkout..." })).toBeVisible();
+    const { paddle, clock, router } = await openCheckout({ phrase: locked });
+    clock.hold();
+    paddle.emit("checkout.completed");
+    await expect
+      .element(page.getByRole("button", { name: "Activating your pass..." }))
+      .toBeVisible();
+    await expect.element(checkout).not.toBeInTheDocument();
     await userEvent.keyboard("{ArrowDown}");
     await row("First days, 15 phrases").click();
     expect(router.state.location.href).toBe("/plans?phrase=split-bill");
+  });
 
-    paddle.emit("checkout.closed");
+  test("the list works again after the checkout was closed", async () => {
+    await openCheckout({ phrase: locked });
+    await checkout.getByRole("button", { name: "Close" }).click();
     await expect.element(buyButton).toBeVisible();
     await row("First days, 15 phrases").click();
     await expect.element(page.getByText("the Topic first-days")).toBeVisible();
@@ -134,14 +144,17 @@ describe("the offer of a locked Topic", () => {
   });
 
   test("all three wait while a payment runs, and a new Pass has one button that opens the Topic", async () => {
-    const { server, paddle, calls } = await openCheckout({ topic });
+    const { server, paddle, clock, calls } = await openCheckout({ topic });
+    const letGo = clock.hold();
+    paddle.emit("checkout.completed");
+    await expect.element(checkout).not.toBeInTheDocument();
     await userEvent.keyboard("{Escape}");
     await page.getByRole("button", { name: "Back" }).click({ force: true });
     await row(lockedTopic).click();
     expect(calls).toEqual([]);
 
     server.passUntil(daysAfter(90));
-    paddle.emit("checkout.completed");
+    letGo();
     await expect.element(title("Your 90-Day Thailand Pass is on")).toHaveFocus();
     await expect.element(row("Paying and shopping, 8 phrases, open")).toBeVisible();
     await page.getByRole("button", { name: "Open Paying and shopping" }).click();
@@ -162,7 +175,9 @@ describe("the offer of a locked Topic", () => {
 describe("paying", () => {
   test("after a payment that nobody can confirm the box is empty and the button quiet", async () => {
     const { paddle } = await openCheckout({ phrase: locked });
-    const filled = colourOf(page.getByRole("button", { name: "Opening checkout..." }).element());
+    const filled = colourOf(
+      document.querySelector('[data-slot="pay-card"] button') ?? document.body,
+    );
     paddle.emit("checkout.error", "checkout.closed");
 
     await expect
@@ -182,7 +197,7 @@ describe("paying", () => {
 
   test("a declined card keeps the tick, says nothing was charged and offers to try again", async () => {
     const { paddle } = await openCheckout({ phrase: locked });
-    paddle.emit("checkout.payment_failed", "checkout.closed");
+    paddle.emit(paysByCard, "checkout.payment_failed", "checkout.closed");
     await expect
       .element(alert)
       .toHaveTextContent(
@@ -209,9 +224,11 @@ describe("paying", () => {
 
 describe("beside the Settings list", () => {
   test("the offer shows 90 days as outlines, and a new Pass fills them", async () => {
-    const { server, paddle, calls } = await openCheckout();
+    const mounted = await mountDesktopPaywall({ signedInAs: learner });
+    const { server, paddle, calls } = mounted;
     await expect.element(row("Free, See the Thailand Pass, open")).toBeVisible();
     expect(marks()).toEqual({ left: 0, added: 9 });
+    await buy(mounted);
     server.passUntil(daysAfter(90));
     paddle.emit("checkout.completed");
 
@@ -223,15 +240,17 @@ describe("beside the Settings list", () => {
   });
 
   test("an active Pass shows the days ahead and says when it would end, and Done goes back", async () => {
-    const { server, paddle, calls } = await openCheckout(
-      { serve: (billing) => billing.passUntil(daysAfter(12)) },
-      "Extend by 90 days - $19.99",
-    );
+    const mounted = await mountDesktopPaywall({
+      signedInAs: learner,
+      serve: (billing) => billing.passUntil(daysAfter(12)),
+    });
+    const { server, paddle, calls } = mounted;
     await expect.element(title("Extend your Pass")).toBeVisible();
     await expect
       .element(page.getByText("102 days left after you extend. Will end 8 May."))
       .toBeInTheDocument();
     expect(marks()).toEqual({ left: 2, added: 9 });
+    await buy(mounted, "Extend by 90 days - $19.99");
     server.passUntil(daysAfter(102));
     paddle.emit("checkout.completed");
     await expect.element(title("Pass extended")).toHaveFocus();
@@ -309,15 +328,16 @@ describe.each(["light", "dark"] as const)("in %s", (theme) => {
   });
 });
 
-async function openCheckout(
-  setup: PaywallSetup = {},
-  words = buyWords,
-): Promise<MountedDesktopPaywall> {
+async function openCheckout(setup: PaywallSetup = {}): Promise<MountedDesktopPaywall> {
   const mounted = await mountDesktopPaywall({ signedInAs: learner, ...setup });
+  await buy(mounted);
+  return mounted;
+}
+
+async function buy({ paddle }: MountedDesktopPaywall, words = buyWords): Promise<void> {
   await consent.click();
   await page.getByRole("button", { name: words }).click();
-  await expect.poll(() => mounted.paddle.opened.length).toBe(1);
-  return mounted;
+  await expect.poll(() => paddle.opened.length).toBe(1);
 }
 
 function row(name: string) {

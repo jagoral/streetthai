@@ -4,7 +4,6 @@ import {
   entitlementSnapshotSchema,
   MS_PER_DAY,
   signPaddleWebhook,
-  type CheckoutConfig,
   type EntitlementSnapshot,
 } from "@streetthai/entitlements";
 import { getRxStorageMemory } from "rxdb/plugins/storage-memory";
@@ -15,19 +14,14 @@ import {
   createHttpBillingApiClient,
   type BillingApiClient,
 } from "../src/billing/api-client.ts";
+import { readCheckoutTotals } from "../src/billing/checkout-totals.ts";
 import type { Clock } from "../src/billing/clock.ts";
 import {
   pollEntitlementActivation,
   refreshEntitlementFromServer,
 } from "../src/billing/entitlement-sync.ts";
 import { toBillingErrorCopy } from "../src/billing/error-copy.ts";
-import {
-  createBrowserPaddleAdapter,
-  PaddleLoadError,
-  type PaddleCheckoutEvent,
-  type PaddleGlobal,
-  type PaddleRawEvent,
-} from "../src/billing/paddle-adapter.ts";
+import { PaddleLoadError } from "../src/billing/paddle-adapter.ts";
 import { createSessionStore } from "../src/billing/session-store.ts";
 import { FakeBillingServer, learner } from "./billing-harness.ts";
 
@@ -125,117 +119,46 @@ describe("createHttpBillingApiClient", () => {
   });
 });
 
-describe("createBrowserPaddleAdapter", () => {
-  test("initializes sandbox environment, forwards customData, and maps checkout events", async () => {
-    let envSet: string | null = null;
-    let initToken: string | null = null;
-    let openedPayload: unknown = null;
-    let closed = 0;
-    const learnerLeaves = new AbortController();
-    let triggerEvent: ((event: PaddleRawEvent) => void) | undefined;
+describe("readCheckoutTotals", () => {
+  const poland = {
+    currency_code: "USD",
+    totals: { subtotal: 16.25, tax: 3.74, total: 19.99 },
+    customer: { address: { country_code: "PL", postal_code: "" } },
+  };
+  const newYork = { address: { country_code: "US", postal_code: "10001" } };
 
-    const fakeGlobal: PaddleGlobal = {
-      Environment: {
-        set: (env) => {
-          envSet = env;
-        },
+  test.each([
+    {
+      where: "a country with VAT",
+      data: poland,
+      tax: { kind: "known", name: "VAT", amount: "$3.74", beforeTax: "$16.25" },
+    },
+    {
+      where: "the United States with a ZIP code",
+      data: { ...poland, totals: { subtotal: 18.36, tax: 1.63, total: 19.99 }, customer: newYork },
+      tax: { kind: "known", name: "tax", amount: "$1.63", beforeTax: "$18.36" },
+    },
+    {
+      where: "the United States before the ZIP code",
+      data: {
+        ...poland,
+        totals: { subtotal: 19.99, tax: 0, total: 19.99 },
+        customer: { address: { country_code: "US", postal_code: "" } },
       },
-      Initialize: ({ token, eventCallback }) => {
-        initToken = token;
-        triggerEvent = eventCallback;
-      },
-      Checkout: {
-        open: (options) => {
-          openedPayload = options;
-        },
-        close: () => {
-          closed += 1;
-        },
-      },
-    };
-
-    const adapter = createBrowserPaddleAdapter({ loadGlobal: async () => fakeGlobal });
-    const config: CheckoutConfig = {
-      environment: "sandbox",
-      clientToken: "test_client_token",
-      prices: { pass90d: "pri_pass_90d", monthly: "pri_monthly", annual: "pri_annual" },
-    };
-    const events: PaddleCheckoutEvent[] = [];
-
-    await adapter.openCheckout({
-      config,
-      priceId: "pri_pass_90d",
-      customerEmail: "maya@example.com",
-      customData: {
-        learnerId: "learner-1",
-        art16mConsentedAt: "2026-01-01T00:00:00.000Z",
-        legalTextDate: "6 Dec 2026",
-      },
-      onEvent: (event) => events.push(event),
-      signal: learnerLeaves.signal,
-    });
-
-    expect(envSet).toBe("sandbox");
-    expect(initToken).toBe("test_client_token");
-    expect(openedPayload).toEqual({
-      items: [{ priceId: "pri_pass_90d", quantity: 1 }],
-      customer: { email: "maya@example.com" },
-      customData: {
-        learnerId: "learner-1",
-        art16mConsentedAt: "2026-01-01T00:00:00.000Z",
-        legalTextDate: "6 Dec 2026",
-      },
-    });
-
-    triggerEvent?.({ name: "checkout.loaded" });
-    triggerEvent?.({ name: "checkout.completed", data: { transaction_id: "txn_123" } });
-    triggerEvent?.({ name: "checkout.closed" });
-    triggerEvent?.({ name: "checkout.payment.failed" });
-    triggerEvent?.({ name: "checkout.error" });
-
-    expect(events).toEqual([
-      { type: "checkout.loaded" },
-      { type: "checkout.completed", transactionId: "txn_123" },
-      { type: "checkout.closed" },
-      { type: "checkout.payment_failed" },
-      { type: "checkout.error" },
-    ]);
-
-    expect(closed).toBe(0);
-    learnerLeaves.abort();
-    expect(closed).toBe(1);
+      tax: { kind: "unknown" },
+    },
+    {
+      where: "a place without tax",
+      data: { ...poland, totals: { subtotal: 19.99, tax: 0, total: 19.99 }, customer: newYork },
+      tax: { kind: "none" },
+    },
+    { where: "no country yet", data: { ...poland, customer: {} }, tax: { kind: "unknown" } },
+  ])("reads the tax inside the price for $where", ({ data, tax }) => {
+    expect(readCheckoutTotals(data)).toEqual({ total: "$19.99", tax });
   });
 
-  test("stays closed when the Learner leaves while Paddle.js loads", async () => {
-    const loading = Promise.withResolvers<PaddleGlobal>();
-    const calls: string[] = [];
-    const learnerLeaves = new AbortController();
-    const adapter = createBrowserPaddleAdapter({ loadGlobal: () => loading.promise });
-    const opening = adapter.openCheckout({
-      config: {
-        environment: "sandbox",
-        clientToken: "test_client_token",
-        prices: { pass90d: "pri_pass_90d", monthly: "pri_monthly", annual: "pri_annual" },
-      },
-      priceId: "pri_pass_90d",
-      customerEmail: "maya@example.com",
-      customData: {
-        learnerId: "learner-1",
-        art16mConsentedAt: "2026-01-01T00:00:00.000Z",
-        legalTextDate: "6 Dec 2026",
-      },
-      onEvent: ({ type }) => calls.push(type),
-      signal: learnerLeaves.signal,
-    });
-
-    learnerLeaves.abort();
-    loading.resolve({
-      Initialize: () => calls.push("initialize"),
-      Checkout: { open: () => calls.push("open"), close: () => calls.push("close") },
-    });
-    await opening;
-
-    expect(calls).toEqual([]);
+  test("knows nothing from an event without money", () => {
+    expect(readCheckoutTotals({})).toBeNull();
   });
 });
 
