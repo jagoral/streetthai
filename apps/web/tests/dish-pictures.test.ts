@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { createContentCatalog } from "@streetthai/content";
+import { committedLibrary } from "@streetthai/content/committed";
 import { describe, expect, test } from "vitest";
-import { packDishes } from "./dish-content.ts";
 
 const directory = join(import.meta.dirname, "../src/features/food/pictures");
 const pictures = readdirSync(directory)
@@ -15,7 +16,8 @@ const css = readFileSync(join(directory, "colours.css"), "utf8");
 const index = readFileSync(join(directory, "files.ts"), "utf8");
 
 test("each picture belongs to a dish of the app, and the list names every file", () => {
-  const slugs = new Set(packDishes().map(({ slug }) => slug));
+  const { dishes } = createContentCatalog("internal", committedLibrary);
+  const slugs = new Set(dishes.map(({ slug }) => slug));
   expect(pictures.length).toBeGreaterThan(0);
   expect(pictures.map(({ slug }) => slug).filter((slug) => !slugs.has(slug))).toEqual([]);
   expect([...index.matchAll(/^ {2}"?([a-z-]+)"?: /gm)].map(([, slug]) => slug)).toEqual(
@@ -32,7 +34,7 @@ describe.each(pictures)("the picture of $slug", ({ svg }) => {
 
   test("takes only colours from the page that both themes set", () => {
     const [light = "", dark = ""] = css.split(".dark {");
-    const used = new Set([...svg.matchAll(/var\((--dish-\w+)\)/g)].map(([, name]) => name));
+    const used = new Set([...svg.matchAll(/var\((--dish-[\w-]+)\)/g)].map(([, name]) => name));
     expect(used.size).toBeGreaterThan(0);
     const missing = [...used].filter(
       (name) => !light.includes(`${name}: `) || !dark.includes(`${name}: `),

@@ -274,14 +274,15 @@ def panang(p,lo,spice=1,meat='pork'):
     ch=G('Chili',*(T(x,y,a,S('M-10 2Q0 -5 10 1',p['chili'],4.6 if not lo else 8)+('' if lo else S('M-6 0Q-1 -3 4 -2',p['chili2'],1.5))) for x,y,a in [(84,82,-24),(134,90,40),(104,120,-6),(70,120,40),(140,132,-30),(112,70,14),(60,88,60)][:(FEW if lo else HEAT)[spice]])) if spice else ''
     return bowl(p,'cu','cuh',m+c+lf+ch,'',lo)
 def mangohalf(x,y,a,p,lo,s=1):
-    "a ripe mango: long, curved to one side, red and green blush; in front of it a cheek cut into cubes"
-    m='M-20 -44C2 -56 32 -44 38 -16C43 8 30 30 8 34C-8 36 -14 24 -16 8C-18 -8 -38 -34 -20 -44Z'
-    o=P('M-16 -46C-14 -62 2 -70 16 -66C14 -54 0 -46 -16 -46Z',p['mg'])+S('M-17 -45L-21 -53',p['pork2'],4.5)
-    o+=P(m,p['mred'])+P('M-20 -42C-4 -50 18 -42 24 -22C28 -2 22 18 6 30C-8 32 -12 22 -14 8C-16 -8 -36 -32 -20 -42Z',p['mango'])+P('M-20 -42C-10 -47 0 -45 8 -38C0 -30 -14 -26 -23 -28C-28 -34 -26 -39 -20 -42Z',p['mgrn'])+P('M10 -36C24 -26 26 2 6 30C18 22 24 4 24 -14C24 -24 18 -32 10 -36Z',p['mango3'])+S('M2 -28Q8 -16 6 -2',p['mango2'],5)
+    "a ripe Thai mango: slim, golden, with a pointed tip and an orange shaded side; in front of it a cheek cut into cubes"
+    edge=p['mango4' if lo else 'mango3']
+    m='M-6 -50C-25 -50 -36 -32 -32 -10C-28 14 -11 34 13 44C20 46 26 42 28 35C33 21 35 6 33 -9C30 -34 13 -50 -6 -50Z'
+    o=P('M-5 -49C-2 -64 13 -70 28 -65C23 -53 9 -46 -5 -49Z',p['mg'])+S('M-6 -48L-9 -57',p['pork2'],5)
+    o+=P(m,edge)+P('M-7 -46C-22 -46 -32 -30 -28 -10C-24 12 -9 30 12 39C17 41 20 39 21 34C24 20 25 6 22 -10C19 -31 8 -46 -7 -46Z',p['mango'])+S('M-19 -28Q-22 -18 -18 -6' if not lo else 'M-18 -28Q-21 -18 -17 -8',p['mango2'],5 if not lo else 7)
     # the cut cheek
-    c=P('M-40 10C-38 -4 -20 -10 0 -8C18 -6 28 4 26 14C22 32 -4 38 -20 34C-34 30 -42 22 -40 10Z',p['mred'])+P('M-36 8C-34 -3 -18 -8 0 -6C15 -4 24 4 22 11C18 24 -4 29 -18 26C-30 23 -38 17 -36 8Z',p['mango'])
-    c+=S('M-24 -3C-26 8 -22 18 -16 25M-9 -6C-10 6 -6 18 0 26M7 -4C6 6 9 14 13 19M-35 6C-18 2 4 2 22 8M-32 17C-14 13 4 13 18 18' if not lo else 'M-18 -5C-18 8 -14 18 -10 26M4 -5C4 6 7 16 10 21M-35 9C-16 5 4 5 22 10',p['mango4'],2.4 if not lo else 4.2)
-    return T(x,y,a,o+T(-6,16,-6,c),s)
+    c=P('M-31 4C-31 -10 -15 -17 3 -15C21 -13 32 -3 30 9C28 23 9 30 -9 27C-23 25 -31 17 -31 4Z',edge)+P('M-26 3C-26 -7 -13 -12.500 3 -11C18 -9.500 27 -2 25 7C23 17 8 23 -8 20.500C-19 18.500 -26 12 -26 3Z',p['mango'])
+    c+=S('M-13 -9C-15 1 -13 11 -9 20M3 -11C1 0 3 11 7 21M16 -7C16 1 17 8 19 14M-25 5C-9 0 9 0 25 6' if not lo else 'M-6 -11C-8 0 -6 11 -2 21M12 -9C11 0 13 10 15 18M-26 5C-9 1 9 1 25 6',p['mango4'],2.2 if not lo else 3.6)
+    return T(x,y,a,o+T(-21,25,-8,c,1.12 if lo else 1),s)
 def curry(p,lo,spice=2,meat='chicken'):
     "green curry: coconut milk, chicken, round eggplant, basil, red chili"
     R=random.Random(3)
@@ -313,13 +314,13 @@ def shake(p,lo,ice=2,fruit='watermelon'):
     if fruit=='mango':p={**p,'slush':p['mango'],'slush2':'#ffe27a','slush3':'#fff6cf'}
     top={0:'M59 84Q100 90 141 84',1:'M58 72C64 60 78 64 88 57C98 51 108 60 120 58C134 58 140 64 142 72',2:'M57 72C52 54 66 50 76 46C82 36 98 34 106 39C118 36 130 44 134 52C146 56 146 66 143 72'}[ice]
     st=G('Straw',P('M106 96L122 6L135 8L119 98Z',p['straw'],f' stroke="{p["white2"]}" stroke-width="2"'),*(P(f'M{f1(122-1.45*k-.0)} {f1(8+8*k)}L{f1(135-1.45*k)} {f1(10+8*k)}L{f1(134.1-1.45*k)} {f1(15+8*k)}L{f1(121.1-1.45*k)} {f1(13+8*k)}Z',p['straw2']) for k in(0,1.3,2.6)))
-    cup=G('Cup',P('M49 72H151L139 178C138 185 133 189 125 189H75C67 189 62 185 61 178Z',p['cup'],f' fill-opacity="{p["cupo"]}"'))
+    cup=G('Cup',P('M49 72H151L139 178C138 185 133 189 125 189H75C67 189 62 185 61 178Z',p['cup']+f'{round(float(p["cupo"])*255):02x}'))
     dr=G('Shake',P(top+'L132 175C131 180 127 183 122 183H78C73 183 69 180 68 175Z',p['slush']),('' if fruit=='mango' else ''),S('M72 98L78 166',p['slush2'],6))
     R=random.Random(9);g=''
     if ice:
         pts=spread(5,100,66 if ice==1 else 58,34,7 if ice==1 else 15,9 if not lo else 17,(9 if ice==1 else 22) if not lo else (3 if ice==1 else 6));g=G('Ice',P(top+('C120 82 84 74 58 82Z' if ice==1 else 'C130 92 76 82 60 94Z'),p['slush2']),*(P(wob(x,y,3.6 if not lo else 6,3 if not lo else 5,i,5,.25),p['slush3']) for i,(x,y) in enumerate(pts)))
     lid=G('Lid',P('M53 70C50 36 74 26 100 26S150 36 147 70Z',p['cup'],' fill-opacity=".1"')+S('M53 70C50 36 74 26 100 26S150 36 147 70',p['cup'],3,' stroke-opacity=".7"'),S('M64 54Q68 40 82 34',p['white'],4,' stroke-opacity=".75"'),P('M46 68H154Q157 68 157 72V75Q157 79 153 79H47Q43 79 43 75V72Q43 68 46 68Z',p['plate']))
-    fr=G('Fruit',T(150,150,14,P('M-36 0A36 36 0 0 0 36 0Z',p['rind'])+P('M-31 0A31 31 0 0 0 31 0Z',p['lime2'])+P('M-27 0A27 27 0 0 0 27 0Z',p['slush'])+''.join(E(x,y,2.2,3.2,p['char']) for x,y in((-13,8),(1,15),(13,7)))) if fruit=='watermelon' else mangohalf(156,140,6,p,lo,.86) if fruit=='mango' else '')
+    fr=G('Fruit',T(150,150,14,P('M-36 0A36 36 0 0 0 36 0Z',p['rind'])+P('M-31 0A31 31 0 0 0 31 0Z',p['lime2'])+P('M-27 0A27 27 0 0 0 27 0Z',p['slush'])+''.join(E(x,y,2.2,3.2,p['char']) for x,y in((-13,8),(1,15),(13,7)))) if fruit=='watermelon' else mangohalf(159 if lo else 156,140,6,p,lo,.86) if fruit=='mango' else '')
     return cup+st+dr+g+lid+fr
 def bowl(p,b,hi,food,over='',lo=0):
     "a deep bowl seen a little from the front: the outside shows below the rim, the inside wall behind the soup. over = what sticks out (spoon, chopsticks)"

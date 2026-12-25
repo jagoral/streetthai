@@ -12,6 +12,7 @@ import khaoMokGai from "./khao-mok-gai.svg?url&no-inline";
 import khaoPad from "./khao-pad.svg?url&no-inline";
 import khaoSoi from "./khao-soi.svg?url&no-inline";
 import larbMoo from "./larb-moo.svg?url&no-inline";
+import mangoSmoothie from "./mango-smoothie.svg?url&no-inline";
 import mangoStickyRice from "./mango-sticky-rice.svg?url&no-inline";
 import massamanCurry from "./massaman-curry.svg?url&no-inline";
 import mooPing from "./moo-ping.svg?url&no-inline";
@@ -43,6 +44,7 @@ export const dishPictureFiles: Readonly<Record<string, string>> = {
   "khao-pad": khaoPad,
   "khao-soi": khaoSoi,
   "larb-moo": larbMoo,
+  "mango-smoothie": mangoSmoothie,
   "mango-sticky-rice": mangoStickyRice,
   "massaman-curry": massamanCurry,
   "moo-ping": mooPing,
