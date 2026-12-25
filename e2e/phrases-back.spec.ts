@@ -17,7 +17,8 @@ test("a Learner with the Pass finds a phrase in two taps, and after a reload of 
   await signInWithPass(page);
   await page.goto("/phrases");
   await page.getByRole("link", { name: new RegExp(`^${topic.title}, \\d+ phrases$`) }).click();
-  await expect(page.getByRole("heading", { level: 1, name: topic.title })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: topic.title })).toBeFocused();
+  await expect(page).toHaveTitle(`${topic.title} · StreetThai`);
 
   const link = page.getByRole("link", { name: `Open: ${phrase.meaning}` });
   await expect(page.getByRole("button", { name: `Play: ${phrase.meaning}` })).toBeAttached();
