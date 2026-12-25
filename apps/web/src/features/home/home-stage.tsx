@@ -26,6 +26,7 @@ import { useCardPlayback } from "../phrases/use-card-playback.ts";
 import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
 import { openerIn } from "../../lib/focus-return.ts";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
+import { TopicPicture } from "../topics/topic-picture.tsx";
 import type { HomeContent } from "./home-content.ts";
 import { SceneMark } from "./scene-mark.tsx";
 import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
@@ -143,18 +144,25 @@ export function HomeStage({
         <>
           <div
             data-settled={settled}
-            className={cn("mt-[7.5vh] mb-5 flex shrink-0 flex-col gap-1", hiddenForPlace)}
+            className={cn("mt-[7.5vh] mb-5 flex shrink-0 items-center gap-4", hiddenForPlace)}
           >
-            <p className="flex flex-wrap items-center gap-x-3.5 text-ui-sm grand:text-ui-md">
-              <span className="text-muted-foreground">{next.topic.title}</span>
-              <span>{next.scene.title}</span>
-              <SceneMark scene={next.scene} voice={voice} next={next.index} />
-              <span className="sr-only">{`${next.index + 1} of ${next.scene.phrases.length}`}</span>
-              {line.clip?.source === "preview" && (
-                <span className="ml-auto text-muted-foreground">Preview Audio</span>
-              )}
-            </p>
-            <h2 className="text-ui-title grand:text-ui-title-wide">{next.phrase.meaning}</h2>
+            <TopicPicture
+              topic={next.topic.id}
+              drawing="small"
+              className="size-[56px] rounded-[16px]"
+            />
+            <div className="flex min-w-0 flex-1 flex-col gap-1">
+              <p className="flex flex-wrap items-center gap-x-3.5 text-ui-sm grand:text-ui-md">
+                <span className="text-muted-foreground">{next.topic.title}</span>
+                <span>{next.scene.title}</span>
+                <SceneMark scene={next.scene} voice={voice} next={next.index} />
+                <span className="sr-only">{`${next.index + 1} of ${next.scene.phrases.length}`}</span>
+                {line.clip?.source === "preview" && (
+                  <span className="ml-auto text-muted-foreground">Preview Audio</span>
+                )}
+              </p>
+              <h2 className="text-ui-title grand:text-ui-title-wide">{next.phrase.meaning}</h2>
+            </div>
           </div>
           <div
             data-settled={settled}

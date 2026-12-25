@@ -138,6 +138,8 @@ export interface ListRowProps {
   title: string;
   /** A quiet second line. */
   detail?: string | undefined;
+  /** The picture before the title of a Topic. */
+  picture?: ReactNode;
   /** The strokes under the title of a Topic. */
   tune?: ReactNode;
   /** How many phrases a Topic has, and how a screen reader says it. */
@@ -171,6 +173,7 @@ export function ListRow({
   link,
   title,
   detail,
+  picture,
   tune,
   count,
   open,
@@ -207,10 +210,10 @@ export function ListRow({
           "bg-tab-pill hover:bg-tab-pill dark:hover:bg-tab-pill forced-colors:outline-1 forced-colors:focus-visible:outline-2",
         open && !isTopic && "font-medium",
         (quiet || (locked && !open)) && "text-muted-foreground",
-        isTopic && "gap-2 text-ui-note leading-5.5 grand:text-ui-lead",
-        tune !== undefined && "min-h-17 grand:min-h-12.5",
+        isTopic && "gap-1.5 py-1.75 text-ui-note leading-5.5 grand:text-ui-lead",
       )}
     >
+      {picture}
       <span className="stage-list-row-words">
         {oneLine ? <span className="truncate">{title}</span> : title}
         {tune}

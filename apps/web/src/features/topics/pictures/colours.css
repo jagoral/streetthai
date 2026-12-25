@@ -1,0 +1,56 @@
+/* Written by tools/topic-art/export.py. */
+:root {
+  --picture-wa: #a3b5d0;
+  --picture-wa2: #8197b8;
+  --picture-wa3: #c3d1e6;
+  --picture-hr: #33262b;
+  --picture-rim: #a3b5d0;
+  --picture-sh: #a3b5d0;
+  --picture-bub: #506e98;
+  --picture-ri: #6a2632;
+  --picture-ri2: #a8434f;
+  --picture-ri3: #4e1a26;
+  --picture-b: #a3b5d0;
+  --picture-b2: #8197b8;
+  --picture-b3: #f1f5fa;
+  --picture-w: #ffffff;
+  --picture-w2: #c3cfe0;
+  --picture-k: #1d3350;
+  --picture-k2: #35506f;
+  --picture-blue: #e0e9f5;
+  --picture-blue2: #c9d7ea;
+  --picture-leaf: #e3eddf;
+  --picture-leaf2: #cbdcc4;
+  --picture-rose: #f8e3e2;
+  --picture-rose2: #edcbc8;
+  --picture-lilac: #e9e5f5;
+  --picture-lilac2: #d5cdea;
+}
+
+.dark {
+  --picture-wa: #85757e;
+  --picture-wa2: #64565e;
+  --picture-wa3: #a08e98;
+  --picture-hr: #110c0f;
+  --picture-rim: #c2c2cc;
+  --picture-sh: #1f2126;
+  --picture-bub: #f1f1f5;
+  --picture-ri: #8f3848;
+  --picture-ri2: #c05864;
+  --picture-ri3: #6e2837;
+  --picture-b: #8a8a96;
+  --picture-b2: #686874;
+  --picture-b3: #a0a0ac;
+  --picture-w: #f1f1f5;
+  --picture-w2: #c3c3cd;
+  --picture-k: #74747f;
+  --picture-k2: #9a9aa6;
+  --picture-blue: #2e3138;
+  --picture-blue2: #3f434c;
+  --picture-leaf: #2f342e;
+  --picture-leaf2: #40473e;
+  --picture-rose: #372f34;
+  --picture-rose2: #493f46;
+  --picture-lilac: #322f39;
+  --picture-lilac2: #45404e;
+}

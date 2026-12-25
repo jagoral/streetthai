@@ -26,6 +26,7 @@ import { CultureNotes } from "./culture-notes.tsx";
 import type { StrokeLook } from "./line-strokes.tsx";
 import { startOfTopic } from "./next-phrase.ts";
 import type { Places } from "./places.ts";
+import { TopicPicture } from "./topic-picture.tsx";
 import { TopicSize } from "./topic-size.tsx";
 import { buildUpKey, phrasesOf, seePass } from "./topic-words.ts";
 
@@ -139,10 +140,15 @@ export function TopicScreen({
           className="gap-3.5"
           wordsClassName="text-ui-sm"
         />
-        <h1 className="pt-6.5 text-ui-xl font-medium text-balance">{topic.title}</h1>
-        <p className="flex flex-wrap items-center gap-x-3.5 pt-1 text-ui-sm text-muted-foreground">
-          <TopicSize topic={topic} gate={gate} />
-        </p>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-3 pt-6.5">
+          <TopicPicture topic={topic.id} drawing="large" className="size-[112px] rounded-[28px]" />
+          <div className="min-w-[min(100%,11rem)] flex-1">
+            <h1 className="text-ui-xl font-medium text-balance">{topic.title}</h1>
+            <p className="flex flex-wrap items-center gap-x-3.5 pt-1 text-ui-sm text-muted-foreground">
+              <TopicSize topic={topic} gate={gate} />
+            </p>
+          </div>
+        </div>
         <p className="pt-3.5 text-ui-lead">{topic.story}</p>
         <CultureNotes notes={topic.cultureNotes} className="-mx-4 pt-5" />
         {topic.scenes.map((scene) => (

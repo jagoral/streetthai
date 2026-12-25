@@ -12,6 +12,7 @@ import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
 import { SavedLink } from "../saved/saved-link.tsx";
 import { LineStrokes, type StrokeLook } from "./line-strokes.tsx";
+import { TopicPicture } from "./topic-picture.tsx";
 import { topicSections } from "./topic-sections.ts";
 import { countWords, phrasesIn } from "./topic-words.ts";
 
@@ -94,13 +95,14 @@ interface TopicSectionProps {
 
 function TopicSection({ heading, isPaid, children }: TopicSectionProps) {
   const headingId = useId();
-  if (heading === undefined) return <ul className="-mx-3 flex flex-col gap-1 pt-1">{children}</ul>;
+  if (heading === undefined)
+    return <ul className="@container -mx-3 flex flex-col gap-1 pt-1">{children}</ul>;
   return (
     <section aria-labelledby={headingId} className="-mx-3 pt-4.5">
       <h2 id={headingId} className="px-3 pb-1 text-ui-sm font-medium text-muted-foreground">
         {heading}
       </h2>
-      <ul className={cn("flex flex-col", !isPaid && "gap-1")}>{children}</ul>
+      <ul className={cn("@container flex flex-col", !isPaid && "gap-1")}>{children}</ul>
     </section>
   );
 }
@@ -120,23 +122,22 @@ function OpenRow({ topic, voice, focusReturn }: OpenRowProps) {
       <Link
         {...linkTo(topic, focusReturn)}
         aria-label={`${topic.title}, ${countWords(topic)}`}
-        className="flex flex-col gap-2.5 rounded-3xl py-3 pl-3 transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-tab-pill"
+        className="flex min-h-19 items-center rounded-3xl py-2.5 pl-3 transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-tab-pill"
       >
-        <span className="flex min-h-7 items-center">
-          <span className="min-w-0 flex-1 text-[20px] leading-[28px] font-medium tracking-[-0.01em]">
+        <TopicPicture topic={topic.id} drawing="small" className={rowPicture} />
+        <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+          <span className="text-[18px] leading-[26px] font-medium tracking-[-0.01em]">
             {topic.title}
           </span>
-          <Count topic={topic} />
-          <span className="-my-2 flex size-11 shrink-0 items-center justify-center text-muted-foreground">
-            <Chevron direction="forward" className="size-5.5" />
-          </span>
-        </span>
-        <span className="block pr-11">
           <LineStrokes
             strokes={topic.bestKnown.strokes[voice]}
             look={rowStrokes}
             tune={`topics/${topic.id}`}
           />
+        </span>
+        <Count topic={topic} />
+        <span className="-my-2 flex size-11 shrink-0 items-center justify-center text-muted-foreground">
+          <Chevron direction="forward" className="size-5.5" />
         </span>
       </Link>
     </li>
@@ -155,8 +156,9 @@ function PaidRow({ topic, locked, focusReturn }: PaidRowProps) {
       <Link
         {...linkTo(topic, focusReturn)}
         aria-label={`${topic.title}, ${countWords(topic)}${locked ? ", locked" : ""}`}
-        className="flex min-h-12 items-center rounded-3xl py-2 pl-3 text-ui-lead text-muted-foreground transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-tab-pill"
+        className="flex min-h-18 items-center rounded-3xl py-2 pl-3 text-ui-lead text-muted-foreground transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-tab-pill"
       >
+        <TopicPicture topic={topic.id} drawing="small" className={rowPicture} />
         <span className="min-w-0 flex-1">{topic.title}</span>
         <Count topic={topic} />
         <span className="-my-2 flex size-11 shrink-0 items-center justify-center">
@@ -186,4 +188,5 @@ function linkTo({ id }: TopicSummary, focusReturn: FocusReturn) {
   } as const;
 }
 
-const rowStrokes: StrokeLook = { length: 44, gap: 18, line: 8, high: 22 };
+const rowPicture = "mr-3.5 size-[56px] rounded-[16px] @max-[16rem]:hidden";
+const rowStrokes: StrokeLook = { length: 19, gap: 11, line: 5, high: 11 };
