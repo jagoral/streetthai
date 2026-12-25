@@ -35,7 +35,6 @@ test("on a phone a locked Topic leads to the Paywall, and buying the Thailand Pa
   await page.getByLabel("Email").fill("buyer@example.com");
   await page.getByRole("button", { name: "Send 6-digit code" }).click();
   await page.getByLabel("6-digit code").fill(issuedCode);
-  await page.getByRole("button", { name: "Continue" }).click();
 
   await expect(page.getByText("Your 90-Day Thailand Pass is on")).toBeVisible();
   expect(openedPayloads).toHaveLength(1);

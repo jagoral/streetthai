@@ -1,7 +1,7 @@
 import { designTokensCss } from "@streetthai/ui";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeAll, expect, test } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { BillingApiError, type BillingApiClient } from "../src/billing/api-client.ts";
 import { createSessionStore, type LearnerSession } from "../src/billing/session-store.ts";
 import { SignInSheet } from "../src/features/account/sign-in-sheet.tsx";
@@ -31,6 +31,8 @@ afterEach(async () => {
 
 test("email-code Sign-In sheet validates input, rejects a wrong code, and verifies a valid 6-digit code", async () => {
   const sentTo: string[] = [];
+  const triedCodes: string[] = [];
+  let serverIsDown = false;
   const signedIn: LearnerSession[] = [];
   const sessionStore = createSessionStore();
 
@@ -40,6 +42,8 @@ test("email-code Sign-In sheet validates input, rejects a wrong code, and verifi
       sentTo.push(email);
     },
     async verifyEmailOtp(email, otp) {
+      triedCodes.push(otp);
+      if (serverIsDown) throw new BillingApiError("internal", 500, "Down");
       if (otp !== "482913") {
         throw new BillingApiError("bad-request", 400, "Invalid OTP");
       }
@@ -93,7 +97,6 @@ test("email-code Sign-In sheet validates input, rejects a wrong code, and verifi
   await code.fill("00000");
   await expect.element(page.getByRole("button", { name: "Continue" })).toBeDisabled();
   await code.fill("000000");
-  await page.getByRole("button", { name: "Continue" }).click();
   await expect
     .element(page.getByRole("alert"))
     .toHaveTextContent("That code isn't right. Check the newest email.");
@@ -105,14 +108,42 @@ test("email-code Sign-In sheet validates input, rejects a wrong code, and verifi
   expectTargets(sheet);
   await zoomText(1);
 
-  await code.fill("482913");
+  await page.getByRole("button", { name: "Resend code" }).click();
+  await expect.element(page.getByRole("status")).toHaveTextContent("Sent a new 6-digit code.");
+  await expect.element(code).toHaveValue("");
+  await expect.element(code).toHaveFocus();
+  expect(triedCodes).toEqual(["000000"]);
+
+  await userEvent.keyboard("111111");
+  await expect.element(page.getByRole("alert")).toBeVisible();
+  serverIsDown = true;
+  for (const tried of [3, 4]) {
+    await pasteInto(code.element(), "482 913");
+    await expect.poll(() => triedCodes.length).toBe(tried);
+    await expect.element(code).toHaveValue("482913");
+    await expect.element(code).toBeEnabled();
+  }
+  serverIsDown = false;
   await page.getByRole("button", { name: "Continue" }).click();
 
-  expect(signedIn).toEqual([
-    { learnerId: "learner-42", email: "maya@example.com", token: "tok-42" },
-  ]);
+  await expect
+    .poll(() => signedIn)
+    .toEqual([{ learnerId: "learner-42", email: "maya@example.com", token: "tok-42" }]);
+  expect(triedCodes).toEqual(["000000", "111111", "482913", "482913", "482913"]);
   expect(open).toBe(false);
 });
+
+/** Pastes `text` as the browser does, from a field that it was copied from. */
+async function pasteInto(field: Element, text: string): Promise<void> {
+  const source = document.createElement("input");
+  source.value = text;
+  field.after(source);
+  source.select();
+  await userEvent.copy();
+  source.remove();
+  await userEvent.click(field);
+  await userEvent.paste();
+}
 
 function mount(element: React.ReactNode): void {
   const container = document.createElement("div");

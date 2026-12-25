@@ -67,7 +67,7 @@ test("Settings opens on the account, and signed out that is where the email goes
   const dialog = page.getByRole("dialog", { name: "Check your inbox" });
   await expect.element(dialog.getByText("alex@example.com")).toBeVisible();
   await expect.element(dialog.getByLabelText("6-digit code")).toHaveFocus();
-  await userEvent.keyboard(`${signInCode}{Enter}`);
+  await userEvent.keyboard(signInCode);
 
   await expect.element(title("alex@example.com")).toBeVisible();
   await expect.element(dialog).not.toBeInTheDocument();
@@ -105,7 +105,6 @@ test.each([
     await expect.element(dialog.getByText("alex@example.com")).toBeVisible();
   }
   await dialog.getByLabelText("6-digit code").fill(signInCode);
-  await dialog.getByRole("button", { name: "Continue" }).click();
   await expect.element(dialog).not.toBeInTheDocument();
   expect(server.api.session.read()?.email).toBe("alex@example.com");
 });
@@ -137,7 +136,6 @@ test("after signing in from the rail the focus is on Account", async () => {
   await page.getByLabelText("Email").fill("alex@example.com");
   await userEvent.keyboard("{Enter}");
   await page.getByLabelText("6-digit code").fill(signInCode);
-  await userEvent.keyboard("{Enter}");
   await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
   await expect.element(page.getByRole("link", { name: "Account" })).toHaveFocus();
 });
@@ -187,7 +185,7 @@ test("after a wrong code the digits stay, selected, so typing starts the code ag
   await userEvent.keyboard("alex@example.com{Enter}");
   const code = page.getByLabelText("6-digit code");
   await expect.element(code).toHaveFocus();
-  await userEvent.keyboard("715348{Enter}");
+  await userEvent.keyboard("715348");
   await expect
     .element(page.getByRole("alert"))
     .toHaveTextContent("That code isn't right or expired. Check the newest email.");
