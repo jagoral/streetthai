@@ -264,6 +264,7 @@ test("on a desktop the open set steps back while it is not a result, and is clea
   expect(stageOpacity()).toBe(1);
   await field().fill("mango");
   await expect.poll(stageOpacity).toBeLessThan(0.5);
+  await expect.element(page.getByText("Enter", { exact: true })).not.toBeVisible();
   await field().fill("elephant");
   await expect.poll(stageOpacity).toBe(1);
   await field().fill("colours");

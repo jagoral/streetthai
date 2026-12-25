@@ -319,7 +319,9 @@ function Act({ isWaiting = false, children }: ActProps) {
     <>
       {children}
       <span className={isWaiting ? "invisible" : undefined}>
-        <KeyHint>Enter</KeyHint>
+        <span className="group-has-data-finding/list-stage:invisible">
+          <KeyHint>Enter</KeyHint>
+        </span>
       </span>
     </>
   );
