@@ -27,6 +27,7 @@ import { ConsentBox } from "./consent-box.tsx";
 import { DaysAhead } from "./days-ahead.tsx";
 import { LockedTune } from "./locked-tune.tsx";
 import { offerLead } from "./offer-lead.ts";
+import { passLines } from "./offer-words.ts";
 import { EU_ART_16M_CONSENT_LABEL, PASS_PRICE, type OfferCounts } from "./offer.ts";
 import {
   activatingWords,
@@ -39,8 +40,6 @@ import {
   doneLabel,
   endedWords,
   extensionWords,
-  MorePhrases,
-  MoreReplies,
   offerIcons,
   passName,
   passOnText,
@@ -312,12 +311,11 @@ function OfferDetails({ counts }: OfferDetailsProps) {
       <section className="flex flex-col gap-2 px-6 pt-6">
         <h2 className="text-ui-md font-medium">You get</h2>
         <ul className="flex flex-col gap-2">
-          <OfferRow icon={offerIcons.phrases}>
-            <MorePhrases counts={counts} />
-          </OfferRow>
-          <OfferRow icon={offerIcons.replies}>
-            <MoreReplies counts={counts} />
-          </OfferRow>
+          {passLines(counts).map(({ icon, text }) => (
+            <OfferRow key={icon} icon={offerIcons[icon]}>
+              {text}
+            </OfferRow>
+          ))}
         </ul>
       </section>
       <div className="flex flex-col gap-3 px-6 pt-8 text-ui-sm text-muted-foreground">
@@ -352,7 +350,7 @@ function OfferRow({ icon, children }: OfferRowProps) {
       >
         {icon}
       </svg>
-      <span className="min-w-0 flex-1">{children}</span>
+      <span className="min-w-0 flex-1 text-pretty">{children}</span>
     </li>
   );
 }

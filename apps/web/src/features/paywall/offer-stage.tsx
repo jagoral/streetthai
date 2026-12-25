@@ -13,6 +13,7 @@ import type { PhraseSave } from "../saved/use-saved.tsx";
 import { DayLine } from "./day-line.tsx";
 import { LargeLockedTune } from "./large-locked-tune.tsx";
 import type { OfferLead } from "./offer-lead.ts";
+import { passLines } from "./offer-words.ts";
 import type { OfferCounts } from "./offer.ts";
 import { PayCard, SmallPrint, offerColumns } from "./pay-card.tsx";
 import {
@@ -20,8 +21,6 @@ import {
   AlwaysFree,
   audioLine,
   endedWords,
-  MorePhrases,
-  MoreReplies,
   offerIcons,
   passName,
 } from "./paywall-words.tsx";
@@ -59,12 +58,11 @@ export function OfferStage({ paywall, counts, lead, onBack, save }: OfferStagePr
         You get
       </h3>
       <ul className={compact ? "flex flex-col gap-1.5" : "flex flex-col gap-2"}>
-        <OfferRow icon={offerIcons.phrases}>
-          <MorePhrases counts={counts} />
-        </OfferRow>
-        <OfferRow icon={offerIcons.replies}>
-          <MoreReplies counts={counts} />
-        </OfferRow>
+        {passLines(counts).map(({ icon, text }) => (
+          <OfferRow key={icon} icon={offerIcons[icon]}>
+            {text}
+          </OfferRow>
+        ))}
       </ul>
     </section>
   );
@@ -277,7 +275,7 @@ function OfferRow({ icon, children }: OfferRowProps) {
       >
         {icon}
       </svg>
-      <span className="min-w-0 flex-1">{children}</span>
+      <span className="min-w-0 flex-1 text-pretty">{children}</span>
     </li>
   );
 }
