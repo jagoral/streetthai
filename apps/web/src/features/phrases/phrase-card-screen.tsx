@@ -6,6 +6,8 @@ import type { SlowerStore } from "../../audio/slower-store.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
+import { SaidAfterSound } from "../../components/said-after-sound.tsx";
+import { saidLine } from "./stage-cards.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
@@ -115,6 +117,8 @@ export function PhraseCardScreen({
   const [firstId] = useState(card.id);
   const [hasMoved, setHasMoved] = useState(false);
   if (!hasMoved && card.id !== firstId) setHasMoved(true);
+  const [leftId, setLeftId] = useState<string | undefined>(undefined);
+  if (leftId !== undefined && leftId !== card.id) setLeftId(undefined);
   const list = saved?.list;
   const { reply, line, playback, ride, choose } = useLargeLine({
     card,
@@ -221,6 +225,7 @@ export function PhraseCardScreen({
         onOpen={onOpen}
         onLeave={() => {
           leavingId.current = card.id;
+          setLeftId(card.id);
           playback.stop();
           ride.endNow();
         }}
@@ -239,6 +244,15 @@ export function PhraseCardScreen({
           foot={foot?.(card)}
         />
       </PhraseSwipe>
+      <SaidAfterSound
+        text={
+          large && leftId === undefined
+            ? saidLine({ who: "They may say", meaning: large.meaning })
+            : undefined
+        }
+        hasSound={line.clip !== undefined}
+        isSounding={playback.status === "playing"}
+      />
       <p aria-live="polite" className="sr-only">
         {hasMoved && place !== undefined && (
           <span>{`Phrase ${place.at} of ${place.of}: ${asTitle(card.meaning)}`}</span>

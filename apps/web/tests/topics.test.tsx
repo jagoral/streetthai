@@ -172,7 +172,9 @@ describe("a Topic on a phone", () => {
       signedInAs: learner,
       serve: (server) => server.free(),
     });
-    await expect.element(page.getByText("The Topic shopping")).toHaveFocus();
+    const title = page.getByRole("heading", { level: 1, name: "90-Day Thailand Pass" });
+    await expect.element(title).toHaveFocus();
+    await expect.element(title).toHaveAccessibleDescription("The Topic shopping");
     await page.getByRole("checkbox").click();
     await page.getByRole("button", { name: /^Get the Pass/ }).click();
     await expect.poll(() => app.paddle.opened).toHaveLength(1);

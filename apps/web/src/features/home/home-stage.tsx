@@ -8,6 +8,8 @@ import type { Clock } from "../../billing/clock.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { hiddenForPlace } from "../../components/device-marks.tsx";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
+import { SaidAfterSound } from "../../components/said-after-sound.tsx";
+import { asTitle } from "../../lib/as-title.ts";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
@@ -75,6 +77,8 @@ export function HomeStage({
   });
   const phrase = next?.phrase;
   const [startId, setStartId] = useState<string | undefined>(undefined);
+  /** The phrase that Next or Previous brought. */
+  const [arrivedId, setArrivedId] = useState<string | undefined>(undefined);
   const isSlower = useSlower(slower);
   const window = useStageWindow();
   const nextKey = useRef<HTMLButtonElement>(null);
@@ -125,13 +129,20 @@ export function HomeStage({
     if (isWaiting) return;
     goOn();
     setStartId(following?.phrase.id);
+    setArrivedId(following?.phrase.id);
   }
 
   function openPrevious() {
     if (isWaiting) return;
     goBack();
     setStartId(previous?.phrase.id);
+    setArrivedId(previous?.phrase.id);
   }
+
+  const arrived =
+    next !== undefined && next.phrase.id === arrivedId
+      ? `Phrase ${next.index + 1} of ${next.scene.phrases.length}: ${asTitle(next.phrase.meaning)}`
+      : undefined;
 
   return (
     <main
@@ -273,6 +284,11 @@ export function HomeStage({
           </div>
         </div>
       )}
+      <SaidAfterSound
+        text={arrived}
+        hasSound={card === undefined ? cards.isWaiting : !isSilent}
+        isSounding={playback.status === "playing"}
+      />
     </main>
   );
 }

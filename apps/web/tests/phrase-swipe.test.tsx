@@ -7,11 +7,12 @@ import { createSlowerStore } from "../src/audio/slower-store.ts";
 import type { PhraseNeighbours } from "../src/features/phrases/phrase-swipe.tsx";
 import { asTitle } from "../src/lib/as-title.ts";
 import globalCss from "../src/styles.css?inline";
+import { phraseCard } from "./ball-ride-harness.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { PhraseCardPage } from "./phrase-card-page.tsx";
 import { cardWithClip, seedPhrases } from "./phrase-content.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
-import { loadFonts } from "./screen-checks.ts";
+import { loadFonts, saidAfterSound } from "./screen-checks.ts";
 
 const [previous, card, next] = seedPhrases();
 if (previous === undefined || card === undefined || next === undefined) {
@@ -192,6 +193,22 @@ test("the way back to the first phrase leaves the focus on its title, and Save w
   expect(toggled).toEqual([deckCard(0).id]);
 });
 
+test("a reply that still plays is not named while its phrase slides away", async () => {
+  await animated(async () => {
+    const audio = new FakeAudioPlayer();
+    const opened = await mountBetween(between, audio, next.id, phraseCard("pay-together"));
+    await page.getByRole("button", { name: /^They may say: / }).click();
+    await expect.poll(() => audio.started).toHaveLength(1);
+    click(onward("Next phrase").element());
+    await expect.poll(() => audio.stops).toBeGreaterThan(0);
+    while (opened.length === 0) {
+      expect(saidAfterSound()).toBe("");
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+    }
+    expect(opened).toEqual([next.id]);
+  });
+});
+
 function onward(name: string) {
   return page.getByRole("link", { name, exact: true });
 }
@@ -260,6 +277,7 @@ async function mountBetween(
   neighbours: PhraseNeighbours,
   audio = new FakeAudioPlayer(),
   nextId = neighbours.next?.id,
+  shown: PhraseCard = middle,
 ): Promise<string[]> {
   const opened: string[] = [];
   const open = ({ id }: PhraseCard) => opened.push(id);
@@ -271,7 +289,7 @@ async function mountBetween(
           path: "/",
           component: () => (
             <PhraseCardPage
-              card={middle}
+              card={shown}
               audio={audio}
               slower={createSlowerStore()}
               neighbours={neighbours}
@@ -288,7 +306,7 @@ async function mountBetween(
     }),
   );
   await expect
-    .element(page.getByRole("heading", { level: 1, name: asTitle(middle.meaning) }))
+    .element(page.getByRole("heading", { level: 1, name: asTitle(shown.meaning) }))
     .toBeVisible();
   return opened;
 }

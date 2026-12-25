@@ -175,3 +175,8 @@ function cssAlpha(byte: number): number {
 
 /** What only a screen reader finds. With the focus, as a skip link, it is in sight. */
 const unseen = ".sr-only:not(:focus)";
+
+/** What the hidden line for screen readers says after a clip. */
+export function saidAfterSound(): string | null | undefined {
+  return document.querySelector('[data-slot="said-after-sound"]')?.textContent;
+}
