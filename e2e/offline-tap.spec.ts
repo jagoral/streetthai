@@ -99,6 +99,35 @@ test("the latest tap wins, and the way back leaves a screen that still loads", a
   await expect(page).toHaveURL("/phrases");
 });
 
+test("a tap held without a signal gives way to a later tap and to the way back", async ({
+  page,
+}) => {
+  await open(page, "/phrases");
+  const nav = page.getByRole("navigation", { name: "Main" });
+  await nav.getByRole("link", { name: "Food" }).click();
+  await expect(page).toHaveURL("/food");
+  await nav.getByRole("link", { name: "Phrases" }).click();
+  await expect(page).toHaveURL("/phrases");
+  const topic = page.locator('a[href^="/topics/"]').first();
+  const words = page.locator('a[href="/phrases/words"]').first();
+
+  const release = await holdWhileOffline(page, /\/assets\/topics\._id-.*\.js/, () => topic.click());
+  await nav.getByRole("link", { name: "Settings" }).click();
+  await expect(page).toHaveURL("/settings");
+  await release();
+  await expect(page).toHaveURL("/settings");
+
+  await nav.getByRole("link", { name: "Phrases" }).click();
+  await expect(page).toHaveURL("/phrases");
+  const releaseWords = await holdWhileOffline(page, /\/assets\/phrases\.words.*\.js/, () =>
+    words.click(),
+  );
+  await page.goBack();
+  await expect(page).toHaveURL("/settings");
+  await releaseWords();
+  await expect(page).toHaveURL("/settings");
+});
+
 test("a sound that plays goes on when a tap without a signal opens nothing", async ({
   page,
   context,
@@ -132,4 +161,33 @@ async function tapInVain(page: Page, tap: () => Promise<void>): Promise<void> {
   });
   await tap();
   await asked;
+  await settle(page);
+}
+
+/** Taps while the browser says it is offline, and says it is online again before the file has come. */
+async function holdWhileOffline(page: Page, file: RegExp, tap: () => Promise<void>) {
+  const held = Promise.withResolvers<void>();
+  await page.route(file, async (route) => {
+    await held.promise;
+    await route.fallback();
+  });
+  await page.evaluate(() => window.dispatchEvent(new Event("offline")));
+  const asked = page.waitForRequest(file);
+  await tap();
+  await asked;
+  await page.evaluate(() => window.dispatchEvent(new Event("online")));
+  return async () => {
+    const loaded = page.waitForResponse(file);
+    held.resolve();
+    await (await loaded).finished();
+    await page.waitForLoadState("networkidle");
+    await settle(page);
+  };
+}
+
+/** Two frames, in which a move that was let go would have changed the address. */
+async function settle(page: Page): Promise<void> {
+  await page.evaluate(
+    () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+  );
 }
