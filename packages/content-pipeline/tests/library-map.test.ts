@@ -35,7 +35,7 @@ test("every recordable item has its own id", () => {
 test("the library has the agreed size", () => {
   expect(topics).toHaveLength(15);
   expect(phrases.length).toBeGreaterThanOrEqual(190);
-  expect(phrases.length).toBeLessThanOrEqual(230);
+  expect(phrases.length).toBeLessThanOrEqual(245);
   expect(buildUps).toHaveLength(8);
   expect(toneItems).toHaveLength(40);
   const words = wordSets.flatMap((set) => set.words);
@@ -49,12 +49,13 @@ test("the Sound Spelling intro has the words of its screens, and those that left
   expect(ids).toEqual(soundIntroScreens.flat());
 });
 
-test("Topics hold 10-20 phrases in Scenes of 4-7", () => {
+test("free Topics hold 10-19 phrases, Pass Topics 10-22, in Scenes of 4-7", () => {
   const sizes = topics.map((topic) => ({
     id: topic.id,
+    most: topic.access === "free" ? 19 : 22,
     size: topic.scenes.reduce((sum, scene) => sum + scene.phrases.length, 0),
   }));
-  expect(sizes.filter(({ size }) => size < 10 || size > 20)).toEqual([]);
+  expect(sizes.filter(({ size, most }) => size < 10 || size > most)).toEqual([]);
   const wrongScenes = scenes.filter(({ phrases: { length } }) => length < 4 || length > 7);
   expect(wrongScenes.map(({ id }) => id)).toEqual([]);
 });
@@ -79,7 +80,7 @@ test("only the first three Topics are free", () => {
   ]);
 });
 
-test("Greetings and small talk holds the 18 agreed phrases", () => {
+test("Greetings and small talk holds the 19 agreed phrases", () => {
   expect(idsIn("greetings").toSorted()).toEqual(
     [
       "hello",
@@ -90,6 +91,7 @@ test("Greetings and small talk holds the 18 agreed phrases", () => {
       "out-for-walk",
       "hows-it-going",
       "im-good",
+      "table-for-two",
       "slept-well",
       "long-time-no-see",
       "thank-you",
@@ -110,6 +112,8 @@ test("Introducing yourself holds the lines of the first conversation", () => {
     "my-name-sam",
     "and-you",
     "whats-your-name",
+    "sorry-what",
+    "say-that-again",
     "nice-to-meet-you",
     "where-from",
     "from-uk",
@@ -143,7 +147,6 @@ test("First days holds today's free phrases and the emergency lines the owner ma
       "help-me",
       "to-hospital",
       "im-lost",
-      "say-that-again",
       "call-an-ambulance",
     ].toSorted(),
   );

@@ -32,8 +32,9 @@ export const outAndAbout: MapTopic = {
         },
         {
           id: "shoes-off-here",
-          meaning: "Do I take my shoes off here?",
-          intent: "Check whether to remove your shoes at this spot.",
+          meaning: "Do I take my shoes off?",
+          intent:
+            "Check at the door whether to remove your shoes: have to, take off, shoes, or not.",
           hint: "The first reply repeats the verb. It does not open with châi, which answers another kind of question.",
           sentence: "question",
           to: "staff",
@@ -66,9 +67,10 @@ export const outAndAbout: MapTopic = {
         },
         {
           id: "take-photo",
-          meaning: "Can I take a photo here?",
-          intent: "At a market or temple. Ask whether you can take a photo here.",
-          hint: "The tip spells dtrong-níi with its hyphen.",
+          meaning: "Can I take a photo?",
+          intent:
+            "At a market or temple. Ask whether photos are allowed. Four short words: take, photo, can, or not.",
+          hint: "The tip, in exactly these words: Point with an open hand at what you want to photograph, keep your phone down, and wait for the answer.",
           sentence: "question",
           to: "staff",
           verbs: ["can"],
@@ -76,10 +78,23 @@ export const outAndAbout: MapTopic = {
           replies: ["Yes, go right ahead.", "You can't take photos here."],
         },
         {
+          id: "photo-please",
+          meaning: "Please take a photo of us.",
+          intent:
+            "Hold out your phone and ask someone to take a photo of you and a friend: take, photo, for us, a little.",
+          hint: "The tip, in exactly these words: Say kɔ̌ɔ-tôot, excuse me, first, then hold out your phone. Hâi means for us, and nɔ̀i, a little, only softens the request.",
+          sentence: "statement",
+          to: "stranger",
+          verbs: [],
+          warnings: [],
+          replies: ["Sure. One, two, three!", "Is this OK?"],
+        },
+        {
           id: "photo-of-us",
-          meaning: "Can you take a photo of us?",
+          meaning: "Could you take a photo of us, please?",
+          fullerVersionOf: "photo-please",
           intent: "Ask a stranger to take a photo of you and a friend.",
-          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Hold out your phone with the camera already open as you ask. Nɔ̀i means a little, but here it only softens the request.",
+          hint: "The tip, in exactly these words: This is the more polite version, good for a stranger. Hold out your phone with the camera already open.",
           sentence: "question",
           to: "stranger",
           verbs: ["can"],
@@ -90,7 +105,7 @@ export const outAndAbout: MapTopic = {
     },
     {
       id: "cafe-and-massage",
-      title: "Cafe and massage",
+      title: "At a cafe",
       phrases: [
         {
           id: "can-i-sit-here",
@@ -127,18 +142,38 @@ export const outAndAbout: MapTopic = {
         {
           id: "charge-my-phone",
           meaning: "Can I charge my phone?",
-          intent: "Ask to use a socket.",
-          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: With kɔ̌ɔ you ask if you may do something. Nɔ̀i means a little, but here it only softens the request.",
+          intent: "Ask to use a socket. Four short words: charge, phone, can, or not.",
+          hint: "The tip, in exactly these words: Show your cable as you ask. In a cafe, order something first.",
           sentence: "question",
           to: "staff",
           verbs: ["can"],
           warnings: [],
-          replies: ["The socket is by the window.", "Do you have a cable?"],
+          replies: ["The socket is by the window.", "Yes, go ahead."],
+        },
+      ],
+    },
+    {
+      id: "massage-shop",
+      title: "At the massage shop",
+      phrases: [
+        {
+          id: "whats-this",
+          meaning: "What's this?",
+          intent:
+            "Point at anything you do not know, such as a dish, a fruit or a sign. Three short words: thing, this, what.",
+          hint: "The tip, in exactly these words: Point with an open hand, then repeat the name you hear. Use it only for things, not for people.",
+          sentence: "question",
+          to: "staff",
+          verbs: [],
+          warnings: [],
+          replies: ["It's ginger tea.", "It's massage oil."],
         },
         {
           id: "whats-this-in-thai",
           meaning: "What's this called in Thai?",
+          fullerVersionOf: "whats-this",
           intent: "Point at anything and learn its name.",
+          hint: "The tip, in exactly these words: Use this when you want to learn the Thai word. To ask only what something is, an níi à-rai is enough.",
           sentence: "question",
           to: "staff",
           verbs: [],

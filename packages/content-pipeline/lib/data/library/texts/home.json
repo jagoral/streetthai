@@ -17,9 +17,9 @@
     ]
   },
   "aircon-technician": {
-    "meaning": "Can you send a technician?",
-    "tip": "Châng is a skilled worker, here a repairer, so this works for most faults. Nɔ̀i means a little, but here it only softens the request.",
-    "line": "ส่ง=sòng:l=send ช่าง=châng:f=technician มา=maa:m=come ดู=duu:m=look หน่อย=nɔ̀i:l=a_little ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "meaning": "Please call a technician for me.",
+    "tip": "Châng is a skilled worker, here a repairer. To be more polite, put chûai, help, in front.",
+    "line": "เรียก=rîak:f=call ช่าง=châng:f=technician ให้=hâi:f=for_me หน่อย=nɔ̀i:l=a_little *",
     "replies": [
       {
         "meaning": "Which room are you in?",
@@ -204,9 +204,9 @@
     ]
   },
   "send-me-a-message": {
-    "meaning": "Please send me a message instead.",
+    "meaning": "Could you text me?",
     "tip": "Say it when a phone call is too fast for you, then let your phone translate the message.",
-    "line": "ช่วย=chûai:f=help พิมพ์=pim:m=type มา=maa:m=to_me แทน=tɛɛn:m=instead นะ=ná:h=okay? *",
+    "line": "พิมพ์=pim:m=type มา=maa:m=to_me ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "OK, I'll text you.",
@@ -214,16 +214,16 @@
         "line": "โอเค=oo:m-kee:m _ เดี๋ยว=dǐao:r พิมพ์=pim:m ไป=bpai:m นะ=ná:h *"
       },
       {
-        "meaning": "Sure. I'm downstairs now.",
+        "meaning": "Sure, one moment.",
         "question": false,
-        "line": "ได้=dâai:f _ ตอนนี้=dtɔɔn:m-níi:h อยู่=yùu:l ข้างล่าง=kâang:f-lâang:f แล้ว=lɛ́ɛo:h *"
+        "line": "ได้=dâai:f เลย=ləəi:m _ รอ=rɔɔ:m แป๊บ=bpɛ́p:h นะ=ná:h *"
       }
     ]
   },
   "stay-another-month": {
-    "meaning": "Can I stay another month?",
-    "tip": "Swap dʉan, month, for aa-tít, week, or kʉʉn, night, to ask for a shorter time.",
-    "line": "อยู่=yùu:l=stay ต่อ=dtɔ̀ɔ:l=on อีก=ìik:l=another เดือน=dʉan:m=month ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "meaning": "Can I stay longer?",
+    "tip": "They will ask how long. For one more month, say ìik dʉan; for one more week, ìik aa-tít.",
+    "line": "อยู่=yùu:l=stay ต่อ=dtɔ̀ɔ:l=on ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Yes, no problem.",
@@ -231,9 +231,9 @@
         "line": "ได้=dâai:f เลย=ləəi:m _ ไม่=mâi:f มี=mii:m ปัญหา=bpan:m-hǎa:r *"
       },
       {
-        "meaning": "Sorry, the room is already booked.",
-        "question": false,
-        "line": "ขอโทษ=kɔ̌ɔ:r-tôot:f นะ=ná:h _ ห้อง=hɔ̂ng:f มี=mii:m คน=kon:m จอง=jɔɔng:m แล้ว=lɛ́ɛo:h *"
+        "meaning": "How much longer?",
+        "question": true,
+        "line": "อยู่=yùu:l อีก=ìik:l นาน=naan:m แค่ไหน=kɛ̂ɛ:f-nǎi:r *"
       }
     ]
   },
@@ -272,9 +272,9 @@
     ]
   },
   "wash-these": {
-    "meaning": "Can you wash these for me?",
-    "tip": "Fàak means leaving something with someone, so hand over the bag as you ask. Nɔ̀i means a little, but here it only softens the request.",
-    "line": "ฝาก=fàak:l=leave_with_you ซัก=sák:h=wash ผ้า=pâa:f=laundry หน่อย=nɔ̀i:l=a_little ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "meaning": "Please wash these for me.",
+    "tip": "Fàak means leaving something with someone, so hand over the bag as you ask.",
+    "line": "ฝาก=fàak:l=leave_with_you ซัก=sák:h=wash ผ้า=pâa:f=laundry หน่อย=nɔ̀i:l=a_little *",
     "replies": [
       {
         "meaning": "Forty baht a kilo.",

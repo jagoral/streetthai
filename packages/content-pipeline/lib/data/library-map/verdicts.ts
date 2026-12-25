@@ -3,7 +3,12 @@ import type { ExistingPhraseVerdict } from "./types.ts";
 /** What happens to each phrase recorded before the map. */
 export const verdicts: readonly ExistingPhraseVerdict[] = [
   { id: "less-spicy", verdict: "keep", reason: "The most common spice request." },
-  { id: "pay-by-scan", verdict: "keep", reason: "Most stalls take a QR scan." },
+  {
+    id: "pay-by-scan",
+    verdict: "change",
+    before: "Can I pay by scanning a QR code?",
+    reason: "Simple first: the everyday question is one word shorter.",
+  },
   { id: "pay-by-card", verdict: "keep", reason: "Visitors without a Thai bank app need it." },
   {
     id: "card-minimum",
@@ -15,8 +20,9 @@ export const verdicts: readonly ExistingPhraseVerdict[] = [
   { id: "pay-cash", verdict: "keep", reason: "Said at every till." },
   {
     id: "change-for-thousand",
-    verdict: "keep",
-    reason: "ATMs give thousand-baht notes and small stalls cannot change them.",
+    verdict: "change",
+    before: "Do you have change for a thousand baht?",
+    reason: "Simple first: the learner holds up the note.",
   },
   { id: "where-atm", verdict: "keep", reason: "Visitors live on cash." },
   { id: "split-bill", verdict: "keep", reason: "A true pair with paying together." },
@@ -25,11 +31,21 @@ export const verdicts: readonly ExistingPhraseVerdict[] = [
   { id: "takeaway", verdict: "keep", reason: "Said daily at food stalls." },
   { id: "bottle-of-water", verdict: "keep", reason: "Said daily." },
   { id: "less-sweet", verdict: "keep", reason: "Drinks come very sweet by default." },
-  { id: "check-bill", verdict: "keep", reason: "Ends every meal." },
+  {
+    id: "check-bill",
+    verdict: "change",
+    before: "Could I get the bill, please?",
+    reason: "Simple first: the owner asked for the short line that works everywhere.",
+  },
   { id: "delicious", verdict: "keep", reason: "The polite thanks to a cook." },
   { id: "no-bag", verdict: "keep", reason: "Said at every convenience store." },
   { id: "use-meter", verdict: "keep", reason: "Said in every street taxi." },
-  { id: "turn-left-here", verdict: "keep", reason: "Drivers need it on the last hundred metres." },
+  {
+    id: "turn-left-here",
+    verdict: "change",
+    before: "Turn left up ahead, please.",
+    reason: "Simple first: the longer line follows as its own phrase.",
+  },
   { id: "wait-a-moment", verdict: "keep", reason: "Riders and drivers wait for you all the time." },
   { id: "aircon-not-cold", verdict: "keep", reason: "The most common repair." },
   { id: "laundry-ready", verdict: "keep", reason: "Weekly for anyone in a condo." },
@@ -38,7 +54,12 @@ export const verdicts: readonly ExistingPhraseVerdict[] = [
   { id: "speak-slowly", verdict: "keep", reason: "Keeps a conversation alive." },
   { id: "dont-understand", verdict: "keep", reason: "Keeps a conversation alive." },
   { id: "where-toilet", verdict: "keep", reason: "Said daily." },
-  { id: "take-photo", verdict: "keep", reason: "Good manners at temples and markets." },
+  {
+    id: "take-photo",
+    verdict: "change",
+    before: "Can I take a photo here?",
+    reason: "Simple first: the place is clear.",
+  },
   { id: "learning-thai", verdict: "keep", reason: "Makes people slow down and smile." },
   { id: "short-rest", verdict: "keep", reason: "Safety in training." },
   { id: "go-lighter", verdict: "keep", reason: "Safety in training." },

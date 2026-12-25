@@ -26,10 +26,23 @@ export const shopping: MapTopic = {
           replies: ["Take your time.", "Are you looking for something?"],
         },
         {
+          id: "have-a-look",
+          meaning: "Can I have a look?",
+          intent:
+            "Point at something behind the counter or on a high shelf and ask to see it. Three short words: ask to, look, a little.",
+          hint: "The tip, in exactly these words: Point at the exact thing as you say it. Nɔ̀i means a little, but here it only softens the request.",
+          sentence: "statement",
+          to: "seller",
+          verbs: ["look", "ask-for"],
+          warnings: [],
+          replies: ["This one?", "Of course."],
+        },
+        {
           id: "see-that-one",
           meaning: "Can I see that one?",
+          fullerVersionOf: "have-a-look",
           intent: "Ask to look at something behind the counter or on a high shelf.",
-          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: With kɔ̌ɔ you ask if you may do something. When the thing is right beside you, say níi, this, instead of nán, that.",
+          hint: "The tip says to use this one when several things lie together, and to point.",
           sentence: "question",
           to: "seller",
           verbs: ["look", "ask-for"],
@@ -50,8 +63,10 @@ export const shopping: MapTopic = {
         },
         {
           id: "lower-the-price",
-          meaning: "Can you lower the price a bit?",
-          intent: "Ask for a small discount, with a smile.",
+          meaning: "Can you lower the price?",
+          intent:
+            "Bargain at a market, once and with a smile. Three short words: lower, can, or not.",
+          hint: "The tip says to ask once, with a smile, and only at markets.",
           sentence: "question",
           to: "seller",
           verbs: ["can"],
@@ -69,18 +84,6 @@ export const shopping: MapTopic = {
           verbs: ["take"],
           warnings: ["word-for-word"],
           replies: ["Same colour?", "Would you like a bag?"],
-        },
-        {
-          id: "change-for-thousand",
-          meaning: "Do you have change for a thousand baht?",
-          intent:
-            "Paying at a street stall with a one-thousand-baht note from the ATM. Ask whether they have change for a thousand baht.",
-          hint: "The tip says to hold up the note and to ask before you order, because small stalls often cannot change it. Say note, not bill, also in the reply.",
-          sentence: "question",
-          to: "seller",
-          verbs: ["have"],
-          warnings: [],
-          replies: ["Yes, I have change.", "Do you have smaller bills?"],
         },
         {
           id: "no-thank-you",
@@ -165,6 +168,18 @@ export const shopping: MapTopic = {
           replies: ["It's right over there.", "There isn't one around here."],
         },
         {
+          id: "change-for-thousand",
+          meaning: "Do you have change?",
+          intent:
+            "Paying at a small stall with a big note in your hand. Three short words: have, change, or not. The learner shows the note, so the line does not name it.",
+          hint: "The tip, in exactly these words: Hold up your thousand-baht note and ask before you order, because small stalls often cannot change it.",
+          sentence: "question",
+          to: "seller",
+          verbs: ["have"],
+          warnings: [],
+          replies: ["Yes, I have change.", "Do you have a hundred?"],
+        },
+        {
           id: "pay-by-card",
           meaning: "Do you take cards?",
           intent:
@@ -175,6 +190,19 @@ export const shopping: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Yes, we take them.", "No, we don't take cards."],
+        },
+        {
+          id: "bill-in-a-restaurant",
+          meaning: "Could I have the bill, please?",
+          fullerVersionOf: "check-bill",
+          intent:
+            "Ask a waiter for the bill in a restaurant with table service. The short line chék bin with an opening kɔ̌ɔ and a closing nɔ̀i.",
+          hint: "The tip, in exactly these words: Use it in a restaurant where a waiter comes to your table. At a stall, chék bin is enough.",
+          sentence: "statement",
+          to: "staff",
+          verbs: ["ask-for"],
+          warnings: [],
+          replies: ["One moment, please.", "Will you pay in cash or by scanning?"],
         },
         {
           id: "split-bill",

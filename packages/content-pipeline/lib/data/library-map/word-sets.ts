@@ -4,7 +4,7 @@ export const wordSets: readonly MapWordSet[] = [
   {
     id: "numbers",
     title: "Numbers",
-    endsOnPhraseId: "bottle-of-water",
+    endsOnPhraseId: "table-for-two",
     note: 'Bigger numbers are built from these: 52 is "five ten two". Twenty has its own word, and a final one changes, as in 11 and 21.',
     words: [
       { id: "word-zero", meaning: "zero" },
@@ -60,7 +60,7 @@ export const wordSets: readonly MapWordSet[] = [
   {
     id: "foods",
     title: "Common foods",
-    endsOnPhraseId: "order-holy-basil",
+    endsOnPhraseId: "holy-basil-and-egg",
     words: [
       { id: "word-rice", meaning: "rice" },
       { id: "word-sticky-rice", meaning: "sticky rice" },
@@ -129,7 +129,7 @@ export const wordSets: readonly MapWordSet[] = [
   {
     id: "times",
     title: "Clock times",
-    endsOnPhraseId: "what-time",
+    endsOnPhraseId: "see-you-at-seven",
     note: "Thais count the hours in their own way, so learn the times you need as whole words.",
     words: [
       { id: "word-seven-in-the-morning", meaning: "seven in the morning" },

@@ -25,9 +25,9 @@
     ]
   },
   "can-i-order": {
-    "meaning": "Excuse me, may I order, please?",
-    "tip": "Pîi, older sibling, politely calls the vendor; with kɔ̌ɔ you ask to order. Nɔ̀i means a little, but here it only softens the request.",
-    "line": "พี่=pîi:f=older_sibling _ ขอ=kɔ̌ɔ:r=ask_to สั่ง=sàng:l=order อาหาร=aa:m-hǎan:r=food หน่อย=nɔ̀i:l=a_little *",
+    "meaning": "I'd like to order, please.",
+    "tip": "Call the vendor first with pîi, older sibling, and your polite word. Nɔ̀i means a little, but here it only softens the request.",
+    "line": "สั่ง=sàng:l=order อาหาร=aa:m-hǎan:r=food หน่อย=nɔ̀i:l=a_little *",
     "replies": [
       {
         "meaning": "Coming!",
@@ -43,7 +43,7 @@
   },
   "didnt-order-this": {
     "meaning": "Excuse me, I didn't order this.",
-    "tip": "Point at the dish and do not start eating it. Before an action, mâi dâai means did not; after it, it means cannot.",
+    "tip": "This is the more polite version, because it starts with excuse me. Before an action, mâi dâai means did not; after it, it means cannot.",
     "line": "ขอโทษ=kɔ̌ɔ:r-tôot:f=excuse_me นะ=ná:h=softens _ อัน=an:m=thing นี้=níi:h=this ไม่=mâi:f=not ได้=dâai:f=did สั่ง=sàng:l=order *",
     "replies": [
       {
@@ -123,6 +123,23 @@
         "meaning": "Spicy or not?",
         "question": true,
         "line": "เอา=ao:m เผ็ด=pèt:l ไหม=mái:h *"
+      }
+    ]
+  },
+  "holy-basil-and-egg": {
+    "meaning": "Holy basil with minced pork and a fried egg, please.",
+    "tip": "It usually comes spicy. If you do not want that, add mâi pèt, not spicy.",
+    "line": "กะเพรา=gà:l-prao:m=holy_basil หมูสับ=mǔu:r-sàp:l=minced_pork ไข่ดาว=kài:l-daao:m=fried_egg *",
+    "replies": [
+      {
+        "meaning": "How spicy?",
+        "question": true,
+        "line": "เผ็ด=pèt:l แค่ไหน=kɛ̂ɛ:f-nǎi:r *"
+      },
+      {
+        "meaning": "Eat here or take away?",
+        "question": true,
+        "line": "กิน=gin:m ที่นี่=tîi:f-nîi:f หรือ=rʉ̌ʉ:r กลับ=glàp:l บ้าน=bâan:f *"
       }
     ]
   },
@@ -211,6 +228,23 @@
       }
     ]
   },
+  "not-my-order": {
+    "meaning": "I didn't order this.",
+    "tip": "Point at the dish and do not start eating it.",
+    "line": "อัน=an:m=thing นี้=níi:h=this ไม่=mâi:f=not ได้=dâai:f=did สั่ง=sàng:l=order *",
+    "replies": [
+      {
+        "meaning": "Oh, sorry about that!",
+        "question": false,
+        "line": "อ้าว=âao:f _ ขอโทษ=kɔ̌ɔ:r-tôot:f ที=tii:m *"
+      },
+      {
+        "meaning": "What did you order?",
+        "question": true,
+        "line": "สั่ง=sàng:l อะไร=à:l-rai:m ไป=bpai:m *"
+      }
+    ]
+  },
   "order-holy-basil": {
     "meaning": "Holy basil stir-fry with minced pork, no chili, and a fried egg, please.",
     "tip": "Say the dish first, then pause briefly before each change so the cook catches both.",
@@ -262,23 +296,6 @@
       }
     ]
   },
-  "table-for-two": {
-    "meaning": "There are two of us.",
-    "tip": "Say it as you walk up to the stall, and swap in the number of people in your own group.",
-    "line": "สอง=sɔ̌ɔng:r=two คน=kon:m=people *",
-    "replies": [
-      {
-        "meaning": "Sit anywhere you like.",
-        "question": false,
-        "line": "นั่ง=nâng:f ตรงไหน=dtrong:m-nǎi:r ก็=gɔ̂ɔ:f ได้=dâai:f เลย=ləəi:m *"
-      },
-      {
-        "meaning": "Can you wait a little?",
-        "question": true,
-        "line": "รอ=rɔɔ:m หน่อย=nɔ̀i:l ได้=dâai:f ไหม=mái:h *"
-      }
-    ]
-  },
   "thats-all": {
     "meaning": "That's all, thanks.",
     "tip": "It also works as the answer when they ask if you want anything else.",
@@ -297,9 +314,9 @@
     ]
   },
   "too-spicy": {
-    "meaning": "This is too spicy for me!",
-    "tip": "Say it with a laugh, so the cook hears a joke and not a complaint.",
-    "line": "เผ็ด=pèt:l=spicy มาก=mâak:f=very _ กิน=gin:m=eat ไม่=mâi:f=not ไหว=wǎi:r=can_manage *",
+    "meaning": "It's a bit too spicy.",
+    "tip": "Pèt bpai means too spicy. To order it milder, say pèt nɔ́ɔi nɔ̀i instead, which means a bit less spicy.",
+    "line": "เผ็ด=pèt:l=spicy ไป=bpai:m=too_much หน่อย=nɔ̀i:l=a_little *",
     "replies": [
       {
         "meaning": "Would you like some water?",

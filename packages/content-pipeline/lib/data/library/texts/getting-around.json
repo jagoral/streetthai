@@ -158,10 +158,10 @@
       }
     ]
   },
-  "how-much-to-station": {
-    "meaning": "How much to the train station?",
-    "tip": "Agree the fare first with a tuk-tuk or motorbike taxi. In a taxi with a meter, ask gòt mí-dtə̂ə mái (will you use the meter?).",
-    "line": "ไป=bpai:m=go สถานี=sà:l-tǎa:r-nii:m=station รถไฟ=rót:h-fai:m=train เท่าไหร่=tâo:f-rài:l=how_much *",
+  "how-much-to-this-place": {
+    "meaning": "How much to this place?",
+    "tip": "Point at the place on your phone and agree the price first. In a taxi with a meter, ask gòt mí-dtə̂ə mái (will you use the meter?).",
+    "line": "ไป=bpai:m=go ที่นี่=tîi:f-nîi:f=here เท่าไหร่=tâo:f-rài:l=how_much *",
     "replies": [
       {
         "meaning": "A hundred baht.",
@@ -227,9 +227,9 @@
     ]
   },
   "show-me-on-the-map": {
-    "meaning": "Can you show me on the map?",
-    "tip": "If the spoken answer is too fast, hold out an open map. Nɔ̀i means a little, but here it only softens the request.",
-    "line": "ชี้=chíi:h=point ใน=nai:m=in แผนที่=pɛ̌ɛn:r-tîi:f=map ให้=hâi:f=for_me หน่อย=nɔ̀i:l=a_little ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "meaning": "Can you point and show me?",
+    "tip": "Hold out your phone with the map open. The words nɔ̀i and dâai mái both make the request more polite.",
+    "line": "ชี้=chíi:h=point ให้=hâi:f=let_me ดู=duu:m=see หน่อย=nɔ̀i:l=a_little ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Here it is.",
@@ -237,16 +237,16 @@
         "line": "อยู่=yùu:l ตรงนี้=dtrong:m-níi:h *"
       },
       {
-        "meaning": "I don't know it.",
+        "meaning": "I don't know this place.",
         "question": false,
-        "line": "ไม่=mâi:f รู้จัก=rúu:h-jàk:l *"
+        "line": "ไม่=mâi:f รู้จัก=rúu:h-jàk:l ที่นี่=tîi:f-nîi:f *"
       }
     ]
   },
   "speak-english": {
     "meaning": "Do you speak English?",
-    "tip": "To stop a passer-by, say pîi (older brother or sister) first, then ask.",
-    "line": "พูด=pûut:f=speak ภาษา=paa:m-sǎa:r=language อังกฤษ=ang:m-grìt:l=English ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "tip": "Smile as you ask. To call a stranger politely, say pîi, older brother or sister, first.",
+    "line": "พูด=pûut:f=speak อังกฤษ=ang:m-grìt:l=English ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "A little.",
@@ -278,8 +278,25 @@
     ]
   },
   "turn-left-here": {
+    "meaning": "Turn left, please.",
+    "tip": "Say it when the turn is close, and point with your hand as well.",
+    "line": "เลี้ยว=líao:h=turn ซ้าย=sáai:h=left *",
+    "replies": [
+      {
+        "meaning": "Sure.",
+        "question": false,
+        "line": "ได้=dâai:f *"
+      },
+      {
+        "meaning": "At this lane?",
+        "question": true,
+        "line": "ซอย=sɔɔi:m นี้=níi:h ใช่=châi:f ไหม=mái:h *"
+      }
+    ]
+  },
+  "turn-left-up-ahead": {
     "meaning": "Turn left up ahead, please.",
-    "tip": "Say this a little before the corner, so that the driver has time to turn safely.",
+    "tip": "Say this one early, while the turn is still some way off. Then the driver has time to change lanes.",
     "line": "ข้างหน้า=kâang:f-nâa:f=up_ahead เลี้ยว=líao:h=turn ซ้าย=sáai:h=left นะ=ná:h=okay? *",
     "replies": [
       {
@@ -295,9 +312,9 @@
     ]
   },
   "turn-right-ahead": {
-    "meaning": "Turn right up ahead.",
-    "tip": "To go the other way, swap kwǎa, right, for sáai, left.",
-    "line": "ข้างหน้า=kâang:f-nâa:f=up_ahead เลี้ยว=líao:h=turn ขวา=kwǎa:r=right นะ=ná:h=okay? *",
+    "meaning": "Turn right, please.",
+    "tip": "For an early warning, start with kâang-nâa, up ahead. Ná at the end makes the line softer.",
+    "line": "เลี้ยว=líao:h=turn ขวา=kwǎa:r=right *",
     "replies": [
       {
         "meaning": "At this lane?",
