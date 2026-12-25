@@ -64,6 +64,17 @@ test("Enter before a step was heard goes on in silence, and opens the Scene from
   expect(done).toEqual(["done"]);
 });
 
+test("a mouse click on a stroke at the top leaves the focus, so that the keys still work", async () => {
+  const { audio, motion } = await open("can");
+  await key("Enter");
+  await glide(motion, 700);
+  const stroke = document.querySelector('[data-slot="trail"] button') ?? document.body;
+  const down = new MouseEvent("mousedown", { bubbles: true, cancelable: true });
+  expect(stroke.dispatchEvent(down), "the focus stays where it was").toBe(false);
+  await key(" ");
+  expect(audio.started).toHaveLength(1);
+});
+
 test("a held Enter on a button of the player works once", async () => {
   await open("can");
   const next = document.querySelector(

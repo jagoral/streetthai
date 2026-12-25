@@ -1,6 +1,7 @@
 import { toneStrokePath } from "@streetthai/ui";
 import { useMemo } from "react";
 import { cn } from "../../lib/utils.ts";
+import { keepFocus } from "../../stage/stage-keys.ts";
 import { toneStroke } from "../../stage/tune-strokes.tsx";
 import { hiddenForStep } from "./step-mark.tsx";
 import { stepTitle } from "./step-words.ts";
@@ -99,6 +100,7 @@ export function TrailBar({
                   aria-label={name}
                   aria-current={index === step ? "step" : undefined}
                   aria-disabled={index === step}
+                  onMouseDown={keepFocus}
                   onClick={() => index < step && onStep(index)}
                   className="size-full rounded-full touch-control aria-disabled:cursor-default"
                 />
