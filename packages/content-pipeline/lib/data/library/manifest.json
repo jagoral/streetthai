@@ -3732,7 +3732,13 @@
           {
             "id": "taste-first",
             "title": "Taste first",
-            "phrases": ["is-it-sweet", "try-a-piece", "never-eaten-durian", "like-mango-best"]
+            "phrases": [
+              "is-it-sweet",
+              "try-a-piece",
+              "want-to-try-some",
+              "never-eaten-durian",
+              "like-mango-best"
+            ]
           },
           {
             "id": "buy-by-the-kilo",
@@ -3779,6 +3785,21 @@
             "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: Of course, here.",
             "They may reply: Sorry, not this one."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "want-to-try-some",
+          "situation": "Fruit, Taste first",
+          "intent": "Offer a friend some of what you are eating.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Do you want to try some?",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Yes, please!",
+            "They may reply: No, thank you, I'm full.",
+            "From an earlier review: Teaches offering: try, a little, or not, as short as friends say it. The tip gives the natural way to say no to such an offer."
           ]
         },
         {
@@ -4571,6 +4592,7 @@
             "phrases": [
               "get-past",
               "take-my-seat",
+              "help-you-carry",
               "getting-off-here",
               "there-yet",
               "tell-me-when-there"
@@ -4696,6 +4718,21 @@
         },
         {
           "kind": "phrase",
+          "id": "help-you-carry",
+          "situation": "Buses, trains and boats, On the way",
+          "intent": "Offer to carry a heavy bag for an older person or a parent with a child.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Can I help you carry that?",
+            "Said to: A stranger. Address: Older sibling when you need to get their attention.",
+            "They may reply: Thank you so much.",
+            "They may reply: It's all right, it's not heavy.",
+            "From an earlier review: A short, polite offer, as Thai people say it to a stranger: let me, help, carry, or not. Without let me it could also ask the other person to help. The tip says to wait for the answer before you touch the bag."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "getting-off-here",
           "situation": "Buses, trains and boats, On the way",
           "intent": "Tell the driver or conductor that this is your stop: get off, here.",
@@ -4815,6 +4852,7 @@
               "have-a-room",
               "two-nights",
               "how-much-a-night",
+              "a-cheaper-one",
               "see-the-room",
               "breakfast-included"
             ]
@@ -4827,7 +4865,13 @@
           {
             "id": "leaving",
             "title": "Leaving",
-            "phrases": ["checkout-time", "checking-out", "leave-bag-here", "call-a-taxi"]
+            "phrases": [
+              "checkout-time",
+              "leaving-tomorrow",
+              "checking-out",
+              "leave-bag-here",
+              "call-a-taxi"
+            ]
           }
         ],
         "bestKnown": "have-a-room"
@@ -4878,6 +4922,21 @@
             "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
             "They may reply: Eight hundred baht.",
             "They may reply: Fan or air conditioning?"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "a-cheaper-one",
+          "situation": "At a hotel, Is there a room?",
+          "intent": "Ask at the front desk for a room that costs less, after you hear the price. The line names no room, so that it also works in a shop.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Do you have a cheaper one?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Yes, but only with a fan.",
+            "They may reply: Sorry, this is the cheapest.",
+            "From an earlier review: Teaches comparing: have, cheap, more than this, or not. The same pattern as asking for a bigger shirt. The tip says that the same line works at a market or in a shop. It gives no advice on bargaining."
           ]
         },
         {
@@ -4982,6 +5041,22 @@
             "They may reply: At noon.",
             "They may reply: Eleven, but you can stay until twelve.",
             "From an earlier review: No word for must: the short line is just as polite. Keep the replies and the tip."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "leaving-tomorrow",
+          "situation": "At a hotel, Leaving",
+          "intent": "Tell the front desk, or somebody who asks, that you leave tomorrow.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'm leaving tomorrow.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: What time are you leaving?",
+            "They may reply: Where are you going next?",
+            "What a Learner swaps in: another day",
+            "From an earlier review: Teaches tomorrow with a plan. Say it the way people say that they go home or travel on, as short as they do, and not in a way that sounds like leaving a job or a person. The tip shows how to say today or the day after tomorrow instead."
           ]
         },
         {
@@ -7018,6 +7093,7 @@
               "my-birthday-in-may",
               "this-is-a-present",
               "hope-you-like-it",
+              "my-treat",
               "photo-together"
             ]
           }
@@ -7174,6 +7250,22 @@
             "Said to: A Thai friend, such as Nat. Address: Their nickname.",
             "They may reply: I love it!",
             "They may reply: It's beautiful!"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "my-treat",
+          "situation": "Special days, A party",
+          "intent": "Tell friends at the end of a meal that you pay for everybody this time.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: This one's on me.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Thank you!",
+            "They may reply: No, it's my treat this time.",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: The everyday word for treating people to a meal, not the word for pay. The tip says when people say it, for example that in Thailand the person whose birthday it is often pays for the friends, but only if that is true; if you are not sure, leave it out."
           ]
         },
         {

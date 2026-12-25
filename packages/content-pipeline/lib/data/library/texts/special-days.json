@@ -135,6 +135,23 @@
       }
     ]
   },
+  "my-treat": {
+    "meaning": "This one's on me.",
+    "tip": "Say it when the bill comes. In Thailand, the person whose birthday it is often pays for the friends.",
+    "line": "มื้อ=mʉ́ʉ:h=meal นี้=níi:h=this เลี้ยง=líang:h=treat เอง=eeng:m=myself *",
+    "replies": [
+      {
+        "meaning": "Thank you!",
+        "question": false,
+        "line": "ขอบคุณ=kɔ̀ɔp:l-kun:m *"
+      },
+      {
+        "meaning": "No, it's my treat this time.",
+        "question": false,
+        "line": "ไม่=mâi:f ต้อง=dtɔ̂ng:f _ ครั้ง=kráng:h นี้=níi:h ขอ=kɔ̌ɔ:r เลี้ยง=líang:h เอง=eeng:m *"
+      }
+    ]
+  },
   "photo-together": {
     "meaning": "Let's take a photo together!",
     "tip": "Gan, together, makes it an invitation. To ask people you have just met, say tàai rûup dûai-gan dâai mái, can we take a photo together.",

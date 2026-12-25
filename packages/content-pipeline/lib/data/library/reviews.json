@@ -20,6 +20,30 @@
       "date": "2026-12-25"
     }
   ],
+  "a-cheaper-one": [
+    {
+      "textHash": "2fd666491016b90cb5a3ec1766de1baa407bf7cc5dbc682cc6c95bf426783fc5",
+      "backTranslation": {
+        "line": "Do you have anything cheaper than this? (polite, male speaker)",
+        "replies": [
+          "Yes, but it's a room with a fan. (that is, without air conditioning)",
+          "I'm sorry, this is the cheapest."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "a-haircut": [
     {
       "textHash": "3e18cb398a30c84d24cd8003ad0a80c7e976dcf8755b05d24cd47bb94e304d04",
@@ -6614,6 +6638,27 @@
       "date": "2026-12-24"
     }
   ],
+  "help-you-carry": [
+    {
+      "textHash": "2078e61bb6a7f32e3160362eac723ed6b98bf651197fe8490aada4ac867211e2",
+      "backTranslation": {
+        "line": "Shall I help you carry that? (literally \"let help hold?\"; who helps is left out; polite, male speaker)",
+        "replies": ["Thank you very much.", "It's okay, it isn't heavy."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "here-a-week": [
     {
       "textHash": "da88b6e804ea8cb13188cf1a9f4751fd154a05a16c7eaf4e276687962f38dcc9",
@@ -8940,6 +8985,27 @@
       "date": "2026-12-24"
     }
   ],
+  "leaving-tomorrow": [
+    {
+      "textHash": "279f180481837664a2457513e64af58f2f64eb81eb83ab3a4d4b3995a5a89711",
+      "backTranslation": {
+        "line": "I'm leaving tomorrow. (who is leaving is left out; polite, male speaker)",
+        "replies": ["What time are you leaving?", "Where are you going next?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "leg-hurts": [
     {
       "textHash": "bb66fd009bc045f3c02d0ed443e2272ea664d9c1df77736aa59b085fc90f0e68",
@@ -10276,6 +10342,30 @@
         "replies": [
           "Nice to meet you. (polite, male speaker)",
           "Where are you from? (polite, male speaker)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "my-treat": [
+    {
+      "textHash": "9679709d30c1c8244a639fccec5b7ff3a3d44f432b27fd700160f0f69e8bb8c4",
+      "backTranslation": {
+        "line": "This meal is on me. (I am treating you; polite, male speaker)",
+        "replies": [
+          "Thank you.",
+          "No need. Let me treat you this time. (a polite request to be the one who pays)"
         ]
       },
       "scores": {
@@ -18138,6 +18228,30 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "want-to-try-some": [
+    {
+      "textHash": "07f930b1b2f98302d2662d0fef795f1ddef3fd660533b8e39fd1e20af2dc7065",
+      "backTranslation": {
+        "line": "Would you like to try some? (an offer of a taste, or of having a go at something; polite, male speaker)",
+        "replies": [
+          "Yes, please. (literally \"take\")",
+          "No, thank you, I'm full. (literally \"never mind, full already\")"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "want-to-try-this": [

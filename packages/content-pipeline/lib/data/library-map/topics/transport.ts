@@ -103,6 +103,17 @@ export const transport: MapTopic = {
           replies: ["Thank you so much.", "It's all right, I get off soon."],
         },
         {
+          id: "help-you-carry",
+          meaning: "Can I help you carry that?",
+          intent: "Offer to carry a heavy bag for an older person or a parent with a child.",
+          hint: "A short, polite offer, as Thai people say it to a stranger: let me, help, carry, or not. Without let me it could also ask the other person to help. The tip says to wait for the answer before you touch the bag.",
+          sentence: "question",
+          to: "stranger",
+          verbs: [],
+          warnings: [],
+          replies: ["Thank you so much.", "It's all right, it's not heavy."],
+        },
+        {
           id: "getting-off-here",
           meaning: "I'm getting off here.",
           intent: "Tell the driver or conductor that this is your stop: get off, here.",

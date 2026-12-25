@@ -45,6 +45,52 @@
       "date": "2026-12-25"
     }
   ],
+  "a-cheaper-one": [
+    {
+      "textHash": "2fd666491016b90cb5a3ec1766de1baa407bf7cc5dbc682cc6c95bf426783fc5",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มีถูกกว่านี้ไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "มีครับ แต่เป็นห้องพัดลม",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อันนี้ถูกสุดแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "2fd666491016b90cb5a3ec1766de1baa407bf7cc5dbc682cc6c95bf426783fc5",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you have anything cheaper than this?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Yes, we do, but it's a fan room; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Sorry about that, this is already the cheapest one; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "a-haircut": [
     {
       "textHash": "3e18cb398a30c84d24cd8003ad0a80c7e976dcf8755b05d24cd47bb94e304d04",
@@ -7079,6 +7125,52 @@
       "date": "2026-12-25"
     }
   ],
+  "help-you-carry": [
+    {
+      "textHash": "2078e61bb6a7f32e3160362eac723ed6b98bf651197fe8490aada4ac867211e2",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ให้ช่วยถือไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ขอบคุณมากครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่เป็นไรครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "2078e61bb6a7f32e3160362eac723ed6b98bf651197fe8490aada4ac867211e2",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Would you like me to help carry that?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Thank you very much; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "It's okay, it's not heavy; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "here-a-week": [
     {
       "textHash": "da88b6e804ea8cb13188cf1a9f4751fd154a05a16c7eaf4e276687962f38dcc9",
@@ -10195,6 +10287,52 @@
       "date": "2026-12-25"
     }
   ],
+  "leaving-tomorrow": [
+    {
+      "textHash": "279f180481837664a2457513e64af58f2f64eb81eb83ab3a4d4b3995a5a89711",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "พรุ่งนี้กลับแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ออกกี่โมงครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "จะไปไหนต่อครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "279f180481837664a2457513e64af58f2f64eb81eb83ab3a4d4b3995a5a89711",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm leaving tomorrow already; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "What time are you heading out / leaving?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Where are you going next?; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "leg-hurts": [
     {
       "textHash": "bb66fd009bc045f3c02d0ed443e2272ea664d9c1df77736aa59b085fc90f0e68",
@@ -11735,6 +11873,52 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "my-treat": [
+    {
+      "textHash": "9679709d30c1c8244a639fccec5b7ff3a3d44f432b27fd700160f0f69e8bb8c4",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มื้อนี้ผมเลี้ยงครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ขอบคุณครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่ได้ครับ ผมเลี้ยงเอง",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "9679709d30c1c8244a639fccec5b7ff3a3d44f432b27fd700160f0f69e8bb8c4",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "This meal is on me / I'll treat you to this meal; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Thank you; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "No need, this time let me treat you myself; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "need-my-passport": [
@@ -18653,6 +18837,52 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "want-to-try-some": [
+    {
+      "textHash": "07f930b1b2f98302d2662d0fef795f1ddef3fd660533b8e39fd1e20af2dc7065",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ลองไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เอาครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่เป็นไรครับ อิ่มแล้ว",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "07f930b1b2f98302d2662d0fef795f1ddef3fd660533b8e39fd1e20af2dc7065",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Would you like to try some / give it a try?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Yes, I'll have some / I'll take it; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "No thanks / It's okay, I'm full already; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "want-to-try-this": [

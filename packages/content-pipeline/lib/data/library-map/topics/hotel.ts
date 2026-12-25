@@ -51,6 +51,18 @@ export const hotel: MapTopic = {
           replies: ["Eight hundred baht.", "Fan or air conditioning?"],
         },
         {
+          id: "a-cheaper-one",
+          meaning: "Do you have a cheaper one?",
+          intent:
+            "Ask at the front desk for a room that costs less, after you hear the price. The line names no room, so that it also works in a shop.",
+          hint: "Teaches comparing: have, cheap, more than this, or not. The same pattern as asking for a bigger shirt. The tip says that the same line works at a market or in a shop. It gives no advice on bargaining.",
+          sentence: "question",
+          to: "staff",
+          verbs: ["have"],
+          warnings: [],
+          replies: ["Yes, but only with a fan.", "Sorry, this is the cheapest."],
+        },
+        {
           id: "see-the-room",
           meaning: "Can I see the room?",
           intent: "Ask to look at the room before you pay: ask to, look, room, a little.",
@@ -139,6 +151,18 @@ export const hotel: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["At noon.", "Eleven, but you can stay until twelve."],
+        },
+        {
+          id: "leaving-tomorrow",
+          meaning: "I'm leaving tomorrow.",
+          intent: "Tell the front desk, or somebody who asks, that you leave tomorrow.",
+          hint: "Teaches tomorrow with a plan. Say it the way people say that they go home or travel on, as short as they do, and not in a way that sounds like leaving a job or a person. The tip shows how to say today or the day after tomorrow instead.",
+          sentence: "statement",
+          to: "staff",
+          verbs: [],
+          warnings: [],
+          replies: ["What time are you leaving?", "Where are you going next?"],
+          swapIn: "another day",
         },
         {
           id: "checking-out",
