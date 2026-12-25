@@ -107,6 +107,21 @@ test("the title and the button stay while more words scroll between them", async
   expect(boxOf(closingRow().element()).bottom).toBeLessThan(window.innerHeight);
 });
 
+test.each(["/phrases/words/numbers", "topic"])(
+  "on %s nothing shows beside the bar that covers the rows",
+  async (path) => {
+    const { id } = topicOf("numbers");
+    await open(path === "topic" ? `/topics/${id}` : path);
+    await expect
+      .element(heading(path === "topic" ? topicOf("numbers").title : "Numbers"))
+      .toBeVisible();
+    const foot = document.querySelector('[data-slot="screen-footer"]');
+    if (foot === null) throw new Error("the stage has no bar");
+    const { left, top } = boxOf(foot);
+    expect(foot.contains(document.elementFromPoint(left - 12, top + 2))).toBe(true);
+  },
+);
+
 test("Enter is Play all and then Stop, with the focus on the button", async () => {
   const { audio } = await openFruit();
   await userEvent.keyboard("{Enter}");

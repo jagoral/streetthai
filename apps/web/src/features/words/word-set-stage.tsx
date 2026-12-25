@@ -13,6 +13,7 @@ import { LockIcon } from "../../components/lock-icon.tsx";
 import { openerIn } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
 import { KeyHint } from "../../stage/stage-controls.tsx";
+import { coversCardsClassName } from "../../stage/stage-frame.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useStageScroll } from "../../stage/stage-scroll.ts";
@@ -119,7 +120,10 @@ export function WordSetStage({
     >
       <div
         data-slot={headStays ? "stage-head" : undefined}
-        className={cn("w-full max-w-310 shrink-0 bg-background", headStays && "sticky top-0 z-10")}
+        className={cn(
+          "w-full max-w-310 shrink-0",
+          headStays && [coversCardsClassName, "sticky top-0 z-10"],
+        )}
       >
         <div
           className={cn(
@@ -239,7 +243,10 @@ export function WordSetStage({
 
       <div
         data-slot="screen-footer"
-        className="sticky bottom-0 z-10 w-full max-w-310 shrink-0 bg-background pt-1 pb-8"
+        className={cn(
+          coversCardsClassName,
+          "sticky bottom-0 z-10 w-full max-w-310 shrink-0 pt-1 pb-8",
+        )}
       >
         <Fade edge="bottom" isOn={!edges.isAtEnd} />
         <div className="-mx-4 grid min-h-18.5 grid-cols-2 items-center gap-x-2">

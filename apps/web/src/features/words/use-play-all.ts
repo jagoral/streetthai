@@ -70,7 +70,8 @@ export interface PlayAllHere {
 
 /**
  * Plays the words of a set one after the other, with the Learner's turn after each. The rows play the clips;
- * this says which one is on. It stops when the page is hidden, as when the phone is locked.
+ * this says which one is on. It stops when the page is hidden, as when the phone is locked, and when a word
+ * beside the page plays, as one that was found.
  */
 export function usePlayAll({
   cards,
@@ -195,6 +196,14 @@ export function usePlayAll({
       "focusin",
       () => {
         if (now.current.at !== undefined) letGo();
+      },
+      { signal },
+    );
+    document.addEventListener(
+      "click",
+      ({ target }) => {
+        const row = target instanceof Element ? target.closest(".word-row-play") : null;
+        if (row !== null && page.current?.contains(row) === false) send({ type: "stop" });
       },
       { signal },
     );

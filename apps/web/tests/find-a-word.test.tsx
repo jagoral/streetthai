@@ -1,0 +1,361 @@
+import type { ContentCatalog } from "@streetthai/content";
+import { useState } from "react";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
+import { beforeEach, expect, onTestFinished, test } from "vitest";
+import { page, userEvent } from "vitest/browser";
+import { WordField } from "../src/features/words/word-field.tsx";
+import { mountApp, useAppPage, type AppSetup, type MountedApp } from "./app-harness.tsx";
+import { daysAfter, learner } from "./billing-harness.ts";
+import {
+  boxOf,
+  expectNoHorizontalOverflow,
+  expectReadable,
+  expectTargets,
+  settle,
+} from "./screen-checks.ts";
+import { clipOf, manySetsCatalog, wordSetCatalog } from "./word-set-library.ts";
+import { resetZoom, zoomText } from "./zoom-text.ts";
+
+const withPass: AppSetup = {
+  content: manySetsCatalog,
+  signedInAs: learner,
+  serve: (server) => server.passUntil(daysAfter(30)),
+};
+
+useAppPage("find-a-word-test");
+
+beforeEach(async () => {
+  await resetZoom();
+  await page.viewport(390, 844);
+});
+
+test("a word plays in place and says its set, and a second tap stops it", async () => {
+  const { audio } = await open(withPass);
+  await field().fill("co");
+  const coconut = page.getByRole("button", { name: /^coconut, .*, Fruit$/ });
+  await expect.element(coconut).toBeVisible();
+  expect(headings()).toEqual(["Words", "Sets"]);
+  await expect.element(page.getByRole("status")).toHaveTextContent("2 words, 1 set");
+  await expect.element(page.getByRole("link", { name: "Colours, 10 words" })).toBeVisible();
+  await coconut.click();
+  expect(audio.started).toEqual([clipOf("word-coconut")]);
+  await expect.element(coconut).toHaveAttribute("aria-current", "true");
+  await coconut.click();
+  await expect.element(coconut).not.toHaveAttribute("aria-current");
+});
+
+test("a locked word shows no Thai and opens the Thailand Pass page", async () => {
+  const loaded: string[] = [];
+  const content: ContentCatalog = {
+    ...manySetsCatalog,
+    loadWordSet: (id) => {
+      loaded.push(id);
+      return manySetsCatalog.loadWordSet(id);
+    },
+  };
+  const app = await open({ content });
+  await field().fill("co");
+  const coconut = page.getByRole("link", { name: "coconut, Fruit, locked" });
+  await expect.element(coconut).toBeVisible();
+  expect(document.querySelector('[data-slot^="tone-syllable"]')).toBeNull();
+  expect(loaded).toEqual([]);
+  await coconut.click();
+  await expect.poll(app.address).toBe("/plans?set=fruits");
+});
+
+test("nothing found says so, and Clear and Escape bring the list back", async () => {
+  await open(withPass);
+  await field().fill("elephant");
+  await expect
+    .element(page.getByRole("status"))
+    .toHaveTextContent("No word found. Try another English word.");
+  expect(headings()).toEqual([]);
+  await page.getByRole("button", { name: "Clear" }).click();
+  await expect.element(field()).toHaveFocus();
+  await expect.element(field()).toHaveValue("");
+  expect(headings().length).toBeGreaterThan(1);
+  await field().fill("elephant");
+  await userEvent.keyboard("{Escape}");
+  await expect.element(field()).toHaveValue("");
+  await userEvent.keyboard("ma{Enter}");
+  await expect.element(field()).not.toHaveFocus();
+});
+
+test("what was looked for is still there on the way back from a set, and gone after Phrases", async () => {
+  const app = await open(withPass);
+  await field().fill("col");
+  await page.getByRole("link", { name: "Colours, 10 words" }).click();
+  await expect.element(page.getByRole("heading", { level: 1, name: "Colours" })).toBeVisible();
+  await page.getByRole("link", { name: "Back to Words" }).click();
+  await expect.element(field()).toHaveValue("col");
+  await expect.element(page.getByRole("link", { name: "Colours, 10 words" })).toHaveFocus();
+  await page.getByRole("link", { name: "Back to Phrases" }).click();
+  await expect.poll(app.address).toBe("/phrases");
+  await page.getByRole("link", { name: /^Words/ }).click();
+  await expect.element(field()).toHaveValue("");
+});
+
+test("words that did not load lead to their set, and Try again brings their Thai", async () => {
+  let isOffline = true;
+  const content: ContentCatalog = {
+    ...manySetsCatalog,
+    loadWordSet: (id) =>
+      isOffline ? Promise.reject(new Error("offline")) : manySetsCatalog.loadWordSet(id),
+  };
+  await open({ ...withPass, content });
+  await field().fill("mango");
+  await expect.element(page.getByText("The Thai words did not load.")).toBeVisible();
+  await expect.element(page.getByRole("link", { name: "mango, Fruit" })).toBeVisible();
+  isOffline = false;
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect.element(page.getByRole("button", { name: /^mango, high/ })).toBeVisible();
+  await expect.element(page.getByRole("heading", { level: 2, name: "Words" })).toHaveFocus();
+});
+
+test("letters typed before the app has started stay in the field", async () => {
+  const container = document.createElement("div");
+  document.body.append(container);
+  container.innerHTML = renderToString(<LonelyField />);
+  const input = container.querySelector("input");
+  if (input === null) throw new Error("the page has no field");
+  input.value = "coc";
+  const root = hydrateRoot(container, <LonelyField />);
+  onTestFinished(() => {
+    root.unmount();
+    container.remove();
+  });
+  await expect.element(page.getByText("looks for coc")).toBeVisible();
+  expect(input.value).toBe("coc");
+});
+
+test("the browser's own Back to Phrases empties the field too", async () => {
+  const app = await mountApp("/phrases", withPass);
+  await page.getByRole("link", { name: /^Words/ }).click();
+  await field().fill("col");
+  app.router.history.back();
+  await expect.poll(app.address).toBe("/phrases");
+  await page.getByRole("link", { name: /^Words/ }).click();
+  await expect.element(field()).toHaveValue("");
+});
+
+test("the line for a screen reader is there before the first letter", async () => {
+  await open(withPass);
+  const line = document.querySelector('[role="status"]');
+  expect(line?.textContent).toBe("");
+  await field().fill("co");
+  await expect.poll(() => line?.textContent).toBe("2 words, 1 set");
+  expect(line?.isConnected).toBe(true);
+});
+
+test("on the way back the Thai is there at once and the page has not moved", async () => {
+  const app = await open(withPass);
+  await field().fill("col");
+  await expect.element(page.getByRole("button", { name: /^orange \(colour\)/ })).toBeVisible();
+  const row = page.getByRole("link", { name: "Colours, 10 words" });
+  const before = boxOf(row.element());
+  await row.click();
+  await expect.element(page.getByRole("heading", { level: 1, name: "Colours" })).toBeVisible();
+  const waiting: number[] = [];
+  const watch = new MutationObserver(() =>
+    waiting.push(document.querySelectorAll('[data-slot="waiting-word-row"]').length),
+  );
+  watch.observe(document.body, { childList: true, subtree: true });
+  onTestFinished(() => watch.disconnect());
+  app.router.history.back();
+  await expect.element(row).toHaveFocus();
+  expect(Math.max(...waiting)).toBe(0);
+  expect(boxOf(row.element())).toEqual(before);
+});
+
+test("only Thai that came late fades in, not a row that comes back with a letter less", async () => {
+  await open(withPass);
+  const orange = page.getByRole("button", { name: /^orange \(colour\)/ });
+  await field().fill("co");
+  await expect.element(orange).toBeVisible();
+  expect(fadesIn(orange.element())).toBe(true);
+  await field().fill("coc");
+  await expect.element(orange).not.toBeInTheDocument();
+  await field().fill("co");
+  await expect.element(orange).toBeVisible();
+  expect(fadesIn(orange.element())).toBe(false);
+});
+
+test("Back from a locked word gives the focus to it", async () => {
+  const app = await open({ content: manySetsCatalog });
+  await field().fill("coco");
+  const coconut = page.getByRole("link", { name: "coconut, Fruit, locked" });
+  await coconut.click();
+  await expect.poll(app.address).toBe("/plans?set=fruits");
+  app.router.history.back();
+  await expect.element(coconut).toHaveFocus();
+});
+
+test("a tap on a found word puts the keyboard of a phone away", async () => {
+  const { audio } = await open(withPass);
+  await field().fill("mango");
+  await page.getByRole("button", { name: /^mango,/ }).click();
+  await expect.element(field()).not.toHaveFocus();
+  expect(audio.started).toHaveLength(1);
+});
+
+test("with fewer than 20 sets there is no field", async () => {
+  await mountApp("/phrases/words", { ...withPass, content: wordSetCatalog });
+  await expect.element(page.getByRole("heading", { level: 1, name: "Words" })).toBeVisible();
+  await expect.element(field()).not.toBeInTheDocument();
+});
+
+test.each([
+  [390, 1],
+  [360, 2],
+])("at %i px and text times %i all fits and is large enough", async (width, zoom) => {
+  await page.viewport(width, 844);
+  await zoomText(zoom);
+  await open(withPass);
+  await field().fill("bl");
+  await expect.element(page.getByRole("button", { name: /^dark blue/ })).toBeVisible();
+  const main = page.getByRole("main").element();
+  await settle(main);
+  expectNoHorizontalOverflow(main);
+  expectTargets(main);
+  expectReadable(main);
+});
+
+test("on a desktop the list finds words beside the open set, and the arrows go through them", async () => {
+  await page.viewport(1280, 800);
+  const { audio, address } = await open(withPass);
+  await field().click();
+  await userEvent.keyboard("mang{ArrowDown}");
+  const mango = page.getByRole("button", { name: /^mango,.*Fruit$/ });
+  await expect.element(mango).toHaveFocus();
+  expect(audio.started).toEqual([]);
+  await userEvent.keyboard("{Enter}");
+  expect(audio.started).toEqual([clipOf("word-mango")]);
+  await userEvent.keyboard("{ArrowDown}");
+  await expect.element(page.getByRole("button", { name: /^mangosteen,.*Fruit$/ })).toHaveFocus();
+  await userEvent.keyboard("{ArrowUp}{ArrowUp}");
+  await expect.element(field()).toHaveFocus();
+  expect(audio.started).toHaveLength(1);
+  expect(address()).toBe("/phrases/words");
+  await userEvent.keyboard("{Escape}");
+  await expect.element(field()).toHaveValue("");
+  expect(address()).toBe("/phrases/words");
+  await userEvent.keyboard("{Escape}{Escape}");
+  await expect.poll(address).toBe("/phrases");
+});
+
+test("on a desktop a found word ends Play all, also during the Learner's turn", async () => {
+  await page.viewport(1280, 800);
+  const { audio, clock } = await open(withPass);
+  await field().fill("mang");
+  const mango = page.getByRole("button", { name: /^mango,.*Fruit$/ });
+  await expect.element(mango).toBeVisible();
+  await page.getByRole("button", { name: "Play all" }).click();
+  const release = clock.hold();
+  audio.finish();
+  await expect.poll(() => shownTurns()).toBe(1);
+  await mango.click();
+  await expect.element(page.getByRole("button", { name: "Play all" })).toBeVisible();
+  release();
+  expect(audio.started.at(-1)).toBe(clipOf("word-mango"));
+  await expect.element(mango).toHaveAttribute("aria-current", "true");
+});
+
+test("on a desktop Enter opens a found set, and Escape on a result leads back to the field", async () => {
+  await page.viewport(1280, 800);
+  const { audio, address } = await open(withPass);
+  await field().fill("colours");
+  const colours = page.getByRole("link", { name: /^Colours, 10 words/ });
+  await expect.element(colours).toBeVisible();
+  await userEvent.keyboard("{Enter}");
+  await expect.element(colours).toHaveFocus();
+  await userEvent.keyboard("{Escape}");
+  await expect.element(field()).toHaveFocus();
+  await expect.element(field()).toHaveValue("colours");
+  await userEvent.keyboard("{Enter}{Enter}");
+  await expect.poll(address).toBe("/phrases/words/colours");
+  expect(audio.started).toEqual([]);
+});
+
+test("on a desktop the list is back at its place once the field is empty", async () => {
+  await page.viewport(1280, 800);
+  await open(withPass);
+  const list = document.querySelector('[data-scroll-restoration-id="Words"]');
+  if (list === null) throw new Error("there is no list");
+  list.scrollTop = 300;
+  await field().fill("c");
+  expect(list.scrollTop).toBe(300);
+  await field().fill("co");
+  await expect.poll(() => list.scrollTop).toBe(0);
+  await userEvent.keyboard("{Escape}");
+  await expect.poll(() => list.scrollTop).toBe(300);
+});
+
+test.each([390, 1280])("at %i px a row keeps its height when its Thai comes", async (width) => {
+  await page.viewport(width, 844);
+  const gate = Promise.withResolvers<void>();
+  const content: ContentCatalog = {
+    ...manySetsCatalog,
+    loadWordSet: async (id) => {
+      if (id === "fruits") await gate.promise;
+      return manySetsCatalog.loadWordSet(id);
+    },
+  };
+  const { clock } = await open({ ...withPass, content });
+  clock.hold();
+  await field().fill("mang");
+  await expect.poll(() => heights("waiting-word-row")).toHaveLength(2);
+  const before = heights("waiting-word-row");
+  gate.resolve();
+  await expect.element(page.getByRole("button", { name: /^mango,.*Fruit$/ })).toBeVisible();
+  expect(foundHeights()).toEqual(before);
+});
+
+async function open(setup: AppSetup): Promise<MountedApp> {
+  const app = await mountApp("/phrases/words", setup);
+  await expect.element(field()).toBeVisible();
+  return app;
+}
+
+function field() {
+  return page.getByRole("searchbox", { name: "Find a word" });
+}
+
+function headings(): (string | null)[] {
+  return [...document.querySelectorAll("main h2")]
+    .filter((heading) => heading.checkVisibility())
+    .map(({ textContent }) => textContent);
+}
+
+function shownTurns(): number {
+  return [...document.querySelectorAll('[data-slot="your-turn"]')].filter(
+    (line) => getComputedStyle(line).visibility === "visible",
+  ).length;
+}
+
+function LonelyField() {
+  const [text, setText] = useState("");
+  return (
+    <>
+      <WordField text={text} onChange={setText} onEnter={noop} />
+      <p>looks for {text}</p>
+    </>
+  );
+}
+
+function fadesIn(word: Element): boolean {
+  const thai = word.closest("li")?.querySelector(".word-lanes-thai");
+  return thai?.classList.contains("transition-opacity") === true;
+}
+
+function noop(): void {}
+
+function heights(slot: string): number[] {
+  return [...document.querySelectorAll(`[data-slot="${slot}"]`)].map((row) => boxOf(row).height);
+}
+
+function foundHeights(): number[] {
+  return [...document.querySelectorAll('[aria-label$=", Fruit"]')].map(
+    (word) => boxOf(word.closest("li") ?? word).height,
+  );
+}

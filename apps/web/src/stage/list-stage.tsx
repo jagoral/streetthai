@@ -36,6 +36,8 @@ export interface ListPaneProps {
   back?: ReactNode;
   /** What stands right of the title, such as the key that goes back. */
   hint?: ReactNode;
+  /** What stays between the title and the rows, such as a field. The rows fade out under it. */
+  field?: ReactNode;
   /** One quiet line under the title. */
   notice?: ReactNode;
   /** The id of the open row. It scrolls into view and takes the focus from a row, the rail or nowhere. */
@@ -56,6 +58,7 @@ export function ListPane({
   smallTitle = false,
   back,
   hint,
+  field,
   notice,
   openId,
   memory,
@@ -65,6 +68,7 @@ export function ListPane({
   const own = useRef<HTMLDivElement>(null);
   const list = scroller ?? own;
   const [isAtEnd, setIsAtEnd] = useState(false);
+  const [isAtTop, setIsAtTop] = useState(true);
 
   useLayoutEffect(() => {
     const element = list.current;
@@ -73,13 +77,20 @@ export function ListPane({
     const remember = () => {
       memory.scrolled.set(title, element.scrollTop);
       setIsAtEnd(endsInSight(element));
+      setIsAtTop(element.scrollTop < 1);
     };
     element.addEventListener("scroll", remember);
     return () => element.removeEventListener("scroll", remember);
   }, [list, memory, title]);
 
   useLayoutEffect(() => {
-    if (list.current !== null) setIsAtEnd(endsInSight(list.current));
+    const element = list.current;
+    if (element === null) return;
+    const look = () => setIsAtEnd(endsInSight(element));
+    look();
+    const size = new ResizeObserver(look);
+    for (const part of [element, ...element.children]) size.observe(part);
+    return () => size.disconnect();
   }, [list, children]);
 
   useLayoutEffect(() => {
@@ -106,6 +117,17 @@ export function ListPane({
           {hint !== undefined && <span className="ml-2.5">{hint}</span>}
         </div>
       </div>
+      {field !== undefined && field !== false && (
+        <div
+          className={cn(
+            "relative z-10 mb-3 shrink-0",
+            !isAtTop &&
+              "after:pointer-events-none after:absolute after:inset-x-0 after:top-[calc(100%+0.5rem)] after:h-6 after:bg-linear-to-t after:from-transparent after:to-background",
+          )}
+        >
+          {field}
+        </div>
+      )}
       {notice !== undefined && <div className="shrink-0 px-3.5 pb-3.5">{notice}</div>}
       <div
         ref={list}
@@ -150,6 +172,8 @@ export interface ListRowProps {
   open: boolean;
   /** Whether Tab stops at the row, which is the open one unless said otherwise. */
   tabStop?: boolean;
+  /** Whether Enter, Space and the arrows on the row belong to the stage. Without it Enter opens the row. */
+  takesStageKeys?: boolean;
   /** Ends a title that does not fit in an ellipsis, as for an email address. */
   oneLine?: boolean;
   locked?: boolean;
@@ -181,6 +205,7 @@ export function ListRow({
   count,
   open,
   tabStop = open,
+  takesStageKeys = true,
   oneLine = false,
   locked = false,
   quiet = false,
@@ -199,9 +224,9 @@ export function ListRow({
         .filter((part) => part !== undefined)
         .join(", ")}
       aria-current={open ? "true" : undefined}
-      aria-keyshortcuts="ArrowUp ArrowDown"
+      aria-keyshortcuts={takesStageKeys ? "ArrowUp ArrowDown" : undefined}
       tabIndex={tabStop ? 0 : -1}
-      data-stage-keys=""
+      data-stage-keys={takesStageKeys ? "" : undefined}
       data-open={open ? "" : undefined}
       data-practice={playsThai ? "" : undefined}
       onClick={(event) => {

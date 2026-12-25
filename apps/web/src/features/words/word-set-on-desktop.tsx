@@ -6,6 +6,7 @@ import { useLearnerVoice } from "../learner/use-learner-voice.ts";
 import type { RowCard } from "../phrases/phrase-row.tsx";
 import { pricesSet } from "../price-drill/prices-words.ts";
 import { useSetOrigin } from "../saved/use-list-name.ts";
+import { useFoundWordsSource } from "./use-found-words-source.ts";
 import { useSetWords } from "./use-set-words.ts";
 import { WordsDesktop } from "./words-desktop.tsx";
 
@@ -32,6 +33,8 @@ export function WordSetOnDesktop({ set, first }: WordSetOnDesktopProps) {
   return (
     <WordsDesktop
       sets={content.wordSets}
+      topics={content.topics}
+      source={useFoundWordsSource()}
       set={set}
       from={useSetOrigin()}
       hasPrices={set.id === pricesSet && content.priceCount > 0}

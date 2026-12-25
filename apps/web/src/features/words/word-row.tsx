@@ -37,6 +37,8 @@ export interface WordRowProps {
   lanes: boolean;
   /** Whether the Thai came after the page. It fades in then, and the English stays. */
   isLate: boolean;
+  /** The name of its set, on a list of words from several sets. */
+  from?: string;
 }
 
 /**
@@ -59,6 +61,7 @@ export const WordRow = memo(function WordRow({
   onBroken,
   lanes,
   isLate,
+  from,
 }: WordRowProps) {
   const errorId = useId();
   const line = lines[voice];
@@ -88,7 +91,10 @@ export const WordRow = memo(function WordRow({
         <button
           type="button"
           data-practice=""
-          aria-label={rowLabel(meaning, line.syllables)}
+          aria-label={[
+            rowLabel(meaning, line.syllables),
+            ...(from === undefined ? [] : [from]),
+          ].join(", ")}
           aria-current={isMarked || undefined}
           aria-describedby={hasFailed ? errorId : undefined}
           onClick={({ detail }) => {
@@ -99,7 +105,7 @@ export const WordRow = memo(function WordRow({
           className="word-row-play"
         />
       )}
-      <WordLanes id={id} lanes={lanes}>
+      <WordLanes id={id} lanes={lanes} isNamed={from !== undefined}>
         <div aria-hidden={isPlayable || undefined} className="word-lanes-english">
           <EnglishWord meaning={meaning} isHeavy={isMarked} />
           {!isPlayable && <span className="text-ui-sm text-muted-foreground">No sound yet</span>}
@@ -118,7 +124,11 @@ export const WordRow = memo(function WordRow({
             ring={isTurn}
           />
         </div>
-        <YourTurn isOn={isTurn} />
+        {from === undefined ? (
+          <YourTurn isOn={isTurn} />
+        ) : (
+          <SetName isHidden={isPlayable}>{from}</SetName>
+        )}
       </WordLanes>
       {hasFailed && (
         <div id={errorId} className="pointer-events-none relative pb-3">
@@ -138,13 +148,14 @@ export interface WaitingWordRowProps {
   meaning: string;
   /** The place of the word in its set, from which its block takes its length. */
   index: number;
+  from?: string;
 }
 
 /** A word whose Thai is still loading. A block stands in its place, never a line, which would look like a tone. */
-export function WaitingWordRow({ id, meaning, index }: WaitingWordRowProps) {
+export function WaitingWordRow({ id, meaning, index, from }: WaitingWordRowProps) {
   return (
     <li data-slot="waiting-word-row" className="px-4">
-      <WordLanes id={id} lanes>
+      <WordLanes id={id} lanes isNamed={from !== undefined}>
         <div className="word-lanes-english">
           <EnglishWord meaning={meaning} isHeavy={false} />
         </div>
@@ -153,7 +164,7 @@ export function WaitingWordRow({ id, meaning, index }: WaitingWordRowProps) {
           className="word-lanes-thai mt-1 block h-5.5 max-w-full rounded-[8px] bg-secondary"
           style={{ width: blockWidths[index % blockWidths.length] }}
         />
-        <YourTurn isOn={false} />
+        {from === undefined ? <YourTurn isOn={false} /> : <SetName>{from}</SetName>}
       </WordLanes>
     </li>
   );
@@ -162,13 +173,22 @@ export function WaitingWordRow({ id, meaning, index }: WaitingWordRowProps) {
 interface WordLanesProps {
   id: string;
   lanes: boolean;
+  /** Whether the name of its set stands under the English. */
+  isNamed: boolean;
   children: React.ReactNode;
 }
 
-function WordLanes({ id, lanes, children }: WordLanesProps) {
+function WordLanes({ id, lanes, isNamed, children }: WordLanesProps) {
   const swatch = swatches[id];
   return (
-    <div className={cn("word-lanes", lanes && "word-lanes-beside", swatch && "word-lanes-swatch")}>
+    <div
+      className={cn(
+        "word-lanes",
+        lanes && "word-lanes-beside",
+        isNamed && "word-lanes-named",
+        swatch && "word-lanes-swatch",
+      )}
+    >
       {swatch !== undefined && (
         <span
           aria-hidden="true"
@@ -179,6 +199,23 @@ function WordLanes({ id, lanes, children }: WordLanesProps) {
       )}
       {children}
     </div>
+  );
+}
+
+interface SetNameProps {
+  /** Whether the button of the row says it already. */
+  isHidden?: boolean;
+  children: string;
+}
+
+function SetName({ isHidden = false, children }: SetNameProps) {
+  return (
+    <span
+      aria-hidden={isHidden || undefined}
+      className="word-lanes-turn text-ui-sm text-pretty text-muted-foreground"
+    >
+      {children}
+    </span>
   );
 }
 

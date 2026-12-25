@@ -44,3 +44,25 @@ function withClip<Line extends SpokenLine>(line: Line, id: string, voice: Voice)
     ? line
     : { ...line, clip: { ...line.clip, url: clipOf(id, voice) } };
 }
+
+/**
+ * The four Word Sets and sixteen more with one word each, which is enough for the names of the Topics and the
+ * field "Find a word". The sixteen stand before the free one, and their words have no Thai.
+ */
+export const manySetsCatalog: ContentCatalog = {
+  ...wordSetCatalog,
+  wordSets: [
+    ...wordSetCatalog.wordSets
+      .filter(({ access }) => access === "pass")
+      .slice(0, 1)
+      .flatMap((set) =>
+        Array.from({ length: 16 }, (_, index) => ({
+          ...set,
+          id: `more-${index}`,
+          title: `More ${index}`,
+          words: [{ id: `more-word-${index}`, meaning: `filler ${index}` }],
+        })),
+      ),
+    ...wordSetCatalog.wordSets,
+  ],
+};
