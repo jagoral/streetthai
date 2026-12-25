@@ -21791,6 +21791,56 @@
       "date": "2026-12-25"
     }
   ],
+  "word-eleven": [
+    {
+      "textHash": "ca18eedc664865cde300ce1d58532a3a9633f3bc35f424a8c661a0c645b09209",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "11 (eleven)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "ca18eedc664865cde300ce1d58532a3a9633f3bc35f424a8c661a0c645b09209",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "สิบเอ็ดครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "214852c1148407ac2d63bdeb804fef87deef7019400c1ef20b29dad1a3145594",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "11 (eleven)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "214852c1148407ac2d63bdeb804fef87deef7019400c1ef20b29dad1a3145594",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "สิบเอ็ดครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
   "word-engineer": [
     {
       "textHash": "55a79c0dfc21bc89be1607e60d74e7696bbed29636d508146ec6d8a0ef8a6664",
@@ -22276,6 +22326,56 @@
       "lines": [
         {
           "first": "ส้อม",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "word-forty-five": [
+    {
+      "textHash": "b2d77f932a3ea303fe7f888910ded3b21ad07a8f847b6723bd0fa126c5742c1b",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "45 (forty-five)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "b2d77f932a3ea303fe7f888910ded3b21ad07a8f847b6723bd0fa126c5742c1b",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "สี่สิบห้าครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "40b58e60fe63ef83eae2e513961af76aa9a85bfa3072c82bbf111665576b441b",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "45 (forty-five)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "40b58e60fe63ef83eae2e513961af76aa9a85bfa3072c82bbf111665576b441b",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "สี่สิบห้าครับ",
           "marks": "22222",
           "problem": null
         }
@@ -23132,6 +23232,82 @@
       "lines": [
         {
           "first": "ร้อย",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "word-hundred-and-fifty": [
+    {
+      "textHash": "7a783fb2a45041beffa4bef870bc654032761463944226c4183f0bb51ef387eb",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "150 (one hundred and fifty)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "7a783fb2a45041beffa4bef870bc654032761463944226c4183f0bb51ef387eb",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ร้อยห้าสิบครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "d00b21d7aff6e6d3b6eb610c1c25f0447f99678a6c77979eb581379de1ce2a1f",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "150 (one hundred and fifty)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "d00b21d7aff6e6d3b6eb610c1c25f0447f99678a6c77979eb581379de1ce2a1f",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ร้อยห้าสิบครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "word-hundred-and-twenty": [
+    {
+      "textHash": "f42b1a7a06888f5c9bb6bf0553d08e5816998ab0d2004d66afd41b69a8567244",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "120 (one hundred and twenty)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "f42b1a7a06888f5c9bb6bf0553d08e5816998ab0d2004d66afd41b69a8567244",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ร้อยยี่สิบครับ",
           "marks": "22222",
           "problem": null
         }
@@ -26177,6 +26353,56 @@
       "date": "2026-12-25"
     }
   ],
+  "word-sixty": [
+    {
+      "textHash": "4a9ae590a3ce49561270296ee935a37fed498d9ff991fffb27cf10ef7d342a69",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "60 (sixty)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "4a9ae590a3ce49561270296ee935a37fed498d9ff991fffb27cf10ef7d342a69",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "หกสิบครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "0c13a711c03f32dfec6b87b08fa30a170fec1a732bae73c55f5bd5bcee6d6974",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "60 (sixty)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "0c13a711c03f32dfec6b87b08fa30a170fec1a732bae73c55f5bd5bcee6d6974",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "หกสิบครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
   "word-skirt": [
     {
       "textHash": "ae15acb818119935829de63d97ba597a6538886cc715768f0fa9f0532bb26c1d",
@@ -27215,6 +27441,56 @@
       "date": "2026-12-25"
     }
   ],
+  "word-thirty-five": [
+    {
+      "textHash": "1e868e9894d45369fc13674eb6e1a282bcc9c7e5c11e74f489027996a6649c0c",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "35 (thirty-five)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "1e868e9894d45369fc13674eb6e1a282bcc9c7e5c11e74f489027996a6649c0c",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "สามสิบห้าครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "9616b434d8a8042e90221f53851821979ba9ba88a30f5cc649bb468d74faa469",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "35 (thirty-five)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "9616b434d8a8042e90221f53851821979ba9ba88a30f5cc649bb468d74faa469",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "สามสิบห้าครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
   "word-this-week": [
     {
       "textHash": "8d68c346853ae7062f1006f9ed9821360b5382107a4c31c14d577cd5cda59f05",
@@ -27759,6 +28035,84 @@
       "date": "2026-12-25"
     }
   ],
+  "word-twelve": [
+    {
+      "textHash": "ca0f5da73b8c87de7e119a0bdf24e26289eb5b6fcbf1b003a1c0a273263bba14",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "12 (twelve)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "ca0f5da73b8c87de7e119a0bdf24e26289eb5b6fcbf1b003a1c0a273263bba14",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "สิบสองครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "word-twelve-hundred": [
+    {
+      "textHash": "1fc07c76df51dc21f3bd864389b9bc6d5966a26e16534b068193765d2089bc44",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "1,200 (one thousand two hundred)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "1fc07c76df51dc21f3bd864389b9bc6d5966a26e16534b068193765d2089bc44",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "พันสองครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "word-twelve-thousand": [
+    {
+      "textHash": "f5594d9263943a07ad0f79a5e68ed983da70753eac1993127eb8592d4450923b",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "12,000 (twelve thousand)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "f5594d9263943a07ad0f79a5e68ed983da70753eac1993127eb8592d4450923b",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "หมื่นสองพันครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
   "word-twenty": [
     {
       "textHash": "43e8ed5d8c9eca263e80fa0a75527f2a09fbe39d3938e5601a9af075dc7d6271",
@@ -27778,6 +28132,32 @@
       "lines": [
         {
           "first": "ยี่สิบ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "word-twenty-one": [
+    {
+      "textHash": "9b3ea43a0322395d247f77e9645d7cdc954719b0a949bda609c191049c8fb268",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "21 (twenty-one)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "9b3ea43a0322395d247f77e9645d7cdc954719b0a949bda609c191049c8fb268",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ยี่สิบเอ็ดครับ",
           "marks": "22222",
           "problem": null
         }

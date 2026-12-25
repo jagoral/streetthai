@@ -1,0 +1,42 @@
+{
+  "word-eleven": {
+    "meaning": "eleven",
+    "line": "สิบเอ็ด=sìp:l-èt:l=eleven"
+  },
+  "word-forty-five": {
+    "meaning": "forty-five",
+    "line": "สี่สิบ=sìi:l-sìp:l=forty ห้า=hâa:f=five"
+  },
+  "word-hundred-and-fifty": {
+    "meaning": "a hundred and fifty",
+    "line": "ร้อย=rɔ́ɔi:h=hundred ห้าสิบ=hâa:f-sìp:l=fifty"
+  },
+  "word-hundred-and-twenty": {
+    "meaning": "a hundred and twenty",
+    "line": "ร้อย=rɔ́ɔi:h=hundred ยี่สิบ=yîi:f-sìp:l=twenty"
+  },
+  "word-sixty": {
+    "meaning": "sixty",
+    "line": "หกสิบ=hòk:l-sìp:l=sixty"
+  },
+  "word-thirty-five": {
+    "meaning": "thirty-five",
+    "line": "สามสิบ=sǎam:r-sìp:l=thirty ห้า=hâa:f=five"
+  },
+  "word-twelve": {
+    "meaning": "twelve",
+    "line": "สิบ=sìp:l=ten สอง=sɔ̌ɔng:r=two"
+  },
+  "word-twelve-hundred": {
+    "meaning": "one thousand two hundred",
+    "line": "พัน=pan:m=thousand สอง=sɔ̌ɔng:r=two ร้อย=rɔ́ɔi:h=hundred"
+  },
+  "word-twelve-thousand": {
+    "meaning": "twelve thousand",
+    "line": "หมื่น=mʉ̀ʉn:l=ten_thousand สอง=sɔ̌ɔng:r=two พัน=pan:m=thousand"
+  },
+  "word-twenty-one": {
+    "meaning": "twenty-one",
+    "line": "ยี่สิบ=yîi:f-sìp:l=twenty เอ็ด=èt:l=one"
+  }
+}

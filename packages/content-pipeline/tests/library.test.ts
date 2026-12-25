@@ -90,6 +90,23 @@ describe("the committed library", async () => {
     expect(sets).toEqual(onTheMap);
   });
 
+  test("spells a Thai sound in the note of a Word Set as a card spells it", () => {
+    const spoken = new Set(
+      items.flatMap(({ card }) =>
+        card === undefined
+          ? []
+          : cardLines(card).flatMap(({ line }) =>
+              line.syllables.map(({ soundSpelling }) => soundSpelling),
+            ),
+      ),
+    );
+    const inNotes = wordSets.flatMap(({ note }) =>
+      (note?.toLowerCase().match(/[\p{L}\p{M}]+/gu) ?? []).filter((word) => /[^a-z]/u.test(word)),
+    );
+    expect(inNotes).toContain("yîi");
+    expect(inNotes.filter((word) => !spoken.has(word))).toEqual([]);
+  });
+
   test("places each phrase the map replaced right before its replacement, however often it is made", () => {
     const again = manifestOfMap(manifestOfMap(library.manifest));
     expect(again).toEqual(library.manifest);
