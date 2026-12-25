@@ -6073,6 +6073,52 @@
       "date": "2026-12-25"
     }
   ],
+  "hotter-than-yesterday": [
+    {
+      "textHash": "f9123775e1342c2f01e5f032ae830c56bbaae7395ca60b9475846fcb7c0f70d6",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Hotter than yesterday.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Yes, much hotter.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I think it is just as hot (casual pronoun เรา paired with polite ครับ/คะ is slightly mixed register).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "f9123775e1342c2f01e5f032ae830c56bbaae7395ca60b9475846fcb7c0f70d6",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "วันนี้ร้อนกว่าเมื่อวานนะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ใช่ครับ ร้อนมาก",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "จริงครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
   "how-long-stop": [
     {
       "textHash": "5498d49a506088ae3951c72557be6aa4d2f2e01941c794cbbf7eb5411e161d3c",
@@ -6158,6 +6204,52 @@
         },
         {
           "first": "ไม่นานครับ สิบนาทีก็ถึง",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "how-many-islands": [
+    {
+      "textHash": "b75ff9d39d80ad9e6dbd0cad85a642b04e095494cb6d6d17794dec2a2adef6f8",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "How many islands does it go to?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Three islands.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Just one island.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "b75ff9d39d80ad9e6dbd0cad85a642b04e095494cb6d6d17794dec2a2adef6f8",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไปกี่เกาะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "สามเกาะค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "สี่เกาะครับ",
           "marks": "22222",
           "problem": null
         }
@@ -9329,6 +9421,52 @@
       "date": "2026-12-25"
     }
   ],
+  "like-rainy-season": [
+    {
+      "textHash": "6f46516efa0a34561d38484ac241aa8ec9daa05850c09589c1dbe6a33b249dfc",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I like the rainy season.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I like it too; it's nice and not hot.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I like the cool season more (casual pronoun เรา paired with polite ครับ/ค่ะ is slightly mixed register).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "6f46516efa0a34561d38484ac241aa8ec9daa05850c09589c1dbe6a33b249dfc",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบหน้าฝนครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "จริงเหรอครับ ทำไมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เหมือนกันครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
   "like-thailand": [
     {
       "textHash": "d99033aa371443ec56fe371065f46cdf4b6b14779d95baeb41482d0dee0d4168",
@@ -12329,6 +12467,98 @@
       "date": "2026-12-25"
     }
   ],
+  "rain-has-stopped": [
+    {
+      "textHash": "199c582cd3a60635ffe0ce8f3cc0ce2d6eeb23e7967949fe6c179777240dbc4e",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "The rain has stopped.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Then let's go (bare ไปกัน with ครับ/ค่ะ feels slightly clipped without เถอะ or เลย).",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "How nice / that's great.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "199c582cd3a60635ffe0ce8f3cc0ce2d6eeb23e7967949fe6c179777240dbc4e",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ฝนหยุดแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไปกันเลยครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ดีจังเลยค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "rain-today": [
+    {
+      "textHash": "eee4e3e877d88fba72a5afbd5853a5f4b02ddcc04cc25700ea1c600062edb443",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Will it rain today?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I don't think it will rain.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "It might rain in the evening.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "eee4e3e877d88fba72a5afbd5853a5f4b02ddcc04cc25700ea1c600062edb443",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "วันนี้ฝนจะตกไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "น่าจะตกครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่น่าตกครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
   "really": [
     {
       "textHash": "600ed18e85769c571c1c136a724dcd7607143991eafc05b4ebcf2325018a7c45",
@@ -13384,6 +13614,52 @@
         },
         {
           "first": "ตอนนี้เราอยู่ตรงนี้ เดินไปทางนี้ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "shower-here": [
+    {
+      "textHash": "2eaa3708055c2a507f1490dac98154bdea7f6380898a5f9610e9d01775ee9ff7",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Is there a place to shower?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Yes, behind the shop.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Yes, twenty baht.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "2eaa3708055c2a507f1490dac98154bdea7f6380898a5f9610e9d01775ee9ff7",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มีที่อาบน้ำไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "มีค่ะ อยู่ตรงนั้น",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่มีค่ะ",
           "marks": "22222",
           "problem": null
         }
@@ -16369,6 +16645,52 @@
       "date": "2026-12-25"
     }
   ],
+  "very-sunny": [
+    {
+      "textHash": "d0b04ca1bb17ae891b1575769355b00fe26dab9c6ff4d9d1757ba7295af1c34e",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "The sun is very strong.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Yes, and it is very hot too.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Let's go sit in the shade (bare กัน with ครับ/ค่ะ feels slightly abrupt without เถอะ, นะ, or ไหม).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "d0b04ca1bb17ae891b1575769355b00fe26dab9c6ff4d9d1757ba7295af1c34e",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "แดดแรงมากครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ใช่ค่ะ ร้อนมาก",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ทาครีมกันแดดด้วยนะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
   "very-windy": [
     {
       "textHash": "345c6ba78a5827552cd08cd9d5d1f6198f660458b5f0b7be35c4833a8bfc6676",
@@ -16408,6 +16730,50 @@
         },
         {
           "first": "เย็นดีนะคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "5715e58f7ae76398dc6905e8e2da9010d40d5d637418278354c94d24741d9851",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "The wind is very strong.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Hold on to your hat.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Close the window a bit / please (somewhat direct without ช่วย or นะ).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "5715e58f7ae76398dc6905e8e2da9010d40d5d637418278354c94d24741d9851",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ลมแรงมากครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ใช่ค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เย็นดีนะครับ",
           "marks": "22222",
           "problem": null
         }
@@ -16454,6 +16820,52 @@
         },
         {
           "first": "ครับ ไม่ต้องรีบครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "wait-until-rain-stops": [
+    {
+      "textHash": "ddbfe316ebc177a4574c7a05239715b8c61505b90c7faa1f35e1536a24743e26",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Wait for the rain to stop first / let's wait for the rain to stop first.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Good idea too.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "It is almost about to stop.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "ddbfe316ebc177a4574c7a05239715b8c61505b90c7faa1f35e1536a24743e26",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "รอฝนหยุดก่อนนะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "โอเคครับ",
           "marks": "22222",
           "problem": null
         }
@@ -16776,6 +17188,52 @@
         },
         {
           "first": "ใส่น้ำเชื่อมไหมคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "weather-today": [
+    {
+      "textHash": "09f8a57b32f4dd06297579a49dd015420531a9361fb22388af4553dd024e6d9d",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "How is the weather today?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Very hot.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Nice and cool.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "09f8a57b32f4dd06297579a49dd015420531a9361fb22388af4553dd024e6d9d",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "วันนี้อากาศเป็นไงบ้าง",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ร้อนมากครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อากาศดีครับ",
           "marks": "22222",
           "problem": null
         }
