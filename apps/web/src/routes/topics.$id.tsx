@@ -105,6 +105,7 @@ function TopicOnDesktop() {
     <TopicsDesktop
       topics={content.topics}
       topic={topic}
+      sets={content.wordSets}
       savedCount={useSavedRows(saved, content.phrases)?.length}
       listAccess={useListAccess(access, lastAccess)}
       access={useTopicAccess(access, lastAccess)}

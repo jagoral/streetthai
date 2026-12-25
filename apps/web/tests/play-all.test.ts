@@ -89,6 +89,16 @@ test("a set without a clip does not start", () => {
   expect(after(["start"], silent)).toBe(noPlayAll);
 });
 
+test("a held key aims in silence, and the word it chooses then sounds", () => {
+  const aimed = after(["start", { type: "aim", index: 1 }, { type: "aim", index: 2 }]);
+  expect(aimed).toMatchObject({ at: { index: 2, step: "aiming" }, turn: 1 });
+  expect(after(["heard", "arrived", next], spoken, aimed)).toEqual(aimed);
+  expect(after([{ type: "choose", index: 2 }], spoken, aimed)).toMatchObject({
+    at: { index: 2, step: "sounding" },
+    turn: 2,
+  });
+});
+
 test("the pause is as long as the word and one second more, and at least two seconds", () => {
   expect([0.4, 1, 1.5, 3].map(pauseAfter)).toEqual([2000, 2000, 2500, 4000]);
 });
@@ -101,7 +111,7 @@ test("the list moves only for a row outside the middle, and never past the top o
   expect(distanceInto({ top: 300, bottom: 900 }, band)).toBe(200);
 });
 
-type Step = Exclude<PlayAllEvent["type"], "choose" | "next"> | PlayAllEvent;
+type Step = Exclude<PlayAllEvent["type"], "choose" | "aim" | "next"> | PlayAllEvent;
 
 function after(steps: readonly Step[], words = spoken, from: PlayAll = noPlayAll): PlayAll {
   return steps.reduce(

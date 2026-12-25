@@ -1,4 +1,4 @@
-import type { TopicSummary } from "@streetthai/content";
+import type { TopicSummary, WordSetSummary } from "@streetthai/content";
 import { useHydrated } from "@tanstack/react-router";
 import { useEffect } from "react";
 import type { ListAccess } from "../../billing/last-access.ts";
@@ -11,7 +11,9 @@ import { topicsList } from "./topic-words.ts";
 import { TopicsPane, type TopicsPaneProps } from "./topics-pane.tsx";
 
 export interface TopicsDesktopProps
-  extends Omit<TopicStageProps, "topic">, Pick<TopicsPaneProps, "topics" | "savedCount"> {
+  extends Omit<TopicStageProps, "topic" | "sets">, Pick<TopicsPaneProps, "topics" | "savedCount"> {
+  /** All Word Sets. A Topic shows its own ones. */
+  sets: readonly WordSetSummary[];
   /** The open Topic, or `undefined` when there are none. */
   topic: TopicSummary | undefined;
   /** What the list shows while the current access is not known. The stage waits for the current one. */
@@ -25,6 +27,7 @@ export function TopicsDesktop({
   topics,
   topic,
   savedCount,
+  sets,
   listAccess,
   opensLast = false,
   memory,
@@ -46,6 +49,7 @@ export function TopicsDesktop({
           access={listAccess}
           memory={memory}
           savedCount={savedCount}
+          sets={sets}
         />
       }
     >
@@ -56,7 +60,13 @@ export function TopicsDesktop({
         {topic === undefined ? (
           <StageFrame>{null}</StageFrame>
         ) : (
-          <TopicStage key={topic.id} topic={topic} memory={memory} {...stage} />
+          <TopicStage
+            key={topic.id}
+            topic={topic}
+            sets={sets.filter(({ topicId }) => topicId === topic.id)}
+            memory={memory}
+            {...stage}
+          />
         )}
       </div>
     </ListStage>

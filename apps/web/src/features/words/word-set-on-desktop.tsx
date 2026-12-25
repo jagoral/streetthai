@@ -1,0 +1,54 @@
+import { phraseGate, type WordSetSummary } from "@streetthai/content";
+import { getRouteApi } from "@tanstack/react-router";
+import { useAccess } from "../../billing/access-store.ts";
+import { useListAccess, useTopicAccess } from "../../billing/last-access.ts";
+import { useLearnerVoice } from "../learner/use-learner-voice.ts";
+import type { RowCard } from "../phrases/phrase-row.tsx";
+import { useSetOrigin } from "../saved/use-list-name.ts";
+import { useSetWords } from "./use-set-words.ts";
+import { WordsDesktop } from "./words-desktop.tsx";
+
+export interface WordSetOnDesktopProps {
+  set: WordSetSummary;
+  /** The words that came with the page. */
+  first: readonly RowCard[];
+}
+
+/** The open Word Set of a page beside all others. Key it by the set. */
+export function WordSetOnDesktop({ set, first }: WordSetOnDesktopProps) {
+  const {
+    access: store,
+    audio,
+    clock,
+    content,
+    db,
+    focusReturn,
+    lastAccess,
+    stage,
+  } = root.useRouteContext();
+  const access = useAccess(store);
+  return (
+    <WordsDesktop
+      sets={content.wordSets}
+      set={set}
+      from={useSetOrigin()}
+      topic={content.topics.find(({ id }) => id === set.topicId)}
+      words={useSetWords({
+        content,
+        clock,
+        setId: set.id,
+        first,
+        isOpen: phraseGate(set, access) === "open",
+      })}
+      access={useTopicAccess(access, lastAccess)}
+      listAccess={useListAccess(access, lastAccess)}
+      memory={stage}
+      audio={audio}
+      clock={clock}
+      voice={useLearnerVoice(db)}
+      focusReturn={focusReturn}
+    />
+  );
+}
+
+const root = getRouteApi("__root__");

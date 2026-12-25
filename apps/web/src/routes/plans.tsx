@@ -109,6 +109,8 @@ function Paywall() {
       counts={countOffer(content)}
       phrase={phrase}
       topics={content.topics}
+      sets={content.wordSets}
+      set={set}
       topic={topic}
       accessStore={access}
       memory={stage}

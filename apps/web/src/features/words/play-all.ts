@@ -7,11 +7,11 @@ export interface PlayAllWord {
 
 /**
  * Where Play all stands: at a word that the fill is on its way to, that sounds, or that is the Learner's
- * turn to say.
+ * turn to say. While a key is held down it aims at a word in silence.
  */
 export interface PlayAllPlace {
   readonly index: number;
-  readonly step: "arriving" | "sounding" | "turn";
+  readonly step: "arriving" | "sounding" | "turn" | "aiming";
   /** Whether the fill slides here from the row above, instead of fading in. */
   readonly slides: boolean;
 }
@@ -31,6 +31,8 @@ export type PlayAllEvent =
   | { readonly type: "start" | "arrived" | "heard" | "failed" | "stop" | "forget" }
   /** A tap on a row while Play all is on. */
   | { readonly type: "choose"; readonly index: number }
+  /** A held key passes a row. The word sounds once it is chosen. */
+  | { readonly type: "aim"; readonly index: number }
   | { readonly type: "next"; readonly slides: boolean };
 
 export const noPlayAll: PlayAll = { at: undefined, turn: 0, failed: [], hasEnded: false };
@@ -53,6 +55,8 @@ export function playAllAfter(
       return { ...state, at: undefined };
     case "choose":
       return { ...withAnotherTry(state, event.index, words), at: sounding(event.index) };
+    case "aim":
+      return { ...state, at: { index: event.index, step: "aiming", slides: false } };
     case "arrived":
       return at.step === "arriving"
         ? { ...withAnotherTry(state, at.index, words), at: { ...at, step: "sounding" } }

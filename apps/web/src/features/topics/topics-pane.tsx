@@ -1,27 +1,23 @@
-import type { TopicSummary, Voice } from "@streetthai/content";
+import type { TopicSummary, Voice, WordSetSummary } from "@streetthai/content";
 import { Link, useHydrated, useNavigate } from "@tanstack/react-router";
 import { Fragment, useLayoutEffect, useRef, type RefObject } from "react";
 import type { ListAccess } from "../../billing/last-access.ts";
 import { formatCalendarDate } from "../../billing/use-entitlement.ts";
-import { Chevron } from "../../components/chevron.tsx";
 import { DeviceMarks, hiddenForAccess } from "../../components/device-marks.tsx";
 import { cn } from "../../lib/utils.ts";
-import {
-  ListPane,
-  ListRow,
-  RowNumber,
-  listStageRowClassName,
-  useRowSteps,
-} from "../../stage/list-stage.tsx";
+import { ListPane, ListRow, useRowSteps } from "../../stage/list-stage.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { Bookmark } from "../saved/bookmark.tsx";
 import { savedLabel } from "../saved/saved-link.tsx";
 import { savedTitle } from "../saved/saved-words.ts";
+import { SetPicture } from "../words/set-picture.tsx";
+import { countSetsAndFree, wordsTitle } from "../words/set-words.ts";
 import { LineStrokes, type StrokeLook } from "./line-strokes.tsx";
 import { accessSections } from "./access-sections.ts";
 import { TopicPicture } from "./topic-picture.tsx";
 import { countWords, phrasesIn } from "./topic-words.ts";
+import { WayRow } from "./way-row.tsx";
 
 export interface TopicsPaneProps {
   topics: readonly TopicSummary[];
@@ -32,6 +28,8 @@ export interface TopicsPaneProps {
   memory: StageMemory;
   /** How many phrases are saved. The row that opens Saved shows from the first one on. */
   savedCount?: number | undefined;
+  /** The Word Sets. The row that opens them shows from the first one on. */
+  sets: readonly WordSetSummary[];
   /** What a click on the open row does. Without it nothing happens. */
   onReopen?: (() => void) | undefined;
   /** Keeps every row still, as while a payment runs. */
@@ -40,8 +38,8 @@ export interface TopicsPaneProps {
 
 /**
  * The Topics left of the stage. A click opens a Topic and adds a step to Back. Up and Down open the next
- * one and replace the address, locked ones too. The row that opens Saved stands first, and the arrow keys
- * pass it by.
+ * one and replace the address, locked ones too. The rows that open Saved and the Word Sets stand first, and
+ * the arrow keys pass them by.
  */
 export function TopicsPane({
   topics,
@@ -50,12 +48,14 @@ export function TopicsPane({
   access,
   memory,
   savedCount = 0,
+  sets,
   onReopen,
   waiting = false,
 }: TopicsPaneProps) {
   const navigate = useNavigate();
   const scroller = useRef<HTMLDivElement>(null);
-  const savedRow = useSavedRowPlace(scroller, savedCount > 0, memory);
+  const hasWays = savedCount > 0 || sets.length > 0;
+  const ways = useWaysPlace(scroller, savedCount > 0, memory);
   const sections = accessSections(topics, access);
   const rows = sections.flatMap((section) => section.items);
   const endedAt = access?.passEndedAt ?? null;
@@ -92,31 +92,31 @@ export function TopicsPane({
       }
     >
       <DeviceMarks />
-      {savedCount > 0 && (
-        <div ref={savedRow} className="shrink-0">
-          <Link
-            to="/saved"
-            resetScroll={false}
-            activeProps={{}}
-            aria-label={savedLabel(savedCount)}
-            aria-disabled={waiting}
-            onClick={(event) => {
-              if (waiting) event.preventDefault();
-            }}
-            className={cn(
-              listStageRowClassName,
-              "gap-2 text-ui-note leading-5.5 grand:text-ui-lead",
-            )}
-          >
-            <Bookmark saved className="-mr-0.5 -ml-0.75 size-4.5" />
-            <span className="min-w-0 flex-1 font-medium">{savedTitle}</span>
-            <RowNumber>{savedCount}</RowNumber>
-            <Chevron
-              direction="forward"
-              className="-mr-0.5 size-4.5 shrink-0 text-muted-foreground"
+      {hasWays && (
+        <ul ref={ways} className="shrink-0">
+          {savedCount > 0 && (
+            <WayRow
+              name="saved"
+              link={{ to: "/saved" }}
+              label={savedLabel(savedCount)}
+              lead={<Bookmark saved className="-mr-0.5 -ml-0.75 size-4.5" />}
+              title={savedTitle}
+              count={savedCount}
+              waiting={waiting}
             />
-          </Link>
-        </div>
+          )}
+          {sets.length > 0 && (
+            <WayRow
+              name="words"
+              link={{ to: "/phrases/words" }}
+              label={`${wordsTitle}. ${countSetsAndFree(sets, access)}`}
+              lead={<SetPicture setId="words" className="mr-1 size-[44px] rounded-[12px]" />}
+              title={wordsTitle}
+              detail={countSetsAndFree(sets, access)}
+              waiting={waiting}
+            />
+          )}
+        </ul>
       )}
       <div data-settled={settled} className={cn("flex shrink-0 flex-col", hiddenForAccess)}>
         {topics.length === 0 && (
@@ -128,7 +128,7 @@ export function TopicsPane({
               <h2
                 className={cn(
                   "shrink-0 px-3.5 pb-1.5 text-ui-sm font-medium text-muted-foreground grand:text-ui-md",
-                  index > 0 ? "pt-3.5" : savedCount > 0 ? "pt-3" : "pt-1",
+                  index > 0 ? "pt-3.5" : hasWays ? "pt-3" : "pt-1",
                 )}
               >
                 {heading}
@@ -174,16 +174,16 @@ export function TopicsPane({
 const rowStrokes: StrokeLook = { length: 19, gap: 11, line: 5, high: 11 };
 
 /**
- * Keeps the list in its place when the row of Saved comes or goes, and gives that row the focus when the
- * Learner comes back from Saved, or the open row when nothing is saved any more. After a key it also
- * scrolls into sight, with its focus ring.
+ * Keeps the list in its place when the row of Saved comes or goes. When the Learner comes back from Saved or
+ * the Word Sets, the row that opened them gets the focus, or the open row when nothing is saved any more.
+ * After a key it also scrolls into sight, with its focus ring.
  */
-function useSavedRowPlace(
+function useWaysPlace(
   scroller: RefObject<HTMLElement | null>,
-  isThere: boolean,
+  hasSaved: boolean,
   memory: StageMemory,
-): RefObject<HTMLDivElement | null> {
-  const row = useRef<HTMLDivElement>(null);
+): RefObject<HTMLUListElement | null> {
+  const row = useRef<HTMLUListElement>(null);
   const height = useRef<number | undefined>(undefined);
 
   useLayoutEffect(() => {
@@ -192,17 +192,17 @@ function useSavedRowPlace(
     height.current = row.current?.offsetHeight ?? 0;
     if (list === null || before === undefined || list.scrollTop === 0) return;
     list.scrollTop += height.current - before;
-  }, [isThere, scroller]);
+  }, [hasSaved, scroller]);
 
   useLayoutEffect(() => {
-    const { leftSaved } = memory;
-    if (leftSaved === undefined) return;
+    const { leftList } = memory;
+    if (leftList === undefined) return;
     queueMicrotask(() => {
-      memory.leftSaved = undefined;
+      memory.leftList = undefined;
     });
-    const savedLink = row.current?.querySelector("a");
-    const target = savedLink ?? scroller.current?.querySelector<HTMLElement>("[data-open]");
-    target?.focus({ preventScroll: leftSaved === "click" });
+    const way = row.current?.querySelector<HTMLElement>(`[data-way="${leftList.name}"]`);
+    const target = way ?? scroller.current?.querySelector<HTMLElement>("[data-open]");
+    target?.focus({ preventScroll: leftList.by === "click" });
   }, [memory, scroller]);
 
   return row;

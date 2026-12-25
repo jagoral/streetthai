@@ -9,6 +9,7 @@ import {
   expectReadable,
   expectTargets,
   settle,
+  type Box,
 } from "./screen-checks.ts";
 import { touch } from "./touch.ts";
 import { clipOf, wordSetCatalog } from "./word-set-library.ts";
@@ -404,7 +405,7 @@ async function playThrough(audio: PlayedAudio, count: number): Promise<void> {
 
 type PlayedAudio = Pick<MountedApp["audio"], "started" | "finish">;
 
-function middle({ top, height }: DOMRect): number {
+function middle({ top, height }: Box): number {
   return top + height / 2;
 }
 

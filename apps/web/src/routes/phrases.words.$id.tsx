@@ -4,6 +4,7 @@ import { useLayoutEffect, useMemo } from "react";
 import { useAccess } from "../billing/access-store.ts";
 import { useTopicAccess } from "../billing/last-access.ts";
 import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
+import type { RowCard } from "../features/phrases/phrase-row.tsx";
 import { pricesSet } from "../features/price-drill/prices-words.ts";
 import { readSetSearch } from "../features/saved/list-search.parse.ts";
 import { useSetOrigin } from "../features/saved/use-list-name.ts";
@@ -11,7 +12,9 @@ import { unpackCard } from "../features/topics/packed-cards.ts";
 import { phrasesOf } from "../features/topics/topic-words.ts";
 import { wordsList, wordsOf } from "../features/words/set-words.ts";
 import { loadFirstWords, useSetWords } from "../features/words/use-set-words.ts";
+import { WordSetOnDesktop } from "../features/words/word-set-on-desktop.tsx";
 import { WordSetScreen } from "../features/words/word-set-screen.tsx";
+import { ByWidth } from "../stage/by-width.tsx";
 
 export const Route = createFileRoute("/phrases/words/$id")({
   validateSearch: readSetSearch,
@@ -27,15 +30,29 @@ function WordSetPage() {
   const { id } = Route.useParams();
   const set = Route.useRouteContext().content.wordSets.find((one) => one.id === id);
   if (set === undefined) throw notFound();
-  return <OpenWordSet key={id} set={set} />;
+  return (
+    <ByWidth
+      phone={<WordSetOnPhone key={id} set={set} />}
+      desktop={<OpenOnDesktop key={id} set={set} />}
+    />
+  );
 }
 
-interface OpenWordSetProps {
+/** The words that came with the page. */
+function useFirstWords(): readonly RowCard[] {
+  const { words } = Route.useLoaderData();
+  return useMemo(() => words.map(unpackCard), [words]);
+}
+
+function OpenOnDesktop({ set }: OpenSetProps) {
+  return <WordSetOnDesktop set={set} first={useFirstWords()} />;
+}
+
+interface OpenSetProps {
   set: WordSetSummary;
 }
 
-function OpenWordSet({ set }: OpenWordSetProps) {
-  const { words } = Route.useLoaderData();
+function WordSetOnPhone({ set }: OpenSetProps) {
   const {
     access: store,
     audio,
@@ -48,7 +65,7 @@ function OpenWordSet({ set }: OpenWordSetProps) {
   } = Route.useRouteContext();
   const access = useAccess(store);
   const from = useSetOrigin();
-  const first = useMemo(() => words.map(unpackCard), [words]);
+  const first = useFirstWords();
   useLayoutEffect(() => listScroll.follow(wordsOf(set.id)), [listScroll, set.id]);
   return (
     <WordSetScreen

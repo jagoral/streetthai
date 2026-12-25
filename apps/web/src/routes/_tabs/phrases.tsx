@@ -86,6 +86,7 @@ function PhrasesOnDesktop() {
       topics={content.topics}
       topic={topic}
       opensLast
+      sets={content.wordSets}
       savedCount={useSavedRows(saved, content.phrases)?.length}
       listAccess={useListAccess(access, lastAccess)}
       access={useTopicAccess(access, lastAccess)}

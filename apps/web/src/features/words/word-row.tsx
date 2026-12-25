@@ -7,6 +7,7 @@ import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
+import { ignoreHeldKey, keepFocus } from "../../stage/stage-keys.ts";
 import type { RowCard } from "../phrases/phrase-row.tsx";
 import type { PlayAllPlace } from "./play-all.ts";
 import { rowLabel } from "./set-words.ts";
@@ -73,7 +74,11 @@ export const WordRow = memo(function WordRow({
   const isPlayable = line.clip !== undefined;
   const isMarked = step !== undefined || playback.status === "playing";
   const isTurn = step === "turn";
-  const hasFailed = (isLast || isPassedOver) && playback.status === "failed" && step !== "arriving";
+  const hasFailed =
+    (isLast || isPassedOver) &&
+    playback.status === "failed" &&
+    step !== "arriving" &&
+    step !== "aiming";
 
   return (
     <li data-slot="word-row" className="relative px-4">
@@ -88,6 +93,8 @@ export const WordRow = memo(function WordRow({
           onClick={({ detail }) => {
             if (!onTap(index, id, detail > 0)) playback.toggle();
           }}
+          onMouseDown={keepFocus}
+          onKeyDown={ignoreHeldKey}
           className="word-row-play"
         />
       )}

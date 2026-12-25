@@ -4,21 +4,21 @@ import type { RideMotion } from "../../ride/ride-motion.ts";
 export const GLIDE_MS = 220;
 
 /**
- * Scrolls the page by `distance` px with the curve and the time of the white fill, or at once with reduced
+ * Scrolls `scroller` by `distance` px with the curve and the time of the white fill, or at once with reduced
  * motion. Returns how to stop it where it is.
  */
-export function glideScroll(distance: number, motion: RideMotion): () => void {
+export function glideScroll(scroller: Element, distance: number, motion: RideMotion): () => void {
   if (distance === 0) return () => {};
-  const start = window.scrollY;
+  const start = scroller.scrollTop;
   if (motion.reduced()) {
-    window.scrollTo({ top: start + distance, behavior: "instant" });
+    scroller.scrollTo({ top: start + distance, behavior: "instant" });
     return () => {};
   }
   const startedAt = Number(document.timeline.currentTime);
   let cancel = motion.nextFrame(draw);
   function draw(time: number): void {
     const share = Math.min(1, Math.max(0, time - startedAt) / GLIDE_MS);
-    window.scrollTo({ top: start + distance * settle(share), behavior: "instant" });
+    scroller.scrollTo({ top: start + distance * settle(share), behavior: "instant" });
     if (share < 1) cancel = motion.nextFrame(draw);
   }
   return () => cancel();

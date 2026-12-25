@@ -14,14 +14,19 @@ export interface StageMemory {
   readonly lastOpen: Map<string, string>;
   /** The id of the Topic the Learner has just gone back to, for the moment in which its stage opens. */
   backToTopic: string | undefined;
-  /** How the Learner has just gone from Saved back to Phrases, for the moment in which Phrases opens. */
-  leftSaved: "key" | "click" | undefined;
+  /** Which list the Learner has just left for Phrases, and how, for the moment in which Phrases opens. */
+  leftList: LeftList | undefined;
   /** Whether the words of a phrase stand over their meanings. Off when the app opens. */
   wordByWord: boolean;
   /** The Build-up whose replies were open last, so that its last step counts as heard on the way back. */
   repliesOf: string | undefined;
   /** What Home showed last, so that the ball rides on from there. */
   home: SceneSeen | undefined;
+}
+
+export interface LeftList {
+  readonly name: "saved" | "words" | "prices";
+  readonly by: "key" | "click";
 }
 
 export interface SceneSeen {
@@ -46,7 +51,7 @@ export function createStageMemory(): StageMemory {
     replyVoice: undefined,
     lastOpen: new Map(),
     backToTopic: undefined,
-    leftSaved: undefined,
+    leftList: undefined,
     wordByWord: false,
     repliesOf: undefined,
     home: undefined,

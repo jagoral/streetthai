@@ -7,7 +7,7 @@ import {
   mountLanding,
   useLandingStyles,
 } from "./landing-harness.tsx";
-import { boxOf, expectReadable, expectTargets, framesPassed } from "./screen-checks.ts";
+import { boxOf, expectReadable, expectTargets, framesPassed, type Box } from "./screen-checks.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
 
 useLandingStyles();
@@ -506,12 +506,12 @@ test("the content's own meanings stand under the words, in both states", async (
   expectWholePage();
 });
 
-function seenAt(name: string): DOMRect {
+function seenAt(name: string): Box {
   return boxOf(partInSight(name));
 }
 
 /** In px. Letters of another size are not wider by exactly the same share, so it is seldom 0. */
-function jumpBetween(before: DOMRect, after: DOMRect): number {
+function jumpBetween(before: Box, after: Box): number {
   return Math.max(
     Math.abs(after.x - before.x),
     Math.abs(after.y - before.y),
@@ -594,7 +594,7 @@ function startBlock(): HTMLElement {
 }
 
 /** Where the switch will show a word, on a page of its own. */
-async function switchPlace(voice: "male" | "female"): Promise<DOMRect> {
+async function switchPlace(voice: "male" | "female"): Promise<Box> {
   const { time, unmount } = mountLanding({ voice: "male" });
   await time.pass(0);
   const words = document.querySelectorAll('[aria-label="Your polite word"] button');
@@ -610,7 +610,7 @@ interface Place {
   readonly y: number;
 }
 
-function centreOf({ left, top, width, height }: DOMRect): Place {
+function centreOf({ left, top, width, height }: Box): Place {
   return { x: left + width / 2, y: top + height / 2 };
 }
 
