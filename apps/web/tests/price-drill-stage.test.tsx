@@ -10,7 +10,7 @@ import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { packPrices } from "./price-content.ts";
 import { toPhrases } from "./prices-exit.ts";
 import type { MountedRoutes } from "./router-harness.tsx";
-import { boxOf, expectReadable, expectTargets, settle } from "./screen-checks.ts";
+import { boxOf, expectReadable, expectTargets, pressAtOnce, settle } from "./screen-checks.ts";
 import { unmixed } from "./random-from.ts";
 
 const prices = packPrices();
@@ -221,12 +221,8 @@ test("Enter tries the missed price again, but not in the first moment of the end
   await expect.element(heading("14 of 15 heard right")).toBeVisible();
   motion.advance();
   motion.advance(500);
-  await expect
-    .poll(async () => {
-      await userEvent.keyboard("{Enter}");
-      return page.getByText("1 of 1").query();
-    })
-    .not.toBeNull();
+  pressAtOnce("Enter");
+  await expect.element(page.getByText("1 of 1")).toBeVisible();
 });
 
 test("a double click on the last Next stays on the results", async () => {

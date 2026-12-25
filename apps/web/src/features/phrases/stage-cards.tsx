@@ -122,7 +122,7 @@ export function LineCard({
       className={
         isStrip
           ? "flex min-h-15 flex-1 origin-top-left items-center gap-3 rounded-3xl bg-card px-5.5 py-2.5 text-left text-card-foreground transition-colors duration-120 ease-settle hover:bg-muted/70 snug:min-h-19 snug:basis-0"
-          : "flex h-26.25 origin-top-left flex-col rounded-3xl bg-card px-5.5 pt-2.5 pb-1 text-left text-card-foreground transition-colors duration-120 ease-settle hover:bg-muted/70 snug:h-40.75 snug:flex-1 snug:basis-0 snug:rounded-[1.625rem] snug:pt-4 snug:pb-3.5 grand:h-45.5"
+          : "line-card"
       }
     >
       <span

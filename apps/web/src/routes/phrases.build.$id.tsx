@@ -1,5 +1,6 @@
 import { phraseGate } from "@streetthai/content";
 import { Navigate, createFileRoute, notFound } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { useAccess } from "../billing/access-store.ts";
 import { ScreenFrame } from "../components/screen-frame.tsx";
 import { BuildUpDesktop } from "../features/build-up/build-up-desktop.tsx";
@@ -9,7 +10,7 @@ import { useBuildUpPage } from "../features/build-up/use-build-up-page.ts";
 import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
 import { PhraseVoicesProvider, usePhraseVoices } from "../features/phrases/phrase-voices.tsx";
 import { SavedProvider, useSavedHere } from "../features/saved/use-saved.tsx";
-import { buildUpName, phrasesOf } from "../features/topics/topic-words.ts";
+import { buildUpKey, buildUpName, phrasesOf } from "../features/topics/topic-words.ts";
 import { usePlaces } from "../features/topics/places.ts";
 import { ByWidth } from "../stage/by-width.tsx";
 import { pageTitle } from "../lib/page-title.ts";
@@ -65,10 +66,14 @@ function BuildUpPages() {
 
 function BuildUpOnPhone() {
   const { buildUp } = Route.useLoaderData();
-  const { audio, listScroll, slower, stage } = Route.useRouteContext();
+  const { audio, focusReturn, listScroll, slower, stage } = Route.useRouteContext();
   const voices = usePhraseVoices();
   const { save } = useSavedHere();
   const { topic, following, key, opensAt, opensWithReply, keepStep, goOn } = useBuildUpPage();
+  const { summary } = buildUp;
+  useEffect(() => {
+    focusReturn.follow(phrasesOf(summary.topicId), buildUpKey(summary));
+  }, [focusReturn, summary]);
   if (topic === undefined) return null;
   return (
     <BuildUpScreen

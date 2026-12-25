@@ -20,6 +20,7 @@ import type { StageMemory } from "../../stage/stage-memory.ts";
 import { DishPicture } from "../food/dish-picture.tsx";
 import { phraseLink } from "../phrases/phrase-link.ts";
 import { countFound, isNothing, type Found, type FoundPhrase } from "./find-words.ts";
+import { namesFood } from "./foods.ts";
 import { hasLanes, wordsList } from "./set-words.ts";
 import { useFoundCards } from "./use-found-cards.ts";
 import { WaitingWordRow, WordRow } from "./word-row.tsx";
@@ -39,6 +40,8 @@ export interface FoundWordsSource {
 
 export interface FoundWordsProps {
   found: Found;
+  /** What the Learner looks for. */
+  text: string;
   source: FoundWordsSource;
   /** Whether an open phrase plays at once when it opens, as on a desktop. */
   playsPhrases?: boolean;
@@ -53,7 +56,13 @@ export interface FoundWordsProps {
  * first and then the dishes, which are all free. What is locked shows no Thai and leads to the Thailand Pass,
  * and a line under the first part with a lock says so.
  */
-export function FoundWords({ found, source, playsPhrases = false, children }: FoundWordsProps) {
+export function FoundWords({
+  found,
+  text,
+  source,
+  playsPhrases = false,
+  children,
+}: FoundWordsProps) {
   const { content, memory, focusReturn, clock, access, ...row } = source;
   const heading = useRef<HTMLHeadingElement>(null);
   const [last, setLast] = useState<string | undefined>(undefined);
@@ -133,8 +142,16 @@ export function FoundWords({ found, source, playsPhrases = false, children }: Fo
     </FoundPart>
   );
 
+  const line = found.dishes.length === 0 && (
+    <p className="shrink-0 px-4 pt-4.5 text-ui-sm text-pretty text-muted-foreground">
+      {howDishesAreFound}
+    </p>
+  );
+  const lineFirst = namesFood(text);
+
   return (
     <>
+      {lineFirst && line}
       {phrasesFirst && phrases}
       {isLockedAbove && dishes}
       {setsFirst && sets}
@@ -203,11 +220,7 @@ export function FoundWords({ found, source, playsPhrases = false, children }: Fo
       {!setsFirst && sets}
       {!phrasesFirst && phrases}
       {!isLockedAbove && dishes}
-      {found.dishes.length === 0 && namesFood(found) && (
-        <p className="shrink-0 px-4 pt-4.5 text-ui-sm text-pretty text-muted-foreground">
-          {howDishesAreFound}
-        </p>
-      )}
+      {!lineFirst && line}
     </>
   );
 }
@@ -236,27 +249,11 @@ export function FoundStatus({ found, text }: FoundStatusProps) {
   );
 }
 
-/** Without it, a food that finds no dish looks as if no dish had it. */
-const howDishesAreFound = "Dishes are found by their name, not by what is in them.";
-
-/** The Word Sets with what can be in a dish. */
-const foodSets: ReadonlySet<string> = new Set([
-  "foods",
-  "fruits",
-  "coffee",
-  "drinks",
-  "on-the-table",
-]);
-
-/** The phrases on a food that somebody does not eat. */
-const foodPhrases: ReadonlySet<string> = new Set(["no-chili", "dont-eat-pork", "dont-eat-meat"]);
-
-function namesFood({ words, phrases }: Found): boolean {
-  return (
-    words.some(({ set }) => foodSets.has(set.id)) ||
-    phrases.some(({ phrase }) => foodPhrases.has(phrase.id))
-  );
-}
+/**
+ * It stands wherever a search finds no dish, whatever else it finds: "pla" is fish and finds "plane". Without
+ * it, a Learner who avoids a food could think that no dish has it.
+ */
+const howDishesAreFound = "Dishes are found by their name or kind, not by what is in them.";
 
 const listFormat = new Intl.ListFormat("en-GB");
 

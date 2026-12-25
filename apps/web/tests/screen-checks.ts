@@ -180,3 +180,9 @@ const unseen = ".sr-only:not(:focus)";
 export function saidAfterSound(): string | null | undefined {
   return document.querySelector('[data-slot="said-after-sound"]')?.textContent;
 }
+
+/** Presses a key where the focus is, at this very moment: before the page can draw or run an effect again. */
+export function pressAtOnce(key: string): void {
+  const press = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
+  (document.activeElement ?? document.body).dispatchEvent(press);
+}

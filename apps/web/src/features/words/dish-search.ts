@@ -35,6 +35,7 @@ export const dishKinds: readonly DishKind[] = [
   { said: ["porridge"], slugs: ["joke"] },
   { said: ["dessert"], slugs: ["mango-sticky-rice"] },
   { said: ["tea"], slugs: ["thai-iced-tea"] },
+  { said: ["smoothie", "shake", "fruit smoothie", "fruit shake"], slugs: ["mango-smoothie"] },
 ];
 
 interface DishKind {
@@ -144,4 +145,4 @@ function meantWords(text: string): readonly string[] {
 
 const joining: ReadonlySet<string> = new Set(["with", "and", "or", "in", "from", "on", "by"]);
 
-const aroundDishes = /^(?:one|two|three|four|\d+|dish|dishes)$/;
+const aroundDishes = /^(?:one|two|three|four|\d+|dish|dishes|drink)$/;

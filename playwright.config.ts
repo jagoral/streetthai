@@ -17,6 +17,8 @@ export default defineConfig({
     timezoneId: "UTC",
     locale: "en-US",
     reducedMotion: "reduce",
+    // PLATFORM: Chromium waits for the sound device of the computer, and a clip never ends while that is stuck.
+    launchOptions: { args: ["--disable-audio-output"] },
   },
   projects: [
     { name: "chromium", testIgnore: devOnlySpecs, use: { ...devices["Desktop Chrome"] } },

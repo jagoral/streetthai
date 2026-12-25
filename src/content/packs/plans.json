@@ -948,6 +948,83 @@
       },
       "replyVariants": [
         {
+          "meaning": "What a pity!",
+          "lines": {
+            "male": {
+              "thai": "เสียดายจังครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sǐa",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "daai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["a pity", "so"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/plans/cant-go-today-reply-2-male-4051774440f1.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.52, 0.84, 1.08],
+                  "ends": [0.52, 0.84, 1.08, 1.4],
+                  "length": 1.72
+                }
+              }
+            },
+            "female": {
+              "thai": "เสียดายจังค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "sǐa",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "daai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["a pity", "so"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/plans/cant-go-today-reply-2-female-2164753c6345.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.52, 0.88, 1.16],
+                  "ends": [0.52, 0.88, 1.16, 1.52],
+                  "length": 1.83
+                }
+              }
+            }
+          }
+        },
+        {
           "meaning": "That's OK, next time.",
           "lines": {
             "male": {
@@ -1059,83 +1136,6 @@
                   "starts": [0.18, 0.34, 0.54, 1.52, 1.74, 2.02, 2.24, 2.38],
                   "ends": [0.32, 0.54, 0.9, 1.74, 2.02, 2.22, 2.38, 2.6],
                   "length": 2.77
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "What a pity!",
-          "lines": {
-            "male": {
-              "thai": "เสียดายจังครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "sǐa",
-                  "tone": "rising",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "daai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "jang",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["a pity", "so"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/plans/cant-go-today-reply-2-male-4051774440f1.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.18, 0.52, 0.84, 1.08],
-                  "ends": [0.52, 0.84, 1.08, 1.4],
-                  "length": 1.72
-                }
-              }
-            },
-            "female": {
-              "thai": "เสียดายจังค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "sǐa",
-                  "tone": "rising",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "daai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "jang",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["a pity", "so"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/plans/cant-go-today-reply-2-female-2164753c6345.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.18, 0.52, 0.88, 1.16],
-                  "ends": [0.52, 0.88, 1.16, 1.52],
-                  "length": 1.83
                 }
               }
             }
@@ -3628,6 +3628,83 @@
       },
       "replyVariants": [
         {
+          "meaning": "Which 7-Eleven?",
+          "lines": {
+            "male": {
+              "thai": "เซเว่นไหนครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "see",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "wên",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["7-Eleven", "which"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/plans/in-front-of-7-eleven-reply-2-male-06413ff788e7.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.46, 0.88, 1.24],
+                  "ends": [0.46, 0.88, 1.24, 1.56],
+                  "length": 1.67
+                }
+              }
+            },
+            "female": {
+              "thai": "เซเว่นไหนคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "see",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "wên",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["7-Eleven", "which"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/plans/in-front-of-7-eleven-reply-2-female-fe050af68010.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.32, 0.54, 0.92, 1.24],
+                  "ends": [0.54, 0.92, 1.24, 1.5],
+                  "length": 1.72
+                }
+              }
+            }
+          }
+        },
+        {
           "meaning": "Stay there, I'm coming.",
           "lines": {
             "male": {
@@ -3749,83 +3826,6 @@
                   "starts": [0.18, 0.42, 0.62, 0.82, 1.06, 1.86, 2, 2.18, 2.5],
                   "ends": [0.36, 0.62, 0.82, 1.06, 1.3, 2, 2.18, 2.5, 2.76],
                   "length": 2.9
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "Which 7-Eleven?",
-          "lines": {
-            "male": {
-              "thai": "เซเว่นไหนครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "see",
-                  "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "wên",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "nǎi",
-                  "tone": "rising",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["7-Eleven", "which"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/plans/in-front-of-7-eleven-reply-2-male-06413ff788e7.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.28, 0.46, 0.88, 1.24],
-                  "ends": [0.46, 0.88, 1.24, 1.56],
-                  "length": 1.67
-                }
-              }
-            },
-            "female": {
-              "thai": "เซเว่นไหนคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "see",
-                  "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "wên",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "nǎi",
-                  "tone": "rising",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["7-Eleven", "which"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/plans/in-front-of-7-eleven-reply-2-female-fe050af68010.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.32, 0.54, 0.92, 1.24],
-                  "ends": [0.54, 0.92, 1.24, 1.5],
-                  "length": 1.72
                 }
               }
             }

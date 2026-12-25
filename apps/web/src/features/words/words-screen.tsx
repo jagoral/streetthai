@@ -105,7 +105,7 @@ export function WordsScreen({
           ))
         ) : (
           <div className="-mx-4" onClick={putKeyboardAway}>
-            <FoundWords found={found} source={source}>
+            <FoundWords found={found} text={text} source={source}>
               <ul className="@container flex flex-col px-1">{found.sets.map(row)}</ul>
             </FoundWords>
           </div>

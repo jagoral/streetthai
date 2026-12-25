@@ -33,6 +33,25 @@ test("a Topic has a row for each Build-up above its Scene, and Back returns to t
   await expect.element(row).toHaveFocus();
 });
 
+test("the way back over a Build-up to its Topic leads to the row of the Build-up, also after its Next phrase", async () => {
+  const app = await mountApp("/topics/first-days", { content });
+  const row = page.getByRole("link", { name: /^Build a sentence with “can”/ });
+  await expect.element(row).toBeVisible();
+  click(row.element());
+  await expect.poll(app.address).toBe("/phrases/build/can");
+  app.router.history.push("/phrases/build/can#4");
+  const next = page.getByRole("button", { name: "Next phrase" });
+  await expect.element(next).toBeVisible();
+  click(next.element());
+  await expect.poll(app.address).toMatch(/^\/phrases\/(?!build)/);
+  await expect.element(page.getByRole("link", { name: "Back to First days" })).toBeVisible();
+  app.router.history.back();
+  await expect.element(next).toBeVisible();
+  click(page.getByRole("link", { name: "Back to First days" }).element());
+  await expect.poll(app.address).toBe("/topics/first-days");
+  await expect.element(row).toHaveFocus();
+});
+
 test("a locked Build-up leads to the Thailand Pass, by its row and by its address", async () => {
   const app = await mountApp("/topics/street-food", { content });
   const row = page.getByRole("link", {
