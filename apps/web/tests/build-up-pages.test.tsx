@@ -7,6 +7,7 @@ import { daysAfter, learner } from "./billing-harness.ts";
 import { slot } from "./ball-ride-harness.tsx";
 import { buildUpCatalog, meantReplyCatalog } from "./build-up-library.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
+import { courseUpTo } from "./home-source.ts";
 
 const content = buildUpCatalog;
 
@@ -198,7 +199,8 @@ test("Next on the last step opens a new phrase of the Scene, and does not move t
 });
 
 test("a sentence that was built has its tick in the Topic, and Home stays where it was", async () => {
-  const app = await mountApp("/phrases/build/can#3", { content, local: opened("how-much") });
+  const local = opened(...courseUpTo(content, "how-much"));
+  const app = await mountApp("/phrases/build/can#3", { content, local });
   await expect.element(page.getByRole("heading", { level: 1, name: "Can I pay?" })).toBeVisible();
   const name = "Open: Can I pay by scanning a QR code?";
   const row = page.getByRole("link", { name, exact: true });

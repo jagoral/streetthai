@@ -23,7 +23,7 @@ import {
 } from "./ball-ride-harness.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
-import { homeSource } from "./home-source.ts";
+import { courseUpTo, homeSource } from "./home-source.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import { asTitle } from "../src/lib/as-title.ts";
 import { boxOf, expectReadable, saidAfterSound, settle } from "./screen-checks.ts";
@@ -200,17 +200,16 @@ test("a phrase counts as opened once it plays, and the ball stays with it", asyn
   await expect.element(page.getByText("1 of 5")).toBeInTheDocument();
 });
 
-test("in a new visit Previous leads to the opened phrase directly before, and stops at one that is new", async () => {
-  const { audio, places } = mountHome({ opened: ["takeaway"] });
+test("in a new visit Previous leads to the opened phrase directly before, and Next phrase on again", async () => {
+  const { audio, places } = mountHome({ opened: courseUpTo(frozenCatalog, "takeaway") });
   await expect.element(phrase("Less sweet, please.")).toBeVisible();
   const { opened } = places.read();
   await previousPhrase().click();
   await expect.element(phrase("I'll take it to go, please.")).toBeVisible();
   await expect.poll(() => audio.started).toHaveLength(1);
   expect(places.read().opened).toEqual(opened);
-  await expect.element(previousPhrase()).not.toBeInTheDocument();
-  await expect.element(page.getByText("1 of 5 opened", { exact: true })).toBeVisible();
-  expect(coloured()).toEqual([false, true, false, false, false]);
+  await expect.element(page.getByText("2 of 5 opened", { exact: true })).toBeVisible();
+  expect(coloured()).toEqual([true, true, false, false, false]);
   await nextPhrase().click();
   await expect.element(phrase("Less sweet, please.")).toBeVisible();
 });
@@ -233,7 +232,7 @@ test("a phrase that only stands on Home is not counted as opened, until it plays
 });
 
 test("a sentence that a Build-up ended in counts as opened, and does not move Home", async () => {
-  const { places } = mountHome({ opened: ["how-much"] });
+  const { places } = mountHome({ opened: courseUpTo(frozenCatalog, "how-much") });
   await expect.element(phrase("I'll take it to go, please.")).toBeVisible();
   await expect.element(page.getByText("1 of 5 opened", { exact: true })).toBeVisible();
   places.build({ id: "pay-by-scan" });
@@ -243,20 +242,21 @@ test("a sentence that a Build-up ended in counts as opened, and does not move Ho
 });
 
 test("Next phrase counts the phrase it leaves, also one that never played", async () => {
-  const { places } = mountHome({ opened: ["how-much"] });
+  const opened = courseUpTo(frozenCatalog, "how-much");
+  const { places } = mountHome({ opened });
   const [, left, shown] = freeTopicPhrases().slice(
     freeTopicPhrases().findIndex(({ id }) => id === "how-much"),
   );
   if (left === undefined || shown === undefined) throw new Error("the Topic has no more phrases");
   await expect.element(phrase(left.meaning)).toBeVisible();
-  expect(places.read().opened).toEqual(["how-much"]);
+  expect(places.read().opened).toEqual(opened);
   await page.getByRole("button", { name: "Next phrase" }).click();
   await expect.element(phrase(shown.meaning)).toBeVisible();
-  expect(places.read().opened).toEqual(["how-much", left.id, shown.id]);
+  expect(places.read().opened).toEqual([...opened, left.id, shown.id]);
 });
 
 test("Home goes on where the Learner was, with colour for the opened phrases only", async () => {
-  mountHome({ opened: ["how-much", "takeaway"] });
+  mountHome({ opened: courseUpTo(frozenCatalog, "takeaway") });
   await expect.element(phrase("Less sweet, please.")).toBeVisible();
   expect(coloured()).toEqual([true, true, false, false, false]);
   await expect
@@ -264,11 +264,11 @@ test("Home goes on where the Learner was, with colour for the opened phrases onl
     .toBe(phraseCard("less-sweet").lines.male.syllables.length);
 });
 
-test("a phrase that was passed over has a grey stroke, also before the one that stands on Home", async () => {
-  mountHome({ opened: ["takeaway"] });
-  await expect.element(phrase("Less sweet, please.")).toBeVisible();
-  expect(coloured()).toEqual([false, true, false, false, false]);
-  await expect.element(page.getByText("1 of 5 opened", { exact: true })).toBeVisible();
+test("a phrase opened ahead has its colour, and Home stays before it with the first one that is new", async () => {
+  mountHome({ opened: [...courseUpTo(frozenCatalog, "how-much"), "pay-cash"] });
+  await expect.element(phrase("I'll take it to go, please.")).toBeVisible();
+  expect(coloured()).toEqual([true, false, false, false, true]);
+  await expect.element(page.getByText("2 of 5 opened", { exact: true })).toBeVisible();
 });
 
 test("the polite word changes the words without playing, and a click on it keeps Space for Play", async () => {
@@ -374,7 +374,7 @@ test.each([
   const inOrder = freeTopicPhrases();
   const [longest] = inOrder.slice(1).toSorted((a, b) => syllablesOf(b) - syllablesOf(a));
   if (longest === undefined) throw new Error("the free Topics have one phrase");
-  mountHome({ opened: [inOrder[inOrder.indexOf(longest) - 1]?.id ?? ""] });
+  mountHome({ opened: inOrder.slice(0, inOrder.indexOf(longest)).map(({ id }) => id) });
   await expect.element(phrase(longest.meaning)).toBeVisible();
   await expect
     .poll(() => document.querySelectorAll('[data-slot="tone-syllable-text"]').length)

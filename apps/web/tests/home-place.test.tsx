@@ -1,17 +1,34 @@
-import { expect, test } from "vitest";
+import { createContentCatalog, libraryFrom } from "@streetthai/content";
+import { describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { lastAccessKey } from "../src/billing/last-access.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
 import { placesKey, type Places } from "../src/features/topics/places.ts";
+import { frozenCatalog } from "./frozen-pack.ts";
+import { courseUpTo, topicUpTo } from "./home-source.ts";
 import { framesPassed } from "./screen-checks.ts";
+import { topicOf } from "./topic-library.ts";
 
 useAppPage("streetthai-home-place-test");
 
-const inTaxi: Places = {
-  opened: ["how-much", "use-meter"],
-  recent: ["how-much", "use-meter"],
-};
+const untilStreetFood = [
+  ...courseUpTo(frozenCatalog, "how-much"),
+  ...topicUpTo(frozenCatalog, "fried-egg"),
+];
+const inStreetFood: Places = { opened: untilStreetFood, recent: untilStreetFood };
+
+const twoTopics = createContentCatalog(
+  "internal",
+  libraryFrom([
+    topicOf({ id: "greetings", access: "free", scenes: { meet: ["how-much", "takeaway"] } }),
+    topicOf({
+      id: "city",
+      access: "free",
+      scenes: { pay: ["pay-cash", "less-sweet"], help: ["dont-understand"] },
+    }),
+  ]),
+);
 
 test("Start, a phrase and Back: Home stands at the phrase after it, also on the next visit", async () => {
   const local = new Map<string, string>();
@@ -61,16 +78,16 @@ test("a phrase opened from Saved, and a locked one, leave the place alone", asyn
 
 test("with the Pass, Home goes on in a paid Topic", async () => {
   await mountApp("/", {
-    local: new Map([[placesKey, JSON.stringify(inTaxi)]]),
+    local: new Map([[placesKey, JSON.stringify(inStreetFood)]]),
     signedInAs: learner,
     serve: (server) => server.passUntil(daysAfter(40)),
   });
-  await expect.element(page.getByRole("heading", { name: "In the taxi" })).toBeVisible();
+  await expect.element(page.getByRole("heading", { name: "Order it your way" })).toBeVisible();
 });
 
 test("when the Pass has ended or access is not known, Home goes on in the last free Topic", async () => {
   await mountApp("/", {
-    local: new Map([[placesKey, JSON.stringify(inTaxi)]]),
+    local: new Map([[placesKey, JSON.stringify(inStreetFood)]]),
     signedInAs: learner,
     neverAnswers: true,
   });
@@ -81,7 +98,7 @@ test("when the Pass has ended or access is not known, Home goes on in the last f
 
 test("while Home waits for the access of a Learner who had the Pass, Play and Next phrase rest", async () => {
   await page.viewport(1280, 800);
-  const kept = JSON.stringify(inTaxi);
+  const kept = JSON.stringify(inStreetFood);
   const { audio } = await mountApp("/", {
     local: new Map([
       [placesKey, kept],
@@ -111,7 +128,7 @@ test("while Home waits for the access of a Learner who had the Pass, Play and Ne
 test("an answer about access that comes after a touch does not change Home", async () => {
   const held = Promise.withResolvers<void>();
   await mountApp("/", {
-    local: new Map([[placesKey, JSON.stringify(inTaxi)]]),
+    local: new Map([[placesKey, JSON.stringify(inStreetFood)]]),
     signedInAs: learner,
     serve: (server) => {
       server.passUntil(daysAfter(40));
@@ -129,11 +146,11 @@ test("an answer about access that comes after a touch does not change Home", asy
 
 test("when the Pass ends while Home is open, a paid phrase leaves it, also after a touch", async () => {
   const { server } = await mountApp("/", {
-    local: new Map([[placesKey, JSON.stringify(inTaxi)]]),
+    local: new Map([[placesKey, JSON.stringify(inStreetFood)]]),
     signedInAs: learner,
     serve: (fake) => fake.passUntil(daysAfter(40)),
   });
-  await expect.element(page.getByRole("heading", { name: "In the taxi" })).toBeVisible();
+  await expect.element(page.getByRole("heading", { name: "Order it your way" })).toBeVisible();
   await userEvent.keyboard("{Tab}");
   server.free(daysAfter(-1));
   document.dispatchEvent(new Event("visibilitychange"));
@@ -145,13 +162,13 @@ test("when the Pass ends while Home is open, a paid phrase leaves it, also after
 test("when the Pass ends on a desktop, Previous leads back to no paid phrase", async () => {
   await page.viewport(1280, 800);
   const { server } = await mountApp("/", {
-    local: new Map([[placesKey, JSON.stringify(inTaxi)]]),
+    local: new Map([[placesKey, JSON.stringify(inStreetFood)]]),
     signedInAs: learner,
     serve: (fake) => fake.passUntil(daysAfter(40)),
   });
   const title = page.getByRole("main").getByRole("heading", { level: 2 });
   const previous = page.getByRole("button", { name: "Previous phrase" });
-  await expect.element(page.getByText("In the taxi", { exact: true })).toBeVisible();
+  await expect.element(page.getByText("Order it your way", { exact: true })).toBeVisible();
   const paid = title.element().textContent;
   await page.getByRole("button", { name: "Next phrase" }).click();
   await expect.element(title).not.toHaveTextContent(paid);
@@ -163,6 +180,33 @@ test("when the Pass ends on a desktop, Previous leads back to no paid phrase", a
   await expect.element(title).toHaveTextContent("How much is this?");
 });
 
+describe("Start of a later Topic", () => {
+  test.each([
+    { how: "a tap on a phone", width: 390, press: () => startOfCity().click() },
+    { how: "a click on a desktop", width: 1280, press: () => startOfCity().click() },
+    { how: "Enter on a desktop", width: 1280, press: () => userEvent.keyboard("{Enter}") },
+  ])(
+    "$how takes Home there from the first phrase, and one phrase from further on does not",
+    async ({ width, press }) => {
+      await page.viewport(width, 844);
+      const { address, router } = await mountApp("/topics/city", { content: twoTopics });
+      const home = page.getByRole("main");
+      await router.navigate({ to: "/phrases/$id", params: { id: "dont-understand" } });
+      await expect.poll(address).toBe("/phrases/dont-understand");
+      await router.navigate({ to: "/" });
+      await expect.element(home.getByText("The Scene meet", { exact: true })).toBeVisible();
+
+      await router.navigate({ to: "/topics/$id", params: { id: "city" } });
+      await expect.element(startOfCity()).toBeVisible();
+      await press();
+      await expect.poll(address).toBe("/phrases/pay-cash");
+      await router.navigate({ to: "/" });
+      await expect.element(home.getByText("The Scene pay", { exact: true })).toBeVisible();
+      await expect.element(home.getByText(/Less sweet, please/).first()).toBeVisible();
+    },
+  );
+});
+
 test("Back on Home from the phrase that Start opened, Start has the focus", async () => {
   const { router } = await mountApp("/");
   await page.getByRole("link", { name: "Start: Not spicy, please" }).click();
@@ -170,3 +214,7 @@ test("Back on Home from the phrase that Start opened, Start has the focus", asyn
   router.history.back();
   await expect.element(page.getByRole("link", { name: "Start: No chili, please" })).toHaveFocus();
 });
+
+function startOfCity() {
+  return page.getByRole("link", { name: /^(Start|Continue): I'll pay in cash/ });
+}

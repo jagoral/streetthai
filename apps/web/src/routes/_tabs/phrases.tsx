@@ -111,6 +111,7 @@ function PhrasesOnDesktop() {
       audio={audio}
       voice={voice}
       onVoiceChange={choose}
+      onStart={places.start}
       memory={stage}
       focusReturn={focusReturn}
     />

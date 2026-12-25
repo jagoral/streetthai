@@ -37,7 +37,7 @@ import { FinishedNote } from "./finished-note.tsx";
 import type { StrokeLook } from "./line-strokes.tsx";
 import { openedIds, progressIn } from "./opened-phrases.ts";
 import type { Places } from "./places.ts";
-import { topicAct, type TopicAct } from "./topic-act.ts";
+import { pressAct, topicAct, type TopicAct } from "./topic-act.ts";
 import { NotOpenedLine } from "./not-opened-line.tsx";
 import { TopicActWords } from "./topic-act-words.tsx";
 import { TopicPicture } from "./topic-picture.tsx";
@@ -65,6 +65,8 @@ export interface TopicScreenProps {
   focusReturn: FocusReturn;
   /** Keeps which row played or was opened last, for the way back. */
   memory: Pick<StageMemory, "lastOpen">;
+  /** Hears that Start or Continue opens a phrase of the Topic, so that Home goes on there. */
+  onStart: (phrase: PhraseSummary) => void;
   /** Hears that the Learner goes back to Phrases, by the way at the top or with Escape. */
   onBack?: () => void;
 }
@@ -90,6 +92,7 @@ export function TopicScreen({
   motion,
   focusReturn,
   memory,
+  onStart,
   onBack,
 }: TopicScreenProps) {
   const navigate = useNavigate();
@@ -165,7 +168,13 @@ export function TopicScreen({
       footerClassName="pointer-events-none bg-linear-to-b from-transparent to-background to-30% pt-11 pr-[max(24px,env(safe-area-inset-right,0px))] pb-[max(24px,env(safe-area-inset-bottom,0px))] pl-[max(24px,env(safe-area-inset-left,0px))]"
       footer={
         <div className="flex min-h-16 *:pointer-events-auto">
-          <TopicButton topic={topic} gate={gate} act={act} focusReturn={focusReturn} />
+          <TopicButton
+            topic={topic}
+            gate={gate}
+            act={act}
+            focusReturn={focusReturn}
+            onStart={onStart}
+          />
         </div>
       }
     >
@@ -292,10 +301,11 @@ export function TopicScreen({
 interface TopicButtonProps extends LockedTopicProps {
   gate: PhraseGate;
   act: TopicAct | undefined;
+  onStart: (phrase: PhraseSummary) => void;
 }
 
 /** The one filled button of a Topic: its way on, or the way to the Thailand Pass. */
-function TopicButton({ topic, gate, act, focusReturn }: TopicButtonProps) {
+function TopicButton({ topic, gate, act, focusReturn, onStart }: TopicButtonProps) {
   const opener = useOpener(
     focusReturn,
     openerIn(phrasesOf(topic.id), gate === "locked" ? "pass" : "start"),
@@ -307,7 +317,11 @@ function TopicButton({ topic, gate, act, focusReturn }: TopicButtonProps) {
         to="/phrases/$id"
         params={{ id: act.phrase.id }}
         viewTransition={carryChange}
-        {...opener}
+        ref={opener.ref}
+        onClick={(event) => {
+          opener.onClick(event);
+          pressAct(act, onStart);
+        }}
         aria-label={act.name}
         data-settled={hydrated}
         className={cn(actClassName, hiddenForPlace)}

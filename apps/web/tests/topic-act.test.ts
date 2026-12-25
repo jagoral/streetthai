@@ -2,7 +2,7 @@ import type { TopicSummary } from "@streetthai/content";
 import { expect, test } from "vitest";
 import type { ListAccess } from "../src/billing/last-access.ts";
 import { nextOnHome } from "../src/features/topics/next-phrase.ts";
-import { topicAct } from "../src/features/topics/topic-act.ts";
+import { pressAct, topicAct } from "../src/features/topics/topic-act.ts";
 import type { Places } from "../src/features/topics/places.ts";
 import { topicCatalog } from "./topic-library.ts";
 
@@ -36,7 +36,9 @@ test("Continue opens the next new phrase of a Topic that was begun", () => {
 
 test("a Topic lists what is still new for as long as a new phrase stands before an opened one", () => {
   expect(actOf("greetings", ["takeaway"], free)).toMatchObject({
-    opens: "delicious",
+    text: "Start",
+    next: "How much is this?",
+    opens: "how-much",
     notOpened: [{ id: "how-much" }, { id: "delicious" }],
   });
   expect(actOf("greetings", ["takeaway", "delicious"], free)).toMatchObject({
@@ -62,6 +64,21 @@ test("a finished Topic leads on to where Home goes on, by the name of that Topic
     text: "Next: The Topic shopping",
     opens: "pay-by-card",
   });
+});
+
+test("a press on Start and on Continue begins the Topic, and the ways on from a finished one do not", () => {
+  expect(begunBy([])).toEqual(["Start", "how-much"]);
+  expect(begunBy(["how-much"])).toEqual(["Continue", "takeaway"]);
+  expect(begunBy(greetings)).toEqual(["Next: The Topic first-days"]);
+  expect(begunBy(everyFree)).toEqual(["Repeat this Topic"]);
+});
+
+test("a Topic that a Build-up finished leads to another Topic, never to itself", () => {
+  const places = { ...placesOf(["how-much", "takeaway"]), built: ["delicious"] };
+  const topic = topicNamed("greetings");
+  expect(topicAct({ topic, topics, gate: "open", access: free, places })?.text).toBe(
+    "Next: The Topic first-days",
+  );
 });
 
 test("a finished Topic repeats when nothing new is left that the Learner may open", () => {
@@ -105,6 +122,14 @@ function actOf(id: string, opened: readonly string[], access: ListAccess | undef
   if (act === undefined) return undefined;
   const { phrase, ...rest } = act;
   return { ...rest, opens: phrase.id };
+}
+
+function begunBy(opened: readonly string[]) {
+  const begun: string[] = [];
+  const topic = topicNamed("greetings");
+  const act = topicAct({ topic, topics, gate: "open", access: free, places: placesOf(opened) });
+  pressAct(act, ({ id }) => begun.push(id));
+  return [act?.text, ...begun];
 }
 
 function isRepeat(opened: readonly string[], hasPaidAccess: boolean): boolean | undefined {
