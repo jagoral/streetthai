@@ -6001,6 +6001,30 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "798a5e8d6bd78598d95366ff026650982480028bd67a752b6f8a079ce906849b",
+      "backTranslation": {
+        "line": "How many stops? (polite, male speaker; said on or about a bus. Without context, the word could also mean \"signs\")",
+        "replies": [
+          "Four stops. (polite, male speaker)",
+          "Just one more stop and we're there. (polite, male speaker)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "Reply 2 (\"One more stop, and you're there\") sounds like something said to a passenger who is already riding, while the card is placed at finding your bus, before the ride. It still answers the question, but a reply that gives the count from the boarding stop would fit the place better."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "how-many-times-a-day": [

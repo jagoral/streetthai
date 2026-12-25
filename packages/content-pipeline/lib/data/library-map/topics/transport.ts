@@ -55,12 +55,12 @@ export const transport: MapTopic = {
           meaning: "How many stops?",
           intent:
             "Ask how many stops it is to your place, which you show on your phone: how many, stop.",
-          hint: "The tip, in exactly these words: Show the place on your phone as you ask. On a train or the skytrain, ask gìi sà-tǎa-nii, how many stations.",
+          hint: "Keep the line, the Word Meanings and the first reply. The second reply: more, stop, only one, then, arrive, already (ìik bpâai diao gɔ̂ɔ tʉ̌ng lɛ́ɛo). Never put the words for stop and next side by side: the recorded voice says them wrongly. The tip, in exactly these words: Show the place on your phone as you ask. On a train or the skytrain, ask gìi sà-tǎa-nii, how many stations.",
           sentence: "question",
           to: "staff",
           verbs: [],
           warnings: [],
-          replies: ["Four stops.", "The next stop."],
+          replies: ["Four stops.", "One more stop, and you're there."],
         },
         {
           id: "when-next-one",
