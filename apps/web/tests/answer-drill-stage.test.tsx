@@ -100,6 +100,22 @@ test("Slower comes after the pick, plays the answer slowly at once, and is off a
   await expect.element(slower).toHaveAttribute("aria-pressed", "false");
 });
 
+test("after Slower another voice waits for Play, and Slower stays on for it", async () => {
+  const mounted = mountAnswers({ onStage: true });
+  const { audio } = mounted;
+  await answer(mounted);
+  await page.getByRole("button", { name: "Slower" }).click();
+  audio.finish();
+  const started = audio.started.length;
+  await page.getByRole("button", { name: "Male", exact: true }).click();
+  const other = page.getByRole("button", { name: "Play the answer, male voice" });
+  await expect.element(other).toHaveAttribute("aria-pressed", "false");
+  expect(audio.started).toHaveLength(started);
+  await other.click();
+  expect(audio.started).toHaveLength(started + 1);
+  expect(audio.speed).toBe(0.75);
+});
+
 test("the other voice says the same answer", async () => {
   const { audio } = mountAnswers({ onStage: true });
   await play().click();

@@ -68,7 +68,7 @@ export function AnswerQuestionScreen({
     audio,
     url,
     playsByItself,
-    playbackRate: slow.playbackRate,
+    replay: slow.options,
     motion,
   });
   const ride = useBallRide({ playback, line, motion });
@@ -83,10 +83,7 @@ export function AnswerQuestionScreen({
   const isFailed = playback.status === "failed";
   const isSilent = isFailed && !isAnswered;
   const playLabel = `Play the answer, ${voice} voice`;
-  const slower = {
-    slower: slow.isSlower,
-    onSlowerChange: (isSlower: boolean) => slow.turn(isSlower, playback),
-  };
+  const slower = { slower: slow.isSlower, onSlowerChange: slow.onSlowerChange };
 
   useEffect(() => {
     (isAnswered ? result : area).current?.focus({ preventScroll: true });

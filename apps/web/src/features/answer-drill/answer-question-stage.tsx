@@ -81,8 +81,8 @@ export function AnswerQuestionStage({
   const playback = useClipPlayback({
     audio,
     url: line.clip?.url,
-    autoPlay: plays,
-    playbackRate: slow.playbackRate,
+    ...slow.options,
+    autoPlay: plays || slow.options.autoPlay,
     onEnd: heard.hear,
   });
   const hops = useHops({ playback, window, motion });
@@ -125,6 +125,7 @@ export function AnswerQuestionStage({
   function changeVoice(next: Voice) {
     bend.current?.();
     setPlays(!isAnswered);
+    slow.rest();
     onVoiceChange(next);
   }
 
@@ -268,10 +269,7 @@ export function AnswerQuestionStage({
             }
           >
             {isAnswered && (
-              <StageSlower
-                slower={slow.isSlower}
-                onSlowerChange={(isSlower) => slow.turn(isSlower, playback)}
-              />
+              <StageSlower slower={slow.isSlower} onSlowerChange={slow.onSlowerChange} />
             )}
             {isAnswered && (
               <button

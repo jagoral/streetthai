@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
-import { useClipPlayback, type ClipPlayback } from "../../audio/use-clip-playback.ts";
+import {
+  useClipPlayback,
+  type ClipPlayback,
+  type ClipPlaybackOptions,
+} from "../../audio/use-clip-playback.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { afterTime } from "./after-time.ts";
 import { useLineSound, type LineSound } from "./sound-line.tsx";
@@ -11,8 +15,8 @@ export interface FirstHearingOptions {
   url: string;
   /** Plays the clip a moment after the question opens. */
   playsByItself: boolean;
-  /** How fast it plays, 1 by default. */
-  playbackRate?: number;
+  /** Another speed, and a start of the clip by something else than Play. */
+  replay?: Pick<ClipPlaybackOptions, "autoPlay" | "turn" | "playbackRate">;
   motion: RideMotion;
 }
 
@@ -30,12 +34,12 @@ export function useFirstHearing({
   audio,
   url,
   playsByItself,
-  playbackRate = 1,
+  replay,
   motion,
 }: FirstHearingOptions): FirstHearing {
   const heard = useHeard();
   const [waitsToPlay, setWaitsToPlay] = useState(playsByItself);
-  const playback = useClipPlayback({ audio, url, playbackRate, onEnd: heard.hear });
+  const playback = useClipPlayback({ audio, url, ...replay, onEnd: heard.hear });
   const sound = useLineSound(playback, motion);
   const { toggle, clipTime } = playback;
 
