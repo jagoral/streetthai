@@ -119,6 +119,8 @@ One **Topic** is one **Studio Pack**: its title, access, story, confirmed cultur
 
 A draft is published only when it holds exactly the approved items and the held cards Learners already have, so an old or partial draft takes nothing away from Learners. A published clip is used again only when its voice and its Thai are both equal; when only the Sound Spelling changed, the clip stays and is timed again.
 
+**A published clip that sounds wrong is taken again by name:** `content:voice <topic> --retake <clip>`, at most five clips at once. Nothing else is recorded in that run. The gate, the sound checks and the credit limit work as for a first take, so a held item gets no new sound. Learners keep the published clip until `content:publish` ships the draft. The new clip then has an address of its own, and the old one stays in storage.
+
 **Agents use the ElevenLabs and R2 keys only through `content:voice` and `content:publish`.** The keys are the owner's. The commands read them from the environment, and nobody prints, logs or commits them. No other ElevenLabs tool makes library audio, because only these commands pass the gate.
 
 ## Code derives every tone from the Thai letters and compares it with the Sound Spelling

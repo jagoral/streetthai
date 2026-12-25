@@ -362,6 +362,28 @@ describe("recording reads only what the owner merged", () => {
     expect(recorder.built).toEqual(["recorder"]);
   });
 
+  test("a retake that could pass the credit limit builds no recorder", async () => {
+    const { root, commit, push } = await repository();
+    await writeLibrary(root, settled(libraryOf(parseStudioPack(generatedPack()))));
+    const earlier = { characters: creditLimit - 14, credits: creditLimit - 14 };
+    await writeFile(join(root, libraryFiles.spending), JSON.stringify({ earlier }));
+    commit();
+    push();
+    const clip = "stop-here-female";
+    const good = { seed: 1, thai: "ค่ะ", credits: 9, transcript: "ค่ะ", lufs: -16 };
+    const takes = { [clip]: [{ ...good, durationMs: 900, problems: [] }] };
+    const run = { ...runOf("draft"), earlierReports: [{ id: "stop-here", failure: null, takes }] };
+    await recordTopic(root, run, fakeRecorder().create);
+    const recorder = fakeRecorder();
+    await expect(
+      recordTopic(root, { ...run, retakes: [clip] }, recorder.create),
+    ).rejects.toBeInstanceOf(CreditLimitError);
+    await expect(
+      recordTopic(root, { ...run, retakes: ["stop-here"] }, recorder.create),
+    ).rejects.toMatchObject({ name: "RecordingRefusedError" });
+    expect(recorder.built).toEqual([]);
+  });
+
   test("an unknown Topic builds no recorder", async () => {
     const { root, commit, push } = await repository();
     await writeLibrary(root, complete);

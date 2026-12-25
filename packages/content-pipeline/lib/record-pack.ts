@@ -9,7 +9,7 @@ import {
 } from "./map-lines.ts";
 import type { EarlierReport } from "./parse/item-report.ts";
 import type { ApprovedLibrary } from "./recording-gate.ts";
-import { reuseClips } from "./reuse-clips.ts";
+import { packToRecord } from "./retake.ts";
 import { voiceLine } from "./voicing.ts";
 
 export interface RecordingRequest {
@@ -20,6 +20,8 @@ export interface RecordingRequest {
   readonly earlierReports?: readonly EarlierReport[];
   /** Records only these items, for a sample to listen to. Such a draft cannot be published. */
   readonly only?: readonly string[];
+  /** Records exactly these published clips again, by clip name, and nothing else. */
+  readonly retakes?: readonly string[];
 }
 
 /** What it took to record one item. `failure` is null when every clip passed. */
@@ -41,10 +43,10 @@ export interface RecordedPack {
  * and one failing item never loses the others.
  */
 export async function recordPack(
-  { library, topicId, maxAttempts, earlierReports = [], only }: RecordingRequest,
+  { library, topicId, maxAttempts, earlierReports = [], only, retakes = [] }: RecordingRequest,
   adapters: RecordingAdapters,
 ): Promise<RecordedPack> {
-  const pack = onlyItems(await reuseClips(library.packOf(topicId), library.published), only);
+  const pack = onlyItems(await packToRecord(library, topicId, retakes), only);
   const reports: ItemReport[] = [];
 
   async function record<Item>(
@@ -59,7 +61,7 @@ export async function recordPack(
     let failure: string | null = null;
     try {
       recorded = await mapLines(item, (line, place) =>
-        voiceLine(line, place, { adapters, maxAttempts, takes, earlierTakes, isWord }),
+        voiceLine(line, place, { adapters, maxAttempts, takes, earlierTakes, retakes, isWord }),
       );
     } catch (error) {
       failure = error instanceof Error ? error.message : String(error);

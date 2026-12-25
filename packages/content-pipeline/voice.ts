@@ -25,11 +25,20 @@ import {
   type RunFfmpeg,
 } from "./index.ts";
 
-const [topicId, ...only] = parseArgs({ allowPositionals: true }).positionals;
+const {
+  positionals: [topicId, ...only],
+  values: { retake: retakes = [] },
+} = parseArgs({
+  allowPositionals: true,
+  options: { retake: { type: "string", multiple: true } },
+});
 if (topicId === undefined) {
   throw new PipelineSetupError(
-    "Name a Topic: bun run content:voice <topic>, and items for a sample: <topic> <id>...",
+    "Name a Topic: bun run content:voice <topic>, and items for a sample: <topic> <id>..., or a published clip to record again: <topic> --retake <clip>",
   );
+}
+if (retakes.length > 0 && only.length > 0) {
+  throw new PipelineSetupError("A sample and a retake are two runs. Name items or --retake clips.");
 }
 const folder = draftDir(topicId);
 const { pack, reports, held, credits } = await recordTopic(
@@ -38,6 +47,7 @@ const { pack, reports, held, credits } = await recordTopic(
     topicId,
     startedAt: new Date().toISOString(),
     earlierReports: await savedReports(join(folder, "reports")),
+    retakes,
     ...(only.length > 0 && { only }),
   },
   createRecorder,
