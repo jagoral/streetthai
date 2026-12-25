@@ -29,12 +29,18 @@
       {
         "id": "words-and-meanings",
         "title": "Words and meanings",
-        "phrases": ["what-does-this-mean", "i-remember", "ive-forgotten"]
+        "phrases": [
+          "what-does-this-mean",
+          "do-you-understand",
+          "i-understand",
+          "i-remember",
+          "ive-forgotten"
+        ]
       },
       {
         "id": "between-friends",
         "title": "Between friends",
-        "phrases": ["just-joking", "let-me-think"]
+        "phrases": ["can-you-do-it", "i-cant", "just-joking", "let-me-think"]
       }
     ],
     "bestKnown": "maybe"
@@ -3159,6 +3165,488 @@
       ]
     },
     {
+      "id": "do-you-understand",
+      "status": "generated",
+      "meaning": "Do you understand?",
+      "tip": "Ask a friend after you say something in Thai. Do not ask an older person, because it can sound like a teacher checking a pupil.",
+      "lines": {
+        "male": {
+          "thai": "เข้าใจไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kâo",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "jai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["understand", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opinions/do-you-understand-male-9a4b554d57fd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.52, 0.82, 1.02],
+              "ends": [0.52, 0.82, 1.02, 1.34],
+              "length": 1.52
+            }
+          }
+        },
+        "female": {
+          "thai": "เข้าใจไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "kâo",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "jai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["understand", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opinions/do-you-understand-female-f110dac07a82.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.48, 0.76, 0.98],
+              "ends": [0.4, 0.76, 0.98, 1.24],
+              "length": 1.52
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "I understand.",
+          "lines": {
+            "male": {
+              "thai": "เข้าใจแล้วครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kâo",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "jai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["understand", "now"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/opinions/do-you-understand-reply-1-male-66a6cf1a4e26.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.58, 0.88, 1.12],
+                  "ends": [0.58, 0.88, 1.12, 1.44],
+                  "length": 1.72
+                }
+              }
+            },
+            "female": {
+              "thai": "เข้าใจแล้วค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "kâo",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "jai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["understand", "now"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/opinions/do-you-understand-reply-1-female-1a99489f8380.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.48, 0.8, 1.06],
+                  "ends": [0.48, 0.8, 1.06, 1.4],
+                  "length": 1.7
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "No. Could you say it again?",
+          "lines": {
+            "male": {
+              "thai": "ไม่เข้าใจ ขออีกทีครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâo",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "jai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ìik",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["not", "understand", "may I have", "one more", "time"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/opinions/do-you-understand-reply-2-male-4ff500bfec00.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.46, 0.68, 1.78, 1.92, 2.12, 2.3],
+                  "ends": [0.46, 0.68, 1.1, 1.92, 2.12, 2.3, 2.54],
+                  "length": 2.69
+                }
+              }
+            },
+            "female": {
+              "thai": "ไม่เข้าใจ ขออีกทีค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâo",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "jai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ìik",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["not", "understand", "may I have", "one more", "time"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/opinions/do-you-understand-reply-2-female-103f299ab18e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.44, 0.74, 1.94, 2.2, 2.42, 2.68],
+                  "ends": [0.42, 0.74, 1.24, 2.18, 2.42, 2.68, 2.94],
+                  "length": 3.13
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "i-understand",
+      "status": "generated",
+      "meaning": "I understand.",
+      "tip": "Say it when somebody has explained something to you. If you did not follow, say mâi kâo-jai, I don't understand.",
+      "lines": {
+        "male": {
+          "thai": "เข้าใจแล้วครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kâo",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "jai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["understand", "now"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opinions/i-understand-male-a49fe314aa49.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.58, 0.88, 1.1],
+              "ends": [0.56, 0.88, 1.1, 1.44],
+              "length": 1.72
+            }
+          }
+        },
+        "female": {
+          "thai": "เข้าใจแล้วค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kâo",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "jai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["understand", "now"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opinions/i-understand-female-57f8b57e5537.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.46, 0.78, 1.04],
+              "ends": [0.46, 0.78, 1.04, 1.38],
+              "length": 1.7
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Very good!",
+          "lines": {
+            "male": {
+              "thai": "เก่งมากครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "gèng",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["skilled", "very"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/opinions/i-remember-reply-1-male-1bd58c7280e4.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.54, 0.98],
+                  "ends": [0.5, 0.96, 1.34],
+                  "length": 1.54
+                }
+              }
+            },
+            "female": {
+              "thai": "เก่งมากค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "gèng",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["skilled", "very"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/opinions/i-remember-reply-1-female-90e41f66cb4c.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.54, 1.02],
+                  "ends": [0.52, 1.02, 1.36],
+                  "length": 1.59
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Good!",
+          "lines": {
+            "male": {
+              "thai": "ดีแล้วครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["good", "now"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/im-good-reply-1-male-f5bc4b2f9d97.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.36, 0.66, 0.9],
+                  "ends": [0.66, 0.9, 1.34],
+                  "length": 1.72
+                }
+              }
+            },
+            "female": {
+              "thai": "ดีแล้วค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["good", "now"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/im-good-reply-1-female-200fa04f4778.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.56, 0.98],
+                  "ends": [0.56, 0.98, 1.38],
+                  "length": 1.65
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "i-remember",
       "status": "generated",
       "meaning": "I remember.",
@@ -3613,6 +4101,458 @@
                   "starts": [0.2, 0.52, 0.76, 0.96, 1.2, 1.38],
                   "ends": [0.52, 0.74, 0.96, 1.2, 1.38, 1.66],
                   "length": 1.99
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "can-you-do-it",
+      "status": "generated",
+      "meaning": "Can you do it?",
+      "tip": "Point at the thing as you ask. For another skill, change only the first word: kǐan dâai mái, can you write it?",
+      "lines": {
+        "male": {
+          "thai": "ทำได้ไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "tam",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["do", "can", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opinions/can-you-do-it-male-cf1a9a4fe174.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.5, 0.8, 1],
+              "ends": [0.5, 0.8, 0.98, 1.3],
+              "length": 1.54
+            }
+          }
+        },
+        "female": {
+          "thai": "ทำได้ไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "tam",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["do", "can", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opinions/can-you-do-it-female-283be3681b3e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.48, 0.8, 1],
+              "ends": [0.48, 0.78, 1, 1.28],
+              "length": 1.54
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Yes, I can.",
+          "lines": {
+            "male": {
+              "thai": "ได้ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["can"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/turn-left-here-reply-1-male-0b006adf0a67.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.66],
+                  "ends": [0.64, 1.06],
+                  "length": 1.41
+                }
+              }
+            },
+            "female": {
+              "thai": "ได้ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["can"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/turn-left-here-reply-1-female-1f6883a32e2d.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.7],
+                  "ends": [0.68, 1.02],
+                  "length": 1.33
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "No, I can't.",
+          "lines": {
+            "male": {
+              "thai": "ทำไม่ได้ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "tam",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["do", "not", "can"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/opinions/can-you-do-it-reply-2-male-ef548238675d.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.44, 0.64, 1.02],
+                  "ends": [0.44, 0.64, 1, 1.36],
+                  "length": 1.65
+                }
+              }
+            },
+            "female": {
+              "thai": "ทำไม่ได้ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "tam",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["do", "not", "can"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/opinions/can-you-do-it-reply-2-female-fc88d094d48c.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.42, 0.62, 1.04],
+                  "ends": [0.42, 0.62, 1.04, 1.3],
+                  "length": 1.57
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "i-cant",
+      "status": "generated",
+      "meaning": "I can't.",
+      "tip": "It means you are not able to, not that you refuse. To say you can't write it, say kǐan mâi dâai.",
+      "lines": {
+        "male": {
+          "thai": "ทำไม่ได้ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "tam",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["do", "not", "can"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opinions/i-cant-male-276203957a3b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.44, 0.64, 1.02],
+              "ends": [0.44, 0.64, 1, 1.34],
+              "length": 1.67
+            }
+          }
+        },
+        "female": {
+          "thai": "ทำไม่ได้ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "tam",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["do", "not", "can"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opinions/i-cant-female-e4aa909ffdc1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.42, 0.62, 1.04],
+              "ends": [0.42, 0.6, 1.04, 1.3],
+              "length": 1.59
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Never mind.",
+          "lines": {
+            "male": {
+              "thai": "ไม่เป็นไรครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "bpen",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["never mind"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/sorry-reply-1-male-67e89d0554d0.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.32, 0.52, 0.76, 1.08],
+                  "ends": [0.52, 0.74, 1.08, 1.42],
+                  "length": 1.65
+                }
+              }
+            },
+            "female": {
+              "thai": "ไม่เป็นไรค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "bpen",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["never mind"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/sorry-reply-1-female-483a18814007.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.44, 0.68, 1.06],
+                  "ends": [0.44, 0.68, 1.06, 1.38],
+                  "length": 1.65
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "I'll help you.",
+          "lines": {
+            "male": {
+              "thai": "เดี๋ยวช่วยนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "chûai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["in a moment", "help", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/opinions/i-cant-reply-2-male-ba0e9c7382a9.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.6, 0.94, 1.1],
+                  "ends": [0.6, 0.94, 1.08, 1.4],
+                  "length": 1.54
+                }
+              }
+            },
+            "female": {
+              "thai": "เดี๋ยวช่วยนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "chûai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["in a moment", "help", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/opinions/i-cant-reply-2-female-6af1fd53767e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.6, 0.96, 1.12],
+                  "ends": [0.6, 0.94, 1.12, 1.44],
+                  "length": 1.75
                 }
               }
             }
