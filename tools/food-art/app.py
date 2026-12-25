@@ -3,11 +3,11 @@ import pathlib,re
 from art import dish_art
 APP=pathlib.Path(__file__).resolve().parents[2]/'apps/web/src/features/food/pictures'
 # The dish of the app, the drawing, and what the order of the app names. Boat noodles are missing: the app orders them with pork, and the drawing has beef.
-# Khao man gai and joke are missing too: they are drawn (chicken-rice, rice-porridge), but newcomers could not read them well enough at 72 px.
+# Six more are drawn but missing, because newcomers could not read them well enough at 72 px: khao man gai (chicken-rice), joke (rice-porridge), larb moo (larb), nam tok moo (nam-tok), rad na (rad-na) and pad pak boong (morning-glory).
 DISHES={'pad-kra-pao':('holy-basil',{}),'khao-soi':('khao-soi',{}),'som-tam':('papaya-salad',{}),'pad-thai':('pad-thai',{'shrimp':True}),'tom-yum-goong':('tom-yum',{}),'tom-kha-gai':('tom-kha',{}),
  'green-curry':('green-curry',{}),'panang-curry':('panang-curry',{}),'gai-yang':('grilled-chicken',{}),'pad-see-ew':('pad-see-ew',{}),'khao-kai-jiao':('omelette-rice',{}),'mango-sticky-rice':('mango-sticky-rice',{}),
  'massaman-curry':('massaman-curry',{}),'khao-pad':('fried-rice',{}),'khao-kha-moo':('pork-leg-rice',{}),'moo-ping':('grilled-pork-sticks',{}),'khao-mok-gai':('chicken-biryani',{}),
- 'tom-yum-noodles':('tom-yum-noodles',{}),'thai-iced-tea':('iced-tea',{})}
+ 'tom-yum-noodles':('tom-yum-noodles',{}),'thai-iced-tea':('iced-tea',{}),'kana-moo-krob':('kale-crispy-pork',{}),'sai-krok-isan':('isan-sausage',{})}
 COLOURS={'rim':('#a3b5d0','#6a6a73'),'plate':('#dfe7f2','#2f2f34'),'bowl':('#8197b8','#4d4d55'),'spoon':('#a9bad3','#dcdce4'),'white':('#ffffff','#f6f6f9'),'rice':('#a9bad3','#cfcfd9'),
  'rice2':('#e6ebf3','#f3f3f6'),'herb':('#9dae5e','#aebd74'),'sprout':('#fffef2','#f7f6e6'),'sprout2':('#c3c78e','#d9dcb4'),'gap':('#c9d5e6','#bdbdc9'),'glass':('#8fa3c0','#b9b9c6')}   # light, dark
 SIZES={'large':88,'small':72}   # px on the phone; from 76 down food.py draws the simpler one
