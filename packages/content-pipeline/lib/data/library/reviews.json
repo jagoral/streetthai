@@ -41,6 +41,27 @@
       "date": "2026-12-25"
     }
   ],
+  "a-little-sad": [
+    {
+      "textHash": "5c4fdccd107703047dc8070643485826c1afd05d238d065a979a3af47e23cd18",
+      "backTranslation": {
+        "line": "I'm a little sad.",
+        "replies": ["What's wrong?", "It's all right, okay? (comforting)"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "a-towel": [
     {
       "textHash": "6de2d2c84d27dfd0eff16fac09919ba92cd2de78ec421980925dca32d5c12bb1",
@@ -529,6 +550,27 @@
       "problems": [
         "The card is set in the part about your name, but the second reply says where the person is from. It fits only if the question just asked was about home, so in this scene it does not answer the line."
       ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "are-you-tired": [
+    {
+      "textHash": "00367d9db9c815eaacfe9935dec5f662652a1e7acdea061a791f7d35a5a49b85",
+      "backTranslation": {
+        "line": "Are you tired?",
+        "replies": ["A little.", "I'm not tired at all."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
       "better": null,
       "date": "2026-12-25"
     }
@@ -3124,6 +3166,27 @@
       "date": "2026-12-25"
     }
   ],
+  "do-you-like-films": [
+    {
+      "textHash": "05155a14c6128a94b1c989033cccc901c958020ebfb1c3c257d6949028bfcf83",
+      "backTranslation": {
+        "line": "Do you like watching movies?",
+        "replies": ["I like it a lot.", "I don't really like it."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "doesnt-work": [
     {
       "textHash": "687af97bc20e7ae284fa6647b340a9b5d446f42881dd13e0545134ea3d1d6b92",
@@ -3294,6 +3357,27 @@
       "backTranslation": {
         "line": "I don't know either.",
         "replies": ["That's all right.", "Let's go and ask someone else."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "dont-like-running": [
+    {
+      "textHash": "f97ee18141f1f94bb6783fb3b6717fc6a79ec3eaf079e76e30e8890f870462d5",
+      "backTranslation": {
+        "line": "I don't like running.",
+        "replies": ["I don't like it either.", "Why is that? / Why not?"]
       },
       "scores": {
         "meaning": 2,
@@ -3676,6 +3760,27 @@
       "problems": [
         "The goal is to ask what to pay this month, but neither reply gives an amount: the first gives the price per unit, which fits the question before renting, and the second says the bill has not come. One reply should be a total in baht."
       ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "ever-been-to-chiang-mai": [
+    {
+      "textHash": "60318d66410082eb837e3a2407c00e1e8d6e8bf0fb8239cbcb4bca8d8cc67f7d",
+      "backTranslation": {
+        "line": "Have you ever been to Chiang Mai?",
+        "replies": ["Yes, I have (done that before).", "Not yet, I never have."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
       "better": null,
       "date": "2026-12-25"
     }
@@ -5725,12 +5830,54 @@
       "date": "2026-12-24"
     }
   ],
+  "id-like-to-go": [
+    {
+      "textHash": "a65febe061de41366d65ad55cbda6f0996baf1a843a3bb2ada5ad0d50ce9bd08",
+      "backTranslation": {
+        "line": "I want to go.",
+        "replies": ["Let's go together, okay?", "Go in the cool season, okay?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "im-a-teacher": [
     {
       "textHash": "f7a309ab15d162aeac74af4167f636793976506fb1f431ea899583903579dbe7",
       "backTranslation": {
         "line": "I'm a teacher. (polite, male speaker)",
         "replies": ["What do you teach?", "Oh, do you teach in Thailand?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "im-bored": [
+    {
+      "textHash": "c06b33053267a03ca23255279f99b868a8db2aeb0496c9b20cb772c26365dd67",
+      "backTranslation": {
+        "line": "I'm bored.",
+        "replies": ["Shall we go out somewhere?", "I'm bored too."]
       },
       "scores": {
         "meaning": 2,
@@ -5805,6 +5952,27 @@
       ],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "im-happy": [
+    {
+      "textHash": "9b21954bdbe546c46741abcdc5b0fc9adcea09fcd5d3cf2b3d92253a1213f5cd",
+      "backTranslation": {
+        "line": "I'm very glad.",
+        "replies": ["I'm glad too.", "What is it? / What's up?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "im-lost": [
@@ -5884,6 +6052,29 @@
       },
       "problems": [
         "The Word Meaning \"okay?\" for the softening particle makes the line look like a request for permission, while the card's meaning is a plain announcement, \"I'm off!\". Describe it as a word that softens the line."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "im-sleepy": [
+    {
+      "textHash": "1c46e6a5194a3650413a555b50ce04dc7e181d36911fe8c37723d0e812de22fe",
+      "backTranslation": {
+        "line": "I'm sleepy.",
+        "replies": ["Go home and rest, okay?", "Do you want some coffee?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The learner's goal says \"sleepy, sleep\", but the line has only the word for sleepy. The line itself is right; the description of the goal is out of date."
       ],
       "better": null,
       "date": "2026-12-25"
@@ -6363,6 +6554,30 @@
       "backTranslation": {
         "line": "Is it far?",
         "replies": ["It's not far.", "It's fairly far, you know. You'd better take a taxi."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "is-it-fun": [
+    {
+      "textHash": "f86afa480f7ec8d23c33efee036be7991313d50396f74c0674b8c03b7f3c3705",
+      "backTranslation": {
+        "line": "Is it fun? / Was it fun?",
+        "replies": [
+          "It's really fun. / It was really fun.",
+          "It's not much fun. / It wasn't much fun."
+        ]
       },
       "scores": {
         "meaning": 2,
@@ -7421,6 +7636,69 @@
       "date": "2026-12-24"
     }
   ],
+  "like-cooking": [
+    {
+      "textHash": "d06db28ff52c329d23bcbdcb0beba9a16d463b5c376e5d35c2df2951fd2c9313",
+      "backTranslation": {
+        "line": "I like cooking.",
+        "replies": ["What can you make? / What things can you do?", "I like it too."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "Reply 1 asks what the learner can cook with the general word for \"can\". For a learned skill such as cooking, a local more often uses the word for \"know how to\". As written it can also be heard as \"what are you able to do?\"."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "a111ef036f19d2a28575edbe5d140c739a631ec2dbba58b6079b52bf4f4e5266",
+      "backTranslation": {
+        "line": "I like cooking.",
+        "replies": ["What do you know how to make?", "I like it too."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "like-it-a-lot": [
+    {
+      "textHash": "2025f022878eb38a62b4ca443a439d5ba617eceacfed591b46d2cb2aff5a9fbc",
+      "backTranslation": {
+        "line": "I like it a lot.",
+        "replies": ["Really?", "What do you like most?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "like-mango-best": [
     {
       "textHash": "d5bfe2018f59c3ea5df3a904f6ecdac970a83a2a77fdf495fc0cd4a589a82290",
@@ -7440,6 +7718,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "like-music": [
+    {
+      "textHash": "1d2de20914fa89ce029ecdf4e79274d42a1ef4e7eafa038da590389e8c7cd83c",
+      "backTranslation": {
+        "line": "I like listening to music.",
+        "replies": ["What kind of music?", "Do you like Thai songs?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "like-thailand": [
@@ -8274,6 +8573,27 @@
       "problems": [
         "The English of the first reply, \"Yes, please.\", leaves out what the Thai says: \"Yes, let me have a look at it, please.\" The learner would not know that the clerk is asking to see the passport."
       ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "never-been": [
+    {
+      "textHash": "f60d6deda9159f7b065c1f1f3e9684cee77b8bfa313aa841dbfb9367b1244bec",
+      "backTranslation": {
+        "line": "No, I never have.",
+        "replies": ["You should try going.", "Do you want to go?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
       "better": null,
       "date": "2026-12-25"
     }
@@ -15597,6 +15917,27 @@
       "date": "2026-12-25"
     }
   ],
+  "what-do-you-like-doing": [
+    {
+      "textHash": "74b4688cfc3c839d0ddc465d787ec7dee13b86670a3d673ecedce60eaade2a8e",
+      "backTranslation": {
+        "line": "What do you like to do?",
+        "replies": ["I like cooking.", "I like going out / travelling."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "what-does-this-mean": [
     {
       "textHash": "c63b8462a4a68d4329df497ee793be814b5d5e1dde686dfa64552cad9072a4bd",
@@ -16488,6 +16829,27 @@
       "date": "2026-12-25"
     }
   ],
+  "word-afraid": [
+    {
+      "textHash": "1063f06e5c4ac4a2ff567b5be6f2acf1057923dff61e2b64dabe36c8401ef2e2",
+      "backTranslation": {
+        "line": "to be afraid, scared",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-after-word": [
     {
       "textHash": "ad4269c24385783b6f7f68aff7375d410355a25ec31e2d7f8f89ef39cd726b68",
@@ -16635,6 +16997,27 @@
       "problems": [
         "This word is correct but sounds formal or written. In everyday Bangkok speech people mostly join nouns with the word for \"with\" and add items with \"and then\". The card does not say so."
       ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-angry": [
+    {
+      "textHash": "31bae29abfd45bdb524ae202147b8bb04d78d9740fb4b6575f627133131846fc",
+      "backTranslation": {
+        "line": "angry",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
       "better": null,
       "date": "2026-12-25"
     }
@@ -17036,6 +17419,48 @@
       "date": "2026-12-25"
     }
   ],
+  "word-bored": [
+    {
+      "textHash": "f073a9a08f379dc18915dfdc6f77563162b641c0148d81d48599ce3939d37dd1",
+      "backTranslation": {
+        "line": "bored, fed up",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-boss": [
+    {
+      "textHash": "af82b49ea28bbbc6220df7894e2ec8e41d437973e8264ba43197cbca3e864e48",
+      "backTranslation": {
+        "line": "boss, supervisor, head of a team",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-bus": [
     {
       "textHash": "b79b83e08767f39c4c7c2966ad95a3ed2dc37ef7564374a3246794f74176483b",
@@ -17269,6 +17694,27 @@
       "date": "2026-12-24"
     }
   ],
+  "word-child-young-person": [
+    {
+      "textHash": "b6d60f8c61e19dfae341febe73343eb95364dc44aa5e1bc73f88f20c5cbcc958",
+      "backTranslation": {
+        "line": "child, kid",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-clean": [
     {
       "textHash": "8de06548a013f38f71e2a1e2dd45bb5cf49ab1e9a637d828bf43b4c1f754bbb2",
@@ -17353,6 +17799,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-cooking": [
+    {
+      "textHash": "b2beba6c2d7558b0de7d35d8a303e956fbe7b922aa039eaf729c8b9a94edba9d",
+      "backTranslation": {
+        "line": "to cook, make food",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-count-bottles": [
@@ -18242,6 +18709,48 @@
       "date": "2026-12-24"
     }
   ],
+  "word-everyone": [
+    {
+      "textHash": "78087b003433d28b458f1ce57de54b3b696362a3b0afe08ff0d9c87a0358b789",
+      "backTranslation": {
+        "line": "everyone",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-excited": [
+    {
+      "textHash": "705fedfa3af95ea5fa27dd67d80c51101fb2523dfaf3749b7b42b515626e9820",
+      "backTranslation": {
+        "line": "excited (can also mean nervous with anticipation)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-fan": [
     {
       "textHash": "0b02518435b7462f1b79022c1e0b370135907e921f3bac51e469c3a148138815",
@@ -18345,6 +18854,48 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-football": [
+    {
+      "textHash": "5e49ca5776b9465c36bda2d137dafabbd468b644369ccff5c1a5c3744119a9b9",
+      "backTranslation": {
+        "line": "to play football (literally kick a ball)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-foreigner": [
+    {
+      "textHash": "00409d0c6be974b164ce3739530f44d79992ca472793a514f00ce66cc3077c81",
+      "backTranslation": {
+        "line": "foreigner (a person from another country)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-four": [
@@ -18476,6 +19027,48 @@
       "textHash": "37d7a0c40f8fa987b6c73221ca707c8a3c241c089e1ddc1044cab57a8b7da463",
       "backTranslation": {
         "line": "refrigerator; fridge",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-friend": [
+    {
+      "textHash": "25a670710d1ffa111b95a6aa6de906ea3b39bf42d72082b69496921f138516a0",
+      "backTranslation": {
+        "line": "friend",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-full": [
+    {
+      "textHash": "5986c532388cbd7603c0b39715cf21e6f4ddc8b99fc1eea25d6928a361f49ae7",
+      "backTranslation": {
+        "line": "full (having eaten enough)",
         "replies": []
       },
       "scores": {
@@ -18639,6 +19232,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-happy": [
+    {
+      "textHash": "2da0e68284c843fb705a5539667c1c3bb86fe5fd92e5d0724fa73c1f55cf15de",
+      "backTranslation": {
+        "line": "glad, happy (about something)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-heavy": [
@@ -18807,6 +19421,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-hungry": [
+    {
+      "textHash": "717105a70b69e5efdca53a6bda4fd3a01e8cd2c73263c8c1bf82646fc5d98ef7",
+      "backTranslation": {
+        "line": "hungry",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-husband": [
@@ -19042,11 +19677,53 @@
       "date": "2026-12-25"
     }
   ],
+  "word-listening-to-music": [
+    {
+      "textHash": "c03cc5c38df49aea912485cd8e6bd2ffc9f4d1610b45b9c1a53aaea71831187e",
+      "backTranslation": {
+        "line": "to listen to music",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-long-length": [
     {
       "textHash": "c38a46eb580b073f925c40129e41daed0220026adee413fb886dc681f7090233",
       "backTranslation": {
         "line": "Long",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-man": [
+    {
+      "textHash": "f8a2942d7f8a1c503698a7142bdc1bc4446a1185ca08ebc38fe06e76778726a7",
+      "backTranslation": {
+        "line": "man, male",
         "replies": []
       },
       "scores": {
@@ -19250,6 +19927,27 @@
       "problems": [
         "On its own this names the stand, or the group of riders who wait there, as much as the motorbike taxi itself. The card should say so, for example \"motorbike taxi (at a stand)\"."
       ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-neighbour": [
+    {
+      "textHash": "07d26709b0fa9c1a13af0660abcca65ac273a17a8db5577567192dbf95c1a33c",
+      "backTranslation": {
+        "line": "neighbour",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
       "better": null,
       "date": "2026-12-25"
     }
@@ -19947,6 +20645,27 @@
       "date": "2026-12-24"
     }
   ],
+  "word-reading": [
+    {
+      "textHash": "dcc34e161c27d974b729f5e6349f6b3bf482f88aea301ed2b76a6e9a05a4016e",
+      "backTranslation": {
+        "line": "to read (a book); also to study",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-red": [
     {
       "textHash": "f40fd42021004f8e881e5dc45efa55ef08446e96c7fa14983ea6a5d50a8c8e3a",
@@ -20015,6 +20734,48 @@
       "textHash": "5b24132c582d6cb0135e7064307bd4f9ef6b056d4327855e676b972563be23d2",
       "backTranslation": {
         "line": "right (the side)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-run": [
+    {
+      "textHash": "fc82076905a29dadf7e22ce23fbd22d6d93feaeae44d406c846a66ba93f94ae2",
+      "backTranslation": {
+        "line": "to run",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-sad": [
+    {
+      "textHash": "f524c14196ff1c35320b05cae5d50e5a207fc40968d1d0e4529c29d2adf107e8",
+      "backTranslation": {
+        "line": "sad",
         "replies": []
       },
       "scores": {
@@ -20260,6 +21021,27 @@
       "date": "2026-12-25"
     }
   ],
+  "word-sing": [
+    {
+      "textHash": "7d3e6e7cdc8841e56722bb070b34b926c08a884529ad3a4685239fda4d94979f",
+      "backTranslation": {
+        "line": "to sing (a song)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-six": [
     {
       "textHash": "07eeae8349d596dd69dd354ed5ecab5025564cef6ed89fe707de6b6c4947e16f",
@@ -20321,6 +21103,27 @@
       "problems": [
         "The word covers every electric city train, the underground metro too, not only the skytrain. The card's meaning is too narrow."
       ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-sleepy": [
+    {
+      "textHash": "19886014c9ae463b24b7965faa8743daaae187f50750f90f8108ec82f11741b8",
+      "backTranslation": {
+        "line": "sleepy",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
       "better": null,
       "date": "2026-12-25"
     }
@@ -20535,11 +21338,53 @@
       "date": "2026-12-25"
     }
   ],
+  "word-swim": [
+    {
+      "textHash": "c326b629091a23e29937d04a067b6b17aba41407f28418fc25491c97272d1ec0",
+      "backTranslation": {
+        "line": "to swim",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-table": [
     {
       "textHash": "d20d7989cc91dcfe279c14bc1d2a359d4de608ea5c7cbe89acc1d676268b22b0",
       "backTranslation": {
         "line": "table; desk",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-taking-photos": [
+    {
+      "textHash": "4ca10d673dcb9a6a25e8cca51efe207a3ac864831ef525ed6f75556f3eab1be6",
+      "backTranslation": {
+        "line": "to take a photo, take pictures",
         "replies": []
       },
       "scores": {
@@ -20789,6 +21634,27 @@
       "date": "2026-12-25"
     }
   ],
+  "word-thirsty": [
+    {
+      "textHash": "876d19de0a091347101e1fa608001a4e9d8a1bdfc6733e01943e5395f6aaccfc",
+      "backTranslation": {
+        "line": "thirsty",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-thousand": [
     {
       "textHash": "5cb9e61643b0079646fadd9b801c4c61bd54f92f31437072a828d22cc59bfd76",
@@ -20850,6 +21716,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-tired": [
+    {
+      "textHash": "e86c641eb6d02e99394a471c23b3871228173c97e493a6f9a3ec0677500a2f23",
+      "backTranslation": {
+        "line": "tired, worn out",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-tissues": [
@@ -21004,6 +21891,27 @@
       "textHash": "0489fc21c0a69ca3f8511e66d6b705dde5daa12ec02049aa11a017d590d37edc",
       "backTranslation": {
         "line": "train station",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-travel": [
+    {
+      "textHash": "7d45f2a138a08f4e70d9f88dd39ec7c2b5c52be1aebc9ca764bc28271d765107",
+      "backTranslation": {
+        "line": "to go out for fun, go on a trip",
         "replies": []
       },
       "scores": {
@@ -21207,6 +22115,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-watching-films": [
+    {
+      "textHash": "b7bca30c73ca2308a24c8161afc350d831e2038542524d92ecb326b62c2b7e46",
+      "backTranslation": {
+        "line": "to watch a movie",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-watermelon": [
@@ -21482,6 +22411,48 @@
       "date": "2026-12-25"
     }
   ],
+  "word-woman": [
+    {
+      "textHash": "af2e4041119d266b1ec6cc92ab007cc7bfe3d29cefd55d47ebb4f1252f5ded42",
+      "backTranslation": {
+        "line": "woman, female",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-worried": [
+    {
+      "textHash": "e847290ba669ae077d786ea2fc1c3b8f94fdf530fdffa6b1b1031b0ae7417311",
+      "backTranslation": {
+        "line": "worried, anxious",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-yellow": [
     {
       "textHash": "1825c6e541a64f7cf25fa7b2d12a483c0e4b7c9efeeb9bcc86b11aa7b80f66fa",
@@ -21522,6 +22493,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-yoga": [
+    {
+      "textHash": "b99b2a6501343aaff2279ec1517fa4ae0de79ea46ea0624183f3ae9e96a31254",
+      "backTranslation": {
+        "line": "to do yoga",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-younger-brother": [
@@ -21776,6 +22768,48 @@
       "backTranslation": {
         "line": "Please write it down for me.",
         "replies": ["Sure, go ahead. / Of course.", "Here you are."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "yes-i-have": [
+    {
+      "textHash": "14dd1d92bca4e8c3b0a68287b7b3ab8f26d024459485ba8656aae576c9247c62",
+      "backTranslation": {
+        "line": "Yes, I have (done that before).",
+        "replies": ["Do you like it? / Did you like it?", "How many times so far?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The Word Meaning says \"have before\", but the tip explains the same word as \"ever\". Use one meaning for the word in both places; \"have before\" is also hard to read on its own."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "7dd5bacd4c6e47107f84812c85f16aba27aeadbaf4e9867b65b7b01e5e9f615d",
+      "backTranslation": {
+        "line": "Yes, I have (done that before).",
+        "replies": ["Do you like it? / Did you like it?", "How many times so far?"]
       },
       "scores": {
         "meaning": 2,

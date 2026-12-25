@@ -19,7 +19,7 @@ export const wordsThatStandAlone: readonly string[] = [
 ];
 
 /** Real words that only look like a glued ending. */
-export const wordsWithSuchAnEnding: readonly string[] = ["ชนะ", "ผ้าไหม"];
+export const wordsWithSuchAnEnding: readonly string[] = ["ชนะ", "ผ้าไหม", "โยคะ"];
 
 export const malePronoun = "ผม";
 

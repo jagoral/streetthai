@@ -123,7 +123,7 @@ describe("checkPhrase", () => {
   });
 
   test("allows words that only look like a glued ending or a known word", () => {
-    const line = withWord("ชนะ=chá:h-ná:h ผ้าไหม=pâa:f-mǎi:r ไหม้=mâi:f");
+    const line = withWord("ชนะ=chá:h-ná:h ผ้าไหม=pâa:f-mǎi:r ไหม้=mâi:f โยคะ=yoo:m-ká:h");
     expect(checkPhrase(statementBrief, generated({ line }))).toMatchObject({ ok: true });
   });
 
