@@ -2,11 +2,12 @@
 
 Dishes and drinks as inline SVG, drawn in code. No image files, no generated pictures.
 
-**In the app:** the Food list on a phone shows 26 of them. `python3 app.py`, then `bun fmt`, writes them to `apps/web/src/features/food/pictures/`, one file per dish with the drawings for 88 and 72, and the colours of both themes in `colours.css`. The other screens do not show pictures yet.
+**In the app:** the Food list on a phone shows 29 of them. `python3 app.py`, then `bun fmt`, writes them to `apps/web/src/features/food/pictures/`, one file per dish with the drawings for 88 and 72, and the colours of both themes in `colours.css`. The other screens do not show pictures yet.
 
 - `DISHES` in `app.py` says which drawing belongs to which dish of the app. The drawing must show what the order names: pad thai has shrimp because the order asks for it, and boat noodles use `boat-noodles-pork`, because the order is with pork and the older `boat-noodles` has beef.
-- Two dishes are drawn but not shown, because newcomers scored them under 8.5 (the lowest score allowed) and could not read them at 72 px: joke (`rice-porridge`, 7.9) and rad na (`rad-na`, 6.9). Sticky rice and hoi tod have no drawing here yet.
-- Larb moo (`larb`), nam tok moo (`nam-tok`) and pad pak boong (`morning-glory`) are below the bar too (averages 8.83, 8.82 and 8.70; newcomers 8.2, 8.15 and 8.1). They are shown on the owner's word of 25 December 2026. The bar stays the same for later pictures.
+- Rad na (`rad-na`) is drawn but not shown: average 8.47, newcomers 7.42. At 72 px its noodles read as onion or squid. It stays in the list without a picture, as the owner agreed on 25 December 2026.
+- Larb moo (`larb`), nam tok moo (`nam-tok`) and pad pak boong (`morning-glory`) are below the bar too (averages 8.83, 8.82 and 8.70; newcomers 8.2, 8.15 and 8.1). They are shown on the owner's word of 25 December 2026.
+- Sticky rice (`sticky-rice`), joke (`rice-porridge`) and hoi tod (`hoi-tod`) are below the bar as well (averages 8.79, 8.76 and 8.75; newcomers 8.08, 7.98 and 8.25), on the owner's word of the same day. The bar, an average of 9.0 with no score below 8.5, stays the same for later pictures.
 - **The app has no allergy or diet setting yet.** The change that adds one must also hide these pictures when any card or diet is on.
 
 | File | What it is |

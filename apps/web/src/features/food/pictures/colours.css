@@ -12,6 +12,9 @@
   --dish-sprout2: #c3c78e;
   --dish-gap: #c9d5e6;
   --dish-glass: #8fa3c0;
+  --dish-bag: #667282;
+  --dish-film: #c0c5cc;
+  --dish-film-clear: #c0c5cccc;
 }
 
 .dark {
@@ -27,4 +30,7 @@
   --dish-sprout2: #d9dcb4;
   --dish-gap: #bdbdc9;
   --dish-glass: #b9b9c6;
+  --dish-bag: #959ca6;
+  --dish-film: #a9b0ba;
+  --dish-film-clear: #a9b0ba73;
 }

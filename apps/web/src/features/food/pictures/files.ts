@@ -2,6 +2,8 @@
 import boatNoodles from "./boat-noodles.svg?url&no-inline";
 import gaiYang from "./gai-yang.svg?url&no-inline";
 import greenCurry from "./green-curry.svg?url&no-inline";
+import hoiTod from "./hoi-tod.svg?url&no-inline";
+import joke from "./joke.svg?url&no-inline";
 import kanaMooKrob from "./kana-moo-krob.svg?url&no-inline";
 import khaoKaiJiao from "./khao-kai-jiao.svg?url&no-inline";
 import khaoKhaMoo from "./khao-kha-moo.svg?url&no-inline";
@@ -21,6 +23,7 @@ import padThai from "./pad-thai.svg?url&no-inline";
 import panangCurry from "./panang-curry.svg?url&no-inline";
 import saiKrokIsan from "./sai-krok-isan.svg?url&no-inline";
 import somTam from "./som-tam.svg?url&no-inline";
+import stickyRice from "./sticky-rice.svg?url&no-inline";
 import thaiIcedTea from "./thai-iced-tea.svg?url&no-inline";
 import tomKhaGai from "./tom-kha-gai.svg?url&no-inline";
 import tomYumGoong from "./tom-yum-goong.svg?url&no-inline";
@@ -30,6 +33,8 @@ export const dishPictureFiles: Readonly<Record<string, string>> = {
   "boat-noodles": boatNoodles,
   "gai-yang": gaiYang,
   "green-curry": greenCurry,
+  "hoi-tod": hoiTod,
+  joke: joke,
   "kana-moo-krob": kanaMooKrob,
   "khao-kai-jiao": khaoKaiJiao,
   "khao-kha-moo": khaoKhaMoo,
@@ -49,6 +54,7 @@ export const dishPictureFiles: Readonly<Record<string, string>> = {
   "panang-curry": panangCurry,
   "sai-krok-isan": saiKrokIsan,
   "som-tam": somTam,
+  "sticky-rice": stickyRice,
   "thai-iced-tea": thaiIcedTea,
   "tom-kha-gai": tomKhaGai,
   "tom-yum-goong": tomYumGoong,
