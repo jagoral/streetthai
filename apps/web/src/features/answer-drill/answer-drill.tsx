@@ -34,7 +34,7 @@ export interface AnswerDrillProps {
   random: Random;
   audio: AudioPlayer;
   exit: PricesExit;
-  /** Keeps what was asked in this visit, and on a desktop an unfinished run. */
+  /** Keeps what was asked in this visit, and an unfinished run. */
   memory: StageMemory;
   /** Keeps the missed answers on the device for a later run. */
   missed: MissedStore;
@@ -45,8 +45,8 @@ export interface AnswerDrillProps {
 
 /**
  * Listen to answers: the Learner sees a phrase, hears a short answer and picks what it means. It opens at the
- * first answer and waits silently for the first tap on Play; every later one plays by itself. At the end the
- * missed ones can be asked again.
+ * first answer, or where the Learner left it in this visit, and waits silently for the first tap on Play; every
+ * later one plays by itself. At the end the missed ones can be asked again.
  */
 export function AnswerDrill({ source, ...drill }: AnswerDrillProps) {
   if (source === undefined) return <Waiting {...drill} />;
@@ -68,21 +68,20 @@ function Drill({
   motion,
 }: LoadedDrillProps) {
   const navigate = useNavigate();
-  const [run, setRun] = useState<AnswerRun>(() => (onStage && openRun()) || newRun("female"));
-  const [voice, setVoice] = useState<Voice>(run.questions[0]?.voice ?? "female");
+  const [run, setRun] = useState<AnswerRun>(() => openRun() ?? newRun("female"));
+  const [voice, setVoice] = useState<Voice>(openAnswer(run)?.voice ?? "female");
   const [playsNext, setPlaysNext] = useState(false);
   const question = openAnswer(run);
   const { round, questions } = run;
 
-  useEffect(() => {
-    if (onStage) keepRun(memory, run);
-  }, [memory, onStage, run]);
+  useEffect(() => keepRun(memory, run), [memory, run]);
 
   /** The unfinished run of this visit, unless a phrase of it is closed by now, as after the Pass ended. */
   function openRun(): AnswerRun | undefined {
     const kept = keptRun(memory);
     const open = new Set([...source.met, ...source.starters].map(({ id }) => id));
-    return kept?.questions.every(({ id }) => open.has(id)) === true ? kept : undefined;
+    if (kept === undefined || !kept.questions.every(({ id }) => open.has(id))) return undefined;
+    return onStage ? inVoice(kept, openAnswer(kept)?.voice ?? "female") : kept;
   }
 
   function newRun(stageVoice: Voice): AnswerRun {
