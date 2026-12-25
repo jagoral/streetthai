@@ -1958,10 +1958,12 @@
     "date": "2026-12-25"
   },
   "eat-jee": {
-    "textHash": "afd550b66a602df39fe6d42c34e044567450c2889ad026f65e186e82a206c998",
+    "textHash": "af040192f9b170f109e91699d0308f2b2c326f45bc6701f387d2cca417411b62",
     "verdict": "approve",
-    "risk": "low",
-    "reasons": [],
+    "risk": "medium",
+    "reasons": [
+      "The English meaning and the tip spell the Thai word as \"jee\", which an English reader will say with the vowel of \"see\". The Thai word has a long \"ay\" vowel, close to \"jay\", so the spelling can teach the wrong sound."
+    ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -1969,7 +1971,7 @@
       "register": 2,
       "brevity": 2,
       "replies": 2,
-      "consistency": 2
+      "consistency": 1
     },
     "reviewers": [
       "Text and tone checks",
@@ -17265,16 +17267,20 @@
     "date": "2026-12-25"
   },
   "word-thursday": {
-    "textHash": "35392f75ed9bd0cb6dc4d11634e6287481c70cd00e90c228bfe40050cf924e94",
+    "textHash": "329d9cc8c782a1c49a022d5caf4c324092cb9ca65f4b7871f07756a367a8323f",
     "verdict": "approve",
     "risk": "medium",
-    "reasons": ["No dictionary we have knows \"พฤหัส\", which we spell pá-rʉ́-hàt."],
+    "reasons": [
+      "This is the full, formal name of the day, as in writing or a news broadcast. In everyday speech a Bangkok local nearly always drops the last two syllables of the day's name, so a shorter and equally respectful form is common.",
+      "Street reader (Claude Sonnet 5.6), line: In everyday speech people shorten Thursday and drop the last part of the formal word.",
+      "Street reader (Claude Sonnet 5.6) would say \"วันพฤหัส\"."
+    ],
     "scores": {
       "meaning": 2,
-      "naturalness": 2,
+      "naturalness": 1,
       "wordOrder": 2,
       "register": 2,
-      "brevity": 2,
+      "brevity": 1,
       "replies": 2,
       "consistency": 2
     },

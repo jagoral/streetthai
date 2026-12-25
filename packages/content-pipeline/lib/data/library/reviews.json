@@ -3909,6 +3909,30 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "af040192f9b170f109e91699d0308f2b2c326f45bc6701f387d2cca417411b62",
+      "backTranslation": {
+        "line": "I eat \"jay\" food (Thai-Chinese Buddhist vegan: no meat or animal products, and no strong-smelling vegetables such as garlic). (polite, male speaker)",
+        "replies": [
+          "There's a \"jay\" (Buddhist vegan) food place over there. (polite, male speaker)",
+          "There's no \"jay\" (Buddhist vegan) food. / We don't have any \"jay\" food. (polite, male speaker)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The English meaning and the tip spell the Thai word as \"jee\", which an English reader will say with the vowel of \"see\". The Thai word has a long \"ay\" vowel, close to \"jay\", so the spelling can teach the wrong sound."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "eaten-already": [
@@ -25556,6 +25580,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "329d9cc8c782a1c49a022d5caf4c324092cb9ca65f4b7871f07756a367a8323f",
+      "backTranslation": {
+        "line": "Thursday",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 1,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "This is the full, formal name of the day, as in writing or a news broadcast. In everyday speech a Bangkok local nearly always drops the last two syllables of the day's name, so a shorter and equally respectful form is common."
+      ],
+      "better": "วันพฤหัส",
+      "date": "2026-12-25"
     }
   ],
   "word-tired": [

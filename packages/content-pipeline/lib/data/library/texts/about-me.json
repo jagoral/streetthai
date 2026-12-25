@@ -102,9 +102,9 @@
     "line": "กิน=gin:m=eat เจ=jee:m=strict_vegan *",
     "replies": [
       {
-        "meaning": "The jee shop is over there.",
+        "meaning": "There's a jee shop over there.",
         "question": false,
-        "line": "ร้าน=ráan:h เจ=jee:m อยู่=yùu:l ตรงโน้น=dtrong:m-nóon:h *"
+        "line": "ตรงโน้น=dtrong:m-nóon:h มี=mii:m ร้าน=ráan:h เจ=jee:m *"
       },
       {
         "meaning": "We don't have jee food.",
