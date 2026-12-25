@@ -1,4 +1,12 @@
 {
+  "first-days 2026-12-25T07:57:11.453Z": {
+    "characters": 811,
+    "credits": 397
+  },
+  "greetings 2026-12-25T07:55:53.486Z": {
+    "characters": 2683,
+    "credits": 1300
+  },
   "introducing-yourself 2026-12-25T07:44:46.338Z": {
     "characters": 2363,
     "credits": 1141
@@ -6,5 +14,9 @@
   "introducing-yourself 2026-12-25T07:49:39.034Z": {
     "characters": 365,
     "credits": 173
+  },
+  "sound-spelling-intro 2026-12-25T07:57:42.380Z": {
+    "characters": 686,
+    "credits": 342
   }
 }

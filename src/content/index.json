@@ -1,5 +1,351 @@
 [
   {
+    "id": "greetings",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "topic": {
+      "title": "Greetings and small talk",
+      "access": "free",
+      "story": "You step out for a walk, and Lek calls from the food stall in your lane. Nat, a friend from a short trip last year, gets off the night bus. A new neighbour joins you.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "lek-calls-out",
+          "title": "Lek calls out",
+          "phrases": [
+            "hello",
+            "eaten-yet",
+            "eaten-already",
+            "not-yet-hungry",
+            "where-off-to",
+            "out-for-walk"
+          ]
+        },
+        {
+          "id": "nat-is-back",
+          "title": "Nat is back",
+          "phrases": ["long-time-no-see", "slept-well", "hows-it-going", "im-good", "table-for-two"]
+        },
+        {
+          "id": "new-neighbour",
+          "title": "A new neighbour",
+          "phrases": ["so-hot-today", "sorry", "thank-you", "thank-you-so-much"]
+        },
+        {
+          "id": "off-you-go",
+          "title": "Off you go",
+          "phrases": ["really-really-delicious", "awesome", "im-off-see-you", "take-care"]
+        }
+      ],
+      "bestKnown": "hello",
+      "strokes": {
+        "male": [
+          {
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ]
+      },
+      "hasPreviewAudio": true
+    },
+    "phrases": [
+      {
+        "id": "hello",
+        "status": "generated",
+        "meaning": "Hello!",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "eaten-yet",
+        "status": "generated",
+        "meaning": "Have you eaten yet?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "eaten-already",
+        "status": "generated",
+        "meaning": "I've eaten already.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "not-yet-hungry",
+        "status": "generated",
+        "meaning": "Not yet. I'm hungry!",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "where-off-to",
+        "status": "generated",
+        "meaning": "Where are you off to?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "out-for-walk",
+        "status": "generated",
+        "meaning": "Just out for a walk.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "long-time-no-see",
+        "status": "generated",
+        "meaning": "Long time no see!",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "slept-well",
+        "status": "generated",
+        "meaning": "Did you sleep well?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "hows-it-going",
+        "status": "generated",
+        "meaning": "How's it going?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "im-good",
+        "status": "generated",
+        "meaning": "I'm good.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "table-for-two",
+        "status": "generated",
+        "meaning": "There are two of us.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "so-hot-today",
+        "status": "generated",
+        "meaning": "It's so hot today!",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "sorry",
+        "status": "generated",
+        "meaning": "Sorry!",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "thank-you",
+        "status": "generated",
+        "meaning": "Thank you.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "thank-you-so-much",
+        "status": "generated",
+        "meaning": "Thank you so much.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "really-really-delicious",
+        "status": "generated",
+        "meaning": "Really, really delicious!",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 0,
+        "cue": "Lek gives you a spoon to taste the new soup."
+      },
+      {
+        "id": "awesome",
+        "status": "generated",
+        "meaning": "Awesome!",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 0,
+        "cue": "Nat tells you about a new job."
+      },
+      {
+        "id": "im-off-see-you",
+        "status": "generated",
+        "meaning": "I'm off!",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "take-care",
+        "status": "generated",
+        "meaning": "Have a safe trip!",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      }
+    ],
+    "words": [
+      {
+        "id": "build-eat",
+        "status": "generated",
+        "meaning": "eat",
+        "isVoiced": true
+      },
+      {
+        "id": "build-eat-a-meal",
+        "status": "generated",
+        "meaning": "eat (a meal)",
+        "isVoiced": true
+      },
+      {
+        "id": "build-go",
+        "status": "generated",
+        "meaning": "go",
+        "isVoiced": true
+      },
+      {
+        "id": "build-go-walking",
+        "status": "generated",
+        "meaning": "go walking",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": [
+      {
+        "id": "build-up-eat",
+        "steps": [
+          {
+            "word": "build-eat"
+          },
+          {
+            "word": "build-eat-a-meal"
+          },
+          {
+            "phrase": "eaten-already"
+          },
+          {
+            "phrase": "eaten-yet"
+          }
+        ],
+        "meaning": "eat",
+        "tones": {
+          "male": ["mid", "falling", "high", "rising"],
+          "female": ["mid", "falling", "high", "rising"]
+        }
+      },
+      {
+        "id": "build-up-go",
+        "steps": [
+          {
+            "word": "build-go"
+          },
+          {
+            "word": "build-go-walking"
+          },
+          {
+            "phrase": "out-for-walk"
+          }
+        ],
+        "meaning": "go",
+        "tones": {
+          "male": ["mid", "mid", "falling"],
+          "female": ["mid", "mid", "falling"]
+        }
+      }
+    ]
+  },
+  {
     "id": "first-days",
     "automatedChecksPassed": true,
     "spotCheck": null,
