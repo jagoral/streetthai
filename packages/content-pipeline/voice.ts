@@ -7,8 +7,9 @@ import {
   createClipTimer,
   createElevenLabsSpeaker,
   createElevenLabsTranscriber,
-  createHalver,
   createMaster,
+  createCutter,
+  createElevenLabsAligner,
   creditLimit,
   draftDir,
   libraryFiles,
@@ -24,14 +25,16 @@ import {
   type RunFfmpeg,
 } from "./index.ts";
 
-const [topicId] = parseArgs({ allowPositionals: true }).positionals;
+const [topicId, ...only] = parseArgs({ allowPositionals: true }).positionals;
 if (topicId === undefined) {
-  throw new PipelineSetupError("Name a Topic: bun run content:voice <topic>");
+  throw new PipelineSetupError(
+    "Name a Topic: bun run content:voice <topic>, and items for a sample: <topic> <id>...",
+  );
 }
 const folder = draftDir(topicId);
 const { pack, reports, held, credits } = await recordTopic(
   repoRoot,
-  { topicId, startedAt: new Date().toISOString() },
+  { topicId, startedAt: new Date().toISOString(), ...(only.length > 0 && { only }) },
   createRecorder,
 ).finally(() =>
   console.log(`If ${libraryFiles.spending} changed, commit it: it counts the credits.`),
@@ -51,7 +54,8 @@ async function createRecorder(meter: CreditMeter): Promise<Recorder> {
   return {
     adapters: {
       speak: limited(3, createElevenLabsSpeaker(elevenLabs)),
-      firstHalf: limited(4, createHalver(runFfmpeg())),
+      align: limited(6, createElevenLabsAligner(elevenLabs)),
+      cutFrom: limited(4, createCutter(runFfmpeg())),
       transcribe: limited(8, createElevenLabsTranscriber(elevenLabs)),
       master: limited(4, createMaster(runFfmpeg())),
       save: async (path, content) => {

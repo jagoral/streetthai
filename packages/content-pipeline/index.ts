@@ -27,7 +27,7 @@ export {
 } from "./lib/elevenlabs.ts";
 export { storeLibraryTexts } from "./lib/library-files.ts";
 export { limited } from "./lib/limit.ts";
-export { aiVoiceTags, createHalver, createMaster, type RunFfmpeg } from "./lib/mastering.ts";
+export { aiVoiceTags, createCutter, createMaster, type RunFfmpeg } from "./lib/mastering.ts";
 export { parseItemReport, type EarlierReport } from "./lib/parse/item-report.ts";
 export { maxFailedReviews, missingTexts, UnknownItemError } from "./lib/missing-texts.ts";
 export {

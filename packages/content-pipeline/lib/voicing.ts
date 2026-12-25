@@ -1,9 +1,10 @@
 import type { Clip, Voice } from "@streetthai/content";
-import type { ClipAttempt, RecordingAdapters, Speech } from "./adapters.ts";
+import type { Alignment, ClipAttempt, RecordingAdapters, Speech } from "./adapters.ts";
 import type { LinePlace, VoicedLine } from "./map-lines.ts";
 import type { EarlierReport } from "./parse/item-report.ts";
 import { LoudnessReportError } from "./parse/loudness.ts";
-import { saysItTwice, saysTheSame } from "./transcript.ts";
+import { wordOpening } from "./data/thai-rules.ts";
+import { saysTheSame } from "./transcript.ts";
 
 /** Clips are mastered to this integrated loudness, in LUFS. */
 export const targetLufs = -16;
@@ -18,6 +19,8 @@ export interface Voicing {
   readonly takes: Record<string, readonly ClipAttempt[]>;
   /** Takes from a run that did not finish. A good one is used again; new takes get new seeds. */
   readonly earlierTakes: EarlierReport["takes"];
+  /** A single word is said at the end of a short sentence, and only the word is kept. */
+  readonly isWord?: boolean;
 }
 
 /** Thrown when a line has no passing take after the allowed attempts. */
@@ -42,7 +45,7 @@ async function makeClip(
   name: string,
   thai: string,
   voice: Voice,
-  { adapters, maxAttempts, takes, earlierTakes }: Voicing,
+  { adapters, maxAttempts, takes, earlierTakes, isWord = false }: Voicing,
 ): Promise<Clip> {
   const url = `clips/${name}.mp3`;
   const attempts = [...(earlierTakes[name] ?? [])];
@@ -51,8 +54,9 @@ async function makeClip(
   if (lastTake?.thai === thai && lastTake.problems.length === 0) return { url, source: "preview" };
   for (let tries = 0; tries < maxAttempts; tries += 1) {
     const seed = attempts.length + 1;
-    const speech = await adapters.speak(thai, voice, seed);
-    const { mp3, ...take } = await judgeTake(thai, speech.mp3, adapters);
+    const speech = await adapters.speak(isWord ? inSentence(thai) : thai, voice, seed);
+    const judge = isWord ? judgeWord : listenTo;
+    const { mp3, ...take } = await judge(thai, speech.mp3, adapters);
     attempts.push({ seed, thai, credits: speech.credits, ...take });
     if (take.problems.length === 0) {
       await adapters.save(url, mp3);
@@ -63,18 +67,51 @@ async function makeClip(
   throw new ClipRejectedError(name);
 }
 
-/** Judges a take. Of one that says the line twice it judges the first half as well, and keeps it if it passes. */
-async function judgeTake(
-  thai: string,
+function inSentence(word: string): string {
+  return `${wordOpening} ... ${word}`;
+}
+
+/** Listens to the whole sentence, because nobody can tell one short word alone, and keeps the word. */
+async function judgeWord(
+  word: string,
   spoken: Uint8Array,
   adapters: RecordingAdapters,
 ): Promise<JudgedTake> {
-  const whole = await listenTo(thai, spoken, adapters);
-  if (whole.transcript === null || !saysItTwice(thai, whole.transcript)) return whole;
-  const cut = await adapters.firstHalf(whole.mp3);
-  if (cut === undefined) return whole;
-  const half = await listenTo(thai, cut, adapters);
-  return half.problems.length === 0 ? { ...half, isFirstHalf: true } : whole;
+  const sentence = await listenTo(inSentence(word), spoken, adapters);
+  if (sentence.problems.length > 0) return sentence;
+  const start = startOf(word, await adapters.align(inSentence(word), sentence.mp3));
+  if (start === undefined) {
+    return { ...sentence, problems: ["The word does not stand apart in the sentence."] };
+  }
+  const { mp3, lufs, durationMs } = await adapters.master(
+    await adapters.cutFrom(sentence.mp3, start),
+  );
+  const { transcript } = sentence;
+  return {
+    mp3,
+    transcript,
+    lufs,
+    durationMs,
+    problems: loudnessProblems(lufs),
+    isFromSentence: true,
+  };
+}
+
+/** The middle of the pause before the last word of a sentence, or nothing when there is no clear pause. */
+function startOf(word: string, alignment: Alignment): number | undefined {
+  const said = alignment.filter(({ text }) => /[\p{L}\p{M}]/u.test(text));
+  const letters = [...word].filter((letter) => /[\p{L}\p{M}]/u.test(letter)).length;
+  const before = said.at(-letters - 1);
+  const first = said.at(-letters);
+  if (before === undefined || first === undefined) return undefined;
+  return first.start - before.end < shortestPause ? undefined : (before.end + first.start) / 2;
+}
+
+/** The shortest pause, in seconds, at which a cut leaves both words whole. */
+const shortestPause = 0.1;
+
+function loudnessProblems(lufs: number): readonly string[] {
+  return Math.abs(lufs - targetLufs) <= lufsTolerance ? [] : [`The clip is at ${lufs} LUFS.`];
 }
 
 async function listenTo(
@@ -87,7 +124,7 @@ async function listenTo(
     const transcript = await adapters.transcribe(mp3);
     const problems = [
       ...(saysTheSame(thai, transcript) ? [] : ["The transcript differs from the Thai."]),
-      ...(Math.abs(lufs - targetLufs) <= lufsTolerance ? [] : [`The clip is at ${lufs} LUFS.`]),
+      ...loudnessProblems(lufs),
     ];
     return { mp3, transcript, lufs, durationMs, problems };
   } catch (error) {
