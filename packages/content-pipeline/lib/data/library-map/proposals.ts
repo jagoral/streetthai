@@ -19,4 +19,10 @@ export const proposals: readonly Proposal[] = [
     reason:
       'The Sound Spelling intro says "already" in its place. That word has the same vowel, brings in the high tone, and is needed every day.',
   },
+  {
+    id: "word-bird",
+    decision: "Cut",
+    reason:
+      "The voice cannot say it. In all 12 takes, with both voices and two openings, the word came out long and sinking, and the check heard another word. The set Animals has nine words without it.",
+  },
 ];
