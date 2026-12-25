@@ -258,4 +258,5 @@ export const extraDishWords: Readonly<Record<string, readonly string[]>> = {
     "cha thai",
     "cha nom yen",
   ],
+  "mango-smoothie": ["mango shake", "mamuang pan", "ma muang pan", "mamuang bpan", "ma muang bpan"],
 };

@@ -35,6 +35,7 @@ export const dishKinds: readonly DishKind[] = [
   { said: ["porridge"], slugs: ["joke"] },
   { said: ["dessert"], slugs: ["mango-sticky-rice"] },
   { said: ["tea"], slugs: ["thai-iced-tea"] },
+  { said: ["smoothie", "shake", "fruit smoothie", "fruit shake"], slugs: ["mango-smoothie"] },
 ];
 
 interface DishKind {
