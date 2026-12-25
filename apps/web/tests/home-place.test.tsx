@@ -9,9 +9,8 @@ import { framesPassed } from "./screen-checks.ts";
 useAppPage("streetthai-home-place-test");
 
 const inTaxi: Places = {
-  opened: { "first-days": "how-much", "getting-around": "use-meter" },
-  topicId: "getting-around",
-  freeTopicId: "first-days",
+  opened: ["how-much", "use-meter"],
+  last: "use-meter",
 };
 
 test("Start, a phrase and Back: Home stands at the phrase after it, also on the next visit", async () => {
@@ -22,11 +21,31 @@ test("Start, a phrase and Back: Home stands at the phrase after it, also on the 
   await router.navigate({ to: "/" });
   await expect.element(page.getByRole("link", { name: "Start: No chili, please" })).toBeVisible();
   expect(JSON.parse(local.get(placesKey) ?? "")).toEqual({
-    opened: { "first-days": "not-spicy" },
-    topicId: "first-days",
-    freeTopicId: "first-days",
+    opened: ["not-spicy"],
+    last: "not-spicy",
   });
 });
+
+test.each([
+  { screen: "a phone", width: 390, height: 844 },
+  { screen: "a desktop", width: 1280, height: 800 },
+])(
+  "on $screen a look back at an old phrase leaves Home where it was",
+  async ({ width, height }) => {
+    await page.viewport(width, height);
+    const opened = ["not-spicy", "no-chili", "bottle-of-water", "delicious", "check-bill"];
+    const local = new Map([[placesKey, JSON.stringify({ opened, last: "check-bill" })]]);
+    const { router } = await mountApp("/", { local });
+    await expect.element(page.getByText("Iced tea and a snack")).toBeVisible();
+    await router.navigate({ to: "/phrases/$id", params: { id: "not-spicy" } });
+    await expect
+      .poll(() => JSON.parse(local.get(placesKey) ?? ""))
+      .toEqual({ opened, last: "not-spicy" });
+    await router.navigate({ to: "/" });
+    await expect.element(page.getByText("Iced tea and a snack")).toBeVisible();
+    await expect.element(page.getByText("Breakfast at Lek's")).not.toBeInTheDocument();
+  },
+);
 
 test("a phrase opened from Saved, and a locked one, leave the place alone", async () => {
   const local = new Map<string, string>();

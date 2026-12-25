@@ -3,16 +3,15 @@ import { useSyncExternalStore } from "react";
 import type { SettingStorage } from "../../audio/click-sounds-setting.ts";
 import { parsePlaces } from "./places.parse.ts";
 
-/** Where the Learner is in the Topics: the phrase that stood large last in each of them. */
+/** Where the Learner is in the Topics: the phrases that stood large. */
 export interface Places {
-  /** The id of the phrase that was opened last, by the id of its Topic. */
-  readonly opened: Readonly<Record<string, string>>;
-  /** The Topic of the last phrase that was opened, and the last one that was free. */
-  readonly topicId?: string;
-  readonly freeTopicId?: string;
+  /** The ids of these phrases, each once, in the order they were opened for the first time. */
+  readonly opened: readonly string[];
+  /** The id of the phrase that was opened last, also when that was not the first time. */
+  readonly last?: string | undefined;
 }
 
-export type OpenedPhrase = Pick<PhraseSummary, "id" | "topicId" | "access">;
+export type OpenedPhrase = Pick<PhraseSummary, "id">;
 
 /**
  * Keeps the Learner's places on this device. Injected from the composition root (`router.tsx`) through
@@ -27,10 +26,10 @@ export interface PlaceStore {
 }
 
 /** Where the places are kept. The page reads it before the app runs, to hide a Scene that will change. */
-export const placesKey = "streetthai.places.v1";
+export const placesKey = "streetthai.places.v2";
 
 /** A Learner who has not opened a phrase yet. */
-export const noPlaces: Places = { opened: {} };
+export const noPlaces: Places = { opened: [] };
 
 /**
  * Keeps the places in the storage that `openStorage` returns, read when they are first asked for. When
@@ -77,18 +76,9 @@ export function usePlaces({ read, subscribe }: PlaceStore): Places {
 }
 
 /** The places once `phrase` was opened, or the same object when that changes nothing. */
-export function placesAfter(places: Places, { id, topicId, access }: OpenedPhrase): Places {
-  const freeTopicId = access === "free" ? topicId : places.freeTopicId;
-  if (
-    places.opened[topicId] === id &&
-    places.topicId === topicId &&
-    places.freeTopicId === freeTopicId
-  ) {
-    return places;
-  }
-  return {
-    opened: { ...places.opened, [topicId]: id },
-    topicId,
-    ...(freeTopicId === undefined ? {} : { freeTopicId }),
-  };
+export function placesAfter(places: Places, { id }: OpenedPhrase): Places {
+  const { opened, last } = places;
+  const isKnown = opened.includes(id);
+  if (isKnown && last === id) return places;
+  return { opened: isKnown ? opened : [...opened, id], last: id };
 }

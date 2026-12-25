@@ -14,7 +14,7 @@ for (const { address, back } of [
     await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
     await expect(page.getByRole("link", { name: back, exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Save phrase" })).toBeVisible();
-    expect(await page.evaluate(() => localStorage.getItem("streetthai.places.v1"))).toBeNull();
+    expect(await page.evaluate(() => localStorage.getItem("streetthai.places.v2"))).toBeNull();
     expect(consoleProblems.filter((problem) => problem !== blockedServiceWorker)).toEqual([]);
   });
 }

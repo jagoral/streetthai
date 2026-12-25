@@ -34,31 +34,58 @@ test("Home goes on after the last opened phrase, and into the next Scene and Top
   ]);
 });
 
-test("going back to an earlier phrase moves the next one back too", () => {
+test("looking back at a phrase, in this Topic or another, never takes away what was reached", () => {
   const store = placeStore();
-  open(store, "thanks");
-  open(store, "hi");
-  expect(shown(nextOnHome(topics, store.read(), false))).toBe("greetings/hello/bye 1");
+  for (const id of ["hi", "bye", "thanks", "water"]) open(store, id);
+  for (const id of ["hi", "thanks", "bye", "water"]) {
+    open(store, id);
+    expect(shown(nextOnHome(topics, store.read(), false))).toBe("first-days/food/bill 1");
+  }
 });
 
-test("a Topic that has a place goes on there when its turn comes, or starts again when it is done", () => {
+test("whatever was opened, opening one of these phrases again leaves Home where it was", () => {
+  const ids = topics.flatMap((topic) => phrasesOf(topic).map(({ id }) => id));
+  for (const one of ids) {
+    for (const two of ids) {
+      for (const three of ids) {
+        const store = placeStore();
+        for (const id of [one, two, three]) open(store, id);
+        for (const hasPaidAccess of [true, false]) {
+          const before = shown(nextOnHome(topics, store.read(), hasPaidAccess));
+          for (const again of [one, two, three]) {
+            open(store, again);
+            const after = shown(nextOnHome(topics, store.read(), hasPaidAccess));
+            expect(after, `${one} ${two} ${three}, then ${again}`).toBe(before);
+          }
+        }
+      }
+    }
+  }
+});
+
+test("a Topic goes on where it was left when its turn comes, and Home passes by one that is done", () => {
   const store = placeStore();
   open(store, "water");
   open(store, "thanks");
   expect(shown(nextOnHome(topics, store.read(), false))).toBe("first-days/food/bill 1");
   open(store, "bill");
   open(store, "thanks");
-  expect(shown(nextOnHome(topics, store.read(), false))).toBe("first-days/food/water 0");
+  expect(shown(nextOnHome(topics, store.read(), false))).toBe("greetings/hello/hi 0");
 });
 
-test("after the last free phrase, Home takes up an unfinished free Topic, or starts again", () => {
+test("after the last free phrase, Home takes up what was passed over, and then goes through all again", () => {
   const store = placeStore();
   open(store, "hi");
   open(store, "bill");
   expect(shown(nextOnHome(topics, store.read(), false))).toBe("greetings/hello/bye 1");
-  open(store, "thanks");
-  open(store, "bill");
-  expect(shown(nextOnHome(topics, store.read(), false))).toBe("greetings/hello/hi 0");
+  expect(walk(store, false, 6)).toEqual([
+    "greetings/hello/bye 1",
+    "greetings/more/thanks 0",
+    "first-days/food/water 0",
+    "first-days/food/bill 1",
+    "greetings/hello/hi 0",
+    "greetings/hello/bye 1",
+  ]);
 });
 
 test("paid Topics follow the free ones with paid access, and Home never opens one without it", () => {
@@ -67,9 +94,7 @@ test("paid Topics follow the free ones with paid access, and Home never opens on
   expect(shown(nextOnHome(topics, store.read(), true))).toBe("taxi/ride/stop 0");
   open(store, "stop");
   expect(shown(nextOnHome(topics, store.read(), true))).toBe("taxi/ride/meter 1");
-  open(store, "water");
-  open(store, "stop");
-  expect(shown(nextOnHome(topics, store.read(), false))).toBe("first-days/food/bill 1");
+  expect(shown(nextOnHome(topics, store.read(), false))).toBe("greetings/hello/hi 0");
 });
 
 test("whatever was opened, Home shows a phrase the Learner may open, in its own Scene", () => {
@@ -94,20 +119,22 @@ test("Start of a Topic opens the phrase after its place, and the first one after
   expect(shown(startOfTopic(taxi, store.read()))).toBe("taxi/ride/meter 1");
   open(store, "meter");
   expect(shown(startOfTopic(taxi, store.read()))).toBe("taxi/ride/stop 0");
+  open(store, "stop");
+  expect(shown(startOfTopic(taxi, store.read()))).toBe("taxi/ride/meter 1");
 });
 
 test("a Build-up opens its Scene after the place in it, or from the start", () => {
   const { scenes } = topicOf("market", "free", { fruit: ["ripe", "sweet", "cut"] });
   const [scene] = scenes;
   if (scene === undefined) throw new Error("the Topic has no Scene");
-  const opens = [undefined, "ripe", "sweet", "cut", "elsewhere"].map(
-    (place) => startOfScene(scene, place)?.id,
+  const opens = [[], ["ripe"], ["ripe", "sweet"], ["ripe", "sweet", "cut"], ["elsewhere"]].map(
+    (opened) => startOfScene(scene, { opened, last: opened.at(-1) })?.id,
   );
   expect(opens).toEqual(["ripe", "sweet", "cut", "ripe", "ripe"]);
 });
 
 test("a place at a phrase that this build does not have starts its Topic again", () => {
-  const places = { opened: { greetings: "gone" }, freeTopicId: "greetings" };
+  const places = { opened: ["gone"], last: "gone" };
   expect(shown(nextOnHome(topics, places, false))).toBe("greetings/hello/hi 0");
   expect(nextOnHome([], places, false)).toBeUndefined();
 });
@@ -127,9 +154,8 @@ test("the device keeps the places, tells who listens, and says nothing when noth
   open(store, "price");
   expect(changes).toBe(2);
   expect(placeStore(device).read()).toEqual({
-    opened: { greetings: "hi", taxi: "stop", market: "price" },
-    topicId: "market",
-    freeTopicId: "greetings",
+    opened: ["hi", "stop", "price"],
+    last: "price",
   });
 });
 
@@ -139,8 +165,8 @@ test("blocked storage keeps the places until a reload, and an unreadable value c
   });
   expect(blocked.read()).toEqual(noPlaces);
   open(blocked, "hi");
-  expect(blocked.read().freeTopicId).toBe("greetings");
-  for (const kept of ["", "{", "[]", '{"opened":{"greetings":3}}', '"hi"']) {
+  expect(blocked.read().opened).toEqual(["hi"]);
+  for (const kept of ["", "{", "[]", '{"opened":{"greetings":"hi"}}', '{"opened":[3]}', '"hi"']) {
     expect(parsePlaces(kept)).toBeUndefined();
     expect(placeStore(new Map([[placesKey, kept]])).read()).toEqual(noPlaces);
   }

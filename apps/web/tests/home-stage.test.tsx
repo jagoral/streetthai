@@ -74,7 +74,7 @@ test("Next phrase opens and plays the next one, through every free Scene, and st
     await next.click();
     await expect.element(phrase(meaning)).toBeVisible();
     await expect.poll(() => audio.started.at(-1)).toBe(phraseCard(id).lines.male.clip?.url);
-    expect(places.read().opened["first-days"]).toBe(id);
+    expect(places.read().last).toBe(id);
   }
   expect(audio.started).toHaveLength(inOrder.length);
 });
@@ -82,10 +82,10 @@ test("Next phrase opens and plays the next one, through every free Scene, and st
 test("a phrase counts as opened once it plays, and the ball stays with it", async () => {
   const { places } = mountHome();
   await expect.element(phrase("Not spicy, please.")).toBeVisible();
-  expect(places.read().opened).toEqual({});
+  expect(places.read().opened).toEqual([]);
 
   await userEvent.keyboard(" ");
-  expect(places.read().opened).toEqual({ "first-days": "not-spicy" });
+  expect(places.read().opened).toEqual(["not-spicy"]);
   await expect.element(phrase("Not spicy, please.")).toBeVisible();
   await expect.element(page.getByText("1 of 5")).toBeInTheDocument();
 });
