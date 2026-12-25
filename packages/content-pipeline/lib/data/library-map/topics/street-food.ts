@@ -16,16 +16,6 @@ export const streetFood: MapTopic = {
       title: "Sit down and choose",
       phrases: [
         {
-          id: "table-for-two",
-          meaning: "There are two of us.",
-          intent: "Tell the staff how many people need a table.",
-          sentence: "statement",
-          to: "vendor",
-          verbs: [],
-          warnings: ["word-for-word"],
-          replies: ["Sit anywhere you like.", "Can you wait a little?"],
-        },
-        {
           id: "eat-here",
           meaning: "We'll eat here.",
           intent: 'Answer "Eat here or take away?".',

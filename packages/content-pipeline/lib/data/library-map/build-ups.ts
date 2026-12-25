@@ -24,7 +24,6 @@ export const buildUps: readonly MapBuildUp[] = [
     steps: [
       { id: "build-can", meaning: "can" },
       { id: "build-can-i", meaning: "Can I?" },
-      { id: "build-can-i-pay", meaning: "Can I pay?" },
       { phraseId: "pay-by-scan" },
     ],
   },

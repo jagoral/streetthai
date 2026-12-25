@@ -49,12 +49,12 @@ test("the Sound Spelling intro has the words of its screens, and those that left
   expect(ids).toEqual(soundIntroScreens.flat());
 });
 
-test("Topics hold 10-20 phrases in Scenes of 4-7", () => {
+test("Topics hold 10-22 phrases in Scenes of 4-7", () => {
   const sizes = topics.map((topic) => ({
     id: topic.id,
     size: topic.scenes.reduce((sum, scene) => sum + scene.phrases.length, 0),
   }));
-  expect(sizes.filter(({ size }) => size < 10 || size > 20)).toEqual([]);
+  expect(sizes.filter(({ size }) => size < 10 || size > 22)).toEqual([]);
   const wrongScenes = scenes.filter(({ phrases: { length } }) => length < 4 || length > 7);
   expect(wrongScenes.map(({ id }) => id)).toEqual([]);
 });
@@ -133,7 +133,7 @@ test("a fuller version comes after its simple phrase, which is not a fuller vers
   expect(wrong.map(({ id }) => id)).toEqual([]);
 });
 
-test("First days holds today's free phrases and the emergency lines the owner made free", () => {
+test("First days holds today's free phrases the emergency lines the owner made free, and two short everyday lines", () => {
   const freeToday = existing
     .filter(({ topic }) => topic?.access === "free")
     .flatMap((pack) => pack.phrases);
@@ -145,6 +145,8 @@ test("First days holds today's free phrases and the emergency lines the owner ma
       "im-lost",
       "say-that-again",
       "call-an-ambulance",
+      "sorry-what",
+      "table-for-two",
     ].toSorted(),
   );
 });

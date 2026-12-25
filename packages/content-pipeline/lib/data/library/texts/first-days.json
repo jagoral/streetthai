@@ -24,10 +24,6 @@
     "meaning": "Can I?",
     "line": "ได้=dâai:f=can ไหม=mái:h=or_not?"
   },
-  "build-can-i-pay": {
-    "meaning": "Can I pay?",
-    "line": "จ่าย=jàai:l=pay ได้=dâai:f=can ไหม=mái:h=or_not?"
-  },
   "call-an-ambulance": {
     "meaning": "Please call an ambulance!",
     "tip": "The ambulance number is 1669, so show it on your phone as you say this.",
@@ -46,9 +42,9 @@
     ]
   },
   "check-bill": {
-    "meaning": "Could I get the bill, please?",
-    "tip": "Say this at stalls and in simple places. In a smarter restaurant, say chék bin, the bill, instead.",
-    "line": "เก็บ=gèp:l=collect ตังค์=dtang:m=money ด้วย=dûai:f=please *",
+    "meaning": "The bill, please.",
+    "tip": "Catch their eye or raise a hand first. At street stalls, customers also say gèp dtang, collect the money.",
+    "line": "เช็ก=chék:h=check บิล=bin:m=bill *",
     "replies": [
       {
         "meaning": "Just a moment, please.",
@@ -216,9 +212,9 @@
     ]
   },
   "pay-by-scan": {
-    "meaning": "Can I pay by scanning a QR code?",
+    "meaning": "Can I scan to pay?",
     "tip": "Many foreign bank apps cannot pay Thai QR codes, so test yours first and carry cash. Thai often leaves out the word for \"I\".",
-    "line": "สแกน=sà:l-gɛɛn:m=scan จ่าย=jàai:l=pay ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "line": "สแกน=sà:l-gɛɛn:m=scan ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "You can scan right here.",
@@ -251,8 +247,8 @@
   },
   "say-that-again": {
     "meaning": "Could you say that again?",
-    "tip": "If they spoke too fast, say pûut cháa cháa nɔ̀i (speak slowly). Mái is a neutral question word, not impatient like the English \"or not?\".",
-    "line": "พูด=pûut:f=speak อีก=ìik:l=one_more ที=tii:m=time ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "tip": "Say this to hear all of it again. If they spoke too fast, say pûut cháa cháa nɔ̀i, speak slowly.",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have อีก=ìik:l=one_more ที=tii:m=time *",
     "replies": [
       {
         "meaning": "I said, turn left.",
@@ -262,7 +258,24 @@
       {
         "meaning": "I'll write it down.",
         "question": false,
-        "line": "เดี๋ยว=dǐao:r เขียน=kǐan:r ให้=hâi:f *"
+        "line": "เดี๋ยว=dǐao:r เขียน=kǐan:r ให้=hâi:f นะ=ná:h *"
+      }
+    ]
+  },
+  "sorry-what": {
+    "meaning": "Sorry, what was that?",
+    "tip": "Say this when you missed a word. Keep the polite word at the end, because without it the line can sound annoyed.",
+    "line": "อะไร=à:l-rai:m=what นะ=ná:h=again? *",
+    "replies": [
+      {
+        "meaning": "It's one hundred baht.",
+        "question": false,
+        "line": "ร้อย=rɔ́ɔi:h บาท=bàat:l *"
+      },
+      {
+        "meaning": "Where are you going?",
+        "question": true,
+        "line": "ไป=bpai:m ไหน=nǎi:r *"
       }
     ]
   },
@@ -297,6 +310,23 @@
         "meaning": "Is just ahead okay?",
         "question": true,
         "line": "ข้างหน้า=kâang:f-nâa:f ได้=dâai:f ไหม=mái:h *"
+      }
+    ]
+  },
+  "table-for-two": {
+    "meaning": "There are two of us.",
+    "tip": "Swap in your own number, such as sǎam kon for three people. If you are alone, say kon diao.",
+    "line": "สอง=sɔ̌ɔng:r=two คน=kon:m=people *",
+    "replies": [
+      {
+        "meaning": "Sit anywhere you like.",
+        "question": false,
+        "line": "นั่ง=nâng:f ตรงไหน=dtrong:m-nǎi:r ก็=gɔ̂ɔ:f ได้=dâai:f เลย=ləəi:m *"
+      },
+      {
+        "meaning": "Can you wait a little?",
+        "question": true,
+        "line": "รอ=rɔɔ:m หน่อย=nɔ̀i:l ได้=dâai:f ไหม=mái:h *"
       }
     ]
   },

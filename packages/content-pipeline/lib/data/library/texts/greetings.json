@@ -40,8 +40,8 @@
   },
   "eaten-yet": {
     "meaning": "Have you eaten yet?",
-    "tip": "The word kâao is rice, but gin kâao means to eat any meal. People say this as a hello, not to invite you.",
-    "line": "กิน=gin:m=eat ข้าว=kâao:f=meal แล้ว=lɛ́ɛo:h=already หรือ=rʉ̌ʉ:r=or ยัง=yang:m=not_yet *",
+    "tip": "Gin kâao means to eat any meal, though kâao is rice. People often say this as a hello, not as an invitation.",
+    "line": "กิน=gin:m=eat ข้าว=kâao:f=meal หรือ=rʉ̌ʉ:r=or ยัง=yang:m=not_yet *",
     "replies": [
       {
         "meaning": "I've eaten already.",
@@ -107,9 +107,9 @@
     ]
   },
   "im-off-see-you": {
-    "meaning": "I'm off, see you!",
-    "tip": "Say it to friends just as you leave, and use bpai gɔ̀ɔn ná alone if you do not need the \"see you\".",
-    "line": "ไป=bpai:m=go ก่อน=gɔ̀ɔn:l=first นะ=ná:h=okay? _ แล้ว=lɛ́ɛo:h=then เจอ=jəə:m=meet กัน=gan:m=each_other *",
+    "meaning": "I'm off!",
+    "tip": "Say it to friends just as you leave. When you like, add lɛ́ɛo jəə gan, see you.",
+    "line": "ไป=bpai:m=go ก่อน=gɔ̀ɔn:l=first นะ=ná:h=okay? *",
     "replies": [
       {
         "meaning": "See you!",

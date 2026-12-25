@@ -39,8 +39,8 @@ export const greetings: MapTopic = {
           id: "eaten-yet",
           meaning: "Have you eaten yet?",
           intent:
-            'The everyday greeting about eating. It must sound like hello, not like a dinner invitation. Use the full form that keeps the word for "already", so that it grows out of "I\'ve eaten already".',
-          hint: "The tip says that kâao is rice, but gin kâao means to eat any meal, and that people say this as a hello and not to invite you.",
+            'The everyday greeting about eating. It must sound like hello, not like a dinner invitation. Use the short form that people say every day: eat, meal, or, not yet. Leave out the word for "already".',
+          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Gin kâao means to eat any meal, though kâao is rice. People often say this as a hello, not as an invitation.",
           sentence: "question",
           to: "vendor",
           verbs: ["eat"],
@@ -228,8 +228,10 @@ export const greetings: MapTopic = {
         },
         {
           id: "im-off-see-you",
-          meaning: "I'm off, see you!",
-          intent: "Announce that you are leaving and will meet again, in one short line.",
+          meaning: "I'm off!",
+          intent:
+            "Announce that you are leaving, in the short line that everybody uses: go, first, and the softening ná. Nothing about meeting again.",
+          hint: "The tip gives lɛ́ɛo jəə gan, see you, to add when you like.",
           sentence: "statement",
           to: "friend",
           verbs: ["go"],

@@ -60,7 +60,7 @@
           "kind": "phrase",
           "id": "eaten-yet",
           "situation": "Greetings and small talk, Lek calls out",
-          "intent": "The everyday greeting about eating. It must sound like hello, not like a dinner invitation. Use the full form that keeps the word for \"already\", so that it grows out of \"I've eaten already\".",
+          "intent": "The everyday greeting about eating. It must sound like hello, not like a dinner invitation. Use the short form that people say every day: eat, meal, or, not yet. Leave out the word for \"already\".",
           "sentence": "question",
           "replies": 2,
           "notes": [
@@ -70,7 +70,7 @@
             "They may reply: Not yet. Have you?",
             "A word-for-word translation goes wrong here.",
             "How locals use it: A greeting between people who know each other. It is not an invitation to eat.",
-            "From an earlier review: The tip says that kâao is rice, but gin kâao means to eat any meal, and that people say this as a hello and not to invite you."
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Gin kâao means to eat any meal, though kâao is rice. People often say this as a hello, not as an invitation."
           ]
         },
         {
@@ -289,15 +289,16 @@
           "kind": "phrase",
           "id": "im-off-see-you",
           "situation": "Greetings and small talk, Off you go",
-          "intent": "Announce that you are leaving and will meet again, in one short line.",
+          "intent": "Announce that you are leaving, in the short line that everybody uses: go, first, and the softening ná. Nothing about meeting again.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: I'm off, see you!",
+            "The line means: I'm off!",
             "Said to: A Thai friend, such as Nat. Address: Their nickname.",
             "They may reply: See you!",
             "They may reply: Where are you off to?",
-            "A word-for-word translation goes wrong here."
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: The tip gives lɛ́ɛo jəə gan, see you, to add when you like."
           ]
         },
         {
@@ -650,7 +651,14 @@
           {
             "id": "first-breakfast",
             "title": "Breakfast at Lek's",
-            "phrases": ["not-spicy", "no-chili", "bottle-of-water", "delicious", "check-bill"]
+            "phrases": [
+              "table-for-two",
+              "not-spicy",
+              "no-chili",
+              "bottle-of-water",
+              "delicious",
+              "check-bill"
+            ]
           },
           {
             "id": "tea-and-a-snack",
@@ -664,6 +672,7 @@
               "learning-thai",
               "dont-understand",
               "speak-slowly",
+              "sorry-what",
               "say-that-again",
               "where-toilet",
               "stop-here"
@@ -680,6 +689,22 @@
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
+        {
+          "kind": "phrase",
+          "id": "table-for-two",
+          "situation": "First days, Breakfast at Lek's",
+          "intent": "Tell the staff how many people need a table.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: There are two of us.",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Sit anywhere you like.",
+            "They may reply: Can you wait a little?",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Swap in your own number, such as sǎam kon for three people. If you are alone, say kon diao."
+          ]
+        },
         {
           "kind": "phrase",
           "id": "not-spicy",
@@ -746,15 +771,15 @@
           "kind": "phrase",
           "id": "check-bill",
           "situation": "First days, Breakfast at Lek's",
-          "intent": "Finished eating at a casual restaurant. Ask for the bill.",
+          "intent": "Finished eating. Ask for the bill with the two short words that work everywhere, in a restaurant and at a stall.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: Could I get the bill, please?",
+            "The line means: The bill, please.",
             "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: Just a moment, please.",
             "They may reply: What did you have?",
-            "From an earlier review: The tip says that this is for stalls and simple places, and that a smarter restaurant expects chék bin."
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Catch their eye or raise a hand first. At street stalls, customers also say gèp dtang, collect the money."
           ]
         },
         {
@@ -806,15 +831,15 @@
           "kind": "phrase",
           "id": "pay-by-scan",
           "situation": "First days, Iced tea and a snack",
-          "intent": "Paying at a market stall. Ask whether you can pay by scanning a QR code.",
+          "intent": "Paying at a market stall. Ask whether you can pay with a QR code. The short everyday question is only: scan, can, or not. You hold up your phone, so the word for pay is not needed.",
           "sentence": "question",
           "replies": 2,
           "notes": [
-            "The line means: Can I pay by scanning a QR code?",
+            "The line means: Can I scan to pay?",
             "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: You can scan right here.",
             "They may reply: I only take cash.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip: many foreign bank apps cannot pay Thai QR codes, so test yours first and carry cash. Then, in exactly these words: Thai often leaves out the word for \"I\"."
+            "From an earlier review: The tip, in exactly these words: Many foreign bank apps cannot pay Thai QR codes, so test yours first and carry cash. Thai often leaves out the word for \"I\"."
           ]
         },
         {
@@ -879,17 +904,34 @@
         },
         {
           "kind": "phrase",
+          "id": "sorry-what",
+          "situation": "First days, Finding your way",
+          "intent": "You did not hear what somebody said. The short question that Thai people ask all day in this moment: what, then the softening ná.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Sorry, what was that?",
+            "Said to: A stranger. Address: Older sibling when you need to get their attention.",
+            "They may reply: It's one hundred baht.",
+            "They may reply: Where are you going?",
+            "The wrong register can offend or mislead here.",
+            "How locals use it: Everybody says it. With its polite word it is fine to a stranger too.",
+            "From an earlier review: Keep the line and the replies. The Word Meaning of ná is again? here, because it asks the person to repeat. The tip, in exactly these words: Say this when you missed a word. Keep the polite word at the end, because without it the line can sound annoyed."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "say-that-again",
           "situation": "First days, Finding your way",
-          "intent": "Ask someone to repeat what they said.",
-          "sentence": "question",
+          "intent": "Ask someone to repeat what they said, in three short words: ask to have, one more, time. It is soft because of the opening kɔ̌ɔ, so it needs no question at the end.",
+          "sentence": "statement",
           "replies": 2,
           "notes": [
             "The line means: Could you say that again?",
             "Said to: A stranger. Address: Older sibling when you need to get their attention.",
             "They may reply: I said, turn left.",
             "They may reply: I'll write it down.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: If they spoke too fast, say pûut cháa cháa nɔ̀i (speak slowly). Mái is a neutral question word, not impatient like the English \"or not?\"."
+            "From an earlier review: Keep the line, the Word Meanings and the first reply. The tip, in exactly these words: Say this to hear all of it again. If they spoke too fast, say pûut cháa cháa nɔ̀i, speak slowly."
           ]
         },
         {
@@ -996,13 +1038,6 @@
           "situation": "A step of the Build-up for \"can\"",
           "intent": "Say \"Can I?\" on its own.",
           "sentence": "statement"
-        },
-        {
-          "kind": "word",
-          "id": "build-can-i-pay",
-          "situation": "A step of the Build-up for \"can\"",
-          "intent": "Say \"Can I pay?\" on its own.",
-          "sentence": "statement"
         }
       ],
       "buildUps": [
@@ -1014,9 +1049,6 @@
             },
             {
               "word": "build-can-i"
-            },
-            {
-              "word": "build-can-i-pay"
             },
             {
               "phrase": "pay-by-scan"
@@ -1549,7 +1581,6 @@
             "id": "sit-down-and-choose",
             "title": "Sit down and choose",
             "phrases": [
-              "table-for-two",
               "eat-here",
               "can-i-order",
               "whats-good",
@@ -1586,21 +1617,6 @@
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
-        {
-          "kind": "phrase",
-          "id": "table-for-two",
-          "situation": "Street food and drinks, Sit down and choose",
-          "intent": "Tell the staff how many people need a table.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: There are two of us.",
-            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
-            "They may reply: Sit anywhere you like.",
-            "They may reply: Can you wait a little?",
-            "A word-for-word translation goes wrong here."
-          ]
-        },
         {
           "kind": "phrase",
           "id": "eat-here",
