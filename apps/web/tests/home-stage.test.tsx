@@ -73,12 +73,63 @@ test("Next phrase opens and plays the next one, through every free Scene, and st
   const next = page.getByRole("button", { name: "Next phrase" });
   for (const { id, meaning } of [...inOrder.slice(1), ...inOrder.slice(0, 1)]) {
     await next.click();
-    const isAgain = id === inOrder[0]?.id;
-    await expect.element(phrase(isAgain ? `Repeat from ${meaning}` : meaning)).toBeVisible();
+    await expect.element(phrase(meaning)).toBeVisible();
     await expect.poll(() => audio.started.at(-1)).toBe(phraseCard(id).lines.male.clip?.url);
     expect(places.read().recent.at(-1)).toBe(id);
   }
+  await expect.element(page.getByText("Repeat from here", { exact: true })).toBeVisible();
   expect(audio.started).toHaveLength(inOrder.length);
+});
+
+test("Previous phrase goes back and plays, and Next phrase then leads through the same ones", async () => {
+  const { audio, places } = mountHome();
+  const [first, second, third, fourth] = freeTopicPhrases();
+  if (!first || !second || !third || !fourth) throw new Error("the free Topics are too short");
+  await expect.element(phrase(first.meaning)).toBeVisible();
+  await expect.element(previousPhrase()).not.toBeInTheDocument();
+  const place = boxOf(nextPhrase().element());
+
+  await nextPhrase().click();
+  await nextPhrase().click();
+  await expect.element(phrase(third.meaning)).toBeVisible();
+  const { opened } = places.read();
+  await previousPhrase().click();
+  await expect.element(phrase(second.meaning)).toBeVisible();
+  await expect.poll(() => audio.started.at(-1)).toBe(clipOf(second));
+  await previousPhrase().click();
+  await expect.element(phrase(first.meaning)).toBeVisible();
+  await expect.poll(() => audio.started.at(-1)).toBe(clipOf(first));
+  await expect.element(previousPhrase()).not.toBeInTheDocument();
+  expect(boxOf(nextPhrase().element())).toEqual(place);
+  expect(places.read().opened).toEqual(opened);
+  expect(coloured().slice(0, 4)).toEqual([true, true, true, false]);
+
+  for (const { meaning } of [second, third, fourth]) {
+    await nextPhrase().click();
+    await expect.element(phrase(meaning)).toBeVisible();
+  }
+  expect(places.read().opened).toEqual([first, second, third, fourth].map(({ id }) => id));
+});
+
+test("the arrow keys go back and on, and the focus never gets lost with the way back", async () => {
+  mountHome();
+  const [first, second] = freeTopicPhrases();
+  if (!first || !second) throw new Error("the free Topics are too short");
+  await expect.element(phrase(first.meaning)).toBeVisible();
+  await userEvent.keyboard("{ArrowLeft}");
+  await expect.element(phrase(first.meaning)).toBeVisible();
+  await userEvent.keyboard("{ArrowRight}");
+  await expect.element(phrase(second.meaning)).toBeVisible();
+  await userEvent.keyboard("{ArrowLeft}");
+  await expect.element(phrase(first.meaning)).toBeVisible();
+
+  await userEvent.keyboard("{ArrowRight}");
+  await expect.element(phrase(second.meaning)).toBeVisible();
+  const back = previousPhrase().element();
+  if (back instanceof HTMLElement) back.focus();
+  await userEvent.keyboard("{Enter}");
+  await expect.element(phrase(first.meaning)).toBeVisible();
+  await expect.element(nextPhrase()).toHaveFocus();
 });
 
 test("a phrase counts as opened once it plays, and the ball stays with it", async () => {
@@ -105,20 +156,19 @@ test("Next phrase counts the phrase it leaves, also one that never played", asyn
   expect(places.read().opened).toEqual(["how-much", left.id, shown.id]);
 });
 
-test("Home goes on where the Learner was, with the strokes before it in colour", async () => {
+test("Home goes on where the Learner was, with the strokes of the opened phrases in colour", async () => {
   mountHome({ opened: ["how-much", "takeaway"] });
   await expect.element(phrase("Less sweet, please.")).toBeVisible();
-  const strokes = [...document.querySelectorAll('[data-slot="scene-mark-stroke"]')];
-  expect(strokes.map((stroke) => !stroke.classList.contains("stroke-stroke-locked"))).toEqual([
-    true,
-    true,
-    false,
-    false,
-    false,
-  ]);
+  expect(coloured()).toEqual([true, true, false, false, false]);
   await expect
     .poll(() => document.querySelectorAll('[data-slot="tone-syllable-text"]').length)
     .toBe(phraseCard("less-sweet").lines.male.syllables.length);
+});
+
+test("a phrase that was passed over has a grey stroke, also before the one that stands on Home", async () => {
+  mountHome({ opened: ["takeaway"] });
+  await expect.element(phrase("Less sweet, please.")).toBeVisible();
+  expect(coloured()).toEqual([false, true, false, false, false]);
 });
 
 test("the polite word changes the words without playing, and a click on it keeps Space for Play", async () => {
@@ -300,6 +350,21 @@ function phrase(meaning: string) {
 
 function play(meaning: string) {
   return page.getByRole("button", { name: `Play: ${meaning}` });
+}
+
+/** Which strokes of the Scene have their colour. */
+function coloured(): readonly boolean[] {
+  return [...document.querySelectorAll('[data-slot="scene-mark-stroke"]')].map(
+    (stroke) => !stroke.classList.contains("stroke-stroke-locked"),
+  );
+}
+
+function clipOf({ id }: PhraseSummary): string | undefined {
+  return phraseCard(id).lines.male.clip?.url;
+}
+
+function previousPhrase() {
+  return page.getByRole("button", { name: "Previous phrase" });
 }
 
 function nextPhrase() {

@@ -1,6 +1,6 @@
 import { politeWords, type SpokenLine, type Voice } from "@streetthai/content";
 import { useHydrated } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
@@ -47,7 +47,8 @@ export interface HomeStageProps extends HomeSource, HomeContent {
 /**
  * Home on a desktop: the next phrase of the Learner's Scene as large as the window allows, ready to play.
  * It counts as opened once it plays, or once the Learner goes on from it. Next phrase opens the one after it
- * and plays it, on into the next Scene and Topic. The polite word is the learner's saved one. Play and Slower stand on the left, and
+ * and plays it, on into the next Scene and Topic. Previous phrase goes back through the phrases of this visit and
+ * plays them, and the way on then leads through the same ones. The polite word is the learner's saved one. Play and Slower stand on the left, and
  * Next phrase keeps its place on the right margin, also while a sound error shows.
  */
 export function HomeStage({
@@ -65,7 +66,7 @@ export function HomeStage({
   hasSkipped = false,
   motion,
 }: HomeStageProps) {
-  const { next, isFinished, following, open, goOn } = useNextOnHome({
+  const { next, isFinished, following, previous, opened, open, goOn, goBack } = useNextOnHome({
     content,
     places,
     hasPaidAccess,
@@ -75,7 +76,10 @@ export function HomeStage({
   const [startId, setStartId] = useState<string | undefined>(undefined);
   const isSlower = useSlower(slower);
   const window = useStageWindow();
-  const ids = [phrase?.id, following?.phrase.id].filter((id) => id !== undefined);
+  const nextKey = useRef<HTMLButtonElement>(null);
+  const ids = [phrase?.id, following?.phrase.id, previous?.phrase.id].filter(
+    (id) => id !== undefined,
+  );
   const cards = usePhraseCards(content, ids, clock);
   const loaded = phrase && cards.cardOf(phrase.id);
   const card = loaded ?? (first?.id === phrase?.id ? first : undefined);
@@ -108,13 +112,23 @@ export function HomeStage({
   });
   const player = isWaiting ? { ...openAndPlay, toggle() {} } : openAndPlay;
   const isSilent = card !== undefined && url === undefined;
-  useStageKeys({ " ": isSilent ? undefined : player.toggle });
+  useStageKeys({
+    " ": isSilent ? undefined : player.toggle,
+    ArrowLeft: previous && openPrevious,
+    ArrowRight: following && openNext,
+  });
   const settled = useHydrated() && !isWaiting;
 
   function openNext() {
     if (isWaiting) return;
     goOn();
     setStartId(following?.phrase.id);
+  }
+
+  function openPrevious() {
+    if (isWaiting) return;
+    goBack();
+    setStartId(previous?.phrase.id);
   }
 
   return (
@@ -174,23 +188,16 @@ export function HomeStage({
             />
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <p className="flex flex-wrap items-center gap-x-3.5 text-ui-sm grand:text-ui-md">
+                {next.isRepeat && <span>Repeat from here</span>}
                 <span className="text-muted-foreground">{next.topic.title}</span>
                 <span>{next.scene.title}</span>
-                <SceneMark
-                  scene={next.scene}
-                  voice={voice}
-                  next={next.index}
-                  isRepeat={next.isRepeat}
-                />
+                <SceneMark scene={next.scene} voice={voice} next={next.index} opened={opened} />
                 <span className="sr-only">{`${next.index + 1} of ${next.scene.phrases.length}`}</span>
                 {line.clip?.source === "preview" && (
                   <span className="ml-auto text-muted-foreground">Preview Audio</span>
                 )}
               </p>
-              <h2 className="text-ui-title grand:text-ui-title-wide">
-                {next.isRepeat && <span className="text-muted-foreground">Repeat from </span>}
-                {next.phrase.meaning}
-              </h2>
+              <h2 className="text-ui-title grand:text-ui-title-wide">{next.phrase.meaning}</h2>
             </div>
           </div>
           <div
@@ -237,22 +244,47 @@ export function HomeStage({
             <StageSlower slower={isSlower} onSlowerChange={slower.set} />
             <ClipError playback={openAndPlay} className="max-w-60 text-left" />
           </StagePlayer>
-          <button
-            type="button"
-            data-practice=""
-            onMouseDown={keepFocus}
-            onClick={openNext}
-            className="flex h-13 shrink-0 items-center gap-2 rounded-full bg-card pr-4 pl-5 text-ui-md font-medium text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 motion-reduce:active:scale-100"
-          >
-            Next phrase
-            <Chevron direction="forward" className="size-4.5" />
-          </button>
+          <div className="flex shrink-0 gap-2">
+            {previous !== undefined && (
+              <button
+                type="button"
+                data-practice=""
+                aria-label="Previous phrase"
+                title="Previous phrase"
+                aria-keyshortcuts="ArrowLeft"
+                onMouseDown={keepFocus}
+                onClick={({ currentTarget }) => {
+                  if (document.activeElement === currentTarget) {
+                    nextKey.current?.focus({ preventScroll: true });
+                  }
+                  openPrevious();
+                }}
+                className={cn(wayClassName, "w-13 justify-center")}
+              >
+                <Chevron direction="back" className="size-4.5" />
+              </button>
+            )}
+            <button
+              ref={nextKey}
+              type="button"
+              data-practice=""
+              aria-keyshortcuts="ArrowRight"
+              onMouseDown={keepFocus}
+              onClick={openNext}
+              className={cn(wayClassName, "gap-2 pr-4 pl-5")}
+            >
+              Next phrase
+              <Chevron direction="forward" className="size-4.5" />
+            </button>
+          </div>
         </div>
       )}
     </main>
   );
 }
 
+const wayClassName =
+  "flex h-13 shrink-0 items-center rounded-full bg-card text-ui-md font-medium text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 motion-reduce:active:scale-100";
 const soundsClassName =
   "group/way ml-2 inline-flex min-h-6 items-center gap-1 rounded-full font-medium whitespace-nowrap text-foreground hover:underline underline-offset-4";
 const noLine: SpokenLine = { syllables: [] };

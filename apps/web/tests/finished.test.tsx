@@ -252,7 +252,8 @@ describe("on a desktop", () => {
     await page.viewport(width, height);
     await open("/", everyFree);
     await expect.element(heading(allFree)).toBeVisible();
-    await expect.element(heading("Repeat from How much is this?")).toBeVisible();
+    await expect.element(heading("How much is this?")).toBeVisible();
+    await expect.element(page.getByText("Repeat from here", { exact: true })).toBeVisible();
     await expect.element(page.getByRole("button", { name: "Next phrase" })).toBeVisible();
     const main = page.getByRole("main").element();
     await settle(main);
@@ -273,7 +274,7 @@ describe("on a desktop", () => {
       .toSorted((a, b) => b.meaning.length - a.meaning.length)[0];
     const before = ids[ids.indexOf(long?.id ?? "") - 1] ?? "";
     await open("/", [...ids.filter((id) => id !== before), before], { content: frozenCatalog });
-    await expect.element(heading(`Repeat from ${long?.meaning}`)).toBeVisible();
+    await expect.element(heading(long?.meaning ?? "")).toBeVisible();
     const main = page.getByRole("main").element();
     await settle(main);
     expect(main.scrollHeight).toBeLessThanOrEqual(main.clientHeight);
@@ -291,7 +292,7 @@ describe("on a desktop", () => {
       await expect.element(heading(allFree)).toBeVisible();
       seen.push(document.querySelector("main h2.text-ui-title")?.textContent);
     }
-    expect(seen.at(0)).toBe("Repeat from How much is this?");
+    expect(seen.at(0)).toBe("How much is this?");
     expect(new Set(seen).size).toBe(everyFree.length);
   });
 
