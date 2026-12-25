@@ -45,6 +45,7 @@ import {
   wordOffsets,
   wordBoxes,
   wordsUnderBall,
+  showLastRow,
   centreOf,
   widthOf,
   distance,
@@ -551,6 +552,7 @@ describe("the ball never crosses a word and the words never move", () => {
 
       audio.finish();
       await expectPhase("returning");
+      showLastRow();
       const words = wordBoxes();
       const covered: string[] = [];
       for (let time = 0; time < flight; time += 20) {

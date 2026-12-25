@@ -1,8 +1,19 @@
 import { z } from "zod";
-import { phraseListNames, type ListSearch } from "./list-search.ts";
+import { phraseListNames, setOrigins, type ListSearch, type SetSearch } from "./list-search.ts";
 
 /** Reads the list from an address, and leaves out one that the app does not have. */
 export function readListSearch(search: Record<string, unknown>): ListSearch {
   const list = z.enum(phraseListNames).safeParse(search["list"]);
-  return list.success ? { list: list.data } : {};
+  const set = z.string().min(1).safeParse(search["set"]);
+  return {
+    ...(list.success ? { list: list.data } : {}),
+    ...(set.success ? { set: set.data } : {}),
+    ...readSetSearch(search),
+  };
+}
+
+/** Reads where a Word Set was opened from its address. */
+export function readSetSearch(search: Record<string, unknown>): SetSearch {
+  const from = z.enum(setOrigins).safeParse(search["from"]);
+  return from.success ? { from: from.data } : {};
 }

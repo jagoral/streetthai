@@ -26,6 +26,8 @@ export interface RecordingRun {
   readonly topicId: string;
   /** When the run started, which names it in the count of credits. */
   readonly startedAt: string;
+  /** Records only these items, for a sample to listen to. */
+  readonly only?: readonly string[];
 }
 
 /**
@@ -35,7 +37,7 @@ export interface RecordingRun {
  */
 export async function recordTopic(
   root: string,
-  { topicId, startedAt }: RecordingRun,
+  { topicId, startedAt, only }: RecordingRun,
   createRecorder: (meter: CreditMeter) => Promise<Recorder>,
 ): Promise<RecordedTopic> {
   const { library, main } = await openMain(root);
@@ -59,7 +61,7 @@ export async function recordTopic(
     meter.check(`The Topic ${topicId}`, estimated);
     const { adapters, time, earlierReports } = await createRecorder(meter);
     const { pack, reports } = await recordPack(
-      { library, topicId, maxAttempts: 3, earlierReports },
+      { library, topicId, maxAttempts: 3, earlierReports, ...(only && { only }) },
       adapters,
     );
     const timed = await time(pack);

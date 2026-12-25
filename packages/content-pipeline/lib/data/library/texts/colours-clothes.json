@@ -152,6 +152,23 @@
       }
     ]
   },
+  "try-this-shirt": {
+    "meaning": "Can I try this shirt on?",
+    "tip": "You can say it for trousers and skirts too: put gaang-geeng or grà-bproong in place of sʉ̂a.",
+    "line": "ขอ=kɔ̌ɔ:r=ask_to ลอง=lɔɔng:m=try เสื้อ=sʉ̂a:f=shirt ตัว=dtua:m=piece_of_clothing นี้=níi:h=this *",
+    "replies": [
+      {
+        "meaning": "Sure, over there.",
+        "question": false,
+        "line": "ได้=dâai:f _ ลอง=lɔɔng:m ตรงนั้น=dtrong:m-nán:h *"
+      },
+      {
+        "meaning": "Of course. There is a mirror here.",
+        "question": false,
+        "line": "ได้=dâai:f เลย=ləəi:m _ ตรงนี้=dtrong:m-níi:h มี=mii:m กระจก=grà:l-jòk:l *"
+      }
+    ]
+  },
   "which-looks-better": {
     "meaning": "Which one looks better?",
     "tip": "Hold up both things as you ask. For clothes you can also say dtua nǎi, which piece, instead of an nǎi.",

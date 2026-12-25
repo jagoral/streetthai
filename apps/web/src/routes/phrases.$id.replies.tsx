@@ -1,6 +1,7 @@
 import { createFileRoute, getRouteApi, redirect } from "@tanstack/react-router";
 import { ExchangeScreen } from "../features/phrases/exchange-screen.tsx";
 import { usePhraseVoices } from "../features/phrases/phrase-voices.tsx";
+import { useSetBehind } from "../features/saved/use-list-name.ts";
 import { useSavedHere } from "../features/saved/use-saved.tsx";
 
 export const Route = createFileRoute("/phrases/$id/replies")({
@@ -17,7 +18,7 @@ const phrase = getRouteApi("/phrases/$id");
 
 function ExchangePage() {
   const { card } = phrase.useLoaderData();
-  const { audio, slower, stage } = Route.useRouteContext();
+  const { audio, content, slower, stage } = Route.useRouteContext();
   const voices = usePhraseVoices();
   const { list } = useSavedHere();
   return (
@@ -29,6 +30,7 @@ function ExchangePage() {
       voices={voices}
       memory={stage}
       list={list}
+      set={useSetBehind(content.wordSets)}
     />
   );
 }

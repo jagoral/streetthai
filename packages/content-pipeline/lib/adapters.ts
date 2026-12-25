@@ -17,6 +17,9 @@ export interface MasteredClip {
 /** Trims silence, sets loudness and tags a clip as AI voice. */
 export type Master = (mp3: Uint8Array) => Promise<MasteredClip>;
 
+/** Gives the part of a clip that starts at `seconds`. */
+export type CutFrom = (mp3: Uint8Array, seconds: number) => Promise<Uint8Array>;
+
 export type Transcribe = (mp3: Uint8Array) => Promise<string>;
 
 /** One character of a line and the seconds of the clip in which it is said. */
@@ -38,6 +41,9 @@ export interface RecordingAdapters {
   readonly speak: Speak;
   readonly master: Master;
   readonly transcribe: Transcribe;
+  /** Finds the word in the sentence it is said in. */
+  readonly align: Align;
+  readonly cutFrom: CutFrom;
   readonly save: SaveDraft;
 }
 
@@ -50,4 +56,6 @@ export interface ClipAttempt {
   readonly durationMs: number | null;
   readonly credits: number | null;
   readonly problems: readonly string[];
+  /** Whether the clip is the end of a longer sentence, which was the one listened to. */
+  readonly isFromSentence?: boolean;
 }

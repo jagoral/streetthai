@@ -34,6 +34,17 @@ export const toneEvidence: readonly ProvenTone[] = [
     tones: ["high", "mid", "mid"],
     source: wiktionary("ออสเตรเลีย", "ɔ́s-dtree-liia"),
   },
+  {
+    word: "มังสวิรัติ",
+    tones: ["mid", "low", "high", "high"],
+    source: wiktionary("มังสวิรัติ", "mang-sà-wí-rát"),
+  },
+  {
+    word: "จักรยาน",
+    tones: ["low", "low", "mid"],
+    source: wiktionary("จักรยาน", "jàk-grà-yaan"),
+  },
+  { word: "แล้วก็", tones: ["high", "falling"], source: wiktionary("แล้วก็", "lɛ́ɛo-gɔ̂ɔ") },
 ];
 
 function wiktionary(word: string, reading: string): ToneSource {

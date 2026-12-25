@@ -419,6 +419,8 @@ function fakeRecorder() {
       adapters: {
         speak: async (thai) => ({ mp3: new TextEncoder().encode(thai), credits: 1 }),
         master: async (clip) => ({ mp3: clip, lufs: -16, durationMs: 900 }),
+        align: async () => [],
+        cutFrom: async (clip) => clip,
         transcribe: async (clip) => new TextDecoder().decode(clip),
         save: async () => {},
       },

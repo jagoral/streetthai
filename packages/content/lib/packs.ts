@@ -37,6 +37,13 @@ const committedPackEntries: readonly PackEntry[] = [
     },
   },
   {
+    id: "about-me",
+    async load() {
+      const module = await import("../../../src/content/packs/about-me.json");
+      return module.default;
+    },
+  },
+  {
     id: "street-food",
     async load() {
       const module = await import("../../../src/content/packs/street-food.json");
@@ -47,6 +54,13 @@ const committedPackEntries: readonly PackEntry[] = [
     id: "shopping",
     async load() {
       const module = await import("../../../src/content/packs/shopping.json");
+      return module.default;
+    },
+  },
+  {
+    id: "fruit",
+    async load() {
+      const module = await import("../../../src/content/packs/fruit.json");
       return module.default;
     },
   },
@@ -68,6 +82,13 @@ const committedPackEntries: readonly PackEntry[] = [
     id: "home",
     async load() {
       const module = await import("../../../src/content/packs/home.json");
+      return module.default;
+    },
+  },
+  {
+    id: "health",
+    async load() {
+      const module = await import("../../../src/content/packs/health.json");
       return module.default;
     },
   },

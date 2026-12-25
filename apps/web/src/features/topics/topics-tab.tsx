@@ -11,9 +11,10 @@ import { LockIcon } from "../../components/lock-icon.tsx";
 import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
 import { SavedLink } from "../saved/saved-link.tsx";
+import { WordsLink } from "../words/words-link.tsx";
 import { LineStrokes, type StrokeLook } from "./line-strokes.tsx";
+import { accessSections } from "./access-sections.ts";
 import { TopicPicture } from "./topic-picture.tsx";
-import { topicSections } from "./topic-sections.ts";
 import { countWords, phrasesIn } from "./topic-words.ts";
 
 export interface TopicsTabProps {
@@ -24,6 +25,8 @@ export interface TopicsTabProps {
   focusReturn: FocusReturn;
   /** How many phrases are saved. The row that opens Saved shows from the first one on. */
   savedCount?: number | undefined;
+  /** How many Word Sets there are. The row that opens their list shows from the first one on. */
+  setCount?: number;
 }
 
 /**
@@ -32,7 +35,14 @@ export interface TopicsTabProps {
  * too. With paid access all of them stand in one list. After a Pass ended, a line under the title says
  * when. No Thai script on the list (ch.07 §1C).
  */
-export function TopicsTab({ topics, voice, access, focusReturn, savedCount = 0 }: TopicsTabProps) {
+export function TopicsTab({
+  topics,
+  voice,
+  access,
+  focusReturn,
+  savedCount = 0,
+  setCount = 0,
+}: TopicsTabProps) {
   const endedAt = access?.passEndedAt ?? null;
   return (
     <AppShell
@@ -60,14 +70,15 @@ export function TopicsTab({ topics, voice, access, focusReturn, savedCount = 0 }
             </Link>
           </div>
         )}
-        {savedCount > 0 && (
+        {(savedCount > 0 || setCount > 0) && (
           <div className="-mx-3">
-            <SavedLink count={savedCount} />
+            {savedCount > 0 && <SavedLink count={savedCount} />}
+            {setCount > 0 && <WordsLink count={setCount} focusReturn={focusReturn} />}
           </div>
         )}
         {topics.length === 0 && <BodyText>No phrases yet.</BodyText>}
-        {topicSections(topics, access).map(({ heading, topics: rows, isPaid }) => (
-          <TopicSection key={heading ?? "all"} heading={heading} isPaid={isPaid}>
+        {accessSections(topics, access).map(({ heading, items: rows, isPaid }) => (
+          <ListSection key={heading ?? "all"} heading={heading} hasGaps={!isPaid}>
             {rows.map((topic) =>
               isPaid ? (
                 <PaidRow
@@ -80,20 +91,21 @@ export function TopicsTab({ topics, voice, access, focusReturn, savedCount = 0 }
                 <OpenRow key={topic.id} topic={topic} voice={voice} focusReturn={focusReturn} />
               ),
             )}
-          </TopicSection>
+          </ListSection>
         ))}
       </div>
     </AppShell>
   );
 }
 
-interface TopicSectionProps {
+export interface ListSectionProps {
   heading: string | undefined;
-  isPaid: boolean;
+  /** Whether there is a little space between its rows. */
+  hasGaps: boolean;
   children: React.ReactNode;
 }
 
-function TopicSection({ heading, isPaid, children }: TopicSectionProps) {
+export function ListSection({ heading, hasGaps, children }: ListSectionProps) {
   const headingId = useId();
   if (heading === undefined)
     return <ul className="@container -mx-3 flex flex-col gap-1 pt-1">{children}</ul>;
@@ -102,7 +114,7 @@ function TopicSection({ heading, isPaid, children }: TopicSectionProps) {
       <h2 id={headingId} className="px-3 pb-1 text-ui-sm font-medium text-muted-foreground">
         {heading}
       </h2>
-      <ul className={cn("@container flex flex-col", !isPaid && "gap-1")}>{children}</ul>
+      <ul className={cn("@container flex flex-col", hasGaps && "gap-1")}>{children}</ul>
     </section>
   );
 }

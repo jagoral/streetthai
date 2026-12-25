@@ -294,6 +294,16 @@ export function wordBoxes(): DOMRect[] {
   );
 }
 
+/**
+ * Puts the last row above the dock at once. The page glides there in real time while the voice of a test is
+ * faster, so without this a slow machine still has the row behind Play when the ball flies home.
+ */
+export function showLastRow(): void {
+  const row = syllableElements().at(-1)?.getBoundingClientRect().bottom ?? 0;
+  const dock = slot("screen-footer").getBoundingClientRect().top;
+  window.scrollBy({ top: Math.max(0, row - dock), behavior: "instant" });
+}
+
 export interface Place {
   x: number;
   y: number;

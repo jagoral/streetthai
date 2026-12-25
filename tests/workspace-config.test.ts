@@ -61,7 +61,7 @@ test("every workspace exposes the typecheck, lint and fmt:check tasks that bun r
   assert.equal(rootScripts["check"], "bun run check:no-browser test:browser");
   assert.equal(
     rootScripts["check:no-browser"],
-    "turbo run typecheck lint fmt:check test:bun test:node",
+    "rm -rf apps/web/.output && turbo run typecheck lint fmt:check test:bun test:node",
   );
 
   for (const dir of [repoRoot, ...listWorkspaces()]) {

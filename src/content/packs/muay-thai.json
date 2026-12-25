@@ -2,7 +2,7 @@
   "id": "muay-thai",
   "automatedChecksPassed": true,
   "spotCheck": null,
-  "isWhole": false,
+  "isWhole": true,
   "topic": {
     "title": "Muay Thai",
     "access": "pass",
@@ -10,24 +10,1537 @@
     "cultureNotes": [],
     "scenes": [
       {
+        "id": "before-class",
+        "title": "Before class",
+        "phrases": ["first-time", "borrow-gloves", "how-much-a-class", "next-class-time"]
+      },
+      {
         "id": "on-the-pads",
         "title": "On the pads",
-        "phrases": ["go-lighter", "one-more-round"]
+        "phrases": ["show-me-again", "like-this", "go-lighter", "one-more-round"]
       },
       {
         "id": "catch-your-breath",
         "title": "Catch your breath",
-        "phrases": ["go-harder", "short-rest", "see-you-tomorrow"]
+        "phrases": [
+          "worn-out",
+          "go-harder",
+          "get-some-water",
+          "short-rest",
+          "leg-hurts",
+          "come-again-on-thursday",
+          "see-you-tomorrow"
+        ]
       }
     ],
     "bestKnown": "one-more-round"
   },
   "phrases": [
     {
+      "id": "first-time",
+      "status": "generated",
+      "meaning": "It's my first time.",
+      "tip": "Say it before class starts, and call your trainer kruu, which means teacher.",
+      "lines": {
+        "male": {
+          "thai": "ครั้งแรกครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kráng",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rɛ̂ɛk",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["time", "first"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/muay-thai/first-time-male-ced082200b66.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.6, 1.08],
+              "ends": [0.6, 1.06, 1.4],
+              "length": 1.52
+            }
+          }
+        },
+        "female": {
+          "thai": "ครั้งแรกค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kráng",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rɛ̂ɛk",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["time", "first"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/muay-thai/first-time-female-202121696f6e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.58, 1.1],
+              "ends": [0.58, 1.1, 1.36],
+              "length": 1.59
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "No problem, I'll teach you.",
+          "lines": {
+            "male": {
+              "thai": "ไม่เป็นไร เดี๋ยวสอนให้ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "bpen",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sɔ̌ɔn",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/first-time-reply-1-male-c0deb9b8bf5f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.44, 0.64, 1.68, 1.9, 2.14, 2.36],
+                  "ends": [0.44, 0.64, 1.02, 1.9, 2.14, 2.36, 2.64],
+                  "length": 2.77
+                }
+              }
+            },
+            "female": {
+              "thai": "ไม่เป็นไร เดี๋ยวสอนให้ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "bpen",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sɔ̌ɔn",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/first-time-reply-1-female-51d42764c1b4.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.42, 0.62, 1.62, 1.88, 2.16, 2.48],
+                  "ends": [0.4, 0.62, 1.02, 1.86, 2.16, 2.48, 2.7],
+                  "length": 2.87
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Have you warmed up?",
+          "lines": {
+            "male": {
+              "thai": "วอร์มหรือยังครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "wɔɔm",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rʉ̌ʉ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/first-time-reply-2-male-5cf0a1b08a30.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.94, 1.14, 1.38],
+                  "ends": [0.94, 1.12, 1.36, 1.62],
+                  "length": 1.72
+                }
+              }
+            },
+            "female": {
+              "thai": "วอร์มหรือยังคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "wɔɔm",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rʉ̌ʉ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/first-time-reply-2-female-764593ee81c9.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.66, 0.84, 1.1],
+                  "ends": [0.66, 0.84, 1.1, 1.34],
+                  "length": 1.57
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "borrow-gloves",
+      "status": "generated",
+      "meaning": "Can I borrow some gloves?",
+      "tip": "To borrow hand wraps, say pâa-pan-mʉʉ in place of nuam.",
+      "lines": {
+        "male": {
+          "thai": "ยืมนวมได้ไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "yʉʉm",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nuam",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["borrow", "gloves", "can", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/muay-thai/borrow-gloves-male-6be1f06ea39d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.32, 0.72, 1.08, 1.32, 1.48],
+              "ends": [0.7, 1.08, 1.32, 1.48, 1.8],
+              "length": 2.04
+            }
+          }
+        },
+        "female": {
+          "thai": "ยืมนวมได้ไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "yʉʉm",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nuam",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["borrow", "gloves", "can", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/muay-thai/borrow-gloves-female-a07868a721b9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.66, 1.04, 1.28, 1.48],
+              "ends": [0.66, 1.04, 1.28, 1.48, 1.72],
+              "length": 1.96
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Take these.",
+          "lines": {
+            "male": {
+              "thai": "เอาคู่นี้ไปครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kûu",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/borrow-gloves-reply-1-male-04091a8eaacd.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.5, 0.84, 1.12, 1.38],
+                  "ends": [0.5, 0.84, 1.12, 1.38, 1.66],
+                  "length": 1.85
+                }
+              }
+            },
+            "female": {
+              "thai": "เอาคู่นี้ไปค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kûu",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/borrow-gloves-reply-1-female-3944fa0c706e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.38, 0.64, 0.88, 1.24],
+                  "ends": [0.36, 0.64, 0.88, 1.24, 1.46],
+                  "length": 1.67
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "What size, in ounces?",
+          "lines": {
+            "male": {
+              "thai": "เอากี่ออนซ์ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ɔɔn",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/borrow-gloves-reply-2-male-56873538ee26.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.42, 0.72, 1.12],
+                  "ends": [0.42, 0.72, 1.12, 1.42],
+                  "length": 1.59
+                }
+              }
+            },
+            "female": {
+              "thai": "เอากี่ออนซ์คะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ɔɔn",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/borrow-gloves-reply-2-female-f5644ff0076b.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.34, 0.6, 1.02],
+                  "ends": [0.34, 0.6, 1.02, 1.24],
+                  "length": 1.49
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "how-much-a-class",
+      "status": "generated",
+      "meaning": "How much is a class?",
+      "tip": "To ask the price of a whole month, say dʉan in place of kláat.",
+      "lines": {
+        "male": {
+          "thai": "คลาสละเท่าไหร่ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kláat",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lá",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tâo",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["class", "per", "how much"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/muay-thai/how-much-a-class-male-c75e37819bd2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.84, 1, 1.18, 1.48],
+              "ends": [0.84, 1, 1.18, 1.46, 1.74],
+              "length": 1.88
+            }
+          }
+        },
+        "female": {
+          "thai": "คลาสละเท่าไหร่คะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "kláat",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lá",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tâo",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["class", "per", "how much"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/muay-thai/how-much-a-class-female-d82df6146fcc.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.72, 0.84, 1.04, 1.34],
+              "ends": [0.7, 0.84, 1.04, 1.34, 1.58],
+              "length": 1.8
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Three hundred baht.",
+          "lines": {
+            "male": {
+              "thai": "สามร้อยบาทครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sǎam",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔ́ɔi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/how-much-a-class-reply-1-male-c0cddbba3c13.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.6, 0.9, 1.26],
+                  "ends": [0.58, 0.88, 1.24, 1.58],
+                  "length": 1.83
+                }
+              }
+            },
+            "female": {
+              "thai": "สามร้อยบาทค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "sǎam",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔ́ɔi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/how-much-a-class-reply-1-female-bc693bd0e92f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.58, 0.9, 1.3],
+                  "ends": [0.58, 0.9, 1.3, 1.6],
+                  "length": 1.8
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Group or private?",
+          "lines": {
+            "male": {
+              "thai": "กลุ่มหรือตัวต่อตัวครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "glùm",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rʉ̌ʉ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtua",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "dtɔ̀ɔ",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "dtua",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/how-much-a-class-reply-2-male-49548292b906.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.82, 1.22, 1.46, 1.7, 2],
+                  "ends": [0.82, 1.2, 1.46, 1.68, 2, 2.24],
+                  "length": 2.35
+                }
+              }
+            },
+            "female": {
+              "thai": "กลุ่มหรือตัวต่อตัวคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "glùm",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rʉ̌ʉ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtua",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "dtɔ̀ɔ",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "dtua",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/how-much-a-class-reply-2-female-e20beae4198b.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.84, 1.26, 1.48, 1.68, 2],
+                  "ends": [0.82, 1.26, 1.48, 1.66, 2, 2.22],
+                  "length": 2.43
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "next-class-time",
+      "status": "generated",
+      "meaning": "What time is the next class?",
+      "tip": "Listen for the word after the number: cháao means morning, and yen means four to six in the afternoon or evening.",
+      "lines": {
+        "male": {
+          "thai": "คลาสต่อไปกี่โมงครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kláat",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtɔ̀ɔ",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gìi",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "moong",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["class", "next", "what time"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/muay-thai/next-class-time-male-a043da22c4c2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.64, 0.88, 1.24, 1.4, 1.72],
+              "ends": [0.64, 0.88, 1.24, 1.4, 1.72, 1.98],
+              "length": 2.14
+            }
+          }
+        },
+        "female": {
+          "thai": "คลาสต่อไปกี่โมงคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "kláat",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtɔ̀ɔ",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gìi",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "moong",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["class", "next", "what time"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/muay-thai/next-class-time-female-4e9aa40c602c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.6, 0.84, 1.22, 1.4, 1.76],
+              "ends": [0.6, 0.84, 1.22, 1.4, 1.74, 1.98],
+              "length": 2.22
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "At four in the afternoon.",
+          "lines": {
+            "male": {
+              "thai": "สี่โมงเย็นครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "moong",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yen",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/next-class-time-reply-1-male-916b442d4e9a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.56, 0.84, 1.24],
+                  "ends": [0.56, 0.84, 1.24, 1.54],
+                  "length": 1.67
+                }
+              }
+            },
+            "female": {
+              "thai": "สี่โมงเย็นค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "sìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "moong",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yen",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/next-class-time-reply-1-female-2c27c2b74fe6.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.58, 0.9, 1.34],
+                  "ends": [0.54, 0.9, 1.32, 1.64],
+                  "length": 1.8
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "In ten minutes!",
+          "lines": {
+            "male": {
+              "thai": "อีกสิบนาทีครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ìik",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sìp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "naa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/next-class-time-reply-2-male-6eee1282b8fb.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.38, 0.62, 0.78, 1.12],
+                  "ends": [0.36, 0.62, 0.78, 1.12, 1.42],
+                  "length": 1.67
+                }
+              }
+            },
+            "female": {
+              "thai": "อีกสิบนาทีค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "ìik",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sìp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "naa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/next-class-time-reply-2-female-5a3152ec5f46.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.4, 0.7, 0.9, 1.26],
+                  "ends": [0.4, 0.7, 0.88, 1.26, 1.54],
+                  "length": 1.78
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "show-me-again",
+      "status": "generated",
+      "meaning": "Can I see it one more time?",
+      "tip": "Use it for a move you want to see. For words you did not hear, say kɔ̌ɔ ìik tii.",
+      "lines": {
+        "male": {
+          "thai": "ขอดูอีกทีครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ìik",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ask to", "watch", "one more", "time"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/muay-thai/show-me-again-male-0f25caa1b320.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.64, 0.88, 1.12, 1.48],
+              "ends": [0.54, 0.88, 1.12, 1.44, 1.78],
+              "length": 2.06
+            }
+          }
+        },
+        "female": {
+          "thai": "ขอดูอีกทีค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ìik",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ask to", "watch", "one more", "time"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/muay-thai/show-me-again-female-2c8b224f3bbf.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.6, 0.82, 1.06, 1.48],
+              "ends": [0.58, 0.82, 1.06, 1.46, 1.76],
+              "length": 1.99
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Watch this.",
+          "lines": {
+            "male": {
+              "thai": "ดูนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "duu",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/show-me-again-reply-1-male-3eb301682e02.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.58, 0.74],
+                  "ends": [0.56, 0.74, 1.06],
+                  "length": 1.36
+                }
+              }
+            },
+            "female": {
+              "thai": "ดูนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "duu",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/show-me-again-reply-1-female-a4ecc5ac2425.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.66, 0.88],
+                  "ends": [0.66, 0.88, 1.2],
+                  "length": 1.52
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Slowly, like this.",
+          "lines": {
+            "male": {
+              "thai": "ช้าๆ แบบนี้ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "cháa",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "cháa",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bɛ̀ɛp",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/show-me-again-reply-2-male-8d326a000085.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.5, 1.88, 2.14, 2.36],
+                  "ends": [0.48, 1.12, 2.14, 2.36, 2.62],
+                  "length": 2.69
+                }
+              }
+            },
+            "female": {
+              "thai": "ช้าๆ แบบนี้ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "cháa",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "cháa",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bɛ̀ɛp",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/show-me-again-reply-2-female-ef3934a97eac.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.44, 1.88, 2.12, 2.34],
+                  "ends": [0.42, 1.08, 2.12, 2.34, 2.6],
+                  "length": 2.72
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "like-this",
+      "status": "generated",
+      "meaning": "Like this?",
+      "tip": "Hold the position while you ask, so that the trainer can correct it. Châi mái together means \"is that right?\".",
+      "lines": {
+        "male": {
+          "thai": "แบบนี้ใช่ไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "bɛ̀ɛp",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "châi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like this", "right", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/muay-thai/like-this-male-e5b21cc2831b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.54, 0.8, 0.98, 1.16],
+              "ends": [0.54, 0.8, 0.98, 1.14, 1.46],
+              "length": 1.65
+            }
+          }
+        },
+        "female": {
+          "thai": "แบบนี้ใช่ไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "bɛ̀ɛp",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "châi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like this", "right", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/muay-thai/like-this-female-c1ff51692032.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.6, 0.9, 1.08, 1.3],
+              "ends": [0.58, 0.9, 1.08, 1.3, 1.58],
+              "length": 1.85
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "That's it!",
+          "lines": {
+            "male": {
+              "thai": "ใช่เลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "châi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/like-this-reply-1-male-c173f771ddc9.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.66, 0.94],
+                  "ends": [0.66, 0.94, 1.36],
+                  "length": 1.67
+                }
+              }
+            },
+            "female": {
+              "thai": "ใช่เลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "châi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/like-this-reply-1-female-0522323bedda.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.58, 0.88],
+                  "ends": [0.56, 0.88, 1.28],
+                  "length": 1.57
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Turn your hip more.",
+          "lines": {
+            "male": {
+              "thai": "บิดสะโพกอีก",
+              "syllables": [
+                {
+                  "soundSpelling": "bìt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "pôok",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ìik",
+                  "tone": "low",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/like-this-reply-2-male-57e63b32a5d9.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.58, 0.8, 1.44],
+                  "ends": [0.58, 0.8, 1.44, 1.84],
+                  "length": 2.17
+                }
+              }
+            },
+            "female": {
+              "thai": "บิดสะโพกอีก",
+              "syllables": [
+                {
+                  "soundSpelling": "bìt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "pôok",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ìik",
+                  "tone": "low",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/like-this-reply-2-female-ea90fff7acee.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.58, 0.76, 1.4],
+                  "ends": [0.56, 0.76, 1.4, 1.9],
+                  "length": 2.14
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "go-lighter",
       "status": "generated",
       "meaning": "Go a bit lighter, please.",
-      "tip": "Works for both pad work and sparring, and saying bao bao gently keeps the vibe friendly.",
+      "tip": "It also works during a massage that is too strong.",
       "lines": {
         "male": {
           "thai": "เบาๆ หน่อยครับ",
@@ -54,6 +1567,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["gently", "gently", "a little"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/go-lighter-male-0b32e440293d.mp3",
             "source": "preview",
@@ -89,6 +1603,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["gently", "gently", "a little"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/go-lighter-female-a1bd27584a51.mp3",
             "source": "preview",
@@ -187,7 +1702,7 @@
           }
         },
         {
-          "meaning": "Are you hurt?",
+          "meaning": "Does it hurt?",
           "lines": {
             "male": {
               "thai": "เจ็บไหมครับ",
@@ -257,7 +1772,7 @@
       "id": "one-more-round",
       "status": "generated",
       "meaning": "One more round!",
-      "tip": "Yók is the word for a round in the ring or on the pads.",
+      "tip": "If you cannot do another round, say pák gɔ̀ɔn (rest first).",
       "lines": {
         "male": {
           "thai": "อีกยกครับ",
@@ -279,6 +1794,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["one more", "round"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/one-more-round-male-018eae70153d.mp3",
             "source": "preview",
@@ -309,6 +1825,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["one more", "round"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/one-more-round-female-84c36742bb78.mp3",
             "source": "preview",
@@ -428,6 +1945,88 @@
           }
         }
       ]
+    },
+    {
+      "id": "worn-out",
+      "status": "generated",
+      "meaning": "I'm worn out!",
+      "tip": "It means that you are very tired. If you feel ill, say mâi sà-baai (not well) instead.",
+      "lines": {
+        "male": {
+          "thai": "หมดแรงแล้วครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mòt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rɛɛng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["used up", "strength", "now"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/muay-thai/worn-out-male-265a8f2034fb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.58, 0.88, 1.1],
+              "ends": [0.56, 0.88, 1.1, 1.38],
+              "length": 1.7
+            }
+          }
+        },
+        "female": {
+          "thai": "หมดแรงแล้วค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mòt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rɛɛng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["used up", "strength", "now"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/muay-thai/worn-out-female-2bb59ddb216b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.5, 0.84, 1.08],
+              "ends": [0.5, 0.84, 1.08, 1.44],
+              "length": 1.78
+            }
+          }
+        }
+      },
+      "cue": "The bell rings after your third round.",
+      "replyVariants": []
     },
     {
       "id": "go-harder",
@@ -628,6 +2227,258 @@
                   "starts": [0.08, 0.38, 0.74],
                   "ends": [0.36, 0.74, 1.28],
                   "length": 1.46
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get-some-water",
+      "status": "generated",
+      "meaning": "Can I go and get some water?",
+      "tip": "Call the trainer kruu, teacher, before you say it.",
+      "lines": {
+        "male": {
+          "thai": "ขอไปกินน้ำนะครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gin",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "náam",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ask to", "go", "drink", "water", "okay?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/muay-thai/get-some-water-male-7b1bb329f9ac.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.46, 0.68, 0.98, 1.26, 1.42],
+              "ends": [0.46, 0.68, 0.96, 1.26, 1.42, 1.7],
+              "length": 1.99
+            }
+          }
+        },
+        "female": {
+          "thai": "ขอไปกินน้ำนะคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gin",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "náam",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ask to", "go", "drink", "water", "okay?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/muay-thai/get-some-water-female-ca8177c8bbc3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.42, 0.66, 0.92, 1.22, 1.38],
+              "ends": [0.42, 0.66, 0.92, 1.22, 1.38, 1.7],
+              "length": 1.99
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Go ahead.",
+          "lines": {
+            "male": {
+              "thai": "ไปเลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/get-some-water-reply-1-male-e2cc2882464b.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.44, 0.68],
+                  "ends": [0.34, 0.68, 1.16],
+                  "length": 1.49
+                }
+              }
+            },
+            "female": {
+              "thai": "ไปเลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/get-some-water-reply-1-female-309d8c0555e8.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.32, 0.64],
+                  "ends": [0.3, 0.62, 1.06],
+                  "length": 1.33
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Hurry back!",
+          "lines": {
+            "male": {
+              "thai": "รีบกลับมานะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "rîip",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "glàp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/get-some-water-reply-2-male-a61d732f8179.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.58, 0.94, 1.16, 1.34],
+                  "ends": [0.58, 0.9, 1.14, 1.32, 1.68],
+                  "length": 1.88
+                }
+              }
+            },
+            "female": {
+              "thai": "รีบกลับมานะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "rîip",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "glàp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/get-some-water-reply-2-female-02c038f552c8.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.48, 0.82, 1.04, 1.24],
+                  "ends": [0.48, 0.82, 1.04, 1.24, 1.52],
+                  "length": 1.8
                 }
               }
             }
@@ -896,10 +2747,524 @@
       ]
     },
     {
+      "id": "leg-hurts",
+      "status": "generated",
+      "meaning": "My leg hurts.",
+      "tip": "Swap kǎa for táao if it is your foot, or mʉʉ if it is your hand.",
+      "lines": {
+        "male": {
+          "thai": "เจ็บขาครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "jèp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kǎa",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["hurts", "leg"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/muay-thai/leg-hurts-male-d8d0a4f2f536.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.52, 0.96],
+              "ends": [0.5, 0.96, 1.3],
+              "length": 1.52
+            }
+          }
+        },
+        "female": {
+          "thai": "เจ็บขาค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "jèp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kǎa",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["hurts", "leg"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/muay-thai/leg-hurts-female-42c0a627b6c0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.5, 1],
+              "ends": [0.5, 0.98, 1.36],
+              "length": 1.65
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Where does it hurt?",
+          "lines": {
+            "male": {
+              "thai": "เจ็บตรงไหนครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "jèp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/leg-hurts-reply-1-male-1eda75d1d5d0.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.48, 0.68, 1],
+                  "ends": [0.46, 0.66, 1, 1.26],
+                  "length": 1.44
+                }
+              }
+            },
+            "female": {
+              "thai": "เจ็บตรงไหนคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "jèp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/leg-hurts-reply-1-female-6e9578cd724d.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.46, 0.66, 1.02],
+                  "ends": [0.46, 0.66, 1.02, 1.26],
+                  "length": 1.54
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Rest first.",
+          "lines": {
+            "male": {
+              "thai": "พักก่อนครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "pák",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̀ɔn",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/leg-hurts-reply-2-male-6a7b6162b650.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.6, 0.94],
+                  "ends": [0.6, 0.94, 1.3],
+                  "length": 1.67
+                }
+              }
+            },
+            "female": {
+              "thai": "พักก่อนค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "pák",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̀ɔn",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/leg-hurts-reply-2-female-7c240cc9e21c.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.54, 0.98],
+                  "ends": [0.54, 0.94, 1.34],
+                  "length": 1.65
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "come-again-on-thursday",
+      "status": "generated",
+      "meaning": "See you on Thursday.",
+      "tip": "Swap in the day of your next class, such as wan jan for Monday.",
+      "lines": {
+        "male": {
+          "thai": "เจอกันวันพฤหัสนะครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "jəə",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rʉ́",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "hàt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["meet", "each other", "day", "Thursday", "okay?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/muay-thai/come-again-on-thursday-male-1362650f202d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.54, 0.84, 1.06, 1.12, 1.34, 1.58, 1.74],
+              "ends": [0.52, 0.84, 1.06, 1.12, 1.16, 1.56, 1.74, 2.04],
+              "length": 2.3
+            }
+          }
+        },
+        "female": {
+          "thai": "เจอกันวันพฤหัสนะคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "jəə",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rʉ́",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "hàt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["meet", "each other", "day", "Thursday", "okay?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/muay-thai/come-again-on-thursday-female-eb811fb94569.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.44, 0.76, 0.98, 1.06, 1.28, 1.54, 1.7],
+              "ends": [0.44, 0.76, 0.98, 1.06, 1.08, 1.52, 1.7, 1.98],
+              "length": 2.22
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "See you on Thursday!",
+          "lines": {
+            "male": {
+              "thai": "เจอกันวันพฤหัสครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "jəə",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "wan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pá",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rʉ́",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "hàt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/come-again-on-thursday-reply-1-male-743cea2f08eb.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.46, 0.68, 0.9, 0.96, 1.16, 1.44],
+                  "ends": [0.44, 0.68, 0.9, 0.96, 1, 1.44, 1.76],
+                  "length": 1.88
+                }
+              }
+            },
+            "female": {
+              "thai": "เจอกันวันพฤหัสค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "jəə",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "wan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pá",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rʉ́",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "hàt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/come-again-on-thursday-reply-1-female-a7027c6a6cab.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.38, 0.58, 0.76, 0.82, 1.04, 1.32],
+                  "ends": [0.38, 0.58, 0.76, 0.82, 0.86, 1.32, 1.64],
+                  "length": 1.85
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Morning or afternoon?",
+          "lines": {
+            "male": {
+              "thai": "เช้าหรือบ่ายครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "cháao",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rʉ̌ʉ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàai",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/come-again-on-thursday-reply-2-male-43a8c63cb64f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.96, 1.2, 1.54],
+                  "ends": [0.96, 1.2, 1.54, 1.8],
+                  "length": 1.91
+                }
+              }
+            },
+            "female": {
+              "thai": "เช้าหรือบ่ายคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "cháao",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rʉ̌ʉ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàai",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/come-again-on-thursday-reply-2-female-8df57ed8fa37.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 1, 1.24, 1.62],
+                  "ends": [1, 1.24, 1.62, 1.86],
+                  "length": 2.04
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "see-you-tomorrow",
       "status": "generated",
       "meaning": "See you tomorrow.",
-      "tip": "Say this with a wave as you head out; women use ká (high tone) right after ná.",
+      "tip": "Swap prûng-níi for another day, such as wan jan (Monday).",
       "lines": {
         "male": {
           "thai": "เจอกันพรุ่งนี้นะครับ",
@@ -936,6 +3301,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["meet", "each other", "tomorrow", "okay?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/see-you-tomorrow-male-47051f49f02d.mp3",
             "source": "preview",
@@ -981,6 +3347,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["meet", "each other", "tomorrow", "okay?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/see-you-tomorrow-female-543a199c5106.mp3",
             "source": "preview",
@@ -1083,7 +3450,7 @@
                 {
                   "soundSpelling": "gìi",
                   "tone": "low",
-                  "joinsNext": false
+                  "joinsNext": true
                 },
                 {
                   "soundSpelling": "moong",
@@ -1128,7 +3495,7 @@
                 {
                   "soundSpelling": "gìi",
                   "tone": "low",
-                  "joinsNext": false
+                  "joinsNext": true
                 },
                 {
                   "soundSpelling": "moong",

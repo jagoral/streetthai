@@ -1170,6 +1170,7 @@
             "phrases": [
               "oh-no",
               "what-a-pity",
+              "sorry-for-your-loss",
               "no-worries",
               "didnt-mean-to",
               "you-can-do-it",
@@ -1279,6 +1280,20 @@
           "notes": [
             "The line means: What a pity!",
             "Said to: A Thai friend, such as Nat. Address: Their nickname."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "sorry-for-your-loss",
+          "situation": "Everyday reactions, Nat's news",
+          "intent": "Tell a friend that you feel for them when somebody has died or something very sad has happened: feel sad, too, softener (sǐa-jai dûai ná). Quiet and sincere.",
+          "sentence": "statement",
+          "replies": 0,
+          "cue": "A friend tells you that their grandmother has died.",
+          "notes": [
+            "The line means: I'm so sorry for your loss.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "From an earlier review: Keep the line and the Word Meanings. The tip, in exactly these words: Say it quietly, and do not smile. At a funeral, put your palms together (a wai) as you say it."
           ]
         },
         {
@@ -3474,7 +3489,14 @@
           {
             "id": "try-it-on",
             "title": "Try it on",
-            "phrases": ["try-it-on", "too-tight", "have-a-bigger-one", "suits-you", "the-red-one"]
+            "phrases": [
+              "try-it-on",
+              "try-this-shirt",
+              "too-tight",
+              "have-a-bigger-one",
+              "suits-you",
+              "the-red-one"
+            ]
           }
         ],
         "bestKnown": "have-a-bigger-one"
@@ -3570,6 +3592,22 @@
             "They may reply: The mirror is over there.",
             "They may reply: Sorry, you can't try it on.",
             "A word-for-word translation goes wrong here."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "try-this-shirt",
+          "situation": "Colours and clothes, Try it on. The longer or more polite version of: Can I try it on?",
+          "intent": "Name what you want to try on: ask to, try, shirt, the counting word for clothes, this. No softener at the end.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Can I try this shirt on?",
+            "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Sure, over there.",
+            "They may reply: Of course. There is a mirror here.",
+            "What a Learner swaps in: trousers, a skirt or a dress",
+            "From an earlier review: The tip, in exactly these words: You can say it for trousers and skirts too: put gaang-geeng or grà-bproong in place of sʉ̂a."
           ]
         },
         {
@@ -5526,6 +5564,7 @@
               "where-are-you-now",
               "in-front-of-7-eleven",
               "sorry-im-late",
+              "one-pad-thai",
               "cheers",
               "what-did-you-do-yesterday"
             ]
@@ -5714,6 +5753,22 @@
         },
         {
           "kind": "phrase",
+          "id": "one-pad-thai",
+          "situation": "Plans with friends, At dinner",
+          "intent": "Order one plate of a dish by its name, the same way as the iced coffee line: pad thai, plate, one. No word for ask for.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: One pad thai, please.",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Is that all?",
+            "They may reply: Shrimp or pork?",
+            "What a Learner swaps in: another dish from the Word Set Thai dishes",
+            "From an earlier review: The tip, in exactly these words: Put another dish in place of pàt-tai. For a curry use tûai, bowl, and for khao soi use chaam, noodle bowl."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "cheers",
           "situation": "Plans with friends, At dinner",
           "intent": "Said when glasses touch.",
@@ -5833,6 +5888,744 @@
           ]
         }
       ]
+    },
+    {
+      "id": "sea",
+      "title": "A day by the sea",
+      "about": {
+        "access": "pass",
+        "story": "You and Nat take the first bus to the sea. The sky is dark at first, then the sun comes out. You swim, and take a small boat to an island.",
+        "cultureNotes": [],
+        "scenes": [
+          {
+            "id": "whats-the-weather-like",
+            "title": "What's the weather like?",
+            "phrases": [
+              "its-raining",
+              "going-to-rain",
+              "nice-and-cool",
+              "very-windy",
+              "have-an-umbrella"
+            ]
+          },
+          {
+            "id": "on-the-beach",
+            "title": "On the beach",
+            "phrases": [
+              "sea-is-beautiful",
+              "can-you-swim",
+              "lets-go-swimming",
+              "water-is-cold",
+              "one-mat"
+            ]
+          },
+          {
+            "id": "the-boat",
+            "title": "The boat",
+            "phrases": ["how-much-boat", "where-get-on-boat", "when-boat-back", "are-we-going-now"]
+          }
+        ],
+        "bestKnown": "lets-go-swimming"
+      },
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "its-raining",
+          "situation": "A day by the sea, What's the weather like?",
+          "intent": "Say that it is raining: rain, fall.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: It's raining.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Shall we wait a bit?",
+            "They may reply: Do you have an umbrella?"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "going-to-rain",
+          "situation": "A day by the sea, What's the weather like?",
+          "intent": "Look at the dark sky and warn a friend: rain, will, fall, in the way people say it.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: It's going to rain.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Let's go inside.",
+            "They may reply: It won't be long."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "nice-and-cool",
+          "situation": "A day by the sea, What's the weather like?",
+          "intent": "Say that the weather is pleasantly cool: air, cool, comfortable. No word for today.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: The weather is nice and cool.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Yes, it feels good.",
+            "They may reply: It's not hot at all.",
+            "From an earlier review: This is about the weather, not about a person who feels cold."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "very-windy",
+          "situation": "A day by the sea, What's the weather like?",
+          "intent": "Say that the wind is strong: wind, strong, very.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: It's very windy.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Hold on to your hat!",
+            "They may reply: The boat may not go.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: To ask if the boat still goes, say rʉa bpai mái."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "have-an-umbrella",
+          "situation": "A day by the sea, What's the weather like?",
+          "intent": "Ask a friend or a shop for an umbrella: have, umbrella, or not.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Do you have an umbrella?",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Yes, here you are.",
+            "They may reply: No, but it will stop soon.",
+            "From an earlier review: The tip, in exactly these words: In a shop it asks if they sell umbrellas."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "sea-is-beautiful",
+          "situation": "A day by the sea, On the beach",
+          "intent": "Say it when you first see the sea: sea, beautiful, a lot.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: The sea is so beautiful!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: It really is!",
+            "They may reply: Let's take a photo."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "can-you-swim",
+          "situation": "A day by the sea, On the beach",
+          "intent": "Ask a friend whether they know how to swim: swim, know how to, or not. Not the word for being allowed to.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Can you swim?",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Yes, a little.",
+            "They may reply: No, I can't."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "lets-go-swimming",
+          "situation": "A day by the sea, On the beach",
+          "intent": "Invite a friend into the water: go, swim, together.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Let's go swimming!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Let's go!",
+            "They may reply: You go first.",
+            "From an earlier review: The tip, in exactly these words: Bpai ... gan means let's go and do it. Put any activity in the middle."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "water-is-cold",
+          "situation": "A day by the sea, On the beach",
+          "intent": "Say that the sea is cold when you put a foot in: water, cold to the touch, and the friendly word jang (so, really), because without it the line is only the name for cold water.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: The water is so cold!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Yes, it's very cold!",
+            "They may reply: I think it's nice.",
+            "From an earlier review: Keep the line, the Word Meanings and the tip. The first reply only agrees: cold, very. The second reply: just right, nice, without the word for really. No advice."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "one-mat",
+          "situation": "A day by the sea, On the beach",
+          "intent": "Rent a beach mat: ask for, mat, one, with the right counting word.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: One mat, please.",
+            "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Fifty baht.",
+            "They may reply: Would you like an umbrella too?",
+            "From an earlier review: The tip, in exactly these words: Say sʉ̀a, mat, low from the start; sʉ̂a with a falling voice means shirt. For a chair, say kɔ̌ɔ gâo-îi dtua nʉng."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "how-much-boat",
+          "situation": "A day by the sea, The boat",
+          "intent": "Ask the price of a boat trip: boat, how much, or what people really say.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: How much is the boat?",
+            "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Three hundred baht each.",
+            "They may reply: Two thousand for the whole boat."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "where-get-on-boat",
+          "situation": "A day by the sea, The boat",
+          "intent": "Ask where to board: get on, boat, where.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Where do I get on the boat?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: From that pier.",
+            "They may reply: Right here on the beach."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "when-boat-back",
+          "situation": "A day by the sea, The boat",
+          "intent": "Ask when the boat returns: boat, come back, what time. Name the boat, or it can be heard as 'when do you go home?'.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: What time does the boat come back?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: At four in the afternoon.",
+            "They may reply: After lunch.",
+            "From an earlier review: The tip, in exactly these words: Ask this before you pay, so that you know how long you can stay."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "are-we-going-now",
+          "situation": "A day by the sea, The boat",
+          "intent": "Ask the crew whether the boat is about to leave: boat, will, leave (set off), or not yet. Name the boat: without it the line can be heard as 'has it gone yet?'.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Is the boat leaving now?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Yes, please get on.",
+            "They may reply: In five minutes.",
+            "From an earlier review: The tip, in exactly these words: Ask once, with a smile. Listen for a number and naa-tii, minutes. The replies must fit: the first says that the boat leaves now, not that it has gone."
+          ]
+        }
+      ],
+      "buildUps": []
+    },
+    {
+      "id": "visiting",
+      "title": "Visiting a friend",
+      "about": {
+        "access": "pass",
+        "story": "Nat invites you home for dinner. You take off your shoes at the door and give Nat some fruit. Nat has cooked too much food, and you leave late and very full.",
+        "cultureNotes": [],
+        "scenes": [
+          {
+            "id": "at-the-door",
+            "title": "At the door",
+            "phrases": [
+              "im-here",
+              "is-anyone-home",
+              "brought-you-something",
+              "this-is-my-friend",
+              "lovely-home"
+            ]
+          },
+          {
+            "id": "dinner-at-nats",
+            "title": "Dinner at Nat's",
+            "phrases": [
+              "can-i-help",
+              "smells-so-good",
+              "made-this-yourself",
+              "what-dish-is-this",
+              "just-a-little",
+              "some-more-please",
+              "thats-enough"
+            ]
+          },
+          {
+            "id": "time-to-go",
+            "title": "Time to go",
+            "phrases": [
+              "have-to-go-now",
+              "thank-you-for-today",
+              "come-and-visit-me",
+              "get-home-safely"
+            ]
+          }
+        ],
+        "bestKnown": "smells-so-good"
+      },
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "im-here",
+          "situation": "Visiting a friend, At the door",
+          "intent": "Say or write that you have arrived at your friend's gate: arrive, already. The two words that everybody sends.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'm here.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: I'm coming down.",
+            "They may reply: Come in, the door is open.",
+            "From an earlier review: The tip, in exactly these words: Send it as a message from the gate, or say it on the phone."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "is-anyone-home",
+          "situation": "Visiting a friend, At the door",
+          "intent": "Call out at an open door or gate: is there somebody, home, or not. As short as people really call it.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Is anyone home?",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Yes! Come in.",
+            "They may reply: One moment, please.",
+            "From an earlier review: The tip, in exactly these words: Call it from the door or the gate, and wait for an answer. If your friend's parents are at home, greet them first: sà-wàt-dii, hello."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "brought-you-something",
+          "situation": "Visiting a friend, At the door",
+          "intent": "Give your host a present, bought or home-made: have, thing, bring as a present (mii kɔ̌ɔng maa fàak). Not the word for buy, because it must fit a cake that you baked too.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I've brought you something.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Oh, you didn't have to!",
+            "They may reply: Thank you so much.",
+            "From an earlier review: The tip, in exactly these words: Say it as you give fruit or something sweet, and hold it with both hands."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "this-is-my-friend",
+          "situation": "Visiting a friend, At the door",
+          "intent": "Introduce the person who came with you: this, friend, my (rao). Without the word for my it can be heard as 'hey, mate'.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: This is my friend.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Hello! Come in.",
+            "They may reply: Nice to meet you.",
+            "From an earlier review: The tip, in exactly these words: You can add the name at the end: nîi pʉ̂an rao chʉ̂ʉ bii, this is my friend Bee."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "lovely-home",
+          "situation": "Visiting a friend, At the door",
+          "intent": "Praise the home when you come in: house, pleasant to be in. The everyday compliment.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: You have a lovely home.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Thank you.",
+            "They may reply: Sit down, please."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "can-i-help",
+          "situation": "Visiting a friend, Dinner at Nat's",
+          "intent": "Offer the cook a hand: help, or not. It must be clear that you offer help and do not ask for it.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Can I help?",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: No need. Sit down.",
+            "They may reply: Thank you. Please take the plates to the table.",
+            "From an earlier review: Keep the line. The second reply: thank you, then lift, plates, go, at the table, a little, in everyday words. It does not open with dâai. The tip, in exactly these words: Hâi, let me, makes it clear that you offer help and do not ask for it."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "smells-so-good",
+          "situation": "Visiting a friend, Dinner at Nat's",
+          "intent": "Praise the smell of the food before you eat: smell good, a lot.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: It smells so good!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: It's ready!",
+            "They may reply: Let's eat."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "made-this-yourself",
+          "situation": "Visiting a friend, Dinner at Nat's",
+          "intent": "Ask the host whether they cooked it: do, by yourself, or not. Friendly and impressed, never doubtful.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Did you make this yourself?",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Yes, I did.",
+            "They may reply: No, I bought it at the market.",
+            "From an earlier review: The tip, in exactly these words: Say hɔ̌ɔm mâak, it smells so good, first. Then this sounds like praise, not like doubt."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "what-dish-is-this",
+          "situation": "Visiting a friend, Dinner at Nat's",
+          "intent": "Ask the name of a dish on the table: this, called, what.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: What is this dish called?",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: It's green curry.",
+            "They may reply: It's called khao soi."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "just-a-little",
+          "situation": "Visiting a friend, Dinner at Nat's",
+          "intent": "Ask for a small helping while somebody fills your plate: a little, enough.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Just a little, please.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Is this enough?",
+            "They may reply: Have some more!"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "some-more-please",
+          "situation": "Visiting a friend, Dinner at Nat's",
+          "intent": "Ask for more of a dish: ask for, more, a little. The polite word is enough.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Could I have some more?",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Of course!",
+            "They may reply: Have as much as you like."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "thats-enough",
+          "situation": "Visiting a friend, Dinner at Nat's",
+          "intent": "Stop somebody who keeps filling your plate: enough, already, thank you. Friendly, so that the host is not hurt.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: That's enough, thank you.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Are you sure?",
+            "They may reply: You only ate a little!",
+            "From an earlier review: The tip, in exactly these words: Smile, and add à-rɔ̀i mâak, it was delicious. You can also say ìm lɛ́ɛo, I'm full."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "have-to-go-now",
+          "situation": "Visiting a friend, Time to go",
+          "intent": "Say that you must leave: must, go or go home, already.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I have to go now.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: So soon?",
+            "They may reply: Come again!",
+            "From an earlier review: The tip, in exactly these words: Say it to your friend. To your friend's parents, say kɔ̌ɔ dtua gɔ̀ɔn, may I leave now."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "thank-you-for-today",
+          "situation": "Visiting a friend, Time to go",
+          "intent": "Thank the host as you leave: thank you, for, today. Only if Thai people really say it so; if not, the closest everyday line.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Thank you so much for today.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: It was my pleasure.",
+            "They may reply: Come again any time.",
+            "From an earlier review: Today, thank you, a lot, and a warm ná before the polite word. Keep the tip."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "come-and-visit-me",
+          "situation": "Visiting a friend, Time to go",
+          "intent": "Invite the host back: come, play or visit, my home, some time. A warm invitation, not a fixed plan.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Come and visit me too!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Yes, I will!",
+            "They may reply: When are you free?",
+            "From an earlier review: Give bâang the Word Meaning 'in turn'. The tip, in exactly these words: Say it to your friend. Bâang here means that it is their turn to visit you."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "get-home-safely",
+          "situation": "Visiting a friend, Time to go",
+          "intent": "Say it to somebody who leaves for home: travel or go home, well, safely.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Get home safely!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Thank you. You too!",
+            "They may reply: See you!",
+            "From an earlier review: The tip, in exactly these words: Dii dii together means safely here. Say it to friends at the end of an evening."
+          ]
+        }
+      ],
+      "buildUps": []
+    },
+    {
+      "id": "special-days",
+      "title": "Special days",
+      "about": {
+        "access": "pass",
+        "story": "It is Lek's birthday, and Nat has a cake. You give Lek a small present and take a photo together. Then everybody talks about the next holiday, Songkran in April.",
+        "cultureNotes": [],
+        "scenes": [
+          {
+            "id": "good-wishes",
+            "title": "Good wishes",
+            "phrases": [
+              "happy-birthday",
+              "happy-new-year",
+              "happy-songkran",
+              "dont-splash-me",
+              "good-luck",
+              "get-well-soon"
+            ]
+          },
+          {
+            "id": "a-party",
+            "title": "A party",
+            "phrases": [
+              "when-is-your-birthday",
+              "my-birthday-in-may",
+              "this-is-a-present",
+              "hope-you-like-it",
+              "photo-together"
+            ]
+          }
+        ],
+        "bestKnown": "happy-birthday"
+      },
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "happy-birthday",
+          "situation": "Special days, Good wishes",
+          "intent": "Wish a friend a happy birthday, in the words everybody uses.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Happy birthday!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Thank you so much!",
+            "They may reply: You remembered!"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "happy-new-year",
+          "situation": "Special days, Good wishes",
+          "intent": "Greet somebody at New Year: the usual greeting, year, new.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Happy New Year!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Happy New Year to you too!",
+            "They may reply: Are you going anywhere?",
+            "From an earlier review: Keep the line, the Word Meanings and the second reply. The first reply returns the wish with chên-gan, as in 'nice to meet you too'. The tip, in exactly these words: Sà-wàt-dii is hello, but here it is a good wish. People say it on the first of January and again at Songkran."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "happy-songkran",
+          "situation": "Special days, Good wishes",
+          "intent": "Greet somebody at Songkran, the Thai New Year in April: happy, the day of Songkran.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Happy Songkran!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Happy Songkran!",
+            "They may reply: Let's go out together.",
+            "From an earlier review: The tip may say when Songkran is: 13 to 15 April. No claim about water or safety."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "dont-splash-me",
+          "situation": "Special days, Good wishes",
+          "intent": "Ask people in the street at Songkran not to throw water at you: don't, splash, softener (yàa sàat ná).",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Please don't splash me!",
+            "Said to: A stranger. Address: Older sibling when you need to get their attention.",
+            "They may reply: OK, you can pass.",
+            "They may reply: Just a little!",
+            "From an earlier review: The tip, in exactly these words: Say it with a smile, and hold up your phone or bag to show why."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "good-luck",
+          "situation": "Special days, Good wishes",
+          "intent": "Wish somebody luck before an exam or a new job: luck, good.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Good luck!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Thank you!",
+            "They may reply: I'm a bit nervous.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Say it before an exam or a new job. People also say chôok dii when they say goodbye."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "get-well-soon",
+          "situation": "Special days, Good wishes",
+          "intent": "Wish a friend who has a cold that they feel better soon: recover, quickly. Only the wish, no advice and nothing about medicine.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Get well soon!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Thank you.",
+            "They may reply: I feel better already.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Hǎai also means missing, but here it means that an illness goes away. It fits a friend and an older person."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "when-is-your-birthday",
+          "situation": "Special days, A party",
+          "intent": "Ask a friend for the date of their birthday: birthday, when. The short everyday question.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: When is your birthday?",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: It's in May.",
+            "They may reply: It's tomorrow!",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: To answer, say wan-gə̀ət dʉan, birthday month, and then the name of the month."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "my-birthday-in-may",
+          "situation": "Special days, A party",
+          "intent": "Say in which month your birthday is: birthday, month, May.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: My birthday is in May.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Mine too!",
+            "They may reply: That's next month!",
+            "What a Learner swaps in: any word from the Word Set Months",
+            "From an earlier review: The tip, in exactly these words: Put your own month in place of May. You find the months in the Word Set Months."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "this-is-a-present",
+          "situation": "Special days, A party",
+          "intent": "Hand over a birthday present: this, present, or the shortest warm way people say it.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: This is a present.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: For me? Thank you!",
+            "They may reply: Can I open it?",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Give the present with both hands. Some people open it later, not in front of you."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "hope-you-like-it",
+          "situation": "Special days, A party",
+          "intent": "Say it as you give the present: hope, like. As short as people say it.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I hope you like it.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: I love it!",
+            "They may reply: It's beautiful!"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "photo-together",
+          "situation": "Special days, A party",
+          "intent": "Invite friends to be in one photo with you: take a photo, together.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Let's take a photo together!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Yes! Come closer.",
+            "They may reply: One more!",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Gan, together, makes it an invitation. To ask people you have just met, say tàai rûup dûai-gan dâai mái, can we take a photo together."
+          ]
+        }
+      ],
+      "buildUps": []
     },
     {
       "id": "health",
@@ -6783,6 +7576,20 @@
           "situation": "The Word Set \"Common foods\"",
           "intent": "Say \"vegetables\" on its own.",
           "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-curry",
+          "situation": "The Word Set \"Common foods\"",
+          "intent": "Say \"curry\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-bread",
+          "situation": "The Word Set \"Common foods\"",
+          "intent": "Say \"bread\" on its own.",
+          "sentence": "statement"
         }
       ],
       "buildUps": [],
@@ -7240,6 +8047,27 @@
           "id": "word-weekend",
           "situation": "The Word Set \"Days\"",
           "intent": "Say \"weekend\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-this-week",
+          "situation": "The Word Set \"Days\"",
+          "intent": "Say \"this week\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-next-week",
+          "situation": "The Word Set \"Days\"",
+          "intent": "Say \"next week\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-next-month",
+          "situation": "The Word Set \"Days\"",
+          "intent": "Say \"next month\" on its own.",
           "sentence": "statement"
         }
       ],
@@ -8722,6 +9550,965 @@
       "wordSet": {
         "note": "You will often hear fà-ràng for a Westerner. It is casual, and usually not meant to be rude.",
         "endsOn": "came-alone"
+      }
+    },
+    {
+      "id": "weather-and-nature",
+      "title": "Weather and nature",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-hot-weather",
+          "situation": "The Word Set \"Weather and nature\"",
+          "intent": "Say \"hot\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-cold-weather",
+          "situation": "The Word Set \"Weather and nature\"",
+          "intent": "Say \"cold (weather)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-rain",
+          "situation": "The Word Set \"Weather and nature\"",
+          "intent": "Say \"rain\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-sun",
+          "situation": "The Word Set \"Weather and nature\"",
+          "intent": "Say \"sun\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-wind",
+          "situation": "The Word Set \"Weather and nature\"",
+          "intent": "Say \"wind\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-sea",
+          "situation": "The Word Set \"Weather and nature\"",
+          "intent": "Say \"sea\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-tree",
+          "situation": "The Word Set \"Weather and nature\"",
+          "intent": "Say \"tree\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-island",
+          "situation": "The Word Set \"Weather and nature\"",
+          "intent": "Say \"island\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-mountain",
+          "situation": "The Word Set \"Weather and nature\"",
+          "intent": "Say \"mountain\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-river",
+          "situation": "The Word Set \"Weather and nature\"",
+          "intent": "Say \"river\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-waterfall",
+          "situation": "The Word Set \"Weather and nature\"",
+          "intent": "Say \"waterfall\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-flower",
+          "situation": "The Word Set \"Weather and nature\"",
+          "intent": "Say \"flower\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao."
+          ]
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "note": "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao.",
+        "endsOn": "its-raining"
+      }
+    },
+    {
+      "id": "clothes",
+      "title": "Clothes",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-shirt",
+          "situation": "The Word Set \"Clothes\"",
+          "intent": "Say \"shirt\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-trousers",
+          "situation": "The Word Set \"Clothes\"",
+          "intent": "Say \"trousers\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-skirt",
+          "situation": "The Word Set \"Clothes\"",
+          "intent": "Say \"skirt\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-dress",
+          "situation": "The Word Set \"Clothes\"",
+          "intent": "Say \"dress\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-shoes",
+          "situation": "The Word Set \"Clothes\"",
+          "intent": "Say \"shoes\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-sandals",
+          "situation": "The Word Set \"Clothes\"",
+          "intent": "Say \"sandals\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-hat",
+          "situation": "The Word Set \"Clothes\"",
+          "intent": "Say \"hat\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-bag-to-carry",
+          "situation": "The Word Set \"Clothes\"",
+          "intent": "Say \"bag\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-belt",
+          "situation": "The Word Set \"Clothes\"",
+          "intent": "Say \"belt\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-swimsuit",
+          "situation": "The Word Set \"Clothes\"",
+          "intent": "Say \"swimsuit\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop."
+          ]
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "note": "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop.",
+        "endsOn": "try-this-shirt"
+      }
+    },
+    {
+      "id": "head-and-face",
+      "title": "Head and face",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-head",
+          "situation": "The Word Set \"Head and face\"",
+          "intent": "Say \"head\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-hair",
+          "situation": "The Word Set \"Head and face\"",
+          "intent": "Say \"hair\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-face",
+          "situation": "The Word Set \"Head and face\"",
+          "intent": "Say \"face\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-eye",
+          "situation": "The Word Set \"Head and face\"",
+          "intent": "Say \"eye\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-ear",
+          "situation": "The Word Set \"Head and face\"",
+          "intent": "Say \"ear\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-nose",
+          "situation": "The Word Set \"Head and face\"",
+          "intent": "Say \"nose\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-mouth",
+          "situation": "The Word Set \"Head and face\"",
+          "intent": "Say \"mouth\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-tooth",
+          "situation": "The Word Set \"Head and face\"",
+          "intent": "Say \"tooth\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-neck",
+          "situation": "The Word Set \"Head and face\"",
+          "intent": "Say \"neck\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm."
+          ]
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "note": "Do not touch anyone's head: it is the most respected part. In daily speech, hair is just pǒm.",
+        "endsOn": "a-haircut"
+      }
+    },
+    {
+      "id": "arms-legs-back",
+      "title": "Arms, legs and back",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-shoulder",
+          "situation": "The Word Set \"Arms, legs and back\"",
+          "intent": "Say \"shoulder\" on its own.",
+          "sentence": "statement",
+          "notes": ["Do not point at people or things with your foot, because people find it rude."]
+        },
+        {
+          "kind": "word",
+          "id": "word-arm",
+          "situation": "The Word Set \"Arms, legs and back\"",
+          "intent": "Say \"arm\" on its own.",
+          "sentence": "statement",
+          "notes": ["Do not point at people or things with your foot, because people find it rude."]
+        },
+        {
+          "kind": "word",
+          "id": "word-hand",
+          "situation": "The Word Set \"Arms, legs and back\"",
+          "intent": "Say \"hand\" on its own.",
+          "sentence": "statement",
+          "notes": ["Do not point at people or things with your foot, because people find it rude."]
+        },
+        {
+          "kind": "word",
+          "id": "word-finger",
+          "situation": "The Word Set \"Arms, legs and back\"",
+          "intent": "Say \"finger\" on its own.",
+          "sentence": "statement",
+          "notes": ["Do not point at people or things with your foot, because people find it rude."]
+        },
+        {
+          "kind": "word",
+          "id": "word-back",
+          "situation": "The Word Set \"Arms, legs and back\"",
+          "intent": "Say \"back\" on its own.",
+          "sentence": "statement",
+          "notes": ["Do not point at people or things with your foot, because people find it rude."]
+        },
+        {
+          "kind": "word",
+          "id": "word-stomach",
+          "situation": "The Word Set \"Arms, legs and back\"",
+          "intent": "Say \"stomach\" on its own.",
+          "sentence": "statement",
+          "notes": ["Do not point at people or things with your foot, because people find it rude."]
+        },
+        {
+          "kind": "word",
+          "id": "word-leg",
+          "situation": "The Word Set \"Arms, legs and back\"",
+          "intent": "Say \"leg\" on its own.",
+          "sentence": "statement",
+          "notes": ["Do not point at people or things with your foot, because people find it rude."]
+        },
+        {
+          "kind": "word",
+          "id": "word-knee",
+          "situation": "The Word Set \"Arms, legs and back\"",
+          "intent": "Say \"knee\" on its own.",
+          "sentence": "statement",
+          "notes": ["Do not point at people or things with your foot, because people find it rude."]
+        },
+        {
+          "kind": "word",
+          "id": "word-foot",
+          "situation": "The Word Set \"Arms, legs and back\"",
+          "intent": "Say \"foot\" on its own.",
+          "sentence": "statement",
+          "notes": ["Do not point at people or things with your foot, because people find it rude."]
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "note": "Do not point at people or things with your foot, because people find it rude.",
+        "endsOn": "leg-hurts"
+      }
+    },
+    {
+      "id": "tastes",
+      "title": "Tastes",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-spicy",
+          "situation": "The Word Set \"Tastes\"",
+          "intent": "Say \"spicy\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Delicious is always praise. To the cook, some of the others can sound like a complaint."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-sweet",
+          "situation": "The Word Set \"Tastes\"",
+          "intent": "Say \"sweet\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Delicious is always praise. To the cook, some of the others can sound like a complaint."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-sour",
+          "situation": "The Word Set \"Tastes\"",
+          "intent": "Say \"sour\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Delicious is always praise. To the cook, some of the others can sound like a complaint."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-salty",
+          "situation": "The Word Set \"Tastes\"",
+          "intent": "Say \"salty\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Delicious is always praise. To the cook, some of the others can sound like a complaint."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-bitter",
+          "situation": "The Word Set \"Tastes\"",
+          "intent": "Say \"bitter\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Delicious is always praise. To the cook, some of the others can sound like a complaint."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-bland",
+          "situation": "The Word Set \"Tastes\"",
+          "intent": "Say \"bland\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Delicious is always praise. To the cook, some of the others can sound like a complaint."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-oily",
+          "situation": "The Word Set \"Tastes\"",
+          "intent": "Say \"oily, rich\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Delicious is always praise. To the cook, some of the others can sound like a complaint."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-tasty",
+          "situation": "The Word Set \"Tastes\"",
+          "intent": "Say \"delicious\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Delicious is always praise. To the cook, some of the others can sound like a complaint."
+          ]
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "note": "Delicious is always praise. To the cook, some of the others can sound like a complaint.",
+        "endsOn": "too-spicy"
+      }
+    },
+    {
+      "id": "thai-dishes",
+      "title": "Thai dishes",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-pad-thai",
+          "situation": "The Word Set \"Thai dishes\"",
+          "intent": "Say \"pad thai\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-papaya-salad",
+          "situation": "The Word Set \"Thai dishes\"",
+          "intent": "Say \"papaya salad\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-green-curry",
+          "situation": "The Word Set \"Thai dishes\"",
+          "intent": "Say \"green curry\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-tom-yum",
+          "situation": "The Word Set \"Thai dishes\"",
+          "intent": "Say \"tom yum\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-fried-rice",
+          "situation": "The Word Set \"Thai dishes\"",
+          "intent": "Say \"fried rice\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-khao-soi",
+          "situation": "The Word Set \"Thai dishes\"",
+          "intent": "Say \"khao soi\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-massaman-curry",
+          "situation": "The Word Set \"Thai dishes\"",
+          "intent": "Say \"massaman curry\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-grilled-chicken",
+          "situation": "The Word Set \"Thai dishes\"",
+          "intent": "Say \"grilled chicken\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-omelette",
+          "situation": "The Word Set \"Thai dishes\"",
+          "intent": "Say \"omelette\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-mango-sticky-rice",
+          "situation": "The Word Set \"Thai dishes\"",
+          "intent": "Say \"mango sticky rice\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-satay",
+          "situation": "The Word Set \"Thai dishes\"",
+          "intent": "Say \"satay\" on its own.",
+          "sentence": "statement"
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "endsOn": "one-pad-thai"
+      }
+    },
+    {
+      "id": "on-the-table",
+      "title": "On the table",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-spoon",
+          "situation": "The Word Set \"On the table\"",
+          "intent": "Say \"spoon\" on its own.",
+          "sentence": "statement",
+          "notes": ["People eat rice with a spoon and a fork. A large bowl for noodles is chaam."]
+        },
+        {
+          "kind": "word",
+          "id": "word-fork",
+          "situation": "The Word Set \"On the table\"",
+          "intent": "Say \"fork\" on its own.",
+          "sentence": "statement",
+          "notes": ["People eat rice with a spoon and a fork. A large bowl for noodles is chaam."]
+        },
+        {
+          "kind": "word",
+          "id": "word-chopsticks",
+          "situation": "The Word Set \"On the table\"",
+          "intent": "Say \"chopsticks\" on its own.",
+          "sentence": "statement",
+          "notes": ["People eat rice with a spoon and a fork. A large bowl for noodles is chaam."]
+        },
+        {
+          "kind": "word",
+          "id": "word-knife",
+          "situation": "The Word Set \"On the table\"",
+          "intent": "Say \"knife\" on its own.",
+          "sentence": "statement",
+          "notes": ["People eat rice with a spoon and a fork. A large bowl for noodles is chaam."]
+        },
+        {
+          "kind": "word",
+          "id": "word-bowl",
+          "situation": "The Word Set \"On the table\"",
+          "intent": "Say \"small bowl\" on its own.",
+          "sentence": "statement",
+          "notes": ["People eat rice with a spoon and a fork. A large bowl for noodles is chaam."]
+        },
+        {
+          "kind": "word",
+          "id": "word-straw",
+          "situation": "The Word Set \"On the table\"",
+          "intent": "Say \"straw\" on its own.",
+          "sentence": "statement",
+          "notes": ["People eat rice with a spoon and a fork. A large bowl for noodles is chaam."]
+        },
+        {
+          "kind": "word",
+          "id": "word-fish-sauce",
+          "situation": "The Word Set \"On the table\"",
+          "intent": "Say \"fish sauce\" on its own.",
+          "sentence": "statement",
+          "notes": ["People eat rice with a spoon and a fork. A large bowl for noodles is chaam."]
+        },
+        {
+          "kind": "word",
+          "id": "word-ice",
+          "situation": "The Word Set \"On the table\"",
+          "intent": "Say \"ice\" on its own.",
+          "sentence": "statement",
+          "notes": ["People eat rice with a spoon and a fork. A large bowl for noodles is chaam."]
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "note": "People eat rice with a spoon and a fork. A large bowl for noodles is chaam.",
+        "endsOn": "less-ice"
+      }
+    },
+    {
+      "id": "months",
+      "title": "Months",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-january",
+          "situation": "The Word Set \"Months\"",
+          "intent": "Say \"January\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "In speech, people often leave out the ending: mee-sǎa for April, prʉ́t-sà-paa for May."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-february",
+          "situation": "The Word Set \"Months\"",
+          "intent": "Say \"February\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "In speech, people often leave out the ending: mee-sǎa for April, prʉ́t-sà-paa for May."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-march",
+          "situation": "The Word Set \"Months\"",
+          "intent": "Say \"March\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "In speech, people often leave out the ending: mee-sǎa for April, prʉ́t-sà-paa for May."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-april",
+          "situation": "The Word Set \"Months\"",
+          "intent": "Say \"April\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "In speech, people often leave out the ending: mee-sǎa for April, prʉ́t-sà-paa for May."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-may",
+          "situation": "The Word Set \"Months\"",
+          "intent": "Say \"May\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "In speech, people often leave out the ending: mee-sǎa for April, prʉ́t-sà-paa for May."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-june",
+          "situation": "The Word Set \"Months\"",
+          "intent": "Say \"June\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "In speech, people often leave out the ending: mee-sǎa for April, prʉ́t-sà-paa for May."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-july",
+          "situation": "The Word Set \"Months\"",
+          "intent": "Say \"July\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "In speech, people often leave out the ending: mee-sǎa for April, prʉ́t-sà-paa for May."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-august",
+          "situation": "The Word Set \"Months\"",
+          "intent": "Say \"August\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "In speech, people often leave out the ending: mee-sǎa for April, prʉ́t-sà-paa for May."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-september",
+          "situation": "The Word Set \"Months\"",
+          "intent": "Say \"September\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "In speech, people often leave out the ending: mee-sǎa for April, prʉ́t-sà-paa for May."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-october",
+          "situation": "The Word Set \"Months\"",
+          "intent": "Say \"October\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "In speech, people often leave out the ending: mee-sǎa for April, prʉ́t-sà-paa for May."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-november",
+          "situation": "The Word Set \"Months\"",
+          "intent": "Say \"November\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "In speech, people often leave out the ending: mee-sǎa for April, prʉ́t-sà-paa for May."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-december",
+          "situation": "The Word Set \"Months\"",
+          "intent": "Say \"December\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "In speech, people often leave out the ending: mee-sǎa for April, prʉ́t-sà-paa for May."
+          ]
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "note": "In speech, people often leave out the ending: mee-sǎa for April, prʉ́t-sà-paa for May.",
+        "endsOn": "my-birthday-in-may"
+      }
+    },
+    {
+      "id": "jobs",
+      "title": "Jobs",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-teacher",
+          "situation": "The Word Set \"Jobs\"",
+          "intent": "Say \"teacher\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-student",
+          "situation": "The Word Set \"Jobs\"",
+          "intent": "Say \"student (at a university)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-doctor",
+          "situation": "The Word Set \"Jobs\"",
+          "intent": "Say \"doctor\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-nurse",
+          "situation": "The Word Set \"Jobs\"",
+          "intent": "Say \"nurse\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-engineer",
+          "situation": "The Word Set \"Jobs\"",
+          "intent": "Say \"engineer\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-programmer",
+          "situation": "The Word Set \"Jobs\"",
+          "intent": "Say \"programmer\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-designer",
+          "situation": "The Word Set \"Jobs\"",
+          "intent": "Say \"designer\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-job-cook",
+          "situation": "The Word Set \"Jobs\"",
+          "intent": "Say \"cook (in a restaurant)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-driver",
+          "situation": "The Word Set \"Jobs\"",
+          "intent": "Say \"driver\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-photographer",
+          "situation": "The Word Set \"Jobs\"",
+          "intent": "Say \"photographer\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-company-employee",
+          "situation": "The Word Set \"Jobs\"",
+          "intent": "Say \"company employee\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-business-owner",
+          "situation": "The Word Set \"Jobs\"",
+          "intent": "Say \"business owner\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
+          ]
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "note": "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi.",
+        "endsOn": "im-a-teacher"
       }
     },
     {

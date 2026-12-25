@@ -28,16 +28,18 @@ export function TopicPicture({ topic, drawing, className }: TopicPictureProps) {
   );
 }
 
+/** Whether the picture of a Topic or a Word Set is drawn. */
+export function hasPicture(id: string): boolean {
+  return pictureFiles[id] !== undefined;
+}
+
 function plainGround(topic: string): string {
   return plainGrounds.find(({ topics }) => topics.includes(topic))?.className ?? "bg-picture-blue";
 }
 
-/** Two Topics that follow each other in the list have different colours, also while some have no audio. */
+/** The Topics whose picture is not drawn yet: each has another colour than the Topics beside it in the list. */
 const plainGrounds: readonly { className: string; topics: readonly string[] }[] = [
-  {
-    className: "bg-picture-leaf",
-    topics: ["first-days", "fruit", "out-and-about", "plans"],
-  },
-  { className: "bg-picture-rose", topics: ["street-food", "colours-clothes", "muay-thai"] },
-  { className: "bg-picture-lilac", topics: ["introducing-yourself", "about-me", "home"] },
+  { className: "bg-picture-leaf", topics: ["opinions", "transport"] },
+  { className: "bg-picture-rose", topics: ["hotel", "errands", "visiting"] },
+  { className: "bg-picture-lilac", topics: ["about-me", "sea"] },
 ];

@@ -7,6 +7,14 @@
     "meaning": "Monday",
     "line": "วัน=wan:m=day จันทร์=jan:m=Monday"
   },
+  "word-next-month": {
+    "meaning": "next month",
+    "line": "เดือน=dʉan:m=month หน้า=nâa:f=next"
+  },
+  "word-next-week": {
+    "meaning": "next week",
+    "line": "อาทิตย์=aa:m-tít:h=week หน้า=nâa:f=next"
+  },
   "word-saturday": {
     "meaning": "Saturday",
     "line": "วัน=wan:m=day เสาร์=sǎo:r=Saturday"
@@ -14,6 +22,10 @@
   "word-sunday": {
     "meaning": "Sunday",
     "line": "วัน=wan:m=day อาทิตย์=aa:m-tít:h=Sunday"
+  },
+  "word-this-week": {
+    "meaning": "this week",
+    "line": "อาทิตย์=aa:m-tít:h=week นี้=níi:h=this"
   },
   "word-thursday": {
     "meaning": "Thursday",

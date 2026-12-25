@@ -13,6 +13,8 @@ import type { SoundsMark } from "../sounds/sounds-mark.ts";
 import { SoundsRow } from "../sounds/sounds-row.tsx";
 import type { NextPhrase } from "../topics/next-phrase.ts";
 import { TopicPicture } from "../topics/topic-picture.tsx";
+import { wordsTitle } from "../words/set-words.ts";
+import { WordsIcon } from "../words/words-icon.tsx";
 import { ScenePath } from "./scene-path.tsx";
 import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
 
@@ -25,11 +27,12 @@ export interface HomeScreenProps extends HomeSource {
 
 /**
  * The Home tab on a phone: the Scene the Learner is in, as a path of strokes with the ball at the next
- * phrase, one button that opens this phrase, and round shortcuts to Food and Prices. No Review,
+ * phrase, one button that opens this phrase, and round shortcuts to Food, Prices and the Word Sets. No Review,
  * hands-free, days left or time of day (ch.07 §1B).
  */
 export function HomeScreen({ voice, memory, focusReturn, soundsMark, ...source }: HomeScreenProps) {
   const { next } = useNextOnHome(source);
+  const words = useOpener(focusReturn, openerIn("home", "words"));
   return (
     <main className="mx-auto flex min-h-dvh max-w-120 flex-col sideways:max-w-180 bg-background pt-[env(safe-area-inset-top,0px)] pr-[max(24px,env(safe-area-inset-right,0px))] pb-(--tab-clear) pl-[max(24px,env(safe-area-inset-left,0px))] text-foreground">
       <DeviceMarks />
@@ -52,21 +55,48 @@ export function HomeScreen({ voice, memory, focusReturn, soundsMark, ...source }
       )}
       <nav aria-label="Practise" className="flex shrink-0 flex-wrap justify-around gap-y-4 py-6">
         {shortcuts.map(({ label, to, icon }) => (
-          <Link
-            key={to}
-            to={to}
-            className="group/shortcut flex min-w-19 flex-col items-center gap-2 text-ui-xs text-muted-foreground touch-control"
-          >
-            <span className="flex size-14 items-center justify-center rounded-full bg-card text-card-foreground transition-[scale] duration-120 ease-settle group-active/shortcut:scale-96 motion-reduce:group-active/shortcut:scale-100">
+          <Link key={to} to={to} className={shortcutClassName}>
+            <ShortcutFace label={label}>
               <NavGlyph strokeWidth={2} className="size-5.5">
                 {icon}
               </NavGlyph>
-            </span>
-            {label}
+            </ShortcutFace>
           </Link>
         ))}
+        {source.content.wordSets.length > 0 && (
+          <Link
+            to="/phrases/words"
+            search={{ from: "home" }}
+            {...words}
+            className={shortcutClassName}
+          >
+            <ShortcutFace label={wordsTitle}>
+              <WordsIcon className="size-5.5" />
+            </ShortcutFace>
+          </Link>
+        )}
       </nav>
     </main>
+  );
+}
+
+const shortcutClassName =
+  "group/shortcut flex min-w-19 flex-col items-center gap-2 text-ui-xs text-muted-foreground touch-control";
+
+interface ShortcutFaceProps {
+  label: string;
+  /** The icon in the circle. */
+  children: ReactNode;
+}
+
+function ShortcutFace({ label, children }: ShortcutFaceProps) {
+  return (
+    <>
+      <span className="flex size-14 items-center justify-center rounded-full bg-card text-card-foreground transition-[scale] duration-120 ease-settle group-active/shortcut:scale-96 motion-reduce:group-active/shortcut:scale-100">
+        {children}
+      </span>
+      {label}
+    </>
   );
 }
 

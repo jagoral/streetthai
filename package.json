@@ -60,7 +60,7 @@
   "type": "module",
   "scripts": {
     "check": "bun run check:no-browser test:browser",
-    "check:no-browser": "turbo run typecheck lint fmt:check test:bun test:node",
+    "check:no-browser": "rm -rf apps/web/.output && turbo run typecheck lint fmt:check test:bun test:node",
     "build": "turbo run build",
     "start": "bun apps/web/scripts/start.ts",
     "fmt": "turbo run fmt && bun fmt --no-script . '!apps/**' '!packages/**' '!tests/**'",

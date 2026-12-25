@@ -5,6 +5,7 @@ import {
   createElevenLabsAligner,
   createElevenLabsSpeaker,
   createElevenLabsTranscriber,
+  createCutter,
   createMaster,
   ElevenLabsError,
   LoudnessReportError,
@@ -111,4 +112,14 @@ test("refuses a silent clip, which has no finite loudness", async () => {
     stderr: '{ "input_i" : "-inf", "input_tp" : "-inf" }',
   }));
   await expect(master(new Uint8Array([1]))).rejects.toBeInstanceOf(LoudnessReportError);
+});
+
+test("cuts away what a clip says before a moment", async () => {
+  const filters: string[] = [];
+  const cutFrom = createCutter(async (args) => {
+    filters.push(args[args.indexOf("-af") + 1] ?? "");
+    return { stdout: new Uint8Array([7]), stderr: "" };
+  });
+  expect(await cutFrom(new Uint8Array([1]), 0.72)).toEqual(new Uint8Array([7]));
+  expect(filters).toEqual(["atrim=start=0.720,asetpts=PTS-STARTPTS"]);
 });

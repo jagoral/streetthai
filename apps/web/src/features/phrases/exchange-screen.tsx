@@ -14,7 +14,7 @@ import { asTitle } from "../../lib/as-title.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide, type BallRide } from "../../ride/use-ball-ride.ts";
-import { listSearch, type PhraseListName } from "../saved/list-search.ts";
+import { listSearch, type PhraseListName, type SetBehind } from "../saved/list-search.ts";
 import { PhraseMoreSheet } from "./phrase-more-sheet.tsx";
 import { PhrasePlayer } from "./phrase-player.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
@@ -30,6 +30,8 @@ export interface ExchangeScreenProps {
   motion?: RideMotion | undefined;
   /** The list that the phrase was opened from, unless it is Phrases. */
   list?: PhraseListName | undefined;
+  /** The Word Set that opened the phrase, for the way back. */
+  set?: SetBehind | undefined;
   /** The arrow back, when the exchange was not opened from the phrase itself. */
   back?: ReactNode;
 }
@@ -47,6 +49,7 @@ export function ExchangeScreen({
   memory,
   motion,
   list,
+  set,
   back,
 }: ExchangeScreenProps) {
   const [chosen, setChosen] = useState<Side>("theirs");
@@ -70,7 +73,7 @@ export function ExchangeScreen({
             <Link
               to="/phrases/$id"
               params={{ id: card.id }}
-              search={listSearch(list)}
+              search={listSearch(list, set)}
               aria-label="Back to the phrase"
               className={iconButtonClassName}
             >

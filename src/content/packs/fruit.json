@@ -1,0 +1,2868 @@
+{
+  "id": "fruit",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": false,
+  "topic": {
+    "title": "Fruit",
+    "access": "pass",
+    "story": "The fruit seller waves you over. You taste, you ask, and you finally meet a durian. You pick your own mangoes and leave with a kilo and a cold shake.",
+    "cultureNotes": [],
+    "scenes": [
+      {
+        "id": "taste-first",
+        "title": "Taste first",
+        "phrases": ["is-it-sweet", "try-a-piece", "never-eaten-durian", "like-mango-best"]
+      },
+      {
+        "id": "buy-by-the-kilo",
+        "title": "Buy by the kilo",
+        "phrases": [
+          "price-per-kilo",
+          "pick-them-myself",
+          "kilo-of-mangoes",
+          "ripe-for-today",
+          "cut-it-for-me",
+          "watermelon-shake"
+        ]
+      }
+    ],
+    "bestKnown": "price-per-kilo"
+  },
+  "phrases": [
+    {
+      "id": "is-it-sweet",
+      "status": "generated",
+      "meaning": "Is it sweet?",
+      "tip": "To ask whether it is sour, swap wǎan for bprîao.",
+      "lines": {
+        "male": {
+          "thai": "หวานไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "wǎan",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sweet", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/is-it-sweet-male-2fdd7c6abeb2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.6, 0.78],
+              "ends": [0.6, 0.78, 1.12],
+              "length": 1.31
+            }
+          }
+        },
+        "female": {
+          "thai": "หวานไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "wǎan",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sweet", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/is-it-sweet-female-0c8d3e71f474.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.58, 0.8],
+              "ends": [0.58, 0.8, 1.06],
+              "length": 1.28
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Very sweet!",
+          "lines": {
+            "male": {
+              "thai": "หวานมากครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "wǎan",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/is-it-sweet-reply-1-male-ab765048b82a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.3, 0.74, 1.14],
+                  "ends": [0.72, 1.14, 1.54],
+                  "length": 1.83
+                }
+              }
+            },
+            "female": {
+              "thai": "หวานมากค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "wǎan",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/is-it-sweet-reply-1-female-da22fd085208.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.64, 1.08],
+                  "ends": [0.64, 1.08, 1.42],
+                  "length": 1.65
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "A little sour.",
+          "lines": {
+            "male": {
+              "thai": "เปรี้ยวนิดหน่อยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "bprîao",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nít",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/is-it-sweet-reply-2-male-6f0df0bb1b36.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.82, 1.1, 1.46],
+                  "ends": [0.68, 1.1, 1.46, 1.74],
+                  "length": 1.91
+                }
+              }
+            },
+            "female": {
+              "thai": "เปรี้ยวนิดหน่อยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "bprîao",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nít",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/is-it-sweet-reply-2-female-1d18d64d5e70.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.06, 0.46, 0.72, 1.14],
+                  "ends": [0.46, 0.72, 1.14, 1.38],
+                  "length": 1.59
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "try-a-piece",
+      "status": "generated",
+      "meaning": "Can I try a piece?",
+      "tip": "Point at the fruit you mean, and use chim only for a small taste, not a whole portion.",
+      "lines": {
+        "male": {
+          "thai": "ชิมได้ไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chim",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["taste", "can", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/try-a-piece-male-a43d5b2d376b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.32, 0.66, 0.92, 1.1],
+              "ends": [0.66, 0.92, 1.1, 1.46],
+              "length": 1.7
+            }
+          }
+        },
+        "female": {
+          "thai": "ชิมได้ไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "chim",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["taste", "can", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/try-a-piece-female-5eab07c680f1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.62, 0.92, 1.14],
+              "ends": [0.62, 0.92, 1.14, 1.4],
+              "length": 1.65
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Of course, here.",
+          "lines": {
+            "male": {
+              "thai": "ได้เลย นี่ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/try-a-piece-reply-1-male-afd64a50d258.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.56, 1.78, 2.04],
+                  "ends": [0.56, 1, 2.04, 2.32],
+                  "length": 2.38
+                }
+              }
+            },
+            "female": {
+              "thai": "ได้เลย นี่ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/try-a-piece-reply-1-female-fdad43c5290e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.52, 1.68, 1.98],
+                  "ends": [0.52, 1.08, 1.98, 2.28],
+                  "length": 2.43
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Sorry, not this one.",
+          "lines": {
+            "male": {
+              "thai": "ขอโทษที อันนี้ชิมไม่ได้ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tôot",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "an",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "chim",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/try-a-piece-reply-2-male-e4915ea83fb1.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.3, 0.74, 1.72, 1.88, 2.36, 2.54, 2.68, 2.94],
+                  "ends": [0.3, 0.72, 1.06, 1.88, 2.36, 2.54, 2.66, 2.94, 3.22],
+                  "length": 3.37
+                }
+              }
+            },
+            "female": {
+              "thai": "ขอโทษที อันนี้ชิมไม่ได้ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tôot",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "an",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "chim",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/try-a-piece-reply-2-female-c4ad7d507203.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.32, 0.8, 1.84, 2.02, 2.5, 2.72, 2.88, 3.24],
+                  "ends": [0.32, 0.78, 1.18, 2, 2.5, 2.72, 2.88, 3.22, 3.46],
+                  "length": 3.6
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "never-eaten-durian",
+      "status": "generated",
+      "meaning": "I've never eaten durian.",
+      "tip": "Swap in any food you have never tried after gin.",
+      "lines": {
+        "male": {
+          "thai": "ไม่เคยกินทุเรียนครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kəəi",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gin",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tú",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rian",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not", "ever", "eat", "durian"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/never-eaten-durian-male-60c731f337b2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.56, 1, 1.26, 1.42, 1.9],
+              "ends": [0.56, 0.98, 1.26, 1.4, 1.88, 2.22],
+              "length": 2.35
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่เคยกินทุเรียนค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kəəi",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gin",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tú",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rian",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not", "ever", "eat", "durian"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/never-eaten-durian-female-582da357a290.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.46, 0.9, 1.2, 1.36, 1.88],
+              "ends": [0.46, 0.9, 1.2, 1.36, 1.78, 2.2],
+              "length": 2.38
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Try it!",
+          "lines": {
+            "male": {
+              "thai": "ลองดูเลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "lɔɔng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "duu",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/never-eaten-durian-reply-1-male-794983a38daf.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.54, 0.7, 0.92],
+                  "ends": [0.54, 0.7, 0.9, 1.22],
+                  "length": 1.44
+                }
+              }
+            },
+            "female": {
+              "thai": "ลองดูเลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "lɔɔng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "duu",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/never-eaten-durian-reply-1-female-f84f07094e02.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.54, 0.7, 0.94],
+                  "ends": [0.54, 0.7, 0.94, 1.28],
+                  "length": 1.46
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "It smells strong, but it's delicious.",
+          "lines": {
+            "male": {
+              "thai": "กลิ่นแรงแต่อร่อยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "glìn",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɛɛng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtɛ̀ɛ",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/never-eaten-durian-reply-2-male-24d10fa52f57.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.52, 1.34, 1.58, 1.68, 2],
+                  "ends": [0.52, 1.34, 1.58, 1.6, 2, 2.26],
+                  "length": 2.38
+                }
+              }
+            },
+            "female": {
+              "thai": "กลิ่นแรงแต่อร่อยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "glìn",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɛɛng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtɛ̀ɛ",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/never-eaten-durian-reply-2-female-b3bbf4c9971f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.48, 1.12, 1.36, 1.48, 1.88],
+                  "ends": [0.48, 1.12, 1.34, 1.46, 1.88, 2.16],
+                  "length": 2.32
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "like-mango-best",
+      "status": "generated",
+      "meaning": "I like mango best.",
+      "tip": "Swap in your own favourite fruit for má-mûang.",
+      "lines": {
+        "male": {
+          "thai": "ชอบมะม่วงที่สุดครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "má",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mûang",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tîi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sùt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "mango", "the most"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/like-mango-best-male-609f46f260e4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.34, 0.74, 0.9, 1.26, 1.48, 1.78],
+              "ends": [0.74, 0.9, 1.26, 1.48, 1.78, 2.12],
+              "length": 2.32
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบมะม่วงที่สุดค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "má",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mûang",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tîi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sùt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "mango", "the most"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/like-mango-best-female-773ff05ea418.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.58, 0.74, 1.08, 1.32, 1.62],
+              "ends": [0.56, 0.74, 1.08, 1.32, 1.62, 1.94],
+              "length": 2.12
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Me too.",
+          "lines": {
+            "male": {
+              "thai": "เหมือนกันครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mʉ̌an",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/like-mango-best-reply-1-male-3ac49225fcbc.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.32, 0.76, 1.1],
+                  "ends": [0.74, 0.94, 1.38],
+                  "length": 1.62
+                }
+              }
+            },
+            "female": {
+              "thai": "เหมือนกันค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mʉ̌an",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/like-mango-best-reply-1-female-694c8015f115.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.64, 1.02],
+                  "ends": [0.64, 1.02, 1.3],
+                  "length": 1.57
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "They're in season now.",
+          "lines": {
+            "male": {
+              "thai": "ตอนนี้หน้ามะม่วงพอดีครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dtɔɔn",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "má",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "mûang",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pɔɔ",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/like-mango-best-reply-2-male-b41b67e62159.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.4, 1.1, 1.4, 1.56, 1.88, 2.04, 2.32],
+                  "ends": [0.38, 1.1, 1.4, 1.56, 1.88, 2.04, 2.32, 2.56],
+                  "length": 2.72
+                }
+              }
+            },
+            "female": {
+              "thai": "ตอนนี้หน้ามะม่วงพอดีค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dtɔɔn",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "má",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "mûang",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pɔɔ",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/like-mango-best-reply-2-female-9effa3b9d9eb.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.38, 1.12, 1.4, 1.58, 1.94, 2.1, 2.44],
+                  "ends": [0.36, 1.1, 1.4, 1.58, 1.94, 2.1, 2.44, 2.7],
+                  "length": 2.87
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "price-per-kilo",
+      "status": "generated",
+      "meaning": "How much is a kilo?",
+      "tip": "For fruit sold by the piece, say lûuk in place of loo. Here lûuk means one fruit, not a child.",
+      "lines": {
+        "male": {
+          "thai": "โลละเท่าไหร่ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "loo",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lá",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tâo",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["kilo", "per", "how much"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/price-per-kilo-male-5c064355bd9e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.58, 0.72, 0.94, 1.22],
+              "ends": [0.58, 0.72, 0.94, 1.22, 1.5],
+              "length": 1.67
+            }
+          }
+        },
+        "female": {
+          "thai": "โลละเท่าไหร่คะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "loo",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lá",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tâo",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["kilo", "per", "how much"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/price-per-kilo-female-2d304eca1b6f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.58, 0.72, 0.94, 1.3],
+              "ends": [0.58, 0.72, 0.94, 1.28, 1.54],
+              "length": 1.78
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Sixty baht a kilo.",
+          "lines": {
+            "male": {
+              "thai": "โลละหกสิบบาทครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "loo",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lá",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hòk",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sìp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/price-per-kilo-reply-1-male-b3f947c3ee05.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.5, 0.68, 0.96, 1.26, 1.58],
+                  "ends": [0.5, 0.68, 0.96, 1.26, 1.58, 1.86],
+                  "length": 1.99
+                }
+              }
+            },
+            "female": {
+              "thai": "โลละหกสิบบาทค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "loo",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lá",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hòk",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sìp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/price-per-kilo-reply-1-female-4f7ec97b7647.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.46, 0.64, 0.9, 1.2, 1.56],
+                  "ends": [0.42, 0.64, 0.9, 1.2, 1.56, 1.86],
+                  "length": 2.06
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Two kilos for a hundred.",
+          "lines": {
+            "male": {
+              "thai": "สองโลร้อยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sɔ̌ɔng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "loo",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔ́ɔi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/price-per-kilo-reply-2-male-78c909623ed4.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.58, 0.68, 1.36],
+                  "ends": [0.58, 0.68, 1.34, 1.66],
+                  "length": 1.72
+                }
+              }
+            },
+            "female": {
+              "thai": "สองโลร้อยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "sɔ̌ɔng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "loo",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔ́ɔi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/price-per-kilo-reply-2-female-d5dcdb046cdb.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.58, 0.7, 1.34],
+                  "ends": [0.58, 0.7, 1.34, 1.62],
+                  "length": 1.78
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pick-them-myself",
+      "status": "generated",
+      "meaning": "Can I pick them myself?",
+      "tip": "Ask this before you start touching the fruit.",
+      "lines": {
+        "male": {
+          "thai": "เลือกเองได้ไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "lʉ̂ak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "eeng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["choose", "myself", "can", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/pick-them-myself-male-41ed61f5e766.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.58, 0.9, 1.12, 1.3],
+              "ends": [0.58, 0.9, 1.12, 1.28, 1.56],
+              "length": 1.85
+            }
+          }
+        },
+        "female": {
+          "thai": "เลือกเองได้ไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "lʉ̂ak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "eeng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["choose", "myself", "can", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/pick-them-myself-female-74903d509a9c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.64, 1, 1.22, 1.44],
+              "ends": [0.64, 1, 1.22, 1.42, 1.68],
+              "length": 1.99
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Go ahead.",
+          "lines": {
+            "male": {
+              "thai": "เลือกได้เลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "lʉ̂ak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/pick-them-myself-reply-1-male-452082c745cc.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.3, 0.68, 0.92, 1.16],
+                  "ends": [0.68, 0.92, 1.16, 1.46],
+                  "length": 1.67
+                }
+              }
+            },
+            "female": {
+              "thai": "เลือกได้เลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "lʉ̂ak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/pick-them-myself-reply-1-female-e12b648e7167.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.56, 0.8, 1.04],
+                  "ends": [0.56, 0.8, 1.02, 1.32],
+                  "length": 1.57
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "I'll pick good ones for you.",
+          "lines": {
+            "male": {
+              "thai": "เดี๋ยวเลือกลูกดีๆ ให้ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lʉ̂ak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lûuk",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/pick-them-myself-reply-2-male-914d1047a3a3.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.5, 0.98, 1.22, 1.38, 1.62, 1.88],
+                  "ends": [0.48, 0.98, 1.22, 1.38, 1.58, 1.86, 2.22],
+                  "length": 2.43
+                }
+              }
+            },
+            "female": {
+              "thai": "เดี๋ยวเลือกลูกดีๆ ให้ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lʉ̂ak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lûuk",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/pick-them-myself-reply-2-female-138dd93626df.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.46, 0.9, 1.12, 1.26, 1.54, 1.9],
+                  "ends": [0.44, 0.88, 1.12, 1.26, 1.46, 1.9, 2.16],
+                  "length": 2.38
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "kilo-of-mangoes",
+      "status": "generated",
+      "meaning": "One kilo of mangoes, please.",
+      "tip": "If asked, say sùk for ripe or dìp for unripe, and swap in any fruit for má-mûang.",
+      "lines": {
+        "male": {
+          "thai": "มะม่วงโลนึงครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "má",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mûang",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "loo",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["mango", "kilo", "one"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/kilo-of-mangoes-male-e75b614f9063.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.46, 1.3, 1.7, 1.98],
+              "ends": [0.46, 1, 1.66, 1.98, 2.26],
+              "length": 2.46
+            }
+          }
+        },
+        "female": {
+          "thai": "มะม่วงโลนึงค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "má",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mûang",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "loo",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["mango", "kilo", "one"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/kilo-of-mangoes-female-f3110d9a1238.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.38, 0.86, 1.14, 1.5],
+              "ends": [0.36, 0.86, 1.14, 1.5, 1.76],
+              "length": 1.91
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Ripe or unripe?",
+          "lines": {
+            "male": {
+              "thai": "เอาสุกหรือดิบครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sùk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rʉ̌ʉ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dìp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/kilo-of-mangoes-reply-1-male-c4fc25d89b69.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.42, 0.84, 1.16, 1.44],
+                  "ends": [0.38, 0.84, 1.16, 1.44, 1.7],
+                  "length": 1.83
+                }
+              }
+            },
+            "female": {
+              "thai": "เอาสุกหรือดิบคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sùk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rʉ̌ʉ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dìp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/kilo-of-mangoes-reply-1-female-259125951775.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.46, 1.06, 1.32, 1.62],
+                  "ends": [0.44, 1.06, 1.32, 1.62, 1.86],
+                  "length": 2.06
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "A bit over a kilo, OK?",
+          "lines": {
+            "male": {
+              "thai": "เกินโลนิดนึง ได้ไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "gəən",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "loo",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nít",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nʉng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/kilo-of-mangoes-reply-2-male-60106047b7d7.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.58, 0.94, 1.3, 2.38, 2.58, 2.74],
+                  "ends": [0.56, 0.88, 1.26, 1.7, 2.58, 2.74, 2.98],
+                  "length": 3.11
+                }
+              }
+            },
+            "female": {
+              "thai": "เกินโลนิดนึง ได้ไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "gəən",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "loo",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nít",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nʉng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/kilo-of-mangoes-reply-2-female-078e6d364b98.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.44, 0.8, 1.16, 2.12, 2.34, 2.54],
+                  "ends": [0.44, 0.74, 1.12, 1.64, 2.34, 2.54, 2.76],
+                  "length": 2.98
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ripe-for-today",
+      "status": "generated",
+      "meaning": "I'll eat them today.",
+      "tip": "Say it before the seller picks, so that you get ripe ones. If you will eat them tomorrow, swap in prûng-níi.",
+      "lines": {
+        "male": {
+          "thai": "จะกินวันนี้ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "jà",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gin",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["will", "eat", "today"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/ripe-for-today-male-887940d82b93.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.36, 0.68, 0.88, 1.22],
+              "ends": [0.24, 0.66, 0.88, 1.2, 1.52],
+              "length": 1.67
+            }
+          }
+        },
+        "female": {
+          "thai": "จะกินวันนี้ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "jà",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gin",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["will", "eat", "today"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/ripe-for-today-female-c734e67784c7.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.34, 0.66, 0.9, 1.26],
+              "ends": [0.34, 0.66, 0.9, 1.26, 1.54],
+              "length": 1.78
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Take these ones, then.",
+          "lines": {
+            "male": {
+              "thai": "งั้นเอาพวกนี้ไปเลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ngán",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pûak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/ripe-for-today-reply-1-male-6613fa00a546.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.92, 1.18, 1.42, 1.6, 1.72, 1.96],
+                  "ends": [0.52, 1.16, 1.42, 1.6, 1.72, 1.96, 2.24],
+                  "length": 2.56
+                }
+              }
+            },
+            "female": {
+              "thai": "งั้นเอาพวกนี้ไปเลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "ngán",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pûak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/ripe-for-today-reply-1-female-728b38d0e0c1.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.88, 1.14, 1.38, 1.56, 1.68, 1.94],
+                  "ends": [0.54, 1.12, 1.38, 1.56, 1.68, 1.94, 2.18],
+                  "length": 2.4
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "These are better tomorrow.",
+          "lines": {
+            "male": {
+              "thai": "พวกนี้กินพรุ่งนี้ดีกว่าครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "pûak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gin",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "prûng",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gwàa",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/ripe-for-today-reply-2-male-c64f5fcbf449.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.54, 1.28, 1.52, 1.74, 1.92, 2.04, 2.32],
+                  "ends": [0.54, 1.26, 1.5, 1.74, 1.92, 2.04, 2.32, 2.58],
+                  "length": 2.8
+                }
+              }
+            },
+            "female": {
+              "thai": "พวกนี้กินพรุ่งนี้ดีกว่าค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "pûak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gin",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "prûng",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gwàa",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/ripe-for-today-reply-2-female-e2c7e413ac70.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.54, 1.24, 1.48, 1.72, 1.9, 2.04, 2.38],
+                  "ends": [0.52, 1.24, 1.48, 1.72, 1.9, 2.04, 2.38, 2.6],
+                  "length": 2.82
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cut-it-for-me",
+      "status": "generated",
+      "meaning": "Please peel it for me.",
+      "tip": "Hand over the fruit as you ask. To have it cut up, say hàn hâi nɔ̀i.",
+      "lines": {
+        "male": {
+          "thai": "ปอกให้หน่อยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "bpɔ̀ɔk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "hâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["peel", "for me", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/cut-it-for-me-male-7802b49d2b57.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.52, 0.72, 1.02],
+              "ends": [0.52, 0.72, 1.02, 1.4],
+              "length": 1.62
+            }
+          }
+        },
+        "female": {
+          "thai": "ปอกให้หน่อยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "bpɔ̀ɔk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "hâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["peel", "for me", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/cut-it-for-me-female-fa6f0a7491b1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.42, 0.6, 0.98],
+              "ends": [0.42, 0.6, 0.98, 1.28],
+              "length": 1.49
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Sure, one moment.",
+          "lines": {
+            "male": {
+              "thai": "ได้เลย รอแป๊บนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpɛ́p",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/pay-together-reply-2-male-97c697d4c6b2.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.5, 1.54, 1.72, 1.92, 2.04],
+                  "ends": [0.5, 0.88, 1.72, 1.92, 2.04, 2.26],
+                  "length": 2.4
+                }
+              }
+            },
+            "female": {
+              "thai": "ได้เลย รอแป๊บนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpɛ́p",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/pay-together-reply-2-female-354dd1c6dc43.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.44, 1.54, 1.72, 1.96, 2.12],
+                  "ends": [0.44, 0.92, 1.68, 1.96, 2.12, 2.36],
+                  "length": 2.56
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Ten baht more.",
+          "lines": {
+            "male": {
+              "thai": "เพิ่มสิบบาทครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "pə̂əm",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sìp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/cut-it-for-me-reply-2-male-f45c8e83d424.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.72, 1.06, 1.4],
+                  "ends": [0.72, 1.06, 1.4, 1.7],
+                  "length": 1.85
+                }
+              }
+            },
+            "female": {
+              "thai": "เพิ่มสิบบาทค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "pə̂əm",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sìp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/cut-it-for-me-reply-2-female-575bb4eed504.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.62, 0.94, 1.32],
+                  "ends": [0.6, 0.94, 1.32, 1.62],
+                  "length": 1.83
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "watermelon-shake",
+      "status": "generated",
+      "meaning": "One watermelon shake, please.",
+      "tip": "Swap in another fruit before bpàn, such as má-mûang for mango.",
+      "lines": {
+        "male": {
+          "thai": "แตงโมปั่นแก้วนึงครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "dtɛɛng",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "moo",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpàn",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gɛ̂ɛo",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["watermelon", "blended", "glass", "one"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/watermelon-shake-male-186506a632d2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.38, 0.82, 1.2, 1.58, 1.82],
+              "ends": [0.38, 0.66, 1.2, 1.56, 1.82, 2.08],
+              "length": 2.25
+            }
+          }
+        },
+        "female": {
+          "thai": "แตงโมปั่นแก้วนึงค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "dtɛɛng",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "moo",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpàn",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gɛ̂ɛo",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["watermelon", "blended", "glass", "one"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/watermelon-shake-female-bd4ecceed4da.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.4, 0.78, 1.16, 1.54, 1.86],
+              "ends": [0.4, 0.64, 1.16, 1.52, 1.86, 2.12],
+              "length": 2.32
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Do you want syrup in it?",
+          "lines": {
+            "male": {
+              "thai": "ใส่น้ำเชื่อมไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sài",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nám",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "chʉ̂am",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/watermelon-shake-reply-1-male-77cf85049ec2.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.52, 0.78, 1.24, 1.44],
+                  "ends": [0.52, 0.78, 1.24, 1.44, 1.76],
+                  "length": 1.99
+                }
+              }
+            },
+            "female": {
+              "thai": "ใส่น้ำเชื่อมไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "sài",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nám",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "chʉ̂am",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/watermelon-shake-reply-1-female-b168947f9f87.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.58, 0.84, 1.24, 1.44],
+                  "ends": [0.58, 0.84, 1.24, 1.44, 1.68],
+                  "length": 1.88
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Large or small?",
+          "lines": {
+            "male": {
+              "thai": "แก้วใหญ่หรือเล็กครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "gɛ̂ɛo",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yài",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rʉ̌ʉ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lék",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/watermelon-shake-reply-2-male-215f577458f9.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.42, 0.84, 1.18, 1.46],
+                  "ends": [0.42, 0.84, 1.16, 1.46, 1.72],
+                  "length": 1.83
+                }
+              }
+            },
+            "female": {
+              "thai": "แก้วใหญ่หรือเล็กคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "gɛ̂ɛo",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yài",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rʉ̌ʉ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lék",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/watermelon-shake-reply-2-female-debe6dcbb861.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.42, 1.02, 1.2, 1.5],
+                  "ends": [0.42, 1.02, 1.2, 1.5, 1.7],
+                  "length": 1.91
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "build-like",
+      "status": "generated",
+      "meaning": "like",
+      "lines": {
+        "male": {
+          "thai": "ชอบ",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/build-like-male-9ea708af48a8.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24],
+              "ends": [0.98],
+              "length": 1.25
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบ",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/build-like-female-5808e7fd821d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24],
+              "ends": [1.06],
+              "length": 1.23
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "build-like-mango",
+      "status": "generated",
+      "meaning": "I like mango.",
+      "lines": {
+        "male": {
+          "thai": "ชอบมะม่วง",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "má",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mûang",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "mango"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/build-like-mango-male-6ec5b5c826e0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3, 0.76, 0.96],
+              "ends": [0.76, 0.96, 1.46],
+              "length": 1.65
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบมะม่วง",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "má",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mûang",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "mango"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/build-like-mango-female-dfe8b7dcab13.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.72, 0.9],
+              "ends": [0.72, 0.9, 1.54],
+              "length": 1.67
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": [
+    {
+      "id": "build-up-like",
+      "steps": [
+        {
+          "word": "build-like"
+        },
+        {
+          "word": "build-like-mango"
+        },
+        {
+          "phrase": "like-mango-best"
+        }
+      ]
+    }
+  ]
+}

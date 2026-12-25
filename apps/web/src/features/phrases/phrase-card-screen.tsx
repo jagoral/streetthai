@@ -1,4 +1,4 @@
-import type { PhraseCard, PhraseLine, TopicSummary } from "@streetthai/content";
+import type { PhraseCard, PhraseLine, TopicSummary, WordSetSummary } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import { useRef } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -14,7 +14,12 @@ import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide, type BallRide } from "../../ride/use-ball-ride.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
-import { listSearch, type PhraseListName } from "../saved/list-search.ts";
+import {
+  listSearch,
+  originSearch,
+  type PhraseListName,
+  type SetBehind,
+} from "../saved/list-search.ts";
 import { SaveButton, SaveMessage } from "../saved/save-button.tsx";
 import type { SavedHere } from "../saved/use-saved.tsx";
 import { PhraseMoreSheet } from "./phrase-more-sheet.tsx";
@@ -38,6 +43,8 @@ export interface PhraseCardScreenProps {
   saved?: SavedHere | undefined;
   /** The Topic of the phrase, where Back leads unless the phrase was opened from Saved. */
   topic: Pick<TopicSummary, "id" | "title">;
+  /** The Word Set that opened the phrase, where Back leads then. */
+  set?: (SetBehind & Pick<WordSetSummary, "title">) | undefined;
   /** Hears a tap on the arrow back to the list. */
   onBack?: () => void;
 }
@@ -63,6 +70,7 @@ export function PhraseCardScreen({
   onOpen = () => {},
   saved,
   topic,
+  set,
   onBack,
 }: PhraseCardScreenProps) {
   const isSlower = useSlower(slower);
@@ -86,12 +94,18 @@ export function PhraseCardScreen({
           <Link
             {...(list === "saved"
               ? ({ to: "/saved" } as const)
-              : ({ to: "/topics/$id", params: { id: topic.id } } as const))}
+              : set === undefined
+                ? ({ to: "/topics/$id", params: { id: topic.id } } as const)
+                : ({
+                    to: "/phrases/words/$id",
+                    params: { id: set.id },
+                    search: originSearch(set.from),
+                  } as const))}
             resetScroll={false}
             onClick={(event) => {
               if (isPlainClick(event)) onBack?.();
             }}
-            aria-label={list === "saved" ? "Back to Saved" : `Back to ${topic.title}`}
+            aria-label={list === "saved" ? "Back to Saved" : `Back to ${(set ?? topic).title}`}
             className={iconButtonClassName}
           >
             <Chevron direction="back" className="size-5.5" />
@@ -143,6 +157,7 @@ export function PhraseCardScreen({
           ride={line.clip === undefined ? undefined : ride}
           quiet={quiet}
           list={list}
+          set={set}
         />
       </PhraseSwipe>
     </ScreenFrame>
@@ -158,9 +173,10 @@ interface PhraseBodyProps {
   /** Whether the way to the replies shows. */
   quiet?: boolean;
   list: PhraseListName | undefined;
+  set?: SetBehind | undefined;
 }
 
-function PhraseBody({ card, line, ride, quiet = true, list }: PhraseBodyProps) {
+function PhraseBody({ card, line, ride, quiet = true, list, set }: PhraseBodyProps) {
   const [reply] = card.replyVariants;
   return (
     <div className="flex flex-1 flex-col px-6">
@@ -177,7 +193,7 @@ function PhraseBody({ card, line, ride, quiet = true, list }: PhraseBodyProps) {
         <Link
           to="/phrases/$id/replies"
           params={{ id: card.id }}
-          search={listSearch(list)}
+          search={listSearch(list, set)}
           className={cn(
             "-mx-3 flex min-h-13 items-center gap-3 rounded-3xl px-3 py-2 transition-[opacity,background-color] duration-120 ease-settle touch-control active:bg-muted",
             !quiet && "pointer-events-none opacity-0 focus-visible:opacity-100",

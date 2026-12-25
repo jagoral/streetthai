@@ -1,5 +1,5 @@
 import { parseLoudness } from "./parse/loudness.ts";
-import type { Master, MasteredClip } from "./adapters.ts";
+import type { CutFrom, Master, MasteredClip } from "./adapters.ts";
 import { targetLufs } from "./voicing.ts";
 
 export interface FfmpegOutput {
@@ -53,6 +53,14 @@ export function createMaster(run: RunFfmpeg): Master {
       clip = await encode(trimmed.stdout, gain);
     }
     return { ...clip, durationMs };
+  };
+}
+
+/** Gives uncompressed sound, because mastering compresses it afterwards. */
+export function createCutter(run: RunFfmpeg): CutFrom {
+  return async (mp3, seconds) => {
+    const cut = `atrim=start=${seconds.toFixed(3)},asetpts=PTS-STARTPTS`;
+    return (await run(["-i", "pipe:0", "-af", cut, "-f", "wav", "pipe:1"], mp3)).stdout;
   };
 }
 

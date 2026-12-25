@@ -1,0 +1,46 @@
+{
+  "word-fried-rice": {
+    "meaning": "fried rice",
+    "line": "ข้าว=kâao:f=rice ผัด=pàt:l=stir_fry"
+  },
+  "word-green-curry": {
+    "meaning": "green curry",
+    "line": "แกง=gɛɛng:m=curry เขียว=kǐao:r=green หวาน=wǎan:r=sweet"
+  },
+  "word-grilled-chicken": {
+    "meaning": "grilled chicken",
+    "line": "ไก่=gài:l=chicken ย่าง=yâang:f=grilled"
+  },
+  "word-khao-soi": {
+    "meaning": "khao soi",
+    "line": "ข้าวซอย=kâao:f-sɔɔi:m=khao_soi"
+  },
+  "word-mango-sticky-rice": {
+    "meaning": "mango sticky rice",
+    "line": "ข้าว=kâao:f=rice เหนียว=nǐao:r=sticky มะม่วง=má:h-mûang:f=mango"
+  },
+  "word-massaman-curry": {
+    "meaning": "massaman curry",
+    "line": "แกง=gɛɛng:m=curry มัสมั่น=mát:h-sà:l-màn:l=massaman"
+  },
+  "word-omelette": {
+    "meaning": "omelette",
+    "line": "ไข่เจียว=kài:l-jiao:m=omelette"
+  },
+  "word-pad-thai": {
+    "meaning": "pad thai",
+    "line": "ผัดไทย=pàt:l-tai:m=pad_thai"
+  },
+  "word-papaya-salad": {
+    "meaning": "papaya salad",
+    "line": "ส้มตำ=sôm:f-dtam:m=papaya_salad"
+  },
+  "word-satay": {
+    "meaning": "satay",
+    "line": "สะเต๊ะ=sà:l-dté:h=satay"
+  },
+  "word-tom-yum": {
+    "meaning": "tom yum",
+    "line": "ต้มยำ=dtôm:f-yam:m=tom_yum"
+  }
+}

@@ -28,6 +28,12 @@ test("the build, bun test and the browser suite run one after another, so none s
   expect(turbo.tasks["//#test:browser"].dependsOn).toEqual(["//#test:bun"]);
 });
 
+test("bun run check starts without an older web build, whose files Turbo leaves next to a cached one", () => {
+  expect(packageJson.scripts["check:no-browser"]).toMatch(
+    /^rm -rf apps\/web\/\.output && turbo run /,
+  );
+});
+
 test("CI runs every part of bun run check, and its required check fails unless all of them pass", () => {
   const ci = readFileSync(join(repoRoot, ".github/workflows/ci.yml"), "utf8");
   expect(ci).toContain("      - run: bun run check:no-browser\n");

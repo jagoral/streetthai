@@ -55,7 +55,7 @@ def pineapple(lo):
 def bananas(lo):
     "a hand of short, plump Thai bananas, tips apart"
     one=lambda a,c,c2,l=1:T(f'rotate({a}) scale(1 {l})',P('M-5 2C-15 14 -16 36 -4 52C0 56 5 55 5 50C1 38 5 18 6 3Z',c),P('M1 3C-5 16 -6 36 2 53.500C4 53 5 52 5 50C1 38 5 18 6 3Z',c2),P('M-4 52C-1 56 4 55.500 5 51L4 48L-2 49Z','#5b4326'))
-    return one(-57,YEL2,'#b98a35',.84)+one(-38,YEL,YEL2,.98)+one(-14,YEL,YEL2)+one(10,YEL,YEL2,.98)+('' if lo else one(33,YEL,YEL2,.9))+P('M-9 -9C-4 -12 3 -12 7 -9L10 6C4 11 -6 11 -11 6Z',GRN2)
+    return one(-57,YEL2,YEL2,.84)+one(-38,YEL,YEL2,.98)+one(-14,YEL,YEL2)+one(10,YEL,YEL2,.98)+('' if lo else one(33,YEL,YEL2,.9))+P('M-7 -8C-3 -10.500 2 -10.500 5 -8L8.500 5C3 9 -5 9 -9.500 5Z',GRN2)
 def melon(lo):
     s=((-20,6),(-7,15),(7,7),(19,14),(0,-1)) if not lo else((-14,9),(2,14),(16,7))
     o=P('M-46 -8C-42 26 -20 40 2 40C26 40 44 22 46 -10Z',GRN2)+P('M-41 -8C-37 21 -18 34 2 34C23 34 38 19 41 -10Z','#eaf0c4')+P('M-36 -8.500C-32 17 -16 28.500 2 28.500C20 28.500 33 16 36 -10Z','#ee5257')
@@ -235,6 +235,83 @@ def greetings(lo=False):
     o+=bird(43 if not lo else 38,101.500 if not lo else 98.500,.9 if not lo else 1,False,'#e9836b','#cf654e','#f4ab95',True)+bird(119 if not lo else 123,102.500 if not lo else 100,.87 if not lo else .95,True,BLU,BLU2,BLU3,False)
     o+=P('M78 9H120C126 9 129 12 129 18V33C129 39 126 42 120 42H92C88 47 83 50 75 51C78 48 79 46 78.500 42H78C72 42 69 39 69 33V18C69 12 72 9 78 9Z',V('w'))+''.join(C(x,25.500,4 if not lo else 5,BLU2) for x in(85,99,113))
     return o,'blue'
+def reactions(lo=False):
+    "a friend's phone shows a puppy photo; a heart and a surprised bubble answer it"
+    F,F1,F2='#e0a15e','#b9783c','#f6e3c4'
+    p=P('M-15 2C-27 -4 -30 10 -27 26C-25 35 -17 33 -15 24Z',F1)+P('M15 2C27 -4 30 10 27 26C25 35 17 33 15 24Z',F1)
+    p+=P('M-20 14C-20 -6 -10 -12 0 -12S20 -6 20 14C20 30 12 38 0 38S-20 30 -20 14Z',F)+P('M0 -12C5 -12 6 4 6 12C12 14 15 20 13 27C11 35 5 38 0 38S-11 35 -13 27C-15 20 -12 14 -6 12C-6 4 -5 -12 0 -12Z',F2)
+    p+=E(-10.500,9,3.200,3.800,'#33201c')+E(10.500,9,3.200,3.800,'#33201c')+C(-9.500,7.500,1.200,'#ffffff')+C(11.500,7.500,1.200,'#ffffff')+E(0,18.500,5,3.600,'#33201c')
+    p+=P('M-5 25H5C5 33 3 36 0 36S-5 33 -5 25Z','#e9836b')
+    q=R(0,0,72,124,V('k'),11)+R(5,6,62,112,'#a9d3e0',6)+P('M5 78H67V112C67 115 65 118 61 118H11C7 118 5 115 5 112Z',GRN3)+R(28,9,16,3.500,V('k'),1.700)
+    q+=P('M12 118C12 98 22 92 36 92S60 98 60 118Z',F1)+T('translate(36 58) scale(1.120)',p)
+    o=T('translate(16 34) rotate(-6 36 62) scale(.92)' if not lo else 'translate(12 40) rotate(-6 36 62) scale(.86)',q)
+    face=C(0,0,17,YEL)+P('M7 -15.500C15 -12 18.500 -4 16.500 4C14 12 8 16.500 0 17C7 13 11 7 11 -1C11 -7 10 -12 7 -15.500Z',YEL2)+E(-5.500,-4.500,2.500,3.600,'#33201c')+E(5.500,-4.500,2.500,3.600,'#33201c')+E(0,7.500,4,5.200,'#7a2b2a')
+    b=P('M9 0H41C47 0 50 3 50 9V37C50 43 47 46 41 46H22C18 52 12 55 4 56C8 52 9 49 9 46C3 46 0 43 0 37V9C0 3 3 0 9 0Z',BLU2)+T('translate(25 23)',face)
+    o+=T('translate(72 12) scale(1.500)' if not lo else 'translate(62 10) scale(1.820)',b)
+    if not lo:o+=T('translate(100 101)',P('M7 0H31C35 0 38 3 38 7V25C38 29 35 32 31 32H16C13 36 9 38 3 39C5 36 6 34 6 32C2 31 0 28 0 25V7C0 3 3 0 7 0Z','#e9836b')+P('M19 26C11 20 8 16 8 12C8 8.500 10.500 6.500 13.500 6.500C16 6.500 18 8 19 10C20 8 22 6.500 24.500 6.500C27.500 6.500 30 8.500 30 12C30 16 27 20 19 26Z','#ffffff'))
+    return o,'rose'
+def mango(x,y,a,s=1,green=False,front=False):
+    "a long mango: broad at the stalk, bent, with a point at the other end; ripe or green"
+    c,c1,c2=(GRN3,'#8aa548','#c9da8f') if green else (YEL,YEL2,YEL3)
+    d='M-27 -2C-27 -12 -17 -17 -5 -16C11 -15 25 -8 34 6C35 8 34 10 31 9.500C27 9 24 10 18 12C8 15.500 -6 17 -16 13C-24 10 -27 5 -27 -2Z'
+    return T(f'translate({x} {y}) rotate({a}) scale({s})',P(d,c),P('M34 6C35 8 34 10 31 9.500C27 9 24 10 18 12C8 15.500 -6 17 -16 13C-20 11.500 -23 9 -25 6C-10 11 10 8 22 -4C27 -1 31 2 34 6Z',c1),S('M-26 -6L-30 -10','#b07c4c',3) if front else '',E(-3,-10,9,2.300,c2,8))
+def fruit_topic(lo=False):
+    "a pile of ripe fruit in the pan of a market scale: bananas, a mango and a mangosteen"
+    o=floor(128)+E(80,148,48,4.500,V('sh'))
+    o+=T('translate(84 21) rotate(8) scale(1.120)' if not lo else 'translate(82 21) rotate(8) scale(1.180)',bananas(lo))
+    o+=T('translate(119 57) scale(1.060)' if not lo else 'translate(119 55) scale(1.180)',mangosteen(lo))
+    o+=T('translate(57 63) rotate(6)',mango(0,0,0,1.350,True,True))
+    o+=R(70,96,20,12,V('b2'))
+    o+=P('M14 80H146C143 92 124 99 80 99S17 92 14 80Z',V('w2'))+P('M126 80H146C143 90 131 95.500 110 97.500C120 93 125 88 126 80Z',V('b'))+R(9,76,142,7,V('w'),3.500)
+    o+=P('M45 102H115C119 102 122 104 123 108L128 141C129 146 126 149 122 149H38C34 149 31 146 32 141L37 108C38 104 41 102 45 102Z',RED)+P('M108 102H115C119 102 122 104 123 108L128 141C129 146 126 149 122 149H112C116 145 116 141 115 137Z',RED2)
+    o+=C(78,125.500,21,V('w2'))+C(78,125.500,18,'#ffffff')
+    o+=''.join(R(-1.200,-16,2.400,4.500 if not lo else 6,'#506e98',1,f' transform="translate(78 125.500) rotate({a})"') for a in(range(-120,121,40) if not lo else (-90,0,90)))
+    o+=T('translate(78 125.500) rotate(48)',P('M-2.300 1L0 -14L2.300 1Z','#1d3350'))+C(78,125.500,3.400,'#1d3350')
+    return o,'leaf'
+def tee(x,y,s,c,c1,mark=''):
+    return T(f'translate({x} {y}) scale({s})',P('M-11 0C-6 6 6 6 11 0L22 4L34 22L23 30L19 24V62C19 64 18 65 16 65H-16C-18 65 -19 64 -19 62V24L-23 30L-34 22L-22 4Z',c),P('M11 0L22 4L34 22L23 30L19 24V62C19 64 18 65 16 65H7C11 60 12 44 11 28Z',c1),S('M-11 0C-6 6 6 6 11 0',c1,2.600),mark)
+def clothes(lo=False):
+    "three shirts of different colours and sizes on a rail"
+    o=floor(134)+E(80,147,62,4,V('sh'))+S('M20 30V146M140 30V146',V('b'),5)+S('M8 146H24M136 146H152',V('b2'),5)+R(8,26,144,6,V('k2'),3)
+    hang=lambda x,y:S(f'M{x} 30C{x+6} 24 {x+7} 34 {x} 37V{y}',V('w2'),2.600)+S(f'M{x-13} {y+5}L{x} {y-2}L{x+13} {y+5}','#b07c4c',3.200)
+    flower=lambda x,y,k:T(f'translate({x} {y}) scale({k})',''.join(E(0,-3.600,2.300,3.400,'#ffffff').replace('/>',f' transform="rotate({a})"/>') for a in range(0,360,72)),C(0,0,1.900,RED2))
+    dots=''.join(flower(*q) for q in(((-9,20,1),(8,29,1.150),(-8,42,1.150),(9,54,1)) if not lo else ((0,34,2.300),)))
+    stripes=''.join(R(-19,y,38,5,'#ffffff') for y in((30,42,54) if not lo else (32,48)))
+    o+=hang(48,46)+hang(107.500,46)+hang(80,42)
+    o+=tee(107.500,47,.82,BLU,BLU2,stripes)+tee(48,47,.72,GRN3,'#8aa548')+tee(80,43,1.120,RED,RED2,dots)
+    return o,'rose'
+def plans(lo=False):
+    "a wall calendar whose days carry plans: a tick, a heart and a sun; a pencil lies ready"
+    o=E(80,146,60,4.500,V('sh'))
+    c=R(0,8,120,116,V('w2'),10)+R(0,4,120,114,'#ffffff',10)+P('M10 4H110C116 4 120 8 120 14V33H0V14C0 8 4 4 10 4Z',RED)
+    c+=''.join(R(x,-4,7,17,V('k2'),3.500) for x in(23,56.500,90))
+    k,rows,w,h,g=(4,3,22,20,6) if not lo else (3,2,31,32,6)
+    x0=(120-k*w-(k-1)*g)/2;marks={(1,0):'heart',(2,1):'tick',(0,2):'sun'} if not lo else {(0,0):'heart',(1,1):'tick'}
+    for m in range(rows):
+        for n in range(k):
+            x,y=x0+n*(w+g),40+m*(h+5);on=marks.get((n,m))
+            c+=R(x,y,w,h,{'tick':YEL,'heart':'#f9d9d1','sun':'#d3e8ef'}.get(on,'#d5e0ee'),4)
+            q=T(f'translate({x+w/2} {y+h/2}) scale({1 if not lo else 1.550})',{'tick':S('M-5.500 .5L-1.500 4.500L6 -4','#35506f',3.200),'heart':P('M0 7C-6 3 -7.500 0 -7.500 -2.500C-7.500 -5.500 -5.500 -7 -3.500 -7C-2 -7 -.5 -6 0 -4.500C.5 -6 2 -7 3.500 -7C5.500 -7 7.500 -5.500 7.500 -2.500C7.500 0 6 3 0 7Z','#e2583e'),'sun':C(0,0,4,YEL2)+''.join(R(-.8,-8,1.600,2.800,YEL2,.8,f' transform="rotate({a})"') for a in range(0,360,45))}[on]) if on else ''
+            c+=q
+    o+=T('translate(16 17) rotate(-2 60 60)',c)
+    p=P('M0 -5.500H46V5.500H0Z',GRN)+P('M0 1.500H46V5.500H0Z',GRN2)+P('M46 -5.500L58 0L46 5.500Z','#f0cf8a')+P('M53 -2.300L58 0L53 2.300Z','#506e98')+R(-9,-5.500,9,11,'#e9836b',2.500)+R(-3,-5.500,4,11,V('w2'))
+    o+=T('translate(98 146) rotate(-38)' if not lo else 'translate(94 146) rotate(-38) scale(1.150)',p)
+    return floor(130)+o,'leaf'
+def health(lo=False):
+    "a green pharmacy bag, a strip of tablets and a thermometer"
+    o=floor(124)+E(80,146,58,4.500,V('sh'))
+    # paper bag with the green cross of a pharmacy
+    o+=P('M30 38L38 30H92L100 38V144H30Z',V('w'))+P('M88 38L92 30L100 38V144H88Z',V('w2'))+P('M30 38L38 30H92L100 38L94 44L86 38L78 44L70 38L62 44L54 38L46 44L38 38Z',V('w2'))
+    o+=P('M51 56H67V70H81V86H67V100H51V86H37V70H51Z','#5c9c3f')
+    # a strip of tablets
+    t=R(0,0,38,62,V('b'),5)+R(2.500,2.500,33,57,V('w2'),3)
+    for n,y in enumerate((10,24,38,52) if not lo else (13,31,49)):
+        for m,x in enumerate((11.500,26.500)):t+=E(x,y,5.200 if not lo else 6,4.600 if not lo else 6.400,'#e9836b' if (n+m)%2 else BLU)
+    o+=T('translate(104 80) rotate(9)',t)
+    # a thermometer lies in front
+    m=R(-5,-46,10,62,'#ffffff',5)+C(0,20,9,'#ffffff')+R(-2,-20,4,40,'#e9836b',2)+C(0,20,5.800,'#e9836b')+('' if lo else ''.join(R(1.500,y,3,1.600,'#8197b8') for y in(-36,-30,-24)))
+    o+=T('translate(62 139) rotate(83) scale(.9)' if not lo else 'translate(66 134) rotate(80) scale(1.150)',P('M-7.500 -42C-7.500 -51 7.500 -51 7.500 -42V11C13 16 13 32 0 32S-13 16 -7.500 11Z',V('b2')),m)
+    return o,'blue'
 # By the id of the Topic or the Word Set.
-TOPICS={'greetings':greetings,'getting-around':getting_around,'shopping':shopping,'first-days':first_days,'introducing-yourself':introducing,'street-food':street_food,'out-and-about':out_and_about,'home':home,'muay-thai':muay_thai}
+TOPICS={'greetings':greetings,'getting-around':getting_around,'shopping':shopping,'first-days':first_days,'introducing-yourself':introducing,'street-food':street_food,'out-and-about':out_and_about,'home':home,'muay-thai':muay_thai,'reactions':reactions,'fruit':fruit_topic,'colours-clothes':clothes,'plans':plans,'health':health}
 WORD_SETS={'fruits':fruit_set}
