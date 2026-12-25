@@ -90,7 +90,7 @@ export function OwnLines({
     </div>
   );
   const list = (
-    <ol data-leaves="" className={cn("list-none", isWide ? "min-w-0 flex-1" : "pt-2.5 pb-6")}>
+    <ol data-leaves="" className={cn("list-none", isWide ? "min-w-0 flex-1" : "pt-1.5 pb-4")}>
       {steps.map((step, index) => {
         const line = fits[index];
         const isPlaying = run.saying?.what === index;
@@ -103,7 +103,10 @@ export function OwnLines({
               type="button"
               aria-label={`${isPlaying ? "Stop" : "Play"}. ${meaning} ${spokenLine(look, step)}`}
               onClick={() => onSay(index)}
-              className={cn("block w-full touch-control text-left", isWide ? "pt-1" : "pt-1.25")}
+              className={cn(
+                "block w-full touch-control text-left",
+                isWide ? "pt-1" : isAfterTalk ? "pt-1.75" : "pt-2.5",
+              )}
             >
               <span
                 data-glide={`${step.key}-title`}

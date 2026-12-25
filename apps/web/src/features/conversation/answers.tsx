@@ -1,7 +1,10 @@
 import type { FirstConversation } from "@streetthai/content";
+import { useEffect, useState } from "react";
+import type { RideMotion } from "../../ride/ride-motion.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { cn } from "../../lib/utils.ts";
 import { KeyHint } from "../../stage/stage-controls.tsx";
+import { afterTime } from "../price-drill/after-time.ts";
 import { asCopy, countryName } from "./conversation-copy.ts";
 
 export interface AnswersProps {
@@ -9,24 +12,35 @@ export interface AnswersProps {
   asksCountry: boolean;
   conversation: FirstConversation;
   isWide: boolean;
+  motion: RideMotion;
   onCountry: (id: string) => void;
   onOccupation: (id: string) => void;
 }
 
-/** What the Learner can answer Bee. They stand in the place of the player, and one of them goes on. */
+/**
+ * What the Learner can answer Bee. They stand in the place of the player, and one of them goes on. At first
+ * they take no tap, because the second half of a double tap on Next would answer for the Learner.
+ */
 export function Answers({
   asksCountry,
   conversation: { countries, occupations },
   isWide,
+  motion,
   onCountry,
   onOccupation,
 }: AnswersProps) {
+  const [isOpen, setOpen] = useState(false);
+  useEffect(() => afterTime(motion, opensAfter, () => setOpen(true)), [motion]);
   const label = asksCountry ? "Choose your country" : "Choose your answer";
   return (
     <div
       role="group"
       aria-label={label}
       data-question=""
+      data-guarded={!isOpen}
+      onClickCapture={(event) => {
+        if (!isOpen) event.stopPropagation();
+      }}
       data-enters=""
       className={cn("relative z-2 shrink-0", isWide ? "pb-4" : asksCountry ? "pb-5" : "pb-1.5")}
     >
@@ -100,6 +114,9 @@ export function Answers({
     </div>
   );
 }
+
+/** In ms, as Start on the landing page. */
+const opensAfter = 740;
 
 const answerClassName =
   "flex min-h-11 touch-control items-center justify-center rounded-2xl bg-card py-1.5 text-ui-lead font-medium text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-97 motion-reduce:active:scale-100 lg:min-h-14 forced-colors:outline-1 forced-colors:outline-solid";

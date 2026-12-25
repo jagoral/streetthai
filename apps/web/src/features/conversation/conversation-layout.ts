@@ -63,7 +63,7 @@ export function conversationLayout(
       least: 19,
       meaningHeight: 26,
     },
-    ownLine: ownRoom(column, 20),
+    ownLine: ownRoom(column, 19),
     meaningSize: 15,
     trail: trailFor(column + 24 - 2 * 58 - 24),
     hasFixedButtons: height >= 540,

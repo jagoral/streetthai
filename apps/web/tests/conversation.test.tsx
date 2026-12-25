@@ -20,7 +20,7 @@ test("the whole way through: ten lines, the Learner's own lines, and Talk with B
   const titles = [title()];
   const goOn = async (name = "Next, without playing") => {
     await pressText(name);
-    await glide(opened.motion, 350);
+    await glide(opened.motion, 800);
     titles.push(title());
   };
   await goOn();
@@ -57,11 +57,11 @@ test("the whole way through: ten lines, the Learner's own lines, and Talk with B
     "Nice to meet you.",
   ]);
   await pressText("Talk with Bee");
-  await glide(opened.motion, 350);
+  await glide(opened.motion, 800);
   for (let line = 0; line < 11; line += 1) {
     const isBee = document.querySelector('[aria-label="Stop"]') !== null;
     await pressText(isBee ? "Next, without playing" : "Next");
-    await glide(opened.motion, 350);
+    await glide(opened.motion, 800);
   }
   expect(title()).toBe("You can introduce yourself in Thai.");
   await pressText("Go to Home");
@@ -357,6 +357,17 @@ describe("the name", () => {
 });
 
 describe("the questions", () => {
+  test("a double tap on Next does not answer for the Learner", async () => {
+    const { motion } = await openConversation({ part: "learn", key: "name" });
+    await press("Next, without playing");
+    await glide(motion, 700);
+    await pressText("India");
+    expect(title()).toBe("Where are you from?");
+    await glide(motion, 60);
+    await pressText("India");
+    expect(title()).toBe("I’m from India.");
+  });
+
   test("wait for an answer, and the focus goes from Play to the title", async () => {
     const { audio, motion } = await openConversation({ part: "learn", key: "name" });
     await press("Next, without playing");
@@ -365,6 +376,7 @@ describe("the questions", () => {
     await act(() => audio.finish());
     expect(document.activeElement).toBe(document.querySelector("h1"));
     expect(document.querySelector('section[aria-label="Player"]')).toBeNull();
+    await glide(motion, 800);
     await pressText("Another country");
     expect(title()).toBe("I’m from the UK.");
     expect(document.activeElement?.ariaLabel).toBe("Play");
@@ -377,6 +389,7 @@ describe("the questions", () => {
     await press("Next, without playing");
     await glide(motion, landing);
     expect(audio.started).toHaveLength(1);
+    await glide(motion, 800);
     await pressText("I’m retired.");
     expect([title(), audio.stops > 0]).toEqual(["I’m retired.", true]);
   });

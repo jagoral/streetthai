@@ -44,9 +44,11 @@ test("an address after a question that was not answered opens the question, in s
 test("what the Learner says about themselves stays on the device and is there next time", async () => {
   const local = new Map<string, string>();
   await mountApp("/hello#5", { content, local });
+  await answersOpen();
   await page.getByRole("button", { name: "The UK" }).click();
   await page.getByRole("button", { name: "Next, without playing" }).click();
   await seen("What do you do?");
+  await answersOpen();
   await page.getByRole("button", { name: "I’m studying." }).click();
   await seen("I’m studying.");
   expect(local.get(conversationKey)).toContain("studying");
@@ -174,4 +176,11 @@ const spoken = JSON.stringify({ name: "", country: "from-uk", occupation: "study
 
 async function seen(title: string): Promise<void> {
   await expect.element(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+}
+
+/** The answers take no tap at first, so that a double tap on Next does not choose one. */
+async function answersOpen(): Promise<void> {
+  await expect
+    .element(page.getByRole("group", { name: /^Choose your/ }))
+    .toHaveAttribute("data-guarded", "false");
 }

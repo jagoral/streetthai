@@ -412,6 +412,7 @@ export function ConversationScreen({
                 asksCountry={step.key === "ask-country"}
                 conversation={conversation}
                 isWide={isWide}
+                motion={motion}
                 onCountry={(country) => send({ type: "chose-country", country })}
                 onOccupation={(occupation) => send({ type: "chose-occupation", occupation })}
               />
