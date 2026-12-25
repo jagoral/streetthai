@@ -104,7 +104,7 @@ test("an answer about access that comes after a touch does not change Home", asy
   await expect.element(free).toBeVisible();
   await userEvent.keyboard("{Tab}");
   held.resolve();
-  await page.getByRole("link", { name: "Order food" }).hover();
+  await page.getByRole("link", { name: /^Start: / }).hover();
   await expect.element(free).toBeVisible();
 });
 

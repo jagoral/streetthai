@@ -29,14 +29,14 @@ export function ScenePath({ scene, voice, next, rides }: ScenePathProps) {
       ref={path}
       aria-hidden="true"
       data-slot="scene-path"
-      className="flex flex-1 flex-col justify-center px-1 py-4 sideways:flex-row sideways:items-center"
+      className="flex flex-1 flex-col justify-center px-1 py-2 sideways:flex-row tall:py-4 sideways:items-center"
     >
       {rows.map((row, rowIndex) => (
         <Fragment key={rowIndex}>
           {rowIndex > 0 && (
-            <span className="max-h-9 min-h-5 flex-36 sideways:max-h-none sideways:min-h-0 sideways:w-7 sideways:flex-none" />
+            <span className="max-h-9 min-h-3 flex-1 sideways:max-h-none sideways:min-h-0 sideways:w-7 sideways:flex-none" />
           )}
-          <div className="flex max-h-21 min-h-12 flex-84 sideways:h-12 sideways:flex-1">
+          <div className="flex max-h-28 min-h-12 flex-9999 sideways:h-12 sideways:flex-1">
             {Array.from({ length: perRow }, (_, column) => {
               const index = rowIndex * perRow + column;
               const tone = row[column];

@@ -1,5 +1,5 @@
-import { beforeEach, expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { beforeEach, expect, onTestFinished, test } from "vitest";
+import { cdp, page, userEvent } from "vitest/browser";
 import { politeWordKey } from "../src/db/learner-voice-store.ts";
 import { soundsMarkKey } from "../src/features/sounds/sounds-mark.ts";
 import { mountApp, useAppPage, type MountedApp } from "./app-harness.tsx";
@@ -48,6 +48,51 @@ test("the cross of the row takes it away for good, and the focus goes to Start",
   expect(way.elements()).toEqual([]);
   await expect.element(page.getByText("You can find it in Help.")).toBeInTheDocument();
   expect(local.has(soundsMarkKey)).toBe(true);
+});
+
+test.each([
+  ["no-preference", 200],
+  ["reduce", undefined],
+] as const)(
+  "when the row goes, with motion %s the path glides to its new middle for %s ms",
+  async (value, duration) => {
+    onTestFinished(() => setMotion("reduce"));
+    await setMotion(value);
+    await mountApp("/", { content });
+    click(await seen(hide));
+    await expect.element(start).toHaveFocus();
+    const path = document.querySelector('[data-slot="scene-path"]')?.parentElement;
+    const [glide] = path?.getAnimations() ?? [];
+    expect(glide?.effect?.getTiming().duration).toBe(duration);
+  },
+);
+
+test("on a small phone the strokes grow into the room of the row without a jump", async () => {
+  onTestFinished(() => setMotion("reduce"));
+  await setMotion("no-preference");
+  await page.viewport(360, 568);
+  await mountApp("/", { content });
+  const cross = await seen(hide);
+  const before = strokeBox();
+  click(cross);
+  await expect.element(start).toHaveFocus();
+  const path = document.querySelector('[data-slot="scene-path"]')?.parentElement;
+  const [glide] = path?.getAnimations() ?? [];
+  if (glide === undefined || before === undefined) throw new Error("no glide");
+  glide.pause();
+  glide.currentTime = 0;
+  expect(strokeBox()?.height).toBeCloseTo(before.height, 0);
+  expect(strokeBox()?.top).toBeCloseTo(before.top, 0);
+  glide.finish();
+  expect(strokeBox()?.height).toBeGreaterThan(before.height + 10);
+});
+
+test("on the smallest phone the row leaves Start in sight above the tab bar", async () => {
+  await page.viewport(320, 568);
+  await mountApp("/", { content });
+  await seen(way);
+  const bar = 12 + 60;
+  expect((await seen(start)).getBoundingClientRect().bottom).toBeLessThanOrEqual(568 - bar - 16);
 });
 
 test("Done takes the row away, and Home gives the focus to Start", async () => {
@@ -183,4 +228,14 @@ function press(name: string): void {
 
 function click(element: Element): void {
   if (element instanceof HTMLElement) element.click();
+}
+
+async function setMotion(value: "reduce" | "no-preference"): Promise<void> {
+  await cdp().send("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-reduced-motion", value }],
+  });
+}
+
+function strokeBox(): DOMRect | undefined {
+  return document.querySelector('[data-slot="path-stroke"]')?.getBoundingClientRect();
 }

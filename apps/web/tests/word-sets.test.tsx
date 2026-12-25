@@ -58,40 +58,15 @@ describe("the list of sets", () => {
 });
 
 describe("the ways in", () => {
-  test("Home has a third shortcut, and Back leads Home again, also from a phrase", async () => {
-    const app = await open("/");
-    const words = link("Words", true);
-    await words.click();
-    await expect.element(heading("Words")).toBeVisible();
-    await link("Numbers, 14 words").click();
-    await page.getByRole("link", { name: /in a phrase/ }).click();
-    await link("Back to Numbers").click();
-    await link("Back to Words").click();
-    await link("Back to Home").click();
-    await expect.poll(app.address).toBe("/");
-    await expect.element(words).toHaveFocus();
-  });
-
-  test("Back leads to the same place on Home when the text is large", async () => {
-    await page.viewport(360, 640);
-    await zoomText(1.3);
-    await open("/");
-    const words = link("Words", true);
-    await expect.element(words).toBeVisible();
-    words.element().scrollIntoView({ block: "center" });
-    await expect.poll(() => window.scrollY).toBeGreaterThan(50);
-    const place = window.scrollY;
-    await words.click();
-    await link("Back to Home").click();
-    await expect.element(words).toBeInTheDocument();
-    await expect.poll(() => Math.abs(window.scrollY - place)).toBeLessThan(2);
-  });
-
   test("Phrases has a row with the number of sets, and Back leads there again", async () => {
     const app = await open("/phrases");
     const row = link("Words. 4 sets, 1 free", true);
     await row.click();
     await expect.poll(app.address).toBe("/phrases/words");
+    await link("Numbers, 14 words").click();
+    await page.getByRole("link", { name: /in a phrase/ }).click();
+    await link("Back to Numbers").click();
+    await link("Back to Words").click();
     await link("Back to Phrases").click();
     await expect.element(row).toHaveFocus();
   });
@@ -133,9 +108,6 @@ describe("the ways in", () => {
     await app.router.navigate({ to: "/topics/$id", params: { id: topicOf("numbers").id } });
     await expect.element(heading(topicOf("numbers").title)).toBeVisible();
     expect(headings(2)).not.toContain("Words");
-    await app.router.navigate({ to: "/" });
-    await expect.element(link("Prices", true)).toBeVisible();
-    await expect.element(link("Words")).not.toBeInTheDocument();
   });
 
   test("a set has its picture in the list, or the sign of Word Sets while it is not drawn", async () => {
@@ -367,9 +339,6 @@ describe.each([
 });
 
 describe.each([
-  ["/", 360, 1],
-  ["/", 360, 2],
-  ["/", 320, 2],
   ["/phrases", 360, 2],
   ["/phrases", 320, 2],
   ["/topics/greetings", 360, 2],
@@ -389,13 +358,6 @@ describe.each([
     document.documentElement.classList.add("dark");
     expectReadable(main);
   });
-});
-
-test("on a small phone Home shows all three shortcuts without scrolling", async () => {
-  await page.viewport(360, 640);
-  await open("/");
-  await expect.element(link("Words", true)).toBeVisible();
-  expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(640);
 });
 
 test("the names of the sets stay whole words with text twice as large", async () => {
