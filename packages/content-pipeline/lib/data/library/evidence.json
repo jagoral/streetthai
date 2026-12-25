@@ -2896,6 +2896,11 @@
       "within": 13,
       "commonerOrder": null
     },
+    "ทำได้ไหม": {
+      "whole": 65,
+      "within": 781,
+      "commonerOrder": null
+    },
     "ทำไม": {
       "whole": 9758,
       "within": 176016,
@@ -2909,6 +2914,11 @@
     "ทำไมเหรอ": {
       "whole": 1010,
       "within": 2213,
+      "commonerOrder": null
+    },
+    "ทำไม่ได้": {
+      "whole": 143,
+      "within": 8558,
       "commonerOrder": null
     },
     "ทิชชู่": {
@@ -6031,6 +6041,16 @@
       "within": 64756,
       "commonerOrder": null
     },
+    "เข้าใจแล้ว": {
+      "whole": 2352,
+      "within": 7630,
+      "commonerOrder": null
+    },
+    "เข้าใจไหม": {
+      "whole": 2095,
+      "within": 7243,
+      "commonerOrder": null
+    },
     "เข้าได้ไหม": {
       "whole": 3,
       "within": 22,
@@ -6225,6 +6245,11 @@
       "whole": 0,
       "within": 0,
       "commonerOrder": "เดี๋ยว ไป ขึ้น นะ"
+    },
+    "เดี๋ยวช่วยนะ": {
+      "whole": 0,
+      "within": 1,
+      "commonerOrder": "เดี๋ยว นะ ช่วย"
     },
     "เดี๋ยวช่วยหา": {
       "whole": 0,
@@ -8039,6 +8064,11 @@
     "ไม่เข้าใจ": {
       "whole": 51,
       "within": 11725,
+      "commonerOrder": null
+    },
+    "ไม่เข้าใจขออีกที": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "ไม่เข้าใจตรงไหน": {

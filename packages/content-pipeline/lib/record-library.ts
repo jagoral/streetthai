@@ -5,7 +5,7 @@ import { CreditMeter, estimatedCredits } from "./credit-meter.ts";
 import { workingCopy } from "./library-source.ts";
 import type { EarlierReport } from "./parse/item-report.ts";
 import { recordPack, type RecordedPack } from "./record-pack.ts";
-import { reuseClips } from "./reuse-clips.ts";
+import { packToRecord } from "./retake.ts";
 import { openMain, RecordingRefusedError, type HeldItem } from "./recording-gate.ts";
 
 /** Everything that can spend credits. It is built only after the gate has passed. */
@@ -29,6 +29,8 @@ export interface RecordingRun {
   readonly earlierReports: readonly EarlierReport[];
   /** Records only these items, for a sample to listen to. */
   readonly only?: readonly string[];
+  /** Records exactly these published clips again, by clip name, and nothing else. */
+  readonly retakes?: readonly string[];
 }
 
 /**
@@ -38,7 +40,7 @@ export interface RecordingRun {
  */
 export async function recordTopic(
   root: string,
-  { topicId, startedAt, earlierReports, only }: RecordingRun,
+  { topicId, startedAt, earlierReports, only, retakes = [] }: RecordingRun,
   createRecorder: (meter: CreditMeter) => Promise<Recorder>,
 ): Promise<RecordedTopic> {
   const { library, main } = await openMain(root);
@@ -56,14 +58,14 @@ export async function recordTopic(
     const { spent } = book;
     const meter = new CreditMeter(spent, run, book.save);
     const estimated = await estimatedCredits(
-      await reuseClips(library.packOf(topicId), library.published),
+      await packToRecord(library, topicId, retakes),
       spent,
-      earlierReports,
+      earlierReports.map((report) => ({ ...report, takes: withoutClips(report.takes, retakes) })),
     );
     meter.check(`The Topic ${topicId}`, estimated);
     const { adapters, time } = await createRecorder(meter);
     const { pack, reports } = await recordPack(
-      { library, topicId, maxAttempts: 3, earlierReports, ...(only && { only }) },
+      { library, topicId, maxAttempts: 3, earlierReports, retakes, ...(only && { only }) },
       adapters,
     );
     const timed = await time(pack);
@@ -72,4 +74,11 @@ export async function recordTopic(
   } finally {
     await book.close();
   }
+}
+
+function withoutClips(
+  takes: EarlierReport["takes"],
+  names: readonly string[],
+): EarlierReport["takes"] {
+  return Object.fromEntries(Object.entries(takes).filter(([name]) => !names.includes(name)));
 }

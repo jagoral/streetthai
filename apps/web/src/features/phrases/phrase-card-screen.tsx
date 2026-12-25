@@ -19,6 +19,7 @@ import {
 } from "../saved/list-search.ts";
 import { SaveButton, SaveMessage } from "../saved/save-button.tsx";
 import type { SavedHere } from "../saved/use-saved.tsx";
+import { wordsTitle } from "../words/set-words.ts";
 import { CardBody } from "./card-body.tsx";
 import { OnwardKey } from "./onward-key.tsx";
 import { PhraseMoreSheet } from "./phrase-more-sheet.tsx";
@@ -240,6 +241,9 @@ function wayBack({ list, topic, set, simple }: BackProps) {
     };
   }
   if (list === "saved") return { name: "Saved", link: linkOptions({ to: "/saved" }) };
+  if (list === "words") {
+    return { name: wordsTitle, link: linkOptions({ to: "/phrases/words" }) };
+  }
   if (set === undefined) {
     return {
       name: topic.title,

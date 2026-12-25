@@ -2241,6 +2241,27 @@
       "date": "2026-12-25"
     }
   ],
+  "can-you-do-it": [
+    {
+      "textHash": "5f6e2af8e434c99c3a67b30ddefe4464573746d9b29a2397b69ce7d1d8d05dce",
+      "backTranslation": {
+        "line": "Can you do it? (who and what are left out, so it can also be \"Can it be done?\"; polite, male speaker)",
+        "replies": ["Yes, I can.", "I can't do it."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "can-you-swim": [
     {
       "textHash": "86056be59d6a93d50aa7a59a37f4e7c9e94fba58125c5bdc6bbf88c3b1d90952",
@@ -3454,6 +3475,27 @@
       "backTranslation": {
         "line": "Do you like watching movies?",
         "replies": ["I like it a lot.", "I don't really like it."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "do-you-understand": [
+    {
+      "textHash": "c42f6605dada710f4f3ce71c19e2e79cbfdf4ed752214ce8ae3c365325feab3a",
+      "backTranslation": {
+        "line": "Do you understand? (polite, male speaker)",
+        "replies": ["I understand now. / Got it.", "I don't understand. Once more, please."]
       },
       "scores": {
         "meaning": 2,
@@ -6442,12 +6484,106 @@
       "date": "2026-12-24"
     }
   ],
+  "i-cant": [
+    {
+      "textHash": "78a0927b1b31e3cd2820e882c0dc0f442430a85cc4ee656ef8a4aa78e847635a",
+      "backTranslation": {
+        "line": "I can't do it. (who and what are left out; polite, male speaker)",
+        "replies": [
+          "Never mind. / That's okay.",
+          "I'll help you, okay? (help is coming in a moment)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "i-remember": [
     {
       "textHash": "a4a8845bc4f62c5da65bbd95094bad25ebf016dda7c073a571ea7571565188df",
       "backTranslation": {
         "line": "I remember.",
         "replies": ["Very good! / You're very good at it.", "What is it? / What?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "i-understand": [
+    {
+      "textHash": "8430190effcda6a3fb3fbc41f04fad5ba14b83cecef4cb7efd2e706e9b2c63bd",
+      "backTranslation": {
+        "line": "I understand now. / Got it. (polite, male speaker)",
+        "replies": [
+          "Very good! / You're very good at this! (praise for a skill or cleverness, as from a teacher)",
+          "Great! (approval of how things are or of a plan)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "Reply 2 is a weak fit: this form of \"great\" mostly welcomes a plan, an offer or good timing. After somebody says that they have understood, the person who explained would sooner say the form that means \"good, that is settled\", or simply OK."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "a2a90afb231ebb7a4debb9f816fee6c2367cf9fa8dfc2172ef93cf02eb1f23e5",
+      "backTranslation": {
+        "line": "I understand now. / Got it. (polite, male speaker)",
+        "replies": [
+          "Very good! (praise for a skill or cleverness, as from a teacher)",
+          "Good. / That is good, then."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "0c7aca1d9a419a56db157b41aa417cc266866039cc5891f6df7cf6655b4323ef",
+      "backTranslation": {
+        "line": "I understand now. / Got it. (polite, male speaker)",
+        "replies": [
+          "Very good! (praise for a skill or cleverness, as from a teacher)",
+          "Good. / That is good, then."
+        ]
       },
       "scores": {
         "meaning": 2,

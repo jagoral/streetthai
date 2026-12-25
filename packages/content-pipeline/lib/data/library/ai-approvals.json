@@ -1130,6 +1130,29 @@
     ],
     "date": "2026-12-25"
   },
+  "can-you-do-it": {
+    "textHash": "5f6e2af8e434c99c3a67b30ddefe4464573746d9b29a2397b69ce7d1d8d05dce",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Blind reader (Gemini 4 Neon)",
+      "Street reader (Claude Sonnet 5.6)"
+    ],
+    "date": "2026-12-25"
+  },
   "can-you-swim": {
     "textHash": "86056be59d6a93d50aa7a59a37f4e7c9e94fba58125c5bdc6bbf88c3b1d90952",
     "verdict": "approve",
@@ -1609,6 +1632,29 @@
   },
   "do-you-like-films": {
     "textHash": "05155a14c6128a94b1c989033cccc901c958020ebfb1c3c257d6949028bfcf83",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Blind reader (Gemini 4 Neon)",
+      "Street reader (Claude Sonnet 5.6)"
+    ],
+    "date": "2026-12-25"
+  },
+  "do-you-understand": {
+    "textHash": "c42f6605dada710f4f3ce71c19e2e79cbfdf4ed752214ce8ae3c365325feab3a",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -3564,11 +3610,60 @@
     ],
     "date": "2026-12-25"
   },
+  "i-cant": {
+    "textHash": "78a0927b1b31e3cd2820e882c0dc0f442430a85cc4ee656ef8a4aa78e847635a",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Film subtitles have these words far more often in the order \"เดี๋ยว นะ ช่วย\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Blind reader (Gemini 4 Neon)",
+      "Street reader (Claude Sonnet 5.6)"
+    ],
+    "date": "2026-12-25"
+  },
   "i-remember": {
     "textHash": "a4a8845bc4f62c5da65bbd95094bad25ebf016dda7c073a571ea7571565188df",
     "verdict": "approve",
     "risk": "medium",
     "reasons": ["Street reader (Claude Sonnet 5.6) would say \"จำได้แล้วครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Blind reader (Gemini 4 Neon)",
+      "Street reader (Claude Sonnet 5.6)"
+    ],
+    "date": "2026-12-25"
+  },
+  "i-understand": {
+    "textHash": "0c7aca1d9a419a56db157b41aa417cc266866039cc5891f6df7cf6655b4323ef",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "Street reader (Claude Sonnet 5.6) would say \"ไม่ค่อยเข้าใจครับ\".",
+      "Blind reader (Gemini 4 Neon), reply 1: เก่งมาก praises someone's cleverness or skill and can sound slightly teacher-to-student or patronizing between adult peers, though locals do say it warmly to learners."
+    ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
