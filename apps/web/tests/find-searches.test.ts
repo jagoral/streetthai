@@ -55,6 +55,9 @@ const searches: readonly (readonly [typed: string, phraseId: string])[] = [
   ["thank you very much", "thank-you-so-much"],
   ["what is this", "whats-this"],
   ["bus station", "where-bus-stop"],
+  ["invoice", "receipt-please"],
+  ["table for four", "for-four-people"],
+  ["my friend is sick", "my-friend-is-ill"],
   ["booking", "have-a-booking"],
   ["where can i buy a sim card", "sim-card"],
 ];
@@ -99,9 +102,18 @@ test("every dish is the first dish for its own name", () => {
   expect(dishes.filter(({ name, slug }) => slugs(name)[0] !== slug)).toEqual([]);
 });
 
+test("a pharmacy is found by its other names, and a police station by police", () => {
+  expect(["chemist", "drugstore"].map((text) => wordsFor(text)[0])).toEqual([
+    "pharmacy",
+    "pharmacy",
+  ]);
+  expect(wordsFor("police")).toContain("police station");
+});
+
 test("a number is left out for a dish, and never for a phrase", () => {
   expect(slugs("two fried rice")[0]).toBe("khao-pad");
-  expect(["three nights", "table for four"].flatMap(phraseIds)).toEqual([]);
+  expect(phraseIds("three nights")).toEqual([]);
+  expect(phraseIds("table for four")).not.toContain("table-for-two");
 });
 
 test("noodles find every dish with noodles", () => {
@@ -182,6 +194,10 @@ function find(text: string) {
 
 function phraseIds(text: string): readonly string[] {
   return find(text).phrases.map(({ phrase }) => phrase.id);
+}
+
+function wordsFor(text: string): readonly string[] {
+  return find(text).words.map(({ word }) => word.meaning);
 }
 
 function slugs(text: string): readonly string[] {
