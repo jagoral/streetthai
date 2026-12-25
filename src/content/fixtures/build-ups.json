@@ -1312,7 +1312,7 @@
               { "soundSpelling": "ná", "tone": "high", "joinsNext": false },
               { "soundSpelling": "kráp", "tone": "high", "joinsNext": false }
             ],
-            "wordMeanings": ["sweet", "little", "softens"],
+            "wordMeanings": ["sweet", "little", "a little"],
             "clip": {
               "url": "/fixture-clip.mp3",
               "source": "preview",
@@ -1332,7 +1332,7 @@
               { "soundSpelling": "ná", "tone": "high", "joinsNext": false },
               { "soundSpelling": "ká", "tone": "high", "joinsNext": false }
             ],
-            "wordMeanings": ["sweet", "little", "softens"],
+            "wordMeanings": ["sweet", "little", "a little"],
             "clip": {
               "url": "/fixture-clip.mp3",
               "source": "preview",
@@ -3274,7 +3274,7 @@
               { "soundSpelling": "nɔ̀i", "tone": "low", "joinsNext": false },
               { "soundSpelling": "kráp", "tone": "high", "joinsNext": false }
             ],
-            "wordMeanings": ["older sibling", "may I", "order", "food", "softens"],
+            "wordMeanings": ["older sibling", "ask to", "order", "food", "a little"],
             "clip": {
               "url": "/fixture-clip.mp3",
               "source": "preview",
@@ -3297,7 +3297,7 @@
               { "soundSpelling": "nɔ̀i", "tone": "low", "joinsNext": false },
               { "soundSpelling": "kâ", "tone": "falling", "joinsNext": false }
             ],
-            "wordMeanings": ["older sibling", "may I", "order", "food", "softens"],
+            "wordMeanings": ["older sibling", "ask to", "order", "food", "a little"],
             "clip": {
               "url": "/fixture-clip.mp3",
               "source": "preview",
