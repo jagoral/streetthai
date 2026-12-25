@@ -100,9 +100,8 @@ export function getRouter() {
   if (screenChange) router.subscribe("onRendered", landScreen);
   if (typeof window !== "undefined") {
     stayWithoutSignal(router, createConnection());
-    const isBusy = () =>
-      context.audio.clipTime() !== undefined || document.querySelector("[role=dialog]") !== null;
-    changeVersionCalmly(router.history, createSurroundings(isBusy));
+    const isSounding = () => context.audio.clipTime() !== undefined;
+    changeVersionCalmly(router.history, createSurroundings(isSounding));
   }
   return router;
 }

@@ -1,25 +1,32 @@
 import type { RouterHistory } from "@tanstack/react-router";
-import { screenChangeTypes } from "./screen-change.ts";
+import { isTab } from "./screen-change.ts";
 
 /** What the change of versions asks of the app and the browser. */
 export interface Surroundings {
   /** Tells when a new version has taken over from the one that is open, before the files of that one go. */
   readonly onTakeover: (tell: () => void) => void;
-  /** Whether a clip sounds or a window is open, which a full load would end. */
-  readonly isBusy: () => boolean;
   /** Tells when a file of the open version could not be loaded, because the new one replaced it. */
   readonly onFileGone: (tell: () => void) => void;
+  readonly isSounding: () => boolean;
+  /** Whether a window is open, such as the checkout, which a full load would close. */
+  readonly isWindowOpen: () => boolean;
+  /** Whether the Learner is in a text field, whose text a full load would lose. */
+  readonly isTyping: () => boolean;
   readonly reload: () => void;
 }
 
 /**
- * Changes to a new version of the app at a calm moment. Once a new version has taken over, the next move to
- * another page loads that page anew, from the new version. The address has changed by then, so a tap, the
- * way back and the way forward all land where they lead, with their history. A file of the open version that
- * is gone brings the change at once, because the page needs it to go on.
+ * Changes to a new version of the app at a calm moment. Once a new version has taken over, the next tap from
+ * one tab to another loads that tab anew, from the new version. Every other move leaves something that is
+ * only in memory: the place in a list, the sound that a click asked for, how the first conversation ended.
+ *
+ * A file of the open version that is gone brings the change at once, because the page needs it to go on. An
+ * open window and a text field hold that back, unless the Learner has moved on under the window.
  */
 export function changeVersionCalmly(history: RouterHistory, surroundings: Surroundings): void {
+  const { isSounding, isWindowOpen, isTyping } = surroundings;
   let isWaiting = false;
+  let hasMovedOn = false;
   let from = history.location.pathname;
 
   /** The history writes the address a moment after it tells of a move, and a reload must not overtake it. */
@@ -28,15 +35,16 @@ export function changeVersionCalmly(history: RouterHistory, surroundings: Surrou
     surroundings.reload();
   }
 
-  history.subscribe(({ location, action }) => {
+  history.subscribe(({ location }) => {
     const to = location.pathname;
-    const isArrowBack = action.type === "PUSH" && goesUp(from, to);
-    const isCalm = to !== from && !isArrowBack && !isTied(from, to) && !surroundings.isBusy();
+    if (to === from) return;
+    const isCalm = isTab(from) && isTab(to) && !isSounding() && !isWindowOpen();
+    hasMovedOn = isWindowOpen() || isTyping();
     from = to;
     if (isWaiting && isCalm) change();
   });
   surroundings.onFileGone(() => {
-    if (isWaiting) change();
+    if (isWaiting && (hasMovedOn || !(isWindowOpen() || isTyping()))) change();
   });
   surroundings.onTakeover(() => {
     isWaiting = true;
@@ -44,9 +52,11 @@ export function changeVersionCalmly(history: RouterHistory, surroundings: Surrou
 }
 
 /** Listens to the browser. The first version that takes over an open page is the one the page came with. */
-export function createSurroundings(isBusy: () => boolean): Surroundings {
+export function createSurroundings(isSounding: () => boolean): Surroundings {
   return {
-    isBusy,
+    isSounding,
+    isWindowOpen: () => document.querySelector("[role=dialog]") !== null,
+    isTyping: () => document.activeElement?.matches("input, textarea") === true,
     onTakeover: (tell) => {
       const worker = navigator.serviceWorker;
       if (worker === undefined) return;
@@ -59,22 +69,4 @@ export function createSurroundings(isBusy: () => boolean): Surroundings {
     onFileGone: (tell) => window.addEventListener("vite:preloadError", tell),
     reload: () => window.location.reload(),
   };
-}
-
-/** A Back arrow leads up to a list, whose place is only in memory. The browser's own way back stores it. */
-function goesUp(from: string, to: string): boolean {
-  const types = screenChangeTypes(from, to);
-  return types !== false && types.includes("pop");
-}
-
-/**
- * Moves that a full load would spoil. The tap that opens the first conversation or the next phrase also
- * starts a sound, and Home learns only from memory how the Learner left the conversation.
- */
-function isTied(from: string, to: string): boolean {
-  return (
-    from === "/hello" ||
-    to === "/hello" ||
-    (from.startsWith("/phrases/") && to.startsWith("/phrases/"))
-  );
 }

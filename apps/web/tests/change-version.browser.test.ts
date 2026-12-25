@@ -1,15 +1,17 @@
 import { createBrowserHistory } from "@tanstack/react-router";
 import { afterEach, expect, test } from "vitest";
-import { changeVersionCalmly } from "../src/lib/change-version.ts";
+import { changeVersionCalmly, createSurroundings } from "../src/lib/change-version.ts";
 
 const start = window.location.href;
-afterEach(() => window.history.replaceState(null, "", start));
+afterEach(() => {
+  window.history.replaceState(null, "", start);
+  document.body.replaceChildren();
+});
 
 test.each([
-  ["to another tab", "/phrases", "/settings"],
-  ["into a Topic", "/phrases", "/topics/greetings"],
-  ["from a Topic to its phrase", "/topics/greetings", "/phrases/hello"],
-])("a new version opens with the next move %s, at the address it leads to", (_name, from, to) => {
+  ["Phrases to Settings", "/phrases", "/settings"],
+  ["Home to Food", "/", "/food"],
+])("a new version opens with the tap from %s, at the address it leads to", (_name, from, to) => {
   const app = openAt(from);
   app.takeOver();
   expect(app.loads).toEqual([]);
@@ -18,11 +20,13 @@ test.each([
 });
 
 test.each([
+  ["a Topic opens from the list, whose place is only in memory", "/phrases", "/topics/greetings"],
+  ["a click opens a phrase that plays at once", "/topics/greetings", "/phrases/hello"],
   ["Start opens the first conversation", "/", "/hello"],
   ["the first conversation leads Home", "/hello", "/"],
   ["Next leads to the next phrase", "/phrases/hello", "/phrases/thank-you"],
   ["the arrow leads back to a list", "/topics/greetings", "/phrases"],
-  ["only the search changes", "/phrases/hello", "/phrases/hello?set=numbers"],
+  ["only the search changes", "/phrases", "/phrases?set=numbers"],
 ])("a new version waits when %s", (_name, from, to) => {
   const app = openAt(from);
   app.takeOver();
@@ -30,25 +34,70 @@ test.each([
   expect(app.loads).toEqual([]);
 });
 
-test("a new version waits while a clip sounds or a window is open, and opens with the next move", () => {
+test("a new version waits while a clip sounds, and opens with the next tab", () => {
   const app = openAt("/phrases");
   app.takeOver();
-  app.isBusy = true;
+  app.isSounding = true;
   app.history.push("/food");
   expect(app.loads).toEqual([]);
-  app.isBusy = false;
+  app.isSounding = false;
+  app.history.push("/settings");
+  expect(app.loads).toEqual(["/settings"]);
+});
+
+test("a new version waits while a window is open", () => {
+  const app = openAt("/phrases");
+  app.takeOver();
+  const dialog = openWindow();
+  app.history.push("/food");
+  expect(app.loads).toEqual([]);
+  dialog.remove();
   app.history.push("/settings");
   expect(app.loads).toEqual(["/settings"]);
 });
 
 test("a file that is gone brings the new version at once, and changes nothing without one", () => {
   const app = openAt("/phrases/hello");
-  app.loseFile();
+  loseFile();
   expect(app.loads).toEqual([]);
   app.takeOver();
   app.history.push("/phrases/thank-you");
-  app.loseFile();
+  loseFile();
   expect(app.loads).toEqual(["/phrases/thank-you"]);
+});
+
+test("a file that is gone never loads the page anew under an open window", () => {
+  const app = openAt("/plans");
+  app.takeOver();
+  const dialog = openWindow();
+  loseFile();
+  expect(app.loads).toEqual([]);
+  dialog.remove();
+  loseFile();
+  expect(app.loads).toEqual(["/plans"]);
+});
+
+test("a file that is gone waits while the Learner types, and Try again brings the new version", () => {
+  const app = openAt("/phrases/words");
+  app.takeOver();
+  const field = document.createElement("input");
+  document.body.append(field);
+  field.focus();
+  loseFile();
+  expect(app.loads).toEqual([]);
+  field.blur();
+  loseFile();
+  expect(app.loads).toEqual(["/phrases/words"]);
+});
+
+test("a move under a window that is still closing gets the file it needs from the new version", () => {
+  const app = openAt("/plans");
+  app.takeOver();
+  openWindow();
+  app.history.push("/phrases/hello");
+  expect(app.loads).toEqual([]);
+  loseFile();
+  expect(app.loads).toEqual(["/phrases/hello"]);
 });
 
 test("without a new version no move loads the page anew", () => {
@@ -57,23 +106,48 @@ test("without a new version no move loads the page anew", () => {
   expect(app.loads).toEqual([]);
 });
 
+test("the version that the page came with is not a new one", () => {
+  const app = openAt("/phrases");
+  changeWorker();
+  app.history.push("/settings");
+  expect(app.loads).toEqual([]);
+  changeWorker();
+  app.history.push("/food");
+  expect(app.loads).toEqual(["/food"]);
+});
+
+/** The page of a test has no worker, so the first one that takes over is the one it came with. */
 function openAt(path: string) {
   window.history.replaceState(null, "", path);
   const history = createBrowserHistory();
   const loads: string[] = [];
-  const news = new EventTarget();
   const app = {
     history,
     loads,
-    isBusy: false,
-    takeOver: () => news.dispatchEvent(new Event("takeover")),
-    loseFile: () => news.dispatchEvent(new Event("file-gone")),
+    isSounding: false,
+    takeOver: () => {
+      changeWorker();
+      changeWorker();
+    },
   };
   changeVersionCalmly(history, {
-    isBusy: () => app.isBusy,
-    onTakeover: (tell) => news.addEventListener("takeover", tell),
-    onFileGone: (tell) => news.addEventListener("file-gone", tell),
+    ...createSurroundings(() => app.isSounding),
     reload: () => loads.push(window.location.pathname),
   });
   return app;
+}
+
+function changeWorker(): void {
+  navigator.serviceWorker.dispatchEvent(new Event("controllerchange"));
+}
+
+function loseFile(): void {
+  window.dispatchEvent(new Event("vite:preloadError", { cancelable: true }));
+}
+
+function openWindow(): HTMLElement {
+  const dialog = document.createElement("div");
+  dialog.setAttribute("role", "dialog");
+  document.body.append(dialog);
+  return dialog;
 }

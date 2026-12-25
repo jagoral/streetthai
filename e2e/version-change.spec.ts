@@ -37,6 +37,8 @@ test("a new version waits through the first conversation and opens with the next
   await expect(page.getByRole("heading", { level: 1, name: "Settings" })).toBeVisible();
   await page.goBack();
   await expect(page).toHaveURL("/");
+  await expect(page.getByRole("heading", { level: 1, name: "Settings" })).toBeHidden();
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
 /**
