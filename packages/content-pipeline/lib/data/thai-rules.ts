@@ -67,4 +67,6 @@ export const otherWordOpenings: ReadonlyMap<string, string> = new Map([
   ["แอร์", "เปิด"],
   ["รถ", "เรือ เครื่องบิน"],
   ["และ", "แม่"],
+  ["เบียร์", "ดื่ม"],
+  ["ไวน์", "ดื่ม"],
 ]);
