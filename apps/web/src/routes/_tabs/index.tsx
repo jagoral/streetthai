@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type Ref } from "react";
 import { useAccess } from "../../billing/access-store.ts";
 import { useAwaitsPaidAccess } from "../../billing/last-access.ts";
 import { addressOf, openPlace } from "../../features/conversation/conversation-address.ts";
-import { goOnLabel } from "../../features/conversation/conversation-copy.ts";
+import { goOnLabel, startAgainLabel } from "../../features/conversation/conversation-copy.ts";
 import type { Place } from "../../features/conversation/conversation-run.ts";
 import { otherVoice } from "../../features/conversation/conversation-steps.ts";
 import { loadHomeContent } from "../../features/home/home-content.ts";
@@ -148,6 +148,7 @@ function LandingStates({ content, startRef, onStart, onResume }: LandingStatesPr
             left &&
             onResume && {
               label: goOnLabel(left, choices),
+              startAgain: startAgainLabel(left, choices),
               onResume: () => void onResume(left),
             }
           }

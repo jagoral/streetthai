@@ -12,7 +12,10 @@ export interface ConversationStore {
   keep(choices: Choices): void;
   /** The place where an unfinished conversation was left, also after the app was closed. */
   readPlace(): Place | undefined;
-  /** Keeps the open place. The first line counts as none, because Start opens it anyway. */
+  /**
+   * Keeps the open place when it is the farthest one so far, so that a Learner who starts again can still go
+   * on where they were. The first line counts as none, because Start opens it anyway, and so does the end.
+   */
   keepPlace(place: Place): void;
   forgetPlace(): void;
   /** Notes what opens the conversation: Start on the landing page, or a row that leads back to it. */
@@ -68,14 +71,18 @@ export function createConversationStore(openStorage: () => SettingStorage): Conv
     }
   }
 
+  function readPlace(): Place | undefined {
+    const name = placeName();
+    return places.find((place) => nameOf(place) === name);
+  }
+
   return {
-    readPlace() {
-      const name = placeName();
-      return places.find((place) => nameOf(place) === name);
-    },
+    readPlace,
     keepPlace(place) {
-      const [first] = places;
-      writePlace(first !== undefined && isSamePlace(first, place) ? "" : nameOf(place));
+      const before = readPlace();
+      if (place.part === "done") writePlace("");
+      else if (distanceTo(place) > (before === undefined ? 0 : distanceTo(before)))
+        writePlace(nameOf(place));
     },
     forgetPlace: () => writePlace(""),
     noteWayIn(next) {
@@ -103,6 +110,11 @@ export function createConversationStore(openStorage: () => SettingStorage): Conv
       }
     },
   };
+}
+
+/** How far a place is from the first line. */
+function distanceTo(place: Place): number {
+  return places.findIndex((other) => isSamePlace(other, place));
 }
 
 /** A place by its name, so that it stays right when a later version of the app has other lines. */
