@@ -1,5 +1,6 @@
 import { createReadStream } from "node:fs";
 import { createInterface } from "node:readline";
+import { pipeline } from "node:stream/promises";
 import { createGunzip } from "node:zlib";
 
 /**
@@ -8,5 +9,13 @@ import { createGunzip } from "node:zlib";
  */
 export async function* readLines(file: string): AsyncGenerator<string> {
   const content = createReadStream(file);
-  yield* createInterface({ input: file.endsWith(".gz") ? content.pipe(createGunzip()) : content });
+  if (!file.endsWith(".gz")) {
+    yield* createInterface({ input: content });
+    return;
+  }
+  const unpacked = createGunzip();
+  const unpacking = pipeline(content, unpacked);
+  unpacking.catch(() => undefined);
+  yield* createInterface({ input: unpacked });
+  await unpacking;
 }
