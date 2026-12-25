@@ -8114,6 +8114,86 @@
     "buildUps": []
   },
   {
+    "id": "clothes",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Clothes",
+      "note": "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop.",
+      "endsOn": "try-this-shirt",
+      "saidWordId": "word-shirt",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɛ", "ɔ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-shirt",
+        "status": "generated",
+        "meaning": "shirt",
+        "isVoiced": true
+      },
+      {
+        "id": "word-trousers",
+        "status": "generated",
+        "meaning": "trousers",
+        "isVoiced": true
+      },
+      {
+        "id": "word-skirt",
+        "status": "generated",
+        "meaning": "skirt",
+        "isVoiced": true
+      },
+      {
+        "id": "word-dress",
+        "status": "generated",
+        "meaning": "dress",
+        "isVoiced": true
+      },
+      {
+        "id": "word-shoes",
+        "status": "generated",
+        "meaning": "shoes",
+        "isVoiced": true
+      },
+      {
+        "id": "word-sandals",
+        "status": "generated",
+        "meaning": "sandals",
+        "isVoiced": true
+      },
+      {
+        "id": "word-hat",
+        "status": "generated",
+        "meaning": "hat",
+        "isVoiced": true
+      },
+      {
+        "id": "word-bag-to-carry",
+        "status": "generated",
+        "meaning": "bag",
+        "isVoiced": true
+      },
+      {
+        "id": "word-belt",
+        "status": "generated",
+        "meaning": "belt",
+        "isVoiced": true
+      },
+      {
+        "id": "word-swimsuit",
+        "status": "generated",
+        "meaning": "swimsuit",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "tastes",
     "automatedChecksPassed": true,
     "spotCheck": null,
