@@ -505,6 +505,21 @@ export const wordSets: readonly MapWordSet[] = [
     ],
   },
   {
+    id: "i-you-we",
+    title: "I, you, we",
+    endsOnPhraseId: "this-is-my-friend",
+    note: "Thai often leaves out “I” and “you”. Not sure of an adult's age? Say pîi, not bpâa or lung.",
+    words: [
+      { id: "word-i", meaning: "I" },
+      { id: "word-we", meaning: "we" },
+      { id: "word-you-older", meaning: "you (to somebody a little older)" },
+      { id: "word-you-younger", meaning: "you (to somebody younger)" },
+      { id: "word-you-older-man", meaning: "you (to a man about your parents' age)" },
+      { id: "word-you-older-woman", meaning: "you (to a woman about your parents' age)" },
+      { id: "word-he-she-they", meaning: "he, she, they" },
+    ],
+  },
+  {
     id: "people",
     title: "People",
     endsOnPhraseId: "came-alone",

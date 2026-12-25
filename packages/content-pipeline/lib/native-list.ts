@@ -1,3 +1,4 @@
+import { nativeDoubts } from "./data/native-doubts.ts";
 import { hashOf } from "./text-hash.ts";
 import { isWanted, libraryItems, reviewPasses, type LibraryItem } from "./library-item.ts";
 import type { Library } from "./library.ts";
@@ -64,6 +65,8 @@ export function missingFromNativeList(library: Library): readonly string[] {
 
 const sampled = "sample";
 
+const doubted: ReadonlySet<string> = new Set(nativeDoubts.map(({ id }) => id));
+
 /** What puts an item on the list whatever its text says. */
 function reasonsOf(
   { id, brief, topic }: LibraryItem,
@@ -75,6 +78,7 @@ function reasonsOf(
     ...(brief.kind === "word" ? ["single word"] : []),
     ...(steps.has(id) ? ["Build-up"] : []),
     ...(topic.nativeReads === "all" ? ["whole Topic"] : []),
+    ...(doubted.has(id) ? ["a reader's doubt"] : []),
   ];
 }
 

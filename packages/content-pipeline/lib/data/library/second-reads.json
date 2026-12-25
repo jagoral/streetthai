@@ -24893,6 +24893,32 @@
       "date": "2026-12-25"
     }
   ],
+  "word-he-she-they": [
+    {
+      "textHash": "d7d78b2de7dc23c47d4097951a7102094a84c2eb5b1a358143b97b7db6119823",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เขา",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "d7d78b2de7dc23c47d4097951a7102094a84c2eb5b1a358143b97b7db6119823",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "He, she, or they (gender-neutral third person, spoken เค้า); also affectionate/casual \"I\" among couples or close friends; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
   "word-head": [
     {
       "textHash": "8aedd20f190cf7fe3b8513c2cda25773afd48f2b260115c1938bcfdfb978086b",
@@ -25302,6 +25328,32 @@
           "first": "สามี",
           "marks": "22222",
           "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "word-i": [
+    {
+      "textHash": "cd1263370f73edbc462799225840ac5ef5da03280b639f18de559e6a9478df82",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ผม / ฉัน",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "cd1263370f73edbc462799225840ac5ef5da03280b639f18de559e6a9478df82",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "\"I / me\": ผม is the standard everyday polite \"I\" for men; ฉัน is \"I\" mainly for women with peers or in writing, though in everyday polite speech to strangers or elders ฉัน sounds slightly blunt or textbook-like (women more often use their nickname, หนู to elders, or ดิฉัน formally).",
+          "marks": "22122",
+          "problem": "ผม is completely natural for men, while women in everyday polite speech rarely say ฉัน to strangers or vendors (they more often drop \"I\", use their nickname, or say หนู to elders), though ฉัน with ค่ะ is understood and not rude from a visitor."
         }
       ],
       "date": "2026-12-25"
@@ -30547,6 +30599,32 @@
       "date": "2026-12-25"
     }
   ],
+  "word-we": [
+    {
+      "textHash": "75ce3e952c955fc027a7f347adfc3fb5f5877f81763c63b41a79bd33845ef351",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เรา",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "75ce3e952c955fc027a7f347adfc3fb5f5877f81763c63b41a79bd33845ef351",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "We / us; also a casual, friendly \"I\" among friends or peers of the same age; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
   "word-wednesday": [
     {
       "textHash": "2cc41ae628b657acb3b48f8b3b78934f7cf94bef18fef6715b01ddf467e5e04f",
@@ -31034,6 +31112,110 @@
       "lines": [
         {
           "first": "เล่นโยคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "word-you-older": [
+    {
+      "textHash": "63deb466df47e9d6a6f9813e927040b072d0a3bd8f219698dba28f7c80685b32",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "พี่",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "63deb466df47e9d6a6f9813e927040b072d0a3bd8f219698dba28f7c80685b32",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Older sibling (male or female); warm, polite \"you\" for someone older (or respectfully to a peer/vendor), or \"I\" when speaking to someone younger; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "word-you-older-man": [
+    {
+      "textHash": "b1de97bedd69412b9183a3ee80fcc0e7b3d5e4cced54611564d9d8c249e2ae5c",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ลุง",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "b1de97bedd69412b9183a3ee80fcc0e7b3d5e4cced54611564d9d8c249e2ae5c",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Uncle (parent's older brother); polite/warm \"you\" or \"he\" for an older man (roughly parent's age or older), or \"I\" when an older man talks to someone much younger; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "word-you-older-woman": [
+    {
+      "textHash": "2e2b41878bc7e120ed7532ca2bae7301232910b5b8319b8bc8c80d6c8aa9ebee",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ป้า",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "2e2b41878bc7e120ed7532ca2bae7301232910b5b8319b8bc8c80d6c8aa9ebee",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Aunt (parent's older sister); warm \"you\" or \"she\" for an older woman (roughly parent's age or older), or \"I\" when an older woman talks to someone much younger (calling someone who is not clearly older ป้า instead of พี่ can offend); fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "word-you-younger": [
+    {
+      "textHash": "bfda1f960864aff9577a9c7334886f037121d2f1308ee03107fd4cf42988817d",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "น้อง",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "bfda1f960864aff9577a9c7334886f037121d2f1308ee03107fd4cf42988817d",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Younger sibling (male or female); warm \"you\" for someone younger (including younger staff), or \"I\" when speaking to someone older; fine.",
           "marks": "22222",
           "problem": null
         }

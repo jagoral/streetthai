@@ -1,0 +1,31 @@
+{
+  "word-he-she-they": {
+    "meaning": "he, she, they",
+    "line": "เขา=káo:h=he_she_they"
+  },
+  "word-i": {
+    "meaning": "I",
+    "line": "ผม=pǒm:r=I",
+    "female": "ฉัน=chán:h=I"
+  },
+  "word-we": {
+    "meaning": "we",
+    "line": "เรา=rao:m=we"
+  },
+  "word-you-older": {
+    "meaning": "you (to somebody a little older)",
+    "line": "พี่=pîi:f=you"
+  },
+  "word-you-older-man": {
+    "meaning": "you (to a man about your parents' age)",
+    "line": "ลุง=lung:m=you"
+  },
+  "word-you-older-woman": {
+    "meaning": "you (to a woman about your parents' age)",
+    "line": "ป้า=bpâa:f=you"
+  },
+  "word-you-younger": {
+    "meaning": "you (to somebody younger)",
+    "line": "น้อง=nɔ́ɔng:h=you"
+  }
+}

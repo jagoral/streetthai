@@ -28,6 +28,7 @@ import headAndFace from "./head-and-face.svg?url&no-inline";
 import health from "./health.svg?url&no-inline";
 import home from "./home.svg?url&no-inline";
 import hotel from "./hotel.svg?url&no-inline";
+import iYouWe from "./i-you-we.svg?url&no-inline";
 import inYourRoom from "./in-your-room.svg?url&no-inline";
 import introducingYourself from "./introducing-yourself.svg?url&no-inline";
 import jobs from "./jobs.svg?url&no-inline";
@@ -94,6 +95,7 @@ export const pictureFiles: Readonly<Record<string, string>> = {
   health,
   home,
   hotel,
+  "i-you-we": iYouWe,
   "in-your-room": inYourRoom,
   "introducing-yourself": introducingYourself,
   jobs,
