@@ -13,7 +13,7 @@ import {
 import { generatedPack, textPack } from "./builders.ts";
 import { approvedOf } from "./library-builders.ts";
 
-interface Run extends Pick<RecordingRequest, "earlierReports"> {
+interface Run extends Pick<RecordingRequest, "earlierReports" | "only"> {
   readonly pack?: StudioPack;
 }
 
@@ -22,8 +22,8 @@ interface Script {
   readonly lufs?: number;
   readonly refuseToSpeak?: string;
   readonly silent?: string;
-  /** Words whose doubled clip has no pause to cut at. */
-  readonly withoutPause?: string;
+  /** The seconds of silence between the opening of a sentence and its word. */
+  readonly pause?: number;
 }
 
 const phraseOnly = parseStudioPack(textPack({ prices: [], dishes: [], words: [] }));
@@ -52,10 +52,16 @@ function recorder(script: Script = {}) {
       const { thai, seed } = JSON.parse(new TextDecoder().decode(mp3));
       return script.hear?.(thai, seed) ?? thai;
     },
-    async firstHalf(mp3) {
+    async align(sentence) {
+      const wordAt = sentence.lastIndexOf(" ") + 1;
+      return [...sentence].map((text, index) => {
+        const start = index * 0.1 + (index < wordAt ? 0 : (script.pause ?? 0.4) - 0.5);
+        return { text, start, end: start + 0.1 };
+      });
+    },
+    async cutFrom(mp3, seconds) {
       const { thai, seed } = JSON.parse(new TextDecoder().decode(mp3));
-      if (thai === script.withoutPause) return undefined;
-      return new TextEncoder().encode(JSON.stringify({ thai, seed: seed + 0.5 }));
+      return new TextEncoder().encode(JSON.stringify({ thai, seed, from: seconds.toFixed(2) }));
     },
     async save(path, content) {
       drafts.set(path, content);
@@ -64,19 +70,17 @@ function recorder(script: Script = {}) {
   return {
     drafts,
     spoken,
-    run: ({ pack = phraseOnly, earlierReports = [] }: Run = {}) =>
+    run: ({ pack = phraseOnly, earlierReports = [], only }: Run = {}) =>
       recordPack(
-        { library: approvedOf(pack), topicId: pack.id, maxAttempts: 3, earlierReports },
+        {
+          library: approvedOf(pack),
+          topicId: pack.id,
+          maxAttempts: 3,
+          earlierReports,
+          ...(only && { only }),
+        },
         adapters,
       ),
-  };
-}
-
-/** Hears `whole` in each take of the woman's line, and `half` once such a take is cut. */
-function hears(whole: string, half: string) {
-  return (thai: string, seed: number) => {
-    if (thai !== "ค่ะ") return thai;
-    return Number.isInteger(seed) ? whole : half;
   };
 }
 
@@ -122,29 +126,43 @@ describe("recordPack", () => {
     expect(pack.automatedChecksPassed).toBe(true);
   });
 
-  test("keeps the first half of a take that says the line twice, once it was heard again", async () => {
-    const { run, spoken, drafts } = recorder({ hear: hears("ค่ะ ค่ะ", "ค่ะ") });
-    const { pack, reports } = await run();
-    expect(spoken.filter((take) => take.startsWith("ค่ะ"))).toEqual(["ค่ะ 1"]);
-    expect(reports[0]?.takes["stop-here-female"]).toEqual([
-      expect.objectContaining({ transcript: "ค่ะ", problems: [], isFirstHalf: true }),
-    ]);
-    expect(new TextDecoder().decode(bytesOf(drafts, "clips/stop-here-female.mp3"))).toContain(
-      "1.5",
-    );
-    expect(pack.automatedChecksPassed).toBe(true);
+  describe("a single word", () => {
+    const wordOnly = { pack: oneOfEach, only: ["politely"] };
+    const word = oneOfEach.words[0]?.lines.male.thai ?? "";
+
+    test("is said at the end of a sentence, and the cut is in the middle of the pause before it", async () => {
+      const { run, spoken, drafts } = recorder();
+      const { pack, reports } = await run(wordOnly);
+      expect(spoken).toContain(`คำว่า ... ${word} 1`);
+      expect(new TextDecoder().decode(bytesOf(drafts, "clips/politely-male.mp3"))).toContain(
+        '"from":"0.70"',
+      );
+      expect(reports[0]?.takes["politely-male"]).toEqual([
+        expect.objectContaining({ thai: word, problems: [], isFromSentence: true }),
+      ]);
+      expect(pack.automatedChecksPassed).toBe(true);
+    });
+
+    test.each([
+      ["the sentence was heard with another word", { hear: () => "คำว่า อื่น" }],
+      ["there is no pause before it", { pause: 0.05 }],
+      ["it has the wrong loudness", { lufs: -19 }],
+    ])("is rejected when %s", async (_why, script) => {
+      const { run, drafts } = recorder(script);
+      const { pack, reports } = await run(wordOnly);
+      const problems = reports[0]?.takes["politely-male"]?.map((take) => take.problems.length);
+      expect(problems).toEqual([1, 1, 1]);
+      expect(drafts.has("clips/politely-male.mp3")).toBe(false);
+      expect(pack.words).toEqual([]);
+    });
   });
 
-  test.each([
-    ["the half says something else", { hear: hears("ค่ะ ค่ะ", "คะ") }],
-    ["there is no pause to cut at", { hear: hears("ค่ะ ค่ะ", "ค่ะ"), withoutPause: "ค่ะ" }],
-    ["the line is not simply said twice", { hear: hears("ค่ะ คะ", "ค่ะ") }],
-    ["the line is said three times", { hear: hears("ค่ะ ค่ะ ค่ะ", "ค่ะ") }],
-  ])("a doubled take stays rejected when %s", async (_why, script) => {
-    const { run } = recorder(script);
-    const { reports } = await run();
-    const takes = reports[0]?.takes["stop-here-female"];
-    expect(takes?.map(({ problems }) => problems.length)).toEqual([1, 1, 1]);
+  test("records only the items of a sample", async () => {
+    const { run, spoken } = recorder();
+    const { pack, reports } = await run({ pack: oneOfEach, only: ["politely"] });
+    expect(reports.map(({ id }) => id)).toEqual(["politely"]);
+    expect(spoken).toHaveLength(2);
+    expect(pack.phrases).toEqual([]);
   });
 
   test("keeps an item out of the pack when its clips never pass", async () => {
@@ -292,6 +310,7 @@ describe("saysTheSame", () => {
   test("ignores spaces and punctuation, and accepts other spellings of the same sound", () => {
     expect(saysTheSame("เช็กบิลหน่อยครับ", "เช็คบิลหน่อยครับ")).toBe(true);
     expect(saysTheSame("เปิดแอร์ ได้ไหมคะ", "เปิดแอร์ได้มั้ยคะ?")).toBe(true);
+    expect(saysTheSame("ชนแก้วครับ", "ชลแก้วครับ")).toBe(true);
   });
 
   test("tells particles, tone marks and missing words apart", () => {

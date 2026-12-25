@@ -1,4 +1,9 @@
-import { phraseGate, type Voice, type WordSetSummary } from "@streetthai/content";
+import {
+  phraseGate,
+  type TopicSummary,
+  type Voice,
+  type WordSetSummary,
+} from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import { useCallback, useRef, useState, type RefObject } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -13,8 +18,9 @@ import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import type { RowCard } from "../phrases/phrase-row.tsx";
+import { listSearch, originSearch, type SetOrigin } from "../saved/list-search.ts";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
-import { TopicPicture } from "../topics/topic-picture.tsx";
+import { hasPicture, TopicPicture } from "../topics/topic-picture.tsx";
 import { seePass } from "../topics/topic-words.ts";
 import {
   closingTitle,
@@ -31,13 +37,17 @@ import { WaitingWordRow, WordRow } from "./word-row.tsx";
 export interface WordSetScreenProps {
   set: WordSetSummary;
   words: SetWords;
+  /** Where the set was opened, unless it is the list of Phrases. */
+  from: SetOrigin | undefined;
+  /** The Topic of the set, where Back leads when the set was opened there. */
+  topic: Pick<TopicSummary, "id" | "title"> | undefined;
   /** The Learner's access, or `undefined` while the app does not know it. */
   access: ListAccess | undefined;
   audio: AudioPlayer;
   voice: Voice;
   motion?: RideMotion | undefined;
   focusReturn: FocusReturn;
-  /** Hears a tap on the arrow back to the list of sets. */
+  /** Hears a tap on the arrow back. */
   onBack?: () => void;
 }
 
@@ -48,6 +58,8 @@ export interface WordSetScreenProps {
 export function WordSetScreen({
   set,
   words,
+  from,
+  topic,
   access,
   audio,
   voice,
@@ -57,6 +69,7 @@ export function WordSetScreen({
 }: WordSetScreenProps) {
   const gate = phraseGate(set, access);
   const state = gate === "open" ? words.state : gate;
+  const topicBehind = from === "topic" ? topic : undefined;
   const passButton = useOpener(focusReturn, openerIn(wordsOf(set.id), "pass"));
   const hint = useRef<HTMLParagraphElement>(null);
   const hasSound = words.cards.some(({ lines }) => lines[voice].clip !== undefined);
@@ -67,12 +80,14 @@ export function WordSetScreen({
       headerClassName="px-3"
       header={
         <Link
-          to="/phrases/words"
+          {...(topicBehind === undefined
+            ? ({ to: "/phrases/words", search: originSearch(from) } as const)
+            : ({ to: "/topics/$id", params: { id: topicBehind.id } } as const))}
           resetScroll={false}
           onClick={(event) => {
             if (isPlainClick(event)) onBack?.();
           }}
-          aria-label={`Back to ${wordsTitle}`}
+          aria-label={`Back to ${topicBehind?.title ?? wordsTitle}`}
           className={iconButtonClassName}
         >
           <Chevron direction="back" className="size-5.5" />
@@ -124,11 +139,13 @@ export function WordSetScreen({
             </p>
             {(state === "ready" || state === "loading") && <LettersLink set={set} />}
           </div>
-          <TopicPicture
-            topic={set.id}
-            drawing="large"
-            className="hidden size-28 rounded-[28px] @min-[264px]:block"
-          />
+          {hasPicture(set.id) && (
+            <TopicPicture
+              topic={set.id}
+              drawing="large"
+              className="hidden size-28 rounded-[28px] @min-[264px]:block"
+            />
+          )}
         </div>
         {state === "ready" || state === "loading" || state === "failed" ? (
           <Hint line={hint} set={set} state={state} cards={words.cards} hasSound={hasSound} />
@@ -165,7 +182,7 @@ export function WordSetScreen({
           </ul>
         )}
         {(state === "ready" || state === "loading") && (
-          <ClosingRow set={set} focusReturn={focusReturn} />
+          <ClosingRow set={set} from={from} focusReturn={focusReturn} />
         )}
       </div>
     </ScreenFrame>
@@ -289,17 +306,18 @@ function WordRows({ set, cards, ...row }: WordRowsProps) {
 }
 
 interface ClosingRowProps extends SetProps {
+  from: SetOrigin | undefined;
   focusReturn: FocusReturn;
 }
 
 /** The phrase that uses a word of the set. */
-function ClosingRow({ set, focusReturn }: ClosingRowProps) {
+function ClosingRow({ set, from, focusReturn }: ClosingRowProps) {
   const opener = useOpener(focusReturn, openerIn(wordsOf(set.id), "phrase"));
   return (
     <Link
       to="/phrases/$id"
       params={{ id: set.phrase.id }}
-      search={{ set: set.id }}
+      search={listSearch(undefined, { id: set.id, ...originSearch(from) })}
       {...opener}
       data-slot="closing-row"
       className="-mx-4 mt-4 flex min-h-18.5 items-center gap-3 rounded-3xl bg-card py-3.5 pr-2 pl-4 text-card-foreground transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-muted"

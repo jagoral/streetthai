@@ -11,6 +11,7 @@ import { LockIcon } from "../../components/lock-icon.tsx";
 import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
 import { SavedLink } from "../saved/saved-link.tsx";
+import { WordsLink } from "../words/words-link.tsx";
 import { LineStrokes, type StrokeLook } from "./line-strokes.tsx";
 import { accessSections } from "./access-sections.ts";
 import { TopicPicture } from "./topic-picture.tsx";
@@ -24,6 +25,8 @@ export interface TopicsTabProps {
   focusReturn: FocusReturn;
   /** How many phrases are saved. The row that opens Saved shows from the first one on. */
   savedCount?: number | undefined;
+  /** How many Word Sets there are. The row that opens their list shows from the first one on. */
+  setCount?: number;
 }
 
 /**
@@ -32,7 +35,14 @@ export interface TopicsTabProps {
  * too. With paid access all of them stand in one list. After a Pass ended, a line under the title says
  * when. No Thai script on the list (ch.07 §1C).
  */
-export function TopicsTab({ topics, voice, access, focusReturn, savedCount = 0 }: TopicsTabProps) {
+export function TopicsTab({
+  topics,
+  voice,
+  access,
+  focusReturn,
+  savedCount = 0,
+  setCount = 0,
+}: TopicsTabProps) {
   const endedAt = access?.passEndedAt ?? null;
   return (
     <AppShell
@@ -60,9 +70,10 @@ export function TopicsTab({ topics, voice, access, focusReturn, savedCount = 0 }
             </Link>
           </div>
         )}
-        {savedCount > 0 && (
+        {(savedCount > 0 || setCount > 0) && (
           <div className="-mx-3">
-            <SavedLink count={savedCount} />
+            {savedCount > 0 && <SavedLink count={savedCount} />}
+            {setCount > 0 && <WordsLink count={setCount} focusReturn={focusReturn} />}
           </div>
         )}
         {topics.length === 0 && <BodyText>No phrases yet.</BodyText>}

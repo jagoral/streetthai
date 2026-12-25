@@ -52,7 +52,13 @@ test("the PWA plugin generates a claiming Workbox service worker without manifes
   });
   const ignored = pwaOptions.workbox.ignoreURLParametersMatching;
   const isIgnored = (name: string) => ignored.some((pattern) => pattern.test(name));
-  expect(["list", "set", "utm_source", "phrase"].map(isIgnored)).toEqual([true, true, true, false]);
+  expect(["list", "set", "from", "utm_source", "phrase"].map(isIgnored)).toEqual([
+    true,
+    true,
+    true,
+    true,
+    false,
+  ]);
 });
 
 test("the page that stands in answers for the phrases of this version, and leaves the rest to the server", () => {
