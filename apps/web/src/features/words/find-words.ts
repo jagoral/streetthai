@@ -32,9 +32,9 @@ export interface FindIn {
  * What stands under `text` in the English words, in the names of the sets and in the meanings of the phrases,
  * at the start of any word, or `undefined` before the second letter. What is exactly `text` comes first, then
  * what is free, for everybody, as the free Topics do. Then `text` as a whole word goes before its singular or
- * plural, such as "mango" for "mangos", and that before the start of a longer word. At the beginning goes before later on. After them come
- * those that fit only in their explanation, such as "person (for counting)", and last those that say the same
- * with another English word, such as "restroom" for "toilet".
+ * plural, such as "mango" for "mangos", and that before the start of a longer word. At the beginning goes
+ * before later on. After them come those that fit only in their explanation, such as "person (for counting)",
+ * and last those that say the same with another English word, such as "restroom" for "toilet".
  */
 export function findWords({ sets, phrases, topics }: FindIn, text: string): Found | undefined {
   const wanted = plain(text);
