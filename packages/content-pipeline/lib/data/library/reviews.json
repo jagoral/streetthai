@@ -2911,6 +2911,69 @@
       "date": "2026-12-25"
     }
   ],
+  "dont-eat-beef": [
+    {
+      "textHash": "6494d0dc3182c84ef1af4e4e82af18103b13089836345f7d15508945ecfb2f2b",
+      "backTranslation": {
+        "line": "I don't eat beef.",
+        "replies": ["Would you like pork?", "No problem."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "dont-eat-meat": [
+    {
+      "textHash": "697472e83514199a5ec97a13457a5f216c757a774cbaa59bac12353f10a85b65",
+      "backTranslation": {
+        "line": "I don't eat meat.",
+        "replies": ["And what about eggs?", "No problem."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "dont-eat-pork": [
+    {
+      "textHash": "ecea46f8f5fea52632c015465900bf3238f30f14035e649f12a3a2e2d52723ad",
+      "backTranslation": {
+        "line": "I don't eat pork.",
+        "replies": ["Would you like chicken?", "No problem."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "dont-feel-well": [
     {
       "textHash": "aa6d64b09d0d787da2ff90faa615fba40c2e4c516c9bfc6215874f17e30ea89b",
@@ -3177,6 +3240,52 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "eat-jee": [
+    {
+      "textHash": "7d7dff5dc42f413b3acfea06becfbee9b850bc92f000022925c28d16f964e668",
+      "backTranslation": {
+        "line": "I eat \"jay\" food (strict Buddhist vegan food, with no animal products or strong-smelling vegetables such as garlic).",
+        "replies": [
+          "The \"jay\" (Buddhist vegan) place is over there.",
+          "We don't have any \"jay\" (Buddhist vegan) food."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "afd550b66a602df39fe6d42c34e044567450c2889ad026f65e186e82a206c998",
+      "backTranslation": {
+        "line": "I eat \"jay\" food (strict Buddhist vegan food, with no animal products or strong-smelling vegetables such as garlic).",
+        "replies": [
+          "The \"jay\" (Buddhist vegan) place is over there.",
+          "We don't have any \"jay\" (Buddhist vegan) food."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "eaten-already": [
@@ -3909,6 +4018,29 @@
       "date": "2026-12-24"
     }
   ],
+  "get-past": [
+    {
+      "textHash": "4cbc2fba36f59dc3d415daa81ad148bd05598f6bbc39a83f1aa4c7af10876308",
+      "backTranslation": {
+        "line": "Excuse me, may I get past?",
+        "replies": ["Go ahead, please.", "Oh, sorry."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The first reply is given as \"Of course\", but the Thai says \"Go ahead, please\". The English should say that."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "get-some-water": [
     {
       "textHash": "5e2da90cefa068b5c31515b75f3a10a60c366dced4cad1b0270279e0d9d13716",
@@ -4011,6 +4143,27 @@
         "The card asks a question, \"Can I go and get some water?\", but with the closing softener the Thai is heard as politely telling the trainer that you are going, \"I'm just going for some water, OK?\". Ending on \"a little\" instead would sound more like asking."
       ],
       "better": "ขอไปกินน้ำหน่อยครับ",
+      "date": "2026-12-25"
+    }
+  ],
+  "getting-off-here": [
+    {
+      "textHash": "9f28c98f8b6479b44a0274a91a6e4d96366edaf6be9187662778a23345a1a2c4",
+      "backTranslation": {
+        "line": "I'm getting off here.",
+        "replies": ["Okay, sure.", "Mind the step (the stairs)."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
       "date": "2026-12-25"
     }
   ],
@@ -4865,6 +5018,27 @@
       "date": "2026-12-25"
     }
   ],
+  "how-long-stop": [
+    {
+      "textHash": "5498d49a506088ae3951c72557be6aa4d2f2e01941c794cbbf7eb5411e161d3c",
+      "backTranslation": {
+        "line": "How many minutes does it stop for?",
+        "replies": ["Twenty minutes.", "Not long."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "how-long-to-get-there": [
     {
       "textHash": "bd1bcd5f42b87f827212d28b29dadb78a5d96f5cc244b1975273fce147f2ad75",
@@ -4903,6 +5077,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "how-many-stops": [
+    {
+      "textHash": "ae99690d4edd2a35bcf0e1f182e46835ac40c6ccf5cef4d2e7a83b281ebbac98",
+      "backTranslation": {
+        "line": "How many stops?",
+        "replies": ["Four stops.", "The next stop."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "how-many-times-a-day": [
@@ -7591,6 +7786,30 @@
       "date": "2026-12-25"
     }
   ],
+  "missed-my-bus": [
+    {
+      "textHash": "55402a5814d17b23653d224c0b7c704b1ab6899db3fa332ff8bcd1ee61cc5265",
+      "backTranslation": {
+        "line": "I've missed my bus (or other ride).",
+        "replies": [
+          "The next one is at five in the evening.",
+          "You can change your ticket, you know."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "moo-ping": [
     {
       "textHash": "74646e2250f02b4da6ac58cfa69e39120f47aab21fa4943d156cb0d1d20bc706",
@@ -9579,6 +9798,27 @@
       "problems": [
         "The Word Meaning \"now\" for the second word is loose: the word marks a completed change and is usually glossed \"already\". A learner could take it for the time word \"now\"."
       ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "return-ticket": [
+    {
+      "textHash": "581855eca99397f2445e86f86f3d360b3f81826306c1b7cc8b4cf90863e6f91d",
+      "backTranslation": {
+        "line": "A return ticket, please.",
+        "replies": ["What day are you coming back?", "Four hundred baht."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
       "better": null,
       "date": "2026-12-25"
     }
@@ -12001,6 +12241,27 @@
       "date": "2026-12-25"
     }
   ],
+  "take-my-seat": [
+    {
+      "textHash": "3faa8b40f35277ea6d058cadd2382ed16db20a22b0099477ed2d8ecd556a406e",
+      "backTranslation": {
+        "line": "Please have a seat.",
+        "replies": ["Thank you very much.", "That's all right, I'm getting off soon."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "take-photo": [
     {
       "textHash": "04ab64caabe2b507a1da9bc630e478d9396d884473aba0c5c48ecc2793e3a9ab",
@@ -12199,6 +12460,27 @@
       "date": "2026-12-24"
     }
   ],
+  "tell-me-when-there": [
+    {
+      "textHash": "535cf5246a0cbea85d35bfd1d7611af7b4814909dbbd89d689d037cb40d05ac1",
+      "backTranslation": {
+        "line": "Please let me know when we get there, okay?",
+        "replies": ["Sure, no problem.", "It's still a long way."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "thai-iced-tea": [
     {
       "textHash": "0bf54b1807ed5ef25625d83fd4eac02460667079512654eade54e2d13a3d186c",
@@ -12363,6 +12645,29 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "there-yet": [
+    {
+      "textHash": "54f5daa1a1f98bb29453456fb8b5685a86b10dae4715cc73cf0c1559d5735e61",
+      "backTranslation": {
+        "line": "Are we there yet? (Or: have you arrived yet?)",
+        "replies": ["Not yet.", "Nearly there."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "People often leave out the word for \"or\" when they ask this aloud. The shorter question with the polite particle is common and just as respectful."
+      ],
+      "better": "ถึงยังครับ",
+      "date": "2026-12-25"
     }
   ],
   "think-so-too": [
@@ -14119,6 +14424,46 @@
       "date": "2026-12-25"
     }
   ],
+  "vegetarian": [
+    {
+      "textHash": "371856d44fa5afcaa90fbc32bf669c94794d31b28ecf4544bcc95ff60e45b468",
+      "backTranslation": {
+        "line": "I eat vegetarian food. / I'm vegetarian.",
+        "replies": ["Do you eat eggs?", "There's a vegetarian restaurant around here, you know."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "6c173d20f96706b0368deef4e1d4f5df1f0a8fbca9625dfdcaa5a27528fd055a",
+      "backTranslation": {
+        "line": "I eat vegetarian food. / I'm vegetarian.",
+        "replies": ["Do you eat eggs?", "There's a vegetarian restaurant around here, you know."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "wait-a-moment": [
     {
       "textHash": "095aecb1fb3c4013d853fac5208a6e39648ccde7827e80509c8628753c45a73c",
@@ -15022,6 +15367,27 @@
       "date": "2026-12-25"
     }
   ],
+  "when-next-one": [
+    {
+      "textHash": "302bdb93b43ca5d5defc18d47e3276fd4c8b9826df38857d85e0885f9159ce7e",
+      "backTranslation": {
+        "line": "What time is the next one (the next departure or trip)?",
+        "replies": ["In ten minutes.", "At three in the afternoon."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "where-are-you-now": [
     {
       "textHash": "cef4bfb2535559ca605549247574f5b306cbbb3ef4fbc0707b9e5e863e94fe76",
@@ -15123,6 +15489,50 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "where-bus-stop": [
+    {
+      "textHash": "da693d98f2a1c19a568875d1777376299b4018f99395cddb8926d69ec08c5e7b",
+      "backTranslation": {
+        "line": "Where's the bus stop?",
+        "replies": ["It's over there, in front of the market.", "It's not far."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "The second reply, \"It's not far\", does not say where the bus stop is, so it only half answers the question."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "where-buy-ticket": [
+    {
+      "textHash": "a6bce80cd5ada17930a6de03b658736a14fd1eff04e536b4d7355ef4dec16972",
+      "backTranslation": {
+        "line": "Where do I buy a ticket?",
+        "replies": ["Over there.", "On board (on the bus)."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "where-from": [
@@ -15251,6 +15661,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "which-bus-old-town": [
+    {
+      "textHash": "958fa4167ef37f1af2fb38aef1aa7e39ba7403b76d2bad2c2ff4d56d14d65aa5",
+      "backTranslation": {
+        "line": "Which line (bus route) goes to the old town?",
+        "replies": ["Line (route) three.", "That red one (vehicle)."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "which-do-you-like": [
@@ -15396,6 +15827,48 @@
       "date": "2026-12-24"
     }
   ],
+  "window-seat": [
+    {
+      "textHash": "f0e74513ab112da9d69829b495926feb0c940d67402cac350eee483d70bab168",
+      "backTranslation": {
+        "line": "A window seat, please.",
+        "replies": ["Okay, sure.", "There are only aisle seats left."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-airport": [
+    {
+      "textHash": "d5c8a34111d1ca5006c99700ad970875df42c607d1c8f030b26b6c2a699e1c41",
+      "backTranslation": {
+        "line": "airport",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-and": [
     {
       "textHash": "7224d1ad43e305a596d4a4d133e56608bf924fa686539256d6bb05507f02ae1b",
@@ -15480,6 +15953,48 @@
       "date": "2026-12-24"
     }
   ],
+  "word-bank": [
+    {
+      "textHash": "a477b5b1eae64b9924b87a642d6f1b495b52b5095105247434a2ec80d12a6a7a",
+      "backTranslation": {
+        "line": "bank",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-beach": [
+    {
+      "textHash": "826f2c5eb2a5af2435da0230a47178543621c707b55bd3e2a2dc0d825c8f1c47",
+      "backTranslation": {
+        "line": "beach",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-because": [
     {
       "textHash": "315e93f80e2a042839416f40134ff7121988c30085b570606af9b06c7d19ab26",
@@ -15520,6 +16035,48 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-behind": [
+    {
+      "textHash": "cdee00f49a2fbeb6d73612c57180c7cb055936f02698514b9ec15ead6f05a0ad",
+      "backTranslation": {
+        "line": "behind; at the back",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-bicycle": [
+    {
+      "textHash": "95756bbecc5ca077ee807fe86342fcd93a92395665b4d81fe79780b35da9fea2",
+      "backTranslation": {
+        "line": "bicycle",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-black": [
@@ -15585,6 +16142,69 @@
       "date": "2026-12-24"
     }
   ],
+  "word-boat": [
+    {
+      "textHash": "e8ff80b753b26edfa4fddfc860af9fa2fcae61ed41c4c0cc2bcafff218002947",
+      "backTranslation": {
+        "line": "boat; ship",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-bus": [
+    {
+      "textHash": "b79b83e08767f39c4c7c2966ad95a3ed2dc37ef7564374a3246794f74176483b",
+      "backTranslation": {
+        "line": "bus (city bus)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-bus-stop": [
+    {
+      "textHash": "6b1191aefa5dc56c78bf6e80d12014c6023346005ca785ce7aaf2148d1bbe590",
+      "backTranslation": {
+        "line": "bus stop",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-but": [
     {
       "textHash": "88af53ac372593836dae085e331c8b3526361f5d8fdc737d63f414bf9625fdb4",
@@ -15625,6 +16245,50 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-car": [
+    {
+      "textHash": "471c8562ef2448924e26581e70e24a453674dda960a0ce8a4402e45bf80f400e",
+      "backTranslation": {
+        "line": "car; motor vehicle (a slightly formal word)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 1,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "This is the formal word, seen on signs, in papers and in the news. In everyday talk people use the short, one-syllable word for a car."
+      ],
+      "better": "รถ",
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "f2937c3d59ee1fe4bf2d3eaa9a70e688b392786ae53377511dbc3dd87eaf5921",
+      "backTranslation": {
+        "line": "car; vehicle (any road vehicle, but usually a car)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The card's meaning says 'car' but the Word Meaning of the same single word says 'vehicle'. The word covers both, but the card does not explain the difference."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-chicken": [
@@ -15730,6 +16394,219 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-count-bottles": [
+    {
+      "textHash": "0521395cef27538d2373d414fe00430a533b4d3c7c873eae55ba74f2017f036c",
+      "backTranslation": {
+        "line": "bottle (also the counting word for bottles)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-count-glasses": [
+    {
+      "textHash": "c5875a6ae8a5a831ec649ad41c755578f546ac4ce6011a1b7e77b5e3863dc6ed",
+      "backTranslation": {
+        "line": "glass; cup (also the counting word for glasses of a drink)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-count-kilos": [
+    {
+      "textHash": "7689fee7b345fd6b69cd75127ea827900ee80819ce37303abba4d3f317419196",
+      "backTranslation": {
+        "line": "kilo (kilogram), short and informal",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-count-people": [
+    {
+      "textHash": "07018073c8206b86fab647f8d3367e18051a841d69a93e908e5ce0aa28967d29",
+      "backTranslation": {
+        "line": "person; people (also the counting word for people)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-count-pieces": [
+    {
+      "textHash": "9f94cd5a1ca9244fc4a82a73f1927b50cdc8fa26a2fe53fc8d8c4b511af1e534",
+      "backTranslation": {
+        "line": "piece (counting word for pieces of something)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-count-plates": [
+    {
+      "textHash": "7d60b08cec86d7e3bff9d6d2815958e074174f7f473cef492a3401473b3782ca",
+      "backTranslation": {
+        "line": "plate; dish (also the counting word for plates of food)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-count-things": [
+    {
+      "textHash": "b2bddc72764d7d3962a62f8b3e22a9c059c1d7086ef980ed1efcc8ebf980920b",
+      "backTranslation": {
+        "line": "the general counting word for things, especially small objects: \"piece\", \"item\", as in \"one, two of them\"",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-count-tickets": [
+    {
+      "textHash": "1d2cc1b0a41e50074757c2937a937bf72fd0aa6fe6e7450183647b7a411b71fe",
+      "backTranslation": {
+        "line": "leaf; also the counting word for things such as tickets, sheets, bags, cups and plates. On its own it is unclear which is meant.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The card says it is a word for counting tickets, but it also counts bags, cups, plates and sheets, and on its own it first makes people think of a leaf. The meaning is too narrow.",
+        "The card's meaning says \"ticket\" but the Word Meaning says \"piece\", so the two do not agree."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "551a4e97e9ee5a793cee7db86c42e44d88c283012e4c0883885ee63e58ce961d",
+      "backTranslation": {
+        "line": "counting word for tickets, sheets, bags, cups, plates and similar things; on its own it can also mean \"leaf\"",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The card's meaning says 'ticket or bag (for counting)' but the Word Meaning says 'piece', which does not show that this word counts tickets and bags."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-count-times": [
+    {
+      "textHash": "d79a6a3667145cb12f271f15d00ed57782b55b324c11186d6fc8d79c4428acc4",
+      "backTranslation": {
+        "line": "time, occasion (as in \"once, twice\")",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-dark-blue": [
@@ -16217,6 +17094,27 @@
       "date": "2026-12-25"
     }
   ],
+  "word-downstairs": [
+    {
+      "textHash": "064da1211f217b00dd8397ce05e7d18e849137d6067d68df8d9d3c80538585ff",
+      "backTranslation": {
+        "line": "below; underneath; downstairs",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-durian": [
     {
       "textHash": "84b46af4c1cfeb2fc2d82c478f119cc9ff6d3c46f9d906aacbfebd44f389e27f",
@@ -16595,6 +17493,27 @@
       "date": "2026-12-24"
     }
   ],
+  "word-here": [
+    {
+      "textHash": "064ea0a87e6bf8f2b4d9b465cd5b5db1d201505a7bf459ffc377f193dac371e8",
+      "backTranslation": {
+        "line": "right here; this spot",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-hot": [
     {
       "textHash": "cb46a1cad545382e3d74f41e72dfc6aa7645ef4b464952ebb96ff9673e49db2d",
@@ -16614,6 +17533,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-hotel": [
+    {
+      "textHash": "81c7631ff8ef6a67ef11e8e5099e9587b287d7f79283141ebf4a4efffde3f1c6",
+      "backTranslation": {
+        "line": "hotel",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-how": [
@@ -16744,6 +17684,27 @@
       "date": "2026-12-24"
     }
   ],
+  "word-in-front": [
+    {
+      "textHash": "c6fe04f5073fae37b1552cf486421813b21f3694ba0c1834c2dce620b85a13c3",
+      "backTranslation": {
+        "line": "in front; ahead",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-india": [
     {
       "textHash": "d39c03f96a07c39ab5887332bd171e839d79a75a47057b39528446f087865dbb",
@@ -16763,6 +17724,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-inside": [
+    {
+      "textHash": "50d1eff40ad688305a993af138b5be734a80bc435a5dca8e699901e6192000e5",
+      "backTranslation": {
+        "line": "inside",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-japan": [
@@ -16807,6 +17789,27 @@
       "date": "2026-12-24"
     }
   ],
+  "word-left-side": [
+    {
+      "textHash": "a23e2dbf3807df635d33eb071c594e0b8254e5cde05475c2e63b19a3d2f32d48",
+      "backTranslation": {
+        "line": "left (the side)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-mango": [
     {
       "textHash": "9a68b19da66e6b2bd0af89ed845bf668ff05a1d5617224fa4ef222cf61d1f2aa",
@@ -16847,6 +17850,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-market": [
+    {
+      "textHash": "1c2026a915da5572dd837d0a96749bbdb83b91cc1e3809c3d0da788c37f08012",
+      "backTranslation": {
+        "line": "market",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-midnight": [
@@ -16910,6 +17934,52 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-motorbike-taxi": [
+    {
+      "textHash": "77c128e14bd4d65ead508344edb08c6d34bb31f529d6f9a4540ddae2e094732d",
+      "backTranslation": {
+        "line": "motorbike taxi stand; the motorbike taxis that wait there",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "On its own this names the stand, or the group of riders who wait there, as much as the motorbike taxi itself. The card should say so, for example \"motorbike taxi (at a stand)\"."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-next-to": [
+    {
+      "textHash": "97ba039fdc7c56418cbc977edd0abd52a3c17c6acfd1aedbd8e5219c2bb4f580",
+      "backTranslation": {
+        "line": "beside; next to",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The Word Meanings show \"next to\" twice, because the word is doubled in Thai. That reads like a mistake; the card should show it once or explain the doubling."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-nine": [
@@ -17078,6 +18148,27 @@
       "date": "2026-12-24"
     }
   ],
+  "word-opposite": [
+    {
+      "textHash": "bee4e9de306e699bd6717eee955b33e72a4f632b311951aa1228321f7c3e6d3a",
+      "backTranslation": {
+        "line": "opposite; across from",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-or": [
     {
       "textHash": "acb40cb3374b199e7b6c17240571a5464e98b827274ebc3f2836cc0022488d4a",
@@ -17139,6 +18230,48 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-outside": [
+    {
+      "textHash": "661b3bae3dea88ca4b4590a243d9545b4435e3cf4dab952c4f07aecaf663f26f",
+      "backTranslation": {
+        "line": "outside",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-over-there": [
+    {
+      "textHash": "8568b97adaacc35dcf4182f278e447d3b7d59574cba790199b48a0bde4416cd8",
+      "backTranslation": {
+        "line": "over there",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-papaya": [
@@ -17225,6 +18358,27 @@
       "date": "2026-12-24"
     }
   ],
+  "word-plane": [
+    {
+      "textHash": "2692c46d833ae410344e2361eaa7345766e978e13cb735510133ce1092f1eb48",
+      "backTranslation": {
+        "line": "aeroplane",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-poland": [
     {
       "textHash": "198aa79cc089bbf4f051414833935b9050da6542f6f9c65a6f8941f2e2c9634b",
@@ -17265,6 +18419,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-post-office": [
+    {
+      "textHash": "794827db5806381d98462bf6cdc1fb3f4e7ec96fcce9636e7672dc9569593018",
+      "backTranslation": {
+        "line": "post office; the post",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-purple": [
@@ -17330,6 +18505,27 @@
       "date": "2026-12-24"
     }
   ],
+  "word-restaurant": [
+    {
+      "textHash": "600ccff9ddc57e1fbcaacfe3adcd5fe14bb7bcc30956b7188bba894519a11fbb",
+      "backTranslation": {
+        "line": "restaurant",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-rice": [
     {
       "textHash": "02d625411d37378e8f48ee924c6bdce7bbf66cf09c9cf9622ed111a2ca610f85",
@@ -17351,6 +18547,27 @@
       "date": "2026-12-24"
     }
   ],
+  "word-right-side": [
+    {
+      "textHash": "5b24132c582d6cb0135e7064307bd4f9ef6b056d4327855e676b972563be23d2",
+      "backTranslation": {
+        "line": "right (the side)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-saturday": [
     {
       "textHash": "2c3884af05f6883e0c30d07e91df2eb5d48bea913cf9d96a1ce449a61596267e",
@@ -17370,6 +18587,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-school": [
+    {
+      "textHash": "0ca801f6dea38df3787bcd48d43439e96ee440da7e946eb0467f82d42c4da0c5",
+      "backTranslation": {
+        "line": "school",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-seven": [
@@ -17454,6 +18692,27 @@
       "date": "2026-12-24"
     }
   ],
+  "word-shop": [
+    {
+      "textHash": "d2874e0871fe33330b5f8636f63869bfc62bbedb63bdc90a5c3c571841ad29bb",
+      "backTranslation": {
+        "line": "shop; a place that sells things or food",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-shrimp": [
     {
       "textHash": "b4a1a64c8d92a48ab30ea114a500158d195c00527966722c752905827d8b7b8b",
@@ -17517,6 +18776,50 @@
       "date": "2026-12-24"
     }
   ],
+  "word-skytrain": [
+    {
+      "textHash": "414bdbb9a4b1480dd03c64960f3142e8e35b268c5f17bb0a628a8b0211ab01b5",
+      "backTranslation": {
+        "line": "electric train: the city's skytrain or metro",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The word covers every electric city train, the underground metro too, not only the skytrain. The card's meaning is too narrow."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-songthaew": [
+    {
+      "textHash": "9984511a913abc71fabad3adec783f9664b88b80e3fb6d637ad861277d513630",
+      "backTranslation": {
+        "line": "songthaew: a pickup truck with two benches in the back, used as a shared taxi or bus",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-sticky-rice": [
     {
       "textHash": "e1295d3c279fcb18ecce77099802527c1aec5970cc577bd3f8eff1fa2c0fa371",
@@ -17578,6 +18881,48 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-taxi": [
+    {
+      "textHash": "f104f45a2945371f14b877e858094db6820a00acfcda8955a6a1dbc932f4193c",
+      "backTranslation": {
+        "line": "taxi",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-temple": [
+    {
+      "textHash": "5ef90c90f3faa9955843f73eab7a6ce697aa94d679af5ebb06d432b55f293ca5",
+      "backTranslation": {
+        "line": "temple (the same word also means \"to measure\")",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-ten": [
@@ -17855,6 +19200,48 @@
       "date": "2026-12-24"
     }
   ],
+  "word-train": [
+    {
+      "textHash": "0d8b05a7948dfa6f6127374783c1d739bad6c7c343326645025fc49143b43db9",
+      "backTranslation": {
+        "line": "train",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-train-station": [
+    {
+      "textHash": "0489fc21c0a69ca3f8511e66d6b705dde5daa12ec02049aa11a017d590d37edc",
+      "backTranslation": {
+        "line": "train station",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-tuesday": [
     {
       "textHash": "ebe4def66967670897677d43c7852a5da7336dc0357d7d2b0e8a0725c3e5e6d0",
@@ -17874,6 +19261,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-tuk-tuk": [
+    {
+      "textHash": "7680d32d18f1a5ddc7b7d6c280e2fd50d04b5fb6fd47690fd2abf2fafc43f814",
+      "backTranslation": {
+        "line": "tuk-tuk (three-wheeled taxi)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-twenty": [
@@ -17916,6 +19324,48 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-upstairs": [
+    {
+      "textHash": "dc89f035da871f68d2746d25b22a3bba41e5292945ac64a706bdbbe4988cf0c0",
+      "backTranslation": {
+        "line": "above; on top; upstairs",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-van": [
+    {
+      "textHash": "6ca116cba79794ac951f82004488c50e7891ed1745e6e5e2ed27c1311ae98321",
+      "backTranslation": {
+        "line": "van; minivan",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-vegetables": [

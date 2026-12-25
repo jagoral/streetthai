@@ -45,6 +45,74 @@
       }
     ]
   },
+  "dont-eat-beef": {
+    "meaning": "I don't eat beef.",
+    "tip": "Nʉ́a-wua can only mean beef. Nʉ́a alone often means beef, but it can also mean meat.",
+    "line": "ไม่=mâi:f=not กิน=gin:m=eat เนื้อวัว=nʉ́a:h-wua:m=beef *",
+    "replies": [
+      {
+        "meaning": "Would you like pork?",
+        "question": true,
+        "line": "เอา=ao:m หมู=mǔu:r ไหม=mái:h *"
+      },
+      {
+        "meaning": "No problem.",
+        "question": false,
+        "line": "ไม่=mâi:f มี=mii:m ปัญหา=bpan:m-hǎa:r *"
+      }
+    ]
+  },
+  "dont-eat-meat": {
+    "meaning": "I don't eat meat.",
+    "tip": "Nʉ́a-sàt is the meat of any animal. If a friend invites you home, say it before the day, not at the table.",
+    "line": "ไม่=mâi:f=not กิน=gin:m=eat เนื้อสัตว์=nʉ́a:h-sàt:l=meat *",
+    "replies": [
+      {
+        "meaning": "What about egg?",
+        "question": true,
+        "line": "แล้ว=lɛ́ɛo:h ไข่=kài:l ล่ะ=lâ:f *"
+      },
+      {
+        "meaning": "No problem.",
+        "question": false,
+        "line": "ไม่=mâi:f มี=mii:m ปัญหา=bpan:m-hǎa:r *"
+      }
+    ]
+  },
+  "dont-eat-pork": {
+    "meaning": "I don't eat pork.",
+    "tip": "Say it before you order, because many dishes come with pork.",
+    "line": "ไม่=mâi:f=not กิน=gin:m=eat หมู=mǔu:r=pork *",
+    "replies": [
+      {
+        "meaning": "Would you like chicken?",
+        "question": true,
+        "line": "เอา=ao:m ไก่=gài:l ไหม=mái:h *"
+      },
+      {
+        "meaning": "No problem.",
+        "question": false,
+        "line": "ไม่=mâi:f มี=mii:m ปัญหา=bpan:m-hǎa:r *"
+      }
+    ]
+  },
+  "eat-jee": {
+    "meaning": "I eat strict vegan food (jee).",
+    "tip": "Jee is a Buddhist way of eating. People who eat jee avoid meat, egg and milk, and also garlic and onion.",
+    "line": "กิน=gin:m=eat เจ=jee:m=strict_vegan *",
+    "replies": [
+      {
+        "meaning": "The jee shop is over there.",
+        "question": false,
+        "line": "ร้าน=ráan:h เจ=jee:m อยู่=yùu:l ตรงโน้น=dtrong:m-nóon:h *"
+      },
+      {
+        "meaning": "We don't have jee food.",
+        "question": false,
+        "line": "ไม่=mâi:f มี=mii:m อาหาร=aa:m-hǎan:r เจ=jee:m *"
+      }
+    ]
+  },
   "here-a-week": {
     "meaning": "I've been here a week.",
     "tip": "Put your own time after dâai, such as sɔ̌ɔng dʉan for two months.",
@@ -195,6 +263,23 @@
         "meaning": "Where will you go next?",
         "question": true,
         "line": "แล้ว=lɛ́ɛo:h ไป=bpai:m ไหน=nǎi:r ต่อ=dtɔ̀ɔ:l *"
+      }
+    ]
+  },
+  "vegetarian": {
+    "meaning": "I'm vegetarian.",
+    "tip": "Some people who say this still eat egg and milk. Eating jee is stricter: gin jee, I eat strict vegan food.",
+    "line": "กิน=gin:m=eat มังสวิรัติ=mang:m-sà:l-wí:h-rát:h=vegetarian *",
+    "replies": [
+      {
+        "meaning": "Do you eat eggs?",
+        "question": true,
+        "line": "กิน=gin:m ไข่=kài:l ไหม=mái:h *"
+      },
+      {
+        "meaning": "There is a vegetarian place near here.",
+        "question": false,
+        "line": "แถวนี้=tɛ̌ɛo:r-níi:h มี=mii:m ร้าน=ráan:h มังสวิรัติ=mang:m-sà:l-wí:h-rát:h นะ=ná:h *"
       }
     ]
   },

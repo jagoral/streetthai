@@ -1,0 +1,50 @@
+{
+  "word-bicycle": {
+    "meaning": "bicycle",
+    "line": "จักรยาน=jàk:l-grà:l-yaan:m=bicycle"
+  },
+  "word-boat": {
+    "meaning": "boat",
+    "line": "เรือ=rʉa:m=boat"
+  },
+  "word-bus": {
+    "meaning": "bus",
+    "line": "รถเมล์=rót:h-mee:m=bus"
+  },
+  "word-car": {
+    "meaning": "car",
+    "line": "รถ=rót:h=vehicle"
+  },
+  "word-motorbike-taxi": {
+    "meaning": "motorbike taxi",
+    "line": "วินมอเตอร์ไซค์=win:m-mɔɔ:m-dtəə:m-sai:m=motorbike_taxi"
+  },
+  "word-plane": {
+    "meaning": "plane",
+    "line": "เครื่องบิน=krʉ̂ang:f-bin:m=plane"
+  },
+  "word-skytrain": {
+    "meaning": "skytrain",
+    "line": "รถไฟฟ้า=rót:h-fai:m-fáa:h=skytrain"
+  },
+  "word-songthaew": {
+    "meaning": "shared pickup truck",
+    "line": "สองแถว=sɔ̌ɔng:r-tɛ̌ɛo:r=shared_pickup_truck"
+  },
+  "word-taxi": {
+    "meaning": "taxi",
+    "line": "แท็กซี่=tɛ́k:h-sîi:f=taxi"
+  },
+  "word-train": {
+    "meaning": "train",
+    "line": "รถไฟ=rót:h-fai:m=train"
+  },
+  "word-tuk-tuk": {
+    "meaning": "tuk-tuk",
+    "line": "ตุ๊กตุ๊ก=dtúk:h-dtúk:h=tuk-tuk"
+  },
+  "word-van": {
+    "meaning": "van",
+    "line": "รถตู้=rót:h-dtûu:f=van"
+  }
+}

@@ -88,6 +88,7 @@ export const vowelPatterns: Readonly<Record<string, readonly string[]>> = {
 
 /** Syllables of single words whose letters follow no pattern, without their tone marks. */
 export const irregularSyllables: Readonly<Record<string, readonly string[]>> = {
+  gra: ["ร"],
   grit: ["กฤษ"],
   maat: ["มารถ"],
   rʉ: ["ฤ"],
