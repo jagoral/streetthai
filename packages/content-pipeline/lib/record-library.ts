@@ -1,7 +1,11 @@
 import type { StudioPack } from "@streetthai/content";
 import type { RecordingAdapters } from "./adapters.ts";
+import { CreditMeter, earlierSpending, estimatedCredits } from "./credit-meter.ts";
+import { mergedMain, workingCopy } from "./library-source.ts";
 import type { EarlierReport } from "./parse/item-report.ts";
 import { recordPack, type RecordedPack } from "./record-pack.ts";
+import { reuseClips } from "./reuse-clips.ts";
+import type { Spending } from "./parse/spending.ts";
 import { approvedOnMain, RecordingRefusedError, type HeldItem } from "./recording-gate.ts";
 
 /** Everything that can spend credits. It is built only after the gate has passed. */
@@ -14,16 +18,26 @@ export interface Recorder {
 export interface RecordedTopic extends RecordedPack {
   /** The items of the Topic that were not recorded, and why. */
   readonly held: readonly HeldItem[];
+  /** What this Topic was expected to cost, and what all runs together cost now. */
+  readonly credits: { readonly estimated: number; readonly spent: number };
+}
+
+export interface RecordingRun {
+  readonly topicId: string;
+  /** When the run started, which names it in the count of credits. */
+  readonly startedAt: string;
+  readonly saveSpending: (spending: Spending) => Promise<void>;
 }
 
 /**
  * Records the approved items of one Topic as `main` at the origin has them, and leaves out the held
- * ones. `createRecorder` is not called before the gate has passed and something is approved.
+ * ones. `createRecorder` is not called before the gate has passed, something is approved, and the Topic
+ * fits into the credits the owner allows.
  */
 export async function recordTopic(
   root: string,
-  topicId: string,
-  createRecorder: () => Promise<Recorder>,
+  { topicId, startedAt, saveSpending }: RecordingRun,
+  createRecorder: (meter: CreditMeter) => Promise<Recorder>,
 ): Promise<RecordedTopic> {
   const library = await approvedOnMain(root);
   const { id: wanted } = library.topic(topicId);
@@ -34,12 +48,19 @@ export async function recordTopic(
       ...held.map(({ id, reasons }) => `${id}: ${reasons.join(" ")}`),
     ]);
   }
-  const { adapters, time, earlierReports } = await createRecorder();
+  const spent = await earlierSpending([await mergedMain(root), workingCopy(root)]);
+  const meter = new CreditMeter(spent, `${topicId} ${startedAt}`, saveSpending);
+  const estimated = await estimatedCredits(
+    await reuseClips(library.packOf(topicId), library.published),
+    spent,
+  );
+  meter.check(`The Topic ${topicId}`, estimated);
+  const { adapters, time, earlierReports } = await createRecorder(meter);
   const { pack, reports } = await recordPack(
     { library, topicId, maxAttempts: 3, earlierReports },
     adapters,
   );
   const timed = await time(pack);
   await adapters.save("pack.json", `${JSON.stringify(timed, null, 2)}\n`);
-  return { pack: timed, reports, held };
+  return { pack: timed, reports, held, credits: { estimated, spent: meter.spent } };
 }

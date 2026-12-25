@@ -1,5 +1,13 @@
 export type { Align, Alignment, RecordingAdapters } from "./lib/adapters.ts";
 export { createClipTimer, type ClipTimerOptions } from "./lib/clip-timer.ts";
+export {
+  creditLimit,
+  CreditLimitError,
+  CreditMeter,
+  earlierSpending,
+  estimatedCredits,
+} from "./lib/credit-meter.ts";
+export type { Spending } from "./lib/parse/spending.ts";
 export { createDraftAligner } from "./lib/draft-aligner.ts";
 export { briefedItem, briefedItems, type BriefedItem } from "./lib/briefed-items.ts";
 export { checkDish, checkPhrase, checkPrice, checkWord, type Check } from "./lib/check-item.ts";
@@ -85,7 +93,12 @@ export {
   type HeldItem,
   UnknownTopicError,
 } from "./lib/recording-gate.ts";
-export { recordTopic, type RecordedTopic, type Recorder } from "./lib/record-library.ts";
+export {
+  recordTopic,
+  type RecordedTopic,
+  type Recorder,
+  type RecordingRun,
+} from "./lib/record-library.ts";
 export { aiApprovals } from "./lib/ai-approvals.ts";
 export { toneEvidence } from "./lib/data/tone-evidence.ts";
 export { safetyDoubts } from "./lib/safety.ts";

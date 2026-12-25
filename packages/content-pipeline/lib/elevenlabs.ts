@@ -1,6 +1,7 @@
 import type { Voice } from "@streetthai/content";
 import { parseAlignment, parseTranscript } from "./parse/elevenlabs-responses.ts";
 import type { Align, Speak, Transcribe } from "./adapters.ts";
+import { delivery, spokenCharacters, type CreditMeter } from "./credit-meter.ts";
 
 /** Bua (female) and Kirin (male), native Thai voices the owner chose (ADR-0009). */
 export const voiceIds = {
@@ -11,6 +12,8 @@ export const voiceIds = {
 export interface ElevenLabsOptions {
   readonly apiKey: string;
   readonly fetch: typeof globalThis.fetch;
+  /** Every call is paid through it, so none can pass the owner's limit. */
+  readonly meter: CreditMeter;
 }
 
 /** Thrown when ElevenLabs refuses a request. */
@@ -38,12 +41,9 @@ export function createElevenLabsSpeaker(options: ElevenLabsOptions): Speak {
           seed,
         }),
       },
+      spokenCharacters(thai),
     );
-    const credits = Number.parseInt(response.headers.get("character-cost") ?? "", 10);
-    return {
-      mp3: new Uint8Array(await response.arrayBuffer()),
-      credits: Number.isNaN(credits) ? null : credits,
-    };
+    return { mp3: new Uint8Array(await response.arrayBuffer()), credits: creditsFrom(response) };
   };
 }
 
@@ -78,16 +78,22 @@ async function send(
   options: ElevenLabsOptions,
   path: string,
   init: Pick<RequestInit, "body" | "headers">,
+  characters = 0,
 ): Promise<Response> {
   const headers = new Headers(init.headers);
   headers.set("xi-api-key", options.apiKey);
-  const response = await options.fetch(`https://api.elevenlabs.io${path}`, {
-    ...init,
-    method: "POST",
-    headers,
+  return options.meter.pay(path, characters, async () => {
+    const response = await options.fetch(`https://api.elevenlabs.io${path}`, {
+      ...init,
+      method: "POST",
+      headers,
+    });
+    if (!response.ok) throw new ElevenLabsError(path, response.status, await response.text());
+    return { value: response, credits: creditsFrom(response) };
   });
-  if (!response.ok) throw new ElevenLabsError(path, response.status, await response.text());
-  return response;
 }
 
-const delivery = "[slowly]";
+function creditsFrom(response: Response): number | null {
+  const credits = Number.parseInt(response.headers.get("character-cost") ?? "", 10);
+  return Number.isNaN(credits) ? null : credits;
+}

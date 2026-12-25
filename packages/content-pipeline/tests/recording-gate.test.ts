@@ -5,6 +5,8 @@ import { dirname, join } from "node:path";
 import { parseStudioPack } from "@streetthai/content";
 import { afterEach, describe, expect, test } from "vitest";
 import {
+  creditLimit,
+  CreditLimitError,
   aiApprovals,
   ApprovedLibrary,
   DoubleTextError,
@@ -18,6 +20,7 @@ import {
   workingCopy,
   type Library,
   type Recorder,
+  type RecordingRun,
 } from "../index.ts";
 import {
   explain,
@@ -262,13 +265,13 @@ describe("recording reads only what the owner merged", () => {
     const recorder = fakeRecorder();
     const refused = { name: "RecordingRefusedError" };
 
-    await expect(recordTopic(root, "draft", recorder.create)).rejects.toMatchObject(refused);
+    await expect(recordTopic(root, runOf("draft"), recorder.create)).rejects.toMatchObject(refused);
     commit();
-    await expect(recordTopic(root, "draft", recorder.create)).rejects.toMatchObject(refused);
+    await expect(recordTopic(root, runOf("draft"), recorder.create)).rejects.toMatchObject(refused);
     expect(recorder.built).toEqual([]);
 
     push();
-    const { pack: recorded, held } = await recordTopic(root, "draft", recorder.create);
+    const { pack: recorded, held } = await recordTopic(root, runOf("draft"), recorder.create);
     expect(held).toEqual([]);
     expect(recorder.built).toEqual(["recorder"]);
     expect(recorded.phrases[0]?.lines.male.clip?.url).toBe("clips/stop-here-male.mp3");
@@ -282,7 +285,7 @@ describe("recording reads only what the owner merged", () => {
     await rm(join(root, libraryFiles.decisions));
     const recorder = fakeRecorder();
     await expect(readLibrary(workingCopy(root))).rejects.toBeInstanceOf(LibraryFileError);
-    await recordTopic(root, "draft", recorder.create);
+    await recordTopic(root, runOf("draft"), recorder.create);
     expect(recorder.built).toEqual(["recorder"]);
   });
 
@@ -304,7 +307,7 @@ describe("recording reads only what the owner merged", () => {
     commit();
     push();
     const recorder = fakeRecorder();
-    await expect(recordTopic(root, "draft", recorder.create)).rejects.toBeInstanceOf(
+    await expect(recordTopic(root, runOf("draft"), recorder.create)).rejects.toBeInstanceOf(
       LibraryFileError,
     );
     expect(recorder.built).toEqual([]);
@@ -316,7 +319,7 @@ describe("recording reads only what the owner merged", () => {
     await writeLibrary(root, decided(approved, "hold", ["stop-here"]));
     commit();
     push();
-    const { reports, held } = await recordTopic(root, "draft", fakeRecorder().create);
+    const { reports, held } = await recordTopic(root, runOf("draft"), fakeRecorder().create);
     expect(held).toContainEqual({
       id: "stop-here",
       topicId: "draft",
@@ -325,13 +328,34 @@ describe("recording reads only what the owner merged", () => {
     expect(reports.map(({ id }) => id)).toContain("baht-40");
   });
 
+  test("a Topic that could pass the credit limit is not started, and one that fits is", async () => {
+    const { root, commit, push } = await repository();
+    await writeLibrary(root, complete);
+    const spend = async (credits: number) => {
+      const spending = { earlier: { characters: credits, credits } };
+      await writeFile(join(root, libraryFiles.spending), JSON.stringify(spending));
+      commit();
+      push();
+    };
+    await spend(creditLimit - 10);
+    const recorder = fakeRecorder();
+    await expect(recordTopic(root, runOf("draft"), recorder.create)).rejects.toBeInstanceOf(
+      CreditLimitError,
+    );
+    expect(recorder.built).toEqual([]);
+    await spend(1000);
+    const { credits } = await recordTopic(root, runOf("draft"), recorder.create);
+    expect(credits.estimated).toBeGreaterThan(0);
+    expect(recorder.built).toEqual(["recorder"]);
+  });
+
   test("an unknown Topic builds no recorder", async () => {
     const { root, commit, push } = await repository();
     await writeLibrary(root, complete);
     commit();
     push();
     const recorder = fakeRecorder();
-    await expect(recordTopic(root, "taxi", recorder.create)).rejects.toBeInstanceOf(
+    await expect(recordTopic(root, runOf("taxi"), recorder.create)).rejects.toBeInstanceOf(
       UnknownTopicError,
     );
     expect(recorder.built).toEqual([]);
@@ -368,6 +392,7 @@ async function writeLibrary(root: string, library: Library): Promise<void> {
     [libraryFiles.decisions]: library.decisions,
     [libraryFiles.aiApprovals]: library.aiApprovals,
     [libraryFiles.spotChecks]: library.spotChecks,
+    [libraryFiles.spending]: {},
     "src/content/packs/draft.json": library.published[0],
   };
   for (const [path, value] of Object.entries(files)) {
@@ -383,6 +408,10 @@ function withBuildUp(published = start.published): Library {
   const steps = [{ word: "politely" }, { word: "politely" }, { phrase: "stop-here" }];
   const topics = [{ ...topic, buildUps: [{ id: "stop-politely", steps }] }];
   return { ...start, published, manifest: { topics } };
+}
+
+function runOf(topicId: string): RecordingRun {
+  return { topicId, startedAt: "2027-01-05T09:00:00Z", saveSpending: async () => {} };
 }
 
 function fakeRecorder() {

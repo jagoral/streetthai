@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import {
   aiVoiceTags,
+  CreditMeter,
   createElevenLabsAligner,
   createElevenLabsSpeaker,
   createElevenLabsTranscriber,
@@ -21,11 +22,15 @@ function answering(respond: () => Response) {
   return { fetch, requests };
 }
 
+function options(fetch: typeof globalThis.fetch) {
+  return { apiKey: "key", fetch, meter: new CreditMeter({}, "taxi", async () => {}) };
+}
+
 test("speaks a female line as Bua with eleven_v4 and reads the credits it cost", async () => {
   const { fetch, requests } = answering(
     () => new Response(new Uint8Array([1, 2]), { headers: { "character-cost": "12" } }),
   );
-  const speech = await createElevenLabsSpeaker({ apiKey: "key", fetch })("จอดค่ะ", "female", 2);
+  const speech = await createElevenLabsSpeaker(options(fetch))("จอดค่ะ", "female", 2);
   expect(speech).toEqual({ mp3: new Uint8Array([1, 2]), credits: 12 });
   const [request] = requests;
   expect(request?.url).toBe(
@@ -42,7 +47,7 @@ test("speaks a female line as Bua with eleven_v4 and reads the credits it cost",
 
 test("speaks a male line as Kirin, just as slowly", async () => {
   const { fetch, requests } = answering(() => new Response(new Uint8Array([1])));
-  const speech = await createElevenLabsSpeaker({ apiKey: "key", fetch })("จอดครับ", "male", 1);
+  const speech = await createElevenLabsSpeaker(options(fetch))("จอดครับ", "male", 1);
   expect(requests[0]?.url).toContain("/uI1epevl1X6hqrxEciKt?");
   expect(await requests[0]?.json()).toMatchObject({ text: "[slowly] จอดครับ" });
   expect(speech.credits).toBeNull();
@@ -50,7 +55,7 @@ test("speaks a male line as Kirin, just as slowly", async () => {
 
 test("transcribes a clip as Thai", async () => {
   const { fetch, requests } = answering(() => Response.json({ text: "จอดครับ" }));
-  const transcribe = createElevenLabsTranscriber({ apiKey: "key", fetch });
+  const transcribe = createElevenLabsTranscriber(options(fetch));
   expect(await transcribe(new Uint8Array([1]))).toBe("จอดครับ");
   expect((await requests[0]?.formData())?.get("language_code")).toBe("tha");
 });
@@ -61,7 +66,7 @@ test("aligns a clip with its Thai and reads when each character is said", async 
     { text: "ะ", start: 0.2, end: 0.4 },
   ];
   const { fetch, requests } = answering(() => Response.json({ characters, words: [], loss: 0.5 }));
-  const align = createElevenLabsAligner({ apiKey: "key", fetch });
+  const align = createElevenLabsAligner(options(fetch));
   expect(await align("นะ", new Uint8Array([1]))).toEqual(characters);
   expect(requests[0]?.url).toBe("https://api.elevenlabs.io/v1/forced-alignment");
   expect((await requests[0]?.formData())?.get("text")).toBe("นะ");
@@ -69,7 +74,7 @@ test("aligns a clip with its Thai and reads when each character is said", async 
 
 test("surfaces a refused ElevenLabs request with its status", async () => {
   const { fetch } = answering(() => new Response("paid_plan_required", { status: 402 }));
-  const speak = createElevenLabsSpeaker({ apiKey: "key", fetch });
+  const speak = createElevenLabsSpeaker(options(fetch));
   const error = await speak("จอดครับ", "male", 1).catch((caught: unknown) => caught);
   expect(error).toBeInstanceOf(ElevenLabsError);
   expect(error).toMatchObject({ status: 402 });
