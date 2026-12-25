@@ -66,6 +66,7 @@ e2e/                  # Playwright Test flow specs and the `network-guard.ts` fi
 specs/tla/            # TLA+ models
 scripts/g2p/          # [backlog: scripts/g2p/] Build-time Python/TLTK G2P Trie compiler
 tools/oxlint/         # Custom repo-local lint plugins
+tools/food-art/       # Food pictures drawn in code, their source; not in the app yet
 tools/library-size/   # Fills a checkout with the whole library map, to measure size and CI time (`library-size.yml`)
 ```
 
