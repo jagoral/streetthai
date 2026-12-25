@@ -17,9 +17,9 @@
     ]
   },
   "come-again-on-thursday": {
-    "meaning": "I'll come again on Thursday.",
-    "tip": "Swap in the day you will really come, such as wan jan for Monday.",
-    "line": "วัน=wan:m=day พฤหัส=pá:h-rʉ́:h-hàt:l=Thursday จะ=jà:l=will มา=maa:m=come ใหม่=mài:l=again นะ=ná:h=okay? *",
+    "meaning": "See you on Thursday.",
+    "tip": "Swap in the day of your next class, such as wan jan for Monday.",
+    "line": "เจอ=jəə:m=meet กัน=gan:m=each_other วัน=wan:m=day พฤหัส=pá:h-rʉ́:h-hàt:l=Thursday นะ=ná:h=okay? *",
     "replies": [
       {
         "meaning": "See you on Thursday!",
@@ -51,9 +51,9 @@
     ]
   },
   "get-some-water": {
-    "meaning": "I'm going to get some water.",
-    "tip": "Gin means eat, but in everyday Thai it also means drink.",
-    "line": "ครู=kruu:m=teacher _ ไป=bpai:m=go กิน=gin:m=drink น้ำ=náam:h=water ก่อน=gɔ̀ɔn:l=first นะ=ná:h=okay? *",
+    "meaning": "Can I go and get some water?",
+    "tip": "Call the trainer kruu, teacher, before you say it.",
+    "line": "ขอ=kɔ̌ɔ:r=ask_to ไป=bpai:m=go กิน=gin:m=drink น้ำ=náam:h=water นะ=ná:h=okay? *",
     "replies": [
       {
         "meaning": "Go ahead.",
@@ -204,9 +204,9 @@
     ]
   },
   "show-me-again": {
-    "meaning": "Can you show me again?",
-    "tip": "Hâi duu means let me watch; elsewhere hâi often means for me. If it was too fast, say cháa cháa nɔ̀i, a little slower.",
-    "line": "ทำ=tam:m=do ให้=hâi:f=let_me ดู=duu:m=watch อีก=ìik:l=one_more ที=tii:m=time ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "meaning": "Can I see it one more time?",
+    "tip": "Use it for a move you want to see. For words you did not hear, say kɔ̌ɔ ìik tii.",
+    "line": "ขอ=kɔ̌ɔ:r=ask_to ดู=duu:m=watch อีก=ìik:l=one_more ที=tii:m=time *",
     "replies": [
       {
         "meaning": "Watch this.",

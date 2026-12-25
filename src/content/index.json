@@ -405,11 +405,6 @@
       "cultureNotes": [],
       "scenes": [
         {
-          "id": "at-the-market",
-          "title": "At the market",
-          "phrases": ["change-for-thousand"]
-        },
-        {
           "id": "at-the-7-eleven",
           "title": "At the 7-Eleven",
           "phrases": ["card-minimum", "no-bag", "pay-with-qr"]
@@ -417,30 +412,40 @@
         {
           "id": "who-is-paying",
           "title": "Who is paying?",
-          "phrases": ["where-atm", "pay-by-card", "split-bill", "pay-together"]
+          "phrases": [
+            "where-atm",
+            "change-for-thousand",
+            "pay-by-card",
+            "split-bill",
+            "pay-together"
+          ]
         }
       ],
-      "bestKnown": "change-for-thousand",
+      "bestKnown": "card-minimum",
       "strokes": {
         "male": [
           {
-            "tone": "high",
+            "tone": "low",
             "joinsNext": false
           },
           {
-            "tone": "mid",
+            "tone": "low",
             "joinsNext": false
           },
           {
-            "tone": "mid",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "tone": "low",
             "joinsNext": false
           },
           {
-            "tone": "mid",
-            "joinsNext": false
+            "tone": "falling",
+            "joinsNext": true
           },
           {
-            "tone": "high",
+            "tone": "low",
             "joinsNext": false
           },
           {
@@ -450,23 +455,27 @@
         ],
         "female": [
           {
-            "tone": "high",
+            "tone": "low",
             "joinsNext": false
           },
           {
-            "tone": "mid",
+            "tone": "low",
             "joinsNext": false
           },
           {
-            "tone": "mid",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "tone": "low",
             "joinsNext": false
           },
           {
-            "tone": "mid",
-            "joinsNext": false
+            "tone": "falling",
+            "joinsNext": true
           },
           {
-            "tone": "high",
+            "tone": "low",
             "joinsNext": false
           },
           {
@@ -478,16 +487,6 @@
       "hasPreviewAudio": true
     },
     "phrases": [
-      {
-        "id": "change-for-thousand",
-        "status": "generated",
-        "meaning": "Do you have change for a thousand baht?",
-        "tones": {
-          "male": "high",
-          "female": "high"
-        },
-        "replies": 2
-      },
       {
         "id": "card-minimum",
         "status": "generated",
@@ -525,6 +524,16 @@
         "tones": {
           "male": "falling",
           "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "change-for-thousand",
+        "status": "generated",
+        "meaning": "Do you have change for a thousand baht?",
+        "tones": {
+          "male": "high",
+          "female": "high"
         },
         "replies": 2
       },
@@ -675,7 +684,7 @@
         },
         {
           "id": "cafe-and-massage",
-          "title": "Cafe and massage",
+          "title": "At a cafe",
           "phrases": ["wifi-password"]
         }
       ],

@@ -1,4 +1,21 @@
 {
+  "bill-in-a-restaurant": {
+    "meaning": "Could I have the bill, please?",
+    "tip": "Use it in a restaurant where a waiter comes to your table. At a stall, chék bin is enough.",
+    "line": "ขอ=kɔ̌ɔ:r=ask_to เช็ก=chék:h=check บิล=bin:m=bill หน่อย=nɔ̀i:l=a_little *",
+    "replies": [
+      {
+        "meaning": "One moment, please.",
+        "question": false,
+        "line": "รอ=rɔɔ:m แป๊บนึง=bpɛ́p:h-nʉng:m นะ=ná:h *"
+      },
+      {
+        "meaning": "Will you pay in cash or by scanning?",
+        "question": true,
+        "line": "จ่าย=jàai:l เงินสด=ngən:m-sòt:l หรือ=rʉ̌ʉ:r สแกน=sà:l-gɛɛn:m *"
+      }
+    ]
+  },
   "bit-expensive": {
     "meaning": "It's a bit expensive.",
     "tip": "Use it at markets, but not at food stalls or in shops with price tags. Here bpai means too much, not go.",
@@ -25,19 +42,36 @@
     "line": "มี=mii:m=have ครีมกันแดด=kriim:m-gan:m-dɛ̀ɛt:l=sunscreen"
   },
   "change-for-thousand": {
-    "meaning": "Do you have change for a thousand baht?",
-    "tip": "Hold up the note and ask before you order, because small stalls often cannot change it.",
-    "line": "แบงก์=bɛ́ng:h=banknote พัน=pan:m=thousand มี=mii:m=have ทอน=tɔɔn:m=change ไหม=mái:h=or_not? *",
+    "meaning": "Do you have change?",
+    "tip": "Hold up your thousand-baht note and ask before you order, because small stalls often cannot change it.",
+    "line": "มี=mii:m=have ทอน=tɔɔn:m=change ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Yes, I have change.",
         "question": false,
-        "line": "มี=mii:m อยู่=yùu:l *"
+        "line": "มี=mii:m ทอน=tɔɔn:m *"
       },
       {
-        "meaning": "Do you have smaller notes?",
+        "meaning": "Do you have a hundred?",
         "question": true,
-        "line": "มี=mii:m แบงก์=bɛ́ng:h ย่อย=yɔ̂i:f ไหม=mái:h *"
+        "line": "มี=mii:m ใบ=bai:m ร้อย=rɔ́ɔi:h ไหม=mái:h *"
+      }
+    ]
+  },
+  "have-a-look": {
+    "meaning": "Can I have a look?",
+    "tip": "Point at the exact thing as you say it. Nɔ̀i means a little, but here it only softens the request.",
+    "line": "ขอ=kɔ̌ɔ:r=ask_to ดู=duu:m=look หน่อย=nɔ̀i:l=a_little *",
+    "replies": [
+      {
+        "meaning": "This one?",
+        "question": true,
+        "line": "อัน=an:m นี้=níi:h เหรอ=rə̌ə:r *"
+      },
+      {
+        "meaning": "Of course.",
+        "question": false,
+        "line": "ได้=dâai:f เลย=ləəi:m *"
       }
     ]
   },
@@ -93,9 +127,9 @@
     ]
   },
   "lower-the-price": {
-    "meaning": "Can you lower the price a bit?",
-    "tip": "Use it only at markets, and ask once or twice with a smile before you decide.",
-    "line": "ลด=lót:h=lower_price หน่อย=nɔ̀i:l=a_little ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "meaning": "Can you lower the price?",
+    "tip": "Ask once, with a smile, and only at markets.",
+    "line": "ลด=lót:h=lower_price ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "I can take off twenty baht.",
@@ -196,7 +230,7 @@
   },
   "see-that-one": {
     "meaning": "Can I see that one?",
-    "tip": "With kɔ̌ɔ you ask if you may do something. When the thing is right beside you, say níi, this, instead of nán, that.",
+    "tip": "Use this one when several things lie together, and point at the one you want.",
     "line": "ขอ=kɔ̌ɔ:r=ask_to ดู=duu:m=look_at อัน=an:m=thing นั้น=nán:h=that ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {

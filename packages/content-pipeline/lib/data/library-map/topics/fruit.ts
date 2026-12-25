@@ -109,12 +109,13 @@ export const fruit: MapTopic = {
         },
         {
           id: "cut-it-for-me",
-          meaning: "Can you cut it for me?",
-          intent: "Ask the seller to peel and cut the fruit.",
-          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: For fruit that needs no peeling, such as guava, start with hàn, cut up. Nɔ̀i means a little, but here it only softens the request.",
-          sentence: "question",
+          meaning: "Please peel it for me.",
+          intent:
+            "Ask the seller to peel the fruit you have bought. Three short words: peel, for me, a little. Sellers usually cut it up too.",
+          hint: "The tip, in exactly these words: Hand over the fruit as you ask. To have it cut up, say hàn hâi nɔ̀i.",
+          sentence: "statement",
           to: "seller",
-          verbs: ["can"],
+          verbs: [],
           warnings: ["word-for-word"],
           replies: ["Sure, one moment.", "Ten baht more."],
         },

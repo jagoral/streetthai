@@ -60,7 +60,7 @@ export const wordSets: readonly MapWordSet[] = [
   {
     id: "foods",
     title: "Common foods",
-    endsOnPhraseId: "order-holy-basil",
+    endsOnPhraseId: "holy-basil-and-egg",
     words: [
       { id: "word-rice", meaning: "rice" },
       { id: "word-sticky-rice", meaning: "sticky rice" },
@@ -129,7 +129,7 @@ export const wordSets: readonly MapWordSet[] = [
   {
     id: "times",
     title: "Clock times",
-    endsOnPhraseId: "what-time",
+    endsOnPhraseId: "see-you-at-seven",
     note: "Thais count the hours in their own way, so learn the times you need as whole words.",
     words: [
       { id: "word-seven-in-the-morning", meaning: "seven in the morning" },

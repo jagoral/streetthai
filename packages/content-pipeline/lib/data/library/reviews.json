@@ -139,6 +139,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "6365ebd68552fa8d6f5dc32d640160fc59ae044e8a94dbd95a2539da10e74181",
+      "backTranslation": {
+        "line": "Can I have your LINE contact?",
+        "replies": ["Sure, scan this one.", "What's your number?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "Reply 2 asks for a phone number when the learner asked for a LINE contact. It works only if the friend means to add the learner by phone number, and the reply does not say so, so it can sound like a change of subject. A reply that says they will add the learner, or that asks for the learner's LINE ID, would answer the line directly."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "admission-fee": [
@@ -324,6 +345,52 @@
         "replies": [
           "Which room are you in?",
           "The repairman will come in and look at it for you tomorrow."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "9e8ff28c414e111e8e42fa5e35777c563c5dfb58fa05cbd094b6329c2b339183",
+      "backTranslation": {
+        "line": "Could you call a repairman for me, please?",
+        "replies": [
+          "Which room are you in?",
+          "The repairman will come in and take a look for you tomorrow."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "A shorter line without \"help\" at the start is also common and still respectful to condo office staff, because \"for me\" and \"a little\" already soften it."
+      ],
+      "better": "เรียกช่างให้หน่อยครับ",
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "355ae8c9a263e4ce8ba486c2d33aeb2b066352e226c08dde8b043414a3a64567",
+      "backTranslation": {
+        "line": "Please call a repairman for me.",
+        "replies": [
+          "Which room are you in?",
+          "The repairman will come in and have a look at it for you tomorrow."
         ]
       },
       "scores": {
@@ -827,6 +894,27 @@
       ],
       "better": "ระวังรถ!",
       "date": "2026-12-24"
+    }
+  ],
+  "bill-in-a-restaurant": [
+    {
+      "textHash": "bfabee012ccecad476210ab34800a20d3b47975574175b1ca69ac5a0db7793a4",
+      "backTranslation": {
+        "line": "Can I have the bill, please?",
+        "replies": ["Just a moment, please.", "Are you paying cash or by scanning?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "bit-expensive": [
@@ -1802,6 +1890,50 @@
       ],
       "better": "พี่ สั่งอาหารหน่อยครับ",
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "83432a83663f01351caacd7d35ab91c686683ee6078cd794ae9e590bf8d8bf7c",
+      "backTranslation": {
+        "line": "I'd like to order some food, please.",
+        "replies": [
+          "Coming! / I'm here now. (Said by staff arriving at the table; it could also mean that something has arrived.)",
+          "What would you like to have?"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "b0006ff155938f0beb13541aa4728e458a6484692ec3411f9d1e8089e007905c",
+      "backTranslation": {
+        "line": "I'd like to order some food, please.",
+        "replies": [
+          "Coming! / I'm here now. (could also be heard as \"It's here\")",
+          "What would you like?"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "can-i-sit-here": [
@@ -1967,6 +2099,44 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "56024d15cb94da6d558eb93959c6608e4980ea3f2ec97a6a9f2472800b728fc6",
+      "backTranslation": {
+        "line": "Do you have change?",
+        "replies": ["Yes, I have change.", "Do you have a smaller note than this?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "ab17fa71bb2ddcedff47cbf56e3416cf4a73ba7097766b9af3f57e16dca0acb8",
+      "backTranslation": {
+        "line": "Do you have change?",
+        "replies": ["Yes, I have change.", "Do you have a hundred-baht note?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "charge-my-phone": [
@@ -2093,6 +2263,46 @@
       "backTranslation": {
         "line": "Could I charge my phone for a bit, please?",
         "replies": ["The socket is by the window.", "Do you have a cable?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "d6f7ed17f0653db6deab898525507705f1eb6f5bd15449d67f8bf4502560ab38",
+      "backTranslation": {
+        "line": "Can I charge my phone?",
+        "replies": ["The socket is by the window.", "Do you have a cable?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The tip tells the learner to show the cable while asking, but reply 2 asks whether the learner has a cable, which nobody would ask after seeing it."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "deb1d820a62bc983d317661c8b6f5f58a09e64d5addd49f12c607f8dac120dc2",
+      "backTranslation": {
+        "line": "Can I charge my phone?",
+        "replies": ["The socket is by the window.", "Sure, go ahead."]
       },
       "scores": {
         "meaning": 2,
@@ -2252,6 +2462,44 @@
       "textHash": "6449c5e156a78d07c5956cefe55164e560604b99bc40b16946017ce5da7ac557",
       "backTranslation": {
         "line": "I'll come again on Thursday.",
+        "replies": ["See you on Thursday.", "Morning or afternoon?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "efa7af60df0266afa098dac823764a71a34bc14c762f61b5d344b4f0aac10995",
+      "backTranslation": {
+        "line": "See you on Thursday.",
+        "replies": ["See you on Thursday, okay?", "Morning or afternoon?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "5efeb16644c91df6b27170829060f39e39aef0e0b27d732053f7f45ae246d3a5",
+      "backTranslation": {
+        "line": "See you on Thursday.",
         "replies": ["See you on Thursday.", "Morning or afternoon?"]
       },
       "scores": {
@@ -2476,6 +2724,44 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "4771395a2e33f101ddb0255f2e397d42850010beddbf005202205db9534fe3ec",
+      "backTranslation": {
+        "line": "Please peel it for me.",
+        "replies": ["Sure, wait a moment.", "That's ten baht extra."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "46e07d587ca3cd1d43c43d1a2212f6557ae285f565fcb1bb4dcc8f8dc6d86a82",
+      "backTranslation": {
+        "line": "Please peel it for me.",
+        "replies": ["Sure, just a moment.", "That's ten baht extra."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "delicious": [
@@ -2579,6 +2865,27 @@
       ],
       "better": "ขอโทษนะครับ อันนี้ไม่ได้สั่งครับ",
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "4508db6204e5068c28da54f396ae0ce5b9c6a602aebdc36407f1877e16ada177",
+      "backTranslation": {
+        "line": "Sorry, I didn't order this.",
+        "replies": ["Oh, sorry about that. What did you order?", "It's for the table next to you."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 1,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "This is meant to be the more polite version, but the opening apology ends only in the softener, with no polite particle of its own. To a stranger or an older vendor that opening sounds casual, like talking to a friend. Put the polite particle on the apology as well."
+      ],
+      "better": "ขอโทษครับ อันนี้ไม่ได้สั่งครับ",
+      "date": "2026-12-25"
     }
   ],
   "dont-feel-well": [
@@ -3402,6 +3709,48 @@
       ],
       "better": "ครูครับ ขอไปกินน้ำก่อนนะครับ",
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "977254f721dea4d2afe4c5ac2209d4f0aac3ccec75b23cbd7fcab789a5ef5e62",
+      "backTranslation": {
+        "line": "I'm going to go and drink some water first, okay?",
+        "replies": ["Go ahead.", "Hurry back, okay?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 1,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The learner tells the trainer that he is leaving, and does not ask. With the softener at the end it is acceptable, but to a teacher during training many locals would start with the short word for \"may I\"."
+      ],
+      "better": "ขอไปกินน้ำก่อนนะครับ",
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "5bf72ca1faececb274e91b6794e03306c21951d6ff11278a20399addb0e63cc8",
+      "backTranslation": {
+        "line": "I'm just going to go and drink some water, OK? (politely excusing himself)",
+        "replies": ["Go ahead.", "Hurry back, OK?"]
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The card asks a question, \"Can I go and get some water?\", but with the closing softener the Thai is heard as politely telling the trainer that you are going, \"I'm just going for some water, OK?\". Ending on \"a little\" instead would sound more like asking."
+      ],
+      "better": "ขอไปกินน้ำหน่อยครับ",
+      "date": "2026-12-25"
     }
   ],
   "go-harder": [
@@ -3765,6 +4114,46 @@
         "consistency": 2
       },
       "problems": ["Minor, no points taken: the first reply says plain 'Yes', not 'Of course'."],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "have-a-look": [
+    {
+      "textHash": "e619c2f938e55175b4f29fe3929e3a8603c41b66916e2b311398909e4c239a52",
+      "backTranslation": {
+        "line": "Can I have a look, please?",
+        "replies": ["This one?", "Sure, go ahead."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "c99d462f6d71ac3828e48c35b9c7265809c9f7f9c9165d120ee034488d53c83e",
+      "backTranslation": {
+        "line": "Can I have a look, please?",
+        "replies": ["This one?", "Sure, go ahead."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
       "better": null,
       "date": "2026-12-25"
     }
@@ -4194,6 +4583,27 @@
       "date": "2026-12-24"
     }
   ],
+  "holy-basil-and-egg": [
+    {
+      "textHash": "6b0cf1f729a1e58252edf7bb7bf0aca9a0d16ff0919554bf211c821fa67d47ed",
+      "backTranslation": {
+        "line": "Holy basil stir-fry with minced pork and a fried egg, please.",
+        "replies": ["How spicy?", "Eat here or take away?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "how-long-to-get-there": [
     {
       "textHash": "bd1bcd5f42b87f827212d28b29dadb78a5d96f5cc244b1975273fce147f2ad75",
@@ -4396,6 +4806,46 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "how-much-to-this-place": [
+    {
+      "textHash": "11688f8690a1f83ad6ff71af3687f6ffaef44f1ec8414b7c4a99c57fd78c4afb",
+      "backTranslation": {
+        "line": "How much is it to go here? (said while showing the place, for example on a map)",
+        "replies": ["A hundred baht.", "How many people are going?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "72e294cee4792bb3e88b262e394cb1bc9e7e5622c898fe82df269ac3fb6302b7",
+      "backTranslation": {
+        "line": "How much is it to go here? (asked of a driver, showing or pointing to the place)",
+        "replies": ["A hundred baht.", "How many people are going?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "how-to-get-there": [
@@ -6493,6 +6943,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "1b29dc8edb99b11015a01ccffbbbc3f4a6c19bf23a7c76c96b4deca1683594d4",
+      "backTranslation": {
+        "line": "Can you lower the price?",
+        "replies": ["I'll take twenty baht off for you.", "This is already the cheapest."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "mango-sticky-rice": [
@@ -7077,6 +7546,88 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "0e599ea58e65be3154a5864049b52130f3859e1eda63b0b448f0d45dfe885eb9",
+      "backTranslation": {
+        "line": "I'm not married yet.",
+        "replies": ["Do you have a girlfriend or boyfriend yet?", "Me neither, not yet."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "A shorter respectful answer to \"Are you married?\" is common: just the word for \"not yet\" with the polite particle. The full line is natural, but it repeats the verb of the question."
+      ],
+      "better": "ยังครับ",
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "998f4f08bb12217958c0d67e14e77cece3f011d6340285c68842188597a5b047",
+      "backTranslation": {
+        "line": "I'm not married yet.",
+        "replies": ["Do you have a girlfriend or boyfriend yet?", "Me neither, not yet."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "As an answer to \"Are you married?\", a shorter respectful line is common: \"not yet\" alone, or \"not married yet\" with the short form of the verb."
+      ],
+      "better": "ยังไม่แต่งครับ",
+      "date": "2026-12-25"
+    }
+  ],
+  "not-my-order": [
+    {
+      "textHash": "f7314ea34f6afcfdd70bf15a49b594190573c74b063f47148f7a21998f5454d0",
+      "backTranslation": {
+        "line": "I didn't order this.",
+        "replies": ["Oh, I'm sorry about that.", "What did you order?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "9b311915023181ffaa471e2d53be6aed8cfcdfa24087d9f1cd3ea32b37894484",
+      "backTranslation": {
+        "line": "I didn't order this.",
+        "replies": ["Oh, sorry about that.", "What did you order?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "not-spicy": [
@@ -7157,6 +7708,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "ccb7caed32e6d264bf83aa622e76bb4ba00d5463a0c47edc793eb8423795b69d",
+      "backTranslation": {
+        "line": "I'm not good at it yet.",
+        "replies": ["You really are good.", "Just keep practising."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "not-yet-hungry": [
@@ -8098,6 +8668,72 @@
       ],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "237662f32fc2dc1f95171d49fa978d45fe89702ddce6212511d49e68dbf0ab7a",
+      "backTranslation": {
+        "line": "Could you take a photo for me, please?",
+        "replies": ["Sure. One, two, three.", "Do you want one more photo?"]
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The card says \"of us\", but the Thai only says \"take a photo for me/us\"; it does not say who is in the picture. The situation makes it clear, so this is a small gap."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "photo-please": [
+    {
+      "textHash": "7d01c68a43f90cdadea5bbc5d3df94e1ee1157471d223db6ea6dc0078077d1de",
+      "backTranslation": {
+        "line": "Could you take a photo for me, please?",
+        "replies": ["Sure. One, two, three.", "Is this okay?"]
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 1,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The card says \"a photo of us\", but the Thai says only \"take a photo for me/us\". Nobody in the picture is named, so \"of us\" comes only from the situation and from pointing.",
+        "The line asks a stranger for a favour with only the small softener \"a little\". That is acceptable with a smile, but slightly direct; adding \"help\" at the start or \"can you?\" at the end is what many locals would say to a stranger."
+      ],
+      "better": "ช่วยถ่ายรูปให้หน่อยครับ",
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "7a0e558575ce1828a3f09873052d1fce01db6a48a5c35cd9e725350a60e83e4e",
+      "backTranslation": {
+        "line": "Please take a photo for me.",
+        "replies": ["Sure. One, two, three.", "Is this all right? / Is it OK like this?"]
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The card says \"of us\", but the Thai only says \"take a photo for me/us\"; it does not say who is in the picture. The situation makes it clear, so this is a small gap."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "pick-them-myself": [
@@ -8895,6 +9531,46 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "11672ed3ca01d385e2dd14038ea30f726df94c28175cc16effde3807517b118a",
+      "backTranslation": {
+        "line": "Could I have a look at that one, please?",
+        "replies": ["This one?", "Here you are."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "see-you-at-seven": [
+    {
+      "textHash": "d186e4de9dd02b4fa8c21250b78b297acc8ac9785f523f0b2340f7663aeb9bf2",
+      "backTranslation": {
+        "line": "See you at seven in the evening.",
+        "replies": ["OK, see you.", "I might be a little late."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "see-you-tomorrow": [
@@ -9019,6 +9695,46 @@
       ],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "5aac23d2e593c8f8adc80bd2b5b668b0fc19bf52c7c85bc5e9de0cacdb091827",
+      "backTranslation": {
+        "line": "Can you type it and send it to me? (a text message instead of speaking)",
+        "replies": ["Okay, I'll type it to you in a moment.", "Sure. I'm downstairs now."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "Reply 2 agrees to write, but then says the message aloud, so it does not really act on the request to type instead of speak. A reply that only agrees, or that says why the person cannot type now (for example, he is driving), would fit better."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "eecec5081b6cfbe11aeb44f039141bb3f43b99d0b64179cc69277158b2d7b8ea",
+      "backTranslation": {
+        "line": "Could you type it and send it to me, please? (a text message instead of speaking)",
+        "replies": ["OK, I'll type it and send it to you in a moment.", "Sure, just a moment."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "shoes-off-here": [
@@ -9067,6 +9783,25 @@
       "backTranslation": {
         "line": "Do I have to take my shoes off here?",
         "replies": ["Yes, take them off right here.", "You don't need to take them off."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "f862840e92ec35fcb1f8df930203b02c8489186c91dc7b9bcc9da01eb1377f40",
+      "backTranslation": {
+        "line": "Do I have to take my shoes off?",
+        "replies": ["Take them off right here.", "No, you don't have to take them off."]
       },
       "scores": {
         "meaning": 2,
@@ -9278,6 +10013,44 @@
       ],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "075cc4a9e751ccedca7fa3678dabbcd827cbda390bec0e83b7845b18c622209a",
+      "backTranslation": {
+        "line": "Can I see it one more time, please?",
+        "replies": ["Watch, okay?", "Slowly, like this."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "b69fcbe37886b9c8637a6cc46e6bf96217e4b34528f4ca113b153f55f54a070c",
+      "backTranslation": {
+        "line": "Let me see it once more, please.",
+        "replies": ["Watch, OK?", "Slowly, like this."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "show-me-on-the-map": [
@@ -9399,6 +10172,46 @@
       },
       "problems": [],
       "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "b49f67937053034d8f14b2452d556f57e6291581508e7ebfef087500187466c2",
+      "backTranslation": {
+        "line": "Could you point it out to me, please?",
+        "replies": ["It's right here.", "I don't know this place."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "47d7df67db0903d70474786eadc42e6270cf1294beb31170f8a9940848c91853",
+      "backTranslation": {
+        "line": "Could you point it out for me, please? (point so that I can see)",
+        "replies": ["It's right here.", "I don't know this place."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "A shorter respectful line is common: the same request without \"can or not\" at the end. The softener \"a little\" and the polite particle already make it polite."
+      ],
+      "better": "ชี้ให้ดูหน่อยครับ",
       "date": "2026-12-25"
     }
   ],
@@ -10059,6 +10872,46 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "3c699e51b76f0413545772b97688e2ac28ac0408be4a745506ac02d4193e0c31",
+      "backTranslation": {
+        "line": "Can you speak English?",
+        "replies": ["A little bit.", "No, I can't. Sorry about that."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The first sentence of the tip is unclear: \"Most people understand it with a friendly face\" can be read as if the listener needs the friendly face. Say plainly what the learner should do, for example smile as you ask."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "bff1e2070c67eac53bc770c7f8465834a82b22bf9cbbe61236bcc25d44f69eaf",
+      "backTranslation": {
+        "line": "Can you speak English?",
+        "replies": ["Yes, a little.", "No, I can't. Sorry."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "speak-slowly": [
@@ -10187,6 +11040,25 @@
       "backTranslation": {
         "line": "Can I stay on for another month?",
         "replies": ["Sure, no problem.", "Sorry, someone has already booked the room."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "6802805330046af3ec197c90d1c19628b81ae0cd02d8deeedf2b5c1c1c590f28",
+      "backTranslation": {
+        "line": "Can I stay on longer?",
+        "replies": ["Sure, no problem.", "How much longer are you staying?"]
       },
       "scores": {
         "meaning": 2,
@@ -10618,6 +11490,44 @@
       "textHash": "8c95bb6ec56b6eb07f5d7ed6473b6d7778c8fecafb3fe154006ee19367ba7fa3",
       "backTranslation": {
         "line": "Can I take photos here?",
+        "replies": ["Sure, go ahead.", "You can't take photos here."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "6623ad57f47c71d01389974fe25f70f76efb2c553140736902e789c2e4fc5cc7",
+      "backTranslation": {
+        "line": "Can I take a photo?",
+        "replies": ["Sure, go ahead.", "You can't take photos here."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "97e769f9c51dedaa0b4525e4959f5c679845af01e63242d5f9f5b5b5bfd5265a",
+      "backTranslation": {
+        "line": "Can I take a photo? / Is it OK to take photos?",
         "replies": ["Sure, go ahead.", "You can't take photos here."]
       },
       "scores": {
@@ -12028,6 +12938,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "546c26b68438b6c99a87417ca09b999d965f0a8bbf44c3bbc9bdd3811e1ea942",
+      "backTranslation": {
+        "line": "It's a bit too spicy.",
+        "replies": ["Would you like some water?", "I only put in one chilli."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "too-tight": [
@@ -12226,6 +13155,65 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "c573d14b872c27da79722e3fda8ee7d0a8d889ce9e1f7d879f4edf53ebf0cb42",
+      "backTranslation": {
+        "line": "Turn left, please.",
+        "replies": ["Okay, sure.", "This soi, right?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "6686563e40eca1c4e8e4c74f6d3f1568b93a99bdd953157c6c81071354534ca0",
+      "backTranslation": {
+        "line": "Turn left, please.",
+        "replies": ["OK. / Sure.", "This soi (side street), right?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "turn-left-up-ahead": [
+    {
+      "textHash": "293bb78f3cead0c21b75d113bbc715f0a41c382e979f947d98f8c79803ab1a99",
+      "backTranslation": {
+        "line": "Turn left up ahead, please.",
+        "replies": ["Okay, sure.", "The next soi, right?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "turn-right-ahead": [
@@ -12253,6 +13241,44 @@
       "backTranslation": {
         "line": "Turn right up ahead, please.",
         "replies": ["This side street, right?", "Okay."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "4547d1dc52f5b622710a24ab4af19f8a2ca73c8c969fb82e098b20b3c9532bca",
+      "backTranslation": {
+        "line": "Turn right, please.",
+        "replies": ["This soi, right?", "Okay."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "2e8668340a09f9d1273d61f06cbedfb9416c4c731ed3ede7dca66a484c8e7a5a",
+      "backTranslation": {
+        "line": "Turn right, please.",
+        "replies": ["This soi (side street), right?", "OK."]
       },
       "scores": {
         "meaning": 2,
@@ -12863,6 +13889,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "6c1d1e2d1ae987ef0bc9b713690dad6587b410a42c08f2e9e17a5b46a8b4843e",
+      "backTranslation": {
+        "line": "I'd like to leave some laundry to be washed, please.",
+        "replies": ["It's forty baht a kilo.", "It'll be ready tomorrow evening."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "watermelon-shake": [
@@ -13134,6 +14179,49 @@
       "date": "2026-12-24"
     }
   ],
+  "whats-this": [
+    {
+      "textHash": "d2721df2a37482d52aa4e12acfb390f09c5c4d11be774a3c99e560ac1b35efb8",
+      "backTranslation": {
+        "line": "What is this?",
+        "replies": ["It's a fruit.", "It's a Thai sweet (or snack)."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "The card is placed at the massage shop, but both replies are about food (a fruit, a Thai sweet), which fit a market or a food stall better.",
+        "The tip says to repeat the name you hear, but neither reply gives a name; both give only the kind of thing."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "50d2071d597d82d4bd875145200a5ecb6e3e0f19abf97a60174dfff40e4830bb",
+      "backTranslation": {
+        "line": "What is this?",
+        "replies": ["It's ginger tea.", "It's massage oil."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "whats-this-in-thai": [
     {
       "textHash": "0bda320b0fc3ec79bcd610f61bf3d841b2dd024cef56080ed8fccd35f7dd625b",
@@ -13177,6 +14265,25 @@
       ],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "23c1e4f2a547b43d4facce17f873c86a574086b81991f6216f922f8d030d96a4",
+      "backTranslation": {
+        "line": "What is this called in Thai?",
+        "replies": ["It's called a \"phatlom\" (a fan).", "What is it called in English?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "whats-your-name": [

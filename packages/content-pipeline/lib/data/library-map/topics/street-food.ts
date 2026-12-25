@@ -27,17 +27,17 @@ export const streetFood: MapTopic = {
         },
         {
           id: "can-i-order",
-          meaning: "Excuse me, can I order?",
+          meaning: "I'd like to order, please.",
           intent:
-            'Get the cook\'s attention and ask to order. Call with the family word and the polite ending, never a bare "hey".',
-          hint: "Keep the line, the Word Meanings and the replies. The line is a polite statement, not a question. The tip, in exactly these words: Pîi, older sibling, politely calls the vendor; with kɔ̌ɔ you ask to order. Nɔ̀i means a little, but here it only softens the request.",
+            "Tell the stall that you are ready to order, in three short words: order, food, and the softening nɔ̀i.",
+          hint: "The tip, in exactly these words: Call the vendor first with pîi, older sibling, and your polite word. Nɔ̀i means a little, but here it only softens the request.",
           sentence: "statement",
           to: "vendor",
-          verbs: ["can"],
+          verbs: [],
           warnings: ["word-for-word", "register"],
           replies: ["Coming!", "What would you like?"],
           localUse:
-            "Call out the family word, usually older sibling. A raised hand and eye contact work too.",
+            "People often call out the family word first. A raised hand and eye contact work too.",
         },
         {
           id: "whats-good",
@@ -122,8 +122,21 @@ export const streetFood: MapTopic = {
           replies: ["Is spring onion okay?", "I've already put it in."],
         },
         {
+          id: "holy-basil-and-egg",
+          meaning: "Holy basil with minced pork and a fried egg, please.",
+          intent:
+            "Order the best-known lunch in Thailand the way locals do: only the names, holy basil, minced pork, fried egg. No word for stir-fry, no opening request word and no count.",
+          hint: "The tip, in exactly these words: It usually comes spicy. If you do not want that, add mâi pèt, not spicy.",
+          sentence: "statement",
+          to: "vendor",
+          verbs: [],
+          warnings: [],
+          replies: ["How spicy?", "Eat here or take away?"],
+        },
+        {
           id: "order-holy-basil",
           meaning: "Holy basil stir-fry with minced pork, no chili, and a fried egg, please.",
+          fullerVersionOf: "holy-basil-and-egg",
           intent:
             'Ordering a whole dish with changes, in one sentence, at a street food stall. Say "Holy basil stir-fry with minced pork, no chili, and a fried egg, please." as one order: the dish, then no chili, then add a fried egg, with no opening request word and no count.',
           sentence: "statement",
@@ -212,8 +225,10 @@ export const streetFood: MapTopic = {
         },
         {
           id: "too-spicy",
-          meaning: "This is too spicy for me!",
-          intent: "Say with good humour that the dish is hotter than you can eat.",
+          meaning: "It's a bit too spicy.",
+          intent:
+            'Say kindly that a dish is hotter than you like. The same pattern as "It is a bit expensive": the word, too much, a little.',
+          hint: "The tip, in exactly these words: Pèt bpai means too spicy. To order it milder, say pèt nɔ́ɔi nɔ̀i instead, which means a bit less spicy.",
           sentence: "statement",
           to: "vendor",
           verbs: [],
@@ -221,11 +236,24 @@ export const streetFood: MapTopic = {
           replies: ["Would you like some water?", "I only put in one chili!"],
         },
         {
-          id: "didnt-order-this",
+          id: "not-my-order",
           meaning: "I didn't order this.",
           intent:
+            "Say that a wrong dish has arrived, in the short everyday line: this thing, did not order. Nothing else.",
+          hint: "The tip, in exactly these words: Point at the dish and do not start eating it.",
+          sentence: "statement",
+          to: "vendor",
+          verbs: [],
+          warnings: ["word-for-word"],
+          replies: ["Oh, sorry about that!", "What did you order?"],
+        },
+        {
+          id: "didnt-order-this",
+          meaning: "Excuse me, I didn't order this.",
+          fullerVersionOf: "not-my-order",
+          intent:
             'Say kindly that a wrong dish has arrived, without blaming anyone. Open softly, with the everyday "excuse me". Beware: the word that means "can" after a verb means "did" before one.',
-          hint: "Keep the line, the Word Meanings and the replies. The tip: point at the dish and do not start eating it. Before an action, mâi dâai means did not; after it, it means cannot.",
+          hint: "The tip says that this is the more polite version, because it starts with excuse me. It keeps the note on mâi dâai from the current card.",
           sentence: "statement",
           to: "vendor",
           verbs: [],
