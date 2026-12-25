@@ -351,13 +351,14 @@ describe("polite particles", () => {
             const number = numeralsIn(readings[pick % readings.length] ?? "");
             const words = [...before, ...number, ...after, ...(ending ? [ending] : [])];
             const line: Line = { words, spaces: [], polite: true };
-            const text = JSON.stringify({ line: written(line) });
+            const text = JSON.stringify({ line: written(line, true) });
             const check = checkPrice({ ...priceBrief, amount, reading }, text);
             expect(check).toMatchObject({ ok: true, item: { amount } });
             if (!check.ok) return;
+            const wordMeanings = meaningsOf(line);
             expect(check.item.lines).toEqual({
-              male: spokenByMan(line),
-              female: spokenByWoman(line, false),
+              male: { ...spokenByMan(line), wordMeanings },
+              female: { ...spokenByWoman(line, false), wordMeanings },
             });
             for (const wrong of [amount - 1, amount + 1, amount * 10, other]) {
               if (wrong === amount || wrong < 1 || wrong > 9999) continue;

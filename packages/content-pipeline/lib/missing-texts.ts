@@ -1,3 +1,4 @@
+import type { PriceItem } from "@streetthai/content";
 import { verdicts } from "./data/library-map/verdicts.ts";
 import {
   isWanted,
@@ -24,8 +25,8 @@ export class UnknownItemError extends Error {
 
 /**
  * The items a writer must write, each with its reasons: those without a text, those whose text fails
- * today's checks, the blind review or the native speaker, those the owner wants changed, phrases of the
- * map published before there were Word Meanings, and those in `rewrite`. Held and cut items wait.
+ * today's checks, the blind review or the native speaker, those the owner wants changed, prices and phrases
+ * of the map published before there were Word Meanings, and those in `rewrite`. Held and cut items wait.
  */
 export function missingTexts(library: Library, rewrite: readonly string[] = []): WriterReasons {
   const items = libraryItems(library);
@@ -67,6 +68,7 @@ function reasonsFor(item: LibraryItem, { reviews }: Library): readonly string[] 
  * again only while its Thai is equal.
  */
 function wordMeaningReasons({ id, card, topic }: LibraryItem): readonly string[] {
+  if (card !== undefined && "amount" in card) return priceMeaningReasons(card);
   if (card === undefined || !("replyVariants" in card) || topic.id === beforeTheMap) return [];
   if (card.lines.male.wordMeanings !== undefined) return [];
   const verdict = verdicts.find((each) => each.id === id)?.verdict;
@@ -76,6 +78,14 @@ function wordMeaningReasons({ id, card, topic }: LibraryItem): readonly string[]
   }
   return [
     "The published card has no Word Meanings. Write it again with a meaning for each word of the line, and keep its Thai, Sound Spelling, replies and meanings exactly. Change its tip only where the tip is wrong or unclear. The card says:",
+    ...saidText(card),
+  ];
+}
+
+function priceMeaningReasons(card: PriceItem): readonly string[] {
+  if (Object.values(card.lines).every(({ wordMeanings }) => wordMeanings !== undefined)) return [];
+  return [
+    "The published price has no Word Meanings. Write it again with a meaning for each word, split into words as the rules say. Keep its Thai and the Sound Spelling and tone of each syllable exactly, because its clips are kept. The price says:",
     ...saidText(card),
   ];
 }

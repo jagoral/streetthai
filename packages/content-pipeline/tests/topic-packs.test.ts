@@ -2,6 +2,7 @@ import { parseStudioPack, type PhraseAccess, type StudioPack } from "@streetthai
 import { describe, expect, test } from "vitest";
 import {
   accessChanges,
+  checkPrice,
   ApprovedLibrary,
   confirmedNotes,
   cultureNoteHash,
@@ -14,7 +15,7 @@ import {
   type Library,
   type Topic,
 } from "../index.ts";
-import { generated, generatedPack, textPack } from "./builders.ts";
+import { fortyBaht, generated, generatedPack, generatedPrice, textPack } from "./builders.ts";
 import {
   decided,
   libraryOf,
@@ -23,6 +24,7 @@ import {
   reviewed,
   settled,
   topicBase,
+  aiApproved,
 } from "./library-builders.ts";
 
 const [card] = parseStudioPack(generatedPack()).phrases;
@@ -398,6 +400,49 @@ test("prices and dishes have a pack without a Topic", () => {
   });
   expect(refreshed(library([pack]), "food")).toEqual(pack);
   expect(library([pack]).manifest.topics).toEqual([expect.objectContaining(topicBase)]);
+});
+
+describe("a published price", () => {
+  const checked = checkPrice(fortyBaht, generatedPrice());
+  if (!checked.ok) throw new TypeError("the fixture is no price");
+  const { item } = checked;
+  const clip = { url: "https://audio.example/forty.mp3", source: "preview" } as const;
+  const published = {
+    ...item,
+    lines: Object.fromEntries(
+      Object.entries(item.lines).map(([voice, { wordMeanings: _meanings, syllables, ...line }]) => [
+        voice,
+        { ...line, clip, syllables: syllables.map((each) => ({ ...each, joinsNext: false })) },
+      ]),
+    ),
+  };
+  const pack = parseStudioPack({
+    ...taxi,
+    id: "food",
+    topic: undefined,
+    phrases: [],
+    prices: [published],
+  });
+  const start = library([pack]);
+  const written = { ...start, texts: new Map([["baht-40", generatedPrice()]]) };
+
+  test("takes the words and Word Meanings of its approved text and keeps its clips", () => {
+    const [price] = refreshed(aiApproved(written), "food").prices;
+    for (const voice of ["male", "female"] as const) {
+      expect(price?.lines[voice]).toEqual({ ...item.lines[voice], clip });
+    }
+    expect(price?.lines.male?.wordMeanings).toEqual(["forty", "baht"]);
+  });
+
+  test("stays as it is until its text is approved", () => {
+    expect(refreshed(written, "food").prices).toEqual(pack.prices);
+  });
+
+  test("stays as it is when the text says something else, which has to be recorded", () => {
+    const line = generatedPrice().replace('"line":"', '"line":"ทั้งหมด=táng:h-mòt:l=in_total ');
+    const longer = { ...start, texts: new Map([["baht-40", line]]) };
+    expect(refreshed(aiApproved(longer), "food").prices).toEqual(pack.prices);
+  });
 });
 
 test("a dish gets a new description without new audio", () => {

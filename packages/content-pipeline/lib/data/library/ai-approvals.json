@@ -284,6 +284,388 @@
     ],
     "date": "2026-12-25"
   },
+  "baht-100": {
+    "textHash": "505e3dd287e862a46589eae34e73e6131f78433529fb9523c086fba14b03b980",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "No dictionary we have knows \"นึง\", which we spell nʉng.",
+      "Film subtitles have these words far more often in the order \"ตัว นี้ หนึ่ง ร้อย\".",
+      "Street reader (Claude Sonnet 5.6) would say \"ตัวละร้อยครับ\"."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "baht-105": {
+    "textHash": "cfaf81e915219a43edbc69a603386648ed7adfde0432519b24bbac05b79c2faf",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ทั้งหมดร้อยห้าบาทครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "baht-120": {
+    "textHash": "45f1ea13a10225d45b6ea33a5a1fb249b501435d785c3fbd4afbf116f6c8c64b",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "baht-1200": {
+    "textHash": "567b4b14558b9aa3e2ff471b4792f7b26357efcfe7386bd99a11796c2bec4754",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "The opening words sound like a written fee for private tuition. A gym worker would sooner say \"one-to-one\" and give the price per session or per hour.",
+      "The Word Meanings end in \"thousand, two\", which a beginner adds up to 1,002, while the card says 1,200. In this short reading the last digit counts hundreds, so its meaning should say so, such as \"two (hundred)\".",
+      "Street reader (Claude Sonnet 5.6) would say \"ครั้งละพันสองครับ\"."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 1,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 1
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "baht-14": {
+    "textHash": "f5ca74d91fd1744de642e2ff2821b0105c8691c03440dc222a4842b4e418f138",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"สิบสี่บาทครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "baht-15": {
+    "textHash": "16c9798bccd347e04449bebbeb671af16976756c5a4a1b4da0d8f6f9079486d7",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"สิบห้าบาทครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "baht-150": {
+    "textHash": "6753d52cf41a384e0f749a049dcc69c7a290567786f40a554423eddae4d1afbf",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "A market vendor would normally leave out the word for \"one\" before \"hundred\" here. The full form is correct and clear, but it sounds like a careful cashier, and the shorter form cannot be misheard as another price.",
+      "Street reader (Claude Sonnet 5.6) would say \"ร้อยห้าสิบบาทครับ\"."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 1,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "baht-1500": {
+    "textHash": "62c7320abf13b0a8997211f68fe78119e29dc04b6814eda1c6ff16dad03747dc",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "The Word Meanings end in \"thousand, five\", which a beginner adds up to 1,005, while the card says 1,500. In this short reading the last digit counts hundreds, so its meaning should say so, such as \"five (hundred)\".",
+      "Street reader (Claude Sonnet 5.6) would say \"คืนละพันห้าครับ\"."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 1
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "baht-16": {
+    "textHash": "c6663b7433c3cd98e58ca137a6ab91e1c18a8616d826f39f61a60a345fade1e8",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"สิบหกบาทครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "baht-20": {
+    "textHash": "bd6d4f264cd992dbc65d35824f04b6dd83c291eeab13908a0fbdf88ffecff15a",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ยี่สิบบาทครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "baht-21": {
+    "textHash": "6e4d01c14b0ef11d1fccf9fb81a3490cade596301da85c803db8e4fce8c5f6be",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ยี่สิบเอ็ดบาทครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "baht-250": {
+    "textHash": "abcb41f5f0c6a6d3833a6f002c04a450fbca300e717945acb1f03e8cad5c7e79",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ชั่วโมงละสองร้อยห้าสิบครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "baht-40": {
+    "textHash": "dff3c243f19926a026890f71370f5a5b3be9a572188858d63d11c772d07cf2b0",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"สี่สิบบาทครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "baht-50": {
+    "textHash": "fe44ba0300e3e3122ecf565a37b042802f2c14d06fa409a4eb60e5f9b5ba22b3",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ห้าสิบบาทครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "baht-60": {
+    "textHash": "93924a5e681491466fde9ec1fcb6065d0b49a26cc936e331e672eedb6db95df8",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"หกสิบบาทครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
+  "baht-95": {
+    "textHash": "9f2ca9f31aad481a5d7942a2968fa4813c05dcd36d12ef9903ae05f423c61095",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-25"
+  },
   "be-careful": {
     "textHash": "2602b5d27dcb2739c99b337dbf15899e1ef866b4cd9e2b5bf93767ba2144efc2",
     "verdict": "approve",

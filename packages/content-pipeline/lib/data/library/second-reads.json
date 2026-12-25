@@ -531,6 +531,422 @@
       "date": "2026-12-25"
     }
   ],
+  "baht-100": [
+    {
+      "textHash": "505e3dd287e862a46589eae34e73e6131f78433529fb9523c086fba14b03b980",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ตัวละร้อยครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "505e3dd287e862a46589eae34e73e6131f78433529fb9523c086fba14b03b980",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "This [item using classifier ตัว, e.g. shirt/garment] is 100 [baht]; fine (ร้อยนึง is natural everyday spoken Thai for 100).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "baht-105": [
+    {
+      "textHash": "cfaf81e915219a43edbc69a603386648ed7adfde0432519b24bbac05b79c2faf",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ทั้งหมดร้อยห้าบาทครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "cfaf81e915219a43edbc69a603386648ed7adfde0432519b24bbac05b79c2faf",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "The total is 105 baht; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "baht-120": [
+    {
+      "textHash": "45f1ea13a10225d45b6ea33a5a1fb249b501435d785c3fbd4afbf116f6c8c64b",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ทั้งหมดร้อยยี่ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "45f1ea13a10225d45b6ea33a5a1fb249b501435d785c3fbd4afbf116f6c8c64b",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "The total is 120 [baht]; fine (ร้อยยี่ is natural everyday spoken shorthand for 120).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "baht-1200": [
+    {
+      "textHash": "567b4b14558b9aa3e2ff471b4792f7b26357efcfe7386bd99a11796c2bec4754",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ครั้งละพันสองครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "567b4b14558b9aa3e2ff471b4792f7b26357efcfe7386bd99a11796c2bec4754",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "The private lesson fee is 1,200 [baht]; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "baht-14": [
+    {
+      "textHash": "f5ca74d91fd1744de642e2ff2821b0105c8691c03440dc222a4842b4e418f138",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "สิบสี่บาทครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "f5ca74d91fd1744de642e2ff2821b0105c8691c03440dc222a4842b4e418f138",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "This one is 14 baht; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "baht-15": [
+    {
+      "textHash": "16c9798bccd347e04449bebbeb671af16976756c5a4a1b4da0d8f6f9079486d7",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "สิบห้าบาทครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "16c9798bccd347e04449bebbeb671af16976756c5a4a1b4da0d8f6f9079486d7",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "The snack/sweet is 15 baht; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "baht-150": [
+    {
+      "textHash": "6753d52cf41a384e0f749a049dcc69c7a290567786f40a554423eddae4d1afbf",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ร้อยห้าสิบบาทครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "6753d52cf41a384e0f749a049dcc69c7a290567786f40a554423eddae4d1afbf",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "This [item using classifier ใบ, e.g. bag, hat, cup, bowl] is 150 baht; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "baht-1500": [
+    {
+      "textHash": "62c7320abf13b0a8997211f68fe78119e29dc04b6814eda1c6ff16dad03747dc",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "คืนละพันห้าครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "62c7320abf13b0a8997211f68fe78119e29dc04b6814eda1c6ff16dad03747dc",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "The room rate is 1,500 [baht] per night; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "baht-16": [
+    {
+      "textHash": "c6663b7433c3cd98e58ca137a6ab91e1c18a8616d826f39f61a60a345fade1e8",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "สิบหกบาทครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "c6663b7433c3cd98e58ca137a6ab91e1c18a8616d826f39f61a60a345fade1e8",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "This one is 16 baht; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "baht-20": [
+    {
+      "textHash": "bd6d4f264cd992dbc65d35824f04b6dd83c291eeab13908a0fbdf88ffecff15a",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ยี่สิบบาทครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "bd6d4f264cd992dbc65d35824f04b6dd83c291eeab13908a0fbdf88ffecff15a",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "This bottle is 20 baht; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "baht-21": [
+    {
+      "textHash": "6e4d01c14b0ef11d1fccf9fb81a3490cade596301da85c803db8e4fce8c5f6be",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ยี่สิบเอ็ดบาทครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "6e4d01c14b0ef11d1fccf9fb81a3490cade596301da85c803db8e4fce8c5f6be",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "The total is 21 baht; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "baht-250": [
+    {
+      "textHash": "abcb41f5f0c6a6d3833a6f002c04a450fbca300e717945acb1f03e8cad5c7e79",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชั่วโมงละสองร้อยห้าสิบครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "abcb41f5f0c6a6d3833a6f002c04a450fbca300e717945acb1f03e8cad5c7e79",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Foot massage is 250 baht per hour; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "baht-40": [
+    {
+      "textHash": "dff3c243f19926a026890f71370f5a5b3be9a572188858d63d11c772d07cf2b0",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "สี่สิบบาทครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "dff3c243f19926a026890f71370f5a5b3be9a572188858d63d11c772d07cf2b0",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "This dish/plate is 40 baht; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "baht-50": [
+    {
+      "textHash": "fe44ba0300e3e3122ecf565a37b042802f2c14d06fa409a4eb60e5f9b5ba22b3",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ห้าสิบบาทครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "fe44ba0300e3e3122ecf565a37b042802f2c14d06fa409a4eb60e5f9b5ba22b3",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "The noodles are 50 baht; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "baht-60": [
+    {
+      "textHash": "93924a5e681491466fde9ec1fcb6065d0b49a26cc936e331e672eedb6db95df8",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "หกสิบบาทครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "93924a5e681491466fde9ec1fcb6065d0b49a26cc936e331e672eedb6db95df8",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Iced coffee is 60 baht; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "baht-95": [
+    {
+      "textHash": "9f2ca9f31aad481a5d7942a2968fa4813c05dcd36d12ef9903ae05f423c61095",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เก้าสิบห้าบาทครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "9f2ca9f31aad481a5d7942a2968fa4813c05dcd36d12ef9903ae05f423c61095",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "95 baht; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
   "be-careful": [
     {
       "textHash": "2602b5d27dcb2739c99b337dbf15899e1ef866b4cd9e2b5bf93767ba2144efc2",

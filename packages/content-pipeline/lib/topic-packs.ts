@@ -3,8 +3,10 @@ import {
   type PackTopic,
   type PackWordSet,
   type StudioPack,
+  type VendorLine,
+  voices,
 } from "@streetthai/content";
-import { cardsOf, refusedCards } from "./library-item.ts";
+import { cardsOf, libraryItems, refusedCards, type LibraryItem } from "./library-item.ts";
 import type { Library } from "./library.ts";
 import type { LibraryCard } from "./map-lines.ts";
 import type { Topic } from "./parse/manifest.ts";
@@ -24,14 +26,17 @@ export class LostCardError extends Error {
  * The published packs as the manifest and the owner's decisions have them now. It moves each card to its
  * Topic with its clips and leaves held ones as Learners have them. A cut card goes, but one with a
  * replacement stays until Learners have the replacement, or until that is cut too. A card whose Thai the
- * native speaker refused goes at once. Replies get their checked Word Meanings. It writes no text and records nothing, so a new
+ * native speaker refused goes at once. Replies get their checked Word Meanings, and prices the words of
+ * their approved text. It writes no text and records nothing, so a new
  * label, story or place needs no audio. A Topic without a published card has no pack.
  */
 export function refreshedPacks(library: Library): readonly StudioPack[] {
+  const texts = new Map(libraryItems(library).map((item) => [item.id, item]));
   const cards = new Map(
     library.published
       .flatMap(cardsOf)
-      .map(([id, card]) => [id, withReplyMeanings(card, library.replyMeanings)] as const),
+      .map(([id, card]) => [id, withReplyMeanings(card, library.replyMeanings)] as const)
+      .map(([id, card]) => [id, withPriceWords(card, texts.get(id))] as const),
   );
   const items = library.manifest.topics.flatMap((topic) => topic.items);
   const inManifest = new Set(items.map(({ id }) => id));
@@ -122,6 +127,32 @@ interface WaitingCut {
 function described(card: LibraryCard, item: Topic["items"][number]): LibraryCard {
   if (item.kind !== "dish" || !("slug" in card)) return card;
   return { ...card, description: item.description };
+}
+
+/**
+ * A price with the words and Word Meanings of its approved text, when that sounds the same syllable for
+ * syllable. Its clips and their times then fit as they are.
+ */
+function withPriceWords(card: LibraryCard, item: LibraryItem | undefined): LibraryCard {
+  const text = item?.card;
+  if (!("amount" in card) || text === undefined || !("amount" in text)) return card;
+  if (item?.state !== "approved" && item?.ai?.verdict !== "approve") return card;
+  const lines = voices.flatMap((voice) => {
+    const [line, written] = [card.lines[voice], text.lines[voice]];
+    if (line === undefined || written === undefined || !soundsSame(line, written)) return [];
+    const { syllables, wordMeanings } = written;
+    return [[voice, { ...line, syllables, wordMeanings }] as const];
+  });
+  if (lines.length !== Object.keys(card.lines).length) return card;
+  return { ...card, lines: Object.fromEntries(lines) };
+}
+
+function soundsSame(line: VendorLine, other: VendorLine): boolean {
+  return soundsOf(line) === soundsOf(other);
+}
+
+function soundsOf({ thai, syllables }: VendorLine): string {
+  return JSON.stringify([thai, syllables.map(({ soundSpelling, tone }) => [soundSpelling, tone])]);
 }
 
 interface Published {

@@ -36,8 +36,8 @@ export const fortyBaht: PriceBrief = {
   situation: "At a stall",
 };
 
-export function generatedPrice(number = "สี่สิบ=sìi:l-sìp:l"): string {
-  return JSON.stringify({ line: `${number} บาท=bàat:l *` });
+export function generatedPrice(number = "สี่สิบ=sìi:l-sìp:l=forty"): string {
+  return JSON.stringify({ line: `${number} บาท=bàat:l=baht *` });
 }
 
 export const marketWord: WordBrief = {
@@ -108,7 +108,11 @@ function packOf(finish: FinishLine, overrides: Record<string, unknown>) {
         id: "baht-40",
         status: "generated",
         amount: 40,
-        lines: voiced("baht-40", krápLine, kâLine),
+        lines: voiced(
+          "baht-40",
+          { ...krápLine, wordMeanings: [] },
+          { ...kâLine, wordMeanings: [] },
+        ),
       },
     ],
     dishes: [
@@ -151,6 +155,7 @@ interface BuiltLine {
   readonly thai: string;
   readonly particle: string;
   readonly syllables: readonly BuiltSyllable[];
+  readonly wordMeanings?: readonly string[];
 }
 
 const krápLine = {

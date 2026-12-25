@@ -313,13 +313,23 @@ describe("checkPrice", () => {
     });
   });
 
+  test("rejects a price with a word nobody explains", () => {
+    const check = checkPrice(fortyBaht, generatedPrice("สี่สิบ=sìi:l-sìp:l"));
+    expect(check).toEqual({
+      ok: false,
+      problems: [expect.stringContaining('give the meaning of "สี่สิบ"')],
+    });
+  });
+
   test("rejects a line that says another amount", () => {
     expect(checkPrice({ ...fortyBaht, amount: 14 }, generatedPrice()).ok).toBe(false);
   });
 
   test("rejects a second number, straight after the right one or after baht", () => {
-    expect(checkPrice(fortyBaht, generatedPrice("สี่สิบห้า=sìi:l-sìp:l-hâa:f")).ok).toBe(false);
-    const text = generatedPrice().replace("*", "ห้า=hâa:f *");
+    expect(checkPrice(fortyBaht, generatedPrice("สี่สิบห้า=sìi:l-sìp:l-hâa:f=forty-five")).ok).toBe(
+      false,
+    );
+    const text = generatedPrice().replace("*", "ห้า=hâa:f=five *");
     expect(checkPrice(fortyBaht, text)).toMatchObject({
       ok: false,
       problems: [expect.any(String)],
