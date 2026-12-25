@@ -91,7 +91,7 @@ describe("a Topic on a phone", () => {
     expect(app.audio.started).toEqual([]);
   });
 
-  test("Start goes on after the phrase that was opened last, and after the last one at the first", async () => {
+  test("Start opens the first phrase that is new, and goes through the Topic again once all are known", async () => {
     const app = await open("/topics/greetings");
     for (const [opened, next] of [
       ["how-much", "Start: I'll take it to go, please"],

@@ -23,8 +23,8 @@ test("the index route hydrates in the stored theme, signed in, without a hydrati
     localStorage.setItem("theme", "dark");
     localStorage.setItem("streetthai.started.v1", "1");
     localStorage.setItem(
-      "streetthai.places.v1",
-      JSON.stringify({ opened: { "first-days": "how-much" }, freeTopicId: "first-days" }),
+      "streetthai.places.v2",
+      JSON.stringify({ opened: ["how-much"], recent: ["how-much"] }),
     );
   });
 

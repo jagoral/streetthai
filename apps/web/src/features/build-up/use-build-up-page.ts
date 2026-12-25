@@ -62,7 +62,7 @@ export function useBuildUpPage(): BuildUpPage {
     opensWithReply,
     keepStep,
     openScene() {
-      const phrase = topic && scene && startOfScene(scene, places.read().opened[topic.id]);
+      const phrase = topic && scene && startOfScene(scene, places.read());
       if (phrase === undefined) return;
       void navigate({ to: "/phrases/$id", params: { id: phrase.id } });
     },

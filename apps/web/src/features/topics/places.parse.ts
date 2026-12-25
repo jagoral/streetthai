@@ -5,19 +5,13 @@ import type { Places } from "./places.ts";
 export function parsePlaces(kept: string | null): Places | undefined {
   if (kept === null) return undefined;
   try {
-    const { opened, topicId, freeTopicId } = placesSchema.parse(JSON.parse(kept));
-    return {
-      opened,
-      ...(topicId === undefined ? {} : { topicId }),
-      ...(freeTopicId === undefined ? {} : { freeTopicId }),
-    };
+    return placesSchema.parse(JSON.parse(kept));
   } catch {
     return undefined;
   }
 }
 
 const placesSchema = z.object({
-  opened: z.record(z.string(), z.string()),
-  topicId: z.string().optional(),
-  freeTopicId: z.string().optional(),
+  opened: z.array(z.string()),
+  recent: z.array(z.string()),
 });

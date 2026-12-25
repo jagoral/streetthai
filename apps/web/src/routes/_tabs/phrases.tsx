@@ -9,6 +9,7 @@ import {
 } from "../../features/learner/use-learner-voice.ts";
 import { usePhraseCards } from "../../features/phrases/use-phrase-cards.ts";
 import { useSavedRows } from "../../features/saved/use-saved.tsx";
+import { topicOpenedLast } from "../../features/topics/next-phrase.ts";
 import { usePlaces } from "../../features/topics/places.ts";
 import { loadRowCards } from "../../features/topics/topic-cards.ts";
 import { topicsList } from "../../features/topics/topic-words.ts";
@@ -76,7 +77,7 @@ function PhrasesOnDesktop() {
   const topic =
     topicOf(stage.lastOpen.get(visit)) ??
     topicOf(stage.lastOpen.get(topicsList)) ??
-    topicOf(here.topicId) ??
+    topicOpenedLast(content.topics, here) ??
     content.topics[0];
   const shownId = topic?.id;
   useEffect(() => {

@@ -177,7 +177,7 @@ test("More on the last step explains the large line word by word, theirs or your
 });
 
 test("Next on the last step opens the Scene, and does not move the Learner's place", async () => {
-  const kept = JSON.stringify({ opened: { "first-days": "how-much" }, topicId: "first-days" });
+  const kept = JSON.stringify({ opened: ["how-much"], recent: ["how-much"] });
   const local = new Map([[placesKey, kept]]);
   const app = await mountApp("/phrases/build/can#4", { content, local });
   const skip = page.getByRole("button", { name: "Next, to the Scene" });

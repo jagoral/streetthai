@@ -16,10 +16,11 @@ export interface NextPhrase {
 }
 
 /**
- * What Home shows. It goes on after the last phrase that was opened, into the next Scene and the next
- * Topic. Paid Topics count with paid access only; without it, or while access is not known, Home goes on
- * in the last free Topic. After the last phrase of the last Topic it takes up the first Topic that is not
- * finished, and when there is none it starts again. Home never sells.
+ * What Home shows. It goes on after the phrase that was opened for the first time last, into the next Scene
+ * and the next Topic, and passes by every phrase that was opened before. While one is left to open, looking
+ * back changes nothing. Paid Topics count with paid access only; without it, or while access is not known,
+ * Home goes on in the free Topics. At the end it takes up what was passed over. Once every phrase was
+ * opened, it goes through them again, on from the one that was opened last. Home never sells.
  */
 export function nextOnHome(
   topics: readonly TopicSummary[],
@@ -27,15 +28,7 @@ export function nextOnHome(
   hasPaidAccess: boolean,
 ): NextPhrase | undefined {
   const open = topics.filter(({ access }) => hasPaidAccess || access === "free");
-  const lastId = hasPaidAccess ? places.topicId : places.freeTopicId;
-  const at = open.findIndex(({ id }) => id === lastId);
-  const last = open[at];
-  if (last === undefined) return firstUnfinished(open, places);
-  const following = open[at + 1];
-  return (
-    phraseAfterPlace(last, places) ??
-    (following === undefined ? firstUnfinished(open, places) : startOfTopic(following, places))
-  );
+  return phraseToOpen(open.flatMap(phrasesIn), places);
 }
 
 /** What follows on Home once `next` was opened. */
@@ -48,47 +41,56 @@ export function followingOnHome(
   return nextOnHome(topics, placesAfter(places, phrase), hasPaidAccess);
 }
 
-/** What Start of a Topic opens: the phrase after the last one that was opened, or the first again. */
+/** What Start of a Topic opens. It goes through the Topic as Home goes through all of them. */
 export function startOfTopic(topic: TopicSummary, places: Places): NextPhrase | undefined {
-  return phraseAfterPlace(topic, places) ?? phraseAt(topic, 0);
+  return phraseToOpen(phrasesIn(topic), places);
+}
+
+/** What a Build-up opens in the Scene it belongs to. It goes through the Scene as Home goes through all. */
+export function startOfScene({ phrases }: SceneSummary, places: Places): PhraseSummary | undefined {
+  return phraseToOpen(
+    phrases.map((phrase) => ({ phrase })),
+    places,
+  )?.phrase;
+}
+
+/** The Topic of the phrase that was opened last. */
+export function topicOpenedLast(
+  topics: readonly TopicSummary[],
+  { recent }: Places,
+): TopicSummary | undefined {
+  const walk = topics.flatMap(phrasesIn);
+  return walk[latestIn(walk, recent)]?.topic;
 }
 
 /**
- * What a Build-up opens in the Scene it belongs to: the phrase after the Learner's place when both are in
- * this Scene, else its first one.
+ * The first phrase of `walk` that was not opened yet, after the newest one that was, or else from its start.
+ * When all were opened, it is the one after the phrase of `walk` that was opened last, and after the end the
+ * first.
  */
-export function startOfScene(
-  { phrases }: SceneSummary,
-  opened: string | undefined,
-): PhraseSummary | undefined {
-  const at = phrases.findIndex(({ id }) => opened !== undefined && id === currentPhraseId(opened));
-  return at === -1 ? phrases[0] : (phrases[at + 1] ?? phrases[0]);
+function phraseToOpen<Item extends Pick<NextPhrase, "phrase">>(
+  walk: readonly Item[],
+  { opened, recent }: Places,
+): Item | undefined {
+  const known = new Set(opened.map((id) => currentPhraseId(id)));
+  const isNew = ({ phrase }: Item) => !known.has(phrase.id);
+  return (
+    walk.slice(latestIn(walk, opened) + 1).find(isNew) ??
+    walk.find(isNew) ??
+    walk[latestIn(walk, recent) + 1] ??
+    walk[0]
+  );
 }
 
-/** The next phrase of a Topic, or nothing when its last phrase was opened last. */
-function phraseAfterPlace(topic: TopicSummary, { opened }: Places): NextPhrase | undefined {
-  const kept = opened[topic.id];
-  if (kept === undefined) return phraseAt(topic, 0);
-  const id = currentPhraseId(kept);
-  const phrases = topic.scenes.flatMap((scene) => scene.phrases);
-  return phraseAt(topic, phrases.findIndex((phrase) => phrase.id === id) + 1);
+/** Where the last of `ids` that is in `walk` stands there, or -1. */
+function latestIn(walk: readonly Pick<NextPhrase, "phrase">[], ids: readonly string[]): number {
+  const indexes = new Map(walk.map(({ phrase }, index) => [phrase.id, index]));
+  const latest = ids.findLast((id) => indexes.has(currentPhraseId(id)));
+  return latest === undefined ? -1 : (indexes.get(currentPhraseId(latest)) ?? -1);
 }
 
-function firstUnfinished(topics: readonly TopicSummary[], places: Places): NextPhrase | undefined {
-  for (const topic of topics) {
-    const next = phraseAfterPlace(topic, places);
-    if (next !== undefined) return next;
-  }
-  const [first] = topics;
-  return first === undefined ? undefined : phraseAt(first, 0);
-}
-
-function phraseAt(topic: TopicSummary, position: number): NextPhrase | undefined {
-  let index = position;
-  for (const scene of topic.scenes) {
-    const phrase = scene.phrases[index];
-    if (phrase !== undefined) return { topic, scene, phrase, index };
-    index -= scene.phrases.length;
-  }
-  return undefined;
+function phrasesIn(topic: TopicSummary): readonly NextPhrase[] {
+  return topic.scenes.flatMap((scene) =>
+    scene.phrases.map((phrase, index) => ({ topic, scene, phrase, index })),
+  );
 }
