@@ -1,6 +1,6 @@
 import type { PhraseGate, PhraseSummary } from "@streetthai/content";
 import { Link, useRouter, type AnyRouter } from "@tanstack/react-router";
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, type RefObject } from "react";
 import { Chevron } from "../../components/chevron.tsx";
 import { LockIcon } from "../../components/lock-icon.tsx";
 import { cn } from "../../lib/utils.ts";
@@ -31,28 +31,19 @@ export const alsoSaySlot = "also-say";
  * when it is locked. Each way back puts the focus on the row. A row or an arrow key of the list does not.
  */
 export function AlsoSay({ fuller, simple, memory, isLow }: AlsoSayProps) {
-  const { id, meaning, gate, search } = fuller;
-  const router = useRouter();
-  const row = useRef<HTMLAnchorElement>(null);
+  const { id, meaning, gate } = fuller;
+  const row = useRowFocus(simple, memory);
   const isLocked = gate === "locked";
   const words = meaning.split(" ");
   const last = words.pop();
 
-  useLayoutEffect(() => {
-    const place = memory.returnsTo;
-    memory.returnsTo = undefined;
-    const step = stepOf(router);
-    if (place?.id === simple && (place.step ?? step) === step) row.current?.focus();
-  }, [memory, router, simple]);
-
   return (
     <Link
       ref={row}
-      {...fullerLink(id, isLocked, simpleSearch({ id: simple, search }))}
+      {...fullerLink(fuller, simple)}
       resetScroll={false}
       data-slot={alsoSaySlot}
       data-stage-keys=""
-      aria-label={`You can also say: ${meaning}${isLocked ? " Needs the Thailand Pass." : ""}`}
       onClick={(event) => {
         if (isPlainClick(event) && gate === "open") memory.playNext(id);
       }}
@@ -82,6 +73,32 @@ export function AlsoSay({ fuller, simple, memory, isLow }: AlsoSayProps) {
   );
 }
 
+/** Where the row of the phrase `simple` leads, and what a screen reader says for it. */
+export function fullerLink({ id, meaning, gate, search: list }: FullerLink, simple: string) {
+  const isLocked = gate === "locked";
+  const search = simpleSearch({ id: simple, search: list });
+  const name = `You can also say: ${meaning}${isLocked ? " Needs the Thailand Pass." : ""}`;
+  return isLocked
+    ? ({ to: "/plans", search: { phrase: id, ...search }, "aria-label": name } as const)
+    : ({ to: "/phrases/$id", params: { id }, search, "aria-label": name } as const);
+}
+
+/** Gives the row of the open phrase `simple` the focus on each way back to it. */
+export function useRowFocus(
+  simple: string,
+  memory: StageMemory,
+): RefObject<HTMLAnchorElement | null> {
+  const router = useRouter();
+  const row = useRef<HTMLAnchorElement>(null);
+  useLayoutEffect(() => {
+    const place = memory.returnsTo;
+    memory.returnsTo = undefined;
+    const step = stepOf(router);
+    if (place?.id === simple && (place.step ?? step) === step) row.current?.focus();
+  }, [memory, router, simple]);
+  return row;
+}
+
 /**
  * For the page of a Fuller Version, or its offer: the browser's Back to the step before it, where the simple
  * phrase is, puts the focus on the row. Another way to the simple phrase does not.
@@ -98,12 +115,6 @@ export function useReturnToRow(simple: SimpleBehind | undefined, memory: StageMe
 function stepOf({ state }: AnyRouter): number {
   const { __TSR_index: step } = state.location.state;
   return step;
-}
-
-function fullerLink(id: string, isLocked: boolean, search: ListSearch) {
-  return isLocked
-    ? ({ to: "/plans", search: { phrase: id, ...search } } as const)
-    : ({ to: "/phrases/$id", params: { id }, search } as const);
 }
 
 const signClassName =
