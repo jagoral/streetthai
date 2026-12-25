@@ -7,7 +7,7 @@ import {
   refusedCards,
   type LibraryItem,
 } from "./library-item.ts";
-import { mergedMain } from "./library-source.ts";
+import { mergedMain, type LibrarySource } from "./library-source.ts";
 import { readLibrary, type Library } from "./library.ts";
 import type { LibraryCard } from "./map-lines.ts";
 import { nativeList } from "./native-list.ts";
@@ -196,7 +196,18 @@ export class ApprovedLibrary {
 
 /** The library as it is merged on `main`, passed through the gate. Voice and publish read nothing else. */
 export async function approvedOnMain(root: string): Promise<ApprovedLibrary> {
-  return ApprovedLibrary.open(await readLibrary(await mergedMain(root)));
+  return (await openMain(root)).library;
+}
+
+/** The approved library together with the files of `main` it was read from, fetched once. */
+export interface OpenMain {
+  readonly library: ApprovedLibrary;
+  readonly main: LibrarySource;
+}
+
+export async function openMain(root: string): Promise<OpenMain> {
+  const main = await mergedMain(root);
+  return { main, library: ApprovedLibrary.open(await readLibrary(main)) };
 }
 
 /** Why a text is not recorded, or nothing when the owner or AI approved exactly this text. */

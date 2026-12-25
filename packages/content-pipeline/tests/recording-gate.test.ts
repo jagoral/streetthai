@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { parseStudioPack } from "@streetthai/content";
@@ -354,24 +354,26 @@ describe("recording reads only what the owner merged", () => {
     expect(recorder.built).toEqual([]);
   });
 
+  /** A repository that is its own origin, so that a push is one moved branch and no second repository. */
   async function repository() {
     const root = await mkdtemp(join(tmpdir(), "library-"));
-    const origin = await mkdtemp(join(tmpdir(), "library-origin-"));
-    folders.push(root, origin);
+    folders.push(root);
     const git = (...args: string[]) =>
       execFileSync("git", ["-C", root, "-c", "user.name=t", "-c", "user.email=t@t.test", ...args], {
         stdio: "pipe",
       });
-    execFileSync("git", ["init", "--quiet", "--bare", origin]);
-    git("init", "--quiet", "--initial-branch=main");
-    git("remote", "add", "origin", origin);
+    git("init", "--quiet", "--initial-branch=work");
+    await appendFile(
+      join(root, ".git/config"),
+      `[remote "origin"]\n\turl = ${root}\n[maintenance]\n\tauto = false\n`,
+    );
     return {
       root,
       commit: () => {
         git("add", "--all");
         git("commit", "--quiet", "--no-verify", "--no-gpg-sign", "--message", "library");
       },
-      push: () => git("push", "--quiet", "origin", "main"),
+      push: () => git("branch", "--force", "main"),
     };
   }
 });
