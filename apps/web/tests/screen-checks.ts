@@ -18,6 +18,14 @@ export function swipeToNext(): void {
   }
 }
 
+/** Waits until the phrase that a swipe brings stands beside the open one. */
+export async function expectBeside(side: "before" | "after", meaning: string): Promise<void> {
+  const pane = side === "before" ? "right-full" : "left-full";
+  await expect
+    .poll(() => document.querySelector(`[data-slot="phrase-swipe"] > .${pane} h1`)?.textContent)
+    .toBe(meaning);
+}
+
 /** Long enough for a scroll event that is already due to reach its listeners. */
 export async function framesPassed(): Promise<void> {
   for (const _ of [1, 2]) await new Promise((resolve) => requestAnimationFrame(resolve));

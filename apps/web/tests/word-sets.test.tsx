@@ -10,7 +10,9 @@ import {
   expectNoOverlap,
   expectReadable,
   expectTargets,
+  framesPassed,
   settle,
+  swipeToNext,
 } from "./screen-checks.ts";
 import { catalogOf, clipOf, wordSetCatalog, wordSetPacks } from "./word-set-library.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
@@ -172,7 +174,7 @@ describe("one set", () => {
     await expect.element(alert).not.toBeInTheDocument();
   });
 
-  test("the last row opens the phrase, and Back returns to the same place, also from its replies", async () => {
+  test("the last row opens the phrase, a swipe stays with it, and Back and Done return to the same place", async () => {
     const app = await open("/phrases/words/fruits", withPass);
     const last = page.getByRole("link", { name: /^Use “mango” in a phrase/ });
     await expect.element(last).toBeVisible();
@@ -183,10 +185,17 @@ describe("one set", () => {
     await expect.element(heading("I like mango best")).toBeVisible();
     await page.getByRole("link", { name: /They may say/ }).click();
     await page.getByRole("link", { name: "Back to the phrase" }).click();
-    await page.getByRole("link", { name: "Back to Fruit" }).click();
-    await expect.element(heading("Fruit")).toBeInTheDocument();
-    expect(app.address()).toBe("/phrases/words/fruits");
-    await expect.poll(() => Math.abs(window.scrollY - place)).toBeLessThan(2);
+    for (const way of ["Back to Fruit", "Done"]) {
+      swipeToNext();
+      await framesPassed();
+      await expect.element(heading("I like mango best")).toBeVisible();
+      await page.getByRole("link", { name: way, exact: true }).click();
+      await expect.element(heading("Fruit")).toBeInTheDocument();
+      expect(app.address()).toBe("/phrases/words/fruits");
+      await expect.poll(() => Math.abs(window.scrollY - place)).toBeLessThan(2);
+      await expect.element(last).toHaveFocus();
+      if (way !== "Done") await last.click();
+    }
   });
 
   test("the way to the sounds names the letters of the set, and stays one name for a screen reader", async () => {

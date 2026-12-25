@@ -145,7 +145,7 @@ test("the player plays the learner's line, and a preview clip is labelled on the
   await expect.element(play).toHaveAttribute("aria-pressed", "false");
 });
 
-test("the card offers only Back, More, They may say, Slower and Play", async () => {
+test("the card offers only Back, More, They may say, Slower, Play and the way on", async () => {
   const card = await longestCard();
   const [reply] = card.replyVariants;
   if (reply === undefined) throw new Error("the card has no Reply Variants");
@@ -161,6 +161,7 @@ test("the card offers only Back, More, They may say, Slower and Play", async () 
     `They may say ${asTitle(reply.meaning)}`,
     "Slower",
     "Play your line",
+    "Done",
   ]);
 });
 

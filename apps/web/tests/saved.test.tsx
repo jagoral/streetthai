@@ -12,6 +12,7 @@ import {
   framesPassed,
   rgb,
   settle,
+  expectBeside,
   swipeToNext,
 } from "./screen-checks.ts";
 
@@ -218,13 +219,13 @@ test("in Saved the neighbours pass over a locked phrase, and a removed one keeps
   const app = await mountApp("/phrases/pay-cash?list=saved", {
     saved: ["how-much", "less-spicy", "pay-cash", "delicious"],
   });
-  await expect.element(neighbour("Previous phrase: It was really delicious")).toBeInTheDocument();
-  await expect.element(neighbour("Next phrase: How much is this?")).toBeInTheDocument();
+  await expectBeside("before", "It was really delicious");
+  await expectBeside("after", "How much is this?");
   await save.click();
   await expect.element(save).toHaveAttribute("aria-pressed", "false");
   await expect.poll(app.stored).toEqual(["delicious", "less-spicy", "how-much"]);
-  await expect.element(neighbour("Previous phrase: It was really delicious")).toBeInTheDocument();
-  await expect.element(neighbour("Next phrase: How much is this?")).toBeInTheDocument();
+  await expectBeside("before", "It was really delicious");
+  await expectBeside("after", "How much is this?");
   await save.click();
   await expect.poll(app.stored).toEqual(["delicious", "pay-cash", "less-spicy", "how-much"]);
 });
@@ -352,15 +353,27 @@ test("a swipe in Saved opens the next open phrase, still inside Saved", async ()
   const app = await mountApp("/phrases/pay-cash?list=saved", {
     saved: ["how-much", "less-spicy", "pay-cash"],
   });
-  await expect.element(neighbour("Next phrase: How much is this?")).toBeInTheDocument();
+  await expectBeside("after", "How much is this?");
   swipeToNext();
   await expect.element(heading("How much is this?")).toBeVisible();
   expect(app.address()).toBe("/phrases/how-much?list=saved");
 });
 
+test("in Saved Next phrase goes on inside the list, and Done leads back to the row that was open last", async () => {
+  const app = await mountApp("/phrases/pay-cash?list=saved", {
+    saved: ["how-much", "less-spicy", "pay-cash"],
+  });
+  await page.getByRole("link", { name: "Next phrase", exact: true }).click();
+  await expect.element(heading("How much is this?")).toBeVisible();
+  expect(app.address()).toBe("/phrases/how-much?list=saved");
+  await page.getByRole("link", { name: "Done", exact: true }).click();
+  await expect.element(heading("Saved")).toBeVisible();
+  await expect.element(page.getByRole("link", { name: "Open: How much is this?" })).toHaveFocus();
+});
+
 test("a press on Save while a swipe takes the phrase away leaves that phrase saved", async () => {
   await mountApp("/phrases/pay-cash?list=saved", { saved: ["how-much", "pay-cash"] });
-  await expect.element(neighbour("Next phrase: How much is this?")).toBeInTheDocument();
+  await expectBeside("after", "How much is this?");
   const bookmark = save.element();
   swipeToNext();
   bookmark.dispatchEvent(new MouseEvent("click", { bubbles: true }));
@@ -480,10 +493,6 @@ function heading(name: string) {
 }
 
 function savedRow(name: string) {
-  return page.getByRole("link", { name, exact: true });
-}
-
-function neighbour(name: string) {
   return page.getByRole("link", { name, exact: true });
 }
 

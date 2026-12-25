@@ -29,7 +29,7 @@ test("the address of the last phrase opens it with its row in sight, and the phr
   await expect(page).toHaveURL(new RegExp(`/phrases/${before.id}$`));
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.getByRole("link", { name: /^Next phrase: / })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "Next phrase", exact: true })).toHaveAttribute(
     "href",
     `/phrases/${last.id}`,
   );

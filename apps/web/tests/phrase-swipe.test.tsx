@@ -1,14 +1,15 @@
 import type { PhraseCard } from "@streetthai/content";
+import { useNavigate, useParams } from "@tanstack/react-router";
 import { designTokensCss } from "@streetthai/ui";
 import { afterEach, beforeAll, beforeEach, expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { cdp, page, userEvent } from "vitest/browser";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import type { PhraseNeighbours } from "../src/features/phrases/phrase-swipe.tsx";
 import { asTitle } from "../src/lib/as-title.ts";
 import globalCss from "../src/styles.css?inline";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { PhraseCardPage } from "./phrase-card-page.tsx";
-import { seedPhrases } from "./phrase-content.ts";
+import { cardWithClip, seedPhrases } from "./phrase-content.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
 import { loadFonts } from "./screen-checks.ts";
 
@@ -17,8 +18,7 @@ if (previous === undefined || card === undefined || next === undefined) {
   throw new Error("the seed has fewer than three phrases");
 }
 const between: PhraseNeighbours = { previous, next };
-const middle = card;
-const following = next;
+const middle = { ...card, lines: cardWithClip("male").lines };
 const mounted: MountedRoutes[] = [];
 
 beforeAll(async () => {
@@ -97,22 +97,128 @@ test("a flick back, a cancelled drag, a scroll and the last phrase all leave the
   expect(opened).toEqual([]);
 });
 
-test("a keyboard and a screen reader reach both neighbours by a link, and read only the open phrase", async () => {
+test("the edges of the screen belong to the browser, whose own swipe goes back", async () => {
   await mountBetween(between);
-  expect(page.getByRole("heading", { level: 1 }).elements()).toHaveLength(1);
-  const link = page.getByRole("link", { name: `Next phrase: ${asTitle(next.meaning)}` });
-  await expect
-    .element(page.getByRole("link", { name: `Previous phrase: ${asTitle(previous.meaning)}` }))
-    .toHaveAttribute("href", `/phrases/${previous.id}`);
+  for (const x of [20, 340]) {
+    finger("pointerdown", { x });
+    finger("pointermove", { x: 180 });
+    finger("pointermove", { x: 170 });
+    expect(shift()).toBe(0);
+    finger("pointerup", { x: 170 });
+  }
+});
 
+test("Next phrase goes on in silence, and a finger on the screen ends the slide at once", async () => {
+  await animated(async () => {
+    const audio = new FakeAudioPlayer();
+    const opened = await mountBetween(between, audio);
+    await page.getByRole("button", { name: "Play your line" }).click();
+    expect(audio.stops).toBe(0);
+    click(onward("Next phrase").element());
+    await expect.poll(shift).toBeLessThan(0);
+    expect(audio.stops).toBe(1);
+    expect(opened).toEqual([]);
+    track().dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, clientX: 200 }));
+    await expect.poll(() => opened, { timeout: 200, interval: 5 }).toEqual([next.id]);
+    expect(audio.started).toHaveLength(1);
+  });
+});
+
+test("a phrase that a finger lets go springs back, and a finger can take it on the way", async () => {
+  await animated(async () => {
+    const opened = await mountBetween(between);
+    finger("pointerdown", { x: 300 });
+    finger("pointermove", { x: 280 });
+    finger("pointermove", { x: 200, after: 400 });
+    finger("pointerup", { x: 200, after: 200 });
+    finger("pointerdown", { x: 200 });
+    finger("pointermove", { x: 180 });
+    const held = shift();
+    expect(held).toBeLessThan(0);
+    finger("pointermove", { x: 170 });
+    expect(shift()).toBeCloseTo(held - 10, 0);
+    finger("pointercancel", { x: 170 });
+    await expect.poll(shift).toBe(0);
+    expect(opened).toEqual([]);
+  });
+});
+
+test("the last phrase ends with Done, and a keyboard reaches the phrase before by a link", async () => {
+  await mountBetween({ previous, next: undefined });
+  await expect.element(onward("Done")).toHaveAttribute("href", "/topics/first-days");
+  expect(onward("Next phrase").query()).toBeNull();
+  expect(page.getByRole("heading", { level: 1 }).elements()).toHaveLength(1);
+  const link = page.getByRole("link", { name: `Previous phrase: ${asTitle(previous.meaning)}` });
   const element = link.element();
   if (element instanceof HTMLElement) element.focus();
   await expect.element(link).toBeVisible();
   expect(element.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
   await userEvent.keyboard("{Enter}");
 
+  await expect.element(page.getByText(`opened ${previous.id}`)).toBeVisible();
+});
+
+test("Next phrase leads on also while the card of that phrase is not loaded", async () => {
+  await mountBetween({ previous, next: undefined }, new FakeAudioPlayer(), next.id);
+  await onward("Next phrase").click();
   await expect.element(page.getByText(`opened ${next.id}`)).toBeVisible();
 });
+
+test("every quick press of the key goes one phrase on, also while a slide runs", async () => {
+  await animated(async () => {
+    await mountDeck(0);
+    const key = onward("Next phrase").element();
+    for (let press = 0; press < 3; press += 1) {
+      await expectOpen(Math.max(0, press - 1));
+      click(key);
+      await expect.poll(shift).toBeLessThan(0);
+    }
+    await expectOpen(3);
+    expect(document.contains(key)).toBe(true);
+  });
+});
+
+test("the way back to the first phrase leaves the focus on its title, and Save works again there", async () => {
+  const toggled = await mountDeck(0);
+  await onward("Next phrase").click();
+  await expectOpen(1);
+  const link = page.getByRole("link", { name: /^Previous phrase: / }).element();
+  if (link instanceof HTMLElement) link.focus();
+  await userEvent.keyboard("{Enter}");
+
+  await expectOpen(0);
+  expect(document.activeElement).toBe(page.getByRole("heading", { level: 1 }).element());
+  await page.getByRole("button", { name: /^Save/ }).click();
+  expect(toggled).toEqual([deckCard(0).id]);
+});
+
+function onward(name: string) {
+  return page.getByRole("link", { name, exact: true });
+}
+
+function click(element: Element): void {
+  element.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+}
+
+function emulate(value: string): Promise<unknown> {
+  return cdp().send("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-reduced-motion", value }],
+  });
+}
+
+function Opened() {
+  return <p>opened {useParams({ strict: false }).id}</p>;
+}
+
+/** Runs a test with the motion that the tests otherwise leave out. */
+async function animated(run: () => Promise<void>): Promise<void> {
+  await emulate("no-preference");
+  try {
+    await run();
+  } finally {
+    await emulate("reduce");
+  }
+}
 
 interface FingerPlace {
   x: number;
@@ -150,7 +256,11 @@ function neighbourText(): string | null | undefined {
   return track().querySelector("[inert].left-full")?.textContent;
 }
 
-async function mountBetween(neighbours: PhraseNeighbours): Promise<string[]> {
+async function mountBetween(
+  neighbours: PhraseNeighbours,
+  audio = new FakeAudioPlayer(),
+  nextId = neighbours.next?.id,
+): Promise<string[]> {
   const opened: string[] = [];
   const open = ({ id }: PhraseCard) => opened.push(id);
   mounted.push(
@@ -162,14 +272,18 @@ async function mountBetween(neighbours: PhraseNeighbours): Promise<string[]> {
           component: () => (
             <PhraseCardPage
               card={middle}
-              audio={new FakeAudioPlayer()}
+              audio={audio}
               slower={createSlowerStore()}
               neighbours={neighbours}
+              nextId={nextId}
               onOpen={open}
             />
           ),
         },
-        { path: "/phrases/$id", component: () => <p>opened {following.id}</p> },
+        {
+          path: "/phrases/$id",
+          component: Opened,
+        },
       ],
     }),
   );
@@ -177,4 +291,57 @@ async function mountBetween(neighbours: PhraseNeighbours): Promise<string[]> {
     .element(page.getByRole("heading", { level: 1, name: asTitle(middle.meaning) }))
     .toBeVisible();
   return opened;
+}
+
+function deckCard(at: number): PhraseCard {
+  const found = seedPhrases()[at];
+  if (found === undefined) throw new Error(`the seed has no phrase ${at}`);
+  return found;
+}
+
+async function expectOpen(at: number): Promise<void> {
+  await expect
+    .element(page.getByRole("heading", { level: 1 }))
+    .toHaveTextContent(asTitle(deckCard(at).meaning));
+}
+
+/** Mounts phrases that open one another by their address, and returns the ids that Save heard. */
+async function mountDeck(first: number): Promise<string[]> {
+  const toggled: string[] = [];
+  const audio = new FakeAudioPlayer();
+  const slower = createSlowerStore();
+  const cards = seedPhrases();
+  function Deck() {
+    const { id } = useParams({ strict: false });
+    const navigate = useNavigate();
+    const at = cards.findIndex((one) => one.id === id);
+    const toggle = () => {
+      toggled.push(deckCard(at).id);
+    };
+    return (
+      <PhraseCardPage
+        card={deckCard(at)}
+        audio={audio}
+        slower={slower}
+        neighbours={{ previous: cards[at - 1], next: cards[at + 1] }}
+        nextId={cards[at + 1]?.id}
+        onOpen={(other) => void navigate({ to: "/phrases/$id", params: { id: other.id } })}
+        saved={{
+          list: undefined,
+          rows: [],
+          walk: [],
+          isInWalk: false,
+          save: { isSaved: false, moves: false, message: undefined, toggle },
+        }}
+      />
+    );
+  }
+  mounted.push(
+    mountRoutes({
+      initialPath: `/phrases/${deckCard(first).id}`,
+      routes: [{ path: "/phrases/$id", component: Deck }],
+    }),
+  );
+  await expectOpen(first);
+  return toggled;
 }

@@ -11,6 +11,7 @@ import {
   expectTargets,
   framesPassed,
   settle,
+  expectBeside,
   swipeToNext,
 } from "./screen-checks.ts";
 import { topicCatalog, topicLibrary, topicOf } from "./topic-library.ts";
@@ -250,13 +251,28 @@ describe("a Topic on a phone", () => {
 
   test("a swipe goes on in the Topic, and after its last phrase nothing opens", async () => {
     const app = await open("/phrases/takeaway");
-    await expect.element(link("Next phrase: It was really delicious")).toBeInTheDocument();
+    await expectBeside("after", "It was really delicious");
     swipeToNext();
     await expect.element(heading("It was really delicious")).toBeVisible();
-    expect(page.getByRole("link", { name: /^Next phrase/ }).query()).toBeNull();
+    await expect
+      .element(page.getByText(/^Phrase \d+ of \d+: It was really delicious$/))
+      .toBeInTheDocument();
     swipeToNext();
     await framesPassed();
     expect(app.address()).toBe("/phrases/delicious");
+  });
+
+  test("Next phrase keeps the focus and leads through the Topic to Done, which finds the last row again", async () => {
+    const app = await open("/phrases/takeaway");
+    const onward = link("Next phrase");
+    await onward.click();
+    await expect.element(heading("It was really delicious")).toBeVisible();
+    const done = link("Done");
+    await expect.element(done).toHaveFocus();
+    await done.click();
+    await expect.element(link("Open: It was really delicious.")).toHaveFocus();
+    await expect.element(link("Open: It was really delicious.")).toBeInViewport();
+    expect(app.address()).toBe("/topics/greetings");
   });
 
   test("a reaction says when to say it, where others show what they may say", async () => {
