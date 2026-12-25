@@ -1,7 +1,7 @@
 import type { FirstConversation, SpokenLine, Voice } from "@streetthai/content";
 import { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
-import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
+import type { SlowerStore } from "../../audio/slower-store.ts";
 import type { SoundStart } from "../../audio/sound-start.ts";
 import { useClipPlayback, type ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { useClipsAhead } from "../../audio/use-clips-ahead.ts";
@@ -13,6 +13,7 @@ import {
   conversationButtons,
   conversationRun,
   isAsking,
+  isSlowed,
   keyBefore,
   keyOf,
   openConversation,
@@ -34,7 +35,6 @@ export interface ConversationOptions {
   conversation: FirstConversation;
   voice: Voice;
   audio: AudioPlayer;
-  slower: SlowerStore;
   motion: RideMotion;
   soundStarts: SoundStart;
   firstPlace: Place;
@@ -72,6 +72,8 @@ export interface Conversation {
   readonly pressMain: () => void;
   readonly pressSide: () => void;
   readonly toggle: () => void;
+  /** Slower for the player. It is on only while the line is said slowly, so every tap on it plays. */
+  readonly slower: SlowerStore;
   readonly goOn: () => void;
   readonly send: (event: ConversationEvent) => void;
 }
@@ -80,7 +82,6 @@ export function useConversation({
   conversation,
   voice,
   audio,
-  slower,
   motion,
   soundStarts,
   firstPlace,
@@ -121,7 +122,7 @@ export function useConversation({
   );
 
   const said = lineOf(saying?.what, { step, before, own });
-  const isSlower = useSlower(slower);
+  const isSlower = isSlowed(run);
   const isSounding = saying?.part === "sounds";
   const { status, clipTime, prepare, stop } = useClipPlayback({
     audio,
@@ -208,6 +209,11 @@ export function useConversation({
       if (!isNewLine) press(buttons.side);
     },
     toggle: () => send({ type: "pressed" }),
+    slower: {
+      isOn: () => isSlower,
+      set: (isSlow) => send({ type: "slowed", isSlow }),
+      subscribe: () => () => {},
+    },
     goOn() {
       if (isNewLine || isAsking(run) || (isGuarded && buttons.main === "next")) return;
       send({ type: "next" });

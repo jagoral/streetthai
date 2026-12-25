@@ -166,6 +166,27 @@ describe("the ball and the voice", () => {
     expect(audio.isHeld, "after that it plays in one go").toBe(false);
   });
 
+  test("every tap on Slower says the line slowly, and Play keeps the real speed", async () => {
+    const { audio, motion } = await openConversation({ part: "learn", key: "nice" });
+    const slower = page.getByRole("button", { name: "Slower" });
+    const hear = async (name: string) => {
+      await press(name);
+      await glide(motion, 260);
+      const { speed } = audio;
+      await act(() => audio.finish());
+      return speed;
+    };
+    expect(await hear("Play")).toBe(1);
+    expect(document.querySelector("#conversation-note")?.textContent).toBe(
+      "Now say all of it. Press Play to hear it again, or Slower to hear it slowly.",
+    );
+    expect(await hear("Slower")).toBe(0.75);
+    await expect.element(slower).toHaveAttribute("aria-pressed", "false");
+    expect(await hear("Slower"), "the second tap is slow too").toBe(0.75);
+    expect(await hear("Play")).toBe(1);
+    expect(audio.started).toHaveLength(4);
+  });
+
   test("with less motion the ball is there at once, and Bee speaks a moment later", async () => {
     const motion = new FakeRideMotion(true);
     const { audio } = await openConversation({ part: "learn", key: "ask-name" }, { motion });

@@ -2,7 +2,6 @@ import type { FirstConversation, Voice } from "@streetthai/content";
 import { useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
 import { browserHasShown } from "../../lib/screen-change.ts";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
-import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { soundStarts as appSoundStarts, type SoundStart } from "../../audio/sound-start.ts";
 import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
@@ -40,6 +39,7 @@ import {
   isAsking,
   isListening,
   isSamePlace,
+  isSlowed,
   type ConversationRun,
   type Place,
 } from "./conversation-run.ts";
@@ -60,7 +60,6 @@ export interface ConversationScreenProps {
   conversation: FirstConversation;
   voice: Voice;
   audio: AudioPlayer;
-  slower: SlowerStore;
   motion?: RideMotion | undefined;
   wordMotion?: LandingMotion | undefined;
   soundStarts?: SoundStart;
@@ -96,7 +95,6 @@ export function ConversationScreen({
   conversation,
   voice,
   audio,
-  slower,
   motion = browserMotion,
   wordMotion = browserLandingMotion,
   soundStarts = appSoundStarts,
@@ -123,7 +121,6 @@ export function ConversationScreen({
     conversation,
     voice,
     audio,
-    slower,
     motion,
     soundStarts,
     firstPlace,
@@ -135,11 +132,10 @@ export function ConversationScreen({
     onLeave,
     onBefore: () => noteBefore.current(),
   });
-  const { run, step, before, own, all, buttons, names, send } = talk;
+  const { run, step, before, own, all, buttons, names, slower, send } = talk;
   const { place, saying, choices } = run;
   const voiced = useVoiced();
   const window = useStageWindow();
-  const isSlower = useSlower(slower);
   const look = conversationLayout(usePageRoom(root, isWide), {
     isWide,
     scale: isWide ? window.scale : 1,
@@ -366,7 +362,7 @@ export function ConversationScreen({
                 {asks && (
                   <SmallPlayer
                     isPlaying={saying?.what === "line"}
-                    isSlower={isSlower}
+                    isSlower={isSlowed(run)}
                     onSlowerChange={slower.set}
                     onPress={talk.toggle}
                   />

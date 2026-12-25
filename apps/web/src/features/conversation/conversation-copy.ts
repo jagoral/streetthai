@@ -154,7 +154,7 @@ export function noteOf(
       if (isNow)
         return {
           now: "Now say all of it.",
-          text: "Play it again, and use Slower if you like.",
+          text: "Press Play to hear it again, or Slower to hear it slowly.",
         };
       return run.hasPaused
         ? listenFirst

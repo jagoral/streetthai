@@ -1,5 +1,4 @@
 import type { FirstConversation, Voice } from "@streetthai/content";
-import { createSlowerStore } from "../src/audio/slower-store.ts";
 import type { SoundStart } from "../src/audio/sound-start.ts";
 import { places, type Place } from "../src/features/conversation/conversation-run.ts";
 import { ConversationScreen } from "../src/features/conversation/conversation-screen.tsx";
@@ -43,7 +42,6 @@ export async function openConversation(place: Place, options: OpenOptions = {}):
     isGreeted = false,
   } = options;
   const audio = new FakeAudioPlayer();
-  const slower = createSlowerStore();
   const log: string[] = [];
   const kept: Choices[] = [];
   const firstChoices = { ...noChoices, ...choices };
@@ -57,7 +55,6 @@ export async function openConversation(place: Place, options: OpenOptions = {}):
             conversation={conversation}
             voice={learner}
             audio={audio}
-            slower={slower}
             motion={motion}
             wordMotion={wordMotion}
             soundStarts={soundStarts}

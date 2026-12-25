@@ -39,6 +39,8 @@ export interface Saying {
   readonly what: "line" | "before" | number;
   /** `waits` until the ball is at the start of the line. The small line has no ball and sounds at once. */
   readonly part: "waits" | "sounds";
+  /** Whether Slower asked for it. The next clip has its real speed again. */
+  readonly isSlow?: boolean;
 }
 
 export interface Change {
@@ -52,6 +54,8 @@ export type ConversationEvent =
   | { readonly type: "next" | "back" }
   /** Play, or Stop while the line is said. */
   | { readonly type: "pressed" }
+  /** Slower: says the line slowly from its beginning, or at its real speed again while it sounds slowly. */
+  | { readonly type: "slowed"; readonly isSlow: boolean }
   /** A tap on the small line or on one of the Learner's lines. */
   | { readonly type: "tapped"; readonly what: "before" | number }
   /** The ball is at the start of the line that waits. */
@@ -111,15 +115,12 @@ export function conversationRun(run: ConversationRun, event: ConversationEvent):
     case "returned":
       return isSamePlace(event.place, run.place) ? run : went(run, event.place, "back");
     case "pressed":
-      if (saying?.what === "line") return stopped(run);
-      return stayed({
-        ...run,
-        isHeard: false,
-        isOpen: false,
-        hasFailed: false,
-        turn: run.turn + 1,
-        saying: { what: "line", part: "waits" },
-      });
+      return saying?.what === "line" ? stopped(run) : started(run, false);
+    case "slowed":
+      if (event.isSlow) return started(run, true);
+      return isSlowed(run) && saying !== undefined
+        ? { ...run, saying: { ...saying, isSlow: false } }
+        : run;
     case "tapped":
       if (saying?.what === event.what) return stopped(run);
       return {
@@ -157,6 +158,11 @@ export function conversationRun(run: ConversationRun, event: ConversationEvent):
     case "talks":
       return went(run, { part: "talk", key: "own-hello" }, "next");
   }
+}
+
+/** Whether the large line is said slowly now. */
+export function isSlowed({ saying }: Pick<ConversationRun, "saying">): boolean {
+  return saying?.isSlow === true;
 }
 
 /** What the two buttons do. In Talk with Bee the Learner goes on when they like, also without a sound. */
@@ -236,6 +242,17 @@ function opensFirst(run: ConversationRun): boolean {
 
 function opened(run: ConversationRun): ConversationRun {
   return stayed({ ...run, saying: undefined, isOpen: true, isHeard: true, hasFailed: false });
+}
+
+function started(run: ConversationRun, isSlow: boolean): ConversationRun {
+  return stayed({
+    ...run,
+    isHeard: false,
+    isOpen: false,
+    hasFailed: false,
+    turn: run.turn + 1,
+    saying: { what: "line", part: "waits", ...(isSlow && { isSlow }) },
+  });
 }
 
 function ended(run: ConversationRun): ConversationRun {

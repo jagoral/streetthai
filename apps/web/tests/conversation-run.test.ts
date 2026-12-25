@@ -6,6 +6,7 @@ import {
   hidesWords,
   isAsking,
   isListening,
+  isSlowed,
   keyBefore,
   keyOf,
   openConversation,
@@ -94,8 +95,27 @@ describe("line by line", () => {
     const heard = said(after(nice, "pressed", "landed", "paused"));
     expect([heard.hasPaused, plain(heard)]).toEqual([
       true,
-      "Now say all of it. Play it again, and use Slower if you like.",
+      "Now say all of it. Press Play to hear it again, or Slower to hear it slowly.",
     ]);
+  });
+
+  test("Slower says the line at once and slowly, and the next clip has its real speed again", () => {
+    const line = at({ part: "learn", key: "nice" });
+    const slow = conversationRun(line, { type: "slowed", isSlow: true });
+    expect(slow.saying).toEqual({ what: "line", part: "waits", isSlow: true });
+    expect(isSlowed(after(slow, "landed"))).toBe(true);
+    const heard = said(after(slow, "landed"));
+    expect([heard.isHeard, isSlowed(heard)]).toEqual([true, false]);
+    expect(isSlowed(after(heard, "pressed"))).toBe(false);
+    expect(isSlowed(after(slow, "landed", "next"))).toBe(false);
+  });
+
+  test("Slower starts a line again that already sounds, and a second tap gives it its real speed", () => {
+    const sounds = after(at({ part: "learn", key: "nice" }), "pressed", "landed");
+    const slow = conversationRun(sounds, { type: "slowed", isSlow: true });
+    expect([slow.saying?.part, slow.turn]).toEqual(["waits", sounds.turn + 1]);
+    const again = conversationRun(after(slow, "landed"), { type: "slowed", isSlow: false });
+    expect([again.saying?.part, isSlowed(again), again.turn]).toEqual(["sounds", false, slow.turn]);
   });
 
   test("the last line leads to the page with the Learner's lines", () => {
