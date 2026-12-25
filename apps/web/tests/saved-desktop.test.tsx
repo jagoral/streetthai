@@ -96,6 +96,7 @@ test.each([720, 800])(
     app.clock.hold();
     const ends = page.getByText(/^The sentence is complete\./);
     await expect.element(ends).toBeVisible();
+    await expect.element(save).toHaveAttribute("aria-pressed", "true");
     const place = boxOf(ends.element());
     await save.click();
     const message = page.getByText("Removed from Saved", { exact: true });
@@ -111,7 +112,7 @@ test("in a Build-up the message stands right under Save, which keeps the focus i
     saved: ["pay-by-scan"],
   });
   app.clock.hold();
-  await expect.element(save).toBeVisible();
+  await expect.element(save).toHaveAttribute("aria-pressed", "true");
   save.element().focus();
   await userEvent.keyboard("{Enter}");
   const message = page.getByText("Removed from Saved", { exact: true });
