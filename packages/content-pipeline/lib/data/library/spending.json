@@ -27,6 +27,10 @@
     "characters": 1728,
     "credits": 818
   },
+  "hotel 2026-12-25T09:07:37.583Z": {
+    "characters": 1684,
+    "credits": 794
+  },
   "introducing-yourself 2026-12-25T07:44:46.338Z": {
     "characters": 2363,
     "credits": 1141
@@ -50,6 +54,10 @@
   "plans 2026-12-25T08:37:09.937Z": {
     "characters": 2385,
     "credits": 1148
+  },
+  "plans 2026-12-25T09:12:21.990Z": {
+    "characters": 61,
+    "credits": 33
   },
   "reactions 2026-12-25T09:06:16.193Z": {
     "characters": 795,
@@ -75,6 +83,10 @@
     "characters": 45,
     "credits": 26
   },
+  "sound-spelling-intro 2026-12-25T09:12:33.230Z": {
+    "characters": 440,
+    "credits": 236
+  },
   "street-food 2026-12-25T08:26:54.687Z": {
     "characters": 2338,
     "credits": 1109
@@ -83,8 +95,8 @@
     "characters": 1785,
     "credits": 857
   },
-  "hotel 2026-12-25T09:07:37.583Z": {
-    "characters": 1684,
-    "credits": 794
+  "numbers 2026-12-25T09:12:54.002Z": {
+    "characters": 860,
+    "credits": 439
   }
 }
