@@ -1903,7 +1903,8 @@
               "very-sunny",
               "very-windy",
               "hotter-than-yesterday",
-              "like-rainy-season"
+              "like-rainy-season",
+              "not-going-if-it-rains"
             ]
           },
           {
@@ -1997,6 +1998,23 @@
             "They may reply: Me too. It's not hot.",
             "They may reply: I like the cool season more.",
             "From an earlier review: Keep the line and the Word Meanings. Keep the replies. The tip, in exactly these words: Thai often leaves out the word for I. The hot season is nâa rɔ́ɔn, and the cool season is nâa nǎao."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "not-going-if-it-rains",
+          "situation": "The weather, What's the weather like?",
+          "intent": "Tell a friend that a plan for tomorrow depends on the weather.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: If it rains, I'm not going.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: OK, let's go another day.",
+            "They may reply: Take an umbrella, then!",
+            "A word-for-word translation goes wrong here.",
+            "What a Learner swaps in: your own plan",
+            "From an earlier review: Teaches if. As short as people say it; leave out every word that only links the two halves when Thai people do. The tip shows a plan that people really make, such as going to the sea. No advice about the weather or safety."
           ]
         },
         {
@@ -2114,7 +2132,13 @@
           {
             "id": "your-stay",
             "title": "Your stay in Thailand",
-            "phrases": ["here-a-week", "staying-another-month", "live-near-here", "came-alone"]
+            "phrases": [
+              "here-a-week",
+              "staying-another-month",
+              "live-near-here",
+              "came-alone",
+              "came-for-the-food"
+            ]
           },
           {
             "id": "getting-to-know-you",
@@ -2133,6 +2157,7 @@
             "phrases": [
               "speak-a-little-thai",
               "not-that-good-yet",
+              "difficult-but-fun",
               "said-that-right",
               "like-thailand"
             ]
@@ -2210,6 +2235,22 @@
             "They may reply: Is it fun on your own?",
             "How locals use it: To a stranger at night you can say that a friend is waiting for you.",
             "What a Learner swaps in: use this line or the next one, whichever is true"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "came-for-the-food",
+          "situation": "About me, Your stay in Thailand",
+          "intent": "Answer \"Why did you come to Thailand?\" with one short reason.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I came because I like Thai food.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: What do you like most?",
+            "They may reply: Is there Thai food in your country?",
+            "What a Learner swaps in: your own reason",
+            "From an earlier review: Teaches because inside a sentence: come, because, like, Thai food. The everyday words and no word for I. The first reply asks about Thai food in general, so it does not say plate or dish. The tip: put your own reason after because."
           ]
         },
         {
@@ -2323,6 +2364,21 @@
             "They may reply: Keep practising!",
             "A word-for-word translation goes wrong here.",
             "From an earlier review: The tip, in exactly these words: When someone praises your Thai, say kɔ̀ɔp-kun, thank you, first and then this with a smile."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "difficult-but-fun",
+          "situation": "About me, Your Thai",
+          "intent": "Answer \"Is Thai difficult?\"",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: It's difficult, but it's fun.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: You can already say a lot!",
+            "They may reply: What is the most difficult part?",
+            "From an earlier review: Two describing words the Learner knows, joined by but. The tip shows that any two describing words fit around but, with one example."
           ]
         },
         {
@@ -2509,7 +2565,14 @@
           {
             "id": "how-do-you-feel",
             "title": "How do you feel?",
-            "phrases": ["im-happy", "im-bored", "im-sleepy", "a-little-sad", "are-you-tired"]
+            "phrases": [
+              "im-happy",
+              "im-bored",
+              "im-sleepy",
+              "a-little-sad",
+              "are-you-tired",
+              "tired-so-going-home"
+            ]
           }
         ],
         "bestKnown": "like-it-a-lot"
@@ -2756,6 +2819,22 @@
             "Said to: A Thai friend, such as Nat. Address: Their nickname.",
             "They may reply: A little.",
             "They may reply: Not at all!"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "tired-so-going-home",
+          "situation": "Free time, How do you feel?",
+          "intent": "Leave a friend politely in the evening, with the reason first.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'm tired, so I'm going home now.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: OK, get some rest.",
+            "They may reply: Going already?",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: Say it the way a Thai friend does. If Thai needs no word for so here, use none, and let the tip say that the reason simply comes first. Nothing about health."
           ]
         }
       ],

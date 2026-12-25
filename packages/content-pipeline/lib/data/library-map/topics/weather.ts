@@ -72,6 +72,18 @@ export const weather: MapTopic = {
           warnings: [],
           replies: ["Me too. It's not hot.", "I like the cool season more."],
         },
+        {
+          id: "not-going-if-it-rains",
+          meaning: "If it rains, I'm not going.",
+          intent: "Tell a friend that a plan for tomorrow depends on the weather.",
+          hint: "Teaches if. As short as people say it; leave out every word that only links the two halves when Thai people do. The tip shows a plan that people really make, such as going to the sea. No advice about the weather or safety.",
+          sentence: "statement",
+          to: "friend",
+          verbs: ["go"],
+          warnings: ["word-for-word"],
+          replies: ["OK, let's go another day.", "Take an umbrella, then!"],
+          swapIn: "your own plan",
+        },
       ],
     },
     {
