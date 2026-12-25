@@ -21,8 +21,15 @@ export default defineConfig({
   projects: [
     { name: "chromium", testIgnore: devOnlySpecs, use: { ...devices["Desktop Chrome"] } },
     {
+      // PLATFORM: vite@8 compiles the client on the first visit, which can take longer than a check waits.
+      name: "dev-server",
+      testMatch: "dev-server.setup.ts",
+      use: { ...devices["Desktop Chrome"], baseURL: devBaseURL },
+    },
+    {
       // React reports hydration attribute mismatches only in development builds.
       name: "chromium-dev",
+      dependencies: ["dev-server"],
       testMatch: devOnlySpecs,
       use: { ...devices["Desktop Chrome"], baseURL: devBaseURL },
     },
