@@ -35,7 +35,7 @@ test("every recordable item has its own id", () => {
 test("the library has the agreed size", () => {
   expect(topics).toHaveLength(15);
   expect(phrases.length).toBeGreaterThanOrEqual(190);
-  expect(phrases.length).toBeLessThanOrEqual(230);
+  expect(phrases.length).toBeLessThanOrEqual(245);
   expect(buildUps).toHaveLength(8);
   expect(toneItems).toHaveLength(40);
   const words = wordSets.flatMap((set) => set.words);

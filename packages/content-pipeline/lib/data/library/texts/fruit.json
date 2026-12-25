@@ -8,9 +8,9 @@
     "line": "ชอบ=chɔ̂ɔp:f=like มะม่วง=má:h-mûang:f=mango"
   },
   "cut-it-for-me": {
-    "meaning": "Can you peel and cut it for me?",
-    "tip": "For fruit that needs no peeling, such as guava, start with hàn, cut up. Nɔ̀i means a little, but here it only softens the request.",
-    "line": "ปอก=bpɔ̀ɔk:l=peel แล้ว=lɛ́ɛo:h=then หั่น=hàn:l=cut_up ให้=hâi:f=for_me หน่อย=nɔ̀i:l=a_little ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "meaning": "Please peel it for me.",
+    "tip": "Hand over the fruit as you ask. To have it cut up, say hàn hâi nɔ̀i.",
+    "line": "ปอก=bpɔ̀ɔk:l=peel ให้=hâi:f=for_me หน่อย=nɔ̀i:l=a_little *",
     "replies": [
       {
         "meaning": "Sure, one moment.",

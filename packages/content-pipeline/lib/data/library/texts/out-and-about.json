@@ -52,8 +52,8 @@
   },
   "charge-my-phone": {
     "meaning": "Can I charge my phone?",
-    "tip": "With kɔ̌ɔ you ask if you may do something. Nɔ̀i means a little, but here it only softens the request.",
-    "line": "ขอ=kɔ̌ɔ:r=ask_to ชาร์จ=cháat:h=charge มือถือ=mʉʉ:m-tʉ̌ʉ:r=phone หน่อย=nɔ̀i:l=a_little ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "tip": "Show your cable as you ask. In a cafe, order something first.",
+    "line": "ชาร์จ=cháat:h=charge มือถือ=mʉʉ:m-tʉ̌ʉ:r=phone ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "The socket is by the window.",
@@ -61,9 +61,9 @@
         "line": "ปลั๊ก=bplák:h อยู่=yùu:l ริม=rim:m หน้าต่าง=nâa:f-dtàang:l *"
       },
       {
-        "meaning": "Do you have a cable?",
-        "question": true,
-        "line": "มี=mii:m สาย=sǎai:r ไหม=mái:h *"
+        "meaning": "Yes, go ahead.",
+        "question": false,
+        "line": "ได้=dâai:f เลย=ləəi:m *"
       }
     ]
   },
@@ -119,8 +119,8 @@
     ]
   },
   "photo-of-us": {
-    "meaning": "Can you take a photo of us?",
-    "tip": "Hold out your phone with the camera already open as you ask. Nɔ̀i means a little, but here it only softens the request.",
+    "meaning": "Could you take a photo of us, please?",
+    "tip": "This is the more polite version, good for a stranger. Hold out your phone with the camera already open.",
     "line": "ถ่าย=tàai:l=take รูป=rûup:f=photo ให้=hâi:f=for_us หน่อย=nɔ̀i:l=a_little ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
@@ -135,10 +135,27 @@
       }
     ]
   },
+  "photo-please": {
+    "meaning": "Please take a photo of us.",
+    "tip": "Say kɔ̌ɔ-tôot, excuse me, first, then hold out your phone. Hâi means for us, and nɔ̀i, a little, only softens the request.",
+    "line": "ถ่าย=tàai:l=take รูป=rûup:f=photo ให้=hâi:f=for_us หน่อย=nɔ̀i:l=a_little *",
+    "replies": [
+      {
+        "meaning": "Sure. One, two, three!",
+        "question": false,
+        "line": "ได้=dâai:f เลย=ləəi:m _ หนึ่ง=nʉ̀ng:l สอง=sɔ̌ɔng:r สาม=sǎam:r"
+      },
+      {
+        "meaning": "Is this OK?",
+        "question": true,
+        "line": "แบบนี้=bɛ̀ɛp:l-níi:h ได้=dâai:f ไหม=mái:h *"
+      }
+    ]
+  },
   "shoes-off-here": {
-    "meaning": "Do I take my shoes off here?",
-    "tip": "Point at the floor as you say dtrong-níi, so they know which spot you mean.",
-    "line": "ต้อง=dtɔ̂ng:f=have_to ถอด=tɔ̀ɔt:l=take_off รองเท้า=rɔɔng:m-táao:h=shoes ตรงนี้=dtrong:m-níi:h=here ไหม=mái:h=or_not? *",
+    "meaning": "Do I take my shoes off?",
+    "tip": "Ask at the door and point at your shoes. If you hear mâi dtɔ̂ng (no need), keep them on.",
+    "line": "ต้อง=dtɔ̂ng:f=have_to ถอด=tɔ̀ɔt:l=take_off รองเท้า=rɔɔng:m-táao:h=shoes ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Yes, right here.",
@@ -153,9 +170,9 @@
     ]
   },
   "take-photo": {
-    "meaning": "Can I take a photo here?",
-    "tip": "Point to the spot as you say dtrong-níi, so that staff know exactly where you mean.",
-    "line": "ถ่าย=tàai:l=take รูป=rûup:f=photo ตรงนี้=dtrong:m-níi:h=here ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "meaning": "Can I take a photo?",
+    "tip": "Point with an open hand at what you want to photograph, keep your phone down, and wait for the answer.",
+    "line": "ถ่าย=tàai:l=take รูป=rûup:f=photo ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Yes, go right ahead.",
@@ -237,9 +254,26 @@
       }
     ]
   },
+  "whats-this": {
+    "meaning": "What's this?",
+    "tip": "Point with an open hand, then repeat the name you hear. Use it only for things, not for people.",
+    "line": "อัน=an:m=thing นี้=níi:h=this อะไร=à:l-rai:m=what *",
+    "replies": [
+      {
+        "meaning": "It's ginger tea.",
+        "question": false,
+        "line": "ชา=chaa:m ขิง=kǐng:r *"
+      },
+      {
+        "meaning": "It's massage oil.",
+        "question": false,
+        "line": "น้ำมัน=nám:h-man:m นวด=nûat:f *"
+      }
+    ]
+  },
   "whats-this-in-thai": {
     "meaning": "What's this called in Thai?",
-    "tip": "Point at the thing as you say an níi, then repeat the name you hear.",
+    "tip": "Use this when you want to learn the Thai word. To ask only what something is, an níi à-rai is enough.",
     "line": "อัน=an:m=thing นี้=níi:h=this ภาษา=paa:m-sǎa:r=language ไทย=tai:m=Thai เรียก=rîak:f=called ว่า=wâa:f=as อะไร=à:l-rai:m=what *",
     "replies": [
       {

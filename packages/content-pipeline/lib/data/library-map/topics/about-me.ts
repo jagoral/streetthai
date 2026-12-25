@@ -98,7 +98,7 @@ export const aboutMe: MapTopic = {
           id: "not-married-yet",
           meaning: "I'm not married yet.",
           intent: 'The light, normal answer to "Are you married?", with "yet".',
-          hint: "Keep the line, the Word Meanings and the replies. The tip: before an action, mâi dâai means did not; after it, it means cannot. If you are married, the answer is dtɛ̀ng-ngaan lɛ́ɛo.",
+          hint: "Say it with yang mâi and marry only, without dâai. The tip, in exactly these words: If you are married, say dtɛ̀ng-ngaan lɛ́ɛo, I'm married.",
           sentence: "statement",
           to: "new-friend",
           verbs: [],
@@ -137,8 +137,9 @@ export const aboutMe: MapTopic = {
         {
           id: "not-that-good-yet",
           meaning: "I'm not that good yet!",
-          intent: "The modest answer when someone praises your Thai, which happens daily.",
-          hint: "Keep the line, the Word Meanings and the replies. The tip: when someone praises your Thai, say kɔ̀ɔp-kun first, then this with a smile.",
+          intent:
+            "The modest answer when someone praises your Thai, which happens daily. Three short words: still, not, skilled.",
+          hint: "The tip, in exactly these words: When someone praises your Thai, say kɔ̀ɔp-kun, thank you, first and then this with a smile.",
           sentence: "statement",
           to: "new-friend",
           verbs: [],
