@@ -1,5 +1,4 @@
 import type { VendorLine, Voice } from "@streetthai/content";
-import { Link } from "@tanstack/react-router";
 import { useEffect, useId, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
@@ -13,6 +12,8 @@ import { useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
 import { StageClipError } from "../phrases/phrase-stage.tsx";
+import { ExitLink } from "./exit-link.tsx";
+import type { PricesExit } from "./prices-search.ts";
 import { Baht } from "./baht.tsx";
 import { bendLine } from "./bend-line.ts";
 import { HopLine, hopLine, useHops } from "./hop-line.tsx";
@@ -32,6 +33,8 @@ export interface PriceQuestionStageProps {
   pick: number | undefined;
   onPick: (amount: number) => void;
   onNext: () => void;
+  exit: PricesExit;
+  /** Leaves as `exit` does, for Escape. */
   onClose: () => void;
   /** Plays the clip as soon as the question opens. */
   playAtOnce: boolean;
@@ -54,6 +57,7 @@ export function PriceQuestionStage({
   pick,
   onPick,
   onNext,
+  exit,
   onClose,
   playAtOnce,
   motion = browserMotion,
@@ -115,14 +119,14 @@ export function PriceQuestionStage({
   return (
     <main className="flex h-dvh scroll-pb-36 flex-col overflow-y-auto bg-background px-10 pt-5 text-foreground snug:px-14 grand:px-22">
       <div className="flex h-11 w-full max-w-415 shrink-0 items-center">
-        <Link
-          to="/"
+        <ExitLink
+          exit={exit}
           aria-label="Close"
           aria-keyshortcuts="Escape"
           className="-ml-3.5 flex size-11 shrink-0 items-center justify-center rounded-full transition-colors duration-120 hover:bg-muted"
         >
           <CloseIcon className="size-5.5" />
-        </Link>
+        </ExitLink>
         <span className="ml-0.5">
           <KeyHint>Esc</KeyHint>
         </span>

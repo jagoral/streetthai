@@ -35,6 +35,7 @@ import { Route as phraseRoute } from "../src/routes/phrases.$id.tsx";
 import { Route as wordSetRoute } from "../src/routes/phrases.words.$id.tsx";
 import { Route as wordsRoute } from "../src/routes/phrases.words.index.tsx";
 import { Route as plansRoute } from "../src/routes/plans.tsx";
+import { Route as pricesRoute } from "../src/routes/prices.tsx";
 import { Route as savedRoute } from "../src/routes/saved.tsx";
 import { Route as helpRoute } from "../src/routes/settings.help.tsx";
 import { Route as soundsRoute } from "../src/routes/sounds.tsx";
@@ -215,6 +216,7 @@ function joinRoutes() {
   place(wordsRoute, rootRoute, { id: "/phrases/words/", path: "/phrases/words/" });
   place(wordSetRoute, rootRoute, { id: "/phrases/words/$id", path: "/phrases/words/$id" });
   place(plansRoute, rootRoute, { id: "/plans", path: "/plans" });
+  place(pricesRoute, rootRoute, { id: "/prices", path: "/prices" });
   place(savedRoute, rootRoute, { id: "/saved", path: "/saved" });
   place(helpRoute, rootRoute, { id: "/settings/help", path: "/settings/help" });
   place(soundsRoute, rootRoute, { id: "/sounds", path: "/sounds" });
@@ -226,6 +228,7 @@ function joinRoutes() {
     wordsRoute,
     wordSetRoute,
     plansRoute,
+    pricesRoute,
     savedRoute,
     helpRoute,
     soundsRoute,

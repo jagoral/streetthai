@@ -86,7 +86,12 @@ export function AppShell({ title, gutter = "wide", note, children }: AppShellPro
       <div
         className={cn("flex flex-wrap items-center justify-between gap-x-3", close && "min-h-13")}
       >
-        <h1 className={cn("text-foreground", close ? "text-ui-xl" : "my-4 text-ui-lg")}>{title}</h1>
+        <h1
+          tabIndex={-1}
+          className={cn("text-foreground outline-none", close ? "text-ui-xl" : "my-4 text-ui-lg")}
+        >
+          {title}
+        </h1>
         {note !== undefined && <p className="text-ui-sm text-muted-foreground">{note}</p>}
       </div>
       {children}

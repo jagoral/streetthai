@@ -151,6 +151,7 @@ describe("createContentCatalog", () => {
     });
     expect(catalog.phrases).toHaveLength(3);
     expect(catalog.dishCount).toBe(2);
+    expect(catalog.priceCount).toBe(2);
     expect(loads).toEqual([]);
 
     expect(catalog.peekPhrase("checks-generated")).toBeUndefined();

@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { useEffect, useId, useRef, type MouseEvent } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
@@ -8,6 +7,8 @@ import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
+import { ExitLink } from "./exit-link.tsx";
+import type { PricesExit } from "./prices-search.ts";
 import { formatBaht } from "./price-format.ts";
 import { PillButton, pillLook, QuietButton, quietLook } from "./price-question-screen.tsx";
 import type { MissedPrice } from "./price-run.ts";
@@ -18,6 +19,7 @@ import { useOneOfMany } from "./use-one-of-many.ts";
 export interface PriceResultsScreenProps {
   turns: PriceTurns;
   audio: AudioPlayer;
+  exit: PricesExit;
   /** Asks the missed prices again. */
   onRetry: () => void;
   /** Starts a new run. */
@@ -32,6 +34,7 @@ export interface PriceResultsScreenProps {
 export function PriceResultsScreen({
   turns,
   audio,
+  exit,
   onRetry,
   onAgain,
   motion,
@@ -55,17 +58,17 @@ export function PriceResultsScreen({
       footer={
         isPerfect ? (
           <>
-            <Link to="/" onClick={keepOnDoubleTap} className={pillLook}>
+            <ExitLink exit={exit} onClick={keepOnDoubleTap} className={pillLook}>
               Done
-            </Link>
+            </ExitLink>
             <QuietButton onClick={unlessDoubleTap(onAgain)}>Go again</QuietButton>
           </>
         ) : (
           <>
             <PillButton onClick={unlessDoubleTap(onRetry)}>Try {missed.length} again</PillButton>
-            <Link to="/" onClick={keepOnDoubleTap} className={quietLook}>
+            <ExitLink exit={exit} onClick={keepOnDoubleTap} className={quietLook}>
               Done
-            </Link>
+            </ExitLink>
           </>
         )
       }

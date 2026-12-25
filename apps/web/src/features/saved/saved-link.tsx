@@ -14,7 +14,7 @@ export function SavedLink({ count }: SavedLinkProps) {
     <Link
       to="/saved"
       aria-label={savedLabel(count)}
-      className="flex min-h-13 items-center gap-3 rounded-3xl pl-2 transition-colors duration-120 ease-settle touch-control active:bg-muted"
+      className="flex min-h-13 items-center gap-3 rounded-3xl pl-2 transition-colors duration-120 ease-settle touch-control active:bg-tab-pill active:duration-0"
     >
       <Bookmark saved className="size-5.5" />
       <span className="min-w-0 flex-1 text-ui-lead font-medium">{savedTitle}</span>

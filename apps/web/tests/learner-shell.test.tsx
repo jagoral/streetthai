@@ -302,7 +302,7 @@ test("the rail stays on pushed screens and marks the tab that owns them", async 
       .map((link) => link.textContent);
   await expect.element(nav).toBeVisible();
   for (const [path, owner] of [
-    ["/prices", "Home"],
+    ["/prices", "Phrases"],
     ["/saved", "Phrases"],
     ["/phrases/how-much", "Phrases"],
     ["/plans?phrase=how-much", "Phrases"],

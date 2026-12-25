@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import {
   useEffect,
   useId,
@@ -21,6 +20,8 @@ import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { afterTime } from "./after-time.ts";
 import { AmountTiles } from "./amount-tiles.tsx";
 import { bendLine } from "./bend-line.ts";
+import { ExitLink } from "./exit-link.tsx";
+import type { PricesExit } from "./prices-search.ts";
 import type { PriceQuestion } from "./price-questions.ts";
 import { SoundLine, soundLineSize, useLineSound } from "./sound-line.tsx";
 
@@ -29,6 +30,7 @@ export interface PriceQuestionScreenProps {
   position: number;
   total: number;
   audio: AudioPlayer;
+  exit: PricesExit;
   pick: number | undefined;
   onPick: (amount: number) => void;
   onNext: () => void;
@@ -50,6 +52,7 @@ export function PriceQuestionScreen({
   position,
   total,
   audio,
+  exit,
   pick,
   onPick,
   onNext,
@@ -118,6 +121,7 @@ export function PriceQuestionScreen({
 
   return (
     <PriceScreenFrame
+      exit={exit}
       count={`${position} of ${total}`}
       footer={
         isSilent ? (
@@ -228,6 +232,7 @@ export function PriceQuestionScreen({
 }
 
 export interface PriceScreenFrameProps {
+  exit: PricesExit;
   /** Which price of how many is open. */
   count?: string;
   footer?: ReactNode;
@@ -235,16 +240,16 @@ export interface PriceScreenFrameProps {
 }
 
 /** The frame of a price question: close, the count in the centre, and the buttons at the bottom. */
-export function PriceScreenFrame({ count, footer, children }: PriceScreenFrameProps) {
+export function PriceScreenFrame({ exit, count, footer, children }: PriceScreenFrameProps) {
   return (
     <ScreenFrame
       slot="price-drill"
       headerClassName="grid grid-cols-[1fr_auto_1fr] px-3"
       header={
         <>
-          <Link to="/" aria-label="Close" className={iconButtonClassName}>
+          <ExitLink exit={exit} aria-label="Close" className={iconButtonClassName}>
             <CloseIcon className="size-5.5" />
-          </Link>
+          </ExitLink>
           <p className="text-ui-md text-muted-foreground">{count}</p>
         </>
       }

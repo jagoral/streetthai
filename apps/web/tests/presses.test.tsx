@@ -22,6 +22,7 @@ import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeClickSounds, clickSoundsSetting } from "./fake-click-sounds.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { homeSource } from "./home-source.ts";
+import { toPhrases } from "./prices-exit.ts";
 import { packPrices } from "./price-content.ts";
 import { topicCatalog } from "./topic-library.ts";
 import { topicOfCards } from "./topic-page.tsx";
@@ -260,7 +261,13 @@ const screens: readonly Screen[] = [
     name: "Prices",
     path: "/prices",
     show: ({ audio, memory, motion }) => (
-      <PriceDrillStage prices={prices} audio={audio} memory={memory} motion={motion} />
+      <PriceDrillStage
+        prices={prices}
+        audio={audio}
+        memory={memory}
+        exit={toPhrases}
+        motion={motion}
+      />
     ),
   },
 ];

@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
+import type { PricesExit } from "./prices-search.ts";
+import { pricesTitle } from "./prices-words.ts";
 import { PriceQuestionStage } from "./price-question-stage.tsx";
 import { PriceResultsStage } from "./price-results-stage.tsx";
 import { keepRun, keptRun, startRun, vendorLine, type PriceRun } from "./price-run.ts";
@@ -11,6 +13,7 @@ import { keepRun, keptRun, startRun, vendorLine, type PriceRun } from "./price-r
 export interface PriceDrillStageProps {
   prices: readonly PriceItem[];
   audio: AudioPlayer;
+  exit: PricesExit;
   /** Keeps an unfinished run while the learner is on another screen. */
   memory: StageMemory;
   motion?: RideMotion | undefined;
@@ -20,7 +23,7 @@ export interface PriceDrillStageProps {
  * The price drill on a desktop. It opens at the first price without a start screen and waits silently
  * for the first click or key; every later price plays by itself. Closing keeps the run for this visit.
  */
-export function PriceDrillStage({ prices, audio, memory, motion }: PriceDrillStageProps) {
+export function PriceDrillStage({ prices, audio, memory, exit, motion }: PriceDrillStageProps) {
   const navigate = useNavigate();
   const [run, setRun] = useState<PriceRun>(() => keptRun(memory) ?? startRun(prices, firstVoice));
   const [playsNext, setPlaysNext] = useState(false);
@@ -28,7 +31,10 @@ export function PriceDrillStage({ prices, audio, memory, motion }: PriceDrillSta
 
   useEffect(() => keepRun(memory, run), [memory, run]);
 
-  const close = () => void navigate({ to: "/" });
+  const close = () => {
+    exit.onLeave();
+    void navigate(exit.link);
+  };
   const chooseVoice = (voice: Voice) => setRun({ ...run, voice });
 
   if (question === undefined) {
@@ -42,6 +48,7 @@ export function PriceDrillStage({ prices, audio, memory, motion }: PriceDrillSta
           setPlaysNext(false);
           setRun(startRun(prices, run.voice));
         }}
+        exit={exit}
         onClose={close}
         motion={motion}
       />
@@ -63,6 +70,7 @@ export function PriceDrillStage({ prices, audio, memory, motion }: PriceDrillSta
         setPlaysNext(true);
         setRun({ ...run, index: run.index + 1 });
       }}
+      exit={exit}
       onClose={close}
       playAtOnce={playsNext}
       motion={motion}
@@ -75,7 +83,7 @@ const firstVoice: Voice = "male";
 function NoPrices() {
   return (
     <main className="flex h-dvh flex-col gap-2 bg-background px-10 pt-5 text-foreground snug:px-14 grand:px-22">
-      <h1 className="text-ui-xl font-medium">Practise prices</h1>
+      <h1 className="text-ui-xl font-medium">{pricesTitle}</h1>
       <p className="text-ui-md text-muted-foreground">No prices to practise in this voice yet.</p>
     </main>
   );
