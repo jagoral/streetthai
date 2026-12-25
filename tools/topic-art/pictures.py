@@ -577,5 +577,159 @@ def days_set(lo=False):
         o+=R(x,y,23,25,c[k],5)
     o+=S('M71 73L75.500 78L83 68' if False else 'M88.500 74.500L93 79.500L101 69','#ffffff',4)
     return o,'leaf'
+def question_set(lo=False):
+    "a question in a speech bubble, and a second bubble that waits for the answer"
+    o=T('translate(66 88)',P('M14 0H68C77 0 82 5 82 14V40C82 49 77 54 68 54H64C64 60 66 65 72 69C60 69 50 63 44 54H14C5 54 0 49 0 40V14C0 5 5 0 14 0Z','#e9836b'),''.join(C(x,27,6 if not lo else 7.500,'#ffffff') for x in(21,41,61)))
+    o+=T('translate(12 12)',P('M20 0H92C105 0 112 7 112 20V76C112 89 105 96 92 96H46C38 108 26 114 10 115C17 109 20 103 20 96C7 96 0 89 0 76V20C0 7 7 0 20 0Z',BLU2),P('M92 0C105 0 112 7 112 20V76C112 89 105 96 92 96H80C92 94 98 87 98 74V18C98 8 97 3 92 0Z','#40597f'))
+    q='M34 36C34 22 44 14 57 14C71 14 80 23 80 34C80 44 74 49 68 54C64 57 63 60 63 66H50C50 56 53 51 59 46C64 42 67 39 67 34C67 29 63 26 57 26C51 26 47 30 47 36Z'
+    return o+T('translate(12 12)',P(q,'#ffffff'),R(50,72,13,13,'#ffffff',2)),'lilac'
+def joining_set(lo=False):
+    "two puzzle pieces with friendly faces, about to join"
+    a='M0 0H26C22 -12 28 -18 34 -18S46 -12 42 0H66V24C78 20 85 26 85 33S78 46 66 42V66H42C46 54 40 48 34 48S22 54 26 66H0Z'
+    b='M0 0H66V66H42C46 78 40 84 34 84S22 78 26 66H0V42C12 46 19 40 19 33S12 20 0 24Z'
+    left=P(a,'#e9836b')+P('M56 0H66V24C78 20 85 26 85 33S78 46 66 42V66H56Z','#cf6650')
+    right=P(b,BLU)+P('M56 0H66V66H42C46 78 40 84 34 84C38 80 36 72 36 66H56Z',BLU2)
+    face=lambda x:C(-9+x,0,4,'#33201c')+C(9+x,0,4,'#33201c')+('' if lo else C(-7.700+x,-1.500,1.400,'#ffffff')+C(10.300+x,-1.500,1.400,'#ffffff'))+P(f'M{x-7} 8H{x+7}C{x+7} 13 {x+4} 16 {x} 16S{x-7} 13 {x-7} 8Z','#ffffff')
+    left+=T('translate(30 24)',face(2));right+=T('translate(42 24)',face(-1))
+    return T('translate(6 52) rotate(-5 33 33) scale(1.060)',left)+T('translate(85 50) rotate(5 33 33) scale(1.060)',right),'leaf'
+def elephant(lo,shirt='#e9836b',shirt1='#cf6650'):
+    g,g1,g2='#93a2b8','#76869f','#b3bfd0'
+    ear=P('M-24 -30C-40 -48 -68 -40 -70 -12C-71 12 -54 30 -34 24C-28 22 -24 16 -24 8Z',g1)+P('M-30 -24C-42 -37 -60 -31 -61 -10C-62 7 -49 20 -36 16C-30 14 -28 8 -28 2Z','#e8aca0')
+    o=P('M-44 72C-42 40 -24 28 0 28S42 40 44 72Z',shirt)+('' if lo else P('M22 33C36 39 43 52 44 72H28C29 56 28 44 22 33Z',shirt1))+ear+T('scale(-1 1)',ear)
+    o+=P('M-34 -10C-34 -36 -18 -48 0 -48S34 -36 34 -10C34 12 24 26 0 26S-34 12 -34 -10Z',g)+P('M12 -46.500C26 -42 34 -30 34 -10C34 12 24 26 0 26C16 18 25 4 24 -14C23.500 -30 19 -40 12 -46.500Z',g1)
+    tusk=P('M-12 16L-21 15C-22 24 -18 32 -11 35C-13 29 -13 23 -12 16Z','#fff6e0')
+    o+=tusk+T('scale(-1 1)',tusk)
+    o+=P('M-12 0C-10 -7 10 -7 12 0C13 14 11 26 11 36C11 43 17 45 20 40C22 35 30 36 30 43C30 56 18 62 7 59C-5 56 -8 46 -9 34C-10 20 -13 12 -12 0Z',g2)+P('M12 0C13 14 11 26 11 36C11 43 17 45 20 40C22 35 30 36 30 43C30 56 18 62 7 59C14 57 7 46 6 36C5 24 8 12 6 -4C9 -3.500 11.500 -2 12 0Z',g)
+    if not lo:o+=S('M-8 13H1M-7 23H1M-6 33H1',g,2.200)
+    for x in(-19,19):o+=C(x,-9,4.600 if not lo else 5.500,'#1d2430')+('' if lo else C(x+1.500,-10.800,1.700,'#ffffff'))+('' if lo else E(x*1.250,3,5,3,'#e8aca0'))
+    return o
+def speaking_set(lo=False):
+    "an elephant, which never forgets, says something in a speech bubble and has an idea in a thought cloud"
+    bulb=P('M0 -26C13 -26 22 -17 22 -5C22 6 12 10 10 20H-10C-12 10 -22 6 -22 -5C-22 -17 -13 -26 0 -26Z',YEL)+P('M7 -25C16 -22 22 -14 22 -5C22 6 12 10 10 20H2C4 8 13 4 13 -8C13 -15 11 -21 7 -25Z',YEL2)+R(-9,22,18,5,V('b2'),2)+R(-6,28.500,12,4.500,V('b2'),2)
+    say=P('M14 0H50C59 0 64 5 64 14V32C64 41 59 46 50 46H48C48 54 52 59 58 63C45 62 34 56 29 46H14C5 46 0 41 0 32V14C0 5 5 0 14 0Z',BLU)+''.join(C(x,23,5 if not lo else 6.500,'#ffffff') for x in(15,32,49))
+    cloud=P('M24 66C10 68 1 58 5 47C-4 40 -2 26 9 22C8 8 24 0 36 6C46 -4 64 0 67 13C79 15 83 30 75 38C80 50 71 62 59 60C52 70 32 73 24 66Z','#ffffff')
+    o=T('translate(64 112) scale(.740)',elephant(lo))
+    return o+T('translate(7 9) scale(.920)',say)+T('translate(80 6)',T('translate(0 4)',cloud.replace('#ffffff',V('w2'))),cloud,T('translate(38 32) scale(.780)',bulb))+C(128,83,5.500,'#ffffff')+C(121,95,3.500,'#ffffff'),'blue'
+def counting_set(lo=False):
+    "one bottle of water, two glasses of iced tea and three bowls of rice on one table: how many of what"
+    b=R(-7,-34,14,10,BLU,2.500)+P('M-7.500 -24H7.500V-17C7.500 -11 16 -10 16 -1V29C16 33 13 35 9 35H-9C-13 35 -16 33 -16 29V-1C-16 -10 -7.500 -11 -7.500 -17Z','#8fc3dc')+P('M7.500 -17C7.500 -11 16 -10 16 -1V29C16 33 13 35 9 35H3C8 32 9 30 9 25V2C9 -4 4 -7 4 -17Z','#6aa7c6')+R(-16,4,32,15,'#ffffff')
+    g=P('M-17 -26H17L13 21C12.600 24 11 26 8 26H-8C-11 26 -12.600 24 -13 21Z',V('w2'))+P('M-16 -12H16L13 21C12.600 24 11 26 8 26H-8C-11 26 -12.600 24 -13 21Z','#e8934a')+P('M8 -12H16L13 21C12.600 24 11 26 8 26H2C6 22 7.500 4 8 -12Z','#cc7833')+('' if lo else R(-9,-18,10,10,'#fbe3c6',2.500,' transform="rotate(-12 -4 -13)"'))
+    r=P('M-18 -2C-16 -18 16 -18 18 -2Z','#ffffff')+P('M-23 -3H23C22 12 15 20 7 20H-7C-15 20 -22 12 -23 -3Z',BLU)+P('M14 -3H23C22 12 15 20 7 20H0C9 15 13 8 14 -3Z',BLU2)
+    o=P('M26 58H134L172 160H-12Z','#cf9f6b')+P('M26 58H134L136.600 65H23.400Z','#dfb685')
+    o+=P('M51 66H109L112 84H48Z','#f1d9ae')+P('M27 95H133L137 118H23Z','#f1d9ae')+P('M3 132H157L160 154H0Z','#f1d9ae')
+    o+=E(82,76,20,4,'#c99a5e')+T('translate(80 42)',b)
+    o+=''.join(E(x+2,113,17,4,'#c99a5e')+T(f'translate({x} 88)',g) for x in(52,108))
+    return o+''.join(E(x+1,149,15,3.500,'#c99a5e')+T(f'translate({x} 129)',r) for x in(30,80,130)),'lilac'
+def tuk_set(lo=False):
+    "a tuk-tuk from the side: one wheel in front, a bench behind the driver, a curved roof"
+    o=floor(128)+E(80,147,68,5,V('sh'))
+    o+=S('M24 42V90M72 44V114' if not lo else 'M24 42V90',V('k2'),4.500)+P('M110 44H127L134 82H110Z','#a9d3e0')+S('M110 44V84M127 42L135 84',V('k2'),4.500)
+    o+=P('M10 40C10 28 18 20 32 20H110C126 20 136 28 142 42C98 36 50 36 10 40Z',YEL)+P('M10 40C50 36 98 36 142 42L142.500 46C98 41 50 41 10 45Z',YEL2)
+    o+=R(18,62,12,36,RED,5)+R(18,86,46,14,RED,5)+R(18,94,46,6,RED2,3)
+    o+=P('M80 100H102V116H80Z',BLU2)+R(78,74,8,24,RED,4)+R(78,91,26,10,RED,4)
+    o+=P('M9 98H68V112H112V124H18C12 124 9 121 9 115Z',BLU)+P('M9 112H112V124H18C12 124 9 121 9 115Z',BLU2)+R(9,103,59,4.500,YEL)
+    o+=P('M106 82H134C147 84 153 94 151 106C150 111 147 113 143 112C141 105 135 101 128 101C119 101 112 108 111 124H106Z',BLU)+P('M134 82C147 84 153 94 151 106C150 111 147 113 143 112C141 105 135 101 128 101C136 98 139 91 134 82Z',BLU2)+C(143,91,5.500,YEL3)
+    o+=S('M108 88L99 76M94 77L104 73' if not lo else 'M108 88L98 75',INK,4)
+    return o+wheel(38,127,18,lo)+wheel(128,130,15,lo),'leaf'
+def pin(c,c1):
+    return P('M0 0C-6 -14 -20 -22 -20 -38C-20 -50 -11 -58 0 -58S20 -50 20 -38C20 -22 6 -14 0 0Z',c)+P('M7 -56.500C15 -54 20 -47 20 -38C20 -22 6 -14 0 0C-1 -4 -3 -7 -5 -10C8 -20 13 -30 12 -42C12 -48 10 -53 7 -56.500Z',c1)+C(0,-38,8.500,'#ffffff')
+def places_set(lo=False):
+    "a folded town map with a river, streets, a park and three pins"
+    o=floor(130)+E(80,143,62,5,V('sh'))
+    p=lambda x,f,up:P(f'M{x} {60 if up else 48}L{x+34} {48 if up else 60}V{126 if up else 138}L{x} {138 if up else 126}Z',f)
+    o+=p(12,'#f6efdc',False)+p(46,'#e2d6b8',True)+p(80,'#f6efdc',False)+p(114,'#e2d6b8',True)
+    o+=P('M12 96L46 108L80 96L114 108L148 96V110L114 122L80 110L46 122L12 110Z','#8fc3dc')
+    o+=P('M20 58L38 64.300V88L20 81.700Z',GRN3)+S('M58 57V103M58 119V133M98 56V102M98 117V131M118 82L144 72.800' if not lo else 'M60 57V103M100 56V102','#ffffff',4 if not lo else 6)
+    if not lo:o+=P('M122 100L140 93.600V74L122 80Z','#e8b98f')+T('translate(130 92) scale(.620)',pin(BLU,BLU2))
+    o+=T(f'translate(32 {84 if not lo else 88}) scale({.800 if not lo else 1.050})',pin(YEL,YEL2))
+    return o+T(f'translate({82 if not lo else 100} {100 if not lo else 100}) scale({1.350 if not lo else 1.450})',pin(RED,RED2)),'blue'
+def where_set(lo=False):
+    "a cat inside a box, a duckling in front of it and a bird on top"
+    o=floor(126)+E(80,147,62,5,V('sh'))
+    o+=P('M34 78L20 60L52 66ZM126 78L142 58L108 66Z','#c08a55')+P('M34 74H126V92H34Z','#7d5a3e' if False else '#8f6038')
+    o+=T('translate(80 66) scale(1.250)',cat_head(lo).replace('#35506f','#35506f'))
+    o+=P('M34 88H126V138C126 142 124 144 120 144H40C36 144 34 142 34 138Z','#e0b07a')+P('M108 88H126V138C126 142 124 144 120 144H108Z','#c08a55')+P('M34 88L14 100L18 106L40 96ZM126 88L146 98L142 105L118 96Z','#efcf9c')
+    if not lo:o+=E(62,90,7,5,'#d3dbe6')+E(96,90,7,5,'#d3dbe6')
+    return o+T(f'translate({44 if not lo else 46} {130 if not lo else 126}) scale({.660 if not lo else .860})',duck(False,lo)),'rose'
+def toiletries_set(lo=False):
+    "a toothbrush and toothpaste in a glass, soap with bubbles and a bottle of sun cream"
+    o=floor(124)+E(80,146,64,5,V('sh'))
+    br=R(-3.500,-20,7,84,'#e9836b',3.500)+R(-3.500,-34,7,16,'#e9836b',2)+R(-14,-35,11,18,'#ffffff',2)
+    tp=P('M-13 -34H13L10 30H-10Z','#ffffff')+P('M-12.500 -24H12.500L11.500 -4H-11.500Z',GRN3)+P('M4 -34H13L10 30H3Z',V('w2'))+R(-14,-40,28,7,BLU,2)
+    o+=T('translate(30 62) rotate(-10)',br)+T('translate(54 74) rotate(10)',tp)
+    o+=P('M14 84H70L65 138C64.500 143 62 145 58 145H26C22 145 19.500 143 19 138Z','#a9d3e0')+P('M56 84H70L65 138C64.500 143 62 145 58 145H46C52 142 54 138 54 132Z','#7fb9cc')+R(11,80,62,7,V('w'),3.500)
+    sc=R(-10,-50,20,14,'#e9836b',3)+P('M-20 -30C-20 -35 -17 -37 -13 -37H13C17 -37 20 -35 20 -30V32C20 37 17 40 12 40H-12C-17 40 -20 37 -20 32Z',YEL)+P('M13 -37C17 -37 20 -35 20 -30V32C20 37 17 40 12 40H4C10 38 11 34 11 28V-30C11 -34 12 -36 13 -37Z',YEL2)+C(-1,0,9,'#ffffff')+(''.join(R(-2.500,-17,3,6,'#ffffff',1.500,f' transform="translate(-1 0) rotate({a}) translate(1 0)"') for a in range(0,360,45)) if not lo else '')
+    o+=T('translate(122 82) scale(1.120)',sc)
+    o+=P('M78 124H132C139 124 142 128 142 134S139 146 132 146H78C71 146 68 142 68 134S71 124 78 124Z','#f4a9b8')+P('M69 138H141C139.500 143 137 146 132 146H78C73 146 70.500 143 69 138Z','#d98a9c')
+    if not lo:o+=C(84,118,7,'#ffffff')+C(94,120,5,'#ffffff')+C(90,110,4,'#ffffff')
+    return o,'lilac'
+def good_bad_set(lo=False):
+    "a shiny red apple, and a brown bitten one with a worm"
+    def apple(c,c1,leaf):
+        a=P('M0 -24C-10 -34 -40 -30 -40 2C-40 28 -20 46 -8 44C-3 43 3 43 8 44C20 46 40 28 40 2C40 -30 10 -34 0 -24Z',c)+P('M22 -28.500C34 -24 40 -14 40 2C40 28 20 46 8 44C5 43.500 3 43.200 0 43.200C20 36 30 14 28 -8C27.500 -17 26 -23 22 -28.500Z',c1)
+        return a+S('M0 -22C0 -32 2 -38 6 -42','#8f6038',5)+P('M4 -32C10 -44 24 -46 32 -40C26 -30 14 -28 4 -32Z',leaf)
+    o=floor(124)+E(48,144,36,4.500,V('sh'))+E(116,146,34,4.500,V('sh'))
+    good=apple(RED,RED2,GRN)+E(-22,-8,5,10,RED3,20)
+    bad=apple('#b98d60','#94705c','#8f6038')+P('M40 -14C30 -14 26 -6 30 0C24 4 26 14 34 14L42 14V-14Z','var(--g0)')+('' if lo else C(-20,10,4,'#94705c')+C(-8,26,3,'#94705c')+C(-24,-10,2.500,'#94705c'))
+    worm=S('M-6 -18C-12 -26 -6 -34 0 -30S10 -30 8 -40',GRN3,9)+C(8,-41,6.500,GRN3)+C(6,-43,1.500,'#33201c')+C(10.500,-43,1.500,'#33201c')
+    o+=T('translate(114 104) scale(.900)',bad)+T('translate(48 98)',good)
+    if not lo:o+=T('translate(104 104) scale(.850)',P('M-14 -26C-22 -34 -18 -48 -8 -46C0 -45 0 -36 -6 -34C-8 -33 -8 -30 -6 -26Z',GRN3)+C(-8,-46,7,GRN3)+C(-10.500,-48,1.600,'#33201c')+C(-5,-48,1.600,'#33201c'))
+    spark=lambda x,y,k:P('M0 -10C1.500 -3 3 -1.500 10 0C3 1.500 1.500 3 0 10C-1.500 3 -3 1.500 -10 0C-3 -1.500 -1.500 -3 0 -10Z',YEL,f' transform="translate({x} {y}) scale({k})"')
+    return o+spark(22,40,1.100)+spark(80,34,.800 if not lo else 1),'lilac'
+def room_set(lo=False):
+    "a standing fan beside a bed with a lamp on the night table"
+    o=floor(118)+E(80,146,68,4.500,V('sh'))
+    o+=R(90,84,58,58,'#b07c4c',5)+R(140,84,8,58,'#8f6038',4)+R(96,92,40,20,'#c99360',3)+R(96,117,40,20,'#c99360',3)+C(116,102,2.800,YEL)+C(116,127,2.800,YEL)
+    o+=P('M106 26H130L142 56H94Z',YEL)+P('M124 26H130L142 56H132Z',YEL2)+R(115,56,6,20,V('b2'))+R(104,76,28,8,V('b2'),4)
+    o+=R(40,78,8,58,V('b2'),3)+R(20,134,48,10,BLU,5)+R(35,96,18,12,BLU2,4)
+    o+=C(44,52,36,BLU2)+C(44,52,31.500,'#e3edf7')
+    o+=''.join(P('M0 0C-14 -6 -15 -24 -2 -27C10 -26 12 -12 0 0Z',BLU,f' transform="translate(44 52) rotate({a})"') for a in(0,120,240))+C(44,52,6.500,INK)
+    return o,'leaf'
+def feelings_set(lo=False):
+    "four faces: happy, sad, angry and sleepy"
+    e='#33201c'
+    f=lambda c,c1,d:C(0,0,33,c)+P('M13 -30.300C28 -23 35 -8 32 7C28 23 15 32.500 0 33C16 25 24 14 24 -2C24 -14 20 -23 13 -30.300Z',c1)+d
+    eyes=E(-10.500,-7,4,5.500,e)+E(10.500,-7,4,5.500,e)
+    happy=eyes+P('M-17 5H17C17 17 9 23 0 23S-17 17 -17 5Z','#7a2b2a')+P('M-10 19C-5 14 5 14 10 19C7 22 4 23 0 23S-7 22 -10 19Z','#e9836b')
+    sad=eyes+S('M-10 18C-5 10 5 10 10 18',e,4)+P('M15 0C19 6 20 8 20 11C20 14 18 16 15 16S10 14 10 11C10 8 11 6 15 0Z','#ffffff')
+    angry=eyes+S('M-18 -18L-5 -13M18 -18L5 -13',e,4)+P('M-11 18C-9 10 9 10 11 18Z','#7a2b2a')
+    sleepy=S('M-17 -6C-14 -2 -8 -2 -5 -6M5 -6C8 -2 14 -2 17 -6',e,3.600)+E(0,12,5.500,7,'#7a2b2a')
+    o=''
+    for x,y,d in((43,43,f(YEL,YEL2,happy)),(117,43,f('#8fc3dc','#6aa7c6',sad)),(43,117,f('#f58a70','#d9705c',angry)),(117,117,f('#b9a9e0','#9a88c9',sleepy))):o+=T(f'translate({x} {y})',d)
+    return o,'blue'
+def activities_set(lo=False):
+    "a book, a camera and a basketball"
+    o=floor(122)+E(80,146,68,5,V('sh'))
+    o+=P('M52 18H112C116 18 118 20 118 24V138H52C48 138 46 136 46 132V24C46 20 48 18 52 18Z','#e9836b')+R(46,18,11,120,RED2,4)+P('M112 18C116 18 118 20 118 24V138H108V18Z','#cf6650')+R(66,32,34,8,'#fbd0c2',4)+R(66,46,22,6,'#fbd0c2',3)
+    c=R(-38,-20,76,50,V('k2'),8)+P('M-16 -20L-10 -32H10L16 -20Z',V('k2'))+P('M28 -20H30C35 -20 38 -17 38 -12V22C38 27 35 30 30 30H20C26 26 28 22 28 16Z',V('k'))+R(-38,-10,76,8,V('b2'))+C(0,6,19,V('w2'))+C(0,6,15,INK)+C(0,6,9,BLU)+C(-4,2,3.500,'#ffffff')+R(-32,-26,12,7,RED,2)+C(27,-15,3,YEL)
+    line='#6d5139'
+    b=C(0,0,29,'#e8934a')+P('M11 -26.800C22 -22 29 -12 29 0C29 16 16 29 0 29C14 21 21 10 20 -4C19 -14 16 -21 11 -26.800Z','#cc7833')+S('M0 -29V29M-29 0H29',line,2.600)+S('M-21 -20C-9 -10 -9 10 -21 20M21 -20C9 -10 9 10 21 20',line,2.600)
+    return o+T('translate(49 113) scale(1.080)',c)+T('translate(122 117) rotate(18)',b),'rose'
+def clothes_set(lo=False):
+    "things to wear for a warm day: a sun hat, a dress and a pair of sandals"
+    o=P('M34 20C36 34 60 34 62 20L70 23C72 38 70 48 74 58L92 128C70 138 26 138 4 128L22 58C26 48 24 38 26 23Z',BLU)+P('M62 20L70 23C72 38 70 48 74 58L92 128C84 132 74 134 64 135C66 108 64 80 58 58C62 46 64 34 62 20Z',BLU2)+P('M22 58C38 64 58 64 74 58L76 66C58 72 38 72 20 66Z',YEL)
+    dot=lambda x,y:C(x,y,3.400 if not lo else 5,'#ffffff')
+    o+=''.join(dot(*q) for q in(((38,46),(52,40),(34,86),(52,96),(28,112),(46,118),(66,82),(70,112)) if not lo else ((44,44),(36,90),(58,104),(26,116))))
+    o+=E(116,54,41,13,'#e0b66c')+P('M92 50C92 20 140 20 140 50C132 57 100 57 92 50Z','#efc985')+P('M126 30C136 34 140 42 140 50C137 53 131 55 125 56C128 46 128 38 126 30Z','#e0b66c')+P('M91.500 43C104 50 128 50 140.500 43V51C130 58 102 58 91.500 51Z','#e9836b')
+    s=lambda x:T(f'translate({x} 116)',P('M-13 -18C-13 -30 13 -30 13 -18C13 -8 10 0 10 10C10 24 -10 24 -10 10C-10 0 -13 -8 -13 -18Z','#c08a55')+P('M-14 -7C-12 -19 -5 -21 0 -22C5 -21 12 -19 14 -7L8 -5C7 -12 4 -14 0 -15C-4 -14 -7 -12 -8 -5Z',RED))
+    return o+s(104)+s(134),'lilac'
+def tastes_set(lo=False):
+    "a hot red chilli, half a sour lime and a sweet lollipop"
+    o=floor(124)+E(80,146,64,4.500,V('sh'))
+    lolly=R(-3,24,6,58,'#ffffff',3)+C(0,0,29,'#e98ba8')+P('M0 0C-4 -14 8 -27 20 -21C27 -16 30 -7 28.500 5C24 -6 10 -10 0 0ZM0 0C14 -4 26 8 21 20C16 27 7 30 -5 28.500C6 24 10 10 0 0ZM0 0C4 14 -8 27 -20 21C-27 16 -30 7 -28.500 -5C-24 6 -10 10 0 0ZM0 0C-14 4 -26 -8 -21 -20C-16 -27 -7 -30 5 -28.500C-6 -24 -10 -10 0 0Z','#ffffff')
+    o+=T('translate(112 42) rotate(14)',lolly)
+    ch=P('M-4 -44C14 -46 24 -34 22 -14C19 18 0 44 -34 54C-38 55 -39 51 -36 49C-18 36 -14 14 -16 -14C-17 -32 -14 -42 -4 -44Z',RED)+P('M12 -40C21 -36 24 -28 22 -14C19 18 0 44 -34 54C-8 38 8 12 11 -16C12 -26 13 -34 12 -40Z',RED2)+P('M-18 -34C-16 -47 -6 -52 4 -51C16 -50 22 -42 22 -32C16 -37 10 -36 6 -31C0 -37 -6 -37 -9 -30C-12 -34 -15 -35 -18 -34Z',GRN)+S('M4 -50C4 -58 8 -64 14 -66',GRN,6)+('' if lo else E(-7,-16,3,10,RED3,-4))
+    o+=T('translate(54 78) rotate(-4)',ch)
+    lime=C(0,0,29,GRN)+C(0,0,25,'#eef5cd')+''.join(P('M0 -4C-9 -10 -10 -20 -5 -22.500C-2 -23.700 2 -23.700 5 -22.500C10 -20 9 -10 0 -4Z',GRN3,f' transform="rotate({a})"') for a in range(0,360,60 if not lo else 72))
+    return o+T('translate(112 117)',lime),'blue'
+def table_set(lo=False):
+    "a laid table from above: a fork on the left, a spoon on the right, a glass with ice and a small bowl of fish sauce"
+    o=R(0,0,160,160,'#cf9f6b')+R(0,51,160,3,'#b98853')+R(0,106,160,3,'#b98853')
+    o+=C(80,101,43,'#a87643')+C(80,97,43,V('w'))+C(80,97,31,V('w2'))+C(80,98.500,29.500,V('b3'))
+    o+=T('translate(19 104) scale(1.350)',R(-3.500,-4,7,38,BLU2,3.500)+P('M-10 -34H-5.500V-18H-2.300V-34H2.300V-18H5.500V-34H10V-13C10 -6 6 -1 0 -1S-10 -6 -10 -13Z',BLU2))
+    o+=T('translate(141 104) scale(1.350)',R(-3.500,-4,7,38,BLU2,3.500)+E(0,-19,10.500,16,BLU2)+('' if lo else E(-1,-20,7,12,BLU)))
+    o+=C(46,33,22,'#a87643')+C(46,30,22,'#d3e8ef')+C(46,30,18,'#a9d3e0')+R(-9,-9,18,18,'#ffffff',4,' transform="translate(39 27) rotate(18)"')+R(-7.500,-7.500,15,15,'#e9f4f8',4,' transform="translate(54 35) rotate(-24)"')+S('M52 26L78 9',RED,5.500)
+    o+=C(114,33,20,'#a87643')+C(114,30,20,RED)+C(114,30,15.500,'#9c5a24')
+    return o+''.join(S(d,c,5) for d,c in(('M106 28L112 24',RED3),('M115 36L122 33',GRN3),('M108 37L110 38',GRN3),('M119 23L121 25',RED3))),'leaf'
 TOPICS={'about-me':about_me,'special-days':special_days,'sea':sea,'transport':transport,'hotel':hotel,'free-time':free_time,'visiting':visiting,'errands':errands,'opinions':opinions,'greetings':greetings,'getting-around':getting_around,'shopping':shopping,'first-days':first_days,'introducing-yourself':introducing,'street-food':street_food,'out-and-about':out_and_about,'home':home,'muay-thai':muay_thai,'reactions':reactions,'fruit':fruit_topic,'colours-clothes':clothes,'plans':plans,'health':health}
-WORD_SETS={'fruits':fruit_set,'numbers':numbers_set,'countries':countries_set,'family':family_set,'foods':foods_set,'coffee':coffee_set,'colours':colours_set,'times':times_set,'days':days_set}
+WORD_SETS={'fruits':fruit_set,'numbers':numbers_set,'countries':countries_set,'family':family_set,'foods':foods_set,'coffee':coffee_set,'colours':colours_set,'times':times_set,'days':days_set,'question-words':question_set,'joining-words':joining_set,'speaking-and-thinking':speaking_set,'counting-words':counting_set,'transport-words':tuk_set,'places-in-town':places_set,'where-things-are':where_set,'toiletries':toiletries_set,'good-bad-easy-difficult':good_bad_set,'in-your-room':room_set,'feelings':feelings_set,'free-time-activities':activities_set,'clothes':clothes_set,'tastes':tastes_set,'on-the-table':table_set}
