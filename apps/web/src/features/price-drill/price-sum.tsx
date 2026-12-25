@@ -55,10 +55,11 @@ function Note({ note, amount }: NoteProps) {
           In {said} the “one” comes after “hundred”. It still means {amount}, not {note.notAmount}.
         </>
       );
-    case "in-full":
+    case "just-ones":
       return (
         <>
-          {said} starts with “one”, so nothing is dropped. It is {amount}, not {note.notAmount}.
+          Here <Sound>{note.last}</Sound> is just {note.meaning}: {said} is {amount}, not{" "}
+          {note.notAmount}.
         </>
       );
   }

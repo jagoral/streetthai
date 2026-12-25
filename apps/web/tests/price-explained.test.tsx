@@ -100,6 +100,29 @@ test("the end explains each missed price", async () => {
   expect(sumText()).toMatch(/^one hundred \+ twenty = 120.+The last “ten” is dropped\.$/);
 });
 
+test("105 is told apart from 150, and 100 from 101", async () => {
+  for (const [amount, note] of [
+    [105, /105Here .+ is just five: .+ is 105, not 150\.$/],
+    [100, /100In .+ the “one” comes after “hundred”\. It still means 100, not 101\.$/],
+  ] as const) {
+    const { audio, unmount } = mount(amount);
+    await hear(audio);
+    await page.getByRole("button", { name: `${amount} baht`, exact: true }).click();
+    await expect.poll(sumText).toMatch(note);
+    unmount();
+  }
+});
+
+test("a missed price of one word shows its meaning at the end, and no sum", async () => {
+  const { audio } = mount(40, 1);
+  await hear(audio);
+  await page.getByRole("button", { name: "14 baht", exact: true }).click();
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect.element(page.getByRole("heading", { name: "One to hear again" })).toBeVisible();
+  await expect.poll(markedMeanings).toEqual(["forty"]);
+  expect(sumText()).toBe("");
+});
+
 test.each([
   [1024, 768],
   [1280, 660],

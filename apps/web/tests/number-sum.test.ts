@@ -11,8 +11,8 @@ test.each([
   [250, "two hundred + fifty"],
 ])("%i is %s, and nothing was dropped", (amount, parts) => {
   expect(sumsOf(amount)).toEqual([
-    { parts, amount: `${amount}` },
-    { parts, amount: `${amount}` },
+    { parts, isOneWord: amount === 40, amount: `${amount}` },
+    { parts, isOneWord: amount === 40, amount: `${amount}` },
   ]);
 });
 
@@ -35,7 +35,7 @@ test.each([
 
 test.each([
   [100, "one-after", "101"],
-  [105, "in-full", "150"],
+  [105, "just-ones", "150"],
 ])("%i has a %s note, because it could be taken for %s", (amount, kind, notAmount) => {
   for (const sum of sumsOf(amount)) expect(sum?.note).toMatchObject({ kind, notAmount });
 });

@@ -4,6 +4,8 @@ import { numberWords, type PriceItem, type VendorLine } from "@streetthai/conten
 export interface NumberSum {
   /** Such as "one hundred + five", or "forty" for a number of one word. */
   readonly parts: string;
+  /** Whether one word says the whole number, so that nothing has to be added up. */
+  readonly isOneWord: boolean;
   /** The amount as digits, such as "1,200". */
   readonly amount: string;
   /** What a Learner could take for another amount. */
@@ -16,8 +18,11 @@ export type NumberNote =
   | { kind: "short"; said: string; full: string; dropped: "ten" | "hundred" }
   /** "Hundred, one" for 100. */
   | { kind: "one-after"; said: string; notAmount: string }
-  /** "One, hundred, five" for 105, which is no short form of 150. */
-  | { kind: "in-full"; said: string; notAmount: string };
+  /**
+   * "One, hundred, five" for 105. It states only what this price is and gives no rule, because "one" in front
+   * does not always mean that nothing was dropped: "one thousand five" can be 1,500.
+   */
+  | { kind: "just-ones"; said: string; last: string; meaning: string; notAmount: string };
 
 /**
  * Explains a price by the words of its line, or `undefined` when the content gives the line no meanings. The
@@ -30,7 +35,11 @@ export function numberSum(
 ): NumberSum | undefined {
   const words = numberWords(line);
   if (words.length === 0) return undefined;
-  const sum = { parts: partsOf(amount).join(" + "), amount: digitsOf(amount) };
+  const sum = {
+    parts: partsOf(amount).join(" + "),
+    isOneWord: words.length === 1,
+    amount: digitsOf(amount),
+  };
   const note = noteOf(words, amount, prices);
   return note === undefined ? sum : { ...sum, note };
 }
@@ -45,8 +54,14 @@ function noteOf(
   if (amount === 100 && first === "hundred" && last === "one") {
     return { kind: "one-after", said, notAmount: digitsOf(101) };
   }
-  if (amount > 100 && amount < 200 && amount % 100 < 10 && first === "one") {
-    return { kind: "in-full", said, notAmount: digitsOf(100 + (amount % 10) * 10) };
+  if (amount > 100 && amount < 200 && amount % 100 < 10 && first === "one" && last) {
+    return {
+      kind: "just-ones",
+      said,
+      last: soundOf(words.slice(-1)),
+      meaning: last,
+      notAmount: digitsOf(100 + (amount % 10) * 10),
+    };
   }
   const dropped = droppedWord(words, amount);
   const unit = dropped && findWord(prices, dropped);

@@ -9,6 +9,7 @@ import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { AnswerWords } from "../answer-drill/answer-words.tsx";
+import { PlayGlyph } from "../steps/step-player.tsx";
 import { ExitLink } from "./exit-link.tsx";
 import type { PricesExit } from "./prices-search.ts";
 import { numberSum, type NumberSum } from "./number-sum.ts";
@@ -164,7 +165,10 @@ function MissedRow({
       <div className="pointer-events-none relative">
         <p aria-hidden="true" className="flex flex-wrap items-baseline justify-between gap-x-3">
           <span className="text-ui-lead">{formatBaht(question.amount)}</span>
-          <span className="text-ui-sm text-muted-foreground">You picked {formatBaht(picked)}</span>
+          <span className="flex items-center gap-2.5 text-ui-sm text-muted-foreground">
+            You picked {formatBaht(picked)}
+            <PlayGlyph sounds={playback.status === "playing"} className="size-5 text-foreground" />
+          </span>
         </p>
         <div id={soundId} aria-hidden="true">
           {sum === undefined ? (
@@ -182,7 +186,7 @@ function MissedRow({
                 ring={isActive}
                 marked={numbers}
               />
-              <PriceSum sum={sum} className="pt-2" />
+              {!sum.isOneWord && <PriceSum sum={sum} className="pt-2" />}
             </>
           )}
         </div>

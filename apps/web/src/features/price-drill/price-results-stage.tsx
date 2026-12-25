@@ -349,7 +349,7 @@ function MissedCard({
         />
         <RidingBall ride={ride} size={size} />
       </span>
-      {sum !== undefined && <PriceSum sum={sum} className="pt-1" />}
+      {sum?.isOneWord === false && <PriceSum sum={sum} className="pt-1" />}
     </button>
   );
 }
