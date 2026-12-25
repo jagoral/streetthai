@@ -7,6 +7,10 @@
     "characters": 480,
     "credits": 252
   },
+  "colours 2026-12-25T10:03:14.403Z": {
+    "characters": 500,
+    "credits": 262
+  },
   "colours-clothes 2026-12-25T09:53:16.618Z": {
     "characters": 1473,
     "credits": 695
@@ -51,6 +55,10 @@
     "characters": 19,
     "credits": 12
   },
+  "feelings 2026-12-25T10:02:53.552Z": {
+    "characters": 597,
+    "credits": 313
+  },
   "first-days 2026-12-25T07:57:11.453Z": {
     "characters": 811,
     "credits": 397
@@ -82,6 +90,14 @@
   "getting-around 2026-12-25T08:29:31.483Z": {
     "characters": 2719,
     "credits": 1294
+  },
+  "good-bad-easy-difficult 2026-12-25T10:03:32.647Z": {
+    "characters": 410,
+    "credits": 216
+  },
+  "good-bad-easy-difficult 2026-12-25T10:06:01.154Z": {
+    "characters": 22,
+    "credits": 13
   },
   "greetings 2026-12-25T07:55:53.486Z": {
     "characters": 2683,
@@ -122,6 +138,14 @@
   "introducing-yourself 2026-12-25T08:12:42.706Z": {
     "characters": 457,
     "credits": 225
+  },
+  "joining-words 2026-12-25T10:04:41.899Z": {
+    "characters": 386,
+    "credits": 196
+  },
+  "joining-words 2026-12-25T10:06:33.553Z": {
+    "characters": 42,
+    "credits": 25
   },
   "muay-thai 2026-12-25T08:39:42.971Z": {
     "characters": 1342,
@@ -178,6 +202,10 @@
   "places-in-town 2026-12-25T09:52:46.293Z": {
     "characters": 42,
     "credits": 20
+  },
+  "places-in-town 2026-12-25T09:54:19.194Z": {
+    "characters": 22,
+    "credits": 12
   },
   "plans 2026-12-25T08:37:09.937Z": {
     "characters": 2385,
@@ -251,6 +279,10 @@
     "characters": 28,
     "credits": 15
   },
+  "thai-dishes 2026-12-25T10:03:53.954Z": {
+    "characters": 625,
+    "credits": 317
+  },
   "times 2026-12-25T09:46:41.640Z": {
     "characters": 496,
     "credits": 250
@@ -263,9 +295,25 @@
     "characters": 67,
     "credits": 35
   },
+  "transport-words 2026-12-25T10:02:28.081Z": {
+    "characters": 712,
+    "credits": 355
+  },
+  "transport-words 2026-12-25T10:05:47.555Z": {
+    "characters": 87,
+    "credits": 42
+  },
   "visiting 2026-12-25T09:30:09.153Z": {
     "characters": 1874,
     "credits": 895
+  },
+  "weather-and-nature 2026-12-25T10:04:14.422Z": {
+    "characters": 618,
+    "credits": 320
+  },
+  "weather-and-nature 2026-12-25T10:06:16.213Z": {
+    "characters": 23,
+    "credits": 13
   },
   "when-and-how-often 2026-12-25T09:39:42.986Z": {
     "characters": 612,
@@ -283,8 +331,8 @@
     "characters": 63,
     "credits": 30
   },
-  "places-in-town 2026-12-25T09:54:19.194Z": {
-    "characters": 22,
-    "credits": 12
+  "transport-words 2026-12-25T10:07:05.780Z": {
+    "characters": 31,
+    "credits": 16
   }
 }

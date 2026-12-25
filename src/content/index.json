@@ -6173,6 +6173,85 @@
     "buildUps": []
   },
   {
+    "id": "colours",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Colours",
+      "note": "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”.",
+      "endsOn": "the-red-one",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɛ", "ə"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-black",
+        "status": "generated",
+        "meaning": "black",
+        "isVoiced": true
+      },
+      {
+        "id": "word-white",
+        "status": "generated",
+        "meaning": "white",
+        "isVoiced": true
+      },
+      {
+        "id": "word-red",
+        "status": "generated",
+        "meaning": "red",
+        "isVoiced": true
+      },
+      {
+        "id": "word-dark-blue",
+        "status": "generated",
+        "meaning": "dark blue",
+        "isVoiced": true
+      },
+      {
+        "id": "word-sky-blue",
+        "status": "generated",
+        "meaning": "sky blue",
+        "isVoiced": true
+      },
+      {
+        "id": "word-green",
+        "status": "generated",
+        "meaning": "green",
+        "isVoiced": true
+      },
+      {
+        "id": "word-yellow",
+        "status": "generated",
+        "meaning": "yellow",
+        "isVoiced": true
+      },
+      {
+        "id": "word-orange-colour",
+        "status": "generated",
+        "meaning": "orange (colour)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-pink",
+        "status": "generated",
+        "meaning": "pink",
+        "isVoiced": true
+      },
+      {
+        "id": "word-purple",
+        "status": "generated",
+        "meaning": "purple",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "times",
     "automatedChecksPassed": true,
     "spotCheck": null,
@@ -6312,6 +6391,62 @@
         "id": "word-which-one",
         "status": "generated",
         "meaning": "which one",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
+    "id": "joining-words",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Joining words",
+      "note": "Between two things, such as rice and egg, people usually say gàp.",
+      "endsOn": "because-its-fun",
+      "saidWordId": "word-because",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɛ", "ɔ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-and",
+        "status": "generated",
+        "meaning": "and",
+        "isVoiced": true
+      },
+      {
+        "id": "word-or",
+        "status": "generated",
+        "meaning": "or",
+        "isVoiced": true
+      },
+      {
+        "id": "word-but",
+        "status": "generated",
+        "meaning": "but",
+        "isVoiced": true
+      },
+      {
+        "id": "word-because",
+        "status": "generated",
+        "meaning": "because",
+        "isVoiced": true
+      },
+      {
+        "id": "word-with-someone",
+        "status": "generated",
+        "meaning": "with; and (between two things)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-then-after-that",
+        "status": "generated",
+        "meaning": "and then; and also",
         "isVoiced": true
       }
     ],
@@ -6565,6 +6700,96 @@
     "buildUps": []
   },
   {
+    "id": "transport-words",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Transport",
+      "endsOn": "which-bus-old-town",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɛ", "ɔ", "ə"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-taxi",
+        "status": "generated",
+        "meaning": "taxi",
+        "isVoiced": true
+      },
+      {
+        "id": "word-tuk-tuk",
+        "status": "generated",
+        "meaning": "tuk-tuk",
+        "isVoiced": true
+      },
+      {
+        "id": "word-motorbike-taxi",
+        "status": "generated",
+        "meaning": "motorbike taxi",
+        "isVoiced": true
+      },
+      {
+        "id": "word-songthaew",
+        "status": "generated",
+        "meaning": "shared pickup truck",
+        "isVoiced": true
+      },
+      {
+        "id": "word-bus",
+        "status": "generated",
+        "meaning": "bus",
+        "isVoiced": true
+      },
+      {
+        "id": "word-van",
+        "status": "generated",
+        "meaning": "van",
+        "isVoiced": true
+      },
+      {
+        "id": "word-train",
+        "status": "generated",
+        "meaning": "train",
+        "isVoiced": true
+      },
+      {
+        "id": "word-skytrain",
+        "status": "generated",
+        "meaning": "skytrain",
+        "isVoiced": true
+      },
+      {
+        "id": "word-boat",
+        "status": "generated",
+        "meaning": "boat",
+        "isVoiced": true
+      },
+      {
+        "id": "word-plane",
+        "status": "generated",
+        "meaning": "plane",
+        "isVoiced": true
+      },
+      {
+        "id": "word-car",
+        "status": "generated",
+        "meaning": "car",
+        "isVoiced": true
+      },
+      {
+        "id": "word-bicycle",
+        "status": "generated",
+        "meaning": "bicycle",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "places-in-town",
     "automatedChecksPassed": true,
     "spotCheck": null,
@@ -6738,6 +6963,74 @@
         "id": "word-downstairs",
         "status": "generated",
         "meaning": "downstairs",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
+    "id": "good-bad-easy-difficult",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Good, bad, easy, difficult",
+      "note": "For something that is only a little bad, people say mâi-kɔ̂i dii, not very good.",
+      "endsOn": "its-easy",
+      "saidWordId": "word-easy",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ə"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-good",
+        "status": "generated",
+        "meaning": "good",
+        "isVoiced": true
+      },
+      {
+        "id": "word-bad",
+        "status": "generated",
+        "meaning": "bad",
+        "isVoiced": true
+      },
+      {
+        "id": "word-easy",
+        "status": "generated",
+        "meaning": "easy",
+        "isVoiced": true
+      },
+      {
+        "id": "word-difficult",
+        "status": "generated",
+        "meaning": "difficult",
+        "isVoiced": true
+      },
+      {
+        "id": "word-clean",
+        "status": "generated",
+        "meaning": "clean",
+        "isVoiced": true
+      },
+      {
+        "id": "word-dirty",
+        "status": "generated",
+        "meaning": "dirty",
+        "isVoiced": true
+      },
+      {
+        "id": "word-open-now",
+        "status": "generated",
+        "meaning": "open",
+        "isVoiced": true
+      },
+      {
+        "id": "word-closed-now",
+        "status": "generated",
+        "meaning": "closed",
         "isVoiced": true
       }
     ],
@@ -6922,6 +7215,188 @@
     "buildUps": []
   },
   {
+    "id": "feelings",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Feelings",
+      "endsOn": "im-sleepy",
+      "saidWordId": "word-sleepy",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-happy",
+        "status": "generated",
+        "meaning": "happy, glad",
+        "isVoiced": true
+      },
+      {
+        "id": "word-sad",
+        "status": "generated",
+        "meaning": "sad",
+        "isVoiced": true
+      },
+      {
+        "id": "word-tired",
+        "status": "generated",
+        "meaning": "tired",
+        "isVoiced": true
+      },
+      {
+        "id": "word-sleepy",
+        "status": "generated",
+        "meaning": "sleepy",
+        "isVoiced": true
+      },
+      {
+        "id": "word-bored",
+        "status": "generated",
+        "meaning": "bored",
+        "isVoiced": true
+      },
+      {
+        "id": "word-angry",
+        "status": "generated",
+        "meaning": "angry",
+        "isVoiced": true
+      },
+      {
+        "id": "word-afraid",
+        "status": "generated",
+        "meaning": "afraid",
+        "isVoiced": true
+      },
+      {
+        "id": "word-worried",
+        "status": "generated",
+        "meaning": "worried (about a problem)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-excited",
+        "status": "generated",
+        "meaning": "excited, nervous",
+        "isVoiced": true
+      },
+      {
+        "id": "word-hungry",
+        "status": "generated",
+        "meaning": "hungry",
+        "isVoiced": true
+      },
+      {
+        "id": "word-thirsty",
+        "status": "generated",
+        "meaning": "thirsty",
+        "isVoiced": true
+      },
+      {
+        "id": "word-full",
+        "status": "generated",
+        "meaning": "full (after eating)",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
+    "id": "weather-and-nature",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Weather and nature",
+      "note": "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao.",
+      "endsOn": "its-raining",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɛ", "ɔ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-hot-weather",
+        "status": "generated",
+        "meaning": "hot",
+        "isVoiced": true
+      },
+      {
+        "id": "word-cold-weather",
+        "status": "generated",
+        "meaning": "cold (weather)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-rain",
+        "status": "generated",
+        "meaning": "rain",
+        "isVoiced": true
+      },
+      {
+        "id": "word-sun",
+        "status": "generated",
+        "meaning": "sun",
+        "isVoiced": true
+      },
+      {
+        "id": "word-wind",
+        "status": "generated",
+        "meaning": "wind",
+        "isVoiced": true
+      },
+      {
+        "id": "word-sea",
+        "status": "generated",
+        "meaning": "sea",
+        "isVoiced": true
+      },
+      {
+        "id": "word-tree",
+        "status": "generated",
+        "meaning": "tree",
+        "isVoiced": true
+      },
+      {
+        "id": "word-island",
+        "status": "generated",
+        "meaning": "island",
+        "isVoiced": true
+      },
+      {
+        "id": "word-mountain",
+        "status": "generated",
+        "meaning": "mountain",
+        "isVoiced": true
+      },
+      {
+        "id": "word-river",
+        "status": "generated",
+        "meaning": "river",
+        "isVoiced": true
+      },
+      {
+        "id": "word-waterfall",
+        "status": "generated",
+        "meaning": "waterfall",
+        "isVoiced": true
+      },
+      {
+        "id": "word-flower",
+        "status": "generated",
+        "meaning": "flower",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "tastes",
     "automatedChecksPassed": true,
     "spotCheck": null,
@@ -6982,6 +7457,90 @@
         "id": "word-tasty",
         "status": "generated",
         "meaning": "delicious",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
+    "id": "thai-dishes",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Thai dishes",
+      "endsOn": "one-pad-thai",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɛ", "ɔ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-pad-thai",
+        "status": "generated",
+        "meaning": "pad thai",
+        "isVoiced": true
+      },
+      {
+        "id": "word-papaya-salad",
+        "status": "generated",
+        "meaning": "papaya salad",
+        "isVoiced": true
+      },
+      {
+        "id": "word-green-curry",
+        "status": "generated",
+        "meaning": "green curry",
+        "isVoiced": true
+      },
+      {
+        "id": "word-tom-yum",
+        "status": "generated",
+        "meaning": "tom yum",
+        "isVoiced": true
+      },
+      {
+        "id": "word-fried-rice",
+        "status": "generated",
+        "meaning": "fried rice",
+        "isVoiced": true
+      },
+      {
+        "id": "word-khao-soi",
+        "status": "generated",
+        "meaning": "khao soi",
+        "isVoiced": true
+      },
+      {
+        "id": "word-massaman-curry",
+        "status": "generated",
+        "meaning": "massaman curry",
+        "isVoiced": true
+      },
+      {
+        "id": "word-grilled-chicken",
+        "status": "generated",
+        "meaning": "grilled chicken",
+        "isVoiced": true
+      },
+      {
+        "id": "word-omelette",
+        "status": "generated",
+        "meaning": "omelette",
+        "isVoiced": true
+      },
+      {
+        "id": "word-mango-sticky-rice",
+        "status": "generated",
+        "meaning": "mango sticky rice",
+        "isVoiced": true
+      },
+      {
+        "id": "word-satay",
+        "status": "generated",
+        "meaning": "satay",
         "isVoiced": true
       }
     ],
