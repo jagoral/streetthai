@@ -1,6 +1,6 @@
 """More dishes for the Food list, built from the parts in food.py. Each takes the palette and lo, the simpler drawing for sizes under 76px.
 These have no choices, tips or traits yet: dish_art shows them only as the app orders them, and never with an allergy card or a diet."""
-import math,random
+import math,random,re
 import food
 from food import C,E,P,S,G,T,f1,wob,spread,plate,bowl,rice,swirl,across,slab,slices,spoon,wholeleg,lime,oil,coriander,baton,crispy,bunch
 def pal2(p):
@@ -120,15 +120,29 @@ def mint(x,y,a,p,lo,s=1):
     "a mint leaf: broad, toothed, a pale vein"
     return T(x,y,a,P('M-17 1L-12 -6L-8 -6L-4 -10L1 -9L6 -9L10 -5L18 0L11 5L7 9L2 8L-3 10L-7 6L-12 6Z',p['mnt2'])+P('M-16 0L-11 -6L-7 -6L-3 -10L2 -9L6 -8L10 -5L17 0Z',p['mnt'])+S('M-14 0H11'+('' if lo else 'M-4 0L1 -5M3 0L7 -4M-3 0L1 5M4 0L7 4'),p['mnt3'],1.800 if not lo else 2.600),s*(1 if not lo else 1.4))
 def onionbits(L,p,lo):return G('Spring onion',*(C(x,y,4.600 if not lo else 7,p['mg'])+C(x,y,2 if not lo else 3,p['mg2']) for x,y in L))
+def turn(x,y,a):a=math.radians(a);return x*math.cos(a)-y*math.sin(a),x*math.sin(a)+y*math.cos(a)
+def short(d,x,y,a):
+    "a wob() shape moved and turned, in the shortest form for a filled path: its start, and relative curves where each control point mirrors the last one"
+    n=[float(v) for v in re.findall(r'-?[0-9.]+',d)];pt=[turn(n[k],n[k+1],a) for k in range(0,len(n),2)]
+    def join(L):
+        o=''
+        for v in L:t='0' if f1(v)=='-0' else re.sub(r'^(-?)0\.',r'\1.',f1(v));o+=('' if not o or t[0]=='-' or (t[0]=='.' and '.' in re.split('[ -]',o)[-1]) else ' ')+t
+        return o
+    X,Y=pt[0];q=[pt[1][0]-X,pt[1][1]-Y,round(pt[2][0]-X,1),round(pt[2][1]-Y,1)];X+=q[2];Y+=q[3];t=[]
+    for m in pt[4::2]:u,v=round(m[0]-X,1),round(m[1]-Y,1);t+=[u,v];X+=u;Y+=v
+    return (x+pt[0][0],y+pt[0][1]),'q'+join(q)+'t'+join(t)
 def larb(p,lo):
     "minced pork with lime, chili and toasted rice powder: a loose heap of small crumbs, mint, shallots; raw beans and cabbage beside it"
-    R=random.Random(4);o=P(wob(110,100,60,56,6,22,.05,.06),p['lar2'])
+    R=random.Random(4);o=P(wob(110,100,60,56,6,22,.05,.06),p['lar2']);near=[];layers=[]   # a crumb lies one layer above the last crumb it touches; a layer has one path per colour
     for i,(x,y) in enumerate(sorted(spread(9,110,98,57,52,8 if not lo else 14.500,140 if not lo else 42),key=lambda q:q[1])):
-        r=R.uniform(4.200,8.200)*(1 if not lo else 1.600);d=wob(0,0,r,r*R.uniform(.55,.8),i,7,.12,.24);a=R.uniform(-60,60)
-        o+=T(x,y,a,T(.6,2.200,0,P(d,p['lar2']))+P(d,p[('lar','lar3','lar','lar4','lar3')[i%5]]))
+        r=R.uniform(4.200,8.200)*(1 if not lo else 1.600);d=wob(0,0,r,r*R.uniform(.55,.8),i,7,.12,.24);a=R.uniform(-60,60);m,q=short(d,x,y,a);u,v=turn(.6,2.2,a);c=('lar','lar3','lar','lar4','lar3')[i%5]
+        k=max((K+1 for X,Y,Z,K in near if math.hypot(x-X,y-Y)<1.37*(r+Z)+2.300),default=0);near.append((x,y,r,k))
+        if k==len(layers):layers.append({'':''})
+        layers[k]['']+=f'M{f1(m[0]+u)} {f1(m[1]+v)}{q}';layers[k][c]=layers[k].get(c,'')+f'M{f1(m[0])} {f1(m[1])}{q}'
+    o+=''.join(P(d,p[c]) if c else f'<path d="{d}"/>' for l in layers for c,d in l.items())
     pw=ricepowder(110,98,52,48,p,lo,5)
     bn=G('Long beans',*(baton(x,y,a,66 if not lo else 70,p,lo=lo,w=8 if not lo else 11) for x,y,a in((42,88,-74),(52,86,-70),(36,100,-80))[:3 if not lo else 2]),*(T(x,y,a,S('M-28 -1.500H26',p['bas3'],2.200 if not lo else 3.200)) for x,y,a in((42,88,-74),(52,86,-70),(36,100,-80))[:3 if not lo else 2]))
-    return plate(p)+bn+G('Cabbage',cabbage(62,146,-34,p,lo,.95 if not lo else 1.05))+G('Pork',o)+pw+G('Shallots',*(shallot(x,y,a,p,lo) for x,y,a in(((84,84,20),(134,72,-30),(106,130,160),(150,108,60),(82,118,-50),(108,64,10)) if not lo else ((88,116,20),(142,112,-40)))))+onionbits(((116,54),(152,88),(92,102),(128,136),(72,96),(140,124),(94,68)) if not lo else ((92,70),(112,138)),p,lo)+slices([(146,96,20),(92,142,-30),(74,76,40)] if not lo else [(146,86,20)],p,lo,3)+G('Mint',*(mint(x,y,a,p,lo,1.15) for x,y,a in(((108,86,-28),(128,94,28),(112,106,96),(124,76,-70)) if not lo else ((106,86,-24),(120,104,44)))))
+    return plate(p)+bn+G('Cabbage',cabbage(62,146,-34,p,lo,.95 if not lo else 1.05))+'<g data-n="Pork" fill="'+p['lar2']+'">'+o+'</g>'+pw+G('Shallots',*(shallot(x,y,a,p,lo) for x,y,a in(((84,84,20),(134,72,-30),(106,130,160),(150,108,60),(82,118,-50),(108,64,10)) if not lo else ((88,116,20),(142,112,-40)))))+onionbits(((116,54),(152,88),(92,102),(128,136),(72,96),(140,124),(94,68)) if not lo else ((92,70),(112,138)),p,lo)+slices([(146,96,20),(92,142,-30),(74,76,40)] if not lo else [(146,86,20)],p,lo,3)+G('Mint',*(mint(x,y,a,p,lo,1.15) for x,y,a in(((108,86,-28),(128,94,28),(112,106,96),(124,76,-70)) if not lo else ((106,86,-24),(120,104,44)))))
 def cabbage(x,y,a,p,lo,s=1):
     "a cupped raw cabbage leaf: a frilled edge, a broad white rib that branches"
     d='M-4 26C-16 24 -22 16 -29 14C-37 8 -33 0 -38 -7C-36 -16 -27 -15 -24 -23C-15 -30 -9 -24 -1 -29C8 -31 13 -24 22 -25C31 -21 28 -12 36 -7C38 2 32 6 31 13C24 19 17 22 6 26Z'
