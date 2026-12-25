@@ -58,7 +58,7 @@ export function PriceDrillScreen({ prices, audio, exit, motion }: PriceDrillScre
             goOn(next);
             return;
           }
-          exit.onLeave();
+          exit.onLeave("click");
           void navigate(exit.link);
         }}
         playsByItself={playsNext}

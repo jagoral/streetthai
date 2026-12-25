@@ -11,7 +11,8 @@ import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { phraseLink } from "../phrases/phrase-link.ts";
 import { originSearch, type SetBehind } from "../saved/list-search.ts";
-import { buildUpKey, buildUpLink, buildUpName, topicsList } from "./topic-words.ts";
+import { wordsOf } from "../words/set-words.ts";
+import { buildUpKey, buildUpLink, buildUpName, phrasesOf, topicsList } from "./topic-words.ts";
 
 export interface TopicPaneProps {
   topic: TopicSummary;
@@ -61,7 +62,7 @@ export function TopicPane({
           resetScroll: false,
         } as const);
   const goBack = () => {
-    if (set === undefined) memory.backToTopic = topic.id;
+    memory.backTo = set === undefined ? phrasesOf(topic.id) : wordsOf(set.id);
   };
   const step = useRowSteps(
     rows,

@@ -6,7 +6,7 @@ import { RowNumber, listStageRowClassName } from "../../stage/list-stage.tsx";
 import type { LeftList } from "../../stage/stage-memory.ts";
 
 export interface WayRowProps {
-  /** The list it opens. On the way back from there the row takes the focus (`leftList`). */
+  /** What it opens. On the way back from there the row takes the focus (`leftList`). */
   name: LeftList["name"];
   link: LinkProps;
   /** What a screen reader says. */
@@ -21,7 +21,7 @@ export interface WayRowProps {
   waiting: boolean;
 }
 
-/** A row over the Topics on a desktop that opens another list. */
+/** A row over the Topics on a desktop that opens another list or an exercise. */
 export function WayRow({ name, link, label, lead, title, detail, count, waiting }: WayRowProps) {
   return (
     <li className="flex flex-col">

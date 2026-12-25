@@ -47,7 +47,8 @@ export interface ListPaneProps {
 
 /**
  * The list left of a stage. It is one stop for Tab: the open row, which the arrow keys move. An open row
- * far out of sight comes to the middle. Every link and key that opens a row or another list needs
+ * far out of sight comes to the middle, unless the Learner comes back from a list that opened over this one
+ * (`leftList`). Every link and key that opens a row or another list needs
  * `resetScroll: false`, because the router would put back the scroll from before. What does not fit fades out at the bottom edge.
  */
 export function ListPane({
@@ -84,9 +85,11 @@ export function ListPane({
   useLayoutEffect(() => {
     const row = list.current?.querySelector<HTMLElement>("[data-open]");
     if (row === undefined || row === null) return;
-    row.scrollIntoView({ block: isFarOff(row, list.current) ? "center" : "nearest" });
+    if (memory.leftList === undefined) {
+      row.scrollIntoView({ block: isFarOff(row, list.current) ? "center" : "nearest" });
+    }
     if (takesFocus(document.activeElement, list.current)) row.focus({ preventScroll: true });
-  }, [list, openId]);
+  }, [list, memory, openId]);
 
   return (
     <div className="relative flex w-70 shrink-0 flex-col pl-5 snug:w-80.5 roomy:w-84 grand:w-96">

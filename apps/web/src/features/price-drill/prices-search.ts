@@ -1,3 +1,4 @@
+import type { LeftList } from "../../stage/stage-memory.ts";
 import { originSearch, type SetSearch } from "../saved/list-search.ts";
 
 /** The part of the address of Listen to prices that keeps where it was opened, unless it was in Phrases. */
@@ -28,5 +29,5 @@ export function pricesBack({ set, topic, from }: PricesSearch) {
 export interface PricesExit {
   readonly link: ReturnType<typeof pricesBack>;
   /** Hears that the Learner leaves, before the screen changes. */
-  readonly onLeave: () => void;
+  readonly onLeave: (by: LeftList["by"]) => void;
 }

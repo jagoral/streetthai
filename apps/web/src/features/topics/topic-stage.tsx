@@ -6,7 +6,7 @@ import {
   type WordSetSummary,
 } from "@streetthai/content";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useId, useLayoutEffect, useRef, type ReactNode, type RefObject } from "react";
+import { useId, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ListAccess } from "../../billing/last-access.ts";
 import { asTitle } from "../../lib/as-title.ts";
@@ -18,10 +18,12 @@ import { KeyHint } from "../../stage/stage-controls.tsx";
 import { StageFrame, headingTop } from "../../stage/stage-frame.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
+import { useStageScroll } from "../../stage/stage-scroll.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { BuildUpRow } from "../build-up/build-up-row.tsx";
 import { lockedLabel, type RowCard } from "../phrases/phrase-row.tsx";
 import { VoiceSwitch } from "../phrases/voice-switch.tsx";
+import { PricesLine } from "../price-drill/prices-row.tsx";
 import { SetRow } from "../words/set-row.tsx";
 import { wordsTitle } from "../words/set-words.ts";
 import { BestLine, useBestLine, type BestLineSource } from "./best-line.tsx";
@@ -37,6 +39,8 @@ export interface TopicStageProps {
   topic: TopicSummary;
   /** The Word Sets of the Topic. They stand over its first Scene. */
   sets: readonly WordSetSummary[];
+  /** Whether the Topic leads to Listen to prices. */
+  hasPrices?: boolean;
   /** The card of the best-known phrase, once it is loaded. */
   best: RowCard | undefined;
   /** Whether that card may come soon, and how to ask for it again. */
@@ -60,6 +64,7 @@ export interface TopicStageProps {
 export function TopicStage({
   topic,
   sets,
+  hasPrices = false,
   best: card,
   cards,
   access,
@@ -128,7 +133,7 @@ export function TopicStage({
   return (
     <StageFrame
       fades
-      scroller={useStageScroll(topic, memory)}
+      scroller={useStageScroll(phrasesOf(topic.id), memory)}
       controls={
         gate === "open" && <VoiceSwitch of="learner" voice={voice} onChange={onVoiceChange} />
       }
@@ -191,9 +196,19 @@ export function TopicStage({
         notes={topic.cultureNotes}
         className="-mx-4 shrink-0 pt-6.5 snug:grid-cols-[calc(50%-0.625rem)_minmax(0,1fr)]"
       />
+      {hasPrices && (
+        <PricesLine
+          access={access}
+          list={phrasesOf(topic.id)}
+          search={{ topic: topic.id }}
+          focusReturn={focusReturn}
+          className="mt-4"
+        />
+      )}
       <div
         className={cn(
-          "grid shrink-0 grid-cols-2 gap-x-7 gap-y-5.5 pt-7.5 pb-16",
+          "grid shrink-0 grid-cols-2 gap-x-7 gap-y-5.5 pb-16",
+          hasPrices ? "pt-6" : "pt-7.5",
           topic.scenes.length === 3 && "snug:grid-cols-3",
         )}
       >
@@ -250,28 +265,6 @@ const rowClassName = "topic-stage-row";
 const linkClassName = "topic-stage-link";
 
 const stageStrokes: StrokeLook = { gap: 28, line: 14, ring: { width: 32, line: 6 } };
-
-/** Opens the stage where the Learner left it when they go back to the Topic from one of its phrases. */
-function useStageScroll(
-  { id }: TopicSummary,
-  memory: StageMemory,
-): RefObject<HTMLDivElement | null> {
-  const scroller = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    const { current: stage } = scroller;
-    if (stage === null) return;
-    const name = `stage/${id}`;
-    if (memory.backToTopic === id) stage.scrollTop = memory.scrolled.get(name) ?? 0;
-    else memory.scrolled.delete(name);
-    queueMicrotask(() => {
-      memory.backToTopic = undefined;
-    });
-    const remember = () => memory.scrolled.set(name, stage.scrollTop);
-    stage.addEventListener("scroll", remember, { passive: true });
-    return () => stage.removeEventListener("scroll", remember);
-  }, [id, memory]);
-  return scroller;
-}
 
 interface SceneColumnProps {
   title: string;

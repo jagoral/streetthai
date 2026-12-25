@@ -32,7 +32,7 @@ export function PriceDrillStage({ prices, audio, memory, exit, motion }: PriceDr
   useEffect(() => keepRun(memory, run), [memory, run]);
 
   const close = () => {
-    exit.onLeave();
+    exit.onLeave("key");
     void navigate(exit.link);
   };
   const chooseVoice = (voice: Voice) => setRun({ ...run, voice });

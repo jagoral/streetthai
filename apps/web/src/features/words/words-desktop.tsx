@@ -1,7 +1,6 @@
 import type { TopicSummary, WordSetSummary } from "@streetthai/content";
 import type { ListAccess } from "../../billing/last-access.ts";
 import { ListStage } from "../../stage/list-stage.tsx";
-import type { StageMemory } from "../../stage/stage-memory.ts";
 import { WordSetStage, type WordSetStageProps } from "./word-set-stage.tsx";
 import { WordsPane } from "./words-pane.tsx";
 
@@ -11,7 +10,6 @@ export interface WordsDesktopProps extends WordSetStageProps {
   topic: Pick<TopicSummary, "id" | "title"> | undefined;
   /** What the list shows while the current access is not known. */
   listAccess: ListAccess | undefined;
-  memory: StageMemory;
 }
 
 /** Word Sets on a desktop: the list of them, and the open one on the stage. */
@@ -28,7 +26,7 @@ export function WordsDesktop({ sets, topic, listAccess, memory, ...stage }: Word
         />
       }
     >
-      <WordSetStage key={stage.set.id} {...stage} />
+      <WordSetStage key={stage.set.id} memory={memory} {...stage} />
     </ListStage>
   );
 }
