@@ -118,6 +118,7 @@ test("hiding a nav mid-animation never replays its icon when it shows again", as
 
   await page.viewport(1280, 800);
   await expect.poll(() => lens.getAttribute("data-tab-lens")).toBe("resting");
+  await expect.poll(actingIcon, { message: "hiding the bar ends the act" }).toBeNull();
   await page.viewport(414, 896);
 
   await expect.element(nav).toBeVisible();
