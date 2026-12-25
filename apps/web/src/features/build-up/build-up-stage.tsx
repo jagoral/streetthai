@@ -23,15 +23,16 @@ import {
 } from "../phrases/stage-cards.tsx";
 import { VoiceSwitch } from "../phrases/voice-switch.tsx";
 import { SaveMessage, StageSave } from "../saved/save-button.tsx";
-import { fromTheStart, type BuildUpScreenProps } from "./build-up-screen.tsx";
-import { buttonNames } from "./build-up-player.tsx";
-import type { BuildUpButtons } from "./build-up-run.ts";
-import { BuildUpStagePlayer } from "./build-up-stage-player.tsx";
+import { fromTheStart } from "../steps/use-open-step.ts";
+import type { BuildUpScreenProps } from "./build-up-screen.tsx";
+import type { StepButtons } from "../steps/step-buttons.ts";
+import { StepStagePlayer } from "../steps/step-stage-player.tsx";
+import { buttonNames } from "./build-up-run.ts";
 import { StepLine } from "./step-line.tsx";
-import { hiddenForStep } from "./step-mark.tsx";
-import { StepVoice } from "./step-voice.tsx";
-import { stepTitle, trailSteps } from "./step-words.ts";
-import { TrailBar } from "./trail-bar.tsx";
+import { hiddenForStep } from "../steps/place-mark.tsx";
+import { StepVoice } from "../steps/step-voice.tsx";
+import { spokenStep, stepTitle, trailSteps } from "./step-words.ts";
+import { TrailBar } from "../steps/trail-bar.tsx";
 import { useBuildUp } from "./use-build-up.ts";
 import { stageMeanings, useStageSteps } from "./use-stage-steps.ts";
 
@@ -102,6 +103,8 @@ export function BuildUpStage({
   const trail = useMemo(() => trailSteps(loaded, voice), [loaded, voice]);
   const playback = reply === undefined ? buildUp.playback : replyPlayback;
   const sounds = reply === undefined ? isStop(buttons) : replyPlayback.status === "playing";
+  const shownButtons: StepButtons =
+    reply === undefined ? buttons : { main: "next", side: sounds ? "stop" : "play" };
   const isWide = window.width >= 1200;
   const cardWord = cardWordSize(lines, window, reply === undefined ? card.firstRow : undefined);
 
@@ -209,11 +212,9 @@ export function BuildUpStage({
         }
         foot={
           <div className="flex h-21 items-center gap-4 grand:h-25">
-            <BuildUpStagePlayer
-              buttons={
-                reply === undefined ? buttons : { main: "next", side: sounds ? "stop" : "play" }
-              }
-              isLast={isLast}
+            <StepStagePlayer
+              buttons={shownButtons}
+              names={buttonNames(shownButtons, isLast)}
               ride={reply === undefined ? buildUp.ride : replyRide}
               home={reply === undefined ? run.player : "side"}
               onMain={reply === undefined ? buildUp.pressMain : leaveReply}
@@ -325,12 +326,11 @@ export function BuildUpStage({
         </div>
       </StageFrame>
       <StepVoice
-        words={words}
+        text={`${spokenStep(words, step)} ${buttonNames(buttons, isLast).main}.`}
         step={step}
         isSilent={!sounds && run.waits === undefined && run.words === "still"}
         hasFailed={playback.status === "failed"}
         isHeard={run.heard.has(step)}
-        button={buttonNames(buttons, isLast).main}
       />
     </div>
   );
@@ -338,6 +338,6 @@ export function BuildUpStage({
 
 const noLine = { syllables: [] };
 
-function isStop({ main, side }: BuildUpButtons): boolean {
+function isStop({ main, side }: StepButtons): boolean {
   return main === "stop" || side === "stop";
 }

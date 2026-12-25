@@ -1,42 +1,39 @@
 import type { RefObject } from "react";
-import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
+import { useSlower } from "../../audio/slower-store.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { cn } from "../../lib/utils.ts";
-import type { BallRide } from "../../ride/use-ball-ride.ts";
 import { KeyHint, StageSlower } from "../../stage/stage-controls.tsx";
 import { ignoreHeldKey, keepFocus } from "../../stage/stage-keys.ts";
-import { PlayGlyph, awayClassName, faceClassName, buttonNames } from "./build-up-player.tsx";
-import type { BuildUpButtons, BuildUpRun } from "./build-up-run.ts";
+import {
+  PlayGlyph,
+  Tick,
+  awayClassName,
+  faceClassName,
+  type StepControls,
+} from "./step-player.tsx";
 
-export interface BuildUpStagePlayerProps {
-  buttons: BuildUpButtons;
-  isLast: boolean;
-  ride: BallRide;
-  /** The button that the ball flies home to. */
-  home: BuildUpRun["player"];
-  onMain: () => void;
-  onSide: () => void;
-  slower: SlowerStore;
+export interface StepStagePlayerProps extends StepControls {
   /** The large button, for a screen that has to put the focus somewhere. */
   main: RefObject<HTMLButtonElement | null>;
 }
 
 /**
- * The player of a Build-up on a desktop stage: the large button and the key that presses it, the small one
+ * The player of a page of steps on a desktop stage: the large button and the key that presses it, the small one
  * and its key, and Slower. Both buttons keep their elements while they change into each other's work.
  */
-export function BuildUpStagePlayer({
+export function StepStagePlayer({
   buttons,
-  isLast,
+  names,
+  isEnd = false,
   ride,
   home,
   onMain,
   onSide,
+  onPressStart,
   slower,
   main,
-}: BuildUpStagePlayerProps) {
+}: StepStagePlayerProps) {
   const isSlower = useSlower(slower);
-  const names = buttonNames(buttons, isLast);
   const isNext = buttons.main === "next";
   const goesOn = buttons.side === "next";
   const isHome = home === "main";
@@ -53,7 +50,11 @@ export function BuildUpStagePlayer({
         aria-keyshortcuts={isNext ? "Enter" : "Space"}
         data-practice=""
         onMouseDown={keepFocus}
-        onKeyDown={ignoreHeldKey}
+        onKeyDown={(event) => {
+          ignoreHeldKey(event);
+          if (!event.repeat) onPressStart?.();
+        }}
+        onPointerDown={onPressStart}
         onClick={onMain}
         className={cn(
           "relative shrink-0 rounded-full forced-colors:outline-1 forced-colors:focus-visible:outline-3 transition-[width,height,scale,background-color] duration-260 ease-settle active:scale-96 motion-reduce:transition-none motion-reduce:active:scale-100",
@@ -70,7 +71,7 @@ export function BuildUpStagePlayer({
           aria-hidden="true"
           className={cn(faceClassName, "text-ui-lead-lg font-medium", !isNext && awayClassName)}
         >
-          Next
+          {isEnd ? "Done" : "Next"}
         </span>
       </button>
       <KeyHint>{isNext ? "Enter" : "Space"}</KeyHint>
@@ -81,7 +82,11 @@ export function BuildUpStagePlayer({
         aria-keyshortcuts={goesOn ? "Enter" : "Space"}
         data-practice=""
         onMouseDown={keepFocus}
-        onKeyDown={ignoreHeldKey}
+        onKeyDown={(event) => {
+          ignoreHeldKey(event);
+          if (!event.repeat) onPressStart?.();
+        }}
+        onPointerDown={onPressStart}
         onClick={onSide}
         className={cn(
           "relative ml-6 h-13 shrink-0 rounded-full forced-colors:outline-1 forced-colors:focus-visible:outline-3 transition-[width,scale,background-color] duration-260 ease-settle hover:bg-muted active:scale-96 motion-reduce:transition-none motion-reduce:active:scale-100",
@@ -97,8 +102,12 @@ export function BuildUpStagePlayer({
             !goesOn && awayClassName,
           )}
         >
-          Next
-          <Chevron direction="forward" className="size-4.5" />
+          {isEnd ? "Done" : "Next"}
+          {isEnd ? (
+            <Tick className="size-5" />
+          ) : (
+            <Chevron direction="forward" className="size-4.5" />
+          )}
         </span>
         <span className={cn(faceClassName, goesOn && awayClassName)}>
           <PlayGlyph sounds={buttons.side === "stop"} className="size-5" />

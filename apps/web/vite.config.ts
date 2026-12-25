@@ -18,7 +18,8 @@ const dishes = await catalog.listDishes();
 /**
  * Routes prerendered to static HTML so the service worker can precache them as the offline shell:
  * the root tabs, the Settings screens, one page per Topic, one Phrase Card per phrase, with its exchange,
- * one page per Build-up and one for its replies, Saved, and one dish page per dish this build loads, the price drill, and the legal pages.
+ * one page per Build-up and one for its replies, the Sound Spelling intro when it is complete, Saved, and
+ * one dish page per dish this build loads, the price drill, and the legal pages.
  */
 export const prerenderedRoutes: readonly string[] = [
   "/",
@@ -30,6 +31,7 @@ export const prerenderedRoutes: readonly string[] = [
   ...buildUps
     .filter(({ phrase }) => phrase.replies > 0)
     .map(({ id }) => `/phrases/build/${id}/replies`),
+  ...(catalog.hasSoundIntro ? ["/sounds"] : []),
   "/saved",
   "/food",
   ...dishes.map(({ slug }) => `/food/${slug}`),
@@ -56,7 +58,12 @@ const buildModeDefine = {
  * TanStack Start options: prerenders exactly the declared routes, without crawling links.
  */
 export const tanstackStartOptions = {
-  prerender: { enabled: true, crawlLinks: false },
+  prerender: {
+    enabled: true,
+    crawlLinks: false,
+    /** The build finds every address without a parameter, also this one, which leads to Home without its words. */
+    filter: ({ path }) => path !== "/sounds" || catalog.hasSoundIntro,
+  },
   pages: prerenderedRoutes.map((path) => ({ path })),
 } satisfies Parameters<typeof tanstackStart>[0];
 

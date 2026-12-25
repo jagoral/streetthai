@@ -4,6 +4,7 @@ import { cdp, page } from "vitest/browser";
 import { AppShell } from "../src/components/app-shell.tsx";
 import { HomeScreen } from "../src/features/home/home-screen.tsx";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
+import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createStageMemory, type StageMemory } from "../src/stage/stage-memory.ts";
 import globalCss from "../src/styles.css?inline";
 import { frozenCatalog } from "./frozen-pack.ts";
@@ -182,6 +183,10 @@ test("Home shows no Review, hands-free, days left, time of day or internal names
   expect(document.documentElement.scrollWidth).toBe(document.documentElement.clientWidth);
 });
 
+function noStorage(): never {
+  throw new Error("Home has no storage here");
+}
+
 interface HomeSetup {
   /** The phrases the Learner has opened, the last one last. */
   opened?: readonly string[];
@@ -197,7 +202,13 @@ function mountHome({ opened = [], memory = createStageMemory() }: HomeSetup = {}
       {
         path: "/",
         component: () => (
-          <HomeScreen {...source} memory={memory} focusReturn={focusReturn} voice="male" />
+          <HomeScreen
+            {...source}
+            memory={memory}
+            focusReturn={focusReturn}
+            soundsMark={createSoundsMark(noStorage)}
+            voice="male"
+          />
         ),
       },
       ...actions.map(({ path }) => ({ path, component: () => <AppShell title={path} /> })),

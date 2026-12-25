@@ -260,7 +260,7 @@ export function RidingBall({ ride, size }: RidingBallProps) {
       aria-hidden="true"
       data-slot="ball"
       className={cn(
-        "pointer-events-none absolute top-0 left-0 rounded-full bg-foreground",
+        "pointer-events-none absolute top-0 left-0 rounded-full bg-foreground forced-colors:bg-[CanvasText]",
         !ride.ballIsOut && "hidden",
         ride.phase !== "riding" && "z-10",
       )}

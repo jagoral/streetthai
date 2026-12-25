@@ -1,13 +1,14 @@
 import { toneStrokePath } from "@streetthai/ui";
-import { useMemo } from "react";
+import { useLayoutEffect, useMemo, useRef } from "react";
 import { cn } from "../../lib/utils.ts";
 import { keepFocus } from "../../stage/stage-keys.ts";
 import { toneStroke } from "../../stage/tune-strokes.tsx";
-import { hiddenForStep } from "./step-mark.tsx";
-import { stepTitle } from "./step-words.ts";
-import { trailOf, type TrailStep } from "./step-trail.ts";
+import { hiddenForStep } from "./place-mark.tsx";
+import { trailOf, type TrailStep } from "./trail.ts";
 
 export interface TrailBarProps {
+  /** What the strokes stand for. */
+  label?: string;
   steps: readonly TrailStep[];
   step: number;
   /** Whether the clip of the open step was heard, so its stroke has its colour. */
@@ -21,11 +22,12 @@ export interface TrailBarProps {
 }
 
 /**
- * The steps of a Build-up as one line of strokes, and the ball where the Learner is. The strokes before the
+ * The steps of a page as one line of strokes, and the ball where the Learner is. The strokes before the
  * open step are buttons that go back to them. The open one stays a button that does nothing, so a step back
- * by keyboard keeps the focus.
+ * by keyboard keeps the focus. When a key then opens another step, the focus goes on to its stroke.
  */
 export function TrailBar({
+  label = "Steps",
   steps,
   step,
   isHeard,
@@ -39,9 +41,16 @@ export function TrailBar({
   const at = stops[step]?.[isHeard ? "end" : "start"] ?? 0;
   const reach = (width - stroke) / Math.max(1, steps.length - 1);
 
+  const nav = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    if (nav.current?.contains(document.activeElement) !== true) return;
+    nav.current.querySelector<HTMLElement>('[aria-current="step"]')?.focus({ preventScroll: true });
+  }, [step]);
+
   return (
     <nav
-      aria-label="Steps"
+      ref={nav}
+      aria-label={label}
       data-slot="trail"
       data-settled={isSettled}
       inert={isAway}
@@ -89,8 +98,7 @@ export function TrailBar({
         }}
       />
       <ol className="absolute inset-0">
-        {steps.map(({ meaning }, index) => {
-          const name = `Step ${index + 1}, ${stepTitle(meaning)}`;
+        {steps.map(({ name }, index) => {
           const place = { left: (starts[index] ?? 0) + stroke / 2 - reach / 2, width: reach };
           return (
             <li key={index} className="absolute inset-y-0" style={place}>

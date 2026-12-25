@@ -16,7 +16,8 @@ export interface AudioPlayer {
    * Stops any clip that is playing, then plays the clip at `url` from its start. Resolves when the
    * clip ends or is stopped (even before it starts). Rejects with a `ClipPlaybackError` when the clip
    * cannot be loaded or decoded, and with the browser's own error when it refuses to play, as for a
-   * blocked autoplay.
+   * blocked autoplay. A pause that this player did not ask for, as when headphones are unplugged or a call
+   * comes in, rejects with a `NotAllowedError` too.
    */
   play(url: string, options?: PlayOptions): Promise<void>;
   /**
@@ -148,7 +149,7 @@ export function createHtmlAudioPlayer(
         audio.addEventListener("ended", end, { signal });
         const pause = () => {
           if (!audio.paused) return;
-          if (waiting === undefined || audio.ended) resolve();
+          if (audio.ended) resolve();
           else reject(new DOMException("The browser paused the clip.", "NotAllowedError"));
         };
         audio.addEventListener("pause", pause, { signal });

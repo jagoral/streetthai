@@ -71,7 +71,7 @@ export function PlayButton({
 }
 
 export interface ClipErrorProps {
-  playback: ClipPlayback;
+  playback: Pick<ClipPlayback, "status">;
   className?: string;
 }
 

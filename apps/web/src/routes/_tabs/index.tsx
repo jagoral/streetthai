@@ -103,7 +103,7 @@ function LandingStates({ content, onStart }: LandingStatesProps) {
 const states: readonly (Voice | undefined)[] = [undefined, "male", "female"];
 
 function HomePage() {
-  const { audio, slower, db, content, places, clock, focusReturn, stage, ...context } =
+  const { audio, slower, db, content, places, clock, focusReturn, stage, soundsMark, ...context } =
     Route.useRouteContext();
   const access = useAccess(context.access);
   const { voice, choose } = useLearnerVoiceChoice(db);
@@ -115,7 +115,15 @@ function HomePage() {
   };
   return (
     <ByWidth
-      phone={<HomeScreen {...source} voice={voice} memory={stage} focusReturn={focusReturn} />}
+      phone={
+        <HomeScreen
+          {...source}
+          voice={voice}
+          memory={stage}
+          focusReturn={focusReturn}
+          soundsMark={soundsMark}
+        />
+      }
       desktop={
         <HomeStage
           {...source}

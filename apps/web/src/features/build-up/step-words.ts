@@ -8,7 +8,7 @@ import {
   type Voice,
 } from "@streetthai/content";
 import { asTitle } from "../../lib/as-title.ts";
-import type { TrailStep } from "./step-trail.ts";
+import type { TrailStep } from "../steps/trail.ts";
 import { meaningOf } from "../phrases/word-meanings.ts";
 
 /** One word of a Build-up. It is the same word, and the same element, in every step that has it. */
@@ -85,7 +85,7 @@ export function stepTitle(meaning: string): string {
 /** The strokes at the top: one for each step, in the tone of its first new word. */
 export function trailSteps({ steps, summary }: LoadedBuildUp, voice: Voice): readonly TrailStep[] {
   return steps.map(({ meaning }, index) => ({
-    meaning,
+    name: `Step ${index + 1}, ${stepTitle(meaning)}`,
     tone: summary.tones[voice][index] ?? "mid",
   }));
 }

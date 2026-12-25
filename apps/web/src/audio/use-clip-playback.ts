@@ -5,8 +5,10 @@ export interface ClipPlaybackOptions {
   audio: AudioPlayer;
   /** The clip to play. Without one the playback stays idle. */
   url: string | undefined;
-  /** Starts the clip as soon as the component mounts, and again when `url` changes. */
+  /** Starts the clip as soon as the component mounts, and again when `url` or `turn` changes. */
   autoPlay?: boolean;
+  /** Another number starts the same clip again from its beginning, as long as `autoPlay` is on. */
+  turn?: number;
   /** Playback speed with the pitch kept, 1 by default. A change reaches a clip that already plays. */
   playbackRate?: number;
   /** Called when a clip sounded to its end, not when it was stopped, replaced or refused. */
@@ -41,6 +43,7 @@ export function useClipPlayback({
   audio,
   url,
   autoPlay = false,
+  turn = 0,
   playbackRate = 1,
   onEnd,
 }: ClipPlaybackOptions): ClipPlayback {
@@ -102,7 +105,7 @@ export function useClipPlayback({
       setShown((last) => (last.status === "playing" ? { url, status: "idle" } : last));
     }
     return () => release(audio, current);
-  }, [audio, url, autoPlay]);
+  }, [audio, url, autoPlay, turn]);
 
   useEffect(() => () => release(audio, prepared), [audio]);
 

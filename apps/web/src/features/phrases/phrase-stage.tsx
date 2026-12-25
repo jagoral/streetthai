@@ -1,3 +1,6 @@
+import { OpensSounds, soundsTitle, useSoundsOpener } from "../sounds/sounds-link.tsx";
+import { openerIn } from "../../lib/focus-return.ts";
+import { Chevron } from "../../components/chevron.tsx";
 import type { PhraseCard } from "@streetthai/content";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -123,6 +126,7 @@ export function PhraseStage({
     "2": cards[1] && (() => choose(1)),
   });
 
+  const sounds = useSoundsOpener(openerIn("tip", card.id));
   const isWide = window.width >= 1200;
   const firstRow = reply === undefined ? card.firstRow : undefined;
   const cardWord = cardWordSize(lines, window, firstRow);
@@ -203,7 +207,10 @@ export function PhraseStage({
               <StageSlower slower={isSlower} onSlowerChange={slower.set} />
               {!isWide && (
                 <Popover open={isTipOpen} onOpenChange={setIsTipOpen}>
-                  <PopoverTrigger className="h-11 shrink-0 rounded-full bg-card px-4.5 text-ui-md font-medium text-card-foreground transition-colors duration-120 hover:bg-muted data-popup-open:bg-secondary">
+                  <PopoverTrigger
+                    ref={sounds?.ref}
+                    className="h-11 shrink-0 rounded-full bg-card px-4.5 text-ui-md font-medium text-card-foreground transition-colors duration-120 hover:bg-muted data-popup-open:bg-secondary"
+                  >
                     Tip
                   </PopoverTrigger>
                   <PopoverContent
@@ -213,6 +220,12 @@ export function PhraseStage({
                   >
                     <PopoverTitle className="text-ui-sm text-muted-foreground">Tip</PopoverTitle>
                     <p className="text-ui-lead">{card.tip}</p>
+                    {sounds !== undefined && (
+                      <OpensSounds onClick={sounds.onClick} className={soundsClassName}>
+                        {soundsTitle}
+                        <Chevron direction="forward" className="size-4" />
+                      </OpensSounds>
+                    )}
                   </PopoverContent>
                 </Popover>
               )}
@@ -224,9 +237,17 @@ export function PhraseStage({
               {playback.status === "failed" ? (
                 <StageClipError playback={playback} />
               ) : (
-                <p className="text-ui-note leading-[1.3125rem] text-muted-foreground grand:text-ui-lead">
-                  {tip}
-                </p>
+                <>
+                  <p className="text-ui-note leading-[1.3125rem] text-muted-foreground grand:text-ui-lead">
+                    {tip}
+                  </p>
+                  {sounds !== undefined && (
+                    <OpensSounds {...sounds} className={soundsClassName}>
+                      {soundsTitle}
+                      <Chevron direction="forward" className="size-4" />
+                    </OpensSounds>
+                  )}
+                </>
               )}
             </div>
           )}
@@ -293,5 +314,8 @@ export function StageClipError({ playback }: StageClipErrorProps) {
 }
 
 export interface StageClipErrorProps {
-  playback: ClipPlayback;
+  playback: Pick<ClipPlayback, "status">;
 }
+
+const soundsClassName =
+  "mt-1.5 inline-flex min-h-6 w-fit items-center gap-1 rounded-full text-ui-note font-medium whitespace-nowrap text-foreground underline-offset-4 hover:underline grand:text-ui-lead";

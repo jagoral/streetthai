@@ -106,10 +106,10 @@ export function indexOf(packs: readonly StudioPack[]): LibraryIndex {
         replies: card.replyVariants.length,
         ...(card.cue === undefined ? {} : { cue: card.cue }),
       })),
-      words: words.map(({ id, status, lines }) => ({
-        id,
-        status,
-        isVoiced: voices.every((voice) => lines[voice].clip !== undefined),
+      words: words.map((word) => ({
+        id: word.id,
+        status: word.status,
+        isVoiced: voices.every((voice) => word.lines[voice].clip !== undefined),
       })),
       prices: prices.map((price) => ({ id: price.id, status: price.status })),
       dishes: dishes.map((dish) => ({ slug: dish.slug, status: dish.status })),

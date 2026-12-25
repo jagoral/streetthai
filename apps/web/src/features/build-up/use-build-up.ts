@@ -9,16 +9,8 @@ import { slowerRate } from "../../components/slower-toggle.tsx";
 import { createFrameOrder, type FrameOrder } from "../../ride/frame-order.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide, type BallRide } from "../../ride/use-ball-ride.ts";
-import { afterTime } from "../price-drill/after-time.ts";
-import {
-  buildUpRun,
-  buttonsOf,
-  canGoOn,
-  guardTime,
-  openRun,
-  type BuildUpButtons,
-  type BuildUpRun,
-} from "./build-up-run.ts";
+import { useButtonGuard, type StepButtons } from "../steps/step-buttons.ts";
+import { buildUpRun, buttonsOf, canGoOn, openRun, type BuildUpRun } from "./build-up-run.ts";
 import { followWords, type BuildUpWords } from "./step-words.ts";
 
 export interface BuildUpOptions {
@@ -40,7 +32,7 @@ export interface BuildUp {
   readonly run: BuildUpRun;
   readonly words: BuildUpWords;
   readonly line: WordLine;
-  readonly buttons: BuildUpButtons;
+  readonly buttons: StepButtons;
   readonly playback: ClipPlayback;
   readonly ride: BallRide;
   readonly frames: FrameOrder;
@@ -116,19 +108,7 @@ export function useBuildUp({
     send({ type: "revoiced" });
   }, [voice]);
 
-  const main = useRef(buttons.main);
-  useLayoutEffect(() => {
-    const before = main.current;
-    main.current = buttons.main;
-    if (before === buttons.main) return;
-    if (before === "play" || buttons.main === "play") {
-      send({ type: "released" });
-      return;
-    }
-    send({ type: "guarded" });
-    return afterTime(motion, guardTime, () => send({ type: "released" }));
-  }, [buttons.main, motion]);
-
+  const isGuarded = useButtonGuard(buttons.main, motion);
   const inTheTap = soundStarts === "in-the-tap";
   const waitsToPlay =
     run.waits !== undefined && (run.words === "still" || (run.waits === "next" && inTheTap));
@@ -180,7 +160,7 @@ export function useBuildUp({
     ride,
     frames,
     pressMain() {
-      if (run.isGuarded && buttons.main !== "play") return;
+      if (isGuarded && buttons.main !== "play") return;
       if (buttons.main === "next") goOn(true);
       else if (buttons.main === "stop") stop();
       else play();
