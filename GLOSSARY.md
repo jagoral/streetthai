@@ -83,8 +83,12 @@ An English line on a reaction that says when to use it, such as "A friend shows 
 _Avoid_: prompt, trigger, context
 
 **Word Meaning**:
-The English meaning of one word of a **Phrase Card** or **Build-up** step, in the place where it is said.
+The English meaning of one word of a **Phrase Card**, a **Build-up** step or a line of the **First Conversation**, in the place where it is said.
 _Avoid_: gloss, word gloss, breakdown
+
+**First Conversation**:
+The first meeting with a neighbour, Bee, made of lines the **Topic** "Introducing yourself" already has: the **Learner** says hello, their name, their country and their work.
+_Avoid_: onboarding, tutorial, role-play, dialogue
 
 **Build-up**:
 A short path from one Thai verb, a word at a time, to a full **Phrase Card**.

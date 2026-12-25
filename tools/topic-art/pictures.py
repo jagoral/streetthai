@@ -129,6 +129,46 @@ def shopping(lo=False):
     q+=R(6.500,23,35,35,GRN,11)+P('M14 41L18 37L22.300 41.300L31 31.500L35 35.500L22.300 49.500Z','#ffffff')
     o+=T('translate(100 76) rotate(-6) scale(.770)',q)
     return floor(120)+T('translate(4 0)',o.replace(floor(120),'',1)),'lilac'
+def stool(x,y,w,h):
+    "a moulded plastic stool: a deep rim, broad legs that grow out of it and spread, the back legs in shade"
+    a=w/2
+    o=P(f'M{x-a+16} {y+8}H{x-a+30}L{x-a+25} {y+h-5}H{x-a+17}ZM{x+a-30} {y+8}H{x+a-16}L{x+a-17} {y+h-5}H{x+a-25}Z','#8f2f20')
+    o+=P(f'M{x-a+3} {y+6}H{x+a-3}L{x+a+4} {y+h}H{x+a-8}L{x+a-16} {y+20}C{x+a-17} {y+17} {x+a-19} {y+16} {x+a-22} {y+16}H{x-a+22}C{x-a+19} {y+16} {x-a+17} {y+17} {x-a+16} {y+20}L{x-a+8} {y+h}H{x-a-4}Z',RED2)
+    return o+P(f'M{x-a} {y+4}C{x-a} {y+1} {x-a+2} {y} {x-a+5} {y}H{x+a-5}C{x+a-2} {y} {x+a} {y+1} {x+a} {y+4}L{x+a+.5} {y+10}H{x-a-.5}Z',RED)+R(x-a+5,y+2,w-10,2.4,RED3,1.2)
+def first_days(lo=False):
+    "a backpack with a map and a sun hat waits on a plastic stool, beside an iced tea"
+    LID='#7f9dc4'
+    o=E(80,147,50,4.500,V('sh'))+stool(80,112,88,35)
+    b=S('M70 34C70 20 90 20 90 34',BLU2,4.5) if not lo else ''
+    b+=P('M46 56C46 40 58 32 80 32S114 40 114 56V100C114 107 110 111 103 111H57C50 111 46 107 46 100Z',BLU)
+    b+=P('M99 35.500C108 39.500 114 46 114 56V100C114 107 110 111 103 111H94C100 108 102 104 102 98V52C102 45 101 40 99 35.500Z',BLU2)
+    b+=P('M44 58C44 40 58 31 80 31S116 40 116 58C116 63 113 65 108 65H52C47 65 44 63 44 58Z',LID)+P('M100 35C110 39.500 116 47 116 58C116 63 113 65 108 65H98C104 60 104 46 100 35Z',BLU)
+    # the map stands in the pocket and rises over the lid
+    m=P('M0 4L13 0L26 4L39 0V40H0Z',V('w'))+P('M13 0L26 4V40H13Z',V('w2'))+P('M0 17C8 13 11 23 19 19S31 10 39 14V22C31 18 26 27 18 28S6 23 0 27Z','#a9d3e0')+P('M26 4L39 0V10C34 8 29 9 26 13Z',GRN3)
+    b+=T('translate(59 46) rotate(-7)',m)
+    b+=P('M53 78C53 75 55 74 58 74H100C103 74 105 75 105 78V101C105 105 103 107 99 107H59C55 107 53 105 53 101Z',LID)+P('M94 74H100C103 74 105 75 105 78V101C105 105 103 107 99 107H91C94 104 95 101 95 97Z',BLU)
+    if not lo:b+=S('M61 82H93',BLU2,2)+S('M87 82V87.500',YEL,2.8)
+    # sun hat, tipped over the top corner
+    hat=P('M-17 0C-17 -17 -11 -21 0 -21S17 -17 17 0Z',YEL)+P('M7 -20C15 -18 17 -12 17 0H8C10 -7 10 -14 7 -20Z',YEL2)+P('M-17.300 -7C-8 -3.500 8 -3.500 17.300 -7V1H-17.300Z',RED)+E(0,1.500,31,5.600,YEL)+P('M-31 1.500C-22 5 22 5 31 1.500C31 5 17 7.100 0 7.100S-31 5 -31 1.500Z',YEL2)
+    b+=T('translate(88 32) rotate(9)',hat)
+    b=T('translate(25.500 13) rotate(2 80 111) scale(.9)',b)
+    return floor(128)+(T('translate(-4 -5) scale(1.050)',o+b+cup(49,83,1.050)) if lo else o+b+cup(49,84.500,1.050)),'leaf'
+def introducing(lo=False):
+    "a name badge on a neck strap, and two speech bubbles: one speaks, one answers"
+    # neck strap, clip, badge
+    b=P('M22 -8H33L61 47H51Z',RED2)+P('M100 -8H89L61 47H71Z',RED)+R(54,42,14,13,V('k2'),3)
+    c=P('M-33 0H33C37 0 40 3 40 7V79C40 83 37 86 33 86H-33C-37 86 -40 83 -40 79V7C-40 3 -37 0 -33 0Z',V('w'))+P('M-33 0H33C37 0 40 3 40 7V19H-40V7C-40 3 -37 0 -33 0Z',BLU)+R(-9,5,18,5.500,V('g0'),2.700)
+    c+=P('M33 0C37 0 40 3 40 7V79C40 83 37 86 33 86H26C31 86 33 83 33 79V0Z',V('w2'))+P('M33 0C37 0 40 3 40 7V19H33Z',BLU2)
+    # portrait without a face, and lines where the name stands
+    c+=R(-31,27,30,36,YEL,4)+C(-16,40,7,BLU2)+P('M-28 63C-28 53 -23 49.500 -16 49.500S-4 53 -4 63Z',BLU2)
+    c+=R(6,31,21,6.500,BLU3,3.200)+R(6,43,15,5,V('w2'),2.500)+('' if lo else R(6,53,18,5,V('w2'),2.500)+R(-31,71,56,5,V('w2'),2.500))
+    b+=T('translate(61 52) rotate(-4)',c)
+    # the answer comes from the other side
+    q=P('M99 57H140C147 57 151 61 151 68V88C151 95 147 99 140 99H121C117 106 110 110 101 112C105 107 107 103 106.500 99H99C92 99 88 95 88 88V68C88 61 92 57 99 57Z',BLU2)
+    q+=''.join(C(x,78,4.600 if not lo else 5.600,'#ffffff') for x in(104.500,119.500,134.500))
+    p=P('M112 111H139C144 111 147 114 147 119V130C147 135 144 138 139 138H138C138.500 142 140.500 145 144 148C137 147 131 143.500 128.500 138H112C107 138 104 135 104 130V119C104 114 107 111 112 111Z','#e9836b')
+    p+=S('M116 122C120 129 131 129 135 122','#ffffff',4)
+    return b+q+p,'lilac'
 # By the id of the Topic or the Word Set.
-TOPICS={'greetings':greetings,'getting-around':getting_around,'shopping':shopping}
+TOPICS={'greetings':greetings,'getting-around':getting_around,'shopping':shopping,'first-days':first_days,'introducing-yourself':introducing}
 WORD_SETS={'fruits':fruit_set}

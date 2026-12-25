@@ -28,7 +28,7 @@ import {
   type Library,
   type NamedLine,
 } from "../index.ts";
-import { proposals, verdicts, wordSets } from "../library-map.ts";
+import { proposals, topics as mapTopics, verdicts, wordSets } from "../library-map.ts";
 import { generated, generatedDish, textPack } from "./builders.ts";
 import {
   day,
@@ -128,6 +128,31 @@ describe("the committed library", async () => {
     );
     expect(meanings.length).toBeGreaterThan(40);
     expect(new Set(meanings)).toEqual(new Set(["or not?"]));
+  });
+
+  test("says each variant of a phrase as the phrase, polite word included, with one other word", () => {
+    const written = new Map(
+      items.map(({ id, card, topic: { id: topicId } }) => [
+        `${topicId} ${id}`,
+        card && spokenWords(card),
+      ]),
+    );
+    const wrong = mapTopics.flatMap(({ id: topicId, scenes }) =>
+      scenes
+        .flatMap(({ phrases }) => phrases)
+        .flatMap(({ id, variants = [] }) => {
+          const phrase = written.get(`${topicId} ${id}`);
+          return variants.filter((variant) => {
+            const said = written.get(`${topicId} ${variant.id}`);
+            return (
+              phrase === undefined ||
+              said?.length !== phrase.length ||
+              said.some((words, voice) => !differInOneWord(words, phrase[voice] ?? []))
+            );
+          });
+        }),
+    );
+    expect(wrong).toEqual([]);
   });
 
   test("has a complete list for the native speaker", () => {
@@ -460,6 +485,20 @@ function explainedPack(): StudioPack {
 function explainedLine(line: PhraseCard["lines"]["male"]): PhraseCard["lines"]["male"] {
   const words = line.syllables.filter(({ joinsNext }) => !joinsNext);
   return { ...line, wordMeanings: words.slice(1).map(() => "word") };
+}
+
+/** The words of the line itself, in both voices, without the replies. */
+function spokenWords(card: Parameters<typeof cardLines>[0]): readonly (readonly string[])[] {
+  return "lines" in card && !("amount" in card)
+    ? [card.lines.male, card.lines.female].map((line) => saidWords(line).map(({ thai }) => thai))
+    : [];
+}
+
+function differInOneWord(words: readonly string[], others: readonly string[]): boolean {
+  return (
+    words.length === others.length &&
+    words.filter((word, index) => word !== others[index]).length === 1
+  );
 }
 
 interface SaidWord {

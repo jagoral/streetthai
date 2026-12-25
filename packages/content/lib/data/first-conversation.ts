@@ -1,0 +1,48 @@
+/** The Topic that holds the first conversation, except for the word "Hello!". */
+export const conversationTopic = "introducing-yourself";
+
+/** The Topic that holds "Hello!". */
+export const helloTopic = "greetings";
+
+/** The phrases that the first conversation cannot do without. */
+export const conversationPhrases = {
+  hello: "hello",
+  myName: "my-name-sam",
+  askName: "whats-your-name",
+  askWork: "what-do-you-do",
+  niceToMeetYou: "nice-to-meet-you",
+  /** The example for a Learner whose country has no line. */
+  exampleCountry: "from-uk",
+} as const;
+
+/**
+ * What the neighbour says back: the Reply Variant of a phrase, by its place. Reply Variants have no
+ * Word Meanings in their pack, so those of these three are here.
+ */
+export const conversationReplies = {
+  beeName: { to: "whats-your-name", place: 0, wordMeanings: ["name", "Bee"] },
+  askCountry: { to: "my-name-sam", place: 1, wordMeanings: ["come", "from", "where"] },
+  niceToMeetYouToo: { to: "nice-to-meet-you", place: 0, wordMeanings: ["likewise"] },
+} as const;
+
+/** The countries to choose from, in the order they are shown. One without both clips is left out. */
+export const conversationCountries = [
+  "from-australia",
+  "from-canada",
+  "from-france",
+  "from-germany",
+  "from-india",
+  "from-japan",
+  "from-poland",
+  "from-uk",
+  "from-the-us",
+] as const;
+
+/** What the Learner may say about their work, in the order it is shown. */
+export const conversationOccupations = [
+  "work-online",
+  "work-at-a-company",
+  "studying",
+  "retired",
+  "on-holiday",
+] as const;
